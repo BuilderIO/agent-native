@@ -18,7 +18,7 @@ export const googleSheets: OriginalGuide = {
     },
   ],
   plans:
-    "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
+    "You don’t pay for Google Sheets at home. Your sheets share 15 GB of free storage with Gmail and Google Photos.",
   choices: [],
   guideLink: "Compare Google Sheets alternatives",
   studies: [],

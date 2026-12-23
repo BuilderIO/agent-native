@@ -157,9 +157,9 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "I just moved my project from DBDiagram.io to drawDB (since it is easier for newcomers, and it is awesome!)",
-            source: "GitHub, 2024",
-            url: "https://github.com/drawdb-io/drawdb/issues/56",
+            text: "I'm really enjoying its simplicity. It is lightweight, looks great, and lets you export SQL scripts directly.",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/jaci-turazzi-dba_drawdb-database-opensource-activity-7414330411679420416-9Agz",
           },
           {
             kind: "bad",

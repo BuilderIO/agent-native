@@ -34,9 +34,10 @@ export const gmail: GuideData = {
       {
         id: "share",
         name: "Share a conversation by link",
-        values: ["partial", "unknown"],
-        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. We haven’t confirmed this in Agent-Native Mail.",
+        values: ["partial", "verified"],
+        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. You can share a draft without it. When we tried it on the web on December 22, 2026, a link to a draft reply also showed the earlier messages. Both kinds of link showed an email address.",
         sources: ["https://support.google.com/mail/answer/16385817?hl=en", ""],
+        tested: [1],
       },
       {
         id: "offline",
@@ -48,19 +49,21 @@ export const gmail: GuideData = {
       {
         id: "address",
         name: "Keep your Gmail address",
-        values: ["verified", "unknown"],
-        note: "Agent-Native Mail is made for the Gmail account you already have, but we haven’t connected one yet.",
+        values: ["verified", "verified"],
+        note: "Agent-Native Mail works with the Gmail account you already have.",
         sources: [
           "https://support.google.com/mail/answer/56256?hl=en",
           "https://www.agent-native.com/apps/store/mail/",
         ],
+        tested: [1],
       },
       {
         id: "summaries",
         name: "Summaries of long conversations",
-        values: ["verified", "unknown"],
-        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. We haven’t confirmed this in Agent-Native Mail.",
+        values: ["verified", "partial"],
+        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail’s assistant summed up our short test conversation when we named it, but we haven’t tried a long one. It needs an AI account, which may cost money.",
         sources: ["https://support.google.com/mail/answer/16561387?hl=en", ""],
+        tested: [1],
       },
       {
         id: "tabs",
@@ -82,36 +85,40 @@ export const gmail: GuideData = {
       {
         id: "labels",
         name: "Labels",
-        values: ["verified", "unknown"],
-        note: "Our privacy policy says Agent-Native Mail can change labels. We haven’t seen how they work there.",
+        values: ["verified", "verified"],
+        note: "You can add and remove your Gmail labels in Agent-Native Mail.",
         sources: [
           "https://support.google.com/mail/answer/118708?hl=en",
           "https://www.agent-native.com/privacy",
         ],
+        tested: [1],
       },
       {
         id: "snooze",
         name: "Snooze a message",
-        values: ["verified", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Mail.",
+        values: ["verified", "verified"],
+        note: "Agent-Native Mail calls it Remind me. Press H and say when.",
         sources: ["https://support.google.com/mail/answer/7622010?hl=en", ""],
+        tested: [1],
       },
       {
         id: "send-later",
         name: "Send later",
-        values: ["verified", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Mail.",
+        values: ["verified", "verified"],
+        note: "In Agent-Native Mail, you can type a time, such as “in 4 minutes”.",
         sources: ["https://support.google.com/mail/answer/9214606?hl=en", ""],
+        tested: [1],
       },
       {
         id: "shortcuts",
         name: "Keyboard shortcuts",
-        values: ["verified", "unknown"],
-        note: "Many of Gmail’s shortcuts are off until you switch them on in Settings. Our Store page says you can use Agent-Native Mail from the keyboard. We haven’t tried it.",
+        values: ["verified", "verified"],
+        note: "Many of Gmail’s shortcuts are off until you switch them on in Settings. In Agent-Native Mail, J and K move through the list, R replies and E archives.",
         sources: [
           "https://support.google.com/mail/answer/6594?hl=en",
           "https://www.agent-native.com/apps/store/mail/",
         ],
+        tested: [1],
       },
     ],
   },
@@ -148,7 +155,7 @@ export const gmail: GuideData = {
     ],
     [
       "Will my Gmail filters still work?",
-      "**They should, because they run in your Gmail account.** Our privacy policy says Agent-Native Mail can change Gmail settings, including filters. We haven’t tried it, so check your filters after you connect.",
+      "**They should, because they run in your Gmail account.** Our privacy policy says Agent-Native Mail can change Gmail settings, including filters. We haven’t tested filters with it, so check yours after you connect.",
       "How Gmail runs filters",
       "https://developers.google.com/workspace/gmail/api/guides/filter_settings",
     ],
@@ -172,7 +179,7 @@ export const gmail: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Agent-Native Mail if you’d like a project to have its own tab and don’t mind testing an early version.** Stay in Gmail if you rely on its phone app or read your mail offline.",
+    "**Try Agent-Native Mail if you’d like a project to have its own tab and don’t mind testing an early version.** We made a new tab but couldn’t switch it on, because our test account was at its limit of three. Check that yours catches the right messages. Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "We compared Gmail’s help pages with Agent-Native Mail’s public pages and pictures. We haven’t connected an account to Agent-Native Mail, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "Gmail’s answers come from Google’s help pages. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. The mods and split tabs come from our published pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
 };

@@ -14,7 +14,7 @@ export const pixelmator: OriginalGuide = {
   slides: [
     {
       src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
-      alt: "The Deep Sky poster in Pixelmator Pro with seven layers listed on the left and Arrange controls on the right",
+      alt: "The Deep Sky poster in Pixelmator Pro 5.0, from Apple Creator Studio, with seven layers listed on the left and Arrange controls on the right",
       caption:
         "Pixelmator Pro 5.0, from Apple Creator Studio, keeps layers on the left and the selected tool's settings on the right. **The tools themselves are a column of icons with no names.**",
       width: 2000,
@@ -22,25 +22,25 @@ export const pixelmator: OriginalGuide = {
     },
     {
       src: "/store-preview/guides/pixelmator/owl-pixelmator-5.webp",
-      alt: "An eagle owl in Pixelmator Pro with the background removed and a checkerboard showing behind its feathers",
+      alt: "An eagle owl in Pixelmator Pro 5.0 with the background removed and a checkerboard showing behind its feathers",
       caption:
-        "Pixelmator Pro 5.0, from Apple Creator Studio, after one use of Remove Background. **Most of the fine feathers are still there**, though a little background shows between the feathers of one ear and the pale tip of the other has faded.",
+        "An owl on a transparent background in Pixelmator Pro 5.0, from Apple Creator Studio. **The checkerboard marks the empty area.**",
       width: 2000,
       height: 1250,
     },
     {
       src: "/store-preview/guides/pixelmator/curves-pixelmator-5.webp",
-      alt: "The Deep Sky poster in Pixelmator Pro with the Curves graph open under a row of color looks",
+      alt: "The Deep Sky poster in Pixelmator Pro 5.0 with the Curves graph open under two rows of color looks",
       caption:
-        "The contrast curve in this Photoshop poster **came in as its own layer** in Pixelmator Pro 5.0, from Apple Creator Studio. Its graph shows beside the picture.",
+        "A contrast curve on its own layer in Pixelmator Pro 5.0, from Apple Creator Studio. **Its graph sits beside the picture.**",
       width: 2000,
       height: 1250,
     },
     {
       src: "/store-preview/guides/pixelmator/type-pixelmator-5.webp",
-      alt: "The Deep Sky title selected in Pixelmator Pro with its font, size and line height on the right",
+      alt: "The Deep Sky title selected in Pixelmator Pro 5.0 with its font, size and line height on the right",
       caption:
-        "The poster's title **came in from the same Photoshop file as text**, with its font, size and spacing listed. This is Pixelmator Pro 5.0, from Apple Creator Studio.",
+        "The title selected in Pixelmator Pro 5.0, from Apple Creator Studio. **Font, size and spacing are listed on the right.**",
       width: 2000,
       height: 1250,
     },

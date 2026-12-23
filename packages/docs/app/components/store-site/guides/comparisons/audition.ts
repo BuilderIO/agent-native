@@ -150,7 +150,7 @@ export const audition: GuideData = {
     {
       name: "Adobe Audition",
       love: "**People love how well Audition repairs sound**, with the waveform and the spectral view side by side. Some have relied on it for years and find it quick to work in.",
-      miss: "**They miss owning it.** The subscription is the most common complaint by far, with crashes and a steep learning curve some way behind.",
+      miss: "**They miss owning it.** Some dislike paying a subscription. Others mention crashes or how long it took to learn the controls.",
       quotes: [
         {
           text: "the Spectral Analysis + Waveform combo of editing in Audition had yet to be matched by a FOSS alternative",
@@ -254,5 +254,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Audition sets the standard for its own .sesx files. Neither alternative has a compatibility grade yet because we haven’t tested moving separate WAV tracks from Audition.",
+    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Audition sets the standard for its own .sesx files. Neither alternative has a compatibility grade yet because we haven’t tested moving separate WAV tracks from Audition. In SoundCraft, we mixed six voice clips and three pieces of music. We exported SoundCraft’s separate voice and music files from the command line.",
 };

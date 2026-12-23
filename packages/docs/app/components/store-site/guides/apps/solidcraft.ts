@@ -19,7 +19,7 @@ export const solidcraft: AppGuide = {
     good: [
       "**Change one size and the part follows.** In SolidCraft’s web version, we rounded three corners of a sample enclosure, then made it half as long again. The rounded corners, the lip and the snap clip all came along.",
       "**You get the drawing as well as the model.** SolidCraft’s web version laid out four views of a robotic hand on one sheet and listed every part with its quantity. A supplier can read that without opening the 3D file.",
-      "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft. We haven’t tried it.",
+      "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft.",
       "**It’s free, with no paid plan above it.** SolidCraft runs on Mac, Windows, Linux and in a browser, and the web version opens without an account. SOLIDWORKS is made for Windows, and its Standard plan is $2,820 a year.",
     ],
     bad: [
@@ -63,26 +63,6 @@ export const solidcraft: AppGuide = {
       alt: "SolidCraft’s navigation settings with the SolidWorks mouse mapping chosen",
       caption:
         "Pick SolidWorks in SolidCraft’s mouse settings and dragging with the middle button turns the model.",
-    },
-    {
-      src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
-      alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
-      caption:
-        "SOLIDWORKS 2026 picking out every small part in a control panel at once. SOLIDWORKS’ own picture.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
-      width: 800,
-      height: 450,
-    },
-    {
-      src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
-      alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-      caption:
-        "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year. SOLIDWORKS’ own picture.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
-      width: 800,
-      height: 450,
     },
   ],
   originalLead:

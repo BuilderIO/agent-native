@@ -236,6 +236,9 @@ export const ghostty: AppGuide = {
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",
     ],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with the one in Warp.",
+    ],
   ],
   original: "warp",
   studies: {},

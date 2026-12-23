@@ -22,6 +22,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
+import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
@@ -33,10 +34,8 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
-  feedbackNote,
   gradeCoverage,
   gradesMarkdown,
-  missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
@@ -118,7 +117,7 @@ export function reviewReport(review: AppGuide) {
           : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
     // These links stay on this site, so an app outside the Store needs a review.
-    // A review can bring its own app before its guide lists it.
+    // A review can bring its own app, which its guide may not list.
     ...reviews
       .filter(
         ({ id, original }) =>
@@ -128,7 +127,8 @@ export function reviewReport(review: AppGuide) {
           !guide.apps.some((app) => app.id === id),
       )
       .flatMap((other) => {
-        const app = outsideApp(other.name);
+        const app =
+          outsideApp(other.name) ?? storeApps.find(({ id }) => id === other.id);
         return app
           ? [
               {
@@ -181,7 +181,6 @@ export function buildReviewPages(
       originalValues(originalScores),
     ] as const;
     const coverage = gradeCoverage([...grades]);
-    const missing = missingGrades(review.name, grades[0]);
     const quotes = highlights.map(({ url: href, ...quote }) => ({
       ...quote,
       href,
@@ -202,7 +201,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      ...(missing ? [missing, feedbackNote([...grades])] : [coverage.note]),
+      coverage.note,
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,

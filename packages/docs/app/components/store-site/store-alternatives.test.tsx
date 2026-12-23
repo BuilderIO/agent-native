@@ -22,7 +22,7 @@ import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
-import { appValues } from "./store-scoring";
+import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
@@ -710,15 +710,28 @@ it("gives every English comparison a table and sourced questions that start clos
     // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
     const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
     const graded = [
-      ["Overall", grades.some(({ overall }) => overall !== null)],
+      // oracle-change: One app with a score is enough for Overall, the original included.
+      [
+        "Overall",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ overall }) => overall !== null,
+        ),
+      ],
       ["Features", true],
-      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+      ...(["Compatibility", "Performance"] as const).map(
         (label, i) =>
           [
             label,
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
+      // oracle-change: User feedback shows with any app’s grade, the original included.
+      [
+        "User feedback",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[3]?.value != null,
+        ),
+      ],
       ["Development", true],
     ] as const;
     expect(

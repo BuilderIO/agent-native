@@ -430,7 +430,7 @@ export const googleDocs: GuideData = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "People often move to ONLYOFFICE from LibreOffice for **its look and its handling of Word files**.",
+      love: "People like **how it handles Word files** and how they can write together.",
       miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
       quotes: [
         {
@@ -499,6 +499,8 @@ export const googleDocs: GuideData = {
       "https://workspace.google.com/products/docs/",
     ],
   ],
+  method:
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

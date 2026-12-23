@@ -37,7 +37,6 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
-import { appValues, missingGrades } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -184,7 +183,6 @@ export function StoreReview({
             />
           </header>
           <GradeTable
-            note={missingGrades(review.name, appValues(guideScore(score)))}
             products={products}
             panels={
               verdict &&
@@ -226,7 +224,12 @@ export function StoreReview({
               <Highlights text={review.body} />
             </p>
             {galleries.length > 0 && (
-              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+              <div
+                className={
+                  "grid min-w-0 gap-6 " +
+                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                }
+              >
                 {galleries.map(({ name, slides }) => (
                   <div className="min-w-0" key={name}>
                     <h3 className="mt-0 mb-3 font-medium">

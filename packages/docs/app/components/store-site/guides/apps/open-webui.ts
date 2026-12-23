@@ -213,13 +213,16 @@ export const openWebui: AppGuide = {
       "For the import, we built a file of three chats in ChatGPT’s format. It wasn’t a real account’s export.",
     ],
     [
-      "Speed isn’t graded yet. Compatibility doesn’t apply, because chat apps have no shared file type to pass back and forth. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
+      "Speed isn’t graded. Compatibility doesn’t apply, because chat apps have no shared file type to pass back and forth. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
     ],
     [
       "Development is the share of the last 12 full months with a public release. Both had one every month.",
     ],
     [
       "The pictures of Open WebUI are ours. The picture of ChatGPT is OpenAI’s own, and shows a different question.",
+    ],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all offer AI assistants that compete with ChatGPT and Open WebUI.",
     ],
   ],
   original: "chatgpt",

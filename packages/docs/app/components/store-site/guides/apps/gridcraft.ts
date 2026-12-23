@@ -20,7 +20,7 @@ export const gridcraft: AppGuide = {
       "GridCraft is **a comfortable place to keep your own budgets, lists and trackers**. We’d be slower to trust it with a polished report, or with a file other people depend on.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
-      "**It aims well past adding up a column.** A GridCraft PivotTable gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer, though we haven’t used those two.",
+      "**It aims well past adding up a column.** A GridCraft PivotTable gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
       "**There’s no file to convert.** GridCraft opens and saves XLSX, and formulas we saved from its web version kept working in Excel.",
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
     ],
@@ -420,7 +420,7 @@ export const gridcraft: AppGuide = {
     "Reports about GridCraft from Reddit, Hacker News, Bluesky, app reviews and blogs count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
-      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
+      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. We haven’t used Flash Fill or Goal Seek. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
   ],
   activity:

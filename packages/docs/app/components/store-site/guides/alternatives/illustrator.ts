@@ -178,17 +178,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: "/store-preview/guides/illustrator/trace-vectorcraft.webp",
-          alt: "A photo of a snowy egret redrawn in VectorCraft as flat shapes in 16 colors",
-          caption:
-            "VectorCraft's Image Trace turned a photo of an egret into **flat shapes you can recolor or cut out**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: NASA/Kennedy Space Center",
-          },
-        },
-        {
           src: "/store-preview/guides/illustrator/inks-vectorcraft.webp",
           alt: "VectorCraft showing only the cyan ink of the Denali map, in shades of gray",
           caption:
@@ -217,7 +206,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
         good: [
-          "**It opens real Illustrator files.** We gave its command-line tool nine park maps saved as .ai, and all nine opened. On one, about 1% of the picture looked different.",
+          "**It opens real Illustrator files.** The park maps we tried all opened. On one, about 1% of the picture looked different.",
           "**What comes in can still be changed.** That map kept its 24 named layers, and its labels were still text. Install the original font before you retype one.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
@@ -255,7 +244,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Yes, if the picture is sharp and simple. We ran Image Trace on a photo of a bird and it came back as flat shapes in 16 colors, though it lost fine detail such as the dark beak. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
+            a: "Yes, if the picture is sharp and simple. The tool is called Image Trace, as in Illustrator. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",

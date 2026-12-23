@@ -5,7 +5,7 @@ export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
   lead: "You probably don’t want a new email address. You want fewer messages in the way of the ones that matter. Agent-Native Mail is made for the Gmail account you already have, and gives you another inbox to read it in. **So is it worth reading the same mail somewhere else?**",
   overview:
-    "Try Agent-Native Mail if you want a project to have its own tab in your inbox and don’t mind testing an early version. Gmail already has free tabs for promotions and social mail. Stay in Gmail if you check your mail on your phone or read it offline. We haven’t confirmed either in Agent-Native Mail.",
+    "Try Agent-Native Mail if you want a project to have its own tab in your inbox and don’t mind testing an early version. We made a new tab but couldn’t switch it on, because our test account was at its limit of three. Check that yours catches the right messages. Gmail already has free tabs for promotions and social mail. Stay in Gmail if you check your mail on your phone or read it offline. We haven’t confirmed either in Agent-Native Mail.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
@@ -84,7 +84,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     mail: {
       intro:
-        "Agent-Native Mail is a free inbox made for the Gmail account you already have. It’s an alpha, which means an early version.",
+        "Agent-Native Mail is a free inbox made for the Gmail account you already have. We make Agent-Native Mail. It’s an alpha, which means an early version.",
       slides: [
         {
           src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
@@ -101,14 +101,14 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
+          "Agent-Native Mail is another place to read the Gmail account you already have. You can search, reply, add labels, snooze a message and send one later. There’s an older, open-source Mail app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with years of real mail.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
-          "**Your Gmail filters still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
-          "**You can disconnect it.** Remove its access in your Google Account and it can’t read your mail any more.",
+          "**Your Gmail filters should still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
+          "**You can clear your inbox from the keyboard.** J and K move through the list, R replies and E archives. Press H to send a message away until later.",
         ],
         bad: [
-          "**We haven’t used it ourselves.** Test the jobs you do every day, such as snoozing or searching old mail, before you rely on it. Try it beside Gmail for a week.",
+          "**It’s an early version.** Sharing a conversation by link is off at first. Search Settings for “Labs” to turn it on. Try it beside Gmail for a week.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [

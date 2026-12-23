@@ -281,7 +281,6 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  // oracle-change: Check the published sample independently of the grade calculation.
   let total = 0;
   let points = 0;
   for (const { counts } of feedbackCounts["Google Sheets"].sources) {
@@ -296,13 +295,23 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     total,
     score: (100 * points) / total,
   });
-  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
-  const held = reports("Todoist");
+  // oracle-change: Todoist still awaits its label check in the published sample.
+  const todoist = reports("Todoist");
+  expect(benchmarkFeedback(todoist.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "checking",
+  });
+  expect(feedbackSummary(todoist).counts).toEqual([115, 9, 46]);
+  const held = currentReports({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
+  });
   expect(benchmarkFeedback(held.sources)).toMatchObject({
     score: null,
     gap: "checking",
   });
-  expect(feedbackSummary(held).counts).toBeDefined();
+  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
@@ -499,6 +508,27 @@ it("lists the apps in the section menu and marks the one being read", async () =
   } finally {
     window.history.replaceState(null, "", href);
   }
+});
+
+it("shows an unfinished score in the section menu without a letter", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      apps={[
+        {
+          name: "Kdenlive",
+          icon: null,
+          overall: 84,
+          pending: { waiting: ["Compatibility"] },
+          href: "#option-kdenlive",
+        },
+      ]}
+    />,
+  );
+  expect(view.container.querySelector("[popover] a")?.textContent).toBe(
+    "Kdenlive84 so far",
+  );
 });
 
 it("tracks the current section while reading a comparison", async () => {

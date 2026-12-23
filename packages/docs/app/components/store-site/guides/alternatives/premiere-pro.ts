@@ -205,7 +205,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Check the picture as you grade.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Plan the move out of Premiere.** We found no documented way to open a Premiere project file in Kdenlive. Its manual lists OpenTimelineIO import, which we haven’t tried with a Premiere sequence.",
+          "**Plan the move out of Premiere.** We found no documented way to open a Premiere project file in Kdenlive. Its manual lists OpenTimelineIO import, so try that with a short sequence first.",
           "**Speech recognition takes setup.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
         quotes: [
@@ -237,7 +237,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. FilmCraft’s command-line tool reported missing titles in our Kdenlive OpenTimelineIO export. The cuts and music came through.",
+            a: "Plan to rebuild them. In the one short film we moved, the titles were missing, though the cuts and music came through.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -468,15 +468,15 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "We found no documented way to import a Premiere sequence. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
+            a: "No. The three Premiere Pro projects we tried didn’t open, and Shotcut’s code has no importer for them. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
             sources: [
               [
                 "Shotcut’s supported formats",
                 "https://www.shotcut.org/features/",
               ],
               [
-                "Premiere project discussion",
-                "https://forum.shotcut.org/t/prproj-files/31796",
+                "The file types Shotcut’s video engine recognizes",
+                "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
               ],
             ],
           },
@@ -500,7 +500,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. For Shotcut, plan to start with the original footage or a finished video. We haven’t moved a Premiere sequence into any of them.\n\n**Keep a reference movie and the original media.** When FilmCraft’s command-line tool opened a Kdenlive OpenTimelineIO export, it linked the clips and music but treated three unrecognized transitions as crossfades. The titles were missing, and Kdenlive had left the color adjustments out of the file.\n\n**If a client expects a Premiere project back, finish it in Premiere.** In a separate check with FilmCraft’s command-line tool, we saved and reopened the same edit in FilmCraft. XML lost the title. AAF also lost the speed change, zoom and color adjustments. We haven’t opened those exports in Premiere.",
+    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. For Shotcut, plan to start with the original footage or a finished video. We haven’t moved a Premiere sequence into any of them.\n\n**Keep a reference movie and the original media.** Move a project from Kdenlive to FilmCraft and you may lose the titles and the color adjustments. That happened to the one short film we moved. Its clips and music came through, but three transitions turned into crossfades.\n\n**If a client expects a Premiere project back, finish it in Premiere.** You may lose parts of an edit when you export it from FilmCraft as XML or AAF. When we reopened both files in FilmCraft, the title was gone from both. The AAF file also lost the speed change, zoom and color adjustments. We haven’t opened those exports in Premiere.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

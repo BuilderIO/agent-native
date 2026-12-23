@@ -131,12 +131,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have scores.
+  expect(text()).toContain("Showing 12 of 64 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
+  // oracle-change: The same four apps.
   expect(text()).toContain(
-    `${scored} of 60 apps have a score with these weights.`,
+    `${scored} of 64 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -298,10 +300,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   // A letter means every grade that counts is in.
   for (const { row } of placed.filter(({ complete }) => complete))
     expect(row.score).toMatch(/^[A-D][\d.]+$/);
-  for (const { app, average, waiting, row } of placed.filter(
+  for (const { app, score, waiting, row } of placed.filter(
     ({ complete }) => !complete,
   )) {
-    expect(row.score).toContain(display(average) + " so far");
+    expect(row.score).toContain(display(score) + " so far");
     expect(row.score).not.toMatch(/[A-D]\d/);
     const link = view.getByRole("link", {
       name: (name) => name.startsWith(app + " Score"),
@@ -312,7 +314,28 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     for (const name of waiting)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }
-  expect(text).toContain("Scores marked “so far” use only the grades we have.");
+  // oracle-change: The note counts missing file grades among ranked apps only.
+  const compared = result.ranked.filter((row) => row.compares);
+  const missing = compared.filter((row) => !row.compatibility).length;
+  expect(text).toContain(
+    `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
+  );
+  expect(view.getAllByText("Can't test yet")).toHaveLength(
+    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
+      .length,
+  );
+  expect(
+    view.getAllByText("Not tested").length +
+      view.getAllByText("Can't test yet").length,
+  ).toBe(missing);
+  const one = rows.filter(({ id }) =>
+    ["photocraft", "solidcraft"].includes(id),
+  );
+  const single = show(<StoreBenchmarks rows={one} />);
+  expect(single.container.textContent).toContain(
+    "1 of the 2 ranked apps that need a file test doesn't have a grade for it yet. Its score says “so far” and could change.",
+  );
+  single.unmount();
   // Our own apps wait until every grade is in.
   expect(result.ranked.filter((row) => row.own && !row.complete)).toEqual([]);
   expect(text).toContain("We make Agent-Native Clips and Design, so we rank");

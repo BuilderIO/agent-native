@@ -24,7 +24,11 @@ export const googleChrome: GuideData = {
         name: "Google Account passwords, bookmarks and tabs",
         values: ["verified", "missing", "missing"],
         note: "Brave: Move passwords by hand. Zen: Move passwords by hand.",
-        sources: ["https://support.google.com/chrome/answer/165139", "", ""],
+        sources: [
+          "https://support.google.com/chrome/answer/165139",
+          "",
+          "https://docs.zen-browser.app/faq",
+        ],
         tested: [1],
       },
       {
@@ -255,5 +259,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It’s the easiest move on this page**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
   method:
-    "Last updated December 2026. Google Chrome 159, Brave 1.101 and Zen 1.27 on the same Mac, each with a new, empty profile. Answers come from using the browsers and from each maker’s documentation. Zen’s video answer is for Mac and Windows. The site comparison comes from new profiles: four visits in each browser for National Geographic, and one each for CNN and The Guardian. The pages in the pictures are from NASA and the National Park Service.",
+    "Last updated December 2026. Google Chrome 159, Brave 1.101 and Zen 1.27 on the same Mac, each with a new, empty profile. Answers come from using the browsers and from each maker’s documentation. Zen’s video answer is for Mac and Windows. The site comparison comes from new profiles: four visits in each browser for National Geographic, and one each for CNN and The Guardian. The pages in the pictures are from NASA and the National Park Service.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
 };

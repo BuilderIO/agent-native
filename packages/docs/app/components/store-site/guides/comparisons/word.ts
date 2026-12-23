@@ -397,7 +397,7 @@ export const word: GuideData = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "People often move to ONLYOFFICE from LibreOffice for **its look and its handling of Word files**.",
+      love: "People like **how it handles Word files** and how they can write together.",
       miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
       quotes: [
         {
@@ -437,9 +437,9 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**For Word files, try WordCraft and ONLYOFFICE side by side.** WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. For long documents of your own, choose LibreOffice Writer. GenOffice Docs suits people who want an AI assistant in the page.",
-      "What WordCraft can do",
-      "https://github.com/storytold/wordcraft#readme",
+      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
+      "Every feature we compared",
+      "#matrix",
     ],
     [
       "Will my tracked changes survive?",
@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "WordCraft, LibreOffice and GenOffice ran from their command-line tools. We edited and saved with ONLYOFFICE in its own window.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.",
   takeaway:
-    "**For Word files, try WordCraft and ONLYOFFICE side by side.** For long documents of your own, choose LibreOffice Writer. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
+    "**For documents of your own, start with LibreOffice Writer.** For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };

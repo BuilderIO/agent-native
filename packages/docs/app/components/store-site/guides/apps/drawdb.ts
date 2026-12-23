@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
       "drawDB is a drawing board that understands databases. Each table is a card you can change by clicking or typing, lines show which tables belong together, and it can write the SQL that creates them. You can do all of that without signing in, so **it suits one person with a design to work out**.",
     good: [
       "**You don’t have to start over.** Open your dbdiagram.io text and the tables, links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
-      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. We ran its PostgreSQL in an empty database, and every table, key and link was there.",
+      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. Its PostgreSQL code created every table, key and link in an empty database.",
       "**It can tidy up after you.** Choose one of five layouts and drawDB arranges the tables. Then gather the ones that belong together into areas and color their headers, which dbdiagram.io charges for.",
       "**You can find your way around a big design.** We opened one with more than 150 tables. That’s far too many to read at once, but there’s a search box and a list of every table.",
     ],
@@ -76,7 +76,7 @@ export const drawdb: AppGuide = {
   takeaway:
     "**Switch to drawDB if you design databases on your own.** It’s free, it needs no account, and your dbdiagram.io diagrams come with you. **Stay with dbdiagram.io to edit with colleagues**, to share a link safely or to keep files in VS Code. Either way, keep a saved file, because free drawDB stores your work only in the browser you used.",
   feedback:
-    "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are. Speed isn’t graded yet either, because we’ve only timed two jobs.",
+    "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are. Speed isn’t graded either, because we timed only two jobs and a grade takes three.",
   original: "dbdiagram-io",
   performance:
     "**drawDB imported our small PostgreSQL file faster.** In our scripted browser test, drawDB took about 0.14 seconds and dbdiagram.io took 1.34. Adding three tables took both about 0.56 seconds.",

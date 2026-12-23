@@ -26,28 +26,13 @@ export const wordcraft: AppGuide = {
       caption:
         "WordCraft sets a newsletter in two columns under a wide photo. Photo by NASA, ESA, CSA and STScI.",
     },
-    {
-      src: "/store-preview/guides/wordcraft/editor-microsoft-word.webp",
-      alt: "Microsoft’s illustration of Word, with its text tools, styles and Editor panel around a page.",
-      caption:
-        "Microsoft Word can check your spelling and grammar in its Editor panel. Illustration by Microsoft, CC BY 4.0.",
-      source:
-        "https://learn.microsoft.com/en-us/training/modules/copilot-office-applications/3-copilot-in-word",
-    },
-    {
-      src: "/store-preview/guides/wordcraft/version-history-google-docs.webp",
-      alt: "Google’s illustration of version history in Google Docs, with a button to restore an earlier version.",
-      caption:
-        "Google Docs keeps earlier versions of a document. WordCraft doesn’t. Illustration by Google.",
-      source: "https://workspace.google.com/products/docs/",
-    },
   ],
   verdict: {
     intro:
       "WordCraft gives you a Word-style window on Mac, Windows and Linux for free. It suits the letters, reports and essays you write on your own. It’s also an early release, so don’t start with the one document you can’t afford to lose.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
-      "**Everyday Word files usually keep their pages.** Most of the published files we opened came out at the same length with WordCraft’s command-line tool. After we edited and saved a set of them, the text, comments and tracked changes were still there to edit. We haven’t opened the saved files in Word, so test one with a colleague first.",
+      "**Everyday Word files usually keep their pages.** Most of the published files we opened came out at the same length. After we edited and saved some, the text, comments and tracked changes were still there in the files. Before you rely on it, ask a colleague to open one in Word.",
       "**The tools for an essay or thesis are there.** WordCraft makes the contents list, numbers your footnotes and formats citations in styles such as APA and MLA. If you keep your sources in Zotero, you can use them here. EndNote and Mendeley don’t connect. Try one chapter first, because a finished thesis can change length when you move it over.",
     ],
     bad: [
@@ -75,7 +60,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. It’s an especially good fit on Linux, where Word has no desktop app. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded yet.",
+    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
   original: "word",
   studies: {},
   stories: [

@@ -12,9 +12,9 @@ export const mermaidHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "I use Mermaid (live editor) to build my sequence diagrams. That's an amazing tool for all diagram types.",
-    source: "Bluesky, 2025",
-    url: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
+    text: "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…",
+    source: "Hacker News, 2025",
+    url: "https://news.ycombinator.com/item?id=43351613",
   },
   {
     kind: "good",

@@ -12,7 +12,7 @@ export const opencode: AppGuide = {
     "OpenCode does the same job as Claude Code with almost any model, including free ones and ones on your own computer. Claude Code is built around Claude. Is a free choice of models worth leaving it for?",
   verdict: {
     intro:
-      "The makers’ pictures show a similar routine in both apps: you type a request, follow the steps and check the changes. **Both let you switch models. OpenCode also lets you choose models from other companies, or run one on your own computer.** That freedom has a cost: how good the work is depends on your choice.",
+      "OpenCode is a free, open-source coding agent for people who want to pick their own AI model. You type a request, follow the steps and check the changes, much as you do in Claude Code. **Both let you switch models. OpenCode also lets you choose models from other companies, or run one on your own computer.** That freedom has a cost: how good the work is depends on your choice.",
     good: [
       "**You can choose almost any model.** OpenCode connects to more than 200 providers, and each helper agent can use a different one. Claude Code is designed for Claude, and its maker doesn’t support using it with anything else.",
       "**You can start without paying.** Some models are free and don’t need an account. About half of those may use what you send to improve the model, so read the terms before you try one on private work. OpenCode also accepts ChatGPT Plus and Pro subscriptions.",
@@ -54,7 +54,7 @@ export const opencode: AppGuide = {
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
-    "Yes, for most work on your own computer. Both apps have project instructions, skills, helper agents and undo. **OpenCode gives you a wider choice of models. Claude Code offers cloud scheduling.** Scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server. The interface for creating them is experimental. Claude Code’s cloud scheduled tasks run on Anthropic’s computers while yours is off, unless your organization hosts them itself. Its desktop schedules and /loop need your computer on.",
+    "For most work on your own computer, OpenCode can take over. Both apps have project instructions, skills, helper agents and undo. **OpenCode gives you a wider choice of models. Claude Code offers cloud scheduling.** Scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server. The interface for creating them is experimental. Claude Code’s cloud scheduled tasks run on Anthropic’s computers while yours is off, unless your organization hosts them itself. Its desktop schedules and /loop need your computer on.",
   stories: [
     {
       kind: "story",
@@ -194,23 +194,23 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-              alt: "OpenCode’s desktop app, with passing tests and a summary on the left and two changed files on the right",
-              width: 1540,
-              height: 950,
+              src: "/store-preview/guides/opencode-review/opencode-changes.webp",
+              alt: "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below",
+              width: 2130,
+              height: 1270,
             },
             {
               label: "Claude Code",
-              src: "/store-preview/guides/claude-code/claude-code-editor.webp",
-              alt: "Claude Code in a panel inside VS Code, adding a test for the file that’s open",
-              width: 2440,
-              height: 1236,
+              src: "/store-preview/guides/opencode-review/claude-code-review.webp",
+              alt: "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green",
+              width: 1800,
+              height: 1073,
             },
           ],
         },
         {
           text: [
-            "**On the plus side:** OpenCode’s own picture shows changes in color in the terminal too.",
+            "**On the plus side:** OpenCode shows changes in color in the terminal too, as in its picture above.",
           ],
         },
         {
@@ -248,7 +248,7 @@ export const opencode: AppGuide = {
         ", ",
         {
           text: "Claude Code’s own picture",
-          href: "https://code.claude.com/docs/en/vs-code",
+          href: "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
         },
         ".",
       ],
@@ -263,7 +263,7 @@ export const opencode: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to OpenCode if you want models beyond Claude**, want to keep code on your own computer, or want to stop paying for a plan you barely use. If you’re unsure, try one of its free models on a public project for a week.\n\n**Stay with Claude Code if you’re happy with Claude**, or want scheduled jobs that run while your computer is off without looking after a server. A Claude model wrote this review. Anthropic makes both Claude and Claude Code.",
+    "**Switch to OpenCode if you want models beyond Claude**, want to keep code on your own computer, or want to stop paying for a plan you barely use. If you’re unsure, try one of its free models on a public project for a week.\n\n**Stay with Claude Code if you’re happy with Claude**, or want scheduled jobs that run while your computer is off without looking after a server.",
   activity:
     "**OpenCode is changing very quickly.** Its public code went from about 1,100 changes in June 2026 to about 4,700 in November. The count includes automated changes. New features arrive fast, and version 2 shows the other side of that: some regular users didn’t like what changed.",
   method: [
@@ -295,6 +295,9 @@ export const opencode: AppGuide = {
       " are a research preview.",
     ],
     ["All the pictures are the makers’ own. Some show earlier models."],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Claude’s maker, Anthropic, also makes Claude Code, and Google and Meta make coding agents too.",
+    ],
   ],
   original: "claude-code",
   studies: {},

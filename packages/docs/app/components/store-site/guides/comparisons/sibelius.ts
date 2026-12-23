@@ -134,7 +134,7 @@ export const sibelius: GuideData = {
     {
       name: "Sibelius",
       love: "**People love how well Sibelius fits their hands** once they’ve learned it, and how quickly they can put notes in from the keyboard.",
-      miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Most other complaints are about the iPhone and iPad app, which people say crashes and loses work.",
+      miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Some people report crashes and lost work on iPhone and iPad. Those reviews don’t count toward user feedback.",
       quotes: [
         {
           text: "I work in Sibelius. I’ve tried many other IDEs (MuseScore, Finale, etc) and Sibelius is the most flexible with the most intuitive interface IMO",
@@ -218,5 +218,5 @@ export const sibelius: GuideData = {
   takeaway:
     "**Choose MuseScore Studio** if you teach, arrange for a school or community group, or write for more than eight staves and don’t want to pay for it. Starting a new piece there is the easy way in.\n\n**Stay with Sibelius** if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\n**Keep both for a while** if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can.",
   method:
-    "Sibelius and MuseScore Studio were compared on what each can do, what people say about them, what they cost and how actively MuseScore Studio is developed. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. App Store reviews of Sibelius’s iPhone and iPad app don’t count toward user feedback. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score. We haven’t moved a score from Sibelius to MuseScore Studio and back. Speed is also ungraded because we haven’t timed both apps on the same Mac.",
+    "Sibelius and MuseScore Studio were compared on what each can do, what people say about them, what they cost and how actively MuseScore Studio is developed. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. We leave out App Store reviews of Sibelius’s iPhone and iPad app. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score. We haven’t moved a score from Sibelius to MuseScore Studio and back. Speed is also ungraded because we haven’t timed both apps on the same Mac.",
 };

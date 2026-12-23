@@ -11,12 +11,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       "Pixelmator Pro is Apple's photo and graphics editor for the Mac, and many people pick it to replace Photoshop without a subscription.",
     unique:
       "Photo editing, vector drawing, ready-made templates and light video work all live in one Mac app. **Few editors at this price cover so much.**",
-    good: "People say it's quick to pick up for everyday work. Apple's guide covers tools for cutting out a background, enlarging a small photo and wiping away an object. **For many people who edit now and then, it has replaced Photoshop altogether.**",
+    good: "People say it's quick to pick up for everyday work. Apple's guide covers tools for cutting out a background, enlarging a small photo and removing an object, though a large object still needed cleanup when we tried it in the subscription version. **For many people who edit now and then, it has replaced Photoshop altogether.**",
     bad: "**Paying once no longer gets you everything.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Warp, the newest AI image tools and the iPad app come only with the subscription. People also say the tools hide behind small icons without labels.",
     slides: [
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
-        alt: "The Deep Sky poster in Pixelmator Pro with seven layers listed on the left and Arrange controls on the right",
+        alt: "The Deep Sky poster in Pixelmator Pro 5.0, from Apple Creator Studio, with seven layers listed on the left and Arrange controls on the right",
         caption:
           "Pixelmator Pro 5.0, from Apple Creator Studio, keeps layers on the left and the selected tool's settings on the right. **The tools themselves are a column of icons with no names.**",
         width: 2000,
@@ -24,25 +24,25 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       },
       {
         src: "/store-preview/guides/pixelmator/owl-pixelmator-5.webp",
-        alt: "An eagle owl in Pixelmator Pro with the background removed and a checkerboard showing behind its feathers",
+        alt: "An eagle owl in Pixelmator Pro 5.0 with the background removed and a checkerboard showing behind its feathers",
         caption:
-          "Pixelmator Pro 5.0, from Apple Creator Studio, after one use of Remove Background. **Most of the fine feathers are still there**, though a little background shows between the feathers of one ear and the pale tip of the other has faded.",
+          "An owl on a transparent background in Pixelmator Pro 5.0, from Apple Creator Studio. **The checkerboard marks the empty area.**",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/curves-pixelmator-5.webp",
-        alt: "The Deep Sky poster in Pixelmator Pro with the Curves graph open under a row of color looks",
+        alt: "The Deep Sky poster in Pixelmator Pro 5.0 with the Curves graph open under two rows of color looks",
         caption:
-          "The contrast curve in this Photoshop poster **came in as its own layer** in Pixelmator Pro 5.0, from Apple Creator Studio. Its graph shows beside the picture.",
+          "A contrast curve on its own layer in Pixelmator Pro 5.0, from Apple Creator Studio. **Its graph sits beside the picture.**",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/type-pixelmator-5.webp",
-        alt: "The Deep Sky title selected in Pixelmator Pro with its font, size and line height on the right",
+        alt: "The Deep Sky title selected in Pixelmator Pro 5.0 with its font, size and line height on the right",
         caption:
-          "The poster's title **came in from the same Photoshop file as text**, with its font, size and spacing listed. This is Pixelmator Pro 5.0, from Apple Creator Studio.",
+          "The title selected in Pixelmator Pro 5.0, from Apple Creator Studio. **Font, size and spacing are listed on the right.**",
         width: 2000,
         height: 1250,
       },
@@ -59,7 +59,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. People often say it's quick to learn.",
       good: [
-        "**It has tools for the fiddly jobs.** On the one owl photo we tried, a single use of Remove Background in the subscription version kept most of the fine feathers. Apple's guide also covers enlarging a small photo and wiping away an object.",
+        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. Apple's guide covers enlarging a small photo too.",
         "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, which is why many people picked it over Photoshop.",
       ],
@@ -195,7 +195,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor remove a background?",
-            a: "**Yes.** Choose Remove Background from the Filter menu. In our test on a photo of an owl, it took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. On that one photo, Pixelmator Pro's subscription version kept more of the fine feathers, but also left some see-through background in the same spot.",
+            a: "**Yes.** Choose Remove Background from the Filter menu. In our test on a photo of an owl, it took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. On that one photo, Pixelmator Pro's subscription version kept more of the fine feathers, but also left some see-through background in the same spot and faded the pale tip of the other ear.",
             sources: [
               [
                 "Compositor’s documentation",

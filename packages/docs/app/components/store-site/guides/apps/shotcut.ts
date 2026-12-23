@@ -56,10 +56,10 @@ export const shotcut: AppGuide = {
   notes: {},
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**Plan on bringing only your footage and finished videos.** We tried seven files in Shotcut 26.11.15: three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. None opened as an edit. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. Shotcut can export a basic cut list (EDL). Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Its makers say Premiere can read Shotcut’s EDL, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
+    body: "**Plan on bringing only your footage and finished videos.** We tried seven files in Shotcut 26.11.15: three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. None opened as an edit, and Shotcut’s code has no importer for Premiere Pro or Final Cut Pro projects. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. Shotcut can export a basic cut list (EDL). Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Its makers say Premiere can read Shotcut’s EDL, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
     evidence: {
-      label: "What Shotcut’s makers plan to add",
-      href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md#L37-L39",
+      label: "The file types Shotcut’s video engine recognizes",
+      href: "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
     },
   },
   takeaway:
@@ -68,7 +68,12 @@ export const shotcut: AppGuide = {
     "Shotcut’s user feedback comes from Bluesky, Linux app store reviews and Hacker News. We haven’t graded performance.",
   method: [
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. The rest comes from Shotcut’s ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
+      {
+        text: "Shotcut’s code accepts only its own kind of XML",
+        href: "https://github.com/mltframework/shotcut/blob/a95318e778bb1552118c0e7087012b24cae7bddc/src/mltxmlchecker.cpp#L131-L166",
+      },
+      ". The rest comes from Shotcut’s ",
       {
         text: "feature list",
         href: "https://www.shotcut.org/features/",
@@ -76,12 +81,20 @@ export const shotcut: AppGuide = {
       ", its documentation and its ",
       {
         text: "road map",
-        href: "https://www.shotcut.org/roadmap/",
+        href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
       ". That includes captions, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it.",
     ],
     [
       "The pictures of the color wheels and the Audio Mixing Assistant come from Shotcut’s makers. The color wheels are from an older version. We took the other Shotcut pictures ourselves.",
+    ],
+    [
+      "The export times come from Shotcut 26.11.15 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. ",
+      {
+        text: "See how we timed them",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/video-speed.md",
+      },
+      ".",
     ],
     [
       "The crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
@@ -314,7 +327,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
+      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. On our Mac, exporting a five-minute film took 186 seconds in Shotcut and 43 in Final Cut Pro. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],

@@ -195,8 +195,8 @@ export const musescore: AppGuide = {
   reports: [
     {
       name: "Sibelius",
-      love: "**The few who praise Sibelius like how flexible it is**, and how familiar its shortcuts have become.",
-      miss: "**They miss simply opening what they paid for.** Activation, licenses and subscriptions are the most common complaint.",
+      love: "**People like the flexibility of Sibelius** and how quickly they can enter notes with familiar shortcuts.",
+      miss: "**They miss simply opening what they paid for.** Some people have trouble getting Sibelius to accept an existing license.",
       quotes: [
         {
           text: "Sibelius is the most flexible with the most intuitive interface",

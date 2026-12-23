@@ -123,7 +123,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, simple layering and masks, and some have cancelled Adobe.",
+          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, layers and masks.",
         ],
         bad: [
           "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
@@ -136,12 +136,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "…I downloaded PhotoCraft… and haven’t looked back.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
-          },
-          {
-            kind: "good",
-            text: "I have canceled my Adobe subscription as of last month and have fully moved over to Photocraft.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50570789",
           },
           {
             kind: "good",
@@ -237,7 +231,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**PSDs don’t travel well.** Nine of the 22 sample files we could score looked right in Compositor and again in Photoshop after saving. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
+          "**PSDs don’t travel well.** Fewer than half of the sample files we could score looked right in Compositor and again in Photoshop after saving. More than half of those came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [

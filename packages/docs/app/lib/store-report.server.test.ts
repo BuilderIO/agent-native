@@ -153,8 +153,12 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
+  // oracle-change: The row says how much of the FilmCraft export we checked, and the method names the tool.
   expect(watermark?.note).toContain(
-    "just the first five seconds, exported with its command-line tool",
+    "In FilmCraft 0.21.1 we checked just the first five seconds",
+  );
+  expect(guideData("capcut")?.method).toContain(
+    "just its first five seconds with FilmCraft’s command-line tool",
   );
   for (const [slug, id] of [
     // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.

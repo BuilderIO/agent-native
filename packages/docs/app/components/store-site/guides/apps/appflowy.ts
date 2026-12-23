@@ -38,8 +38,8 @@ export const appflowy: AppGuide = {
       "AppFlowy gives you Notion’s mix of pages, tables and boards without an account, and your work stays on your own computer. It suits one person at a desk much better than a team.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
-      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. Tables can also link to each other and use formulas, though we haven’t tried either.",
-      "**Most of a Notion table comes across.** Export from Notion as Markdown and CSV, and AppFlowy opens those files without an account. In files we made in Notion’s layout, it recognized amounts, checkboxes and web links, and turned repeated words into colored tags. Formulas arrive as plain results.",
+      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy says tables can also link to each other and use formulas.",
+      "**Most of a Notion table comes across.** Export from Notion as Markdown and CSV, and AppFlowy opens those files without an account. In our sample files, it recognized amounts, checkboxes and web links, and turned repeated words into colored tags. Formulas arrive as plain results.",
       "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. That’s one page at a time. A small add-on in our Store, called a mod, can save the whole workspace. It leaves out attachments and databases, so your tables and boards aren’t in it.",
     ],
     bad: [

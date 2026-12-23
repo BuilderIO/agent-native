@@ -13,7 +13,7 @@ export const outlookAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
         alt: "Outlook’s settings window with the Focused Inbox option switched on",
         caption:
-          "Turning on Focused Inbox in Outlook’s settings. Used with permission from Microsoft.",
+          "Turning on Focused Inbox in Outlook’s settings. Picture by Microsoft.",
         source:
           "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
         width: 1800,
@@ -127,7 +127,7 @@ export const outlookAlternatives: AlternativesGuide = {
         intro:
           "MailCraft looks like the Outlook many offices grew up with: folders, a message list, a reading pane and a ribbon that folds down to one row. Mail, calendar, people and tasks share one window. It’s only about ten weeks old, and we’ve used it only with its sample mailbox.",
         good: [
-          "**Your old Outlook file comes along.** Its makers say a .pst import brings in your mail, contacts, calendar and tasks. We haven’t tried it with a real file, so keep the original.",
+          "**Your old Outlook file comes along.** Its makers say a .pst import brings in your mail, contacts, calendar and tasks. Keep the original file.",
           "**It takes meetings seriously.** With a Microsoft 365 account, its makers say you can send and answer invitations, see when colleagues are free and add a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],

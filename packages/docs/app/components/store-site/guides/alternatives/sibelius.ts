@@ -67,7 +67,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is Sibelius on the iPad good enough by itself?",
-          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Crashes and lost work are the most common complaint in the reviews we read, so keep the computer version for anything that matters.",
+          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Others report crashes and lost work, so keep the computer version for anything that matters.",
           sources: [
             [
               "US reviews of the iPhone and iPad app",
@@ -129,7 +129,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           "**You can turn a score into a video.** One composer used the new video export for a finished piece, with no extra steps.",
         ],
         bad: [
-          "**It’s strict about full bars.** Every bar has to add up, and adding a note doesn’t push the rest of the music along. Two people we read sketch in Guitar Pro first and finish in MuseScore Studio.",
+          "**It’s strict about full bars.** Every bar has to add up, and adding a note doesn’t push the rest of the music along. Two people say they sketch in Guitar Pro first and finish in MuseScore Studio.",
           "**The better sounds need a second app.** On Windows and Mac, the ones called MuseSounds come through Muse Hub. In 2024, one person said something went wrong at every update, though they got it working again.",
         ],
         quotes: [

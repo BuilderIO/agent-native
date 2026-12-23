@@ -19,7 +19,7 @@ export const texturecraft: AppGuide = {
       "**Try TextureCraft on a new prop you can afford to redo.** Its masks can put convincing wear along a metal edge, and you can paint in a browser for free. If a teammate sends you an SPP file to revise, you’ll still need Painter.",
     good: [
       "**You'll find your way around.** Materials are on the left, your model is in the middle, and layers and settings are on the right, just as they are in Painter.",
-      "**Build a finish without a brush.** With TextureCraft’s command-line tool we combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
+      "**Build a finish without a brush.** We combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
       "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
     ],
     bad: [
@@ -55,16 +55,6 @@ export const texturecraft: AppGuide = {
         "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. The makers' own picture, from an early version.",
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
-    },
-    {
-      src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
-      width: 1300,
-      height: 697,
-      alt: "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right",
-      caption:
-        "A painting machine in Substance 3D Painter, arranged much the same way. Adobe's own picture, from an older version.",
-      source:
-        "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
     },
     {
       src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",

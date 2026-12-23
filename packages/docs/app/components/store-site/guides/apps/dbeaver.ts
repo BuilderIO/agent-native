@@ -65,7 +65,7 @@ export const dbeaver: AppGuide = {
   takeaway:
     "**Switch to DBeaver if your work jumps between different databases**, or if you’re paying for DataGrip and mostly look things up and fix the odd row. **Stay with DataGrip if you write SQL all day** or compare databases often. DataGrip is also free for personal projects. **Stay with TablePlus if you’d miss its calm window**, its charts or its iPhone app. If you use TablePlus for free and keep hitting its limit on open tabs, DBeaver has no such limit.",
   feedback:
-    "This review covers DBeaver’s free Community edition. Most of the user feedback comes from Hacker News, where most people are programmers. Speed isn’t graded yet. Compatibility doesn’t apply, because there are no files to compare.",
+    "This review covers DBeaver’s free Community edition. DBeaver’s user feedback grade comes from Hacker News. Speed isn’t graded. Compatibility doesn’t apply, because there are no files to compare.",
   original: "datagrip",
   studies: {
     "everyday-query": {

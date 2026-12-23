@@ -66,6 +66,11 @@ export const squoosh: AppGuide = {
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
   feedback:
     "Squoosh’s user feedback comes from Bluesky, Hacker News, DEV Community, FC2 Blog, Daifuku Diary and note.com.",
+  method: [
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.",
+    ],
+  ],
   original: "tinypng",
   studies: {},
   stories: [
@@ -145,35 +150,8 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. Choose OxiPNG and every color stays, but that saved only 6% on this drawing. **Turn on Reduce palette as well and it drops to less than half its size.** The background stays see-through with both, so try each one and keep the smaller file that still looks right. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
+            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. **Choose OxiPNG to keep every color, and turn on Reduce palette if the file is still too big.** Fewer colors can change how the picture looks, so compare the two sides before you save. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
           ],
-        },
-        {
-          images: [
-            {
-              label: "Squoosh",
-              detail: "every color kept",
-              src: "/store-preview/guides/squoosh/transparent-full-squoosh.webp",
-              alt: "A circuit board drawing saved as a PNG in Squoosh, 6% smaller",
-              width: 2200,
-              height: 1375,
-            },
-            {
-              label: "Squoosh",
-              detail: "256 colors",
-              src: "/store-preview/guides/squoosh/transparent-256-squoosh.webp",
-              alt: "The same drawing in Squoosh with Reduce palette on, 54% smaller",
-              width: 2200,
-              height: 1375,
-            },
-          ],
-        },
-      ],
-      credit: [
-        "Drawing: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/docs/components/bitsy-expander/assets/Bitsy-Expander-RP2040.png",
         },
       ],
     },
@@ -199,10 +177,10 @@ export const squoosh: AppGuide = {
             },
             {
               label: "TinyPNG",
-              src: "/store-preview/guides/squoosh/start-tinypng.webp",
-              alt: "TinyPNG's start page, which accepts up to 20 images of 5 MB each",
-              width: 2200,
-              height: 843,
+              src: "/store-preview/interfaces/web-tinypng.png",
+              alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
+              width: 1280,
+              height: 522,
             },
           ],
         },

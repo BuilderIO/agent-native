@@ -195,6 +195,12 @@ export const posthog: AppGuide = {
       "https://posthog.com/blog/training-ai-models",
     ],
     [
+      "Is all of PostHog open source?",
+      "**No, but most of it is.** The code for its enterprise features sits in its own folder, under a separate, proprietary license. The version you host yourself also leaves out paid features, such as audit logs, SAML sign-in and group analytics. Those come only with PostHog Cloud.",
+      "PostHog’s license",
+      "https://github.com/PostHog/posthog/blob/master/LICENSE",
+    ],
+    [
       "Should I host PostHog myself?",
       "**Only if you’re happy to be its administrator.** PostHog suggests a server with 16 GB of memory, has no numbered releases for it and says it’s unlikely to grow past a few hundred thousand events without serious work.",
       "What to know before hosting PostHog",
@@ -219,9 +225,9 @@ export const posthog: AppGuide = {
     "error-tracking":
       "Amplitude shows errors inside a recording and lets you chart them. PostHog also groups them into issues you can assign and resolve.",
     "source-code":
-      "Most of PostHog is MIT licensed. Some enterprise features have a separate license.",
+      "Most of PostHog is MIT licensed. Its enterprise features have a separate, proprietary license.",
     "self-hosting":
-      "PostHog offers no paid support for your own copy, and leaves out features such as group analytics and dashboard subscriptions.",
+      "PostHog offers no paid support for your own copy, and leaves out features such as group analytics, audit logs and SAML sign-in.",
   },
   reports: [
     {

@@ -76,7 +76,7 @@ export const zen: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026. Zen 1.27 on a Mac with new, empty profiles. We made spaces and folders, split two and four pages, opened a page in Glance, installed uBlock Origin and checked that a sign-in in one space stayed out of the other. We couldn’t import from Arc, because it had already closed. That answer comes from Zen’s release notes and source. Zen’s video answer is for Mac and Windows. The pages in the pictures are from NASA and the National Park Service.",
+      "Last updated December 2026. Zen 1.27 on a Mac with new, empty profiles. We made spaces and folders, split two and four pages, opened a page in Glance, installed uBlock Origin and checked that a sign-in in one space stayed out of the other. We couldn’t try the import from Arc, because we didn’t have Arc installed when it closed. That answer comes from Zen’s release notes and source. Zen’s video answer is for Mac and Windows. The pages in the pictures are from NASA and the National Park Service.",
     ],
   ],
   stories: [
@@ -293,7 +293,7 @@ export const zen: AppGuide = {
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Put up to four next to each other, each with its own address and back button. The sidebar treats them as one item. Four is a squeeze on a laptop.",
       "**The full uBlock Origin runs here.** We installed it and it worked, which Chrome no longer allows. Zen takes Firefox add-ons, so that’s where the rest of your extensions come from too.",
-      "**Your Arc spaces can move in.** Zen’s release notes and code say it brings over spaces, folders and pinned tabs while Arc is still on your computer. We couldn’t test that, because we didn’t have Arc installed when it closed. Unpinned tabs stay behind, so open Arc and export its list of links as well.",
+      "**Your Arc spaces can move in.** Zen’s release notes and code say it brings over spaces, folders and pinned tabs while Arc is still on your computer. Unpinned tabs stay behind, so open Arc and export its list of links as well.",
     ],
     bad: [
       "**You’ll need a second browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the current release on Mac or Windows. A fix is in its preview version. Ordinary video isn’t affected.",

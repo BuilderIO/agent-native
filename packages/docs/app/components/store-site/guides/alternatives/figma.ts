@@ -196,8 +196,8 @@ export const figmaAlternatives: AlternativesGuide = {
           "**It tells you what it couldn’t bring in.** You get a list after an import. It may not catch everything, so compare a page or two with the original.",
         ],
         bad: [
-          "**Saving back to Figma’s format can wreck a design.** A copy we saved with FigCraft’s command-line tool arrived in Figma without its header, its text and most of its buttons. Save in FigCraft’s own format and keep the original.",
-          "**It’s about halfway there.** That’s the makers’ own estimate. An 86 MB kit wouldn’t open in the command-line tool, and one Mac user called the lag in an October version a major problem. The makers have released a speed-up since.",
+          "**Saving back to Figma’s format can wreck a design.** A copy we saved from FigCraft arrived in Figma without its header, its text and most of its buttons. Save in FigCraft’s own format and keep the original.",
+          "**It’s about halfway there.** That’s the makers’ own estimate. An 86 MB kit wouldn’t open for us, and one Mac user called the lag in an October version a major problem. The makers have released a speed-up since.",
           "**Your Figma plugins won’t run.** If your week depends on two or three of them, check what you’d do without them before you move.",
         ],
         quotes: [
@@ -288,13 +288,13 @@ export const figmaAlternatives: AlternativesGuide = {
         intro:
           "OpenPencil is a lighter, quieter take on Figma, with layers on one side, settings on the other and an AI chat beside the canvas. You open a Figma file, change it and save it, and it’s still a Figma file. **It suits fixing and reviewing better than starting something big.**",
         good: [
-          "**Your file can go home to Figma.** A copy we saved with OpenPencil’s command-line tool looked right in Figma on the two screens we compared, with its text and components in place. Complex files can still change, so check first.",
+          "**Your file can go home to Figma.** A copy we saved from OpenPencil looked right in Figma on the two screens we compared, with its text and components in place. Complex files can still change, so check first.",
           "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go. Figma’s built-in AI only offers its own list.",
           "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
         ],
         bad: [
           "**You can’t show a client how it works.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
-          "**Figma files from 2022 or earlier can show blank photos.** Icons were missing and button colors were wrong in our command-line tests too, and a food app had blank photos in the web version as well. The photos were still in the file. Two big kits didn’t open in the command-line tool. Try a few of your oldest files before you commit.",
+          "**Figma files from 2022 or earlier can show blank photos.** Some older files also had missing icons or the wrong button colors. In the web version, a food app showed blank spaces, though its photos were still in the file. Two big kits gave us trouble. A government design system wouldn’t open, and an 86 MB kit opened only after we gave it more memory. Try a few of your oldest files before you commit.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [
@@ -361,7 +361,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our own free, open-source design app, where **you describe a screen and an AI agent builds it as a working web page**.",
+        "Agent-Native Design is our own free, open-source design app. **Its documentation says you describe a screen and an AI agent builds it as a working web page.** We haven’t tested the app for this guide.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -382,7 +382,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "We make this one, and we haven’t put it through the file tests the other two had, so everything here comes from its documentation. You type what you want, an agent draws a few directions, and you adjust the winner with layers and settings that look a lot like Figma’s. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. In our product pictures, those sit where Figma puts them. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
         good: [
           "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
           "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",
@@ -390,7 +390,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
-          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. Its documentation is out of date on whether changing the main one updates every copy, and we haven’t tried it in the app yet.",
+          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. Its documentation is out of date on whether changing the main one updates every copy, so don’t count on it.",
           "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. You get a report of what changed.",
         ],
         questions: [

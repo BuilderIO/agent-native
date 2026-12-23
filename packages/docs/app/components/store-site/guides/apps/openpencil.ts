@@ -21,14 +21,14 @@ export const openpencil: AppGuide = {
     intro:
       "OpenPencil is a free design app for Mac, Windows, Linux and the browser that opens Figma files and saves in the same format. **It’s handy when people send you recent designs to check, tweak or export.** You’ll feel its limits when you present a flow to a client or build a design system from nothing.",
     good: [
-      "**You can edit a file and still have a Figma file.** With OpenPencil’s command-line tool, 19 of the 21 public designs we tried opened. After saving, none had lost layers, text or component copies when we opened them there again. We checked one in Figma itself, and the two screens we compared looked right. Its makers warn that complex files can change, so keep the original.",
+      "**You can edit a file and still have a Figma file.** Nearly all the public designs we tried opened. None of those had lost layers, text or component copies when we saved them and opened them in OpenPencil again. In Figma itself, we checked two screens of one design, and both looked right. Its makers warn that complex files can change, so keep the original.",
       "**It’s easy to find your way around.** Layers and settings sit where a Figma user would look, and it works offline, according to its makers. Select a layer and you can copy its code.",
-      "**The AI is there if you want it.** A chat sits beside the canvas, and its makers let you pick which model answers. You can connect a paid AI account of your own or, in the desktop app, your ChatGPT plan. We haven’t tried the chat, and you can leave it alone.",
+      "**The AI is there if you want it.** A chat sits beside the canvas, and its makers let you pick which model answers. You can connect a paid AI account of your own or, in the desktop app, your ChatGPT plan. You can also leave the chat alone.",
     ],
     bad: [
       "**Clients can’t click through your design.** There’s no way to link one screen to the next yet. Its makers say menus and switches can work in a preview, and that you can present slides, but neither walks someone through an app. FigCraft and Figma can both play a prototype.",
-      "**Check how a design looks before you rely on it.** Only 8 of the 21 designs we put through the command-line tool looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. We tested 0.18.0, and its makers say the 0.19.0 beta fixes the stripes. A food app showed blank spaces where its photos should be, in the web version too. The photos were still in the file. FigCraft showed them, so try your older files there.",
-      "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. Two big kits didn’t open in the command-line tool. One was a government design system, and the other ran out of memory until we raised the limit. If you work with shared Figma libraries, those don’t connect either.",
+      "**Check how a design looks before you rely on it.** Fewer than half of the designs we tried looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. That was version 0.18.0, and its makers say the 0.19.0 beta fixes the stripes. A food app showed blank spaces where its photos should be. The photos were still in the file. FigCraft showed them, so try your older files there.",
+      "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. A government design system wouldn’t open. Another big kit opened only after we gave it more memory. If you work with shared Figma libraries, those don’t connect either.",
     ],
   },
   edition:
@@ -232,7 +232,7 @@ export const openpencil: AppGuide = {
       kind: "images",
       id: "handoff",
       heading: "Can a developer get what they need?",
-      body: "The basics, yes. Select a layer in OpenPencil’s web version and you see its code. The picture shows a format of its own, and its documentation says you can switch to HTML, React or Vue. It also says holding Option on a Mac shows the distance to the next layer. **There’s no full inspect view like Figma’s Dev Mode**, so expect a few more questions from your developer.",
+      body: "The basics, yes. Select a layer in OpenPencil and you see its code. The picture shows a format of its own, and its documentation says you can switch to HTML, React or Vue. It also says holding Option on a Mac shows the distance to the next layer. **There’s no full inspect view like Figma’s Dev Mode**, so expect a few more questions from your developer.",
       images: [
         {
           label: "Figma",
@@ -243,9 +243,9 @@ export const openpencil: AppGuide = {
         },
         {
           label: "OpenPencil",
-          src: img + "closeup-code-openpencil.webp",
-          width: 254,
-          height: 300,
+          src: img + "code-panel-openpencil.webp",
+          width: 860,
+          height: 989,
           alt: "OpenPencil’s code panel for the same heading",
         },
       ],

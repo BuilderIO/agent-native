@@ -209,7 +209,7 @@ export const autocadAlternatives: AlternativesGuide = {
     librecad: {
       intro:
         "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
-      good: "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
+      good: "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic. On Linux, even the older DWGs we tried failed to open.",
       slides: [
         {
@@ -228,7 +228,7 @@ export const autocadAlternatives: AlternativesGuide = {
         intro:
           "The drawing sits between the tools on the left and the layer list on the right.",
         good: [
-          "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
+          "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it. The changes survived reopening.",
         ],
         bad: [
@@ -315,7 +315,7 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "QCAD Community opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+          "QCAD Community is for 2D drawings you share as DXF. On Linux, it opened newer DXF drawings, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
           "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",

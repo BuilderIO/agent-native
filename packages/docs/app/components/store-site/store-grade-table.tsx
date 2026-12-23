@@ -13,10 +13,11 @@ import { validSeries } from "./store-performance-reading";
 import {
   appValues,
   gradeColumns,
-  feedbackNote,
   gradeCoverage,
   gradeText,
   originalValues,
+  overallValue,
+  pendingText,
   type GradeValue,
   type OriginalScores,
   type ProductGrades,
@@ -37,14 +38,12 @@ const copy = {
 
 type GradePanels = ReturnType<typeof gradePanels>;
 type Cell = GradeValue & { href: string };
-export type GradedProduct = {
+export type GradedProduct = Omit<ProductGrades, "name" | "cells"> & {
   id?: string;
   name: string;
   listed: string;
   icon: ReactNode;
   href?: string | undefined;
-  overall: number | null;
-  original?: boolean | undefined;
   cells: Cell[];
 };
 
@@ -72,11 +71,12 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, original, cells }: ProductGrades,
+  { overall, pending, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
+    pending,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
@@ -126,18 +126,13 @@ const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
 export function GradeTable({
   products,
-  note: ownNote,
   panels,
 }: {
   products: GradedProduct[];
-  note?: string | undefined;
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const { shown, note: coverage } = gradeCoverage(products);
-  const note = ownNote
-    ? [ownNote, feedbackNote(products)].filter(Boolean).join(" ")
-    : coverage;
+  const { shown, note } = gradeCoverage(products);
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -206,7 +201,7 @@ function Row({
   shown: boolean[];
   panels?: GradePanels | undefined;
 }) {
-  const { id, name, listed, icon, href, overall, cells } = product;
+  const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
   const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
@@ -239,55 +234,70 @@ function Row({
           </span>
         )}
       </th>
-      {[{ value: overall, href: "scoring" }, ...cells].flatMap((item, i) => {
-        if (!shown[i]) return [];
-        const { value, href } = item;
-        const text = gradeText(item);
-        const column = copy.columns[i] ?? "";
-        const panel =
-          panels?.find((entry) => entry.label === column) ??
-          // This A has no number, so it always comes with its reason.
-          (item.standard && {
-            label: column,
-            href: "#" + href,
-            go: copy.method,
-            panel: (
-              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-                {item.standard}
-              </p>
-            ),
-          });
-        const grade =
-          value == null ? (
-            <span className={plain}>{text}</span>
-          ) : (
-            <Grade value={value} standard={Boolean(item.standard)} />
-          );
-        return (
-          <td
-            key={copy.columns[i]}
-            className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
-          >
-            {panel ? (
-              <GradeLink name={name} {...panel} side="bottom" className={cell}>
-                {grade}
-              </GradeLink>
-            ) : value == null ? (
-              <span className={"flex h-14 items-center px-3 " + plain}>
-                {text}
-              </span>
+      {[{ ...overallValue(product), href: "scoring" }, ...cells].flatMap(
+        (item, i) => {
+          if (!shown[i]) return [];
+          const { value, href, soFar } = item;
+          // This A has no number, and a score “so far” isn’t finished, so both
+          // always come with their reason.
+          const reason =
+            item.standard ??
+            (soFar && pending ? pendingText(pending, name) : undefined);
+          const text = gradeText(item);
+          const column = copy.columns[i] ?? "";
+          const panel =
+            panels?.find((entry) => entry.label === column) ??
+            (reason && {
+              label: column,
+              href: "#" + href,
+              go: copy.method,
+              panel: (
+                <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                  {reason}
+                </p>
+              ),
+            });
+          const grade =
+            value == null ? (
+              <span className={plain}>{text}</span>
             ) : (
-              <a
-                href={"#" + href}
-                className={cell}
-                aria-label={[name, copy.columns[i], text].join(" · ")}
-              >
-                {grade}
-              </a>
-            )}
-          </td>
-        );
-      })}
+              <Grade
+                value={value}
+                standard={Boolean(item.standard)}
+                soFar={soFar}
+              />
+            );
+          return (
+            <td
+              key={copy.columns[i]}
+              className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
+            >
+              {panel ? (
+                <GradeLink
+                  name={name}
+                  {...panel}
+                  side="bottom"
+                  className={cell}
+                >
+                  {grade}
+                </GradeLink>
+              ) : value == null ? (
+                <span className={"flex h-14 items-center px-3 " + plain}>
+                  {text}
+                </span>
+              ) : (
+                <a
+                  href={"#" + href}
+                  className={cell}
+                  aria-label={[name, copy.columns[i], text].join(" · ")}
+                >
+                  {grade}
+                </a>
+              )}
+            </td>
+          );
+        },
+      )}
       {extras.map(([text, target]) => (
         <td key={target} className={"p-0" + above + line}>
           {text && (

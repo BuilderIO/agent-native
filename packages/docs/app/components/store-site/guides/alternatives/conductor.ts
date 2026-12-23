@@ -63,9 +63,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Conductor began to feel stale, pricey, and understandably but annoying for me moving toward enterprise.",
+          text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=50376205",
+          url: "https://news.ycombinator.com/item?id=47627210",
         },
       ],
       link: ["Visit Conductor", "https://www.conductor.build/"],

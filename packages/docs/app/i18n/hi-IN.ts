@@ -1836,7 +1836,7 @@ const hiIN = {
       faq: {
         question1: "Agent-Native Calendar क्या है?",
         answer1:
-          "Agent-Native Calendar एक फ्री और ओपन-सोर्स AI शेड्यूलिंग असिस्टेंट है जो Google Calendar से कनेक्ट होता है। इवेंट्स मैनेज करने और मीटिंग के लिए समय ढूंढने के लिए AI एजेंट का इस्तेमाल करें, या बुकिंग लिंक शेयर करें ताकि लोग आपके साथ शेड्यूल कर सकें।",
+          "Agent-Native Calendar टेम्पलेट फ्री और ओपन-सोर्स है। यह एक AI शेड्यूलिंग असिस्टेंट है जो Google Calendar से कनेक्ट होता है। इवेंट्स मैनेज करने और मीटिंग के लिए समय ढूंढने के लिए AI एजेंट का इस्तेमाल करें, या बुकिंग लिंक शेयर करें ताकि लोग आपके साथ शेड्यूल कर सकें।",
         question2: "मैं कौन-से कैलेंडर कनेक्ट कर सकता हूँ?",
         answer2:
           "कई Google अकाउंट्स कनेक्ट करें ताकि उनके इवेंट्स साथ में देख सकें। नए और अपडेट किए गए इवेंट्स चुने गए अकाउंट के प्राइमरी कैलेंडर में लिखे जाते हैं। आप रीड-ओनली ICS या webcal फ़ीड भी दिखा सकते हैं; ये Outlook या Apple Calendar के साथ टू-वे इंटीग्रेशन नहीं हैं। शेयर किए गए Google कैलेंडर सिर्फ़ देखने के लिए होते हैं।",
@@ -2704,7 +2704,7 @@ const hiIN = {
       faq: {
         question1: "Agent-Native Mail क्या है?",
         answer1:
-          "Agent-Native Mail, Gmail के लिए एक फ्री और ओपन-सोर्स email client है जिसमें एक AI email assistant है। messages पढ़ें और search करें, conversations summarize करें, replies draft करें, और अपने inbox या अपने AI एजेंट के ज़रिए email को व्यवस्थित करें।",
+          "Agent-Native Mail टेम्पलेट फ्री और ओपन-सोर्स है। यह Gmail के लिए एक email client है जिसमें एक AI email assistant है। messages पढ़ें और search करें, conversations summarize करें, replies draft करें, और अपने inbox या अपने AI एजेंट के ज़रिए email को व्यवस्थित करें।",
         question2: "क्या Mail मेरे मौजूदा Gmail account के साथ काम करता है?",
         answer2:
           "हाँ। Mail के ज़रिए email पढ़ने और भेजने के लिए अपना मौजूदा Gmail account कनेक्ट करें। आप कई Gmail accounts कनेक्ट कर सकते हैं और उन सभी में search कर सकते हैं। Mail कोई नया email address उपलब्ध नहीं कराता, और यह फ़िलहाल Outlook या दूसरे email providers की बजाय Gmail को सपोर्ट करता है।",

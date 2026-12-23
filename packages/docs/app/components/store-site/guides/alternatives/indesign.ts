@@ -172,9 +172,9 @@ export const indesignAlternatives: AlternativesGuide = {
         intro:
           "DesignCraft opens on the same pair of facing pages as InDesign, with pages, layers and styles down the right side. Click a paragraph and its font and style are waiting where you’d look. **It’s easy to forget how new it is, until a line of text goes missing.**",
         good: [
-          "**It opens the files you already have.** We used its command-line tool to open a 28-page InDesign booklet with its fonts and pictures. Every page came in. Four looked almost identical, and most of the rest were slightly different.",
+          "**It opens the files you already have.** Every page of a 28-page InDesign booklet came in when we had its fonts and pictures. Four looked almost identical, and most of the rest were slightly different.",
           "**It tells you where to look.** Its Preflight list names the pages where text no longer fits. Start with those, then look through the rest for smaller shifts.",
-          "**You can take a layout into PowerPoint.** Its makers say it can save slides that people can edit, and ebooks too. We haven’t tried either.",
+          "**You can take a layout into PowerPoint.** Its makers say it can save slides that people can edit, and ebooks too.",
         ],
         bad: [
           "**A page can lose its last line.** That happened on the worst page of our booklet, and the line under the heading disappeared too. On another spread, pink blocks appeared behind the drawings that weren’t in InDesign’s PDF. Compare every page with an old PDF before you print.",
@@ -196,9 +196,9 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "It works fine, behaves really good.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50004632",
+            text: "But it works. Blend modes are fine. I can kern to my heart’s content.",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/smithern_design-software-llms-activity-7513985829233381376-CKOf",
           },
           {
             kind: "bad",

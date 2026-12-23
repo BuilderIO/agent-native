@@ -193,6 +193,12 @@ const groups = {
  */
 const speedGraded = new Set<string>(ranking.speedGrades);
 
+/** Why a grade isn’t coming, for the apps where we know. */
+const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+const noReleaseDates = new Map<string, string>(
+  Object.entries(ranking.noReleaseDates),
+);
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -203,12 +209,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
-  const ratios = speedRatios(
-    grid.apps,
-    trial,
-    guide.slug,
-    fieldwork?.additionalTrials,
-  );
+  const ratios = speedRatios(grid.apps, trial, fieldwork?.additionalTrials);
   const speed = (ratio: number | null | undefined) =>
     ratio && speedGraded.has(guide.slug) ? 100 / ratio : null;
   const rows = byApp.flatMap((row) => {
@@ -237,12 +238,23 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         reports: feedback.total,
+        own: Object.hasOwn(firstPartyNames, id),
+        testing: ranking.fileTestInProgress.includes(id),
+        whyMissing: {
+          Compatibility: noFileTest.get(id),
+          Development:
+            noReleaseDates.get(id) ??
+            (development(row.app)?.releases?.counted === 0
+              ? "It hasn’t been out for a full month yet."
+              : undefined),
+        },
       },
     ];
   });
   const ratio = ratios.at(original);
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
+    name: guide.name,
     features: originalFeatures,
     performance: speed(ratio),
     feedback: feedback.score,
@@ -263,11 +275,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
  */
 const comparedWith = new Map<string, string>(
   Object.entries(ranking.comparedWith),
-);
-/** Why a grade isn’t coming, for the apps where we know. */
-const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-const noReleaseDates = new Map<string, string>(
-  Object.entries(ranking.noReleaseDates),
 );
 
 /**
@@ -292,20 +299,6 @@ export function benchmarkRows() {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
-    return [
-      {
-        ...row,
-        own: Object.hasOwn(firstPartyNames, row.id),
-        testing: ranking.fileTestInProgress.includes(row.id),
-        whyMissing: {
-          Compatibility: noFileTest.get(row.id),
-          Development:
-            noReleaseDates.get(row.id) ??
-            (development(row.app)?.releases?.counted === 0
-              ? "It hasn’t been out for a full month yet."
-              : undefined),
-        },
-      },
-    ];
+    return [row];
   });
 }

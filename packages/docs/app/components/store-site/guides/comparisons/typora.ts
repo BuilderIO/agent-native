@@ -11,7 +11,7 @@ export const typora: GuideData = {
         name: "Open source",
         values: ["missing", "verified", "verified"],
         sources: [
-          "https://store.typora.io/",
+          "https://github.com/typora/typora-issues",
           "https://github.com/marktext/marktext",
           "https://github.com/Zettlr/Zettlr",
         ],
@@ -19,13 +19,13 @@ export const typora: GuideData = {
       {
         id: "export-word",
         name: "Save as a Word document",
-        values: ["partial", "missing", "verified"],
+        values: ["partial", "partial", "verified"],
         sources: [
           "https://support.typora.io/Export/",
-          "https://marktext.me/docs/export",
-          "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
+          "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/main/utils/pandoc.ts",
+          "https://docs.zettlr.com/en/export/custom-templates.html",
         ],
-        note: "Typora needs a free helper called Pandoc for this. Zettlr has it built in.",
+        note: "Typora and MarkText need a free helper called Pandoc for this. In MarkText, you also switch on its menu in the settings. Zettlr has it built in.",
       },
       {
         id: "slides",
@@ -41,35 +41,36 @@ export const typora: GuideData = {
       {
         id: "citations",
         name: "Work with Zotero and other reference managers",
-        values: ["missing", "unknown", "verified"],
+        values: ["partial", "missing", "verified"],
         sources: [
-          "https://bsky.app/profile/krantz.io/post/3mil3p4tzd22g",
-          "",
+          "https://github.com/adam-coates/typora-plugin-zotero",
+          "https://github.com/marktext/marktext/issues/1644",
           "https://docs.zettlr.com/en/editor/citations.html",
         ],
-        note: "Typora users have asked for a link to Zotero. For Zettlr, you first save your Zotero library to a file.",
+        note: "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file.",
       },
       {
         id: "one-document",
         name: "Save several chapters as one document",
         values: ["missing", "missing", "verified"],
         sources: [
-          "https://support.typora.io/Export/",
-          "https://marktext.me/docs/export",
+          "https://github.com/typora/typora-issues/issues/824",
+          "https://github.com/marktext/marktext/issues/3695",
           "https://docs.zettlr.com/en/file-manager/projects.html",
         ],
-        note: "In Zettlr, a folder can become one project. The export guides for the other two cover one file at a time.",
+        note: "In Zettlr, a folder can become one project. For Typora and MarkText, people have asked for this and the requests are still open.",
       },
       {
         id: "daily-count",
         name: "See how much you wrote each day",
-        values: ["unknown", "unknown", "verified"],
+        values: ["unknown", "missing", "verified"],
         sources: [
           "https://support.typora.io/Word-Count/",
-          "",
+          "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/renderer/src/components/titleBar/documentStatistics.vue",
           "https://docs.zettlr.com/en/scientific-technical/writing-statistics.html",
         ],
-        note: "Typora counts the words in a document.",
+        note: "Typora and MarkText count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
+        tested: [2],
       },
       {
         id: "mac-check",
@@ -80,7 +81,7 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext/releases/tag/v0.24.0",
           "https://github.com/Zettlr/Zettlr/blob/v4.11.1/forge.config.js",
         ],
-        note: "MarkText’s maker tells you to run a Terminal command before you open it on a Mac.",
+        note: "A Mac’s own command-line check passed Typora and Zettlr and rejected MarkText. MarkText’s maker tells you to run a Terminal command before you open it.",
         tested: [0, 2],
       },
       {
@@ -92,8 +93,8 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext",
           "https://docs.zettlr.com/en/editor/appearance.html",
         ],
-        note: "In all three, the symbols come back while you edit that spot.",
-        tested: [0, 2],
+        note: "All three turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+        tested: [1, 2],
       },
       {
         id: "export-pdf",
@@ -126,6 +127,8 @@ export const typora: GuideData = {
           "https://marktext.me/docs/editing",
           "https://docs.zettlr.com/en/editor/tables.html",
         ],
+        note: "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text into it, everything landed in one cell.",
+        tested: [1, 2],
       },
       {
         id: "search-folder",
@@ -136,7 +139,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/file-manager/search.html",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "outline",
@@ -147,7 +150,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/sidebar/table-of-contents.html",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "footnotes",
@@ -159,7 +162,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/syntax/footnotes.html",
         ],
         note: "In MarkText, you turn them on in its Markdown preferences.",
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "paste-images",
@@ -167,9 +170,10 @@ export const typora: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://support.typora.io/Images/",
-          "https://github.com/marktext/marktext",
+          "https://marktext.me/docs/images",
           "https://github.com/Zettlr/Zettlr/blob/v4.11.1/source/app/service-providers/commands/save-image-from-clipboard.ts",
         ],
+        tested: [1],
       },
       {
         id: "math",
@@ -180,6 +184,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/markdown-syntax",
           "https://docs.zettlr.com/en/scientific-technical/math.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "diagrams",
@@ -190,6 +195,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/markdown-syntax",
           "https://docs.zettlr.com/en/scientific-technical/mermaid.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "web-page",
@@ -200,6 +206,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/export",
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
+        tested: [1],
       },
       {
         id: "themes",
@@ -208,8 +215,9 @@ export const typora: GuideData = {
         sources: [
           "https://support.typora.io/About-Themes/",
           "https://marktext.me/docs/themes",
-          "https://docs.zettlr.com/en/guides/custom-css.html",
+          "https://docs.zettlr.com/en/editor/appearance.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "plain-files",
@@ -220,7 +228,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/first-time-users/workspaces.html",
         ],
-        tested: [0, 2],
+        tested: [0, 1, 2],
       },
       {
         id: "linux",
@@ -238,7 +246,7 @@ export const typora: GuideData = {
     {
       name: "Typora",
       love: "**Typora shows the finished page while you type**, and people love how little gets in the way. Its math, and how it handles pasted pictures, earn praise too.",
-      miss: "**A missing editing feature is the most common complaint about Typora.** Others want better ways to organize notes, built-in syncing, or an app for their phone.",
+      miss: "**People miss editing tools** such as multiple cursors and the option to select a column of text. Others want better ways to organize notes, built-in syncing, or an app for their phone.",
       quotes: [
         {
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown.",
@@ -266,19 +274,19 @@ export const typora: GuideData = {
   questions: [
     [
       "Is Typora free?",
-      "No. You can try it free for 15 days. After that it costs $14.99 once.",
+      "No. You can try it free for 15 days. After that it costs $14.99 once, before tax.",
       "Typora’s price",
       "https://store.typora.io/",
     ],
     [
       "Is Typora open source?",
       "No. MarkText and Zettlr are.",
-      "MarkText on GitHub",
-      "https://github.com/marktext/marktext",
+      "Typora on GitHub",
+      "https://github.com/typora/typora-issues",
     ],
     [
       "What is the best free Typora alternative?",
-      "On paper, MarkText is the closest match, because its maker describes the same way of writing. We’ve used it on Linux, but not on a Mac, and it dropped text from two of our 20 files. Zettlr is the better choice for long or academic work.",
+      "MarkText is the closest match, with the same single, clean page. Try it on copies first. When we changed the titles of 20 files on Linux, it dropped table text from two of them. Zettlr is the better choice for long or academic work.",
       "Zettlr",
       "https://www.zettlr.com/",
     ],
@@ -296,7 +304,7 @@ export const typora: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to MarkText** if you like how Typora works and want open source.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
+    "**Switch to MarkText** if you like how Typora works and want open source. Try it on copies first if your files have tables.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
   method:
-    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. We searched the guide and looked at the export menu, but we didn’t save finished documents from either app. We also changed the titles in 20 files in MarkText on Linux and saved them. We haven’t used it on a Mac. Most of what we say about it, and its pictures, come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a web page from MarkText. On Linux, we also changed the titles of the same 20 public files in MarkText and in Zettlr, saved them and compared them with the originals using a command-line tool. MarkText lost table text from two of them, about 8,000 words from one. Zettlr kept every word. On Linux, MarkText’s Focus and Typewriter modes worked together as described. We haven’t used MarkText on a Mac, tested its fixes for large documents or saved a Word file from it. Apart from that one web page, what we say about saving to other formats comes from the makers’ guides. The MarkText picture at the top is ours. The ones in its section come from its maker, and so does the Typora picture of a folder search. Where the table doesn’t say we tested something, the answer comes from the maker’s guides, the app’s code, open requests on GitHub or, for Typora’s Zotero add-on, the add-on’s own page. For the row about Apple, we ran a Mac’s own command-line check on all three downloads without opening MarkText. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

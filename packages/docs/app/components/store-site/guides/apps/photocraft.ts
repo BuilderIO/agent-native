@@ -107,7 +107,7 @@ export const photocraft: AppGuide = {
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
-      "We timed opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds, and some times varied by more than 15%. So we haven’t graded performance yet.",
+      "We timed opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds, and some times varied by more than 15%. So we haven’t graded performance.",
     ],
     [
       "PSD compatibility counts 22 of our 26 small sample files. We opened and saved all 26 in the Mac app. The 22 we count scored the same as in our earlier web test. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
@@ -164,7 +164,7 @@ export const photocraft: AppGuide = {
     scope:
       "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, in the Mac apps on one M4 Max",
     method:
-      "We haven’t graded speed yet, because the apps ran in a fixed order and some times varied by more than 15% from run to run. The times here are medians of at least three runs, and each small chart compares speed within one task.",
+      "We haven’t graded speed, because the apps ran in a fixed order and some times varied by more than 15% from run to run. The times here are medians of at least three runs, and each small chart compares speed within one task.",
     limits:
       "We tested on one M4 Max with warm caches. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The download has every run we counted.",
     evidence: "How we timed the 340 MB PSD",

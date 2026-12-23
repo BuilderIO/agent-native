@@ -161,11 +161,11 @@ export const excelAlternatives: AlternativesGuide = {
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
           "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Its files open in Excel.** Excel opened all 20 workbooks we saved from GridCraft’s web version without a repair message. Nine of them looked different there, though, so check even a plain table.",
+          "**Its files open in Excel.** Excel opened every workbook we saved from GridCraft without a repair message. Nearly half looked different there, though, so check even a plain table.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we saved from GridCraft’s web version.",
+          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we saved.",
           "**Pictures inside cells and some PivotTables can break when it saves.**",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
@@ -174,9 +174,9 @@ export const excelAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
+            text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
+            source: "Lemmy, 2026",
+            url: "https://feddit.org/comment/16159822",
           },
           {
             kind: "good",
@@ -285,8 +285,8 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** Type a part number like 1-2 and it stays 1-2. Every other app here turned it into a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair 6 of the 20 workbooks we saved from it with a script, so open your copy there before you send it.",
-          "**People call the interface clunky and dated.** Those used to Excel also say the change slows them down.",
+          "**Sending files back to Excel is the risk.** Excel asked to repair nearly a third of the workbooks we saved from it, so open your copy there before you send it.",
+          "**Large sheets can slow it down.** One person reports crashes when working with many rows.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
         quotes: [
@@ -307,12 +307,6 @@ export const excelAlternatives: AlternativesGuide = {
             text: "LibreOffice Calc is really useful. It handles weird character encodings and CSV dialects much better than Excel.",
             source: "Bluesky, 2025",
             url: "https://bsky.app/profile/davstott.bsky.social/post/3lwdzqd6qfc2q",
-          },
-          {
-            kind: "bad",
-            text: "Switched to Libreoffice Calc for an experiment and I feel so unproductive. The tool can do what I need to do, but the years of conditioning on Excel makes slower by a big factor.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/sokz.app/post/3lllm4nwwyc2u",
           },
           {
             kind: "bad",
@@ -390,13 +384,27 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         good: [
-          "**Files that go back to Excel are its strong point.** Of 20 workbooks saved with its command-line tool, which works without opening the app, 19 looked right in Excel. Excel asked to repair the other one. We haven’t tested saving from its own window, so check your first few.",
-          "**It leaves macros in the file.** It can’t run them, but its command-line tool kept them when we saved.",
+          "**Files that go back to Excel are its strong point.** Nearly all the copies we saved looked right in Excel, though Excel asked to repair one. Check your first few.",
+          "**It leaves macros in the file.** It can’t run them, but they were still there in the copies we saved.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**A designed workbook can be hard to read on screen.** All eight designed templates we opened had black areas, often hiding the text, though the colors stayed in the files we saved.",
+          "**A designed workbook can be hard to read on screen.** Every designed template we opened had black areas, often hiding the text, though the colors stayed in the files we saved.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "…GenOffice detects the format automatically and opens [tab-delimited or UTF-8 CSV files] cleanly on the first try. That’s a big plus for me.",
+            source: "note.com, 2026, translated from Japanese",
+            url: "https://note.com/lumidina/n/n18faec84fa4b",
+          },
+          {
+            kind: "bad",
+            text: "The bar chart, though, honestly came out wrong. The frame carried over, but in my file the chart was squashed down to a tiny size.",
+            source: "note.com, 2026, translated from Japanese",
+            url: "https://note.com/sugurukun_ai/n/n1b2f87036e92",
+          },
         ],
         questions: [
           {
@@ -503,7 +511,7 @@ export const excelAlternatives: AlternativesGuide = {
       caption:
         "Out of the same 20 workbooks. “Looks right in the app too” sets the grade.",
     },
-    body: "**Plain tables did better. Designed templates failed in every app.** We opened the same 20 workbooks in GenOffice Sheets, LibreOffice Calc and GridCraft, changed one cell, saved, and opened each copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** We saved these copies with a script, not by clicking Save. Excel asked to repair six of them, all designed templates. Two of its other fails were close calls, and it would get a C if you excused either one. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue on screen.\n\n**GridCraft: 6 of 20.** We saved these copies from its web version. Excel opened them all without complaint, but nine didn’t look right there. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. Five more workbooks looked right in Excel but wrong in GridCraft itself.\n\n**Univer Sheets: 0 of 20.** We never got as far as testing the files, because the free version can’t open an Excel file. Its maker sells that as part of the paid version. The data in our Univer Sheets picture was added with code.\n\nExcel gets an A because the format is its own. We didn’t measure it.",
+    body: "**Plain tables did better. Designed templates failed in every app.** We opened the same 20 workbooks in GenOffice Sheets, LibreOffice Calc and GridCraft, changed one cell, saved, and opened each copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** We saved these copies with a script, not by clicking Save. Excel asked to repair six of them, all designed templates. Two of its other fails were close calls, and it would get a C if you excused either one. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue on screen.\n\n**GridCraft: 6 of 20.** We saved these copies from its web version. Excel opened them all without complaint, but nine didn’t look right there. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. Five more workbooks looked right in Excel but wrong in GridCraft itself.\n\n**Univer Sheets: 0 of 20.** We never got as far as testing the files, because the free version can’t open an Excel file. Its maker sells that as part of the paid version.\n\nExcel gets an A because the format is its own. We didn’t measure it.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

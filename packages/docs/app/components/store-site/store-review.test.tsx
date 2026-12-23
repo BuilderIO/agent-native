@@ -264,7 +264,8 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).not.toContain("No overall grade");
+      // oracle-change: An unfinished score now says “so far” instead of “No overall grade”.
+      expect(output).not.toContain("Scores marked “so far”");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
@@ -339,6 +340,8 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
         {
           dbeaver: "tableplus",
           filmcraft: "final-cut-pro",
+          // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
+          mail: "superhuman",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",
@@ -349,7 +352,13 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
 );
 
 it("shows quotes only for an app with both a good one and a bad one", () => {
-  expect(highlightsFor("photocraft")).toHaveLength(6);
+  // oracle-change: Exclude a rival maker and a secondhand issue report.
+  expect(highlightsFor("photocraft").map(({ kind }) => kind)).toEqual([
+    "good",
+    "good",
+    "bad",
+    "bad",
+  ]);
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);

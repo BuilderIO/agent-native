@@ -37,7 +37,7 @@ export const notecraft: AppGuide = {
       "**Your notes don’t depend on NoteCraft.** Every page is a folder with its text and pictures inside, and you can read it without the app. Keep your notebooks in Dropbox or iCloud and you can use them on a second computer. There’s no account and nothing to pay.",
     ],
     bad: [
-      "**Handwriting is the weak spot.** On a Mac, NoteCraft can’t tell how hard you press. On the two marked-up pages we checked after importing, underlines and highlights sat about two lines above their words. It’s fine for an arrow or a word in the margin, but OneNote is safer for whole pages.",
+      "**Handwriting is the weak spot.** On a Mac, NoteCraft can’t tell how hard you press. On the marked-up pages we imported, underlines and highlights sat about two lines above their words. It’s fine for an arrow or a word in the margin, but OneNote is safer for whole pages.",
       "**It’s not ready to trust on its own.** Its makers call it an early version and tell you to keep a backup. Trouble installing or starting it came up most in the bug reports we read. Your computer may also warn you about the download, because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** Two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
       "**The browser version keeps nothing.** Your edits last only while the tab is open. The edition in our Store works the same way, so use it to look around and get the desktop app from GitHub for real notes.",

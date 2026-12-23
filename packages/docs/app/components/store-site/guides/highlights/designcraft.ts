@@ -12,9 +12,9 @@ export const designcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "It's a nice alternative to InDesign. It works fine for a simple workflow.",
-    source: "Linux app store reviews, 2026",
-    url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.designcraft#685070",
+    text: "But it works. Blend modes are fine. I can kern to my heart’s content.",
+    source: "LinkedIn, 2026",
+    url: "https://www.linkedin.com/posts/smithern_design-software-llms-activity-7513985829233381376-CKOf",
   },
   {
     kind: "good",

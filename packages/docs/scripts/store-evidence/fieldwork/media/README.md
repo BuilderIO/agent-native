@@ -6,6 +6,8 @@ We ran each completed workflow three times on a shared Mac with varying backgrou
 
 The following steps describe how to check the same behavior with your own short files. The original project files and rendered media are not included. The accompanying screenshots show editor controls, not exported output.
 
+We timed Final Cut Pro, Kdenlive, FilmCraft and Shotcut separately on another Mac. See [the video editor speed test](video-speed.md).
+
 ## FilmCraft 0.21.1
 
 ### Browser exports on December 19
