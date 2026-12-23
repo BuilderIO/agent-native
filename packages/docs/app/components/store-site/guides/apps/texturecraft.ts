@@ -57,16 +57,6 @@ export const texturecraft: AppGuide = {
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },
     {
-      src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
-      width: 1300,
-      height: 697,
-      alt: "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right",
-      caption:
-        "A painting machine in Substance 3D Painter, arranged much the same way. Adobe's own picture, from an older version.",
-      source:
-        "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
-    },
-    {
       src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",
       width: 1600,
       height: 1000,

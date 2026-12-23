@@ -25,12 +25,6 @@ export const pdfcraft: AppGuide = {
       caption: "PdfCraft with tools on the left and bookmarks on the right.",
       source: "https://www.nasa.gov/ebooks/earth-at-night/",
     },
-    {
-      src: "/store-preview/guides/pdfcraft-review/document-acrobat.webp",
-      alt: "The same NASA pages in Acrobat Pro, with a narrow tool strip on the left and bookmarks on the right",
-      caption: "Acrobat Pro with the same book and its bookmarks open.",
-      source: "https://www.nasa.gov/ebooks/earth-at-night/",
-    },
   ],
   verdict: {
     intro:

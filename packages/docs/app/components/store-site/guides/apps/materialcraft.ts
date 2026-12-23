@@ -42,30 +42,10 @@ export const materialcraft: AppGuide = {
         "A stone wall in MaterialCraft. Colored frames keep the stones, their shape and their color apart, and the sliders on the right change the wall.",
     },
     {
-      src: "/store-preview/guides/materialcraft/stone-wall-designer.webp",
-      width: 1920,
-      height: 1049,
-      alt: "A stone wall material in Substance 3D Designer",
-      caption:
-        "A stone wall in Substance 3D Designer. It’s a different project, but the window is arranged the same way. Adobe’s own picture.",
-      source:
-        "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
-    },
-    {
       src: "/store-preview/guides/materialcraft/painted-wood-materialcraft.webp",
       alt: "A painted wood project made in Designer, open in MaterialCraft with all its blocks connected",
       caption:
         "A painted wood project made in Designer, open in MaterialCraft.",
-      source:
-        "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
-    },
-    {
-      src: "/store-preview/guides/materialcraft/painted-wood-designer.webp",
-      width: 1568,
-      height: 931,
-      alt: "The painted wood project in Substance 3D Designer, with menus in Chinese",
-      caption:
-        "The painted wood project where it was made, in the Chinese version of Substance 3D Designer. Picture by the project’s author, Long Hao.",
       source:
         "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
     },

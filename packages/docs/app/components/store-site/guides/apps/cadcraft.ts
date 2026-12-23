@@ -66,16 +66,6 @@ export const cadcraft: AppGuide = {
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
     },
-    {
-      src: "/store-preview/guides/autocad/office-plan-autocad.webp",
-      alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes on the right",
-      caption:
-        "Autodesk’s picture of AutoCAD for Mac 2027 shows a different drawing. Repeated chairs are selected in an office plan beside the Detect palette.",
-      source:
-        "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
-      width: 1186,
-      height: 668,
-    },
   ],
   headline: "Which AutoCAD commands carry over to CADCraft?",
   body: "In CADCraft’s browser edition, **DLI added a dimension, H opened the hatch dialog and Z followed by E fit the drawing on screen**. Drafting tools sit on the left. If you usually work from the AutoCAD ribbon, look in CADCraft’s menus or type the command instead.",
