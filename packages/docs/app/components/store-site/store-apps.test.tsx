@@ -305,6 +305,23 @@ it("opens the localized installer chooser from the selected mod", () => {
   ).toBe("/fr-fr/download/#store=mod/simple-sidebar");
 });
 
+it.each(["mail", "calendar"] as const)("doesn't call %s open source", (id) => {
+  const listing = apps.find((app) => app.id === id);
+  if (!listing) throw new Error("Missing listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={listing} />
+    </MemoryRouter>,
+  );
+  const tagline = container.querySelector("h1")?.nextElementSibling;
+  expect(tagline?.textContent).toBe(
+    {
+      mail: frFR.store.summaries.mail,
+      calendar: frFR.store.summaries.calendar,
+    }[id],
+  );
+});
+
 it.each(["design", "clips"])(
   "links %s to its localized page and public source",
   (id) => {

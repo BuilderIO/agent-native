@@ -584,7 +584,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0’s web version we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
       runs: [
         {
@@ -4651,7 +4651,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trim recordings",
           id: "trim-recordings",
           values: ["verified", "verified"],
-          note: "Both trim unwanted footage. Loom also documents stitching multiple clips into one walkthrough.",
+          note: "Both let you trim a recording. Loom also documents stitching multiple clips into one walkthrough.",
           sources: [
             "https://www.loom.com/products/desktop-screen-recorder",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
@@ -4889,7 +4889,7 @@ const reports: Partial<Record<string, Report>> = {
         timing: { kind: "diagnostic", apps: ["Lucidchart", "Graphviz Online"] },
         metric: "Finding a field and restoring the full diagram",
         scope:
-          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. This separate two-app study does not determine the four-app speed grade.",
+          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. We timed only these two apps on these tasks.",
         summary:
           "We moved each diagram 835 pixels left and 240 up to reveal Schedules and its Target date. For the second task, we started with Schedule history clipped and checked that all three entities, nine attributes and two relationships came back into view.",
         method:
@@ -5969,7 +5969,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. Some times also varied by more than 15% from run to run, so we haven’t graded speed yet.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur, but not in Compositor. Some times also varied by more than 15% from run to run, so we haven’t graded speed yet.",
       source: "visual/large-psd.md",
       runs: [
         {
@@ -6815,13 +6815,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   solidworks: {
     grid: {
-      apps: ["SolidWorks", "SolidCraft"],
+      apps: ["SOLIDWORKS", "SolidCraft"],
       rows: [
         {
           name: "Native assembly files",
           id: "native-assembly-files",
           values: ["verified", "missing"],
-          note: "SolidCraft cannot open SolidWorks (.sldasm/.sldprt) files directly. Export the assembly as STEP from SolidWorks and open that here instead.",
+          note: "SolidCraft cannot open SOLIDWORKS (.sldasm/.sldprt) files directly. Export the assembly as STEP from SOLIDWORKS and open that here instead.",
           sources: [
             "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/v0.62.0/crates/io/src/native_cad/tests.rs",
@@ -6831,7 +6831,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Assembly motion",
           id: "assembly-motion",
           values: ["verified", "verified"],
-          note: "SolidWorks uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
+          note: "SOLIDWORKS uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
           sources: [
             "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
             "https://github.com/tangency-labs/solidcraft#readme",
@@ -6841,7 +6841,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "STEP exchange",
           id: "step-exchange",
           values: ["verified", "verified"],
-          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SolidWorks files for the original sketches and mates.",
+          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SOLIDWORKS files for the original sketches and mates.",
           sources: [
             "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
@@ -6893,7 +6893,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SOLIDWORKS.",
       source: "cad/README.md",
       runs: [],
       images: [
@@ -6906,7 +6906,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "SolidWorks",
+        name: "SOLIDWORKS",
         period: "2011–2026",
         sources: [
           {
@@ -6937,7 +6937,7 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-designer": {
     grid: {
-      apps: ["Substance Designer", "MaterialCraft"],
+      apps: ["Substance 3D Designer", "MaterialCraft"],
       rows: [
         {
           name: "Publish SBSAR",
@@ -6963,7 +6963,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Adjust controls in the painting app",
           id: "exposed-controls",
           values: ["verified", "missing"],
-          note: "An artist can adjust the controls published from Designer in Substance Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
+          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
             "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
@@ -7037,7 +7037,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Designer",
+        name: "Substance 3D Designer",
         period: "2016–2026",
         sources: [
           {
@@ -7057,13 +7057,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-painter": {
     grid: {
-      apps: ["Substance Painter", "TextureCraft"],
+      apps: ["Substance 3D Painter", "TextureCraft"],
       rows: [
         {
           name: "Open SPP projects",
           id: "open-spp-projects",
           values: ["verified", "missing"],
-          note: "TextureCraft cannot open existing Substance Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
+          note: "TextureCraft cannot open existing Substance 3D Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
             "https://github.com/storytold/texturecraft/blob/v0.7.3/docs/ui-parity.md",
@@ -7145,7 +7145,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Painter",
+        name: "Substance 3D Painter",
         period: "2016–2026",
         sources: [
           {
@@ -8537,7 +8537,12 @@ export function storeFieldwork(locale: string, slug?: string) {
       ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
       feedback: own.feedback.map(ownReports),
     };
-  const data = locale === "en-US" && slug ? reports[slug] : undefined;
+  return locale === "en-US" ? recordedFieldwork(slug) : undefined;
+}
+
+/** The recorded runs, including those a guide with its own file no longer shows. */
+export function recordedFieldwork(slug?: string) {
+  const data = slug ? reports[slug] : undefined;
   if (!data) return undefined;
   const base = evidenceUrl.replace("README.md", "fieldwork/");
   return {

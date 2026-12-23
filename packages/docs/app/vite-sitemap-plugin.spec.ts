@@ -16,6 +16,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import { reviewFor } from "./components/store-site/guides";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
@@ -26,6 +27,7 @@ import { listingCopy } from "./components/store-site/store-listing-copy";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
+import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { guideScore } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
@@ -88,16 +90,21 @@ describe("docs agent web generation", () => {
     for (const row of benchmarkRows()) {
       const { id, slug, app, performance } = row;
       const path = "/apps/alternatives/" + slug + "/";
-      // oracle-change: Reviews are the one destination for the matching editorial and data.
-      const destination =
-        slug === "photoshop"
-          ? "/apps/reviews/" + id + "/"
-          : path + "#score-" + id;
-      expect(index).toContain("(" + destination + ")");
-      const scores = byPath
-        .get(path)
-        ?.markdown?.split("### [" + app + "](")[1]
-        ?.split("### ")[0];
+      const review = "/apps/reviews/" + id + "/";
+      // oracle-change: An app links to its review when the review compares it with the same original. The rest link to that original’s guide.
+      const reviewed = reviewFor(id)?.original === slug;
+      expect(reviewed && !byPath.has(review)).toBe(false);
+      const destination = reviewed ? review : path + "#score-" + id;
+      // oracle-change: Apps without a place yet are listed by name.
+      const { ranked, testing } = rankApps([guideScore(row)]);
+      const placed = ranked.length + testing.length > 0;
+      expect(index?.includes("(" + destination + ")")).toBe(placed);
+      expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
+        true,
+      );
+      const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
+      const own = byPath.get(review)?.markdown?.split("### " + app)[1];
+      const scores = (page ?? own)?.split("### ")[0];
       assert.isDefined(scores);
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
@@ -110,11 +117,11 @@ describe("docs agent web generation", () => {
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
-      // oracle-change: PhotoCraft now has a grade in every category. Compositor doesn’t, so it says what is missing.
+      // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · B · 77.7/100"
-          : "No overall grade yet. ",
+          ? "- Overall · B · 77.6/100"
+          : "- Overall · D · 48.2/100",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

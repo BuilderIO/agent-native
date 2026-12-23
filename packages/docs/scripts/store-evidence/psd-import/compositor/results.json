@@ -12,14 +12,8 @@
     "maxLayersPerFile": 10000,
     "maxSide": 30000,
     "maxSurfacePixels": 200000000,
-    "supportedColorModes": [
-      3,
-      4
-    ],
-    "supportedDepth": [
-      8,
-      16
-    ]
+    "supportedColorModes": [3, 4],
+    "supportedDepth": [8, 16]
   },
   "method": "1 untimed warmup + 5 timed trials per file; Data preloaded outside timing; median_ms reported. Swift -O, macOS.",
   "ok": 23,
@@ -40,9 +34,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "Фон"
-      ],
+      "layer_names": ["Фон"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.034,
@@ -59,13 +51,7 @@
         "width": 101
       },
       "total_layer_pixels": 5555,
-      "trials_ms": [
-        0.055,
-        0.044,
-        0.034,
-        0.03,
-        0.031
-      ],
+      "trials_ms": [0.055, 0.044, 0.034, 0.03, 0.031],
       "width": 101
     },
     {
@@ -82,10 +68,7 @@
         "raster": 2
       },
       "layer_count": 2,
-      "layer_names": [
-        "Фон",
-        "Слой"
-      ],
+      "layer_names": ["Фон", "Слой"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.081,
@@ -102,13 +85,7 @@
         "width": 101
       },
       "total_layer_pixels": 9465,
-      "trials_ms": [
-        0.081,
-        0.089,
-        0.083,
-        0.057,
-        0.047
-      ],
+      "trials_ms": [0.081, 0.089, 0.083, 0.057, 0.047],
       "width": 101
     },
     {
@@ -139,13 +116,7 @@
         "width": 100
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0, 0, 0, 0, 0]
     },
     {
       "bytes": 60232,
@@ -162,10 +133,7 @@
         "raster": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Brightness/Contrast 1"
-      ],
+      "layer_names": ["Background", "Brightness/Contrast 1"],
       "layers_with_image": 1,
       "layers_with_mask": 1,
       "median_ms": 0.502,
@@ -182,13 +150,7 @@
         "width": 512
       },
       "total_layer_pixels": 262144,
-      "trials_ms": [
-        0.672,
-        0.56,
-        0.499,
-        0.502,
-        0.493
-      ],
+      "trials_ms": [0.672, 0.56, 0.499, 0.502, 0.493],
       "width": 512
     },
     {
@@ -231,13 +193,7 @@
         "width": 200
       },
       "total_layer_pixels": 49216,
-      "trials_ms": [
-        0.155,
-        0.158,
-        0.15,
-        0.145,
-        0.143
-      ],
+      "trials_ms": [0.155, 0.158, 0.15, 0.145, 0.143],
       "width": 200
     },
     {
@@ -256,12 +212,7 @@
         "text": 1
       },
       "layer_count": 4,
-      "layer_names": [
-        "Layer 0",
-        "First Artboard",
-        "border",
-        "Artboard 1"
-      ],
+      "layer_names": ["Layer 0", "First Artboard", "border", "Artboard 1"],
       "layers_with_image": 3,
       "layers_with_mask": 0,
       "median_ms": 6.01,
@@ -278,13 +229,7 @@
         "width": 1154
       },
       "total_layer_pixels": 4157548,
-      "trials_ms": [
-        6.311,
-        6.515,
-        5.777,
-        6.01,
-        5.741
-      ],
+      "trials_ms": [6.311, 6.515, 5.777, 6.01, 5.741],
       "width": 1154
     },
     {
@@ -334,13 +279,7 @@
         "width": 512
       },
       "total_layer_pixels": 371026,
-      "trials_ms": [
-        1.808,
-        1.734,
-        1.899,
-        1.821,
-        1.75
-      ],
+      "trials_ms": [1.808, 1.734, 1.899, 1.821, 1.75],
       "width": 512
     },
     {
@@ -392,13 +331,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.195,
-        0.183,
-        0.179,
-        0.286,
-        0.246
-      ],
+      "trials_ms": [0.195, 0.183, 0.179, 0.286, 0.246],
       "width": 200
     },
     {
@@ -442,13 +375,7 @@
         "width": 360
       },
       "total_layer_pixels": 124171,
-      "trials_ms": [
-        0.376,
-        0.36,
-        0.376,
-        0.405,
-        0.37
-      ],
+      "trials_ms": [0.376, 0.36, 0.376, 0.405, 0.37],
       "width": 360
     },
     {
@@ -500,13 +427,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.192,
-        0.178,
-        0.172,
-        0.294,
-        0.198
-      ],
+      "trials_ms": [0.192, 0.178, 0.172, 0.294, 0.198],
       "width": 200
     },
     {
@@ -558,13 +479,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.172,
-        0.184,
-        0.174,
-        0.185,
-        0.186
-      ],
+      "trials_ms": [0.172, 0.184, 0.174, 0.185, 0.186],
       "width": 200
     },
     {
@@ -611,13 +526,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.166,
-        0.264,
-        0.251,
-        0.169,
-        0.245
-      ],
+      "trials_ms": [0.166, 0.264, 0.251, 0.169, 0.245],
       "width": 200
     },
     {
@@ -635,10 +544,7 @@
         "raster": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "orion",
-        "Invert 1"
-      ],
+      "layer_names": ["orion", "Invert 1"],
       "layers_with_image": 1,
       "layers_with_mask": 1,
       "median_ms": 0.088,
@@ -655,13 +561,7 @@
         "width": 200
       },
       "total_layer_pixels": 43248,
-      "trials_ms": [
-        0.089,
-        0.089,
-        0.088,
-        0.088,
-        0.088
-      ],
+      "trials_ms": [0.089, 0.089, 0.088, 0.088, 0.088],
       "width": 200
     },
     {
@@ -713,13 +613,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.179,
-        0.176,
-        0.176,
-        0.174,
-        0.174
-      ],
+      "trials_ms": [0.179, 0.176, 0.176, 0.174, 0.174],
       "width": 200
     },
     {
@@ -779,13 +673,7 @@
         "width": 640
       },
       "total_layer_pixels": 2386834,
-      "trials_ms": [
-        3.349,
-        3.582,
-        3.307,
-        3.591,
-        3.279
-      ],
+      "trials_ms": [3.349, 3.582, 3.307, 3.591, 3.279],
       "width": 640
     },
     {
@@ -802,9 +690,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "Color Fill 1"
-      ],
+      "layer_names": ["Color Fill 1"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.016,
@@ -821,13 +707,7 @@
         "width": 32
       },
       "total_layer_pixels": 1024,
-      "trials_ms": [
-        0.021,
-        0.017,
-        0.016,
-        0.016,
-        0.015
-      ],
+      "trials_ms": [0.021, 0.017, 0.016, 0.016, 0.015],
       "width": 32
     },
     {
@@ -876,13 +756,7 @@
         "width": 256
       },
       "total_layer_pixels": 108748,
-      "trials_ms": [
-        0.789,
-        0.817,
-        0.807,
-        0.773,
-        0.736
-      ],
+      "trials_ms": [0.789, 0.817, 0.807, 0.773, 0.736],
       "width": 256
     },
     {
@@ -913,13 +787,7 @@
         "width": 300
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0, 0, 0, 0, 0]
     },
     {
       "bytes": 114796,
@@ -936,12 +804,7 @@
         "smartObject": 3
       },
       "layer_count": 4,
-      "layer_names": [
-        "Background",
-        "linked-png",
-        "linked-psd",
-        "embedded-png"
-      ],
+      "layer_names": ["Background", "linked-png", "linked-psd", "embedded-png"],
       "layers_with_image": 4,
       "layers_with_mask": 0,
       "median_ms": 0.208,
@@ -958,13 +821,7 @@
         "width": 256
       },
       "total_layer_pixels": 95948,
-      "trials_ms": [
-        0.208,
-        0.213,
-        0.21,
-        0.199,
-        0.199
-      ],
+      "trials_ms": [0.208, 0.213, 0.21, 0.199, 0.199],
       "width": 256
     },
     {
@@ -982,12 +839,7 @@
         "raster": 3
       },
       "layer_count": 4,
-      "layer_names": [
-        "Background",
-        "Rectangle 1",
-        "Layer 1",
-        "grp1"
-      ],
+      "layer_names": ["Background", "Rectangle 1", "Layer 1", "grp1"],
       "layers_with_image": 3,
       "layers_with_mask": 0,
       "median_ms": 0.071,
@@ -1004,13 +856,7 @@
         "width": 100
       },
       "total_layer_pixels": 20880,
-      "trials_ms": [
-        0.071,
-        0.07,
-        0.078,
-        0.085,
-        0.07
-      ],
+      "trials_ms": [0.071, 0.07, 0.078, 0.085, 0.07],
       "width": 100
     },
     {
@@ -1028,10 +874,7 @@
         "smartObject": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "src"
-      ],
+      "layer_names": ["Background", "src"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.033,
@@ -1048,13 +891,7 @@
         "width": 16
       },
       "total_layer_pixels": 320,
-      "trials_ms": [
-        0.044,
-        0.035,
-        0.033,
-        0.026,
-        0.027
-      ],
+      "trials_ms": [0.044, 0.035, 0.033, 0.026, 0.027],
       "width": 16
     },
     {
@@ -1072,10 +909,7 @@
         "vector": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Rectangle 1"
-      ],
+      "layer_names": ["Background", "Rectangle 1"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.04,
@@ -1092,13 +926,7 @@
         "width": 100
       },
       "total_layer_pixels": 12704,
-      "trials_ms": [
-        0.041,
-        0.04,
-        0.038,
-        0.039,
-        0.062
-      ],
+      "trials_ms": [0.041, 0.04, 0.038, 0.039, 0.062],
       "width": 100
     },
     {
@@ -1116,10 +944,7 @@
         "text": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Line 1 Line 2 Line 3 and text"
-      ],
+      "layer_names": ["Background", "Line 1 Line 2 Line 3 and text"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.466,
@@ -1136,13 +961,7 @@
         "width": 400
       },
       "total_layer_pixels": 163485,
-      "trials_ms": [
-        0.517,
-        0.477,
-        0.466,
-        0.453,
-        0.448
-      ],
+      "trials_ms": [0.517, 0.477, 0.466, 0.453, 0.448],
       "width": 400
     },
     {
@@ -1189,13 +1008,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.144,
-        0.154,
-        0.143,
-        0.145,
-        0.142
-      ],
+      "trials_ms": [0.144, 0.154, 0.143, 0.145, 0.142],
       "width": 200
     },
     {
@@ -1212,9 +1025,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "Фон"
-      ],
+      "layer_names": ["Фон"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.015,
@@ -1231,13 +1042,7 @@
         "width": 40
       },
       "total_layer_pixels": 1600,
-      "trials_ms": [
-        0.017,
-        0.015,
-        0.015,
-        0.014,
-        0.014
-      ],
+      "trials_ms": [0.017, 0.015, 0.015, 0.014, 0.014],
       "width": 40
     },
     {
@@ -1268,13 +1073,7 @@
         "width": 100
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0, 0, 0, 0, 0]
     }
   ],
   "sources_json": "sources.json (26 entries, psd-tools fixtures)",

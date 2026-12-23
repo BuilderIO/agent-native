@@ -1,22 +1,12 @@
-// @vitest-environment jsdom
-
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { render } from "@testing-library/react";
 import { expect, it } from "vitest";
 
-import { StoreTrial } from "./store-trials";
-
 it("offers the editable source and exports with the cover first and the draft removed", () => {
-  const { getByRole } = render(<StoreTrial slug="figma" />);
+  // oracle-change: The checked Figma guide dropped the exercise that linked these. Other pages still use the files, so read them directly.
   function download(name: string) {
-    const link = getByRole("link", { name });
-    expect(link.hasAttribute("download")).toBe(true);
-    const href = link.getAttribute("href");
-    if (!href?.startsWith("/store-preview/samples/"))
-      throw new Error("Missing sample link");
-    return readFileSync(resolve("public", href.slice(1)));
+    return readFileSync(resolve("public/store-preview/samples", name));
   }
   // Each source frame has a distinct width. Read the exported PDF page boxes
   // to catch swapped sample files and a wrong selection with the right count.
@@ -26,7 +16,9 @@ it("offers the editable source and exports with the cover first and the draft re
       Number(match[1]),
     );
   }
-  expect(widths("Original PDF")).toEqual([336, 337, 338, 339, 340, 341]);
-  expect(widths("Client PDF")).toEqual([337, 336, 338, 339, 341]);
-  expect(download("FigCraft file").includes("document.json")).toBe(true);
+  expect(widths("fieldwork-original.pdf")).toEqual([
+    336, 337, 338, 339, 340, 341,
+  ]);
+  expect(widths("fieldwork-ordered.pdf")).toEqual([337, 336, 338, 339, 341]);
+  expect(download("fieldwork.figcraft").includes("document.json")).toBe(true);
 });

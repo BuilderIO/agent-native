@@ -35,6 +35,7 @@ const fills: [share: number, files: string[]][] = [
   [0.87, ["brands/omnigraffle.png"]],
   [0.88, ["icons/libreoffice.png"]],
   [0.91, ["icons/markmap.png"]],
+  [0.92, ["icons/kdenlive.png"]],
   [0.93, ["icons/affine.png", "icons/deckcraft.png"]],
   [
     0.95,
@@ -44,6 +45,7 @@ const fills: [share: number, files: string[]][] = [
       "icons/clips.png",
       "icons/design.png",
       "icons/openclaw.png",
+      "icons/openslide.svg",
       "icons/sculta.png",
     ],
   ],
@@ -54,21 +56,17 @@ const scales = new Map(
   ),
 );
 
+export const appIcon = (app: { icon: string }) =>
+  "/store-preview/icons/" + app.icon;
+export const brandIcon = (slug: string) =>
+  "/store-preview/brands/" + slug + ".png";
+
 /**
- * An app's icon for a row of icons. All of them look the same size, and a
- * hairline around the shape keeps black icons visible on the dark theme and
- * white ones on the light theme.
+ * An app's icon on a guide. All of them look the same size, and a hairline
+ * around the shape keeps black icons visible on the dark theme and white ones
+ * on the light theme. The rounding is for square pictures.
  */
-export function EvenIcon({
-  src,
-  size,
-  rounded = false,
-}: {
-  src: string;
-  size: number;
-  /** For a square picture without corners of its own. */
-  rounded?: boolean;
-}) {
+export function EvenIcon({ src, size }: { src: string; size: number }) {
   const style: CSSProperties = { width: size, height: size };
   const scale = scales.get(src);
   if (scale) style.scale = scale.toFixed(2);
@@ -81,10 +79,7 @@ export function EvenIcon({
       loading="lazy"
       decoding="async"
       style={style}
-      className={
-        "shrink-0 object-contain drop-shadow-[0_0_0.5px_rgb(255_255_255/0.5)] light:drop-shadow-[0_0_0.5px_rgb(0_0_0/0.35)]" +
-        (rounded ? " rounded-[22%]" : "")
-      }
+      className="shrink-0 rounded-[22%] object-contain drop-shadow-[0_0_0.5px_rgb(255_255_255/0.5)] light:drop-shadow-[0_0_0.5px_rgb(0_0_0/0.35)]"
     />
   );
 }

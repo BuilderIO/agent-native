@@ -9,26 +9,26 @@ export const pixelmator: GuideData = {
       {
         id: "remove-a-background",
         name: "Remove a background",
-        values: ["verified", "unknown", "partial"],
-        note: "Pixelmator Pro works best on plain backgrounds. In our command-line test, one click in PhotoCraft left much of the background attached, and drawing a box around the subject still lost fine feathers. Compositor has a Remove Background tool too, but we haven't tried it on the same photos.",
+        values: ["verified", "verified", "partial"],
+        note: "Apple says Pixelmator Pro works best on plain backgrounds. We tried each app's automatic tool on one photo of an owl. Pixelmator Pro's subscription version kept most of the fine feathers, but left some see-through background between the feathers of one ear and faded the pale tip of the other. Compositor's Remove Background took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. One click in PhotoCraft left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/remove-or-hide-an-image-background-pix9c48d501c/mac",
-          "https://github.com/robbietilton/Compositor#readme",
+          "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/Document/SubjectRemoval.swift",
           "https://www.agent-native.com/apps/reviews/photocraft/",
         ],
-        tested: [2],
+        tested: [0, 1, 2],
       },
       {
         id: "remove-an-object",
         name: "Remove an object from a photo",
-        values: ["verified", "unknown", "partial"],
-        note: "In our command-line tests, PhotoCraft handled small distractions, but big objects left repeated texture or an outline. Compositor has a tool for this too, but we haven't tried it on the same photos.",
+        values: ["verified", "partial", "partial"],
+        note: "Pixelmator Pro's yes comes from Apple's guide, because we don't have a fair test of it yet. Expect both free apps to handle small distractions better than large objects. In our tests, both removed a small star. With a large bus, Compositor left a gap in the horizon, and PhotoCraft left a mound of repeated rock with a visible outline.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/repair-remove-and-clone-objects-in-images-pixc5f9d789e/mac",
-          "https://github.com/robbietilton/Compositor#readme",
+          "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/Document/ContentFill.swift",
           "https://www.agent-native.com/apps/reviews/photocraft/",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "enlarge-a-photo-with-ai",
@@ -78,13 +78,13 @@ export const pixelmator: GuideData = {
         id: "open-layered-psd-files",
         name: "Open layered PSD files",
         values: ["verified", "partial", "verified"],
-        note: "Compositor keeps layers, masks and simple text. It turns vertical text into pixels and lists what it changed. Check the result, because in our tests version 1.9.5 also skipped some adjustments and got some lettering and colors wrong.",
+        note: "Pixelmator Pro's subscription version opened a layered Photoshop poster with its text, mask and color curve as separate layers. Compositor keeps layers, masks and simple text. It turns vertical text into pixels and lists adjustments that may look different. Check the result, because in our tests a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/supported-media-formats-a7veyq8q24zq/mac",
           "https://github.com/robbietilton/Compositor#readme",
           "https://github.com/storytold/photocraft/blob/e843793ed899253194a5a771b2064d0d8d70d59e/docs/file-format-parity.md",
         ],
-        tested: [1, 2],
+        tested: [0, 1, 2],
       },
       {
         id: "save-layered-psd-files",
@@ -361,7 +361,7 @@ export const pixelmator: GuideData = {
   gridIntro:
     "All three cover the everyday jobs: layers, masks, text, color changes and export. **Only Pixelmator Pro lists AI photo enlarging and ready-made templates**, while PhotoCraft goes further with CMYK and is the only one here for Windows and Linux.",
   takeaway:
-    "**Not if you already own Pixelmator Pro and it does the job.** You paid once, and neither free app matches its enlarging or templates. If you're only tempted by the subscription for Warp, Compositor and PhotoCraft both list a free version.\n\n**Pick Compositor for simple posters, covers and touch-ups.** It has fewer panels to learn than PhotoCraft, but you need an Apple silicon Mac with macOS 26 or later. Keep the Compositor project, because text turns into pixels when you save a PSD.\n\n**Pick PhotoCraft if you trade Photoshop files or also use Windows or Linux.** Text and most adjustments stay editable in the PSDs you send back. Expect more panels, and plan to clean up cutouts around hair, fur and feathers by hand. It's still early alpha, so keep backups.",
+    "**Not if you already own Pixelmator Pro and it does the job.** You paid once, and neither free app matches its enlarging or templates. If you're only tempted by the subscription for Warp, Compositor and PhotoCraft both list a free version.\n\n**Pick Compositor for simple posters, covers and touch-ups.** It has fewer panels to learn than PhotoCraft, but you need an Apple silicon Mac with macOS 26 or later. Keep the Compositor project, because text turns into pixels when you save a PSD.\n\n**Pick PhotoCraft if you trade Photoshop files or also use Windows or Linux.** Text and most adjustments stay editable in the PSDs you send back. Expect more panels, and check cutouts closely. In our test, they left background to clean up by hand. It's still early alpha, so keep backups.",
   method:
-    "Features come from each app's documentation and from using the two free apps. The score is the share of the list an app covers, with partial support counting as half and unknowns left out. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe haven't run Pixelmator Pro ourselves. Its column comes from Apple's user guide, product page and App Store listings, checked in December 2026, and its pictures are Apple's.\n\nPhotoCraft was version 0.24.6. We edited layered PSDs in its Mac app, and ran the cutout, object removal and RAW checks in its command-line tool. Its other features come from its documentation. For Compositor, we edited PSDs in version 1.9.5 for Mac. Its other features come from the documentation and code of version 2.1.1, so a problem we saw in the older version may be fixed. We haven't tried its background or object removal on the same photos as PhotoCraft's, so those are marked unknown.\n\nCompatibility and performance aren't graded, because we haven't put the same files through all three apps or timed them. There's no overall grade until we do.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent. For Pixelmator Pro, that counts releases of both the one-time and subscription versions.\n\nUser feedback comes from firsthand reports on the Mac App Store, Hacker News, Bluesky, Reddit, OSXDaily and ProVideo Coalition. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. Comments from GitHub never count, because people go there to report problems.",
+    "Features come from each app's documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nPixelmator Pro was version 5.0, the subscription version from Apple Creator Studio. We haven't run the $49.99 app, so its results may differ. In 5.0 we opened one layered PSD without editing it and used Remove Background once on a photo of an owl. We also used its Repair tool on a bus, with one brush stroke drawn by a script. The bus went, but a gap in the horizon and a made-up rocky slope were left behind. The stroke covered nearly twice as much of the photo as the outline we used in the free apps, so we don't count the result for or against it. The rest of its column comes from Apple's user guide, product page and App Store listings, checked in December 2026. The template picture is Apple's.\n\nPhotoCraft was version 0.24.6. We edited layered PSDs and ran the cutout and object removal checks in its Mac app. The RAW checks used its command-line tool. Its other features come from its documentation. Compositor was version 2.1.1. In its Mac app, we ran the cutout and object removal checks on the same photos. We ran our PSD checks in version 1.9.5. Two came out wrong, so we repeated them in 2.1.1. Both still came out wrong. In our 2.1.1 test copy, we turned off internet access, update checks and access to folders used by AI coding tools, and changed no other settings. Compositor's other features come from its documentation and code.\n\nCompatibility and performance aren't graded, because we haven't put the same set of files through all three apps or timed them. There's no overall grade until compatibility is graded.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent. For Pixelmator Pro, that counts releases of both the one-time and subscription versions.\n\nUser feedback comes from firsthand reports on the Mac App Store, Hacker News, Bluesky, OSXDaily and ProVideo Coalition. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. Comments from GitHub never count, because people go there to report problems.",
 };

@@ -2,11 +2,13 @@ import { outsideApp } from "./guides";
 import { alternatives } from "./store-alternatives-data";
 import { pilotIds, productIcon } from "./store-community-data";
 import { storeApps } from "./store-content";
+import { EvenIcon } from "./store-even-icon";
 
 const aliases: Partial<Record<string, string>> = {
   "PhotoCraft web": "PhotoCraft",
   "Photoshop desktop": "Photoshop",
   Mermaid: "Mermaid Live Editor",
+  ONLYOFFICE: "ONLYOFFICE Document Editor",
   "code-server (browser editor)": "VS Code (OSS)",
 };
 
@@ -36,7 +38,6 @@ export function EditorLabel({
           ? "icons/" + outside.icon
           : undefined;
   if (!icon) return <span>{label}</span>;
-  const size = compact ? 16 : 20;
   return (
     <span
       className={
@@ -44,18 +45,7 @@ export function EditorLabel({
         (compact === true ? "flex-col sm:flex-row" : "")
       }
     >
-      <img
-        src={"/store-preview/" + icon}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        width={size}
-        height={size}
-        className={
-          (compact ? "size-4 " : "size-5 ") +
-          "shrink-0 rounded-[20%] object-contain"
-        }
-      />
+      <EvenIcon src={"/store-preview/" + icon} size={compact ? 16 : 20} />
       {label}
     </span>
   );

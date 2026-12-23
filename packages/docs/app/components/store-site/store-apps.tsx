@@ -10,7 +10,7 @@ import { Link, useSearchParams } from "react-router";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
-import { alternativesForApp } from "./store-alternatives-data";
+import { alternativeNames } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   showShelf,
@@ -20,6 +20,7 @@ import {
   storePanel,
   useSeeAll,
 } from "./store-browse";
+import { withoutPublicSource } from "./store-comparison";
 import {
   type App,
   appGroups,
@@ -121,7 +122,7 @@ export function StoreApps() {
           listingText(app.id, t).description,
           app.category,
           t(`store.${groupForApp(app)}`),
-          ...alternativesForApp(app.id).map(({ name }) => name),
+          ...alternativeNames(app.id),
         ]) ||
         matchingMods.some((mod) => mod.app === app.id),
     )
@@ -428,7 +429,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative
+                    {alternative && !withoutPublicSource.has(app.id)
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",

@@ -140,11 +140,7 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>([
-  "Pixelmator Pro",
-  "Todoist",
-  "Super Productivity",
-]);
+const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
 
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
@@ -235,7 +231,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
     counts: total >= enoughReports ? counts : undefined,
     text: total
       ? total + (total === 1 ? " report" : " reports")
-      : "Not enough reviews yet",
+      : "Still collecting reports",
     plus,
   };
 }
