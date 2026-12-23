@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { workspaceAccessFailureDiagnostic } from "./index.js";
+import {
+  workspaceAppAccessFailure,
+  workspaceAccessFailureDiagnostic,
+} from "./index.js";
 import {
   describeFetchFailure,
   isWorkspaceAppAccessUnavailable,
@@ -60,6 +63,24 @@ describe("workspace app access outcome", () => {
       upstreamStatus: 401,
       audience: "https://workspace.example.test/dispatch",
       detail: "Unauthorized",
+    });
+  });
+
+  it("keeps operator faults distinct from retryable failures", () => {
+    const outcome = workspaceAppAccessUnavailable("access-record-failed");
+    expect(workspaceAppAccessFailure(outcome.reason)).toEqual({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    });
+    expect(workspaceAppAccessUnavailableBody(outcome)).toEqual({
+      code: "access-record-failed",
+      error: "Workspace app access records require administrator attention.",
+    });
+    expect(workspaceAppAccessFailure("local-access-lookup-failed")).toEqual({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
     });
   });
 

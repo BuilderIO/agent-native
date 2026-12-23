@@ -22,7 +22,9 @@ import {
   type WorkspaceAppAccessCheck,
   getOrgA2ASecret,
   getOrgDomain,
-  isWorkspaceAppAccessAllowed,
+  checkWorkspaceAppAccess,
+  workspaceAppAccessFailure,
+  type WorkspaceAppAccessUnavailable,
   workspaceAccessFailureDiagnostic,
   workspaceApps,
 } from "@agent-native/core/org";
@@ -216,14 +218,11 @@ function requireWorkspaceAppOrgId(): string {
   return orgId;
 }
 
-function workspaceAppAccessUnavailableError(): ActionContractError {
-  return new ActionContractError(
-    "Workspace app access is temporarily unavailable.",
-    {
-      statusCode: 503,
-      errorCode: "workspace_app_access_unavailable",
-    },
-  );
+function workspaceAppAccessError(
+  reason: WorkspaceAppAccessUnavailable["reason"],
+): ActionContractError {
+  const failure = workspaceAppAccessFailure(reason);
+  return new ActionContractError(failure.message, failure);
 }
 
 function workspaceAccessRecordError(
@@ -239,13 +238,8 @@ function workspaceAccessRecordError(
     unavailable ? operation : operation + " (operator action required)",
     workspaceAccessFailureDiagnostic(error),
   );
-  if (unavailable) return workspaceAppAccessUnavailableError();
-  return new ActionContractError(
-    "Workspace app access records require administrator attention.",
-    {
-      statusCode: 500,
-      errorCode: "workspace_app_access_record_failed",
-    },
+  return workspaceAppAccessError(
+    unavailable ? "local-access-lookup-failed" : "access-record-failed",
   );
 }
 
@@ -1833,7 +1827,7 @@ async function ensureWorkspaceAppRecords(
         });
         const registered: Record<string, unknown> | undefined = winner.rows[0];
         if (winner.rows.length === 0)
-          throw workspaceAppAccessUnavailableError();
+          throw workspaceAppAccessError("local-access-lookup-failed");
         if (winner.rows.length !== 1 || !registered || registered.id !== app.id)
           throw new Error("Invalid workspace app registration result.");
         existing = registered;
@@ -1981,21 +1975,20 @@ async function filterWorkspaceAppsByAccess(
       continue;
     }
     if (app.isDispatch) {
-      let dispatchAccess: boolean | "unavailable";
+      let dispatchAccess: WorkspaceAppAccessCheck;
       try {
-        dispatchAccess = await isWorkspaceAppAccessAllowed("dispatch", {
+        dispatchAccess = await checkWorkspaceAppAccess("dispatch", {
           email: userEmail,
           ...(orgId ? { orgId } : {}),
         });
       } catch (error) {
-        console.error(
+        throw workspaceAccessRecordError(
+          error,
           "[dispatch] workspace app Dispatch access check failed",
-          workspaceAccessFailureDiagnostic(error),
         );
-        throw workspaceAppAccessUnavailableError();
       }
-      if (dispatchAccess === "unavailable") {
-        throw workspaceAppAccessUnavailableError();
+      if (typeof dispatchAccess !== "boolean") {
+        throw workspaceAppAccessError(dispatchAccess.reason);
       }
       if (dispatchAccess === true) {
         visibleIds.add(app.id);
@@ -2015,11 +2008,10 @@ async function filterWorkspaceAppsByAccess(
       );
       for (const id of access.keys()) visibleIds.add(id);
     } catch (error) {
-      console.error(
+      throw workspaceAccessRecordError(
+        error,
         "[dispatch] workspace app batch access lookup failed",
-        workspaceAccessFailureDiagnostic(error),
       );
-      throw workspaceAppAccessUnavailableError();
     }
   }
 
@@ -2032,15 +2024,14 @@ async function filterWorkspaceAppsByAccess(
           ...(orgId ? { orgId } : {}),
         });
       } catch (error) {
-        console.warn(
+        throw workspaceAccessRecordError(
+          error,
           "[dispatch] workspace app row access check failed",
-          workspaceAccessFailureDiagnostic(error),
         );
-        throw workspaceAppAccessUnavailableError();
       }
       if (allowed === true) return app.id;
       if (allowed === false) return null;
-      throw workspaceAppAccessUnavailableError();
+      throw workspaceAppAccessError(allowed.reason);
     }),
   );
   for (const id of admittedFromRows) {

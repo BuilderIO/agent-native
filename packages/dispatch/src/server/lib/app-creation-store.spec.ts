@@ -86,8 +86,8 @@ const mocks = vi.hoisted(() => {
     ),
     getOrgA2ASecret: vi.fn(async () => null as string | null),
     signA2AToken: vi.fn(),
-    isWorkspaceAppAccessAllowed: vi.fn(
-      async (): Promise<boolean | "unavailable"> => true,
+    checkWorkspaceAppAccess: vi.fn(
+      async (..._args: unknown[]): Promise<WorkspaceAppAccessCheck> => true,
     ),
     checkWorkspaceAppAccessFromRowsOutcome: vi.fn(
       async (..._args: unknown[]): Promise<WorkspaceAppAccessCheck> => false,
@@ -236,16 +236,14 @@ vi.mock("@agent-native/core/org", async (importOriginal) => {
     await importOriginal<typeof import("@agent-native/core/org")>();
   return {
     ...actual,
-    workspaceAccessFailureDiagnostic: (
-      await import("../../../../core/src/org/workspace-app-access-outcome.js")
-    ).workspaceAccessFailureDiagnostic,
+    ...(await import("../../../../core/src/org/workspace-app-access-outcome.js")),
     getOrgA2ASecret: (...args: any[]) => mocks.getOrgA2ASecret(...args),
     getOrgDomain: (...args: any[]) => mocks.getOrgDomain(...args),
     claimWorkspaceAppForOrganization: (
       await import("../../../../core/src/org/workspace-app-access.js")
     ).claimWorkspaceAppForOrganization,
-    isWorkspaceAppAccessAllowed: (...args: any[]) =>
-      mocks.isWorkspaceAppAccessAllowed(...args),
+    checkWorkspaceAppAccess: (...args: unknown[]) =>
+      mocks.checkWorkspaceAppAccess(...args),
     checkWorkspaceAppAccessFromRowsOutcome: (...args: unknown[]) =>
       mocks.checkWorkspaceAppAccessFromRowsOutcome(...args),
   };
@@ -316,8 +314,8 @@ afterEach(() => {
   mocks.getOrgSetting.mockResolvedValue(null);
   mocks.getOrgA2ASecret.mockReset();
   mocks.getOrgA2ASecret.mockResolvedValue(null);
-  mocks.isWorkspaceAppAccessAllowed.mockReset();
-  mocks.isWorkspaceAppAccessAllowed.mockResolvedValue(true);
+  mocks.checkWorkspaceAppAccess.mockReset();
+  mocks.checkWorkspaceAppAccess.mockResolvedValue(true);
   mocks.checkWorkspaceAppAccessFromRowsOutcome.mockReset();
   mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(false);
   mocks.mutateSetting.mockReset();
@@ -507,7 +505,9 @@ describe("listWorkspaceApps", () => {
   }
 
   describe("registry authorization failures", () => {
-    async function exerciseRegistryAccess(mode: "throw" | "deny") {
+    async function exerciseRegistryAccess(
+      mode: "throw" | "permanent" | "deny",
+    ) {
       stubNoPendingContext();
       stubManifest([
         { id: "dispatch", name: "Dispatch", path: "/dispatch" },
@@ -560,10 +560,10 @@ describe("listWorkspaceApps", () => {
           return { rows: [], rowsAffected: 0 };
         }),
       }));
-      if (mode === "throw")
+      if (mode !== "deny")
         mocks.resolveAccess.mockRejectedValue(
           Object.assign(new Error("secret provider payload"), {
-            code: "42P01",
+            code: mode === "throw" ? "08006" : "42P01",
           }),
         );
       else
@@ -680,7 +680,7 @@ describe("listWorkspaceApps", () => {
       expect(run).not.toHaveBeenCalled();
       expect(errorLog).toHaveBeenCalledWith(
         "[dispatch] workspace app batch access lookup failed",
-        { kind: "Error", databaseCode: "42P01" },
+        { kind: "Error", databaseCode: "08006" },
       );
       expect(JSON.stringify(errorLog.mock.calls)).not.toContain(
         "secret provider payload",
@@ -700,6 +700,37 @@ describe("listWorkspaceApps", () => {
       expect(run).toHaveBeenCalledTimes(2);
     });
 
+    it("propagates a schema failure through the registry once without a retry or a grant", async () => {
+      const errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { request, registryResults, run } =
+        await exerciseRegistryAccess("permanent");
+      const response = await request();
+      expect(response.status).toBe(500);
+      expect(await response.json()).toMatchObject({
+        code: "access-record-failed",
+        upstreamStatus: 500,
+        error: "Workspace app access records require administrator attention.",
+      });
+      expect(registryResults).toEqual([
+        {
+          status: 500,
+          body: {
+            error:
+              "Workspace app access records require administrator attention.",
+            errorCode: "workspace_app_access_record_failed",
+          },
+        },
+      ]);
+      expect(run).not.toHaveBeenCalled();
+      expect(errorLog).toHaveBeenCalledWith(
+        "[dispatch] workspace app batch access lookup failed (operator action required)",
+        { kind: "Error", databaseCode: "42P01" },
+      );
+      expect(JSON.stringify(errorLog.mock.calls)).not.toContain(
+        "secret provider payload",
+      );
+    });
+
     it.each(["membership", "claim"])(
       "reports claim %s failures as unavailable",
       async (step) => {
@@ -709,7 +740,11 @@ describe("listWorkspaceApps", () => {
         const execute = vi.fn();
         if (step === "claim")
           execute.mockResolvedValueOnce({ rows: [{ role: "admin" }] });
-        execute.mockRejectedValue(new Error("sensitive database detail"));
+        execute.mockRejectedValue(
+          Object.assign(new Error("sensitive database detail"), {
+            code: "ECONNRESET",
+          }),
+        );
         mocks.getDbExec.mockImplementation(() => ({ execute }));
 
         await expect(
@@ -735,6 +770,42 @@ describe("listWorkspaceApps", () => {
         );
       },
     );
+
+    it.each([
+      ["membership", "42501"],
+      ["claim", "23505"],
+    ])("reports permanent %s failures without a retry", async (step, code) => {
+      const errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
+      const execute = vi.fn();
+      if (step === "claim")
+        execute.mockResolvedValueOnce({ rows: [{ role: "admin" }] });
+      execute.mockRejectedValue(
+        Object.assign(new Error("private claim detail"), { code }),
+      );
+      mocks.getDbExec.mockImplementation(() => ({ execute }));
+      await expect(
+        runWithRequestContext(
+          { userEmail: "dev@example.test", orgId: "org-123" },
+          () =>
+            claimWorkspaceAppOrganization.run(
+              { appId: "analytics" },
+              undefined,
+            ),
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 500,
+        errorCode: "workspace_app_access_record_failed",
+        message:
+          "Workspace app access records require administrator attention.",
+      });
+      expect(errorLog).toHaveBeenCalledWith(
+        "[workspace-app-access] claim failed",
+        { stage: step, kind: "Error", databaseCode: code },
+      );
+      expect(JSON.stringify(errorLog.mock.calls)).not.toContain(
+        "private claim detail",
+      );
+    });
 
     it("reports a genuinely disabled app as denied", async () => {
       const { request, registryCalls, registryResults, run } =
@@ -2523,15 +2594,15 @@ describe("listWorkspaceApps", () => {
         () => listWorkspaceApps({ includeAgentCards: false }),
       ),
     ).rejects.toMatchObject({
-      statusCode: 503,
-      errorCode: "workspace_app_access_unavailable",
-      message: "Workspace app access is temporarily unavailable.",
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
     });
   });
 
   it("does not expose Dispatch after federated membership is revoked", async () => {
     stubManifest();
-    mocks.isWorkspaceAppAccessAllowed.mockResolvedValueOnce(false);
+    mocks.checkWorkspaceAppAccess.mockResolvedValueOnce(false);
 
     const apps = await runWithRequestContext(
       { userEmail: "member@example.test", orgId: "org-123" },
@@ -2539,7 +2610,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps).toEqual([]);
-    expect(mocks.isWorkspaceAppAccessAllowed).toHaveBeenCalledWith("dispatch", {
+    expect(mocks.checkWorkspaceAppAccess).toHaveBeenCalledWith("dispatch", {
       email: "member@example.test",
       orgId: "org-123",
     });
@@ -2547,7 +2618,10 @@ describe("listWorkspaceApps", () => {
 
   it("reports an unavailable Dispatch access check without returning a list", async () => {
     stubManifest();
-    mocks.isWorkspaceAppAccessAllowed.mockResolvedValueOnce("unavailable");
+    mocks.checkWorkspaceAppAccess.mockResolvedValueOnce({
+      status: "unavailable",
+      reason: "local-access-lookup-failed",
+    });
 
     await expect(
       runWithRequestContext(
@@ -2563,8 +2637,8 @@ describe("listWorkspaceApps", () => {
   it("logs a safe diagnostic when the Dispatch access check throws", async () => {
     const errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     stubManifest();
-    mocks.isWorkspaceAppAccessAllowed.mockRejectedValueOnce(
-      new TypeError("private identity"),
+    mocks.checkWorkspaceAppAccess.mockRejectedValueOnce(
+      Object.assign(new TypeError("private identity"), { code: "ECONNRESET" }),
     );
     await expect(
       runWithRequestContext(
@@ -2635,13 +2709,11 @@ describe("listWorkspaceApps", () => {
       { id: "private-app", name: "Private app", path: "/private-app" },
     ]);
     mocks.getDbExec.mockImplementation(() => ({
-      execute: vi
-        .fn()
-        .mockRejectedValue(
-          Object.assign(new Error("sensitive database detail"), {
-            code: "ECONNRESET",
-          }),
-        ),
+      execute: vi.fn().mockRejectedValue(
+        Object.assign(new Error("sensitive database detail"), {
+          code: "ECONNRESET",
+        }),
+      ),
     }));
 
     await expect(
@@ -3148,12 +3220,30 @@ describe("listWorkspaceApps", () => {
         });
       });
 
+      it("keeps a permanent row failure distinct from a denial or outage", async () => {
+        stubDb([firstOrgRecord()]);
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue({
+          status: "unavailable",
+          reason: "access-record-failed",
+        });
+        await expect(
+          listIdsAs({ userEmail: "outside@example.test", orgId: "org-second" }),
+        ).rejects.toMatchObject({
+          statusCode: 500,
+          errorCode: "workspace_app_access_record_failed",
+        });
+      });
+
       it("reports a thrown row lookup as unavailable with sanitized diagnostics", async () => {
         stubDb([firstOrgRecord()]);
         mocks.checkWorkspaceAppAccessFromRowsOutcome.mockRejectedValue(
-          new Error("group store unavailable"),
+          Object.assign(new Error("group store unavailable"), {
+            code: "ECONNRESET",
+          }),
         );
-        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const errorLog = vi
+          .spyOn(console, "error")
+          .mockImplementation(() => {});
 
         await expect(
           listIdsAs({
@@ -3164,11 +3254,11 @@ describe("listWorkspaceApps", () => {
           statusCode: 503,
           errorCode: "workspace_app_access_unavailable",
         });
-        expect(warn).toHaveBeenCalledWith(
+        expect(errorLog).toHaveBeenCalledWith(
           "[dispatch] workspace app row access check failed",
           { kind: "Error" },
         );
-        warn.mockRestore();
+        errorLog.mockRestore();
       });
 
       it("ignores the first organization's switch that turns the app off for itself", async () => {
@@ -3901,7 +3991,9 @@ describe("listWorkspaceApps", () => {
     stubManifest([{ id: "todo", name: "Todo", path: "/todo" }]);
     const { recordAudit } = await import("./dispatch-store.js");
     vi.mocked(recordAudit).mockImplementationOnce(async () => {
-      mocks.resolveAccess.mockRejectedValueOnce(new Error("store unavailable"));
+      mocks.resolveAccess.mockRejectedValueOnce(
+        Object.assign(new Error("store unavailable"), { code: "08006" }),
+      );
     });
     await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },

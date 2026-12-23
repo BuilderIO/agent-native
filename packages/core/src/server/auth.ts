@@ -26,6 +26,7 @@ import {
 } from "../org/signup-admission.js";
 import {
   isWorkspaceAppAccessUnavailable,
+  workspaceAppAccessFailure,
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
@@ -4990,7 +4991,10 @@ function createAuthGuardFn(
           }
         }
         if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
-          setResponseStatus(event, 503);
+          setResponseStatus(
+            event,
+            workspaceAppAccessFailure(workspaceAppAccess.reason).statusCode,
+          );
           return workspaceAppAccessUnavailableBody(workspaceAppAccess);
         }
         if (

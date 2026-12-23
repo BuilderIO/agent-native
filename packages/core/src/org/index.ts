@@ -115,7 +115,10 @@ export type {
 export { setActiveOrgId } from "./active-org.js";
 export { invalidateMemberOrgCaches } from "./request-org-cache.js";
 export { isMissingOrganizationTableError } from "./membership.js";
-export { workspaceAccessFailureDiagnostic } from "./workspace-app-access-outcome.js";
+export {
+  workspaceAppAccessFailure,
+  workspaceAccessFailureDiagnostic,
+} from "./workspace-app-access-outcome.js";
 export {
   offboardMember,
   registerOffboardPrepareHook,

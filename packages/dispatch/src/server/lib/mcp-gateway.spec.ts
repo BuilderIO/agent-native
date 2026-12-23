@@ -181,6 +181,7 @@ import {
   listDispatchMcpApps,
   listGrantedDispatchMcpAppActions,
   listGrantedDispatchMcpApps,
+  listGrantedDispatchMcpAppsWithStatus,
   listGrantedDispatchMcpAppOrigins,
   openGrantedDispatchMcpApp,
   registerGrantedAppManifest,
@@ -993,6 +994,16 @@ describe("Dispatch MCP gateway app discovery", () => {
 
     await expect(open()).rejects.toThrow(/mount resolves/);
     await expect(
+      runWithRequestContext(request, () =>
+        createGrantedDispatchMcpEmbedSession({ url: url + "/actual-mount" }),
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+    await expect(
       runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
     ).rejects.toMatchObject({
       statusCode: 503,
@@ -1021,6 +1032,12 @@ describe("Dispatch MCP gateway app discovery", () => {
       errorCode: "workspace_app_access_record_failed",
       message: "Workspace app access records require administrator attention.",
     });
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpApps),
+    ).rejects.toMatchObject({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+    });
     mocks.listWorkspaceApps.mockRejectedValue(
       new Error("private settings read failure"),
     );
@@ -1043,6 +1060,11 @@ describe("Dispatch MCP gateway app discovery", () => {
       listGrantedDispatchMcpAppOrigins,
     );
     expect(origins).not.toContain(url);
+    const granted = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpApps,
+    );
+    expect(granted.map((app) => app.id)).not.toContain(id);
   });
 
   it("keeps last-known remote manifests when strict connected discovery fails", async () => {
@@ -1167,15 +1189,27 @@ describe("Dispatch MCP gateway app discovery", () => {
       },
     ]);
 
-    const apps = await runWithRequestContext(
-      {
-        userEmail: "owner@example.test",
-        requestOrigin: "https://beta.dispatch.agent-native.com",
-      },
-      () => listGrantedDispatchMcpApps(),
+    const request = {
+      userEmail: "owner@example.test",
+      requestOrigin: "https://beta.dispatch.agent-native.com",
+    };
+    const { apps, degradedSources } = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpAppsWithStatus,
     );
-
     expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+    expect(degradedSources).toContainEqual(
+      expect.objectContaining({
+        source: "workspace-mounts",
+        status: "unavailable",
+      }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpApps),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
   });
 
   it("refuses a Workspace app whose registry address is invalid", async () => {

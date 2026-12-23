@@ -122,6 +122,15 @@ describe("checkAction", () => {
       errorCode: "workspace_app_access_unavailable",
       message: "Workspace app access is temporarily unavailable.",
     });
+    mocks.checkWorkspaceAppAccess.mockResolvedValue({
+      status: "unavailable",
+      reason: "access-record-failed",
+    });
+    await expect(action.run({}, ctx)).rejects.toMatchObject({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    });
     mocks.checkWorkspaceAppAccess.mockResolvedValue(false);
     await expect(action.run({}, ctx)).rejects.toThrow(
       "not available to this organization member",

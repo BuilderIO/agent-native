@@ -344,7 +344,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
   });
 
   it("reports Dispatch membership lookup failures as unavailable", async () => {
-    mocks.execute.mockRejectedValueOnce(new Error("sensitive database detail"));
+    mocks.execute.mockRejectedValueOnce(
+      Object.assign(new Error("sensitive database detail"), {
+        code: "ECONNRESET",
+      }),
+    );
     const consoleError = vi
       .spyOn(console, "error")
       .mockImplementation(() => {});
@@ -1005,7 +1009,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
     });
 
     it("preserves lookup outages for callers that distinguish denial from retry", async () => {
-      mocks.execute.mockRejectedValueOnce(new Error("Database unavailable"));
+      mocks.execute.mockRejectedValueOnce(
+        Object.assign(new Error("Database unavailable"), { code: "08006" }),
+      );
       await expect(
         checkWorkspaceAppAccessFromRowsOutcome("clips", {
           email: "member@example.com",
@@ -1017,6 +1023,27 @@ describe("isWorkspaceAppAccessAllowed", () => {
       });
       expect(await appRows()).toEqual([]);
     });
+
+    it.each(["42P01", "42703", "42501", "23505"])(
+      "requires operator repair on row failure %s and never grants access",
+      async (code) => {
+        const ctx = { email: "member@example.com", orgId: "org-second" };
+        const fault = Object.assign(new Error("sensitive row detail"), {
+          code,
+        });
+        mocks.execute.mockRejectedValueOnce(fault).mockRejectedValueOnce(fault);
+        await expect(
+          checkWorkspaceAppAccessFromRowsOutcome("clips", ctx),
+        ).resolves.toEqual({
+          status: "unavailable",
+          reason: "access-record-failed",
+        });
+        await expect(
+          checkWorkspaceAppAccessFromRows("clips", ctx),
+        ).resolves.toBe(false);
+        expect(await appRows()).toEqual([]);
+      },
+    );
 
     it("does not grant row-only access when the local lookup is unavailable", async () => {
       mocks.execute.mockRejectedValueOnce(new Error("Database unavailable"));
@@ -2098,7 +2125,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
     resetAppConfigForTests();
     mocks.execute
-      .mockRejectedValueOnce(new Error("sensitive database detail"))
+      .mockRejectedValueOnce(
+        Object.assign(new Error("sensitive database detail"), {
+          code: "ECONNRESET",
+        }),
+      )
       .mockResolvedValue({ rows: [{ allowed_domain: "example.test" }] });
     const fetchMock = vi
       .fn()
@@ -2427,6 +2458,31 @@ describe("isWorkspaceAppAccessAllowed", () => {
         detail: "TypeError:ECONNREFUSED",
       });
       expect(JSON.stringify(outcome)).not.toContain("db.internal");
+    });
+
+    it("preserves a typed permanent claim fault without forwarding private detail", async () => {
+      stubDirectory("https://claim.example.test/dispatch");
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json([{ id: "other-app" }]))
+        .mockResolvedValueOnce(
+          Response.json(
+            {
+              errorCode: "workspace_app_access_record_failed",
+              error: "private claim detail",
+            },
+            { status: 500 },
+          ),
+        );
+      vi.stubGlobal("fetch", fetchMock);
+      const outcome = await checkWorkspaceAppAccess("analytics", CALLER);
+      expect(outcome).toMatchObject({
+        status: "unavailable",
+        reason: "access-record-failed",
+        upstreamStatus: 500,
+      });
+      expect(outcome).not.toHaveProperty("detail");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it("reports a refused claim with the claim status", async () => {

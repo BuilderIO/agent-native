@@ -8,6 +8,7 @@ import {
 import { ActionContractError } from "../action.js";
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
+import { isTransientDatabaseError } from "../db/errors.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import {
   isHostedWorkspaceRuntime,
@@ -29,7 +30,7 @@ import {
   workspaceAppAccessUnavailable,
   workspaceAccessFailureDiagnostic,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
-  WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
+  workspaceAppAccessFailure,
   type WorkspaceAppAccessCheck,
   type WorkspaceAppAccessOutcome,
   type WorkspaceAppAccessUnavailable,
@@ -627,6 +628,32 @@ function waitBeforeRegistryRetry(
   });
 }
 
+async function directoryFailure(
+  response: Response,
+  reason: "registry-http-error" | "claim-http-error",
+  audience: string,
+): Promise<WorkspaceAppAccessUnavailable> {
+  // coercion-ok: an unreadable reply only drops optional detail; preserve its status.
+  const body: unknown = await response.json().catch(() => null);
+  if (
+    response.status === 500 &&
+    body &&
+    typeof body === "object" &&
+    "errorCode" in body &&
+    body.errorCode === "workspace_app_access_record_failed"
+  ) {
+    return workspaceAppAccessUnavailable("access-record-failed", {
+      upstreamStatus: 500,
+      audience,
+    });
+  }
+  return workspaceAppAccessUnavailable(reason, {
+    upstreamStatus: response.status,
+    audience,
+    detail: registryErrorDetail(body),
+  });
+}
+
 async function fetchHostedWorkspaceAppRegistryOnce(
   auth: HostedWorkspaceAppAuth,
   signal: AbortSignal,
@@ -640,14 +667,11 @@ async function fetchHostedWorkspaceAppRegistryOnce(
       signal,
     });
     if (!response.ok) {
-      return workspaceAppAccessUnavailable("registry-http-error", {
-        upstreamStatus: response.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await response.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        response,
+        "registry-http-error",
+        auth.audience,
+      );
     }
     const apps = workspaceAppsFromResponse(
       // coercion-ok: malformed registry JSON is an authorization failure.
@@ -715,14 +739,11 @@ async function claimHostedWorkspaceApp(
     });
     if (signal.aborted) return timedOut();
     if (!claimResponse.ok) {
-      return workspaceAppAccessUnavailable("claim-http-error", {
-        upstreamStatus: claimResponse.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await claimResponse.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        claimResponse,
+        "claim-http-error",
+        auth.audience,
+      );
     }
     const claim = (await claimResponse.json().catch(() => null)) as {
       allowed?: unknown;
@@ -746,14 +767,11 @@ async function claimHostedWorkspaceApp(
     });
     if (signal.aborted) return timedOut();
     if (!refreshedResponse.ok) {
-      return workspaceAppAccessUnavailable("registry-http-error", {
-        upstreamStatus: refreshedResponse.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await refreshedResponse.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        refreshedResponse,
+        "registry-http-error",
+        auth.audience,
+      );
     }
     const refreshedApps = workspaceAppsFromResponse(
       // coercion-ok: malformed registry JSON is an authorization failure.
@@ -774,6 +792,14 @@ async function claimHostedWorkspaceApp(
     );
     return registryFetchFailure(error, auth);
   }
+}
+
+function localAccessFailure(error: unknown): WorkspaceAppAccessUnavailable {
+  return workspaceAppAccessUnavailable(
+    isTransientDatabaseError(error, { source: "database" })
+      ? "local-access-lookup-failed"
+      : "access-record-failed",
+  );
 }
 
 async function localOrganizationAppEnabled(
@@ -808,7 +834,7 @@ async function localOrganizationAppEnabled(
       "[workspace-app-access] local organization app lookup failed",
       workspaceAccessFailureDiagnostic(error),
     );
-    return workspaceAppAccessUnavailable("local-access-lookup-failed");
+    return localAccessFailure(error);
   }
 }
 
@@ -988,10 +1014,8 @@ export async function claimWorkspaceAppForOrganization(
       stage,
       ...workspaceAccessFailureDiagnostic(error),
     });
-    throw new ActionContractError(WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE, {
-      statusCode: 503,
-      errorCode: "workspace_app_access_unavailable",
-    });
+    const failure = workspaceAppAccessFailure(localAccessFailure(error).reason);
+    throw new ActionContractError(failure.message, failure);
   }
 }
 
@@ -1018,7 +1042,7 @@ async function isDispatchWorkspaceAppAccessAllowed(
       "[workspace-app-access] local Dispatch membership lookup failed",
       workspaceAccessFailureDiagnostic(error),
     );
-    return workspaceAppAccessUnavailable("local-access-lookup-failed");
+    return localAccessFailure(error);
   }
 }
 
@@ -1259,6 +1283,6 @@ async function checkWorkspaceAppRowAccess(
       "[workspace-app-access] local access lookup failed",
       workspaceAccessFailureDiagnostic(error),
     );
-    return workspaceAppAccessUnavailable("local-access-lookup-failed");
+    return localAccessFailure(error);
   }
 }

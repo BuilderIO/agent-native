@@ -1245,10 +1245,6 @@ export async function listGrantedDispatchMcpAppsWithStatus(): Promise<{
 export async function listGrantedDispatchMcpApps(): Promise<
   DispatchMcpAccessibleApp[]
 > {
-  return (await listGrantedDispatchMcpAppsWithStatus()).apps;
-}
-
-export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
   const { apps, degradedSources } =
     await listGrantedDispatchMcpAppsWithStatus();
   const unavailable = degradedSources.find(
@@ -1267,6 +1263,11 @@ export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
       errorCode: "workspace_app_access_unavailable",
     });
   }
+  return apps;
+}
+
+export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
+  const apps = await listGrantedDispatchMcpApps();
   return Array.from(new Set(apps.flatMap((app) => safeAppOrigin(app) ?? [])));
 }
 
