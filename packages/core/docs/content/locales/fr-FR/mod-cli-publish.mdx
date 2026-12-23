@@ -7,6 +7,10 @@ description: "La CLI peut transformer un diff Git en mod, le vérifier localemen
 
 Un mod source regroupe une modification du code dans un paquet que d’autres peuvent installer. Utilisez la [compétence `an-mod-publish`](/docs/skills/) ou essayez cet exemple en local.
 
+<Callout tone="warning">
+  `an-mod publish` envoie immédiatement une nouvelle branche sur GitHub sans demander confirmation. Dans un dépôt public, tout le monde peut voir la branche ainsi que le nom et l’adresse e-mail Git du commit. Exécutez d’abord la commande avec `--dry-run`.
+</Callout>
+
 ## Capturer une modification {#capture}
 
 Partez d’une copie de travail sans modifications d’[Excalidraw provenant du catalogue](/docs/mod-cli-install/#source). Ouvrez `packages/excalidraw/locales/en.json`. Remplacez la valeur de `exportImage`, actuellement `Export image...`, par `Export drawing as image...` et enregistrez le fichier. Ne faites pas de commit.

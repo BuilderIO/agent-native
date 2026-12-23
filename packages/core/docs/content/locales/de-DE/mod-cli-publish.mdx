@@ -7,6 +7,10 @@ description: "Die CLI kann aus einem Git-Diff einen Mod erstellen, ihn lokal pr�
 
 Ein Quell-Mod verpackt eine Codeänderung so, dass andere sie installieren können. Verwenden Sie den [Skill `an-mod-publish`](/docs/skills/) oder probieren Sie dieses Beispiel lokal aus.
 
+<Callout tone="warning">
+  `an-mod publish` pusht sofort und ohne Nachfrage einen neuen Branch zu GitHub. In einem öffentlichen Repository sind der Branch sowie Git-Name und E-Mail-Adresse des Commits für alle sichtbar. Führen Sie den Befehl zuerst mit `--dry-run` aus.
+</Callout>
+
 ## Eine Änderung erfassen {#capture}
 
 Beginnen Sie in der [Excalidraw-Kopie aus dem Katalog](/docs/mod-cli-install/#source) mit einem sauberen Checkout. Öffnen Sie `packages/excalidraw/locales/en.json`. Ändern Sie den Wert von `exportImage` von `Export image...` in `Export drawing as image...` und speichern Sie die Datei. Erstellen Sie noch keinen Commit.

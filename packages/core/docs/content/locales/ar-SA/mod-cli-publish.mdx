@@ -7,6 +7,10 @@ description: "تستطيع واجهة سطر الأوامر تحويل فروق 
 
 يجمع تعديل الشيفرة المصدرية تغييرًا برمجيًا في حزمة يمكن للآخرين تثبيتها. استخدم [مهارة `an-mod-publish`](/docs/skills/) أو جرّب هذا المثال محليًا.
 
+<Callout tone="warning">
+  يدفع `an-mod publish` فرعًا جديدًا إلى GitHub فورًا من دون طلب تأكيد. في المستودع العام، يمكن لأي شخص رؤية الفرع واسم Git والبريد الإلكتروني المسجّلين في الإيداع. شغّله أولًا مع `--dry-run`.
+</Callout>
+
 ## تسجيل تغيير واحد {#capture}
 
 ابدأ بـ[نسخة Excalidraw من الكتالوج](/docs/mod-cli-install/#source) من دون تغييرات محلية. افتح `packages/excalidraw/locales/en.json`. غيّر قيمة `exportImage` من `Export image...` إلى `Export drawing as image...` واحفظ الملف. لا تنشئ إيداعًا للتغيير.

@@ -7,6 +7,10 @@ description: "The CLI can turn a Git diff into a mod, check it locally and previ
 
 A source mod packages a code change for others to install. You can use the [`an-mod-publish` skill](/docs/skills/) or try this example locally.
 
+<Callout tone="warning">
+  `an-mod publish` pushes a new branch to GitHub right away, without asking. In a public repository, anyone can see the branch and the Git name and email on its commit. Run it with `--dry-run` first.
+</Callout>
+
 ## Capture one change {#capture}
 
 In the [catalog copy of Excalidraw](/docs/mod-cli-install/#source), start with a clean checkout. Open `packages/excalidraw/locales/en.json`. Change the `exportImage` value from `Export image...` to `Export drawing as image...` and save it. Leave the edit uncommitted.
