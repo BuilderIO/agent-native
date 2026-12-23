@@ -86,7 +86,7 @@ export const designcraft: AppGuide = {
       body: "Yes, .indd and IDML, but check every page. Here the line under the heading is gone, the small labels have pushed the text apart, and the last line has dropped out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
       images: [
         {
-          label: "InDesign",
+          label: "Adobe InDesign",
           src: "/store-preview/guides/indesign/component-page-original.webp",
           alt: "A component list from the booklet in InDesign's own PDF",
           width: 1250,
@@ -144,7 +144,7 @@ export const designcraft: AppGuide = {
       body: "Yes, but ask the shop which kind it takes. **PDF/X-1a is the one that passed.** All 28 pages of this booklet cleared DesignCraft's own check. One open report says it can leave gray or brown bands in pictures with blue gradients, such as skies, so look at those closely. PDF/X-4 failed because some artwork was still in RGB, or screen color. Going by DesignCraft's code, ordinary photos should pass that check, but RGB colors you pick in the layout, or RGB inside a placed PDF, can fail. The Commercial Printing preset adds marks but doesn't set either standard. We haven't sent a file to a press, so ask for a proof.",
       images: [
         {
-          label: "InDesign",
+          label: "Adobe InDesign",
           src: "/store-preview/guides/indesign/export-indesign.webp",
           alt: "InDesign's Export Adobe PDF window, with menus for the preset and the PDF/X standard",
           width: 2200,
