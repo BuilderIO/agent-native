@@ -189,6 +189,27 @@ it("keeps maker windows out of sharing tags and article images", () => {
   }
 });
 
+it("credits both VectorCraft pictures on the translated Illustrator guide", async () => {
+  const { html } = await guide("illustrator", "fr-fr");
+  const section = part(html, "option-vectorcraft");
+  expect(heading(html)).toContain(
+    'href="https://github.com/storytold/vectorcraft"',
+  );
+  expect(section).toContain("/store-preview/apps/vectorcraft-2.webp");
+  expect(section).toContain(
+    'href="https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png"',
+  );
+  expect(section).toContain("VectorCraft contributors");
+});
+
+it("credits Neon Drive once when the review repeats its opening picture", () => {
+  const review = reviewFor("vectorcraft");
+  assert.isDefined(review);
+  const html = render(<StoreReview {...reviewReport(review)} />);
+  expect(html.match(/Neon Drive artwork by/g)).toHaveLength(1);
+  expect(html).toContain('href="/store-preview/apps/CREDITS.txt"');
+});
+
 it("borrows no Store screenshot on a translated guide either", async () => {
   const bareIds = published.flatMap(({ id, original }) =>
     original === "typora" ? [id] : [],

@@ -9,7 +9,10 @@ export function PictureCredit({ src }: { src: string }) {
   if (!credit) return null;
   return (
     <span className="text-sm font-normal">
-      {locale && locale !== "en-US" && credit.prefix === picturePrefix
+      {locale &&
+      locale !== "en-US" &&
+      (credit.prefix === picturePrefix ||
+        src.startsWith("/store-preview/apps/"))
         ? t("templateLanding.assets.imageCredits") + " · "
         : credit.prefix}
       <a href={credit.href} className="underline! underline-offset-4">
