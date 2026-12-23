@@ -37,19 +37,22 @@ export async function stopGroup(pid, { kill = process.kill, ms = 5000 } = {}) {
   };
   const deadline = Date.now() + ms;
   let certain = true;
-  while (Date.now() < deadline) {
-    const state = send(0);
-    if (state === "gone") {
-      for (let i = 0; i < 5; i++) {
-        await delay(50);
-        if (send(0) !== "gone") return "uncertain";
-      }
-      return certain ? "gone" : "uncertain";
-    }
-    if (state === "unknown" || send("SIGKILL") === "unknown") certain = false;
+  let state = send(0);
+  while (state !== "gone") {
+    if (state === "there") state = send("SIGKILL");
+    if (state === "unknown") certain = false;
+    if (state === "gone") break;
+    if (Date.now() >= deadline) return "uncertain";
     await delay(50);
+    state = send(0);
   }
-  return "uncertain";
+  // From here on only look, never signal.
+  for (let i = 0; i < 5; i++) {
+    if (Date.now() >= deadline) return "uncertain";
+    await delay(50);
+    if (send(0) !== "gone") return "uncertain";
+  }
+  return certain ? "gone" : "uncertain";
 }
 
 export async function guarded(
