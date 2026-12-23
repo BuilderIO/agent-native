@@ -1,1 +1,1 @@
-export { default, loader, meta } from "./apps.mods.$slug";
+export { clientLoader, default, loader, meta } from "./apps.mods.$slug";

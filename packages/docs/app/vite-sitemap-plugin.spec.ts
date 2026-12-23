@@ -15,7 +15,7 @@ import {
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
-import { socialCards } from "../scripts/social-cards";
+import { socialCardPaths, socialCards } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
 import { alternatives } from "./components/store-site/store-alternatives-data";
@@ -81,13 +81,7 @@ describe("docs agent web generation", () => {
     const manifest = fs.existsSync(manifestFile)
       ? JSON.parse(fs.readFileSync(manifestFile, "utf8"))
       : undefined;
-    for (const { path: page } of pages) {
-      if (
-        !/^\/(?:apps\/(?:(?:mods|store|reviews)\/[^/]+|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
-          page,
-        )
-      )
-        continue;
+    for (const page of socialCardPaths(pages)) {
       const card = cards.get(page);
       if (!card) throw new Error("Missing card for " + page);
       if (!card.pictures) {

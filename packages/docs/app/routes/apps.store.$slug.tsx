@@ -23,14 +23,21 @@ import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import { SITE_URL } from "../seo";
 
-export function loader({
+export function clientLoader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const app = apps.find((a) => a.id === params.slug);
   if (!app || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  const page = storeAppPage(app);
-  return { app, card: page.listed ? socialCard(page.path) : undefined };
+  return { app };
+}
+
+export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
+  const result = clientLoader(args);
+  if (!("app" in result)) return result;
+  const page = storeAppPage(result.app);
+  const card = page.listed ? socialCard(page.path) : undefined;
+  return { ...result, ...(card && { card }) };
 }
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,

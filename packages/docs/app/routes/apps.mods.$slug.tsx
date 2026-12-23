@@ -26,13 +26,20 @@ import type enUS from "../i18n/en-US";
 import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 
-export function loader({
+export function clientLoader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const mod = publicMod(params.slug);
   if (!mod || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { mod, card: socialCard(storeModPath(mod)) };
+  return { mod };
+}
+
+export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
+  const result = clientLoader(args);
+  if (!("mod" in result)) return result;
+  const card = socialCard(storeModPath(result.mod));
+  return { ...result, ...(card && { card }) };
 }
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,

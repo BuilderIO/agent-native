@@ -74,8 +74,8 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
     const image =
-      slug === "amplitude"
-        ? agentNativeSocialImageUrl("Best free Amplitude alternatives")
+      slug === "amplitude" || slug === "google-calendar"
+        ? agentNativeSocialImageUrl(page.title.replace(/ in 20\d\d$/, ""))
         : site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=test";
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
@@ -111,7 +111,9 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": slug === "amplitude" ? "image/png" : "image/jpeg",
+      "og:image:type": image.includes("og-image.png")
+        ? "image/png"
+        : "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
       // oracle-change: The new cards lead with the guide title, including the alternatives index.

@@ -1,15 +1,19 @@
 import { data, useLoaderData, type MetaFunction } from "react-router";
 
 import { FrameworkPage } from "../components/store-site/store-framework";
-import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import {
+  storeRequestEnabled,
+  storePageLoader,
+} from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
 import { socialCard } from "../lib/social-card.server";
 import { storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
+export const clientLoader = storePageLoader;
 export function loader({ request }: { request: Request }) {
-  return storeRequestEnabled(request)
-    ? { card: socialCard("/framework/") }
-    : data(null, { status: 404 });
+  if (!storeRequestEnabled(request)) return data(null, { status: 404 });
+  const card = socialCard("/framework/");
+  return { ...(card && { card }) };
 }
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   !loaderData

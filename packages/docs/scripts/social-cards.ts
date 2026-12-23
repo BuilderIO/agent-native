@@ -32,13 +32,18 @@ import {
 import { byApp } from "../app/components/store-site/store-palettes";
 import en from "../app/i18n/en-US";
 
-// Remove an id when its replacement screenshots are published.
-const textOnlyIds = new Set([
-  "posthog",
-  "appflowy-export-markdown",
-  "excalidraw-tidy-diagram",
-  "excalidraw-select-branch",
-  "mailspring-split-inbox",
+// Remove a key when its replacement screenshots are published.
+const textOnlyKeys = new Set([
+  "apps/posthog",
+  "apps/plannotator",
+  "apps/calendar",
+  "mods/posthog-pin-baseline",
+  "mods/posthog-rotate-dashboards",
+  "mods/calendar-meeting-briefs",
+  "mods/appflowy-export-markdown",
+  "mods/excalidraw-tidy-diagram",
+  "mods/excalidraw-select-branch",
+  "mods/mailspring-split-inbox",
 ]);
 const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "lightcraft"];
 const frameworkPicture = "/store-preview/framework/chat-dark.webp";
@@ -67,15 +72,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
           " alternative"
         : listingText(app.id, en.store).summary,
       icon: appIcon(app),
-      pictures: textOnlyIds.has(app.id) ? null : [picture(app.id)],
+      pictures: textOnlyKeys.has("apps/" + app.id) ? null : [picture(app.id)],
       glow: byApp[app.id]?.style["--night-c"],
     };
   }
   for (const mod of mods) {
     if (!publicMod(mod.id)) continue;
     const { app, name, path } = storeModPage(mod);
-    const src =
-      textOnlyIds.has(app.id) || textOnlyIds.has(mod.id) ? null : modImage(mod);
+    const src = textOnlyKeys.has("mods/" + mod.id) ? null : modImage(mod);
     if (src === undefined) throw new Error("Missing picture for " + path);
     yield {
       path,
@@ -100,7 +104,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       title,
       subtitle,
       icon: appIcon(app),
-      pictures: textOnlyIds.has(review.id)
+      pictures: textOnlyKeys.has("apps/" + review.id)
         ? null
         : [listed ? picture(listed.id) : review.window.src],
       glow: byApp[review.id]?.style["--night-c"],
@@ -111,20 +115,22 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       ? [guide.cover, ...guide.apps]
       : alternatives.map((item) => item.cover);
     const allowed = [...new Set(candidates)].filter(
-      (app) => !textOnlyIds.has(app.id),
+      (app) => !textOnlyKeys.has("apps/" + app.id),
     );
     const cover = allowed[0];
+    const names = allowed.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);
     yield {
       path: guide?.path ?? alternativesPath,
       key: guide?.slug ?? "index",
-      title: comparisonPage("en-US", en, guide).title.replace(/ in 2027$/, ""),
-      subtitle: cover
-        ? allowed
-            .slice(0, 2)
-            .map((app) => app.name)
-            .join(", ") + " and more"
-        : undefined,
+      title: comparisonPage("en-US", en, guide).title.replace(
+        / in 20\d\d$/,
+        "",
+      ),
+      subtitle:
+        allowed.length > 2
+          ? names.join(", ") + " and more"
+          : names.join(" and ") || undefined,
       icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
       pictures: cover ? [picture(cover.id)] : null,
       glow: cover ? byApp[cover.id]?.style["--night-c"] : undefined,
@@ -145,4 +151,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     title: "The framework\nfor apps that\nadapt to\nevery user",
     pictures: [frameworkPicture],
   };
+}
+
+export function socialCardPaths(pages: readonly { path: string }[]) {
+  return pages
+    .map((page) => page.path)
+    .filter((path) =>
+      /^\/(?:apps\/(?:(?:mods|store|reviews)\/[^/]+|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+        path,
+      ),
+    );
 }

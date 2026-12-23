@@ -1,15 +1,24 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  rmSync,
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { agentNativeSocialImageUrl } from "../app/seo";
+import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
-import { socialCards } from "./social-cards";
+import { socialCardPaths, socialCards } from "./social-cards";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
 const folder = "/store-preview/social/";
 const output = join(publicDir, folder);
+// Do not republish obsolete artwork from a previous build.
+rmSync(output, { recursive: true, force: true });
 const read = (src: string) => readFileSync(join(publicDir, src.split("?")[0]));
 const manifest: Record<string, string> = {};
 const start = performance.now();
@@ -41,6 +50,9 @@ for (const card of socialCards(publicDir)) {
       cause: error,
     });
   }
+}
+for (const path of socialCardPaths(buildAgentWebPages(root))) {
+  if (!manifest[path]) throw new Error("Missing social card for " + path);
 }
 // Keep old comparison links alive while their new shares use the text endpoint.
 for (const key of retiredComparisons) {
