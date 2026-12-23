@@ -737,6 +737,8 @@ const jaJP = {
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
     browseAll: "すべてのアプリを見る",
     mods: "無料のモッド",
+    framework:
+      "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
     download: "macOS版をダウンロード",
     apps: "アプリ",
     intro: "無料のオープンソースアプリを探しましょう。",
@@ -1012,142 +1014,6 @@ const jaJP = {
     feedbackPlaceholder:
       "この Docs エラーの直前に起きたことを説明してください。",
     openGitHubIssue: "GitHub issue を開く",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native：エージェントも使えるアプリのための React フレームワーク",
-    title: "エージェントも使えるアプリのための React フレームワーク",
-    intro:
-      "アプリにできることを、TypeScript で一度だけ書きます。ボタン、内蔵のエージェントチャット、Claude、ChatGPT、ターミナルのすべてが、その同じコードを実行します。サインインとデータベースは最初から用意されています。",
-    start: "はじめる",
-    copyPrompt: "コーディングエージェント用のプロンプトをコピー",
-    existingShort: "すでに Next.js アプリをお持ちですか？",
-    license: "無料のオープンソース",
-    actionTitle: "1 つのアクションに、6 つの実行方法",
-    actionBody:
-      "アクションとは、アプリにできることの 1 つです。誰が実行できるか、いつ人に確認するかをアクションに書いておけば、どこから実行しても同じように守られます。ほかの方法も選んで見てみましょう。",
-    surfaces: {
-      ui: "UI",
-      chat: "エージェントチャット",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "ボタンから実行",
-      chat: "アプリのエージェントが実行",
-      http: "どんなスクリプトやサービスからも呼び出せる",
-      mcp: "Claude、ChatGPT、Codex、Cursor から使える",
-      a2a: "別のアプリのエージェントが依頼できる",
-      cli: "ターミナルから実行",
-    },
-    surfaceBody: {
-      ui: "フック 1 つで、どの React コンポーネントからもアクションを呼び出せます。型はスキーマから決まり、完了すると表も更新されます。",
-      chat: "新しいアプリにはエージェントチャットが付いていて、アクションがその道具になります。この返金は 100 ドルを超えるため、いったん止まって先に確認します。",
-      http: "アクションごとにアドレスが付きます。同じスキーマと、同じサインインの確認が適用されます。",
-      mcp: "アプリを公開したら接続し、見せるアクションを選びます。この返金は 100 ドルを超えるため、承認用のリンクが返されます。",
-      a2a: "エージェントがふつうの言葉で頼むと、あなたのアプリのエージェントがどのアクションを実行するか判断します。",
-      cli: "テストや、Claude Code などのコーディングエージェントに便利です。100 ドルを超える返金では、人が確認するまで止まります。",
-    },
-    reply: "応答",
-    toolCall: "Claude からのリクエスト",
-    chatAlt:
-      "注文の表があるアプリ。横のチャットで Marcus に 240 ドルを返金するよう頼まれ、エージェントが「Approve」と「Deny」のボタンを出して待っています。",
-    tableAlt:
-      "注文の表。Priya Shah のキャンプ用コンロは返金済みになっていて、その下の注文には返金ボタンがあります。",
-    includedTitle: "新しいアプリに最初から入っているもの",
-    includedBody: "ふつうは、ライブラリを 1 つずつ自分で追加するものです。",
-    included: {
-      chat: "エージェントチャット",
-      chatBody:
-        "返答は順に表示され、結果は表やグラフになります。注意が必要な操作は、あなたの OK を待ちます。",
-      screen: "ページが見えるエージェント",
-      screenBody:
-        "今どのページのどの項目を見ているかを把握していて、変更はすぐ画面に反映されます。",
-      signIn: "サインイン、チーム、共有",
-      signInBody: "アカウント、組織、役割、共有リンク。",
-      database: "PostgreSQL データベース",
-      databaseBody:
-        "何もインストールせずに、自分のコンピューターで動きます。公開するときはホスト型のものを使います。",
-      schedules: "自動で進む作業",
-      schedulesBody:
-        "エージェントは、決まった時刻やアプリで何かが起きたときに動き始められます。",
-      coding: "コーディングエージェント向けのメモ",
-      codingBody:
-        "Claude Code、Codex、Cursor は、変更する前にアプリの作りを読めます。",
-    },
-    compareTitle: "Agent-Native と Next.js、どちらを選ぶ？",
-    compareBody:
-      "どちらもフルスタックの React フレームワークです。どちらでもエージェントは作れますが、Agent-Native ではその部分がすでにできています。",
-    compare: {
-      call: "ボタンが実行するコード",
-      callOurs: "アクションと、型付きの React フック",
-      callNext: "Server Actions",
-      agents: "同じコードをエージェント、MCP、ターミナルでも使う",
-      agentsOurs: "付属",
-      agentsNext: "AI SDK と MCP アダプターなどを自分で追加",
-      chat: "アプリ内のエージェントチャット",
-      chatOurs: "付属（承認とライブ更新に対応）",
-      chatNext: "自分で作る",
-      signIn: "サインイン",
-      signInOurs: "付属（チームと共有に対応）",
-      signInNext: "ライブラリを追加",
-      database: "データベース",
-      databaseOurs: "PostgreSQL を設定済み",
-      databaseNext: "自分で選んで接続",
-      server: "Server Components、画像とキャッシュの機能",
-      serverOurs: "なし",
-      serverNext: "付属",
-      age: "実績",
-      ageOurs: "新しく、まだバージョン 1.0 未満",
-      ageNext: "長年の実績と、とても大きなコミュニティ",
-    },
-    otherTitle: "ほかを選んだほうがよいとき",
-    otherBody:
-      "ブログ、ドキュメント、マーケティングサイトには Astro か Next.js を選びましょう。Server Components や画像とキャッシュの機能が必要なとき、またはアプリでエージェントにしてもらうことが特にないときは、Next.js が向いています。",
-    existingTitle: "すでに Next.js アプリをお持ちですか？",
-    existingBody:
-      "そのまま使い、アクションだけを追加できます。フック、HTTP API、MCP、CLI が使えます。チャット、サインイン、ライブ更新は含まれません。Vite、SvelteKit、Vue、SolidStart でも使えます。",
-    existingLink: "アプリにアクションを追加する",
-    stackTitle: "使い慣れたツールでできています",
-    stackBody:
-      "ふつうの React と TypeScript です。手持ちのコンポーネントや npm パッケージがそのまま使え、コードはすべてあなたのものです。",
-    stack: {
-      ui: "ページと UI",
-      server: "ビルドとサーバー",
-      data: "データ",
-      signIn: "サインイン",
-      model: "モデルは自由に選べます",
-      modelBody: "Anthropic、OpenAI、Google など",
-      database: "データベースは自由に選べます",
-      databaseBody: "Neon、Supabase、Amazon RDS、そのほかの PostgreSQL",
-      host: "ホストは自由に選べます",
-      hostBody: "Vercel、Netlify、Cloudflare、AWS、Docker、Node.js",
-    },
-    builtTitle: "Agent-Native で作られたアプリ",
-    builtBody:
-      "私たちがこのフレームワークで作りました。開いて見てみてください。",
-    designBody: "AI エージェントと作るインタラクティブなプロトタイプ。",
-    live: "公開中",
-    early: "早期ビルド",
-    startTitle: "アプリを作り始める",
-    startBody:
-      "数分で、サインイン、データベース、エージェントチャットのそろったアプリが自分のコンピューターで動きます。",
-    withTerminal: "ターミナルで",
-    withTerminalNote: "Node.js 22.22 以降と pnpm が必要です。",
-    withAgent: "またはコーディングエージェントに頼む",
-    prompt:
-      "https://www.agent-native.com/docs/create-with-an-agent/ に従って Agent-Native アプリを作成し、起動してください。そのあと、何をするアプリにしたいかを私に聞いて、一緒に作ってください。",
-    withAgentNote:
-      "Claude Code、Codex、Cursor など、コマンドを実行できるエージェントに貼り付けてください。",
-    linkStart: "はじめに",
-    linkDeploy: "公開する",
-    copy: "コピー",
-    otherWays:
-      "自分で作らなくても大丈夫です。無料のオープンソースアプリを入手したり、Mod でアプリの動きを変えたりできます。",
-    browseApps: "アプリを見る",
-    browseMods: "Mod を見る",
   },
   home: {
     hero: {
@@ -1493,12 +1359,89 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
+    hero: {
+      title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
+      bodyLine1:
+        "Mod を使えば、誰もがアプリのどの部分でも自分好みに変えられます。",
+      bodyLine2: "好きな LLM を持ち込んで、どこにでもデプロイできます。",
+      tryAnApp: "アプリを試す",
+    },
     install: {
       copyCommand: "インストールコマンドをコピー",
+    },
+    mods: {
+      title: "Mod で何でも自分好みに",
+      body: "アプリのコードを共有すれば、誰でも見た目や配置を変えたり、あなたが思いつかなかった機能を追加したりできます。やりたいことを AI エージェントに伝えるか、ほかの人が作った Mod を追加するだけです。Mod はアプリのコードそのものを変えるので、どの部分でも変えられます。",
+      link: "Mod の作り方",
+      original: "元のカレンダーアプリ",
+      versions: {
+        family: "家族向けのカレンダー",
+        freelancer: "フリーランス向けのカレンダー",
+        day: "1 日ずつ見るカレンダー",
+      },
+    },
+    actions: {
+      title: "1 つの Action があらゆる面を動かす",
+      bodyLine1: "defineAction() で機能を一度だけ定義します。",
+      bodyLine2:
+        "エージェント、UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
+      diagramAlt:
+        "1 つの Action が UI、MCP、Agent チャット、A2A、HTTP API、CLI を動かす",
+    },
+    builtIn: {
+      title: "エージェントに必要なものすべて",
+      body: "UI、コンテキスト、データ、権限、インフラが、あらかじめ連携されています。",
+      pillars: {
+        screens: {
+          title: "本格的なアプリ UI",
+          body: "ユーザーに、閲覧・編集・レビューのための使い慣れた画面を提供します。",
+        },
+        agentChat: {
+          title: "組み込みの agent チャット",
+          body: "同じ UI で、作業を任せたり質問したり結果を確認したりできます。",
+        },
+        sharedState: {
+          title: "共有アプリケーション状態",
+          body: "agent はユーザーが表示、選択、編集している内容を把握します。",
+        },
+        sharedSql: {
+          title: "共有 PostgreSQL データ",
+          body: "ユーザーと agent は同じ信頼できるデータソースを読み書きします。",
+        },
+        skillsMemory: {
+          title: "Skills と memory",
+          body: "agent に再利用可能な専門知識と永続的なコンテキストを与えます。",
+        },
+        automations: {
+          title: "自動化",
+          body: "スケジュールやイベントに応じて agent の作業を自動実行します。",
+        },
+        agentTeams: {
+          title: "Agent チーム",
+          body: "同じワークスペース内、または接続された agent 間で専門の agent に作業を任せられます。",
+        },
+        auth: {
+          title: "認証と組織",
+          body: "サインイン、ユーザーアカウント、組織メンバーシップが組み込まれています。",
+        },
+        sharing: {
+          title: "共有と権限",
+          body: "共有したものを誰が閲覧、コメント、編集、管理できるかを制御します。",
+        },
+      },
+    },
+    stack: {
+      title: "独自のスタックを持ち込む",
+      body: "Agent-Native はオープンソースの TypeScript です。モデル、PostgreSQL データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
+      integrations: "すべての連携を見る",
     },
     showcase: {
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",
+    },
+    bottomCta: {
+      title: "最初のアプリを作る",
+      body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
       tagline: "アプリは、あなたに合わせるべきだ。",
