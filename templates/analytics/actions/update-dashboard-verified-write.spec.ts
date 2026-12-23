@@ -590,10 +590,17 @@ describe("update-dashboard verified writes", () => {
     );
 
     it("rejects invalid columns in an ops save before writing", async () => {
+      const current = {
+        kind: "sql",
+        updatedAt: "v1",
+        config: dashboard([pivotPanel()]),
+      };
+      mocks.getDashboard.mockResolvedValue(current);
       await expect(
         updateDashboard.run(
           {
             dashboardId: "growth",
+            expectedUpdatedAt: current.updatedAt,
             ops: [
               {
                 op: "set",
