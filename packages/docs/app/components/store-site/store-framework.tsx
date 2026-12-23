@@ -1,16 +1,14 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
-  IconArrowDown,
-  IconArrowRight,
-  IconBuilding,
   IconCheck,
+  IconCode,
   IconCopy,
   IconDatabase,
+  IconEye,
   IconLogin2,
-  IconMessageCircle,
+  IconMessage,
   IconRepeat,
-  IconShare2,
 } from "@tabler/icons-react";
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -20,262 +18,116 @@ import { sitePathForLocale } from "../docs-locale";
 import { Button } from "../website-redesign/ds/button";
 import { copyText } from "../website-redesign/ds/clipboard";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { ActionDiagram, Code } from "./framework-action";
 import { storeMuted, storePanel } from "./store-browse";
 import { listingText } from "./store-listing-copy";
 import { palette, type TileTheme } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
-import {
-  FeatureCard,
-  promoGrid,
-  smallerCopies,
-  StoreScreenshot,
-} from "./store-tiles";
+import { FeatureCard } from "./store-tiles";
 
 const art = "/store-preview/framework/";
 const startId = "start";
 const installCommand = "npx @agent-native/core@latest create my-app";
-const shotFrame =
-  "border border-solid border-[var(--b-border-default)] shadow-xl";
+const github = "https://github.com/BuilderIO/agent-native";
 const sectionTitle =
-  "m-0 text-balance text-[clamp(26px,2.6vw,36px)] font-medium leading-[1.1] tracking-[-0.035em]";
+  "m-0 text-balance text-[clamp(28px,3vw,42px)] font-medium leading-[1.08] tracking-[-0.035em]";
+const textLink = "font-medium underline underline-offset-4 hover:opacity-75";
 
 const paint = (
   swatch: Omit<TileTheme, "finish">,
   finish: TileTheme["finish"],
 ): TileTheme => ({ ...swatch, finish });
 
-const cardSize = {
-  before: { width: 594, height: 250 },
-  after: { width: 900, height: 528 },
-};
-
-function Picture({
-  name,
-  width,
-  height,
-  sizes,
-  alt,
-  hero = false,
-  className = "",
-}: {
-  name: string;
-  width: number;
-  height: number;
-  sizes: string;
-  alt: string;
-  hero?: boolean;
-  className?: string;
-}) {
-  const src = art + name + ".webp";
-  return (
-    <StoreScreenshot
-      hero={hero}
-      fetchPriority={hero ? "high" : undefined}
-      src={src}
-      srcSet={smallerCopies(src, width)}
-      sizes={sizes}
-      width={width}
-      height={height}
-      alt={alt}
-      className={`block h-auto w-full ${className}`}
-    />
-  );
+function useCopied() {
+  const [copied, setCopied] = useState(false);
+  return {
+    copied,
+    copy: (text: string, onCopy: () => void) =>
+      void copyText(text).then((ok) => {
+        if (!ok) return;
+        setCopied(true);
+        onCopy();
+        setTimeout(() => setCopied(false), 2000);
+      }),
+  };
 }
 
 function Hero() {
   const t = useT();
   const { locale } = useLocale();
+  const command = useCopied();
+  const prompt = useCopied();
+  const CommandIcon = command.copied ? IconCheck : IconCopy;
   return (
-    <div className="grid items-center gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <div className="flex flex-col items-start gap-5">
-        <h1 className="m-0 text-balance text-[clamp(42px,5.4vw,76px)] font-medium leading-[1.05] tracking-[-0.04em]">
-          {t("frameworkPage.title")}
-        </h1>
-        <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug text-[var(--b-text-secondary)]">
-          {t("frameworkPage.intro")}
-        </p>
-        <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug">
-          {t("frameworkPage.audience")}
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Button
-            variant="cta"
-            icon={null}
-            href={`#${startId}`}
-            onClick={() => {
-              trackEvent("click_get_started", { location: "hero" });
-              sendAhrefsEvent("hero_get_started_click");
-            }}
-          >
-            {t("frameworkPage.start")}
-          </Button>
-          <Button
-            variant="secondary"
-            href={sitePathForLocale("/docs/getting-started", locale)}
-          >
-            {t("common.readDocs")}
-          </Button>
-        </div>
+    <div className="flex flex-col items-center gap-6 text-center">
+      <h1 className="m-0 max-w-[24ch] text-balance text-[clamp(38px,4.8vw,66px)] font-medium leading-[1.04] tracking-[-0.045em]">
+        {t("frameworkPage.title")}
+      </h1>
+      <p className="m-0 max-w-[66ch] text-balance text-lg leading-relaxed text-[var(--b-text-secondary)]">
+        {t("frameworkPage.intro")}
+      </p>
+      <div className="flex max-w-full flex-wrap items-stretch justify-center gap-3">
+        <Button
+          variant="cta"
+          icon={null}
+          href={sitePathForLocale("/docs/getting-started", locale)}
+          onClick={() => {
+            trackEvent("click_get_started", { location: "hero" });
+            sendAhrefsEvent("hero_get_started_click");
+          }}
+        >
+          {t("frameworkPage.start")}
+        </Button>
+        <button
+          type="button"
+          aria-label={t("homepage.install.copyCommand")}
+          onClick={() =>
+            command.copy(installCommand, () => {
+              trackEvent("copy_install_command", { command: installCommand });
+              sendAhrefsEvent("hero_npx_copy_click");
+            })
+          }
+          className="flex min-h-11 max-w-full cursor-pointer items-center gap-3 rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-2 font-[family-name:var(--b-font-mono)] text-sm text-[var(--b-text-primary)] hover:border-[var(--b-text-secondary)] max-sm:text-xs"
+        >
+          <span dir="ltr" className="[overflow-wrap:anywhere]">
+            {installCommand}
+          </span>
+          <CommandIcon size={16} aria-hidden className="shrink-0" />
+          <span className="sr-only" aria-live="polite">
+            {command.copied ? t("common.copied") : ""}
+          </span>
+        </button>
       </div>
-      <figure className="m-0 flex flex-col gap-3">
-        <div dir="ltr" className="relative pb-8 ps-[22.5%]">
-          <Picture
-            hero
-            name="orders"
-            width={1920}
-            height={1046}
-            sizes="(min-width: 1024px) 510px, 72vw"
-            alt={t("frameworkPage.ordersAlt")}
-            className={`rounded-xl ${shotFrame}`}
-          />
-          <div className="absolute bottom-0 start-0 w-[24%]">
-            <Picture
-              hero
-              name="orders-phone"
-              width={780}
-              height={1500}
-              sizes="(min-width: 1024px) 155px, 24vw"
-              alt={t("frameworkPage.ordersPhoneAlt")}
-              className={`rounded-[clamp(10px,1.4vw,18px)] ${shotFrame}`}
-            />
-          </div>
-        </div>
-        <figcaption className="text-end text-sm">
-          {t("frameworkPage.ordersCaption")}
-        </figcaption>
-      </figure>
+      <p className="m-0 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px] text-[var(--b-text-secondary)]">
+        <button
+          type="button"
+          onClick={() =>
+            prompt.copy(t("frameworkPage.prompt"), () =>
+              trackEvent("copy_framework_prompt", { location: "hero" }),
+            )
+          }
+          className={`cursor-pointer border-0 bg-transparent p-0 text-[var(--b-text-primary)] ${textLink}`}
+        >
+          <span aria-live="polite">
+            {t(prompt.copied ? "common.copied" : "frameworkPage.copyPrompt")}
+          </span>
+        </button>
+        <Link
+          to={sitePathForLocale("/docs/actions-package-next", locale)}
+          className="text-[var(--b-text-secondary)] underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+        >
+          {t("frameworkPage.existingShort")}
+        </Link>
+        <a
+          href={github}
+          className="text-[var(--b-text-secondary)] underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+        >
+          {t("frameworkPage.license")}
+        </a>
+      </p>
     </div>
-  );
-}
-
-function WayCard({
-  to,
-  theme,
-  title,
-  body,
-  children,
-}: {
-  to: string;
-  theme: TileTheme;
-  title: string;
-  body: string;
-  children: ReactNode;
-}) {
-  const here = to.startsWith("#");
-  const Arrow = here ? IconArrowDown : IconArrowRight;
-  const className =
-    "store-poster group flex h-full flex-col overflow-hidden rounded-2xl no-underline hover:no-underline";
-  const inside = (
-    <>
-      <span className="flex flex-col gap-1.5 p-6 pb-5">
-        <span className="flex items-center justify-between gap-3 text-2xl font-bold leading-tight tracking-[-0.035em]">
-          {title}
-          <Arrow
-            size={22}
-            aria-hidden
-            className={`shrink-0 motion-safe:transition-transform ${here ? "motion-safe:group-hover:translate-y-1" : "motion-safe:group-hover:translate-x-1 rtl:rotate-180"}`}
-          />
-        </span>
-        <span className="text-pretty text-[15px] leading-snug">{body}</span>
-      </span>
-      <span className="mx-6 mt-auto block aspect-[2/1] overflow-hidden rounded-t-lg shadow-[0_9px_24px_#0003]">
-        {children}
-      </span>
-    </>
-  );
-  return here ? (
-    <a
-      href={to}
-      data-art={theme.finish}
-      style={theme.style}
-      className={className}
-    >
-      {inside}
-    </a>
-  ) : (
-    <Link
-      data-an-prefetch="viewport"
-      to={to}
-      data-art={theme.finish}
-      style={theme.style}
-      className={className}
-    >
-      {inside}
-    </Link>
-  );
-}
-
-function Ways() {
-  const t = useT();
-  const path = useStorePath();
-  const sizes = "(min-width: 768px) 30vw, 90vw";
-  const crop = "block size-full object-cover object-top";
-  return (
-    <Section
-      title={t("frameworkPage.waysTitle")}
-      body={t("frameworkPage.waysBody")}
-    >
-      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
-        <li>
-          <WayCard
-            to={path("/apps")}
-            theme={paint(palette.teal, "sorbet")}
-            title={t("frameworkPage.appsTitle")}
-            body={t("frameworkPage.appsBody")}
-          >
-            <StoreScreenshot
-              hero
-              src="/store-preview/apps/photocraft-960.webp"
-              srcSet={smallerCopies(
-                "/store-preview/apps/photocraft.webp",
-                1920,
-              )}
-              sizes={sizes}
-              alt=""
-              className={crop}
-            />
-          </WayCard>
-        </li>
-        <li>
-          <WayCard
-            to={path("/apps/mods")}
-            theme={paint(palette.purple, "aurora")}
-            title={t("frameworkPage.modsTitle")}
-            body={t("frameworkPage.modsBody")}
-          >
-            <StoreScreenshot
-              hero
-              src="/store-preview/mods/photocraft-darkroom-after-960.webp"
-              srcSet={smallerCopies(
-                "/store-preview/mods/photocraft-darkroom-after.webp",
-                1920,
-              )}
-              sizes={sizes}
-              alt=""
-              className={crop}
-            />
-          </WayCard>
-        </li>
-        <li>
-          <WayCard
-            to={`#${startId}`}
-            theme={paint(palette.gold, "ribbon")}
-            title={t("frameworkPage.buildTitle")}
-            body={t("frameworkPage.buildBody")}
-          >
-            <StoreScreenshot
-              hero
-              src={art + "orders-close-960.webp"}
-              srcSet={smallerCopies(art + "orders-close.webp", 1264)}
-              sizes={sizes}
-              alt=""
-              className={crop}
-            />
-          </WayCard>
-        </li>
-      </ul>
-    </Section>
   );
 }
 
@@ -312,144 +164,226 @@ function Section({
   );
 }
 
-function Ask({ children }: { children: ReactNode }) {
+const included = [
+  ["chat", IconMessage],
+  ["screen", IconEye],
+  ["signIn", IconLogin2],
+  ["database", IconDatabase],
+  ["schedules", IconRepeat],
+  ["coding", IconCode],
+] as const;
+
+function Included() {
+  const t = useT();
   return (
-    <p className="m-0 w-fit max-w-full self-end rounded-[20px] rounded-ee-md bg-[#2563eb] px-4 py-2.5 text-pretty text-base font-medium leading-snug text-white">
-      {children}
-    </p>
+    <Section
+      title={t("frameworkPage.includedTitle")}
+      body={t("frameworkPage.includedBody")}
+    >
+      <ul className="m-0 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {included.map(([key, Icon]) => (
+          <li
+            key={key}
+            className="flex flex-col gap-2 border-t border-solid border-[var(--b-border-default)] pt-5 pb-8"
+          >
+            <Icon size={24} stroke={1.75} aria-hidden />
+            <h3 className="m-0 mt-2 text-lg font-semibold tracking-[-0.015em]">
+              {t(`frameworkPage.included.${key}`)}
+            </h3>
+            <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+              {t(`frameworkPage.included.${key}Body`)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
-function ChangeOnce() {
+const nextDocs = "https://nextjs.org/docs/app/";
+const compared = [
+  ["call", nextDocs + "getting-started/mutating-data"],
+  ["agents", "https://github.com/vercel-labs/mcp-handler"],
+  ["chat"],
+  ["signIn", nextDocs + "guides/authentication"],
+  ["database"],
+  ["server", nextDocs + "getting-started/server-and-client-components"],
+  ["age"],
+] as const;
+
+function Compare() {
   const t = useT();
-  const theme = paint(palette.rose, "silk");
+  const { locale } = useLocale();
+  const cell =
+    "border-t border-solid border-[var(--b-border-default)] py-4 pe-5 text-start align-top text-pretty text-base leading-snug";
   return (
     <Section
-      title={t("frameworkPage.changeTitle")}
-      body={t("frameworkPage.changeBody")}
+      title={t("frameworkPage.compareTitle")}
+      body={t("frameworkPage.compareBody")}
     >
-      <div
-        data-art={theme.finish}
-        style={theme.style}
-        className="store-poster grid items-center gap-x-10 gap-y-8 overflow-hidden rounded-2xl p-6 sm:p-9 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
-      >
-        <div className="flex flex-col gap-6">
-          <Ask>{t("frameworkPage.changeAsk")}</Ask>
-          <div className="grid grid-cols-2 items-end gap-4 lg:grid-cols-1">
-            {(["before", "after"] as const).map((step) => (
-              <figure key={step} className="m-0 flex flex-col gap-2">
-                <figcaption className="text-sm font-semibold">
-                  {t(`frameworkPage.${step}`)}
-                </figcaption>
-                <Picture
-                  name={`order-${step}`}
-                  {...cardSize[step]}
-                  sizes="(min-width: 1024px) 340px, 44vw"
-                  alt={t(`frameworkPage.${step}Alt`)}
-                  className="drop-shadow-xl"
-                />
-              </figure>
-            ))}
-          </div>
+      <table className="w-full border-collapse max-sm:block">
+        <thead className="max-sm:sr-only">
+          <tr>
+            <td className="w-[32%] pb-3" />
+            <th scope="col" className="w-[34%] pb-3 text-start font-semibold">
+              Agent-Native
+            </th>
+            <th scope="col" className="pb-3 text-start font-semibold">
+              Next.js
+            </th>
+          </tr>
+        </thead>
+        <tbody className="max-sm:block">
+          {compared.map(([key, href]) => {
+            const next = t(`frameworkPage.compare.${key}Next`);
+            return (
+              <tr
+                key={key}
+                className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4"
+              >
+                <th
+                  scope="row"
+                  className={`${cell} font-normal text-[var(--b-text-secondary)] max-sm:col-span-2 max-sm:pb-1.5 max-sm:text-sm`}
+                >
+                  {t(`frameworkPage.compare.${key}`)}
+                </th>
+                <td
+                  className={`${cell} font-medium max-sm:border-t-0 max-sm:pt-0`}
+                >
+                  <Name>Agent-Native</Name>
+                  {t(`frameworkPage.compare.${key}Ours`)}
+                </td>
+                <td className={`${cell} max-sm:border-t-0 max-sm:pt-0`}>
+                  <Name>Next.js</Name>
+                  {href ? (
+                    <a
+                      href={href}
+                      className="underline decoration-[var(--b-border-default)] underline-offset-4 hover:decoration-current"
+                    >
+                      {next}
+                    </a>
+                  ) : (
+                    next
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <div className="grid gap-x-12 gap-y-8 pt-2 md:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <h3 className="m-0 text-xl font-semibold tracking-[-0.02em]">
+            {t("frameworkPage.otherTitle")}
+          </h3>
+          <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+            {t("frameworkPage.otherBody")}
+          </p>
+          <p className="m-0 flex gap-5 pt-1 text-base">
+            <a href="https://nextjs.org/docs" className={textLink}>
+              Next.js
+            </a>
+            <a href="https://docs.astro.build" className={textLink}>
+              Astro
+            </a>
+          </p>
         </div>
-        <div dir="ltr" className="relative ps-[5%] pb-[6%]">
-          <Picture
-            name="orders-after"
-            width={1920}
-            height={1125}
-            sizes="(min-width: 1024px) 680px, 80vw"
-            alt={t("frameworkPage.afterDesktopAlt")}
-            className="rounded-xl shadow-xl"
-          />
-          <div className="absolute bottom-0 start-0 w-[21%]">
-            <Picture
-              name="orders-after-phone"
-              width={780}
-              height={1500}
-              sizes="(min-width: 1024px) 190px, 22vw"
-              alt={t("frameworkPage.afterPhoneAlt")}
-              className="rounded-[clamp(10px,1.6vw,20px)] shadow-xl"
-            />
-          </div>
+        <div className="flex min-w-0 flex-col gap-2">
+          <h3 className="m-0 text-xl font-semibold tracking-[-0.02em]">
+            {t("frameworkPage.existingTitle")}
+          </h3>
+          <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+            {t("frameworkPage.existingBody")}
+          </p>
+          <Code sample="existing" className="my-2" />
+          <Link
+            to={sitePathForLocale("/docs/actions-package-next", locale)}
+            className={`w-fit text-base ${textLink}`}
+          >
+            {t("frameworkPage.existingLink")}
+          </Link>
         </div>
       </div>
+    </Section>
+  );
+}
+
+function Name({ children }: { children: string }) {
+  return (
+    <span
+      aria-hidden
+      className="block pb-0.5 text-xs font-normal text-[var(--b-text-secondary)] sm:hidden"
+    >
+      {children}
+    </span>
+  );
+}
+
+const tools = {
+  ui: [
+    ["React 19", "https://react.dev"],
+    ["React Router 8", "https://reactrouter.com"],
+    ["Tailwind CSS 4", "https://tailwindcss.com"],
+  ],
+  server: [
+    ["Vite 8", "https://vite.dev"],
+    ["Nitro 3", "https://nitro.build"],
+  ],
+  data: [
+    ["Drizzle", "https://orm.drizzle.team"],
+    ["PostgreSQL", "https://www.postgresql.org"],
+  ],
+  signIn: [["Better Auth", "https://better-auth.com"]],
+} as const;
+
+function Stack() {
+  const t = useT();
+  const label = "m-0 text-sm text-[var(--b-text-secondary)]";
+  return (
+    <Section
+      title={t("frameworkPage.stackTitle")}
+      body={t("frameworkPage.stackBody")}
+    >
+      <dl className="m-0 grid grid-cols-2 gap-x-10 border-t border-solid border-[var(--b-border-default)] lg:grid-cols-4">
+        {(Object.keys(tools) as (keyof typeof tools)[]).map((key) => (
+          <div key={key} className="flex flex-col gap-2 py-6">
+            <dt className={label}>{t(`frameworkPage.stack.${key}`)}</dt>
+            {tools[key].map(([name, href]) => (
+              <dd
+                key={name}
+                className="m-0 text-xl font-medium tracking-[-0.02em]"
+              >
+                <a
+                  href={href}
+                  className="text-[var(--b-text-primary)] no-underline hover:underline hover:underline-offset-4"
+                >
+                  {name}
+                </a>
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
+      <dl className="m-0 grid gap-x-10 border-t border-solid border-[var(--b-border-default)] md:grid-cols-3">
+        {(["model", "database", "host"] as const).map((key) => (
+          <div key={key} className="flex flex-col gap-2 py-6 max-md:py-4">
+            <dt className={label}>{t(`frameworkPage.stack.${key}`)}</dt>
+            <dd className="m-0 text-pretty text-base leading-relaxed">
+              {t(`frameworkPage.stack.${key}Body`)}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }
 
 function Panel({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex h-full flex-col gap-4 rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6">
+    <div className="flex h-full flex-col gap-4 rounded-2xl border border-solid border-[var(--b-border-default)] p-6">
       <h3 className="m-0 text-base font-semibold">{label}</h3>
       {children}
     </div>
-  );
-}
-
-const actionDescription = "Move a cake order to To bake, Decorating or Ready."; // i18n-ignore: code sample
-const actionCode = `export default defineAction({
-  description: "${actionDescription}",
-  schema: z.object({ id: z.string(), stage: z.enum(stages) }),
-  run: ({ id, stage }) => moveOrder(id, stage),
-});`;
-
-function TwoWays() {
-  const t = useT();
-  return (
-    <Section
-      title={t("frameworkPage.agentsTitle")}
-      body={t("frameworkPage.agentsBody")}
-    >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Panel label={t("frameworkPage.youPress")}>
-          <div dir="ltr" className="relative mx-auto w-full max-w-[380px]">
-            <Picture
-              name="order-after"
-              {...cardSize.after}
-              sizes="380px"
-              alt={t("frameworkPage.youPressAlt")}
-            />
-            <span
-              aria-hidden
-              className="absolute start-[88.3%] top-[83%] size-9 -translate-1/2 rounded-full border-[3px] border-solid border-[#2563eb]"
-            />
-          </div>
-        </Panel>
-        <Panel label={t("frameworkPage.youAsk")}>
-          <div className="flex flex-col gap-3">
-            <Ask>{t("frameworkPage.moveAsk")}</Ask>
-            <p className="m-0 w-fit max-w-[92%] rounded-[20px] rounded-es-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-2.5 text-pretty text-base leading-snug">
-              {t("frameworkPage.moveReply")}
-            </p>
-          </div>
-        </Panel>
-        <div className="max-lg:order-1 md:max-lg:col-span-2 lg:col-span-2">
-          <Panel label={t("frameworkPage.codeTitle")}>
-            <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)]">
-              {t("frameworkPage.codeBody")}
-            </p>
-            <pre
-              dir="ltr"
-              className="m-0 overflow-x-auto rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-5 text-start font-[family-name:var(--b-font-mono)] text-sm leading-6"
-            >
-              <code>{actionCode}</code>
-            </pre>
-          </Panel>
-        </div>
-        <div className="md:max-lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-          <Panel label={t("frameworkPage.sameResult")}>
-            <Picture
-              name="orders-ready"
-              width={646}
-              height={1090}
-              sizes="360px"
-              alt={t("frameworkPage.sameResultAlt")}
-              className="mx-auto max-w-[360px] rounded-xl"
-            />
-          </Panel>
-        </div>
-      </div>
-    </Section>
   );
 }
 
@@ -511,7 +445,7 @@ function BuiltWith() {
       title={t("frameworkPage.builtTitle")}
       body={t("frameworkPage.builtBody")}
     >
-      <div className={promoGrid}>
+      <Rail>
         {builtApps.map((app) => (
           <FeatureCard
             key={app.id}
@@ -529,7 +463,7 @@ function BuiltWith() {
             action={t("store.view")}
           />
         ))}
-      </div>
+      </Rail>
     </Section>
   );
 }
@@ -546,7 +480,7 @@ function CopyRow({
   onCopy: () => void;
 }) {
   const t = useT();
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopied();
   const Icon = copied ? IconCheck : IconCopy;
   return (
     <div className="flex flex-col items-start gap-3 rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4">
@@ -577,14 +511,7 @@ function CopyRow({
       <button
         type="button"
         aria-label={label}
-        onClick={() =>
-          void copyText(text).then((ok) => {
-            if (!ok) return;
-            setCopied(true);
-            onCopy();
-            setTimeout(() => setCopied(false), 2000);
-          })
-        }
+        onClick={() => copy(text, onCopy)}
         className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--fg)] px-3.5 text-sm font-semibold text-[var(--bg)] hover:opacity-85"
       >
         <Icon size={15} aria-hidden />
@@ -596,18 +523,10 @@ function CopyRow({
   );
 }
 
-const included = [
-  ["signIn", IconLogin2],
-  ["teams", IconBuilding],
-  ["sharing", IconShare2],
-  ["database", IconDatabase],
-  ["chat", IconMessageCircle],
-  ["schedules", IconRepeat],
-] as const;
-
 function Start() {
   const t = useT();
   const { locale } = useLocale();
+  const path = useStorePath();
   const docs = (page: string) => sitePathForLocale("/docs/" + page, locale);
   return (
     <Section
@@ -615,28 +534,7 @@ function Start() {
       title={t("frameworkPage.startTitle")}
       body={t("frameworkPage.startBody")}
     >
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-4 p-0 text-[15px] md:grid-cols-3">
-        {included.map(([key, Icon]) => (
-          <li key={key} className="flex items-center gap-2.5">
-            <Icon
-              size={20}
-              aria-hidden
-              className="shrink-0 text-[var(--b-text-secondary)]"
-            />
-            {t(`frameworkPage.included.${key}`)}
-          </li>
-        ))}
-      </ul>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel label={t("frameworkPage.withAgent")}>
-          <CopyRow
-            multiline
-            label={t("siteContent.copyPrompt")}
-            text={t("frameworkPage.prompt")}
-            onCopy={() => trackEvent("copy_framework_prompt", {})}
-          />
-          <p className={storeMuted}>{t("frameworkPage.withAgentNote")}</p>
-        </Panel>
         <Panel label={t("frameworkPage.withTerminal")}>
           <CopyRow
             label={t("homepage.install.copyCommand")}
@@ -654,15 +552,32 @@ function Start() {
             <Link to={docs("deploy-an-app")} className="underline">
               {t("frameworkPage.linkDeploy")}
             </Link>
-            <a
-              href="https://github.com/BuilderIO/agent-native"
-              className="underline"
-            >
+            <a href={github} className="underline">
               GitHub
             </a>
           </div>
         </Panel>
+        <Panel label={t("frameworkPage.withAgent")}>
+          <CopyRow
+            multiline
+            label={t("siteContent.copyPrompt")}
+            text={t("frameworkPage.prompt")}
+            onCopy={() => trackEvent("copy_framework_prompt", {})}
+          />
+          <p className={storeMuted}>{t("frameworkPage.withAgentNote")}</p>
+        </Panel>
       </div>
+      <p className="m-0 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-solid border-[var(--b-border-default)] pt-6 text-base">
+        <span className="text-[var(--b-text-secondary)]">
+          {t("frameworkPage.otherWays")}
+        </span>
+        <Link to={path("/apps")} className={textLink}>
+          {t("frameworkPage.browseApps")}
+        </Link>
+        <Link to={path("/apps/mods")} className={textLink}>
+          {t("frameworkPage.browseMods")}
+        </Link>
+      </p>
     </Section>
   );
 }
@@ -671,11 +586,14 @@ export function FrameworkPage() {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
-        <GridInner className={storePanel + " gap-16!"}>
-          <Hero />
-          <Ways />
-          <ChangeOnce />
-          <TwoWays />
+        <GridInner className={storePanel + " gap-20! lg:gap-28!"}>
+          <div className="flex flex-col gap-12">
+            <Hero />
+            <ActionDiagram />
+          </div>
+          <Included />
+          <Compare />
+          <Stack />
           <BuiltWith />
           <Start />
         </GridInner>

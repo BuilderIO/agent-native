@@ -1039,84 +1039,139 @@ const enUS = {
     openGitHubIssue: "Open GitHub issue",
   },
   frameworkPage: {
-    metaTitle: "Agent-Native framework: build your own app",
-    title: "Build your own app",
+    metaTitle:
+      "Agent-Native: the React framework for apps your agent can use too",
+    title: "The React framework for apps your agent can use too",
     intro:
-      "The Agent-Native framework is free, open-source code for building web apps that people and AI agents can use and change together.",
-    audience:
-      "For developers, and for anyone who builds with Claude Code, Codex or Cursor.",
-    start: "Create an app",
-    ordersCaption: "Cake Orders, a sample app made with the framework",
-    ordersAlt:
-      "Saturday’s cake orders in three columns: To bake, Decorating and Ready for pickup.",
-    ordersPhoneAlt: "The same cake orders on a phone.",
-    waysTitle: "Three ways to get the app you want",
-    waysBody:
-      "Store apps and mods open in our desktop app. Your own app opens in any browser.",
-    appsTitle: "Get an app",
-    appsBody:
-      "Ready to use. Most are existing open-source projects, not made with this framework.",
-    modsTitle: "Mod an app",
-    modsBody: "Change how your copy of an app looks or works.",
-    buildTitle: "Build an app",
-    buildBody:
-      "Start your own with this framework, for you, your team or your customers.",
-    changeTitle: "Change it once, for everyone",
-    changeBody:
-      "Every app comes with a guide that shows coding agents how it’s built. This one request changed the screens, the database and what the app’s agent can do. Put the new version online and everyone has it, on their phones too.",
-    changeAsk: "Add allergies to every order and warn the kitchen.",
-    before: "Before",
-    after: "After",
-    beforeAlt:
-      "An order card with the cake, customer, pickup time and servings.",
-    afterAlt: "The same order card, now with a red allergy warning.",
-    afterDesktopAlt:
-      "The cake orders board with an allergy line on every order.",
-    afterPhoneAlt: "The allergy warnings on a phone.",
-    agentsTitle: "Your AI agent can use it too",
-    agentsBody:
-      "Ask in the app’s own chat, or from Claude, ChatGPT, Codex or Cursor. You choose what they’re allowed to do, and they work with the same data you see.",
-    youPress: "Press the arrow",
-    youPressAlt:
-      "The lemon birthday cake order with an arrow that moves it to the next column.",
-    youAsk: "Or ask Claude",
-    moveAsk:
-      "Priya just called. Her lemon cake is done, so mark it ready for pickup.",
-    moveReply:
-      "I moved Priya’s lemon birthday cake from Decorating to Ready. It serves 16 and pickup is at 11:00. The order lists a nut allergy, so that’s worth mentioning when she collects it.",
-    sameResult: "The order moves",
-    sameResultAlt:
-      "The cake orders board with the lemon birthday cake now under Ready for pickup.",
-    codeTitle: "One action runs both",
-    codeBody:
-      "You write each thing your app can do once, as an action. The button runs this code, and so does the agent, with the same rules.",
+      "Write each thing your app does once, in TypeScript. Your buttons, a built-in agent chat, Claude, ChatGPT and your terminal all run that same code. Sign-in and a database are already set up.",
+    start: "Get started",
+    copyPrompt: "Copy the prompt for your coding agent",
+    existingShort: "Already have a Next.js app?",
+    license: "Free and open source",
+    actionTitle: "One action, six ways to run it",
+    actionBody:
+      "An action is one thing your app can do. It says who’s allowed to run it and when to ask a person first, and that holds everywhere it runs. Pick another one to see.",
+    surfaces: {
+      ui: "UI",
+      chat: "Agent chat",
+      http: "HTTP API",
+      mcp: "MCP",
+      a2a: "A2A",
+      cli: "CLI",
+    },
+    surfaceTitle: {
+      ui: "A button runs it",
+      chat: "The agent in your app runs it",
+      http: "Any script or service can call it",
+      mcp: "Claude, ChatGPT, Codex and Cursor can use it",
+      a2a: "Another app’s agent can ask for it",
+      cli: "Run it from your terminal",
+    },
+    surfaceBody: {
+      ui: "One hook calls the action from any React component. Its types come from the schema, and the table updates when it’s done.",
+      chat: "Every new app comes with an agent chat, and your actions are its tools. This refund is over $100, so it stops and asks you first.",
+      http: "Each action gets its own address. The same schema and sign-in checks apply.",
+      mcp: "Connect them to your app once it’s online, and choose which actions they see. This refund is over $100, so they get a link where you approve it.",
+      a2a: "One agent asks in plain words, and your app’s agent works out which action to run.",
+      cli: "Handy for testing, and for coding agents like Claude Code. For a refund over $100, it stops until a person confirms.",
+    },
+    reply: "Reply",
+    toolCall: "Claude’s request",
+    chatAlt:
+      "An orders app with a table of orders. In the chat beside it, someone asks to refund Marcus $240, and the agent waits with Approve and Deny buttons.",
+    tableAlt:
+      "A table of orders. Priya Shah’s camp stove is marked Refunded, and the orders below have Refund buttons.",
+    includedTitle: "Already set up in a new app",
+    includedBody: "You’d usually add these yourself, one library at a time.",
+    included: {
+      chat: "Agent chat",
+      chatBody:
+        "Replies stream in, results show as tables and charts, and risky steps wait for your OK.",
+      screen: "An agent that sees the page",
+      screenBody:
+        "It knows which page and record you’re on, and its changes show up right away.",
+      signIn: "Sign-in, teams and sharing",
+      signInBody: "Accounts, organizations, roles and links you can share.",
+      database: "A PostgreSQL database",
+      databaseBody:
+        "It runs on your computer with nothing to install. Use a hosted one when you go live.",
+      schedules: "Work that runs by itself",
+      schedulesBody:
+        "Agents can start on a schedule, or when something happens in your app.",
+      coding: "Notes for coding agents",
+      codingBody:
+        "Claude Code, Codex and Cursor can read how your app is built before they change it.",
+    },
+    compareTitle: "Agent-Native or Next.js?",
+    compareBody:
+      "Both are full-stack React frameworks. You can build agents with either, but Agent-Native comes with that part done.",
+    compare: {
+      call: "Code your buttons run",
+      callOurs: "Actions, with typed React hooks",
+      callNext: "Server Actions",
+      agents: "The same code for agents, MCP and the terminal",
+      agentsOurs: "Included",
+      agentsNext: "You add it, for example with the AI SDK and an MCP adapter",
+      chat: "Agent chat in your app",
+      chatOurs: "Included, with approvals and live updates",
+      chatNext: "You build it",
+      signIn: "Sign-in",
+      signInOurs: "Included, with teams and sharing",
+      signInNext: "You add a library",
+      database: "Database",
+      databaseOurs: "PostgreSQL, set up for you",
+      databaseNext: "You choose and connect one",
+      server: "Server Components, image and caching tools",
+      serverOurs: "Not included",
+      serverNext: "Included",
+      age: "Track record",
+      ageOurs: "New, still below version 1.0",
+      ageNext: "Many years, and a very large community",
+    },
+    otherTitle: "When to pick something else",
+    otherBody:
+      "Pick Astro or Next.js for a blog, docs or a marketing site. Pick Next.js if you need Server Components or its image and caching tools, or if an agent wouldn’t have a real job in your app.",
+    existingTitle: "Already have a Next.js app?",
+    existingBody:
+      "Keep it, and add just the actions. You get the hooks, HTTP API, MCP and CLI, without the chat, sign-in or live updates. It works with Vite, SvelteKit, Vue and SolidStart too.",
+    existingLink: "Add actions to your app",
+    stackTitle: "Built on tools you know",
+    stackBody:
+      "It’s ordinary React and TypeScript. Your components and npm packages work, and all the code is yours.",
+    stack: {
+      ui: "Pages and UI",
+      server: "Build and server",
+      data: "Data",
+      signIn: "Sign-in",
+      model: "Your choice of model",
+      modelBody: "Anthropic, OpenAI, Google and more",
+      database: "Your choice of database",
+      databaseBody: "Neon, Supabase, Amazon RDS or any PostgreSQL",
+      host: "Your choice of host",
+      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker or Node.js",
+    },
     builtTitle: "Apps built with Agent-Native",
-    builtBody:
-      "We made these four with the framework. Open one and look around.",
+    builtBody: "We made these with the framework. Open one and look around.",
     designBody: "Interactive prototypes with your AI agent.",
     live: "Live",
     early: "Early build",
     startTitle: "Start your app",
     startBody:
-      "You get a working app on your computer in a few minutes, with all of this already in it. The code is yours.",
-    withAgent: "Ask your AI agent",
+      "You’ll have a working app on your computer in a few minutes, with sign-in, a database and an agent chat.",
+    withTerminal: "In your terminal",
+    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
+    withAgent: "Or ask your coding agent",
     prompt:
       "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
     withAgentNote:
       "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
-    withTerminal: "Or use the terminal",
-    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
     linkStart: "Getting started",
     linkDeploy: "Put it online",
     copy: "Copy",
-    included: {
-      signIn: "Sign-in",
-      teams: "Teams",
-      sharing: "Sharing and permissions",
-      database: "Your own database",
-      chat: "A chat with the app’s agent",
-      schedules: "Scheduled agent work",
-    },
+    otherWays:
+      "Don’t want to build one? Get a free open-source app, or change how one works with a mod.",
+    browseApps: "Browse apps",
+    browseMods: "Browse mods",
   },
   home: {
     hero: {

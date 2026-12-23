@@ -25,7 +25,7 @@ const page = (
   </MemoryRouter>
 );
 
-it("sends the server page with ways to Apps, Mods and the start section", () => {
+it("sends colored code, every result and the main links in the server page", () => {
   const html = renderToStaticMarkup(page);
   const hrefs = [...html.matchAll(/<a[^>]*href="([^"]*)"/g)].map(
     ([, href = ""]) => href.replace(/\/$/, ""),
@@ -34,12 +34,32 @@ it("sends the server page with ways to Apps, Mods and the start section", () => 
     expect.arrayContaining([
       "/apps",
       "/apps/mods",
-      "#start",
       "/docs/getting-started",
       "/docs/deploy-an-app",
+      "/docs/actions-package-next",
+      "https://nextjs.org/docs",
+      "https://docs.astro.build",
     ]),
   );
-  expect(html).toContain('id="start"');
+  expect(html).toContain("--shiki-dark");
+  for (const text of ["useActionMutation", "curl", "callAgent", "pnpm"])
+    expect(html).toContain(text);
+});
+
+it("shows what happens in the surface you pick", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  Element.prototype.scrollIntoView = vi.fn();
+  render(page);
+  const shown = () =>
+    [
+      ...document.querySelectorAll("#framework-surface > div:not([hidden])"),
+    ].map((node) => node.querySelector("h2")?.textContent);
+  expect(shown()).toEqual(["The agent in your app runs it"]);
+  fireEvent.click(screen.getByRole("button", { name: "CLI" }));
+  expect(shown()).toEqual(["Run it from your terminal"]);
+  expect(
+    screen.getByRole("button", { name: "CLI" }).getAttribute("aria-pressed"),
+  ).toBe("true");
 });
 
 it("marks Clips and Design as live, and Mail and Calendar as early builds", () => {
@@ -51,16 +71,25 @@ it("marks Clips and Design as live, and Mail and Calendar as early builds", () =
     expect(status(id)).toMatch(/Early build/);
 });
 
-it("copies the agent prompt and the create command", async () => {
+it("copies the create command and the agent prompt, at the top and the end", async () => {
   vi.mocked(copyText).mockResolvedValue(true);
   render(page);
+  const commands = screen.getAllByRole("button", {
+    name: "Copy install command",
+  });
+  expect(commands).toHaveLength(2);
+  for (const button of commands) fireEvent.click(button);
+  fireEvent.click(screen.getByRole("button", { name: /Copy the prompt/ }));
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
-  fireEvent.click(screen.getByRole("button", { name: "Copy install command" }));
-  expect(await screen.findAllByText("Copied")).toHaveLength(2);
+  expect(await screen.findAllByText("Copied")).toHaveLength(4);
+  const command = "npx @agent-native/core@latest create my-app";
+  const prompt = expect.stringContaining(
+    "https://www.agent-native.com/docs/create-with-an-agent/",
+  );
   expect(vi.mocked(copyText).mock.calls.map(([text]) => text)).toEqual([
-    expect.stringContaining(
-      "https://www.agent-native.com/docs/create-with-an-agent/",
-    ),
-    "npx @agent-native/core@latest create my-app",
+    command,
+    command,
+    prompt,
+    prompt,
   ]);
 });

@@ -1004,80 +1004,138 @@ const koKR = {
     openGitHubIssue: "GitHub issue 열기",
   },
   frameworkPage: {
-    metaTitle: "Agent-Native 프레임워크: 나만의 앱 만들기",
-    title: "나만의 앱을 만드세요",
+    metaTitle: "Agent-Native: 에이전트도 쓸 수 있는 앱을 위한 React 프레임워크",
+    title: "에이전트도 쓸 수 있는 앱을 위한 React 프레임워크",
     intro:
-      "Agent-Native 프레임워크는 사람과 AI 에이전트가 함께 쓰고 바꿀 수 있는 웹 앱을 만들기 위한 무료 오픈소스 코드입니다.",
-    audience:
-      "개발자는 물론 Claude Code, Codex, Cursor로 만드는 모든 분을 위한 프레임워크입니다.",
-    start: "앱 만들기",
-    ordersCaption: "Cake Orders, 이 프레임워크로 만든 샘플 앱",
-    ordersAlt:
-      "토요일 케이크 주문이 To bake, Decorating, Ready for pickup 세 열로 정리된 화면.",
-    ordersPhoneAlt: "같은 케이크 주문을 휴대폰에서 본 화면.",
-    waysTitle: "원하는 앱을 얻는 세 가지 방법",
-    waysBody:
-      "스토어의 앱과 모드는 데스크톱 앱에서 열립니다. 직접 만든 앱은 어떤 브라우저에서든 열립니다.",
-    appsTitle: "앱 받기",
-    appsBody:
-      "바로 쓸 수 있습니다. 대부분 기존 오픈소스 프로젝트이며 이 프레임워크로 만든 것은 아닙니다.",
-    modsTitle: "앱에 모드 적용하기",
-    modsBody: "내가 쓰는 앱의 모습이나 작동 방식을 바꿉니다.",
-    buildTitle: "앱 만들기",
-    buildBody: "나, 우리 팀, 고객을 위한 앱을 이 프레임워크로 시작하세요.",
-    changeTitle: "한 번 바꾸면 모두에게",
-    changeBody:
-      "모든 앱에는 코딩 에이전트에게 앱의 구조를 알려 주는 안내서가 들어 있습니다. 이 요청 하나로 화면, 데이터베이스, 앱 에이전트가 할 수 있는 일이 바뀌었습니다. 새 버전을 온라인에 올리면 휴대폰을 포함해 모두가 쓸 수 있습니다.",
-    changeAsk: "모든 주문에 알레르기를 추가하고 주방에 경고해 줘.",
-    before: "변경 전",
-    after: "변경 후",
-    beforeAlt: "케이크, 고객, 수령 시간, 인원수가 적힌 주문 카드.",
-    afterAlt: "같은 주문 카드에 빨간색 알레르기 경고가 추가된 모습.",
-    afterDesktopAlt: "모든 주문에 알레르기 항목이 있는 케이크 주문 보드.",
-    afterPhoneAlt: "휴대폰에서 본 알레르기 경고.",
-    agentsTitle: "AI 에이전트도 쓸 수 있습니다",
-    agentsBody:
-      "앱 안의 채팅이나 Claude, ChatGPT, Codex, Cursor에서 부탁하세요. 무엇을 허용할지는 직접 정하고, 에이전트는 내가 보는 것과 같은 데이터로 일합니다.",
-    youPress: "화살표 누르기",
-    youPressAlt: "다음 열로 옮기는 화살표가 있는 레몬 생일 케이크 주문.",
-    youAsk: "또는 Claude에게 부탁하기",
-    moveAsk:
-      "방금 Priya가 전화했어. 레몬 케이크가 다 됐으니 수령 준비 완료로 표시해 줘.",
-    moveReply:
-      "Priya의 레몬 생일 케이크를 ‘Decorating’에서 ‘Ready’로 옮겼습니다. 16인분이고 수령 시간은 11:00입니다. 주문에 견과류 알레르기가 적혀 있으니 수령할 때 알려 주면 좋겠습니다.",
-    sameResult: "주문이 옮겨집니다",
-    sameResultAlt:
-      "레몬 생일 케이크가 이제 ‘Ready for pickup’에 있는 케이크 주문 보드.",
-    codeTitle: "하나의 액션이 둘 다 실행합니다",
-    codeBody:
-      "앱이 할 수 있는 일을 액션으로 한 번만 작성합니다. 버튼도 에이전트도 같은 규칙으로 이 코드를 실행합니다.",
+      "앱이 하는 일을 TypeScript로 한 번만 작성하세요. 버튼, 내장 에이전트 채팅, Claude, ChatGPT, 터미널이 모두 같은 코드를 실행합니다. 로그인과 데이터베이스는 이미 준비되어 있습니다.",
+    start: "시작하기",
+    copyPrompt: "코딩 에이전트용 프롬프트 복사",
+    existingShort: "이미 Next.js 앱이 있나요?",
+    license: "무료 오픈 소스",
+    actionTitle: "액션 하나, 실행 방법 여섯 가지",
+    actionBody:
+      "액션은 앱이 할 수 있는 일 하나입니다. 누가 실행할 수 있고 언제 사람에게 먼저 물어볼지 액션에 적어 두면, 어디에서 실행하든 그대로 적용됩니다. 다른 방법도 골라서 살펴보세요.",
+    surfaces: {
+      ui: "UI",
+      chat: "에이전트 채팅",
+      http: "HTTP API",
+      mcp: "MCP",
+      a2a: "A2A",
+      cli: "CLI",
+    },
+    surfaceTitle: {
+      ui: "버튼으로 실행",
+      chat: "앱 안의 에이전트가 실행",
+      http: "어떤 스크립트나 서비스에서도 호출",
+      mcp: "Claude, ChatGPT, Codex, Cursor에서 사용",
+      a2a: "다른 앱의 에이전트가 요청",
+      cli: "터미널에서 실행",
+    },
+    surfaceBody: {
+      ui: "훅 하나로 어떤 React 컴포넌트에서든 액션을 호출합니다. 타입은 스키마에서 나오고, 끝나면 표가 업데이트됩니다.",
+      chat: "새 앱에는 에이전트 채팅이 들어 있고, 액션이 그 도구가 됩니다. 이 환불은 100달러가 넘어서 멈추고 먼저 물어봅니다.",
+      http: "액션마다 주소가 생깁니다. 같은 스키마와 같은 로그인 확인이 적용됩니다.",
+      mcp: "앱을 온라인에 올린 뒤 연결하고, 보여 줄 액션을 고르세요. 이 환불은 100달러가 넘어서 승인할 수 있는 링크를 받습니다.",
+      a2a: "한 에이전트가 평범한 말로 요청하면, 내 앱의 에이전트가 어떤 액션을 실행할지 알아냅니다.",
+      cli: "테스트할 때, 그리고 Claude Code 같은 코딩 에이전트에 유용합니다. 100달러가 넘는 환불은 사람이 확인할 때까지 멈춥니다.",
+    },
+    reply: "응답",
+    toolCall: "Claude의 요청",
+    chatAlt:
+      "주문 표가 있는 앱입니다. 옆의 채팅에서 누군가 Marcus에게 240달러를 환불해 달라고 하고, 에이전트가 ‘Approve’와 ‘Deny’ 버튼을 띄우고 기다립니다.",
+    tableAlt:
+      "주문 표입니다. Priya Shah의 캠핑 스토브는 환불됨으로 표시되어 있고, 아래 주문에는 환불 버튼이 있습니다.",
+    includedTitle: "새 앱에 이미 준비된 것",
+    includedBody: "보통은 라이브러리를 하나씩 직접 추가해야 합니다.",
+    included: {
+      chat: "에이전트 채팅",
+      chatBody:
+        "답변이 실시간으로 나오고, 결과는 표와 차트로 보입니다. 위험한 단계는 승인을 기다립니다.",
+      screen: "페이지를 보는 에이전트",
+      screenBody:
+        "지금 어떤 페이지의 어떤 항목을 보고 있는지 알고, 바꾼 내용은 바로 화면에 나타납니다.",
+      signIn: "로그인, 팀, 공유",
+      signInBody: "계정, 조직, 역할, 공유 링크.",
+      database: "PostgreSQL 데이터베이스",
+      databaseBody:
+        "아무것도 설치하지 않아도 내 컴퓨터에서 실행됩니다. 공개할 때는 호스팅된 것을 쓰세요.",
+      schedules: "알아서 진행되는 작업",
+      schedulesBody:
+        "에이전트는 정해진 시간에, 또는 앱에서 무언가 일어날 때 시작할 수 있습니다.",
+      coding: "코딩 에이전트를 위한 안내",
+      codingBody:
+        "Claude Code, Codex, Cursor가 앱을 바꾸기 전에 앱이 어떻게 만들어졌는지 읽을 수 있습니다.",
+    },
+    compareTitle: "Agent-Native와 Next.js, 무엇을 고를까요?",
+    compareBody:
+      "둘 다 풀스택 React 프레임워크입니다. 어느 쪽으로도 에이전트를 만들 수 있지만, Agent-Native에는 그 부분이 이미 들어 있습니다.",
+    compare: {
+      call: "버튼이 실행하는 코드",
+      callOurs: "액션과 타입이 지정된 React 훅",
+      callNext: "Server Actions",
+      agents: "에이전트, MCP, 터미널에서 같은 코드 사용",
+      agentsOurs: "포함",
+      agentsNext: "직접 추가 (예: AI SDK와 MCP 어댑터)",
+      chat: "앱 안의 에이전트 채팅",
+      chatOurs: "포함, 승인과 실시간 업데이트 지원",
+      chatNext: "직접 만들기",
+      signIn: "로그인",
+      signInOurs: "포함, 팀과 공유 지원",
+      signInNext: "라이브러리 추가",
+      database: "데이터베이스",
+      databaseOurs: "PostgreSQL 설정 완료",
+      databaseNext: "직접 골라 연결",
+      server: "Server Components, 이미지 및 캐싱 도구",
+      serverOurs: "포함되지 않음",
+      serverNext: "포함",
+      age: "사용 이력",
+      ageOurs: "새롭고 아직 버전 1.0 미만",
+      ageNext: "오랜 역사와 매우 큰 커뮤니티",
+    },
+    otherTitle: "다른 것을 고르면 좋을 때",
+    otherBody:
+      "블로그, 문서, 마케팅 사이트라면 Astro나 Next.js를 고르세요. Server Components나 이미지 및 캐싱 도구가 필요하거나, 앱에서 에이전트가 할 일이 딱히 없다면 Next.js를 고르세요.",
+    existingTitle: "이미 Next.js 앱이 있나요?",
+    existingBody:
+      "그대로 두고 액션만 추가하세요. 훅, HTTP API, MCP, CLI를 쓸 수 있고, 채팅과 로그인, 실시간 업데이트는 포함되지 않습니다. Vite, SvelteKit, Vue, SolidStart에서도 됩니다.",
+    existingLink: "앱에 액션 추가하기",
+    stackTitle: "익숙한 도구로 만들었습니다",
+    stackBody:
+      "평범한 React와 TypeScript입니다. 쓰던 컴포넌트와 npm 패키지가 그대로 동작하고, 모든 코드는 내 것입니다.",
+    stack: {
+      ui: "페이지와 UI",
+      server: "빌드와 서버",
+      data: "데이터",
+      signIn: "로그인",
+      model: "원하는 모델",
+      modelBody: "Anthropic, OpenAI, Google 등",
+      database: "원하는 데이터베이스",
+      databaseBody: "Neon, Supabase, Amazon RDS 또는 다른 PostgreSQL",
+      host: "원하는 호스트",
+      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker 또는 Node.js",
+    },
     builtTitle: "Agent-Native로 만든 앱",
-    builtBody:
-      "이 네 가지는 저희가 이 프레임워크로 만들었습니다. 열어서 둘러보세요.",
+    builtBody: "저희가 이 프레임워크로 만든 앱입니다. 하나 열어서 둘러보세요.",
     designBody: "AI 에이전트와 만드는 대화형 프로토타입.",
     live: "사용 가능",
     early: "초기 빌드",
     startTitle: "내 앱 시작하기",
     startBody:
-      "몇 분이면 이 모든 것이 들어 있는 앱이 내 컴퓨터에서 작동합니다. 코드는 내 것입니다.",
-    withAgent: "AI 에이전트에게 부탁하기",
+      "몇 분이면 로그인, 데이터베이스, 에이전트 채팅을 갖춘 앱이 내 컴퓨터에서 실행됩니다.",
+    withTerminal: "터미널에서",
+    withTerminalNote: "Node.js 22.22 이상과 pnpm이 필요합니다.",
+    withAgent: "또는 코딩 에이전트에게 부탁하기",
     prompt:
       "https://www.agent-native.com/docs/create-with-an-agent/ 를 따라 Agent-Native 앱을 만들고 실행해 줘. 그런 다음 어떤 앱이어야 하는지 나에게 묻고 함께 만들어 줘.",
     withAgentNote:
       "Claude Code, Codex, Cursor 또는 명령을 실행할 수 있는 다른 에이전트에 붙여 넣으세요.",
-    withTerminal: "또는 터미널 사용하기",
-    withTerminalNote: "Node.js 22.22 이상과 pnpm이 필요합니다.",
     linkStart: "시작하기",
     linkDeploy: "온라인에 올리기",
     copy: "복사",
-    included: {
-      signIn: "로그인",
-      teams: "팀",
-      sharing: "공유 및 권한",
-      database: "나만의 데이터베이스",
-      chat: "앱 에이전트와의 채팅",
-      schedules: "예약된 에이전트 작업",
-    },
+    otherWays:
+      "직접 만들고 싶지 않나요? 무료 오픈 소스 앱을 받거나, 모드로 앱의 동작을 바꿔 보세요.",
+    browseApps: "앱 보기",
+    browseMods: "모드 보기",
   },
   home: {
     hero: {

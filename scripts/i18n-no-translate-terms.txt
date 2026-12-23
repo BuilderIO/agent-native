@@ -122,6 +122,7 @@ Sandboxed iframe
 Secret proxy
 Secret vault
 Sentry
+Server Actions
 session.orgId
 Shell & Hooks
 Signed app route
