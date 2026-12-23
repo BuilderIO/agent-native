@@ -172,7 +172,7 @@ export const powerpoint: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it. The praise we quote comes from its public issue list.",
-      miss: "One person reports **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
@@ -213,7 +213,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. One user reports losing animations, and another says tables are hard to edit.",
+      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. Two users report losing animations, and another says tables are hard to edit.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],
