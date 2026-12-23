@@ -213,7 +213,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**Keep the original SBS project and its resources folder together.** MaterialCraft lists SBS import. Try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together, and try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

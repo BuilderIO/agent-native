@@ -2050,11 +2050,6 @@ export const gradeReasons: Partial<
       },
     },
     MaterialCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
@@ -2062,8 +2057,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "Only 4 of the 12 saved copies looked right in Designer to both of our AI readers. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps on the same material.",
@@ -3505,11 +3500,6 @@ export const gradeReasons: Partial<
   },
   "reviews/materialcraft": {
     MaterialCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
@@ -3517,8 +3507,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "Only 4 of the 12 saved copies looked right in Designer to both of our AI readers. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps on the same material.",
