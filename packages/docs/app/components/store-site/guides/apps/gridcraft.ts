@@ -469,7 +469,7 @@ export const gridcraft: AppGuide = {
     ],
     [
       "Does GridCraft turn codes into dates?",
-      "**Sometimes.** A script entered three codes in GridCraft’s web version. It changed 1-2 to a date, kept MAR1 as text and dropped the zeros from 00123. Starting with an apostrophe kept 1-2 and 00123 intact. When we opened a CSV file, GridCraft changed those two codes again.",
+      "**Sometimes.** A script entered three codes in GridCraft’s web version. It changed 1-2 to a date, kept MAR1 as text and dropped the zeros from 00123. Starting with an apostrophe kept 1-2 and 00123 intact. That won’t help when you open a CSV file, so check any codes in it first.",
       "Compare how spreadsheet apps handle codes",
       "/apps/alternatives/excel/",
     ],
