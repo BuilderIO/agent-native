@@ -109,36 +109,6 @@ export const publisherScreens: Partial<
   },
 };
 
-// Signed-out captures. See scripts/store-evidence/web-interfaces.md.
-export const webScreens: Partial<
-  Record<string, { src: string; alt: string; caption: string }>
-> = {
-  "google-calendar": {
-    src: "/store-preview/interfaces/web-google-calendar.png",
-    alt: "Thanksgiving Day details over the November 2026 grid in Google Calendar’s public holiday calendar", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Google’s public calendar opens holiday details over the month. The popover includes a link to copy the event to your own calendar.",
-  },
-  amplitude: {
-    src: "/store-preview/interfaces/web-amplitude.png",
-    alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Digital content leads by purchases, while fashion has the highest average cart value in this sample.",
-  },
-  capcut: {
-    src: "/store-preview/interfaces/web-capcut.png",
-    alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "CapCut’s web editor keeps text templates on the left and formatting controls on the right. The orange clip shows how long the title stays on screen.",
-  },
-  manus: {
-    src: "/store-preview/interfaces/web-manus-slides.png",
-    alt: "An unsent weekly sales report prompt above four presentation templates in Manus", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "In Manus, you can choose a slide count and browse templates while you write the brief. This draft requests 8 to 12 slides.",
-  },
-};
-
 export const interfaceReferences: Partial<Record<string, string>> = {
   acrobat:
     "https://helpx.adobe.com/acrobat/desktop/get-started/learn-the-basics/workspace.html",

@@ -89,7 +89,6 @@ import {
 import {
   publisherScreens,
   interfaceReferences,
-  webScreens,
 } from "./store-interface-sources";
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
@@ -824,8 +823,6 @@ export function guideScreens(
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
-  const web = page.locale === "en-US" && sharedEntry(webScreens, guide.slug);
-  if (web) captures.set(guide.name, [web]);
   const publisher = sharedEntry(publisherScreens, guide.slug);
   const reference = sharedEntry(interfaceReferences, guide.slug);
   if (publisher)
