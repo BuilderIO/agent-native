@@ -6,8 +6,8 @@ export const autocad: GuideData = {
   feedback: [
     {
       name: "AutoCAD",
-      love: "AutoCAD users describe drawing from the keyboard and automating repeated work with AutoLISP.",
-      miss: "Learning the commands can take time. Users disagree on how often AutoCAD crashes.",
+      love: "One drafter likes **typing commands** while drawing.",
+      miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
       quotes: [
         {
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
