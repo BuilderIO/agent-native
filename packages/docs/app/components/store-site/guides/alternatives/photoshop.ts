@@ -123,7 +123,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, simple layering and masks, and some have cancelled Adobe.",
+          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, layers and masks.",
         ],
         bad: [
           "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
@@ -136,12 +136,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "…I downloaded PhotoCraft… and haven’t looked back.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
-          },
-          {
-            kind: "good",
-            text: "I have canceled my Adobe subscription as of last month and have fully moved over to Photocraft.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50570789",
           },
           {
             kind: "good",

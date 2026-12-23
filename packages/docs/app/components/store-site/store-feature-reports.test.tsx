@@ -281,28 +281,32 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  // oracle-change: Check the published sample independently of the grade calculation.
-  let total = 0;
-  let points = 0;
-  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
-    expect(counts).toHaveLength(3);
-    const positive = counts.at(0);
-    const mixed = counts.at(1);
-    ok(positive !== undefined && mixed !== undefined);
-    total += counts.reduce((sum, count) => sum + count, 0);
-    points += positive + mixed / 2;
+  // oracle-change: Both samples have now passed the independent label check.
+  for (const name of ["Google Sheets", "Todoist"] as const) {
+    let total = 0;
+    let points = 0;
+    for (const { counts } of feedbackCounts[name].sources) {
+      expect(counts).toHaveLength(3);
+      const positive = counts.at(0);
+      const mixed = counts.at(1);
+      ok(positive !== undefined && mixed !== undefined);
+      total += counts.reduce((sum, count) => sum + count, 0);
+      points += positive + mixed / 2;
+    }
+    expect(benchmarkFeedback(reports(name).sources)).toEqual({
+      total,
+      score: (100 * points) / total,
+    });
   }
-  expect(benchmarkFeedback(sheets.sources)).toEqual({
-    total,
-    score: (100 * points) / total,
+  const held = currentReports({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
   });
-  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
-  const held = reports("Todoist");
   expect(benchmarkFeedback(held.sources)).toMatchObject({
     score: null,
     gap: "checking",
   });
-  expect(feedbackSummary(held).counts).toBeDefined();
+  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
