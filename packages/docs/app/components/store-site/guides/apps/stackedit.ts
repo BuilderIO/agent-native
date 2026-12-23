@@ -21,7 +21,7 @@ export const stackedit: AppGuide = {
     ],
     bad: [
       "**Long files can lose their endings.** Check the last paragraph before you replace the original.",
-      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported scrambled text in 2026.",
+      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported doubled letters and missing spaces in 2026.",
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
   },
@@ -180,7 +180,7 @@ export const stackedit: AppGuide = {
   reports: [
     {
       name: "StackEdit",
-      love: "**People like seeing the finished page beside their text in StackEdit**, and how simple it is to start. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
+      love: "**One person likes seeing the finished page beside their text in StackEdit**. Others like how simple it is to use. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
       miss: "**Some writers had trouble syncing their notes.** They reported blocked access to Google Drive or text that appeared in the wrong place.",
       quotes: [
         {
@@ -271,7 +271,7 @@ export const stackedit: AppGuide = {
     "search-folder": {
       value: "missing",
       source: "https://github.com/benweet/stackedit/issues/1347",
-      note: "People have asked StackEdit for this since 2014.",
+      note: "There’s a request for this in StackEdit’s issue tracker.",
     },
     outline: {
       value: "verified",
