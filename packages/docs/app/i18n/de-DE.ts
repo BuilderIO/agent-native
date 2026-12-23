@@ -209,14 +209,14 @@ const deDE = {
         task: "Teil eines Absatzes hervorheben",
         workflow:
           "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
-        alt: "Freitagmittag, gelb hervorgehoben, innerhalb eines handschriftlichen Absatzes.",
+        alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
       },
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
         workflow:
           "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
-        alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        alt: "Ein Reisebudget für sechs Tage, als Tabelle eingefügt neben Fotos von drei Leuchttürmen.",
         detailAlt:
           "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
@@ -338,8 +338,8 @@ const deDE = {
         workflow:
           "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
         beforeAlt:
-          "Die Zweige sind unterschiedlich hoch angeordnet, Worker steht weit links.",
-        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+          "Pfeile kreuzen sich zwischen den Feldern eines Diagramms zum Foto-Upload, einige verlaufen hinter anderen Feldern.",
+        alt: "Dasselbe Diagramm in vier Reihen. Die Pfeile verlaufen von oben nach unten, ohne sich zu kreuzen.",
       },
       "svgedit-merge-shades": {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",

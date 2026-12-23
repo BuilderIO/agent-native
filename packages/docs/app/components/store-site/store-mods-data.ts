@@ -62,8 +62,8 @@ export const mods = [
     height: 1440,
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
-  { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
-  { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
+  { id: "excalidraw-slides", app: "excalidraw", width: 2880, height: 1800 },
+  { id: "excalidraw-dark", app: "excalidraw", width: 2880, height: 1800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
@@ -125,14 +125,14 @@ export const mods = [
   {
     id: "excalidraw-export-grid",
     app: "excalidraw",
-    width: 2144,
-    height: 1340,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-highlight-words",
     app: "excalidraw",
-    width: 1664,
-    height: 1040,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-insert-equation",
@@ -140,7 +140,12 @@ export const mods = [
     width: 2048,
     height: 1280,
   },
-  { id: "excalidraw-paste-table", app: "excalidraw", width: 1536, height: 960 },
+  {
+    id: "excalidraw-paste-table",
+    app: "excalidraw",
+    width: 2880,
+    height: 1800,
+  },
   { id: "figcraft-compare-gaps", app: "figcraft", width: 1472, height: 920 },
   { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
   { id: "figcraft-merge-shades", app: "figcraft", width: 1920, height: 1200 },
@@ -450,8 +455,8 @@ export const mods = [
   {
     id: "excalidraw-select-branch",
     app: "excalidraw",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-tidy-diagram",
@@ -594,7 +599,7 @@ export const mods = [
   },
   { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
   { id: "jspaint-mirror-brush", app: "jspaint", width: 1280, height: 800 },
-  { id: "jspaint-tile-preview", app: "jspaint", width: 1280, height: 800 },
+  { id: "jspaint-tile-preview", app: "jspaint", width: 1920, height: 1200 },
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",

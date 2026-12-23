@@ -208,14 +208,14 @@ const ptBR = {
         task: "Destaque parte de um parágrafo",
         workflow:
           "Clique duas vezes em uma caixa de texto e selecione apenas as palavras que você quer marcar. Escolha uma cor em Highlight. Se o prazo mudar, edite a frase no mesmo lugar. Clique dentro do destaque para mudar a cor sem mover o resto do parágrafo.",
-        alt: "Sexta-feira ao meio-dia destacado em amarelo dentro de um parágrafo manuscrito.",
+        alt: "As palavras before Friday 14 May destacadas em amarelo em uma nota abaixo de três fotos de faróis.",
         link: "Por que usuários do Excalidraw queriam destaque por palavra",
       },
       "excalidraw-paste-table": {
         task: "Cole células de planilha como tabela",
         workflow:
           "Copie um intervalo com seus cabeçalhos de coluna, cole-o na tela e escolha Table. Clique duas vezes em uma célula e pressione Enter para editar o texto. Você pode mover toda a grade quando o plano mudar e continuar atualizando um único marco depois.",
-        alt: "Uma caixa de diálogo de colagem mostra uma pré-visualização de um cronograma com opções separadas de Text e Table.",
+        alt: "Um orçamento de viagem de seis dias colado como tabela ao lado de fotos de três faróis.",
         detailAlt:
           "A tabela do lançamento de maio colada na tela do Excalidraw mostra as frentes de trabalho, os responsáveis, os marcos e o andamento de cada frente.",
         link: "O pedido da comunidade do Excalidraw por tabelas editáveis",
@@ -337,8 +337,8 @@ const ptBR = {
         workflow:
           "Selecione as formas e as setas, clique com o botão direito em uma forma e escolha Tidy diagram. Os ramos ficam lado a lado e as setas continuam conectadas. As formas bloqueadas não se movem. Desfazer restaura a disposição original.",
         beforeAlt:
-          "Os dois ramos estão em alturas diferentes e Worker está deslocado para a esquerda.",
-        alt: "Cache e Auth ficam lado a lado abaixo de Request. Ambos levam a Queue e depois a Worker. A caixa bloqueada continua à direita.",
+          "Setas se cruzam entre as caixas de um diagrama de envio de fotos, e algumas passam por trás de outras caixas.",
+        alt: "O mesmo diagrama em quatro linhas. As setas vão de cima para baixo sem se cruzar.",
       },
       "svgedit-merge-shades": {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",

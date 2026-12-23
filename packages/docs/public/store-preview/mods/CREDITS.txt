@@ -130,7 +130,7 @@ DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
 project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
 demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
-JS Paint shows original butterfly and seamless tile art. Plannotator uses
+JS Paint · Mirror brush shows original butterfly art. Plannotator uses
 a synthetic Markdown document. DBeaver uses a sample SQLite database.
 
 CodeEdit · Review changes
@@ -188,3 +188,16 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+Excalidraw · Fixed Dark Mode, Highlight words, Paste table and Slides
+https://github.com/excalidraw/excalidraw
+A made-up road trip with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+The other Excalidraw pictures show our own sample diagram and floor plan.
+
+jspaint-tile-preview.webp
+Strawberry Thief, designed by William Morris, about 1936 print
+The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696

@@ -165,7 +165,7 @@ const messages = {
         task: "突出段落中的部分文字",
         workflow:
           "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
-        alt: "手寫段落中一段黃色高亮的星期五中午。",
+        alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
       "excalidraw-paste-table": {
@@ -174,7 +174,7 @@ const messages = {
           "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
         detailAlt:
           "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
-        alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
+        alt: "六天的旅行預算以表格形式貼在三座燈塔的照片旁。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
       "figcraft-compare-gaps": {
@@ -288,8 +288,9 @@ const messages = {
         task: "整理雜亂的流程圖",
         workflow:
           "選取圖形與箭頭，在其中一個圖形上按右鍵，選擇 Tidy diagram。兩個分支會並排對齊，箭頭仍連著原來的圖形。鎖定的圖形不會移動。按復原即可還原原本的配置。",
-        beforeAlt: "兩個分支的高度不一致，Worker 偏向左側。",
-        alt: "Cache 和 Auth 並排位於 Request 下方，兩條路徑都經過 Queue 到達 Worker。鎖定的方框仍在右側。",
+        beforeAlt:
+          "照片上傳流程圖中，方框之間的箭頭互相交叉，有些從其他方框後面穿過。",
+        alt: "同一張圖排成四列，箭頭由上而下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合併 SVG 中幾乎相同的填色",

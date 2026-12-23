@@ -209,14 +209,14 @@ const esES = {
         task: "Resalta parte de un párrafo",
         workflow:
           "Haz doble clic en un cuadro de texto y selecciona solo las palabras que quieres marcar. Elige un color en Highlight. Si cambia la fecha límite, edita la frase en el mismo sitio. Haz clic dentro del resaltado para cambiar su color sin mover el resto del párrafo.",
-        alt: "Viernes al mediodía resaltado en amarillo dentro de un párrafo manuscrito.",
+        alt: "Las palabras before Friday 14 May resaltadas en amarillo en una nota bajo tres fotos de faros.",
         link: "Por qué los usuarios de Excalidraw querían un resaltado por palabra",
       },
       "excalidraw-paste-table": {
         task: "Pega celdas de una hoja de cálculo como tabla",
         workflow:
           "Copia un intervalo con sus encabezados de columna, pégalo en el lienzo y elige Table. Haz doble clic en una celda y pulsa Enter para editar su texto. Puedes mover toda la cuadrícula cuando cambie el plan y seguir actualizando un solo hito después.",
-        alt: "Un diálogo de pegado muestra una vista previa de un cronograma con opciones separadas de Text y Table.",
+        alt: "Un presupuesto de viaje de seis días pegado como tabla junto a fotos de tres faros.",
         detailAlt:
           "La tabla del lanzamiento de mayo pegada en el lienzo de Excalidraw muestra las líneas de trabajo, los responsables, los hitos y el estado de cada una.",
         link: "La petición de la comunidad de Excalidraw de tablas editables",
@@ -338,8 +338,8 @@ const esES = {
         workflow:
           "Selecciona las formas y las flechas, haz clic derecho en una forma y elige Tidy diagram. Las ramas quedan alineadas una junto a la otra y las flechas siguen conectadas. Las formas bloqueadas no se mueven. Deshacer restaura la distribución original.",
         beforeAlt:
-          "Las dos ramas están a distintas alturas y Worker queda desplazado a la izquierda.",
-        alt: "Cache y Auth aparecen en paralelo bajo Request. Ambas rutas llevan a Queue y luego a Worker. El recuadro bloqueado sigue a la derecha.",
+          "Las flechas se cruzan entre los recuadros de un diagrama de subida de fotos y algunas pasan por detrás de otros.",
+        alt: "El mismo diagrama en cuatro filas. Las flechas van de arriba abajo sin cruzarse.",
       },
       "svgedit-merge-shades": {
         task: "Unificar colores de relleno casi idénticos en un SVG",

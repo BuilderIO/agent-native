@@ -210,7 +210,7 @@ const enUS = {
         task: "Highlight part of a paragraph",
         workflow:
           "Double-click a text box and select just the words you want to mark. Choose a color under Highlight. If the deadline moves, edit the sentence in place. Click inside the highlight to change its color without moving the rest of the paragraph.",
-        alt: "Friday at noon highlighted in yellow inside one handwritten paragraph.",
+        alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
       "excalidraw-paste-table": {
@@ -219,7 +219,7 @@ const enUS = {
           "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
           "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
-        alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
+        alt: "A six-day trip budget pasted as a table beside photos of three lighthouses.",
         link: "The Excalidraw community’s request for editable tables",
       },
       "figcraft-compare-gaps": {
@@ -339,8 +339,8 @@ const enUS = {
         workflow:
           "Select the shapes and arrows, right-click a shape and choose Tidy diagram. The branches line up side by side and the arrows stay connected. Locked shapes stay where you put them. Undo restores the original layout.",
         beforeAlt:
-          "The two branches of the flowchart sit at different heights, with Worker off to the left.",
-        alt: "Cache and Auth sit side by side below Request. Both lead to Queue, then Worker. The locked box remains on the right.",
+          "Arrows cross between the boxes of a photo upload diagram, and some run behind other boxes.",
+        alt: "The same diagram in four rows. The arrows run from top to bottom without crossing.",
       },
       "svgedit-merge-shades": {
         task: "Merge near-identical fill colors in an SVG",

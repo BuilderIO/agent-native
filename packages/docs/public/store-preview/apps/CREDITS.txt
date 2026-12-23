@@ -2299,3 +2299,7 @@ https://raw.githubusercontent.com/immich-app/immich/main/LICENSE
   Source file: https://raw.githubusercontent.com/immich-app/immich/main/docs/docs/features/img/shared-album.webp
   Documentation: https://docs.immich.app/features/sharing
   Changes: none. The WebP is identical to the source file.
+
+jspaint.webp shows a public-domain print by Katsushika Hokusai, South Wind,
+Clear Sky, early 1830s. The Cleveland Museum of Art, CC0,
+https://clevelandart.org/art/1930.189

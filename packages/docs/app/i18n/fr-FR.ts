@@ -212,14 +212,14 @@ const frFR = {
         task: "Surligne une partie d'un paragraphe",
         workflow:
           "Double-clique sur une zone de texte et sélectionne uniquement les mots à marquer. Choisis une couleur sous Highlight. Si la date limite change, modifie la phrase sur place. Clique dans le surlignage pour changer sa couleur sans déplacer le reste du paragraphe.",
-        alt: "Vendredi midi surligné en jaune dans un paragraphe manuscrit.",
+        alt: "Les mots before Friday 14 May surlignés en jaune dans une note sous trois photos de phares.",
         link: "Pourquoi les utilisateurs d'Excalidraw voulaient un surlignage par mot",
       },
       "excalidraw-paste-table": {
         task: "Coller des cellules de tableur comme tableau",
         workflow:
           "Copie une plage avec ses en-têtes de colonnes, colle-la sur le canevas et choisis Table. Double-clique sur une cellule et appuie sur Enter pour modifier son texte. Tu peux déplacer toute la grille quand le plan change et continuer à mettre à jour un seul jalon ensuite.",
-        alt: "Une boîte de dialogue de collage prévisualise un calendrier de projet avec les choix Text et Table séparés.",
+        alt: "Un budget de voyage de six jours collé sous forme de tableau à côté de photos de trois phares.",
         detailAlt:
           "Sur le canevas Excalidraw, le tableau collé présente les chantiers, les responsables, les jalons et l’état d’avancement de la version de mai.",
         link: "La demande de la communauté Excalidraw pour des tableaux modifiables",
@@ -341,8 +341,8 @@ const frFR = {
         workflow:
           "Sélectionnez les formes et les flèches, faites un clic droit sur une forme et choisissez Tidy diagram. Les branches s’alignent côte à côte et les flèches restent attachées. Les formes verrouillées restent en place. Annuler rétablit la disposition initiale.",
         beforeAlt:
-          "Les deux branches sont décalées en hauteur et Worker est déporté vers la gauche.",
-        alt: "Cache et Auth sont côte à côte sous Request. Les deux branches mènent à Queue puis à Worker. Le bloc verrouillé reste à droite.",
+          "Des flèches se croisent entre les blocs d’un schéma d’envoi de photos et certaines passent derrière d’autres blocs.",
+        alt: "Le même schéma sur quatre rangées. Les flèches vont de haut en bas sans se croiser.",
       },
       "svgedit-merge-shades": {
         task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",

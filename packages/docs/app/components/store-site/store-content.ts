@@ -835,7 +835,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2560, 1600],
   ],
   jspaint: [
-    [2020, 1380],
+    [2880, 1800],
     [888, 555],
   ],
   lapce: [[2176, 1482]],
