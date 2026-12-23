@@ -149,7 +149,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Try an export before you commit to a deadline.** Concat is in beta. Users reported failed exports and crashes during captioning on earlier releases. Those reports are closed.",
-          "**Plan to build your first layout.** On Mac, Concat showed an empty gallery and an option to save a project as a template.",
+          "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. On Linux, it confirmed that it had saved our project as a template.",
           "**Check your device first.** macOS initially blocked our copy of Concat during its signing check. Concat’s guide lists Android for phones and says there’s no current iPhone build.",
         ],
         quotes: [
@@ -188,6 +188,20 @@ export const capcutAlternatives: AlternativesGuide = {
               [
                 "Import and export SRT",
                 "https://concatapp.com/guides/auto-captions",
+              ],
+            ],
+          },
+          {
+            q: "Can a label follow someone across the frame?",
+            a: "In Concat on Linux, the Tracking setting spread the letters of a title apart. To move a label with your subject, set its position at several points in the clip using keyframes.",
+            sources: [
+              [
+                "Concat’s keyframe guide",
+                "https://concatapp.com/guides/keyframes",
+              ],
+              [
+                "How Concat spaces letters",
+                "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-text/src/lib.rs#L1282-L1298",
               ],
             ],
           },
@@ -479,7 +493,7 @@ export const capcutAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you bring your CapCut projects with you?",
-    body: "**We found no documented way to open a CapCut project in any of these four editors.** Finish work in progress in CapCut and export a copy to watch. The cuts, effects and text in that video won’t be separate pieces you can move around.\n\nTo keep editing, save your original clips, photos and music separately. CapCut’s desktop guide says to select SRT in the export window if it’s offered for your automatic captions. Keep any subtitle files you imported, too. Text overlays and some imported captions can be left out. All four alternatives list SRT support.\n\n**Expect to rebuild titles and effects.** Check the license before reusing music from CapCut.\n\n**Moving an edit between alternatives?** We opened one OpenTimelineIO export from Kdenlive with FilmCraft’s command-line tool. The cuts, media links and crossfades came through. The titles were empty, and Kdenlive had left the color adjustments out of the file.",
+    body: "**Concat can import some editable work.** On Linux, we used Open project and selected the project folder itself. Concat opened one unencrypted CapCut-format project that a script created. It was never opened in CapCut. We changed the title size in Concat, saved and reopened the project, and could still edit the resized title.\n\n**Keep your original project.** We found no way to send an editable timeline back to CapCut. Concat’s import notes say effects, filters, transitions, stickers, keyframes and masks are left out. We didn’t try encrypted projects.\n\nWe found no documented way to open CapCut projects directly in Kdenlive, Shotcut or FilmCraft. Keep your original clips and export a reference video before rebuilding the edit. Check the license before reusing music from CapCut.\n\n**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out. All four alternatives support SRT.\n\n**Moving an edit between alternatives?** We opened one OpenTimelineIO export from Kdenlive with FilmCraft’s command-line tool. The cuts, media links and crossfades came through. The titles were empty, and Kdenlive had left the color adjustments out of the file.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
