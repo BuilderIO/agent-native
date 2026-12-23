@@ -1987,18 +1987,13 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We checked PowerPoint files with DeckCraft’s command-line tool. We haven’t finished testing its web version.",
-        status: "Not tested",
+          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3073,18 +3068,13 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We checked PowerPoint files with DeckCraft’s command-line tool. We haven’t finished testing its web version.",
-        status: "Not tested",
+          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:

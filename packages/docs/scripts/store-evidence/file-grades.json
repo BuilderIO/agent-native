@@ -114,6 +114,9 @@
     },
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
+    },
+    "counts": {
+      "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files. An app needs 20 different files for a letter, so we show only the count."
     }
   },
   "pitch": {

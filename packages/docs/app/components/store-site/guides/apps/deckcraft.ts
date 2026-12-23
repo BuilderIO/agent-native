@@ -72,6 +72,12 @@ export const deckcraft: AppGuide = {
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
     ],
+    [
+      "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint. We give a letter only from 20 files.",
+    ],
+    [
+      "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details, so this is a count, not a grade. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we didn’t prove that fonts caused any fail.",
+    ],
   ],
   original: "powerpoint",
   studies: {},
