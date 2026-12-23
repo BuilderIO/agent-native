@@ -2108,7 +2108,10 @@ export async function instrumentAgentLoop(opts: {
             errorCode:
               trip.errorCode ??
               (tripIndex === modelRoundTrips.length - 1
-                ? runTerminalCode
+                ? (runTerminalCode ??
+                  (errorHttpStatus === undefined
+                    ? undefined
+                    : `http_${errorHttpStatus}`))
                 : undefined),
             inputTokens: trip.usage?.inputTokens,
             outputTokens: trip.usage?.outputTokens,

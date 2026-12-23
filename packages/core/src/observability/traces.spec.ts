@@ -4366,7 +4366,9 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           onModelInput?.([{ role: "user", content: privatePrompt }]);
           onModelDispatchStarted?.();
           clock.advance(50);
-          throw new Error("provider failed before streaming");
+          throw Object.assign(new Error("provider failed before streaming"), {
+            statusCode: 503,
+          });
         },
         loopOpts: {
           engine: { name: "anthropic", supportedModels: ["claude-test"] },
@@ -4424,7 +4426,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       ),
     ).toMatchObject({
       value: 0.05,
-      attributes: { "error.type": "_OTHER" },
+      attributes: { "error.type": "http_503" },
     });
   });
 
