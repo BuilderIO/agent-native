@@ -91,16 +91,10 @@ export const outlookAlternatives: AlternativesGuide = {
             "A week in MailCraft’s sample calendar. Picture from MailCraft’s makers.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
-        {
-          src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
-          alt: "MailCraft’s Rules window open over the sample inbox, ready to make a rule from an invoice",
-          caption:
-            "MailCraft offers to run a new rule on messages already in the sample inbox.",
-        },
       ],
       review: {
         intro:
-          "MailCraft puts folders, a message list and a reading pane under a ribbon that folds down to one row. We tried the sample mailbox in web version 0.18.0. The Store installs web version 0.17.1. MailCraft’s documentation describes how accounts and imports work in the desktop app.",
+          "MailCraft’s makers show the folders, message list and reading pane side by side. Their guide says you can use the full ribbon or shrink it to one row.",
         good: [
           "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file. Keep the original. We haven’t tried the desktop import.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link.",

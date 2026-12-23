@@ -237,5 +237,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve MailCraft.",
   method:
-    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used the browser version of 0.18.0 with its sample mailbox. The edition in our Store is 0.17.1, and it can’t open .pst files or connect to Microsoft 365. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Store’s web version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings.",
 };

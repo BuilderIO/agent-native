@@ -8,16 +8,15 @@ export const mailcraft: AppGuide = {
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
     "MailCraft brings back classic Outlook’s layout. Try the sample inbox in the Store. For Microsoft 365 work mail or .pst files, use MailCraft’s desktop app.",
-  edition:
-    "Reviewed December 2026 · Tested on the web in 0.18.0 · Store version 0.17.1",
+  edition: "Reviewed December 2026 · Store version 0.17.1",
   choice: "A free mail and calendar app that looks like classic Outlook",
   reason:
     "**Try the classic Outlook layout in the Store.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app. Keep Outlook installed while you check that you can sign in and send mail.",
   verdict: {
     intro:
-      "MailCraft is a free, open-source mail app for Windows, Mac and Linux. **The desktop app imports .pst files and connects to Microsoft 365 work accounts.** The Store edition does neither. It opens a sample mailbox so you can try the layout. We used invented mail in the browser. Our advice about real accounts and meetings comes from MailCraft’s documentation and people who use it.",
+      "MailCraft is a free, open-source mail app for Windows, Mac and Linux. **The desktop app imports .pst files and connects to Microsoft 365 work accounts.** The Store edition does neither. It opens a sample mailbox so you can try the layout.",
     good: [
-      "**Your hands will know where to go.** In the sample mailbox, the folders, reading pane and ribbon were where classic Outlook puts them. Mail you flag joins your tasks in one list, sorted by when it’s due. If the ribbon takes up too much room, you can fold it to a single row.",
+      "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** MailCraft says it imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept, but there’s no screen to read them in yet. If you go back to Outlook, MailCraft can’t save a .pst for you.",
       "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check when colleagues are free, add a Teams link, track replies and suggest another time. You can compare calendars one day at a time, but you can’t book a room. Try an invitation with a colleague before you rely on it.",
     ],
@@ -28,24 +27,12 @@ export const mailcraft: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/guides/mailcraft/mailcraft-one-row-ribbon.webp",
+    src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
     width: 2880,
     height: 1800,
-    alt: "MailCraft’s sample inbox, with a one-row ribbon across the top, folders on the left and a message open on the right",
+    alt: "MailCraft’s inbox with the full ribbon open, folders on the left and a message on the right",
   },
   slides: [
-    {
-      src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
-      alt: "MailCraft’s sample inbox with the ribbon opened to its full height",
-      caption:
-        "The full ribbon, closer to older versions of Outlook. Picture from MailCraft’s makers.",
-      source: "https://github.com/UCSLabs/mailcraft",
-    },
-    {
-      src: "/store-preview/guides/mailcraft/mailcraft-tasks.webp",
-      alt: "MailCraft’s to-do list, with tasks and two flagged messages grouped by due date",
-      caption: "Tasks and flagged mail share one list, grouped by due date.",
-    },
     {
       src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
       alt: "A week of invented meetings in MailCraft’s calendar",
@@ -56,7 +43,7 @@ export const mailcraft: AppGuide = {
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
-  body: "Yes, if you mean classic Outlook. Folders sit on the left, the open message is on the right, and the ribbon keeps Delete, Reply and Move where you’d reach for them. The small habits carry over too, such as colored categories, pinned messages and folders you keep under Favorites. **If the new Outlook is what you’re trying to get away from, MailCraft brings the older layout back.**",
+  body: "**MailCraft looks like classic Outlook.** The opening picture from MailCraft’s makers shows the folders on the left, the message list in the middle and the open email on the right. The ribbon runs across the top.",
   result:
     "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
   snag: "The Store opens a sample mailbox. To use your own account, download the desktop app from MailCraft.",
@@ -74,7 +61,7 @@ export const mailcraft: AppGuide = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message. If you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
   feedback:
-    "For this review we used MailCraft 0.18.0 in a browser with a sample mailbox. The Store installs web version 0.17.1. We haven’t connected a real account or tried the desktop app. For features outside the sample mailbox, we used MailCraft’s documentation, release notes and list of known gaps. What we say about Outlook comes from Microsoft pages we’d recorded by December 21, 2026. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it.",
+    "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Store’s web version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. Our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it.",
   original: "outlook",
   questions: [
     [
@@ -162,37 +149,35 @@ export const mailcraft: AppGuide = {
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "meetings",
       heading: "Can I run my meetings from it?",
-      body: "**Use the desktop app with a Microsoft 365 work account.** MailCraft’s documentation says you can invite people, see when they’re free, add a Teams link and watch the replies come in. MailCraft asks before it sends anyone an update or a cancellation. Don’t use it for meetings on a personal Outlook.com account yet, because its makers say invitations, replies and cancellations may not reach anyone. Support for a company’s own Exchange server is an early preview. MailCraft won’t email invitations from a calendar kept only on your computer. The striped rows in this sample are two people it had no information for.",
-      images: [
+      blocks: [
         {
-          label: "MailCraft",
-          src: "/store-preview/guides/mailcraft/mailcraft-find-a-time.webp",
-          alt: "MailCraft’s meeting window comparing three people on one day, with no information for two of them",
+          text: [
+            "MailCraft’s calendar guide says the desktop app lets you see when colleagues are free, invite them, add a Teams link and track replies with a Microsoft 365 work account. It asks before sending updates or cancellations.",
+          ],
+        },
+        {
+          text: [
+            "For a personal Outlook.com account, keep using Outlook. MailCraft’s makers warn that invitations, replies and cancellations may never arrive. MailCraft can’t email invitations from a calendar kept only on your computer.",
+          ],
         },
       ],
-      credit: ["MailCraft’s sample calendar. The people are invented."],
     },
     {
       kind: "images",
       id: "newsletters",
       heading: "Can it keep newsletters away from real people?",
-      body: "MailCraft’s guide says the desktop app can show Gmail’s own groups, such as Promotions and Social. With other accounts, it takes some work. Outlook can split mail into Focused and Other. In MailCraft, make a rule from a message, tick the sender and pick a folder. **MailCraft offers to run the rule on messages already in the inbox.** Another tool, Clean Up, lists the senders in a folder and is meant to unsubscribe you from several at once. We made a mod that shows people and mailing lists as two tabs. It only works in the Store version of MailCraft, which holds sample mail.",
+      body: "MailCraft’s guide says the desktop app can show Gmail’s own groups, such as Promotions and Social. **For other accounts, you can make a rule for a newsletter.** MailCraft’s release notes say you can start a rule by right-clicking a message. Our Split inbox mod puts people and mailing lists on separate tabs in the Store’s sample inbox.",
       images: [
-        {
-          label: "MailCraft",
-          src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
-          alt: "MailCraft’s rule window, with the sender and subject of a sample invoice offered as conditions",
-        },
         {
           label: "MailCraft with the Split inbox mod",
           src: "/store-preview/mods/mailcraft-split-inbox.webp",
           alt: "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages",
         },
       ],
-      credit: ["The people and messages in MailCraft are invented."],
+      credit: ["The Split inbox mod is ours. The messages shown are examples."],
     },
   ],
 };
