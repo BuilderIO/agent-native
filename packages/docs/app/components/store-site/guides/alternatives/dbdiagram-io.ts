@@ -5,7 +5,16 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "If you design databases in **dbdiagram.io**, can you keep your text and add tables with the mouse in **drawDB**?",
   overview:
-    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. You can import DBML text into drawDB, but check the result. Some of the files we tried didn’t import into drawDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. Check the result after an import: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+  compatibility: {
+    heading:
+      "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
+    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes.",
+    evidence: {
+      label: "How we check file compatibility",
+      href: "/oss-benchmarks/methodology/#scoring",
+    },
+  },
   original: {
     intro:
       "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",

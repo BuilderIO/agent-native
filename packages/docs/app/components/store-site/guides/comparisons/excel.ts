@@ -194,7 +194,7 @@ export const excel: GuideData = {
   questions: [
     [
       "What’s the best free alternative to Excel?",
-      "LibreOffice Calc. It covers more of what Excel does than the other free apps here. GridCraft looks and works the most like Excel. If you send workbooks back and forth, open a copy in Excel and check the formatting before you switch.",
+      "For features, LibreOffice Calc. It covers more of what Excel does than the other free apps here. GridCraft looks and works the most like Excel. If you send workbooks back and forth, open a copy in Excel and check the formatting before you switch.",
       "Get LibreOffice Calc",
       "https://www.libreoffice.org/download/download-libreoffice/",
     ],

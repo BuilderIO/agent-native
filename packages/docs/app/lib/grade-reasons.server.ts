@@ -184,6 +184,11 @@ export const gradeReasons: Partial<
           "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
         status: "Not graded",
       },
+      Overall: {
+        sentence:
+          "None of the 13 notes passed. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
+      },
       Performance: {
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
@@ -353,6 +358,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/autocad": {
     CADCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -365,6 +375,11 @@ export const gradeReasons: Partial<
       },
     },
     LibreCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
@@ -372,10 +387,22 @@ export const gradeReasons: Partial<
       },
     },
     "QCAD Community": {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -425,11 +452,6 @@ export const gradeReasons: Partial<
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -442,11 +464,6 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -618,13 +635,13 @@ export const gradeReasons: Partial<
     drawDB: {
       Overall: {
         sentence:
-          "We haven’t finished our file test, and the result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Compatibility: {
         sentence:
-          "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
-        status: "Not tested",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
@@ -836,11 +853,6 @@ export const gradeReasons: Partial<
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
@@ -851,11 +863,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -1227,6 +1234,11 @@ export const gradeReasons: Partial<
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
@@ -1538,10 +1550,10 @@ export const gradeReasons: Partial<
   },
   "alternatives/notion": {
     AFFiNE: {
-      Compatibility: {
+      Overall: {
         sentence:
-          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
-        status: "Not tested",
+          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1552,7 +1564,12 @@ export const gradeReasons: Partial<
     AppFlowy: {
       Compatibility: {
         sentence:
-          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+          "We haven’t finished bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1847,6 +1864,11 @@ export const gradeReasons: Partial<
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't verified a third task we can time fairly on the same presentation across these apps.",
@@ -1897,8 +1919,8 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing enough Premiere Pro timelines in FilmCraft to show a result.",
-        status: "Not tested",
+          "We only tried timelines we made ourselves, so FilmCraft has no Compatibility grade.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1907,8 +1929,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2038,6 +2060,11 @@ export const gradeReasons: Partial<
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence: "We haven’t timed these apps on the same material.",
         status: "Not tested",
@@ -2112,6 +2139,11 @@ export const gradeReasons: Partial<
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2394,6 +2426,11 @@ export const gradeReasons: Partial<
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2409,6 +2446,11 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t finished comparing how these documents look in Writer and in Word.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2444,6 +2486,11 @@ export const gradeReasons: Partial<
           "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
         status: "Not tested",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2466,6 +2513,11 @@ export const gradeReasons: Partial<
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2482,7 +2534,12 @@ export const gradeReasons: Partial<
     AppFlowy: {
       Compatibility: {
         sentence:
-          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+          "We haven’t finished bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2558,6 +2615,11 @@ export const gradeReasons: Partial<
   },
   "reviews/cadcraft": {
     CADCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2567,6 +2629,13 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -2824,6 +2893,11 @@ export const gradeReasons: Partial<
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't verified a third task we can time fairly on the same presentation across these apps.",
@@ -2877,6 +2951,11 @@ export const gradeReasons: Partial<
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
@@ -2914,13 +2993,13 @@ export const gradeReasons: Partial<
     drawDB: {
       Overall: {
         sentence:
-          "We haven’t finished our file test, and the result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Compatibility: {
         sentence:
-          "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
-        status: "Not tested",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
@@ -3050,8 +3129,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3281,10 +3360,22 @@ export const gradeReasons: Partial<
   },
   "reviews/librecad": {
     LibreCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -3452,6 +3543,11 @@ export const gradeReasons: Partial<
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps on the same material.",
@@ -3690,6 +3786,11 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -3960,10 +4061,22 @@ export const gradeReasons: Partial<
   },
   "reviews/qcad": {
     "QCAD Community": {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -4270,6 +4383,11 @@ export const gradeReasons: Partial<
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
@@ -4384,6 +4502,11 @@ export const gradeReasons: Partial<
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:

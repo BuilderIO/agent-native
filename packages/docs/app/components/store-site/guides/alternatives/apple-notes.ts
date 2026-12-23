@@ -156,7 +156,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
         good: [
           "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
           "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-          "**Bring in several notes at once.** The desktop app lets you select several Markdown files together.",
         ],
         bad: [
           "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
@@ -165,7 +164,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, save a few notes as Markdown, one at a time. Open them in AFFiNE and compare the text and pictures with the originals before moving more.",
+            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
             sources: [
               [
                 "Apple’s guide",

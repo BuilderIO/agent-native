@@ -397,7 +397,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which app is best for designing a database?",
-      "**drawDB.** Its free plan includes SQL export, and you can draw tables without an account. Mermaid Live Editor is good for showing tables in a document, but it doesn’t write SQL.",
+      "**Try drawDB first.** Its free plan includes SQL export, and you can draw tables without an account. Mermaid Live Editor is good for showing tables in a document, but it doesn’t write SQL.",
       "What drawDB’s free plan includes",
       "https://www.drawdb.app/pricing",
     ],

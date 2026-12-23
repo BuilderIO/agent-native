@@ -200,7 +200,7 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-// A count that barely moves Overall lifts the hold on its own guide only.
+// Guides where the unfinished file test can’t change an app’s Overall much, or doesn’t count at all.
 const holdLifted = new Map<string, string[]>(
   Object.entries(ranking.fileHoldLifted),
 );

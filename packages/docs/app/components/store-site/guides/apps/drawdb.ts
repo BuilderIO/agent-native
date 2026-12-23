@@ -37,8 +37,9 @@ export const drawdb: AppGuide = {
   tradeoff:
     "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram. With annual billing, that costs $8 a month. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
   compatibility: {
-    heading: "Can drawDB open your dbdiagram.io diagrams?",
-    body: "**Keep a copy of your original DBML.** When we imported DBML, the table colors and notes on tables and columns came through. Check the result after an import: some of the files we tried didn’t import into drawDB. We had to add groups and sticky notes again. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
+    heading:
+      "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
+    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
@@ -47,10 +48,13 @@ export const drawdb: AppGuide = {
   takeaway:
     "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy.",
   feedback:
-    "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. Some DBML files did not import into the drawDB edition our Get button installs. To make them, a script turned our app designs into SQL. We imported that into dbdiagram.io and saved the text from its editor, because its Export menu doesn’t offer DBML. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.",
+    "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.",
   method: [
     [
       "dbdiagram.io sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
     ],
   ],
   original: "dbdiagram-io",

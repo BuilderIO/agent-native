@@ -215,11 +215,11 @@ export const acrobatAlternatives: AlternativesGuide = {
         "How we saved it",
       ],
       graded: 2,
-      rows: [{ app: "PdfCraft", cells: [35, 35, 35, "Command-line tool"] }],
+      rows: [{ app: "PdfCraft", cells: [23, 23, 10, "Web edition"] }],
       caption:
-        "Each column covers the same 35 PDFs, changed with PdfCraft’s command-line tool on a Mac. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations. We compared pictures of 139 of the 1,760 pages. A file had to pass all three checks to count.",
+        "Each column covers the same 23 PDFs, changed in PdfCraft’s web edition. Of the 23, three were already PDFs, and we saved the other 20 as PDFs from their published presentations. We compared pictures of 91 of the 886 pages. A file had to pass all three checks to count.",
     },
-    body: "**Yes, for the two page changes we tried.** PdfCraft’s command-line tool on a Mac rotated the first page and deleted the second. Acrobat opened all 35 copies made with PdfCraft’s command-line tool without a repair prompt and kept both edits intact.\n\n**Keep the signed original.** Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately. We made these edits with PdfCraft’s command-line tool, not the web edition that Get installs.",
+    body: "**Yes, for 10 of the 23 PDFs we tried.** PdfCraft’s web edition rotated the first page and deleted the second. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell.\n\n**Keep the signed original.** In a separate check with the command-line version, Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately. We made these edits in PdfCraft’s web edition, the edition Get installs.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

@@ -38,7 +38,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:
-    "LibreOffice Calc is the best free alternative to Excel. GridCraft looks most like it, and GenOffice adds AI. Keep Excel for files you send back and forth.",
+    "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:
     "FigCraft suits solo screens and prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team shares libraries or relies on plugins.",
   "final-cut-pro":

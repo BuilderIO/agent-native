@@ -24,8 +24,17 @@
     "drawdb": "dbdiagram-io"
   },
   "fileHoldLifted": {
+    "google-sheets": ["gridcraft"],
     "lucidchart": ["drawdb"],
-    "google-sheets": ["gridcraft"]
+    "capcut": ["filmcraft", "kdenlive"],
+    "final-cut-pro": ["filmcraft", "kdenlive"],
+    "google-docs": [
+      "wordcraft",
+      "libreoffice-writer",
+      "onlyoffice",
+      "genoffice-docs"
+    ],
+    "onenote": ["affine"]
   },
   "fileTestInProgress": [
     "musescore",
@@ -38,7 +47,17 @@
     "effectcraft",
     "filmcraft",
     "kdenlive",
-    "drawdb"
+    "drawdb",
+    "deckcraft",
+    "materialcraft",
+    "texturecraft",
+    "wordcraft",
+    "libreoffice-writer",
+    "onlyoffice",
+    "genoffice-docs",
+    "designcraft",
+    "appflowy",
+    "affine"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
