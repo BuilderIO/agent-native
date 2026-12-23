@@ -25,14 +25,5 @@
     "passed": {
       "PdfCraft": 35
     }
-  },
-  "typora": {
-    "label": "Markdown files that look right in the app and back in Typora",
-    "total": 20,
-    "passed": {
-      "Zettlr": 4,
-      "MarkText": 7,
-      "StackEdit": 7
-    }
   }
 }

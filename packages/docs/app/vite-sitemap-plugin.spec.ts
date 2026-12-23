@@ -131,8 +131,8 @@ describe("docs agent web generation", () => {
       rows?.filter((line) => line.includes("; Performance · ")),
     ).toHaveLength(0);
     const held = rows?.filter((line) => line.includes("File test in progress"));
-    // oracle-change: OpenPencil and HyperFrames came off hold, so only MuseScore Studio is left.
-    expect(held).toHaveLength(1);
+    // oracle-change: MuseScore Studio, four Excel apps and three Markdown apps are waiting for a file count.
+    expect(held).toHaveLength(8);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );

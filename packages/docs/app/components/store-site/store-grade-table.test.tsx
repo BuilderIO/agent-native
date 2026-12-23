@@ -974,9 +974,9 @@ it("grades files from the results file alone", () => {
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
   // A result only counts on the guide it was tested for.
-  // oracle-change: GridCraft’s Excel file grade is gone, so MarkText’s Typora result shows this.
-  expect(fileGrade("typora", "MarkText")?.passed).toBe(7);
-  expect(fileGrade("excel", "MarkText")).toBeUndefined();
+  // oracle-change: GridCraft’s Excel file grade is gone, so PdfCraft’s Acrobat result shows this.
+  expect(fileGrade("acrobat", "PdfCraft")?.passed).toBe(35);
+  expect(fileGrade("excel", "PdfCraft")).toBeUndefined();
   expect(fileGrade("excel", "GridCraft")).toBeUndefined();
 });
 

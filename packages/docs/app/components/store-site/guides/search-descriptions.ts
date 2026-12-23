@@ -108,7 +108,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:
-    "StackEdit suits people who like their Markdown beside the finished page. Typora suits people who’d rather edit the finished page directly.",
+    "MarkText suits Typora users who want open source. Zettlr suits theses and writing with sources. Stay with Typora if you already own and like it.",
   "vs-code":
     "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
   warp: "Ghostty suits people who want a quiet terminal with no account. Keep Warp if you work on Windows, use its command blocks or want AI close by.",

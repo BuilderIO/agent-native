@@ -41,7 +41,7 @@ export const stackedit: AppGuide = {
     "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
-    body: "**Try a copy of one page first.** 18 of 20 test files came back from StackEdit with all their words. The other two were cut off at 250,000 characters. In its reading view, 7 of 20 looked right. A script put them through StackEdit on a Mac.",
+    body: "**Try a copy of one page first.** In our scripted test on a Mac, StackEdit cut off two long files at 250,000 characters. Check the end of your document before you replace the original.",
     evidence: {
       label: "StackEdit’s import and export menu",
       href: "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
@@ -49,7 +49,7 @@ export const stackedit: AppGuide = {
   },
   method: [
     [
-      "For the Compatibility grade, a script put 20 Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. The script added words to a heading in each file, exported it as Markdown and imported it again. We repeated three exports by hand in a Chrome window on a Mac, signed out. All three matched the scripted copies byte for byte. StackEdit added an invisible marker at the start of each file. In 17 copies, the text matched the original apart from our edit. In one more, the nonbreaking space between 100 and % became an ordinary space. We checked StackEdit’s reading view on the web without signing in. Seven of the 20 files looked right there. We compared pictures of the originals and saved copies in the free trial of Typora 1.14.18 on a Mac. All 20 copies opened with our edit in place, and 18 looked right in Typora. That left 7 of 20 files that passed all three checks.",
+      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. The script added words to a heading in each file, exported it as Markdown and imported it again. We repeated three exports by hand in a Chrome window on a Mac, signed out. All three matched the scripted copies byte for byte. We’re checking the files again because our earlier checks left out problems that appeared in Typora too.",
     ],
     [
       "On December 23 we checked two files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
