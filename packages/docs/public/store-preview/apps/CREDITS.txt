@@ -2284,6 +2284,10 @@ https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
   /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
 
+Memos
+  /store-preview/guides/memos/memos-notes.png
+  Our screenshot of our own made-up note in Memos 26.11.3, with a disposable local account.
+
 CADCraft
   /store-preview/guides/cadcraft/twin-vent.png
   Our screenshot of our own sample drawing in CADCraft 0.21.0 for the web.
