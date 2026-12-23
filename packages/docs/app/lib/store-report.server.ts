@@ -209,12 +209,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
-  const ratios = speedRatios(
-    grid.apps,
-    trial,
-    guide.slug,
-    fieldwork?.additionalTrials,
-  );
+  const ratios = speedRatios(grid.apps, trial, fieldwork?.additionalTrials);
   const speed = (ratio: number | null | undefined) =>
     ratio && speedGraded.has(guide.slug) ? 100 / ratio : null;
   const rows = byApp.flatMap((row) => {

@@ -89,7 +89,42 @@ it("requires unique tasks and participants before awarding a speed score", () =>
     matchedTasks(["A", "B"], { ...trial, runs: [{ ...b, app: "A" }, b, b] }),
   ).toEqual([]);
   const distinct = { ...trial, runs: [{ ...a, tasks: [jump, select] }, b] };
-  expect(speedRatios(["A", "B"], distinct)).toEqual([1, 1]);
+  // oracle-change: Two shared tasks no longer earn a grade.
+  expect(speedRatios(["A", "B"], distinct)).toEqual([null, null]);
+});
+
+it("grades speed on three shared tasks, combined with a geometric mean", () => {
+  const run = (app: string, ...times: number[]) => ({
+    app,
+    tasks: times.map((ms, i) => ({ task: "Task " + i, ms: [ms, ms, ms] })),
+  });
+  const trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [run("A", 1, 1, 8), run("B", 1, 1, 1)],
+  };
+  // The median of 1, 1 and 8 would hide the slow task. The cube root of 8 doesn’t.
+  expect(speedRatios(["A", "B"], trial)).toEqual([expect.closeTo(2, 10), 1]);
+  const extra = { ...trial, runs: [run("A", 1), run("B", 1)] };
+  const two = { ...trial, runs: [run("A", 1, 8), run("B", 1, 1)] };
+  expect(speedRatios(["A", "B"], two)).toEqual([null, null]);
+  // Another trial’s tasks count only when it’s marked as graded.
+  expect(speedRatios(["A", "B"], two, [extra])).toEqual([null, null]);
+  expect(speedRatios(["A", "B"], two, [{ ...extra, graded: true }])).toEqual([
+    expect.closeTo(2, 10),
+    1,
+  ]);
+  // Two valid runs of one task aren’t enough, so only two tasks are left.
+  const short = {
+    ...trial,
+    runs: trial.runs.map((item) => ({
+      ...item,
+      tasks: item.tasks.map((task, i) => (i ? task : { ...task, ms: [1, 1] })),
+    })),
+  };
+  expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
 });
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {
@@ -173,10 +208,9 @@ it("separates the CSV save from database query speed", () => {
   const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
-    expect.closeTo((404.549 / 144.947 + 390.546 / 112.688) / 2, 4),
-    1,
-  ]);
+  // oracle-change: Two query tasks no longer earn a grade.
+  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
   const csv = data.additionalTrials?.[0];
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
@@ -279,7 +313,7 @@ it.each([
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
 });
@@ -471,7 +505,7 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   expect(data.trial.unranked).toBe(true);
   expect(data.trial.images).toEqual([]);
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial, "dbdiagram-io")).toEqual(
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
 });
@@ -495,15 +529,11 @@ it("uses the same PSD import and PNG write observations for all three native edi
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
   // oracle-change: The editors ran in a fixed order with too much spread, so the
   // times stay on the page without a grade.
-  expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
-    null,
-    null,
-    null,
-  ]);
+  expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
   // Graded, saving and blur count for the two editors that ran them, and a
   // geometric mean combines the tasks. Compositor skipped two, so it has none.
   const valid = { ...trial, unranked: false };
-  expect(speedRatios(apps, valid, "photoshop", extras)).toEqual([
+  expect(speedRatios(apps, valid, extras)).toEqual([
     expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
     expect.closeTo(
       ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **

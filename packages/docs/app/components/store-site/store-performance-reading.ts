@@ -109,7 +109,7 @@ export function performanceReading(
   return undefined;
 }
 
-// Separate two-app study. Only the four-way launch and edit trials feed studyRatio.
+// A separate two-app study.
 export const textNavigation = {
   title: "Finding text and jumping to a line", // i18n-ignore: English research article.
   summary: // i18n-ignore: English research article.
@@ -159,14 +159,4 @@ export function largeEditorTask() {
   const row = desktop.medians.find((item) => item.MiB === 50);
   if (!row) throw new Error("Missing 50 MiB editor task");
   return row;
-}
-
-// Only the four desktop editors share the launch and visible edit tests.
-export function studyRatio(name: string) {
-  const editor = desktopEditors.find((item) => item.name === name);
-  if (!editor) return null;
-  return medianMs([
-    editor.edit / Math.min(...desktopEditors.map((item) => item.edit)),
-    editor.high / Math.min(...desktopEditors.map((item) => item.high)),
-  ]);
 }
