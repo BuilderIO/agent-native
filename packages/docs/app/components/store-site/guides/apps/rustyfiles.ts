@@ -67,6 +67,9 @@ export const rustyfiles: AppGuide = {
   studies: {},
   method: [
     [
+      "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
+    ],
+    [
       "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
       {
         text: "its public code",
