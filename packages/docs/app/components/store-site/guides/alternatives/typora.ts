@@ -105,13 +105,13 @@ export const typoraAlternatives: AlternativesGuide = {
           "MarkText looks like Typora’s free cousin: a clean page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We’ve used it on Linux but not on a Mac, so much of this comes from its maker’s guide and the people who use it.",
         good: [
           "**You keep the part you like about Typora.** The # and * marks fade once you’ve typed them, and you can switch to the plain source when you need it.",
-          "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen. We turned both on together on Linux, and they did just that.",
+          "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, about 8,000 words in one file. Undo didn’t bring them back. Zettlr kept every word of the same files. Work on copies first. When we switched to source view before editing (Ctrl+E on Linux) and saved there, nothing was lost.",
-          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
-          "**A Word file takes extra setup.** MarkText needs Pandoc, a free helper you install yourself, and you switch on its menu in the settings. We haven’t tried it.",
+          "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. To keep those cells, switch to source view before you edit (Ctrl+E on Linux) and save there.",
+          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents.",
+          "**A Word file takes extra setup.** MarkText needs Pandoc, a free helper you install yourself, and you switch on its menu in the settings.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
         ],
         quotes: [

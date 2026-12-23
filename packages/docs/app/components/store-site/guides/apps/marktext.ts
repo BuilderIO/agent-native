@@ -15,13 +15,13 @@ export const marktext: AppGuide = {
       "MarkText gives you Typora’s idea for free: one clean page, with the Markdown symbols hidden until you need them. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used it on Linux, not on a Mac, because Apple hasn’t checked its Mac download.",
     good: [
       "**The page stays clean while you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
-      "**Code, formulas and diagrams appear in the page.** In our test on Linux, colored code, equations and a flowchart all showed up right in the document.",
+      "**Code, formulas and diagrams appear in the page.** Colored code, equations and a flowchart all showed up right in the document.",
       "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. To keep them, press Ctrl+E before editing and save in source view.",
+      "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. To keep them, press Ctrl+E before editing and save in source view.",
       "**Your Mac may block it at first.** Apple hasn’t checked MarkText, and its maker recommends a Terminal command that clears the warning. Only do that if you trust the download.",
-      "**Check what you paste and export.** Rows of text we pasted into a table all landed in one cell. We used a command-line tool to check a web page MarkText had saved, and found a picture link pointing to our own computer.",
+      "**Check what you paste and export.** Rows of text we pasted into a table all landed in one cell. A web page MarkText saved had a picture link pointing to our own computer.",
     ],
   },
   edition:
@@ -179,7 +179,7 @@ export const marktext: AppGuide = {
       "We used MarkText 0.24.0 on Linux (Debian 13) in December 2026. We didn’t open it on a Mac, because Apple hasn’t checked its Mac download and we don’t switch off that protection to test an app. It may look or behave a little differently there.",
     ],
     [
-      "On Linux we wrote and changed sample notes, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t run the 20-file check on Typora.",

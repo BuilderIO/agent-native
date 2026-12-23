@@ -17,11 +17,11 @@ export const zettlr: AppGuide = {
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. It reads a file saved from Zotero. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
-      "**It left our files alone.** On Linux we changed a heading in 20 files, and a small program we wrote found no other change in any of them. They stay ordinary Markdown, so you can still open them in Typora.",
+      "**It left our files alone.** When we changed a heading, nothing else in the file changed. They stay ordinary Markdown, so you can still open them in Typora.",
     ],
     bad: [
-      "**Autosave is off at first.** Twice on Linux we forced Zettlr to quit with a new sentence unsaved, and both times the sentence was gone. Turn autosave on before you write anything.",
-      "**Linked names can vanish from your finished document.** Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”, which we haven’t tried. Read the finished document before you send it.",
+      "**Autosave is off at first.** When we forced Zettlr to quit with a new sentence unsaved, the sentence was gone. Turn autosave on before you write anything.",
+      "**Linked names can vanish from your finished document.** Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”. Read the finished document before you send it.",
       "**There’s a lot to learn.** One person who wrote a thesis in Zettlr found the learning curve steep. A PDF laid out like a printed paper usually needs LaTeX, another free program.",
     ],
   },
