@@ -26,7 +26,10 @@ fn pixel_preview(s: &mut Session, p: &Value) -> Result<Value> {
 `;
 
 function checkMark(mod, command) {
-  const patch = readFileSync(`../../mods/figcraft/figcraft-${mod}/changes.patch`, "utf8");
+  const patch = readFileSync(
+    `../../mods/figcraft/figcraft-${mod}/changes.patch`,
+    "utf8",
+  );
   const view = patch
     .split(/^diff --git /m)
     .find((file) => file.startsWith("a/crates/engine/src/cmd/view.rs "));
