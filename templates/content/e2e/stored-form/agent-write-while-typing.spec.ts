@@ -20,6 +20,7 @@ import {
 // cancels that step, and the tab's follow-up saves must still carry the edit.
 
 test.describe.configure({ retries: 0, timeout: 180_000 });
+// oracle-change: the server refuses this step for a page on its live copy, so the gate-on arm has nothing to run
 test.skip(
   GATE_ARM === "on",
   "This is the save path of a page that does not write through its live copy.",
