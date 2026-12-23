@@ -24,7 +24,7 @@ export const auditionAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
         caption:
-          "Audition’s spectral view shows frequency as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+          "Audition’s spectral view shows frequency as height. A beep shows up as a bright bar you can select on its own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
@@ -121,7 +121,7 @@ export const auditionAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
           caption:
-            "We joined the voice clips into one file before importing the episode into Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {

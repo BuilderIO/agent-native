@@ -28,12 +28,6 @@ export const soundcraft: AppGuide = {
       caption:
         "The episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show.",
     },
-    {
-      src: "/store-preview/guides/audition/soundcraft-long-recording-cut.webp",
-      alt: "A long recording that stops at 93 minutes, well before a marker showing where it should end",
-      caption:
-        "A recording of 1 hour 55 minutes after SoundCraft imported it. The last 22 minutes are missing.",
-    },
   ],
   headline: "Can SoundCraft replace Audition?",
   body: "**For mixing a podcast with music, yes, if you check your work.** SoundCraft is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",

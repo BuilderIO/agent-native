@@ -21,10 +21,10 @@ export const musescore: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/musescore/overlap-musescore.webp",
-      alt: "The word sempre and the dynamic pp printed on top of each other under the first violin staff in MuseScore Studio",
+      src: "/store-preview/guides/musescore/score-musescore.webp",
+      alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio",
       caption:
-        'MuseScore Studio has printed "sempre" and "pp" on top of each other in an imported score.',
+        "Beethoven’s Grosse Fuge in MuseScore Studio. Note values run along the top, and the palettes of symbols are on the left.",
     },
     {
       src: "/store-preview/guides/musescore/page-turns-musescore.webp",

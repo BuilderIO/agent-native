@@ -30,14 +30,13 @@ export const effectcraft: AppGuide = {
     {
       src: "/store-preview/guides/after-effects/title-reused-effectcraft.webp",
       alt: "A title made in EffectCraft placed over a different clip of a red cabin in the snow",
-      caption:
-        "This title left EffectCraft with a transparent background, then went over a different clip. The soft glow around the letters survived.",
+      caption: "A title made in EffectCraft, placed over a different clip.",
     },
     {
       src: "/store-preview/guides/after-effects/effectcraft-export-aep.webp",
       alt: "EffectCraft listing what will be left out of an After Effects copy",
       caption:
-        "Before you save an After Effects copy, EffectCraft lists what won’t make it: two effects here, and the Light style on 12 text layers.",
+        "Before you save an After Effects copy, EffectCraft lists what won’t make it.",
     },
   ],
   headline: "Can EffectCraft replace After Effects?",

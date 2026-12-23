@@ -213,7 +213,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",
           alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
           caption:
-            "Helio lists changes on the left. Here every track appears as new because we haven’t saved a first version yet.",
+            "Helio’s Versions page, with the changed tracks on the left and the start of the project on the right.",
         },
       ],
       review: {

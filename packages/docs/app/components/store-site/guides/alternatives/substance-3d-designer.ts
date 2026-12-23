@@ -194,7 +194,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption:
-            "A glazed tile in MaterialCraft 0.5.0. We built it from the connected blocks at the top.",
+            "A glazed tile in MaterialCraft 0.5.0, with its connected blocks at the top.",
         },
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",

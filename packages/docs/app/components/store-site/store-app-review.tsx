@@ -170,7 +170,7 @@ export function LeadQuote({
       <Heading className={heading + " mb-1.5"}>{copy.quote}</Heading>
       <div className="grid gap-4">
         {shown.map((quote) => (
-          <Quote key={quote.url} quote={quote} />
+          <Quote key={quote.url + quote.text} quote={quote} />
         ))}
       </div>
       {rest.length > 0 && (
@@ -223,7 +223,7 @@ export function MoreQuotes({
               <Heading className={heading + " mb-2.5"}>{label}</Heading>
               <div className="grid gap-4">
                 {group.map((quote) => (
-                  <Quote key={quote.url} quote={quote} />
+                  <Quote key={quote.url + quote.text} quote={quote} />
                 ))}
               </div>
             </div>

@@ -33,12 +33,6 @@ export const hyperframes: AppGuide = {
       caption:
         "The same HyperFrames chart, redrawn for London. Only the city name and twelve numbers were new.",
     },
-    {
-      src: "/store-preview/guides/after-effects/title-export-hyperframes.webp",
-      alt: "The exported title in a much thinner font than the preview",
-      caption:
-        "The title as HyperFrames exported it, extra light. In the preview these letters were heavier.",
-    },
   ],
   headline: "Can HyperFrames replace After Effects?",
   body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames has a timeline, and you can click a title and change its size or font in a panel. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",

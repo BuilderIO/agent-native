@@ -41,7 +41,7 @@ export const afterEffects: OriginalGuide = {
       src: "/store-preview/guides/after-effects/after-effects-main.webp",
       alt: "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom",
       caption:
-        "The Arctic Norway film in After Effects, opened from the copy EffectCraft saved. This frame was black until we switched off Glow on the opening title. We tried that change only on this title. Footage by anotherview, CC BY 3.0, through Wikimedia Commons.",
+        "The Arctic Norway film in After Effects, with effect controls on the left and the layers along the bottom. Footage by anotherview, CC BY 3.0, through Wikimedia Commons.",
     },
     {
       src: "/store-preview/guides/after-effects/after-effects-graph.webp",
