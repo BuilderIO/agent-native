@@ -20,7 +20,7 @@ import {
   storePanel,
   useSeeAll,
 } from "./store-browse";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type App,
   appGroups,
@@ -429,7 +429,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative && !withoutPublicSource.has(app.id)
+                    {alternative && !notPlainlyOpenSource.has(app.id)
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",
@@ -516,7 +516,13 @@ export function AppDetail({ app }: { app: App }) {
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (
-            <Shelf title={t("alternatives.hub")}>
+            <Shelf
+              title={
+                notPlainlyOpenSource.has(app.id)
+                  ? t("alternatives.compare")
+                  : t("alternatives.hub")
+              }
+            >
               <GuideLinks list={relatedGuides} />
             </Shelf>
           )}

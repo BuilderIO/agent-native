@@ -230,7 +230,7 @@ export const openWebui: AppGuide = {
   questions: [
     [
       "Is Open WebUI really free?",
-      "**Yes, for any number of people.** You only pay for a hosted model or a rented server, if you use one. The code is public, but a group of more than 50 has to keep Open WebUI’s name and logo unless it gets permission or buys a license. ChatGPT is free with limits, then $8 a month for Go, $20 for Plus and from $100 for Pro.",
+      "**Yes, for any number of people.** You only pay for a hosted model or a rented server, if you use one. The code is public, but a group of more than 50 people in any 30-day period has to keep Open WebUI’s name and logo unless it gets written permission or buys a license. ChatGPT is free with limits, then $8 a month for Go, $20 for Plus and from $100 for Pro.",
       "Open WebUI’s license, explained",
       "https://docs.openwebui.com/license/",
     ],
