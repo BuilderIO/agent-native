@@ -55,7 +55,7 @@ export const cadcraft: AppGuide = {
     "**A sheet and a sheet set are different jobs.** CADCraft documents scaled views on a sheet. It lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. The scores for DWG, linked tables and linked drawings include CADCraft’s desktop app (0.22.1). The web app can’t attach linked drawings.",
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
-    body: "Keep the original DWG. **Ask your colleague to open a sample DXF in AutoCAD, change one of your edits and switch between layouts.** We haven’t verified a return file in AutoCAD.\n\nIf you use CADCraft’s desktop app for DWG, check the layouts there too. One user reported that a saved DWG opened in AutoCAD but wouldn’t let them switch layouts.",
+    body: "Keep the original DWG. **Ask your colleague to open a sample DXF in AutoCAD, change one of your edits and switch between layouts.** We haven’t verified a return file in AutoCAD.\n\nIf you use CADCraft’s desktop app for DWG, check the layouts there too. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.",
     evidence: {
       label: "Read the report about switching layouts in AutoCAD",
       href: "https://github.com/storytold/cadcraft/issues/3451",
@@ -162,7 +162,7 @@ export const cadcraft: AppGuide = {
     {
       name: "CADCraft",
       love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
-      miss: "One user could open a DWG saved by CADCraft in AutoCAD but couldn’t switch layouts. Another reported trouble reading labels when zoomed out in CADCraft.",
+      miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
       quotes: [
         {
           text: "It's now my daily driver for my own projects",

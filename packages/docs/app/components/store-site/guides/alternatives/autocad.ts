@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "AutoCAD users often need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
+  lead: "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
   overview:
     "**Ask for DXF before you switch.** The Store’s web edition of CADCraft can’t open DWG files or attach linked drawings. CADCraft’s documentation says the desktop app can do both. On Linux, neither LibreCAD nor QCAD Community opened the DWG files we tried. Both lost sheet content when we saved a DXF.",
   original: {
@@ -361,7 +361,7 @@ export const autocadAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
-    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. We haven’t verified a return in AutoCAD.\n\nThe Store edition of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that AutoCAD opened a saved DWG but couldn’t switch layouts.\n\nFor LibreCAD and QCAD Community, ask for a PDF of each sheet as well as the DXF. Both lost sheet content in our Linux checks. A drawing can look right in model space while its print layouts are empty.",
+    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. We haven’t verified a return in AutoCAD.\n\nThe Store edition of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\nFor LibreCAD and QCAD Community, ask for a PDF of each sheet as well as the DXF. Both lost sheet content in our Linux checks. A drawing can look right in model space while its print layouts are empty.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",

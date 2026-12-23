@@ -24,7 +24,7 @@ export const autocad: GuideData = {
     {
       name: "CADCraft",
       love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
-      miss: "One user could open a DWG saved by CADCraft in AutoCAD but couldn’t switch layouts. Another reported trouble reading labels when zoomed out in CADCraft.",
+      miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
       quotes: [
         {
           text: "It's now my daily driver for my own projects",
