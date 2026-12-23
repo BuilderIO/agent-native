@@ -15,18 +15,17 @@ export const appleNotes: GuideData = {
           "https://github.com/mudkipme/MoeMemos",
           "https://affine.pro/download",
         ],
-        note: "Apple Notes is on iPhone and iPad, not Android. Memos opens in a phone’s browser, and other people make phone apps for it.",
+        note: "Apple lists Notes for iPhone and iPad. Memos opens in a phone’s browser, and other people make phone apps for it.",
       },
       {
         id: "windows-linux",
         name: "Use it on Windows and Linux",
-        values: ["partial", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/icloud/notes-on-icloudcom-overview-mm6704cac5/icloud",
+          "",
           "https://github.com/usememos/memos",
           "https://affine.pro/download",
         ],
-        note: "On these, Apple Notes works only in a browser, at iCloud.com.",
       },
       {
         id: "no-server",
@@ -43,9 +42,9 @@ export const appleNotes: GuideData = {
       {
         id: "own-server",
         name: "Keep notes on your own server",
-        values: ["missing", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/icloud/notes-on-icloudcom-overview-mm6704cac5/icloud",
+          "",
           "https://usememos.com/docs",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
@@ -57,7 +56,7 @@ export const appleNotes: GuideData = {
         name: "Tick off a shared list together",
         values: ["verified", "partial", "partial"],
         sources: [
-          "https://support.apple.com/guide/notes/share-notes-and-collaborate-apd4e6e2c9a6/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://github.com/usememos/memos/issues/5994",
           "https://affine.pro/pricing",
         ],
@@ -69,7 +68,7 @@ export const appleNotes: GuideData = {
         name: "Scan paper into a note",
         values: ["verified", "missing", "missing"],
         sources: [
-          "https://support.apple.com/en-us/108963",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/attachments",
           "https://affine.pro/download",
         ],
@@ -80,7 +79,7 @@ export const appleNotes: GuideData = {
         name: "Lock a single note",
         values: ["verified", "missing", "missing"],
         sources: [
-          "https://support.apple.com/guide/notes/lock-your-notes-not28c5f5468/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/spaces",
           "https://github.com/toeverything/AFFiNE/pull/14905",
         ],
@@ -102,7 +101,7 @@ export const appleNotes: GuideData = {
         name: "Record sound in a note",
         values: ["verified", "verified", "partial"],
         sources: [
-          "https://support.apple.com/guide/notes/record-and-transcribe-audio-apdb5106e334/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://github.com/usememos/memos/pull/5801",
           "https://docs.affine.pro/features/meeting-macos",
         ],
@@ -117,7 +116,7 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/export-import",
           "https://affine.pro/download",
         ],
-        note: "Apple Notes and AFFiNE both open many Markdown files at once. Memos only accepts notes that came out of Memos.",
+        note: "Apple Notes and AFFiNE both open many Markdown files at once. Memos documents how to restore its own backups.",
         tested: [1, 2],
       },
       {
@@ -137,7 +136,7 @@ export const appleNotes: GuideData = {
         name: "Sort notes into folders",
         values: ["verified", "partial", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/add-and-remove-folders-apd558a85438/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/spaces",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
         ],
@@ -146,9 +145,9 @@ export const appleNotes: GuideData = {
       {
         id: "offline",
         name: "Work without the internet",
-        values: ["verified", "partial", "verified"],
+        values: ["unknown", "partial", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/about-accounts-and-folders-notc3b2d538b/mac",
+          "",
           "https://usememos.com/docs/usage/memos",
           "https://affine.pro/download",
         ],
@@ -170,7 +169,7 @@ export const appleNotes: GuideData = {
         name: "Link one note to another",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/add-links-apde615d29c2/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/memos",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -180,7 +179,7 @@ export const appleNotes: GuideData = {
         name: "Tags",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/use-tags-apdc88ed7f1d/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/tags",
           "https://docs.affine.pro/core-concepts/elements-of-affine/doc-info",
         ],
@@ -195,7 +194,7 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/search-archive",
           "https://affine.pro/download",
         ],
-        note: "Apple Notes also finds words in handwriting, scans and photos.",
+        note: "Apple Notes can search text in scanned documents.",
         tested: [1],
       },
       {
@@ -203,7 +202,7 @@ export const appleNotes: GuideData = {
         name: "Checklists",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/add-lists-apd93c815aa0/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -214,7 +213,7 @@ export const appleNotes: GuideData = {
         name: "Tables",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/add-a-table-apd0a136b9cc/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -225,7 +224,7 @@ export const appleNotes: GuideData = {
         name: "Pictures inside a note",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.apple.com/guide/notes/add-photos-pdfs-and-more-not95edd2813/mac",
+          "https://apps.apple.com/us/app/notes/id1110145109",
           "https://usememos.com/docs/usage/attachments",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -283,16 +282,16 @@ export const appleNotes: GuideData = {
       "https://affine.pro/download",
     ],
     [
-      "Can I use Apple Notes on Windows or Android?",
-      "Only in a browser, at iCloud.com. There you can write, search and share notes that are kept in iCloud. There’s no app.",
-      "Notes on iCloud.com",
-      "https://support.apple.com/guide/icloud/notes-on-icloudcom-overview-mm6704cac5/icloud",
+      "Are these Apple Notes alternatives open source?",
+      "Memos is. AFFiNE’s editor is too, but its server and some of the desktop app’s native code have separate licenses.",
+      "AFFiNE’s license",
+      "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
     ],
     [
-      "Can I export all my Apple Notes at once?",
-      "Not from the Notes menu, which exports one note at a time as PDF or Markdown. You can ask Apple for a copy of your iCloud data, which includes notes. We haven’t tried it or checked the format.",
-      "Asking Apple for a copy of your data",
-      "https://support.apple.com/en-us/102208",
+      "How can I export my Apple Notes?",
+      "On a Mac, export one note at a time as PDF or Markdown.",
+      "Import and export notes on Mac",
+      "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
     [
       "What is the best free Apple Notes alternative?",
@@ -310,5 +309,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We brought a zip of our own Markdown files into AFFiNE, but not notes saved from Apple Notes. We haven’t used Apple Notes for this page, so what we say about it comes from Apple’s guides and the people who use it. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We brought a zip of our own Markdown files into AFFiNE, but not notes saved from Apple Notes. We haven’t used Apple Notes for this page. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
