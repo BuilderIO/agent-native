@@ -187,11 +187,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const readings: Record<string, { task: string; time: string }> = {
     openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
   };
-  // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
-  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
-    83.035,
-    2,
-  );
+  // oracle-change: The photo editors ran in a fixed order, so neither has a grade until they’re timed again.
+  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeNull();
   expect(rows.find((r) => r.id === "compositor")?.performance).toBeNull();
   const held = [
     "figcraft",
@@ -222,17 +219,18 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     .map((item) => item.getAttribute("aria-label")?.split(", ")[0] ?? "");
   const place = (app: string) => order.indexOf(app);
   // oracle-change: Ranked apps come first and the rest follow by name, so the order doesn’t suggest a place.
-  expect(place("PhotoCraft")).toBeGreaterThan(-1);
-  expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
+  // oracle-change: PhotoCraft has no speed grade for now, so it follows by name too.
+  expect(place("Compositor")).toBeGreaterThan(-1);
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
   expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
+  expect(place("OpenCode")).toBeLessThan(place("PhotoCraft"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
   const dbeaverScore = score("DBeaver");
   // oracle-change: An app without a measured performance score has no overall score.
   expect(dbeaverScore).toMatch(/^[A-D]\d/);
-  // oracle-change: PhotoCraft’s rechecked reports complete its grades.
-  expect(score("PhotoCraft")).toBe("B77.7");
+  // oracle-change: PhotoCraft waits for a valid speed grade.
+  expect(score("PhotoCraft")).toBe("Not yet graded");
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },

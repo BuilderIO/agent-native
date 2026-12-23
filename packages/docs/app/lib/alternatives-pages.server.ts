@@ -745,7 +745,7 @@ export function buildAlternativesPages(
                   ? [
                       "## Performance",
                       "",
-                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "We haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We also haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
                       "",
                     ]
                   : []),

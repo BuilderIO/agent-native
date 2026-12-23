@@ -653,10 +653,17 @@ it("uses the same PSD import and PNG write observations for all three native edi
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
-  // oracle-change: Saving and blur now count for the two editors that ran them,
-  // and a geometric mean combines the tasks. Compositor skipped two of them, so
-  // it has no grade. Launch and layer shortcuts stay out.
+  // oracle-change: The editors ran in a fixed order with too much spread, so the
+  // times stay on the page without a grade.
   expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
+    null,
+    null,
+    null,
+  ]);
+  // Graded, saving and blur count for the two editors that ran them, and a
+  // geometric mean combines the tasks. Compositor skipped two, so it has none.
+  const valid = { ...trial, unranked: false };
+  expect(speedRatios(apps, valid, "photoshop", extras)).toEqual([
     expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
     expect.closeTo(
       ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **
