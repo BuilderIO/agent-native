@@ -201,3 +201,10 @@ The other Excalidraw pictures show our own sample diagram and floor plan.
 jspaint-tile-preview.webp
 Strawberry Thief, designed by William Morris, about 1936 print
 The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and
+poster show the same fictional Riptide film festival design. The surfing
+photograph by Jess Loiterton is used under the Pexels License.
+https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
+https://www.pexels.com/license/
