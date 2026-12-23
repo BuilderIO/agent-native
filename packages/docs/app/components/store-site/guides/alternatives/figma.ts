@@ -13,7 +13,7 @@ export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   lead: "Years of work can sit in one Figma account: the button library, the checkout flow, the screens a client signed off last spring. FigCraft and OpenPencil open Figma files for free, and Agent-Native Design turns them into web pages. Could you move that work across and carry on, and would the people you share it with notice?",
   overview:
-    "FigCraft puts everything where Figma does, but it’s an app with files on your own computer. OpenPencil is lighter and **works in Figma’s own file format**, so there’s nothing to convert. Agent-Native Design, which we make, works differently: you describe a screen and an AI agent builds it as a working web page.",
+    "Figma, FigCraft and OpenPencil put layers on the left and settings on the right. FigCraft keeps files on your computer, and OpenPencil can save a design in Figma’s own format. **In Agent-Native Design, which we make, our documentation shows how to describe a screen and have an AI agent build it as a web page.**",
   original: {
     intro:
       "Figma is the design app most teams already use, built around **one live file that everyone can open at once**.",
