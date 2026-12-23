@@ -194,17 +194,15 @@ index 0000000..3b1364c
 +    assert!(Arc::ptr_eq(&before, &s.ds().unwrap().doc));
 +}
 diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
-index 762494c..099286d 100644
+index 762494c..d9e424d 100644
 --- a/crates/engine/src/cmd/view.rs
 +++ b/crates/engine/src/cmd/view.rs
-@@ -75,4 +75,7 @@ pub fn checked(s: &Session, id: &str) -> Option<bool> {
-     }
-     let mut v = s.ds().ok()?.view.clone();
-+    if id == "text.stressTest" {
-+        return Some(s.tool.stress_test.is_some());
-+    }
-     if id == "view.pixelPreview" {
-         return Some(v.pixel_preview);
+@@ -70,4 +70,5 @@
+ pub fn checked(s: &Session, id: &str) -> Option<bool> {
+     match id {
++        "text.stressTest" => return s.ds().ok().map(|_| s.tool.stress_test.is_some()),
+         "view.autoHideNavBar" => return Some(s.prefs.nav_bar_auto_hide),
+         "pref.liveDrag" => return Some(s.prefs.live_drag),
 diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
 index 4028cac..246f96e 100644
 --- a/crates/engine/src/keymap.rs
