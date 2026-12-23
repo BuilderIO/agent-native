@@ -352,7 +352,7 @@ export const sourcePackages = {
   },
   "figcraft-explode-layers": {
     manifest: figcraftExplodeLayers,
-    patchId: "18c05869053df318d84bfffa119ae3fd7c82c79d9ce21a012cd31de3766eb50b",
+    patchId: "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
   },
   "photocraft-history": {
     manifest: photocraftHistory,

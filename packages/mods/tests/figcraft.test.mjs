@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+
+import { packageForPatch, sourcePackages } from "../desktop/sourcePackages.ts";
 
 // The shared section of cmd/view.rs at FigCraft 7caa0f2. Both mods add
 // check marks here. Use their shipped edits, without fetching the guest.
@@ -62,5 +65,19 @@ test("FigCraft text stress and color vision can be added and removed in either o
     assert.equal(readFileSync(file, "utf8"), alone);
     apply(first, "--reverse");
     assert.equal(readFileSync(file, "utf8"), original);
+  }
+});
+
+test("Desktop finds every FigCraft mod by the patch it ships", () => {
+  const mods = Object.entries(sourcePackages).filter(
+    ([, mod]) => mod.manifest.app === "figcraft",
+  );
+  assert.ok(mods.some(([id]) => id === "figcraft-explode-layers"));
+  for (const [id, mod] of mods) {
+    const digest = createHash("sha256")
+      .update(readFileSync(`../../mods/figcraft/${id}/changes.patch`))
+      .digest("hex");
+    assert.equal(mod.patchId, digest, id + " has an outdated patchId");
+    assert.equal(packageForPatch("figcraft", digest)?.manifest.id, id);
   }
 });
