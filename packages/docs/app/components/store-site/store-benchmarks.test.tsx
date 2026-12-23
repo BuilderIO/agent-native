@@ -382,16 +382,22 @@ it("shows the age of the SiteJabber reviews beside Gmail’s feedback grade", as
   expect(note.closest("td")?.textContent).toContain("C");
 });
 
-it("opens the study on the landscape and keeps the complete source data accessible", async () => {
+it("shows the Omega Nebula study and keeps the complete source data accessible", async () => {
   const view = await showGuide("photoshop");
-  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
-  expect(
-    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
-  ).toBe("true");
+  // oracle-change: The nebula is the only gallery sample, checked in PhotoCraft's Mac app. Keep synthetic fixtures out.
+  const nebula = view.container.querySelector("#psd-m17");
+  expect(nebula?.getAttribute("aria-pressed")).toBe("true");
+  expect(nebula?.closest("[role=group]")?.hasAttribute("hidden")).toBe(true);
+  expect(view.container.querySelector("#psd-summit")).toBeNull();
+  expect(view.container.textContent).not.toContain("Mountain landscape");
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  // oracle-change: The guide links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.container.querySelector('a[href$="/psd-import/mac-apps/README.md"]'),
+  ).toBeTruthy();
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
-  ).toBeTruthy();
+  ).toBeNull();
   // oracle-change: The files were saved again from PhotoCraft's Mac app.
   expect(view.container.textContent).toContain(
     "All 26 files we saved in PhotoCraft reopened in Photoshop",

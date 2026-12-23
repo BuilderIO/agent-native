@@ -1665,10 +1665,19 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {
+      Compatibility: {
+        sentence:
+          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Compositor first came out in September 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1677,10 +1686,35 @@ export const gradeReasons: Partial<
       },
     },
     PhotoCraft: {
+      Compatibility: {
+        sentence:
+          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
+    },
+    "Pixelmator Pro": {
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We need a features grade for Pixelmator Pro before we can give it an overall grade.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
   },
