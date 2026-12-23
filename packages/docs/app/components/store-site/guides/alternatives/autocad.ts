@@ -27,7 +27,7 @@ export const autocadAlternatives: AlternativesGuide = {
         "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
       good: [
         "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
-        "**Automate repeated work.** An AutoCAD drafter describes using AutoLISP to turn routine drafting tasks into scripts.",
+        "**Draw from the keyboard.** One user likes how AutoCAD lets them type commands as they draw.",
         "**Manage sheets across drawings.** Autodesk’s Sheet Set Manager groups the sheets for a whole project, even when they live in separate files.",
       ],
       bad: [
@@ -110,11 +110,11 @@ export const autocadAlternatives: AlternativesGuide = {
           "The Store installs CADCraft’s web edition, version 0.21.0. The comparison also uses CADCraft’s 0.22.1 documentation.",
         good: [
           "**Show a plan at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet. You can keep the drawing itself at full size.",
-          "**Fill an area with a pattern.** CADCraft lists 23 hatch patterns. The dialog has no preview, so check the pattern on the drawing.",
+          "**Keep holes clear when you fill a panel.** In CADCraft web 0.21.0, the hatch left the holes clear. We could still edit the pattern after reopening the DXF. A monochrome plot turned the cyan hatch black on a single A4 page.",
         ],
         bad: [
-          "**The Store edition can’t open or save DWG.** Ask for a DXF and save often. CADCraft’s notes say the web app has no autosave.",
-          "**Check what your office links to the plan.** CADCraft’s desktop app (0.22.1) can link CSV tables and other drawings. The web app can’t attach linked drawings.",
+          "**The Store edition can’t open DWG.** Ask for a DXF and save often. CADCraft’s notes say the web app has no autosave.",
+          "**Ask for a self-contained drawing.** CADCraft’s web app rejected a DWG we tried to attach and suggested DXF. When we tried to link a DXF, it opened in a separate tab instead. CADCraft documents linked drawings and CSV tables on desktop (0.22.1).",
           "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
         ],
         quotes: [

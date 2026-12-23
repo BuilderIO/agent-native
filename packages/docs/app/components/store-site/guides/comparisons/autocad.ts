@@ -56,7 +56,7 @@ export const autocad: GuideData = {
         id: "dwg-files",
         name: "DWG files",
         values: ["verified", "partial", "missing", "missing"],
-        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. The Store’s web app can’t open or save DWG. Ask for DXF instead. LibreCAD has a basic DWG importer, but all five files we tried on Linux failed to open. QCAD Community on Linux found no DWG importer for either file we tried.",
+        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. When we tried to attach a DWG, CADCraft web 0.21.0 said it couldn’t open DWG files and suggested DXF. LibreCAD has a basic DWG importer, but all five files we tried on Linux failed to open. QCAD Community on Linux found no DWG importer for either file we tried.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md#L24-L52",
@@ -68,15 +68,15 @@ export const autocad: GuideData = {
       {
         id: "hatches",
         name: "Hatches",
-        values: ["verified", "partial", "verified", "verified"],
-        note: "CADCraft’s documentation lists 23 hatch patterns for 0.21.0 but no preview in the hatch dialog. On Linux, LibreCAD and QCAD Community filled an area and kept its openings clear. In the two Linux apps we selected the outlines ourselves. We didn’t test automatic fills of complex areas in LibreCAD, and QCAD reserves those for Professional.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "In CADCraft web 0.21.0, an ANSI31 hatch filled the panel and kept the holes clear. The documentation lists 23 patterns but no preview in the hatch dialog. On Linux, LibreCAD and QCAD Community filled an area and kept its openings clear. In the two Linux apps we selected the outlines ourselves. We didn’t test automatic fills of complex areas in LibreCAD, and QCAD reserves those for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-27C104F2-B687-4025-B50B-A58E37329832.htm",
           "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/gaps.md#L39",
           "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/engine/rs_hatch.cpp#L193-L235",
           "https://qcad.org/en/features/",
         ],
-        tested: [2, 3],
+        tested: [1, 2, 3],
       },
       {
         id: "formatted-notes",
@@ -107,14 +107,14 @@ export const autocad: GuideData = {
         id: "plot-styles",
         name: "Plot styles",
         values: ["verified", "partial", "partial", "partial"],
-        note: "CADCraft’s 0.21.0 documentation lists plot styles but says it can’t read AutoCAD’s binary CTB or STB files. It also reports a problem displaying plotted PDFs in the browser. LibreCAD and QCAD Community can print a color drawing in black and white. Neither has a command to load CTB or STB files.",
+        note: "In CADCraft web 0.21.0, monochrome.ctb turned the cyan hatch black in a one-page PDF. The documentation says CADCraft can’t read AutoCAD’s binary CTB or STB files. LibreCAD and QCAD Community can print a color drawing in black and white. Neither has a command to load CTB or STB files.",
         sources: [
           "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-2FD01085-DDD8-49D2-A910-E63EA45A7FED",
           "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/gaps.md#L38",
           "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/actions/rs_actionprintpreview.cpp#L323-L331",
           "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/scripts/File/PrintPreview/PrintPreview.js#L562-L578",
         ],
-        tested: [2, 3],
+        tested: [1, 2, 3],
       },
       {
         id: "path-arrays",
@@ -256,7 +256,7 @@ export const autocad: GuideData = {
         id: "linked-drawings",
         name: "Linked drawings",
         values: ["verified", "partial", "missing", "missing"],
-        note: "AutoCAD can attach, reload and unload a drawing. CADCraft documents those commands for its desktop app (0.22.1), which forgets which drawings you unloaded when you close the file. The Store’s web app can’t link drawings. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
+        note: "AutoCAD can attach, reload and unload a drawing. CADCraft documents those commands for its desktop app (0.22.1), which forgets which drawings you unloaded when you close the file. In CADCraft web 0.21.0, the DXF we tried to link opened in a second tab. Neither drawing listed a reference. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md#L24-L28",
@@ -268,14 +268,14 @@ export const autocad: GuideData = {
         id: "dxf-files",
         name: "DXF files",
         values: ["verified", "partial", "partial", "partial"],
-        note: "CADCraft’s documentation says 0.21.0 saves DXF versions 2000 through 2018. It can’t save R12, and separate lines connecting several arrows to one note can merge. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
+        note: "We reopened the saved DXF in CADCraft web 0.21.0, selected the hatch and changed its scale to 3. CADCraft documents DXF saves from 2000 through 2018. It can’t save R12, and separate lines connecting several arrows to one note can merge. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/gaps.md#L76-L77",
           "https://dokuwiki.librecad.org/doku.php/usage:faq",
           "https://qcad.org/en/features/",
         ],
-        tested: [2, 3],
+        tested: [1, 2, 3],
       },
       {
         id: "grid-and-circle-copies",
@@ -341,5 +341,5 @@ export const autocad: GuideData = {
   takeaway:
     "**Keep AutoCAD** if clients expect editable DWGs, you model in 3D or you manage sheets across drawings.\n\n**Try CADCraft** for personal 2D plans you can exchange as DXF. Ask for DXF files if you use it in a browser. Save often and keep a backup.\n\n**Try LibreCAD** for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\n**Try QCAD Community** for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:
-    "We used Autodesk’s documentation for AutoCAD. CADCraft’s scores come from its documentation and public code. We used web 0.21.0 sources for DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF. We also read the 0.22.1 desktop documentation for DWG, CSV links and linked drawings. The other rows use 0.22.1 sources.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility.\n\nIn the two Linux apps, we tried each DWG twice. LibreCAD failed on five files, including two R14 drawings. QCAD Community failed on both R14 files we tried. We used different file sets and edits, so the results can’t rank the apps. We checked saved DXFs in each app and used scripts to inspect sheet contents. In both we also tried snaps, layers, blocks, hatches, formatted notes, black and white PDFs and circular copies. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. Tools found only in QCAD Professional don’t count for Community. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback. Last updated December 2026.",
+    "We used Autodesk’s documentation for AutoCAD. We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. We used web 0.21.0 sources for DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF. We also read the 0.22.1 desktop documentation for DWG, CSV links and linked drawings. The other rows use 0.22.1 sources.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility.\n\nIn the two Linux apps, we tried each DWG twice. LibreCAD failed on five files, including two R14 drawings. QCAD Community failed on both R14 files we tried. We used different file sets and edits, so the results can’t rank the apps. We checked saved DXFs in each app and used scripts to inspect sheet contents. In both we also tried snaps, layers, blocks, hatches, formatted notes, black and white PDFs and circular copies. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. Tools found only in QCAD Professional don’t count for Community. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback. Last updated December 2026.",
 };

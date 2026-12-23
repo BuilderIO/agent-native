@@ -9,7 +9,7 @@ export const cadcraft: AppGuide = {
   description:
     "CADCraft’s free web app works with DXF. Keep AutoCAD if clients need editable DWGs, 3D models or a set of linked sheets.",
   edition:
-    "Reviewed December 2026 · CADCraft 0.21.0 web and 0.22.1 documentation · Pre-alpha",
+    "Tested December 2026 · CADCraft 0.21.0 web and 0.22.1 documentation · Pre-alpha",
   choice: "A free, open-source AutoCAD alternative for 2D drafting",
   reason:
     "CADCraft’s web app is an option for a 2D plan if you can get a DXF. **Keep AutoCAD if a client needs an editable DWG back.**",
@@ -17,11 +17,12 @@ export const cadcraft: AppGuide = {
     intro:
       "The Store installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the plan and the Properties panel on the right.",
     good: [
+      "**Keep holes clear when you shade a part.** The hatch on our panel left the holes clear. We could still change its scale after reopening the DXF in the web app. A monochrome plot turned the cyan hatch black in a one-page A4 PDF.",
       "**Line up walls precisely.** CADCraft lists tools that snap to the end or midpoint of a line and to the intersection of two lines.",
       "**Show a drawing at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet while keeping the drawing at full size.",
     ],
     bad: [
-      "**The Store’s web app can’t open DWG files or attach linked drawings.** CADCraft’s documentation says the desktop app can do both, but saving a DWG can drop objects.",
+      "**The Store’s web app can’t open DWG files or attach linked drawings.** It rejected a DWG we tried to attach and opened a DXF in a separate tab. Neither drawing listed a link. CADCraft says its desktop app can open DWGs and link drawings, but saving a DWG can drop objects.",
       "**Save before closing the tab.** CADCraft’s notes say the browser edition has no autosave.",
       "**Check your office tools first.** CADCraft’s notes list gaps in Visual LISP and say it can’t import AutoCAD’s binary plot styles.",
     ],
@@ -63,9 +64,51 @@ export const cadcraft: AppGuide = {
   takeaway:
     "**Consider CADCraft for personal 2D plans you can exchange as DXF.** Save often and have the recipient check a sample before you commit to the switch.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP.",
   feedback:
-    "We used CADCraft’s documentation and public code for its feature marks. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Store’s web version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. The apartment picture comes from CADCraft’s own guide. We used Autodesk’s documentation for AutoCAD. Each feature counts equally, with half credit for partial support. Last updated December 2026.",
+    "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Store’s web version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. The apartment picture comes from CADCraft’s own guide. We used Autodesk’s documentation for AutoCAD. Each feature counts equally, with half credit for partial support. Last updated December 2026.",
   original: "autocad",
   studies: {},
+  notes: {
+    "dwg-files":
+      "When we tried to attach a DWG, CADCraft web 0.21.0 said it couldn’t open DWG files and suggested DXF. CADCraft says its desktop app reads DWGs but may lose objects when saving.",
+    hatches:
+      "In CADCraft web 0.21.0, the ANSI31 hatch left the holes in the panel clear. CADCraft lists 23 patterns but no preview in the hatch dialog.",
+    "formatted-notes":
+      "CADCraft’s documentation says you can’t see the final placement of tabs, indents and columns while typing.",
+    "linked-tables":
+      "CADCraft documents links to CSV files in its desktop app. You can’t link a range of Excel cells or write changes back.",
+    "plot-styles":
+      "In CADCraft web 0.21.0, monochrome.ctb turned the cyan hatch black in a one-page PDF. CADCraft says it can’t read AutoCAD’s binary CTB or STB files.",
+    "path-arrays":
+      "CADCraft documents placing copies along a path. If you change the path later, the copies won’t follow.",
+    "reusable-blocks":
+      "CADCraft documents updating all copies by editing one block. You can adjust an existing dynamic block, but only AutoCAD can create one.",
+    "object-snaps":
+      "Both apps list snaps for endpoints, midpoints, centers and intersections. Only AutoCAD lists 3D snaps.",
+    "sheet-set-manager":
+      "CADCraft documents individual sheets but lacks AutoCAD’s Sheet Set Manager for organizing several drawings.",
+    "trace-overlays":
+      "CADCraft’s notes list AutoCAD’s Trace tool as missing. Marking up a separate layer still changes the drawing.",
+    "drawing-packages":
+      "CADCraft’s documentation lists eTransmit as missing. Collect linked files yourself before sending a drawing.",
+    "3d-modeling":
+      "CADCraft’s 0.21.0 documentation lists 3D solids and surfaces as missing.",
+    "layer-controls":
+      "Both apps document hiding, isolating and locking layers.",
+    "dimension-styles":
+      "AutoCAD and CADCraft both document saving named dimension styles.",
+    "geometric-constraints":
+      "Both apps document how to keep two lines parallel when you rotate one.",
+    "sheet-layouts":
+      "AutoCAD supports scaled views. CADCraft’s 0.21.0 documentation shows how a sheet can display a drawing at scale.",
+    "linked-drawings":
+      "When we tried to link a DXF in CADCraft web 0.21.0, it opened in a second tab. Neither drawing listed a reference. CADCraft documents attaching, reloading and unloading drawings on desktop, but it forgets which ones you unloaded when you close the file.",
+    "dxf-files":
+      "We reopened a saved DXF in CADCraft web 0.21.0, selected the hatch and changed its scale to 3. CADCraft documents saving DXF 2000 through 2018. It can’t save R12, and separate lines connecting several arrows to one note can merge.",
+    "grid-and-circle-copies":
+      "Both apps document changing the number and spacing of copies in a grid or circle.",
+    "drawing-comparison":
+      "Both apps document highlighting changes. AutoCAD compares model space. CADCraft compares the current tab, so check each layout separately.",
+  },
   questions: [
     [
       "Does CADCraft save my work automatically?",
@@ -101,8 +144,8 @@ export const cadcraft: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "AutoCAD users describe drawing from the keyboard and automating repeated work with AutoLISP.",
-      miss: "Learning the commands can take time. Users disagree on how often AutoCAD crashes.",
+      love: "One user likes **typing commands** while drawing.",
+      miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
       quotes: [
         {
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
