@@ -56,6 +56,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
+      Features: {
+        sentence:
+          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -3309,6 +3319,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
+      Features: {
+        sentence:
+          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
