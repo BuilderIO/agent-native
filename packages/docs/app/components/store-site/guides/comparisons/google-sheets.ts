@@ -188,7 +188,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "Will a slow Google Sheet run faster in GridCraft?",
-      "We haven’t tested that yet, so don’t switch for speed alone. Some people say GridCraft lags or freezes with large files too. You can try it with your own: download it as an Excel file and open it in GridCraft. Check the totals as well as the speed.",
+      "We haven’t tested that, so don’t switch for speed alone. Some people say GridCraft lags or freezes with large files too. You can try it with your own: download it as an Excel file and open it in GridCraft. Check the totals as well as the speed.",
       "Get GridCraft",
       "/apps/store/gridcraft/",
     ],
