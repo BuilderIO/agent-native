@@ -437,13 +437,13 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
+      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For a familiar layout, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word. In 13 of 22 files, its Mac command-line tool kept at least 95% of the words within about 2 mm of where Word put them. ONLYOFFICE did that in seven. WordCraft is still an alpha, so keep your original files. ONLYOFFICE’s server edition scored higher in a separate benchmark, and ONLYOFFICE has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
       "Every feature we compared",
       "#matrix",
     ],
     [
       "Will my tracked changes survive?",
-      "**WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs save them as tracked changes**, not as plain text. We haven’t yet confirmed this by reopening the files in Word. Send one test file to your colleague before you rely on it.",
+      "**We found existing tracked changes in all four apps’ saved copies.** We also made a new edit in a file with tracking on. WordCraft, LibreOffice Writer and ONLYOFFICE saved it as a tracked change, but GenOffice Docs’ command-line tool saved it as plain text. We haven’t reopened the copies in Word. Send one test file to your colleague before you rely on it.",
       "Tracked changes in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
     ],
@@ -461,9 +461,9 @@ export const word: GuideData = {
     ],
     [
       "Can I use Microsoft Word for free?",
-      "**Yes, in a browser.** Word for the web is free with a Microsoft account. The desktop app, macros and some advanced features need a subscription or a one-time purchase. The four apps here are free on your computer.",
-      "Free Microsoft 365 for the web",
-      "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
+      "**Yes, in a browser.** Word for the web is free with a Microsoft account. The four apps here are free on your computer.",
+      "Microsoft 365 Personal",
+      "https://www.microsoft.com/en-us/microsoft-365/p/office-365-personal/cfq7ttc0k5bf",
     ],
     [
       "Who should stay with Microsoft Word?",
@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. A separate benchmark ranked ONLYOFFICE first and WordCraft second among these four.\n\nFor editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. In two documents ONLYOFFICE kept a hidden comment but lost its link to the page, and in another it dropped spaces from picture captions. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nFor editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. In two documents ONLYOFFICE kept a hidden comment but lost its link to the page, and in another it dropped spaces from picture captions. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.",
   takeaway:
-    "**For documents of your own, start with LibreOffice Writer.** For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
+    "**For documents of your own, start with LibreOffice Writer.** For a familiar layout, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };
