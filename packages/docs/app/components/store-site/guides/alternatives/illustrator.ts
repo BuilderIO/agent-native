@@ -178,17 +178,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: "/store-preview/guides/illustrator/trace-vectorcraft.webp",
-          alt: "A photo of a snowy egret redrawn in VectorCraft as flat shapes in 16 colors",
-          caption:
-            "VectorCraft's Image Trace turned a photo of an egret into **flat shapes you can recolor or cut out**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: NASA/Kennedy Space Center",
-          },
-        },
-        {
           src: "/store-preview/guides/illustrator/inks-vectorcraft.webp",
           alt: "VectorCraft showing only the cyan ink of the Denali map, in shades of gray",
           caption:
@@ -255,7 +244,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Yes, if the picture is sharp and simple. We ran Image Trace on a photo of a bird and it came back as flat shapes in 16 colors, though it lost fine detail such as the dark beak. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
+            a: "Yes, if the picture is sharp and simple. The tool is called Image Trace, as in Illustrator. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",

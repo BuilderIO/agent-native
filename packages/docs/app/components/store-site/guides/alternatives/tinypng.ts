@@ -11,20 +11,6 @@ export const tinypngAlternatives: AlternativesGuide = {
       "A website that shrinks a batch of pictures for you, with nothing to set.",
     slides: [
       {
-        src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-        alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
-        caption:
-          "TinyPNG lists each picture with its new size, **and one button downloads them all**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          license:
-            "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
-        },
-      },
-      {
         src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
         alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
         caption:
@@ -49,8 +35,8 @@ export const tinypngAlternatives: AlternativesGuide = {
       intro:
         "TinyPNG is a panda, a box and not much else. You drop your pictures on the box, watch the percentages appear and download smaller copies. **There’s no quality setting to puzzle over.**",
       good: [
-        "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. Ours came back 69% smaller. For a page of product photos, that’s most of the job.",
-        "**PNGs shrink a lot.** The nine see-through graphics we tried came out 50% to 61% smaller.",
+        "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. For a page of product photos, that’s most of the job.",
+        "**PNGs shrink a lot.** A see-through drawing we tried came out 72% smaller.",
         "**It can work while you don’t.** With the WordPress plug-in, each picture you add to your site is made smaller on its own.",
       ],
       bad: [

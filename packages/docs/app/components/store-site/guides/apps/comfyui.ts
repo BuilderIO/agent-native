@@ -8,41 +8,34 @@ export const comfyui: AppGuide = {
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   description:
     "ComfyUI makes and edits pictures on your own computer, one connected step at a time. See what it gives you over Midjourney and how hard the start is.",
-  edition:
-    "Tested December 2026 · ComfyUI 0.49.0 on a Mac’s processor, photo editing without a picture model",
+  edition: "Checked December 2026 · ComfyUI 0.49.0, from its own guides",
   choice: "A free, open-source picture maker that runs on your own computer",
   reason:
     "ComfyUI remembers how each picture was made. If you need the same treatment on many pictures, or your work has to stay on your own computer, that's a good reason to choose it over Midjourney.",
   window: {
-    src: "/store-preview/guides/midjourney/photo-recipe-comfyui.webp",
-    width: 2200,
-    height: 1375,
-    alt: "Six connected steps in ComfyUI that resize and sharpen a photo of a snowy egret and draw its outline",
+    src: "/store-preview/apps/comfyui.webp",
+    width: 1200,
+    height: 952,
+    alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
   },
   slides: [
     {
-      src: "/store-preview/guides/midjourney/photo-recipe-comfyui.webp",
-      alt: "Six connected steps in ComfyUI around a photo of a snowy egret",
+      src: "/store-preview/apps/comfyui.webp",
+      alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
       caption:
-        "Follow the lines in ComfyUI from the photo on the left to the finished pictures on the right. Photo: NASA/Kennedy Space Center.",
-    },
-    {
-      src: "/store-preview/guides/midjourney/same-recipe-more-photos-comfyui.webp",
-      alt: "ComfyUI's list of finished bird photos beside the recipe that made them",
-      caption:
-        "ComfyUI keeps the results in a list beside your recipe. Photos: NASA/Kennedy Space Center.",
-    },
-    {
-      src: "/store-preview/guides/midjourney/mask-editor-comfyui.webp",
-      alt: "ComfyUI's mask editor with the dark water beside a snowy egret painted over in pale gray",
-      caption:
-        "Paint over an area in ComfyUI to mark it for a later step. Photo: NASA/Kennedy Space Center.",
+        "Follow the lines in ComfyUI from the model and the words to the finished picture on the right.",
+      width: 1200,
+      height: 952,
+      credit: {
+        text: "Picture: ComfyUI’s tutorials",
+        href: "https://docs.comfy.org/",
+      },
     },
   ],
   headline: "How does ComfyUI feel next to Midjourney?",
   body: "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the picture from one to the next. **You can see where something went wrong and fix that step alone.** You also have to learn what each box does before the picture gets better.",
   result:
-    "We built a six-step photo recipe in ComfyUI. Dropping a finished picture onto an empty canvas brought back all six steps, with their settings.",
+    "ComfyUI saves the recipe inside each PNG it makes. Drop a finished picture onto an empty canvas and the steps come back, with their settings.",
   snag: "To make pictures from words for free, ComfyUI needs a model on your computer, and that's usually a download of several gigabytes. The Store edition comes without one and doesn't use your graphics card, so get the full app from comfy.org for everyday use.",
   comparison: "Features",
   tradeoff:
@@ -72,19 +65,7 @@ export const comfyui: AppGuide = {
             "Yes. Drag a PNG you made in ComfyUI back onto the canvas and **the steps come back, with every setting.** Keep the original PNG, because some websites remove that hidden recipe when you upload. A colleague who opens it needs the same model and add-ons.",
           ],
         },
-        {
-          images: [
-            {
-              label: "ComfyUI",
-              src: "/store-preview/guides/midjourney/photo-recipe-comfyui.webp",
-              alt: "A photo recipe in ComfyUI with resize, sharpen and outline steps",
-              width: 2200,
-              height: 1375,
-            },
-          ],
-        },
       ],
-      credit: ["Photo: NASA/Kennedy Space Center"],
     },
     {
       kind: "story",
@@ -93,22 +74,10 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Set the size and sharpening once, then swap the photo. We ran five more bird photos through the same steps without changing a setting. **For a shop with a shelf of products, that saves repeating the same edits by hand.** Check a few by eye, since one setting won't suit every photo.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "ComfyUI",
-              src: "/store-preview/guides/midjourney/same-recipe-more-photos-comfyui.webp",
-              alt: "An egret and an osprey finished with the same ComfyUI recipe",
-              width: 2200,
-              height: 1375,
-            },
+            "Yes. Set the size and sharpening once, then swap the photo. **For a shop with a shelf of products, that saves repeating the same edits by hand.** Check a few by eye, since one setting won't suit every photo.",
           ],
         },
       ],
-      credit: ["Photos: NASA/Kennedy Space Center"],
     },
     {
       kind: "story",
@@ -117,22 +86,10 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, once you've added a picture model. Paint over the part you want changed, and a later step works only there. **That's how you keep the bird and replace what's behind it.** The picture shows the painting step. We haven't tried the replacement.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "ComfyUI",
-              src: "/store-preview/guides/midjourney/mask-editor-comfyui.webp",
-              alt: "Brush size, opacity and hardness settings beside an egret photo in ComfyUI's mask editor",
-              width: 2200,
-              height: 1375,
-            },
+            "Yes, once you've added a picture model. Paint over the part you want changed, and a later step works only there. **That's how you keep a product and replace what's behind it.** We haven't tried this ourselves.",
           ],
         },
       ],
-      credit: ["Photo: NASA/Kennedy Space Center"],
     },
   ],
   questions: [
