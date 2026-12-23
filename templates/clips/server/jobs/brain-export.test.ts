@@ -519,7 +519,7 @@ describe("Brain export recovery sweep", () => {
       for (const [id, foreignSession] of [
         ["foreign-owner", foreignOwner],
         ["foreign-org", foreignOrg],
-      ]) {
+      ] as const) {
         expect
           .soft(await appStateGet(foreignSession, key(id)))
           .toEqual(pending(id));
