@@ -10,6 +10,11 @@
     "scope": "Client applications. The cloud server has a separate repository."
   },
   {
+    "name": "ArmorPaint",
+    "repo": "armory3d/armory",
+    "scope": "Includes the Armory game engine, which shares ArmorPaint’s repository."
+  },
+  {
     "name": "Audacity",
     "repo": "audacity/audacity"
   },
@@ -71,6 +76,10 @@
     "repo": "storytold/filmcraft"
   },
   {
+    "name": "FreeCAD",
+    "repo": "FreeCAD/FreeCAD"
+  },
+  {
     "name": "GenOffice Docs",
     "repo": "genspark-ai/genoffice",
     "scope": "The whole GenOffice suite, not only Docs."
@@ -108,8 +117,16 @@
     "scope": "Shared repository for the server, web app and mobile apps."
   },
   {
+    "name": "Kdenlive",
+    "repo": "KDE/kdenlive"
+  },
+  {
     "name": "Lapce",
     "repo": "lapce/lapce"
+  },
+  {
+    "name": "LibreCAD",
+    "repo": "LibreCAD/LibreCAD"
   },
   {
     "name": "LibreOffice Calc",
@@ -129,6 +146,10 @@
     "name": "MailCraft",
     "repo": "UCSLabs/mailcraft",
     "scope": "Upstream project includes more than the offline Store demo."
+  },
+  {
+    "name": "Material Maker",
+    "repo": "RodZill4/material-maker"
   },
   {
     "name": "MaterialCraft",
@@ -194,8 +215,16 @@
     "scope": "Product monorepo includes enterprise code."
   },
   {
+    "name": "QCAD Community",
+    "repo": "qcad/qcad"
+  },
+  {
     "name": "RustyFiles",
     "repo": "gelenmedya/rustyfiles"
+  },
+  {
+    "name": "Shotcut",
+    "repo": "mltframework/shotcut"
   },
   {
     "name": "SolidCraft",

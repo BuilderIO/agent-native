@@ -1142,23 +1142,6 @@
       }
     ]
   },
-  "Kdenlive": {
-    "rechecked": true,
-    "sources": [
-      {
-        "label": "Hacker News",
-        "counts": [50, 6, 16]
-      },
-      {
-        "label": "Linux app store reviews",
-        "counts": [19, 2, 18]
-      },
-      {
-        "label": "Bluesky",
-        "counts": [18, 3, 8]
-      }
-    ]
-  },
   "Lapce": {
     "sources": [
       {
@@ -1917,23 +1900,6 @@
       "GitHub": 85
     }
   },
-  "Shotcut": {
-    "rechecked": true,
-    "sources": [
-      {
-        "label": "Linux app store reviews",
-        "counts": [19, 0, 20]
-      },
-      {
-        "label": "Bluesky",
-        "counts": [22, 2, 15]
-      },
-      {
-        "label": "Hacker News",
-        "counts": [18, 2, 15]
-      }
-    ]
-  },
   "Sibelius": {
     "sources": [
       {
@@ -1994,7 +1960,7 @@
       "GitHub": 43
     }
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "rechecked": true,
     "labeledFromSummary": 23,
     "sources": [
@@ -2101,7 +2067,7 @@
       "GitHub": 50
     }
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "sources": [
       {
         "label": "Bluesky",
@@ -2121,7 +2087,7 @@
       }
     ]
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "rechecked": true,
     "labeledFromSummary": 36,
     "sources": [

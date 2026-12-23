@@ -3970,10 +3970,30 @@ describe("production Netlify site concurrency guard", () => {
       (step) => step.name === "Verify the deployed site still caches a miss",
     );
     assert(cacheVerification);
+    const redirectVerification = steps.find(
+      (step) => step.name === "Verify the public host still redirects",
+    );
+    assert(redirectVerification);
+    assert.match(
+      String(redirectVerification.if),
+      /steps\.target\.outputs\.redirects_to != ''/,
+    );
+    assert(
+      steps.indexOf(redirectVerification) > steps.indexOf(cacheVerification),
+    );
     assert(
       steps.indexOf(betaFailureCleanup as Workflow) >
-        steps.indexOf(cacheVerification as Workflow),
+        steps.indexOf(redirectVerification),
     );
+    for (const step of [appSmoke, cacheVerification]) {
+      const publishedUrl = String((step.env as Workflow).PUBLISHED_URL);
+      assert.match(
+        publishedUrl,
+        /redirects_to != '' && \(.*steps\.deploy\.outputs\.deploy_url\)/,
+      );
+      assert.match(publishedUrl, /format\('https:\/\/\{0\}', .*host\)/);
+      assert.match(String(step.run), /"\$PUBLISHED_URL"/);
+    }
 
     assert(previewSmoke);
     assert.equal(
@@ -4343,6 +4363,34 @@ describe("production Netlify site concurrency guard", () => {
       unlock.slice(finalDrain, unlockRequest),
       /finalBeforeUnlock[\s\S]*published_deploy\?\.id !== deployId/,
     );
+  });
+
+  it("scans active deploys twice and checks the ready backlog at docs drain verification", async () => {
+    const unlock = nodeHeredocs[1];
+    const start = unlock.indexOf("function pendingProductionDeploys");
+    const end = unlock.indexOf("const preexistingDeployIds = new Set", start);
+    assert(start >= 0 && end > start);
+    const calls: string[][] = [];
+    const drain = new Function(
+      "process",
+      "ACTIVE_PRODUCTION_DEPLOY_STATES",
+      "listDeploys",
+      `${unlock.slice(start, end)}; return drainPendingDeploys;`,
+    )(
+      { env: { DOCS_PRODUCTION: "true" } },
+      ["uploading"],
+      (_label: string, states: string[]) => {
+        calls.push(states);
+        return states.includes("ready")
+          ? [{ id: "later", context: "production", state: "ready" }]
+          : [];
+      },
+    ) as (id: string, baseline: Set<string>) => Promise<void>;
+    await assert.rejects(
+      drain("live", new Set()),
+      /ready production deploys are pending: later/,
+    );
+    assert.deepEqual(calls, [["uploading"], ["uploading", "ready"]]);
   });
 
   it("uses production state filters without an age cutoff", async () => {

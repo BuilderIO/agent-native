@@ -14,6 +14,7 @@ import {
   reviewSections,
   reviewStudies,
 } from "./guides";
+import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown } from "./guides/markdown";
 import { InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
@@ -26,6 +27,7 @@ import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
+import { decodeHtml } from "./store-test-pages";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -55,6 +57,7 @@ it.each(reviews)(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
+    const shown = decodeHtml(html);
     const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
     expect(anchors).toEqual(["score-" + review.id]);
     for (const id of [
@@ -83,12 +86,12 @@ it.each(reviews)(
     for (const src of windows)
       expect(html.split("</header>")[0]).toContain(src);
     expect(hero).toContain('decoding="async"');
-    expect(html).toContain(review.headline);
+    expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
     expect(intro).not.toContain("**");
     expect(html).not.toContain("Show differences only");
-    expect(html).toContain(review.edition);
+    expect(shown).toContain(review.edition);
     expect(html.split("</header>")[0]).not.toContain(review.edition);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
@@ -136,6 +139,10 @@ it.each(reviews)(
       ),
     ).toBe(listed);
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    // The app’s icon is on the picture, not beside the mod’s name.
+    expect(Boolean(mods)).toBe(listed);
+    for (const title of mods?.split("<h3").slice(1) ?? [])
+      expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       listed,
     );
@@ -150,7 +157,7 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
+    const prose = decodeHtml(html.replace(/<[^>]+>/g, ""));
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
       : [];
@@ -162,6 +169,18 @@ it.each(reviews)(
     expect(html.indexOf("The good")).toBeLessThan(
       html.indexOf('id="interface"'),
     );
+    const quotes = highlightsFor(review.id);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
+    for (const { text, url } of quotes) {
+      expect(prose).toContain(text);
+      expect(shown).toContain(`href="${url}"`);
+      expect(md).toContain(`(${url})`);
+    }
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
@@ -205,19 +224,19 @@ it.each(reviews)(
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
       // oracle-change: Bold text is markup in the page, so check every part of it.
-      for (const part of text.split("**")) expect(html).toContain(part);
+      for (const part of text.split("**")) expect(shown).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
-      expect(html).toContain(study.heading);
+      expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
       for (const credit of study.kind === "images" ? study.credit : []) {
-        expect(html).toContain(
+        expect(shown).toContain(
           typeof credit === "string" ? credit : credit.text,
         );
       }
       for (const { src, alt } of study.images) {
         expect(html).toContain(src.split("/").at(-1));
-        expect(html).toContain(alt);
+        expect(shown).toContain(alt);
         expect(md).toContain(src);
       }
     }
@@ -260,8 +279,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft now has a grade in every category.
-      photo ? ["77.7", "83.0"] : [undefined, undefined],
+      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+      photo ? ["78.8", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html
@@ -322,12 +341,25 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
     for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
-      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
-      const original = review.id === "openslide" ? "pitch" : review.original;
-      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
+      // oracle-change: These listings lead with a different guide from the one their review uses.
+      const guide =
+        {
+          dbeaver: "tableplus",
+          openslide: "pitch",
+          univer: "google-sheets",
+          zed: "cursor",
+        }[review.id] ?? review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
     }
   },
 );
+
+it("shows quotes only for an app with both a good one and a bad one", () => {
+  expect(highlightsFor("photocraft")).toHaveLength(6);
+  expect(highlightsFor("notecraft")).toEqual([]);
+  expect(highlightsFor("rustyfiles")).toEqual([]);
+  expect(highlightsFor("unknown")).toEqual([]);
+});
 
 it("separates two links in a row and leaves a sentence with links alone", () => {
   const cursor = { text: "Cursor", href: "https://example.com/cursor" };

@@ -12,6 +12,7 @@ import { loader as legacyReport } from "../../routes/apps.alternatives.report";
 import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkIndex } from "./benchmark-pages";
 import { StoreAlternatives } from "./store-alternatives";
+import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
 
@@ -23,8 +24,10 @@ function read(path: string) {
 }
 
 it("moves each old study and its Markdown mirror to its guide before content negotiation", () => {
-  // oracle-change: Zen joined the Chrome guide after the old studies had moved, so it never had one.
-  const rows = benchmarkRows().filter(({ id }) => id !== "zen");
+  // oracle-change: Zen and Agent-Native Design joined their guides after the old studies had moved, so they never had one.
+  const rows = benchmarkRows().filter(
+    ({ id }) => id !== "zen" && id !== "design",
+  );
   const studies = rows.map(({ id, slug }) => ({
     segment:
       id === "photocraft"
@@ -107,7 +110,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     for (const row of rows.filter((r) => r.slug === slug)) {
       expect(page.scores).toContainEqual(row);
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
-      expect(html).toContain(row.app);
+      expect(decodeHtml(html)).toContain(row.app);
     }
     for (const reading of rows.flatMap((r) =>
       r.slug === slug && r.reading ? [r.reading] : [],
@@ -169,13 +172,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   }
   const fig = pages.get("figma");
   if (!fig) throw Error("Missing Figma guide");
-  expect(fig).toContain("57 of 2,334");
-  expect(fig).toContain("fig-handoff/README.md");
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
-  expect(fig.indexOf('id="file-compatibility"')).toBeGreaterThan(
-    fig.indexOf('id="interface"'),
-  );
-  expect(fig).toContain("12.84% diff");
+  // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
+  expect(fig).not.toContain("% diff");
+  expect(fig).toContain(".fig is Figma’s own format");
+  expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 
 // oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.

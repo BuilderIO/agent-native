@@ -13,6 +13,7 @@ import { StoreAlternatives } from "./store-alternatives";
 import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
+import { QuestionColumns } from "./store-question-columns";
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,
@@ -36,17 +37,11 @@ const review = (quotes: ReviewQuote[]) => (
   />
 );
 
-it("serves every grade panel, highlight and answer in the page", async () => {
-  const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
-  if (!photocraft) throw new Error("Missing PhotoCraft");
-  onTestFinished(() => {
-    delete photocraft.review;
-  });
-  photocraft.review = text([quote("good", "a"), quote("bad", "b")]);
+const servedPage = async (slug: string) => {
   const request = new Request(
-    "https://www.agent-native.com/apps/alternatives/photoshop/",
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
   );
-  const page = await loader({ params: { slug: "photoshop" }, request });
+  const page = await loader({ params: { slug }, request });
   if (!("title" in page)) throw new Error("Expected a comparison");
   const root = document.createElement("div");
   root.innerHTML = renderToStaticMarkup(
@@ -62,6 +57,28 @@ it("serves every grade panel, highlight and answer in the page", async () => {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  return root;
+};
+
+it("draws an app's icon the same way everywhere on a guide", async () => {
+  const root = await servedPage("excel");
+  const icons = [
+    ...root.querySelectorAll<HTMLImageElement>('img[src$="/brands/excel.png"]'),
+  ];
+  expect(icons.length).toBeGreaterThan(5);
+  expect(new Set(icons.map((icon) => icon.style.scale))).toEqual(
+    new Set(["1.25"]),
+  );
+});
+
+it("serves every grade panel, highlight and answer in the page", async () => {
+  const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
+  if (!photocraft) throw new Error("Missing PhotoCraft");
+  onTestFinished(() => {
+    delete photocraft.review;
+  });
+  photocraft.review = text([quote("good", "a"), quote("bad", "b")]);
+  const root = await servedPage("photoshop");
   const section = root.querySelector("#option-photocraft");
   const panels = [...(section?.querySelectorAll("[popover]") ?? [])];
   const names = [...(section?.querySelectorAll("a[aria-controls]") ?? [])].map(
@@ -166,4 +183,23 @@ it("opens a grade panel on the first tap and follows the link on the second", ()
   tap();
   fireEvent.keyDown(document, { key: "Escape" });
   expect(link.getAttribute("aria-expanded")).toBe("false");
+});
+
+it.each([
+  [1, [1]],
+  [2, [1, 1]],
+  [3, [2, 1]],
+  [4, [2, 2]],
+])("keeps the order of %i questions in columns", (count, columns) => {
+  const items = Array.from({ length: count }, (_, i) => (
+    <details key={i}>{i}</details>
+  ));
+  const { container } = render(<QuestionColumns items={items} className="" />);
+  const stacks = new Set(
+    [...container.querySelectorAll("details")].map(
+      (item) => item.parentElement,
+    ),
+  );
+  expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
+  expect(container.textContent).toBe("0123".slice(0, count));
 });

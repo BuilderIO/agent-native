@@ -584,7 +584,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0’s web version we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
       runs: [
         {
@@ -4651,7 +4651,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trim recordings",
           id: "trim-recordings",
           values: ["verified", "verified"],
-          note: "Both trim unwanted footage. Loom also documents stitching multiple clips into one walkthrough.",
+          note: "Both let you trim a recording. Loom also documents stitching multiple clips into one walkthrough.",
           sources: [
             "https://www.loom.com/products/desktop-screen-recorder",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
@@ -6813,13 +6813,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   solidworks: {
     grid: {
-      apps: ["SolidWorks", "SolidCraft"],
+      apps: ["SOLIDWORKS", "SolidCraft"],
       rows: [
         {
           name: "Native assembly files",
           id: "native-assembly-files",
           values: ["verified", "missing"],
-          note: "SolidCraft cannot open SolidWorks (.sldasm/.sldprt) files directly. Export the assembly as STEP from SolidWorks and open that here instead.",
+          note: "SolidCraft cannot open SOLIDWORKS (.sldasm/.sldprt) files directly. Export the assembly as STEP from SOLIDWORKS and open that here instead.",
           sources: [
             "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/v0.62.0/crates/io/src/native_cad/tests.rs",
@@ -6829,7 +6829,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Assembly motion",
           id: "assembly-motion",
           values: ["verified", "verified"],
-          note: "SolidWorks uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
+          note: "SOLIDWORKS uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
           sources: [
             "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
             "https://github.com/tangency-labs/solidcraft#readme",
@@ -6839,7 +6839,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "STEP exchange",
           id: "step-exchange",
           values: ["verified", "verified"],
-          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SolidWorks files for the original sketches and mates.",
+          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SOLIDWORKS files for the original sketches and mates.",
           sources: [
             "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
@@ -6891,7 +6891,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SOLIDWORKS.",
       source: "cad/README.md",
       runs: [],
       images: [
@@ -6904,7 +6904,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "SolidWorks",
+        name: "SOLIDWORKS",
         period: "2011–2026",
         sources: [
           {
@@ -6935,7 +6935,7 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-designer": {
     grid: {
-      apps: ["Substance Designer", "MaterialCraft"],
+      apps: ["Substance 3D Designer", "MaterialCraft"],
       rows: [
         {
           name: "Publish SBSAR",
@@ -6961,7 +6961,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Adjust controls in the painting app",
           id: "exposed-controls",
           values: ["verified", "missing"],
-          note: "An artist can adjust the controls published from Designer in Substance Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
+          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
             "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
@@ -7035,7 +7035,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Designer",
+        name: "Substance 3D Designer",
         period: "2016–2026",
         sources: [
           {
@@ -7055,13 +7055,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-painter": {
     grid: {
-      apps: ["Substance Painter", "TextureCraft"],
+      apps: ["Substance 3D Painter", "TextureCraft"],
       rows: [
         {
           name: "Open SPP projects",
           id: "open-spp-projects",
           values: ["verified", "missing"],
-          note: "TextureCraft cannot open existing Substance Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
+          note: "TextureCraft cannot open existing Substance 3D Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
             "https://github.com/storytold/texturecraft/blob/v0.7.3/docs/ui-parity.md",
@@ -7143,7 +7143,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Painter",
+        name: "Substance 3D Painter",
         period: "2016–2026",
         sources: [
           {
@@ -7443,75 +7443,163 @@ const reports: Partial<Record<string, Report>> = {
       apps: ["TinyPNG", "Squoosh"],
       rows: [
         {
-          name: "Local compression",
-          id: "local-compression",
+          id: "several-pictures-at-once",
+          name: "Several pictures at once",
+          values: ["verified", "mod"],
+          note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
+          sources: [
+            "https://tinypng.com/pricing/web",
+            "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+          ],
+          mod: "Compress multiple images",
+        },
+        {
+          id: "pictures-stay-on-your-computer",
+          name: "Pictures stay on your computer",
           values: ["missing", "verified"],
-          note: "TinyPNG temporarily stores uploaded images. Squoosh processes the image on your device.",
+          note: "TinyPNG keeps uploads for up to 48 hours. Squoosh works inside your browser. It does tell Google Analytics the file size before and after.",
           sources: [
             "https://tinypng.com/privacy",
             "https://github.com/GoogleChromeLabs/squoosh#privacy",
           ],
+          tested: [1],
         },
         {
-          name: "Batch compression",
-          id: "batch-uploads",
-          mod: "Compress multiple images",
-          values: ["verified", "mod"],
-          note: "TinyPNG accepts multiple uploads. Standard Squoosh opens one image at a time. In Agent-Native, the optional Compress multiple images mod accepts several photos and saves the JPEGs individually or together in a ZIP.",
+          id: "choose-the-quality-and-watch-it-change",
+          name: "Choose the quality and watch it change",
+          values: ["missing", "verified"],
+          note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting.",
           sources: [
             "https://tinypng.com/compress/png",
-            // Single-image editor: https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0/src/client/initial-app/App/index.tsx
-            "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
           ],
+          tested: [1],
         },
         {
-          name: "PNG compression",
-          id: "png-compression",
+          id: "shrink-jpeg-photos",
+          name: "Shrink JPEG photos",
           values: ["verified", "verified"],
-          note: "TinyPNG can reduce the palette while keeping transparency. Squoosh offers the OxiPNG encoder.",
+          note: "Both do this with nothing to set.",
+          sources: [
+            "https://tinypng.com/developers/reference",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
+          ],
+          tested: [0, 1],
+        },
+        {
+          id: "shrink-pngs-and-keep-the-transparent-background",
+          name: "Shrink PNGs and keep the transparent background",
+          values: ["verified", "verified"],
+          note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color.",
           sources: [
             "https://tinypng.com/compress/png",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/oxiPNG/shared/meta.ts",
           ],
+          tested: [0, 1],
         },
         {
-          name: "Resize during compression",
-          id: "resize-during-compression",
+          id: "convert-to-webp",
+          name: "Convert to WebP",
           values: ["verified", "verified"],
-          note: "TinyPNG documents resize settings in its developer API. Squoosh has a resize control in the editor.",
+          note: "The free TinyPNG plan includes three conversions a session.",
           sources: [
-            "https://tinypng.com/developers/reference",
-            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",
-          ],
-        },
-        {
-          name: "WebP conversion",
-          id: "webp-conversion",
-          values: ["verified", "verified"],
-          note: "TinyPNG can convert uploads automatically. In Squoosh, choose WebP as the output encoder.",
-          sources: [
-            "https://tinypng.com/",
+            "https://tinypng.com/pricing/web",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
           ],
+          tested: [1],
         },
         {
-          name: "AVIF conversion",
-          id: "avif-conversion",
+          id: "convert-to-avif",
+          name: "Convert to AVIF",
           values: ["verified", "verified"],
-          note: "Both can produce AVIF files. Check fine text at its final display size before replacing the original.",
+          note: "TinyPNG's free plan shares three conversions a session across all formats.",
           sources: [
             "https://tinypng.com/",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
           ],
+          tested: [1],
         },
         {
-          name: "JPEG compression",
-          id: "jpeg-compression",
+          id: "convert-to-jpeg-xl",
+          name: "Convert to JPEG XL",
           values: ["verified", "verified"],
-          note: "TinyPNG optimizes uploaded JPEGs automatically. Squoosh exposes MozJPEG quality settings.",
+          note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/jxl/shared/meta.ts",
+          ],
+        },
+        {
+          id: "open-iphone-heic-photos",
+          name: "Open iPhone HEIC photos",
+          values: ["verified", "partial"],
+          note: "Squoosh can open HEIC in Safari but not in Chrome, because it relies on the browser. TinyPNG accepts it anywhere and gives you a JPEG.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
+          ],
+        },
+        {
+          id: "shrink-svg-files",
+          name: "Shrink SVG files",
+          values: ["verified", "missing"],
+          note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/index.tsx",
+          ],
+        },
+        {
+          id: "make-the-picture-smaller-in-pixels",
+          name: "Make the picture smaller in pixels",
+          values: ["partial", "verified"],
+          note: "Squoosh has a Resize switch beside the picture. TinyPNG offers this through its developer tools.",
           sources: [
             "https://tinypng.com/developers/reference",
-            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",
+          ],
+          tested: [1],
+        },
+        {
+          id: "remove-a-background",
+          name: "Remove a background",
+          values: ["verified", "missing"],
+          note: "TinyPNG's free plan removes five backgrounds a day.",
+          sources: [
+            "https://tinypng.com/pricing/web",
+            "https://github.com/GoogleChromeLabs/squoosh",
+          ],
+        },
+        {
+          id: "pictures-over-5-mb-for-free",
+          name: "Pictures over 5 MB for free",
+          values: ["partial", "verified"],
+          note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
+          sources: [
+            "https://tinypng.com/developers/reference",
+            "https://github.com/GoogleChromeLabs/squoosh/issues/996",
+          ],
+          tested: [1],
+        },
+        {
+          id: "works-without-internet",
+          name: "Works without internet",
+          values: ["missing", "verified"],
+          note: "Use Squoosh once while you're connected and it keeps working later.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/sw/index.ts",
+          ],
+          tested: [1],
+        },
+        {
+          id: "connect-it-to-your-website-or-design-app",
+          name: "Connect it to your website or design app",
+          values: ["verified", "missing"],
+          note: "TinyPNG has a WordPress plug-in, a Figma plug-in and developer tools. Squoosh's makers removed its developer version in 2023.",
+          sources: [
+            "https://tinypng.com/developers",
+            "https://github.com/GoogleChromeLabs/squoosh/commit/13a185def2",
           ],
         },
       ],
@@ -8447,7 +8535,12 @@ export function storeFieldwork(locale: string, slug?: string) {
       ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
       feedback: own.feedback.map(ownReports),
     };
-  const data = locale === "en-US" && slug ? reports[slug] : undefined;
+  return locale === "en-US" ? recordedFieldwork(slug) : undefined;
+}
+
+/** The recorded runs, including those a guide with its own file no longer shows. */
+export function recordedFieldwork(slug?: string) {
+  const data = slug ? reports[slug] : undefined;
   if (!data) return undefined;
   const base = evidenceUrl.replace("README.md", "fieldwork/");
   return {

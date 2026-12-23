@@ -69,7 +69,9 @@ function EditSection({ study }: { study: EditStudy }) {
       className="grid scroll-mt-32 gap-4 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className={heading}>{study.heading}</h2>
-      <p className={paragraph}>{study.result}</p>
+      <p className={paragraph}>
+        <Highlights text={study.result} />
+      </p>
       <ImageRow
         wide
         images={[

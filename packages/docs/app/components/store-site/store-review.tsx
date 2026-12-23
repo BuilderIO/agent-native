@@ -16,6 +16,7 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
+import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
@@ -37,7 +38,6 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { appValues, missingGrades } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -59,6 +59,7 @@ export function StoreReview({
   trials,
   feedback,
   speeds,
+  highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
   const listed = storeApps.find((entry) => entry.id === review.id);
@@ -72,11 +73,25 @@ export function StoreReview({
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility, pairs } = review;
   const reports = [
-    { id: "reports-" + review.id, name: review.name },
-    { id: "reports-original", name: original.name },
+    {
+      id: "reports-" + review.id,
+      name: review.name,
+      icon: <EvenIcon src={appIcon(app)} size={20} />,
+      highlights,
+    },
+    {
+      id: "reports-original",
+      name: original.name,
+      icon: <EvenIcon src={original.icon} size={20} />,
+      highlights: [],
+    },
   ].flatMap((product) => {
     const item = feedbackFor({ feedback }, product.name);
-    return item ? [{ ...product, item }] : [];
+    if (!item) return [];
+    // The new quotes take the place of every older one on the page.
+    return [
+      { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
+    ];
   });
   const windows = pairs?.windows ?? [review.window, original.window];
   const timings =
@@ -90,7 +105,7 @@ export function StoreReview({
   const editors = [
     {
       name: app.name,
-      icon: "/store-preview/icons/" + app.icon,
+      icon: appIcon(app),
       shot: windows[0],
       slides: pairs ? [pairs.slides[0]] : review.slides,
     },
@@ -125,7 +140,7 @@ export function StoreReview({
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
           <header className="grid items-center gap-8 md:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5">
-              <AppIcon app={app} size={72} />
+              <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {app.name}
                 <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
@@ -257,8 +272,8 @@ export function StoreReview({
           {reports.length > 0 && (
             <section id="reports" className={section}>
               <h2 className={heading}>{copy.voice}</h2>
-              {reports.map(({ id, name, item }) => (
-                <UserFeedback key={id} id={id} name={name} reports={item} />
+              {reports.map(({ item, ...product }) => (
+                <UserFeedback key={product.id} {...product} reports={item} />
               ))}
               <FeedbackMethod />
             </section>
@@ -285,20 +300,10 @@ export function StoreReview({
             title={copy.related}
             items={related.map(({ icon, ...item }) => ({
               ...item,
-              icon: (
-                <img
-                  alt=""
-                  src={icon}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-8 shrink-0 rounded-[22%] object-contain"
-                />
-              ),
+              icon: <EvenIcon src={icon} size={32} />,
             }))}
           />
-          <HowWeGrade>
+          <HowWeGrade original={original.name}>
             <p className={text}>{review.edition}</p>
             {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
+import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
@@ -19,11 +20,11 @@ import {
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const copy = {
   app: "App",
   table: "Grades for each app",
+  method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
@@ -44,20 +45,6 @@ export type GradedProduct = {
   cells: Cell[];
 };
 
-function appIcon(src: string) {
-  return (
-    <img
-      alt=""
-      src={src}
-      className="size-7 rounded-[22%] object-contain"
-      loading="lazy"
-      decoding="async"
-      width={28}
-      height={28}
-    />
-  );
-}
-
 export function originalGrades(
   name: string,
   listed: string,
@@ -70,7 +57,7 @@ export function originalGrades(
     name,
     listed,
     href,
-    icon: appIcon(icon),
+    icon: <EvenIcon src={icon} size={28} />,
     ...linked(originalValues(scores), [
       "matrix",
       "scoring",
@@ -101,7 +88,7 @@ export function appGrades(
     name: app.name,
     listed,
     href,
-    icon: <AppIcon app={app} size={28} />,
+    icon: <EvenIcon src={appIcon(app)} size={28} />,
     ...linked(appValues(row && guideScore(row)), [
       "matrix",
       row ? filesAnchor(row) : "scoring",
@@ -123,9 +110,7 @@ function isTimed(row: RankingRows[number], fieldwork: Fieldwork | undefined) {
 
 function filesAnchor({ slug }: RankingRows[number]) {
   if (slug === "vs-code") return "extension-catalog";
-  return ["figma", "photoshop"].includes(slug)
-    ? "file-compatibility"
-    : "scoring";
+  return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
 const cell =
@@ -170,7 +155,8 @@ export function GradeTable({
                   className={
                     "py-3 text-start font-medium " +
                     (i ? "px-3" : "px-4 " + first) +
-                    (i > 1 ? line : "")
+                    (i > 1 ? line : "") +
+                    (phoneWidths[i] ?? "")
                   }
                 >
                   {label}
@@ -199,6 +185,8 @@ export function GradeTable({
   );
 }
 
+// On a phone the app and its overall grade fit side by side, and the rest scrolls.
+const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
 const first =
   "sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
@@ -216,7 +204,7 @@ function Row({
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
-  const label = "flex w-fit items-center gap-3 whitespace-nowrap";
+  const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
   const extras = [
     [price?.label, "#prices"],
     [custom && copy.levels[custom], "#customization"],
@@ -250,12 +238,25 @@ function Row({
         if (!shown[i]) return [];
         const { value, href } = item;
         const text = gradeText(item);
-        const panel = panels?.find(({ label }) => label === copy.columns[i]);
+        const column = copy.columns[i] ?? "";
+        const panel =
+          panels?.find((entry) => entry.label === column) ??
+          // This A has no number, so it always comes with its reason.
+          (item.standard && {
+            label: column,
+            href: "#" + href,
+            go: copy.method,
+            panel: (
+              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                {item.standard}
+              </p>
+            ),
+          });
         const grade =
           value == null ? (
             <span className={plain}>{text}</span>
           ) : (
-            <Grade value={value} />
+            <Grade value={value} standard={Boolean(item.standard)} />
           );
         return (
           <td

@@ -54,7 +54,7 @@ export const finder: GuideData = {
         values: ["partial", "verified"],
         note: "Finder: It can show folder sizes.",
         sources: [
-          "",
+          "https://support.apple.com/guide/mac-help/get-file-folder-and-disk-information-on-mac-mchlp1774/mac",
           "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/DiskUsage.swift",
         ],
         tested: [1],
@@ -75,7 +75,10 @@ export const finder: GuideData = {
         name: "Run the desktop and its icons",
         values: ["verified", "missing"],
         note: "RustyFiles: Finder keeps doing that.",
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/ways-to-organize-files-on-your-mac-desktop-mh35951/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
       },
       {
         id: "folder-tabs",
@@ -132,13 +135,19 @@ export const finder: GuideData = {
         name: "Color tags",
         values: ["verified", "verified"],
         note: "RustyFiles: It uses the same ones.",
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
       },
       {
         id: "connect-to-a-server",
         name: "Connect to a server",
         values: ["verified", "verified"],
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
         note: "",
       },
     ],
@@ -243,5 +252,5 @@ export const finder: GuideData = {
   takeaway:
     "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep Finder for anything that can’t go wrong until RustyFiles is out of beta.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in our Store and we haven’t graded it.",
   method:
-    "Last updated December 2026. Finder answers come from Apple’s Mac User Guide and well-known Finder behavior. We didn’t open Finder for this page. RustyFiles answers come from using version 1.3.3 on a Mac (the Store installs 1.3.0), and from its documentation, public source and open bug reports. A grade needs at least 40 reports from one place, and bug reports don’t count. RustyFiles doesn’t have enough yet. Reports include older versions. Finder ships as part of macOS, so its grade counts macOS releases. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s pictures are Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
+    "Last updated December 2026. Finder answers come from Apple’s Mac User Guide and well-known Finder behavior. We didn’t open Finder for this page. RustyFiles answers come from using version 1.3.3 on a Mac (the Store installs 1.3.0), and from its documentation, public source and open bug reports. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder ships as part of macOS, so its grade counts macOS releases. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s pictures are Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.\n\nCompatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
 };

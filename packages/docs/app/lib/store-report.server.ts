@@ -3,6 +3,7 @@ import {
   originalGuide,
 } from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
+import { standardFor } from "../components/store-site/guides/formats";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
@@ -188,6 +189,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   return { rows, fieldwork, grid, original, originalScores };

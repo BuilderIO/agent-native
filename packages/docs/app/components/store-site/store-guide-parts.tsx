@@ -7,11 +7,12 @@ import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
 import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
-import { weightsText } from "./store-scoring";
+import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
 const copy = {
@@ -22,7 +23,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =
@@ -63,7 +64,7 @@ function placeReached(ids: string[]) {
 }
 
 /** How many icons the pile shows, and how far apart they sit. */
-const pile = { most: 3, step: 11 };
+const pile = { most: 3, step: 12 };
 
 /**
  * A small pile of the page's app icons. While one app is being read, only its
@@ -75,7 +76,7 @@ function AppIcons({ apps, reading }: { apps: ListedApp[]; reading: number }) {
   const middle = ((pile.most - 1) * pile.step) / 2;
   const first = middle - ((shown - 1) * pile.step) / 2;
   return (
-    <span aria-hidden className="relative h-5 w-10 shrink-0">
+    <span aria-hidden className="relative h-5 w-[42px] shrink-0">
       {apps.map(({ name, icon }, i) => {
         const alone = reading >= 0;
         const visible = alone ? i === reading : i < shown;
@@ -85,7 +86,7 @@ function AppIcons({ apps, reading }: { apps: ListedApp[]; reading: number }) {
         return (
           <span
             key={name}
-            className="absolute top-px left-0 rounded-[22%] bg-[var(--b-bg-page)] ring-2 ring-[var(--b-bg-page)] transition-[transform,opacity] delay-75 duration-200 ease-out motion-reduce:transition-none [&>img]:size-[18px]!"
+            className="absolute top-px left-0 rounded-[22%] bg-[var(--b-bg-page)] ring-1 ring-[var(--b-bg-page)] transition-[transform,opacity] delay-75 duration-200 ease-out motion-reduce:transition-none [&>img]:size-[18px]!"
             style={{
               transform: `translate(${x}px, ${y}px)`,
               opacity: visible ? 1 : 0,
@@ -227,11 +228,12 @@ export function SectionNav({
       {label}
     </option>
   ));
+  // The shadow hides rings that reach past the sides of the page as they scroll by.
   return (
     <nav
       ref={nav}
       aria-label={copy.nav}
-      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
@@ -336,12 +338,14 @@ export function Prices({
 
 export function FileCompatibility({
   heading: title,
+  table,
   body,
   evidence,
 }: Omit<Compatibility, "samples">) {
   return (
     <section id="file-compatibility" className={"grid gap-4 " + section}>
       <h2 className={heading}>{title}</h2>
+      {table && <FileTable {...table} />}
       {body.split("\n\n").map((paragraph) => (
         <p
           key={paragraph}
@@ -389,7 +393,14 @@ export function Credits({ items }: { items: Credit[] }) {
   );
 }
 
-export function HowWeGrade({ children }: { children: ReactNode }) {
+export function HowWeGrade({
+  original,
+  children,
+}: {
+  /** The app a review compares with. */
+  original?: string;
+  children: ReactNode;
+}) {
   const path = useStorePath();
   const text = "m-0 max-w-[80ch] leading-relaxed";
   return (
@@ -406,6 +417,7 @@ export function HowWeGrade({ children }: { children: ReactNode }) {
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
           <p className={text}>{weightsText()}</p>
+          <p className={text}>{featuresText(original)}</p>
           <p className={text}>
             <Highlights
               text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
