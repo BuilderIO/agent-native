@@ -38,7 +38,7 @@ export const drawdb: AppGuide = {
     "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram. With annual billing, that costs $8 a month. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
   compatibility: {
     heading: "Can drawDB open your dbdiagram.io diagrams?",
-    body: "**Keep a copy of your original DBML.** drawDB read our table colors and notes on tables and columns. We had to add groups and sticky notes again. Save a drawDB project file to keep those details, since drawDB’s DBML export code leaves them out.",
+    body: "**Keep a copy of your original DBML.** When we imported DBML, the table colors and notes on tables and columns came through. Check the result after an import: one of the files we tried didn’t import into drawDB. We had to add groups and sticky notes again. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",

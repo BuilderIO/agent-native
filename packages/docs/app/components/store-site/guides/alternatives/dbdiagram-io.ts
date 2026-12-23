@@ -5,7 +5,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "If you design databases in **dbdiagram.io**, can you keep your text and add tables with the mouse in **drawDB**?",
   overview:
-    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. You can import DBML text into drawDB, but check the result. One of the files we tried didn’t import into drawDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   original: {
     intro:
       "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",
@@ -109,7 +109,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What should I save before switching editors?",
-            a: "Keep your original DBML and save a drawDB project file as you work. drawDB’s DBML export code leaves out subject areas and sticky notes, so the text alone won’t preserve them.",
+            a: "Keep your original DBML and save a drawDB project file too. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes.",
             sources: [
               [
                 "drawDB’s export code",
