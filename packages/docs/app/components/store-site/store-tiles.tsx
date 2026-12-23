@@ -4,6 +4,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { appClip } from "./store-app-clips";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
@@ -183,7 +184,14 @@ export function FeatureCard({
                 ((carousel ? 30 : 40) * video.width) / video.height + "cqw",
             }}
           >
-            <StoreVideo clip={video} poster={image} alt="" tile />
+            <StoreVideo
+              clip={video}
+              poster={image}
+              alt=""
+              tile
+              hero={eager}
+              zoom={false}
+            />
           </div>
         ) : (
           (closeUp ?? (
@@ -232,13 +240,15 @@ export function PromoTile({
   const t = useT();
   const path = useStorePath();
   const shot = appScreenshots(app).at(0);
+  const clip = hero ? undefined : appClip(app);
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
       theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
-      image={shot?.src ?? asset + app.icon}
+      image={clip?.poster ?? shot?.src ?? asset + app.icon}
+      video={clip}
       dimensions={shot}
       srcSet={
         shot && homeCatalog.includes(app)
