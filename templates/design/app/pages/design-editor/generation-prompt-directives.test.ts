@@ -10,6 +10,7 @@ import {
 
 import { designFinalResponseGuard } from "../../../server/lib/design-response-guard";
 import {
+  AFTER_VARIANT_PICK,
   builderDesignEmbedSubmitData,
   designCanvasIntentDirectives,
   designGenerationDirectives,
@@ -313,6 +314,24 @@ describe("Experiment request length", () => {
 });
 
 describe("variant content directives", () => {
+  it("allows one fresh kept-screen snapshot only after an explicit no-write rejection", () => {
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Delete each unchosen variant screen at most once",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Call `get-design-snapshot` exactly once",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Only if edit-design explicitly rejects the first batch and confirms no edits were saved",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "retry the entire rejected batch once with unique context",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Stop after the first successful edit-design save",
+    );
+  });
+
   const OMIT = "omit large content HTML";
   const COMPLETE = "Give every variant complete self-contained HTML `content`";
 
