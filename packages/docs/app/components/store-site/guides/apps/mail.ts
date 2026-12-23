@@ -31,28 +31,16 @@ export const mail: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/mail/split-reading-pane-agent-native-mail.webp",
-      alt: "Agent-Native Mail with a narrow message list on the left and a conversation open beside it",
-      caption:
-        "The Split Reading Pane mod opens a message beside the list. It leaves little room for names and subjects. An email address is removed.",
-    },
-    {
       src: "/store-preview/guides/mail/unanswered-questions-agent-native-mail.webp",
       alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
       caption:
         "The Unanswered questions mod compares your reply with what you were asked. Email addresses are removed.",
     },
-    {
-      src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
-      alt: "Google’s illustration of the Gmail compose window with a message being written",
-      caption: "Writing a message in Gmail. This is Google’s own illustration.",
-      source: "https://workspace.google.com/products/gmail/",
-    },
   ],
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
-  body: "It’s less crowded than Gmail. In this picture, tabs run across the top, one line per conversation fills the page, and a few icons sit at the side. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added here, which is meant to put important conversations first.",
+  body: "It’s less crowded than Gmail. In the picture at the top of this page, tabs run above the messages, one line per conversation fills the page, and a few icons sit at the side. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added there, which is meant to put important conversations first.",
   result:
     "Connecting your Google account gives the app access to your mail. **If the account belongs to an employer or a school, ask them first**, because they can block outside apps and may have rules about who can read your mail.",
   snag: "Agent-Native Mail is still an alpha. **Keep Gmail on your phone**, and look there first if a message seems to be missing.",
@@ -113,11 +101,13 @@ export const mail: AppGuide = {
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",
           src: "/store-preview/guides/mail/split-reading-pane-agent-native-mail.webp",
-          alt: "Agent-Native Mail with a narrow message list on the left and a conversation open beside it",
+          alt: "A narrow message list with names and subjects cut short, beside an open conversation in Agent-Native Mail",
+          width: 1098,
+          height: 460,
         },
       ],
       credit: [
-        "Our own published picture, with an invented mailbox. An email address is removed.",
+        "Our own published picture, with an invented mailbox. We cropped it.",
       ],
     },
   ],

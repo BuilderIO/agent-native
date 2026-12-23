@@ -37,18 +37,6 @@ export const calendar: AppGuide = {
       caption:
         "Agent-Native Calendar with the Focus Blocks mod, which suggests free stretches for your own work.",
     },
-    {
-      src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-      alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-      caption: "A month in Google Calendar, showing public holidays.",
-    },
-    {
-      src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
-      alt: "Google’s illustration of setting bookable hours in Google Calendar",
-      caption:
-        "Setting bookable hours in Google Calendar. This is Google’s own illustration.",
-      source: "https://workspace.google.com/resources/appointment-scheduling/",
-    },
   ],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
