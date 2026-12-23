@@ -14,8 +14,10 @@ import {
   readVaultResponse,
   type AppTokens,
 } from "../an-vault/client.js";
+import { resolveWorkspaceAppPaths } from "../deploy/workspace-app-paths.js";
 import { findWorkspaceRoot } from "../mcp/workspace-resolve.js";
 import {
+  withFileLock,
   writeJsonFileAtomically,
   writeTextFileAtomically,
 } from "./atomic-json-file.js";
@@ -31,6 +33,12 @@ export const AN_VAULT_ENV = {
 
 const STATE_FILE = path.join(".agent-native", "an-vault.json");
 const REFRESH_MARGIN_MS = 60_000;
+/**
+ * Held from reading the tokens to saving the result: two commands that enroll
+ * or refresh at once would redeem the same code or token, which locks the app.
+ * A holder's network call can take its full 30 s timeout.
+ */
+const STATE_LOCK = { lockWaitMs: 60_000 };
 
 const REENROLL = "`agent-native vault connect --reenroll`";
 /** What to do when AN Vault stops taking this app's key or tokens. */
@@ -105,8 +113,9 @@ Connects this app to AN Vault, the hosted secrets service, and tries it out.
 
 Commands:
   connect      Request this app in AN Vault and approve it in the browser. Run it
-               from apps/<app-id>, not the workspace root. If the workspace
-               already has the app, approving replaces the app's key.
+               from the app's folder (apps/<app-id> by default), not the
+               workspace root. If the workspace already has the app, approving
+               replaces the app's key.
                Writes ${AN_VAULT_ENV.url}, ${AN_VAULT_ENV.workspaceId},
                ${AN_VAULT_ENV.appId} and ${AN_VAULT_ENV.appKey} to the env file.
     --app <id>          App id (default: package.json name)
@@ -188,9 +197,37 @@ async function readAllStdin(): Promise<string> {
     .replace(/\r?\n$/, "");
 }
 
-function envFile(cwd: string): string {
-  const local = path.join(cwd, ".env.local");
-  return fs.existsSync(local) ? local : path.join(cwd, ".env");
+interface AppEnv {
+  /** .env with .env.local over it, as the app reads them. */
+  values: Partial<Record<string, string>>;
+  /** Where the connection is written: the file that holds it, else .env.local if there is one, else .env. */
+  file: string;
+}
+
+function envFiles(cwd: string): [string, string] {
+  return [path.join(cwd, ".env"), path.join(cwd, ".env.local")];
+}
+
+function readAppEnv(cwd: string): AppEnv {
+  const [base, local] = envFiles(cwd);
+  const baseValues = readEnv(base);
+  const localValues = readEnv(local);
+  const file =
+    localValues[AN_VAULT_ENV.appId] !== undefined
+      ? local
+      : baseValues[AN_VAULT_ENV.appId] !== undefined
+        ? base
+        : fs.existsSync(local)
+          ? local
+          : base;
+  return { values: { ...baseValues, ...localValues }, file };
+}
+
+/** Removes the key from both env files, so a spent value can't come back from the other one. */
+function removeFromEnv(cwd: string, key: string): void {
+  for (const file of envFiles(cwd)) {
+    if (readEnv(file)[key] !== undefined) writeEnv(file, { [key]: undefined });
+  }
 }
 
 function readEnv(file: string): Partial<Record<string, string>> {
@@ -294,18 +331,18 @@ type PollResult =
 
 const POLL_INTERVAL_MS = 3_000;
 
+async function assertWorkspaceApp(root: string, cwd: string): Promise<void> {
+  const { appsDir, includes } = await resolveWorkspaceAppPaths(root);
+  if (path.dirname(cwd) === appsDir && includes(path.basename(cwd))) return;
+  throw new Error(
+    `${root === cwd ? "This folder is the agent-native workspace root" : "This folder isn't one of the workspace's apps"}. Run \`agent-native vault connect\` from the app's folder, ${path.join(path.relative(root, appsDir), "<app-id>")}.`,
+  );
+}
+
 async function connect(r: Resolved, flags: Flags): Promise<void> {
   const workspaceRoot = findWorkspaceRoot(r.cwd);
-  if (workspaceRoot) {
-    const inside = path.relative(workspaceRoot, r.cwd).split(path.sep);
-    if (inside.length !== 2 || inside[0] !== "apps") {
-      throw new Error(
-        `${workspaceRoot === r.cwd ? "This folder is the agent-native workspace root" : "This folder isn't one of the workspace's apps"}. Run \`agent-native vault connect\` from the app's folder, apps/<app-id>.`,
-      );
-    }
-  }
-  const file = envFile(r.cwd);
-  const env = readEnv(file);
+  if (workspaceRoot) await assertWorkspaceApp(workspaceRoot, r.cwd);
+  const { values: env, file } = readAppEnv(r.cwd);
   const reenroll = flags.switches.has("reenroll");
   const connectedWorkspaceId = env[AN_VAULT_ENV.workspaceId];
   const connectedAppId = env[AN_VAULT_ENV.appId];
@@ -387,14 +424,20 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
     );
   }
 
-  writeEnv(file, {
-    [AN_VAULT_ENV.url]: url === AN_VAULT_DEFAULT_URL ? undefined : url,
-    [AN_VAULT_ENV.workspaceId]: result.workspaceId,
-    [AN_VAULT_ENV.appId]: result.appId,
-    [AN_VAULT_ENV.appKey]: key.privateKeyB64,
-    [AN_VAULT_ENV.enrollmentCode]: result.enrollmentCode,
-  });
-  writeState(r.cwd, {});
+  await withFileLock(
+    stateFile(r.cwd),
+    async () => {
+      writeEnv(file, {
+        [AN_VAULT_ENV.url]: url === AN_VAULT_DEFAULT_URL ? undefined : url,
+        [AN_VAULT_ENV.workspaceId]: result.workspaceId,
+        [AN_VAULT_ENV.appId]: result.appId,
+        [AN_VAULT_ENV.appKey]: key.privateKeyB64,
+        [AN_VAULT_ENV.enrollmentCode]: result.enrollmentCode,
+      });
+      writeState(r.cwd, {});
+    },
+    STATE_LOCK,
+  );
   r.out("");
   r.out(
     `  Approved. Wrote ${result.appId}'s ids, key and an enrollment code to ${path.basename(file)}.`,
@@ -483,9 +526,12 @@ interface Session {
   tokens: AppTokens;
 }
 
-async function session(r: Resolved): Promise<Session> {
-  const file = envFile(r.cwd);
-  const env = readEnv(file);
+function session(r: Resolved): Promise<Session> {
+  return withFileLock(stateFile(r.cwd), () => openSession(r), STATE_LOCK);
+}
+
+async function openSession(r: Resolved): Promise<Session> {
+  const { values: env, file } = readAppEnv(r.cwd);
   const workspaceId = env[AN_VAULT_ENV.workspaceId];
   const appId = env[AN_VAULT_ENV.appId];
   const privateKeyB64 = env[AN_VAULT_ENV.appKey];
@@ -523,7 +569,7 @@ async function session(r: Resolved): Promise<Session> {
     }
     tokens = await client.enroll(code);
     writeState(r.cwd, { workspaceId, appId, publicKey, ...pickTokens(tokens) });
-    writeEnv(file, { [AN_VAULT_ENV.enrollmentCode]: undefined });
+    removeFromEnv(r.cwd, AN_VAULT_ENV.enrollmentCode);
   } else if (
     new Date(current.accessTokenExpiresAt).getTime() - REFRESH_MARGIN_MS <=
     r.now().getTime()

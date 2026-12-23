@@ -84,7 +84,9 @@ function fakeVault(): FakeVault {
         accessCounter++;
         return {
           accessToken: `access-${accessCounter}`,
-          accessTokenExpiresAt: later(15 * 60_000),
+          accessTokenExpiresAt: new Date(
+            now.getTime() + 15 * 60_000,
+          ).toISOString(),
           refreshToken: `refresh-${accessCounter}`,
           refreshTokenExpiresAt: later(30 * 86_400_000),
         };
@@ -327,6 +329,16 @@ describe("vault connect", () => {
     expect(out.join("\n")).toMatch(/Workspace: +ws_1$/m);
   });
 
+  it("enrolls once when two commands start together after the delay", async () => {
+    vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
+    await run("connect", ...connectArgs);
+    now = new Date(NOW.getTime() + 86_400_000);
+    await Promise.all([run("status"), run("status")]);
+    expect(err).toEqual([]);
+    expect(vault.enrollments).toBe(1);
+    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+  });
+
   it("writes nothing when the request is denied", async () => {
     vault.pollAnswers.push({ status: "denied" });
     await run("connect", ...connectArgs);
@@ -413,6 +425,38 @@ describe("vault connect in a workspace", () => {
       expect(fs.existsSync(path.join(folder, ".env"))).toBe(false);
     }
     expect(vault.requests).toEqual([]);
+  });
+
+  it("uses the workspace's configured apps directory", async () => {
+    fs.writeFileSync(
+      path.join(root, "agent-native.json"),
+      JSON.stringify({
+        deployment: { workspace: { appsDirectory: "services" } },
+      }),
+    );
+    const serviceDir = path.join(root, "services", "mail");
+    fs.mkdirSync(serviceDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serviceDir, "package.json"),
+      JSON.stringify({ name: "mail" }),
+    );
+
+    await runIn(appDir, "connect", "--url", VAULT);
+    expect(process.exitCode).toBe(1);
+    expect(err).toEqual([
+      "This folder isn't one of the workspace's apps. Run `agent-native vault connect` from the app's folder, services/<app-id>.",
+    ]);
+    expect(vault.requests).toEqual([]);
+
+    process.exitCode = undefined;
+    err = [];
+    vault.pollAnswers.push(APPROVED);
+    await runIn(serviceDir, "connect", "--url", VAULT);
+    expect(err).toEqual([]);
+    expect(vault.requests[0]?.body).toMatchObject({
+      appId: "mail",
+      workspace: "acme-workspace",
+    });
   });
 
   it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
@@ -507,6 +551,34 @@ describe("vault items", () => {
   it("adds no hint to other refusals", async () => {
     await run("get", "MISSING");
     expect(err).toHaveLength(1);
+  });
+
+  it("still finds the connection in .env after an unrelated .env.local appears", async () => {
+    fs.writeFileSync(path.join(dir, ".env.local"), "LOCAL_ONLY=1\n");
+    await run("status");
+    expect(err).toEqual([]);
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", "--reenroll", ...connectArgs);
+    expect(err).toEqual([]);
+    expect(vault.enrollments).toBe(2);
+    expect(env()).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
+    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(fs.readFileSync(path.join(dir, ".env.local"), "utf8")).toBe(
+      "LOCAL_ONLY=1\n",
+    );
+  });
+
+  it("refreshes once when two commands find the access token expiring together", async () => {
+    now = new Date(NOW.getTime() + 15 * 60_000);
+    await Promise.all([run("list"), run("list")]);
+    expect(err).toEqual([]);
+    expect(vault.refreshes).toBe(1);
+    expect(state().accessToken).toBe("access-2");
+    expect(
+      fs.existsSync(path.join(dir, ".agent-native", "an-vault.json.lock")),
+    ).toBe(false);
   });
 
   it("reports a missing item as a failure, not an empty value", async () => {

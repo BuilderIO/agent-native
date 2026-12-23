@@ -38,6 +38,26 @@ export function withFileLockSync<T>(
   }
 }
 
+/**
+ * The async form of withFileLockSync, for an action that awaits network calls.
+ * It waits on timers, not Atomics.wait, so the lock holder in the same process
+ * keeps running.
+ */
+export async function withFileLock<T>(
+  filePath: string,
+  action: () => Promise<T>,
+  options: FileLockOptions = {},
+): Promise<T> {
+  const lockPath = `${filePath}.lock`;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const owner = await acquireFileLock(lockPath, options);
+  try {
+    return await action();
+  } finally {
+    releaseFileLockSync(lockPath, owner);
+  }
+}
+
 export function writeJsonFileAtomically(
   filePath: string,
   value: unknown,
@@ -172,6 +192,30 @@ function acquireFileLockSync(
     } finally {
       if (fd !== undefined) fs.closeSync(fd);
     }
+  }
+}
+
+async function acquireFileLock(
+  lockPath: string,
+  options: FileLockOptions,
+): Promise<FileLockMetadata> {
+  const startedAt = Date.now();
+  while (true) {
+    if (!hasActiveReaper(lockPath, options)) {
+      const owner = tryAcquireFileLock(lockPath);
+      if (owner) return owner;
+      recoverStaleFileLock(lockPath, options);
+      if (!fs.existsSync(lockPath)) continue;
+    }
+    if (
+      Date.now() - startedAt >=
+      lockWaitBudgetMs(lockPath, startedAt, options)
+    ) {
+      throw new Error(`Timed out waiting for local store lock: ${lockPath}`);
+    }
+    await new Promise((done) =>
+      setTimeout(done, 8 + Math.floor(Math.random() * 8)),
+    );
   }
 }
 
