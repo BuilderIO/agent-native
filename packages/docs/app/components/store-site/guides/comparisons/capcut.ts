@@ -368,7 +368,7 @@ export const capcut: GuideData = {
       "https://apps.apple.com/app/openreel-video/id6770714857",
     ],
     [
-      "Can I use CapCut's music in my videos elsewhere?",
+      "Can I use CapCut’s music in my videos elsewhere?",
       "Check the license before moving the music. CapCut’s US terms limit standard Sounds to personal, noncommercial use. For commercial videos, the Commercial Sounds license covers CapCut, TikTok and TikTok for Business. You need separate permission for other platforms, including YouTube.",
       "CapCut’s license for music and other material",
       "https://www.capcut.com/clause/material-license-agreement",

@@ -5,7 +5,7 @@ export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
   lead: "CapCut says you can try a Pro effect while editing and get asked to pay when you export. We compared **Concat**, **Kdenlive**, **Shotcut** and **FilmCraft** to see how you’d caption your next short for free and what you could keep from your last edit.",
   overview:
-    "These four editors are free and open source. We saw no watermark on exports from Concat, Kdenlive or Shotcut, or on the first five seconds we exported with FilmCraft's command-line tool. **For automatic captions**, Concat and Shotcut document a speech model you can download. Kdenlive also needs Python, and the FilmCraft release we checked needs typed or imported captions.",
+    "These four editors are free and open source. We saw no watermark on exports from Concat, Kdenlive or Shotcut, or on the first five seconds we exported with FilmCraft’s command-line tool. **For automatic captions**, Concat and Shotcut document a speech model you can download. Kdenlive also needs Python, and the FilmCraft release we checked needs typed or imported captions.",
   original: {
     intro:
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
