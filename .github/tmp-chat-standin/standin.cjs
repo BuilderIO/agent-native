@@ -20,6 +20,13 @@ const prompts = {
   missing: 'Find one silver shell.'
 };
 const answer = code => code === 'inline' ? '<replacement>\nexport const seashellTotal = 7;\n</replacement>' : 'Harbor reply ' + code + '.';
+// Requests the app can send that this fixture has no reply for. Only these fixed names are ever recorded.
+const unanswered = [
+  'account/login/start','account/logout','config/batchWrite','config/mcpServer/reload','mcpServer/resource/read',
+  'mcpServer/tool/call','thread/approveGuardianDeniedAction','thread/archive','thread/compact/start','thread/fork',
+  'thread/revert','thread/settings/update','thread/turns/list','thread/unarchive','thread/unsubscribe',
+  'turn/interrupt','turn/settings/update','turn/steer'
+];
 module.exports = { models, prompts, answer };
 if (require.main !== module) return;
 
@@ -97,6 +104,9 @@ createInterface({input:process.stdin}).on('line',line=>{
     case 'config/read':return reply({config:{model:models[0],model_provider:'openai',approval_policy:'never',web_search:'disabled'},origins:{},layers:[]});
     case 'configRequirements/read':return reply({requirements:null});
     case 'thread/list':return reply({data:[],nextCursor:null});
+    case 'hooks/list':return reply({data:(p.cwds||[]).map(cwd=>({cwd,hooks:[],warnings:[],errors:[]}))});
+    case 'skills/list':return reply({data:(p.cwds||[]).map(cwd=>({cwd,skills:[],errors:[]}))});
+    case 'mcpServerStatus/list':return reply({data:[],nextCursor:null});
     case 'thread/loaded/list':return reply({data:[...threads.keys()],nextCursor:null});
     case 'model/list':
       append({kind:'catalog'});
@@ -142,6 +152,8 @@ createInterface({input:process.stdin}).on('line',line=>{
       },300);
       return;
     }
-    default:return reply({});
+    default:
+      append({kind:'unhandled',method:unanswered.find(name=>name===method)||'other'});
+      return reply({});
   }
 });

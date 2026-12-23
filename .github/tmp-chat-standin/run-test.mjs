@@ -56,7 +56,17 @@ function setup(root) {
     CODEX_HOME:empty,VSCODE_AGENT_HOST_CLAUDE_AGENT_ENABLED:'false',
     VSCODE_AGENT_HOST_CODEX_SDK_ROOT:sdk
   };
-  const live=()=>fs.readdirSync(audit).filter(n=>/^live-\d+$/.test(n));
+  // The app ends some workers with SIGKILL, so a marker can outlive its process. Those are not live.
+  // Only a proven missing process (ESRCH) counts. An invalid marker or any other answer fails the check.
+  const live=()=>fs.readdirSync(audit).filter(n=>n.startsWith('live-')).filter(n=>{
+    const pid=Number(n.slice(5));
+    requireTrue(/^live-[1-9]\d*$/.test(n)&&Number.isSafeInteger(pid)&&pid>1);
+    try{process.kill(pid,0);return true}catch(error){
+      if(error?.code!=='ESRCH')throw error;
+      fs.rmSync(join(audit,n),{force:true});
+      return false;
+    }
+  });
   const events=()=>{
     const file=join(audit,'events');
     if(!fs.existsSync(file))return [];
@@ -67,7 +77,7 @@ function setup(root) {
     requireTrue(workers.length>0);
     if(removed)write(join(audit,'removed'),'');
     for(const worker of workers)write(join(audit,worker.replace('live-','halt-')),'');
-    await until(()=>workers.every(w=>!fs.existsSync(join(audit,w))),4000);
+    await until(()=>!live().some(w=>workers.includes(w)),4000);
   };
   return {root,sdk,work,bin,audit,env,events,live,stop};
 }
@@ -100,6 +110,12 @@ async function protocol() {
   }
   let server=await launch();
   const params={model,modelProvider:'openai',cwd:s.work};
+  // The app loops over these lists before it starts a chat in a trusted folder.
+  for(const method of ['hooks/list','skills/list']){
+    const {data}=await server.rpc(method,{cwds:[s.work]});
+    requireTrue(data.length===1&&data[0].cwd===s.work);
+  }
+  requireTrue(equal(await server.rpc('mcpServerStatus/list'),{data:[],nextCursor:null}));
   const {thread}=await server.rpc('thread/start',params);
   const send=async(text,code)=>{
     const {turn}=await server.rpc('turn/start',{threadId:thread.id,model,input:[{type:'text',text}]});
@@ -661,10 +677,21 @@ async function runWindow(dir,binary,look,window,primary,out){
   } catch {
     record.failed=stage;
     log('CASE_FAILED',{look,window,primary,stage});
+    // Numbers only.
+    try{
+      const events=active.events(),count=kind=>events.filter(e=>e.kind===kind).length;
+      log('CASE_COUNTS',{starts:count('start'),catalogs:count('catalog'),threads:count('thread'),resumes:count('resume'),
+        turns:count('turn'),windows:app?.windows().length??0});
+    }catch{log('CASE_COUNTS_MISSING')}
   } finally {
+    // The app is closed whatever goes wrong before it. An error here still fails the suite.
     stage='WINDOW_CLEANUP';
-    if(active?.live().length)await active.stop(true);
-    await closeApp();
+    try{
+      const unhandled=[...new Set(active?.events().filter(e=>e.kind==='unhandled').map(e=>e.method))].sort();
+      if(unhandled.length)log('UNHANDLED',{look,window,primary,methods:unhandled});
+    }finally{
+      try{if(active?.live().length)await active.stop(true)}finally{await closeApp()}
+    }
     active=undefined;
   }
 }
