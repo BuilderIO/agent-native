@@ -29,7 +29,7 @@ export const loom: GuideData = {
         id: "length",
         name: "More than 25 videos, or longer than five minutes",
         values: ["partial", "verified"],
-        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep. The storage you connect may have its own. We haven’t tried a long recording.",
+        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage. That storage may have its own. We haven’t tried a long recording.",
         sources: [
           "https://www.loom.com/pricing",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-11-04-a-pause-or-long-recording-no-longer-loses-minutes-when-saving.md",
@@ -50,7 +50,7 @@ export const loom: GuideData = {
         id: "join",
         name: "Join videos together",
         values: ["partial", "unknown"],
-        note: "Loom needs its Business plan. We haven’t tried this in Agent-Native Clips.",
+        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. A user reported that joining longer recordings fails, and a fix is in progress.",
         sources: ["https://www.loom.com/pricing", ""],
       },
       {
@@ -68,7 +68,7 @@ export const loom: GuideData = {
         id: "download",
         name: "Download a video",
         values: ["partial", "partial"],
-        note: "Loom needs its Business plan. In Agent-Native Clips, our edited video was still being prepared when we stopped waiting.",
+        note: "Loom’s free Starter plan doesn’t include downloads. In Agent-Native Clips, our edited video was still being prepared when we stopped waiting.",
         sources: [
           "https://support.atlassian.com/loom/docs/download-your-loom-video/",
           "https://www.agent-native.com/docs/template-clips-features#non-destructive-editing",
@@ -111,7 +111,7 @@ export const loom: GuideData = {
         id: "ai",
         name: "Automatic titles, summaries and chapters",
         values: ["partial", "partial"],
-        note: "Loom writes titles on every plan, but summaries and chapters need Business + AI. Agent-Native Clips needs AI credits for all three, and Builder.io includes some for free.",
+        note: "Loom writes titles on every plan, but summaries and chapters need Business + AI. Clips can make a basic title from the transcript without AI credits. Its AI titles, summaries and chapters use credits by default. Builder.io includes some for free.",
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
@@ -214,7 +214,7 @@ export const loom: GuideData = {
     ],
     [
       "Can I download my videos from Loom’s free plan?",
-      "**No.** Loom keeps downloads for its paid plans, so check that before you plan a move.",
+      "**No.** Loom’s free Starter plan doesn’t include downloads, so check that before you plan a move.",
       "Downloading from Loom",
       "https://support.atlassian.com/loom/docs/download-your-loom-video/",
     ],

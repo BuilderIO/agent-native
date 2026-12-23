@@ -276,7 +276,7 @@
   },
   "MailCraft": {
     "label": "Free",
-    "note": "The guide covers the free offline demo with sample mail. It cannot connect to a live inbox.",
+    "note": "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. The Store version is a sample mailbox, so download the full app from MailCraft for your own mail.",
     "url": "https://github.com/UCSLabs/mailcraft"
   },
   "Manus": {

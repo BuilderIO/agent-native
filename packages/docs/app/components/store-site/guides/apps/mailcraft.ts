@@ -59,7 +59,7 @@ export const mailcraft: AppGuide = {
   headline: "Does MailCraft feel like Outlook?",
   body: "Yes, if you mean classic Outlook. Folders sit on the left, the open message is on the right, and the ribbon keeps Delete, Reply and Move where you’d reach for them. The small habits carry over too, such as colored categories, pinned messages and folders you keep under Favorites. **If the new Outlook is what you’re trying to get away from, MailCraft brings the older layout back.**",
   result:
-    "MailCraft is free, and no features are held back for a paid plan. **You keep your email address and the company that runs your mailbox**, so you still pay them if you do now.",
+    "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. **You keep your email address and the company that runs your mailbox**, so you still pay them if you do now.",
   snag: "The Store version of MailCraft is a sample mailbox for looking around. **For your own mail, download the full app from MailCraft.** On a Mac, you’ll have to allow it once in System Settings before it opens, because the Mac version isn’t signed with Apple yet.",
   comparison: "Features",
   tradeoff:
@@ -76,11 +76,16 @@ export const mailcraft: AppGuide = {
     "**Switch to MailCraft if you miss classic Outlook, want a real mail app on Linux or need to read an old .pst.** Start with one account and send yourself a message. With Microsoft 365, answer an invitation too. If it all goes through, give it a few weeks with Outlook still installed.\n\n**Stay with Outlook if your company manages your computer, you book rooms, or you do most of your mail on an iPhone.** Stay, too, if one missed email could cost you a client. MailCraft may suit you in a year, and it won’t cost anything to look again.",
   feedback:
     "We used the browser version of MailCraft 0.18.0 with its sample mailbox, where every person and message is invented. We haven’t connected it to a real account. Features we couldn’t try there come from its documentation, release notes and list of known gaps. Outlook’s come from Microsoft’s help pages. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it.",
+  method: [
+    [
+      "Compatibility isn’t graded, because we haven’t tested MailCraft with a real Outlook mailbox.",
+    ],
+  ],
   original: "outlook",
   questions: [
     [
       "Is MailCraft really free?",
-      "**Yes, all of it.** The code is public under the MIT and Apache 2.0 licenses, which let anyone use or change it. You still pay for your mailbox if you do today.",
+      "**Yes, the app is free for everyone.** MailCraft for Business adds paid deployment, support and features for organizations. The code is public under the MIT and Apache 2.0 licenses, which let anyone use or change it. You still pay for your mailbox if you do today.",
       "MailCraft’s license",
       "https://github.com/UCSLabs/mailcraft#license",
     ],
@@ -188,11 +193,6 @@ export const mailcraft: AppGuide = {
       body: "With Gmail, it should: MailCraft’s guide says it can show Gmail’s own groups, such as Promotions and Social. With other accounts, it takes some work. Outlook’s Focused Inbox sorts mail without being asked, while in MailCraft you make a rule from a message, tick the sender and pick a folder. **The rule can also run over mail already in that inbox, so the old ones go at the same time.** Another tool, Clean Up, lists the senders in a folder and is meant to unsubscribe you from several at once. We made a mod that shows people and mailing lists as two tabs. It only works in the Store version of MailCraft, which holds sample mail.",
       images: [
         {
-          label: "Outlook",
-          src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
-          alt: "Outlook’s settings with the Focused Inbox option switched on",
-        },
-        {
           label: "MailCraft",
           src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
           alt: "MailCraft’s rule window, with the sender and subject of a sample invoice offered as conditions",
@@ -203,14 +203,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages",
         },
       ],
-      credit: [
-        "Outlook picture from ",
-        {
-          text: "Microsoft",
-          href: "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
-        },
-        ", used with permission from Microsoft. The people and messages in MailCraft are invented.",
-      ],
+      credit: ["The people and messages in MailCraft are invented."],
     },
   ],
 };
