@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { unknownPanelConfigKeys } from "../../../packages/toolkit/src/dashboard/panel-render-contract";
 import { activePersonalColumnWidths } from "../app/lib/personal-column-widths";
 import { isValidPanelColumns, readPanelColumns } from "./panel-columns";
+
+// Proof replay swaps the Toolkit source while its package declarations stay built.
+const { unknownPanelConfigKeys } = await vi.importActual<
+  typeof import("@agent-native/toolkit/dashboard/panel-render-contract")
+>("../../../packages/toolkit/src/dashboard/panel-render-contract");
 
 describe("panel columns", () => {
   it("accepts the documented column list", () => {

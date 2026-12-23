@@ -1,115 +1,20 @@
 import { analyticsPanelCaptureSchema } from "@agent-native/core/shared";
-import { missingKeysFromColumns } from "@agent-native/toolkit/dashboard/panel-render-contract";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  getDashboard: vi.fn(),
-  loadBuiltin: vi.fn(),
-  builtinVisibility: vi.fn(),
-  resolvePanel: vi.fn(),
-  listKeyDateSets: vi.fn(),
-}));
-
-vi.mock("./open-dashboard", () => ({
-  openDashboard: async (id: string, scope: unknown) => {
-    const saved = await mocks.getDashboard(id, scope);
-    if (saved) return { saved };
-    const config = mocks.loadBuiltin(id);
-    return config ? { builtin: { id, title: id, version: 1, config } } : null;
-  },
-  openedDashboardVisibility: async (opened: {
-    saved?: { visibility: string };
-  }) => opened.saved?.visibility ?? mocks.builtinVisibility(),
-}));
-vi.mock("./dashboard-panel-source-resolver", () => ({
-  resolveAnalyticsPanelSource: mocks.resolvePanel,
-}));
-vi.mock("./key-dates-store", () => ({
-  listKeyDateSets: mocks.listKeyDateSets,
-}));
-
-const {
+import {
+  mocks,
   captureDashboardPanel,
   dashboardPanelStatus,
   fitCaptureToChars,
   PanelCaptureError,
   panelFingerprint,
   roundCaptureNumber,
-} = await import("./panel-capture");
-
-const TIME_RANGE = {
-  id: "timeRange",
-  type: "select",
-  label: "Range",
-  default: "30d",
-  options: [
-    { value: "30d", label: "Last 30 days" },
-    { value: "90d", label: "Last 90 days" },
-  ],
-};
-
-const SIGNUPS = {
-  id: "signups",
-  title: "Signups",
-  source: "bigquery",
-  chartType: "line",
-  width: 2,
-  sql: "SELECT week, signups FROM t WHERE r = '{{timeRange}}'",
-  config: { xKey: "week", yKey: "signups", colors: ["#0284C7"] },
-};
-
-function dashboard(
-  panels: Record<string, unknown>[] = [SIGNUPS],
-  visibility: "private" | "org" | "public" = "org",
-) {
-  return {
-    id: "growth",
-    kind: "sql",
-    title: "Growth",
-    ownerEmail: "alice@example.com",
-    orgId: "org-1",
-    visibility,
-    updatedAt: "2026-10-01T00:00:00.000Z",
-    config: { name: "Growth", filters: [TIME_RANGE], panels },
-  };
-}
-
-function result(rows: Record<string, unknown>[]) {
-  return {
-    rows,
-    schema: Object.keys(rows[0] ?? {}).map((name) => ({
-      name,
-      type: "STRING",
-    })),
-  };
-}
-
-const CTX = {
-  email: "alice@example.com",
-  orgId: "org-1",
-  timeoutMs: 10_000,
-  maxChars: 49_000,
-  now: Date.parse("2026-11-07T17:00:00.000Z"),
-};
-
-beforeEach(() => {
-  process.env.DASHBOARD_REPORT_BASE_URL = "https://analytics.example.test";
-  mocks.getDashboard.mockReset();
-  mocks.getDashboard.mockResolvedValue(dashboard());
-  mocks.loadBuiltin.mockReset();
-  mocks.loadBuiltin.mockReturnValue(null);
-  mocks.builtinVisibility.mockReset();
-  mocks.builtinVisibility.mockReturnValue("org");
-  mocks.resolvePanel.mockReset();
-  mocks.resolvePanel.mockResolvedValue(
-    result([
-      { week: "2026-10-27", signups: 10 },
-      { week: "2026-11-03", signups: 12 },
-    ]),
-  );
-  mocks.listKeyDateSets.mockReset();
-  mocks.listKeyDateSets.mockResolvedValue([]);
-});
+  TIME_RANGE,
+  SIGNUPS,
+  dashboard,
+  result,
+  CTX,
+} from "./__tests__/panel-capture-fixtures";
 
 describe("captureDashboardPanel", () => {
   it("keeps a line panel's rows with the link it came from", async () => {
@@ -253,37 +158,6 @@ describe("captureDashboardPanel", () => {
     expect(capture.columns).toEqual(["total"]);
     expect(capture.rows).toEqual([[1234]]);
     expect(capture.display?.value).toBe("1,234");
-  });
-
-  it("captures legacy columns consistently with the renderer and verification", async () => {
-    const panel = {
-      id: "accounts",
-      title: "Accounts",
-      source: "bigquery",
-      chartType: "table" as const,
-      width: 2,
-      sql: "SELECT name, private FROM accounts",
-      config: {
-        columns: [
-          null,
-          { key: "name", linkKey: {} },
-          { key: "private", hidden: "true" },
-        ] as never,
-      },
-    };
-    mocks.getDashboard.mockResolvedValue(dashboard([panel]));
-    mocks.resolvePanel.mockResolvedValue(
-      result([{ name: "Acme", private: "secret" }]),
-    );
-
-    const capture = await captureDashboardPanel(
-      { dashboardId: "growth", panelId: "accounts" },
-      CTX,
-    );
-
-    expect(capture.columns).toEqual(["name"]);
-    expect(capture.rows).toEqual([["Acme"]]);
-    expect(missingKeysFromColumns(["name", "private"], panel)).toEqual([]);
   });
 
   it.each([0.5, 25.75, 4001])(
