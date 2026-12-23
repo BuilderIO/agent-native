@@ -991,7 +991,6 @@ export function updateVisualEditHandoffPublication(
   return current;
 }
 
-/** The server revision confirmed for the latest publication. A newer queued publication supersedes it. */
 export function confirmedVisualEditHandoffServerRevision(
   designId: string,
   publication: VisualEditHandoffPublicationState | null,

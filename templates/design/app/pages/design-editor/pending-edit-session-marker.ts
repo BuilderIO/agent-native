@@ -8,7 +8,6 @@ export type PendingEditSessionMarkerResult =
   | { status: "present"; marker: PendingEditSessionMarker }
   | { status: "unavailable"; reason: string };
 
-/** Keeps the current state when the marker is unchanged, so an edit does not re-render the editor. */
 export function updatePendingEditSessionMarkerState(
   next: Exclude<PendingEditSessionMarkerResult, { status: "present" }>,
 ): (current: PendingEditSessionMarkerResult) => PendingEditSessionMarkerResult {
