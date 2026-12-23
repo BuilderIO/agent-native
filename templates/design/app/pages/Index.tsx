@@ -1120,7 +1120,7 @@ export default function Index() {
             writePendingGeneration(result.id, {
               prompt: message,
               files,
-              title: result.title ?? title,
+              title: result.title,
               source: "template",
               templateId: selectedTemplate.id,
               templateBaselineFiles: result.templateBaselineFiles,

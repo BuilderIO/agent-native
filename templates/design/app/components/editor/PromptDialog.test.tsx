@@ -630,7 +630,7 @@ describe("PromptPopover inline home", () => {
 
     await act(async () => {
       await expect(
-        mockComposer.current!.onSubmit(
+        mockComposer.current?.onSubmit(
           "Use the attached context.",
           [file],
           [],

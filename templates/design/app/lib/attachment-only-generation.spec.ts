@@ -55,16 +55,14 @@ describe("promptWithAttachedText", () => {
     [{}, "it is empty or has no extractable text"],
   ])("says why a file has no text (%o)", (status, reason) => {
     const attached = { ...file(undefined, "brief.doc"), ...status };
-    for (const prompt of ["Build this", ATTACHMENT_ONLY_MESSAGE]) {
-      const text = promptWithAttachedText(prompt, [attached]);
-      expect(text).toContain(`Attached file "brief.doc": ${reason}`);
-      if (prompt === ATTACHMENT_ONLY_MESSAGE) {
-        expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
-        expect(text).toMatch(
-          /^The user attached the files below without typing a request\./,
-        );
-      }
-    }
+    const note = `Attached file "brief.doc": ${reason}`;
+    expect(promptWithAttachedText("Build this", [attached])).toContain(note);
+    const text = promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [attached]);
+    expect(text).toContain(note);
+    expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+    expect(text).toMatch(
+      /^The user attached the files below without typing a request\./,
+    );
   });
 
   it("keeps the whole typed request and cuts only attached text", () => {
