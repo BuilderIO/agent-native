@@ -109,7 +109,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -176,8 +176,8 @@ export const gradeReasons: Partial<
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
-        status: "Can't test yet",
+          "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -193,8 +193,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -422,7 +422,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -439,7 +439,7 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -664,7 +664,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -691,7 +691,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -708,7 +708,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -726,7 +726,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -820,7 +820,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -837,7 +837,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -1122,7 +1122,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1139,7 +1139,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1879,7 +1879,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1896,7 +1896,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -2138,7 +2138,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
+          "We couldn't confirm a few of its features, and they could change the grade.",
         status: "Can't test yet",
       },
       Overall: {
@@ -2263,7 +2263,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2301,7 +2301,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2893,7 +2893,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2984,7 +2984,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3098,7 +3098,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3201,7 +3201,7 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -3359,7 +3359,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -3428,8 +3428,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -4073,7 +4073,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -4236,7 +4236,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4403,7 +4403,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {

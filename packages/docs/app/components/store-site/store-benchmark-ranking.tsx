@@ -369,6 +369,15 @@ function Row({
   /** Its file test could still move it a long way, so it has no score. */
   testing?: boolean;
 }) {
+  const fileStatus = r.reasons?.Compatibility?.status;
+  const missingFileLabel =
+    fileStatus === "Not graded"
+      ? fileStatus
+      : testing
+        ? text.started
+        : r.whyMissing.Compatibility
+          ? text.blocked
+          : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -492,13 +501,7 @@ function Row({
                 )}
               </>
             ) : i === 1 && r.compares ? (
-              <span className={fine}>
-                {testing
-                  ? text.started
-                  : r.whyMissing.Compatibility
-                    ? text.blocked
-                    : text.untested}
-              </span>
+              <span className={fine}>{missingFileLabel}</span>
             ) : field === development ? (
               <span className={fine}>
                 {gradeStatusLabel(r.project?.status ?? "No public record")}

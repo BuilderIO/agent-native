@@ -64,6 +64,9 @@ export const deckcraft: AppGuide = {
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
   method: [
     [
+      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
     ],
     [

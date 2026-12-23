@@ -67,6 +67,12 @@ export const openclaw: AppGuide = {
     "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
   method: [
     [
+      "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.",
+    ],
+    [
+      "We removed the Development grade for Manus because its update list leaves out the years, so we couldn’t tell which releases counted.",
+    ],
+    [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",
     ],
   ],
