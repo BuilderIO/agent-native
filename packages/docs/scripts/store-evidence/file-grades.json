@@ -159,7 +159,8 @@
     "total": 22,
     "passed": {},
     "counts": {
-      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves."
+      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves.",
+      "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves."
     }
   },
   "word": {
