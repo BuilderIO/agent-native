@@ -14,38 +14,48 @@ export const premiereProAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/premiere-pro/main-premiere-pro.webp",
         alt: "Premiere Pro open with the Arctic Norway travel film",
         caption:
-          "Premiere Pro. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          "Premiere Pro. A travel film with titles, crossfades and music.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/premiere-pro/color-premiere-pro.webp",
         alt: "Premiere Pro with its color tools beside a frozen waterfall",
-        caption:
-          "Premiere Pro. Color controls and scopes beside the shot. Footage by anotherview, CC BY 3.0.",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        caption: "Premiere Pro. Color controls and scopes beside the shot.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/premiere-pro/captions-premiere-pro.webp",
         alt: "Premiere Pro with captions on a scene from Tears of Steel",
-        caption:
-          "Premiere Pro. The film’s own subtitles on the timeline. Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-        source: "https://mango.blender.org/",
+        caption: "Premiere Pro. The film’s own subtitles on the timeline.",
+        credit: {
+          text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+          href: "https://mango.blender.org/",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/premiere-pro/audio-premiere-pro.webp",
         alt: "Premiere Pro with its audio mixer open",
-        caption:
-          "Premiere Pro. The mixer and the sound on the timeline. Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0.",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        caption: "Premiere Pro. The mixer and the sound on the timeline.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
         width: 3200,
         height: 2000,
       },
@@ -140,39 +150,48 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          caption:
-            "Kdenlive. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Kdenlive. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          caption:
-            "Kdenlive. Color controls and scopes beside the shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Kdenlive. Color controls and scopes beside the shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          caption:
-            "Kdenlive. The film’s own subtitles on the timeline. Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "Kdenlive. The film’s own subtitles on the timeline.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
           alt: "Kdenlive with its audio mixer open",
-          caption:
-            "Kdenlive. The mixer and the sound on the timeline. Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Kdenlive. The mixer and the sound on the timeline.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
@@ -256,38 +275,48 @@ export const premiereProAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/premiere-pro/main-filmcraft.webp",
           alt: "FilmCraft open with the Arctic Norway travel film",
           caption:
-            "FilmCraft. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            "FilmCraft. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption:
-            "FilmCraft. Scopes beside the waterfall shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "FilmCraft. Scopes beside the waterfall shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption:
-            "FilmCraft. The film’s own subtitles on the timeline. Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "FilmCraft. The film’s own subtitles on the timeline.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
           alt: "FilmCraft with its audio mixer open",
-          caption:
-            "FilmCraft. The mixer and the sound on the timeline. Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "FilmCraft. The mixer and the sound on the timeline.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
@@ -353,29 +382,36 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          caption:
-            "Shotcut. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Shotcut. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          caption:
-            "Shotcut. Scopes beside the waterfall shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Shotcut. Scopes beside the waterfall shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
         {
           src: "/store-preview/guides/premiere-pro/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          caption:
-            "Shotcut. The film’s own subtitles on the timeline. Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "Shotcut. The film’s own subtitles on the timeline.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
@@ -383,9 +419,12 @@ export const premiereProAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/premiere-pro/audio-shotcut.webp",
           alt: "Shotcut with its audio layout open",
           caption:
-            "Shotcut. A volume slider on each track, with a peak meter at the right. Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            "Shotcut. A volume slider on each track, with a peak meter at the right.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
           width: 3200,
           height: 2000,
         },
