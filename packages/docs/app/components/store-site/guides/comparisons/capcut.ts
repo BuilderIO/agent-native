@@ -293,7 +293,7 @@ export const capcut: GuideData = {
         },
         {
           text: "even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
-          source: "nickjj on Hacker News, 2026, using Linux",
+          source: "Hacker News, 2026, using Linux",
           href: "https://news.ycombinator.com/item?id=49624068",
         },
       ],

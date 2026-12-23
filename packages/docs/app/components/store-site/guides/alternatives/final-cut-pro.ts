@@ -469,6 +469,4 @@ export const finalCutProAlternatives: AlternativesGuide = {
       text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
     },
   ],
-  heroNote:
-    "We used scripts to build the same projects in the three free editors. Apple’s Final Cut Pro pictures show different footage.",
 };
