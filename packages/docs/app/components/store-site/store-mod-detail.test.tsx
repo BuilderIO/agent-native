@@ -113,6 +113,17 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
   expect(player?.querySelector("button")).toBeTruthy();
   expect(player?.querySelector("a button")).toBeNull();
+  const poster = `img[src="${detail.screenshot}"]`;
+  expect(player?.querySelector(poster)?.getAttribute("loading")).toBe("eager");
+
+  const tile = render(
+    <MemoryRouter>
+      <ModPromoGrid list={[mod]} />
+    </MemoryRouter>,
+  );
+  expect(tile.container.querySelector(poster)?.getAttribute("loading")).toBe(
+    "lazy",
+  );
 });
 
 const galleries = mods.flatMap((mod) => {
