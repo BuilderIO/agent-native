@@ -270,6 +270,93 @@ for (const picture of [
     suffix: ".",
   });
 }
+// Translated guides use Store pictures in the heading and beside each app.
+credit(
+  "CADCraft contributors",
+  "https://github.com/storytold/cadcraft",
+  "/store-preview/apps/cadcraft.webp",
+  "/store-preview/apps/cadcraft-2.webp",
+);
+credit(
+  "DeckCraft contributors",
+  "https://github.com/storytold/deckcraft",
+  "/store-preview/apps/deckcraft.webp",
+);
+credit(
+  "DesignCraft contributors",
+  "https://github.com/storytold/designcraft",
+  "/store-preview/apps/designcraft.webp",
+);
+credit(
+  "FilmCraft contributors",
+  "https://github.com/storytold/filmcraft",
+  "/store-preview/apps/filmcraft.webp",
+  "/store-preview/apps/filmcraft-2.webp",
+);
+credit(
+  "Ghostty",
+  "https://ghostty.org/",
+  "/store-preview/apps/ghostty.webp",
+  "/store-preview/apps/ghostty-2.webp",
+);
+credit(
+  "LightCraft contributors",
+  "https://github.com/storytold/lightcraft",
+  "/store-preview/apps/lightcraft.webp",
+  "/store-preview/apps/lightcraft-2.webp",
+);
+credit(
+  "MaterialCraft contributors",
+  "https://github.com/storytold/materialcraft",
+  "/store-preview/apps/materialcraft.webp",
+  "/store-preview/apps/materialcraft-2.webp",
+);
+credit(
+  "NoteCraft contributors",
+  "https://github.com/AlienTechSoftware/notecraft",
+  "/store-preview/apps/notecraft.webp",
+  "/store-preview/apps/notecraft-2.webp",
+);
+credit(
+  "PdfCraft contributors",
+  "https://github.com/storytold/pdfcraft",
+  "/store-preview/apps/pdfcraft.webp",
+  "/store-preview/apps/pdfcraft-2.webp",
+);
+credit(
+  "PhotoCraft contributors",
+  "https://github.com/storytold/photocraft",
+  "/store-preview/apps/photocraft.webp",
+  "/store-preview/apps/photocraft-2.webp",
+);
+credit(
+  "SoundCraft contributors",
+  "https://github.com/storytold/soundcraft",
+  "/store-preview/apps/soundcraft.webp",
+  "/store-preview/apps/soundcraft-2.webp",
+);
+credit(
+  "TextureCraft contributors",
+  "https://github.com/storytold/texturecraft",
+  "/store-preview/apps/texturecraft.webp",
+  "/store-preview/apps/texturecraft-2.webp",
+);
+credit(
+  "WordCraft contributors",
+  "https://github.com/storytold/wordcraft",
+  "/store-preview/apps/wordcraft.webp",
+  "/store-preview/apps/wordcraft-2.webp",
+);
+credit(
+  "Zed Industries",
+  "https://github.com/zed-industries/zed",
+  "/store-preview/apps/zed.webp",
+);
+credit(
+  "VectorCraft contributors",
+  "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+  "/store-preview/apps/vectorcraft-2.webp",
+);
 credits.set("/store-preview/apps/vectorcraft.webp", {
   prefix: "Screenshot and Neon Drive artwork by the ",
   maker: "VectorCraft contributors",
@@ -332,6 +419,8 @@ credit(
 credit(
   "MailCraft contributors",
   "https://github.com/UCSLabs/mailcraft",
+  "/store-preview/apps/mailcraft.webp",
+  "/store-preview/apps/mailcraft-2.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
@@ -345,6 +434,7 @@ credit(
   "ComfyUI",
   "https://docs.comfy.org/",
   "/store-preview/apps/comfyui.webp",
+  "/store-preview/apps/comfyui-2.webp",
 );
 credit(
   "Warp",

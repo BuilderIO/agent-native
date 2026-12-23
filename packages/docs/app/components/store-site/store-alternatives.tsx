@@ -101,6 +101,7 @@ import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
 import {
@@ -1023,6 +1024,13 @@ function AppSections({
             ? appScreenshots(app)
             : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
+        const illustration =
+          app &&
+          shot &&
+          (guideIllustration(page, app.id) ?? {
+            ...shot,
+            alt: screenshotAlt(shot.src, t) ?? app.name,
+          });
         const notes = text
           ? ([
               [sectionCopy.unique + name, text.unique],
@@ -1169,16 +1177,15 @@ function AppSections({
                     <InterfaceGallery slides={slides} />
                   </div>
                 ) : (
-                  app &&
-                  shot && (
-                    <StoreScreenshot
-                      {...(guideIllustration(page, app.id) ?? {
-                        ...shot,
-                        alt: screenshotAlt(shot.src, t) ?? app.name,
-                      })}
-                      hero={false}
-                      className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                    />
+                  illustration && (
+                    <div className="min-w-0">
+                      <StoreScreenshot
+                        {...illustration}
+                        hero={false}
+                        className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                      />
+                      <PictureCredit src={illustration.src} />
+                    </div>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
