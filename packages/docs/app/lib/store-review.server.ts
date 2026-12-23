@@ -107,7 +107,7 @@ export function reviewReport(review: AppGuide) {
   // The page needs both texts to show the times behind this app’s grade.
   if (
     score.performance !== null &&
-    !(review.performance && reviewOriginal(review).performance)
+    !(review.performance?.trim() && reviewOriginal(review).performance)
   )
     throw new Error("Missing performance text: " + review.id);
   const trials =

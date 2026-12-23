@@ -45,4 +45,7 @@ it("shows every graded job on a review, or fails without text for them", () => {
   ]);
   const { performance: _text, ...without } = review;
   expect(() => reviewReport(without)).toThrow("Missing performance text");
+  expect(() => reviewReport({ ...review, performance: " " })).toThrow(
+    "Missing performance text",
+  );
 });

@@ -227,6 +227,17 @@ it("leaves out the round a repeat replaced, for every app and job", () => {
   expect(unmatched?.range).not.toEqual(matched?.range);
 });
 
+it("leaves out a round only from the jobs that ran in it", () => {
+  const jobs = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ].map((rounds) => ({ ...pair(7.6, [9, 10, 11]), rounds }));
+  expect(speedScores(names, trialOf(jobs))[1]).toEqual({
+    score: expect.closeTo(77, 2),
+  });
+});
+
 it("fails instead of guessing which round a time is from", () => {
   const job = pair(1, 2);
   const score = (rounds: number[]) => () =>

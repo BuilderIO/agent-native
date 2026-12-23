@@ -122,6 +122,12 @@ it("keeps a count back until the reports pass the last check", () => {
   );
 });
 
+it("ignores a source with no reports when it looks for disagreement", () => {
+  expect(
+    benchmarkFeedback(reports(true, [40, 0, 0], [0, 0, 0]).sources),
+  ).toEqual({ total: 40, score: 100 });
+});
+
 it("leaves the overall grade alone", () => {
   const values = (item: Reports) =>
     originalValues({ ...scores(item), features: 90, development: 100 });

@@ -124,7 +124,7 @@ The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) has 
 
 - **Customization.** “Full source” means you can edit the app’s source code. “Extensions” covers documented extensions, scripting or APIs. “Settings” covers settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
-- **User feedback.** An app with 20 or more checked reports but no letter shows a plain count, such as “45 of 74 positive”, and says why it has no grade. Reports describe the people who wrote them. They cannot establish what percentage of customers are happy.
+- **User feedback.** An app with 20 or more reports that passed our final check but no letter shows a plain count, such as “45 of 74 positive”, and says why it has no grade. Reports describe the people who wrote them. They cannot establish what percentage of customers are happy.
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 

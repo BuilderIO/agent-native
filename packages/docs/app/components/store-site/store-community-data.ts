@@ -160,8 +160,8 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...("rechecked" in rest && { rechecked: true }),
-          ...("finalCheck" in rest && { finalCheck: true }),
+          ...("rechecked" in rest && { rechecked: rest.rechecked }),
+          ...("finalCheck" in rest && { finalCheck: rest.finalCheck }),
         }),
       ),
       href: undefined,
@@ -327,10 +327,12 @@ function pool(sources: readonly Counted[]) {
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
 function swayedByOneSource(sources: readonly Counted[], score: number) {
+  // A source with no reports can’t disagree with the others.
+  const used = sources.filter((source) => pool([source]).total > 0);
   return (
-    sources.length > 1 &&
-    sources.some((left) => {
-      const rest = pool(sources.filter((source) => source !== left));
+    used.length > 1 &&
+    used.some((left) => {
+      const rest = pool(used.filter((source) => source !== left));
       return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
     })
   );
