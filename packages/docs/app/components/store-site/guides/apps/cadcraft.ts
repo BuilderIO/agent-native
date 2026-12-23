@@ -135,7 +135,7 @@ export const cadcraft: AppGuide = {
           src: "/store-preview/guides/cadcraft-review/pdf-cadcraft.webp",
           alt: "The same church plan as a black and white PDF made by CADCraft",
           width: 1600,
-          height: 1236,
+          height: 1000,
         },
       ],
       credit: [

@@ -42,7 +42,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "agents",
       heading: "Agents",
-      body: "Cursor: Agents, chat and changes share one window. Zed: Agents on the left, with your code still open.",
+      body: "Cursor puts your agents, the chat and the changes in one window. Zed lists its agents on the left and keeps your code open beside the chat.",
       images: [
         {
           label: "Cursor",
@@ -70,7 +70,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "reviewing-changes",
       heading: "Reviewing changes",
-      body: "Cursor: Every changed file in one list, with commit at the top. VS Code (OSS): Old and new code, side by side. Zed: Old and new code, side by side.",
+      body: "Cursor lists every changed file in one place, with a commit button at the top. VS Code (OSS) and Zed show the old and new code side by side.",
       images: [
         {
           label: "Cursor",
@@ -99,7 +99,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "writing-code",
       heading: "Writing code",
-      body: "Cursor: Very close to VS Code, with less around it. VS Code (OSS): Icons down the left, tabs on top. Zed: The icon rail is gone and the file tree sits on the right.",
+      body: "Cursor’s editor looks a lot like VS Code, with less around it. VS Code (OSS) has a column of icons down the left and tabs along the top. Zed leaves out that column and puts the file tree on the right.",
       images: [
         {
           label: "Cursor",

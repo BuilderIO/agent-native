@@ -194,23 +194,23 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-              alt: "OpenCode’s desktop app, with passing tests and a summary on the left and two changed files on the right",
-              width: 1540,
-              height: 950,
+              src: "/store-preview/guides/opencode-review/opencode-changes.webp",
+              alt: "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below",
+              width: 2130,
+              height: 1270,
             },
             {
               label: "Claude Code",
-              src: "/store-preview/guides/claude-code/claude-code-editor.webp",
-              alt: "Claude Code in a panel inside VS Code, adding a test for the file that’s open",
-              width: 2440,
-              height: 1236,
+              src: "/store-preview/guides/opencode-review/claude-code-review.webp",
+              alt: "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green",
+              width: 1800,
+              height: 1073,
             },
           ],
         },
         {
           text: [
-            "**On the plus side:** OpenCode’s own picture shows changes in color in the terminal too.",
+            "**On the plus side:** OpenCode shows changes in color in the terminal too, as in its picture above.",
           ],
         },
         {
@@ -248,7 +248,7 @@ export const opencode: AppGuide = {
         ", ",
         {
           text: "Claude Code’s own picture",
-          href: "https://code.claude.com/docs/en/vs-code",
+          href: "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
         },
         ".",
       ],
