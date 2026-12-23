@@ -4,7 +4,6 @@ import { parseArgs } from "node:util";
 
 import { install, openApp, shortcut } from "./apps.ts";
 import {
-  bundledCatalog,
   catalog,
   type Catalog,
   type Listing,
@@ -32,7 +31,15 @@ import {
   repoId,
   nativeApps,
 } from "./registry.ts";
-import { appHome, check, Failure, git, rootOf, slug } from "./runtime.ts";
+import {
+  appHome,
+  check,
+  Failure,
+  git,
+  rootOf,
+  shellQuote,
+  slug,
+} from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
 import { checkUpdates, updates, updateNotice } from "./updates.ts";
@@ -92,7 +99,7 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
-  launch: ["dir", "repo", "plan", "foreground", "yes"],
+  launch: ["dir", "repo", "plan", "foreground", "yes", "catalog"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
@@ -174,8 +181,13 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    const { data, origin: catalogOrigin, reason } = await catalog(file);
+    if (reason)
+      console.error(
+        "Using the " + catalogOrigin + " mod catalog. " + reason + ".",
+      );
     return launchMod(
-      bundledCatalog(),
+      data,
       command,
       first,
       dir,
@@ -458,7 +470,7 @@ async function prepareAdd(refs: string[], file?: string) {
   };
 }
 
-// Bare IDs always use the bundled catalog. Explicit paths opt into trusted source packages.
+// Bare IDs use the published catalog. Explicit paths opt into trusted source packages.
 async function launchMod(
   data: Catalog,
   name: string,
@@ -484,12 +496,19 @@ async function launchMod(
   const native = nativeApps.find((a) => a.id === id);
   const target = data.apps.find((a) => a.id === id);
   check(target, "Unknown app: " + name);
+  check(
+    !native || (native.repo === target.repo && native.base === target.base),
+    "This version of an-mod can't build the current " +
+      target.name +
+      " release. Run npx an-mod@latest " +
+      name +
+      " " +
+      ref +
+      ".",
+  );
   let mod: Mod;
   if (!row) {
-    check(
-      native && native.repo === target.repo && target.base,
-      "Missing native source pin",
-    );
+    check(native && target.base, "Missing native source pin");
     mod = existsSync(ref) ? localMod(ref) : remoteMod(ref);
     check(
       mod.manifest.app === id &&
@@ -512,13 +531,6 @@ async function launchMod(
     repo,
     interactive,
   );
-  if (current && !custom) {
-    check(
-      current.base === target.base &&
-        checkoutSources(rootOf(current.root)).matches(target.repo),
-      "Installed app differs from the pinned source. Use --dir <new parent>.",
-    );
-  }
   const matches = (m: { identity?: string | undefined; digest: string }) =>
     mod.identity
       ? m.identity === mod.identity
@@ -528,10 +540,39 @@ async function launchMod(
     project(current.root)
       .status()
       .mods.find((m) => m.id === mod.manifest.id);
+  // The catalog can move ahead of an install. Keep opening the version the
+  // person already reviewed. Replacing it stays an explicit remove and add.
+  const outdated = !!(
+    receipt &&
+    !matches(receipt) &&
+    mod.identity &&
+    receipt.alias === mod.alias
+  );
   check(
-    !receipt || matches(receipt),
+    !receipt || outdated || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
+  if (current && !custom)
+    check(
+      (receipt || current.base === target.base) &&
+        checkoutSources(rootOf(current.root)).matches(target.repo),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+  const next =
+    outdated && current
+      ? "The Store now lists a different version of " +
+        mod.manifest.title +
+        ". Your installed version stays in place. " +
+        (current.base === target.base
+          ? "To replace it, run npx an-mod remove " +
+            mod.manifest.id +
+            " --repo " +
+            shellQuote(current.root) +
+            " and repeat this command."
+          : "It needs a newer " +
+            target.name +
+            ". Repeat this command with --dir <new parent> for a separate copy.")
+      : undefined;
   if (plan)
     return {
       state: "planned",
@@ -541,6 +582,7 @@ async function launchMod(
       installed: !!receipt,
       root: current?.root,
       custom,
+      next,
     };
   if (native && !current)
     console.error(
@@ -559,7 +601,11 @@ async function launchMod(
   }
   const status = stack.status();
   check(
-    status.mods.some((m) => m.id === mod.manifest.id && matches(m)),
+    status.mods.some(
+      (m) =>
+        m.id === mod.manifest.id &&
+        (outdated ? m.digest === receipt?.digest : matches(m)),
+    ),
     "Mod is no longer installed",
     3,
   );
@@ -569,5 +615,6 @@ async function launchMod(
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,
+    next,
   };
 }

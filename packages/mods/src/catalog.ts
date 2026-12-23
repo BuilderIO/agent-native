@@ -1,9 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
   atomic,
   check,
+  command,
+  Failure,
+  git,
   hash,
   json,
   oid,
@@ -48,6 +52,9 @@ export interface Catalog {
   schemaVersion: 1;
   desktop?: string;
   repository?: "BuilderIO/agent-native";
+  // The website build records the commit it published, so packages stay readable
+  // after main moves on.
+  revision?: string;
   apps: App[];
   mods: Listing[];
 }
@@ -64,6 +71,7 @@ export function catalogData(input: unknown) {
   check(
     (data.repository === "BuilderIO/agent-native" ||
       (data.desktop && oid(data.desktop))) &&
+      (data.revision === undefined || oid(data.revision)) &&
       Array.isArray(data.apps) &&
       Array.isArray(data.mods),
     "Invalid catalog",
@@ -150,9 +158,11 @@ export function bundledCatalog() {
 export async function catalog(file?: string) {
   if (file) return { data: catalogData(json(file)), origin: "local" };
   const cache = join(stateHome(), "catalog.json");
-  let text: string;
   try {
-    text = await download(endpoint);
+    const text = await download(endpoint);
+    const data = catalogData(JSON.parse(text));
+    atomic(cache, text);
+    return { data, origin: "live" };
   } catch (error) {
     const reason = error instanceof Error ? error.message : "offline";
     if (existsSync(cache))
@@ -163,9 +173,6 @@ export async function catalog(file?: string) {
       reason,
     };
   }
-  const data = catalogData(JSON.parse(text));
-  atomic(cache, text);
-  return { data, origin: "live" };
 }
 export function search(data: Catalog, term: string, app?: string) {
   const normalize = (text: string) =>
@@ -199,6 +206,54 @@ export function listing(data: Catalog, ref: string) {
   check(mod, "No such mod: " + ref);
   return mod;
 }
+// Payload bytes come from reviewed main, never from the website that serves the
+// index, so neither one alone can change what gets applied.
+async function published(data: Catalog, path: string, digest: string) {
+  const { repository, revision } = data;
+  check(repository, "This catalog has no package source");
+  const file = "mods/" + path;
+  let problem: string;
+  try {
+    const text = await download(
+      "https://raw.githubusercontent.com/" + repository + "/main/" + file,
+    );
+    if (hash(text) === digest) return text;
+    problem = "Digest mismatch";
+  } catch (error) {
+    problem = error instanceof Error ? error.message : String(error);
+    check(
+      !/HTTP (?:401|403|429)$/.test(problem),
+      "GitHub refused to serve " + path + ". " + problem + ". Try again later.",
+      1,
+    );
+  }
+  // Main can move ahead of the index until the website deploys. GitHub also
+  // serves fork commits under the parent repository, so accept the index's
+  // revision only from main's own history.
+  const dir = mkdtempSync(join(tmpdir(), "an-mod-payload-"));
+  const url = "https://github.com/" + repository + ".git";
+  try {
+    git(dir, ["init", "-q", "--bare"]);
+    git(dir, ["remote", "add", "origin", url]);
+    const flags = ["-q", "--no-tags", "--depth=1000", "--filter=tree:0"];
+    git(dir, ["fetch", ...flags, "origin", "main"]);
+    if (revision)
+      check(
+        git(dir, ["rev-list", "FETCH_HEAD"]).split("\n").includes(revision),
+        "The catalog's revision is not in recent main",
+      );
+    const ref = revision ?? "FETCH_HEAD";
+    return command(dir, "git", ["show", ref + ":" + file]);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Failure(
+      1,
+      "Could not download " + path + ". " + problem + ". " + reason,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 export async function payload(data: Catalog, path: string, digest: string) {
   const file = join(stateHome(), "objects", digest);
   const bundled = new URL("./objects/" + digest, import.meta.url);
@@ -206,15 +261,7 @@ export async function payload(data: Catalog, path: string, digest: string) {
     ? read(file)
     : existsSync(bundled)
       ? readFileSync(bundled, "utf8")
-      : await download(
-          data.repository === "BuilderIO/agent-native"
-            ? "https://raw.githubusercontent.com/BuilderIO/agent-native/main/mods/" +
-                path
-            : "https://raw.githubusercontent.com/BuilderIO/agent-native-desktop/" +
-                data.desktop +
-                "/agent-native/mods/" +
-                path,
-        );
+      : await published(data, path, digest);
   check(hash(text) === digest, "Digest mismatch for " + path);
   if (!existsSync(file)) atomic(file, text);
   return text;
@@ -239,8 +286,10 @@ export async function fromStore(data: Catalog, ref: string) {
   const app = data.apps.find((a) => a.id === row.app);
   check(app, "Unknown source target");
   check(
-    manifest.target === undefined ||
-      manifest.target?.repo?.toLowerCase() === app.repo.toLowerCase(),
+    (
+      manifest.target?.repo ??
+      bundledCatalog().apps.find((a) => a.id === row.app)?.repo
+    )?.toLowerCase() === app.repo.toLowerCase(),
     "Package target does not match catalog",
   );
   return {
@@ -248,7 +297,10 @@ export async function fromStore(data: Catalog, ref: string) {
     patch,
     source:
       data.repository === "BuilderIO/agent-native"
-        ? "BuilderIO/agent-native/mods/" + path + "@main"
+        ? "BuilderIO/agent-native/mods/" +
+          path +
+          "@" +
+          (data.revision ?? "main")
         : "BuilderIO/agent-native-desktop/agent-native/mods/" +
           path +
           "@" +

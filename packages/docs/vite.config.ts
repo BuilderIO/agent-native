@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
+import { modsIndexRevisionPlugin } from "./app/vite-mods-index-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
 import { prerenderWorkers } from "./scripts/vite-prerender-workers";
 
@@ -19,6 +20,7 @@ export default defineConfig({
     ...reactRouterPlugins(),
     sitemapPlugin(),
     betaNoindexHeadersPlugin(),
+    modsIndexRevisionPlugin(),
     ...agentNativePlugins({
       tailwind: false,
       // Syntax highlighting is hydrated after the document loads. Keeping
