@@ -334,6 +334,12 @@ export const pixelmator: GuideData = {
       "https://www.apple.com/pixelmator-pro/",
     ],
     [
+      "Which one runs on Windows or Linux?",
+      "**Only PhotoCraft does.** Compositor is made for the Mac. Other people make unofficial Windows and Linux versions of it, which its maker doesn't support.",
+      "PhotoCraft's documentation",
+      "https://github.com/storytold/photocraft#readme",
+    ],
+    [
       "Which one works on an older Mac?",
       "**PhotoCraft runs on Intel and Apple silicon Macs.** Compositor needs Apple silicon and macOS 26 or later. The one-time Pixelmator Pro accepts macOS 12 or later, while the subscription version needs macOS 26.",
       "Install PhotoCraft on a Mac",
