@@ -5,7 +5,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "If you design databases in **dbdiagram.io**, can you keep your text and add tables with the mouse in **drawDB**?",
   overview:
-    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. You can import DBML text into drawDB, but check the result. One of the files we tried didn’t import into drawDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design databases on your own.** It reads DBML, the text format dbdiagram.io uses, and lets you save a picture without signing in. You can import DBML text into drawDB, but check the result. Some of the files we tried didn’t import into drawDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   original: {
     intro:
       "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",
