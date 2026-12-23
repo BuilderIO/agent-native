@@ -33,7 +33,7 @@ Choose a test to see its setup, measurements and checks on the result.
 
 **What the report covers.** We count reports about a specific app. A general review of an office suite doesn’t count for any individual app in it. We use the maker’s own listing for Linux app store reviews.
 
-**Who wrote it.** We leave out writers who say they make or sell the app or a rival product. We exclude automated accounts when the profile makes a clear, serious statement that the account is automated, the site shows a bot badge, or the account is plainly a feed. A joke, a username or the writing style alone isn’t enough. For a post copied by someone else, we check the original and count it once under its own link only if the writer describes their own experience with that app. The same rules apply to praise and criticism.
+**Who wrote it.** We leave out reports from people who say they make or sell the app or a rival that was already available when they wrote. We exclude automated accounts when the profile makes a clear, serious statement that the account is automated, the site shows a bot badge, or the account is plainly a feed. A joke, a username or the writing style alone isn’t enough. For a post copied by someone else, we check the original and count it once under its own link only if the writer describes their own experience with that app. The same rules apply to praise and criticism.
 
 ### Earlier fieldwork
 
