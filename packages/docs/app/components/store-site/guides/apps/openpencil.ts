@@ -82,6 +82,9 @@ export const openpencil: AppGuide = {
     "One designer uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
     [
+      "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We checked files with OpenPencil’s command-line tool. We haven’t tested enough designs to grade compatibility.",
     ],
     [
