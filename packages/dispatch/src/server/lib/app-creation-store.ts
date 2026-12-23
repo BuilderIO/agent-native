@@ -43,8 +43,8 @@ import {
   readOrgMemberRole,
   resolveAppRuntimeUrl,
   resolveVercelDeploymentProtectionHeaders,
+  isBuilderApiTimeoutError,
   normalizeBuilderAgentAttachments,
-  resolveBuilderRequestAuthorization,
   runBuilderAgent,
   type BuilderAgentAttachment,
 } from "@agent-native/core/server";
@@ -61,6 +61,7 @@ import {
   connectRequiredResult,
   normalizeWorkspaceAppHomePath,
   parseAgentProfileMetadata,
+  titleFromChatFirstAppPrompt,
   type ConnectRequiredCard,
 } from "@agent-native/core/shared";
 import { resolveAccessMany } from "@agent-native/core/sharing";
@@ -3496,11 +3497,7 @@ function buildWorkspaceAppPrompt(input: {
   selectedResources?: WorkspaceResourceOption[];
 }): { appId: string; prompt: string } {
   const appId =
-    slugify(input.appId || "") ||
-    slugify(
-      input.prompt.replace(/\b(build|create|make|an?|the|app|tool)\b/gi, " "),
-    ) ||
-    "new-app";
+    slugify(input.appId || "") || titleFromChatFirstAppPrompt(input.prompt);
   const appDescription =
     input.description?.trim() ||
     generateWorkspaceAppDescription(input.prompt, appId);
@@ -3618,6 +3615,30 @@ const BUILDER_NOT_CONNECTED_ERROR_CODES = new Set([
   "builder_oauth_reauthorization_required",
 ]);
 
+function builderResponseStatus(err: unknown): number | null {
+  return err instanceof Error &&
+    "builderStatus" in err &&
+    typeof err.builderStatus === "number"
+    ? err.builderStatus
+    : null;
+}
+
+// Builder answers 408/429 for load it may shed on a retry; every other 4xx
+// (wrong identity, not a space member, bad project) fails the same way again.
+function isBuilderRejection(status: number | null): boolean {
+  return (
+    status !== null &&
+    status >= 400 &&
+    status < 500 &&
+    status !== 408 &&
+    status !== 429
+  );
+}
+
+function isTransientBuilderFailure(status: number | null): boolean {
+  return status !== null && (status >= 500 || status === 408 || status === 429);
+}
+
 function builderFailureReason(
   err: unknown,
 ): Exclude<
@@ -3634,6 +3655,7 @@ function builderFailureReason(
   ) {
     return "builder-not-connected";
   }
+  if (isBuilderRejection(builderResponseStatus(err))) return "builder-rejected";
   return "builder-error";
 }
 
@@ -3642,7 +3664,8 @@ function builderUnavailable(input: {
   projectId: string;
   err: unknown;
   fallbackDetail: string;
-  builderErrorMessage: string;
+  /** What Builder failed to do, completing "Builder could not …". */
+  failedStep: string;
 }): AppCreationBuilderUnavailableResult {
   const reason = builderFailureReason(input.err);
   const detail =
@@ -3682,7 +3705,34 @@ function builderUnavailable(input: {
         "Could not read this workspace's saved connections, so the app was not created. This is temporary - try again.",
     };
   }
-  return { ...base, reason, message: input.builderErrorMessage };
+  const status = builderResponseStatus(input.err);
+  if (reason === "builder-rejected") {
+    // Only Builder's own error body reaches the user, without the project id
+    // its 404 names ("Project \"<id>\" not found").
+    const builderReason = (
+      input.projectId
+        ? detail.split(input.projectId).join("the project")
+        : detail
+    )
+      .trim()
+      .replace(/\.+$/, "");
+    return {
+      ...base,
+      reason,
+      message:
+        status === 400 || status === 413 || status === 422
+          ? `Builder could not accept this request: ${builderReason}. Check the prompt and attachments, then try again.`
+          : `Builder refused to ${input.failedStep}: ${builderReason}. Ask a workspace admin to check the workspace's Builder connection and space membership.`,
+    };
+  }
+  return {
+    ...base,
+    reason,
+    message:
+      isTransientBuilderFailure(status) || isBuilderApiTimeoutError(input.err)
+        ? `Builder could not ${input.failedStep}. This is usually temporary — try again.`
+        : `Builder could not ${input.failedStep}. Try again, and if it keeps failing, ask a workspace admin to check the workspace's Builder connection.`,
+  };
 }
 
 export type AppCreationUnavailableReason =
@@ -3690,6 +3740,7 @@ export type AppCreationUnavailableReason =
   | "settings-management-required"
   | "builder-not-connected"
   | "credential-store-unavailable"
+  | "builder-rejected"
   | "builder-error";
 
 export interface AppCreationIdentityUnavailableResult {
@@ -3773,52 +3824,6 @@ export type StartWorkspaceAppCreationResult =
   | AppCreationLocalAgentResult
   | AppCreationComingSoonResult
   | AppCreationBuilderResult;
-
-function isBuilderEmailLookupFailure(
-  error: unknown,
-): error is Error & { builderStatus: number } {
-  return (
-    error instanceof Error &&
-    "builderStatus" in error &&
-    [400, 403, 404, 422].some((status) => status === error.builderStatus) &&
-    error.message.trim().replace(/\.$/, "").toLowerCase() ===
-      "user not found for the provided email"
-  );
-}
-
-async function startWorkspaceBuilderBranch(
-  args: Parameters<typeof runBuilderAgent>[0],
-) {
-  try {
-    return await runBuilderAgent(args);
-  } catch (error) {
-    if (!isBuilderEmailLookupFailure(error)) throw error;
-    if (error.builderStatus === 403 || error.builderStatus === 404) throw error;
-
-    let workspaceAuthorization: Awaited<
-      ReturnType<typeof resolveBuilderRequestAuthorization>
-    >;
-    try {
-      workspaceAuthorization = await resolveBuilderRequestAuthorization({
-        requiredScope: "builder:agents:run",
-      });
-    } catch (authorizationError) {
-      if (builderFailureReason(authorizationError) !== "builder-error") {
-        throw authorizationError;
-      }
-      throw Object.assign(
-        new Error(error.message, { cause: authorizationError }),
-        {
-          builderStatus: error.builderStatus,
-        },
-      );
-    }
-    const userId = workspaceAuthorization?.userId;
-    if (!userId) throw error;
-    const { userEmail: _requesterEmail, ...run } = args;
-    return runBuilderAgent({ ...run, userId });
-  }
-}
 
 export async function startWorkspaceAppCreation(input: {
   prompt: string;
@@ -3987,8 +3992,7 @@ export async function startWorkspaceAppCreation(input: {
         projectId: "",
         err,
         fallbackDetail: "Builder could not provision the workspace project",
-        builderErrorMessage:
-          "Builder could not prepare the connected Agent-Native workspace. Try again in a moment.",
+        failedStep: "prepare the connected Agent-Native workspace",
       });
     }
   }
@@ -4034,11 +4038,10 @@ export async function startWorkspaceAppCreation(input: {
   };
   try {
     result = normalizeBuilderRunResult(
-      await startWorkspaceBuilderBranch({
+      await runBuilderAgent({
         prompt,
         ...(input.attachments ? { attachments: input.attachments } : {}),
         projectId: builderProjectId,
-        userEmail: currentOwnerEmail(),
       }),
     );
   } catch (err) {
@@ -4055,13 +4058,7 @@ export async function startWorkspaceAppCreation(input: {
       projectId: builderProjectId,
       err,
       fallbackDetail: "Builder could not start the app branch",
-      builderErrorMessage:
-        isActionContractError(err) &&
-        err.errorCode === "builder_space_membership_required"
-          ? "Builder could not start the app branch because your email is not a member of the connected Builder space. Ask a space admin to add you, then try again."
-          : isBuilderEmailLookupFailure(err)
-            ? "Builder could not match your email to an account in the connected space. Ask a workspace admin to check the connected account and space membership."
-            : "Builder could not start the app branch. This is usually temporary — try again.",
+      failedStep: "start the app branch",
     });
   }
 

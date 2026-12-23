@@ -333,6 +333,7 @@ describe("listDispatchUsageMetrics", () => {
       role: null,
       scope: "solo",
       totalUsers: 1,
+      canViewWorkspace: true,
     });
     expect(metrics.totals).toEqual({
       costCents: 0,

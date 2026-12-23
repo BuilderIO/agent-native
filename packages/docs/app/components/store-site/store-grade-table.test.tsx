@@ -224,13 +224,14 @@ it("excludes incomplete Office release histories on guides and their reviews", (
         "Couldn’t check",
       );
       // oracle-change: Withholding Features also removes Overall, independent of release coverage.
-      if (originalScores.features === null) expect(product.overall).toBeNull();
-      else {
-        expect(display(product.overall)).toBe(score);
-        expect(Boolean(product.pending)).toBe(
+      const withheld = originalScores.features === null;
+      expect(product.overall === null ? null : display(product.overall)).toBe(
+        withheld ? null : score,
+      );
+      expect(withheld || Boolean(product.pending)).toBe(
+        withheld ||
           ["Microsoft OneNote", "Microsoft Outlook"].includes(guide.name),
-        );
-      }
+      );
       expect(
         originalValues({ ...originalScores, features: null }).overall,
       ).toBeNull();
@@ -743,7 +744,6 @@ it("shows User feedback when only the original has that grade, and says why the 
         sentence: "There are too few reports.",
       },
     },
-    feedbackCount: undefined,
   });
   expect(gradeNotesMarkdown(gradeCoverage([original, few]))).toContain(
     "**User feedback (PhotoCraft):**",
@@ -981,8 +981,10 @@ it("grades files from the results file alone", () => {
     note: "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
   });
   // A result only counts on the guide it was tested for.
-  expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);
-  expect(fileGrade("google-sheets", "GridCraft")).toBeUndefined();
+  // oracle-change: GridCraft’s Excel file grade is gone, so PdfCraft’s Acrobat result shows this.
+  expect(fileGrade("acrobat", "PdfCraft")?.passed).toBe(35);
+  expect(fileGrade("excel", "PdfCraft")).toBeUndefined();
+  expect(fileGrade("excel", "GridCraft")).toBeUndefined();
 });
 
 // oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.

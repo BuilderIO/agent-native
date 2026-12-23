@@ -436,7 +436,7 @@ describe("createBuilderEngine", () => {
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.reason).toBe("error");
     expect(stop?.errorCode).toBe("missing_credentials");
-    expect(stop?.error).toContain("Settings > Agent > AI providers");
+    expect(stop?.error).toContain("Settings > Agent > Model");
     expect(stop?.error).not.toContain("no signed-in workspace member");
     expect(stop?.error).not.toMatch(/free tier/i);
   });
