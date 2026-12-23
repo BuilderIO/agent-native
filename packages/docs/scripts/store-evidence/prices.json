@@ -591,8 +591,8 @@
   },
   "drawDB": {
     "label": "Free",
-    "note": "Free open-source database diagram editor. If you self-host, you supply the hosting.",
-    "url": "https://github.com/drawdb-io/drawdb"
+    "note": "The editor is free, with no account. Solo Pro costs $14 a month and adds online storage and version history. Team Pro costs $17 a month for each person and adds editing together. Paid yearly, that’s $12 and $14 a month.",
+    "url": "https://www.drawdb.app/pricing"
   },
   "openDAW": {
     "label": "Free",
