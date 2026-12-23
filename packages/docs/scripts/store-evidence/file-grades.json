@@ -60,7 +60,8 @@
       "Shotcut": "No way to open Premiere Pro projects"
     },
     "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves."
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves.",
+      "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
     }
   },
   "final-cut-pro": {

@@ -2077,13 +2077,13 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
-        status: "Not tested",
+          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
+        status: "Not graded",
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -3557,13 +3557,13 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
-        status: "Not tested",
+          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
+        status: "Not graded",
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
