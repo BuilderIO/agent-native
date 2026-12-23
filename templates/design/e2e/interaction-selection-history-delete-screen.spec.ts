@@ -2,7 +2,7 @@ import { type Page, type Route } from "@playwright/test";
 
 import { OVERVIEW_FRAME_LABEL_HEIGHT } from "../shared/canvas-frames";
 import { layerRow, openEditor } from "./drag-and-drop.shared";
-import { appPath } from "./helpers";
+import { appPath, toastLocator } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const UNDO = process.platform === "darwin" ? "Meta+z" : "Control+z";
@@ -244,7 +244,7 @@ test("deleting a selected child layer keeps its owning Screen", async ({
     .filter({ hasText: "Blue Box" });
   await expect(blueBoxButton).toHaveCount(1);
   const blueBoxRow = blueBoxButton.locator(
-    "xpath=ancestor::*[@role='treeitem'][1]",
+    "xpath=ancestor-or-self::*[@role='treeitem'][1]",
   );
   await blueBoxButton.click();
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
@@ -349,7 +349,7 @@ test("marquee-selecting child elements after a Screen pick deletes only the elem
       .getByRole("tree", { name: "Layers" })
       .locator("[data-layer-row-button]")
       .filter({ hasText: "Anchor Box" })
-      .locator("xpath=ancestor::*[@role='treeitem'][1]"),
+      .locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
   ).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-frame-drag-surface]")).toHaveCount(0);
 
@@ -388,7 +388,7 @@ test("marquee-selecting child elements after a Screen pick deletes only the elem
     .locator("[data-layer-row-button]")
     .filter({ hasText: "Blue Box" });
   const blueBoxRow = blueBoxButton.locator(
-    "xpath=ancestor::*[@role='treeitem'][1]",
+    "xpath=ancestor-or-self::*[@role='treeitem'][1]",
   );
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => lastSelectedLayers(page)).toHaveLength(1);
@@ -454,7 +454,7 @@ test("Shift-marquee child selection after a Screen pick deletes only the child",
     .locator("[data-layer-row-button]")
     .filter({ hasText: "Blue Box" });
   await expect(
-    blueBoxButton.locator("xpath=ancestor::*[@role='treeitem'][1]"),
+    blueBoxButton.locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
   ).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => lastSelectedLayers(page)).toContain(homeId);
 
@@ -514,7 +514,7 @@ test("ordinary marquee child selection after a Screen pick deletes only the chil
   const blueBoxId = await blueBoxButton.getAttribute("data-layer-node-id");
   expect(blueBoxId).toBeTruthy();
   await expect(
-    blueBoxButton.locator("xpath=ancestor::*[@role='treeitem'][1]"),
+    blueBoxButton.locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
   ).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => lastSelectedLayers(page)).toEqual([blueBoxId]);
 
@@ -597,7 +597,7 @@ test("deep-select marquee over a Screen deletes only the child", async ({
   const blueBoxId = await blueBoxButton.getAttribute("data-layer-node-id");
   expect(blueBoxId).toBeTruthy();
   await expect(
-    blueBoxButton.locator("xpath=ancestor::*[@role='treeitem'][1]"),
+    blueBoxButton.locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
   ).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => lastSelectedLayers(page)).toEqual([blueBoxId]);
 
@@ -827,7 +827,7 @@ test("Shift-picking a Screen extends the Delete selection in All screens", async
   await expect.poll(() => selectedScreenIds(page)).toContain(homeId);
 
   await expect(
-    page.getByRole("button", { name: "Edit", exact: true }),
+    page.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   const secondTitle = page.locator(
     `[data-frame-id="${secondId}"] [data-frame-title]`,
@@ -838,7 +838,7 @@ test("Shift-picking a Screen extends the Delete selection in All screens", async
     .poll(() => selectedScreenIds(page))
     .toEqual(expect.arrayContaining([homeId, secondId]));
   await expect(
-    page.getByRole("button", { name: "Edit", exact: true }),
+    page.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 
   await page.keyboard.press("Delete");
@@ -992,7 +992,7 @@ test("Undo after a canvas element click keeps the element selected for Delete", 
     .filter({ hasText: "Blue Box" });
   await expect(blueBoxButton).toHaveCount(1);
   await expect(
-    blueBoxButton.locator("xpath=ancestor::*[@role='treeitem'][1]"),
+    blueBoxButton.locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
   ).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => lastSelectedLayers(page)).toHaveLength(1);
   const blueBoxId = (await lastSelectedLayers(page))[0];
@@ -1049,7 +1049,7 @@ test("failed Screen deletion keeps the explicit Screen target for retry", async 
   const blueBoxId = await blueBoxButton.getAttribute("data-layer-node-id");
   expect(blueBoxId).toBeTruthy();
   const blueBoxRow = blueBoxButton.locator(
-    "xpath=ancestor::*[@role='treeitem'][1]",
+    "xpath=ancestor-or-self::*[@role='treeitem'][1]",
   );
   await blueBoxButton.click();
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
@@ -1069,6 +1069,7 @@ test("failed Screen deletion keeps the explicit Screen target for retry", async 
   await page.keyboard.press("Delete");
   await expect.poll(() => deleteTargets.length).toBe(1);
   expect(deleteTargets[0]).toEqual([secondId]);
+  await expect(toastLocator(page, { error: true })).toHaveCount(1);
   await expect(layerRow(page, "Second")).toHaveCount(1);
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
 
@@ -1111,7 +1112,7 @@ test("a newer layer selection survives failed Screen deletion settlement", async
     expect(blueBoxId).toBeTruthy();
     await blueBoxButton.click();
     await expect(
-      blueBoxButton.locator("xpath=ancestor::*[@role='treeitem'][1]"),
+      blueBoxButton.locator("xpath=ancestor-or-self::*[@role='treeitem'][1]"),
     ).toHaveAttribute("aria-selected", "true");
 
     const greenBoxButton = page
@@ -1121,7 +1122,7 @@ test("a newer layer selection survives failed Screen deletion settlement", async
     const greenBoxId = await greenBoxButton.getAttribute("data-layer-node-id");
     expect(greenBoxId).toBeTruthy();
     const greenBoxRow = greenBoxButton.locator(
-      "xpath=ancestor::*[@role='treeitem'][1]",
+      "xpath=ancestor-or-self::*[@role='treeitem'][1]",
     );
     app.allowFailure(
       /delete-file|intentional E2E route failure|status of 500|^error toast Something went wrong\. Try again\.$/,
@@ -1275,11 +1276,12 @@ test("a newer sidebar Screen selection survives failed Screen deletion settlemen
 
     await page.keyboard.press("Delete");
     await firstDeleteSeen;
-    const homeSidebarRow = page
-      .locator("[data-screen-row]")
-      .filter({ hasText: "Home" });
-    const currentPageRow = page.locator(
-      '[data-screen-row][aria-current="page"]',
+    const screenRows = page.locator(
+      '[role="tree"] [role="treeitem"][aria-level="1"]',
+    );
+    const homeSidebarRow = screenRows.filter({ hasText: "Home" });
+    const currentPageRow = screenRows.and(
+      page.locator('[aria-current="page"]'),
     );
     await homeSidebarRow.click();
     await expect.poll(() => selectedScreenIds(page)).toEqual([homeId]);
@@ -1288,9 +1290,7 @@ test("a newer sidebar Screen selection survives failed Screen deletion settlemen
 
     await expect.poll(() => selectedScreenIds(page)).toEqual([homeId]);
     await expect(currentPageRow).toHaveCount(0);
-    await expect(
-      page.locator("[data-screen-row]").filter({ hasText: "Second" }),
-    ).toHaveCount(1);
+    await expect(screenRows.filter({ hasText: "Second" })).toHaveCount(1);
     await expect.poll(() => selectedScreenIds(page)).toEqual([homeId]);
   } finally {
     releaseFirstDelete();
@@ -1400,7 +1400,7 @@ test("marquee selection persists and deletes Screens after a prior layer selecti
   const blueBoxId = await blueBoxButton.getAttribute("data-layer-node-id");
   expect(blueBoxId).toBeTruthy();
   const blueBoxRow = blueBoxButton.locator(
-    "xpath=ancestor::*[@role='treeitem'][1]",
+    "xpath=ancestor-or-self::*[@role='treeitem'][1]",
   );
   await blueBoxButton.click();
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");

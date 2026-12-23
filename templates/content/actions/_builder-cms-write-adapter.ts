@@ -9,7 +9,10 @@ import type {
   ContentDatabaseSourceWriteMode,
   DocumentPropertyValue,
 } from "../shared/api.js";
-import { BUILDER_CMS_SAFE_WRITE_MODEL as SAFE_WRITE_MODEL } from "../shared/api.js";
+import {
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+  isBuilderCmsWritableModel,
+} from "../shared/api.js";
 import { documentPropertyDateTimestamp } from "../shared/properties.js";
 import {
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
@@ -64,6 +67,7 @@ export interface BuilderCmsExecutionPayload {
   };
   /** Builder's entry as read right before the write. */
   livePreflight?: BuilderCmsLivePreflight;
+  reviewedBodyEmpty?: true;
 }
 
 export interface BuilderCmsLivePreflight {
@@ -184,7 +188,7 @@ function builderNativeFieldValue(args: {
   sourceFieldKey: string;
   value: unknown;
 }): { value?: unknown; blocker?: string } {
-  if (args.source.sourceTable !== SAFE_WRITE_MODEL) {
+  if (!isBuilderCmsWritableModel(args.source.sourceTable)) {
     return { value: args.value };
   }
   const field = builderModelFieldForOperation(args);
@@ -526,7 +530,7 @@ function requiredBuilderReferencePatch(args: {
   effect: BuilderCmsWriteEffect;
 }) {
   if (
-    args.source.sourceTable !== SAFE_WRITE_MODEL ||
+    !isBuilderCmsWritableModel(args.source.sourceTable) ||
     args.effect !== "publish" ||
     !args.targetRow
   ) {
@@ -564,8 +568,11 @@ function builderBodyPatch(changeSet: ContentDatabaseSourceChangeSet) {
     return { patch: {}, checks, blockers, hasBodyOperation: false };
   }
   if (!bodyChange.proposedBlocksJson) {
+    const reasons = (bodyChange.warnings ?? []).filter(Boolean);
     blockers.push(
-      "Builder body diff could not be converted to Builder blocks.",
+      reasons.length
+        ? `Builder body diff could not be converted to Builder blocks: ${reasons.join(" ")}`
+        : "Builder body diff could not be converted to Builder blocks.",
     );
     return { patch: {}, checks, blockers, hasBodyOperation: false };
   }
@@ -634,7 +641,7 @@ function builderRequestForEffect(args: {
   // Builder's entry name is its own label, which Content doesn't show or edit.
   // Only a new entry takes one, from its title; every later write leaves it.
   const newEntryName =
-    args.model === SAFE_WRITE_MODEL && args.effect === "create_draft"
+    isBuilderCmsWritableModel(args.model) && args.effect === "create_draft"
       ? patchedTitle || args.currentTitle?.trim() || null
       : null;
   if (isBuilderCmsUnpublishedSaveEffect(args.effect)) {
@@ -709,7 +716,7 @@ function builderRequiredFieldBlockers(args: {
   request: BuilderCmsExecutionPayload["request"];
 }) {
   if (
-    args.source.sourceTable !== SAFE_WRITE_MODEL ||
+    !isBuilderCmsWritableModel(args.source.sourceTable) ||
     args.effect !== "publish"
   ) {
     return [];
@@ -788,9 +795,9 @@ function builderSafetyChecks(args: {
     ...args.requiredFieldBlockers,
   ];
 
-  if (args.source.sourceTable !== SAFE_WRITE_MODEL) {
+  if (!isBuilderCmsWritableModel(args.source.sourceTable)) {
     blockers.push(
-      `Live Builder writes are only allowed for ${SAFE_WRITE_MODEL}.`,
+      `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
     );
   }
 
@@ -939,7 +946,7 @@ export function buildBuilderCmsExecutionPlan(args: {
   for (const field of args.changeSet.fieldChanges) {
     let candidateValue: unknown = field.proposedValue;
     if (
-      args.source.sourceTable === SAFE_WRITE_MODEL &&
+      isBuilderCmsWritableModel(args.source.sourceTable) &&
       field.builderValueJson !== undefined
     ) {
       try {
@@ -994,7 +1001,8 @@ export function buildBuilderCmsExecutionPlan(args: {
     bodyPatch,
     currentTitle: targetRow?.sourceDisplayKey ?? null,
     intentMarker:
-      effect === "create_draft" && args.source.sourceTable === SAFE_WRITE_MODEL
+      effect === "create_draft" &&
+      isBuilderCmsWritableModel(args.source.sourceTable)
         ? builderCmsExecutionIntentMarker(
             builderCmsExecutionIdempotencyKey({
               sourceId: args.source.id,
@@ -1028,7 +1036,7 @@ export function buildBuilderCmsExecutionPlan(args: {
     entryId: targetEntryId,
     syntheticFixtureTarget:
       args.source.capabilities.liveWritesEnabled === true &&
-      args.source.sourceTable === SAFE_WRITE_MODEL &&
+      isBuilderCmsWritableModel(args.source.sourceTable) &&
       target?.isSyntheticFixture === true,
     operations,
     hasBodyOperation: bodyDiffPatch.hasBodyOperation,
@@ -1093,6 +1101,9 @@ export function buildBuilderCmsExecutionPlan(args: {
         checks: safety.checks,
         blockers: safety.blockers,
       },
+      ...(args.changeSet.bodyChange?.currentEmpty
+        ? { reviewedBodyEmpty: true as const }
+        : {}),
     },
     lastError,
   };
@@ -1188,6 +1199,11 @@ export function validateBuilderCmsExecutionDryRun(args: {
       "Builder entry changed since this change was reviewed. Refresh and review it again.",
     );
   }
+  if (storedComparable.reviewedBodyEmpty && !planComparable.reviewedBodyEmpty) {
+    mismatches.push(
+      "Builder body changed since this change was reviewed. Refresh and review it again.",
+    );
+  }
 
   const blockers = planComparable.safety?.blockers ?? [];
   const status =
@@ -1238,4 +1254,26 @@ export function builderCmsPayloadForLivePublication(
       body: payload.request.body,
     }),
   };
+}
+
+export function builderCmsAutosaveRequestWithLiveData(
+  request: BuilderCmsExecutionPayload["request"],
+  liveData: Record<string, unknown> | null | undefined,
+): BuilderCmsExecutionPayload["request"] {
+  if (request.query.autoSaveOnly !== "true") return request;
+  if (!liveData) {
+    // guard:allow-bare-error — invariant: the live check blocks an autosave Builder returned no fields for.
+    throw new Error(
+      "Builder did not return this entry's current fields, so an unpublished save would empty them.",
+    );
+  }
+  const requestData =
+    request.body.data &&
+    typeof request.body.data === "object" &&
+    !Array.isArray(request.body.data)
+      ? (request.body.data as Record<string, unknown>)
+      : {};
+  const data = { ...liveData, ...requestData };
+  if (requestData.blocks !== undefined) delete data.blocksString;
+  return { ...request, body: { ...request.body, data } };
 }

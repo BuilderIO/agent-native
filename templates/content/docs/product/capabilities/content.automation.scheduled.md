@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Scheduled automation
@@ -54,7 +54,7 @@ Given a DST transition, when a recurring schedule reaches its local time, then C
 
 ## Current evidence
 
-Current scheduler substrate is in progress, but complete timezone, bounded-query, dedupe, and lineage proof is absent. This Capability remains `in_progress`.
+The framework runs saved automations on a schedule for every app, Content included: cron schedules with timezone handling, recovery of interrupted runs, recorded outcomes and work evidence, and a declared Action surface for each saved automation, with tests for each. Content has no scheduled Query of its own: nothing yet evaluates a bounded Content query at a set time, deduplicates its results across runs, or records lineage from a scheduled run to the records it changed. This Capability remains `in_progress`.
 
 ## Proof plan
 

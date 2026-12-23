@@ -44,6 +44,7 @@ async function createPgliteExec() {
 async function loadStorageWithPglite() {
   const { pglite, exec } = await createPgliteExec();
   vi.doMock("../db/client.js", () => ({
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => exec,
     isProductionServerlessFunctionRuntime: () => false,
     isLocalDatabase: () => true,
@@ -68,6 +69,7 @@ describe("secrets storage bootstrap", () => {
     const execute = vi.fn(async () => ({ rows: [] as unknown[] }));
 
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
@@ -101,10 +103,13 @@ describe("secrets storage bootstrap", () => {
           },
         );
       }
+      if (/to_regclass/.test(sql))
+        return { rows: [{ present: false }] as unknown[] };
       return { rows: [] as unknown[] };
     });
 
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
@@ -127,6 +132,33 @@ describe("secrets storage bootstrap", () => {
     );
   });
 
+  it("reads a user secret inside a transaction before the subject tables exist", async () => {
+    const { pglite, exec } = await createPgliteExec();
+    let transaction: { execute: typeof exec.execute } | undefined;
+    vi.doMock("../db/client.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../db/client.js")>()),
+      getEnclosingTransactionDbExec: () => transaction,
+      getDbExec: () => transaction ?? exec,
+      isProductionServerlessFunctionRuntime: () => false,
+      isLocalDatabase: () => true,
+    }));
+    const mod = await import("./storage.js");
+    await mod.ensureTable();
+    await pglite.exec(`
+      DROP TABLE identity_subjects, identity_retired_emails, identity_rekeys;
+      DELETE FROM _an_store_migrations
+        WHERE store_id IN ('identity_subjects', 'identity_retired_emails', 'identity_rekeys');
+    `);
+
+    await expect(
+      pglite.transaction(async (tx) => {
+        transaction = { execute: (input) => tx.execute(input) };
+        return mod.readAppSecret(userRef);
+      }),
+    ).resolves.toBeNull();
+    await pglite.close();
+  });
+
   it("does not bootstrap for unrelated database failures", async () => {
     const execute = vi.fn(async () => {
       throw Object.assign(new Error("connection timed out"), {
@@ -135,6 +167,7 @@ describe("secrets storage bootstrap", () => {
     });
 
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
@@ -148,9 +181,17 @@ describe("secrets storage bootstrap", () => {
   });
 
   it("rewrites BIGINT to BIGINT for Postgres so millisecond timestamps fit", async () => {
-    const execute = vi.fn(async () => ({ rows: [] as unknown[] }));
+    const execute = vi.fn(async (input: string | { sql: string }) => {
+      const sql = typeof input === "string" ? input : input.sql;
+      if (/to_regclass/.test(sql))
+        return { rows: [{ present: false }] as unknown[] };
+      if (/FROM identity_subjects/.test(sql))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
+      return { rows: [] as unknown[] };
+    });
 
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
@@ -182,10 +223,15 @@ describe("secrets storage bootstrap", () => {
       if (/information_schema/i.test(String(sql))) {
         return { rows: [{ "?column?": 1 }] as unknown[] };
       }
+      if (/to_regclass/.test(String(sql)))
+        return { rows: [{ present: false }] as unknown[] };
+      if (/FROM identity_subjects/.test(String(sql)))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
       return { rows: [] as unknown[] };
     });
 
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
@@ -940,8 +986,10 @@ describe("secrets storage CRUD (real pglite)", () => {
       ]),
     ).resolves.toBe(false);
     const remaining = await pglite.query(
-      "SELECT key FROM app_secrets WHERE scope = ? AND scope_id = ? ORDER BY key",
-      [userRef.scope, userRef.scopeId],
+      `SELECT s.key FROM app_secrets s
+         JOIN identity_subjects i ON i.subject_id = s.scope_id
+        WHERE s.scope = 'user' AND i.email = ? ORDER BY s.key`,
+      [userRef.scopeId],
     );
     expect(remaining.rows.map((row) => row.key)).toEqual([
       "OPENAI_API_KEY",
@@ -985,6 +1033,91 @@ describe("secrets storage CRUD (real pglite)", () => {
   });
 });
 
+describe("user scope keyed by subject (real pglite)", () => {
+  let pglite: Awaited<ReturnType<typeof createTestPglite>>;
+  let mod: typeof import("./storage.js");
+
+  beforeEach(async () => {
+    const loaded = await loadStorageWithPglite();
+    pglite = loaded.pglite;
+    mod = loaded.mod;
+  });
+
+  afterEach(async () => {
+    await pglite.close();
+    vi.resetModules();
+    vi.doUnmock("../db/client.js");
+  });
+
+  async function subjectOf(email: string): Promise<string | undefined> {
+    const row = (await pglite
+      .prepare("SELECT subject_id FROM identity_subjects WHERE email = ?")
+      .get(email)) as { subject_id: string } | undefined;
+    return row?.subject_id;
+  }
+
+  it("stores a user's secrets under their subject_id, never their email", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(subjectId).toBeTruthy();
+    expect(
+      await pglite.prepare("SELECT scope_id FROM app_secrets").all(),
+    ).toEqual([{ scope_id: subjectId }]);
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "Alice@Example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+  });
+
+  it("reads email-keyed rows until the first write moves them onto the new subject", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "older-value" });
+    await pglite.exec(`
+      UPDATE app_secrets SET scope_id = 'alice@example.test';
+      DELETE FROM identity_subjects;
+    `);
+
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+    expect(await subjectOf("alice@example.test")).toBeUndefined();
+
+    await mod.writeAppSecret({
+      ...userRef,
+      key: "SLACK_BOT_TOKEN",
+      value: "newer-value",
+    });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(
+      await pglite
+        .prepare("SELECT key, scope_id FROM app_secrets ORDER BY key")
+        .all(),
+    ).toEqual([
+      { key: "OPENAI_API_KEY", scope_id: subjectId },
+      { key: "SLACK_BOT_TOKEN", scope_id: subjectId },
+    ]);
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+  });
+
+  it("gives an address its owner moved away from no access to their secrets", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+    await pglite.exec(
+      `UPDATE identity_subjects SET email = 'alice.new@example.test'`,
+    );
+
+    await expect(mod.readAppSecret(userRef)).resolves.toBeNull();
+    await mod.writeAppSecret({ ...userRef, value: "reused-address-value" });
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "alice.new@example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "reused-address-value",
+    });
+  });
+});
+
 describe("last4 preview", () => {
   let mod: typeof import("./storage.js");
   beforeEach(async () => {
@@ -1006,13 +1139,16 @@ describe("last4 preview", () => {
 
 describe("per-request read memo", () => {
   let mod: typeof import("./storage.js");
+  let pglite: Awaited<ReturnType<typeof createPgliteExec>>["pglite"];
   let selects: string[];
   let runWithRequestContext: typeof import("../server/request-context.js").runWithRequestContext;
+  let createRequestMemo: typeof import("../server/request-memo.js").createRequestMemo;
 
   beforeEach(async () => {
-    const { pglite } = await createPgliteExec();
+    ({ pglite } = await createPgliteExec());
     selects = [];
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
       getDbExec: () => ({
@@ -1033,15 +1169,138 @@ describe("per-request read memo", () => {
           const info = await pglite.prepare(sql).run(...args);
           return { rows: [], rowsAffected: info.changes };
         },
+        transaction: pglite.transaction,
       }),
     }));
     mod = await import("./storage.js");
     ({ runWithRequestContext } = await import("../server/request-context.js"));
+    ({ createRequestMemo } = await import("../server/request-memo.js"));
   });
 
   afterEach(async () => {
+    vi.useRealTimers();
     vi.resetModules();
     vi.doUnmock("../db/client.js");
+  });
+
+  const orgId = "org-memo";
+  const scopes = [
+    { scope: "user" as const, scopeId: "alice@example.test" },
+    { scope: "org" as const, scopeId: orgId },
+    { scope: "workspace" as const, scopeId: orgId },
+    { scope: "workspace" as const, scopeId: "solo:alice@example.test" },
+  ];
+
+  function resolveEveryScope(keys: readonly string[]) {
+    const identity = { userEmail: "alice@example.test", orgId };
+    return Promise.all(
+      keys.flatMap((key) =>
+        scopes.map((scope) =>
+          runWithRequestContext(identity, () =>
+            mod.readAppSecret({ key, ...scope }),
+          ),
+        ),
+      ),
+    );
+  }
+
+  it("answers a dozen keys at four scopes with one statement per request", async () => {
+    const keys = Array.from({ length: 12 }, (_, i) => `STATUS_KEY_${i}`);
+    await mod.writeAppSecret({
+      key: keys[0],
+      ...scopes[0],
+      value: "mine-1111",
+    });
+    await mod.writeAppSecret({ key: keys[1], ...scopes[1], value: "org-2222" });
+    await mod.writeAppSecret({
+      key: keys[2],
+      ...scopes[3],
+      value: "solo-3333",
+    });
+
+    const request = () =>
+      runWithRequestContext({ requestMemo: createRequestMemo() }, async () => {
+        selects.length = 0;
+        await runWithRequestContext(
+          { userEmail: "alice@example.test", orgId },
+          () => mod.prefetchAppSecrets({ keys, scopes }),
+        );
+        const values = (await resolveEveryScope(keys)).map((r) => r?.value);
+        return { values, statements: selects.length };
+      });
+
+    const first = await request();
+    expect(first.statements).toBe(1);
+    expect(first.values.filter(Boolean)).toEqual([
+      "mine-1111",
+      "org-2222",
+      "solo-3333",
+    ]);
+    expect(first.values[0]).toBe("mine-1111");
+    expect(first.values[1 * 4 + 1]).toBe("org-2222");
+    expect(first.values[2 * 4 + 3]).toBe("solo-3333");
+
+    await mod.writeAppSecret({ key: keys[3], ...scopes[2], value: "ws-4444" });
+    const next = await request();
+    expect(next.statements).toBe(1);
+    expect(next.values[3 * 4 + 2]).toBe("ws-4444");
+  });
+
+  it("re-reads within one long request once its memo has aged out", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    await mod.writeAppSecret({
+      key: "LONG_RUN",
+      ...scopes[0],
+      value: "v1-aaaa",
+    });
+    await runWithRequestContext(
+      { requestMemo: createRequestMemo() },
+      async () => {
+        const read = () =>
+          runWithRequestContext({ userEmail: "alice@example.test" }, () =>
+            mod.readAppSecret({ key: "LONG_RUN", ...scopes[0] }),
+          );
+        expect((await read())?.value).toBe("v1-aaaa");
+        await runWithRequestContext({ requestMemo: createRequestMemo() }, () =>
+          mod.writeAppSecret({
+            key: "LONG_RUN",
+            ...scopes[0],
+            value: "v2-bbbb",
+          }),
+        );
+        expect((await read())?.value).toBe("v1-aaaa");
+        vi.advanceTimersByTime(6_000);
+        expect((await read())?.value).toBe("v2-bbbb");
+      },
+    );
+  });
+
+  it("leaves an undecryptable row out of a batched read so it still reports unreadable", async () => {
+    await mod.writeAppSecret({
+      key: "BROKEN",
+      ...scopes[0],
+      value: "tamper-me",
+    });
+    await pglite
+      .prepare(
+        `UPDATE app_secrets SET encrypted_value = ?, shared_encrypted_value = ?`,
+      )
+      .run("v1:dead:beef:cafe", "v1:dead:beef:cafe");
+
+    await runWithRequestContext(
+      { requestMemo: createRequestMemo() },
+      async () => {
+        await mod.prefetchAppSecrets({ keys: ["BROKEN", "MISSING"], scopes });
+        selects.length = 0;
+        await expect(
+          mod.readAppSecret({ key: "BROKEN", ...scopes[0] }),
+        ).rejects.toMatchObject({ errorCode: "app_secret_unreadable" });
+        await expect(
+          mod.readAppSecret({ key: "MISSING", ...scopes[0] }),
+        ).resolves.toBeNull();
+        expect(selects).toHaveLength(1);
+      },
+    );
   });
 
   it("reads a secret once per request and re-reads in the next request", async () => {
@@ -1131,6 +1390,23 @@ describe("per-request read memo", () => {
     });
   });
 
+  it("drops the cached read when the same user writes with other casing", async () => {
+    await runWithRequestContext({}, async () => {
+      const lower = {
+        scope: "user" as const,
+        scopeId: "casey@example.test",
+        key: "CASED",
+      };
+      expect(await mod.readAppSecret(lower)).toBeNull();
+      await mod.writeAppSecret({
+        ...lower,
+        scopeId: "Casey@Example.test",
+        value: "cased-1234",
+      });
+      expect((await mod.readAppSecret(lower))?.value).toBe("cased-1234");
+    });
+  });
+
   it("lets a batch read prime single-key reads, including known-absent keys", async () => {
     await mod.writeAppSecret({
       ...userRef,
@@ -1204,6 +1480,7 @@ describe("development process on a shared database", () => {
     const { pglite: db, exec } = await createPgliteExec();
     pglite = db;
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => exec,
       getRuntimeDatabaseUrl: () => databaseUrl,
       isProductionServerlessFunctionRuntime: () => false,

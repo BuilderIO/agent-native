@@ -79,7 +79,7 @@ export default defineEventHandler(async (event: H3Event) => {
   setResponseHeader(
     event,
     "Content-Disposition",
-    `attachment; filename="${filename}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+    `attachment; filename="${filename.replace(/[^\x20-\x7e]/g, "_")}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
   );
 
   return zip;

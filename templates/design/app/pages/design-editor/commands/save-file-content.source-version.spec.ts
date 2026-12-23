@@ -4,7 +4,6 @@ import {
   sourceContentPatch,
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -17,6 +16,7 @@ import {
   coalescePendingFileContentSave,
   type FileContentSaveRequest,
 } from "@/pages/design-editor/editor-state";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import {
   runFileContentSaveKeepalive,
@@ -35,7 +35,16 @@ function deferred<T>() {
 }
 
 describe("runSaveFileContent source version", () => {
-  it("waits for the queued outbox entry and keeps it replayable after a failed save", async () => {
+  it.each([
+    ["network failure", new TypeError("Failed to fetch")],
+    [
+      "account switch",
+      Object.assign(new Error("Account changed"), {
+        status: 412,
+        errorCode: "save_actor_changed",
+      }),
+    ],
+  ] as const)("replays the journaled save after %s", async (_reason, error) => {
     const pending: FileContentSaveRequest = {
       id: "screen-outbox-stall",
       content: "<main>saved</main>",
@@ -96,7 +105,7 @@ describe("runSaveFileContent source version", () => {
       current: {},
     };
     const mutateAsync = vi.fn(async () => {
-      throw new TypeError("Failed to fetch");
+      throw error;
     });
     const acknowledgeOutboxEntry = vi.fn(
       async (acknowledgedEntry: DesignSaveOutboxEntry) => {
@@ -158,8 +167,8 @@ describe("runSaveFileContent source version", () => {
       expectedVersionHash: "base",
     };
     const warnChangesWillRetry = vi.fn();
-    const errorToast = vi
-      .spyOn(toast, "error")
+    const errorToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     vi.stubGlobal("navigator", { onLine: false });
     const mutateAsync = vi.fn(async () => {
@@ -699,8 +708,8 @@ describe("runSaveFileContent source version", () => {
       {
         current: {},
       };
-    const conflictToast = vi
-      .spyOn(toast, "error")
+    const conflictToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
@@ -1073,8 +1082,8 @@ describe("runSaveFileContent source version", () => {
         } as unknown as SaveFileContentArgs["updateFileMutation"],
         warnChangesWillRetry: vi.fn(),
       };
-      const errorToast = vi
-        .spyOn(toast, "error")
+      const errorToast = toast.error
+        .mockClear()
         .mockImplementation(() => "test-toast");
 
       try {
@@ -1141,7 +1150,13 @@ describe("runSaveFileContent source version", () => {
       operationRevision: 1,
       expectedVersionHash: "hash-of-original-source",
     };
-    const setQueryData = vi.fn();
+    const callOrder: string[] = [];
+    const setQueryData = vi.fn((_queryKey: unknown, _updater: unknown) => {
+      callOrder.push("setQueryData");
+    });
+    const onPersistedFileVersion = vi.fn(() => {
+      callOrder.push("onPersistedFileVersion");
+    });
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
     };
@@ -1155,6 +1170,7 @@ describe("runSaveFileContent source version", () => {
       latestFileSaveForUnloadRef: { current: {} },
       rollbackPendingLocalFileContent: vi.fn(),
       markPendingLocalFileContent: vi.fn(),
+      onPersistedFileVersion,
       queryClient: {
         setQueryData,
         invalidateQueries: vi.fn(),
@@ -1174,6 +1190,11 @@ describe("runSaveFileContent source version", () => {
     runSaveFileContent(args, pending);
     await fileSaveChainsRef.current[pending.id];
 
+    expect(onPersistedFileVersion).toHaveBeenCalledWith(pending.id, {
+      content: pending.content,
+      updatedAt: "saved-version",
+    });
+    expect(callOrder).toEqual(["onPersistedFileVersion", "setQueryData"]);
     expect(setQueryData).toHaveBeenCalledWith(
       ["action", "get-design", { id: designId, includeFileContent: false }],
       expect.any(Function),
@@ -1191,4 +1212,17 @@ describe("runSaveFileContent source version", () => {
       ],
     });
   });
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

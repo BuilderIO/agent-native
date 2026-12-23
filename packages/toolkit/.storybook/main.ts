@@ -15,7 +15,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const config: StorybookConfig & {
   experimental_manifests?: (manifests: Manifests) => Manifests;
 } = {
-  stories: ["../dev/stories/**/*.mdx", "../dev/stories/**/*.stories.tsx"],
+  staticDirs: [{ from: "../../design-system-react/dist", to: "/" }],
+  stories: [
+    "../dev/stories/**/*.mdx",
+    "../dev/stories/**/*.stories.tsx",
+    "../../../templates/design/storybook/*.stories.tsx",
+  ],
   addons: [
     {
       name: "@storybook/addon-docs",
@@ -53,6 +58,14 @@ const config: StorybookConfig & {
       plugins: [tailwindcss(), migrationStatus(path.resolve(here, "../../.."))],
       resolve: {
         alias: [
+          {
+            find: "@",
+            replacement: path.resolve(here, "../../../templates/design/app"),
+          },
+          {
+            find: "@shared",
+            replacement: path.resolve(here, "../../../templates/design/shared"),
+          },
           {
             find: /^@agent-native\/design-system$/,
             replacement: path.resolve(here, "../../design-system/src/index.ts"),

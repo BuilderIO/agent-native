@@ -46,7 +46,7 @@ import {
   resolveOrgIdForEmail,
   resolveOrgScopeForEmail,
   resolveActiveOrgIdForStorageCredential,
-  resolveSoleOrgMembershipForEmail,
+  resolveCallerWorkspaceForEmail,
   resolveOrgIdForEmailViaEvent,
   createOrganization,
   bootstrapAdminOrganization,
@@ -1846,7 +1846,7 @@ describe("resolveActiveOrgIdForStorageCredential", () => {
   });
 });
 
-describe("resolveSoleOrgMembershipForEmail", () => {
+describe("resolveCallerWorkspaceForEmail", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockExecute.mockResolvedValue({ rows: [{ orgId: "only-org" }] });
@@ -1855,13 +1855,13 @@ describe("resolveSoleOrgMembershipForEmail", () => {
 
   it("returns the person's one current membership", async () => {
     await expect(
-      resolveSoleOrgMembershipForEmail("Alice@Example.com"),
+      resolveCallerWorkspaceForEmail("Alice@Example.com"),
     ).resolves.toBe("only-org");
 
     const query = mockExecute.mock.calls[0][0];
     expect(query.sql).toContain("federation_removal_pending_at IS NULL");
     expect(query.sql).toContain("INNER JOIN organizations");
-    expect(query.sql).toContain("LIMIT 2");
+    expect(query.sql).toContain("ORDER BY m.joined_at ASC, m.org_id ASC");
     expect(query.args).toEqual(["alice@example.com"]);
     expect(mockGetUserSetting).toHaveBeenCalledWith(
       "alice@example.com",
@@ -1872,14 +1872,52 @@ describe("resolveSoleOrgMembershipForEmail", () => {
 
   it.each([
     ["no membership", [], null],
-    ["several memberships", [{ orgId: "org-a" }, { orgId: "org-b" }], null],
     ["an explicit Personal choice", [{ orgId: "only-org" }], { orgId: null }],
   ])("returns no workspace for %s", async (_case, rows, setting) => {
     mockExecute.mockResolvedValue({ rows });
     mockGetUserSetting.mockResolvedValue(setting);
 
     await expect(
-      resolveSoleOrgMembershipForEmail("alice@example.com"),
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("returns the saved workspace when the person has several", async () => {
+    mockExecute.mockResolvedValue({
+      rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+    });
+    mockGetUserSetting.mockResolvedValue({ orgId: "org-b" });
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBe("org-b");
+  });
+
+  it.each([
+    ["no saved choice", null],
+    ["a saved choice they left", { orgId: "left-org" }],
+  ])(
+    "falls back to the first membership with several and %s",
+    async (_case, setting) => {
+      mockExecute.mockResolvedValue({
+        rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+      });
+      mockGetUserSetting.mockResolvedValue(setting);
+
+      await expect(
+        resolveCallerWorkspaceForEmail("alice@example.com"),
+      ).resolves.toBe("org-a");
+    },
+  );
+
+  it("returns no workspace for an explicit Personal choice among several", async () => {
+    mockExecute.mockResolvedValue({
+      rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+    });
+    mockGetUserSetting.mockResolvedValue({ orgId: null });
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).resolves.toBeUndefined();
   });
 
@@ -1887,7 +1925,7 @@ describe("resolveSoleOrgMembershipForEmail", () => {
     mockGetUserSetting.mockResolvedValue({ orgId: "stale-org" });
 
     await expect(
-      resolveSoleOrgMembershipForEmail("alice@example.com"),
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).resolves.toBe("only-org");
   });
 
@@ -1897,19 +1935,19 @@ describe("resolveSoleOrgMembershipForEmail", () => {
     );
 
     await expect(
-      resolveSoleOrgMembershipForEmail("alice@example.com"),
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).resolves.toBeUndefined();
   });
 
   it("propagates other membership and setting read failures", async () => {
     mockExecute.mockRejectedValueOnce(new Error("membership read failed"));
     await expect(
-      resolveSoleOrgMembershipForEmail("alice@example.com"),
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).rejects.toThrow("membership read failed");
 
     mockGetUserSetting.mockRejectedValueOnce(new Error("setting read failed"));
     await expect(
-      resolveSoleOrgMembershipForEmail("alice@example.com"),
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).rejects.toThrow("setting read failed");
   });
 });
@@ -1996,6 +2034,7 @@ describe("createOrganization", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockExecute.mockResolvedValue({ rows: [] });
+    mockGetUserSetting.mockReset().mockResolvedValue(null);
   });
 
   it("inserts the org and an owner membership, trims the name, and sets active-org-id", async () => {
@@ -2044,7 +2083,7 @@ describe("createOrganization", () => {
       warn.mockRestore();
     });
 
-    it("warns and names the credential consequence for an existing member", async () => {
+    it("warns without repointing the active org for an existing member", async () => {
       queueSelect([], [], [{ 1: 1 }]);
 
       const result = await createOrganization("Coach", "tim@example.com");
@@ -2056,6 +2095,7 @@ describe("createOrganization", () => {
       expect(message).toContain(result.id);
       expect(message).toContain("scoped per organization");
       expect(message).toContain("roster, identity, or user-list migration");
+      expect(mockPutUserSetting).not.toHaveBeenCalled();
     });
 
     it("probes memberships outside the org it just created", async () => {
@@ -2074,7 +2114,7 @@ describe("createOrganization", () => {
       expect(warn).not.toHaveBeenCalled();
     });
 
-    it("warns about the unreadable membership probe and still activates", async () => {
+    it("warns and preserves the active org when the membership probe is unreadable", async () => {
       queueSelect([], []);
       mockExecute.mockRejectedValueOnce(
         new Error('relation "org_members" does not exist'),
@@ -2088,8 +2128,24 @@ describe("createOrganization", () => {
       expect(message).toContain("Acme");
       expect(message).toContain(result.id);
       expect(message).toContain("EXISTING organization");
+      expect(mockPutUserSetting).not.toHaveBeenCalled();
+    });
+
+    it("activates the new org at the caller's request despite an unreadable membership check", async () => {
+      queueSelect([], []);
+      mockExecute.mockRejectedValueOnce(
+        new Error('relation "org_members" does not exist'),
+      );
+
+      const result = await createOrganization(
+        "Coach",
+        "tim@example.com",
+        "admin",
+        { activate: true },
+      );
+
       expect(mockPutUserSetting).toHaveBeenCalledWith(
-        "founder@acme.com",
+        "tim@example.com",
         "active-org-id",
         { orgId: result.id },
       );

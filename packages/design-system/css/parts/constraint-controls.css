@@ -1,21 +1,34 @@
 @layer components {
   .constraint-controls {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+    align-items: stretch;
     gap: var(--space-2);
   }
   .constraint-axes {
     display: grid;
-    flex: 1 1 8rem;
+    flex: 1 1 0;
     min-inline-size: 0;
-    gap: var(--space-1);
+    gap: var(--space-2);
+  }
+  .constraint-axes .select-trigger {
+    padding-inline-start: 0;
+  }
+  .constraint-axes .select-value {
+    flex: 1;
+  }
+  .constraint-axis-icon {
+    flex: none;
+    box-sizing: content-box;
+    width: var(--control-icon-size-3);
+    height: var(--control-icon-size-3);
+    padding: calc((var(--control-height-3) - var(--control-icon-size-3)) / 2);
+    color: var(--fg-muted);
   }
   .constraint-pins {
     position: relative;
-    width: calc(3 * var(--control-height-3));
-    aspect-ratio: 1;
     flex: none;
+    width: calc(var(--size-8) + var(--size-1));
+    min-height: calc(var(--size-7));
   }
   .constraint-preview {
     position: relative;
@@ -28,8 +41,47 @@
     border-radius: var(--shape-control);
   }
   .constraint-pins > .constraint-preview {
-    width: 100%;
-    background: var(--surface-sunken);
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    background: var(--fill-field);
+  }
+  .constraint-pins > .constraint-preview .constraint-frame {
+    inset: 50% auto auto 50%;
+    width: var(--space-3);
+    height: var(--space-3);
+    translate: -50% -50%;
+    border: 0;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  }
+  .constraint-pins > .constraint-preview .constraint-mark {
+    --_reach: calc(var(--size-7) / 2);
+    --_reach-block: calc(var(--size-7) * 3 / 8);
+  }
+  .constraint-pins
+    > .constraint-preview
+    .constraint-mark:is([data-edge="left"], [data-edge="right"]) {
+    width: var(--space-2);
+  }
+  .constraint-pins > .constraint-preview .constraint-mark[data-edge="left"] {
+    left: calc(50% - var(--_reach));
+  }
+  .constraint-pins > .constraint-preview .constraint-mark[data-edge="right"] {
+    right: calc(50% - var(--_reach));
+  }
+  .constraint-pins
+    > .constraint-preview
+    .constraint-mark:is([data-edge="top"], [data-edge="bottom"]) {
+    height: var(--space-2);
+  }
+  .constraint-pins > .constraint-preview .constraint-mark[data-edge="top"] {
+    top: calc(50% - var(--_reach-block));
+  }
+  .constraint-pins > .constraint-preview .constraint-mark[data-edge="bottom"] {
+    bottom: calc(50% - var(--_reach-block));
   }
   .constraint-frame {
     position: absolute;

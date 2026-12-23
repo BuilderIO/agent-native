@@ -73,6 +73,36 @@ export function summarize(results: readonly ShotResult[]): VisualSummary {
   };
 }
 
+export function checkInspectorScreenshots(
+  results: readonly ShotResult[],
+  mode: "record" | "compare",
+  initial: boolean,
+) {
+  const failures: string[] = [];
+  for (const size of ["compact", "default", "wide"]) {
+    const storyId = `patterns-studio-inspector--${size}`;
+    for (const appearance of APPEARANCES) {
+      const shots = results.filter(
+        (r) => r.storyId === storyId && r.appearance === appearance,
+      );
+      const outcome = shots[0]?.outcome;
+      const expected = mode === "record" ? "recorded" : "matched";
+      if (
+        shots.length !== 1 ||
+        (outcome !== expected && !(initial && outcome === "new"))
+      ) {
+        failures.push(
+          `${storyId} (${appearance}): ${shots.length === 1 ? outcome : `${shots.length} results`}`,
+        );
+      }
+    }
+  }
+  if (failures.length)
+    throw new Error(
+      `Studio inspector visual check failed:\n${failures.join("\n")}`,
+    );
+}
+
 export interface ShotImages {
   before: string | null;
   after: string | null;
@@ -232,7 +262,7 @@ export function renderSummary(
   if (summary.review.length > 0) {
     lines.push(
       "",
-      "Visual differences do not fail this check. Review them in the `storybook-visual-changes` artifact.",
+      "Studio inspector differences block CI. Review visual changes in the `storybook-visual-changes` artifact.",
       "",
       "| Story | Appearance | Result |",
       "| --- | --- | --- |",
@@ -269,6 +299,8 @@ function main(argv: string[]): void {
       out: { type: "string" },
       "storybook-url": { type: "string", default: ".." },
       "no-baseline": { type: "boolean", default: false },
+      "check-inspector": { type: "boolean", default: false },
+      "initial-inspector": { type: "boolean", default: false },
       summary: { type: "string" },
       output: { type: "string" },
     },
@@ -334,6 +366,14 @@ function main(argv: string[]): void {
     );
   }
   process.stdout.write(markdown);
+  // Leave the before/after report available for upload even when CI fails.
+  if (values["check-inspector"]) {
+    if (values["no-baseline"] && !values["initial-inspector"])
+      throw new Error(
+        "Cannot compare the Studio inspector without a main baseline",
+      );
+    checkInspectorScreenshots(results, mode, values["initial-inspector"]);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

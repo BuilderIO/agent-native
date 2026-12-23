@@ -1,0 +1,11 @@
+{
+  "description": "p50 budgets in milliseconds for scripts/bench-collections.mjs, per step and metric, at every collection size it runs. They start from the large-collection working budgets in docs/product/capabilities/content.view.scale.md: first useful rows within 1 second warm, a sort within 500 ms, and gesture feedback within 100 ms. A metric with no number here is recorded but not budgeted.",
+  "steps": {
+    "open": { "firstRow": 1000 },
+    "open-filtered": { "firstRow": 1000 },
+    "sort": { "settled": 500, "feedback": 100 },
+    "filter": { "settled": 500, "feedback": 100 },
+    "load-more": { "settled": 500, "feedback": 100 },
+    "edit": { "settled": 100, "feedback": 100 }
+  }
+}

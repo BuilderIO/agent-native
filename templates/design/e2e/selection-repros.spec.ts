@@ -95,7 +95,7 @@ async function selectLayerRow(app: App, name: string) {
   await expect(button).toBeVisible();
   await button.click({ force: true });
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await input.fill("");
 }

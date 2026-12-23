@@ -11,6 +11,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   schema: z.object({ documentId: z.string().min(1).max(128) }).strict(),
+  mcpTool: "search",
   run: async ({ documentId }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail)

@@ -158,7 +158,12 @@ test("legacy hashless outbox content rebases without overwriting newer source", 
   });
 
   await page.reload();
-  await expect(page.getByText(staleNotice, { exact: true })).toBeVisible();
+  // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
+  await expect(
+    page
+      .getByRole("region", { name: /^Notifications/ })
+      .getByText(staleNotice, { exact: true }),
+  ).toBeVisible();
   await expect(designFrame(page).locator("body")).toContainText(
     "Newer server source",
   );

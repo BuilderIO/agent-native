@@ -14,6 +14,7 @@ import {
   type SampleContactValues,
 } from "../server/lib/hubspot-email-preview.js";
 import { parseCanvasFrameGeometryById } from "../shared/canvas-frames.js";
+import { safeExportBaseName } from "../shared/export-filename.js";
 import takeDesignScreenshot, {
   getScreenshotPngData,
 } from "./take-design-screenshot.js";
@@ -23,9 +24,8 @@ function suggestedPngFilename(filename: string): string {
     .replace(/\\/g, "/")
     .split("/")
     .pop()
-    ?.replace(/\.[^.]+$/, "")
-    .replace(/[^a-zA-Z0-9_-]/g, "-");
-  return `${base || "screen"}.png`;
+    ?.replace(/\.[^.]+$/, "");
+  return `${base ? safeExportBaseName(base) : "screen"}.png`;
 }
 
 const DEFAULT_WIDTH_PX = 1440;

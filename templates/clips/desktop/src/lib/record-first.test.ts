@@ -10,6 +10,7 @@ vi.mock("@tauri-apps/plugin-fs", () => fs);
 
 import { sourceHeadSha256 } from "../../../shared/source-fingerprint";
 import {
+  cachedOwnStorageAfterProbe,
   changeRecordFirstFiles,
   effectiveLocalRecordingMode,
   loadRecordFirstFiles,
@@ -76,6 +77,20 @@ describe("shouldPollVideoStorageStatus", () => {
   it("stops probing when storage is configured or the user is signed out", () => {
     expect(shouldPollVideoStorageStatus(true, "configured")).toBe(false);
     expect(shouldPollVideoStorageStatus(false, "missing")).toBe(false);
+  });
+});
+
+describe("cachedOwnStorageAfterProbe", () => {
+  it("keeps the newest answered probe for the next launch", () => {
+    expect(cachedOwnStorageAfterProbe(true, "configured", true)).toBe(true);
+    expect(cachedOwnStorageAfterProbe(true, "configured", false)).toBe(false);
+    expect(cachedOwnStorageAfterProbe(true, "missing", false)).toBe(false);
+  });
+
+  it("saves nothing from an older probe or one that got no answer", () => {
+    expect(cachedOwnStorageAfterProbe(false, "configured", true)).toBeNull();
+    expect(cachedOwnStorageAfterProbe(false, "missing", false)).toBeNull();
+    expect(cachedOwnStorageAfterProbe(true, "unavailable", false)).toBeNull();
   });
 });
 

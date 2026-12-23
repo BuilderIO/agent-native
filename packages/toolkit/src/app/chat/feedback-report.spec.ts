@@ -21,7 +21,7 @@ describe("formatFeedbackReport", () => {
     expect(lines).toEqual(
       expect.arrayContaining([
         "Agent-Native failure report",
-        `thread: ${window.location.origin}/?thread=thr_1`,
+        `thread: ${window.location.origin}/?agentThread=thr_1`,
         "run: run_1",
         'inspect: get-agent-thread-debug {"runId":"run_1"}',
         "message: msg_1",

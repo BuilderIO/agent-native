@@ -1,8 +1,10 @@
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import {
   buildCodeLayerProjection,
   ensureCodeLayerNodeIdsInHtml,
   hasCanonicalCodeLayerNodeIds,
   mapCodeLayerSourceOffsetThroughEdits,
+  migrateOverflowingFixedTextHeightsInHtml,
   type CodeLayerProjection,
   type CodeLayerSource,
   type CodeLayerSourceEdit,
@@ -10,6 +12,8 @@ import {
 } from "@shared/code-layer";
 import { isStandaloneHttpUrl } from "@shared/html-content";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
+
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 
 import { isKnownCanonical, rememberCanonical } from "./canonical-verdicts";
 
@@ -127,12 +131,20 @@ export function prepareCanonicalSourceContent(
   if (fileType !== "html" || !content.trim() || isStandaloneHttpUrl(content)) {
     return { content, changed: false, nodeIdMap: new Map() };
   }
+  const restored = restoreCanvasImageUrls(
+    content,
+    typeof location === "undefined"
+      ? undefined
+      : (canvasImageProxyOrigin() ?? location.origin),
+  );
+  const restoredImageUrls = restored !== content;
+  content = migrateOverflowingFixedTextHeightsInHtml(restored);
 
   const cached = canonicalSourceCache.get(options.fileId);
   if (cached?.content === content) {
     canonicalSourceCache.delete(options.fileId);
     canonicalSourceCache.set(options.fileId, cached);
-    return cached.result;
+    return withRestoredImageUrls(cached.result, restoredImageUrls);
   }
   if (cached) removeCanonicalSourceCacheEntry(options.fileId);
 
@@ -167,7 +179,7 @@ export function prepareCanonicalSourceContent(
       },
     };
     cacheCanonicalSource(options.fileId, content, result);
-    return result;
+    return withRestoredImageUrls(result, restoredImageUrls);
   }
   const before = buildCodeLayerProjection(content, { source });
   const edits: CodeLayerSourceEdit[] = [];
@@ -197,7 +209,21 @@ export function prepareCanonicalSourceContent(
       : new Map(before.nodes.map((node) => [node.id, node.id])),
   };
   cacheCanonicalSource(options.fileId, content, result, after);
-  return result;
+  return withRestoredImageUrls(result, restoredImageUrls);
+}
+
+function withRestoredImageUrls(
+  result: CanonicalSourceContentResult,
+  restoredImageUrls: boolean,
+): CanonicalSourceContentResult {
+  if (!restoredImageUrls || result.changed) return result;
+  return {
+    content: result.content,
+    changed: true,
+    get nodeIdMap() {
+      return result.nodeIdMap;
+    },
+  };
 }
 
 function cacheCanonicalSource(
@@ -208,11 +234,10 @@ function cacheCanonicalSource(
 ): void {
   // Length, not UTF-8 size: encoding every screen just to measure it copies it.
   const contentBytes = content.length;
-  const changedBytes = result.changed
-    ? contentBytes + result.content.length
-    : 0;
-  const referencedBytes = result.changed ? 0 : contentBytes;
-  const retainedNodes = result.changed ? result.nodeIdMap.size : 0;
+  const copied = result.content !== content;
+  const changedBytes = copied ? contentBytes + result.content.length : 0;
+  const referencedBytes = copied ? 0 : contentBytes;
+  const retainedNodes = copied ? result.nodeIdMap.size : 0;
   if (
     changedBytes <= CANONICAL_SOURCE_CACHE_MAX_ENTRY_BYTES &&
     retainedNodes <= CANONICAL_SOURCE_CACHE_MAX_NODES

@@ -17,6 +17,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async ({ operationId, cursor, limit }) => {
     const actorEmail = getRequestUserEmail();
     if (!actorEmail)
@@ -108,7 +109,8 @@ export default defineAction({
       "conflicted",
       "failed",
     ].includes(operation.status);
-    if (!terminal) await assertContentTrashPurgeReadAccess(operation.planId);
+    if (!terminal)
+      await assertContentTrashPurgeReadAccess(operation.planId, plan.orgId);
     const rows = await db
       .select({
         id: schema.contentTrashPurgePlanItems.id,

@@ -5,7 +5,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import {
   ComposerRuntimeAdaptersProvider,
   type ComposerModelDescription,
@@ -657,9 +657,9 @@ describe("TiptapComposer model picker", () => {
     // The name in foreground text, then the effort in muted text, unseparated.
     const name = trigger.querySelector(".agent-composer-model-name")!;
     const effortLabel = trigger.querySelector(".agent-composer-model-effort")!;
-    expect(name.className).toContain("text-foreground");
+    expect(name.className).toContain("text-fg");
     expect(effortLabel.textContent).toBe("Medium");
-    expect(effortLabel.className).toContain("text-muted-foreground");
+    expect(effortLabel.className).toContain("text-fg-muted");
     expect(trigger.textContent).toBe(`${name.textContent}Medium`);
     expect(trigger.textContent).not.toContain("·");
     expect(trigger.querySelector("svg")).not.toBeNull();

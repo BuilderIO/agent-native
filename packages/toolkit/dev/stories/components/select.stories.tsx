@@ -134,7 +134,11 @@ function OpenList(
 
 function NestedInDialog({ appearance }: { appearance: "light" | "dark" }) {
   return (
-    <ThemeProvider density="comfortable">
+    <ThemeProvider
+      density="comfortable"
+      className="flex max-w-72 items-center justify-between gap-4 rounded-card border border-line p-3"
+    >
+      <span className="type-label">Task status</span>
       <Dialog>
         <DialogTrigger render={<Button variant="surface" color="gray" />}>
           Open dialog
@@ -260,7 +264,7 @@ export const Variants: Story = {
 /** The popup's variants fill the highlighted row; then in high contrast. */
 export const PopupVariants: Story = {
   render: () => (
-    <div className="flex flex-col gap-4">
+    <div className="grid gap-4 lg:grid-cols-2">
       {[false, true].map((highContrast) =>
         POPUP_VARIANTS.map((variant) => (
           <div
@@ -347,7 +351,10 @@ export const LabeledField: Story = {
     const initialStatus = ITEMS[0].value;
     const [status, setStatus] = React.useState<string | null>(initialStatus);
     return (
-      <form onReset={() => setStatus(initialStatus)}>
+      <form
+        className="grid max-w-64 gap-3 [&>button]:justify-self-start"
+        onReset={() => setStatus(initialStatus)}
+      >
         <Field name="status" disabled={disabled}>
           <FieldLabel id={labelId}>Task status</FieldLabel>
           <Select

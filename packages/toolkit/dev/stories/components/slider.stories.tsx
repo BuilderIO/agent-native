@@ -44,7 +44,7 @@ export const Playground: Story = {};
 /** Each variant in every color, then in high contrast. */
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-6">
+    <div className="grid w-[min(34rem,80vw)] grid-cols-2 gap-6">
       {[false, true].map((highContrast) =>
         sliderProps.variant.values.map((variant) => (
           <div
@@ -77,12 +77,13 @@ export const Radius: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
       {RADII.map((radius) => (
-        <Slider
+        <div
           key={radius}
-          {...args}
-          radius={radius}
-          thumbLabel={`Radius ${radius}`}
-        />
+          className="grid grid-cols-[4rem_1fr] items-center gap-2"
+        >
+          <span className="text-xs text-fg-muted">{radius}</span>
+          <Slider {...args} radius={radius} thumbLabel={`Radius ${radius}`} />
+        </div>
       ))}
     </div>
   ),
@@ -157,7 +158,7 @@ function GradientStops() {
 export const Gradient: Story = {
   render: () => <GradientStops />,
   play: async ({ canvas, userEvent }) => {
-    const middle = canvas.getByRole("slider", { name: "Accent stop" });
+    const middle = await canvas.findByRole("slider", { name: "Accent stop" });
     middle.focus();
     await userEvent.keyboard("{ArrowRight}");
     await expect(middle).toHaveAttribute("aria-valuenow", "51");

@@ -285,7 +285,11 @@
       },
       "medium": {
         "$type": "number",
-        "$value": 480
+        "$value": 450
+      },
+      "strong": {
+        "$type": "number",
+        "$value": 550
       },
       "semibold": {
         "$type": "number",

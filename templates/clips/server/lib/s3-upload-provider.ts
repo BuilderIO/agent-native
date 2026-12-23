@@ -14,6 +14,7 @@ import {
 import { readAppSecret } from "@agent-native/core/secrets";
 import {
   getAppConfig,
+  getRequestContext,
   getRequestOrgId,
   prefetchSecrets,
   resolveClipsHostedStorageConfig,
@@ -26,6 +27,10 @@ import {
   ORGANIZATION_LOGO_PURPOSE,
 } from "../../shared/organization-logo.js";
 import { checkpointMediaUpload } from "./recording-media-production-context.js";
+import {
+  CLIPS_HOSTED_UPLOAD_PROVIDER_ID,
+  S3_UPLOAD_PROVIDER_ID,
+} from "./s3-upload-provider-ids.js";
 
 interface S3Config {
   region: string;
@@ -993,7 +998,10 @@ export async function s3ObjectSizeBytesByUrl(
 function createS3FileUploadProvider(
   storageMode: ClipsS3StorageMode,
 ): FileUploadProvider {
-  const id = storageMode === "hosted" ? "clips-hosted" : "s3";
+  const id =
+    storageMode === "hosted"
+      ? CLIPS_HOSTED_UPLOAD_PROVIDER_ID
+      : S3_UPLOAD_PROVIDER_ID;
   const name =
     storageMode === "hosted" ? "Clips hosted storage" : "S3-compatible storage";
   return {
@@ -1262,6 +1270,21 @@ function createS3FileUploadProvider(
   };
 }
 
-export const s3FileUploadProvider = createS3FileUploadProvider("own");
+export const s3FileUploadProvider: FileUploadProvider = {
+  ...createS3FileUploadProvider("own"),
+  async isOwnedUrl(value) {
+    const origin = getRequestContext()?.requestOrigin;
+    if (!origin || !URL.canParse(value) || new URL(value).origin !== origin)
+      return false;
+    const cfg = await readS3Config();
+    if (!cfg?.publicBaseUrl) return false;
+    const key = keyFromUrlPrefix(new URL(value), cfg.publicBaseUrl);
+    return (
+      key !== null &&
+      isCompletedClipObjectKey(key) &&
+      publicObjectUrl(cfg, key) === value
+    );
+  },
+};
 export const clipsHostedFileUploadProvider =
   createS3FileUploadProvider("hosted");

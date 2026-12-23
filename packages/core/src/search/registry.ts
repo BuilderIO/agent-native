@@ -69,7 +69,23 @@ export interface SearchableResourceRegistration {
    * return `audience` from `load`.
    */
   semantic?: boolean;
+  /**
+   * How many chunks of about 1,200 characters of each resource are embedded,
+   * 12 by default (`DEFAULT_SEMANTIC_CHUNK_LIMIT`), at most
+   * `MAX_SEMANTIC_CHUNK_LIMIT`. Raise it for long text such as call
+   * transcripts, where the default covers about the first 15 minutes. Every
+   * 32 chunks of one resource is another embedding call.
+   */
+  semanticChunkLimit?: number;
 }
+
+/** Chunks embedded per resource when a registration doesn't say. */
+export const DEFAULT_SEMANTIC_CHUNK_LIMIT = 12;
+/**
+ * The most a registration may ask for: about three hours of talk. A resource
+ * this long takes seven embedding calls, all in one drain.
+ */
+export const MAX_SEMANTIC_CHUNK_LIMIT = 200;
 
 const registrations = new Map<string, SearchableResourceRegistration>();
 
@@ -129,6 +145,17 @@ export function registerSearchableResource(
   assertResourceKey(registration.type, "Search resource type");
   if (!Number.isInteger(registration.version) || registration.version < 1) {
     throw new Error("Search registration version must be a positive integer.");
+  }
+  const chunkLimit = registration.semanticChunkLimit;
+  if (
+    chunkLimit !== undefined &&
+    (!Number.isInteger(chunkLimit) ||
+      chunkLimit < 1 ||
+      chunkLimit > MAX_SEMANTIC_CHUNK_LIMIT)
+  ) {
+    throw new Error(
+      `Search registration semanticChunkLimit must be an integer from 1 to ${MAX_SEMANTIC_CHUNK_LIMIT}.`,
+    );
   }
   const triggers = resourceChangeTriggerNames(
     searchableResourceSource(registration),

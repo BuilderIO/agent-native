@@ -35,6 +35,7 @@ export {
   serializeChildCodeFenceFields,
   serializeSpecBlock,
   parseSpecBlock,
+  restoreMdxExpressionSource,
   type MdxJsxNode,
   type MdxAttrNode,
   type SerializableBlock,

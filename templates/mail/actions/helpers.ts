@@ -1,9 +1,6 @@
-try {
-  const dotenv = await import("dotenv");
-  dotenv.config({ quiet: true });
-} catch {
-  // dotenv not available in Vite SSR context — env is already loaded
-}
+import { config as loadDotenv } from "dotenv";
+
+loadDotenv({ quiet: true });
 
 export function parseArgs(
   argv = process.argv.slice(2),

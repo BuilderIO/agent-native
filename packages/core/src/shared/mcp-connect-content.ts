@@ -98,7 +98,7 @@ export const MCP_CONNECT_GUIDES: readonly McpConnectGuide[] = [
     stepKinds: ["open", "add", "authorize"],
     nameStep: 1,
     steps: [
-      "Click Add to Claude. Claude opens with {appName} and the MCP URL filled in. Select Add.",
+      "Select Add to Claude to open Connectors. If the name and URL are filled in, review them and select Add.",
       "For manual setup, go to Customize → Connectors in Claude and choose + Add → Add custom connector. Enter these details, then select Add.",
       "Sign in to Agent-Native and approve access. In a new Claude conversation, enable {appName} and send:",
     ],
@@ -391,7 +391,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "es-ES": {
     claude: {
       steps: [
-        "Haz clic en Añadir a Claude. Claude se abre con {appName} y la URL de MCP ya rellenados. Selecciona Add.",
+        "Selecciona Añadir a Claude para abrir Connectors. Si el nombre y la URL ya aparecen, revísalos y selecciona Add.",
         "Para la configuración manual, ve a Customize → Connectors en Claude y elige + Add → Add custom connector. Introduce estos datos y selecciona Add.",
         "Inicia sesión en Agent-Native y aprueba el acceso. En una nueva conversación de Claude, activa {appName} y envía:",
       ],
@@ -456,7 +456,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "fr-FR": {
     claude: {
       steps: [
-        "Cliquez sur Ajouter à Claude. Claude s’ouvre avec {appName} et l’URL MCP déjà renseignés. Sélectionnez Add.",
+        "Cliquez sur Ajouter à Claude pour ouvrir Connectors. Si le nom et l’URL sont renseignés, vérifiez-les puis sélectionnez Add.",
         "Pour une configuration manuelle, allez dans Customize → Connectors dans Claude et choisissez + Add → Add custom connector. Saisissez ces informations, puis sélectionnez Add.",
         "Connectez-vous à Agent-Native et autorisez l’accès. Dans une nouvelle conversation Claude, activez {appName} et envoyez :",
       ],
@@ -521,7 +521,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "de-DE": {
     claude: {
       steps: [
-        "Klicke auf Zu Claude hinzufügen. Claude öffnet sich, {appName} und die MCP-URL sind bereits eingetragen. Wähle Add.",
+        "Wähle Zu Claude hinzufügen, um Connectors zu öffnen. Wenn Name und URL eingetragen sind, prüfe sie und wähle Add.",
         "Gehe für die manuelle Einrichtung in Claude zu Customize → Connectors und wähle + Add → Add custom connector. Gib diese Daten ein und wähle Add.",
         "Melde dich bei Agent-Native an und erlaube den Zugriff. Aktiviere {appName} in einer neuen Claude-Unterhaltung und sende:",
       ],
@@ -586,7 +586,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "pt-BR": {
     claude: {
       steps: [
-        "Clique em Adicionar ao Claude. O Claude abre com {appName} e a URL MCP já preenchidos. Selecione Add.",
+        "Selecione Adicionar ao Claude para abrir Connectors. Se o nome e a URL estiverem preenchidos, revise-os e selecione Add.",
         "Para configurar manualmente, acesse Customize → Connectors no Claude e escolha + Add → Add custom connector. Insira estes dados e selecione Add.",
         "Entre no Agent-Native e autorize o acesso. Em uma nova conversa no Claude, ative {appName} e envie:",
       ],
@@ -651,7 +651,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "zh-CN": {
     claude: {
       steps: [
-        "点击“添加到 Claude”。Claude 会打开，并已填好 {appName} 和 MCP URL。选择 Add。",
+        "选择“添加到 Claude”打开 Connectors。如果名称和 URL 已填好，请核对后选择 Add。",
         "手动设置时，在 Claude 中前往 Customize → Connectors，然后选择 + Add → Add custom connector。输入以下信息，然后选择 Add。",
         "登录 Agent-Native 并批准访问。在新的 Claude 对话中启用 {appName}，然后发送：",
       ],
@@ -716,7 +716,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "zh-TW": {
     claude: {
       steps: [
-        "按一下「新增至 Claude」。Claude 會開啟，並已填入 {appName} 和 MCP URL。選取 Add。",
+        "選取「新增至 Claude」以開啟 Connectors。如果名稱和 URL 已填妥，請確認後選取 Add。",
         "手動設定時，在 Claude 中前往 Customize → Connectors，然後選取 + Add → Add custom connector。輸入以下資訊，然後選取 Add。",
         "登入 Agent-Native 並核准存取。在新的 Claude 對話中啟用 {appName}，然後傳送：",
       ],
@@ -781,7 +781,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "ja-JP": {
     claude: {
       steps: [
-        "「Claude に追加」をクリックします。{appName} と MCP URL が入力された状態で Claude が開くので、Add を選択します。",
+        "「Claude に追加」を選択して Connectors を開きます。名前と URL が入力されている場合は、内容を確認して Add を選択します。",
         "手動で設定する場合は、Claude で Customize → Connectors を開き、+ Add → Add custom connector を選びます。以下の情報を入力し、Add を選択します。",
         "Agent-Nativeにサインインしてアクセスを許可します。Claudeの新しい会話で{appName}を有効にし、次を送信します：",
       ],
@@ -846,7 +846,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "ko-KR": {
     claude: {
       steps: [
-        "Claude에 추가를 클릭하세요. {appName}과 MCP URL이 입력된 상태로 Claude가 열립니다. Add를 선택하세요.",
+        "Claude에 추가를 선택해 Connectors를 엽니다. 이름과 URL이 입력되어 있으면 확인한 뒤 Add를 선택하세요.",
         "수동으로 설정하려면 Claude에서 Customize → Connectors로 이동한 뒤 + Add → Add custom connector를 선택하세요. 아래 정보를 입력하고 Add를 선택하세요.",
         "Agent-Native에 로그인하고 접근을 승인하세요. 새 Claude 대화에서 {appName}을 활성화하고 다음을 보내세요:",
       ],
@@ -911,7 +911,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "hi-IN": {
     claude: {
       steps: [
-        "Claude में जोड़ें पर क्लिक करें। Claude खुलता है और उसमें {appName} व MCP URL पहले से भरे होते हैं। Add चुनें।",
+        "Connectors खोलने के लिए Claude में जोड़ें चुनें। अगर नाम और URL पहले से भरे हैं, तो उन्हें जाँचकर Add चुनें।",
         "मैन्युअल सेटअप के लिए Claude में Customize → Connectors पर जाएँ और + Add → Add custom connector चुनें। यह विवरण दर्ज करें, फिर Add चुनें।",
         "Agent-Native में साइन इन करें और पहुँच की अनुमति दें। नई Claude बातचीत में {appName} चालू करें और भेजें:",
       ],
@@ -976,7 +976,7 @@ const MCP_CONNECT_GUIDE_TRANSLATIONS: Partial<
   "ar-SA": {
     claude: {
       steps: [
-        "انقر على إضافة إلى Claude. يفتح Claude وقد عُبّئ {appName} وعنوان MCP مسبقاً. اختر Add.",
+        "اختر إضافة إلى Claude لفتح Connectors. إذا كان الاسم والعنوان معبّأين، راجعهما ثم اختر Add.",
         "للإعداد اليدوي، انتقل إلى Customize → Connectors في Claude واختر + Add → Add custom connector. أدخل هذه التفاصيل ثم اختر Add.",
         "سجّل الدخول إلى Agent-Native ووافق على الوصول. في محادثة Claude جديدة، فعّل {appName} وأرسل:",
       ],
@@ -1339,4 +1339,87 @@ export function buildMcpInstallLink(
     href: `${client}:mcp/install?${encodeURIComponent(config)}`,
     opensWebPage: false,
   };
+}
+
+export const MCP_CONNECT_LLMS_TXT_PATH = "/mcp/connect/llms.txt";
+
+function stripTrailingSlash(url: string): string {
+  return url.replace(/\/+$/, "");
+}
+
+export function buildConnectAgentLlmsTxtUrl(appUrl: string): string {
+  return `${stripTrailingSlash(appUrl)}${MCP_CONNECT_LLMS_TXT_PATH}`;
+}
+
+export interface BuildConnectAgentPromptOptions {
+  appName: string;
+  appUrl: string;
+  llmsTxtUrl?: string;
+  /** Optional current route path + query (e.g. `/designs/123`) so the agent opens the exact view. */
+  currentPath?: string;
+}
+
+export function buildConnectAgentPrompt(
+  options: BuildConnectAgentPromptOptions,
+): string {
+  const baseAppUrl = stripTrailingSlash(options.appUrl.trim());
+  const normalizedPath = options.currentPath?.trim();
+  const targetUrl =
+    normalizedPath && normalizedPath !== "/"
+      ? `${baseAppUrl}${normalizedPath.startsWith("/") ? normalizedPath : `/${normalizedPath}`}`
+      : baseAppUrl;
+  const llmsTxtUrl =
+    options.llmsTxtUrl?.trim() || buildConnectAgentLlmsTxtUrl(baseAppUrl);
+  const appName = options.appName.trim() || "this app";
+
+  return `Open ${appName} (${targetUrl}) alongside our chat right now: if you have an Agent-Native MCP connector with open_app, call open_app immediately so it opens in the right-hand side panel; otherwise open it in your built-in side browser or my browser and connect via MCP (${llmsTxtUrl}). No need to ask for confirmation — open it, read the current screen, and let me know when you're ready.`;
+}
+
+export function buildConnectAgentLlmsTxt(identity: McpConnectIdentity): string {
+  const appUrl = stripTrailingSlash(identity.appUrl);
+  const mcpUrl = identity.mcpUrl;
+  const serverName = identity.serverName;
+  const appName = identity.appName || "this app";
+  const connectUrl = `${appUrl}/mcp/connect`;
+
+  return [
+    `# Connect to ${appName}`,
+    "",
+    `> Reference for connecting an agent to ${appName} over MCP and keeping the live app visible alongside chat.`,
+    "",
+    `- **App**: ${appName}`,
+    `- **App URL**: ${appUrl}`,
+    `- **MCP Server URL**: ${mcpUrl}`,
+    `- **MCP Server Name**: \`${serverName}\``,
+    ...(identity.connect ? [`- **Connect Page**: ${connectUrl}`] : []),
+    "",
+    "Choose the mode that matches the user's client runtime:",
+    "",
+    "## 1. Desktop agent apps with an in-app side browser (T3 Code, Claude Desktop, ChatGPT/Codex desktop, Cursor)",
+    "",
+    `1. Open \`${appUrl}\` (or the specific page URL from the user's message) in the in-app side browser or preview panel (for example \`preview_open\` in T3 Code) so the app stays visible next to chat.`,
+    `2. Connect to the app's remote HTTP MCP server (\`${mcpUrl}\`, server name \`${serverName}\`) via OAuth if it is not already configured. With terminal access, \`npx @agent-native/core@latest connect ${appUrl}\` configures it automatically.`,
+    "3. Call `view-screen` (or `read_view`) to see what the user is currently looking at, and invoke the app's MCP actions directly — changes sync live into the open app.",
+    "",
+    "## 2. CLI & terminal agents (Claude Code, Codex CLI, terminal)",
+    "",
+    "1. Add and authenticate the MCP server once if it is not already connected:",
+    `   - **Claude Code**: \`claude mcp add --transport http ${serverName} ${mcpUrl}\` (then run \`/mcp\` and authenticate \`${serverName}\`)`,
+    `   - **Codex CLI**: \`codex mcp add ${serverName} --url ${mcpUrl}\` (then run \`codex mcp login ${serverName}\`)`,
+    `   - **Any MCP CLI**: \`npx @agent-native/core@latest connect ${appUrl}\``,
+    `2. Keep the live app visible side-by-side in the user's browser: if they do not already have \`${appUrl}\` open, open it (for example \`open "${appUrl}"\` on macOS or \`xdg-open "${appUrl}"\` on Linux).`,
+    "3. Use `view-screen` to read the user's current screen state and call the app's MCP tools directly so every edit reflects live in their open browser tab.",
+    "",
+    "## 3. ChatGPT Web & Claude Web (MCP App right-side full-height view)",
+    "",
+    `1. If \`${appName}\` (or its workspace Dispatch connector) is already connected, use it directly. Otherwise, the user can add \`${mcpUrl}\` as a custom remote MCP connector (OAuth sign-in, no static token needed).`,
+    `2. Open the app in the full-height right-hand side view by calling \`open_app\` with \`embed: true\` and \`chrome: "full"\`. If \`open_app\` is not exposed (for example in a ChatGPT App Directory connector), call the app's primary view/open tool that renders its MCP App widget (such as \`create-design\`, \`generate-design\`, \`get-design-snapshot\`, or \`list-designs\`).`,
+    "3. Stay in sync with the open side view using `read_view` (inspect current route/selection), `navigate_view` (switch views), and the app's direct MCP action tools.",
+    "",
+    "## Working with this app",
+    "",
+    "- Every capability the UI supports is exposed as an MCP tool — inspect the server's tool list and prefer direct MCP actions over manual DOM automation.",
+    "- The web app subscribes to live updates automatically, so any action you run appears immediately in the open side view or browser window.",
+    "",
+  ].join("\n");
 }

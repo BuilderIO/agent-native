@@ -8,8 +8,8 @@ order: 6
 roadmap_status: "partially_implemented"
 summary: "Comments, Discussion, messages, notifications, and history stay anchored to the Page or Collection being shaped."
 example_workflow: "A teammate comments on an unclear paragraph, discusses the larger issue in the Page's Discussion, links the conversation to Slack, and returns later to see the Comment, replies, and resulting changes together."
-works_today: "Content supports anchored Comment threads, replies, resolution, mentions, notifications substrate, document history, and revision-aware Page collaboration. October's two-tab convergence stack keeps more concurrent edits durable, reduces false conflict warnings, improves recovery and agent-edit visibility, and measures save outcomes (#6656, #6721, #6737, #6984, #7028, #7033, #7111). A reported beta two-tab check converged 18 edits with every save returning 200. Collection tables show each row's open Comment count and mark cells with open threads, and a Comment can target one Property value while keeping the value it was written about."
-remains: "Every Page and Collection still needs universal Discussion, rich Blocks-field messages, stable permalinks, access-safe Slack continuation, and clearly attributable message revisions. Collaboration durability still needs the R01–R08 gate and authenticated beta acceptance."
+works_today: "Content has anchored Comment threads with replies, resolution, mentions, reactions, screenshots, and email notifications, and every Page has a Discussion panel with page comments, filters, and sorts. A Comment can point at text, one Property value, or a moment in a video, Collection tables count each row's open threads and mark cells that have them, and Comment AI answers in its thread with retries and follow-up questions. Two tabs, or a tab and an agent, editing one page keep each other's words."
+remains: "Discussion still needs rich Blocks-field messages, permalinks that survive Versions, access-safe Slack continuation, and clearly attributable message revisions, and collaboration durability still needs the R01–R08 gate and authenticated beta acceptance."
 required_capabilities:
   [
     "content.discussion.page",
@@ -22,7 +22,7 @@ enhancing_capabilities: ["content.agent.presence", "content.feedback.signal"]
 increments: ["decide-together"]
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-10-18"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 6: Collaborate in context

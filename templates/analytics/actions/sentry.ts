@@ -47,6 +47,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: false,
   run: async (args) => {
     const credentials = await requireActionCredentials(
       ["SENTRY_SERVER_TOKEN", "SENTRY_AUTH_TOKEN"],

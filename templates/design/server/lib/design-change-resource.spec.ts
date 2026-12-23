@@ -12,8 +12,6 @@ describe("design-mutating actions", () => {
     "create-file",
     "delete-file",
     "rename-screen",
-    "add-breakpoint",
-    "remove-breakpoint",
     "add-localhost-screens",
     "update-screen-source",
     "update-visual-edit-collaboration",

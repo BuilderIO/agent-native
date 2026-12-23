@@ -22,6 +22,11 @@ import {
   verifyCommentAiAttempt,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import { readDocumentCommentRows } from "../server/lib/document-comment-store.js";
+import {
+  assertInteractiveHtmlBlocks,
+  savePiecesOfCheckedEdit,
+} from "../server/lib/interactive-html-blocks.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "../server/lib/suggested-edits.js";
 import {
   createWithSavedUnits,
@@ -147,6 +152,7 @@ export default defineAction({
     "Propose anchored edits against the latest text the comment is on (the Page body, or its Blocks field tab), reviewed in the comment thread that asked for them. Pass the latest attemptId from get-comment-ai-context. Unrelated edits are tolerated when each exact target remains unique. A find that is missing, repeated, or overlapping in an unchanged Page is refused with nothing saved, so correct it and call again with the same attemptId; one a later Page change broke becomes a typed review conflict. New edits on the same comment replace the requester's earlier pending ones, so never ask them to reject those.",
   schema: payloadSchema,
   errors: commentAiEditErrors,
+  mcpTool: false,
   run: async (args, ctx) => {
     const request = await requireCommentAiRequest("suggest");
     if (request.status === "suggested") {
@@ -155,6 +161,10 @@ export default defineAction({
     const verification = await verifyCommentAiAttempt(request, args.attemptId);
     const { text } = verification.source;
     assertCommentAiEditsResolve(verification, text.content, args.edits);
+    const edited = resolveDocumentTextEdits(text.content, args.edits);
+    if (edited.ok && !verification.attempt.payloadJson) {
+      assertInteractiveHtmlBlocks(ctx, text.content, edited.content);
+    }
     try {
       const payload = payloadSchema.parse(
         await retainCommentAiAttemptPayload(request, args.attemptId, args),
@@ -214,14 +224,16 @@ export default defineAction({
       // under its own key, because a retry may propose different edits.
       const suggestion =
         operations.length === 1
-          ? await createSuggestion.run(
-              {
-                ...proposal,
-                idempotencyKey: `comment-ai:${args.attemptId}:suggestion`,
-                operations: operations.map(onText),
-                metadata,
-              },
-              ctx,
+          ? await savePiecesOfCheckedEdit(() =>
+              createSuggestion.run(
+                {
+                  ...proposal,
+                  idempotencyKey: `comment-ai:${args.attemptId}:suggestion`,
+                  operations: operations.map(onText),
+                  metadata,
+                },
+                ctx,
+              ),
             )
           : (
               await createWithSavedUnits({
@@ -229,17 +241,20 @@ export default defineAction({
                 idempotencyKey: `comment-ai:${args.attemptId}:proposal`,
                 ctx,
                 create: (labels) =>
-                  createSuggestionProposal.run(
-                    {
-                      ...proposal,
-                      idempotencyKey: `comment-ai:${args.attemptId}:proposal`,
-                      suggestions: operations.map((operation, index) => ({
-                        summary: markdownSuggestionOperationSummary(operation),
-                        operations: [onText({ ...operation, ordinal: 0 })],
-                        metadata: { ...metadata, reviewUnit: labels[index] },
-                      })),
-                    },
-                    ctx,
+                  savePiecesOfCheckedEdit(() =>
+                    createSuggestionProposal.run(
+                      {
+                        ...proposal,
+                        idempotencyKey: `comment-ai:${args.attemptId}:proposal`,
+                        suggestions: operations.map((operation, index) => ({
+                          summary:
+                            markdownSuggestionOperationSummary(operation),
+                          operations: [onText({ ...operation, ordinal: 0 })],
+                          metadata: { ...metadata, reviewUnit: labels[index] },
+                        })),
+                      },
+                      ctx,
+                    ),
                   ),
               })
             ).suggestions[0]!;
@@ -262,17 +277,15 @@ export default defineAction({
         },
         ctx,
         async (tx) => {
-          const comments = await tx
-            .select()
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.documentId, request.documentId),
-                eq(schema.documentComments.threadId, request.threadId),
-                eq(schema.documentComments.ownerEmail, request.ownerEmail),
-              ),
-            )
-            .for("update");
+          const comments = await readDocumentCommentRows(
+            tx,
+            {
+              documentId: request.documentId,
+              threadId: request.threadId,
+              pageOwner: request.ownerEmail,
+            },
+            "wait",
+          );
           if (
             commentThreadDigest(
               comments.filter((comment) => comment.id !== receiptId),

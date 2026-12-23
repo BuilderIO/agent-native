@@ -12,12 +12,19 @@ import {
 } from "../realtime-protocol.js";
 
 export { REALTIME_CAP_POLL_LIVE } from "../realtime-protocol.js";
+export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "./sync-stream-state.js";
 import {
   addSurfaceVisibilityListener,
   isHostSurfaceHidden,
   isSurfaceHidden,
 } from "../shared/surface-visibility.js";
-import { actionQueryAffectedByResources } from "./action-query-scope.js";
+import {
+  actionQueryAffectedByResources,
+  type ActionScopedQuery,
+} from "./action-query-scope.js";
 import { agentNativePath, apiBaseUrl, isApiBaseUrl } from "./api-path.js";
 import { getBrowserTabId, resolveBrowserTabIdAlias } from "./browser-tab-id.js";
 import { isTerminalAuthFailure } from "./create-query-client.js";
@@ -25,6 +32,10 @@ import {
   ensureEmbedAuthFetchInterceptor,
   isEmbedAuthActive,
 } from "./embed-auth.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
 import { registerDbSyncQueryClient } from "./tool-done-refresh.js";
 import {
   bumpChangeVersion,
@@ -32,8 +43,7 @@ import {
   bumpLocalChangeVersion,
 } from "./use-change-version.js";
 
-interface Query {
-  queryKey: readonly unknown[];
+interface Query extends ActionScopedQuery {
   state?: { error?: unknown };
 }
 
@@ -1231,7 +1241,12 @@ class SyncTransport {
       if (this.mode === "hosted") {
         this.consecutiveFailures = 0;
       }
-      this.schedulePoll();
+      // The local stream replays nothing written before it opened, and a read
+      // already in flight may predate the open; the hosted gateway resumes
+      // from its cursor.
+      if (this.mode === "hosted") this.schedulePoll();
+      else if (this.inFlight) this.refreshRequested = true;
+      else this.pollNow();
     };
     source.onerror = () => {
       if (this.eventSource !== source) return;
@@ -1601,6 +1616,7 @@ export function _resetSyncTransportRegistryForTests(): void {
     transport["teardown"]();
   }
   transportRegistry.clear();
+  resetStreamConnectedForTests();
   collabBoostLeases = 0;
   collabBoostActivityAt = 0;
   collabActivityUntilByResource.clear();
@@ -1792,7 +1808,10 @@ export function useDbSync(
           (!resourceType ||
             event.source === "app-state" ||
             event.version === 0 ||
-            event.resourceType === resourceType) &&
+            event.resourceType === resourceType ||
+            (event.source === "action" &&
+              (typeof event.resourceType !== "string" ||
+                !event.resourceType))) &&
           !(
             event.source === "action" &&
             event.requestSource === ownBrowserSource
@@ -2348,6 +2367,7 @@ export function useDbSync(
             },
           });
         },
+        onSseStateChange: (connected) => reportStreamConnected(id, connected),
         pauseWhenHidden,
         interval,
         idleInterval,
@@ -2370,6 +2390,7 @@ export function useDbSync(
       }
       pendingTrailingRefreshes.length = 0;
       if (transport) {
+        reportStreamConnected(id, false);
         transport.remove(id);
         if (!transport["subscribers"].size) {
           releaseTransport(pollUrl, sseUrl);

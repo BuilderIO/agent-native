@@ -4,7 +4,7 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
-import { docToNfm, nfmToDoc, type PMNode } from "./nfm.js";
+import { docToNfm, nfmToDoc, parseNfmWithLosses, type PMNode } from "./nfm.js";
 
 /** Base blocks `from`..`to` become `insert`, whose keys are `keys`. */
 type BlockHunk = {
@@ -206,6 +206,78 @@ function coveredBlocks(
   return covered;
 }
 
+type BlockCounts = Map<string, { base: number; current: number }>;
+
+function blockCounts(
+  baseKeys: readonly string[],
+  currentKeys: readonly string[],
+): BlockCounts {
+  const counts: BlockCounts = new Map();
+  for (const key of baseKeys) {
+    const count = counts.get(key) ?? { base: 0, current: 0 };
+    counts.set(key, { ...count, base: count.base + 1 });
+  }
+  for (const key of currentKeys) {
+    const count = counts.get(key);
+    if (count) count.current += 1;
+  }
+  return counts;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
+function placedOnce(
+  hunk: BlockHunk,
+  baseKeys: readonly string[],
+  counts: BlockCounts,
+): boolean {
+  const readsOnce = (index: number) => {
+    const key = itemAt(baseKeys, index);
+    if (key === undefined) return true;
+    const count = counts.get(key);
+    return count?.base === 1 && count.current <= 1;
+  };
+  for (let index = hunk.from; index < hunk.to; index += 1)
+    if (!readsOnce(index)) return false;
+  return (
+    hunk.from !== hunk.to || (readsOnce(hunk.from - 1) && readsOnce(hunk.from))
+  );
+}
+
+function sharedHunks(
+  edit: readonly BlockHunk[],
+  editRanges: readonly SlidRange[],
+  others: readonly BlockHunk[],
+): Set<BlockHunk> {
+  const shared = new Set<BlockHunk>();
+  edit.forEach((hunk, index) => {
+    const same = others.find((other) => sameHunk(hunk, other));
+    const range = itemAt(editRanges, index);
+    if (same && range && range.from === hunk.from && range.to === hunk.to) {
+      shared.add(hunk);
+      shared.add(same);
+    }
+  });
+  return shared;
+}
+
+function hunkBlocks(
+  hunks: readonly BlockHunk[],
+  baseKeys: readonly string[],
+  counts: BlockCounts,
+  skip?: ReadonlySet<BlockHunk>,
+): Set<string> {
+  const keys = new Set<string>();
+  for (const hunk of hunks) {
+    if (skip?.has(hunk)) continue;
+    for (const key of baseKeys.slice(hunk.from, hunk.to)) keys.add(key);
+    for (const key of hunk.keys) if (counts.has(key)) keys.add(key);
+  }
+  return keys;
+}
+
 /**
  * Applies the blocks `candidate` changed from `base` to `current`, which
  * other writers moved on from `base`. Null unless that is unambiguous:
@@ -244,55 +316,16 @@ export function rebaseBodyEdit(
   const others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
   if (!edit || !others) return null;
   if (!edit.length) return current;
-  const counts = new Map<string, { base: number; current: number }>();
-  for (const key of baseKeys) {
-    const count = counts.get(key) ?? { base: 0, current: 0 };
-    counts.set(key, { ...count, base: count.base + 1 });
-  }
-  for (const key of currentKeys) {
-    const count = counts.get(key);
-    if (count) count.current += 1;
-  }
-  const readsOnce = (index: number) => {
-    if (index < 0 || index >= baseKeys.length) return true;
-    const count = counts.get(baseKeys[index]);
-    return count?.base === 1 && count.current <= 1;
-  };
-  for (const hunk of edit) {
-    for (let index = hunk.from; index < hunk.to; index += 1)
-      if (!readsOnce(index)) return null;
-    if (
-      hunk.from === hunk.to &&
-      !(readsOnce(hunk.from - 1) && readsOnce(hunk.from))
-    )
-      return null;
-  }
+  const counts = blockCounts(baseKeys, currentKeys);
+  if (!edit.every((hunk) => placedOnce(hunk, baseKeys, counts))) return null;
   const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
-  const shared = new Set<BlockHunk>();
-  edit.forEach((hunk, index) => {
-    const same = others.find((other) => sameHunk(hunk, other));
-    const range = editRanges[index];
-    if (same && range.from === hunk.from && range.to === hunk.to) {
-      shared.add(hunk);
-      shared.add(same);
-    }
-  });
-  const blocksOf = (hunks: readonly BlockHunk[], all: boolean) => {
-    const keys = new Set<string>();
-    for (const hunk of hunks) {
-      if (!all && shared.has(hunk)) continue;
-      for (let index = hunk.from; index < hunk.to; index += 1)
-        keys.add(baseKeys[index]);
-      for (const key of hunk.keys) if (counts.has(key)) keys.add(key);
-    }
-    return keys;
-  };
-  const editBlocks = blocksOf(edit, true);
-  const otherBlocks = blocksOf(others, true);
-  for (const key of blocksOf(edit, false))
+  const shared = sharedHunks(edit, editRanges, others);
+  const editBlocks = hunkBlocks(edit, baseKeys, counts);
+  const otherBlocks = hunkBlocks(others, baseKeys, counts);
+  for (const key of hunkBlocks(edit, baseKeys, counts, shared))
     if (otherBlocks.has(key)) return null;
-  for (const key of blocksOf(others, false))
+  for (const key of hunkBlocks(others, baseKeys, counts, shared))
     if (editBlocks.has(key)) return null;
   for (let index = 0; index < edit.length; index += 1) {
     for (let other = 0; other < others.length; other += 1) {
@@ -327,4 +360,103 @@ export function rebaseBodyEdit(
     type: "doc",
     content: merged.length ? merged : [{ type: "paragraph" }],
   });
+}
+
+export type KeptBackBlocks = {
+  changedTo: string;
+  changedFrom: string;
+};
+
+function eachRewrittenBlock(hunk: BlockHunk): BlockHunk[] {
+  const removed = hunk.to - hunk.from;
+  if (removed < 2 || removed !== hunk.insert.length) return [hunk];
+  return hunk.insert.map((block, index) => ({
+    from: hunk.from + index,
+    to: hunk.from + index + 1,
+    insert: [block],
+    keys: hunk.keys.slice(index, index + 1),
+  }));
+}
+
+function blocksMarkdown(blocks: readonly PMNode[]): string {
+  return blocks.length ? docToNfm({ type: "doc", content: [...blocks] }) : "";
+}
+
+export function revertBodyEdit(
+  after: string,
+  before: string,
+  current: string,
+): { content: string; keptBack: KeptBackBlocks[] } | null {
+  if (current === after) return { content: before, keptBack: [] };
+  if (current === before) return { content: current, keptBack: [] };
+  const parsedAfter = parseNfmWithLosses(after);
+  const parsedBefore = parseNfmWithLosses(before);
+  const parsedCurrent = parseNfmWithLosses(current);
+  if (
+    parsedAfter.losses.length ||
+    parsedBefore.losses.length ||
+    parsedCurrent.losses.length
+  ) {
+    return null;
+  }
+  const baseBlocks = parsedAfter.doc.content;
+  const beforeBlocks = parsedBefore.doc.content;
+  const currentBlocks = parsedCurrent.doc.content;
+  const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
+  const currentKeys = currentBlocks.map((block) => JSON.stringify(block));
+  const codes = new Map<string, string>();
+  const undo = blockHunks(
+    baseKeys,
+    beforeBlocks.map((block) => JSON.stringify(block)),
+    beforeBlocks,
+    codes,
+  );
+  const laterHunks = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
+  if (!undo || !laterHunks) {
+    return {
+      content: current,
+      keptBack:
+        before === after ? [] : [{ changedTo: after, changedFrom: before }],
+    };
+  }
+  const edit = undo.flatMap(eachRewrittenBlock);
+  const others = laterHunks.flatMap(eachRewrittenBlock);
+  const counts = blockCounts(baseKeys, currentKeys);
+  const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
+  const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
+  const shared = sharedHunks(edit, editRanges, others);
+  const otherBlocks = hunkBlocks(others, baseKeys, counts);
+  const taken: BlockHunk[] = [];
+  const keptBack: KeptBackBlocks[] = [];
+  for (const hunk of edit) {
+    if (shared.has(hunk)) continue;
+    const blocks = hunkBlocks([hunk], baseKeys, counts);
+    const editRange = slidRange(baseKeys, hunk);
+    const overlapped =
+      !placedOnce(hunk, baseKeys, counts) ||
+      [...blocks].some((key) => otherBlocks.has(key)) ||
+      otherRanges.some((range) => rangesOverlap(editRange, range));
+    if (!overlapped) {
+      taken.push(hunk);
+      continue;
+    }
+    keptBack.push({
+      changedTo: blocksMarkdown(baseBlocks.slice(hunk.from, hunk.to)),
+      changedFrom: blocksMarkdown(hunk.insert),
+    });
+  }
+  if (!taken.length) return { content: current, keptBack };
+  const merged = [...baseBlocks];
+  for (const hunk of [...taken, ...others].sort(
+    (left, right) => right.from - left.from || right.to - left.to,
+  )) {
+    merged.splice(hunk.from, hunk.to - hunk.from, ...hunk.insert);
+  }
+  return {
+    content: docToNfm({
+      type: "doc",
+      content: merged.length ? merged : [{ type: "paragraph" }],
+    }),
+    keptBack,
+  };
 }

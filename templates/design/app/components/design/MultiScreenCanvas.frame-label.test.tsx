@@ -82,6 +82,26 @@ describe("MultiScreenCanvas screen title label", () => {
     return { label: label!, onPick, onEdit };
   }
 
+  it("keeps one keyboard stop for the title and frame, including the context menu", async () => {
+    const { label, onPick } = await renderScreen();
+    const card = container.querySelector<HTMLElement>("[data-screen-card]");
+    if (!card) throw new Error("Missing screen card");
+    expect(label.tabIndex).toBe(-1);
+    expect(card.tabIndex).toBe(0);
+    expect(card.getAttribute("aria-pressed")).toBe("false");
+    const menu = vi.fn();
+    container.addEventListener("contextmenu", menu);
+    await act(async () => {
+      card.focus();
+      card.dispatchEvent(
+        new MouseEvent("contextmenu", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(onPick).toHaveBeenCalledWith("screen-a");
+    expect(menu).toHaveBeenCalledTimes(1);
+    expect(card.getAttribute("aria-pressed")).toBe("true");
+  });
+
   it("right-click selects the screen before the canvas menu opens", async () => {
     const { label, onPick } = await renderScreen();
     const reachedMenuTrigger = vi.fn();

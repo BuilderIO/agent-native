@@ -93,6 +93,10 @@ pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --action drag
   shows nothing until the end.
 - To measure one action, pass only that name (`--action zoom`). Actions are
   independent.
+- To reproduce a user's jank from a Chrome DevTools trace, run
+  `--action replay-trace --trace <file.json>` (optionally `--trace-window
+  <fromS>-<toS>`). It approximates wheel direction and size, so it shows
+  whether a gesture janks, not the exact camera path; read its README section.
 - Use the default `--copies 6` (48 screens) unless the task targets heavier
   boards; then pick a value, and use the same one for the baseline.
 - Before starting, tell the user that Chromium windows will open for a few
@@ -110,8 +114,11 @@ pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --action drag
   finished.
 - Run one benchmark at a time on the machine, with the laptop plugged in
   (battery caps Chrome at 30 Hz). Parallel benchmarks, agents or builds wreck
-  the numbers, and nothing in the result shows it. Nothing enforces this
-  either, so check `pgrep -f canvas-bench` before starting.
+  the numbers, and nothing in the result shows it. A lock file in the OS temp
+  dir makes a second benchmark refuse to start (exit 2, naming the holder),
+  across checkouts; a lock left by a dead process is replaced. It does not
+  cover builds, other agents' browsers or anything else heavy, so keep those
+  away too.
 - The last console line names the output folder
   (`<repo>/.tmp/canvas-bench/<timestamp>/`, or under `--out`).
 
@@ -161,6 +168,26 @@ Then check the result before using it:
   script attribution point at raster or image decode, not JavaScript: look
   for `LayerTreeHost::WaitForCommitCompletion` on the main thread overlapping
   `Decode Image` / `ImageDecoder` work on raster workers.
+- rAF only sees the top page. For freezes you felt but rAF does not show, add
+  `--frame-trace`: it records a Chrome trace per sampler window and reports
+  `extra.presented` (presented-frame intervals, gaps over 50/100 ms, dropped
+  frames, and long tasks on the page, the screens-iframe renderer and the GPU
+  main thread). Tracing adds overhead, so `compare` refuses traced vs untraced
+  results; add `--keep-trace` to keep the trace files for inspection. Gaps
+  also count pauses where nothing changed, so use it on pan and
+  replay-trace. See the README, "Presented frames".
+- For a jank you only get while panning slowly (screens loading mid-pan), run
+  `--action pan-slow --frame-trace` next to `pan --frame-trace`. `pan-slow`
+  wheels in short bursts with 200 ms pauses, longer than the canvas's 120 ms
+  view commit, so screens load during the pan. Read
+  `extra.screenLoadsDuringAction` (screen iframes added while sampling, also
+  reported by `pan`) next to `extra.presented` gaps; it fails
+  if no screen loaded. Use `presentedGapsOver100MsDuringInput`, not
+  `presentedGapsOver100Ms` (that one counts the pauses). To ask whether slow
+  frames follow loads, compare `longFramesNearLoads` with
+  `longFramesNearLoadsExpected`; the timestamps are in `screenLoadStartsMs`,
+  `wheelBurstsMs` and `framesOver50EndMs`. A run is about a minute (each leg is
+  `LEG_FRACTION` of the board).
 - Check a variant still contains what you think. For example, a screen that
   builds its `<img>` tags in JavaScript loses its images too when you remove
   its scripts.
@@ -180,7 +207,24 @@ After changing the sampler or any action, prove it still detects problems:
 
 Never loosen an action's sanity check to get numbers. If the board shape makes
 an action fail, report that action as unmeasured, say why, and measure with
-the actions that do run.
+the actions that do run. Adapting a check to a board shape is allowed only when
+a known-answer test still proves it catches broken input (the `pan` family
+accepts an unchanged set of visible screens only when every screen was already
+in view and the screens moved with the camera).
+
+## Before a canvas PR merges
+
+The `Runtime budget` check counts what the big-board fixes removed, but it
+cannot judge frame times on a headless runner. Before a canvas PR merges, run
+`pan,zoom,idle` headed on a Mac against a production build, on a 1,000-screen
+board and on the Stripe export, one benchmark at a time, and compare with
+main:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 1000 --out ../../.tmp/sweep/screens-1000.json
+pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --source ../../.tmp/sweep/screens-1000.json --action pan,zoom,idle
+pnpm perf:canvas-bench:compare <main-results> <branch-results>
+```
 
 ## Report
 
@@ -197,12 +241,13 @@ in the JSON), copies or source, runs, both output folders, and whether
   targets heavy boards, and use the same value for the baseline.
 - Screens become live editors only once the camera rests, so a moving pan
   mostly measures static previews (see `design-editor-performance`).
-- `pan`, `zoom` and `pan-zoomed` expect a board of many screens. On a few
-  very tall screens, or a sparse tall board, they fail with "the visible
-  screens did not change after the forward leg although the camera moved" or
-  "zoomed-in shows no screens". `pan-fling`, `idle` and `load` usually still
-  run. `drag` fails with "no screen fits inside the clear area" when every
-  screen is larger than the free canvas.
+- Boards of a few very tall screens (Startup School) and sparse tall boards
+  (Stripe) run every action: `pan-zoomed` pans down the column when no screen
+  lies to the right, `drag` first wheels a title bar into reach and shortens
+  the drag to the room there is, and screens count as visible through any of
+  their breakpoint copies. On such a board `pan` and `pan-fling` travel only a
+  few hundred pixels; `pan-fling` then samples about 15 frames, so lean on
+  `pan` for percentiles.
 - A failed `--source` import (for example 422 `DESIGN_HTML_INTEGRITY` when a
   variant uses `x-data` without the Alpine script) leaves an empty design
   behind. Delete it with `delete-design`.

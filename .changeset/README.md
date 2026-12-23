@@ -6,3 +6,26 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md).
+
+## Releasing the Mods CLI
+
+The public command `npx an-mod` uses the CLI in `@agent-native/mod`.
+Both packages belong to one fixed Changesets group. Include the package you
+change in a patch or minor changeset. For changes to the bundled catalog in
+`packages/docs/public/mods/index.json`, include `@agent-native/mod`.
+Keep the dependency on `workspace:*` so `pnpm pack` writes the exact version,
+including snapshot suffixes. The publisher waits for the scoped package to
+be fetchable before uploading the command.
+
+### First publication
+
+The existing workflow can create a new public package with its approved
+first-publish access. If an interactive bootstrap is separately authorized,
+use the tarball from `pnpm pack` with 2FA. Publish the scoped package first
+and verify it installs before releasing the matching command.
+
+Once each package exists, configure its [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+for GitHub Actions, owner `BuilderIO`, repository `agent-native`, workflow
+`auto-publish.yml`, environment `npm-publish`. Enable both `npm publish` and
+`npm dist-tag`. Schedule setup within two days of the next workflow publication
+so npm can validate the configuration before it expires.

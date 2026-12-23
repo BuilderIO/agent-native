@@ -31,6 +31,7 @@ export interface EmbedRouteOptions<
   | "startToolName"
   | "frameDomains"
   | "height"
+  | "display"
 > {
   title: string;
   openLabel: string;
@@ -70,6 +71,7 @@ export function embedRoute<
         startToolName: options.startToolName,
         frameDomains: options.frameDomains,
         height: options.height,
+        display: options.display,
       }),
     },
   };

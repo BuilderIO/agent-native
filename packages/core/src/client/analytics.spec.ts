@@ -431,6 +431,141 @@ describe("browser analytics pageviews", () => {
     });
   });
 
+  it("flushes the deferred pageview when the page hides before startup context settles", async () => {
+    const { listeners } = installBrowser();
+    const analyticsCalls: Array<[unknown, RequestInit]> = [];
+    const pendingEngine: Array<(response: Response) => void> = [];
+    vi.stubEnv("VITE_AGENT_NATIVE_ANALYTICS_PUBLIC_KEY", "anpk_test");
+    vi.stubEnv(
+      "VITE_AGENT_NATIVE_ANALYTICS_ENDPOINT",
+      "https://analytics.example.test/track",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: unknown, init?: RequestInit) => {
+        if (String(url).includes("/_agent-native/agent-engine/status")) {
+          return new Promise<Response>((resolve) => {
+            pendingEngine.push(resolve);
+          });
+        }
+        if (String(url).includes("/_agent-native/auth/session")) {
+          return new Response(JSON.stringify({ error: "not authenticated" }), {
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        if (String(url).includes("/_agent-native/auth/")) {
+          return new Response(JSON.stringify({ stored: true }));
+        }
+        analyticsCalls.push([url, init ?? {}]);
+        return new Response("{}");
+      }),
+    );
+    // Hidden tab: the boot refresh cannot start, so the load pageview is
+    // still deferred when the page goes away (a sign-in redirect).
+    vi.stubGlobal("requestAnimationFrame", () => 0);
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+    const { configureTracking } = await freshAnalytics();
+
+    configureTracking({});
+    await tick();
+    expect(analyticsCalls).toHaveLength(0);
+
+    for (const [event, registered] of Object.entries(listeners)) {
+      if (event !== "pagehide") continue;
+      for (const listener of registered) listener();
+    }
+    await tick();
+
+    const pageview = analyticsCalls.find(
+      ([, init]) => JSON.parse(String(init.body)).event === "pageview",
+    );
+    expect(pageview).toBeDefined();
+    expect(pageview?.[1]).toMatchObject({
+      credentials: "omit",
+      keepalive: true,
+    });
+    for (const resolve of pendingEngine.splice(0)) {
+      resolve(
+        new Response(JSON.stringify({ configured: false }), {
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    }
+    await tick();
+    // The deferred emit that settles later must not send the pageview twice.
+    expect(
+      analyticsCalls.filter(
+        ([, init]) => JSON.parse(String(init.body)).event === "pageview",
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("flushes a pageview held for a consent answer that never arrives before the page hides", async () => {
+    const { listeners, session } = installBrowser();
+    session.delete("an_consent_region");
+    const analyticsCalls: Array<[unknown, RequestInit]> = [];
+    vi.stubEnv("VITE_AGENT_NATIVE_ANALYTICS_PUBLIC_KEY", "anpk_test");
+    vi.stubEnv(
+      "VITE_AGENT_NATIVE_ANALYTICS_ENDPOINT",
+      "https://analytics.example.test/track",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: unknown, init?: RequestInit) => {
+        if (String(url).includes("/_agent-native/agent-engine/status")) {
+          return new Response(
+            JSON.stringify({
+              configured: true,
+              engine: "builder",
+              source: "app_secrets",
+            }),
+            { headers: { "Content-Type": "application/json" } },
+          );
+        }
+        if (String(url).includes("/_agent-native/auth/session")) {
+          return new Response(JSON.stringify({ error: "not authenticated" }), {
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        if (String(url).includes("consent-region")) {
+          // The region answer never lands before the page hides.
+          return new Promise<Response>(() => {});
+        }
+        if (String(url).includes("/_agent-native/auth/")) {
+          return new Response(JSON.stringify({ stored: true }));
+        }
+        analyticsCalls.push([url, init ?? {}]);
+        return new Response("{}");
+      }),
+    );
+    vi.stubGlobal("requestAnimationFrame", () => 0);
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+    const { configureTracking } = await freshAnalytics();
+
+    configureTracking({});
+    await tick();
+    // fixed-sleep-ok: the deferred boot refresh runs on real fallback timers; wait past them
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    // The pageview is held behind the unanswered region request.
+    expect(
+      analyticsCalls.filter(
+        ([, init]) => JSON.parse(String(init.body)).event === "pageview",
+      ),
+    ).toHaveLength(0);
+
+    for (const [event, registered] of Object.entries(listeners)) {
+      if (event !== "pagehide") continue;
+      for (const listener of registered) listener();
+    }
+    await tick();
+
+    expect(
+      analyticsCalls.filter(
+        ([, init]) => JSON.parse(String(init.body)).event === "pageview",
+      ),
+    ).toHaveLength(1);
+  });
+
   it("emits a default pageview with useful browser context", async () => {
     const { getCookie } = installBrowser();
     const { analyticsCalls } = installFetch();
@@ -453,6 +588,8 @@ describe("browser analytics pageviews", () => {
     expect(analyticsCalls).toHaveLength(2);
     const [url, init] = analyticsCalls[0];
     expect(url).toBe("https://analytics.example.test/track");
+    expect(init).toMatchObject({ credentials: "omit", keepalive: true });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     const body = JSON.parse(String(init.body));
     expect(body).toMatchObject({
       publicKey: "anpk_test",
@@ -2028,7 +2165,9 @@ describe("browser analytics pageviews", () => {
   });
 
   it("links the open chat thread on a first-party exception, and leaves one outside a thread alone", async () => {
-    installBrowser("https://mail.agent-native.com/inbox?thread=thr_9&token=s");
+    installBrowser(
+      "https://mail.agent-native.com/inbox?agentThread=thr_9&token=s",
+    );
     const { analyticsCalls } = installFetch();
     const { captureException, configureTracking } = await freshAnalytics();
 
@@ -2061,7 +2200,7 @@ describe("browser analytics pageviews", () => {
       phase: "render",
       failureContext: {
         threadId: "thr_9",
-        threadUrl: "https://mail.agent-native.com/?thread=thr_9",
+        threadUrl: "https://mail.agent-native.com/?agentThread=thr_9",
       },
     });
     expect(JSON.stringify(exceptions)).not.toContain("token=s");

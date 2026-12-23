@@ -12,7 +12,7 @@ import {
 } from "./docs-locale";
 
 export const CANONICAL_ALIASES: Record<string, string> = {
-  "/docs/getting-started": "/docs",
+  "/docs/index": "/docs",
 };
 
 export interface DocsAlternateLink {
@@ -25,7 +25,17 @@ function normalizePath(pathname: string) {
 }
 
 export function canonicalPathForPath(pathname: string) {
-  const path = normalizePath(pathname);
+  // The router decodes Store IDs. Keep the canonical and og:url aligned
+  // with the catalog even when a share encoded an unreserved character.
+  const path = normalizePath(pathname).replace(
+    /^(\/(?:[a-z]{2}-[a-z]{2}\/)?apps\/(?:store|mods)\/)([^/]*%[^/]*)$/i,
+    (_, base: string, slug: string) =>
+      base +
+      slug.replace(/%[a-f0-9]{2}/gi, (encoded) => {
+        const char = String.fromCharCode(Number.parseInt(encoded.slice(1), 16));
+        return /[a-z0-9-]/.test(char) ? char : encoded;
+      }),
+  );
   const aliased = CANONICAL_ALIASES[path] ?? path;
   return sitePathForLocale(
     aliased,

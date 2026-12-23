@@ -25,6 +25,7 @@ import {
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pg-proxy";
+import type * as Y from "yjs";
 
 import {
   lockPrimaryBlocksFields,
@@ -46,6 +47,7 @@ import {
   reanchoredCommentQuote,
 } from "../../shared/comment-reanchor.js";
 import { mergeDocumentBodyIntents } from "../../shared/document-intent-merge.js";
+import { withListNumbersInOrder } from "../../shared/list-numbers.js";
 import { canonicalizeNfm } from "../../shared/nfm.js";
 import { PRIVATE_MEDIA_PATH_PREFIX } from "../../shared/private-media.js";
 import {
@@ -53,6 +55,7 @@ import {
   applyMarkdownSuggestionWithSiblings,
   markdownPayload,
   parseSuggestionMarkdown,
+  reopenMarkdownSuggestionOperation,
   suggestionEditorSchema,
   supportedSuggestionStructure,
 } from "../../shared/suggestion-apply.js";
@@ -62,6 +65,7 @@ import { rebaselineSuggestions } from "../../shared/suggestion-rebaseline.js";
 import { getDb, schema } from "../db/index.js";
 import type { ApplySuggestionRefusalReason } from "../live-copy/apply-suggestion-edit.js";
 import {
+  liveCopyComparer,
   liveCopyMarkdown,
   replaceLiveCopy,
   writeAcceptedSuggestion,
@@ -70,7 +74,15 @@ import { commitCanonicalDocumentBodyMutation } from "./canonical-document-body-m
 import { commentThreadDigest } from "./comment-ai.js";
 import { recordDocumentBodyIntent } from "./document-body-intents.js";
 import { lockLegacyBodyWrites } from "./document-body-revision.js";
+import {
+  documentCommentQuote,
+  documentCommentQuoteColumns,
+  readDocumentCommentRows,
+  saveDocumentComments,
+  withDocumentComments,
+} from "./document-comment-store.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
+import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import { liveBodyWriterGate } from "./live-body-writer.js";
 import { syncPrivateBodyReferences } from "./private-icon-references.js";
 import {
@@ -78,6 +90,7 @@ import {
   acceptOnLiveCopy,
   isLiveCopyDecision,
   LiveCopyAcceptUnavailable,
+  suggestionWriteIntentId,
   type LiveCopyDecision,
 } from "./suggestion-live-accept.js";
 
@@ -133,7 +146,9 @@ async function acceptOnLegacyWriter<T>(
   const sync = await prepareTransactionalChange({
     source: "action",
     type: "change",
-    key: "decide-resource-suggestion",
+    key: context.reopening
+      ? "reopen-resource-suggestion"
+      : "decide-resource-suggestion",
     owner: context.suggestion.ownerEmail ?? undefined,
     orgId: context.suggestion.orgId ?? undefined,
     resourceType: context.resourceType,
@@ -413,10 +428,20 @@ async function assertSuggestionBodyTarget(
 
 const STALE_ACCEPT_MESSAGE =
   "The text around this suggestion changed, so it can't be placed on the current Page. It's still pending: reject it, or suggest the edit again.";
+const PARTIAL_UNIT_ACCEPT_MESSAGE =
+  "This suggestion is one piece of a bigger edit, so accepting it alone would land only part of that edit. It's still pending: accept the edit's pending pieces together with decide-resource-suggestion-proposal, or reject it. Its pending pieces:";
+const CLOSED_UNIT_ACCEPT_MESSAGE =
+  "Another piece of this edit was rejected or withdrawn, so accepting this one would land only part of that edit. It's still pending: reject it, or suggest the whole edit again.";
 const UNSUPPORTED_ACCEPT_MESSAGE =
   "This suggestion changes a table's rows or cells, a callout's icon, a toggle's title, a column layout, an image, or other content or formatting that suggestions do not support yet, so it cannot be accepted.";
 const INLINE_DATABASE_ACCEPT_MESSAGE =
   "Pages containing inline databases cannot accept suggestions yet.";
+const UNPLACEABLE_REOPEN_MESSAGE =
+  "This accepted suggestion can't be undone without changing other parts of the Page, so it's still accepted. Edit the text back yourself.";
+const EDITED_REOPEN_MESSAGE =
+  "The words this suggestion changed were just edited, so it wasn't undone. It's still accepted: edit the text back yourself.";
+const UNSAVED_LIVE_COPY_MESSAGE =
+  "This page may have edits that haven't saved yet, so this suggestion wasn't accepted, to keep them. It's still pending: open the page and accept it there, or reject it and make the edit yourself.";
 
 /** Core turns this into a 409 `suggestion_stale` and keeps it pending. */
 export function suggestionStaleError(message: string) {
@@ -425,26 +450,53 @@ export function suggestionStaleError(message: string) {
   return error;
 }
 
-/**
- * A page conversion can leave one piece of a review unit stale. Accepting the
- * rest would land half of a sentence, whatever the reviewer's screen last showed.
- */
-async function refuseHalfOfStaleUnit(
+async function refusePartOfUnit(
   tx: DbExec,
-  suggestion: ResourceSuggestion,
+  context: SuggestionDecisionContext,
 ) {
-  const unit = suggestion.metadata?.reviewUnit;
-  if (!suggestion.proposalId || typeof unit !== "string") return;
-  const stale = (
+  const { proposalId } = context.suggestion;
+  if (context.reopening || !proposalId) return;
+  const decided = new Set(context.proposalMemberIds ?? [context.suggestion.id]);
+  const pieces = (
     await tx.execute({
-      sql: "SELECT metadata_json FROM agent_review_suggestions WHERE proposal_id = ? AND status = 'stale'",
-      args: [suggestion.proposalId],
+      sql: "SELECT id, status, metadata_json FROM agent_review_suggestions WHERE proposal_id = ? ORDER BY created_at, id",
+      args: [proposalId],
     })
-  ).rows;
-  const isSameUnit = (row: { metadata_json?: unknown }) =>
-    (JSON.parse(String(row.metadata_json)) as { reviewUnit?: unknown } | null)
-      ?.reviewUnit === unit;
-  if (stale.some(isSameUnit)) throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
+  ).rows.map((row) => ({
+    id: String(row.id),
+    status: String(row.status),
+    unit: (
+      JSON.parse(String(row.metadata_json)) as { reviewUnit?: unknown } | null
+    )?.reviewUnit,
+  }));
+  const units = new Set<unknown>(
+    pieces.flatMap(({ id, unit }) =>
+      decided.has(id) && typeof unit === "string" ? [unit] : [],
+    ),
+  );
+  const unitPieces = pieces.filter(({ unit }) => units.has(unit));
+  const left = unitPieces.filter(
+    ({ id, status }) => !decided.has(id) && status !== "accepted",
+  );
+  if (left.some(({ status }) => status === "stale"))
+    fail(STALE_ACCEPT_MESSAGE, {
+      statusCode: 409,
+      errorCode: "suggestion_stale",
+    });
+  if (left.some(({ status }) => status !== "pending"))
+    fail(CLOSED_UNIT_ACCEPT_MESSAGE, {
+      statusCode: 409,
+      errorCode: "suggestion_partial_unit",
+    });
+  if (left.length) {
+    const pending = unitPieces
+      .filter(({ status }) => status === "pending")
+      .map(({ id }) => id);
+    fail(`${PARTIAL_UNIT_ACCEPT_MESSAGE} ${pending.join(", ")}.`, {
+      statusCode: 409,
+      errorCode: "suggestion_partial_unit",
+    });
+  }
 }
 
 function failBeforeStateConflict(): never {
@@ -508,6 +560,59 @@ async function openInEditor(tx: DbExec, documentId: string): Promise<boolean> {
   return present.some((entry) => entry.clientId !== AGENT_CLIENT_ID);
 }
 
+const SAVED_VERSIONS_READ = 50;
+
+async function liveCopyMatchesSave(
+  tx: DbExec,
+  documentId: string,
+  ownerEmail: string,
+  doc: Y.Doc,
+  stored: { content: string; document: ProseMirrorNode; updatedAt: string },
+): Promise<boolean> {
+  const matches = liveCopyComparer(doc, suggestionEditorSchema());
+  if (!matches) return false;
+  const readsAs = (content: string, page?: ProseMirrorNode) => {
+    try {
+      return matches(page ?? parseSuggestionMarkdown(content));
+    } catch {
+      // coercion-ok: a version this schema can't read can't be the live copy.
+      return false;
+    }
+  };
+  if (readsAs(stored.content, stored.document)) return true;
+  // guard:allow-unscoped — core's decide action asserted edit access to this Page before coordinating.
+  const changed = await tx.execute({
+    sql: "SELECT EXTRACT(EPOCH FROM updated_at::timestamptz) * 1000 AS changed_at FROM _collab_docs WHERE doc_id = ?",
+    args: [documentId],
+  });
+  const liveChangedAt = Number(changed.rows[0]?.changed_at ?? Number.NaN);
+  if (liveChangedAt > Date.parse(stored.updatedAt)) return false;
+  // guard:allow-unscoped — core's decide action asserted edit access to this Page before coordinating.
+  const { rows } = await tx.execute({
+    sql: `WITH live AS (
+        SELECT updated_at::timestamptz AS changed_at FROM _collab_docs WHERE doc_id = ?
+      ), saved AS (
+        SELECT id, content, created_at::timestamptz AS saved_at FROM document_versions
+        WHERE owner_email = ? AND document_id = ?
+          AND (checkpoint_kind IS NULL OR checkpoint_kind <> 'recovery')
+      )
+      SELECT content FROM saved
+      WHERE saved_at >= COALESCE(
+        (SELECT MAX(saved_at) FROM saved WHERE saved_at <= (SELECT changed_at FROM live LIMIT 1)),
+        (SELECT changed_at FROM live LIMIT 1))
+      ORDER BY saved_at DESC, id DESC LIMIT ?`,
+    args: [documentId, ownerEmail, documentId, SAVED_VERSIONS_READ],
+  });
+  const seen = new Set<string>();
+  for (const row of rows) {
+    const content = String(row.content ?? "");
+    if (seen.has(content)) continue;
+    seen.add(content);
+    if (readsAs(content)) return true;
+  }
+  return false;
+}
+
 /**
  * Accepting an AI suggestion leaves the comment that asked for it open, so its
  * quote follows the rewritten text instead of losing its highlight. `fieldId`
@@ -533,22 +638,15 @@ export async function reanchorSourceComment(
   )
     return;
   const root = (
-    await tx.execute({
-      // The page body's comments have no field.
-      sql: "SELECT id,quoted_text,anchor_prefix,anchor_suffix,anchor_start_offset FROM document_comments WHERE document_id = ? AND thread_id = ? AND parent_id IS NULL AND COALESCE(field_id, '') = ? ORDER BY created_at ASC LIMIT 1",
-      args: [documentId, threadId, fieldId ?? ""],
-    })
-  ).rows[0];
-  if (!root || root.quoted_text == null) return;
-  const quote = {
-    quotedText: String(root.quoted_text),
-    prefix: root.anchor_prefix == null ? null : String(root.anchor_prefix),
-    suffix: root.anchor_suffix == null ? null : String(root.anchor_suffix),
-    startOffset:
-      root.anchor_start_offset == null
-        ? null
-        : Number(root.anchor_start_offset),
-  };
+    await withDocumentComments(tx, (db) =>
+      readDocumentCommentRows(db, { documentId, threadId }),
+    )
+  ).find(
+    (comment) =>
+      comment.parentId === null && (comment.fieldId ?? "") === (fieldId ?? ""),
+  );
+  if (!root || root.quotedText === null) return;
+  const quote = documentCommentQuote(root);
   if (
     followedOnto !== undefined &&
     commentAnchorHoldsOn(quote, commentAnchorText(followedOnto))
@@ -556,20 +654,33 @@ export async function reanchorSourceComment(
     return;
   const next = reanchoredCommentQuote(quote, before, after);
   if (!next) return;
-  await tx.execute({
-    sql: "UPDATE document_comments SET quoted_text = ?, anchor_prefix = ?, anchor_suffix = ?, anchor_start_offset = ?, updated_at = ? WHERE id = ?",
-    args: [
-      next.quotedText,
-      next.prefix,
-      next.suffix,
-      next.startOffset,
-      now,
-      String(root.id),
-    ],
+  await withDocumentComments(tx, async (db) => {
+    const locked = await readDocumentCommentRows(
+      db,
+      { documentId, ids: [root.id] },
+      "wait",
+    );
+    await saveDocumentComments(
+      db,
+      documentId,
+      locked.map((comment) => ({
+        ...comment,
+        ...documentCommentQuoteColumns(next),
+        updatedAt: now,
+      })),
+    );
   });
 }
 
-function failLiveCopyRefusal(reason: ApplySuggestionRefusalReason): never {
+function failLiveCopyRefusal(
+  reason: ApplySuggestionRefusalReason,
+  reopening: boolean | undefined,
+): never {
+  if (reopening && reason !== "suggestion_stale")
+    fail(UNPLACEABLE_REOPEN_MESSAGE, {
+      statusCode: reason === "suggestion_structure_unsupported" ? 422 : 409,
+      errorCode: "suggestion_reopen_unavailable",
+    });
   switch (reason) {
     case "suggestion_stale":
       throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
@@ -588,9 +699,11 @@ function failLiveCopyRefusal(reason: ApplySuggestionRefusalReason): never {
   }
 }
 
-function failDecisionMoved(): never {
+function failDecisionMoved(reopening?: boolean): never {
   fail(
-    "The suggestion changed while it was being accepted; refresh before deciding",
+    reopening
+      ? "The suggestion changed while it was being undone; refresh and try again"
+      : "The suggestion changed while it was being accepted; refresh before deciding",
     { statusCode: 409, errorCode: "suggestion_conflict" },
   );
 }
@@ -605,16 +718,17 @@ async function applyOnLiveCopy(
   context: SuggestionContext,
   coordination: LiveCopyDecision,
 ) {
-  if (coordination.liveCopy === "replaying") failDecisionMoved();
+  if (coordination.liveCopy === "replaying")
+    failDecisionMoved(context.reopening);
   if (coordination.liveCopy === "refused")
-    failLiveCopyRefusal(coordination.reason);
+    failLiveCopyRefusal(coordination.reason, context.reopening);
   validateOperations(context.operations);
   const step = coordination.steps.get(context.suggestion.id);
   if (
     !step ||
     JSON.stringify(step.operation) !== JSON.stringify(context.operations[0])
   )
-    failDecisionMoved();
+    failDecisionMoved(context.reopening);
   const tx = context.transaction as DbExec;
   // guard:allow-unscoped — core's decide action asserted edit access to this Page before applying.
   const current = (
@@ -850,6 +964,7 @@ async function commitAcceptedContent(input: {
   ctx: Record<string, unknown> | undefined;
   orgId: string | null;
   operationId: string;
+  operation: "accept-suggestion" | "reopen-suggestion";
   now: string;
   /** Receives the Markdown the live copy now holds. */
   afterWrite: (collabContent: string) => Promise<void>;
@@ -892,7 +1007,7 @@ async function commitAcceptedContent(input: {
       // The Page may have switched since the gate chose this writer. The
       // decision's transaction is not `getDbExec()`, so the lock reads on `tx`.
       await lockLegacyBodyWrites(identityTx, [documentId], {
-        operation: "accept-suggestion",
+        operation: input.operation,
         routed: true,
         content: null,
         exec: tx,
@@ -939,18 +1054,22 @@ async function commitAcceptedContent(input: {
           }),
         );
       }
-      for (const field of primaryBlocksFields) {
-        await persistBlocksFieldIdentity({
-          db: identityTx,
-          ownerEmail: field.ownerEmail,
-          documentId,
-          propertyId: field.propertyId,
-          previousMarkdown: currentContent,
-          markdown: nextContent,
-          intermediateMarkdown: input.intermediateContents,
-          now,
-        });
-      }
+      await withDbExec(tx, async () => {
+        for (const field of primaryBlocksFields) {
+          await persistBlocksFieldIdentity({
+            db: identityTx,
+            ownerEmail: field.ownerEmail,
+            documentId,
+            propertyId: field.propertyId,
+            previousMarkdown: currentContent,
+            markdown: nextContent,
+            ...(input.intermediateContents === undefined
+              ? {}
+              : { intermediateMarkdown: input.intermediateContents }),
+            now,
+          });
+        }
+      });
       await recordDocumentHistoryTransition({
         db: identityTx,
         ownerEmail: String(current.owner_email),
@@ -961,7 +1080,7 @@ async function commitAcceptedContent(input: {
         afterBodyRevision: nextBodyRevision,
         cause: {
           ctx: input.ctx as ActionRunContext | undefined,
-          operation: "accept-suggestion",
+          operation: input.operation,
           origin: "suggestion",
         },
         now,
@@ -1047,30 +1166,16 @@ export async function assertCommentAiSuggestionBinding(
       errorCode: "comment_ai_thread_conflict",
     });
   }
-  const comments = (
-    await transaction.execute({
-      sql: `SELECT id,parent_id,content,resolved,quoted_text,anchor_prefix,anchor_suffix,anchor_start_offset
-            FROM document_comments
-            WHERE document_id = ? AND thread_id = ?
-            FOR UPDATE`,
-      args: [request.document_id, request.thread_id],
-    })
-  ).rows.map((comment) => ({
-    id: String(comment.id),
-    parentId: comment.parent_id == null ? null : String(comment.parent_id),
-    content: String(comment.content),
-    resolved: Number(comment.resolved),
-    quotedText:
-      comment.quoted_text == null ? null : String(comment.quoted_text),
-    anchorPrefix:
-      comment.anchor_prefix == null ? null : String(comment.anchor_prefix),
-    anchorSuffix:
-      comment.anchor_suffix == null ? null : String(comment.anchor_suffix),
-    anchorStartOffset:
-      comment.anchor_start_offset == null
-        ? null
-        : Number(comment.anchor_start_offset),
-  }));
+  const comments = await withDocumentComments(transaction, (db) =>
+    readDocumentCommentRows(
+      db,
+      {
+        documentId: String(request.document_id),
+        threadId: String(request.thread_id),
+      },
+      "wait",
+    ),
+  );
   const receiptId = commentIdForIdempotency(
     String(request.requester_email),
     String(request.document_id),
@@ -1168,6 +1273,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       after.markdown,
       "Suggestions can change text inside tables, callouts, toggles, and columns, but not a table's rows or cells, a callout's icon, a toggle's title, the columns themselves, images, or other content or formatting they do not support yet. Suggest a change to the text instead.",
     );
+    assertInteractiveHtmlBlocks(
+      input.ctx as ActionRunContext | undefined,
+      before.markdown,
+      after.markdown,
+    );
     return operations;
   },
   async coordinateDecision(context, run) {
@@ -1181,6 +1291,13 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       lockState,
       context.ctx as ActionRunContext | undefined,
     );
+    const runWholeUnits: typeof run = async (coordination, options) => {
+      await refusePartOfUnit(
+        (options?.transaction ?? getDbExec()) as DbExec,
+        context,
+      );
+      return run(coordination, options);
+    };
     // A Page can change writers between reading the gate and writing; the
     // writer then refuses, and the gate is read again to choose the writer.
     for (let attempt = 1; ; attempt += 1) {
@@ -1189,11 +1306,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         return page
           ? await acceptOnLiveCopy(
               context,
-              run,
+              runWholeUnits,
               page,
               acceptedSuggestionRequestSource(context.ctx?.requestSource),
             )
-          : await acceptOnLegacyWriter(context, run);
+          : await acceptOnLegacyWriter(context, runWholeUnits);
       } catch (error) {
         const refusal = writerRefusal(context.resourceId, error);
         if (refusal === undefined) throw error;
@@ -1216,7 +1333,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       tx,
       documentId: context.resourceId,
       target: proposal,
-      nextContent: proposal.content,
+      nextContent: withListNumbersInOrder(proposal.content),
       intermediateContents: proposal.intermediateContents,
       blockCountChanged: proposal.blockCountChanged,
       nextDocument: proposal.document,
@@ -1224,6 +1341,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       ctx: proposal.ctx,
       orgId: proposal.orgId,
       operationId: proposal.operationId,
+      operation: "accept-suggestion",
       now: proposal.now,
       afterWrite: async (collabContent) => {
         await coordination.ydoc.persist(tx, collabContent);
@@ -1232,10 +1350,6 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
     });
   },
   async apply(context) {
-    await refuseHalfOfStaleUnit(
-      context.transaction as DbExec,
-      context.suggestion,
-    );
     if (isLiveCopyDecision(context.coordination))
       return applyOnLiveCopy(context, context.coordination);
     const operations = validateOperations(context.operations);
@@ -1298,12 +1412,33 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         parseSuggestionPlacement(context.placement) !== null ||
         (await openInEditor(tx, context.resourceId))
       ) {
+        if (context.reopening)
+          throw suggestionStaleError(EDITED_REOPEN_MESSAGE);
         fail(
-          "The words this suggestion changes were just edited, so it wasn't accepted.",
+          "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
           { statusCode: 409, errorCode: "suggestion_conflict" },
         );
       }
-      // Nobody can be typing, so the live copy is only behind a save.
+      if (
+        !(await liveCopyMatchesSave(
+          tx,
+          context.resourceId,
+          String(current.owner_email),
+          coordination.ydoc.doc,
+          {
+            content: currentContent,
+            document: currentDocument,
+            updatedAt: String(current.updated_at),
+          },
+        ))
+      ) {
+        if (context.reopening)
+          throw suggestionStaleError(EDITED_REOPEN_MESSAGE);
+        fail(UNSAVED_LIVE_COPY_MESSAGE, {
+          statusCode: 409,
+          errorCode: "suggestion_conflict",
+        });
+      }
       replaceLiveCopy(
         coordination.ydoc.doc,
         suggestionEditorSchema(),
@@ -1337,21 +1472,28 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         document: nextDocument,
         ctx: placed?.ctx ?? context.ctx,
         orgId: placed?.orgId ?? context.suggestion.orgId ?? null,
-        operationId: placed?.operationId ?? context.suggestion.id,
+        operationId:
+          placed?.operationId ??
+          suggestionWriteIntentId(context.suggestion, context.reopening),
         now,
       };
       return { resourceId: context.resourceId };
     }
+    const storedContent = withListNumbersInOrder(nextContent);
     return commitAcceptedContent({
       tx,
       documentId: context.resourceId,
       target,
-      nextContent,
+      nextContent: storedContent,
       nextDocument,
       ydoc: coordination.ydoc,
       ctx: context.ctx,
       orgId: context.suggestion.orgId ?? null,
-      operationId: context.suggestion.id,
+      operationId: suggestionWriteIntentId(
+        context.suggestion,
+        context.reopening,
+      ),
+      operation: context.reopening ? "reopen-suggestion" : "accept-suggestion",
       now,
       afterWrite: async (collabContent) => {
         await reanchorSourceComment(
@@ -1359,7 +1501,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
           context.resourceId,
           context.suggestion,
           currentContent,
-          nextContent,
+          storedContent,
           now,
           null,
         );
@@ -1367,6 +1509,13 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         await coordination.sync.persist(tx);
       },
     });
+  },
+  reopenOperations({ suggestion }) {
+    const operation = validateOperations(suggestion.operations).pop();
+    const reopening = operation
+      ? reopenMarkdownSuggestionOperation(operation)
+      : null;
+    return reopening ? [reopening] : null;
   },
   describeOperation(operation) {
     return operation.kind.split("_").join(" ");

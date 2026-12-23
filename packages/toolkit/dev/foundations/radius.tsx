@@ -72,7 +72,7 @@ function Steps() {
           { label: "Token" },
           { label: "Base" },
           { label: "Used by" },
-          { label: "Sample", hidden: true },
+          { label: "Sample" },
         ]}
       >
         {RADIUS_STEPS.map((base, index) => {
@@ -133,7 +133,7 @@ function Shapes() {
           { label: "Token" },
           { label: "Maps to" },
           { label: "Used by" },
-          { label: "Sample", hidden: true },
+          { label: "Sample" },
         ]}
       >
         {SHAPE_TOKEN_NAMES.map((token) => (

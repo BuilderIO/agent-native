@@ -1,5 +1,7 @@
 import { at } from "./at.js";
+import { COMPONENTS_FILE, readSwitchComponent } from "./component-inputs.js";
 import { flattenTokens, TokenError, TokenReader } from "./dtcg.js";
+import componentsFile from "./files/components.tokens.json" with { type: "json" };
 import foundationsFile from "./files/foundations.tokens.json" with { type: "json" };
 import paletteFile from "./files/palette.tokens.json" with { type: "json" };
 import textStylesFile from "./files/text-styles.tokens.json" with { type: "json" };
@@ -48,6 +50,7 @@ export type TokenFiles = Readonly<Record<string, unknown>>;
 export const TOKEN_FILES: TokenFiles = {
   "foundations.tokens.json": foundationsFile,
   "palette.tokens.json": paletteFile,
+  [COMPONENTS_FILE]: componentsFile,
   "text-styles.tokens.json": textStylesFile,
   "themes/agent-native.light.tokens.json": agentNativeLight,
   "themes/agent-native.dark.tokens.json": agentNativeDark,
@@ -124,24 +127,24 @@ const FONT_WEIGHT_NAMES = [
   "light",
   "regular",
   "medium",
+  "strong",
   "semibold",
   "bold",
 ] as const;
 const FONT_FAMILY_NAMES = ["sans", "heading", "mono", "wordmark"] as const;
 
-type TextStyleGroup = (typeof textStylesFile)["text-style"];
-
-/** A text style's name, from the keys of `text-styles.tokens.json`. */
-export type TextStyleName = keyof TextStyleGroup;
-
-function isTextStyleName(name: string): name is TextStyleName {
+function isTextStyleName(
+  name: string,
+): name is keyof (typeof textStylesFile)["text-style"] {
   return Object.hasOwn(textStylesFile["text-style"], name);
 }
 
 /** Each text style's name, in the order the file lists them. */
-export const TEXT_STYLE_NAMES: readonly TextStyleName[] = Object.keys(
-  textStylesFile["text-style"],
-).filter(isTextStyleName);
+export const TEXT_STYLE_NAMES = Object.freeze(
+  Object.keys(textStylesFile["text-style"]).filter(isTextStyleName),
+);
+
+export type TextStyleName = (typeof TEXT_STYLE_NAMES)[number];
 
 export type FontWeightName = (typeof FONT_WEIGHT_NAMES)[number];
 export type FontFamilyName = (typeof FONT_FAMILY_NAMES)[number];
@@ -361,6 +364,7 @@ export function readTokenFiles(files: TokenFiles) {
   const foundations = readFoundations(files);
   return {
     foundations,
+    switchCssInputs: readSwitchComponent(file(files, COMPONENTS_FILE)).inputs,
     textStyles: readTextStyles(
       files,
       new Set(foundations.typeRamp.map(({ step }) => step)),

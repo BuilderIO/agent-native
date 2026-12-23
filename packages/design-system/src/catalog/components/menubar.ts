@@ -4,10 +4,12 @@ import {
   highContrastProp,
   variantProp,
 } from "../props.js";
+import { menuSizeProp } from "./menu.js";
 
 /** The popup: its rows' size and how the highlighted row is filled. */
 export const menubarPopupProps = {
-  variant: variantProp(["solid", "soft"], "soft"),
+  size: menuSizeProp,
+  variant: variantProp(["solid", "soft"], "solid"),
   color: popupColorProp,
   highContrast: highContrastProp,
 } as const;

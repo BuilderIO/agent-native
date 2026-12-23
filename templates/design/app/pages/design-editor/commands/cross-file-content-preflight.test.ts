@@ -18,7 +18,12 @@ import { runLayerMove, type LayerMoveArgs } from "./layer-move";
 import { runLayerMoveToScreen } from "./layer-move-to-screen";
 import { runOverviewPrimitiveReparent } from "./overview-primitive-reparent";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn(), message: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn(), message: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const SOURCE_ID = "alpine-source";
 const TARGET_ID = "plain-target";

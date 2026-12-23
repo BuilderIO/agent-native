@@ -1,4 +1,4 @@
-import type { ColorMode } from "@shared/color-spaces";
+import type { ColorMode } from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import { rgbaToHex, type RgbaColor } from "@shared/color-utils";
 
 /** Hex, RGB, HSL, HSB, Display P3, OKLCH: the one mode select. */

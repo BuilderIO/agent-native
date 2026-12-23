@@ -8,6 +8,7 @@ import { writeAppState } from "@agent-native/core/application-state";
 import {
   AGENT_CLIENT_ID,
   applyText,
+  CollabWriteBusyError,
   hasCollabState,
   loadAwarenessRowsStrict,
   seedFromText,
@@ -38,6 +39,7 @@ import {
 } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   componentDeletionGeometrySchema,
   type ComponentDeletionGeometry,
@@ -51,6 +53,7 @@ import {
   withSourceFileWriteLock,
 } from "../source-workspace.js";
 import { withServerOwnedTweakSelectionsRevisionJson } from "./design-data-mutation.js";
+import { recordFrameElementEdits } from "./frame-element-edits.js";
 import {
   firstRow,
   visualEditCapabilityDesignScope,
@@ -107,6 +110,7 @@ export interface DesignVersionListEntry {
   createdAt: string | null;
   source: "chat" | "editor" | "legacy";
   fileCount: number;
+  screenCount: number;
   chatContext: DesignVersionChatContext | null;
   editable: boolean;
 }
@@ -1711,6 +1715,25 @@ export async function listDesignVersions(
   const rowsById = new Map(
     [...rows, ...beginningRows].map((row) => [row.id, row]),
   );
+  const versionsWithBoard = new Set(
+    rowsById.size
+      ? (
+          await db
+            .select({ versionId: schema.designVersionFiles.versionId })
+            .from(schema.designVersionFiles)
+            .where(
+              and(
+                eq(schema.designVersionFiles.designId, designId),
+                inArray(schema.designVersionFiles.versionId, [
+                  ...rowsById.keys(),
+                ]),
+                eq(schema.designVersionFiles.entryKind, FILE_ENTRY),
+                eq(schema.designVersionFiles.filename, BOARD_FILENAME),
+              ),
+            )
+        ).map((row) => row.versionId)
+      : [],
+  );
 
   const regular: DesignVersionListEntry[] = [];
   const chat = new Map<string, DesignVersionListEntry>();
@@ -1736,6 +1759,10 @@ export async function listDesignVersions(
             ? "chat"
             : "legacy",
       fileCount: row.fileCount ?? 0,
+      screenCount: Math.max(
+        0,
+        (row.fileCount ?? 0) - (versionsWithBoard.has(row.id) ? 1 : 0),
+      ),
       chatContext: chatContext ?? null,
       editable: Boolean(chatContext),
     };
@@ -1792,6 +1819,18 @@ interface RestoreFile {
   filename: string;
   fileType: string;
   content: string;
+}
+
+async function writeRestoredText(fileId: string, text: string): Promise<void> {
+  try {
+    await applyText(fileId, text, "content", "restore");
+  } catch (error) {
+    if (!(error instanceof CollabWriteBusyError)) throw error;
+    await new Promise((resolve) =>
+      setTimeout(resolve, 250 + Math.random() * 500),
+    );
+    await applyText(fileId, text, "content", "restore");
+  }
 }
 
 export async function restoreDesignVersion(args: {
@@ -1898,18 +1937,59 @@ export async function restoreDesignVersion(args: {
           );
           const claimedIds = new Set<string>();
           const restoreFiles: RestoreFile[] = [];
-
-          for (const targetFile of target.files) {
-            const byId = targetFile.id
+          const matches = target.files.map((targetFile) => ({
+            targetFile,
+            existing: targetFile.id
               ? currentById.get(targetFile.id)
-              : undefined;
-            const byFilename = currentByFilename.get(targetFile.filename);
-            if (byId && byFilename && byId.id !== byFilename.id) {
+              : currentByFilename.get(targetFile.filename),
+          }));
+          const matchedIds = new Set(
+            matches.flatMap(({ existing }) => (existing ? [existing.id] : [])),
+          );
+
+          for (const currentFile of lockedFiles) {
+            if (matchedIds.has(currentFile.id)) continue;
+            const deleteResult = await tx
+              .delete(schema.designFiles)
+              .where(designFileRevisionWhere(currentFile));
+            const affected = affectedRowCount(deleteResult);
+            if (affected === 0) {
               throw new DesignVersionRestoreConflictError(
-                `Design version has conflicting identity for "${targetFile.filename}".`,
+                "A design file changed while history was being restored. Refresh and try again.",
               );
             }
-            const existing = byId ?? byFilename;
+            if (affected === undefined) {
+              const confirmed = firstRow(
+                await tx
+                  .select({ id: schema.designFiles.id })
+                  .from(schema.designFiles)
+                  .where(eq(schema.designFiles.id, currentFile.id))
+                  .limit(1),
+              );
+              if (confirmed) {
+                throw new DesignVersionRestoreConflictError(
+                  "A design file changed while history was being restored. Refresh and try again.",
+                );
+              }
+            }
+          }
+
+          for (const { targetFile, existing } of matches) {
+            if (!existing || existing.filename === targetFile.filename) {
+              continue;
+            }
+            const parkResult = await tx
+              .update(schema.designFiles)
+              .set({ filename: `.restoring-${existing.id}` })
+              .where(designFileRevisionWhere(existing));
+            if (affectedRowCount(parkResult) === 0) {
+              throw new DesignVersionRestoreConflictError(
+                "A design file changed while history was being restored. Refresh and try again.",
+              );
+            }
+          }
+
+          for (const { targetFile, existing } of matches) {
             let id = existing?.id ?? targetFile.id ?? nanoid();
             if (claimedIds.has(id)) {
               throw new DesignVersionRestoreConflictError(
@@ -1956,6 +2036,12 @@ export async function restoreDesignVersion(args: {
                   "A design file changed while history was being restored. Refresh and try again.",
                 );
               }
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: id,
+                before: existing.content,
+                after: restored.content,
+              });
               if (affected === undefined) {
                 const confirmed = firstRow(
                   await tx
@@ -1994,33 +2080,12 @@ export async function restoreDesignVersion(args: {
                 createdAt: targetFile.createdAt ?? updatedAt,
                 updatedAt,
               });
-            }
-          }
-
-          for (const currentFile of lockedFiles) {
-            if (claimedIds.has(currentFile.id)) continue;
-            const deleteResult = await tx
-              .delete(schema.designFiles)
-              .where(designFileRevisionWhere(currentFile));
-            const affected = affectedRowCount(deleteResult);
-            if (affected === 0) {
-              throw new DesignVersionRestoreConflictError(
-                "A design file changed while history was being restored. Refresh and try again.",
-              );
-            }
-            if (affected === undefined) {
-              const confirmed = firstRow(
-                await tx
-                  .select({ id: schema.designFiles.id })
-                  .from(schema.designFiles)
-                  .where(eq(schema.designFiles.id, currentFile.id))
-                  .limit(1),
-              );
-              if (confirmed) {
-                throw new DesignVersionRestoreConflictError(
-                  "A design file changed while history was being restored. Refresh and try again.",
-                );
-              }
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: restored.id,
+                before: "",
+                after: restored.content,
+              });
             }
           }
 
@@ -2083,28 +2148,26 @@ export async function restoreDesignVersion(args: {
     );
 
     const pending: string[] = [];
-    await Promise.all([
-      ...result.restore.files.map(async (file) => {
-        try {
-          if (await hasCollabState(file.id)) {
-            await applyText(file.id, file.content, "content", "restore");
-          } else {
-            await seedFromText(file.id, file.content);
-          }
-        } catch {
-          pending.push(file.id);
+    for (const file of result.restore.files) {
+      try {
+        if (await hasCollabState(file.id)) {
+          await writeRestoredText(file.id, file.content);
+        } else {
+          await seedFromText(file.id, file.content);
         }
-      }),
-      ...result.restore.deletedFileIds.map(async (fileId) => {
-        try {
-          if (await hasCollabState(fileId)) {
-            await applyText(fileId, "", "content", "restore");
-          }
-        } catch {
-          pending.push(fileId);
+      } catch {
+        pending.push(file.id);
+      }
+    }
+    for (const fileId of result.restore.deletedFileIds) {
+      try {
+        if (await hasCollabState(fileId)) {
+          await writeRestoredText(fileId, "");
         }
-      }),
-    ]);
+      } catch {
+        pending.push(fileId);
+      }
+    }
 
     if (pending.length > 0) {
       throw new DesignVersionRestoreConflictError(

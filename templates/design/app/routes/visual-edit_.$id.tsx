@@ -14,6 +14,10 @@ export function loader({ params, request }: LoaderFunctionArgs) {
   return loadPublicDesignMeta(params.id, request.url);
 }
 
+export function clientLoader() {
+  return { resource: null, origin: "", basePath: "" };
+}
+
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   designResourceMeta(
     loaderData,

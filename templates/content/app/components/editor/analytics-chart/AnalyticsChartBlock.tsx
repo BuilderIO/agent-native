@@ -5,7 +5,7 @@ import type {
   BlockSpec,
 } from "@agent-native/core/blocks/server";
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
+import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { analyticsCaptureRecords } from "@agent-native/core/shared";
 import { DashboardPanelChart } from "@agent-native/toolkit/app/dashboard-charts/DashboardPanelChart";
@@ -20,17 +20,19 @@ import { IconChartLine, IconRefresh } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { useChatMedia } from "@/components/editor/chat-media";
 import { Button } from "@/components/ui/button";
 import { SourceEmbedFrame } from "@/components/ui/source-embed-frame";
+
+import {
+  captureAnalyticsChartRefresh,
+  useAnalyticsChartAutoRefresh,
+} from "./analytics-chart-auto-refresh";
 
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;
   canEdit?: boolean;
 };
-
-type CaptureResult =
-  | { status: "captured"; chart: AnalyticsChartData }
-  | { status: "needs_confirmation"; chart: AnalyticsChartData };
 
 const STATUS_STALE_MS = 5 * 60_000;
 
@@ -77,6 +79,8 @@ function AnalyticsChartView({
 }) {
   const t = useT();
   const { locale } = useLocale();
+  // A page shown in a chat sends no events of its own.
+  const tracks = useChatMedia() === null;
   const copiedOn = useMemo(() => {
     const date = new Date(data.capturedAt);
     return Number.isNaN(date.getTime())
@@ -102,10 +106,13 @@ function AnalyticsChartView({
       meta={meta}
       href={data.panel.url}
       openLabel={t("analyticsChart.openInAnalytics")}
-      onOpen={() =>
-        trackEvent("analytics_chart_opened", {
-          panel_type: data.panel.type,
-        })
+      onOpen={
+        tracks
+          ? () =>
+              trackEvent("analytics_chart_opened", {
+                panel_type: data.panel.type,
+              })
+          : undefined
       }
       actions={actions}
       notice={
@@ -135,7 +142,7 @@ function AnalyticsChartRead({ data }: BlockReadProps<AnalyticsChartData>) {
 function usePanelStatus(
   documentId: string | null | undefined,
   data: AnalyticsChartData,
-): "changed" | "gone" | null {
+): "unchanged" | "changed" | "gone" | null {
   const query = useActionQuery(
     "get-analytics-chart-status",
     {
@@ -162,7 +169,7 @@ function usePanelStatus(
   );
   if (!panel) return null;
   if (panel.fingerprint === null) return "gone";
-  return panel.fingerprint !== data.panel.fingerprint ? "changed" : null;
+  return panel.fingerprint !== data.panel.fingerprint ? "changed" : "unchanged";
 }
 
 function AnalyticsChartEdit(props: BlockEditProps<AnalyticsChartData>) {
@@ -181,23 +188,28 @@ function AnalyticsChartEditor({
   ctx,
 }: BlockEditProps<AnalyticsChartData>) {
   const t = useT();
-  const { documentId } = ctx as ContentBlockRenderContext;
+  const { documentId, canEdit } = ctx as ContentBlockRenderContext;
   const [refreshing, setRefreshing] = useState(false);
   const status = usePanelStatus(documentId, data);
+  useAnalyticsChartAutoRefresh({
+    documentId,
+    blockId,
+    data,
+    enabled:
+      canEdit === true && (status === "unchanged" || status === "changed"),
+    onChange,
+  });
 
   const refresh = async (acknowledgeWiderAudience = false) => {
     if (!documentId || refreshing) return;
     setRefreshing(true);
     try {
-      const result = (await callAction("capture-analytics-chart", {
+      const result = await captureAnalyticsChartRefresh({
         documentId,
-        dashboardId: data.dashboard.id,
-        panelId: data.panel.id,
-        filters: data.filters,
-        purpose: "refresh",
         blockId,
-        ...(acknowledgeWiderAudience ? { acknowledgeWiderAudience } : {}),
-      })) as CaptureResult;
+        data,
+        acknowledgeWiderAudience,
+      });
       if (result.status === "needs_confirmation") {
         toast.warning(
           t("analyticsChart.confirmWider", {

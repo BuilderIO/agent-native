@@ -38,6 +38,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
+  mcpTool: "search",
   run: async (args) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) {

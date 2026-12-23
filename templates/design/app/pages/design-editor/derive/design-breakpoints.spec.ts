@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  applyOptimisticBreakpointAdd,
-  applyOptimisticBreakpointRemove,
-  deriveDesignBreakpoints,
-} from "./design-breakpoints";
+import { deriveDesignBreakpoints } from "./design-breakpoints";
 
 describe("deriveDesignBreakpoints", () => {
   it("sorts by width and buckets unlabelled widths", () => {
@@ -44,58 +40,34 @@ describe("deriveDesignBreakpoints", () => {
   });
 
   it("returns an empty list for missing or malformed sets", () => {
-    expect(deriveDesignBreakpoints({})).toEqual([]);
-    expect(deriveDesignBreakpoints({ breakpointSet: [] })).toEqual([]);
-    expect(deriveDesignBreakpoints({ breakpointSet: { id: "x" } })).toEqual([]);
+    const missing = deriveDesignBreakpoints({});
+    expect(missing).toEqual([]);
+    expect(deriveDesignBreakpoints({ breakpointSet: [] })).toBe(missing);
+    expect(deriveDesignBreakpoints({ breakpointSet: { id: "x" } })).toBe(
+      missing,
+    );
   });
-});
 
-describe("optimistic breakpoint set patches", () => {
-  it("adds a sorted breakpoint and is a no-op for duplicate widths", () => {
-    const base = {
-      breakpointSet: {
-        id: "set",
-        breakpoints: [
-          { id: "m", label: "Mobile", widthPx: 390, prefix: "base" },
-        ],
-      },
-    };
-    const added = applyOptimisticBreakpointAdd(base, {
-      id: "t",
-      label: "Tablet",
-      widthPx: 768,
-    });
+  it("drops invalid widths, blank ids, and duplicates while trimming labels", () => {
     expect(
-      (added.breakpointSet as { breakpoints: Array<{ widthPx: number }> })
-        .breakpoints,
-    ).toEqual([
-      expect.objectContaining({ id: "m", widthPx: 390 }),
-      expect.objectContaining({ id: "t", widthPx: 768, label: "Tablet" }),
-    ]);
-    expect(
-      applyOptimisticBreakpointAdd(added, {
-        id: "dup",
-        label: "Tablet",
-        widthPx: 768,
+      deriveDesignBreakpoints({
+        breakpointSet: {
+          id: "set",
+          breakpoints: [
+            { id: "  ", widthPx: 640, label: "Blank id" },
+            { id: "zero", widthPx: 0, label: "Zero" },
+            { id: "neg", widthPx: -390, label: "Negative" },
+            { id: "m", widthPx: 390, label: "  Phone  " },
+            { id: "m", widthPx: 810, label: "Duplicate id" },
+            { id: "m-dup-width", widthPx: 390, label: "Duplicate width" },
+            { id: "t", widthPx: 810, label: "Tablet" },
+          ],
+        },
       }),
-    ).toBe(added);
+    ).toEqual([
+      { id: "m", widthPx: 390, label: "Phone" },
+      { id: "t", widthPx: 810, label: "Tablet" },
+    ]);
   });
-
-  it("removes by id and is a no-op for unknown ids", () => {
-    const base = {
-      breakpointSet: {
-        id: "set",
-        breakpoints: [
-          { id: "m", label: "Mobile", widthPx: 390 },
-          { id: "t", label: "Tablet", widthPx: 768 },
-        ],
-      },
-    };
-    const removed = applyOptimisticBreakpointRemove(base, "t");
-    expect(
-      (removed.breakpointSet as { breakpoints: Array<{ id: string }> })
-        .breakpoints,
-    ).toEqual([expect.objectContaining({ id: "m" })]);
-    expect(applyOptimisticBreakpointRemove(removed, "missing")).toBe(removed);
-  });
+  // oracle-change: optimistic breakpoint add/remove patches were removed with their actions
 });

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#fc97cf"/><stop offset="50%" stop-color="#cb52af"/><stop offset="100%" stop-color="#58218e"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop offset="0%" stop-color="#b9ffff"/><stop offset="50%" stop-color="#55ded9"/><stop offset="100%" stop-color="#159dd6"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path fill="#70257e" d="M7 39L30 26L57 36L57 41L32 56L7 45Z"/>
+  <path fill="url(#gold)" d="M7 39L30 26L57 36L32 51Z"/>
+  <path fill="#269dcb" d="M7 28L30 15L57 25V30L32 45L7 34Z"/>
+  <path fill="url(#glass)" d="M7 28L30 15L57 25L32 40Z"/>
+  <path fill="url(#paper)" d="M7 19L30 6L57 16L32 31Z"/>
+  <circle cx="32" cy="18" r="6" fill="#de5e9f"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

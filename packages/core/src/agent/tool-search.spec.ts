@@ -222,6 +222,62 @@ describe("tool-search", () => {
     );
   });
 
+  it("keeps callable names within the chat fallback limit and fills remaining slots by task", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        "read-item": action("Open one item"),
+        "list-projects": action("List projects"),
+        archive: action("Archive older projects"),
+      },
+      {
+        task: "list projects",
+        names: [" READ-item ", "read-item"],
+        limit: 2,
+      },
+      {},
+      { caller: "tool" },
+    );
+    expect(result).toMatchObject({
+      ranking: "bm25",
+      status: "unavailable",
+      recommendations: [{ name: "read-item" }, { name: "list-projects" }],
+    });
+    expect(extractToolSearchResultNames(result)).toEqual([
+      "list-projects",
+      "read-item",
+    ]);
+    expect(result.message).not.toContain("ignores");
+  });
+
+  it("skips ambiguous and ineligible names before applying the chat fallback limit", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        find: action("Look up an item"),
+        Find: action("Look up a folder"),
+        hidden: {
+          ...action("Hidden"),
+          agentDiscoveryAvailable: async () => false,
+        },
+        blocked: { ...action("Blocked"), allowInPlanMode: false },
+        edit: { ...action("Edit"), readOnly: false },
+        inspect: action("Inspect an item"),
+        list: action("List projects"),
+      },
+      {
+        task: "projects",
+        names: ["find", "hidden", "blocked", "edit", "missing", "inspect"],
+        readOnlyOnly: true,
+        limit: 1,
+      },
+      { taskRank: async () => ({ status: "failed", ids: [] }) },
+      { caller: "tool" },
+    );
+    expect(result.recommendations?.map((item) => item.name)).toEqual([
+      "inspect",
+    ]);
+    expect(extractToolSearchResultNames(result)).toEqual(["inspect"]);
+  });
+
   it("reports when task mode cannot load explicit names in the same call", async () => {
     const result = await searchToolRegistryForRequest(
       { one: action("one") },
@@ -313,6 +369,60 @@ describe("tool-search", () => {
     vi.unstubAllEnvs();
   });
 
+  it("loads exactly the named tools when the whole query is known action names", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "get-project": action("Get one project by id"),
+      "list-project-members": action("List project members"),
+      "archive-project": action("Archive a project"),
+    };
+    for (const query of [
+      "list-projects, get-project",
+      "list-projects get-project",
+      "LIST-PROJECTS,get-project",
+    ]) {
+      const result = searchToolRegistry(registry, { query });
+      expect(result.results.map((r) => r.name).sort()).toEqual([
+        "get-project",
+        "list-projects",
+      ]);
+    }
+    const viaQueries = searchToolRegistry(registry, {
+      queries: ["list-projects", "get-project"],
+    });
+    expect(viaQueries.results.map((r) => r.name).sort()).toEqual([
+      "get-project",
+      "list-projects",
+    ]);
+  });
+
+  it("falls back to fuzzy search when any word is not a known action name", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "get-project": action("Get one project by id"),
+      "archive-project": action("Archive a project"),
+    };
+    const result = searchToolRegistry(registry, {
+      query: "list-projects, project",
+    });
+    expect(result.results.map((r) => r.name)).toContain("archive-project");
+  });
+
+  it("still applies the read-only filter to an exact-name query", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "delete-project": {
+        ...action("Delete a project"),
+        readOnly: false,
+      } as ActionEntry,
+    };
+    const result = searchToolRegistry(registry, {
+      query: "list-projects, delete-project",
+      readOnlyOnly: true,
+    });
+    expect(result.results.map((r) => r.name)).toEqual(["list-projects"]);
+  });
+
   it("searches action names, descriptions, and parameter metadata", () => {
     const registry = {
       "send-email": action(
@@ -393,6 +503,34 @@ describe("tool-search", () => {
       enabled.results.map((result: { name: string }) => result.name),
     ).toEqual(["list-context-packs", "read-context-source"]);
     expect(available).toHaveBeenCalledOnce();
+  });
+
+  it("hides ranking metadata from agent task searches but keeps it for MCP", async () => {
+    const registry = {
+      "manage-builder-connection": action("Manage the Builder connection"),
+      "list-events": action("List calendar events"),
+    };
+    const toolSearch = createToolSearchEntry(() => registry, {
+      taskRank: async () => ({ status: "unavailable", ids: [] }),
+    });
+    const args = { task: "How can i connect to builder internal" };
+
+    const agent = await toolSearch.run(args, { caller: "tool" });
+    for (const key of ["ranking", "status", "recommendations"]) {
+      expect(agent).not.toHaveProperty(key);
+    }
+    expect(
+      agent.results.map((result: { name: string }) => result.name),
+    ).toEqual(["manage-builder-connection"]);
+
+    const mcp = await toolSearch.run(args, { caller: "mcp" });
+    expect(mcp).toMatchObject({
+      ranking: "bm25",
+      status: "unavailable",
+      recommendations: [{ name: "manage-builder-connection" }],
+    });
+    const { ranking, status, recommendations, ...discovery } = mcp;
+    expect(discovery).toEqual(agent);
   });
 
   it("filters gated actions from request tools and rebinds tool-search", async () => {

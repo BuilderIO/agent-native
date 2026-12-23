@@ -18,19 +18,6 @@ beforeEach(() => {
   parse.mockClear();
 });
 
-it("parses a screen's runtime scripts once however often its editor mounts", () => {
-  const screen = ensureNativeShaderRuntime(
-    "<!DOCTYPE html><html><body><main>Board</main></body></html>",
-  );
-  parse.mockClear();
-
-  for (let mount = 0; mount < 3; mount += 1) {
-    expect(ensureNativeShaderRuntime((" " + screen).slice(1))).toBe(screen);
-  }
-
-  expect(parse).toHaveBeenCalledTimes(1);
-});
-
 it("parses a changed screen again", () => {
   const screen = ensureNativeShaderRuntime(
     "<!DOCTYPE html><html><body><main>Board</main></body></html>",
@@ -42,4 +29,16 @@ it("parses a changed screen again", () => {
     NATIVE_SHADER_RUNTIME_SOURCE,
   );
   expect(parse).toHaveBeenCalledTimes(1);
+});
+
+it("does not parse a screen that only carries the legacy runtime marker", () => {
+  const legacy =
+    '<!DOCTYPE html><html><body><script data-agent-native-shader-runtime data-runtime-version="1">1</script></body></html>';
+  parse.mockClear();
+
+  const prepared = ensureNativeShaderRuntime(legacy);
+
+  expect(parse).not.toHaveBeenCalled();
+  expect(prepared).toContain(NATIVE_SHADER_RUNTIME_SOURCE);
+  expect(prepared).toContain(legacy.slice(0, legacy.indexOf("</body>")));
 });

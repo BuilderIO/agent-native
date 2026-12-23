@@ -3,10 +3,10 @@ import type {
   BlockSpec,
 } from "@agent-native/core/blocks/server";
 import { useT } from "@agent-native/core/client/i18n";
-import type { LinkSummaryApp } from "@agent-native/core/shared";
 import {
   linkCardBlockConfig,
   readLinkCardData,
+  type LinkCardApp,
   type LinkCardData,
 } from "@shared/link-card-block";
 import {
@@ -19,9 +19,9 @@ import { useMemo } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 
-import { useLinkSummary } from "./use-link-summary";
+import { useLinkSummary, type LinkSummaryState } from "./use-link-summary";
 
-export const LINK_CARD_APP_NAMES: Record<LinkSummaryApp, string> = {
+export const LINK_CARD_APP_NAMES: Record<LinkCardApp, string> = {
   design: "Design",
   slides: "Slides",
   clips: "Clips",
@@ -40,8 +40,18 @@ export function linkCardDisplayUrl(url: string): string {
 }
 
 export function LinkCardView({ data }: { data: LinkCardData }) {
-  const t = useT();
   const summary = useLinkSummary(data.url);
+  return <LinkCardFace data={data} summary={summary} />;
+}
+
+function LinkCardFace({
+  data,
+  summary,
+}: {
+  data: LinkCardData;
+  summary: LinkSummaryState;
+}) {
+  const t = useT();
   const app = LINK_CARD_APP_NAMES[data.app];
   const Icon = APP_ICONS[data.app];
   const link = linkCardDisplayUrl(data.url);
@@ -97,6 +107,15 @@ function LinkCardRead({ data }: BlockReadProps<LinkCardData>) {
   const card = useMemo(() => readLinkCardData(data), [data]);
   return card ? (
     <LinkCardView data={card} />
+  ) : (
+    <UnreadableLinkCard data={data} />
+  );
+}
+
+export function SavedLinkCardRead({ data }: BlockReadProps<LinkCardData>) {
+  const card = useMemo(() => readLinkCardData(data), [data]);
+  return card ? (
+    <LinkCardFace data={card} summary={{ state: "untitled" }} />
   ) : (
     <UnreadableLinkCard data={data} />
   );

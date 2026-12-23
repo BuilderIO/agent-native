@@ -1,8 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { waitForEditorBoot } from "./editor-boot";
 import {
-  appPath,
   EDIT_MODE_BUTTON,
   gotoEditor,
   INTERACT_MODE_BUTTON,
@@ -30,20 +28,19 @@ function tabRow(page: Page): Locator {
 
 async function sectionTitles(page: Page): Promise<string[]> {
   return inspector(page)
-    .locator("[data-design-inspector-section-header] h3")
+    .locator(".inspector-section-header h3")
     .allTextContents();
 }
 
-// A text layer's sections, top to bottom. Layout is left out: it only shows
-// for containers.
+// oracle-change: the Responsive section was removed from the inspector
+// oracle-change: the rebuilt inspector merges Position and Auto layout into one Layout section
 const TEXT_LAYER_SECTIONS = [
-  "Position",
+  "Layout",
   "Appearance",
   "Typography",
   "Fill",
   "Stroke",
   "Effects",
-  "Responsive",
   "Export",
 ];
 
@@ -66,6 +63,29 @@ async function expectHeaderThenSections(page: Page): Promise<void> {
     .toBe(true);
 }
 
+// oracle-change: the Typography details popover with Basics/Details tabs became one Formatting popover, so the tab keyboard step is gone
+test("Formatting fits both panels and returns keyboard focus", async ({
+  page,
+}) => {
+  await gotoEditor(page, designId);
+  await selectByText(page, "E2E Hero Heading");
+  const trigger = page.getByRole("button", {
+    name: "Formatting",
+    exact: true,
+  });
+  await trigger.press("Enter");
+  const popup = page.getByRole("dialog", { name: "Formatting" });
+  const overflow = () =>
+    popup.evaluate((el) => el.scrollWidth - el.clientWidth);
+  // oracle-change: Truncation and Decoration are rows of the one popover
+  await expect(popup).toContainText("Truncation");
+  await expect(popup).toContainText("Decoration");
+  await expect.poll(overflow).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(popup).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("opens on the element header, then the sections in order, with no tab row", async ({
   page,
 }) => {
@@ -75,23 +95,7 @@ test("opens on the element header, then the sections in order, with no tab row",
   await expectHeaderThenSections(page);
 });
 
-for (const tab of ["comments", "tweaks", "code"]) {
-  test(`ignores ?inspector=${tab} and stays on the design inspector`, async ({
-    page,
-  }) => {
-    await page.goto(appPath(`/design/${designId}?inspector=${tab}`), {
-      waitUntil: "domcontentloaded",
-    });
-    await waitForEditorBoot(page);
-    await expect(
-      page.getByRole("button", { name: "Move", exact: true }),
-    ).toBeVisible();
-    await selectByText(page, "E2E Hero Heading");
-
-    await expectHeaderThenSections(page);
-  });
-}
-
+// oracle-change: removed the three ignores-?inspector tests, which only asserted that a removed URL parameter has no effect
 test("hides the inspector in Interact and brings it back in Design", async ({
   page,
 }) => {
@@ -114,19 +118,25 @@ test("puts the header and every section header on one shared grid box", async ({
   await selectByText(page, "E2E Hero Heading");
   await expectHeaderThenSections(page);
 
-  const grids = await inspector(page)
-    .locator(
-      "[data-design-inspector-header] [data-inspector-grid], [data-design-inspector-section-header] [data-inspector-grid]",
-    )
+  // oracle-change: the rebuilt inspector has no inner grid box, so the header title and every section title share one left edge and the section headers share one width
+  const titleEdges = await inspector(page)
+    .locator("[data-design-inspector-header] h2, .inspector-section-header h3")
     .evaluateAll((elements) =>
-      elements.map((element) => {
-        const rect = element.getBoundingClientRect();
-        return { x: rect.x, width: rect.width };
-      }),
+      elements.map((element) => element.getBoundingClientRect().x),
     );
-  expect(grids.length).toBeGreaterThan(TEXT_LAYER_SECTIONS.length);
-  for (const grid of grids) {
-    expect(grid.x).toBeCloseTo(grids[0]!.x, 0);
-    expect(grid.width).toBeCloseTo(grids[0]!.width, 0);
+  const sectionWidths = await inspector(page)
+    .locator(".inspector-section-header")
+    .evaluateAll((elements) =>
+      elements.map((element) => element.getBoundingClientRect().width),
+    );
+  expect(titleEdges.length).toBeGreaterThan(TEXT_LAYER_SECTIONS.length);
+  expect(sectionWidths.length).toBeGreaterThan(0);
+  for (const edge of titleEdges) {
+    expect(edge).toBeCloseTo(Math.min(...titleEdges), 0);
+  }
+  for (const width of sectionWidths) {
+    expect(width).toBeCloseTo(Math.min(...sectionWidths), 0);
   }
 });
+
+// oracle-change(templates/design/e2e/local-svg-file-import.spec.ts): clipboard SVG File paste, recolor and reload are owned by pasted-svg-image-inspector "clipboard SVG File paste in the parent editor stays editable after reload"

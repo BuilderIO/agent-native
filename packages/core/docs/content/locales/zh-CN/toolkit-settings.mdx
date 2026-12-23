@@ -27,7 +27,7 @@ description: "每个应用都提供一个可搜索的设置页面，包含相同
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
 | 账户     | 个人资料（`profile`）、偏好设置（`preferences`）、安全（`security`）                                                                       | 所有人         |
 | 连接     | 集成（`integrations`，其中 Builder 的页面为 `integrations/builder`）、API 密钥（`api-keys`）                                               | 所有人         |
-| 代理     | 模型（`model`）、说明（`instructions`）、记忆（`memory`）、技能（`skills`）、文件（`files`）、子代理（`sub-agents`）                       | 所有人         |
+| 代理     | 模型（`model`）、审批（`approvals`）、说明（`instructions`）、记忆（`memory`）、技能（`skills`）、文件（`files`）、子代理（`sub-agents`）  | 所有人         |
 | 组织     | 常规（`org`）、成员（`members`）、用量（`usage`）                                                                                          | 所有人         |
 | 组织     | 身份验证（`auth`）、应用（`apps`）、基础设施（`infra`）、审计日志（`audit`）                                                               | 所有者和管理员 |
 | 应用名称 | 常规（`app`）、通知（`notifications`）、自动化（`automations`）、频道（`channels`）、MCP 服务器（`mcp`）、创意上下文（`creative-context`） | 所有人         |
@@ -170,6 +170,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 | 共享 A2A 密钥、删除组织                               | 否               | 否                                              | 是           |
 
 所有者和管理员优先使用组织的提供方密钥和 Builder.io 连接，自己的作为备用；成员优先使用自己的。保存密钥时，所有者和管理员默认保存为组织级，也可以选择**个人**；成员保存为个人。
+
+### 从你自己的界面连接 Builder.io {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` 中的 `useBuilderStatus` 和 `useBuilderConnectFlow` 可以让应用在自己的界面上放置 Builder.io 连接按钮。`useBuilderStatus` 返回是否已配置连接；`useBuilderConnectFlow` 返回 `start()`，调用后会打开连接弹窗。
+
+除非需要指定某个确切的连接，否则调用 `start()` 时不要传 `scope`。服务器会根据角色，按照上表进行选择：所有者和管理员为组织连接，成员为个人连接。所有者或管理员传入 `scope: "personal"` 会被拒绝。在每个用户都拥有单人组织的应用中，每个用户都是所有者，因此省略 `scope`，每个用户的连接就会成为其组织的连接。
 
 ## UX 标准 {#ux-standard}
 

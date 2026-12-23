@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "browser-element-picker",
+  "app": "t3",
+  "title": "Browser Element Picker",
+  "description": "Open the browser beside a T3 chat and select an element on the page. Its name appears in the composer so you can describe the change you want before sending.",
+  "summary": "Attach page elements to chat.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Select an element in the browser to attach it to your message as a removable chip. Its React source location is included when available."
+  }
+}

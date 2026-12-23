@@ -146,7 +146,7 @@ function inlineStyle(html: string, id: string): string {
 
 function selectedRowNodeId(page: Page) {
   return page
-    .locator('[role="treeitem"][aria-selected="true"] [data-layer-row-button]')
+    .locator('[role="treeitem"][aria-selected="true"][data-layer-row-button]')
     .getAttribute("data-layer-node-id");
 }
 

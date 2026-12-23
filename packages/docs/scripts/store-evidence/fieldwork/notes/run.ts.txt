@@ -1,0 +1,59 @@
+import {chromium} from 'playwright'
+import fs from 'node:fs'
+import {PNG} from 'pngjs'
+import {createHash} from 'node:crypto'
+const b=await chromium.launch({executablePath:process.env.CHROME,args:['--enable-unsafe-swiftshader']})
+const md=fs.readFileSync('fixture.md','utf8'),tasks=md.split('\n').filter(x=>x.startsWith('- ')).map(x=>x.slice(2))
+const k=process.argv[2],map=k==='memos'?{}:JSON.parse(fs.readFileSync(k+'.json','utf8')),url=k==='memos'?'http://127.0.0.1:18475/explore':Object.keys(map)[0]
+const runs=[]
+try{for(let i=1;i<=Number(process.argv[3]||5);i++){
+const p=await b.newPage({serviceWorkers:'block',viewport:{width:1440,height:900},locale:'en-US',timezoneId:'UTC'})
+p.setDefaultTimeout(12000)
+await p.route('**/*',async r=>{
+const u=r.request().url()
+if(k==='memos'&&new URL(u).origin===new URL(url).origin)return r.continue()
+const a=map[u];if(!a||r.request().method()!=='GET')return r.abort()
+const body=fs.readFileSync('assets/'+a.id)
+if(createHash('sha256').update(body).digest('hex')!==a.id)throw Error('hash')
+await r.fulfill({body,status:a.status,contentType:a.type})
+})
+const start=new Date().toISOString()
+let t=k==='memos'?performance.now():undefined,end,verified=''
+await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000})
+if(k==='memos'){
+await p.getByText(tasks[2],{exact:true}).first().waitFor();await p.getByText('Harbor survey',{exact:true}).first().waitFor();end=performance.now()
+verified='Heading and last checklist item visible on signed-out timeline'
+}
+if(k==='stack'){
+const ed=p.locator('pre[contenteditable=true]');await ed.waitFor();await p.getByText('Skip',{exact:true}).first().click();await p.waitForTimeout(1000)
+t=performance.now();await ed.click();await p.keyboard.press('ControlOrMeta+a');await p.waitForFunction(()=>getSelection().toString().includes('Welcome to StackEdit'));await p.keyboard.press('Backspace');await p.waitForFunction(()=>!document.querySelector('pre[contenteditable=true]').innerText.trim());await ed.evaluate((e,text)=>{const d=new DataTransfer();d.setData('text/plain',text);e.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))},md)
+await p.locator('h1').getByText('Harbor survey',{exact:true}).or(p.locator('h1').filter({hasText:'Harbor survey'})).first().waitFor()
+await p.locator('li').filter({hasText:tasks[2]}).first().waitFor();await p.locator('strong').filter({hasText:'08:30'}).first().waitFor();end=performance.now()
+verified='Preview heading, bold time and last list item visible'
+}
+if(k==='super'){
+await p.getByText('Add your first task',{exact:true}).first().waitFor();await p.waitForTimeout(800)
+for(const task of tasks){
+if(!await p.locator('textarea').first().isVisible())await p.keyboard.press('Shift+a')
+await p.locator('textarea').first().fill(task);await p.keyboard.press('Enter')
+await p.getByText(task,{exact:true}).first().waitFor()
+}
+await p.keyboard.press('Escape');await p.locator('textarea').first().waitFor({state:'hidden'})
+for(const task of tasks)await p.getByText(task,{exact:true}).first().waitFor()
+verified='All three task labels visible after closing composer'
+}
+if(k==='note'){
+await p.waitForSelector('canvas[width="1440"]',{timeout:60000});await p.waitForTimeout(2300)
+const clip={x:490,y:195,width:240,height:36}
+function ink(buf){const {data}=PNG.sync.read(buf);let n=0;for(let j=0;j<data.length;j+=4)if(data[j]<130)n++;return n}
+const deadline=Date.now()+12000;await p.mouse.click(307,224)
+while(ink(await p.screenshot({clip}))>100){if(Date.now()>deadline-4000)throw Error('blank title')}
+await p.keyboard.type('Harbor survey',{delay:35})
+let n=0;while((n=ink(await p.screenshot({clip})))<650){if(Date.now()>deadline)throw Error('title ink '+n)}
+await p.keyboard.press('Enter');verified='Blank then '+n+' dark title pixels. Inspect full PNG for exact text.'
+}
+await p.waitForTimeout(650);if(k==='stack'&&await p.locator('h1:visible').count()!==1)throw Error('multiple headings');if(process.env.PUBLISH){if(k==='super')await p.getByText('No thanks',{exact:true}).first().click();await p.mouse.move(1100,510);await p.waitForTimeout(5000);await p.screenshot({path:'publication/'+k+'.png'});await p.close();break}const path='images/'+k+'-'+i+'.png'
+await p.screenshot({path});await p.close()
+runs.push({i,start,...(end===undefined?{}:{ms:+(end-t).toFixed(2)}),verified,path});console.log(k,runs.at(-1))
+fs.writeFileSync(k+'-runs.json',JSON.stringify({k,url,browser:b.version(),node:process.version,runs},null,2))
+}}finally{await b.close()}

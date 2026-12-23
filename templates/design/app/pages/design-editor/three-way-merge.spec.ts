@@ -15,6 +15,57 @@ const BASE = [
 ].join("\n");
 
 describe("threeWayMergeContent", () => {
+  const label = '<span data-agent-native-node-id="caption">Before</span>';
+  const button = `<button data-agent-native-node-id="button">${label}<svg><path d="M0 0L9 9"/></svg></button>`;
+  const siblings = Array.from(
+    { length: 8 },
+    (_, i) =>
+      `<p data-agent-native-node-id="sibling-${i}">Unrelated sibling ${i}</p>`,
+  ).join("");
+  const render = (left: string, right: string) =>
+    `<html><body><section id="left">${left}</section>${siblings}<section id="right">${right}</section></body></html>`;
+  const original = render(button, "");
+  const moved = render("", button);
+  const editCaption = (html: string) =>
+    html.replace(">Before<", ">Changed by another editor<");
+
+  it.each([
+    ["undo", moved, original],
+    ["redo", original, moved],
+  ])(
+    "preserves the independently changed caption on reparent %s",
+    (_direction, base, mine) => {
+      expect(
+        threeWayMergeContent({ base, mine, theirs: editCaption(base) }),
+      ).toBe(editCaption(mine));
+    },
+  );
+
+  it.each([
+    [
+      "both editors changed the caption",
+      original.replace(">Before<", ">Local change<"),
+      editCaption(moved),
+    ],
+    [
+      "the destination caption ID is duplicated",
+      original.replace(label, label + label),
+      editCaption(moved),
+    ],
+    [
+      "new markup was inserted in the caption",
+      original,
+      moved.replace("Before", "<em>Changed</em>"),
+    ],
+    [
+      "the moved caption has different attributes",
+      original.replace("<span data-", '<span class="modified" data-'),
+      editCaption(moved),
+    ],
+  ])("refuses the move when %s", (_reason, mine, theirs) => {
+    expect(threeWayMergeContent({ base: moved, mine, theirs })).toBeNull();
+  });
+
   it("keeps both edits when they touch different elements", () => {
     const mine = BASE.replace("#6366f1", "#ff0000");
     const theirs = BASE.replace(

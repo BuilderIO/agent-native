@@ -10,16 +10,15 @@ import {
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { uploadedSkillSlug } from "../skill-upload.js";
-import { Button } from "../ui/button.js";
+import { Button } from "../ui/base-ui/button.js";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogHeader,
   DialogTitle,
-} from "../ui/dialog.js";
-import { Input } from "../ui/input.js";
-import { Label } from "../ui/label.js";
-import { Textarea } from "../ui/textarea.js";
+} from "../ui/base-ui/dialog.js";
+import { Input } from "../ui/base-ui/input.js";
+import { TextArea } from "../ui/base-ui/text-area.js";
 import { cn } from "../utils.js";
 import { formatAttachmentError } from "./attachment-accept.js";
 import {
@@ -417,15 +416,17 @@ export function useComposerDefaultActions({
             if (!open) resetSkillUpload();
           }}
         >
-          <DialogContent
+          <DialogPopup
             aria-describedby={undefined}
             closeLabel={t("agentChat.common.close", { defaultValue: "Close" })}
-            onCloseAutoFocus={(event) => {
-              if (onRestoreFocus) {
-                event.preventDefault();
-                onRestoreFocus();
-              }
-            }}
+            finalFocus={
+              onRestoreFocus
+                ? () => {
+                    onRestoreFocus();
+                    return false;
+                  }
+                : undefined
+            }
           >
             <DialogHeader>
               <DialogTitle>
@@ -446,7 +447,7 @@ export function useComposerDefaultActions({
                   event.stopPropagation();
               }}
             >
-              <p className="break-words text-xs text-muted-foreground">
+              <p className="break-words text-xs text-fg-muted">
                 {t("agentChat.composer.skill.review", {
                   name:
                     skillUploadFileName ||
@@ -456,11 +457,11 @@ export function useComposerDefaultActions({
                   defaultValue: `Review the content from ${skillUploadFileName || "the selected file"} before saving.`,
                 })}
               </p>
-              <Label htmlFor={`${formId}-name`}>
+              <label htmlFor={`${formId}-name`}>
                 {t("agentChat.composer.skill.name", {
                   defaultValue: "Skill name",
                 })}
-              </Label>
+              </label>
               <Input
                 id={`${formId}-name`}
                 autoFocus
@@ -469,7 +470,7 @@ export function useComposerDefaultActions({
                 onChange={(event) => setSkillUploadSlug(event.target.value)}
                 placeholder="my-skill"
               />
-              <p className="break-words text-xs text-muted-foreground">
+              <p className="break-words text-xs text-fg-muted">
                 {t("agentChat.composer.skill.savedAt", {
                   defaultValue: "Saved at",
                 })}{" "}
@@ -478,12 +479,12 @@ export function useComposerDefaultActions({
                   /SKILL.md
                 </span>
               </p>
-              <Label htmlFor={`${formId}-content`}>
+              <label htmlFor={`${formId}-content`}>
                 {t("agentChat.composer.skill.content", {
                   defaultValue: "Content",
                 })}
-              </Label>
-              <Textarea
+              </label>
+              <TextArea
                 id={`${formId}-content`}
                 value={skillUploadContent}
                 disabled={skillUploadBusy}
@@ -497,8 +498,8 @@ export function useComposerDefaultActions({
                   className={cn(
                     "break-words text-xs",
                     skillUploadStatus.kind === "err"
-                      ? "agent-kit-tone-warning"
-                      : "text-muted-foreground",
+                      ? "text-status-warning-fg"
+                      : "text-fg-muted",
                   )}
                 >
                   {skillUploadStatus.message}
@@ -529,7 +530,7 @@ export function useComposerDefaultActions({
                 </Button>
               </div>
             </form>
-          </DialogContent>
+          </DialogPopup>
         </Dialog>
         {McpIntegrationDialog ? (
           <McpIntegrationDialog

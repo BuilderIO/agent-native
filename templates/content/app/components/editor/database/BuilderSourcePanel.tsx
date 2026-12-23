@@ -43,6 +43,7 @@ import { dbText, type DatabaseMessageKey } from "./text";
 
 export interface BuilderSourceWriteSettings {
   sourceId: string;
+  expectedSourceTable: string;
   writeMode: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions: boolean;
 }
@@ -163,6 +164,7 @@ function BuilderWriteModeChoice({
     }
     onChange({
       sourceId: source.id,
+      expectedSourceTable: source.sourceTable,
       writeMode: mode,
       allowPublicationTransitions: false,
     });
@@ -201,6 +203,7 @@ function BuilderWriteModeChoice({
             onCheckedChange={(checked) =>
               onChange({
                 sourceId: source.id,
+                expectedSourceTable: source.sourceTable,
                 writeMode: "publish_updates",
                 allowPublicationTransitions: checked === true,
               })
@@ -227,6 +230,7 @@ function BuilderWriteModeChoice({
               onClick={() =>
                 onChange({
                   sourceId: source.id,
+                  expectedSourceTable: source.sourceTable,
                   writeMode: "publish_updates",
                   allowPublicationTransitions: false,
                 })

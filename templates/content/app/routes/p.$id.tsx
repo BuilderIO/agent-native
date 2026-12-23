@@ -1,7 +1,6 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { serializeIconValue } from "@agent-native/core/icons";
 import {
   AGENT_ACCESS_PARAM,
   getConfiguredAppBasePath,
@@ -14,15 +13,6 @@ import {
   buildResourceSocialMeta,
   safeJsonForHtml,
 } from "@agent-native/core/shared";
-import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
-import type { ContentLinkTarget } from "@shared/api";
-import {
-  CLIP_EMBED_BLOCK_TYPE,
-  clipEmbedRecordingIdFromRaw,
-} from "@shared/clip-embed-block";
-import { linkCardDataFromRaw } from "@shared/link-card-block";
-import { nfmToDoc, type PMNode } from "@shared/nfm";
-import { registryBlockSpecByType } from "@shared/nfm-registry";
 import {
   buildPublicDocumentDescription,
   CONTENT_SITE_NAME,
@@ -31,7 +21,7 @@ import {
 import type { PublicReaderContext } from "@shared/public-reader";
 import { IconLock } from "@tabler/icons-react";
 import { and, eq, isNull } from "drizzle-orm";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import type {
   HeadersArgs,
   LoaderFunctionArgs,
@@ -39,15 +29,9 @@ import type {
 } from "react-router";
 import { data, useLoaderData } from "react-router";
 
-import { publicContentBlockRegistry } from "@/blocks/publicBlockRegistry";
 import { ContentErrorBoundaryBody } from "@/components/ContentErrorBoundary";
-import { clipShareUrl } from "@/components/editor/clip-embed/use-clips-links";
-import {
-  LINK_CARD_APP_NAMES,
-  linkCardDisplayUrl,
-} from "@/components/editor/link-card/LinkCardBlock";
-import { VisualEditor } from "@/components/editor/VisualEditor";
 import { PublicReader } from "@/components/public-reader/PublicReader";
+import { ReadOnlyMarkdownContent } from "@/components/public-reader/ReadOnlyMarkdownContent";
 import { messagesByLocale } from "@/i18n-data";
 import {
   HIDDEN_WHILE_PRIVATE_LINK_REDIRECTS,
@@ -62,7 +46,6 @@ import { loadPublicReaderContext } from "../../server/lib/public-reader";
 import {
   buildContentDocumentAgentDiscovery,
   contentDocumentMcpInstructionText,
-  buildContentPublicDocumentPath,
   buildContentPublicDocumentUrl,
   DOCUMENT_AGENT_RESOURCE_KIND,
 } from "../../shared/agent-readable";
@@ -78,6 +61,7 @@ type PublicDocumentLoaderData =
         kind: PublicDocumentKind;
         updatedAt: string;
         visibility: string;
+        fullWidth: boolean;
       };
       reader: PublicReaderContext;
       agentAccessToken: string | null;
@@ -184,6 +168,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       parentId: schema.documents.parentId,
       icon: schema.documents.icon,
       ownerEmail: schema.documents.ownerEmail,
+      fullWidth: schema.documents.fullWidth,
     })
     .from(schema.documents)
     .where(and(eq(schema.documents.id, id), isNull(schema.documents.trashedAt)))
@@ -197,7 +182,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       }).ok
     : false;
   if (doc.visibility === "public" || tokenAccess) {
-    const { parentId, icon, ownerEmail, ...page } = doc;
+    const { parentId, icon, ownerEmail, fullWidth, ...page } = doc;
     const [reader, kind] = await Promise.all([
       loadPublicReaderContext({
         id: doc.id,
@@ -210,7 +195,11 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
     ]);
     return publicDocumentLoaderData(
       {
-        document: { ...page, kind },
+        document: {
+          ...page,
+          kind,
+          fullWidth: kind === "page" && Boolean(fullWidth),
+        },
         reader,
         agentAccessToken: tokenAccess ? agentAccessToken : null,
         basePath,
@@ -298,136 +287,6 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   ];
 };
 
-function textOf(node: PMNode): string {
-  if (node.type === "text") return node.text ?? "";
-  if (node.type === "hardBreak") return "\n";
-  return (node.content ?? []).map(textOf).join("");
-}
-
-function savedText(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-/**
- * A registry block before the editor mounts. This HTML is the one public
- * shell every visitor gets, so it is named from the block's saved source and
- * deployment config only, never from a call to Clips or anything a reader's
- * session decides.
- */
-function RegistryBlockFallback({
-  node,
-  clipsAppUrl,
-}: {
-  node: PMNode;
-  clipsAppUrl: string | null;
-}) {
-  const t = useT();
-  const blockType = String(node.attrs?.blockType ?? "");
-  const title = savedText(node.attrs?.title);
-  const summary = savedText(node.attrs?.summary);
-  const recordingId =
-    blockType === CLIP_EMBED_BLOCK_TYPE
-      ? clipEmbedRecordingIdFromRaw(node.attrs?.__raw)
-      : null;
-  const name = title ?? registryBlockSpecByType(blockType)?.label ?? blockType;
-  const linkCard = linkCardDataFromRaw(node.attrs?.__raw);
-  if (linkCard) {
-    return (
-      <a
-        href={linkCard.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 block rounded-lg border border-border px-3 py-2.5 no-underline"
-      >
-        <span className="block text-sm font-medium text-foreground">
-          {LINK_CARD_APP_NAMES[linkCard.app]}
-        </span>
-        <span className="block truncate text-xs text-muted-foreground">
-          {linkCardDisplayUrl(linkCard.url)}
-        </span>
-      </a>
-    );
-  }
-  return (
-    <div className="mt-4 rounded-md border border-border px-3 py-2 text-base leading-7 text-muted-foreground">
-      {recordingId && clipsAppUrl ? (
-        <a
-          href={clipShareUrl(clipsAppUrl, recordingId)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-foreground underline underline-offset-4"
-        >
-          {title ?? t("clipEmbed.openInClips")}
-        </a>
-      ) : (
-        <span>{name}</span>
-      )}
-      {summary ? <p className="text-sm leading-6">{summary}</p> : null}
-    </div>
-  );
-}
-
-/**
- * The page as plain elements, for the server and the first client render.
- * The editor's own static body draws into the DOM, so it has nothing to send.
- */
-function ServerRenderedBody({
-  content,
-  clipsAppUrl,
-}: {
-  content: string;
-  clipsAppUrl: string | null;
-}) {
-  return nfmToDoc(content).content.map((node, index) => {
-    switch (node.type) {
-      case "registryBlock":
-        return (
-          <RegistryBlockFallback
-            key={index}
-            node={node}
-            clipsAppUrl={clipsAppUrl}
-          />
-        );
-      case "heading":
-        return (
-          <h2
-            key={index}
-            className="mt-8 text-xl font-semibold text-foreground"
-          >
-            {textOf(node)}
-          </h2>
-        );
-      case "bulletList":
-      case "orderedList":
-      case "taskList": {
-        const List = node.type === "orderedList" ? "ol" : "ul";
-        return (
-          <List
-            key={index}
-            className={`mt-4 ${node.type === "orderedList" ? "list-decimal" : "list-disc"} space-y-2 pl-6 text-base leading-7 text-muted-foreground`}
-          >
-            {(node.content ?? []).map((item, itemIndex) => (
-              <li key={itemIndex}>{textOf(item)}</li>
-            ))}
-          </List>
-        );
-      }
-      default: {
-        const text = textOf(node);
-        if (!text.trim()) return null;
-        return (
-          <p
-            key={index}
-            className="mt-4 whitespace-pre-wrap text-base leading-7 text-muted-foreground"
-          >
-            {text}
-          </p>
-        );
-      }
-    }
-  });
-}
-
 function PublicDocumentContextSync({
   document,
   basePath,
@@ -460,79 +319,6 @@ function PublicDocumentContextSync({
   }, [basePath, document.id, document.title]);
 
   return null;
-}
-
-export function ReadOnlyMarkdownContent({
-  documentId,
-  content,
-  clipsAppUrl,
-  pageLinks,
-  basePath,
-}: {
-  documentId: string;
-  content: string;
-  clipsAppUrl: string | null;
-  pageLinks: PublicReaderContext["pageLinks"];
-  basePath: string;
-}) {
-  const [mounted, setMounted] = useState(false);
-  const blockContext = useMemo(
-    () => ({ dialect: "nfm" as const, documentId, canEdit: false }),
-    [documentId],
-  );
-  // Page blocks open the public copy of their page, from the targets the
-  // page loaded with; a reader without an account can't look them up.
-  const resolvePageLink = useMemo(() => {
-    const targets = new Map(Object.entries(pageLinks));
-    return (id: string): ContentLinkTarget | null => {
-      const page = targets.get(id);
-      return page
-        ? {
-            documentId: page.id,
-            title: page.title,
-            icon: serializeIconValue(page.icon),
-          }
-        : null;
-    };
-  }, [pageLinks]);
-  // The editor reads its options once, when it mounts, so page data that
-  // arrives with different targets mounts a new one.
-  const pageLinksKey = useMemo(() => JSON.stringify(pageLinks), [pageLinks]);
-  const openPageLink = useCallback(
-    (id: string) => {
-      window.location.assign(
-        `${basePath}${buildContentPublicDocumentPath(id)}`,
-      );
-    },
-    [basePath],
-  );
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return (
-      <div className="content-editor">
-        <ServerRenderedBody content={content} clipsAppUrl={clipsAppUrl} />
-      </div>
-    );
-  }
-
-  return (
-    <BlockRegistryProvider
-      registry={publicContentBlockRegistry}
-      ctx={blockContext}
-    >
-      <VisualEditor
-        key={pageLinksKey}
-        content={content}
-        onChange={() => {}}
-        editable={false}
-        drawDiagrams={false}
-        onOpenNotionPageLink={openPageLink}
-        resolveNotionPageLink={resolvePageLink}
-      />
-    </BlockRegistryProvider>
-  );
 }
 
 export function AgentReadableDocumentDiscovery({
@@ -671,6 +457,7 @@ export default function PublicDocumentPage() {
           content={document.content}
           clipsAppUrl={data.clipsAppUrl ?? null}
           pageLinks={data.reader.pageLinks}
+          interactiveHtml={data.reader.interactiveHtml}
           basePath={data.basePath}
         />
       </PublicReader>

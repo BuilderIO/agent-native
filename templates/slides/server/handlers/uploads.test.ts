@@ -426,6 +426,22 @@ describe("Slides reference upload limits", () => {
     expect(mockSetResponseStatus).toHaveBeenCalledWith(event, 400);
   });
 
+  it("distinguishes a mismatched deck signature from a storage error", async () => {
+    const event = {};
+    mockReadMultipartFormData.mockResolvedValue([
+      {
+        name: "files",
+        filename: "brief.pptx",
+        data: Buffer.from("not a presentation"),
+      },
+    ]);
+    await expect(
+      uploadFiles(event as Parameters<typeof uploadFiles>[0]),
+    ).resolves.toMatchObject({ failedFileName: "brief.pptx" });
+    expect(mockSetResponseStatus).toHaveBeenCalledWith(event, 415);
+    expect(mockWriteFile).not.toHaveBeenCalled();
+  });
+
   it("stores HTML references as text", async () => {
     const data = Buffer.from("<main>Design system</main>");
 

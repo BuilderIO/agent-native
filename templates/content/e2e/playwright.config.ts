@@ -42,7 +42,8 @@ export default defineConfig({
   ],
   webServer: SERVE_BUILD
     ? {
-        command: "node .output/server/index.mjs",
+        command:
+          "node --import ./e2e/keep-alive-server.ts .output/server/index.mjs",
         cwd: path.join(import.meta.dirname, ".."),
         env: {
           PORT: new URL(BASE_URL).port || "80",

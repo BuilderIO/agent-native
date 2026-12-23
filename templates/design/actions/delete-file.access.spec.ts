@@ -2,6 +2,7 @@ import {
   orgMembers as distOrgMembers,
   organizations as distOrganizations,
 } from "@agent-native/core/org";
+import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -110,6 +111,7 @@ const design = {
 
 function makeChain(transaction: boolean) {
   let table: unknown;
+  let predicate: SQL;
   const chain: any = {
     from(nextTable: unknown) {
       table = nextTable;
@@ -118,7 +120,8 @@ function makeChain(transaction: boolean) {
     innerJoin() {
       return chain;
     },
-    where() {
+    where(condition: SQL) {
+      predicate = condition;
       return chain;
     },
     limit() {
@@ -148,7 +151,9 @@ function makeChain(transaction: boolean) {
               : [];
           }
           if (table === schema.designFiles) {
-            return transaction ? [file, otherFile] : [file];
+            if (!transaction) return [file];
+            const { params } = new PgDialect().sqlToQuery(predicate);
+            return [file, otherFile].filter((row) => params.includes(row.id));
           }
           if (table === schema.designs) return [design];
           if (table === schema.designShares) {

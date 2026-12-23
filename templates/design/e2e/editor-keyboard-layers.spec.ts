@@ -85,7 +85,7 @@ function layerTree(page: Page) {
 function layerRowButtons(page: Page, name: string) {
   return layerTree(page)
     .locator(`span[title="${name}"]`)
-    .locator("xpath=ancestor::button[@data-layer-row-button]");
+    .locator("xpath=ancestor-or-self::*[@data-layer-row-button]");
 }
 
 function layerRowButton(page: Page, name: string) {
@@ -97,8 +97,8 @@ function selectedRows(page: Page) {
 }
 
 function selectedLayerRowButtons(page: Page) {
-  return selectedRows(page).locator(
-    "[data-layer-row-button][data-layer-node-id]",
+  return selectedRows(page).and(
+    page.locator("[data-layer-row-button][data-layer-node-id]"),
   );
 }
 
@@ -118,8 +118,8 @@ async function selectLayer(page: Page, name: string) {
 
 /** A Screens-list row selects that Screen on the overview canvas, so a paste lands in it. */
 async function selectScreen(page: Page, name: string) {
-  await page
-    .locator('button[data-screen-row="true"]')
+  await layerTree(page)
+    .locator('[role="treeitem"][aria-level="1"]')
     .filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) })
     .click();
   await expect(selectedRows(page)).toHaveCount(1);
