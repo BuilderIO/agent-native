@@ -1,4 +1,14 @@
 {
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
+    "total": 20,
+    "passed": {
+      "Audacity": 20
+    },
+    "notes": {
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view."
+    }
+  },
   "excel": {
     "label": "Workbooks that look right in the app and back in Excel",
     "total": 20,

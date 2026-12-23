@@ -8,10 +8,11 @@ export const audacity: AppGuide = {
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
-  edition: "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux",
+  edition:
+    "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
-    "Audacity gets a voice recording from microphone to finished MP3 without a subscription. Version 4 is a big, recent rewrite, so keep copies of anything that matters.",
+    "Audacity’s manual covers the whole job, from recording a voice to exporting an MP3. Keep a copy of your project before moving to version 4.",
   window: {
     src: "/store-preview/guides/audacity/main-audacity.webp",
     width: 2200,
@@ -30,9 +31,9 @@ export const audacity: AppGuide = {
     intro:
       "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look and some old habits, so even longtime users have a little relearning to do.",
     good: [
-      "**It can take out a steady noise.** Show Audacity a few seconds of a fan, a hum or tape hiss, and it removes that sound from the rest of the recording. Audition’s noise reduction works on the same idea.",
+      "**You can reduce steady noise.** Audacity’s manual recommends selecting a few seconds of fan noise or tape hiss without speech. The filter uses that sample to reduce the noise throughout the recording.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
-      "**You can change your mind about an effect.** Add a compressor or reverb to a track and it stays adjustable, so you can ease it off a week later.",
+      "**You can move several clips together.** Audacity’s version 4 release notes describe how to select and trim a group of clips. That helps when you need to move an interview and its music together.",
     ],
     bad: [
       "**Version 4 is missing some tools for now.** It has no macros for running the same effects on many files, and no time tracks or MIDI tracks. If you depend on those, stay on version 3.",
@@ -41,16 +42,16 @@ export const audacity: AppGuide = {
     ],
   },
   headline: "Can Audacity replace Adobe Audition?",
-  body: "**For podcasts, voice-overs and interviews, yes.** Audacity records, removes steady noise, cuts mistakes and saves an MP3. Editing is hands-on: pick up a piece of audio, drag it, shorten it from the edge and pull it back out later if you cut too much. Effects can run while the track plays, so you can change your mind about them. Version 4 also lets you move and trim several pieces at once.",
+  body: "**For podcasts, voice-overs and interviews, yes.** Audacity’s manual walks you through recording a voice, reducing steady noise and saving an MP3. For a music bed, draw the volume on the clip. We lowered the theme while the narrator spoke.",
   result:
-    "**Audacity can do part of the repair work people praise Audition for.** Both can show a recording as a picture of its pitches, where a steady whistle or beep stands out as its own shape. In Audacity you draw a box around it and choose Delete selection. Anything else at that pitch goes too, so it works best where the sound sits apart from the voice. Audition’s healing brush goes further with crackles and other messy noises.",
-  snag: "**Audacity 4 is still settling in.** The latest update, 4.0.2, fixed crashes and bugs that damaged projects. Trying it is low risk: version 4 makes a new copy of an older project and leaves yours alone. **Work you do in version 4 can’t go back to version 3**, though, so don’t move a project you’re in the middle of.",
+    "We could pick out a beep in the spectrogram in both apps. Audacity’s source code includes a Spectral Delete tool, but we only tried selecting the beep. If a noise overlaps the voice at the same pitch, removing both can spoil a word.",
+  snag: "Audacity’s 4.0.2 release notes list fixes for crashes and damaged projects. Version 4 makes a copy of an older project, but version 3 can’t open the new copy. Finish any project you need to share with a version 3 user before switching.",
   comparison: "Features",
   tradeoff:
     "Audacity covers the cleaning and cutting that most voice work needs. **Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet. Audacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
-    body: "**No. You can bring the sound, but not the session.** When you export the mix from Audition, choose to save the tracks as separate files. Then drop them all at the start of a new Audacity project. Your cuts, fades and effects will be fixed in place, so keep the Audition session for anything you might need to change. Projects from Audacity 3 open in version 4, but it doesn’t have time tracks or MIDI tracks yet.",
+    body: "**Keep your Audition session for future edits.** We haven’t tried this transfer from Audition. When you export the mix from Audition, choose to save the tracks as separate files. Then drop them all at the start of a new Audacity project. Your cuts, fades and effects will be fixed in place, so keep the Audition session for anything you might need to change.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.\n\nProjects from Audacity 3 open in version 4, but it doesn’t have time tracks or MIDI tracks yet.",
     evidence: {
       label: "What changes between Audacity 3 and 4",
       href: "https://www.audacityteam.org/manual/audacity-3-to-4-transition-guide/",
@@ -59,11 +60,6 @@ export const audacity: AppGuide = {
   takeaway:
     "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel. **Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3? There’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
   original: "audition",
-  method: [
-    [
-      "On Linux we opened 20 five-second recordings in Audacity 4.0.2 and tried to turn down one second of each. One was already silent in that second. We exported all 20 as WAVs and opened them again in Audacity. All 19 edits were kept.",
-    ],
-  ],
   stories: [
     {
       kind: "images",
@@ -84,12 +80,14 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "Audacity removes a steady whistle or beep. Audition also has a healing brush for messier noises.",
+      "We selected a beep by time and frequency in both apps. We didn’t try removing it.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
-      "Audacity keeps a new take as its own clip and can play you in before it starts.",
+      "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Store edition.",
     "volume-automation": "",
+    "wav-mix":
+      "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
     mp3: "",
     omf: "Audacity can export each track as its own audio file instead, but your cuts and fades won’t stay editable.",
     macros:
@@ -101,19 +99,19 @@ export const audacity: AppGuide = {
   questions: [
     [
       "Can Audacity remove background noise?",
-      "Yes, if the noise is steady, like a fan, a hum or tape hiss. Select a few seconds of only the noise so Audacity can learn it, then apply it to the whole recording. Go gently, because too much makes a voice sound watery. It won’t take out a door slam or a barking dog.",
+      "Yes, if the noise is steady. Audacity’s guide recommends taking a noise profile from a stretch with just the fan or hum. Listen to what the filter would remove. If you hear words, reduce the strength.",
       "How noise reduction works in Audacity",
       "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
     ],
     [
       "Can Audacity record from a microphone or an old tape?",
-      "Yes. Pick your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for this. We haven’t checked recording in the Store version.",
+      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for this. We haven’t checked recording in the Store version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
     [
       "Will Audacity keep my recording safe?",
-      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report losing work after a crash, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back. Our edits survived when we reopened the WAV files on Linux.",
+      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report losing work after a crash, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],
@@ -133,13 +131,13 @@ export const audacity: AppGuide = {
   reports: [
     {
       name: "Adobe Audition",
-      love: "**People rate Audition as a serious editor that cleans up sound well.**",
-      miss: "**They miss owning it.** The monthly payment is what makes people who like Audition look for something else.",
+      love: "**One editor still turns to Audition to repair damaged recordings.**",
+      miss: "**A former beta tester questioned the subscription.** They were still using CS6 in 2022.",
     },
     {
       name: "Audacity",
       love: "**People love how quickly they can get in, make a cut and get out.** Some keep Audacity for exactly that beside a bigger program.",
-      miss: "**They miss being able to count on it.** Lost recordings hurt most, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
+      miss: "**They miss being able to count on it.** Some report lost recordings. Version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],
 };

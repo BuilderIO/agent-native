@@ -5,14 +5,14 @@ export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   lead: "Audition lets you clean up a voice and mix it with music in the same app. Audacity has tools for steady background noise and SoundCraft has a full mixer, but **can either take an episode from a noisy recording to a finished show?**",
   overview:
-    "Choose Audacity if you record and clean up voices. Choose SoundCraft if your recordings are already clean and you want to mix them properly with music. **Stay with Audition if you rescue difficult recordings for a living or trade projects with a team that uses Adobe’s apps.**",
+    "Choose Audacity if you record and clean up voices. Choose SoundCraft if your recordings are already clean and you want to balance them against music. **Stay with Audition if you rescue difficult recordings for a living or trade projects with a team that uses Adobe’s apps.**",
   original: {
     intro:
       "Audition is Adobe’s audio editor for podcasts, dialogue and broadcast, on Mac and Windows. **Its strength is having the repair bench and the mixing desk side by side**, so you never leave to fix one bad word.",
     unique:
       "Audition repairs and mixes in one app. In its spectral view, you can **select a beep by time and frequency** and work on it separately from the rest of the recording.",
     good: "Audition puts noise cleanup, spectral repair and a full multitrack mixer in one app, and **it supports VST and VST3 effects**. If you edit video in Premiere Pro, it’s the audio tool made to sit beside it.",
-    bad: "**Audition requires a subscription**, even if you only need it for occasional repairs. Some longtime users say they preferred earlier versions.",
+    bad: "**Audition requires a subscription**, even if you only need it for occasional repairs. A former beta tester still used CS6 in 2022.",
     slides: [
       {
         src: "/store-preview/guides/audition/audition-main.webp",
@@ -35,9 +35,14 @@ export const auditionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Audition lets you see a recording as well as hear it. Coughs, clicks and hums show up as marks on a picture of the sound, and you can brush them away. When it’s clean, you move to a second view and mix it with everything else. In 2022, a former beta tester compared it with a version almost ten years older and counted only three differences and some bug fixes.",
-      good: [],
-      bad: [],
+        "Audition lets you see a recording as well as hear it. Its spectral view shows when a sound occurs and which frequencies it covers. When it’s clean, you move to a second view and mix it with everything else.",
+      good: [
+        "**You can pick out a beep under a voice.** In the spectral view, we drew a box around one beep without selecting the whole word.",
+        "**You can process a folder at once.** Adobe’s batch tools let you apply the same changes to a series of recordings.",
+      ],
+      bad: [
+        "**Even occasional repairs cost a subscription.** Adobe doesn’t sell a one-time license for the current version.",
+      ],
       quotes: [
         {
           text: "Anyone who has been paying a subscription for this has been getting ripped off wholesale.",
@@ -98,8 +103,8 @@ export const auditionAlternatives: AlternativesGuide = {
         intro:
           "Audacity is the app many people reach for when they just need to record something and tidy it up. You see the sound, select the bad part and fix it. Version 4 has a new look, and a few old tools haven’t come back yet.",
         good: [
-          "**A cheap mic can sound a lot better.** In 2012, one person removed the hiss from a $9 microphone and couldn’t believe the result.",
-          "**It’s the same on every computer.** Another uses it on Mac, Windows and Linux, and has for about two decades.",
+          "**You can lower music under a voice.** We drew the volume line on the theme so it dipped while the narrator spoke.",
+          "**You can switch computers.** One longtime user works on Mac, Windows and Linux.",
         ],
         bad: [
           "**Something you rely on may be missing.** A teacher who used the tape-style speed change in class couldn’t find it in version 4. Check your own list before you update.",
@@ -111,12 +116,6 @@ export const auditionAlternatives: AlternativesGuide = {
             source: "Hacker News, 2026, from a REAPER user",
             url: "https://news.ycombinator.com/item?id=49549562",
             kind: "good",
-          },
-          {
-            text: "I hope aup4 is smaller than aup3, because my number one headache with Audacity is file size bloat.",
-            source: "Hacker News, 2026, on version 3 projects",
-            url: "https://news.ycombinator.com/item?id=49549764",
-            kind: "bad",
           },
         ],
         questions: [
@@ -130,6 +129,16 @@ export const auditionAlternatives: AlternativesGuide = {
               ],
             ],
           },
+          {
+            q: "Which Audacity should I use to record a voice?",
+            a: "**Use the download from Audacity’s site.** Its manual explains how to choose a microphone. We haven’t checked microphone recording in the Store edition.",
+            sources: [
+              [
+                "Recording in Audacity",
+                "https://www.audacityteam.org/manual/menu-bar/record/",
+              ],
+            ],
+          },
         ],
       },
     },
@@ -139,32 +148,32 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Match the session’s sample rate to long recordings.** SoundCraft cut the end off our 44.1 kHz recording in a 48 kHz session but kept it at 44.1 kHz. It lacks noise profiles, and the Store version can’t record from a microphone. Mixes come out as WAV, AIFF or FLAC, not MP3, and **a mono recording comes back as stereo, with each side 3 dB lower**.",
+      bad: "**Record elsewhere first.** The Store installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         {
           src: "/store-preview/guides/audition/soundcraft-main.webp",
-          alt: "A narrated episode in SoundCraft, with voice clips and music on separate tracks",
+          alt: "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
           caption:
-            "A narrated episode in SoundCraft, with the voice clips on one track and each piece of music on its own. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "A narrated episode in SoundCraft on a Mac, with the voice clips on one track and each piece of music on its own. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
           caption:
-            "The same episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer controls the level of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "The same episode in SoundCraft’s mixer on a Mac. The voice has its own EQ, de-esser and compressor, and a maximizer controls the level of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {
         intro:
-          "SoundCraft is a mixing desk more than a repair shop. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
+          "The Store installs SoundCraft’s web edition. We mixed the episode on a Mac. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
         good: [
-          "**A whole episode can come together in it.** We mixed speech and music and got the show to a normal podcast loudness.",
-          "**The voice and music can leave separately.** We exported them as their own files, and together they matched the full mix as it was before we made it louder.",
+          "**A whole episode can come together in it.** On a Mac we used the maximizer to bring the mix of speech and music to −16 LUFS.",
+          "**The voice and music can leave separately.** With SoundCraft’s command-line tool on a Mac, we exported them as separate files, and together they matched the full mix as it was before we made it louder.",
           "**An AI agent can work the controls.** One audio engineer found that this ran smoothly in real work.",
         ],
         bad: [
-          "**It can drop the end of a long recording.** In version 0.21.0, our file of almost two hours lost its last 22 minutes, with no warning. Compare the length as soon as you import.",
-          "**Look at what’s selected before you export.** We left one clip selected and got 20 seconds of a four-minute show.",
+          "**It can drop the end of a long recording.** On a Mac with version 0.21.0, our file of almost two hours lost its last 22 minutes, with no warning. Compare the length as soon as you import.",
+          "**Look at what’s selected before you export.** On the Mac we left one clip selected and got 20 seconds of a four-minute show.",
           "**You find out the loudness last.** It shows the number only after you export, so expect to go around a few times.",
         ],
         quotes: [
@@ -200,7 +209,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SoundCraft handle a two-hour interview?",
-            a: "**It depends on the file.** Ours lost its ending because the recording and the session used different sample rates. When we made them match, all of it came in.",
+            a: "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session. When we made them match, all of it came in.",
             sources: [
               [
                 "The bug with long recordings",
@@ -214,7 +223,7 @@ export const auditionAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I keep working on my Audition sessions?",
-    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.",
+    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
