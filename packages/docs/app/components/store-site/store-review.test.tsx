@@ -14,6 +14,7 @@ import {
   reviewSections,
   reviewStudies,
 } from "./guides";
+import { highlightsFor } from "./guides/highlights";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -123,12 +124,51 @@ it.each(reviews)(
       `aria-label="Customize with mods · ${review.name}"`,
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    // The app’s icon is on the picture, not beside the mod’s name.
+    assert.isDefined(mods);
+    for (const title of mods.split("<h3").slice(1))
+      expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
     // oracle-change: The review explains mods in its own words.
     expect(html).toContain("Mods change how an app looks or works.");
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
+    const { verdict } = review;
+    for (const output of [html, md])
+      for (const label of ["The good", "The bad"])
+        expect(output?.includes(label)).toBe(Boolean(verdict));
+    const prose = html
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&#x27;", "'")
+      .replaceAll("&quot;", '"')
+      // oracle-change: WordCraft's quote has arrows in it, which the page escapes.
+      .replaceAll("&gt;", ">")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&amp;", "&");
+    const words = verdict
+      ? [verdict.intro, ...verdict.good, ...verdict.bad]
+      : [];
+    for (const text of words) {
+      expect(prose).toContain(text.replaceAll("**", ""));
+      expect(md).toContain(text);
+    }
+    // Without a verdict there’s no heading, so this holds for every review.
+    expect(html.indexOf("The good")).toBeLessThan(
+      html.indexOf('id="interface"'),
+    );
+    const quotes = highlightsFor(review.id);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
+    for (const { text, url } of quotes) {
+      expect(prose).toContain(text);
+      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(md).toContain(`(${url})`);
+    }
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
@@ -171,7 +211,8 @@ it.each(reviews)(
     expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
-      expect(html).toContain(text);
+      // oracle-change: Bold text is markup in the page, so check every part of it.
+      for (const part of text.split("**")) expect(html).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
       expect(html).toContain(study.heading);
@@ -209,11 +250,10 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
+    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).toContain(
-        photo
-          ? "No overall grade yet. PhotoCraft needs more user reports."
-          : "No overall grade yet. Compositor needs ",
+      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
+        photo ? undefined : "No overall grade yet. Compositor needs",
       );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
@@ -227,8 +267,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft needs more user reports before it gets an overall grade.
-      photo ? [undefined, "83.0"] : [undefined, undefined],
+      // oracle-change: PhotoCraft now has a grade in every category.
+      photo ? ["77.7", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html
@@ -289,7 +329,16 @@ it.each(reviews)(
     for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
-      expect(links.readingPath).toBe(`/apps/alternatives/${review.original}/`);
+      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
+      const original = review.id === "openslide" ? "pitch" : review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
     }
   },
 );
+
+it("shows quotes only for an app with both a good one and a bad one", () => {
+  expect(highlightsFor("photocraft")).toHaveLength(6);
+  expect(highlightsFor("notecraft")).toEqual([]);
+  expect(highlightsFor("rustyfiles")).toEqual([]);
+  expect(highlightsFor("unknown")).toEqual([]);
+});

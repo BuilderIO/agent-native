@@ -16,6 +16,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Owner matching errors no longer reveal unrelated organization email addresses
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-29
 
 ### Added

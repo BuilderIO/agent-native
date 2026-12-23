@@ -1,5 +1,5 @@
 import type { Question } from "../store-comparison-questions";
-import type { GuideFeedback } from "./comparisons/types";
+import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
 // draw them. Data only: no JSX, no functions, no class names.
@@ -77,6 +77,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Nobody can run it any more, so its grades read "No longer available". */
+  discontinued?: boolean;
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */
@@ -100,12 +102,13 @@ export type GuideWindow = {
   alt: string;
 };
 
-/** A close-up. `source` credits an image we didn’t capture. */
+/** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
 export type GuideSlide = {
   src: string;
   alt: string;
   caption: string;
   source?: string;
+  credit?: Credit;
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
@@ -120,6 +123,9 @@ export type Compatibility = {
   samples?: "psd";
 };
 
+/** A file, song or photo whose license asks for credit. */
+export type Credit = { text: string; href?: string; license?: string };
+
 export type AppGuide = {
   id: string;
   name: string;
@@ -129,6 +135,8 @@ export type AppGuide = {
   edition: string;
   /** Opening paragraph, when it differs from the search description. */
   intro?: string;
+  /** The short review near the top. Grades and report totals come from the template. */
+  verdict?: Verdict;
   /** Leave out to drop the launch test from this review. */
   launch?: string;
   speed?: string;
@@ -175,6 +183,31 @@ export type AppGuide = {
   studies: Record<string, StudyText>;
 };
 
+/** What using an app is like, then its good and bad points. `**bold**` marks the scannable part. */
+export type Verdict = { intro: string; good: string[]; bad: string[] };
+
+/** An exact quote. A mixed one fits neither kind, so leave it out. */
+export type ReviewQuote = {
+  kind: "good" | "bad";
+  text: string;
+  source: string;
+  url: string;
+};
+
+/** One app's written review on an alternatives page. */
+export type AppReviewText = Verdict & {
+  /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
+  quotes?: ReviewQuote[];
+  /** The original’s button. Other apps already have one. */
+  link?: [label: string, url: string];
+  /** Questions about this app only. */
+  questions: {
+    q: string;
+    a: string;
+    sources: [label: string, url: string][];
+  }[];
+};
+
 /** One product's part of an alternatives page. Leave out what isn't known. */
 export type ProductSection = {
   /** One sentence: what it is and what makes it different. */
@@ -184,6 +217,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
+  review?: AppReviewText;
 };
 
 /** The words on one alternatives page. */
@@ -195,6 +230,10 @@ export type AlternativesGuide = {
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];
+  /** What happens to people's existing files. A blank line starts a new paragraph. */
+  compatibility?: Omit<Compatibility, "samples">;
+  /** Footage, music and photos shown on the page. */
+  credits?: Credit[];
 };
 
 export type OutsideApp = {
@@ -203,4 +242,12 @@ export type OutsideApp = {
   icon: string;
   href: string;
   action: string;
+};
+
+/** The pages one part of the guides adds to the lists in index.ts. */
+export type GuideGroup = {
+  originals: OriginalGuide[];
+  reviews: AppGuide[];
+  alternatives: AlternativesGuide[];
+  comparisons: GuideData[];
 };

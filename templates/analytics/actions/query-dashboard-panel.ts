@@ -20,6 +20,7 @@ import {
   normalizeDashboardPanelQuery,
 } from "../server/lib/dashboard-panel-query";
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
+import { FirstPartyAnalyticsValidationError } from "../server/lib/first-party-analytics-errors.js";
 import { TRAFFIC_ENVIRONMENTS } from "../shared/traffic-environment";
 
 export default defineAction({
@@ -83,6 +84,30 @@ export default defineAction({
               ? `These records would read more than ${gib} GiB, so they did not load. Narrow the dashboard filters or the panel's date range and try again.`
               : `This breakdown would read more than ${gib} GiB, so it did not run. Narrow the dashboard filters or the panel's date range and try again.`,
         };
+      }
+      if (
+        args.source === "first-party" &&
+        error instanceof FirstPartyAnalyticsValidationError
+      ) {
+        if (error.code !== "invalid_query") {
+          return { error: "panel_sql_rejected", message: error.message };
+        }
+        fail("Panel SQL is invalid for the selected data source.", {
+          errorCode: "invalid_panel_sql",
+          statusCode: 422,
+        });
+      }
+      if (
+        (args.source === "first-party" || args.source === "postgres") &&
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "42883"
+      ) {
+        fail("Panel SQL is invalid for the selected data source.", {
+          errorCode: "invalid_panel_sql",
+          statusCode: 422,
+        });
       }
       if (error instanceof BigQueryQueryTimeoutError) {
         fail(error.message, {

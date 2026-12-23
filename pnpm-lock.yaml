@@ -3298,6 +3298,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@remix-run/node-fetch-server':
+        specifier: 0.13.3
+        version: 0.13.3
       '@sentry/vite-plugin':
         specifier: ^5.4.0
         version: 5.4.0(rollup@4.62.2)
@@ -3322,6 +3325,9 @@ importers:
       jsdom:
         specifier: ^29.0.2
         version: 29.1.1(@noble/hashes@2.4.0)(canvas@3.2.3)
+      tinypool:
+        specifier: 2.1.0
+        version: 2.1.0
       tsx:
         specifier: ^4.21.0
         version: 4.21.0

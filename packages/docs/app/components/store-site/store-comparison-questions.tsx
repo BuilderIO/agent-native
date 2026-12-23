@@ -4,6 +4,7 @@ import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
+import { QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
@@ -501,32 +502,37 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
         {article.faqHeading}
       </h2>
-      {items.map(([question, answer, label, href]) => (
-        <details
-          key={question}
-          className="group border-b border-[var(--b-border-subtle)]"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
-            {question}
-            <IconChevronDown
-              size={18}
-              aria-hidden
-              className="shrink-0 group-open:rotate-180"
-            />
-          </summary>
-          <div className="lg:max-w-[75%] pb-6 leading-relaxed text-[var(--b-text-secondary)]">
-            <p className="m-0 mb-3">
-              <Highlights text={answer} />
-            </p>
-            <a
-              className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-              href={href}
-            >
-              {label}
-            </a>
-          </div>
-        </details>
-      ))}
+      <QuestionColumns
+        className="lg:grid-cols-2"
+        items={items.map(([question, answer, label, href]) => (
+          <details
+            key={question}
+            className="group border-b border-[var(--b-border-subtle)]"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug lg:py-4 lg:text-base [&::-webkit-details-marker]:hidden">
+              {question}
+              <IconChevronDown
+                size={18}
+                aria-hidden
+                className="shrink-0 group-open:rotate-180"
+              />
+            </summary>
+            <div className="pb-6 leading-relaxed text-[var(--b-text-secondary)]">
+              {answer.split("\n\n").map((paragraph) => (
+                <p key={paragraph} className="m-0 mb-3">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
+              <a
+                className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+                href={href}
+              >
+                {label}
+              </a>
+            </div>
+          </details>
+        ))}
+      />
     </section>
   );
 }

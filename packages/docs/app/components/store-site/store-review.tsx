@@ -4,6 +4,7 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviewOriginal, reviewSections } from "./guides";
 import { GuideStudies, InlineText } from "./guides/studies";
+import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -16,8 +17,10 @@ import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
+import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
+  FileCompatibility,
   HowWeGrade,
   Prices,
   RelatedGuides,
@@ -55,6 +58,7 @@ export function StoreReview({
   trials,
   feedback,
   speeds,
+  highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
@@ -65,11 +69,34 @@ export function StoreReview({
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility, pairs } = review;
   const reports = [
-    { id: "reports-" + review.id, name: review.name },
-    { id: "reports-original", name: original.name },
+    {
+      id: "reports-" + review.id,
+      name: review.name,
+      icon: <AppIcon app={app} size={20} />,
+      highlights,
+    },
+    {
+      id: "reports-original",
+      name: original.name,
+      icon: (
+        <img
+          src={original.icon}
+          width={20}
+          height={20}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ),
+      highlights: [],
+    },
   ].flatMap((product) => {
     const item = feedbackFor({ feedback }, product.name);
-    return item ? [{ ...product, item }] : [];
+    if (!item) return [];
+    // The new quotes take the place of every older one on the page.
+    return [
+      { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
+    ];
   });
   const windows = pairs?.windows ?? [review.window, original.window];
   const timings =
@@ -100,6 +127,17 @@ export function StoreReview({
           ),
     },
   ];
+  const { verdict } = review;
+  const products = [
+    appGrades(app, review.name, score, fieldwork, "reports-" + app.id),
+    originalGrades(
+      original.name,
+      original.name,
+      original.icon,
+      originalScores,
+      "reports-original",
+    ),
+  ];
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -114,7 +152,11 @@ export function StoreReview({
                 </span>
               </h1>
               <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {review.intro ?? review.description}
+                {verdict ? (
+                  <Highlights text={verdict.intro} />
+                ) : (
+                  (review.intro ?? review.description)
+                )}
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
@@ -134,23 +176,28 @@ export function StoreReview({
           </header>
           <GradeTable
             note={missingGrades(review.name, appValues(guideScore(score)))}
-            products={[
-              appGrades(
-                app,
-                review.name,
-                score,
-                fieldwork,
-                "reports-" + app.id,
-              ),
-              originalGrades(
-                original.name,
-                original.name,
-                original.icon,
-                originalScores,
-                "reports-original",
-              ),
-            ]}
+            products={products}
+            panels={
+              verdict &&
+              ((product) =>
+                gradePanels({
+                  product,
+                  products,
+                  grid,
+                  trials,
+                  reports: feedbackFor({ feedback }, product.listed),
+                  results: [score],
+                  taskLabels: original.performance?.shortLabels,
+                }))
+            }
           />
+          {verdict && (
+            <GoodAndBad
+              verdict={verdict}
+              level="h2"
+              className="-mt-8 mb-4 grid min-w-0 gap-x-11 md:-mt-12 md:mb-6 md:grid-cols-2"
+            />
+          )}
           <SectionNav
             sections={{
               interface: true,
@@ -179,8 +226,12 @@ export function StoreReview({
                 </div>
               ))}
             </div>
-            <p className={text}>{review.result}</p>
-            <p className={text}>{review.snag}</p>
+            <p className={text}>
+              <Highlights text={review.result} />
+            </p>
+            <p className={text}>
+              <Highlights text={review.snag} />
+            </p>
           </section>
           <FeatureReport
             slug={review.original}
@@ -204,15 +255,7 @@ export function StoreReview({
           {compatibility.samples ? (
             <PsdFidelity solo={compatibility} />
           ) : (
-            <section id="file-compatibility" className={section}>
-              <h2 className={heading}>{compatibility.heading}</h2>
-              <p className={text}>
-                <Highlights text={compatibility.body} />
-              </p>
-              <a className={link} href={compatibility.evidence.href}>
-                {compatibility.evidence.label}
-              </a>
-            </section>
+            <FileCompatibility {...compatibility} />
           )}
           {timings && (
             <EditorPerformance
@@ -226,8 +269,8 @@ export function StoreReview({
           {reports.length > 0 && (
             <section id="reports" className={section}>
               <h2 className={heading}>{copy.voice}</h2>
-              {reports.map(({ id, name, item }) => (
-                <UserFeedback key={id} id={id} name={name} reports={item} />
+              {reports.map(({ item, ...product }) => (
+                <UserFeedback key={product.id} {...product} reports={item} />
               ))}
               <FeedbackMethod />
             </section>
