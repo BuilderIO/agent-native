@@ -37,6 +37,9 @@ export const syncthing: AppGuide = {
   studies: {},
   method: [
     [
+      "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.",
+    ],
+    [
       "Last updated December 2026. We used Syncthing’s documentation and Dropbox’s help and pricing pages for the feature table. Users described how they keep devices in sync and deal with conflicting edits.",
     ],
     [
