@@ -5,6 +5,7 @@ import { expect, it } from "vitest";
 
 import markdownNegotiation from "../../../netlify/edge-functions/markdown-negotiation";
 import nitro from "../../../nitro.config";
+import choices from "../../../scripts/store-evidence/ranking.json";
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
@@ -110,6 +111,17 @@ async function renderGuide(slug: string) {
   return { page, html };
 }
 
+it("ranks each app against the original picked for it", () => {
+  const rows = benchmarkRows();
+  for (const [id, slug] of Object.entries(choices.comparedWith))
+    expect(rows.find((row) => row.id === id)?.slug, id).toBe(slug);
+  const ids = rows.map(({ id }) => id);
+  expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
+  expect(ids).toEqual(
+    expect.arrayContaining(Object.keys(choices.noReleaseDates)),
+  );
+});
+
 // oracle-change: The guide now owns the full matrix, interfaces and scores for all candidates.
 it("resolves every ranking to a unique score and the evidence in the shared guide", async () => {
   const pages = new Map<string, string>();
@@ -119,12 +131,14 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('href="' + benchmarkIndex.path + '"');
     expect(html).toContain('href="/oss-benchmarks/methodology/');
     expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
-    for (const { own, testing: _, noFileTest: __, ...row } of rows.filter(
+    for (const { own, testing: _, whyMissing: __, ...row } of rows.filter(
       (r) => r.slug === slug,
     )) {
       expect(own).toBe(["clips", "design"].includes(row.id));
       // oracle-change: An app with its own review has the grades and link from there.
-      const review = reviewFor(row.id);
+      // oracle-change: A review against another original isn’t where the ranked grades are.
+      const reviewed = reviewFor(row.id);
+      const review = reviewed?.original === slug ? reviewed : undefined;
       expect(benchmarkHref(row)).toBe(
         review?.path ?? page.path + "#score-" + row.id,
       );

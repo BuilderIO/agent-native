@@ -1,7 +1,16 @@
 import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
-import { psdGrade } from "./store-file-fidelity";
-import { defaults, fitScore, type RankingRows } from "./store-scoring";
+import {
+  compositorPsdGrade,
+  compositorPsdNote,
+  psdGrade,
+} from "./store-file-fidelity";
+import {
+  defaults,
+  type FileResult,
+  fitScore,
+  type RankingRows,
+} from "./store-scoring";
 
 export const extensionMatches = catalog.results.map((row) => ({
   ...row,
@@ -14,16 +23,23 @@ export const extensionResult = {
   total: extensionMatches.length,
   label: "Extension IDs on Open VSX", // i18n-ignore: English benchmark edition.
 };
-const results = new Map<
-  string,
-  { passed: number; total: number; label: string }
->([
+const psdLabel =
+  "Sample PSDs that looked right in the app and again in Photoshop"; // i18n-ignore: English benchmark edition.
+const results = new Map<string, FileResult>([
   ["VS Code (OSS)", extensionResult],
   [
     "PhotoCraft",
     {
       ...psdGrade,
-      label: "Exact or close PSD matches", // i18n-ignore: English benchmark edition.
+      label: psdLabel,
+    },
+  ],
+  [
+    "Compositor",
+    {
+      ...compositorPsdGrade,
+      label: psdLabel,
+      note: compositorPsdNote,
     },
   ],
 ]);

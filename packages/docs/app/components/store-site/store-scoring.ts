@@ -6,14 +6,21 @@ import { display, letterGrade, setsTheStandard } from "./store-grade";
 import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
+export type FileResult = {
+  passed: number;
+  total: number;
+  label: string;
+  /** What the count leaves out. Always shown with it. */
+  note?: string;
+};
 export type RankedApp = RankingRows[number] & {
   /** One of our own apps. */
   own?: boolean | undefined;
   /** Its file test has started and could still move its score a long way. */
   testing?: boolean | undefined;
-  /** Why no file test is coming. */
-  noFileTest?: string | undefined;
-  compatibility?: { passed: number; total: number; label: string } | undefined;
+  /** Why a grade isn’t coming, by category. */
+  whyMissing?: Partial<Record<string, string>> | undefined;
+  compatibility?: FileResult | undefined;
 };
 export const benchmarkFields = [
   "Features",
@@ -176,9 +183,9 @@ const shownScore = ({ average }: { average: number | null }) =>
 /**
  * Every app with a Features grade has a place, on the average of the grades it
  * has. Equal scores share a rank, with a complete one listed before one “so
- * far”. An app the weights leave nothing for goes
- * last without one. Two kinds of app wait without a score: our own, until every
- * grade is in, and one whose file test could still move it a long way.
+ * far”. An app the weights leave nothing for goes last without one. Two kinds
+ * of app wait without a score: our own, until every grade is in, and one whose
+ * file test could still move it a long way.
  */
 export function rankApps(
   rows: readonly RankedApp[],
@@ -348,7 +355,7 @@ export const featuresText = (original?: string) =>
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
   ranked.some((row) => !row.complete)
-    ? "Scores marked “so far” will change as we finish the file tests and release checks."
+    ? "Scores marked “so far” use only the grades we have."
     : undefined;
 
 const ours = "Agent-Native ";
@@ -372,21 +379,21 @@ export function unrankedNote({ ungraded, own }: ReturnType<typeof rankApps>) {
 /** The grades a score “so far” is waiting for, or why one isn’t coming. */
 export function waitingFor(
   missing: readonly string[],
-  noFileTest?: string,
+  why: Partial<Record<string, string>> = {},
 ): string {
-  if (noFileTest && missing.includes("Compatibility")) {
-    const others = missing.filter((name) => name !== "Compatibility");
-    return [
-      "Compatibility isn’t graded.",
-      noFileTest,
-      ...(others.length ? [waitingFor(others)] : []),
-    ].join(" ");
-  }
-  return (
-    capital(listed(lower(missing))) +
-    (missing.length > 1 ? " aren’t" : " isn’t") +
-    " graded yet."
-  );
+  const waiting = missing.filter((name) => !why[name]);
+  return [
+    ...missing.flatMap((name) =>
+      why[name] ? [`${name} isn’t graded. ${why[name]}`] : [],
+    ),
+    ...(waiting.length
+      ? [
+          capital(listed(lower(waiting))) +
+            (waiting.length > 1 ? " aren’t" : " isn’t") +
+            " graded yet.",
+        ]
+      : []),
+  ].join(" ");
 }
 
 const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [

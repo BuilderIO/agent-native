@@ -468,7 +468,9 @@ it("ranks every app on the grades it has, and our own only when they’re comple
   expect(result.ranked.at(1)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
   expect(result.ungraded).toHaveLength(1);
   expect(result.own).toHaveLength(1);
-  expect(rankingNote(result)).toContain("Scores marked “so far” will change");
+  expect(rankingNote(result)).toBe(
+    "Scores marked “so far” use only the grades we have.",
+  );
   expect(
     unrankedNote({
       ...result,
@@ -497,7 +499,9 @@ it("ranks every app on the grades it has, and our own only when they’re comple
   );
   // It never promises a test that isn’t coming.
   expect(
-    waitingFor(["Compatibility", "Development"], "We can’t open its files."),
+    waitingFor(["Compatibility", "Development"], {
+      Compatibility: "We can’t open its files.",
+    }),
   ).toBe(
     "Compatibility isn’t graded. We can’t open its files. Development isn’t graded yet.",
   );

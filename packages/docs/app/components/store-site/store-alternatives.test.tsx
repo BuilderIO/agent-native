@@ -127,8 +127,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
-  // oracle-change: The result now says the files ran in the web version.
-  expect(html).toContain("PhotoCraft’s web version opened all 26 files");
+  // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
+  expect(html).toContain("PhotoCraft passed 17 of the 22 files");
+  expect(html).toContain("Compositor passed nine");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(

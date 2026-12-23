@@ -302,8 +302,9 @@ export function featureReport(
               : note + " " + extra,
         sources:
           id === "open-psd"
-            ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
-                evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
+            ? ["psd-import/mac-apps", "psd-import", "psd-import/mac-apps"].map(
+                (dir) =>
+                  evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
               )
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
@@ -366,35 +367,28 @@ export function featureReportMarkdown(
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
     "",
-    ...report.rows.flatMap(
-      ({ id, name, values, note, sources, mod, tested }) => [
-        "### " + name,
-        "",
-        ...report.apps.map((app, i) => {
-          const status = values.at(i);
-          if (!status)
-            throw new Error(`Missing feature status: ${app}/${name}`);
-          const text =
-            app +
-            " · " +
-            (status === "mod"
-              ? app === "Compositor"
-                ? "Compare edits"
-                : mod
-              : labels[status]) +
-            (id === "open-psd" && app === "Compositor"
-              ? " (decoder test)"
-              : tested?.includes(i)
-                ? " (hands-on)"
-                : "");
-          return (
-            "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
-          );
-        }),
-        "",
-        ...(note ? [note, ""] : []),
-      ],
-    ),
+    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
+      "### " + name,
+      "",
+      ...report.apps.map((app, i) => {
+        const status = values.at(i);
+        if (!status) throw new Error(`Missing feature status: ${app}/${name}`);
+        const text =
+          app +
+          " · " +
+          (status === "mod"
+            ? app === "Compositor"
+              ? "Compare edits"
+              : mod
+            : labels[status]) +
+          (tested?.includes(i) ? " (hands-on)" : "");
+        return (
+          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+        );
+      }),
+      "",
+      ...(note ? [note, ""] : []),
+    ]),
     reportCopy.date,
     "",
   ];

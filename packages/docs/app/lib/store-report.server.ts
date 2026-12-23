@@ -256,7 +256,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
 const comparedWith = new Map<string, string>(
   Object.entries(ranking.comparedWith),
 );
+/** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+const noReleaseDates = new Map<string, string>(
+  Object.entries(ranking.noReleaseDates),
+);
 
 /**
  * Every open source app we compare, once. An app on several pages is ranked
@@ -285,7 +289,10 @@ export function benchmarkRows() {
         ...row,
         own: Object.hasOwn(firstPartyNames, row.id),
         testing: ranking.fileTestInProgress.includes(row.id),
-        noFileTest: noFileTest.get(row.id),
+        whyMissing: {
+          Compatibility: noFileTest.get(row.id),
+          Development: noReleaseDates.get(row.id),
+        },
       },
     ];
   });

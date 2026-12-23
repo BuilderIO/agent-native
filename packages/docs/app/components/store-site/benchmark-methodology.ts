@@ -44,7 +44,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD files we check visual differences. We don’t grade .fig files yet. A decoder check alone earns no compatibility score. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. A PSD has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right. We don’t grade .fig files yet. Being able to read a file earns nothing by itself. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
@@ -102,7 +102,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Places in the ranking",
         explanation:
-          "Every open-source app with a features grade has a place. When a grade is missing, the score averages the others and says “so far”, and there’s no letter until every grade that applies is in. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. At the same score, a complete grade comes before one “so far”. We make some of these apps, so we rank ours only once every grade is in.",
+          "Every app with a features grade has a place. When a grade is missing, the score averages the others and says “so far”, and there’s no letter until every grade that applies is in. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. At the same score, a complete grade comes before one “so far”. We make some of these apps, so we rank ours only once every grade is in.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],
@@ -135,10 +135,10 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compare the pixels",
         explanation:
-          "We scripted Photoshop and drove PhotoCraft in a browser. Both opened 26 PSDs. Three needed tone mapping and one exported at different dimensions. Of 22 comparable pairs, 12 matched exactly on black and white backgrounds. With a tolerance of eight levels per color channel, 17 passed. A small patch can change the design even when most pixels match.",
+          "We tried 26 PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps and compared each exported PNG with Photoshop’s, over black and white backgrounds. Then we added an empty layer, saved a copy and opened it in Photoshop. That doesn’t test changing a mask, text or a filter. We didn’t save copies of files that already looked wrong in Compositor. Three 32-bit files, which Compositor turned down, and one with an artboard aren’t counted. With a tolerance of eight levels per color channel, 17 of the other 22 passed in PhotoCraft and nine in Compositor. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. A small patch can change the design even when most pixels match.",
         sources: [
           ["Photoshop study", "/apps/alternatives/photoshop/"],
-          ["PSD protocol", evidence + "psd-import/README.md"],
+          ["PSD protocol", evidence + "psd-import/mac-apps/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
         ],
       },
@@ -159,7 +159,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Coverage depends on the job",
         explanation:
-          "The ranking covers the open-source apps in our guides and reviews. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
+          "The ranking covers the apps in our guides and reviews that have open source code. Some of them also have paid or closed parts. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
           ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],

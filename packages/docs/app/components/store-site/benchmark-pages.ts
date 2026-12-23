@@ -11,15 +11,15 @@ import { alternativesPath } from "./store-alternatives-data";
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
   path: "/oss-benchmarks/",
-  title: "Open Source App Benchmarks", // i18n-ignore: English research pages only.
+  title: "Benchmarks for Apps With Open Source Code", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "See how open-source alternatives rank on features, compatibility and development, with user feedback beside each score. Open any app to see its checks.",
+    "See how apps with open source code rank on features, compatibility and development. Some also have paid or closed parts. Open any app to see its checks.",
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
-  title: "How we benchmark open-source apps", // i18n-ignore: English research pages only.
+  title: "How we benchmark apps with open source code", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "See how we choose tasks, check exported files, time apps and grade open-source alternatives. Follow the results back to the test files and code.",
+    "See how we choose tasks, check exported files, time apps and grade each alternative. Follow the results back to the test files and code.",
 };
 
 /** What readers should know about our ties to an app we rank. */

@@ -16,6 +16,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import { reviewFor } from "./components/store-site/guides";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
@@ -90,8 +91,9 @@ describe("docs agent web generation", () => {
       const { id, slug, app, performance } = row;
       const path = "/apps/alternatives/" + slug + "/";
       const review = "/apps/reviews/" + id + "/";
-      const reviewed = byPath.has(review);
-      // oracle-change: Every app with its own review links there. The rest link to their guide.
+      // oracle-change: An app links to its review when the review compares it with the same original. The rest link to that original’s guide.
+      const reviewed = reviewFor(id)?.original === slug;
+      expect(reviewed && !byPath.has(review)).toBe(false);
       const destination = reviewed ? review : path + "#score-" + id;
       // oracle-change: Apps without a place yet are listed by name.
       const { ranked, testing } = rankApps([guideScore(row)]);
@@ -113,12 +115,11 @@ describe("docs agent web generation", () => {
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
-      // oracle-change: PhotoCraft now has a grade in every category. Compositor doesn’t, so it says what is missing.
-      // oracle-change: Performance no longer counts toward Overall, so PhotoCraft moves from 78.8 to 77.6.
+      // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
       expect(review).toContain(
         editor === "photocraft"
           ? "- Overall · B · 77.6/100"
-          : "No overall grade yet. ",
+          : "- Overall · D · 48.2/100",
       );
     }
     const pilot = "/apps/alternatives/conductor/";
@@ -138,9 +139,11 @@ describe("docs agent web generation", () => {
     expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
     expect(study).toContain(methods);
     expect(study).not.toMatch(/5\.59 seconds|1\.42 seconds/);
-    expect(study).toContain("12 pixel-perfect matches");
+    // oracle-change: The study now reports passes in both Mac apps instead of web version matches.
+    expect(study).toContain("17 looked right in PhotoCraft’s Mac app");
+    expect(study).toContain("Compositor 2.1.1 managed nine");
     expect(byPath.get(methods)?.markdown).toContain(
-      "scripts/store-evidence/psd-import/README.md",
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
     );
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",

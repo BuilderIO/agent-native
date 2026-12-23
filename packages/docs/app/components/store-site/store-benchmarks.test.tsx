@@ -213,16 +213,18 @@ it("ranks every open source app once, with unfinished scores marked", () => {
       for (const name of missing)
         expect(panel?.textContent?.toLowerCase()).toContain(name.toLowerCase());
     }
-  expect(text).toContain("Scores marked “so far” will change");
+  expect(text).toContain("Scores marked “so far” use only the grades we have.");
   // Our own apps wait until every grade is in.
   expect(result.ranked.filter((row) => row.own && !row.complete)).toEqual([]);
   expect(text).toContain("We make Agent-Native Clips and Design, so we rank");
   // Two more aren’t ranked at all, and the page says why.
   expect(rows.map(({ id }) => id)).not.toContain("open-webui");
   expect(text).toContain("its license restricts rebranding");
-  expect(text).toContain("Warp is open source too");
+  expect(text).toContain("Warp (client) is open source too");
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  expect(view.container.textContent).not.toContain("Warp is open source too");
+  expect(view.container.textContent).not.toContain(
+    "Warp (client) is open source too",
+  );
 });
 
 it("opens the study on the landscape and keeps the complete source data accessible", async () => {
@@ -235,7 +237,10 @@ it("opens the study on the landscape and keeps the complete source data accessib
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
-  expect(view.container.textContent).toContain("26 sample files reopened");
+  // oracle-change: The files were saved again from PhotoCraft's Mac app.
+  expect(view.container.textContent).toContain(
+    "All 26 files we saved in PhotoCraft reopened in Photoshop",
+  );
   // oracle-change: The full Photoshop study owns the PSD sample captions.
   expect(
     Array.from(
@@ -306,7 +311,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(weights()).toEqual([0, 100, 0]);
   expect(value("GridCraft")).toBeCloseTo(30, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  for (const app of ["FigCraft", "Compositor", "Brave"])
+  // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
+  for (const app of ["FigCraft", "FilmCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
