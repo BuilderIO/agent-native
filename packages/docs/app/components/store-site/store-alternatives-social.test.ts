@@ -18,6 +18,7 @@ const withoutCard = [
   "after-effects",
   "amplitude",
   "chatgpt",
+  "dbdiagram-io",
   "gmail",
   "google-calendar",
   "google-photos",

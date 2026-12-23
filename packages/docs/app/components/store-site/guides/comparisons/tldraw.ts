@@ -21,7 +21,7 @@ export const tldraw: GuideData = {
         id: "pen",
         name: "Pen that responds to pressure",
         values: ["verified", "verified"],
-        note: "Excalidraw’s pen starts with an even line. You can switch it to one that thickens as you press.",
+        note: "Excalidraw’s code includes a pressure setting for freehand lines.",
         sources: [
           "https://tldraw.dev/sdk-features/draw-shape",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/actions/actionProperties.tsx",
@@ -31,18 +31,17 @@ export const tldraw: GuideData = {
         id: "any-color",
         name: "Pick any color",
         values: ["missing", "verified"],
-        note: "tldraw offers twelve colors. Excalidraw takes any color code.",
+        note: "tldraw has a set palette. Excalidraw accepts a color code.",
         sources: [
           "https://tldraw.dev/sdk-features/styles",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ColorPicker/ColorInput.tsx",
         ],
-        tested: [0, 1],
       },
       {
         id: "arrows",
         name: "Arrows that stay attached",
         values: ["verified", "verified"],
-        note: "Move a box in either app and its arrows follow.",
+        note: "tldraw’s guide explains how to attach an arrow to a shape. In Excalidraw, the arrow follows the box when you move it.",
         sources: [
           "https://tldraw.dev/sdk-features/bindings",
           "https://github.com/excalidraw/excalidraw#readme",
@@ -58,7 +57,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/note-shape",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [1],
       },
       {
         id: "frames",
@@ -79,7 +77,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/pages",
           "https://github.com/excalidraw/excalidraw/issues/6460",
         ],
-        tested: [0],
       },
       {
         id: "rich-text",
@@ -100,7 +97,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/examples/local-images",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [1],
       },
       {
         id: "videos",
@@ -111,7 +107,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/assets",
           "https://github.com/excalidraw/excalidraw/issues/5757",
         ],
-        tested: [0],
       },
       {
         id: "web-embeds",
@@ -142,6 +137,7 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/blog/turning-mermaid-code-into-shapes",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
+        tested: [1],
       },
       {
         id: "ai",
@@ -170,9 +166,8 @@ export const tldraw: GuideData = {
         note: "Guests don’t need an account in either app.",
         sources: [
           "https://tldraw.dev/blog/whats-new-2025",
-          "https://github.com/excalidraw/excalidraw#readme",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
         ],
-        tested: [1],
       },
       {
         id: "live-no-account",
@@ -181,9 +176,8 @@ export const tldraw: GuideData = {
         note: "tldraw’s website needs the owner to sign in. Its desktop app can share with people on the same network, no account needed.",
         sources: [
           "https://github.com/tldraw/tldraw-office/releases/tag/v1.13.0",
-          "https://github.com/excalidraw/excalidraw#readme",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
         ],
-        tested: [1],
       },
       {
         id: "encrypted",
@@ -229,12 +223,12 @@ export const tldraw: GuideData = {
         id: "export-image",
         name: "Save as PNG or SVG",
         values: ["verified", "verified"],
-        note: "Both keep the handwriting font inside the SVG.",
+        note: "We saved an SVG in tldraw. Its menu also offered PNG. Excalidraw’s menu offered both formats.",
         sources: [
           "https://tldraw.dev/sdk-features/image-export",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [0, 1],
+        tested: [0],
       },
       {
         id: "export-pdf",
@@ -250,7 +244,7 @@ export const tldraw: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["verified", "verified"],
-        note: "tldraw’s website doesn’t reopen offline, but its free desktop app works without a connection. Excalidraw’s website does reopen, once you’ve visited it.",
+        note: "For offline work, tldraw offers a desktop app. Excalidraw’s makers say its web app works offline.",
         sources: [
           "https://tldraw.dev/blog/tldraw-office",
           "https://github.com/excalidraw/excalidraw#readme",
@@ -362,7 +356,7 @@ export const tldraw: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you draw with a pen, split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nUse both if you like. They’re each one click away.",
+    "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nUse both if you like. They’re each one click away.",
   method:
-    "We drew the same plan in both apps, in windows of the same size. The drawing is our own. Quotes link to the original posts. Prices come from each maker’s own page.",
+    "On December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG. Quotes link to the original posts. Prices come from each maker’s own page.",
 };

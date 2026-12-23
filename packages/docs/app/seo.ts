@@ -89,6 +89,7 @@ const guidesWithoutCard: readonly string[] = [
   "after-effects",
   "amplitude",
   "chatgpt",
+  "dbdiagram-io",
   "gmail",
   "google-calendar",
   "google-photos",
