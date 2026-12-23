@@ -159,7 +159,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
+          "None of the 13 notes we could test passed, but seven originals were missing, so we can’t give AFFiNE a compatibility grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -597,7 +597,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     GridCraft: {
       Development: {
         sentence:
-          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+          "GridCraft first came out in October 2026. GridCraft’s overall grade went from a C to a D because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
         status: "New",
       },
       "User feedback": {
@@ -736,6 +736,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
       },
       Overall: {
         sentence:
@@ -1528,7 +1533,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     PhotoCraft: {
       Development: {
         sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+          "PhotoCraft first came out in October 2026. PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
         status: "New",
       },
     },
@@ -1817,6 +1822,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 14 of the 19 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
       },
       Overall: {
         sentence:
@@ -2836,6 +2846,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
       },
       Overall: {
         sentence:

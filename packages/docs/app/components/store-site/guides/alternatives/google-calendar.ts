@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendarAlternatives: AlternativesGuide = {
   slug: "google-calendar",
-  lead: "Your calendar already knows where you need to be. The work is everything around it: sharing a booking link, finding a time for a group, protecting an afternoon. Agent-Native Calendar is made to sit on top of the Google Calendar you already have. **Is that worth opening a second calendar for?**",
+  lead: "Google Calendar already lets people book time with you. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
     "Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
@@ -71,10 +71,14 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I see my Outlook or iCloud calendar in Google Calendar?",
-          a: "Yes, to look at. Google says a calendar has to be public before you can add its link, so think about what’s on it. Add the link on a computer. To change an event, go back to the calendar it came from.",
+          a: "On your phone, add your Outlook or Apple account in Google Calendar to see events and create new ones. On a computer, you can only view the calendar by adding a public link. Keep private calendars private by using the phone app.",
           sources: [
             [
-              "Google’s help page",
+              "Google Calendar on your phone",
+              "https://support.google.com/calendar/answer/13322290?co=GENIE.Platform%3DiOS&hl=en",
+            ],
+            [
+              "Adding a public calendar on a computer",
               "https://support.google.com/calendar/answer/37100",
             ],
           ],
@@ -85,13 +89,13 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   apps: {
     calendar: {
       intro:
-        "Agent-Native Calendar is a free calendar made to work with your Google Calendar. We make Agent-Native Calendar. It’s an alpha, which means an early version.",
+        "Agent-Native Calendar is a free calendar made to work with your Google Calendar. It’s an alpha, which means an early version.",
       slides: [
         {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
           caption:
-            "A week in Agent-Native Calendar. The Focus Blocks mod has found three free slots for uninterrupted work.",
+            "Our published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots. We haven’t tried the mod.",
         },
       ],
       review: {

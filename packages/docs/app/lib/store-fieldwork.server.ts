@@ -568,43 +568,12 @@ const reports: Partial<Record<string, Report>> = {
           name: "MP4 rendering",
           id: "mp4-rendering",
           values: ["verified", "unknown", "verified"],
-          note: "We couldn’t verify MP4 export in the Store edition of HyperFrames Studio 0.10.42. Both attempts on our Mac stopped before rendering because Studio couldn’t download Chrome Headless Shell. The standalone command-line tool produced an MP4. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
+          note: "HyperFrames’ rendering guide describes MP4 export from the command line. We couldn’t confirm it in the editor Get installs. EffectCraft’s source code lists H.264 for MP4 and ProRes 4444 for transparent overlays.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
-            evidenceUrl.replace(
-              "/README.md",
-              "/fieldwork/media/README.md#hyperframes-studio-on-mac",
-            ),
+            "https://hyperframes.heygen.com/guides/rendering",
             "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
           ],
-        },
-      ],
-    },
-    trial: {
-      timing: { kind: "diagnostic", apps: ["HyperFrames"] },
-      metric: "Rendering a title with HyperFrames",
-      summary:
-        "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
-      method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0’s web version we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
-      source: "media/README.md#titles-over-video",
-      runs: [
-        {
-          app: "HyperFrames",
-          tasks: [
-            {
-              task: "Render a four-second MP4 with the CLI",
-              ms: [3937.3948329593986, 3805.996458977461, 3788.5635829879902],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "EffectCraft",
-          src: "/store-preview/workflows/media-effectcraft.webp",
-          caption:
-            "The selected title sits on its own layer above the imported clip in EffectCraft.",
         },
       ],
     },

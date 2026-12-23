@@ -519,11 +519,15 @@ export function buildAlternativesPages(
                   ? [
                       decision.overview,
                       "",
-                      capture(
-                        decision.canvas,
-                        decision.galleryPair?.app.src ?? shot.src,
-                      ),
-                      "",
+                      ...(shot
+                        ? [
+                            capture(
+                              decision.canvas,
+                              decision.galleryPair?.app.src ?? shot.src,
+                            ),
+                            "",
+                          ]
+                        : []),
                       capture(
                         decision.originalCanvas,
                         decision.galleryPair?.original.src ??

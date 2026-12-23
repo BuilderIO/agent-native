@@ -24,7 +24,6 @@ export function loader({
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
-  const { src: image, alt } = window;
   const url = SITE_URL + path;
   return withDefaultSocialImage([
     { title },
@@ -33,8 +32,13 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     { property: "og:type", content: "article" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: SITE_URL + image },
-    { property: "og:image:alt", content: alt },
+    // Without a window, the site’s default sharing card takes over.
+    ...(window
+      ? [
+          { property: "og:image", content: SITE_URL + window.src },
+          { property: "og:image:alt", content: window.alt },
+        ]
+      : []),
     {
       tagName: "link",
       rel: "alternate",
@@ -48,7 +52,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
         headline: title,
         description,
         url,
-        image: SITE_URL + image,
+        ...(window && { image: SITE_URL + window.src }),
         about: { "@type": "SoftwareApplication", name },
       },
     },

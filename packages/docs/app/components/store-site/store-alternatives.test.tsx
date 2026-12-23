@@ -7,7 +7,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, withoutPictures } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
@@ -649,14 +649,22 @@ it.each(["capcut", "google-photos"])(
     // oracle-change: Each comparison opens with the product readers want to replace.
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
     // oracle-change: The opening picture is the first picture of the guide's first app.
-    const guidePage = alternativesGuide(slug);
-    const heroSrc =
-      guidePage?.apps[slug === "capcut" ? "concat" : "immich"]?.slides?.at(
-        0,
-      )?.src;
-    assert.isDefined(heroSrc);
-    const hero = html.indexOf('src="' + heroSrc);
-    expect(firstAction).toBeLessThan(hero);
+    const id = slug === "capcut" ? "concat" : "immich";
+    const heroSrc = alternativesGuide(slug)?.apps[id]?.slides?.at(0)?.src;
+    let hero = firstAction;
+    // oracle-change: An app whose review has no pictures shows none above the grades.
+    if (withoutPictures(id)) {
+      const listing = storeApps.find((entry) => entry.id === id);
+      assert.isDefined(listing);
+      const above = html.split("<table")[0];
+      for (const { src } of appScreenshots(listing))
+        expect(above).not.toContain(src);
+      if (heroSrc) expect(above).not.toContain(heroSrc);
+    } else {
+      assert.isDefined(heroSrc);
+      hero = html.indexOf('src="' + heroSrc);
+      expect(firstAction).toBeLessThan(hero);
+    }
     expect(hero).toBeLessThan(table);
     expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section too, like every other app.

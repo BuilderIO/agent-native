@@ -148,6 +148,9 @@ export const photocraft: AppGuide = {
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/README.md",
       },
     ],
+    [
+      "PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+    ],
   ],
   activity:
     "**PhotoCraft is changing quickly.** Nearly all of this work landed in October and November. The count includes automated changes, so it doesn’t tell you how many new features shipped.",

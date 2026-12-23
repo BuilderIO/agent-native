@@ -73,17 +73,20 @@ it.each(reviews)(
       listed,
     );
     // oracle-change: A review can bring its own matched pair of windows.
-    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
-      review.window.src,
-      ...(original.window ? [original.window.src] : []),
-    ];
-    const hero = html
-      .split(">")
-      .find((tag) => tag.includes(`src="${windows[0]}"`));
-    expect(hero).toContain('loading="eager"');
-    for (const src of windows)
-      expect(html.split("</header>")[0]).toContain(src);
-    expect(hero).toContain('decoding="async"');
+    const windows = (
+      review.pairs?.windows ?? [review.window, original.window]
+    ).flatMap((shot) => shot?.src ?? []);
+    const header = html.split("</header>")[0];
+    // oracle-change: A review can have no picture we may show, and then its heading has none.
+    expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);
+    for (const src of windows) expect(header).toContain(src);
+    if (windows[0]) {
+      const hero = html
+        .split(">")
+        .find((tag) => tag.includes(`src="${windows[0]}"`));
+      expect(hero).toContain('loading="eager"');
+      expect(hero).toContain('decoding="async"');
+    }
     expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
@@ -265,7 +268,8 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
+    // oracle-change: Both apps have fewer than six months, so only Features and Compatibility count.
+    expect(overall?.toFixed(1)).toBe(photo ? "73.9" : "39.6");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");

@@ -98,10 +98,7 @@ export const googleCalendar: GuideData = {
         name: "Find a time for several people",
         values: ["verified", "unknown"],
         note: "Google Calendar can compare schedules that guests share with you.",
-        sources: [
-          "https://support.google.com/calendar/answer/37161?hl=en",
-          "https://www.agent-native.com/apps/store/calendar/",
-        ],
+        sources: ["https://support.google.com/calendar/answer/37161?hl=en", ""],
       },
       {
         id: "location",
@@ -197,5 +194,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",
+    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -6,7 +6,7 @@ export const mail: AppGuide = {
   path: "/apps/reviews/mail/",
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
-    "Agent-Native Mail is a free, simpler-looking inbox for your Gmail account. See who it suits, what it can read and keep, and who should stay in Gmail.",
+    "Try Agent-Native Mail alongside Gmail if you prefer a quieter inbox. Keep Gmail if you need offline mail or several accounts together on your phone.",
   edition: "Reviewed December 2026 · Alpha · Web version",
   choice: "A free, early inbox for the Gmail account you already have",
   reason:
@@ -42,14 +42,14 @@ export const mail: AppGuide = {
   headline: "What does Agent-Native Mail look like?",
   body: "It’s less crowded than Gmail. In the picture at the top of this page, tabs run above the messages, one line per conversation fills the page, and a few icons sit at the side. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added there, which is meant to put important conversations first.",
   result:
-    "Connecting your Google account gives the app access to your mail. **If the account belongs to an employer or a school, ask them first**, because they can block outside apps and may have rules about who can read your mail.",
-  snag: "Agent-Native Mail is still an alpha. **Keep Gmail on your phone**, and look there first if a message seems to be missing.",
+    "Connecting your Google account gives the app access to your mail. If it belongs to an employer or school, check whether they allow outside apps to read it.",
+  snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
   comparison: "Features",
   tradeoff:
     "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on. Gmail also summarizes long conversations for free in some languages. A question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
-    body: "Our listing names only Gmail, not Outlook, iCloud or Yahoo. **If you want those in the same list, Gmail’s phone app already does that.** On a computer, Gmail lets you switch from one Google account to another, and Thunderbird is a free app that can show them all in one inbox.",
+    body: "The version live on December 23, 2026, connects only to Gmail, not Outlook, iCloud or Yahoo. **If you want those in the same list, Gmail’s phone app already does that.** On a computer, Gmail lets you switch from one Google account to another, and Thunderbird is a free app that can show them all in one inbox.",
     evidence: {
       label: "How to add other accounts to the Gmail app",
       href: "https://support.google.com/mail/answer/6078445?hl=en",
@@ -58,7 +58,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. If AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The one mod in the table is there because a published picture shows it, though we haven’t tried it. Agent-Native Mail doesn’t have a user feedback grade. Its development isn’t graded either, and it gets an overall score only once every grade is in. What we say about Gmail’s features comes from Google’s help pages, and its user feedback comes from public reviews and posts.",
+    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We only give our own apps an overall grade once every grade that counts is in. Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   studies: {},
   stories: [
@@ -158,6 +158,9 @@ export const mail: AppGuide = {
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
+    ],
+    [
+      "Gmail is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
   ],
 };

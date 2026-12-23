@@ -8,34 +8,7 @@ export const afterEffects: OriginalGuide = {
   plans:
     "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price.",
   guideLink: "See every After Effects alternative",
-  studies: [
-    {
-      kind: "images",
-      id: "arctic-norway-film",
-      heading: "The same film in EffectCraft and HyperFrames",
-      body: "This one-minute film has drone footage, animated titles and a chart of how much daylight Tromsø gets each month. **EffectCraft shows it as a stack of layers, HyperFrames shows it as clips over a web page.** The finished films look much alike. What you touch to change it doesn’t.",
-      images: [
-        {
-          label: "EffectCraft",
-          src: "/store-preview/guides/after-effects/effectcraft-main.webp",
-          alt: "The Arctic Norway film open in EffectCraft",
-        },
-        {
-          label: "HyperFrames",
-          src: "/store-preview/guides/after-effects/hyperframes-main.webp",
-          alt: "The Arctic Norway film open in HyperFrames’ browser editor",
-        },
-      ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Aerial imagery of fjords and rivers in Arctic Norway",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        },
-        " by anotherview, CC BY 3.0. Daylight hours are rounded from a calculation for Tromsø’s latitude.",
-      ],
-    },
-  ],
+  studies: [],
   slides: [
     {
       src: "/store-preview/guides/after-effects/after-effects-main.webp",

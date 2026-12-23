@@ -135,7 +135,7 @@ export const figcraft: AppGuide = {
       ". We haven’t tried them.",
     ],
     [
-      "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. FigCraft first came out in October 2026, so its grade rests on one full month.",
+      "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
     ],
   ],
   original: "figma",
