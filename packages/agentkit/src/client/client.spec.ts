@@ -25,6 +25,7 @@ import {
   AgentKitUploadError,
   AgentRunHandle,
   AgentKitRunSlotBusyError,
+  resolveLeaseLossContinuation,
 } from "./client.js";
 import { hasActiveAgentRuns, type AgentThreadState } from "./state.js";
 
@@ -1858,7 +1859,7 @@ describe("AgentKitClient", () => {
       );
       const transport = createTransport([]);
       transport.continueRun = continueRun;
-      transport.getThreadSnapshot = async () => ({
+      const initial: AgentThreadSnapshot = {
         id: "thread-1",
         createdAt: "2026-08-29T00:00:00.000Z",
         updatedAt: "2026-08-29T00:00:03.000Z",
@@ -1891,10 +1892,18 @@ describe("AgentKitClient", () => {
           },
         ],
         activeRunIds: [],
+      };
+      let saved = initial;
+      const persist = vi.fn<
+        NonNullable<AgentTransport["persistThreadSnapshot"]>
+      >(async ({ snapshot }) => {
+        saved = structuredClone(snapshot);
       });
+      transport.getThreadSnapshot = async () => structuredClone(saved);
+      transport.persistThreadSnapshot = persist;
       const client = new AgentKitClient({ transport });
       await client.loadThread("thread-1");
-      return { client, continueRun };
+      return { client, continueRun, transport, persist };
     }
 
     it("recovers the original prompt on reconnect and sends only its optimized image on explicit Continue", async () => {
@@ -2108,6 +2117,14 @@ describe("AgentKitClient", () => {
       const restored = new AgentKitClient({ transport });
       try {
         await restored.loadThread("thread-1");
+        const thread = restored.getThread("thread-1");
+        expect(thread.runs["run-2"]?.leaseLossSource).toEqual({
+          messageId: "source",
+        });
+        expect(
+          resolveLeaseLossContinuation({ ...thread, events: [] }, "run-2")
+            ?.status,
+        ).toBe("ready");
         expect(continueRun).toHaveBeenCalledOnce();
         await expect(
           restored.continueRun("thread-1", "run-1"),
@@ -2267,8 +2284,8 @@ describe("AgentKitClient", () => {
       await client.shutdown();
     });
 
-    it("continues another stopped run with its linked prompt's files", async () => {
-      const { client, continueRun } = await reload(
+    it("continues an ordinary successor after reload with its original files", async () => {
+      const { client, continueRun, transport, persist } = await reload(
         [
           {
             id: "source",
@@ -2279,35 +2296,86 @@ describe("AgentKitClient", () => {
         ],
         "stale_run",
       );
-      await client.continueRun("thread-1", "run-1");
-      expect(continueRun).toHaveBeenCalledTimes(1);
-      expect(continueRun.mock.calls[0]?.[0]).toEqual({
-        threadId: "thread-1",
-        runId: "run-1",
-        attachments: [original],
-      });
+      continueRun.mockImplementation(async ({ runId }) => ({
+        runId: runId === "run-1" ? "run-2" : "run-3",
+      }));
+      transport.subscribeToRun = async function* ({ runId }) {
+        yield {
+          ...protocolEvent(1, { type: "run.started" }),
+          id: `${runId}-start`,
+          runId,
+        };
+        yield {
+          ...protocolEvent(2, { type: "run.failed" }),
+          id: `${runId}-failed`,
+          runId,
+          type: "run.failed",
+          error: { code: "stale_run", message: "Run interrupted." },
+        };
+      };
+      try {
+        await client.continueRun("thread-1", "run-1");
+        await vi.waitFor(() =>
+          expect(
+            persist.mock.calls
+              .at(-1)?.[0]
+              .snapshot.runs?.find((run) => run.id === "run-2"),
+          ).toMatchObject({
+            status: "failed",
+            metadata: { "x-agent-native.startMessageId": "source" },
+          }),
+        );
+        expect(continueRun.mock.calls[0]?.[0]).toEqual({
+          threadId: "thread-1",
+          runId: "run-1",
+          attachments: [original],
+        });
+      } finally {
+        await client.shutdown();
+      }
+      const restored = new AgentKitClient({ transport });
+      try {
+        await restored.loadThread("thread-1");
+        await restored.continueRun("thread-1", "run-2");
+        expect(continueRun.mock.calls[1]?.[0]).toEqual({
+          threadId: "thread-1",
+          runId: "run-2",
+          attachments: [original],
+        });
+      } finally {
+        await restored.shutdown();
+      }
+    });
+
+    it("blocks stopped-run continuation when its attachment prompts are ambiguous", async () => {
+      const { client, continueRun } = await reload(
+        ["source-a", "source-b"].map((id) => ({
+          id,
+          role: "user" as const,
+          parts: [original],
+          metadata: { custom: { submittedRunId: "run-1" } },
+        })),
+        "stale_run",
+      );
+      await expect(
+        client.continueRun("thread-1", "run-1"),
+      ).rejects.toBeInstanceOf(AgentKitOperationError);
+      expect(continueRun).not.toHaveBeenCalled();
       await client.shutdown();
     });
 
-    it.each([0, 2])(
-      "blocks stopped-run continuation with attachments and %i associated prompts",
-      async (count) => {
-        const { client, continueRun } = await reload(
-          Array.from({ length: count }, (_, index) => ({
-            id: `source-${index}`,
-            role: "user" as const,
-            parts: [original],
-            metadata: { custom: { submittedRunId: "run-1" } },
-          })),
-          "stale_run",
-        );
-        await expect(
-          client.continueRun("thread-1", "run-1"),
-        ).rejects.toBeInstanceOf(AgentKitOperationError);
-        expect(continueRun).not.toHaveBeenCalled();
-        await client.shutdown();
-      },
-    );
+    it("continues a legacy text-only run without unrelated files", async () => {
+      const { client, continueRun } = await reload(
+        [{ id: "legacy", role: "user", parts: [{ type: "text", text: "Hi" }] }],
+        "stale_run",
+      );
+      await client.continueRun("thread-1", "run-1");
+      expect(continueRun.mock.calls[0]?.[0]).toEqual({
+        threadId: "thread-1",
+        runId: "run-1",
+      });
+      await client.shutdown();
+    });
 
     it.each([
       ["unlinked", {}],
