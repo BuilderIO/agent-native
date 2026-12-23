@@ -492,7 +492,7 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "One editor who finished a group video said the controls felt familiar from Premiere Pro. FilmCraft’s makers call it an alpha, so try the handoff you need before starting a shared project.",
+          "FilmCraft looks closer to Premiere Pro than to CapCut. One editor who finished a group video said the controls felt familiar from there. Its makers call it an alpha, so try the handoff you need before starting a shared project.",
         good: [
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. We could burn the words into the video or save a separate subtitle file.",
           "**Send the cut to another editor.** FilmCraft lists XML, AAF and OpenTimelineIO among its exchange formats. Send a reference video too, so the next editor can check for changes.",
