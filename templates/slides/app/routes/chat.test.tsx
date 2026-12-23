@@ -3,7 +3,17 @@ import { act, cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const { chatSurfaceMock } = vi.hoisted(() => ({ chatSurfaceMock: vi.fn() }));
+const { chatSurfaceMock, hostChat } = vi.hoisted(() => ({
+  chatSurfaceMock: vi.fn(),
+  hostChat: { value: null as string | null },
+}));
+
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => hostChat.value,
+}));
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   ...(await importOriginal<
@@ -53,12 +63,28 @@ import { publishSlidesSelection } from "@/lib/slide-agent-context";
 import ChatRoute from "./chat";
 
 afterEach(() => {
+  hostChat.value = null;
   cleanup();
   publishSlidesSelection(null);
   chatSurfaceMock.mockClear();
 });
 
 describe("Slides chat route", () => {
+  it("sends Desktop back to the deck because Desktop owns the chat", () => {
+    hostChat.value = "desktop";
+    const view = render(
+      <MemoryRouter initialEntries={["/chat?deckId=deck-1"]}>
+        <Routes>
+          <Route path="/chat" element={<ChatRoute />} />
+          <Route path="/deck/:id" element={<div data-testid="deck" />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(chatSurfaceMock).not.toHaveBeenCalled();
+    expect(view.queryByTestId("deck")).not.toBeNull();
+  });
+
   it("updates the scope label and agent context after slide navigation", () => {
     render(
       <MemoryRouter initialEntries={["/chat?deckId=deck-1"]}>

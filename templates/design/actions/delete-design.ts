@@ -55,7 +55,7 @@ export default defineAction({
     const access = await assertAccess("design", id, "admin");
 
     const fusionApp =
-      expectedCreatedShell || !(await isAnStudioEnabled())
+      expectedCreatedShell || !(await isAnStudioEnabled(id))
         ? null
         : readFusionApp(
             (access.resource as typeof schema.designs.$inferSelect).data,

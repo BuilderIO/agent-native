@@ -3404,14 +3404,15 @@ describe("ApprovalAffordance", () => {
       ".agent-approval-card",
     ) as HTMLElement;
     const approvalCopy = Array.from(approvalCard.querySelectorAll("p")).find(
-      (p) => p.textContent === "Approve to run send-email?",
+      (p) => p.textContent === "Approve to run send email?",
     ) as HTMLParagraphElement;
     const actionButtons = Array.from(approvalCard.querySelectorAll("button"));
 
     expect(approvalCard.className).toContain("rounded-panel");
     expect(approvalCopy.className).toContain("font-medium");
     // The card lets the question wrap instead of truncating it.
-    expect(approvalCopy.className).toContain("whitespace-pre-line");
+    expect(approvalCopy.className).toContain("whitespace-pre-wrap");
+    expect(approvalCopy.className).toContain("wrap-anywhere");
     expect(approvalCopy.className).not.toContain("truncate");
     expect(actionButtons.map((button) => button.textContent)).toEqual([
       "Approve",

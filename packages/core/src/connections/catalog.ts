@@ -83,6 +83,16 @@ export interface WorkspaceConnectionProvider {
   };
   /** User consent for providers that also support legacy credential setup. */
   personalOAuth?: WorkspaceConnectionProvider["oauth"];
+  /**
+   * The OAuth token acts as the person who granted it (files land in their
+   * Drive, jobs bill as them), so an OAuth connection resolves only for its
+   * owner, even one shared with the organization.
+   */
+  ownerBoundOAuth?: true;
+}
+
+export function isOwnerBoundOAuthProvider(id: string): boolean {
+  return getWorkspaceConnectionProvider(id)?.ownerBoundOAuth === true;
 }
 
 export function getWorkspaceConnectionOAuth(
@@ -258,7 +268,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
       scopes: [],
     },
     capabilities: ["search", "import", "docs"],
-    recommendedTemplateUses: ["brain", "content", "dispatch"],
+    recommendedTemplateUses: ["brain", "content", "dispatch", "slides"],
   }),
   defineWorkspaceConnectionProvider({
     id: "gmail",
@@ -307,6 +317,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
     credentialKeys: GOOGLE_CREDENTIAL_KEYS,
     capabilities: ["search"],
     recommendedTemplateUses: ["analytics"],
+    ownerBoundOAuth: true,
     oauth: {
       ...googleOAuth([
         ...GOOGLE_IDENTITY_SCOPES,
@@ -361,6 +372,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
     credentialKeys: GOOGLE_CREDENTIAL_KEYS,
     capabilities: ["search", "import", "docs"],
     recommendedTemplateUses: ["analytics", "brain", "content", "dispatch"],
+    ownerBoundOAuth: true,
     oauth: googleOAuth(
       [...GOOGLE_IDENTITY_SCOPES, "https://www.googleapis.com/auth/drive.file"],
       "google_sheets",

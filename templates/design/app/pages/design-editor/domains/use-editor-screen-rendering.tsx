@@ -243,6 +243,7 @@ export function useEditorScreenRendering({
     canEditLiveScreen,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
   } = editorLiveEditsAndPresence;
   const {
     hoveredCanvasSelectorCandidates,
@@ -298,6 +299,8 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
+    appScreenId,
+    editLiveFrame,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
   const {
@@ -379,6 +382,10 @@ export function useEditorScreenRendering({
         breakpointWidthPx?: number;
       } = {},
     ) => {
+      if (intent && screenId === appScreenId) {
+        editLiveFrame();
+        return;
+      }
       const currentSelection = selectedElementRef.current;
       const supersededEcho = intent
         ? false
@@ -398,7 +405,7 @@ export function useEditorScreenRendering({
       }
       handleScreenElementSelect(screenId, info, intent, options);
     },
-    [handleScreenElementSelect],
+    [handleScreenElementSelect, appScreenId, editLiveFrame],
   );
 
   const handleIframeHotkey = useCallback((payload: IframeHotkeyPayload) => {
@@ -913,7 +920,9 @@ export function useEditorScreenRendering({
             screenSnapshotOnly ? undefined : handleLiveRoutePathChange
           }
           previewColorScheme={screenIsActive ? previewColorScheme : null}
-          previewReloadNonce={screenReloadNonces[screen.id] ?? 0}
+          previewReloadNonce={
+            (screenReloadNonces[screen.id] ?? 0) + fusionRunReloadNonce
+          }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
             mode === "interact" && screenIsActive
@@ -1068,6 +1077,10 @@ export function useEditorScreenRendering({
             });
           }}
           onElementMarqueeSelect={(infos, intent) => {
+            if (intent && screen.id === appScreenId) {
+              editLiveFrame();
+              return;
+            }
             activateResponsiveScope();
             handleScreenElementMarqueeSelect(screen.id, infos, intent);
           }}
@@ -1219,6 +1232,7 @@ export function useEditorScreenRendering({
       getRuntimeVerificationSnapshotCallback,
       designFusionUrl,
       fusionAppStarting,
+      fusionRunReloadNonce,
       handleComponentSourceJump,
       inScreenGradientEditTarget,
       handleInScreenGradientEditChange,
@@ -1261,6 +1275,8 @@ export function useEditorScreenRendering({
       hiddenLayerIds,
       handleIframeElementSelect,
       handleScreenElementMarqueeSelect,
+      appScreenId,
+      editLiveFrame,
       handleScreenElementHover,
       handleEditorDragStateChange,
       handleScreenElementClear,

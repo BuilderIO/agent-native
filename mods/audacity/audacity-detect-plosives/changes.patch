@@ -1,0 +1,53 @@
+diff --git a/Plug-Ins/agent-native-detect-plosives.ny b/Plug-Ins/agent-native-detect-plosives.ny
+new file mode 100644
+index 0000000..cf683e1
+--- /dev/null
++++ b/Plug-Ins/agent-native-detect-plosives.ny
+@@ -0,0 +1,47 @@
++;nyquist plug-in
++;version 4
++;type analyze
++;name "Detect plosives"
++;action "Detecting plosives..."
++;author "Agent Native"
++;release 1.0
++;control thr "Thump level to label (dB)" real "" -30 -60 0
++;control hop "Merge pops closer than (ms)" int "" 250 50 1000
++
++; A plosive is a burst of air below about 70 Hz that is louder than the voice
++; above 150 Hz. Requiring both keeps a deep, loud voice from being labeled.
++(setf left (if (arrayp *track*) (aref *track* 0) *track*))
++(setf rate (snd-srate left))
++(setf win (round (* rate 0.01)))
++(defun band-level (s) (snd-sqrt (snd-avg (mult s s) win win op-average)))
++(defun low-level (s) (band-level (lowpass4 (highpass2 s 20) 70)))
++(defun body-level (s) (band-level (highpass4 s 150)))
++(setf low (low-level left))
++(setf body (body-level left))
++; Compare channel envelopes, so opposite polarities cannot cancel a pop.
++(when (arrayp *track*)
++  (setf low (s-max low (low-level (aref *track* 1))))
++  (setf body (s-max body (body-level (aref *track* 1)))))
++(setf erate (snd-srate low))
++(setf thr-lin (db-to-linear thr))
++(setf gap (/ hop 1000.0))
++(setf out nil)
++(setf start nil)
++(setf last-end -10.0)
++(setf n 0)
++(defun finish-pop (tm)
++  (if (and out (< (- start last-end) gap))
++      (setf out (cons (list (first (first out)) tm "Plosive") (rest out)))
++      (push (list start tm "Plosive") out))
++  (setf last-end tm)
++  (setf start nil))
++(let ((lv (snd-fetch low)) (bv (snd-fetch body)))
++  (while (and lv bv)
++    (let ((tm (/ n erate)) (hit (and (> lv thr-lin) (> lv bv))))
++      (cond ((and hit (not start)) (setf start tm))
++            ((and (not hit) start) (finish-pop tm))))
++    (incf n)
++    (setf lv (snd-fetch low))
++    (setf bv (snd-fetch body))))
++(if start (finish-pop (/ n erate)))
++(if out (reverse out) "No plosives found.")

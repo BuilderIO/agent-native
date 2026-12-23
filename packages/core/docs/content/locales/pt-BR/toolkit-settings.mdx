@@ -230,6 +230,12 @@ também pode chamar.
 
 Proprietários e administradores usam primeiro as chaves de provedor e a conexão do Builder.io da organização, com as próprias como alternativa; membros usam primeiro as suas. Ao salvar uma chave, proprietários e administradores salvam para a organização por padrão e podem escolher **Pessoal**; membros salvam como pessoal.
 
+### Conectar o Builder.io pela sua própria tela {#builder-connect-flow}
+
+`useBuilderStatus` e `useBuilderConnectFlow`, de `@agent-native/toolkit/app/settings`, permitem que um app coloque um botão de conexão com o Builder.io na própria tela. `useBuilderStatus` informa se há uma conexão configurada; `useBuilderConnectFlow` retorna `start()`, que abre o pop-up de conexão.
+
+Chame `start()` sem `scope`, a menos que você precise de uma conexão exata. O servidor então escolhe pelo papel, seguindo a tabela acima: proprietários e administradores conectam para a organização, e membros conectam pessoalmente. Passar `scope: "personal"` como proprietário ou administrador é recusado. Em um app em que cada usuário é dono de uma organização só com ele, todos os usuários são proprietários; por isso, omita `scope` e a conexão de cada usuário passa a ser a da organização dele.
+
 ## Padrão de UX {#ux-standard}
 
 - Mantenha as configurações persistentes em Configurações. A barra lateral do

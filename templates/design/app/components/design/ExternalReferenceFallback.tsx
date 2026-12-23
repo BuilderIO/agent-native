@@ -1,12 +1,13 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconCopy, IconRefresh } from "@tabler/icons-react";
+import { CopyIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
 
 import { loadDesignReferenceCopy } from "@/lib/design-reference-copy";
 
 import { FrameRecoveryControls } from "./FrameRecoveryControls";
+import { useScreenSelected } from "./ScreenSelectedContext";
 
 export function ExternalReferenceFallback({
   url,
@@ -32,6 +33,7 @@ export function ExternalReferenceFallback({
   onReferenceChange: (active: boolean) => void;
 }) {
   const t = useT();
+  const selected = useScreenSelected();
   const [html, setHtml] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
@@ -44,6 +46,7 @@ export function ExternalReferenceFallback({
   // keeps the compact recovery toolbar even though it is not marked failed.
   if (!failed && !compact && html === null) return null;
   const compactControls = html !== null || compact;
+  const controlsActive = active && (selected || !compactControls);
   return (
     <div
       data-design-reference-fallback
@@ -65,7 +68,7 @@ export function ExternalReferenceFallback({
           className="h-full w-full border-0"
         />
       ) : null}
-      <FrameRecoveryControls active={active}>
+      <FrameRecoveryControls active={controlsActive}>
         <div
           className={
             compactControls
@@ -115,7 +118,7 @@ export function ExternalReferenceFallback({
                     .finally(() => setPending(false));
                 }}
               >
-                <IconCopy className="size-3.5" />
+                <CopyIcon className="size-3.5" />
                 {t(
                   pending
                     ? "designEditor.referenceCopy.loading"
@@ -145,7 +148,7 @@ export function ExternalReferenceFallback({
               onClick={() => setHtml(null)}
               color="gray"
             >
-              <IconRefresh className="size-3.5" />
+              <ReloadIcon className="size-3.5" />
               {t("designEditor.referenceCopy.original")}
             </Button>
           )}

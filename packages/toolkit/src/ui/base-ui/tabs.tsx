@@ -8,6 +8,7 @@ import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as React from "react";
 
+import { IconButton, type IconButtonProps } from "./button.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
@@ -98,6 +99,30 @@ const TabsTab = React.forwardRef<HTMLButtonElement, TabsTabProps>(
 );
 TabsTab.displayName = "TabsTab";
 
+export type TabsTabCloseProps = IconButtonProps;
+
+/**
+ * A close button for the tab before it in a pill list. It is not a tab, so
+ * keep it out of the tab order and the accessibility tree (`tabIndex={-1}`,
+ * `aria-hidden`) and offer a keyboard path such as Delete on the tab.
+ *
+ * @import import { TabsTabClose } from "@agent-native/toolkit/ui/base-ui/tabs";
+ */
+const TabsTabClose = React.forwardRef<HTMLButtonElement, TabsTabCloseProps>(
+  ({ className, ...props }, ref) => (
+    <IconButton
+      ref={ref}
+      type="button"
+      size="sm"
+      variant="ghost"
+      color="gray"
+      className={partClassName("tabs-tab-close", className)}
+      {...props}
+    />
+  ),
+);
+TabsTabClose.displayName = "TabsTabClose";
+
 export type TabsPanelProps = BaseTabs.Panel.Props;
 
 /**
@@ -116,7 +141,7 @@ const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(
 );
 TabsPanel.displayName = "TabsPanel";
 
-export { Tabs, TabsList, TabsTab, TabsPanel };
+export { Tabs, TabsList, TabsTab, TabsTabClose, TabsPanel };
 
 export interface SegmentedTabsListProps
   extends Omit<BaseTabs.List.Props, "color">, SegmentedControlOwnProps {}

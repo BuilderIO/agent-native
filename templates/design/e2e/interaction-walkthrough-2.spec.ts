@@ -1,6 +1,11 @@
 import { type Locator, type Page } from "@playwright/test";
 
-import { appPath, selectTool, type ToolbarTool } from "./helpers";
+import {
+  appPath,
+  selectTool,
+  type ToolbarTool,
+  expectToolArmed,
+} from "./helpers";
 import {
   childrenOf,
   expect,
@@ -142,16 +147,8 @@ async function drawWithTool(
 ) {
   await selectTool(page, tool);
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  // oracle-change: shapes live in the Frame menu, so an armed shape marks the menu trigger instead of a button of its own
-  if (tool === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(page, tool);
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(from.x + size.width, from.y + size.height, {

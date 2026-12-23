@@ -1,0 +1,99 @@
+---
+title: "Mod を作成して公開する"
+description: "CLI で Git の差分を Mod に変換し、ローカルで検証して、GitHub で共有する内容を事前に確認できます。"
+---
+
+# Mod を作成して公開する {#create-and-publish-mods}
+
+ソース Mod は、他の人がインストールできるようにコードの変更をパッケージ化したものです。[`an-mod-publish` スキル](/docs/skills/)を使うか、次の例をローカルで試してください。
+
+## 変更を 1 件取り込む {#capture}
+
+[カタログからインストールした Excalidraw のコピー](/docs/mod-cli-install/#source)で、チェックアウトに未コミットの変更がない状態から始めます。`packages/excalidraw/locales/en.json` を開き、`exportImage` の値を `Export image...` から `Export drawing as image...` に変えて保存します。まだコミットしないでください。
+
+```bash
+npx an-mod@latest diff --base HEAD
+```
+
+変更が 1 行だけであることを確認します。現在のコミット（`HEAD`）との差分には、ステージ済みと未ステージの両方の編集が含まれます。未追跡のファイルと最上位の `.agent-native` フォルダーは含まれません。
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
+
+## パッケージを完成させる {#package}
+
+`.agent-native/mods/clear-menu-label/` には次の 3 ファイルだけを置きます。
+
+- **mod.json** はアプリを識別するファイルです。`app`（`excalidraw`）、`target.repo`（`excalidraw/excalidraw`）、`target.subdir`（リポジトリのルートなら `.`）を確認します。
+- **README.md** には変更をテストする方法と取り消す方法を書きます。
+- **changes.patch** には差分が入ります。対象フォルダー内のテキストの追加と編集だけが許可され、上限は 2 MiB です。
+
+`mod.json` の次のフィールドを置き換えます。作者名には公開用の名前を使います。`schemaVersion` は 2、`version` は 1 のままにし、その他の自動生成されたフィールドも変更しません。
+
+```json
+{
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
+  "metadata": {
+    "intent": "Clarify the image export command",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export drawing as image..."
+      }
+    ]
+  }
+}
+```
+
+チェックアウトのルートでパッケージを検証します。
+
+```bash
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
+```
+
+`validate` は形式を検証します。`add` は `includes` に指定した文字列がそのまま含まれているかを確認します。テキストのチェックを省くには `"checks": []` を使います。
+
+## Mod をテストする {#test-the-mod}
+
+同じフォルダーから、2 つ目のコピーで Mod を試します。
+
+```bash
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+左上のメニューを開き、**Export drawing as image...** があることを確認します。**Ctrl+C** でアプリを停止します。Mod を削除してテスト用のコピーを開き直し、**Export image...** に戻ったことを確認します。
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+もう一度 **Ctrl+C** を押してから次に進みます。
+
+## コミットを固定したリンクを共有する {#share}
+
+`owner/repo` を自分で管理している GitHub リポジトリに置き換えます。
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+`planned` が表示され、`digest`（ファイルのフィンガープリント）が `validate` の結果と一致することを確認します。このプレビューでは GitHub に接続しません。GitHub でリポジトリの公開範囲と自分のプッシュ権限を確認します。3 ファイルすべてに非公開の情報がないか確認してください。
+
+共有の準備ができたら、`--dry-run` を外して再度実行します。確認なしで新しいブランチがすぐにプッシュされます。公開リポジトリでは、誰でもブランチとコミットに記録された Git の名前とメールアドレスを見ることができます。返された `url` を共有すると、チームメンバーが[同じコミットを確認してインストールできます](/docs/mod-cli-stack/#github)。GitHub に公開しても Mod は Store に送信されません。
+
+更新する場合は、まず公開先の既定のブランチにそのブランチをマージします。`id` と `app` は変えず、`version` の整数値を増やします。
+
+## うまくいかないときは {#if-something-goes-wrong}
+
+- `Package already exists` 既存のパッケージを開きます。`init` を再実行してもパッチは更新されません。
+- `Missing manifest text or intent` `title`、`summary`、`description`、`author`、`metadata.intent` を入力します。
+- `Supply a stable owner/repo/path destination` リポジトリ名の後にフォルダーを指定し、`@ref` は省きます。

@@ -8,6 +8,7 @@ const getOrgScopeResolutionErrorMock = vi.hoisted(() => vi.fn());
 const hasForbiddenOrgScopeMock = vi.hoisted(() => vi.fn());
 const getTurnInitiatorByRunMock = vi.hoisted(() => vi.fn());
 const isLoopbackRequestMock = vi.hoisted(() => vi.fn());
+const isSameOriginRequestMock = vi.hoisted(() => vi.fn(() => true));
 const isDirectLoopbackRequestMock = vi.hoisted(() => vi.fn());
 const getForwardedRequestOriginMock = vi.hoisted(() => vi.fn());
 const isOrgMemberMock = vi.hoisted(() => vi.fn(async () => true));
@@ -19,10 +20,12 @@ vi.mock("./auth.js", () => ({
 vi.mock("./loopback.js", () => ({
   isDirectLoopbackRequest: isDirectLoopbackRequestMock,
   isLoopbackRequest: isLoopbackRequestMock,
+  isPublicDevContainer: () => false,
 }));
 
 vi.mock("./request-origin.js", () => ({
   getForwardedRequestOrigin: getForwardedRequestOriginMock,
+  isSameOriginRequest: isSameOriginRequestMock,
 }));
 
 vi.mock("../org/context.js", () => ({
@@ -589,6 +592,23 @@ describe("server/agent-run-context", () => {
     expect(isDirectLoopbackRequestMock).toHaveBeenCalledWith(event);
   });
 
+  it("does not mark a cross-site chat request to localhost as loopback", async () => {
+    const event = makeEvent({
+      origin: "https://attacker.example",
+      "sec-fetch-site": "cross-site",
+    });
+    isLoopbackRequestMock.mockReturnValue(true);
+    isSameOriginRequestMock.mockReturnValueOnce(false);
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "dev@local.test", anonymous: false },
+    });
+
+    expect(requestContext.isLoopbackRequest).toBe(false);
+    expect(isSameOriginRequestMock).toHaveBeenCalledWith(event);
+  });
+
   it("restores the browser session captured in a durable run payload", async () => {
     const event = makeEvent({
       "x-agent-native-session-id": "dispatch-session",
@@ -622,6 +642,58 @@ describe("server/agent-run-context", () => {
     });
 
     expect(requestContext.timezone).toBe("America/Los_Angeles");
+  });
+
+  it("reads the UI locale header and ignores unsupported values", async () => {
+    const read = (locale: string) =>
+      resolveAgentRunRequestContext({
+        event: makeEvent({ "x-user-locale": locale }),
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      });
+
+    expect((await read("de-DE")).locale).toBe("de-DE");
+    expect((await read("es")).locale).toBe("es-ES");
+    expect((await read("xx-YY")).locale).toBeUndefined();
+    expect((await read("<script>")).locale).toBeUndefined();
+  });
+
+  it("restores the UI locale captured in a durable run payload", async () => {
+    const event = makeEvent();
+    event.context.__agentChatBackgroundBody = {
+      [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: {
+        requestOrigin: "https://app.example.test",
+        locale: "ja-JP",
+      },
+    };
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "alice@example.com", anonymous: false },
+      isBackgroundWorker: true,
+    });
+
+    expect(requestContext.locale).toBe("ja-JP");
+  });
+
+  it("ignores a durable payload that carries no readable UI locale", async () => {
+    const restore = async (captured: unknown) => {
+      const event = makeEvent();
+      event.context.__agentChatBackgroundBody = {
+        [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: captured,
+      };
+      return (
+        await resolveAgentRunRequestContext({
+          event,
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+          isBackgroundWorker: true,
+        })
+      ).locale;
+    };
+
+    expect(await restore(null)).toBeUndefined();
+    expect(await restore("ja-JP")).toBeUndefined();
+    expect(await restore(["ja-JP"])).toBeUndefined();
+    expect(await restore({ locale: "xx-YY" })).toBeUndefined();
   });
 
   it("does not restore loopback eligibility from a durable payload", async () => {

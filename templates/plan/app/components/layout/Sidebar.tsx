@@ -547,7 +547,7 @@ export function Sidebar({
           >
             <AgentNativeIcon
               aria-hidden="true"
-              className="h-3.5 w-6 shrink-0 text-primary"
+              className="h-3.5 w-6 shrink-0 text-foreground"
             />
             {!collapsed && (
               <span className="truncate text-sm font-semibold text-primary">

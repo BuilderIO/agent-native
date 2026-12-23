@@ -1,0 +1,102 @@
+---
+title: "Skills for your coding agent"
+description: "Skills let Claude Code, Codex and other coding agents try mods in your own copy of an app."
+---
+
+# Skills for your coding agent
+
+A skill is a set of instructions that tells your coding agent how to do a task.
+
+The `an-mod` skill downloads your own copy of an app, adds a [mod](/apps/mods/) and opens it. A mod is a change to an app, such as a new control. Try Paste table in Excalidraw to turn pasted cells into an editable table.
+
+## Install the skills {#skills}
+
+Ask your agent to check for [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
+
+Choose the folder where you'll chat with your agent. A new, empty one is fine. Run one command in that folder's terminal, or ask your agent to run it. If it asks to install `an-mod`, press **Enter**.
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+For another agent, run `npx an-mod@latest skills install`. Use **Space** to select agents and **Enter** to confirm. Choose **Project**, then **Yes**. You can skip **find-skills**.
+
+This adds five skills to `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Finder hides folders that start with a dot, so ask your agent to check they're there. The app downloads later.
+
+## Try Paste table
+
+Start a new chat in the same folder. In Claude Code, type the following.
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+In Codex or another agent, try this request.
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+Your agent checks the change. If it asks where to run Excalidraw, choose a new copy. The default folder is `~/.agent-native/apps/excalidraw`, where `~` means your home folder.
+
+The agent adds the mod and opens your copy. This runs code on your computer, so choose apps and mods you trust.
+
+Copy both lines below, paste them onto the canvas and choose **Table**. Double-click a cell, then press **Enter** to edit it.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+To try something else, ask your agent to find mods for an app you name. Then use `/an-mod` with the app first and the mod second, as above.
+
+## Open your copy again
+
+Ask your agent to stop Excalidraw when you finish. To use it later, start a chat in the same folder and send this.
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+On a Mac, you can also ask for [an icon in the Dock](/docs/mod-cli-install/#dock).
+
+## Undo the change
+
+The `an-mod-add` skill removes mods as well as adding them. This keeps the app.
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### Remove everything
+
+1. Ask your agent to stop Excalidraw and delete your copy. This also deletes changes you made to its code.
+2. Delete the `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` and `an-mod-publish` folders from the skills folder above.
+
+## Other skills {#other-skills}
+
+Ask your agent to use these by name. Each link shows the commands the skill runs, which you don't need to type.
+
+- [`an-install`](/docs/mod-cli-install/) sets up an editable copy of an app.
+- [`an-mod-search`](/docs/mod-cli-stack/#target) finds mods for your app.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) adds or removes mods in an existing copy.
+- [`an-mod-publish`](/docs/mod-cli-publish/) packages your edits as a mod and shows where they'd go on GitHub. The skill tells your agent to ask before it uploads anything.
+
+## If something goes wrong
+
+- `command not found: npx` Install [Node.js](https://nodejs.org/), which includes it, then reopen your terminal.
+- `Multiple installs of excalidraw` Ask your agent to list the copies and show their folders. Tell it which one to use.
+- If your agent doesn't recognize the skill, start a new chat in the folder where you installed it.
+- If the app starts but you don't see it, ask your agent for its local address and open that in your browser.
+- If the mod can't be added, ask your agent what failed and whether your copy changed. You can also [run the commands yourself](/docs/mod-cli/).

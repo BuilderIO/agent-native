@@ -29,11 +29,12 @@ function getEmptyBootstrap(): Promise<Blob> {
 export async function createTestPglite(options?: {
   reuseEmptyBootstrap?: boolean;
 }) {
-  const db = options?.reuseEmptyBootstrap
-    ? await PGlite.create("memory://", {
-        loadDataDir: await getEmptyBootstrap(),
-      })
-    : await PGlite.create("memory://");
+  const db =
+    options?.reuseEmptyBootstrap !== false
+      ? await PGlite.create("memory://", {
+          loadDataDir: await getEmptyBootstrap(),
+        })
+      : await PGlite.create("memory://");
   return {
     db,
     transaction: <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> =>

@@ -47,6 +47,7 @@ import {
   getCachedBuilderSupportedModels,
 } from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
+import { isShortRequestWallRuntime } from "../host-runtime.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
 import {
@@ -66,6 +67,7 @@ import {
   isContextOverflowCode,
   isContextOverflowMessage,
   isCreditsLimitErrorCode,
+  isBuilderCreditLimitErrorCode,
   isGenericInternalServerErrorMessage,
   isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
@@ -170,10 +172,6 @@ async function notifyBuilderCreditLimit(): Promise<void> {
     }
   }
   await promise;
-}
-
-function isExplicitBuilderCreditsLimitCode(errorCode?: string): boolean {
-  return errorCode?.trim().toLowerCase().startsWith("credits-limit") === true;
 }
 
 async function clearBuilderCreditLimitAfterSuccess(
@@ -384,11 +382,7 @@ class BuilderEngine implements AgentEngine {
           ? `Bearer ${creds.privateKey}`
           : null;
     const spaceId = studio ? studio.key.spaceId : creds.publicKey;
-    const builderUserId = studio
-      ? studio.key.builderUserId
-      : oauthAccess
-        ? undefined
-        : creds.userId;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
     const creditsLane =
       oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
@@ -932,7 +926,8 @@ function gatewayErrorStop(
           ...(errorCode ? { errorCode } : {}),
           ...(upgradeUrl ? { upgradeUrl } : {}),
         }),
-    ...(isContextOverflowMessage(error) || isContextOverflowCode(errorCode)
+    ...(!isCreditsLimitErrorCode(errorCode) &&
+    (isContextOverflowMessage(error) || isContextOverflowCode(errorCode))
       ? { contextOverflow: true }
       : {}),
     ...(isInvalidAttachmentProviderMessage(error)
@@ -940,6 +935,7 @@ function gatewayErrorStop(
       : {}),
     ...(requestShape ? { requestShape } : {}),
     ...retry,
+    ...(isCreditsLimitErrorCode(errorCode) ? { providerRetryable: false } : {}),
   };
 }
 
@@ -948,12 +944,15 @@ function gatewayErrorStop(
  * canonical status (when one is known) is retained; no raw code, message,
  * request id, upgrade url, or request shape ever crosses this boundary.
  */
-function builderPrivateStop(status?: number): EngineEvent {
-  return (
+function builderPrivateStop(status?: number, terminal = false): EngineEvent {
+  const stop = (
     status !== undefined
       ? new PrivateCompletionError("builder", { status })
       : new PrivateCompletionError("builder")
   ).stopEvent();
+  return stop.type === "stop" && (terminal || status === 402)
+    ? { ...stop, providerRetryable: false }
+    : stop;
 }
 
 /** Canonical auth failure stop for a private completion (preserves 401). */
@@ -1076,9 +1075,17 @@ async function* emitHttpError(
     [errBody?.message, errBody?.error?.message].find(
       (value): value is string => typeof value === "string",
     ) ?? `Builder gateway returned ${status}`;
-  const providerCode = [errBody?.code, errBody?.error?.code].find(
-    (value): value is string => typeof value === "string",
-  );
+  const providerCodes = [errBody?.code, errBody?.error?.code];
+  const providerCode =
+    providerCodes.find(
+      (value): value is string =>
+        typeof value === "string" && isBuilderCreditLimitErrorCode(value),
+    ) ??
+    providerCodes.find(
+      (value): value is string =>
+        typeof value === "string" && isCreditsLimitErrorCode(value),
+    ) ??
+    providerCodes.find((value): value is string => typeof value === "string");
   const code =
     canonicalizeBuilderGatewayErrorCode(providerCode, message) ??
     `http_${status}`;
@@ -1097,7 +1104,7 @@ async function* emitHttpError(
   const quotaErrorCode =
     status === 402 && !isCreditsLimitErrorCode(code) ? "http_402" : code;
   if (isCreditsLimitErrorCode(code) || status === 402) {
-    if (isExplicitBuilderCreditsLimitCode(quotaErrorCode)) {
+    if (isBuilderCreditLimitErrorCode(quotaErrorCode)) {
       await notifyBuilderCreditLimit();
     }
     yield stop({
@@ -1467,6 +1474,20 @@ async function* parseJsonlStream(
             return;
           }
           const reason = event.reason ?? "end_turn";
+          const explicitCreditsCode = [event.errorCode, event.code].find(
+            (code): code is string =>
+              typeof code === "string" && isBuilderCreditLimitErrorCode(code),
+          );
+          const creditsErrorCode =
+            explicitCreditsCode ??
+            (event.statusCode === 402 ||
+            [event.errorCode, event.code].some(
+              (code) =>
+                typeof code === "string" &&
+                code.trim().toLowerCase() === "http_402",
+            )
+              ? "http_402"
+              : undefined);
           if (
             reason === "refusal" ||
             reason === "content-filter" ||
@@ -1483,9 +1504,11 @@ async function* parseJsonlStream(
             reason !== "max_tokens" &&
             reason !== "stop_sequence"
           ) {
-            yield builderPrivateStop(
-              privateStatusForStopReason(reason, event.statusCode),
-            );
+            yield creditsErrorCode && event.statusCode !== 402
+              ? builderPrivateStop(undefined, true)
+              : builderPrivateStop(
+                  privateStatusForStopReason(reason, event.statusCode),
+                );
             return;
           }
           flushPending();
@@ -1498,7 +1521,48 @@ async function* parseJsonlStream(
               captureContext.creditsLane,
               captureContext.requestShape,
             );
-          if (reason === "rate_limited") {
+          if (
+            (reason === "error" ||
+              reason === "invalid_request" ||
+              reason === "rate_limited") &&
+            creditsErrorCode !== undefined
+          ) {
+            const explicitErrMsg = event.error || event.message || event.detail;
+            const gatewayRequestId =
+              event.statusCode !== 401 && typeof event.requestId === "string"
+                ? event.requestId
+                : undefined;
+            if (reason === "error") {
+              console.error(
+                `[builder-engine] stop reason=error model=${model} code=${creditsErrorCode} requestId=${gatewayRequestId ?? "(none)"} providerMessagePresent=${Boolean(explicitErrMsg)}`,
+              );
+              if (!explicitErrMsg) {
+                captureBuilderGatewayNoDetailError({
+                  ...(gatewayRequestId !== undefined && {
+                    requestId: gatewayRequestId,
+                  }),
+                  model,
+                  ...(captureContext.gatewayUrl !== undefined && {
+                    gatewayUrl: captureContext.gatewayUrl,
+                  }),
+                  errorCode: creditsErrorCode,
+                });
+              }
+            } else if (reason === "invalid_request") {
+              console.warn(
+                `[builder-engine] stop reason=invalid_request model=${model} code=${creditsErrorCode} requestId=${gatewayRequestId ?? "(none)"} requestShape=${JSON.stringify(captureContext.requestShape)} providerMessagePresent=${Boolean(explicitErrMsg)}`,
+              );
+            }
+            if (explicitCreditsCode) await notifyBuilderCreditLimit();
+            yield stop({
+              error: String(explicitErrMsg || "Gateway error (no detail)"),
+              errorCode: creditsErrorCode,
+              upgradeUrl: await buildUpgradeUrl(),
+              ...(typeof event.requestId === "string"
+                ? { requestId: event.requestId }
+                : {}),
+            });
+          } else if (reason === "rate_limited") {
             yield stop({
               error: `rate_limit exceeded: ${event.error ?? "upstream provider rate limited"}`,
               errorCode: "rate_limited",
@@ -1544,9 +1608,6 @@ async function* parseJsonlStream(
             console.warn(
               `[builder-engine] stop reason=invalid_request model=${model} code=${errCode} requestId=${gatewayRequestId ?? "(none)"} requestShape=${JSON.stringify(captureContext.requestShape)} providerMessagePresent=${Boolean(event.error || event.message || event.detail)}`,
             );
-            if (isExplicitBuilderCreditsLimitCode(errCode)) {
-              await notifyBuilderCreditLimit();
-            }
             yield stop({
               error: errMsg,
               errorCode: errCode,
@@ -1621,9 +1682,6 @@ async function* parseJsonlStream(
                   typeof gatewayErrCode === "string" ? gatewayErrCode : errCode,
                 message: String(errMsg),
               });
-            }
-            if (isExplicitBuilderCreditsLimitCode(errCode)) {
-              await notifyBuilderCreditLimit();
             }
             if (!explicitErrMsg) {
               captureBuilderGatewayNoDetailError({
@@ -1819,7 +1877,7 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     return MAX_BACKGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
-  if (!isHostedBuilderRuntime()) {
+  if (!isShortRequestWallRuntime()) {
     return MAX_LOCAL_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
@@ -1832,30 +1890,6 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     // ignore malformed override
   }
   return MAX_HOSTED_FOREGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
-}
-
-function isHostedBuilderRuntime(): boolean {
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
 }
 
 function getBuilderGatewayTimeoutMs(): number {

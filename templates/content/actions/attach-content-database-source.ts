@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -20,6 +24,7 @@ import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
 import {
   databaseSourceExistsForTable,
+  assertCompatibleLocalJoin,
   enqueueBuilderBodyHydrationForItems,
   ensureDatabaseSourceProperty,
   getExistingSource,
@@ -178,6 +183,7 @@ export function builderCmsAttachReadMetadata(read: BuilderCmsReadResult) {
     sourceFetchState,
     activeReadSourceRowIds: builderReadActiveSourceRowIds(read),
     syncState,
+    initialImport: true,
   };
 }
 
@@ -289,7 +295,20 @@ async function readDetailsSourceCandidate(args: {
       sourceTable: args.sourceTable,
       limit: args.limit,
       offset: args.offset,
+      fullRefresh:
+        args.sourceType === "local-table" || args.sourceType === "builder-cms",
     });
+    if (
+      args.sourceType === "builder-cms" &&
+      (read.state !== "live" ||
+        read.progress?.hasMore ||
+        read.progress?.partial)
+    ) {
+      fail(
+        "Builder could not return the complete details source. The collection has not changed.",
+        { errorCode: "builder_details_incomplete", statusCode: 422 },
+      );
+    }
     return {
       readState: read.state,
       readMessage: read.message,
@@ -472,6 +491,7 @@ export default defineAction({
       if (!args.join) {
         throw new Error("Choose a match key before adding source details.");
       }
+      assertCompatibleLocalJoin(existingSource, args.join.primary);
       const {
         entries,
         modelFields,

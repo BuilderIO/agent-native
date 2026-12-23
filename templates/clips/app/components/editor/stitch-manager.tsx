@@ -1,16 +1,20 @@
+import { appApiPath } from "@agent-native/core/client/api-path";
 import {
+  callAction,
   useActionMutation,
   useActionQuery,
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
+import { needsPrivateStitch } from "@shared/stitch-visibility";
 import {
   IconPuzzle,
   IconGripVertical,
   IconLoader2,
   IconX,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -24,10 +28,12 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useVideoStorageStatus } from "@/hooks/use-video-storage-status";
+import { MAX_UPLOAD_BYTES } from "@/lib/compress";
 import { exportConcat } from "@/lib/ffmpeg-export";
 import { copyFreshRecordingShareLink } from "@/lib/recording-link";
-import { formatMs } from "@/lib/timestamp-mapping";
-import { uploadFileClient } from "@/lib/upload-file-client";
+import { isStorageSetupFailureReason } from "@/lib/storage-failures";
+import { formatMs, type CutRange } from "@/lib/timestamp-mapping";
+import { postUploadAbort, uploadBlobInChunks } from "@/lib/upload-request";
 import { cn } from "@/lib/utils";
 
 export interface StitchManagerProps {
@@ -45,6 +51,20 @@ interface RecordingLite {
   videoUrl?: string | null;
   width: number;
   height: number;
+  hasAudio?: boolean;
+  hasCamera?: boolean;
+  visibility?: string;
+  hasPassword?: boolean;
+  expiresAt?: string | null;
+  pendingRedactions?: number;
+  cuts?: CutRange[];
+  mediaUpdatedAt?: string;
+}
+
+interface UploadTarget {
+  id?: string;
+  uploadChunkUrl?: string;
+  abortUrl?: string;
 }
 
 export function StitchManager({
@@ -56,7 +76,8 @@ export function StitchManager({
   const { session } = useSession();
   const [queue, setQueue] = useState<RecordingLite[]>([]);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [phase, setPhase] = useState<"combining" | "uploading">("combining");
+  const [progress, setProgress] = useState<number | null>(0);
   const [title, setTitle] = useState(t("stitchManager.defaultTitle"));
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
@@ -73,6 +94,7 @@ export function StitchManager({
     includeMedia: true,
   });
   const stitch = useActionMutation("stitch-recordings");
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!open) {
@@ -152,70 +174,151 @@ export function StitchManager({
       storageCheckInFlight.current = false;
     }
     setBusy(true);
+    setPhase("combining");
     setProgress(0);
+    let abortUrl: string | null = null;
     try {
-      const { blob, width, height } = await exportConcat(
-        queue.map((r) => ({
-          url: r.videoUrl!,
+      // The list the queue was picked from may be stale: cuts and redactions
+      // are read again so the stitch matches what the recordings are now.
+      const fresh = await listQuery.refetch();
+      if (fresh.isError) throw fresh.error;
+      const rows = (fresh.data?.recordings ?? []) as RecordingLite[];
+      const sources = queue.map((queued) => {
+        const row = rows.find((r) => r.id === queued.id);
+        if (!row?.videoUrl || !row.mediaUpdatedAt || !Array.isArray(row.cuts)) {
+          throw new Error(t("stitchManager.videoUrlMissing"));
+        }
+        if ((row.pendingRedactions ?? 0) > 0) {
+          throw new Error(
+            t("stitchManager.redactionsPending", { title: row.title }),
+          );
+        }
+        return {
+          ...row,
+          videoUrl: row.videoUrl,
+          mediaUpdatedAt: row.mediaUpdatedAt,
+          cuts: row.cuts,
+        };
+      });
+
+      const { blob, width, height, durationMs } = await exportConcat(
+        sources.map((r) => ({
+          url: r.videoUrl,
           format: r.videoFormat ?? "webm",
           width: r.width,
           height: r.height,
+          hasAudio: r.hasAudio !== false,
+          durationMs: r.durationMs,
+          cuts: r.cuts,
         })),
         (p) => setProgress(p.progress),
       );
-
-      const destinationRecordingId = crypto.randomUUID();
-      const upload = await uploadFileClient(
-        blob,
-        `${destinationRecordingId}.mp4`,
-      );
-      const videoUrl = upload?.url ?? null;
-      if (!videoUrl) {
-        throw new Error(t("stitchManager.connectStorage"));
+      if (blob.size > MAX_UPLOAD_BYTES) {
+        throw new Error(t("recordRoute.videoTooLarge"));
       }
 
-      const totalDuration = queue.reduce((sum, r) => sum + r.durationMs, 0);
-      const result = await stitch.mutateAsync({
-        recordingId: destinationRecordingId,
+      setPhase("uploading");
+      setProgress(0);
+      const hasAudio = sources.every((r) => r.hasAudio !== false);
+      const hasCamera = sources.some((r) => r.hasCamera === true);
+      const created = await callAction<
+        UploadTarget & { result?: UploadTarget },
+        "create-recording"
+      >("create-recording", {
         title,
-        sourceRecordingIds: queue.map((r) => r.id),
-        videoUrl,
-        durationMs: totalDuration,
+        titleSource: "manual",
+        ...(needsPrivateStitch(sources)
+          ? { visibility: "private" as const }
+          : {}),
+        recordingPlatform: "web",
+        recordingSource: "file_upload",
+        hasAudio,
+        hasCamera,
         width,
         height,
+        mimeType: "video/mp4",
+        sizeBytes: blob.size,
+        requestStreaming: true,
       });
-      const newRecordingId = (result as { id?: string } | null)?.id;
-      if (newRecordingId) {
-        const copied = await copyFreshRecordingShareLink(
-          newRecordingId,
-          session,
-        );
-        if (copied) {
-          toast.success(t("stitchManager.created"), {
-            description: t("recordRoute.linkCopied"),
-          });
-        } else {
-          toast.success(t("stitchManager.created"), {
-            action: {
-              label: t("recordRoute.copyLinkAction"),
-              onClick: () => {
-                void copyFreshRecordingShareLink(newRecordingId, session);
-              },
-            },
-          });
-        }
+      const target = created.result ?? created;
+      if (!target.id || !target.uploadChunkUrl) {
+        throw new Error(t("recordRoute.uploadFailed"));
+      }
+      abortUrl = appApiPath(
+        target.abortUrl ?? `/api/uploads/${target.id}/abort`,
+      );
+
+      // Provenance and the redaction/ownership checks happen before the
+      // bytes are sent, so a refusal leaves nothing uploaded.
+      await stitch.mutateAsync({
+        recordingId: target.id,
+        sourceRecordingIds: sources.map((r) => r.id),
+        sourceSnapshots: sources.map((r) => ({
+          recordingId: r.id,
+          mediaUpdatedAt: r.mediaUpdatedAt,
+          cuts: r.cuts,
+        })),
+      });
+      await uploadBlobInChunks({
+        blob,
+        uploadChunkUrl: appApiPath(target.uploadChunkUrl),
+        recordingId: target.id,
+        mimeType: "video/mp4",
+        finalize: { durationMs, width, height, hasAudio, hasCamera },
+        onProgress: setProgress,
+      });
+      abortUrl = null;
+      void queryClient.invalidateQueries({
+        predicate: (query) =>
+          query.queryKey[0] === "action" &&
+          query.queryKey[1] === "list-recordings",
+      });
+
+      const newRecordingId = target.id;
+      const copied = await copyFreshRecordingShareLink(newRecordingId, session);
+      if (copied) {
+        toast.success(t("stitchManager.created"), {
+          description: t("recordRoute.linkCopied"),
+        });
       } else {
-        toast.success(t("stitchManager.created"));
+        toast.success(t("stitchManager.created"), {
+          action: {
+            label: t("recordRoute.copyLinkAction"),
+            onClick: () => {
+              void copyFreshRecordingShareLink(newRecordingId, session);
+            },
+          },
+        });
       }
       onOpenChange(false);
-      return result;
-    } catch (err: any) {
+      return { id: newRecordingId };
+    } catch (err: unknown) {
       console.error(err);
-      toast.error(
-        err?.name === "ExportTimeoutError"
-          ? t("stitchManager.timeout")
-          : (err?.message ?? t("stitchManager.failed")),
-      );
+      const failure = err as {
+        message?: string;
+        name?: string;
+        errorCode?: string;
+      } | null;
+      if (abortUrl) {
+        void postUploadAbort(abortUrl, {
+          reason: failure?.message ?? "Stitch upload failed",
+          failureCode: "upload_failed",
+        }).catch((abortError) => {
+          console.warn("[clips] stitch upload cleanup failed", abortError);
+        });
+      }
+      if (
+        failure?.errorCode === "storage_setup_required" ||
+        isStorageSetupFailureReason(failure?.message)
+      ) {
+        setStorageSetupOpen(true);
+      } else {
+        toast.error(
+          failure?.name === "ExportTimeoutError"
+            ? t("stitchManager.timeout")
+            : (failure?.message ?? t("stitchManager.failed")),
+        );
+      }
     } finally {
       setBusy(false);
       setProgress(0);
@@ -332,9 +435,14 @@ export function StitchManager({
         {busy && (
           <div className="flex shrink-0 items-center gap-2 pt-3 text-xs text-muted-foreground">
             <IconLoader2 className="w-4 h-4 animate-spin" />
-            {t("stitchManager.combining", {
-              progress: Math.round(progress * 100),
-            })}
+            {progress === null
+              ? t("stitchManager.combiningWithoutProgress")
+              : t(
+                  phase === "combining"
+                    ? "stitchManager.combining"
+                    : "stitchManager.uploading",
+                  { progress: Math.round(progress * 100) },
+                )}
           </div>
         )}
 

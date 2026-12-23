@@ -388,6 +388,12 @@ export interface AgentChatRichEventEnvelope {
   metadata?: Record<string, unknown>;
 }
 
+export interface AgentChatRunModelEvent extends AgentChatRichEventEnvelope {
+  namespace: "agent-native";
+  name: "run-model";
+  data: { effectiveModel: string };
+}
+
 /**
  * Why a write's outcome is unknown. `rejection`: it failed and said so,
  * without showing it wrote nothing. `interruption`: its result never came.

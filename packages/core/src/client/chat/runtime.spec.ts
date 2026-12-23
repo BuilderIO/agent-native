@@ -23,6 +23,7 @@ import {
   subscribeChatFirstOpenBrowser,
 } from "../chat-first-state.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromClientBarrel } from "../index.js";
+import { publishUiLocale, resetUiLocaleForTests } from "../ui-locale.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromChatBarrel } from "./index.js";
 import {
   AGENT_CALL_APPROVAL_WIDGET_KIND,
@@ -722,6 +723,7 @@ describe("createHttpAgentChatRuntime", () => {
         prompt: "Update the slide",
       }),
     ).rejects.toMatchObject({
+      message: "Connect an AI provider before chatting.",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
       status: 403,
     });
@@ -1106,132 +1108,159 @@ describe("createAgentNativeChatRuntime", () => {
     expect(replayIds).toEqual(liveIds);
   });
 
-  it("keeps private live output visible but excludes its turn from later prompt history", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        sseResponse([
-          {
-            type: "tool_start",
-            id: "private-read",
-            tool: "read-document",
-            input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
-            omitFromPersistedHistory: true,
-          },
-          {
-            type: "tool_done",
-            id: "private-read",
-            tool: "read-document",
-            result: "PRIVATE_RESULT_SENTINEL",
-          },
-          { type: "text", text: "PRIVATE_DERIVED_SUMMARY_SENTINEL" },
-          { type: "done", reason: "complete" },
-        ]),
-      )
-      .mockResolvedValueOnce(
-        sseResponse([{ type: "done", reason: "complete" }]),
+  it.each([undefined, "text-1"])(
+    "keeps live text privacy boundaries and excludes the turn from later prompt history (part id %s)",
+    async (partId) => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          sseResponse([
+            {
+              type: "tool_start",
+              id: "private-read",
+              tool: "read-document",
+              input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+              omitFromPersistedHistory: true,
+            },
+            {
+              type: "tool_done",
+              id: "private-read",
+              tool: "read-document",
+              result: "PRIVATE_RESULT_SENTINEL",
+            },
+            { type: "text", text: "I read the document. ", partId },
+            {
+              type: "text",
+              text: "PRIVATE_TEXT_SENTINEL",
+              partId,
+              omitFromPersistedHistory: true,
+            },
+            { type: "text", text: "VISIBLE_SUMMARY_SENTINEL", partId },
+            { type: "text", text: ".", partId },
+            { type: "thinking", text: "PRIVATE_REASONING_SENTINEL" },
+            { type: "done", reason: "complete" },
+          ]),
+        )
+        .mockResolvedValueOnce(
+          sseResponse([{ type: "done", reason: "complete" }]),
+        );
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession({
+        threadId: "thread-private",
+      });
+      const firstTurn = await session.startTurn({
+        prompt: "Read the private doc",
+      });
+      const liveEvents = await drain(firstTurn.events);
+      const assistantDone = liveEvents.find(
+        (event) =>
+          event.type === "message-done" && event.message.role === "assistant",
       );
-    const runtime = createAgentNativeChatRuntime({
-      apiUrl: "/_agent-native/agent-chat",
-      fetch: fetchMock as typeof fetch,
-    });
-    const session = await runtime.createSession({ threadId: "thread-private" });
-    const firstTurn = await session.startTurn({
-      prompt: "Read the private doc",
-    });
-    const liveEvents = await drain(firstTurn.events);
-    const assistantDone = liveEvents.find(
-      (event) =>
-        event.type === "message-done" && event.message.role === "assistant",
-    );
 
-    expect(liveEvents).toContainEqual(
-      expect.objectContaining({
-        type: "tool-start",
-        toolCall: expect.objectContaining({
-          input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+      expect(liveEvents).toContainEqual(
+        expect.objectContaining({
+          type: "tool-start",
+          toolCall: expect.objectContaining({
+            input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+            metadata: { omitFromPersistedHistory: true },
+          }),
+        }),
+      );
+      expect(liveEvents).toContainEqual(
+        expect.objectContaining({
+          type: "tool-done",
+          resultText: "PRIVATE_RESULT_SENTINEL",
           metadata: { omitFromPersistedHistory: true },
         }),
-      }),
-    );
-    expect(liveEvents).toContainEqual(
-      expect.objectContaining({
-        type: "tool-done",
-        resultText: "PRIVATE_RESULT_SENTINEL",
-        metadata: { omitFromPersistedHistory: true },
-      }),
-    );
-    expect(assistantDone).toMatchObject({
-      message: {
-        content: [
-          {
-            type: "text",
-            text: "PRIVATE_DERIVED_SUMMARY_SENTINEL",
-            omitFromPersistedHistory: true,
-          },
-        ],
-        metadata: {
-          custom: { omitFromPersistedHistory: true },
+      );
+      expect(liveEvents).toContainEqual(
+        expect.objectContaining({
+          type: "message-delta",
+          delta: expect.objectContaining({ text: "VISIBLE_SUMMARY_SENTINEL" }),
+          metadata: { omitFromPersistedHistory: true },
+        }),
+      );
+
+      const privateAssistant = assistantDone;
+      if (!privateAssistant || privateAssistant.type !== "message-done") {
+        throw new Error("Private assistant completion was not emitted.");
+      }
+      const identity = partId ? { id: partId } : {};
+      expect(privateAssistant.message.content).toEqual([
+        { type: "text", text: "I read the document. ", ...identity },
+        {
+          type: "text",
+          text: "PRIVATE_TEXT_SENTINEL",
+          ...identity,
+          omitFromPersistedHistory: true,
         },
-      },
-    });
+        { type: "text", text: "VISIBLE_SUMMARY_SENTINEL.", ...identity },
+        {
+          type: "reasoning",
+          text: "PRIVATE_REASONING_SENTINEL",
+          omitFromPersistedHistory: true,
+        },
+      ]);
+      expect(privateAssistant.message.metadata).toMatchObject({
+        custom: { omitFromPersistedHistory: true },
+      });
+      await drain(
+        (
+          await session.startTurn({
+            prompt: "Continue using the public context",
+            messages: [
+              {
+                id: "public-user",
+                role: "user",
+                content: [{ type: "text", text: "PUBLIC_HISTORY_SENTINEL" }],
+              },
+              {
+                id: "public-assistant",
+                role: "assistant",
+                content: [{ type: "text", text: "PUBLIC_REPLY_SENTINEL" }],
+              },
+              {
+                ...privateAssistant.message,
+                content: [
+                  ...privateAssistant.message.content,
+                  {
+                    type: "tool-call",
+                    toolCallId: "private-read",
+                    toolName: "read-document",
+                    input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+                    result: "PRIVATE_RESULT_SENTINEL",
+                    omitFromPersistedHistory: true,
+                  },
+                ],
+              },
+              {
+                id: "current-user",
+                role: "user",
+                content: [
+                  { type: "text", text: "Continue using the public context" },
+                ],
+              },
+            ],
+          })
+        ).events,
+      );
 
-    const privateAssistant = assistantDone;
-    if (!privateAssistant || privateAssistant.type !== "message-done") {
-      throw new Error("Private assistant completion was not emitted.");
-    }
-    await drain(
-      (
-        await session.startTurn({
-          prompt: "Continue using the public context",
-          messages: [
-            {
-              id: "public-user",
-              role: "user",
-              content: [{ type: "text", text: "PUBLIC_HISTORY_SENTINEL" }],
-            },
-            {
-              id: "public-assistant",
-              role: "assistant",
-              content: [{ type: "text", text: "PUBLIC_REPLY_SENTINEL" }],
-            },
-            {
-              ...privateAssistant.message,
-              content: [
-                ...privateAssistant.message.content,
-                {
-                  type: "tool-call",
-                  toolCallId: "private-read",
-                  toolName: "read-document",
-                  input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
-                  result: "PRIVATE_RESULT_SENTINEL",
-                  omitFromPersistedHistory: true,
-                },
-              ],
-            },
-            {
-              id: "current-user",
-              role: "user",
-              content: [
-                { type: "text", text: "Continue using the public context" },
-              ],
-            },
-          ],
-        })
-      ).events,
-    );
-
-    const secondBody = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
-    const serializedHistory = JSON.stringify({
-      history: secondBody.history,
-      structuredHistory: secondBody.structuredHistory,
-    });
-    expect(serializedHistory).toContain("PUBLIC_HISTORY_SENTINEL");
-    expect(serializedHistory).toContain("PUBLIC_REPLY_SENTINEL");
-    expect(serializedHistory).not.toContain("PRIVATE_ARGUMENT_SENTINEL");
-    expect(serializedHistory).not.toContain("PRIVATE_RESULT_SENTINEL");
-    expect(serializedHistory).not.toContain("PRIVATE_DERIVED_SUMMARY_SENTINEL");
-  });
+      const secondBody = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
+      const serializedHistory = JSON.stringify({
+        history: secondBody.history,
+        structuredHistory: secondBody.structuredHistory,
+      });
+      expect(serializedHistory).toContain("PUBLIC_HISTORY_SENTINEL");
+      expect(serializedHistory).toContain("PUBLIC_REPLY_SENTINEL");
+      expect(serializedHistory).not.toContain("PRIVATE_ARGUMENT_SENTINEL");
+      expect(serializedHistory).not.toContain("PRIVATE_RESULT_SENTINEL");
+      expect(serializedHistory).not.toContain("PRIVATE_TEXT_SENTINEL");
+      expect(serializedHistory).not.toContain("VISIBLE_SUMMARY_SENTINEL");
+    },
+  );
 
   beforeEach(() => {
     resetAgentEngineReadinessForTests();
@@ -1851,6 +1880,96 @@ describe("createAgentNativeChatRuntime", () => {
     expect(new Headers(chatRequest?.headers).get("x-user-timezone")).toBe(
       Intl.DateTimeFormat().resolvedOptions().timeZone,
     );
+  });
+
+  it("sends the browser's locale with a chat turn", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Hallo" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "de-DE",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("sends the locale the i18n provider published over the browser's", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr-FR"] });
+    vi.stubGlobal("window", {
+      location: {
+        href: "https://app.example.test/chat",
+        origin: "https://app.example.test",
+      },
+    });
+    publishUiLocale("en-US");
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "en-US",
+      );
+    } finally {
+      resetUiLocaleForTests();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps a caller-supplied locale header", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+        headers: { "x-user-locale": "fr-FR" },
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "fr-FR",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("checks AI readiness before posting a new turn", async () => {

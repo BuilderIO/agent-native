@@ -18,7 +18,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/select";
 import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconEye, IconEyeOff } from "@tabler/icons-react";
+import { EyeClosedIcon, EyeOpenIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -373,9 +373,9 @@ export function ImageElementFill({
         activateOnPointerDown
       >
         {hidden ? (
-          <IconEyeOff className="size-3.5" />
+          <EyeClosedIcon className="size-3.5" />
         ) : (
-          <IconEye className="size-3.5" />
+          <EyeOpenIcon className="size-3.5" />
         )}
       </SectionIconButton>
     </div>

@@ -40,7 +40,7 @@ describe("connect-google-calendar action", () => {
   it("rejects unauthenticated contexts before creating a connect link", async () => {
     await expect(
       runWithRequestContext({ userEmail: undefined }, () => action.run({})),
-    ).rejects.toThrow("Sign in to Calendar before connecting Google Calendar.");
+    ).rejects.toMatchObject({ statusCode: 401 });
   });
 
   it("builds a deep link for tool hosts", async () => {

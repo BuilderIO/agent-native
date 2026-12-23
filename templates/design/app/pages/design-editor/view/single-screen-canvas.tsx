@@ -166,6 +166,7 @@ export function renderSingleScreenCanvas({
     handleActiveRuntimeVerificationSnapshot,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
     selectedCanvasSelector,
     selectedCanvasSelectorCandidates,
     others,
@@ -395,7 +396,9 @@ export function renderSingleScreenCanvas({
         }
         onRuntimeReload={handleActiveScreenRuntimeReload}
         previewColorScheme={previewColorScheme}
-        previewReloadNonce={screenReloadNonces[activeFile.id] ?? 0}
+        previewReloadNonce={
+          (screenReloadNonces[activeFile.id] ?? 0) + fusionRunReloadNonce
+        }
         onPreviewThemeStatus={handlePreviewThemeStatus}
         publicVisualEdit={!activeScreenSnapshotOnly && publicVisualEdit}
         externalSnapshotHtml={

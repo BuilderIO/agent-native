@@ -34,7 +34,8 @@ vi.mock("@agent-native/core/server", () => ({
     mocks.contexts.push(ctx);
     return fn();
   },
-  testIdentitySql: (column: string) => `is_test_identity(${column})`,
+  testIdentitySql: (column: string, dialect: string) =>
+    `is_test_identity(${column}, ${dialect})`,
 }));
 
 vi.mock("../../db/index.js", async () => {
@@ -2075,6 +2076,33 @@ describe("content collection", () => {
         bytes: 400,
       },
       {
+        name: "row limit after unpacking",
+        result: {
+          rows: [
+            {
+              kind: "article",
+              handle: "post-a1",
+              days: Array(200_000).fill("2026-10-13 1 0 0").join(","),
+            },
+          ],
+        },
+        bytes: 400,
+      },
+      {
+        name: "unreadable packed day",
+        result: {
+          rows: [
+            {
+              data_through: "2026-10-13",
+              kind: "article",
+              handle: "post-a1",
+              days: "2026-10-13 1 0",
+            },
+          ],
+        },
+        bytes: 400,
+      },
+      {
         name: "invalid signup count",
         result: {
           rows: [
@@ -2360,6 +2388,9 @@ describe("content collection", () => {
         "FROM visits WHERE handle IS NOT NULL AND COALESCE(visitor_id, '') != ''",
       );
       expect(sql).toContain("COUNT(DISTINCT visitor_id) AS new_visitors");
+      expect(sql).toContain(
+        "STRING_AGG(FORMAT('%s %d %d %d', v.day, v.new_visitors, COALESCE(c.signups, 0), COALESCE(c.source_signups, 0)), ',') AS days\n  FROM visitors v LEFT JOIN counts c ON c.handle = v.handle AND c.day = v.day\n  GROUP BY v.handle",
+      );
       expect(sql).not.toContain("read_before");
 
       const withReads = buildSignupsQuery(
@@ -2382,6 +2413,9 @@ describe("content collection", () => {
         "WHERE r.handle IS NOT NULL AND r.created_date < p.signup_at\n    AND r.created_date >= TIMESTAMP_SUB(p.signup_at, INTERVAL 30 DAY)",
       );
       expect(withReads.sql).toContain("AS reads_through");
+      expect(withReads.sql).toContain(
+        "STRING_AGG(FORMAT('%s %d %d', day, signups, source_signups), ',')",
+      );
     });
 
     it("writes new visitors per article, and every source signup by app from signupsSince through the newest signup", async () => {
@@ -2405,19 +2439,8 @@ describe("content collection", () => {
             ...through,
             kind: "article",
             handle: "post-a1",
-            day: "2026-10-11",
-            new_visitors: 5,
-            signups: 2,
-            source_signups: 1,
-          },
-          {
-            ...through,
-            kind: "article",
-            handle: "post-a1",
-            day: "2026-10-13",
-            new_visitors: 3,
-            signups: 0,
-            source_signups: 0,
+            day: null,
+            days: "2026-10-11 5 2 1,2026-10-13 3 0 0",
           },
           {
             ...through,
@@ -2438,7 +2461,7 @@ describe("content collection", () => {
             no_visitor: 2,
           },
         ],
-        totalRows: 4,
+        totalRows: 3,
         schema: [],
         bytesProcessed: 400,
       });
@@ -2458,6 +2481,18 @@ describe("content collection", () => {
         ["a1", "2026-10-11", 5],
         ["a1", "2026-10-12", 0],
         ["a1", "2026-10-13", 3],
+      ]);
+      expect(await values("signups_first_touch")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 2],
+        ["a1", "2026-10-12", 0],
+        ["a1", "2026-10-13", 0],
+      ]);
+      expect(await values("signups_first_touch_source")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 1],
+        ["a1", "2026-10-12", 0],
+        ["a1", "2026-10-13", 0],
       ]);
       expect(await values("source_signups_all")).toEqual([
         ["app:", "2026-10-12", 0],
@@ -2491,10 +2526,8 @@ describe("content collection", () => {
             ...through,
             kind: "article",
             handle: "post-a1",
-            day: "2026-10-13",
-            new_visitors: 3,
-            signups: 0,
-            source_signups: 0,
+            day: null,
+            days: "2026-10-13 3 0 0",
           },
           {
             ...through,
@@ -2540,10 +2573,8 @@ describe("content collection", () => {
         signups_through: through,
         kind: "article",
         handle: "post-a1",
-        day: through,
-        new_visitors: 1,
-        signups: 0,
-        source_signups: 0,
+        day: null,
+        days: `${through} 1 0 0`,
       });
       mocks.runQuery.mockResolvedValueOnce({
         rows: [
@@ -2621,34 +2652,22 @@ describe("content collection", () => {
             ...through,
             kind: "article",
             handle: "post-a1",
-            day: "2026-10-13",
-            new_visitors: 1,
-            signups: 0,
-            source_signups: 0,
+            day: null,
+            days: "2026-10-13 1 0 0",
           },
           {
             ...through,
             kind: "read",
             handle: "post-a1",
-            day: "2026-10-11",
-            signups: 1,
-            source_signups: 0,
-          },
-          {
-            ...through,
-            kind: "read",
-            handle: "post-a1",
-            day: "2026-10-12",
-            signups: 1,
-            source_signups: 1,
+            day: null,
+            days: "2026-10-11 1 0,2026-10-12 1 1",
           },
           {
             ...through,
             kind: "read",
             handle: "post-a2",
-            day: "2026-10-13",
-            signups: 1,
-            source_signups: 0,
+            day: null,
+            days: "2026-10-13 1 0",
           },
           {
             ...through,
@@ -2675,7 +2694,7 @@ describe("content collection", () => {
             source_signups: 0,
           },
         ],
-        totalRows: 7,
+        totalRows: 6,
         schema: [],
         bytesProcessed: 400,
       });
@@ -2857,7 +2876,7 @@ describe("content collection", () => {
       expect(sql).toContain(
         "event_date BETWEEN DATE '2026-07-17' AND DATE '2026-10-14'",
       );
-      expect(sql).toContain("AND NOT is_test_identity(user_id)");
+      expect(sql).toContain("AND NOT is_test_identity(user_id, bigquery)");
       expect(sql).toContain(
         "QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY received_at DESC) = 1",
       );

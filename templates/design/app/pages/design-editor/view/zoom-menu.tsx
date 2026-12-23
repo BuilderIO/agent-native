@@ -15,7 +15,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
 
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
@@ -151,7 +151,7 @@ export function renderZoomMenu({
               render={
                 controlId === "toolbar" ? (
                   <ToolbarButton
-                    render={<Button variant="outline" color="gray" />}
+                    render={<Button variant="ghost" color="gray" />}
                   />
                 ) : (
                   <Button variant="ghost" size="sm" color="gray" />
@@ -161,9 +161,12 @@ export function renderZoomMenu({
           }
         >
           {zoomLabel}
-          <IconChevronDown />
+          <ChevronDownIcon />
         </TooltipTrigger>
-        <ShortcutTooltipContent label={t("designEditor.zoom")} />
+        <ShortcutTooltipContent
+          label={t("designEditor.zoom")}
+          description={t("designEditor.toolHelp.zoom")}
+        />
       </Tooltip>
       <MenuPopup size="sm" align="end">
         <div>

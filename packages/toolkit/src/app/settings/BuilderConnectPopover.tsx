@@ -364,6 +364,7 @@ export function BuilderConnectPopover({
       <Button
         type="button"
         variant="ghost"
+        color="gray"
         size={cancelSize}
         className="shrink-0"
         onClick={flow.cancel}

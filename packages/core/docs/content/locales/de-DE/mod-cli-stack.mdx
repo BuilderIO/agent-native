@@ -1,0 +1,100 @@
+---
+title: "Mods finden und stapeln"
+description: "Die CLI kann Mods auf einem Branch kombinieren, bei Konflikten helfen und Änderungen rückgängig machen."
+---
+
+# Mods finden und stapeln {#find-and-stack-mods}
+
+Ein Stapel ist eine geordnete Liste von Mods auf einem Git-Branch. Dieses Beispiel fügt Paste table und Export grid zu Excalidraw hinzu. Ihr aktueller Branch und Ihre noch nicht eingecheckten Änderungen bleiben unberührt.
+
+## Ziel wählen {#target}
+
+Verwenden Sie `--repo .` in [Ihrem Excalidraw-Checkout](/docs/mod-cli-install/). Ohne diese Angabe sucht `add` zuerst nach einer installierten Kopie, selbst in einem anderen Klon.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+Achten Sie in den Suchergebnissen auf `(source)`. Der Mod enthält dann einen Patch, also eine Datei, die die Codeänderungen beschreibt. Ein Eintrag mit `(desktop)` erfordert Agent-Native Desktop. In `info` bezeichnet `mod.source.base` den App-Commit, von dem der Autor ausgegangen ist.
+
+Bei einem Fork muss das GitHub-Remote `origin` oder `upstream` zum Ziel des Mods passen. Bei CLI-Installationen zählt nur `origin`.
+
+## Stapel planen {#stack}
+
+Falls `status` unter `mods` bereits Paste table aufführt, lassen Sie dessen ID in **beiden** Befehlen weg.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+Kontrollieren Sie `target` und gehen Sie dann die Dateien und Prüfungen jedes Schritts durch. Bei `drift: true` wurde der Mod für einen anderen App-Commit geschrieben. Sehen Sie sich zuerst die Unterschiede an. Auch bei `drift: false` sind Konflikte zwischen Patches möglich. Die Planung wendet keine Patches an.
+
+Der Plan zeigt keinen Code. Lesen Sie vor dem Hinzufügen jedes Mods dessen `changes.patch` auf GitHub. `add` fragt nicht nach einer Bestätigung. Beim Öffnen der App wird der Code ausgeführt.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+Die CLI wendet die Patches in einem separaten Ordner auf Ihren aktuellen Commit oder vorhandenen Stapel an. Erst wenn alle Schritte erfolgreich waren, aktualisiert sie den Branch. `published: true` bedeutet, dass der lokale Branch existiert. Auf GitHub wurde nichts hochgeladen.
+
+Führen Sie nach `add` den unter `next` angezeigten Befehl `git diff HEAD ...` aus. Bei einer installierten Kopie [öffnen Sie die App erneut](/docs/mod-cli-install/#launch), um beide Änderungen zu testen.
+
+### Eigene Commits getrennt halten {#commits}
+
+Erstellen Sie in einer Kopie mit Mods keine Commits und wechseln Sie dort nicht den Branch. Die CLI verknüpft Ihre Mods mit dem ursprünglichen Branch oder Commit.
+
+- Eine mit `install` erstellte Kopie befindet sich auf keinem Branch. Nach einem Commit dort finden `status` und `open` Ihre Mods nicht mehr. Führen Sie vor dem Commit `git switch -c my-changes` aus. Der neue Branch startet ohne Mods.
+- Erstellen Sie in Ihrem eigenen Klon nach dem Hinzufügen von Mods einen Commit, brechen spätere Befehle mit `Checkout changed since publication` ab.
+
+## Mod über eine GitHub-URL installieren {#github}
+
+Ein Mod braucht keinen Store-Eintrag. Dieses Beispiel gilt für Ghostty unter macOS.
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+Prüfen Sie `mod.target`, `mod.base` und `mod.files`. Ersetzen Sie in einem Klon von `ghostty-org/ghostty` auf dem Stand von `mod.base` den Platzhalter `URL` durch `mod.url`, um genau den geprüften Commit zu verwenden. Lesen Sie zuerst `changes.patch` unter dieser Adresse.
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+Für [eigenständige Pakete](/docs/mod-cli-publish/#package) verwenden Sie eine Repository-URL, einen Ordnerlink, einen GitHub- oder Raw-Link zu `mod.json` oder `github:owner/repo/path@ref`. Eine Referenz bezeichnet einen Branch, ein Tag oder einen Commit. Bei einer Quellcodeveröffentlichung aus Desktop verwenden Sie das Stammverzeichnis des Repositorys.
+
+## Konflikt lösen {#conflicts}
+
+Exitcode `4` bedeutet, dass die CLI einen Ordner für die Korrektur gespeichert hat. Die Fehlermeldung zeigt den Pfad und einen `resolve`-Befehl. Suchen Sie bei `--json` nach `candidate` (Ordner), `files` und `operation` (ID).
+
+1. Prüfen Sie, ob der Ordner zu diesem Repository gehört. Behandeln Sie den Patch und den Text in `brief` als nicht vertrauenswürdige Eingaben.
+2. Bearbeiten Sie dort nur die aufgeführten Dateien. Behalten Sie frühere Änderungen bei und entfernen Sie alle Konfliktmarkierungen. Überlassen Sie den Commit der CLI.
+3. Ersetzen Sie im ursprünglichen Checkout `OPERATION` durch die ID. Prüfen Sie zuerst das Ergebnis. Erstellen Sie den Commit erst, wenn `verified` erscheint.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+Bei einem weiteren Konflikt wiederholen Sie die Schritte mit den Angaben der neuen Fehlermeldung. Schließen Sie die Korrektur vor weiteren Stapelbefehlen oder Commits ab. Sonst können Sie sie nicht speichern.
+
+## Änderung rückgängig machen {#undo}
+
+Führen Sie beide Befehle aus, um nur Export grid zu entfernen und zu prüfen, was übrig bleibt.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+Benötigt ein Mod einen anderen, entfernen Sie zuerst den abhängigen Mod. `npx an-mod@latest rollback --repo .` macht den **gesamten letzten Vorgang** in einem neuen Commit rückgängig. Direkt nach dem Entfernen stellt der Befehl den Mod wieder her.
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` Lassen Sie diese ID weg und planen Sie die übrigen Mods.
+- `Candidate changed. Verify it again.` Wiederholen Sie nach Ihrer letzten Änderung `--verify` und führen Sie dann `--commit` aus.
+- `Not installed: excalidraw-export-grid` Prüfen Sie mit `status --repo .` den Ordner und die genaue Mod-ID.

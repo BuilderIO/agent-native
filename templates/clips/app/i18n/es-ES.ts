@@ -1321,6 +1321,10 @@ const messages = {
     clear: "Borrar filtros",
   },
   libraryGrid: {
+    addToSpace: "Añadir a un espacio",
+    addedToSpace: "Grabaciones añadidas al espacio ({{count}})",
+    addToSpaceFailed:
+      "Grabaciones que no se pudieron añadir al espacio ({{count}})",
     spaceRoot: "Raíz del espacio",
     libraryRoot: "Raíz de la biblioteca",
     engagement: "Interacción",
@@ -1371,8 +1375,6 @@ const messages = {
     pickAtLeastTwo: "Elige al menos 2 grabaciones para unir",
     videoUrlMissing:
       "Una o más grabaciones aún no tienen una URL de video lista",
-    connectStorage:
-      "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
     timeout:
       "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
@@ -1384,6 +1386,11 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando con ffmpeg.wasm — {{progress}}%. Las uniones grandes pueden tardar un minuto.",
+    redactionsPending:
+      "{{title}} tiene ocultaciones pendientes. Aplícalas o descártalas antes de unir.",
+    uploading: "Subiendo — {{progress}}%.",
+    combiningWithoutProgress:
+      "Combinando con ffmpeg.wasm. Las uniones grandes pueden tardar un minuto.",
     combine: "Combinar",
   },
   inviteDialog: {
@@ -1546,6 +1553,7 @@ const messages = {
     transcript: "Transcripción",
     comment: "Comentario",
     titleOrDescription: "Título o descripción",
+    meaning: "Relacionado por significado",
     matchAt: "Coincidencia en {{time}} del video",
   },
   organizationSwitcher: {
@@ -1665,6 +1673,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Eliminar espacio",
     renameSpace: "Renombrar espacio",
+    nameTaken: "Ya existe un espacio con ese nombre en esta organización.",
     deleteTitle: "¿Eliminar «{{name}}»?",
     deleteDescription:
       "Esto eliminará el espacio y lo quitará de todas las grabaciones. Esta acción no se puede deshacer.",
@@ -1819,6 +1828,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introducción",
+    copyChapters: "Copiar capítulos",
+    loopSelection: "Repetir selección",
+    stopLoop: "Detener repetición",
     add: "Añadir capítulos",
     editLabel: "Editar capítulos",
     placeholder: "0:00 Introducción\n1:30 Siguiente sección",
@@ -2294,6 +2307,7 @@ const messages = {
     flowSavingHistory: "Guardando en el historial…",
     flowPasted: "Pegado",
     flowCopied: "Copiado al portapapeles",
+    flowAlsoOnClipboard: "También copiado al portapapeles",
     flowPastedHistoryFailed: "Pegado, pero no se guardó en el historial",
     flowCopiedHistoryFailed: "Copiado, pero no se guardó en el historial",
     flowHistoryNotSaved: "El dictado no se guardó en el historial",

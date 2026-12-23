@@ -156,7 +156,10 @@ function raceWithDeadline<T>(
   value: Promise<T>,
   signal: AbortSignal,
 ): Promise<T> {
-  if (signal.aborted) return Promise.reject(new RequestDeadlineError());
+  if (signal.aborted) {
+    void value.catch(() => {});
+    return Promise.reject(new RequestDeadlineError());
+  }
 
   return new Promise<T>((resolve, reject) => {
     const onAbort = () => reject(new RequestDeadlineError());
@@ -225,6 +228,7 @@ async function readResponseBytes(
   };
   signal.addEventListener("abort", cancelOnAbort, { once: true });
   try {
+    if (signal.aborted) cancelOnAbort();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -284,8 +288,12 @@ async function readOwnedUrlBytes<
   /** A zero-byte body is a real empty file, not a failed read. */
   allowEmpty?: boolean;
   pool?: OwnedAttachmentBytePool;
+  signal?: AbortSignal;
 }): Promise<OwnedUrlReadResult<TooLargeCode>> {
   const pool = args.pool ?? "remainingBytes";
+  if (args.signal?.aborted) {
+    return { kind: "failed", code: "request-time-limit" };
+  }
   const url = parseOwnedHttpsUrl(args.value);
   if (!url) return { kind: "failed", code: "invalid-url" };
   if (args.budget[pool] <= 0) {
@@ -303,10 +311,15 @@ async function readOwnedUrlBytes<
   );
 
   let provider;
+  const ownershipSignal = args.signal
+    ? AbortSignal.any([ownershipController.signal, args.signal])
+    : ownershipController.signal;
   try {
     provider = await raceWithDeadline(
-      Promise.resolve().then(() => findFileUploadProviderOwningUrl(url.href)),
-      ownershipController.signal,
+      Promise.resolve().then(() =>
+        findFileUploadProviderOwningUrl(url.href, ownershipSignal),
+      ),
+      ownershipSignal,
     );
   } catch (error) {
     return {
@@ -318,6 +331,9 @@ async function readOwnedUrlBytes<
     };
   } finally {
     clearTimeout(ownershipTimeout);
+  }
+  if (args.signal?.aborted) {
+    return { kind: "failed", code: "request-time-limit" };
   }
   if (!provider) return { kind: "unowned", code: "unowned-url" };
 
@@ -332,6 +348,9 @@ async function readOwnedUrlBytes<
   );
 
   let response: Response;
+  const fetchSignal = args.signal
+    ? AbortSignal.any([fetchController.signal, args.signal])
+    : fetchController.signal;
   try {
     response = await raceWithDeadline(
       fetch(url, {
@@ -339,9 +358,9 @@ async function readOwnedUrlBytes<
         headers: { Accept: args.accept },
         credentials: "omit",
         redirect: "manual",
-        signal: fetchController.signal,
+        signal: fetchSignal,
       }),
-      fetchController.signal,
+      fetchSignal,
     );
   } catch (error) {
     return {
@@ -370,17 +389,20 @@ async function readOwnedUrlBytes<
     () => bodyController.abort(),
     Math.max(0, args.budget.deadlineAt - Date.now()),
   );
+  const bodySignal = args.signal
+    ? AbortSignal.any([bodyController.signal, args.signal])
+    : bodyController.signal;
   try {
     bytes = await raceWithDeadline(
       readResponseBytes(
         response,
         args.budget,
-        bodyController.signal,
+        bodySignal,
         args.maxInlineBytes,
         args.oversizedCode,
         pool,
       ),
-      bodyController.signal,
+      bodySignal,
     );
   } catch (error) {
     if (error instanceof RequestDeadlineError) {
@@ -437,6 +459,7 @@ export async function hydrateOwnedImageUrl(
   value: string,
   declaredMediaType?: string,
   budget?: OwnedAttachmentHydrationBudget,
+  signal?: AbortSignal,
 ): Promise<OwnedImageHydrationResult> {
   const hydrationBudget = budget ?? createOwnedAttachmentHydrationBudget();
   const result = await readOwnedUrlBytes({
@@ -445,6 +468,7 @@ export async function hydrateOwnedImageUrl(
     maxInlineBytes: MAX_OWNED_IMAGE_FETCH_BYTES,
     oversizedCode: "image-too-large",
     accept: "image/jpeg, image/png, image/gif, image/webp",
+    signal,
   });
   if (result.kind !== "read") return result;
 

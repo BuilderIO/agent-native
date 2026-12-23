@@ -56,6 +56,8 @@ Ctrl K
 Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
+dbt MCP
+dbt Semantic Layer
 Debian / Ubuntu
 Fedora / RHEL
 Deno Deploy
@@ -151,6 +153,7 @@ Universal CLI
 UTC
 useActionQuery/Mutation
 Webhook URL
+Webhooks
 WWW-Authenticate
 X-Request-Source: TAB_ID
 Y.Doc

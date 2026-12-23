@@ -68,6 +68,7 @@ import type {
 interface ContentPart {
   type: string;
   text?: string;
+  omitFromModelHistory?: true;
   toolCallId?: string;
   toolName?: string;
   executionStepId?: string;
@@ -89,6 +90,7 @@ interface ContentPart {
   activity?: boolean;
   approval?: {
     approvalKey: string;
+    label?: string;
     dismissed?: boolean;
     askId?: string;
     allowPersistentApproval?: false;
@@ -354,11 +356,12 @@ export function buildAssistantMessage(
   let endedAtInternalContinuationBoundary = false;
   let userStoppedRun = false;
   let runDurationMs = options.runDurationMs;
+  let privateTurn = false;
 
   // Content length at the last auto_continue; the separator belongs only to a
   // text delta that lands directly on that tail, not after reasoning or tools.
   let textBreakAt = -1;
-  const appendText = (text: string) => {
+  const appendText = (text: string, omitFromModelHistory = false) => {
     const last = content.at(-1);
     const sep =
       text &&
@@ -368,10 +371,17 @@ export function buildAssistantMessage(
         ? "\n\n"
         : "";
     if (text) textBreakAt = -1;
-    if (last?.type === "text") {
+    if (
+      last?.type === "text" &&
+      (last.omitFromModelHistory === true) === omitFromModelHistory
+    ) {
       last.text = (last.text ?? "") + sep + text;
     } else {
-      content.push({ type: "text", text });
+      content.push({
+        type: "text",
+        text: sep + text,
+        ...(omitFromModelHistory ? { omitFromModelHistory: true } : {}),
+      });
     }
   };
 
@@ -399,6 +409,7 @@ export function buildAssistantMessage(
       runDurationMs = event.durationMs;
     }
     if (isStreamedAfterStop(runEvent, shownThroughSeq)) continue;
+    if (event.omitFromPersistedHistory === true) privateTurn = true;
     if (event.type === "clear") {
       if (index > lastNonClearIndex) continue;
       clearAssistantDraftContent(content, event.allText === true);
@@ -417,7 +428,7 @@ export function buildAssistantMessage(
     }
 
     if (event.type === "text") {
-      appendText(event.text ?? "");
+      appendText(event.text, privateTurn);
       continue;
     }
 
@@ -481,6 +492,9 @@ export function buildAssistantMessage(
         if (historyKey) {
           part.approval = {
             approvalKey: historyKey,
+            ...(event.omitFromPersistedHistory !== true && event.label
+              ? { label: event.label }
+              : {}),
             ...(event.askId ? { askId: event.askId } : {}),
             ...(event.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
@@ -1707,10 +1721,14 @@ function messageTextContent(message: any): string {
   if (typeof message?.content === "string") return message.content;
   if (!Array.isArray(message?.content)) return "";
   return message.content
-    .filter(
-      (part: any) => part?.type === "text" && typeof part.text === "string",
+    .flatMap((part: ContentPart | null) =>
+      part?.type === "text" &&
+      typeof part.text === "string" &&
+      part.omitFromPersistedHistory !== true &&
+      part.omitFromModelHistory !== true
+        ? [part.text]
+        : [],
     )
-    .map((part: any) => part.text)
     .join("\n");
 }
 
@@ -4479,6 +4497,7 @@ function omitPrivateSnapshotContent(
   privateRunIds: ReadonlySet<string>,
   privateMessageIds: ReadonlySet<string>,
   actionNames: ReadonlySet<string>,
+  rootMessages: ReadonlySet<unknown>,
   inheritedPrivate = false,
 ): unknown {
   if (Array.isArray(value)) {
@@ -4488,6 +4507,7 @@ function omitPrivateSnapshotContent(
         privateRunIds,
         privateMessageIds,
         actionNames,
+        rootMessages,
         inheritedPrivate,
       ),
     );
@@ -4520,11 +4540,20 @@ function omitPrivateSnapshotContent(
           privateRunIds,
           privateMessageIds,
           actionNames,
+          rootMessages,
           false,
         ),
       ]),
     );
   }
+  const assistant = record.role === "assistant" && rootMessages.has(record);
+  const content = assistant
+    ? privateSnapshotAssistantText(record.content, actionNames)
+    : [];
+  const projectedRunId = record.runId ?? metadata?.runId ?? custom?.runId;
+  const turnId = assistant ? turnIdOf(record) : undefined;
+  const foldedRunIds = assistant ? foldedRunIdsOf(record) : [];
+  const continued = assistant && custom?.continued === true;
   return {
     ...Object.fromEntries(
       Object.entries(record)
@@ -4536,6 +4565,7 @@ function omitPrivateSnapshotContent(
             privateRunIds,
             privateMessageIds,
             actionNames,
+            rootMessages,
             true,
           ),
         ]),
@@ -4544,9 +4574,45 @@ function omitPrivateSnapshotContent(
     typeof (metadata?.runId ?? custom?.runId) === "string"
       ? { runId: metadata?.runId ?? custom?.runId }
       : {}),
+    ...(content.length > 0 ? { content } : {}),
+    ...(assistant
+      ? {
+          metadata: {
+            ...(typeof projectedRunId === "string"
+              ? { runId: projectedRunId }
+              : {}),
+            ...(turnId || foldedRunIds.length > 0 || continued
+              ? {
+                  custom: {
+                    ...(turnId ? { turnId } : {}),
+                    ...(foldedRunIds.length > 0 ? { foldedRunIds } : {}),
+                    ...(continued ? { continued: true } : {}),
+                  },
+                }
+              : {}),
+          },
+        }
+      : {}),
     ...privateOmissionRangeSpan(record),
     omitFromPersistedHistory: true,
   };
+}
+
+function privateSnapshotAssistantText(
+  content: unknown,
+  actionNames: ReadonlySet<string>,
+): ContentPart[] {
+  if (!Array.isArray(content)) return [];
+  return content.flatMap((part: unknown) => {
+    if (!part || typeof part !== "object") return [];
+    const record = part as Record<string, unknown>;
+    return record.type === "text" &&
+      typeof record.text === "string" &&
+      record.omitFromPersistedHistory !== true &&
+      privateActionName(record, actionNames) === null
+      ? [{ type: "text", text: record.text, omitFromModelHistory: true }]
+      : [];
+  });
 }
 
 function privateOmissionRangeSpan(
@@ -4677,11 +4743,15 @@ export function sanitizeThreadDataForPrivateActions(
     actionNames,
   );
   if (!context.foundPrivateContent) return repo;
+  const messages = (repo as { messages?: unknown } | null)?.messages;
   return omitPrivateSnapshotContent(
     repo,
     context.runIds,
     context.messageIds,
     actionNames,
+    new Set<unknown>(
+      Array.isArray(messages) ? messages.map(getStoredMessage) : [],
+    ),
   );
 }
 
@@ -5409,7 +5479,15 @@ function appendFoldedContent(
       last?.type === "text" &&
       typeof last.text === "string"
     ) {
-      last.text = `${last.text}${separateRunBoundary ? "\n\n" : ""}${part.text}`;
+      const text = `${separateRunBoundary ? "\n\n" : ""}${part.text}`;
+      if (
+        last.omitFromModelHistory === part.omitFromModelHistory &&
+        last.omitFromPersistedHistory === part.omitFromPersistedHistory
+      ) {
+        last.text += text;
+      } else {
+        merged.push({ ...part, text });
+      }
     } else {
       merged.push({ ...part });
     }

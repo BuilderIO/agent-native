@@ -1271,6 +1271,9 @@ const messages = {
     clear: "필터 지우기",
   },
   libraryGrid: {
+    addToSpace: "스페이스에 추가",
+    addedToSpace: "스페이스에 {{count}}개 추가됨",
+    addToSpaceFailed: "스페이스에 {{count}}개를 추가하지 못했습니다",
     spaceRoot: "스페이스 루트",
     libraryRoot: "라이브러리 루트",
     engagement: "참여",
@@ -1319,8 +1322,6 @@ const messages = {
     title: "녹화 이어붙이기",
     pickAtLeastTwo: "이어붙일 녹화를 2개 이상 선택하세요",
     videoUrlMissing: "하나 이상의 녹화에 준비된 동영상 URL이 아직 없습니다",
-    connectStorage:
-      "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
     timeout:
       "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
@@ -1332,6 +1333,11 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    redactionsPending:
+      "{{title}}에 보류 중인 가리기 처리가 있습니다. 결합하기 전에 적용하거나 취소하세요.",
+    uploading: "업로드 중 — {{progress}}%.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {
@@ -1494,6 +1500,7 @@ const messages = {
     transcript: "전사",
     comment: "댓글",
     titleOrDescription: "제목 또는 설명",
+    meaning: "의미가 비슷함",
     matchAt: "동영상 내 {{time}}에서 일치",
   },
   organizationSwitcher: {
@@ -1611,6 +1618,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "스페이스 삭제",
     renameSpace: "스페이스 이름 변경",
+    nameTaken: "이 조직에 같은 이름의 스페이스가 이미 있습니다.",
     deleteTitle: "“{{name}}”을(를) 삭제할까요?",
     deleteDescription:
       "스페이스가 삭제되고 모든 녹화에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
@@ -1760,6 +1768,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",
@@ -2228,6 +2240,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

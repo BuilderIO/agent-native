@@ -1254,6 +1254,9 @@ const messages = {
     clear: "फ़िल्टर हटाएँ",
   },
   libraryGrid: {
+    addToSpace: "स्पेस में जोड़ें",
+    addedToSpace: "स्पेस में जोड़े गए ({{count}})",
+    addToSpaceFailed: "स्पेस में नहीं जोड़े जा सके ({{count}})",
     spaceRoot: "स्पेस रूट",
     libraryRoot: "लाइब्रेरी रूट",
     engagement: "एंगेजमेंट",
@@ -1303,8 +1306,6 @@ const messages = {
     title: "रिकॉर्डिंग जोड़ें",
     pickAtLeastTwo: "जोड़ने के लिए कम से कम 2 रिकॉर्डिंग चुनें",
     videoUrlMissing: "एक या अधिक रिकॉर्डिंग के पास अभी तैयार वीडियो URL नहीं है",
-    connectStorage:
-      "रिकॉर्डिंग जोड़ने से पहले Builder.io स्टोरेज (मुफ्त स्टोरेज और AI) या S3-संगत स्टोरेज इस्तेमाल करें।",
     created: "सिली हुई रिकॉर्डिंग बनाई गई",
     timeout:
       "रिकॉर्डिंग जोड़ने का समय समाप्त हो गया। छोटी रिकॉर्डिंग चुनें या फिर से कोशिश करें।",
@@ -1315,6 +1316,11 @@ const messages = {
     titleLabel: "शीर्षक",
     combining:
       "ffmpeg.wasm के साथ जोड़ रहा है — {{progress}}%। बड़े जोड़ में एक मिनट लग सकता है।",
+    redactionsPending:
+      "{{title}} में लंबित रिडैक्शन हैं। जोड़ने से पहले उन्हें लागू करें या हटाएँ।",
+    uploading: "अपलोड हो रहा है — {{progress}}%।",
+    combiningWithoutProgress:
+      "ffmpeg.wasm के साथ जोड़ रहा है। बड़े जोड़ में एक मिनट लग सकता है।",
     combine: "जोड़ें",
   },
   inviteDialog: {
@@ -1476,6 +1482,7 @@ const messages = {
     transcript: "प्रतिलेख",
     comment: "टिप्पणी",
     titleOrDescription: "शीर्षक या विवरण",
+    meaning: "अर्थ से संबंधित",
     matchAt: "वीडियो में {{time}} पर मिलान",
   },
   organizationSwitcher: {
@@ -1590,6 +1597,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "स्पेस हटाएं",
     renameSpace: "स्पेस का नाम बदलें",
+    nameTaken: "इस संगठन में इस नाम का स्पेस पहले से मौजूद है।",
     deleteTitle: '"{{name}}" हटाएं?',
     deleteDescription:
       "यह स्पेस को हटा देगा और सभी रिकॉर्डिंग से निकाल देगा। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।",
@@ -1733,6 +1741,10 @@ const messages = {
     editLabel: "Edit clip title (स्थानीयकृत)",
   },
   chapterList: {
+    intro: "परिचय",
+    copyChapters: "अध्याय कॉपी करें",
+    loopSelection: "चयन दोहराएँ",
+    stopLoop: "दोहराना रोकें",
     add: "अध्याय जोड़ें",
     editLabel: "अध्याय संपादित करें",
     placeholder: "0:00 परिचय\n1:30 अगला भाग",
@@ -2201,6 +2213,7 @@ const messages = {
     flowSavingHistory: "इतिहास में सेव हो रहा है…",
     flowPasted: "पेस्ट हो गया",
     flowCopied: "क्लिपबोर्ड पर कॉपी हो गया",
+    flowAlsoOnClipboard: "क्लिपबोर्ड पर भी कॉपी किया गया",
     flowPastedHistoryFailed: "पेस्ट हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowCopiedHistoryFailed: "कॉपी हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowHistoryNotSaved: "डिक्टेशन इतिहास में सेव नहीं हुआ",

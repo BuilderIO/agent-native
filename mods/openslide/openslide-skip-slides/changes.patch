@@ -1,0 +1,501 @@
+diff --git a/packages/core/src/app/components/player.tsx b/packages/core/src/app/components/player.tsx
+index 01d53e1..5d311bb 100644
+--- a/packages/core/src/app/components/player.tsx
++++ b/packages/core/src/app/components/player.tsx
+@@ -4,6 +4,7 @@ import { useClickPageNavigation } from '@/lib/use-click-page-navigation';
+ import { useWheelPageNavigation } from '@/lib/use-wheel-page-navigation';
+ import { cn } from '@/lib/utils';
+ import type { DesignSystem } from '../lib/design';
++import { presentationStart, visiblePage } from '../lib/presentation-pages';
+ import type { Page } from '../lib/sdk';
+ import type { EntryDirection, StepAggregate, StepController } from '../lib/step-context';
+ import type { SlideTransition } from '../lib/transition';
+@@ -64,7 +65,7 @@ export function Player({
+   pages,
+   design,
+   transition,
+-  index,
++  index: selectedIndex,
+   onIndexChange,
+   onExit,
+   allowExit = true,
+@@ -74,6 +75,7 @@ export function Player({
+   fullscreen = true,
+   curtain = false,
+ }: Props) {
++  const index = presentationStart(pages, selectedIndex);
+   const isMobile = useIsMobile();
+   const prefersReducedMotion = usePrefersReducedMotion();
+   const fade = curtain && !prefersReducedMotion;
+@@ -119,8 +121,10 @@ export function Player({
+   const windowedRef = useRef(windowed);
+   windowedRef.current = windowed;
+ 
+-  const canPrev = index > 0;
+-  const canNext = index < pages.length - 1;
++  const previous = visiblePage(pages, index - 1, -1);
++  const following = visiblePage(pages, index + 1, 1);
++  const canPrev = previous >= 0;
++  const canNext = following >= 0;
+ 
+   // Stepping past either end nudges the slide like a rubber band so the
+   // press visibly registered; past the last slide a hint says how to leave.
+@@ -160,11 +164,11 @@ export function Player({
+   // synchronously, before the incoming page's <Steps> reads it on mount.
+   const handleIndexChange = useCallback(
+     (next: number) => {
+-      const delta = next - index;
+-      setEntryDirection(delta === 1 ? 'forward' : delta === -1 ? 'backward' : 'jump');
+-      onIndexChange(next);
++      const target = presentationStart(pages, next);
++      setEntryDirection(target === following ? 'forward' : target === previous ? 'backward' : 'jump');
++      onIndexChange(target);
+     },
+-    [index, onIndexChange],
++    [pages, following, previous, onIndexChange],
+   );
+ 
+   const exitTimerRef = useRef<number | null>(null);
+@@ -187,14 +191,14 @@ export function Player({
+ 
+   const goPrev = useCallback(() => {
+     if (stepControllerRef.current?.retreat()) return;
+-    if (index > 0) handleIndexChange(index - 1);
++    if (previous >= 0) handleIndexChange(previous);
+     else bumpEdge('start');
+-  }, [index, handleIndexChange, bumpEdge]);
++  }, [previous, handleIndexChange, bumpEdge]);
+   const goNext = useCallback(() => {
+     if (stepControllerRef.current?.advance()) return;
+-    if (index < pages.length - 1) handleIndexChange(index + 1);
++    if (following >= 0) handleIndexChange(following);
+     else bumpEdge('end');
+-  }, [index, pages.length, handleIndexChange, bumpEdge]);
++  }, [following, handleIndexChange, bumpEdge]);
+ 
+   const overlayActive = controls && (overviewOpen || helpOpen);
+   const overlayActiveRef = useRef(overlayActive);
+@@ -531,6 +535,8 @@ export function Player({
+             index={index}
+             total={pages.length}
+             visible={chromeVisible}
++            canPrev={canPrev || stepAggregate.revealed > 0}
++            canNext={canNext || stepAggregate.revealed < stepAggregate.stepCount}
+             startedAt={startedAt}
+             blackout={blackout}
+             laser={laser}
+@@ -569,6 +575,7 @@ export function Player({
+ 
+ export function openPresenterWindow(slideId: string) {
+   if (typeof window === 'undefined') return;
+-  const url = `${import.meta.env.BASE_URL}s/${encodeURIComponent(slideId)}/presenter`;
++  const path = `/s/${encodeURIComponent(slideId)}/presenter`;
++  const url = import.meta.env.DEV ? `${import.meta.env.BASE_URL}${path.slice(1)}` : `#${path}`;
+   window.open(url, `open-slide-presenter-${slideId}`, 'popup,width=1280,height=800');
+ }
+diff --git a/packages/core/src/app/components/present/control-bar.tsx b/packages/core/src/app/components/present/control-bar.tsx
+index 161b28e..cef8f59 100644
+--- a/packages/core/src/app/components/present/control-bar.tsx
++++ b/packages/core/src/app/components/present/control-bar.tsx
+@@ -22,6 +22,8 @@ const TooltipContainerCtx = createContext<HTMLElement | null>(null);
+ type Props = {
+   index: number;
+   total: number;
++  canPrev: boolean;
++  canNext: boolean;
+   visible: boolean;
+   startedAt: number;
+   blackout: 'black' | 'white' | null;
+@@ -49,6 +51,8 @@ type Props = {
+ export function PresentControlBar({
+   index,
+   total,
++  canPrev,
++  canNext,
+   visible,
+   startedAt,
+   blackout,
+@@ -94,13 +98,13 @@ export function PresentControlBar({
+               visible ? 'pointer-events-auto' : 'pointer-events-none',
+             )}
+           >
+-            <BarButton label={t.present.prevSlideAria} onClick={onPrev} disabled={index === 0}>
++            <BarButton label={t.present.prevSlideAria} onClick={onPrev} disabled={!canPrev}>
+               <ChevronLeft className="size-4" />
+             </BarButton>
+             <BarButton
+               label={t.present.nextSlideAria}
+               onClick={onNext}
+-              disabled={index >= total - 1}
++              disabled={!canNext}
+             >
+               <ChevronRight className="size-4" />
+             </BarButton>
+@@ -169,7 +173,7 @@ export function PresentControlBar({
+               <MobileBarButton
+                 label={t.present.prevSlideAria}
+                 onClick={() => handleMobileAction(onPrev)}
+-                disabled={index === 0}
++                disabled={!canPrev}
+               >
+                 <ChevronLeft className="size-4" />
+               </MobileBarButton>
+@@ -181,7 +185,7 @@ export function PresentControlBar({
+               <MobileBarButton
+                 label={t.present.nextSlideAria}
+                 onClick={() => handleMobileAction(onNext)}
+-                disabled={index >= total - 1}
++                disabled={!canNext}
+               >
+                 <ChevronRight className="size-4" />
+               </MobileBarButton>
+diff --git a/packages/core/src/app/components/thumbnail-rail.tsx b/packages/core/src/app/components/thumbnail-rail.tsx
+index 2e0e324..b9db151 100644
+--- a/packages/core/src/app/components/thumbnail-rail.tsx
++++ b/packages/core/src/app/components/thumbnail-rail.tsx
+@@ -21,6 +21,8 @@ import {
+   ChevronDown,
+   ChevronUp,
+   Copy,
++  Eye,
++  EyeOff,
+   Grid2x2,
+   ListOrdered,
+   type LucideIcon,
+@@ -59,7 +61,17 @@ import {
+ 
+ type Orientation = 'vertical' | 'horizontal';
+ 
++const skipLabels = {
++  en: { skip: 'Skip slide', unskip: 'Unskip slide', skipped: 'Skipped' },
++  es: { skip: 'Omitir diapositiva', unskip: 'Incluir diapositiva', skipped: 'Omitida' },
++  ja: { skip: 'スライドをスキップ', unskip: 'スキップを解除', skipped: 'スキップ中' },
++  'zh-CN': { skip: '跳过幻灯片', unskip: '取消跳过幻灯片', skipped: '已跳过' },
++  'zh-TW': { skip: '略過投影片', unskip: '取消略過投影片', skipped: '已略過' },
++};
++
+ export type ThumbnailActions = {
++  canSkip: boolean;
++  onToggleSkip: (index: number) => void;
+   // Adds an empty page after the page at `index`.
+   onAdd: (index: number) => void;
+   onDuplicate: (index: number) => void;
+@@ -141,16 +153,19 @@ export const ThumbnailRail = memo(function ThumbnailRail({
+   handlersRef.current = { onSelect: onSelectProp, actions: actionsProp };
+   const onSelect = useCallback((index: number) => handlersRef.current.onSelect(index), []);
+   const hasActions = actionsProp !== undefined;
++  const canSkip = actionsProp?.canSkip ?? false;
+   const actions = useMemo<ThumbnailActions | undefined>(
+     () =>
+       hasActions
+         ? {
++            canSkip,
++            onToggleSkip: (index) => handlersRef.current.actions?.onToggleSkip(index),
+             onAdd: (index) => handlersRef.current.actions?.onAdd(index),
+             onDuplicate: (index) => handlersRef.current.actions?.onDuplicate(index),
+             onDelete: (index) => handlersRef.current.actions?.onDelete(index),
+           }
+         : undefined,
+-    [hasActions],
++    [hasActions, canSkip],
+   );
+   const sortable = onReorder !== undefined;
+ 
+@@ -638,6 +653,7 @@ const HorizontalThumb = memo(function HorizontalThumb({
+       onClick={() => onSelect(index)}
+       onKeyDown={(event) => onArrowKeyDown(event, index)}
+       aria-label={format(t.thumbnailRail.goToPageAria, { n: index + 1 })}
++      aria-description={page.skipped ? skipLabels[t.id].skipped : undefined}
+       aria-current={active ? 'page' : undefined}
+       className={cn(
+         'group/thumb relative flex shrink-0 flex-col items-center gap-1.5 rounded-[6px] text-left outline-none motion-safe:transition-[scale] motion-safe:duration-100 active:scale-[0.985]',
+@@ -646,15 +662,17 @@ const HorizontalThumb = memo(function HorizontalThumb({
+     >
+       <span
+         className={cn(
+-          'font-mono text-[9.5px] font-medium tracking-[0.06em] tabular-nums uppercase',
++          'flex items-center gap-1 font-mono text-[9.5px] font-medium tracking-[0.06em] tabular-nums uppercase',
+           active ? 'text-brand' : 'text-muted-foreground/70',
+         )}
+       >
++        {page.skipped && <ThumbIndicator icon={EyeOff} label={skipLabels[t.id].skipped} />}
+         {pad2(index + 1)}
+       </span>
+       <div
+         className={cn(
+           'relative shrink-0 overflow-hidden rounded-[4px] border bg-card motion-safe:transition-[border-color,box-shadow]',
++          page.skipped && '[&>div]:opacity-40',
+           active
+             ? 'border-brand shadow-[0_0_0_1px_var(--brand)]'
+             : 'border-hairline group-hover/thumb:border-foreground/25',
+@@ -677,6 +695,7 @@ const HorizontalThumb = memo(function HorizontalThumb({
+       index={index}
+       actions={actions}
+       pageCount={total}
++      skipped={page.skipped}
+       ariaLabel={format(t.thumbnailRail.pageActionsAria, { n: index + 1 })}
+     >
+       {button}
+@@ -886,7 +905,8 @@ const VerticalThumb = memo(function VerticalThumb({
+   onArrowKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => void;
+ }) {
+   const t = useLocale();
+-  const ariaLabel = format(t.thumbnailRail.goToPageAria, { n: index + 1 });
++  const label = format(t.thumbnailRail.goToPageAria, { n: index + 1 });
++  const ariaLabel = page.skipped ? `${label}, ${skipLabels[t.id].skipped}` : label;
+   const select = () => onSelect(index);
+   const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => onArrowKeyDown(event, index);
+   const inner = (
+@@ -934,6 +954,7 @@ const VerticalThumb = memo(function VerticalThumb({
+       index={index}
+       actions={actions}
+       pageCount={total}
++      skipped={page.skipped}
+       ariaLabel={format(t.thumbnailRail.pageActionsAria, { n: index + 1 })}
+     >
+       {node}
+@@ -986,6 +1007,7 @@ function ThumbContents({
+         >
+           {pad2(index + 1)}
+         </span>
++        {PageComp.skipped && <ThumbIndicator icon={EyeOff} label={skipLabels[t.id].skipped} />}
+         <PageCommentBadge index={index} />
+         {(hasTransition || hasSteps) && (
+           <div className="flex flex-col items-end gap-0.5">
+@@ -1002,6 +1024,7 @@ function ThumbContents({
+         ref={boxRef}
+         className={cn(
+           'relative shrink-0 overflow-hidden rounded-[4px] border bg-card motion-safe:transition-[border-color,box-shadow]',
++          PageComp.skipped && '[&>div]:opacity-40',
+           active
+             ? 'border-brand shadow-[0_0_0_1px_var(--brand)]'
+             : 'border-hairline group-hover/thumb:border-foreground/25',
+@@ -1046,12 +1069,14 @@ function ThumbContextMenu({
+   index,
+   actions,
+   pageCount,
++  skipped,
+   ariaLabel,
+   children,
+ }: {
+   index: number;
+   actions: ThumbnailActions;
+   pageCount: number;
++  skipped?: boolean;
+   ariaLabel: string;
+   children: React.ReactNode;
+ }) {
+@@ -1069,6 +1094,13 @@ function ThumbContextMenu({
+           <Copy />
+           {t.thumbnailRail.duplicatePage}
+         </ContextMenuItem>
++        <ContextMenuItem
++          disabled={!skipped && !actions.canSkip}
++          onClick={() => actions.onToggleSkip(index)}
++        >
++          {skipped ? <Eye /> : <EyeOff />}
++          {skipped ? skipLabels[t.id].unskip : skipLabels[t.id].skip}
++        </ContextMenuItem>
+         <ContextMenuSeparator />
+         <ContextMenuItem
+           variant="destructive"
+diff --git a/packages/core/src/app/lib/local-store.ts b/packages/core/src/app/lib/local-store.ts
+index bb71b73..418fd21 100644
+--- a/packages/core/src/app/lib/local-store.ts
++++ b/packages/core/src/app/lib/local-store.ts
+@@ -14,7 +14,7 @@ import type { Folder, FolderIcon, FoldersManifest } from './sdk';
+ 
+ export const LOCAL_STORE_KEY = 'openslide:local:v1';
+ 
+-export type PageSlot =
++export type PageSlot = { skipped?: boolean } & (
+   | { kind: 'source'; sourceIndex: number; pageKey: string }
+   | {
+       kind: 'starter';
+@@ -23,7 +23,8 @@ export type PageSlot =
+       eyebrow: string;
+       heading: string;
+       body: string;
+-    };
++    }
++);
+ 
+ export type LocalTextRangeStyle = {
+   start: number;
+@@ -407,6 +408,17 @@ export function getEffectivePagePlan(slideId: string, sourceCount: number): Page
+   }));
+ }
+ 
++export function togglePageSkip(slideId: string, sourceCount: number, index: number) {
++  const plan = getEffectivePagePlan(slideId, sourceCount);
++  const page = plan[index];
++  if (!page || !plan.some((slot, i) => i !== index && !slot.skipped)) return;
++  writeLocalStore((data) => {
++    data.pagePlans[slideId] = plan.map((slot, i) =>
++      i === index ? { ...slot, skipped: !slot.skipped } : slot,
++    );
++  });
++}
++
+ export function getPageKeyAt(slideId: string, sourceCount: number, index: number): string {
+   const plan = getEffectivePagePlan(slideId, sourceCount);
+   return plan[index]?.pageKey ?? `src-${index}`;
+@@ -506,6 +518,9 @@ export function deleteLocalPage(
+       : getEffectivePagePlan(slideId, sourceCount);
+     if (current.length <= 1 || index < 0 || index >= current.length) return;
+     const [removed] = current.splice(index, 1);
++    if (current.every((slot) => slot.skipped)) {
++      current[Math.min(index, current.length - 1)].skipped = false;
++    }
+     data.pagePlans[slideId] = current;
+     if (removed) {
+       delete data.pageEdits[slideId]?.[removed.pageKey];
+diff --git a/packages/core/src/app/lib/presentation-pages.test.ts b/packages/core/src/app/lib/presentation-pages.test.ts
+new file mode 100644
+index 0000000..51ffdb2
+--- /dev/null
++++ b/packages/core/src/app/lib/presentation-pages.test.ts
+@@ -0,0 +1,39 @@
++import { expect, it } from 'vitest';
++import {
++  deleteLocalPage,
++  getEffectivePagePlan,
++  reorderLocalPages,
++  resetLocalStoreForTests,
++  togglePageSkip,
++} from './local-store';
++import { presentationStart, visiblePage } from './presentation-pages';
++
++it('passes over consecutive skipped pages and starts on a visible page at either edge', () => {
++  const pages = [true, false, true, true, false, true].map((skipped) =>
++    Object.assign(() => null, { skipped }),
++  );
++  expect(presentationStart(pages, 0)).toBe(1);
++  expect(presentationStart(pages, 5)).toBe(4);
++  expect(visiblePage(pages, 2, 1)).toBe(4);
++  expect(visiblePage(pages, 3, -1)).toBe(1);
++  expect(visiblePage(pages, 0, -1)).toBe(-1);
++  expect(visiblePage(pages, 5, 1)).toBe(-1);
++});
++
++it('keeps skip choices with the page and always leaves a slide to present', () => {
++  resetLocalStoreForTests();
++  const plan = () => getEffectivePagePlan('deck', 3);
++  togglePageSkip('deck', 3, 1);
++  reorderLocalPages('deck', 3, [1, 2, 0]);
++  expect(plan()[0]).toMatchObject({ pageKey: 'src-1', skipped: true });
++  togglePageSkip('deck', 3, 0);
++  expect(plan()[0].skipped).toBe(false);
++  for (const index of [0, 1, 2]) togglePageSkip('deck', 3, index);
++  expect(
++    plan()
++      .filter((slot) => !slot.skipped)
++      .map((slot) => slot.pageKey),
++  ).toEqual(['src-0']);
++  deleteLocalPage('deck', 3, 2);
++  expect(plan().some((slot) => !slot.skipped)).toBe(true);
++});
+diff --git a/packages/core/src/app/lib/presentation-pages.ts b/packages/core/src/app/lib/presentation-pages.ts
+new file mode 100644
+index 0000000..ef07726
+--- /dev/null
++++ b/packages/core/src/app/lib/presentation-pages.ts
+@@ -0,0 +1,13 @@
++import type { Page } from './sdk';
++
++export function visiblePage(pages: Page[], from: number, direction: 1 | -1) {
++  for (let i = from; i >= 0 && i < pages.length; i += direction) {
++    if (!pages[i].skipped) return i;
++  }
++  return -1;
++}
++
++export function presentationStart(pages: Page[], index: number) {
++  const next = visiblePage(pages, index, 1);
++  return next >= 0 ? next : Math.max(0, visiblePage(pages, index - 1, -1));
++}
+diff --git a/packages/core/src/app/lib/sdk.ts b/packages/core/src/app/lib/sdk.ts
+index 78081e6..cbf515a 100644
+--- a/packages/core/src/app/lib/sdk.ts
++++ b/packages/core/src/app/lib/sdk.ts
+@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
+ import type { DesignSystem } from './design.ts';
+ import type { SlideTransition } from './transition.ts';
+ 
+-export type Page = ComponentType & { transition?: SlideTransition };
++export type Page = ComponentType & { transition?: SlideTransition; skipped?: boolean };
+ 
+ export type SlideMeta = {
+   title?: string;
+diff --git a/packages/core/src/app/lib/slides.ts b/packages/core/src/app/lib/slides.ts
+index 29d1adb..0790496 100644
+--- a/packages/core/src/app/lib/slides.ts
++++ b/packages/core/src/app/lib/slides.ts
+@@ -69,7 +69,9 @@ export async function loadSlide(id: string): Promise<SlideModule> {
+       slot.kind === 'source'
+         ? (sourcePages[slot.sourceIndex] ?? (() => null))
+         : createStarterPage(slot);
+-    return withLocalPageEdits(id, slot.pageKey, rawPage);
++    const page = withLocalPageEdits(id, slot.pageKey, rawPage);
++    page.skipped = slot.skipped;
++    return page;
+   });
+ 
+   const mergedNotes: (string | undefined)[] = plan.map((slot) => {
+diff --git a/packages/core/src/app/routes/presenter.tsx b/packages/core/src/app/routes/presenter.tsx
+index 1722b75..c1d7902 100644
+--- a/packages/core/src/app/routes/presenter.tsx
++++ b/packages/core/src/app/routes/presenter.tsx
+@@ -47,6 +47,7 @@ import { SlideCanvas } from '../components/slide-canvas';
+ import { SafePage, SlideErrorScreen } from '../components/slide-error';
+ import { isDeckWarmed, markDeckWarmed, SlidePreloadLayer } from '../components/slide-preload-layer';
+ import { SlidePageProvider } from '../lib/page-context';
++import { visiblePage } from '../lib/presentation-pages';
+ import { CANVAS_HEIGHT, CANVAS_WIDTH, type SlideModule } from '../lib/sdk';
+ import { loadSlide, slideIds } from '../lib/slides';
+ import { useSlideModule } from '../lib/use-slide-module';
+@@ -221,9 +222,8 @@ export function Presenter() {
+   const stepCount = Math.max(0, state?.stepCount ?? 0);
+ 
+   const stepsRemaining = stepIndex < stepCount;
+-  const hasNextSlide = index < total - 1;
+-  const hasNext = stepsRemaining || hasNextSlide;
+-  const nextPageIndex = stepsRemaining ? index : Math.min(total - 1, index + 1);
++  const nextPageIndex = stepsRemaining ? index : visiblePage(pages, index + 1, 1);
++  const hasNext = nextPageIndex >= 0;
+   const nextRevealed = stepsRemaining ? stepIndex + 1 : 0;
+ 
+   const CurrentPage = pages[index];
+@@ -307,7 +307,7 @@ export function Presenter() {
+                 total={total}
+                 stepIndex={stepIndex}
+                 stepCount={stepCount}
+-                canPrev={index > 0 || stepIndex > 0}
++                canPrev={stepIndex > 0 || visiblePage(pages, index - 1, -1) >= 0}
+                 canNext={hasNext}
+                 blackout={blackout}
+                 startedAt={startedAt}
+diff --git a/packages/core/src/app/routes/slide.tsx b/packages/core/src/app/routes/slide.tsx
+index d8c7fad..4e72e34 100644
+--- a/packages/core/src/app/routes/slide.tsx
++++ b/packages/core/src/app/routes/slide.tsx
+@@ -120,6 +120,7 @@ import {
+   deleteLocalPage,
+   duplicateLocalPage,
+   reorderLocalPages,
++  togglePageSkip,
+ } from '../lib/local-store';
+ import { getKnownSourcePageCount } from '../lib/slides';
+ import { changeNotesPages } from '../lib/inspector/use-notes';
+@@ -462,8 +463,10 @@ export function Slide() {
+       onAdd: addPage,
+       onDuplicate: duplicatePage,
+       onDelete: deletePage,
++      onToggleSkip: (i) => togglePageSkip(slideId, getKnownSourcePageCount(slideId), i),
++      canSkip: pages.filter((page) => !page.skipped).length > 1,
+     }),
+-    [addPage, duplicatePage, deletePage],
++    [addPage, duplicatePage, deletePage, slideId, pages],
+   );
+ 
+   useEffect(() => {

@@ -9,8 +9,8 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/item";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { CheckIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { parseCssColor, rgbaToHex } from "@shared/color-utils";
-import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -130,7 +130,7 @@ function LibraryList({
           onChange={(event) => onQueryChange(event.target.value)}
         >
           <InputSlot side="left">
-            <IconSearch aria-hidden />
+            <MagnifyingGlassIcon aria-hidden />
           </InputSlot>
         </Input>
       </div>
@@ -208,7 +208,7 @@ function TokenRow({
           {hex}
         </Text>
       ) : null}
-      {active ? <IconCheck aria-hidden className="shrink-0" /> : null}
+      {active ? <CheckIcon aria-hidden className="shrink-0" /> : null}
     </Item>
   );
 }

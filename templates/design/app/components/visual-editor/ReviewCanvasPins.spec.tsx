@@ -26,6 +26,7 @@ import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-
 import { ReviewCommentEventContext } from "@/lib/review-comment-events";
 
 const mocks = vi.hoisted(() => ({
+  showResolvedComments: true,
   createMutate: vi.fn(),
   replyMutate: vi.fn(),
   reactMutate: vi.fn(),
@@ -137,6 +138,14 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   }),
   useAvatarUrl: () => null,
   useSession: () => ({ session: mocks.session }),
+}));
+
+vi.mock("@/hooks/use-view-settings", () => ({
+  useViewSettings: () => ({
+    settings: { showResolvedComments: mocks.showResolvedComments },
+    update: vi.fn(),
+    toggle: vi.fn(),
+  }),
 }));
 
 vi.mock("@agent-native/core/client/uploads", () => ({
@@ -548,6 +557,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     mocks.useRealComposer = false;
     mocks.useRealThreads = false;
     mocks.session = null;
+    mocks.showResolvedComments = true;
     // Comment boxes keep drafts in the browser; each test starts with none.
     window.localStorage.clear();
     mocks.createMutate.mockReset();
@@ -2480,6 +2490,24 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       );
     });
 
+    it("takes a resolved thread off the canvas unless resolved comments are shown", async () => {
+      reviewComments = [{ ...comment, status: "resolved" }];
+      mocks.showResolvedComments = false;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(0);
+
+      mocks.showResolvedComments = true;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
+    });
+
+    it("keeps an open thread on the canvas whatever the resolved setting", async () => {
+      reviewComments = [{ ...comment, status: "open" }];
+      mocks.showResolvedComments = false;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
+    });
+
     it("says resolved, and unread and resolved together, in the pin name", async () => {
       reviewComments = [{ ...comment, status: "resolved" }];
       await renderPinsOnly();
@@ -3310,7 +3338,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     const pinOwner = () =>
       document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
 
-    it("lays the pin out from the node's live box and ignores any stored offset", async () => {
+    it("lays the pin out from the node's live box at the stored offset", async () => {
       const node = mountFrame("card");
       if (!node) throw new Error("Expected the node");
       node.getBoundingClientRect = () => rectOf(100, 200, 200, 100);
@@ -3325,16 +3353,17 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         },
       ];
       await renderPins();
-      expect(pinOwner()?.style.left).toBe("300px");
-      expect(pinOwner()?.style.top).toBe("200px");
+      // oracle-change: a node pin sits where the comment was placed, not on the node corner
+      expect(pinOwner()?.style.left).toBe("120px");
+      expect(pinOwner()?.style.top).toBe("290px");
 
       node.getBoundingClientRect = () => rectOf(400, 50, 120, 60);
       await act(async () => {
         window.dispatchEvent(new Event("resize"));
       });
       await renderPins();
-      expect(pinOwner()?.style.left).toBe("520px");
-      expect(pinOwner()?.style.top).toBe("50px");
+      expect(pinOwner()?.style.left).toBe("412px");
+      expect(pinOwner()?.style.top).toBe("104px");
       expect(mocks.updateMutate).not.toHaveBeenCalled();
     });
 
@@ -4431,8 +4460,9 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         viewportHeight: 600,
       });
     });
-    expect(pinOwner()?.style.left).toBe("300px");
-    expect(pinOwner()?.style.top).toBe("200px");
+    // oracle-change: a node pin sits where the comment was placed, not on the node corner
+    expect(pinOwner()?.style.left).toBe("200px");
+    expect(pinOwner()?.style.top).toBe("250px");
 
     await act(async () => {
       fromFrame({
@@ -4444,7 +4474,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         viewportHeight: 600,
       });
     });
-    expect(pinOwner()?.style.top).toBe("50px");
+    expect(pinOwner()?.style.top).toBe("100px");
   });
 
   it("finds a pin's element by its selector when the page names it differently", async () => {
@@ -4499,8 +4529,9 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
     const pinOwner =
       document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
-    expect(pinOwner?.style.left).toBe("400px");
-    expect(pinOwner?.style.top).toBe("300px");
+    // oracle-change: a node pin sits where the comment was placed, not on the node corner
+    expect(pinOwner?.style.left).toBe("350px");
+    expect(pinOwner?.style.top).toBe("350px");
   });
 
   it("clears a structural guess when the bridge resolves a source-location ID", async () => {
@@ -4840,9 +4871,10 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         nodeId: "src:hero",
       },
     });
-    expect(mocks.createMutate.mock.calls[0]?.[0]?.anchor).not.toHaveProperty(
-      "relativePoint",
-    );
+    // oracle-change: a node pin sits where the comment was placed, not on the node corner
+    expect(mocks.createMutate.mock.calls[0]?.[0]?.anchor).toMatchObject({
+      relativePoint: { xPct: 50, yPct: 50 },
+    });
   });
 
   it("clears the parent hit relative point when the bridge refines a clone to its ancestor", async () => {

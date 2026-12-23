@@ -1,0 +1,307 @@
+diff --git a/crates/engine-core/src/cmd/channel_cmds.rs b/crates/engine-core/src/cmd/channel_cmds.rs
+index 588b563..7cf2991 100644
+--- a/crates/engine-core/src/cmd/channel_cmds.rs
++++ b/crates/engine-core/src/cmd/channel_cmds.rs
+@@ -126,6 +126,7 @@ mod manage;
+ mod planes;
+ mod refs;
+ mod selection;
++mod separate_texture;
+ mod spot;
+ mod targeting;
+ mod tone_target;
+@@ -196,6 +197,7 @@ pub fn specs() -> Vec<CommandSpec> {
+             has_apply_target,
+             apply_image
+         ),
++        spec!("image.separateTexture", "Separate texture…", ["Image"], None, r##"{"radius":0.1..50=6}"##, separate_texture::enabled, separate_texture::run),
+         spec!(
+             "image.calculations",
+             "Calculations…",
+diff --git a/crates/engine-core/src/cmd/channel_cmds/separate_texture.rs b/crates/engine-core/src/cmd/channel_cmds/separate_texture.rs
+new file mode 100644
+index 0000000..3ba3295
+--- /dev/null
++++ b/crates/engine-core/src/cmd/channel_cmds/separate_texture.rs
+@@ -0,0 +1,103 @@
++use super::*;
++use crate::{allocation, jobs};
++use photocraft_algo::FilterParams;
++use photocraft_color::SampleType;
++
++const LABEL: &str = "Separate texture";
++
++pub(super) fn enabled(s: &Session) -> std::result::Result<(), String> {
++    let st = s.active().ok_or("no document open")?;
++    let layer = st.active_layer.and_then(|id| st.doc.layer(id)).ok_or("no active layer")?;
++    if st.doc.mode != ColorMode::Rgb
++        || st.doc.depth != SampleType::U8
++        || st.channel_view.target != ChannelTarget::Composite
++        || st.doc.quick_mask.is_some()
++        || !layer.visible
++        || layer.frame.is_some()
++        || layer.video.is_some()
++        || !matches!(&layer.content, LayerContent::Raster(surface) if surface.format() == PixelFormat::RGBA8)
++    {
++        return Err("Select a visible 8-bit RGB pixel layer.".into());
++    }
++    Ok(())
++}
++
++pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
++    let radius = match p.get("radius") {
++        None => 6.0,
++        Some(v) => v
++            .as_f64()
++            .filter(|r| (0.1..=50.0).contains(r))
++            .ok_or_else(|| EngineError::BadParams { cmd: "image.separateTexture".into(), msg: "Choose a radius from 0.1 to 50 pixels.".into() })?
++            as f32,
++    };
++    jobs::edit_job(
++        s,
++        LABEL,
++        move |doc, active, ctx| {
++            let id = active.ok_or_else(|| EngineError::Other("no active layer".into()))?;
++            let layer = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
++            let src = layer.surface().ok_or(EngineError::NoLayer(id))?;
++            let bounds = doc.bounds();
++            let area = if src.default_pixel()[3] == 0.0 { src.covered_bounds() } else { bounds.union(&src.content_bounds()) };
++            if area.is_empty() {
++                return Err(EngineError::Other("The layer is empty.".into()));
++            }
++            allocation::check_dense(area, 12, LABEL)?;
++            let mut tone = ctx
++                .stage(0.0, 0.8, LABEL, |ctl| {
++                    photocraft_algo::try_apply_in_with(src, &FilterParams::GaussianBlur { radius }, area, bounds, None, bounds.union(&area), ctl)
++                })
++                .map_err(|e| EngineError::Other(e.to_string()))?;
++            let mut texture = Surface::new(PixelFormat::RGBA8);
++            let mut transparent = false;
++            let memory = |e: photocraft_raster::AllocationError| allocation::error(LABEL, &e.to_string());
++            for y in (area.y0..area.y1).step_by(128) {
++                ctx.check()?;
++                let strip = Rect::new(area.x0, y, area.x1, y.saturating_add(128).min(area.y1));
++                let mut high = src.try_to_interleaved(strip).map_err(memory)?;
++                let mut low = tone.try_to_interleaved(strip).map_err(memory)?;
++                let mut restore_alpha = false;
++                for (pixel, blur) in high.chunks_exact_mut(4).zip(low.chunks_exact_mut(4)) {
++                    // Linear Light adds twice the texture minus 255. Keep coverage on Tone only.
++                    for c in 0..3 {
++                        pixel[c] = ((256 + i16::from(pixel[c]) - i16::from(blur[c])) / 2) as u8;
++                    }
++                    restore_alpha |= blur[3] != pixel[3];
++                    blur[3] = pixel[3];
++                    transparent |= pixel[3] != 255;
++                    if pixel[3] != 0 {
++                        pixel[3] = 255;
++                    }
++                }
++                if restore_alpha {
++                    tone.try_write_interleaved(strip, &low).map_err(memory)?;
++                }
++                texture.try_write_interleaved(strip, &high).map_err(memory)?;
++            }
++            let tone = Layer::new("Tone", LayerContent::Raster(tone));
++            let mut texture = Layer::new("Texture", LayerContent::Raster(texture));
++            texture.blend = BlendMode::LinearLight;
++            texture.clipped = transparent;
++            let selected = texture.id;
++            let mut group = Layer::group("Frequency Separation", vec![tone, texture]);
++            group.blend = layer.blend;
++            group.opacity = layer.opacity;
++            group.fill_opacity = layer.fill_opacity;
++            group.clipped = layer.clipped;
++            group.mask = layer.mask.clone();
++            group.vector_mask = layer.vector_mask.clone();
++            group.effects = layer.effects.clone();
++            group.blend_if = layer.blend_if.clone();
++            group.excluded_channels = layer.excluded_channels;
++            group.advanced = layer.advanced.clone();
++            // Keep the source for later edits without compositing its transparency twice.
++            if !doc.is_background(id) {
++                doc.layer_mut(id).ok_or(EngineError::NoLayer(id))?.visible = false;
++            }
++            *active = Some(selected);
++            Ok(doc.insert_above(Some(id), group))
++        },
++        |group| json!({"layer": group.0}),
++    )
++}
+diff --git a/crates/engine-core/src/cmd/channel_cmds/tests.rs b/crates/engine-core/src/cmd/channel_cmds/tests.rs
+index b7cb905..2e02876 100644
+--- a/crates/engine-core/src/cmd/channel_cmds/tests.rs
++++ b/crates/engine-core/src/cmd/channel_cmds/tests.rs
+@@ -876,3 +876,65 @@ fn adding_to_a_selection_past_the_canvas_edge_matches_the_full_canvas_path() {
+         }
+     }
+ }
++
++#[test]
++fn separate_texture_recombines_and_undo_restores_the_source() {
++    let mut s = session();
++    paint_greys(&mut s, |x| if x % 2 == 0 { 0.15 } else { 0.9 });
++    let before = doc(&s).clone();
++    let result = s.execute("image.separateTexture", json!({"radius": 4})).unwrap();
++    let group = doc(&s).layer(LayerId(result["layer"].as_u64().unwrap())).unwrap();
++    let [tone, texture] = group.children().unwrap() else { panic!() };
++    assert_eq!(texture.blend, BlendMode::LinearLight);
++    assert_eq!(s.active().unwrap().active_layer, Some(texture.id));
++    assert!(tone.surface().unwrap().pixel(10, 10)[0] > 0.4);
++    assert!(texture.surface().unwrap().pixel(10, 10)[0] < 0.4);
++    assert_recombined(&before, doc(&s));
++    assert!(s.undo());
++    assert_eq!(doc(&s), &before);
++    assert!(s.redo());
++    assert_eq!(doc(&s).layers.len(), before.layers.len() + 1);
++}
++
++#[test]
++fn separate_texture_rejects_other_depths_and_invalid_radii_without_edits() {
++    for (depth, radius) in [(16, 5), (32, 5), (8, 0)] {
++        let mut s = session_depth(depth);
++        let before = doc(&s).clone();
++        assert!(s.execute("image.separateTexture", json!({"radius": radius})).is_err());
++        assert_eq!(doc(&s), &before);
++    }
++}
++
++#[test]
++fn separate_texture_preserves_partial_coverage_and_keeps_the_original_pixels() {
++    let mut s = session();
++    let source = s
++        .edit("Add translucent pixels", |doc, active| {
++            let mut layer = Layer::raster("Detail", PixelFormat::RGBA8);
++            let surface = layer.surface_mut().unwrap();
++            surface.fill_rect(Rect::new(3, 1, 30, 15), &[0.9, 0.5, 0.1, 0.5]);
++            surface.write_pixel(8, 4, &[0.1, 0.6, 0.8, 0.3]);
++            let id = doc.insert_above(*active, layer);
++            *active = Some(id);
++            Ok(id)
++        })
++        .unwrap();
++    let before = doc(&s).clone();
++    let result = s.execute("image.separateTexture", json!({"radius": 2.5})).unwrap();
++    let original = doc(&s).layer(source).unwrap();
++    assert!(!original.visible);
++    assert_eq!(original.surface(), before.layer(source).unwrap().surface());
++    let group = doc(&s).layer(LayerId(result["layer"].as_u64().unwrap())).unwrap();
++    assert!(group.children().unwrap()[1].clipped);
++    assert_recombined(&before, doc(&s));
++    assert!(s.undo());
++    assert_eq!(doc(&s), &before);
++}
++
++fn assert_recombined(before: &Document, after: &Document) {
++    let composite = |d: &Document| photocraft_compose::flatten_to_surface(d, PixelFormat::RGBA8, None).to_interleaved(d.bounds());
++    for (a, b) in composite(before).into_iter().zip(composite(after)) {
++        assert!(a.abs_diff(b) <= 1, "{a} vs {b}");
++    }
++}
+diff --git a/crates/engine/src/install/command_ids.txt b/crates/engine/src/install/command_ids.txt
+index 969d748..10e0b25 100644
+--- a/crates/engine/src/install/command_ids.txt
++++ b/crates/engine/src/install/command_ids.txt
+@@ -720,6 +720,7 @@ select.saveSelection
+ select.loadSelection
+ select.editInQuickMaskMode
+ image.applyImage
++image.separateTexture
+ image.calculations
+ channel.new
+ channel.newSpot
+diff --git a/crates/ui-egui/src/canvas/filter_preview.rs b/crates/ui-egui/src/canvas/filter_preview.rs
+index a3ea791..07f7270 100644
+--- a/crates/ui-egui/src/canvas/filter_preview.rs
++++ b/crates/ui-egui/src/canvas/filter_preview.rs
+@@ -118,6 +118,10 @@ pub(crate) fn ensure_filter_preview(app: &mut PhotocraftApp, idx: usize, ctx: &e
+             crate::smart_filter_dialog::blend_command(app, &target, &dialog_fields).ok()?
+         } else if crate::smart_filter_dialog::is_target(&target) {
+             crate::smart_filter_dialog::params_command(app, &target, &key, crate::filter_dialog::params_of(&fields)).ok()?
++        } else if key == "image.separateTexture" {
++            let mut params = crate::filter_dialog::params_of(&fields);
++            params["__texture"] = (dialog_fields.text("__layer") == Some("texture")).into();
++            (key, params)
+         } else if key == crate::dialogs::calculations_ui::COMMAND {
+             // Calculations previews the result channel as a grey image over the whole canvas, not the
+             // (unchanged) post-OK document: the values run as their New Document result (#14530).
+diff --git a/crates/ui-egui/src/dialogs/filter_dialog.rs b/crates/ui-egui/src/dialogs/filter_dialog.rs
+index a0e4af0..bda34dc 100644
+--- a/crates/ui-egui/src/dialogs/filter_dialog.rs
++++ b/crates/ui-egui/src/dialogs/filter_dialog.rs
+@@ -203,6 +203,7 @@ pub(crate) fn median_preview_factor(params: &Value, k: u32) -> u32 {
+ 
+ /// Commands outside `filter.*` that get the schema dialog *with* live preview.
+ pub const PREVIEWED: &[&str] = &[
++    "image.separateTexture",
+     "image.adjustments.colorLookup",
+     "image.adjustments.shadowsHighlights",
+     "image.adjustments.replaceColor",
+@@ -468,6 +469,10 @@ pub(crate) fn params(app: &mut PhotocraftApp, command: &str, spec: &str) -> Vec<
+         list.insert(0, custom_shape_preview_row(app, None));
+     }
+     rows::custom_rows(app, command, &mut list);
++    if command == "image.separateTexture" {
++        let layers = vec![("tone".into(), tl!("Tone").into()), ("texture".into(), tl!("Texture").into())];
++        list.push(Param::new("__layer", tl!("Show"), ParamKind::radio(layers, Some("tone".into()))).not_remembered());
++    }
+     if command == CONVERT_PROFILE && convert_profile_option_state(app).is_some() {
+         for param in &mut list {
+             if param.key == "dither" {
+@@ -763,7 +768,10 @@ fn builder(
+             // Alt keeps Rotate Canvas's and Auto-Align's Cancel a Cancel, as in the reference application (#14462, #14196).
+             .alt_resets(key != super::rotate_canvas_ui::COMMAND && key != super::auto_align_ui::COMMAND)
+             .alert_title(tl!("PhotoCraft"));
+-        if key == "edit.definePattern" {
++        if key == "image.separateTexture" {
++            dialog = dialog.ok_label(Label::from(tl!("Apply")));
++        }
++        if key == "edit.definePattern" || key == "image.separateTexture" {
+             dialog = dialog.shaped(|dialog| dialog.button_place(craft::ui::dialog::ButtonPlace::Side));
+         }
+         if let Some(canvas) = canvas {
+@@ -1722,7 +1730,19 @@ pub(crate) fn preview_document_for_target(
+         s.select_layer(id).ok()?;
+     }
+     s.active_mut()?.channel_view.target = target;
+-    s.execute(command, p).ok()?;
++    if command == "image.separateTexture" {
++        let texture = p.as_object_mut()?.remove("__texture") == Some(Value::Bool(true));
++        let result = s.execute(command, p).ok()?;
++        let group = photocraft_doc::LayerId(result["layer"].as_u64()?);
++        let doc = Arc::make_mut(s.active_mut()?.doc_mut());
++        let [low, high] = doc.layer_mut(group)?.children_mut()?.as_mut_slice() else { return None };
++        low.visible = !texture;
++        high.visible = texture;
++        high.clipped = false;
++        high.blend = photocraft_color::BlendMode::Normal;
++    } else {
++        s.execute(command, p).ok()?;
++    }
+     s.active().map(|d| crate::proxy::proxy_document(&d.doc, reduce_k))
+ }
+ 
+diff --git a/crates/ui-egui/src/dialogs/filter_preview_ui.rs b/crates/ui-egui/src/dialogs/filter_preview_ui.rs
+index ffeb509..2e5a575 100644
+--- a/crates/ui-egui/src/dialogs/filter_preview_ui.rs
++++ b/crates/ui-egui/src/dialogs/filter_preview_ui.rs
+@@ -178,7 +178,7 @@ fn document_point(picture: Pos2, k: u32) -> [f64; 2] {
+ /// Whether the dialog of `command` gets the preview pane: Filter menu dialogs, as in Photoshop. Image › Rotation ›
+ /// Arbitrary and the adjustment dialogs keep only the on-canvas preview, and Select and Mask is a workspace.
+ pub(crate) fn shows(command: &str) -> bool {
+-    command.starts_with("filter.")
++    command.starts_with("filter.") || command == "image.separateTexture"
+ }
+ 
+ /// A composite as monitor pixels, matching the canvas (`canvas::display_image`).
+diff --git a/crates/ui-egui/src/menu_catalog.rs b/crates/ui-egui/src/menu_catalog.rs
+index 179332f..5fd26ac 100644
+--- a/crates/ui-egui/src/menu_catalog.rs
++++ b/crates/ui-egui/src/menu_catalog.rs
+@@ -236,6 +236,7 @@ pub static CATALOG: &[(&[&str], &str, Option<&str>, &str)] = &[
+     (&["Image"], "---", None, "---"),
+     (&["Image"], "Duplicate…", None, "image.duplicate"),
+     (&["Image"], "Apply Image…", None, "image.applyImage"),
++    (&["Image"], "Separate texture…", None, "image.separateTexture"),
+     (&["Image"], "Calculations…", None, "image.calculations"),
+     (&["Image"], "---", None, "---"),
+     (&["Image", "Variables"], "Define…", None, "image.variables.define"),

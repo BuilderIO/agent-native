@@ -41,6 +41,7 @@ import {
   useDesignHotkeys,
   type UseDesignHotkeysProps,
 } from "@/hooks/useDesignHotkeys";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   DESIGN_IMPORT_FORMATS,
   requestImportFile,
@@ -871,7 +872,10 @@ export function useEditorSourceAndSync({
               fileIds: result.files.map((f) => f.id),
             });
           }
-          void navigate(`/design/${result.designId ?? id}?editorView=overview`);
+          openDesignPath(
+            navigate,
+            `/design/${result.designId ?? id}?editorView=overview`,
+          );
         },
         onRetry: () => startImportFile(file),
         deps: {
@@ -1596,9 +1600,6 @@ export function useEditorSourceAndSync({
   }, [selectedLayerTargets]);
   useEffect(() => {
     if (canvasBackground) return;
-    // A throwaway element, not the raw token: the token is space-separated
-    // HSL, which the colour parser rejects. After a frame, because next-themes
-    // sets the `dark` class in an ancestor effect React runs after this one.
     const frame = requestAnimationFrame(() => {
       const probe = document.createElement("span");
       probe.style.cssText =

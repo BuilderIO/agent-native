@@ -533,6 +533,7 @@ vi.mock("./AgentKitAssistantChat.js", async () => {
           data-model-options={props.availableModels
             ?.flatMap((group) => group.models ?? [])
             .join(",")}
+          data-model-list-error={props.modelListError ? "true" : "false"}
           data-composer-disabled={props.composerDisabled ? "true" : "false"}
           data-composer-submission-disabled={
             props.composerSubmissionDisabled ? "true" : "false"
@@ -1739,12 +1740,12 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       const destination = [
         ...container.querySelectorAll('button,[role="button"]'),
       ].find((button) => button.textContent === "Destination");
-      const close =
-        destination?.parentElement?.querySelector<HTMLButtonElement>(
-          'button[aria-label="Close tab"]',
-        );
-      expect(close).toBeTruthy();
-      await act(async () => close!.click());
+      expect(destination).toBeTruthy();
+      await act(async () =>
+        destination?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
+        ),
+      );
       expect(results).toContainEqual({
         submitMessageId: "closed-lookup-draft",
         delivered: false,
@@ -5176,6 +5177,75 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     el.remove();
   });
 
+  it("retries an unavailable model catalog before showing the error", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const unavailable = {
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    };
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValue(chatgptCatalog("model-after-retry"));
+    modelCatalogMocks.load = load;
+    const view = () =>
+      container.querySelector("[data-testid='assistant-chat']");
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(<MultiTabAssistantChat storageKey="catalog-retry-test" />);
+      });
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+
+      await act(async () => vi.advanceTimersByTimeAsync(250));
+      expect(load).toHaveBeenCalledTimes(2);
+      await act(async () => vi.advanceTimersByTimeAsync(1_000));
+      expect(load).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+    expect(view()?.getAttribute("data-model-options")).toBe(
+      "model-after-retry",
+    );
+  });
+
+  it("shows the model catalog error once retries run out", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const load = vi.fn(async () => ({
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    }));
+    modelCatalogMocks.load = load;
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat storageKey="catalog-retry-exhausted" />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(1_250));
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(load).toHaveBeenCalledTimes(3);
+    expect(
+      container
+        .querySelector("[data-testid='assistant-chat']")
+        ?.getAttribute("data-model-list-error"),
+    ).toBe("true");
+  });
+
   it("routes host model catalog retries to the host", async () => {
     const onRetryModelList = vi.fn();
     const el = document.createElement("div");
@@ -7394,6 +7464,101 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
     );
   });
 
+  it("checks agent-team runs rarely while idle and quickly once a chat runs", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({ runs: [] })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      const idle = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(30_000));
+      expect(teamListCalls()).toBe(idle);
+
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+          }),
+        );
+        await vi.advanceTimersByTimeAsync(100);
+      });
+      expect(teamListCalls()).toBe(idle + 1);
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(idle + 3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps checking quickly while a sub-agent waits for approval after its chat stops", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({
+            runs: [
+              {
+                status: "needs-approval",
+                sourceRecord: {
+                  type: "agent-team-task",
+                  threadId: "sub-1",
+                  parentThreadId: "thread-1",
+                },
+              },
+            ],
+          })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      for (const isRunning of [true, false]) {
+        await act(async () => {
+          window.dispatchEvent(
+            new CustomEvent("agentNative.chatRunning", {
+              detail: { isRunning, tabId: "thread-1", runId: "run-1" },
+            }),
+          );
+          await vi.advanceTimersByTimeAsync(100);
+        });
+      }
+      const stopped = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(stopped + 2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
     window.localStorage.setItem(
       openTabsStorageKey("agent-team-test"),
@@ -7487,6 +7652,158 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
+  });
+
+  it.each([true, false])(
+    "preserves an old route-requested thread when its tab was saved: %s",
+    async (saved) => {
+      const storageKey = "stale-route-test";
+      const staleTime = Date.now() - 13 * 60 * 60 * 1000;
+      threadMocks.activeThreadId = "thread-1";
+      threadMocks.threads = [
+        { ...makeThread("thread-1"), updatedAt: staleTime },
+        { ...makeThread("thread-2"), updatedAt: staleTime },
+        makeThread("thread-3"),
+      ];
+      window.history.replaceState(null, "", "/chat/thread-1");
+      window.localStorage.setItem(
+        openTabsStorageKey(storageKey),
+        JSON.stringify(
+          saved
+            ? ["thread-1", "thread-2", "thread-3"]
+            : ["thread-2", "thread-3"],
+        ),
+      );
+      const navigate = vi.fn();
+      let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey={storageKey}
+            threadUrlSync={{
+              routeThreadId: "thread-1",
+              getPath: (id) => (id ? `/chat/${id}` : "/chat"),
+              navigate,
+            }}
+            renderHeader={(props) => {
+              headerProps = props;
+              return null;
+            }}
+          />,
+        );
+        await Promise.resolve();
+      });
+
+      expect(threadMocks.createThread).not.toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
+      expect(headerProps?.activeTabId).toBe("thread-1");
+      const expectedTabs = saved
+        ? ["thread-1", "thread-3"]
+        : ["thread-3", "thread-1"];
+      expect(headerProps?.tabs.map((tab) => tab.id)).toEqual(expectedTabs);
+      expect(
+        JSON.parse(
+          window.localStorage.getItem(openTabsStorageKey(storageKey)) ?? "null",
+        ),
+      ).toEqual(expectedTabs);
+      expect(
+        container.querySelector(
+          '[data-testid="assistant-chat"][data-composer-active="true"]',
+        ),
+      ).not.toBeNull();
+    },
+  );
+
+  it("opens an old route-requested thread after tab initialization", async () => {
+    const storageKey = "stale-route-navigation-test";
+    threadMocks.activeThreadId = "thread-3";
+    threadMocks.threads = [
+      {
+        ...makeThread("thread-1"),
+        updatedAt: Date.now() - 13 * 60 * 60 * 1000,
+      },
+      makeThread("thread-3"),
+    ];
+    window.history.replaceState(null, "", "/chat/thread-3");
+    window.localStorage.setItem(
+      openTabsStorageKey(storageKey),
+      JSON.stringify(["thread-3"]),
+    );
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    const chat = (routeThreadId: string) => (
+      <MultiTabAssistantChat
+        storageKey={storageKey}
+        threadUrlSync={{ routeThreadId }}
+        renderHeader={(props) => {
+          headerProps = props;
+          return null;
+        }}
+      />
+    );
+
+    await act(async () => {
+      root.render(chat("thread-3"));
+    });
+    threadMocks.activeThreadId = "thread-1";
+    await act(async () => {
+      root.render(chat("thread-1"));
+    });
+
+    expect(threadMocks.createThread).not.toHaveBeenCalled();
+    expect(headerProps?.activeTabId).toBe("thread-1");
+    expect(headerProps?.tabs.map((tab) => tab.id)).toEqual([
+      "thread-3",
+      "thread-1",
+    ]);
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(openTabsStorageKey(storageKey)) ?? "null",
+      ),
+    ).toEqual(["thread-3", "thread-1"]);
+  });
+
+  it("replaces an implicitly restored stale active thread", async () => {
+    const storageKey = "stale-restore-test";
+    threadMocks.activeThreadId = "thread-1";
+    threadMocks.threads = [
+      {
+        ...makeThread("thread-1"),
+        updatedAt: Date.now() - 13 * 60 * 60 * 1000,
+      },
+    ];
+    window.history.replaceState(null, "", "/chat");
+    window.localStorage.setItem(
+      openTabsStorageKey(storageKey),
+      JSON.stringify(["thread-1"]),
+    );
+    threadMocks.createThread.mockImplementationOnce(async () => {
+      threadMocks.activeThreadId = "thread-2";
+      threadMocks.threads = [...threadMocks.threads, makeThread("thread-2")];
+      return "thread-2";
+    });
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    const chat = () => (
+      <MultiTabAssistantChat
+        storageKey={storageKey}
+        renderHeader={(props) => {
+          headerProps = props;
+          return null;
+        }}
+      />
+    );
+
+    await act(async () => {
+      root.render(chat());
+      await Promise.resolve();
+    });
+    await act(async () => {
+      root.render(chat());
+    });
+
+    expect(threadMocks.createThread).toHaveBeenCalledTimes(1);
+    expect(headerProps?.activeTabId).toBe("thread-2");
+    expect(headerProps?.tabs.map((tab) => tab.id)).toEqual(["thread-2"]);
   });
 
   it("de-duplicates an open-tabs list restored from localStorage", async () => {

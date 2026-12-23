@@ -7,6 +7,7 @@ import {
   DEFAULT_DOCS_LOCALE,
   docsLocaleFromPathname,
   docsSlugFromPathname,
+  localizeDocsHref,
 } from "./docs-locale";
 import { resolveFragmentRedirect } from "./docs-slug-redirects";
 import DocsPrevNext from "./DocsPrevNext";
@@ -20,8 +21,20 @@ function useLegacyFragmentRedirect(pathname: string, hash: string) {
     if (!slug) return;
     const target = resolveFragmentRedirect(slug, hash);
     if (!target) return;
+    let ownId = hash.slice(1);
+    try {
+      ownId = decodeURIComponent(ownId);
+    } catch {
+      return;
+    }
+    if (document.getElementById(ownId)) return;
     if (target.startsWith("/docs/")) {
-      window.location.replace(target);
+      window.location.replace(
+        localizeDocsHref(
+          target,
+          docsLocaleFromPathname(pathname) ?? DEFAULT_DOCS_LOCALE,
+        ),
+      );
       return;
     }
     window.location.hash = target;
@@ -55,13 +68,17 @@ export default function DocsLayout({
   children,
   markdownUrl,
   toc,
+  hideEditLink,
 }: {
   children: ReactNode;
-  markdownUrl?: string;
+  markdownUrl?: string | undefined;
   toc?: TocItem[];
+  hideEditLink?: boolean;
 }) {
   const location = useLocation();
-  const editUrl = docsEditUrlForPathname(location.pathname);
+  const editUrl = hideEditLink
+    ? undefined
+    : docsEditUrlForPathname(location.pathname);
   useLegacyFragmentRedirect(location.pathname, location.hash);
 
   return (

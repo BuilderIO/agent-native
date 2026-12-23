@@ -47,6 +47,7 @@ export interface EngineTool {
   };
   providerOptions?: Record<string, unknown>;
   eagerInputStreaming?: boolean;
+  deferLoading?: boolean;
 }
 
 export interface EngineTextPart {
@@ -100,6 +101,7 @@ export interface EngineToolResultPart {
   /** With `outcome`: what its event recorded left it unknown. */
   unknownCause?: UnknownWriteCause;
   images?: EngineToolResultImagePart[];
+  toolReferences?: string[];
   omitFromPersistedHistory?: true;
 }
 

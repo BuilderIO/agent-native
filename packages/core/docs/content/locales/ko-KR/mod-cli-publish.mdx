@@ -1,0 +1,99 @@
+---
+title: "모드 만들고 게시하기"
+description: "CLI로 Git 변경 내역을 모드로 만들고 로컬에서 검사한 다음 GitHub에 공유할 내용을 미리 볼 수 있습니다."
+---
+
+# 모드 만들고 게시하기 {#create-and-publish-mods}
+
+소스 모드는 다른 사람이 설치할 수 있도록 코드 변경 사항을 패키지로 묶은 것입니다. [`an-mod-publish` 스킬](/docs/skills/)을 사용하거나 이 예시를 로컬에서 따라 해 보세요.
+
+## 변경 사항 하나 추출하기 {#capture}
+
+[카탈로그에서 설치한 Excalidraw 사본](/docs/mod-cli-install/#source)에서 커밋하지 않은 변경 사항이 없는 상태로 시작하세요. `packages/excalidraw/locales/en.json`을 여세요. `exportImage` 값을 `Export image...`에서 `Export drawing as image...`로 바꾸고 저장하세요. 아직 커밋하지 마세요.
+
+```bash
+npx an-mod@latest diff --base HEAD
+```
+
+한 줄만 바뀌었는지 확인하세요. 현재 커밋(`HEAD`)과의 차이에는 스테이징한 변경 사항과 스테이징하지 않은 변경 사항이 모두 포함됩니다. 추적하지 않는 파일과 최상위 `.agent-native` 폴더는 제외됩니다.
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
+
+## 패키지 완성하기 {#package}
+
+`.agent-native/mods/clear-menu-label/`에 다음 세 파일만 남겨 두세요.
+
+- **mod.json**은 앱을 식별합니다. `app`(`excalidraw`), `target.repo`(`excalidraw/excalidraw`), `target.subdir`(저장소 루트는 `.`)를 확인하세요.
+- **README.md**에는 변경 사항을 테스트하고 되돌리는 방법을 설명하세요.
+- **changes.patch**에는 변경 내역이 들어갑니다. 대상 폴더 안에서 텍스트를 추가하거나 편집하는 것만 허용되며 크기는 최대 2 MiB입니다.
+
+`mod.json`에서 아래 필드를 바꾸세요. 작성자 이름은 공개할 이름을 사용하세요. `schemaVersion` 값 2와 `version` 값 1을 비롯해 자동으로 생성된 나머지 필드는 그대로 두세요.
+
+```json
+{
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
+  "metadata": {
+    "intent": "Clarify the image export command",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export drawing as image..."
+      }
+    ]
+  }
+}
+```
+
+체크아웃 루트에서 패키지를 검증하세요.
+
+```bash
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
+```
+
+`validate`는 형식을 검사합니다. `add`는 `includes`에 지정한 텍스트가 그대로 있는지 확인합니다. 텍스트 검사를 건너뛰려면 `"checks": []`를 사용하세요.
+
+## 모드 테스트하기 {#test-the-mod}
+
+같은 폴더에서 두 번째 사본에 모드를 적용해 보세요.
+
+```bash
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+왼쪽 위 메뉴를 열고 **Export drawing as image...** 항목을 찾으세요. **Ctrl+C**로 앱을 중지하세요. 모드를 제거하고 테스트용 사본을 다시 열어 **Export image...**가 다시 표시되는지 확인하세요.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+계속하기 전에 **Ctrl+C**를 다시 누르세요.
+
+## 특정 커밋에 고정된 링크 공유하기 {#share}
+
+`owner/repo`를 직접 관리하는 GitHub 저장소로 바꾸세요.
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+`planned`가 표시되고 `digest` (파일 지문)가 `validate`의 결과와 같은지 확인하세요. 미리 보기에서는 GitHub에 연결하지 않습니다. GitHub에서 저장소 공개 범위와 본인의 푸시 권한을 확인하세요. 세 파일 모두에 비공개 정보가 없는지 살펴보세요.
+
+공유할 준비가 되면 `--dry-run`을 빼고 명령을 다시 실행하세요. 확인을 요청하지 않고 즉시 새 브랜치를 푸시합니다. 공개 저장소에서는 누구나 해당 브랜치와 커밋에 기록된 Git 이름 및 이메일을 볼 수 있습니다. 반환된 `url`을 공유하면 팀원이 [같은 커밋을 확인하고 설치](/docs/mod-cli-stack/#github)할 수 있습니다. GitHub에 게시해도 모드가 스토어에 제출되지는 않습니다.
+
+업데이트하려면 먼저 해당 브랜치를 대상 저장소의 기본 브랜치에 병합하세요. `id`와 `app`은 그대로 두고 `version`의 정숫값을 늘리세요.
+
+## 문제가 생기면 {#if-something-goes-wrong}
+
+- `Package already exists` 기존 패키지를 여세요. `init`을 다시 실행해도 패치는 갱신되지 않습니다.
+- `Missing manifest text or intent` `title`, `summary`, `description`, `author`, `metadata.intent`를 입력하세요.
+- `Supply a stable owner/repo/path destination` 저장소 이름 뒤에 폴더를 포함하고 `@ref`는 생략하세요.

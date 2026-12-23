@@ -1,0 +1,102 @@
+---
+title: "Skills für Ihren Coding-Agenten"
+description: "Mit Skills können Claude Code, Codex und andere Coding-Agenten Mods in Ihrer eigenen Kopie einer App ausprobieren."
+---
+
+# Skills für Ihren Coding-Agenten {#skills-for-your-coding-agent}
+
+Ein Skill gibt Ihrem Coding-Agenten Anweisungen für eine bestimmte Aufgabe.
+
+Der Skill `an-mod` lädt eine eigene Kopie einer App für Sie herunter, fügt einen [Mod](/apps/mods/) hinzu und öffnet die App. Ein Mod ändert eine App, etwa durch ein neues Bedienelement. Probieren Sie Paste table in Excalidraw aus. Damit werden eingefügte Zellen zu einer bearbeitbaren Tabelle.
+
+## Skills installieren {#skills}
+
+Bitten Sie Ihren Agenten zu prüfen, ob [Node.js](https://nodejs.org/) ab Version 22.18 und [Git](https://git-scm.com/) installiert sind und Ihr Name und Ihre E-Mail-Adresse in Git hinterlegt sind.
+
+Wählen Sie den Ordner für den Chat mit Ihrem Agenten. Ein neuer, leerer Ordner genügt. Führen Sie im Terminal dieses Ordners einen der folgenden Befehle aus oder bitten Sie Ihren Agenten darum. Bestätigen Sie die Installation von `an-mod` auf Nachfrage mit **Enter**.
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+Für andere Agenten führen Sie `npx an-mod@latest skills install` aus. Wählen Sie die Agenten mit **Space** aus und bestätigen Sie mit **Enter**. Wählen Sie **Project** und dann **Yes**. **find-skills** können Sie überspringen.
+
+Damit werden fünf Skills in `.claude/skills/` (Claude Code) oder `.agents/skills/` (Codex) installiert. Der Finder blendet Ordner aus, deren Name mit einem Punkt beginnt. Lassen Sie Ihren Agenten prüfen, ob sie vorhanden sind. Der Download der App erfolgt später.
+
+## Paste table ausprobieren {#try-paste-table}
+
+Starten Sie im selben Ordner einen neuen Chat. Geben Sie in Claude Code Folgendes ein.
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+Versuchen Sie es in Codex oder einem anderen Agenten mit dieser Anfrage.
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+Ihr Agent prüft die Änderung. Wenn er fragt, wo er Excalidraw starten soll, wählen Sie eine neue Kopie. Der Standardordner ist `~/.agent-native/apps/excalidraw`. Dabei steht `~` für Ihren Benutzerordner.
+
+Der Agent fügt den Mod hinzu und öffnet Ihre Kopie. Dabei wird Code auf Ihrem Computer ausgeführt. Wählen Sie daher nur Apps und Mods, denen Sie vertrauen.
+
+Kopieren Sie die beiden folgenden Zeilen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Doppelklicken Sie auf eine Zelle und drücken Sie **Enter**, um sie zu bearbeiten.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+Für weitere Versuche nennen Sie Ihrem Agenten eine App und lassen ihn passende Mods suchen. Geben Sie dann wie oben nach `/an-mod` zuerst die App und dann den Mod an.
+
+## Ihre Kopie erneut öffnen {#open-your-copy-again}
+
+Bitten Sie Ihren Agenten zum Schluss, Excalidraw zu beenden. Für die spätere Nutzung starten Sie im selben Ordner einen Chat und senden diese Nachricht.
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+Auf dem Mac können Sie auch um [ein Symbol im Dock](/docs/mod-cli-install/#dock) bitten.
+
+## Änderung rückgängig machen {#undo-the-change}
+
+Mit dem Skill `an-mod-add` können Sie Mods hinzufügen und entfernen. Die App bleibt erhalten.
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### Alles entfernen {#remove-everything}
+
+1. Bitten Sie Ihren Agenten, Excalidraw zu beenden und Ihre Kopie zu löschen. Damit löschen Sie auch Ihre Änderungen am Code.
+2. Löschen Sie im oben genannten Skills-Ordner die Ordner `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` und `an-mod-publish`.
+
+## Weitere Skills {#other-skills}
+
+Nennen Sie Ihrem Agenten den gewünschten Skill. Unter jedem Link finden Sie die Befehle, die der Skill für Sie ausführt. Sie müssen sie nicht selbst eingeben.
+
+- [`an-install`](/docs/mod-cli-install/) richtet eine bearbeitbare Kopie einer App ein.
+- [`an-mod-search`](/docs/mod-cli-stack/#target) findet Mods für Ihre App.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) fügt einer vorhandenen Kopie Mods hinzu oder entfernt sie.
+- [`an-mod-publish`](/docs/mod-cli-publish/) verpackt Ihre Änderungen als Mod und zeigt das Ziel auf GitHub an. Der Skill weist Ihren Agenten an, vor jedem Upload nachzufragen.
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `command not found: npx` Installieren Sie [Node.js](https://nodejs.org/), das npx enthält, und öffnen Sie das Terminal erneut.
+- `Multiple installs of excalidraw` Lassen Sie Ihren Agenten die Kopien mit ihren Ordnern auflisten. Sagen Sie ihm, welche Kopie er verwenden soll.
+- Erkennt der Agent den Skill nicht, starten Sie einen neuen Chat in dem Ordner, in dem Sie ihn installiert haben.
+- Wenn die App startet, aber nicht sichtbar ist, fragen Sie Ihren Agenten nach der lokalen Adresse und öffnen Sie diese im Browser.
+- Lässt sich der Mod nicht hinzufügen, fragen Sie Ihren Agenten, was fehlgeschlagen ist und ob sich Ihre Kopie geändert hat. Sie können die [Befehle auch selbst ausführen](/docs/mod-cli/).

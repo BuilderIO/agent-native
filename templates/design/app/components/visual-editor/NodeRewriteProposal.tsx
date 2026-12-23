@@ -19,6 +19,13 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
+import {
   isNodeRewriteProposal,
   type NodeHtmlPreviewBridgeMessage,
   type NodeRewriteProposal,
@@ -28,13 +35,6 @@ import {
   SOURCE_EQUIVALENT_SELECTOR_PREFIX,
   resolveSourceEquivalentSelector,
 } from "@shared/source-equivalent-selector";
-import {
-  IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
-  IconRefresh,
-  IconX,
-} from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChatAndConfirm } from "@/lib/agent-chat";
@@ -555,7 +555,7 @@ export function NodeRewriteProposal({
                       />
                     }
                   >
-                    <IconChevronLeft className="rtl:rotate-180" />
+                    <ChevronLeftIcon className="rtl:rotate-180" />
                   </TooltipTrigger>
                   <TooltipPopup side="top">
                     {t("designEditor.nodeRewrite.previousCandidate")}
@@ -588,7 +588,7 @@ export function NodeRewriteProposal({
                       />
                     }
                   >
-                    <IconChevronRight className="rtl:rotate-180" />
+                    <ChevronRightIcon className="rtl:rotate-180" />
                   </TooltipTrigger>
                   <TooltipPopup side="top">
                     {t("designEditor.nodeRewrite.nextCandidate")}
@@ -624,7 +624,7 @@ export function NodeRewriteProposal({
             aria-label={t("designEditor.nodeRewrite.refine")}
             color="gray"
           >
-            <IconRefresh />
+            <ReloadIcon />
           </IconButton>
         </div>
 
@@ -637,7 +637,7 @@ export function NodeRewriteProposal({
             onClick={() => void resolve("reject")}
             color="gray"
           >
-            <IconX />
+            <Cross2Icon />
             {t("designEditor.nodeRewrite.reject")}
           </Button>
           <Button
@@ -647,7 +647,7 @@ export function NodeRewriteProposal({
             disabled={busy || previewUnavailable}
             onClick={() => void resolve("accept")}
           >
-            <IconCheck />
+            <CheckIcon />
             {t("designEditor.nodeRewrite.accept")}
           </Button>
         </div>

@@ -1209,6 +1209,9 @@ const messages = {
     clear: "清除筛选条件",
   },
   libraryGrid: {
+    addToSpace: "添加到空间",
+    addedToSpace: "已将 {{count}} 项添加到空间",
+    addToSpaceFailed: "未能将 {{count}} 项添加到空间",
     spaceRoot: "空间根目录",
     libraryRoot: "资料库根目录",
     engagement: "互动",
@@ -1256,8 +1259,6 @@ const messages = {
     title: "拼接录制",
     pickAtLeastTwo: "请选择至少 2 个录制进行拼接",
     videoUrlMissing: "一个或多个录制还没有可用的视频 URL",
-    connectStorage:
-      "拼接录制前，请使用 Builder.io 存储（免费套餐存储和 AI）或 S3 兼容存储。",
     created: "拼接录制已创建",
     timeout: "合并录制超时。请尝试较短的录制，或重试。",
     failed: "拼接录制失败",
@@ -1267,6 +1268,10 @@ const messages = {
     titleLabel: "标题",
     combining:
       "正在用 ffmpeg.wasm 合并 — {{progress}}%。大型拼接可能需要一分钟。",
+    redactionsPending: "{{title}} 有待处理的遮盖。请先应用或放弃，再进行拼接。",
+    uploading: "正在上传 — {{progress}}%。",
+    combiningWithoutProgress:
+      "正在用 ffmpeg.wasm 合并。大型拼接可能需要一分钟。",
     combine: "合并",
   },
   inviteDialog: {
@@ -1426,6 +1431,7 @@ const messages = {
     transcript: "转录",
     comment: "评论",
     titleOrDescription: "标题或描述",
+    meaning: "含义相关",
     matchAt: "视频中 {{time}} 处匹配",
   },
   organizationSwitcher: {
@@ -1537,6 +1543,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "删除空间",
     renameSpace: "重命名空间",
+    nameTaken: "此组织中已存在同名空间。",
     deleteTitle: "删除“{{name}}”？",
     deleteDescription: "这将删除空间，并将其从所有录音中移除。此操作无法撤销。",
     renamed: "空间已重命名",
@@ -1673,6 +1680,10 @@ const messages = {
     editLabel: "Edit clip title (已本地化)",
   },
   chapterList: {
+    intro: "开场",
+    copyChapters: "复制章节",
+    loopSelection: "循环播放选区",
+    stopLoop: "停止循环",
     add: "添加章节",
     editLabel: "编辑章节",
     placeholder: "0:00 简介\n1:30 下一部分",
@@ -2126,6 +2137,7 @@ const messages = {
     flowSavingHistory: "正在保存到历史记录…",
     flowPasted: "已粘贴",
     flowCopied: "已复制到剪贴板",
+    flowAlsoOnClipboard: "也已复制到剪贴板",
     flowPastedHistoryFailed: "已粘贴，但未保存到历史记录",
     flowCopiedHistoryFailed: "已复制，但未保存到历史记录",
     flowHistoryNotSaved: "听写未保存到历史记录",

@@ -1,0 +1,10 @@
+Table authors {
+  id integer [pk]
+  name varchar(100) [not null]
+}
+Table books {
+  id integer [pk]
+  title varchar(200) [not null]
+  author_id integer [not null]
+}
+Ref: books.author_id > authors.id
