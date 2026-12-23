@@ -318,6 +318,7 @@ export type OriginalScores = {
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  performanceHref?: string | undefined;
   reason?: GradeReason | undefined;
   sourceNote?: string | undefined;
   value: number | null | undefined;
@@ -493,6 +494,7 @@ export function appValues(
         {
           value: speed,
           range: result?.performanceRange,
+          performanceHref: result?.performanceHref,
           note: result?.performanceNote,
         },
         {

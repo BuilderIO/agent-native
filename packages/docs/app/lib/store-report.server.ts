@@ -10,6 +10,7 @@ import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
+  alternativesPath,
   type Comparison,
 } from "../components/store-site/store-alternatives-data";
 import {
@@ -223,14 +224,31 @@ function feedbackSource(
     : undefined;
 }
 
-// DBeaver has one speed grade, from PostgreSQL. The MySQL times only grade TablePlus.
-function dbeaverSpeed() {
-  if (!speedGraded.has("datagrip")) return null;
-  const source = storeFieldwork("en-US", "datagrip");
-  const names = source?.grid?.apps ?? [];
-  return speedScores(names, source?.trial, source?.additionalTrials)[
-    names.indexOf("DBeaver")
+// Recompute from the complete source test, including its other participants.
+function sharedSpeed(slug: string, name: string) {
+  if (slug === "cursor" && name === "Zed")
+    return {
+      source: "vs-code",
+      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+    };
+  if (slug === "google-sheets" && name === "GridCraft")
+    return {
+      source: "excel",
+      note: "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test.",
+    };
+  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
+  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
+    return { source: "datagrip" };
+}
+
+function sourceSpeed(slug: string, name: string) {
+  if (!speedGraded.has(slug)) return;
+  const source = storeFieldwork("en-US", slug);
+  const names = trialNames(source);
+  const result = speedScores(names, source?.trial, source?.additionalTrials)[
+    names.indexOf(name)
   ];
+  return { result, note: source?.trial?.gradeNotes?.[name] };
 }
 
 // Both editions use the same fieldwork snapshot for scores and observations.
@@ -254,14 +272,19 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     : [];
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
-    const result =
-      speedGraded.has(guide.slug) &&
-      guide.slug === "tableplus" &&
-      name === "DBeaver"
-        ? dbeaverSpeed()
-        : speeds[participants.indexOf(name)];
-    const note = result && trial?.gradeNotes?.[name];
+    const shared = sharedSpeed(guide.slug, name);
+    const from = shared && sourceSpeed(shared.source, name);
+    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const note =
+      result &&
+      (shared?.note
+        ? [shared.note, from?.note].filter(Boolean).join(" ")
+        : trial?.gradeNotes?.[name]);
     return {
+      ...(result &&
+        shared?.note && {
+          performanceHref: alternativesPath + shared.source + "/#performance",
+        }),
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),
       ...(note && { performanceNote: note }),

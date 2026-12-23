@@ -1275,3 +1275,58 @@ it("gives the same reason for a missing Overall in its panel as under the table"
   const panel = gradePanels({ product, products: [product] }).at(0)?.panel;
   expect(render(<>{panel}</>).container.textContent).toBe(sentence);
 });
+
+it.each([
+  [
+    "cursor",
+    "zed",
+    "vs-code",
+    "B",
+    "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+  ],
+  [
+    "google-sheets",
+    "gridcraft",
+    "excel",
+    "D",
+    "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+  ],
+] as const)(
+  "links the %s speed grade to its original test",
+  (slug, id, source, letter, note) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    const tested = alternatives.find((page) => page.slug === source);
+    const entry = guide?.apps.find((item) => item.id === id);
+    assert(guide && tested && entry);
+    const page = guideScores(guide);
+    const score = page.rows.find((item) => item.id === id);
+    const original = guideScores(tested).rows.find((item) => item.id === id);
+    assert(score && original && score.performance !== null);
+    expect(page.originalScores.performance).toBeNull();
+    expect(score.performance).toBe(original.performance);
+    expect(letterGrade(score.performance)).toBe(letter);
+    expect(score.performanceRange).toEqual(original.performanceRange);
+    expect(score.reasons?.Performance).toBeUndefined();
+    const product = appGrades(
+      entry,
+      score.app,
+      score,
+      page.fieldwork,
+      "reports",
+    );
+    const products = [product];
+    const href = tested.path + "#performance";
+    const table = render(<GradeTable products={products} />);
+    expect(
+      table.container.querySelector('a[href="' + href + '"]'),
+    ).toBeTruthy();
+    expect(table.container.textContent).toContain(note);
+    const panel = gradePanels({ product, products }).find(
+      (item) => item.label === "Performance",
+    );
+    expect(panel?.href).toBe(href);
+    const text = render(<>{panel?.panel}</>).container.textContent;
+    expect(text).toContain(note);
+    expect(text).not.toContain("has no speed grade");
+  },
+);

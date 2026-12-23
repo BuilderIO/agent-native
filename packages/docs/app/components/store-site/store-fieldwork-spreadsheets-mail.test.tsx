@@ -120,6 +120,6 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     expect(page).toContain(note + apart);
     expect(page?.split(note)).toHaveLength(3);
   }
-  // The Google Sheets guide lists GridCraft without a speed grade.
-  expect(await guideHtml("google-sheets")).not.toContain(note);
+  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
+  expect(await guideHtml("google-sheets")).toContain(note);
 });
