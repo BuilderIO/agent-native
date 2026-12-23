@@ -342,7 +342,7 @@ export const codeServer: AppGuide = {
   reports: [
     {
       name: "VS Code (OSS)",
-      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several keep it on a server at home.",
+      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several host it themselves.",
       miss: "**VS Code’s full set of extensions.** People using an iPad also describe losing keyboard shortcuts or getting disconnected when they switch tabs.",
       quotes: [
         {
