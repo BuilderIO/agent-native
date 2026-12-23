@@ -321,6 +321,11 @@ export function buildAlternativesPages(
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const reviewQuotes = words
+        ? [words.original, ...Object.values(words.apps)].flatMap(
+            ({ review }) => review?.quotes ?? [],
+          )
+        : [];
       const verdict =
         reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
       const web = sharedEntry(webScreens, slug);
@@ -573,7 +578,15 @@ export function buildAlternativesPages(
                     (item.href ? link(item.name, item.href) : item.name) +
                     (item.period ? " · " + item.period : ""),
                   "",
-                  feedbackMarkdown(item),
+                  feedbackMarkdown({
+                    ...item,
+                    quotes: (item.quotes ?? []).filter(
+                      ({ href, text }) =>
+                        !reviewQuotes.some(
+                          (quote) => quote.url === href && quote.text === text,
+                        ),
+                    ),
+                  }),
                   "",
                 ]),
                 dataDate("sentiment"),

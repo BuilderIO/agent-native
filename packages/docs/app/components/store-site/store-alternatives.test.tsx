@@ -162,6 +162,14 @@ it("keeps app links and visible switching advice in the generated guides", async
     'href="/download/#store=app/photocraft"',
   );
   const pages = buildAlternativesPages(undefined);
+  let quotedGuides = 0;
+  for (const { path, markdown } of pages) {
+    if (!path.startsWith("/apps/alternatives/")) continue;
+    const quotes = markdown?.match(/^> “.+” \[.+\]\(.+\)$/gm) ?? [];
+    if (quotes.length) quotedGuides++;
+    expect([...new Set(quotes)]).toEqual(quotes);
+  }
+  expect(quotedGuides).toBeGreaterThan(0);
   const markdown = pages.find(
     (p) => p.path === "/apps/alternatives/photoshop/",
   )?.markdown;

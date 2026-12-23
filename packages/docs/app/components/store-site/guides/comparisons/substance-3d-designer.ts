@@ -32,7 +32,30 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "Material Maker",
-      love: "One person who left Designer for it loves the field texture they made, and being a step further from Adobe.",
+      love: "**Making textures from scratch can be fun.** One person came for help with normal maps and stayed to make whole textures. Another found it easier to use than Substance Designer.",
+      miss: "**One person had to restart the app often.** Another found that the default lighting made materials look flat in the preview.",
+      quotes: [
+        {
+          text: "Surprisingly I found it much easier and enjoyable to use.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=36614669",
+        },
+        {
+          text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
+        },
+        {
+          text: "It also crashes or bugs out and needs restarting too often.",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/ninealex.bsky.social/post/3mqjktlizks2y",
+        },
+        {
+          text: "materials in Material Maker always feel flat and muted due to their default lighting for the preview mesh.",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/alapidis.bsky.social/post/3mcuup64e3k2y",
+        },
+      ],
     },
   ],
   grid: {

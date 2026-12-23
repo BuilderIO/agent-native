@@ -166,7 +166,7 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "We used FreeCAD’s window by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed geometry checks. We repeated 12 by hand and 11 passed. These overlap. The valve and printer toolhead were separate checks. IGES checks used a script. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed and user feedback aren’t graded either, and we haven’t timed matching jobs. The comments are individual experiences. Development counts months with a public release over the last 12 full months. Last updated December 2026.",
+    "We used FreeCAD’s window by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed geometry checks. We repeated 12 by hand and 11 passed. These overlap. The valve and printer toolhead were separate checks. IGES checks used a script. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. We haven’t timed matching jobs. FreeCAD’s user feedback comes from Hacker News, Bluesky and Linux app store reviews. Development counts months with a public release over the last 12 full months. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   questions: [
@@ -255,33 +255,6 @@ export const freecad: AppGuide = {
           text: "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40436417",
-        },
-      ],
-    },
-    {
-      name: "FreeCAD",
-      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing earlier operations more reliable.",
-      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD 1.0.",
-      quotes: [
-        {
-          text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=46341391",
-        },
-        {
-          text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
-          source: "Hacker News, 2025, on version 1.0",
-          href: "https://news.ycombinator.com/item?id=43174928",
-        },
-        {
-          text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47093023",
-        },
-        {
-          text: "Now, if the random crashing were fixed, that would make a real difference for me...",
-          source: "Hacker News, 2025, on version 1.0",
-          href: "https://news.ycombinator.com/item?id=46344879",
         },
       ],
     },

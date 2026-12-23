@@ -221,40 +221,42 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         bad: [
           "**Its maker tells you to read the manual before you buy,** to learn which parts still need work. That’s fair warning, and good advice.",
           "**Layers confused one experienced user.** In 2023 they called ArmorPaint’s layers baffling and preferred an add-on they found for Blender. That was before version 1.0, so see for yourself.",
-          "**It’s hard to find fresh lessons.** One person looking for tutorials on the newer versions couldn’t find any.",
+          "**One beginner wanted more tutorials.** They were struggling to learn the basics.",
         ],
         quotes: [
           {
-            text: "Honestly not quite the same but its promissing.",
+            kind: "good",
+            text: "All I wanted to do was drag and drop in 3D objects and color them and the software does that perfectly.",
+            source: "Bluesky, 2024",
+            url: "https://bsky.app/profile/miithrii.vtubers.social/post/3larkw5vurc2t",
+          },
+          {
+            kind: "good",
+            text: "In the end I was able to create a satisfactory fur brush that can be used for layering much like in other digital painting programs.",
             source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/darkdraketom.bsky.social/post/3mys3s5j3ts2i",
-            kind: "good",
+            url: "https://bsky.app/profile/hexacyclus.bsky.social/post/3motdmcgmbc2p",
           },
           {
-            text: "ArmorPaint, and it has a beautiful UI",
-            source: "Hacker News, 2021",
-            url: "https://news.ycombinator.com/item?id=26084254",
-            kind: "good",
-          },
-          {
-            text: "ArmorPaint feels pre pre alpha.",
-            source: "Hacker News, 2023, before version 1.0",
-            url: "https://news.ycombinator.com/item?id=35509621",
             kind: "bad",
+            text: "There needs to be more YouTube tutorials.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/ohmdragonlightning.bsky.social/post/3mkbmebik4s24",
+          },
+          {
+            kind: "bad",
+            text: "Tried ArmorPaint but it feels like my hands are tied with that software, so would love to see other alternatives pop up.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/nostalgianinja.com/post/3mdwcq6elnk2s",
           },
         ],
         questions: [
           {
             q: "Can I get ArmorPaint for free?",
-            a: "**Yes, if you build it from the source code.** One person says that isn’t too difficult, though you’ll need some comfort with developer tools. Otherwise it’s $19 once.",
+            a: "**Yes, if you build it from the source code.** The ready-made download costs $19 once.",
             sources: [
               [
                 "ArmorPaint’s download page",
                 "https://armorpaint.org/download.html",
-              ],
-              [
-                "One user on ArmorPaint",
-                "https://bsky.app/profile/fluffypuppykasey.com/post/3n57adkd4gc2g",
               ],
             ],
           },
@@ -293,22 +295,28 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            text: "MM has some manual painting capabilities, but it's not a full-fledged painting app.",
+            kind: "good",
+            text: "Surprisingly I found it much easier and enjoyable to use.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36614669",
-            kind: "bad",
           },
           {
-            text: "It's free and fabulous.",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=44663316",
             kind: "good",
-          },
-          {
             text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
-            kind: "good",
+          },
+          {
+            kind: "bad",
+            text: "It also crashes or bugs out and needs restarting too often.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/ninealex.bsky.social/post/3mqjktlizks2y",
+          },
+          {
+            kind: "bad",
+            text: "materials in Material Maker always feel flat and muted due to their default lighting for the preview mesh.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/alapidis.bsky.social/post/3mcuup64e3k2y",
           },
         ],
         questions: [

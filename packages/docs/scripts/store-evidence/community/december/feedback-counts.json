@@ -236,6 +236,20 @@
       }
     ]
   },
+  "ArmorPaint": {
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [11, 1, 20]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [0, 0, 1]
+      }
+    ]
+  },
   "Audacity": {
     "rechecked": true,
     "sources": [
@@ -440,27 +454,11 @@
   },
   "Conductor": {
     "rechecked": true,
-    "labeledFromSummary": 4,
+    "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [10, 2, 2]
-      },
-      {
-        "label": "Bluesky",
-        "counts": [5, 0, 0]
-      },
-      {
-        "label": "Personal blog",
-        "counts": [1, 0, 2]
-      },
-      {
-        "label": "Julian Astrada blog",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "Substack",
-        "counts": [0, 1, 0]
+        "counts": [21, 4, 16]
       }
     ]
   },
@@ -806,6 +804,24 @@
       {
         "label": "Bluesky",
         "counts": [7, 1, 24]
+      }
+    ]
+  },
+  "FreeCAD": {
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [21, 5, 37]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [31, 1, 7]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 2, 8]
       }
     ]
   },
@@ -1298,6 +1314,20 @@
       "OpenAI Developer Community": 1
     }
   },
+  "Material Maker": {
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [52, 1, 9]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0]
+      }
+    ]
+  },
   "MaterialCraft": {
     "sources": [],
     "bugReports": {
@@ -1690,50 +1720,20 @@
     }
   },
   "PdfCraft": {
+    "rechecked": true,
+    "finalCheck": true,
     "sources": [
       {
-        "label": "Hacker News",
-        "counts": [5, 0, 1]
-      },
-      {
         "label": "Bluesky",
-        "counts": [6, 0, 0]
+        "counts": [11, 0, 0]
       },
       {
-        "label": "Lemmy",
-        "counts": [3, 0, 0]
+        "label": "Hacker News",
+        "counts": [7, 0, 1]
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 0, 1]
-      },
-      {
-        "label": "Mastodon",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "XDA Developers",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "How-To Geek",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "Android Police",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "MakeUseOf",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "Slashdot",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "Korben",
-        "counts": [1, 0, 0]
+        "counts": [3, 0, 0]
       }
     ],
     "bugReports": {
@@ -2328,51 +2328,43 @@
     }
   },
   "VectorCraft": {
+    "rechecked": true,
+    "finalCheck": true,
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [8, 1, 1]
+        "counts": [10, 0, 2]
       },
       {
         "label": "Hacker News",
-        "counts": [4, 0, 0]
+        "counts": [3, 0, 2]
       },
       {
         "label": "Linux app store reviews",
-        "counts": [3, 1, 0]
-      },
-      {
-        "label": "Korben",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "XDA Developers",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "Signs101",
-        "counts": [0, 0, 1]
-      },
-      {
-        "label": "Jeremy Mura",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "MacRumors Forums",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "C2Bio",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "VectorStyler Forum",
-        "counts": [1, 0, 0]
+        "counts": [2, 1, 0]
       }
     ],
     "bugReports": {
       "GitHub": 55
     }
+  },
+  "Vikunja": {
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [11, 2, 10]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [10, 0, 3]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [2, 0, 6]
+      }
+    ]
   },
   "VS Code": {
     "rechecked": true,
@@ -2496,6 +2488,24 @@
       {
         "label": "Bluesky",
         "counts": [29, 0, 6]
+      }
+    ]
+  },
+  "Zettlr": {
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [21, 6, 10]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [15, 3, 5]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [6, 1, 3]
       }
     ]
   }

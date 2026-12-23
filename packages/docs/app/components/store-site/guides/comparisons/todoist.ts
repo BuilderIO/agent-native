@@ -284,6 +284,28 @@ export const todoist: GuideData = {
         },
       ],
     },
+    {
+      name: "Vikunja",
+      love: "**People like running Vikunja on their own servers.** One couple uses a shared list for shopping and chores. Another user likes being able to back up tasks wherever they want.",
+      miss: "**The controls take some getting used to.** One person wanted to do more from the keyboard. Another found it hard to manage a complicated setup.",
+      quotes: [
+        {
+          text: "Finally I found vikunja, put it on my home cluster, and it's been a game changer.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44867593",
+        },
+        {
+          text: "I tried just about every task management app out there, and Vikunja was the only one that ticked all the boxes for me.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45801077",
+        },
+        {
+          text: "Vikunja is still pretty rough around the edges, and it gets confusing with complex setup.",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/mozg-studio.org/post/3n3evacxpvs2t",
+        },
+      ],
+    },
   ],
   questions: [
     [

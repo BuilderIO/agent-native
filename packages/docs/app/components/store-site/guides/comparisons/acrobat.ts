@@ -184,28 +184,23 @@ export const acrobat: GuideData = {
     },
     {
       name: "PdfCraft",
-      love: "Early fans find PdfCraft **familiar, quick and good enough to replace Acrobat**. One has already cancelled.",
-      miss: "People report **printing trouble, soft-looking pages and accented letters lost in scans**. Most of these come from PdfCraft’s public issue list, where people go when something breaks.",
+      love: "**Speed and cost stand out.** One person who works on legal documents cancelled an Acrobat subscription. Another found PdfCraft fast even on an older laptop.",
+      miss: "**An early version disappointed one user.** They tried a release before 0.10.",
       quotes: [
         {
-          text: "PdfCraft works well enough for me that I cancelled my subscription",
+          text: "PdfCraft works well enough for me that I cancelled my subscription.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50065902",
         },
         {
-          text: "Its also lightning fast compared to the acrobat pro software.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/watcherdm.com/post/3mzqvckhe5c2p",
+          text: "PDFCraft works fine for me on a 4k screen connected to an older laptop with an integrated Intel graphics card, blazing fast and smooth.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50410810",
         },
         {
-          text: "Since 0.23.0 page content renders soft.",
-          source: "GitHub, 2026",
-          href: "https://github.com/storytold/pdfcraft/issues/8820",
-        },
-        {
-          text: "recognising a scanned German page turns every accented letter into „?“",
-          source: "GitHub, 2026",
-          href: "https://github.com/storytold/pdfcraft/issues/524",
+          text: "It will get better, but the released I tried in the < 0.10 range really needed a lot more work.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50802441",
         },
       ],
     },
@@ -245,5 +240,5 @@ export const acrobat: GuideData = {
   takeaway:
     "**Stay with Acrobat** if you sign documents that need trusted timestamps, fill in official forms that demand it, rewrite text inside PDFs or turn them into Word files. It’s also the safer choice when an odd file simply has to open. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. **That’s most people’s PDF work.** PdfCraft is still alpha, so install it, print something, use it for your next few documents, and cancel Acrobat only once nothing has sent you back.",
   method:
-    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files, split the NASA book into ten and redacted one word throughout it, then reopened the results in other software. We also added comments and signed files, once with a test certificate. We also replaced a word on five pages in four files. PdfCraft wouldn’t replace text in a signed file we tried. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. Most of these jobs ran through PdfCraft’s command-line tool, not by clicking in its window. In Acrobat Pro we opened the same NASA book and ran the same redaction twice, with its hidden-information cleanup off and then on. We also opened the 35 PDFs with changed pages in Acrobat. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages.\n\nCompatibility is the share of 35 public PDFs whose copies passed every check. We turned the first page and deleted the second with PdfCraft’s command-line tool. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. In Acrobat, we compared 139 of the 1,760 pages with the originals. A program compared the same pages as drawn by PdfCraft’s command-line tool, and we looked at the 24 biggest differences ourselves. Before the test, we decided that a message saying only that a signed file had changed wouldn’t count as a failure. Acrobat said the certification on the original PDF of the US Constitution was valid. On our copy it said the certification was invalid, because the document “has been altered or corrupted since the Certification was applied”. Our two edits did change it, so the copy passed under that rule. All 35 passed, so PdfCraft gets an A. The test says nothing about edited text, forms or redaction. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files, split the NASA book into ten and redacted one word throughout it, then reopened the results in other software. We also added comments and signed files, once with a test certificate. We also replaced a word on five pages in four files. PdfCraft wouldn’t replace text in a signed file we tried. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. Most of these jobs ran through PdfCraft’s command-line tool, not by clicking in its window. In Acrobat Pro we opened the same NASA book and ran the same redaction twice, with its hidden-information cleanup off and then on. We also opened the 35 PDFs with changed pages in Acrobat. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages.\n\nCompatibility is the share of 35 public PDFs whose copies passed every check. We turned the first page and deleted the second with PdfCraft’s command-line tool. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. In Acrobat, we compared 139 of the 1,760 pages with the originals. A program compared the same pages as drawn by PdfCraft’s command-line tool, and we looked at the 24 biggest differences ourselves. Before the test, we decided that a message saying only that a signed file had changed wouldn’t count as a failure. Acrobat said the certification on the original PDF of the US Constitution was valid. On our copy it said the certification was invalid, because the document “has been altered or corrupted since the Certification was applied”. Our two edits did change it, so the copy passed under that rule. All 35 passed, so PdfCraft gets an A. The test says nothing about edited text, forms or redaction. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.\n\nUser feedback includes Hacker News, Bluesky and Linux app store reviews. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
 };
