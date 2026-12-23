@@ -49,6 +49,7 @@ interface ActiveCapture {
   pendingBegin: { options?: BeginTextEditOptions } | null;
   commitOnBegin: boolean;
   deliveryPosted: boolean;
+  deliveryCommits: boolean;
   deliveryFallbackArmed: boolean;
   committing: boolean;
   commitAttempts: number;
@@ -166,6 +167,7 @@ function oweDelivery(capture: ActiveCapture): void {
   const options = owedOptions(capture);
   capture.pendingBegin = { options };
   capture.deliveryPosted = false;
+  capture.deliveryCommits = capture.commitOnBegin;
   armDeliveryFallback(capture);
   const begin = capture.nodeId ? owners.get(capture.owner)?.begin : undefined;
   if (
@@ -296,6 +298,7 @@ export function queuePendingTextHostCommit(
     pendingBegin: null,
     commitOnBegin: true,
     deliveryPosted: false,
+    deliveryCommits: false,
     deliveryFallbackArmed: false,
     committing: true,
     commitAttempts: 0,
@@ -391,6 +394,7 @@ export function armPendingTextCapture(args: {
     pendingBegin: null,
     commitOnBegin: false,
     deliveryPosted: false,
+    deliveryCommits: false,
     deliveryFallbackArmed: false,
     committing: false,
     commitAttempts: 0,
@@ -616,6 +620,7 @@ export function owePendingTextCapture(
   capture.intercepting = false;
   capture.handedOff = false;
   if (options.commit) capture.commitOnBegin = true;
+  capture.deliveryCommits = options.commit;
   capture.pendingBegin = null;
   capture.deliveryPosted = true;
   armDeliveryFallback(capture);
@@ -647,7 +652,11 @@ export function acknowledgePendingTextInsert(
   const capture = liveCapture();
   if (!matches(capture, owner, nodeId) || !capture.deliveryPosted) return;
   if (inserted) {
+    const leftUncommitted = capture.commitOnBegin && !capture.deliveryCommits;
     clearRecord();
+    if (leftUncommitted) {
+      owners.get(owner)?.begin(nodeId, { commitImmediately: true });
+    }
     return;
   }
   capture.deliveryPosted = false;

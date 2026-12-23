@@ -249,6 +249,16 @@ export const gradeReasons: Partial<
       },
     },
     Brave: {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether Brave clears old tabs, previews links or opens links in a chosen space.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade enough of Brave’s features to give it an overall grade against Arc.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
@@ -486,6 +496,16 @@ export const gradeReasons: Partial<
       },
     },
     "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -526,7 +546,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -538,7 +558,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2105,6 +2125,16 @@ export const gradeReasons: Partial<
   },
   "alternatives/vs-code": {
     "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2377,6 +2407,16 @@ export const gradeReasons: Partial<
   },
   "reviews/code-server": {
     "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2572,7 +2612,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2584,7 +2624,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:

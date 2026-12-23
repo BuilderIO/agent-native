@@ -136,14 +136,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Four Excel apps and three Markdown apps have no file count, so they’re on hold.
-  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, leaving 59 ranked apps apart from the eight on hold for file grades.
+  expect(text()).toContain("Showing 12 of 59 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same seven apps.
+  // oracle-change: Changing weights still uses the 59 ranked apps after VS Code (OSS) dropped out.
   expect(text()).toContain(
-    `${scored} of 60 apps have a score with these weights.`,
+    `${scored} of 59 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -249,10 +249,14 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
+  // oracle-change: With 16 of 28 features unconfirmed, VS Code (OSS) cannot enter the ranking.
+  expect(all).not.toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
-    ["Coding tools", "VS Code (OSS)", "GridCraft"],
-    ["Office", "GridCraft", "VS Code (OSS)"],
+    // oracle-change: Zed still has a Features grade and appears under Coding tools.
+    ["Coding tools", "Zed", "GridCraft"],
+    // oracle-change: Use the same ranked editor to check that Office excludes coding tools.
+    ["Office", "GridCraft", "Zed"],
     ["Creative", "PhotoCraft", "GridCraft"],
     ["Data, diagrams & web", "DBeaver", "PhotoCraft"],
   ] as const) {
