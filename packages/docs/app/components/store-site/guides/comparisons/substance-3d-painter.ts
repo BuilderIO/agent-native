@@ -30,26 +30,6 @@ export const substance3dPainter: GuideData = {
       name: "TextureCraft",
       miss: "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes. Another user reported a crash importing a model in 0.7.3.",
     },
-    {
-      name: "ArmorPaint",
-      miss: "**One person found its layers baffling in 2023.** That was before version 1.0.",
-    },
-    {
-      name: "Material Maker",
-      love: "**Making textures from scratch can be fun.** One person came for help with normal maps and stayed to make whole textures. Another found it easier to use than Substance Designer.",
-      quotes: [
-        {
-          text: "Surprisingly I found it much easier and enjoyable to use.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=36614669",
-        },
-        {
-          text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
-        },
-      ],
-    },
   ],
   grid: {
     apps: [

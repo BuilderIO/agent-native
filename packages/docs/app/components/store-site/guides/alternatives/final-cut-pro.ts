@@ -106,11 +106,11 @@ export const finalCutProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I move a shot without moving the music?",
-          a: "Yes. Apple says to hold the grave accent key as you move the shot. The connected music stays in place.",
+          a: "Yes. Apple’s release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
           sources: [
             [
-              "How clip connections work",
-              "https://support.apple.com/guide/final-cut-pro/connect-clips-ver7a77ef9e/mac",
+              "Final Cut Pro release notes",
+              "https://support.apple.com/en-al/102825",
             ],
           ],
         },

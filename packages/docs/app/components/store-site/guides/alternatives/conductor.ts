@@ -63,9 +63,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Conductor's been crashing on startup all morning, and nothing I try fixes it.",
+          text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=47650258",
+          url: "https://news.ycombinator.com/item?id=47627210",
         },
       ],
       link: ["Visit Conductor", "https://www.conductor.build/"],

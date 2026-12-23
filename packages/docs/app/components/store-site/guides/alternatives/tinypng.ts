@@ -11,24 +11,12 @@ export const tinypngAlternatives: AlternativesGuide = {
       "A website that shrinks a batch of pictures for you, with nothing to set.",
     slides: [
       {
-        src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
-        alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
+        src: "/store-preview/interfaces/web-tinypng.png",
+        alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
         caption:
-          "Drop a photo on TinyPNG and you see **its new size and how much it shrank**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Photo: Wilfredo Rodríguez, public domain",
-          href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-        },
-      },
-      {
-        src: "/store-preview/guides/tinypng/formats-tinypng.webp",
-        alt: "TinyPNG's format choices: AVIF, JXL, WebP, JPEG and PNG",
-        caption:
-          "Turn on conversion in TinyPNG and **pick one or more of five formats**. JXL is short for JPEG XL.",
-        width: 2200,
-        height: 1375,
+          "TinyPNG lets you **choose more than one format**. Here, AVIF and WebP are both selected.",
+        width: 1280,
+        height: 522,
       },
     ],
     review: {

@@ -327,9 +327,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
   );
   expect(view.getAllByText("Can't test yet")).toHaveLength(
-    compared.filter(
-      (row) => !row.compatibility && row.whyMissing?.Compatibility,
-    ).length,
+    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
+      .length,
   );
   expect(
     view.getAllByText("Not tested").length +
