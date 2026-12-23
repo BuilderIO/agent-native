@@ -1735,6 +1735,16 @@ export const gradeReasons: Partial<
   },
   "alternatives/sibelius": {
     "MuseScore Studio": {
+      Compatibility: {
+        sentence:
+          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
@@ -3259,6 +3269,16 @@ export const gradeReasons: Partial<
   },
   "reviews/musescore": {
     "MuseScore Studio": {
+      Compatibility: {
+        sentence:
+          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
