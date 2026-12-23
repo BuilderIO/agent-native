@@ -151,7 +151,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: Making a ZIP is less dependable. **On a Mac it leaves out linked files, and programs inside may not run once unpacked. Nothing warns you.** An open report says RustyFiles drops the same things on the way out.",
+            "What doesn’t: Making a ZIP is less dependable. **On a Mac it leaves out linked files, and programs inside may not run once unpacked.** An open report says RustyFiles drops the same things on the way out.",
           ],
         },
       ],
@@ -232,7 +232,7 @@ export const rustyfiles: AppGuide = {
       blocks: [
         {
           text: [
-            "Carefully. **The worry isn’t that it crashes. It’s that it can miss something and not say so.** ZIPs lose linked files without a word, and an open report lists other actions that skip a file or stop partway in silence.",
+            "Carefully. **The worry isn’t that it crashes. It’s that it can leave something out and you might not notice.** Its ZIPs leave out linked files, and we saw no message. An open report lists other actions that skip a file or stop partway in silence.",
           ],
         },
         {
