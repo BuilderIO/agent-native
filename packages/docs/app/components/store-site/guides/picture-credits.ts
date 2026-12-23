@@ -335,16 +335,6 @@ credit(
   "https://docs.comfy.org/",
   "/store-preview/apps/comfyui.webp",
 );
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/blocks/",
-  "/store-preview/guides/warp/warp-blocks.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/editor/",
-  "/store-preview/guides/warp/warp-editor.webp",
-);
 
 credit(
   "Pitch",
