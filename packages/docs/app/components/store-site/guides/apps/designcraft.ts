@@ -15,10 +15,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft opens .indd files and works with frames, parent pages and styles much as InDesign does. It's a good home for your own small layouts, and a way into old ones without a subscription, as long as you check every page.",
   window: {
-    src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
-    width: 2200,
-    height: 1375,
-    alt: "A spread from an electronics booklet open in DesignCraft, with tools on the left and pages and layers on the right",
+    src: "/store-preview/apps/designcraft.webp",
+    width: 1600,
+    height: 1000,
+    alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
   },
   verdict: {
     intro:
@@ -36,24 +36,12 @@ export const designcraft: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
-      alt: "A booklet spread open in DesignCraft with pages and layers on the right",
+      src: "/store-preview/apps/designcraft.webp",
+      width: 1600,
+      height: 1000,
+      alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
       caption:
-        "Two facing pages of a booklet in DesignCraft, with the Pages and Layers panels on the right.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
-    },
-    {
-      src: "/store-preview/guides/indesign/text-designcraft.webp",
-      alt: "A paragraph selected in DesignCraft, with its style, font and size on the right",
-      caption:
-        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
+        "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
     },
   ],
   headline: "How does DesignCraft feel next to InDesign?",
@@ -80,89 +68,38 @@ export const designcraft: AppGuide = {
   studies: {},
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "open-indd",
       heading: "Can DesignCraft open InDesign files?",
-      body: "Yes, .indd and IDML, but check every page. Here the line under the heading is gone, the small labels have pushed the text apart, and the last line has dropped out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
-      images: [
+      blocks: [
         {
-          label: "Adobe InDesign",
-          src: "/store-preview/guides/indesign/component-page-original.webp",
-          alt: "A component list from the booklet in InDesign's own PDF",
-          width: 1250,
-          height: 2000,
-        },
-        {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/component-page-designcraft.webp",
-          alt: "The same page from DesignCraft, with wider gaps between the lines and no line under the heading",
-          width: 1250,
-          height: 2000,
-        },
-        {
-          label: "What changed",
-          src: "/store-preview/guides/indesign/component-page-difference.webp",
-          alt: "The differences between the two pages marked in red",
-          width: 1250,
-          height: 2000,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "Yes, .indd and IDML, but check every page. On one page of a 28-page booklet, the line under the heading disappeared, small labels pushed the text apart and the last line fell out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
+          ],
         },
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "missing-text",
       heading: "Will DesignCraft tell you when text doesn't fit?",
-      body: "Yes, and this is the first place to look after opening an InDesign file. A page with a missing line can still look finished. **DesignCraft's Preflight list gives you the page and the number of characters that don't fit**, along with missing fonts and pictures. Start with the errors, because the warnings run long. If text doesn't fit, make the frame taller or cut a few words. It won't tell you about lost endnotes.",
-      images: [
+      blocks: [
         {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/preflight-designcraft.webp",
-          alt: "DesignCraft's Preflight list showing 22 characters that don't fit on page 2",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "Yes, and this is the first place to look after opening an InDesign file. A page with a missing line can still look finished. **DesignCraft's Preflight list gives you the page and the number of characters that don't fit**, along with missing fonts and pictures. Start with the errors, because the warnings run long. If text doesn't fit, make the frame taller or cut a few words. It won't tell you about lost endnotes.",
+          ],
         },
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "print-pdf",
       heading: "Can DesignCraft make a PDF for a print shop?",
-      body: "Yes, but ask the shop which kind it takes. **PDF/X-1a is the one that passed.** All 28 pages of this booklet cleared DesignCraft's own check. One open report says it can leave gray or brown bands in pictures with blue gradients, such as skies, so look at those closely. PDF/X-4 failed because some artwork was still in RGB, or screen color. Going by DesignCraft's code, ordinary photos should pass that check, but RGB colors you pick in the layout, or RGB inside a placed PDF, can fail. The Commercial Printing preset adds marks but doesn't set either standard. We haven't sent a file to a press, so ask for a proof.",
-      images: [
+      blocks: [
         {
-          label: "Adobe InDesign",
-          src: "/store-preview/guides/indesign/export-indesign.webp",
-          alt: "InDesign's Export Adobe PDF window, with menus for the preset and the PDF/X standard",
-          width: 2200,
-          height: 1375,
-        },
-        {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/export-designcraft.webp",
-          alt: "PDF/X-1a and PDF/X-4 in DesignCraft's list of PDF presets",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "Yes, but ask the shop which kind it takes. **PDF/X-1a is the one that passed.** All 28 pages of our test booklet cleared DesignCraft's own check. One open report says it can leave gray or brown bands in pictures with blue gradients, such as skies, so look at those closely. PDF/X-4 failed because some artwork was still in RGB, or screen color. Going by DesignCraft's code, ordinary photos should pass that check, but RGB colors you pick in the layout, or RGB inside a placed PDF, can fail. The Commercial Printing preset adds marks but doesn't set either standard. We haven't sent a file to a press, so ask for a proof.",
+          ],
         },
       ],
     },
@@ -173,35 +110,8 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, with paragraph styles, as in InDesign. The booklet's styles came across with their names. **Change a style once and every heading that uses it follows**, on every page. The text below moves down to make room. Here the last link now touches the pink box, so look at the bottom of each page afterwards.",
+            "Yes, with paragraph styles, as in InDesign. The booklet's styles came across with their names. **Change a style once and every heading that uses it follows**, on every page. The text below moves down to make room. Check the bottom of each page afterwards.",
           ],
-        },
-        {
-          images: [
-            {
-              label: "DesignCraft",
-              detail: "before",
-              src: "/store-preview/guides/indesign/heading-style-before-designcraft.webp",
-              alt: "A booklet page of links with three small red headings",
-              width: 1029,
-              height: 1616,
-            },
-            {
-              label: "DesignCraft",
-              detail: "after",
-              src: "/store-preview/guides/indesign/heading-style-after-designcraft.webp",
-              alt: "The same page after one style change, with all three red headings larger",
-              width: 1029,
-              height: 1616,
-            },
-          ],
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
         },
       ],
     },
