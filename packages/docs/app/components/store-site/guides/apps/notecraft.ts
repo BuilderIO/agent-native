@@ -164,6 +164,14 @@ export const notecraft: AppGuide = {
   },
   method: [
     [
+      "Compatibility with OneNote isn’t graded. NoteCraft can bring in OneNote notebooks, but it can’t save one that OneNote can open, so there’s no file to send back. Here’s ",
+      {
+        text: "what NoteCraft can export",
+        href: "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/portable-export.md",
+      },
+      ".",
+    ],
+    [
       "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages.",
     ],
     [

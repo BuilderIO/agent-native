@@ -37,9 +37,12 @@ export const freecad: AppGuide = {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
       caption:
-        "We opened this STEP assembly by hand and selected the tube in the tree. We didn’t edit or move the assembly. Stealthburner CW2.5 by Voron Design contributors, GPL v3.",
-      source:
-        "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
+        "FreeCAD lists the parts of an assembly in a tree on the left. Pick one there to select it in the model.",
+      credit: {
+        text: "Stealthburner CW2.5 by Voron Design contributors, GPL v3",
+        href: "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
+        license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      },
     },
     {
       src: "/store-preview/guides/freecad-review/carrier.webp",
@@ -51,27 +54,16 @@ export const freecad: AppGuide = {
       src: "/store-preview/guides/freecad-review/drawing.webp",
       alt: "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions",
       caption:
-        "Our first drawing still needs hole callouts and a pocket depth. A3 template by Benjamin May, CC0.",
-      source:
-        "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
-    },
-    {
-      src: "/store-preview/guides/freecad-review/valve.webp",
-      alt: "FreeCAD reports that loading the SLDPRT file is unsupported, over the carrier from the previous document",
-      caption:
-        "FreeCAD refused the valve. The plate behind the message is the part we already had open.",
-    },
-    {
-      src: "/store-preview/guides/freecad-review/control-panel-solidworks.webp",
-      alt: "SOLIDWORKS highlights small fasteners in blue on a control panel",
-      caption:
-        "SOLIDWORKS shows the fasteners selected together. The maker’s picture uses a different assembly.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
+        "A drawing sheet in FreeCAD, with four views of the carrier and six dimensions.",
+      credit: {
+        text: "A3 template by Benjamin May, CC0",
+        href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
     },
   ],
   originalLead:
-    "/store-preview/guides/freecad-review/control-panel-solidworks.webp",
+    "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "Where are the tools I know from SOLIDWORKS?",
   body: "The tree on the left will look familiar. Open a sketch there to change the outline, or edit the step called Pad to change how thick the part is. **The workbench you pick at the top determines which tools you see.** We used Part Design for the solid, TechDraw for the sheet and CAM for the cuts.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
   result:
@@ -174,7 +166,7 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "We used FreeCAD’s window by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed geometry checks. We repeated 12 by hand and 11 passed. These overlap. The valve and printer toolhead were separate checks. IGES checks used a script. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe haven’t timed matching jobs or checked saved copies in SOLIDWORKS. Speed, compatibility and user feedback are not yet graded. The comments are individual experiences. Development counts months with a public release over the last 12 full months. Last updated December 2026.",
+    "We used FreeCAD’s window by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed geometry checks. We repeated 12 by hand and 11 passed. These overlap. The valve and printer toolhead were separate checks. IGES checks used a script. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed and user feedback aren’t graded either, and we haven’t timed matching jobs. The comments are individual experiences. Development counts months with a public release over the last 12 full months. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   questions: [

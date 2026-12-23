@@ -5,7 +5,7 @@ export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
   lead: "Pitch made good-looking team decks feel easy, and it tells you who read them. Open Slide has a stranger offer: your own AI agent builds the deck, and the result is a folder of files you own. Is that freedom, or just more work?",
   overview:
-    "Pitch gives you designed templates, lets a team edit together and shows you who read the deck. Open Slide has no template gallery. Your AI agent writes the slides, and you keep the files. **It suits people who make decks on their own and already use Claude Code or Codex.**",
+    "Pitch for Mac puts a small toolbar above the text you click. Open Slide keeps a formatting panel beside the slide in your browser. **You can change a word by hand in either app.**",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
@@ -14,18 +14,12 @@ export const pitchAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/pitch/galaxy-pitch.webp",
         alt: "A NASA galaxy slide in Pitch for Mac, with thumbnails on the left and a few tools around the slide.",
         caption:
-          "Pitch keeps slides on the left and a few controls around the page. This deck was imported from PowerPoint.",
+          "Pitch keeps slides on the left and a few controls around the page.",
       },
       {
         src: "/store-preview/guides/pitch/edit-pitch.webp",
         alt: "The title of the galaxy slide selected in Pitch, with a small text toolbar above it.",
         caption: "Pitch puts a small toolbar above whatever text you click.",
-      },
-      {
-        src: "/store-preview/guides/pitch/cover-pitch.webp",
-        alt: "The imported NASA cover in Pitch, with a message where the telescope picture should be.",
-        caption:
-          "Pitch couldn’t import the big telescope picture on this PowerPoint cover, and the black background turned cream. The logo and title came through.",
       },
     ],
     review: {
@@ -158,7 +152,7 @@ export const pitchAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "With Open Slide there’s no template gallery to browse. You tell your AI agent what the deck is for, watch it build the pages in your browser and point at what you’d change. It works on your own computer, one person at a time.",
+          "With Open Slide, you tell your AI agent what the deck is for, watch it build the pages in your browser and point at what you’d change. It works on your own computer, one person at a time.",
         good: [
           "**You own the whole deck.** It’s a folder of files on your computer, not a page in someone’s service. You can copy it, keep old versions and put it online wherever you like.",
           "**Feedback goes straight to the one doing the work.** Click a heading, leave a note, and your agent handles all the notes in one go.",

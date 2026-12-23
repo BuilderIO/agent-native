@@ -34,7 +34,7 @@ function featureCounts() {
 export function reviewGrid(guide: Comparison, review: AppGuide) {
   if (review.table) return review.table;
   const grid = featureReport(guide.slug, review.id);
-  const { features } = review;
+  const features: Partial<AppGuide["features"]> = review.features;
   if (!grid || !features) return grid;
   const column = grid.apps.length;
   return {

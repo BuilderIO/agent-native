@@ -37,9 +37,13 @@ export const librecad: AppGuide = {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
       caption:
-        "The original DXF in LibreCAD. Zoom in on the room names to check how close they sit to walls and fixtures. Drawing © 2026 floorplan-suite contributors, MIT license.",
-      source:
-        "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
+        "The original DXF in LibreCAD. Zoom in on the room names to check how close they sit to walls and fixtures.",
+      credit: {
+        text: "Drawing © 2026 floorplan-suite contributors, MIT license",
+        href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
+        license:
+          "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
+      },
     },
     {
       src: "/store-preview/guides/librecad-review/plan.webp",
@@ -47,23 +51,8 @@ export const librecad: AppGuide = {
       caption:
         "On our own River House plan we can switch off the furniture without redrawing any walls. Drawing by us, CC0.",
     },
-    {
-      src: "/store-preview/guides/librecad-review/import.webp",
-      alt: "LibreCAD’s DWG import error over an empty drawing area",
-      caption:
-        "LibreCAD warned us that DWG support was incomplete, then stopped here. This happened with older and newer drawings.",
-    },
-    {
-      src: "/store-preview/guides/librecad-review/office-plan-autocad.webp",
-      alt: "An office plan in AutoCAD for Mac with chairs selected in green beside the Detect palette",
-      caption:
-        "Autodesk’s picture of AutoCAD for Mac shows repeated chairs in an office plan. It’s a different drawing.",
-      source:
-        "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
-    },
   ],
-  originalLead:
-    "/store-preview/guides/librecad-review/office-plan-autocad.webp",
+  originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "Can I keep drawing from the keyboard?",
   body: "Press Space to type a command. If you use relative coordinates in AutoCAD, **the familiar @ still lets you measure from the last point**. We used it to draw the little notch for a key inside a hub. The command history on the right also shows measurements, though we had to scroll down to see the latest one.\n\nWatch the shortcuts. Lowercase “l” and “c” started a line and a circle. Typing tr started a circle tool when we wanted Trim. LibreCAD lists tm for Trim in the menu.",
   result:
@@ -94,7 +83,7 @@ export const librecad: AppGuide = {
         },
       ],
       credit: [
-        "Our own drawing, CC0.",
+        "Our own drawing, CC0. ",
         {
           text: "LibreCAD’s guide to linked blocks",
           href: "https://docs.librecad.org/en/latest/guides/blocks.html",
@@ -160,7 +149,7 @@ export const librecad: AppGuide = {
           text: "CC BY-SA 3.0",
           href: "https://creativecommons.org/licenses/by-sa/3.0/",
         },
-        "Shown on white with two layer colors changed.",
+        " · Shown on white with two layer colors changed.",
       ],
     },
   ],

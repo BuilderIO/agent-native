@@ -636,9 +636,10 @@ it.each(["capcut", "google-photos"])(
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
     // oracle-change: The opening picture is the first picture of the guide's first app.
     const guidePage = alternativesGuide(slug);
-    const heroSrc = new Map(Object.entries(guidePage?.apps ?? {}))
-      .get(slug === "capcut" ? "concat" : "immich")
-      ?.slides?.at(0)?.src;
+    const heroSrc =
+      guidePage?.apps[slug === "capcut" ? "concat" : "immich"]?.slides?.at(
+        0,
+      )?.src;
     assert.isDefined(heroSrc);
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
