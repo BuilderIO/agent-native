@@ -1241,7 +1241,8 @@ export function RunErrorRecoveryCard({
           {t("agentChat.recovery.newChatHint")}
         </CalloutText>
       )}
-      {retryHasUnavailableAttachment && !onStartSuccessor && (
+      {/* Retry may refer to a later prompt than the run that lost its lease. */}
+      {!leaseLost && retryHasUnavailableAttachment && (
         <CalloutText className="text-fg-muted">
           {t("agentChat.recovery.retryAttachmentUnavailable")}
         </CalloutText>

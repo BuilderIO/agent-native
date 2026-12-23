@@ -1197,6 +1197,10 @@ describe("AgentKitChat interactions", () => {
           );
         });
         expect(container.querySelector(".agentkit-run-failure")).not.toBeNull();
+        expect(container.textContent).toContain(
+          "Unsaved output may be missing.",
+        );
+        expect(container.textContent).not.toContain(error.message);
         expect(container.textContent).not.toContain("Continue");
         expect(continueRun).not.toHaveBeenCalled();
       } finally {

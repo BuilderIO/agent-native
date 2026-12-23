@@ -288,6 +288,28 @@ describe("run recovery surfaces", () => {
     window.history.replaceState(null, "", "/");
   });
 
+  it("omits a later prompt's retry hint when no successor is available", async () => {
+    const retry = vi.fn();
+    await act(async () =>
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message: "Unsaved output may be missing.",
+            errorCode: "aborted_execution_lease_lost",
+            recoverable: false,
+          }}
+          retryHasUnavailableAttachment
+          onRetry={retry}
+          onDismiss={vi.fn()}
+        />,
+      ),
+    );
+    expect(container.textContent).toContain("Unsaved output may be missing.");
+    expect(container.textContent).not.toContain("This request included a file");
+    expect(container.textContent).not.toContain("Continue");
+    expect(retry).not.toHaveBeenCalled();
+  });
+
   it.each([false, true])(
     "requires a successor click after lease loss even with an unrelated unavailable retry attachment (%s)",
     async (unavailable) => {
