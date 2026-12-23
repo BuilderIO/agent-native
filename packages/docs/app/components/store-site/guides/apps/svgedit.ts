@@ -109,10 +109,10 @@ export const svgedit: AppGuide = {
       images: [
         {
           label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/icon-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
           alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
-          width: 1194,
-          height: 824,
+          width: 2388,
+          height: 1648,
         },
       ],
       credit: [
@@ -121,7 +121,7 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
-        ". We changed the tent colors in SVG-Edit.",
+        " (public domain). We changed the tent colors in SVG-Edit.",
       ],
     },
     {
@@ -132,10 +132,10 @@ export const svgedit: AppGuide = {
       images: [
         {
           label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/code-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-source-svgedit.webp",
           alt: "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel",
-          width: 1194,
-          height: 824,
+          width: 2388,
+          height: 1648,
         },
       ],
       credit: [
@@ -144,7 +144,7 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
-        ". We changed the tent colors in SVG-Edit.",
+        " (public domain). We changed the tent colors in SVG-Edit.",
       ],
     },
   ],
