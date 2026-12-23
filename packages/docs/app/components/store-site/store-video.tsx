@@ -99,7 +99,7 @@ export function StoreVideo({
         loop
         preload="none"
         disablePictureInPicture
-        className="pointer-events-none absolute inset-0 size-full rounded-[inherit] bg-[var(--b-bg-raised)] object-contain opacity-0 data-playing:opacity-100"
+        className="pointer-events-none absolute inset-0 size-full rounded-[inherit] object-cover opacity-0 data-playing:opacity-100"
       />
       <button
         ref={button}
