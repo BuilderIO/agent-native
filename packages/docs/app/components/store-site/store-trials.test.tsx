@@ -25,32 +25,11 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-// oracle-change: The checked Acrobat and Word guides replaced their old exercises and practice files.
-it.each(["acrobat", "word"])(
+// oracle-change: The checked Acrobat, Word and Lightroom guides replaced their old exercises and practice files.
+it.each(["acrobat", "word", "lightroom"])(
   "leaves the old exercise off the %s guide, which has its own page file",
   (slug) => {
     const { container } = render(<StoreTrial slug={slug} />);
     expect(container.innerHTML).toBe("");
-  },
-);
-
-it.each(["lightroom"])(
-  "shows a concrete %s exercise with its own product capture",
-  (slug) => {
-    render(<StoreTrial slug={slug} />);
-    const src = screen.getByRole("img").getAttribute("src");
-    // oracle-change: The exercise now uses a guest capture and both original photos.
-    expect(src).toBe("/store-preview/samples/lightcraft-compare.png");
-    for (const frame of ["Upright shot", "Angled shot"]) {
-      const link = screen.getByRole("link", { name: new RegExp(frame) });
-      expect(link.hasAttribute("download")).toBe(true);
-      const file = readFileSync(
-        resolve("public", "." + link.getAttribute("href")),
-      );
-      expect(file.readUInt16BE(0)).toBe(0xffd8);
-    }
-    expect(readFileSync(resolve("public", "." + src)).length).toBeGreaterThan(
-      0,
-    );
   },
 );

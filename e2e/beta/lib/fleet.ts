@@ -13,6 +13,7 @@ export interface BetaSite {
   id: string;
   siteId: string;
   host: string;
+  redirectsTo?: string;
   e2e?: boolean;
 }
 
@@ -48,6 +49,7 @@ function readSites(): BetaSite[] {
       id: site.id,
       siteId: site.siteId,
       host: site.host,
+      redirectsTo: site.redirectsTo,
       e2e: site.e2e,
     };
   });
@@ -147,6 +149,10 @@ export function authenticatedEntryPath(site: BetaSite | string): string {
 
 export function productionHostFor(site: BetaSite): string {
   return site.host.replace(/^beta\./, "");
+}
+
+export function sendsPagesElsewhere(site: BetaSite): boolean {
+  return Boolean(site.redirectsTo);
 }
 
 export function isGoogleOnly(site: BetaSite | string): boolean {

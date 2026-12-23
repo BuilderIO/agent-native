@@ -14,6 +14,7 @@ import {
   reviewSections,
   reviewStudies,
 } from "./guides";
+import { highlightsFor } from "./guides/highlights";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -123,6 +124,10 @@ it.each(reviews)(
       `aria-label="Customize with mods · ${review.name}"`,
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    // The app’s icon is on the picture, not beside the mod’s name.
+    assert.isDefined(mods);
+    for (const title of mods.split("<h3").slice(1))
+      expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
     // oracle-change: The review explains mods in its own words.
     expect(html).toContain("Mods change how an app looks or works.");
@@ -133,7 +138,14 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
+    const prose = html
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&#x27;", "'")
+      .replaceAll("&quot;", '"')
+      // oracle-change: WordCraft's quote has arrows in it, which the page escapes.
+      .replaceAll("&gt;", ">")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&amp;", "&");
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
       : [];
@@ -145,6 +157,18 @@ it.each(reviews)(
     expect(html.indexOf("The good")).toBeLessThan(
       html.indexOf('id="interface"'),
     );
+    const quotes = highlightsFor(review.id);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
+    for (const { text, url } of quotes) {
+      expect(prose).toContain(text);
+      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(md).toContain(`(${url})`);
+    }
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
@@ -311,3 +335,10 @@ it.each(reviews)(
     }
   },
 );
+
+it("shows quotes only for an app with both a good one and a bad one", () => {
+  expect(highlightsFor("photocraft")).toHaveLength(6);
+  expect(highlightsFor("notecraft")).toEqual([]);
+  expect(highlightsFor("rustyfiles")).toEqual([]);
+  expect(highlightsFor("unknown")).toEqual([]);
+});
