@@ -102,13 +102,14 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MarkText looks like Typora’s free cousin: a white page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We haven’t opened it ourselves, so this comes from its maker’s guide and the people who use it.",
+          "MarkText looks like Typora’s free cousin: a white page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We’ve used it on Linux but not on a Mac, so much of this comes from its maker’s guide and the people who use it.",
         good: [
           "**You keep the part you like about Typora.** The # and * marks fade once you’ve typed them, and you can switch to the plain source when you need it.",
           "**It helps you concentrate.** Focus mode fades everything but the line you’re on. Typewriter mode keeps that line in the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
+          "**It dropped text from two of our 20 files.** We changed only the titles on Linux, but saving cut the ends off 212 table rows in one file, about 8,000 words, and two rows in the other. Both had the | sign inside a cell, which normally separates columns.",
           "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
           "**You can’t hand someone a Word file.** It saves to PDF and web pages, and that’s all. If an editor or teacher wants Word, you’ll need another app.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",

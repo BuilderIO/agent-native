@@ -67,8 +67,7 @@ export const brave: AppGuide = {
   },
   takeaway:
     "Switch if you like how Chrome works and dislike the ads. **It’s the smallest change with the biggest difference.**\n\nWait if your passwords all live in your Google Account and you haven’t moved them yet. Do that first.\n\nLook elsewhere if your work manages your browser, or if you want a new way to organize tabs. Zen is better at that.",
-  feedback:
-    "Brave’s grades cover features, user reports and development. Speed isn’t graded yet, so there’s no overall grade.",
+  feedback: "Brave’s grades cover features, user reports and development.",
   original: "google-chrome",
   studies: {},
   method: [

@@ -8,7 +8,23 @@ export const stackedit: AppGuide = {
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:
-    "StackEdit suits people who want to write a page of Markdown right now, on any computer. Keep Typora for anything long or anything you’d hate to lose.",
+    "StackEdit is a free Markdown editor in your browser that shows the finished page beside your text. See how it handles math, cloud storage and long documents, and why you should keep copies.",
+  intro:
+    "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
+  verdict: {
+    intro:
+      "StackEdit works well for a README, a blog post or a page of math that you’ll save somewhere else. **Don’t let it hold the only copy of anything you’d hate to lose.** Its last update was in May 2023, and it cuts long documents short.",
+    good: [
+      "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
+      "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
+      "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
+    ],
+    bad: [
+      "**It cut a novel short and didn’t tell us.** StackEdit keeps the first 250,000 characters of a document, roughly 44,000 words. Use another app for a thesis or a book.",
+      "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
+      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
+    ],
+  },
   edition: "Tested December 2026 · StackEdit 5.15.4 · In a browser, on a Mac",
   choice: "A free, open-source Markdown editor in your browser",
   reason:
@@ -65,7 +81,7 @@ export const stackedit: AppGuide = {
   takeaway:
     "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
   feedback:
-    "StackEdit has no overall grade yet, because its speed hasn’t been measured. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
+    "Much of what we read about StackEdit comes from its public list of bug reports, where people go when something breaks.",
   original: "typora",
   studies: {},
   stories: [
