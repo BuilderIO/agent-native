@@ -205,13 +205,13 @@ export const outlook: GuideData = {
   questions: [
     [
       "Will MailCraft work with my work account?",
-      "**Try signing in before you plan anything else.** Some companies block mail apps they haven’t approved, and an administrator has to allow MailCraft. If yours says no, no setting in MailCraft will get around it.",
+      "**Maybe, in the desktop app.** Try signing in there before you plan anything else. Some companies block mail apps they haven’t approved, and an administrator has to allow MailCraft. If yours says no, no setting in MailCraft will get around it.",
       "MailCraft’s account setup",
       "https://github.com/UCSLabs/mailcraft",
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Yes.** MailCraft imports .pst files. Mail that’s still on the server comes down when you connect the account, so you only need the file for mail stored on your computer.",
+      "**Yes, in the desktop app.** It imports .pst files. Mail that’s still on the server comes down when you connect the account, so you only need the file for mail stored on your computer.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],
@@ -235,7 +235,7 @@ export const outlook: GuideData = {
     ],
   ],
   takeaway:
-    "**Try MailCraft if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve MailCraft.",
+    "**Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve MailCraft.",
   method:
-    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used MailCraft’s browser version with its sample mailbox. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
+    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used the browser version of 0.18.0 with its sample mailbox. The edition in our Store is 0.17.1, and it can’t open .pst files or connect to Microsoft 365. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
 };
