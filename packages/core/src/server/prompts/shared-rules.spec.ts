@@ -74,7 +74,7 @@ describe("shared framework prompt rules", () => {
       expect(rule).toContain("never guess");
       expect(rule).toContain("change nothing yet");
       expect(rule).toContain("<uploaded-text-file>");
-      expect(rule).toContain("<attachment ...>");
+      expect(rule).toContain("<attachment>");
       expect(rule).toContain("before or after");
     }
     expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");

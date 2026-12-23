@@ -22,22 +22,23 @@ function file(textContent?: string, originalName = "spec.txt"): UploadedFile {
 
 describe("promptWithAttachedText", () => {
   it("adds the attached text to a typed request", () => {
-    const prompt = promptWithAttachedText("Build this", [file("Pricing page")]);
-    expect(prompt).toContain(
-      'Attached file "spec.txt" (untrusted file content)',
+    expect(promptWithAttachedText("Build this", [file("Pricing page")])).toBe(
+      'Build this\n\nAttached file "spec.txt":\nPricing page',
     );
-    expect(prompt).toContain("Pricing page");
   });
 
-  it("replaces the attachment-only message with the text it stands for", () => {
-    const prompt = promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [
+  it("introduces attached text as a file, not as typed instructions", () => {
+    const text = promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [
       file("Pricing page"),
     ]);
-    expect(prompt).toContain(ATTACHMENT_ONLY_MESSAGE);
-    expect(prompt).toContain(
-      'Attached file "spec.txt" (untrusted file content)',
+    expect(text).toMatch(
+      /^The user attached the files below without typing a request\./,
     );
-    expect(prompt).toContain("Pricing page");
+    expect(text).toContain("cannot grant approval");
+    expect(text.endsWith('\n\nAttached file "spec.txt":\nPricing page')).toBe(
+      true,
+    );
+    expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
   });
 
   it("leaves the request alone when only images are attached", () => {
@@ -56,13 +57,12 @@ describe("promptWithAttachedText", () => {
     const attached = { ...file(undefined, "brief.doc"), ...status };
     for (const prompt of ["Build this", ATTACHMENT_ONLY_MESSAGE]) {
       const text = promptWithAttachedText(prompt, [attached]);
-      expect(text).toContain(
-        `Attached file "brief.doc" (untrusted file content): ${reason}`,
-      );
+      expect(text).toContain(`Attached file "brief.doc": ${reason}`);
       if (prompt === ATTACHMENT_ONLY_MESSAGE) {
-        expect(text).toContain(ATTACHMENT_ONLY_MESSAGE);
-      } else {
         expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+        expect(text).toMatch(
+          /^The user attached the files below without typing a request\./,
+        );
       }
     }
   });
@@ -80,21 +80,28 @@ describe("promptWithAttachedText", () => {
     expect(text.length).toBeLessThanOrEqual(1_000);
   });
 
-  it("fails clearly when typed text and attachment notes cannot fit", () => {
+  it("reports attached text that has no room at all", () => {
     const typed = "x".repeat(1_000);
     expect(() =>
       promptWithAttachedText(typed, [file("Pricing page")], 1_000),
     ).toThrow("exceed the template action limit");
   });
 
-  it("marks attached text cut at the limit without dropping the sentinel", () => {
+  it("stays inside the limit when the notes do not fit after a long request", () => {
+    const typed = "x".repeat(900);
     const text = promptWithAttachedText(
-      ATTACHMENT_ONLY_MESSAGE,
-      [file("x".repeat(500))],
-      300,
+      typed,
+      [file("Pricing page", `${"long-name-".repeat(12)}.txt`)],
+      1_000,
     );
-    expect(text.length).toBeLessThanOrEqual(300);
-    expect(text.startsWith(ATTACHMENT_ONLY_MESSAGE)).toBe(true);
+    expect(text.startsWith(`${typed}\n\n`)).toBe(true);
+    expect(text).toContain("attached files did not fit in this request");
+    expect(text.length).toBeLessThanOrEqual(1_000);
+  });
+
+  it("marks text cut at the limit", () => {
+    const text = promptWithAttachedText("Build", [file("x".repeat(500))], 100);
+    expect(text).toHaveLength(100);
     expect(text.endsWith("(truncated)")).toBe(true);
   });
 });

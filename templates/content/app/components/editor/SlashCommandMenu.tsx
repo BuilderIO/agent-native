@@ -1112,7 +1112,11 @@ export function SlashCommandMenu({
           engine: options.engine,
           effort: options.effort,
           message,
-          context: `The user is asking you to generate content for their document (id: ${documentId}). Use the update-document action to write the generated markdown content. Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
+          context: `${
+            message === ATTACHMENT_ONLY_MESSAGE
+              ? `The user attached files from the Generate prompt of their document (id: ${documentId}) without typing a request. Only if the attached text is a task asking for document content, use the update-document action to write the generated markdown content. If it is reference material or unclear, summarize it, ask what they want, and leave the document unchanged.`
+              : `The user is asking you to generate content for their document (id: ${documentId}). Use the update-document action to write the generated markdown content.`
+          } Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
           submit: true,
         });
       });

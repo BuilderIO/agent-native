@@ -1417,12 +1417,17 @@ describe("PromptPopover submit failure recovery", () => {
 
       await act(async () => {
         await Promise.resolve(
-          mockComposer.current?.onSubmit(ATTACHMENT_ONLY_MESSAGE, [], [], {}),
+          mockComposer.current?.onSubmit(
+            ATTACHMENT_ONLY_MESSAGE,
+            [new File(["brief"], "brief.pdf", { type: "application/pdf" })],
+            [],
+            {},
+          ),
         ).catch(() => {});
       });
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
-      const composer = container!.querySelector(
+      const composer = container?.querySelector(
         '[data-testid="prompt-composer"]',
       );
       expect(composer?.getAttribute("data-initial-text")).toBe("");

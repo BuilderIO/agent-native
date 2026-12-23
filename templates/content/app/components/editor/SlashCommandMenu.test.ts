@@ -395,7 +395,10 @@ describe("generate command affordances", () => {
         ],
         submit: true,
       });
-      expect(agentChat.send.mock.calls[0]?.[0].context).toContain("doc-1");
+      const context = agentChat.send.mock.calls[0]?.[0].context;
+      expect(context).toContain("doc-1");
+      expect(context).toContain("Only if the attached text is a task");
+      expect(context).toContain("leave the document unchanged");
       agentChat.composerPrompt = "  outline the launch  ";
       agentChat.composerFiles = [];
     } finally {

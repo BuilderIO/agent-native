@@ -32,7 +32,10 @@ import {
   ATTACHMENT_ONLY_DIRECTIVE,
   ATTACHMENT_ONLY_MESSAGE,
 } from "@/lib/attachment-only-generation";
-import { designGenerationDirectives } from "@/pages/design-editor/generation-prompt-directives";
+import {
+  designGenerationDirectives,
+  designTemplateRefinementDirectives,
+} from "@/pages/design-editor/generation-prompt-directives";
 
 import { runStartRetryGeneration } from "./start-retry-generation";
 
@@ -293,6 +296,24 @@ describe("runStartRetryGeneration attachment-only retry", () => {
     for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
       expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
     }
+  });
+
+  it("keeps the template rules when a template copy was started from a file alone", async () => {
+    vi.mocked(designTemplateRefinementDirectives).mockReturnValueOnce([
+      "Keep the template's locked layers.",
+    ]);
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: ATTACHMENT_ONLY_MESSAGE, files, templateId: "template-1" },
+      2,
+      "manual",
+    );
+
+    const [, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(context).toContain("Keep the template's locked layers.");
   });
 
   it("keeps typed text as the request when a file is attached", async () => {

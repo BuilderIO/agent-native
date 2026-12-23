@@ -52,6 +52,7 @@ import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
 import {
   designGenerationDirectives,
   designIntakeQuestionDirectives,
+  designTemplateRefinementDirectives,
 } from "@/pages/design-editor/generation-prompt-directives";
 
 import { runStartRetryGeneration } from "../commands/start-retry-generation.js";
@@ -156,6 +157,25 @@ describe("runResumePendingGeneration", () => {
     expect(args.setGenerationChatTabId).toHaveBeenCalledWith("run-tab");
     expect(args.setHasPendingGeneration).toHaveBeenCalledWith(true);
     expect(args.trackAgentGeneration).not.toHaveBeenCalled();
+  });
+
+  it("keeps the template rules when a template copy was started from a file alone", async () => {
+    vi.mocked(designTemplateRefinementDirectives).mockReturnValueOnce([
+      "Keep the template's locked layers.",
+    ]);
+    mocks.readPendingGeneration.mockReturnValue({
+      templateId: "template-1",
+      files: [{ originalName: "brief.txt", type: "text/plain" }],
+    });
+    const args = createArgs();
+
+    runResumePendingGeneration(args);
+
+    await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
+    const [, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(context).toContain("attached a file with no typed request");
+    expect(context).toContain("Keep the template's locked layers.");
+    expect(designIntakeQuestionDirectives).not.toHaveBeenCalled();
   });
 
   it("shows invalid canvas dimensions instead of leaving a blank pending design", async () => {
