@@ -132,7 +132,7 @@ export const superhuman: GuideData = {
         id: "share",
         name: "Share a conversation and comment on it",
         values: ["verified", "partial"],
-        note: "In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. We saw a comment box on the shared page but didn’t post anything. You can share a draft without turning it on, but if it’s a reply, the link shows the whole conversation, including email addresses.",
+        note: "In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. We saw a comment box on the shared page but didn’t post anything. You can share a draft without turning it on. When we tried it on the web on December 22, 2026, a link to a draft reply also showed the earlier messages and an email address.",
         sources: ["https://superhuman.com/plans/mail", ""],
         tested: [1],
       },
