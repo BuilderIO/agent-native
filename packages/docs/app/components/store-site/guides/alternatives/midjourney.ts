@@ -132,7 +132,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       intro:
         "A free app for making pictures, video and sound with AI on your own computer, where you connect each step yourself.",
       unique:
-        "Every picture remembers how it was made. **Drag one back into ComfyUI and the whole recipe opens again**, ready to change.",
+        "A PNG from ComfyUI can remember how it was made. **Drag it back into ComfyUI and the whole recipe opens again**, ready to change.",
       good: "You choose the model, and there are many free ones. Once a recipe works, you can run it on a hundred product photos and change only the part you want to change. It works without an internet connection, so **private work stays on your computer.**",
       bad: "The first hour is hard. You'll meet a canvas of connected boxes, download a model of several gigabytes and learn new words. **A slow computer or too little memory will spoil the fun.**",
       slides: [
