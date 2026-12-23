@@ -122,7 +122,7 @@ See the [LibreOffice replay and 60 results](libreoffice/README.md) and [GenOffic
 
 The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) has the current rules for every grade, for Overall and for places in the ranking. These notes cover only what it leaves out.
 
-- **Customization.** A means you can edit the app source, B means documented extensions, scripting or APIs and C means settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
+- **Customization.** “Full source” means you can edit the app’s source code. “Extensions” covers documented extensions, scripting or APIs. “Settings” covers settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
 - **User feedback.** An app with 20 or more checked reports but no letter shows a plain count, such as “45 of 74 positive”, and says why it has no grade. Reports describe the people who wrote them. They cannot establish what percentage of customers are happy.
 

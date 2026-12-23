@@ -434,7 +434,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "We’re still testing speed, and too few apps have a grade to count it."
       : undefined,
-    `An app needs a features grade to get a score, and a grade in ${everyCategory(left)} to get a letter. Until then its score says “so far”. We hold back the score of an app we make until every grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C.`,
+    `An app needs a features grade to get a score, and a grade in ${everyCategory(left)} to get a letter. Until then its score says “so far”. We hold back the score of an app we make until every grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
