@@ -27,7 +27,6 @@ import { featureReport } from "../components/store-site/store-photo-report-data"
 import {
   comparesFiles,
   featureScore,
-  speedGrades,
 } from "../components/store-site/store-scoring";
 import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 
@@ -188,6 +187,12 @@ const groups = {
   ],
 };
 
+/**
+ * The guides whose timings meet the standard on the method page, by slug. Every
+ * app timed there gets a Performance grade, and the column comes with it.
+ */
+const speedGraded = new Set<string>(ranking.speedGrades);
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -204,6 +209,8 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     guide.slug,
     fieldwork?.additionalTrials,
   );
+  const speed = (ratio: number | null | undefined) =>
+    ratio && speedGraded.has(guide.slug) ? 100 / ratio : null;
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const ratio = ratios[index];
@@ -226,7 +233,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
-        performance: speedGrades && ratio ? 100 / ratio : null,
+        performance: speed(ratio),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         reports: feedback.total,
@@ -237,7 +244,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
     features: originalFeatures,
-    performance: speedGrades && ratio ? 100 / ratio : null,
+    performance: speed(ratio),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,

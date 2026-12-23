@@ -91,8 +91,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  // oracle-change: The grade now covers four tasks, including saving and blur.
-  expect(html).toContain("opening, saving and exporting a 340 MB PSD");
+  // oracle-change: The timings show without a grade, so the line starts with the tasks.
+  expect(html).toContain("Opening, saving and exporting a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");

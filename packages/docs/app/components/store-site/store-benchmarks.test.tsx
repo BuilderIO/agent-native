@@ -63,9 +63,10 @@ it.each([390, 1440])(
         "/apps/reviews/brave/",
       ],
       [
-        /^SolidCraft · /,
-        /^SolidCraft Compared with SolidWorks$/,
-        "/apps/alternatives/solidworks/#score-solidcraft",
+        // oracle-change: SolidCraft now has a review, so the example without one is LibreOffice Writer.
+        /^LibreOffice Writer · /,
+        /^LibreOffice Writer Compared with Microsoft Word$/,
+        "/apps/alternatives/word/#score-libreoffice-writer",
       ],
       [
         // PhotoCraft is outside the top twelve, so it has only a row.
@@ -197,7 +198,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   // A letter means every grade that counts is in.
   for (const { row } of placed.filter(({ complete }) => complete))
     expect(row.score).toMatch(/^[A-D][\d.]+$/);
-  for (const { app, average, missing, row } of placed.filter(
+  for (const { app, average, waiting, row } of placed.filter(
     ({ complete }) => !complete,
   )) {
     expect(row.score).toContain(display(average) + " so far");
@@ -208,7 +209,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     const panel = document.getElementById(
       link.getAttribute("aria-controls") ?? "",
     );
-    for (const name of missing)
+    for (const name of waiting)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }
   expect(text).toContain("Scores marked “so far” use only the grades we have.");

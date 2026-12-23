@@ -20,12 +20,7 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
-  "fileTestInProgress": [
-    "zettlr",
-    "musescore",
-    "openpencil",
-    "hyperframes"
-  ],
+  "fileTestInProgress": ["zettlr", "musescore", "openpencil", "hyperframes"],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
     "notecraft": "We haven’t found a way to reopen an edited section in OneNote.",
@@ -50,5 +45,6 @@
       "category": "editors",
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
-  ]
+  ],
+  "speedGrades": []
 }
