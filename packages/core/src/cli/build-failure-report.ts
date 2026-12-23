@@ -1,4 +1,5 @@
 import type { EventEmitter } from "node:events";
+import { constants } from "node:os";
 
 import {
   KnownCliError,
@@ -102,8 +103,8 @@ export function classifyBuildOutput(output: {
 
 /**
  * The error and context for a build step that exited non-zero. The message
- * names only the step: the template is a tag, so one failing step is one issue
- * instead of one per template. The step's output stays on the machine, because
+ * names only the step: the template is a tag, so each recognized signal
+ * groups across templates. The step's output stays on the machine, because
  * build logs hold paths, project names and secrets.
  */
 export function buildStepFailureReport(input: BuildStepFailureInput): {
@@ -122,6 +123,9 @@ export function buildStepFailureReport(input: BuildStepFailureInput): {
       "build-step",
       input.label,
       input.signal ? "signal" : "failed",
+      ...(input.signal && Object.hasOwn(constants.signals, input.signal)
+        ? [input.signal]
+        : []),
     ],
     tags: {
       source: "build-step",
