@@ -3,6 +3,7 @@ import { useState } from "react";
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
+import { releaseMonths } from "./store-development";
 import { Grade, display } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
@@ -12,6 +13,7 @@ import {
   notCounted,
   notGraded,
   rankApps,
+  rankingFields,
   rankingNote,
   unrankedNote,
   waitingFor,
@@ -32,7 +34,9 @@ const text = {
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
-  top: "The first {{n}} of {{total}}",
+  top: "Showing {{n}} of {{total}} ranked apps",
+  few: "{{n}} of {{total}} apps have a score with these weights.",
+  none: "None of these apps has a grade in the categories you gave weight to.",
   rank: "Rank",
   app: "App",
   score: "Score",
@@ -41,9 +45,11 @@ const text = {
   testing: "File test in progress",
   apart: "Not counted yet",
   compared: "Compared with ",
-  average: "This score averages the grades it has.",
+  average: "This score is a weighted average of its other grades that count.",
+  months: "Months with a release",
   open: "See its grades",
 };
+const development = "Development";
 /** How many apps the chart has room for. */
 const charted = 12;
 /** The grades that count come first, then the ones beside them. */
@@ -116,12 +122,17 @@ export function Ranking({
   };
   const ranked = result.ranked.map(listed);
   const testing = result.testing.map((row) => listed({ ...row, rank: null }));
-  // A grade that doesn’t count gets its column with the first app that has one.
-  const columns = everyColumn.filter(
-    ({ i, apart }) =>
-      !apart || [...ranked, ...testing].some(({ values }) => values[i] != null),
-  );
-  const top = ranked.filter(({ rank }) => rank !== null).slice(0, charted);
+  const fields = rankingFields(result);
+  const columns = everyColumn.filter(({ field }) => fields.includes(field));
+  const scored = ranked.filter(({ rank }) => rank !== null);
+  const top = scored.slice(0, charted);
+  const caption = !scored.length
+    ? text.none
+    : scored.length > top.length
+      ? text.top.replace("{{total}}", String(scored.length))
+      : scored.length < ranked.length
+        ? text.few.replace("{{total}}", String(ranked.length))
+        : undefined;
   return (
     <section className={rule + " pt-6"}>
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
@@ -199,11 +210,9 @@ export function Ranking({
               ))}
             </div>
           )}
-          {ranked.length > top.length && (
+          {ranked.length > 0 && caption && (
             <p className={fine + " mt-4 mb-0"}>
-              {text.top
-                .replace("{{n}}", String(top.length))
-                .replace("{{total}}", String(ranked.length))}
+              {caption.replace("{{n}}", String(top.length))}
             </p>
           )}
         </div>
@@ -282,8 +291,10 @@ export function Ranking({
                   className={head + " hidden ps-3 text-end lg:table-cell"}
                 >
                   {field}
-                  {apart && (
-                    <span className="block font-normal">{text.apart}</span>
+                  {(apart || field === development) && (
+                    <span className="block font-normal">
+                      {apart ? text.apart : text.months}
+                    </span>
                   )}
                 </th>
               ))}
@@ -357,7 +368,8 @@ function Row({
                   const value = r.values[i] ?? null;
                   return apart || value === null ? null : (
                     <span key={field} className="flex items-baseline gap-1.5">
-                      {field} <Grade value={value} />
+                      {field} <Grade value={value} />{" "}
+                      {field === development && releaseMonths(r.project)}
                     </span>
                   );
                 })}
@@ -419,7 +431,14 @@ function Row({
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
             {value !== null ? (
-              <Grade value={value} />
+              <>
+                <Grade value={value} />
+                {field === development && (
+                  <span className={"block whitespace-nowrap " + fine}>
+                    {releaseMonths(r.project)}
+                  </span>
+                )}
+              </>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
             ) : (

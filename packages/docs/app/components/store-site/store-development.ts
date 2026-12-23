@@ -98,6 +98,14 @@ export function newSince({ releases }: ProductDevelopment) {
   return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
 }
 
+/** How many of the months behind a grade had a release, such as "1 of 1 month". */
+export function releaseMonths(project: ProductDevelopment | undefined) {
+  if (!project?.releases || project.score === null) return;
+  const { counted, released, unknown = 0 } = project.releases;
+  const known = counted - unknown;
+  return `${released} of ${known} ${known === 1 ? "month" : "months"}`;
+}
+
 const releaseNotes: Partial<Record<string, string>> = {
   Photoshop:
     "Adobe calls 27.11 its September release, but it came out on October 5.",

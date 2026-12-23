@@ -413,7 +413,8 @@ it("can leave categories out of the overall grade with one setting", () => {
     "No overall grade yet. PhotoCraft needs speed tests.",
   );
   expect(weightsText([])).toMatch(
-    /^Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets an overall grade once it has a grade in every category that applies\./,
+    // oracle-change: Extension support counts under Features, so only files are named here.
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets an overall grade once it has a grade in every category that applies\./,
   );
 });
 
@@ -434,7 +435,8 @@ it("shows performance and user feedback beside the overall grade, not as a share
   expect(text("Development")).not.toContain("overall grade");
   // oracle-change: Performance no longer counts toward Overall either.
   expect(weightsText()).toMatch(
-    /^Features count for 57%, file or extension compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
+    // oracle-change: Extension support counts under Features, so only files are named here.
+    /^Features count for 57%, file compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
   );
   expect(methodologyMarkdown()).not.toMatch(
     /(User feedback|Performance) · \d+%/,

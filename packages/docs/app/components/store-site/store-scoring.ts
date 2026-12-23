@@ -227,10 +227,27 @@ export function rankApps(
     ungraded: others
       .filter((row) => row.features === null)
       .map((row) => row.app),
-    testing,
+    // A row on hold shows only the grades that count.
+    testing: testing.map((row) => ({
+      ...row,
+      values: row.values.map((value, i) =>
+        notCounted.includes(benchmarkFields[i] ?? "") ? null : value,
+      ),
+    })),
     own: own.map((row) => row.app),
   };
 }
+
+/** A grade that doesn’t count gets its column with the first app that has one. */
+export const rankingFields = ({
+  ranked,
+  testing,
+}: Pick<ReturnType<typeof rankApps>, "ranked" | "testing">) =>
+  benchmarkFields.filter(
+    (field, i) =>
+      !notCounted.includes(field) ||
+      [...ranked, ...testing].some(({ values }) => values[i] != null),
+  );
 
 export type OriginalScores = {
   feedbackGap?: FeedbackGap | undefined;
@@ -339,7 +356,7 @@ export function weightsText(left = notCounted) {
   const weights = overallWeights(left);
   const counted = benchmarkFields.flatMap((field, i) => {
     const weight = weights[i];
-    const name = i === 1 ? "file or extension compatibility" : field;
+    const name = i === 1 ? "file compatibility" : field;
     return weight === undefined
       ? []
       : [name.toLowerCase() + " for " + Math.round(weight) + "%"];

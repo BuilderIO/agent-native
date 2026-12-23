@@ -44,9 +44,11 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. A PSD has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right. We don’t grade .fig files yet. Being able to read a file earns nothing by itself. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
+          "Only work files you can move between apps count here. Every app gets the same files. We make a small edit in each one and save a copy. A file passes if it looks right in the app, the original opens the copy with the edit in place, and the copy looks right there too. The grade is the share that pass. For Photoshop the files are PSDs. For Excel they’re 20 workbooks, where we change one cell and Excel has to open the copy without asking to repair it. For video editors they’re projects and the timeline formats other editors export, such as XML, EDL and OpenTimelineIO. An app gets 0 when it has no way to open the files and its maker’s own pages agree. An app that could open them but hasn’t been tested has no grade. We don’t grade .fig files yet. Extension support counts under Features. For VS Code (OSS), we also look up the extensions three projects recommend in Open VSX, but that’s background information. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
+          ["Workbook tests", "/apps/alternatives/excel/#file-compatibility"],
+          ["Shotcut tests", "/apps/reviews/shotcut/#file-compatibility"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
           ["Extension catalog checks", evidence + "editors/catalog/README.md"],
         ],
@@ -96,13 +98,13 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no files or extensions to compare, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
       },
       {
         topic: "Places in the ranking",
         explanation:
-          "Every app with a features grade has a place. When a grade is missing, the score averages the others and says “so far”, and there’s no letter until every grade that applies is in. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. At the same score, a complete grade comes before one “so far”. We make some of these apps, so we rank ours only once every grade is in.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page names the apps we leave out and says why. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],
