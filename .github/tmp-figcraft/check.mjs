@@ -19,6 +19,8 @@ import { basename, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { inflateSync } from "node:zlib";
 
+import { generateNotices } from "./notices.mjs";
+
 const mod = "figcraft-explode-layers";
 const modCommand = "view.explodeLayers";
 assert.equal(process.env.GITHUB_ACTIONS, "true");
@@ -949,26 +951,55 @@ try {
     checkExplodeLayers(first.launch[0]),
   );
 
-  // Archive the already-built, verified My FigCraft.app before reclaiming its worktree
-  // (no second build). Only uploaded by the workflow if the entire job succeeds.
-  await step("package verified My FigCraft.app", () => {
+  // Archive the already-built, verified My FigCraft.app with all required license texts and
+  // third-party notices right beside the app (no second build). Only uploaded if the job succeeds.
+  await step("package verified My FigCraft.app with notices", () => {
     const appDir = join(first.cwd, "target/My FigCraft.app");
     assert(existsSync(appDir), `Missing app bundle at ${appDir}`);
+    const stageRoot = join(tmp, "app-bundle-stage");
+    const stageDir = join(stageRoot, "My-FigCraft");
+    rmSync(stageRoot, { recursive: true, force: true });
+    mkdirSync(stageDir, { recursive: true });
     mkdirSync(appBundleOut, { recursive: true });
-    const zipPath = join(appBundleOut, "My-FigCraft.zip");
-    run("ditto", "-c", "-k", "--keepParent", appDir, zipPath);
-    const bytes = statSync(zipPath).size;
-    const mib = Number((bytes / 1024 ** 2).toFixed(2));
-    assert(
-      bytes > 1024 * 1024 && bytes <= 400 * 1024 ** 2,
-      `Unexpected My-FigCraft.zip size: ${mib} MiB`,
-    );
-    const digest = sha256(readFileSync(zipPath));
-    writeFileSync(
-      join(appBundleOut, "My-FigCraft.zip.sha256"),
-      `${digest}  My-FigCraft.zip\n`,
-    );
-    console.log("Packaged My-FigCraft.zip:", { bytes, mib, sha256: digest });
+    try {
+      // Preserve signature, metadata, and symlinks inside the app bundle.
+      run("ditto", appDir, join(stageDir, "My FigCraft.app"));
+      const patchSha = sha256(
+        readFileSync(
+          resolve("mods/figcraft/figcraft-explode-layers/changes.patch"),
+        ),
+      );
+      const summary = generateNotices({
+        cwd: first.cwd,
+        outDir: stageDir,
+        platform: "aarch64-apple-darwin",
+        rootPackage: "figcraft",
+        patchSha,
+        summaryPath: join(out, "notices-summary.json"),
+      });
+      const zipPath = join(appBundleOut, "My-FigCraft.zip");
+      run("ditto", "-c", "-k", "--keepParent", stageDir, zipPath);
+      const bytes = statSync(zipPath).size;
+      const mib = Number((bytes / 1024 ** 2).toFixed(2));
+      assert(
+        bytes > 1024 * 1024 && bytes <= 400 * 1024 ** 2,
+        `Unexpected My-FigCraft.zip size: ${mib} MiB`,
+      );
+      const digest = sha256(readFileSync(zipPath));
+      writeFileSync(
+        join(appBundleOut, "My-FigCraft.zip.sha256"),
+        `${digest}  My-FigCraft.zip\n`,
+      );
+      console.log("Packaged My-FigCraft.zip:", {
+        bytes,
+        mib,
+        sha256: digest,
+        linkedCrates: summary.totalCrates,
+        noticesBytes: summary.noticesBytes,
+      });
+    } finally {
+      rmSync(stageRoot, { recursive: true, force: true });
+    }
   });
 
   await step("remove", () =>
