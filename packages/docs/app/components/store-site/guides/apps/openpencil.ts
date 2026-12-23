@@ -50,8 +50,11 @@ export const openpencil: AppGuide = {
       height: 1800,
       alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
       caption:
-        "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides. The yellow bar is there because our Mac didn’t have some of the design’s fonts, so OpenPencil replaced them.",
-      credit: { ...wallet, license: "CC BY 4.0" },
+        "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides.",
+      credit: {
+        ...wallet,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: img + "text-openpencil.webp",
@@ -59,8 +62,11 @@ export const openpencil: AppGuide = {
       height: 1800,
       alt: "A line of text selected on a digital wallet page in OpenPencil, with its font, size and spacing on the right",
       caption:
-        "Select some text in OpenPencil’s Mac app and its font, size and spacing appear on the right. Some of the design’s fonts were replaced on our Mac, which is what the yellow bar says.",
-      credit: { ...wallet, license: "CC BY 4.0" },
+        "Select some text in OpenPencil’s Mac app and its font, size and spacing appear on the right.",
+      credit: {
+        ...wallet,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
   ],
   headline: "How does OpenPencil feel next to Figma?",

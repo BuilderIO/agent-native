@@ -39,7 +39,7 @@ export const texturecraft: AppGuide = {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
       caption:
-        "TextureCraft 0.7.4 on Mac, with the model and flat texture side by side. We built the layers with its command-line tool.",
+        "A camera in TextureCraft on Mac, with its flat texture beside it and its layers on the right.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",
@@ -72,7 +72,7 @@ export const texturecraft: AppGuide = {
       height: 1000,
       alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
       caption:
-        "We rendered the leather strap, enamel and worn metal with TextureCraft’s command-line tool.",
+        "A finished render from TextureCraft, with a leather strap, black enamel and worn metal.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",
@@ -83,7 +83,7 @@ export const texturecraft: AppGuide = {
       src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
       caption:
-        "The camera in TextureCraft’s desktop baking view. We baked the maps with its command-line tool.",
+        "The camera in TextureCraft’s baking view, with the maps you can bake listed on the left.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",

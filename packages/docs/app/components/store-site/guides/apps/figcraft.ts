@@ -57,7 +57,10 @@ export const figcraft: AppGuide = {
       alt: "A heading selected in FigCraft’s developer view, with its size, font, color and CSS",
       caption:
         "The developer view in FigCraft’s web version lists a layer’s size, font and color, with code to copy. The pink bands are the design’s own column guides.",
-      credit: { ...wallet, license: "CC BY 4.0" },
+      credit: {
+        ...wallet,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: img + "flickclean-figcraft.webp",
@@ -69,7 +72,7 @@ export const figcraft: AppGuide = {
       credit: {
         text: "FlickClean by Olivier Lüthy",
         href: "https://github.com/olivierluethy/FlickClean-Docu",
-        license: "MIT",
+        license: "https://spdx.org/licenses/MIT.html",
       },
     },
   ],

@@ -104,7 +104,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
           alt: "A robotic hand with named components in SolidCraft’s web version",
           caption:
-            "SolidCraft’s web version kept the names and colors but warned that five faces were missing.",
+            "A robotic hand in SolidCraft’s web version, with its named parts listed on the left.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -115,7 +115,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/section-solidcraft.webp",
           alt: "A section through the robotic hand in SolidCraft’s web version showing the hollow forearm and the parts inside the fingers",
           caption:
-            "SolidCraft’s web version opened a robotic hand from a STEP file with its parts named and let us cut it open to see inside.",
+            "The hand cut open in SolidCraft’s web version, showing the hollow forearm and the parts inside the fingers.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -137,7 +137,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/clearance-solidcraft.webp",
           alt: "SolidCraft’s web version lists pairs of hand components it could not check",
           caption:
-            "SolidCraft’s web version skipped 33 pairs in the overlap check.",
+            "The overlap check in SolidCraft’s web version lists the gaps between parts, and the pairs it couldn’t check.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -148,7 +148,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/resized-solidcraft.webp",
           alt: "The longer sample enclosure with rounded corners in SolidCraft’s web version",
           caption:
-            "We lengthened SolidCraft’s sample enclosure in the web version. The lip and rounded corners followed.",
+            "An enclosure with rounded corners in SolidCraft’s web version, based on one of its sample designs.",
         },
       ],
       review: {
@@ -216,7 +216,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/carrier-freecad.webp",
           alt: "A FreeCAD carrier with rounded corners, a recessed pocket and two threaded holes",
           caption:
-            "We changed the thickness in FreeCAD on Linux. The pocket and both threaded holes stayed in place.",
+            "A carrier plate in FreeCAD on Linux, with a recessed pocket and two threaded holes.",
         },
         {
           src: "/store-preview/guides/solidworks/toolpath-freecad.webp",
@@ -228,19 +228,19 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/exploded-freecad.webp",
           alt: "Four guide pins pulled out of a bracket in FreeCAD’s exploded view",
           caption:
-            "In FreeCAD on Linux, we reopened the assembly with its source parts open and separated the pins again.",
+            "An exploded view in FreeCAD on Linux pulls the pins out of a bracket to show how it fits together.",
         },
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
           caption:
-            "FreeCAD on Linux unfolded this bracket after we installed the SheetMetal add-on manually.",
+            "A bent bracket beside its flat pattern in FreeCAD on Linux. This uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
           caption:
-            "FreeCAD on a Mac opened the same STEP file with named parts.",
+            "The robotic hand in FreeCAD on a Mac, with its named parts listed on the left.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -333,7 +333,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     {
       text: "Robotic hand SW-RH5 by Schutawill – schutawill.com",
       href: "https://www.schutawill.com/en/library/",
-      license: "CC BY 4.0",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
 };

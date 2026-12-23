@@ -40,7 +40,7 @@ export const solidcraft: AppGuide = {
       src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
       alt: "A robotic hand made of many parts, open in SolidCraft’s web version",
       caption:
-        "SolidCraft’s web version listed the parts by name but warned that five faces were missing.",
+        "A robotic hand in SolidCraft’s web version, with its named parts listed on the left.",
       credit: {
         text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
         href: "https://www.schutawill.com/en/library/",
