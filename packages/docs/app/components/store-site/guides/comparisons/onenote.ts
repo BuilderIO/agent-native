@@ -27,7 +27,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
-        note: "NoteCraft’s import tool converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked. AFFiNE’s importer is experimental and needs its desktop app. We haven’t tried it.",
+        note: "On a Mac, NoteCraft’s import tool converted all five notebooks we gave it. Pen marks sat about two lines too high on both pages we checked. AFFiNE’s desktop importer is experimental. We haven’t tried it.",
         tested: [1],
       },
       {
@@ -39,7 +39,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
         ],
-        note: "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft, every page is already an ordinary file. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
+        note: "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft’s desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
         tested: [1],
       },
       {
@@ -96,7 +96,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/download",
         ],
-        note: "Some people say OneNote’s iPad app does less than the one for a computer. NoteCraft has an Android test version and nothing for iPhone or iPad.",
+        note: "NoteCraft has an Android test version and nothing for iPhone or iPad.",
       },
       {
         id: "browser",
@@ -305,19 +305,19 @@ export const onenote: GuideData = {
     ],
     [
       "Can I export a OneNote notebook from work?",
-      "Yes. In OneNote for Windows, choose File, then Save a Copy. On a Mac, copy the sections into a personal notebook, then export that one from the web. The web version exports whole notebooks from personal accounts only, and your employer may set limits of its own.",
+      "Yes. In OneNote for Windows, choose File, then Save a Copy. The web version exports whole notebooks from personal accounts only. Ask your employer before you move work notes to a personal account.",
       "Microsoft’s guide to moving work and school notebooks",
       "https://support.microsoft.com/en-us/onenote/how-to-transfer-onenote-notebooks-between-accounts",
     ],
     [
       "Is NoteCraft safe for important notes?",
-      "Keep a backup. It’s early software and its makers say so. Your notes are ordinary files, so copying them is easy.",
+      "Use NoteCraft’s desktop app for notes you want to keep. The Store edition keeps edits only until you close the tab. Keep a backup too, because it’s early software and its makers say so. The desktop app stores your notes as ordinary files, so copying them is easy.",
       "NoteCraft on what’s missing",
       "https://github.com/AlienTechSoftware/notecraft#status-and-what-is-missing",
     ],
   ],
   takeaway:
-    "**Switch to NoteCraft** if you want your notes as files on your own computer, or need to open old OneNote notebooks. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand on a tablet, share notebooks with others or need them on your phone. Stay, too, if your notebooks belong to your school or employer. Even then, export a copy of anything personal while you still can.",
+    "**Switch to NoteCraft’s desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Store edition keeps edits only until you close the tab. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand on a tablet, share notebooks with others or need them on your phone. Stay, too, if your notebooks belong to your school or employer. Even then, export a copy of anything personal while you still can.",
   method:
     "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Apple’s App Store, Linux app store reviews and XDA Developers, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. Apple’s App Store reviews cover OneNote on Mac, iPhone and iPad and AFFiNE on iPhone and iPad.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
