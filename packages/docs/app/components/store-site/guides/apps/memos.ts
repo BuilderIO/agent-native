@@ -177,7 +177,7 @@ export const memos: AppGuide = {
     ],
     [
       "Does Memos work on my phone?",
-      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. Away from home, that takes a rented server or a private network. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer. One person says placing the cursor on their Android phone is unreliable.",
+      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. Away from home, that takes a rented server or a private network. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer.",
       "Moe Memos, a phone app made by other people",
       "https://github.com/mudkipme/MoeMemos",
     ],
