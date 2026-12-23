@@ -1046,9 +1046,12 @@ it("grades files from the results file alone", () => {
       "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
   });
   // A result only counts on the guide it was tested for.
-  // oracle-change: GridCraft’s Excel file grade is gone, so PdfCraft’s Acrobat result shows this.
-  expect(fileGrade("acrobat", "PdfCraft")?.passed).toBe(35);
-  expect(fileGrade("excel", "PdfCraft")).toBeUndefined();
+  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s Audition result above shows this.
+  expect(fileGrade("excel", "SoundCraft")).toBeUndefined();
+  expect(fileGrade("acrobat", "PdfCraft")).toMatchObject({
+    total: 0,
+    note: expect.stringContaining("In 10 the pages looked right"),
+  });
   expect(fileGrade("excel", "GridCraft")).toBeUndefined();
 });
 

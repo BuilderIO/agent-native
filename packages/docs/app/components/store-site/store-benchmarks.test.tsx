@@ -523,8 +523,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "ranked apps that need a file test",
   );
   expect(view.container.textContent).not.toContain("Scores marked “so far”");
-  // oracle-change: The Excel and Markdown file grades are gone, so PdfCraft’s 35 of 35 checks the value.
-  expect(value("PdfCraft")).toBeCloseTo(100, 0);
+  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s 20 of 20 checks the value.
+  expect(value("SoundCraft")).toBeCloseTo(100, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
   for (const app of ["FigCraft", "VectorCraft", "Brave"])

@@ -44,11 +44,11 @@
   },
   "acrobat": {
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
-    "total": 35,
-    "passed": {
-      "PdfCraft": 35
-    },
-    "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
+    "total": 23,
+    "passed": {},
+    "counts": {
+      "PdfCraft": "10 of 23 documents passed. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+    }
   },
   "powerpoint": {
     "label": "PowerPoint files",
