@@ -35,9 +35,9 @@
     "released": 9
   },
   "AFFiNE": {
-    "source": "https://github.com/toeverything/AFFiNE/tags",
+    "source": "https://github.com/toeverything/AFFiNE/releases",
     "counted": 12,
-    "released": 7
+    "released": 8
   },
   "Agent-Native Calendar": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",

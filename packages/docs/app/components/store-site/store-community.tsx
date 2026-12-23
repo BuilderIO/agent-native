@@ -1,5 +1,7 @@
-import { Fragment } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 
+import type { ReviewQuote } from "./guides/types";
+import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
   directory,
@@ -44,15 +46,21 @@ function FeedbackBar({ reports }: { reports: Reports }) {
 export function UserFeedback({
   id,
   name,
+  icon,
+  highlights = [],
   reports,
   level: Heading = "h3",
 }: {
   id: string;
   name: string;
+  icon?: ReactNode;
+  highlights?: ReviewQuote[];
   reports: Reports;
   level?: "h3" | "h4";
 }) {
   const { sources, love, miss, takeaway, quotes = [], href } = reports;
+  const [open, setOpen] = useState(false);
+  const panel = id + "-more";
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
@@ -65,13 +73,14 @@ export function UserFeedback({
       id={id}
       className={
         "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 rounded-xl border border-[var(--b-border-subtle)] p-5 sm:p-6 " +
-        (quotes.length
+        (quotes.length || highlights.length
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
           : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]")
       }
     >
       <div className="min-w-0">
-        <Heading className="mt-0 mb-3 flex items-baseline gap-2.5 text-base font-medium">
+        <Heading className="mt-0 mb-3 flex items-center gap-2.5 text-base font-medium">
+          {icon}
           {article.people + name}
           <Grade value={benchmarkFeedback(sources).score} />
         </Heading>
@@ -137,6 +146,24 @@ export function UserFeedback({
             ))}
           </ul>
         </div>
+      )}
+      {highlights.length > 0 && (
+        <>
+          <div className="min-w-0">
+            <LeadQuote
+              quotes={highlights}
+              panel={panel}
+              open={open}
+              onToggle={() => setOpen(!open)}
+            />
+          </div>
+          <MoreQuotes
+            quotes={highlights}
+            panel={panel}
+            open={open}
+            className="lg:col-span-3 lg:grid-cols-2"
+          />
+        </>
       )}
     </div>
   );

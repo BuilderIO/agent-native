@@ -22,7 +22,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =
@@ -62,6 +62,44 @@ function placeReached(ids: string[]) {
   return reached;
 }
 
+/** How many icons the pile shows, and how far apart they sit. */
+const pile = { most: 3, step: 12 };
+
+/**
+ * A small pile of the page's app icons. While one app is being read, only its
+ * icon shows. The box keeps its size, so nothing beside it moves. The short
+ * delay skips apps that scroll by too fast to read.
+ */
+function AppIcons({ apps, reading }: { apps: ListedApp[]; reading: number }) {
+  const shown = Math.min(apps.length, pile.most);
+  const middle = ((pile.most - 1) * pile.step) / 2;
+  const first = middle - ((shown - 1) * pile.step) / 2;
+  return (
+    <span aria-hidden className="relative h-5 w-[42px] shrink-0">
+      {apps.map(({ name, icon }, i) => {
+        const alone = reading >= 0;
+        const visible = alone ? i === reading : i < shown;
+        const x = alone || !visible ? middle : first + i * pile.step;
+        // Apps further down the page come up from below.
+        const y = !alone || visible ? 0 : i < reading ? -5 : 5;
+        return (
+          <span
+            key={name}
+            className="absolute top-px left-0 rounded-[22%] bg-[var(--b-bg-page)] ring-1 ring-[var(--b-bg-page)] transition-[transform,opacity] delay-75 duration-200 ease-out motion-reduce:transition-none [&>img]:size-[18px]!"
+            style={{
+              transform: `translate(${x}px, ${y}px)`,
+              opacity: visible ? 1 : 0,
+              zIndex: apps.length - i,
+            }}
+          >
+            {icon}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 /** A button in the sticky bar that lists the page's apps. */
 function AppsMenu({
   apps,
@@ -77,6 +115,7 @@ function AppsMenu({
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const app = reading ? apps.findIndex(({ href }) => href === current) : -1;
   useEffect(() => {
     if (!open) return;
     const place = () => {
@@ -100,9 +139,13 @@ function AppsMenu({
         type="button"
         popoverTarget={id}
         aria-current={reading ? "location" : undefined}
-        className="flex cursor-pointer items-center gap-1 hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+        className="relative flex cursor-pointer items-center gap-1 hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
       >
-        {copy.apps}
+        <AppIcons apps={apps} reading={app} />
+        <span className="ms-0.5">
+          {copy.apps}
+          {apps[app] && <span className="sr-only">: {apps[app].name}</span>}
+        </span>
         <IconChevronDown
           size={15}
           aria-hidden
@@ -184,11 +227,12 @@ export function SectionNav({
       {label}
     </option>
   ));
+  // The shadow hides rings that reach past the sides of the page as they scroll by.
   return (
     <nav
       ref={nav}
       aria-label={copy.nav}
-      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
