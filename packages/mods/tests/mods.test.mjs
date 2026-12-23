@@ -65,6 +65,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
@@ -749,19 +750,140 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("publish refuses piped approval and JSON without --yes", (t) => {
+  const { home, env, mod, call } = setup(t);
+  const args = [
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ];
+  const remote = join(home, "fixture.git");
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    input: "yes\n",
+    encoding: "utf8",
+  });
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Nothing was pushed.*--yes/);
+  assert.match(call(args, 2).error, /Nothing was pushed.*--yes/);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+});
+
+if (process.platform === "darwin" || process.platform === "linux")
+  test("publish asks before pushing the exact commit shown in a terminal", async (t) => {
+    const { home, env, mod } = setup(t);
+    const folder = mod("feature");
+    const remote = join(home, "fixture.git");
+    const config = join(home, ".gitconfig");
+    env.GIT_CONFIG_GLOBAL = config;
+    delete env.CI;
+    delete env.GIT_COMMITTER_EMAIL;
+    delete env.GIT_COMMITTER_NAME;
+    const args = [
+      "-c",
+      `import os, pty, sys
+def read(fd):
+    data = os.read(fd, 4096)
+    if not data:
+        raise OSError
+    return data
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], read)))`,
+      process.execPath,
+      cli,
+      "publish",
+      folder,
+      "--to",
+      "example/fixture/mods/feature",
+    ];
+    const branches = () => git(remote, "branch", "--list", "mods/*");
+    for (const answer of ["no\n", "\n", "maybe\n", "\x03", "\x04", "yes\n"]) {
+      writeFileSync(
+        config,
+        "[user]\nname = Publisher\nemail = publish@example.invalid\n",
+      );
+      const child = spawn("python3", args, {
+        cwd: home,
+        env,
+        timeout: 30000,
+      });
+      let output = "";
+      let prompt = "";
+      child.stderr.on("data", (chunk) => (output += chunk));
+      child.stdout.on("data", (chunk) => {
+        output += chunk;
+        if (!prompt && output.includes("[y/N]")) {
+          prompt = output;
+          if (answer === "yes\n") {
+            writeFileSync(join(folder, "README.md"), "late edit");
+            writeFileSync(
+              config,
+              "[user]\nname = Changed\nemail = changed@example.invalid\n",
+            );
+          }
+          child.stdin.write(answer);
+        }
+      });
+      const [code] = await once(child, "close");
+      assert.match(prompt, /GitHub repository: example\/fixture/, output);
+      assert.match(prompt, /Commit message: Publish feature v1/);
+      assert.match(prompt, /public, anyone can see/);
+      for (const name of ["mod.json", "README.md", "changes.patch"])
+        assert.ok(prompt.includes("mods/feature/" + name));
+      assert.match(prompt, /Author: Fixture <test@example.invalid>/);
+      assert.match(prompt, /Committer: Publisher <publish@example.invalid>/);
+      if (answer !== "yes\n") {
+        assert.equal(code, 2, output);
+        assert.match(output, /Nothing was pushed/);
+        assert.equal(branches(), "");
+      } else {
+        assert.equal(code, 0, output);
+        const branch = branches();
+        assert.match(branch, /^mods\/feature-[a-f0-9]{12}$/);
+        assert.ok(prompt.includes(branch));
+        assert.equal(
+          git(remote, "show", branch + ":mods/feature/README.md"),
+          "feature",
+        );
+        assert.equal(
+          git(remote, "show", "-s", "--format=%cn <%ce>", branch),
+          "Publisher <publish@example.invalid>",
+        );
+      }
+    }
+  });
+
 test("publication dry run and immutable Git reference round trip", (t) => {
-  const { call, mod } = setup(t);
+  const { home, call, mod, env } = setup(t);
+  const remote = join(home, "fixture.git");
+  env.GIT_COMMITTER_NAME = "Publisher";
+  env.GIT_COMMITTER_EMAIL = "publish@example.invalid";
   const folder = mod("feature"),
     args = ["publish", folder, "--to", "example/fixture/mods/feature"];
   const dry = call([...args, "--dry-run"]);
   assert.equal(dry.files.length, 3);
-  const published = call(args);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(dry.author, "Fixture <test@example.invalid>");
+  assert.equal(dry.committer, "Publisher <publish@example.invalid>");
+  assert.equal(dry.message, "Publish feature v1");
+  assert.match(dry.warning, /public, anyone can see/);
+  const published = call([...args, "--yes"]);
   assert.equal(dry.digest, published.digest);
+  assert.equal(dry.branch, published.branch);
+  assert.equal(
+    git(remote, "show", "-s", "--format=%an <%ae>%n%cn <%ce>%n%B", dry.branch),
+    [dry.author, dry.committer, dry.message].join("\n"),
+  );
+  assert.equal(published.author, dry.author);
+  assert.equal(published.committer, dry.committer);
+  assert.equal(published.message, dry.message);
   const { root } = call(["install", "example/fixture"]);
   const result = call(["add", published.ref], 0, root);
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
-  call(args, 2);
+  call([...args, "--yes"], 2);
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
@@ -967,6 +1089,7 @@ test("any GitHub URL form installs a published mod and rolls it back", (t) => {
   const { call, mod, base, env } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1026,6 +1149,7 @@ test("GitHub URLs report missing mods, private or absent repositories and bad re
   const { home, call, mod } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1595,6 +1719,7 @@ test("update checks close stalled Git transports and recheck edits before report
         cwd: home,
         env: {
           ...env,
+          GIT_ALLOW_PROTOCOL: "http",
           GIT_CONFIG_KEY_0:
             "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
           no_proxy: "127.0.0.1",

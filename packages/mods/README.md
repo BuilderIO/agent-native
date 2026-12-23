@@ -123,7 +123,9 @@ Run `pnpm catalog` here to regenerate the index from [the public mod sources](..
 
 Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. Version 2 packages contain exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
 
-`publish <folder> --to owner/repo/path --dry-run` shows the destination, digest and file list. Check visibility and review every byte for private data. To publish an authorized change, omit `--dry-run`. This pushes a review branch to the existing repository and returns a commit-pinned reference. Merge that branch before publishing the next version at the same path.
+`publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
+
+Omit `--dry-run` to review and confirm in a terminal. Press Enter to cancel. In scripts, CI or `--json` mode, pass `--yes` only after approval. Publishing pushes a new branch and returns a link to the exact commit. Merge that branch before publishing the next version at the same path.
 
 ## Companion skills
 
