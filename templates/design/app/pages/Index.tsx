@@ -1055,7 +1055,7 @@ export default function Index() {
           effort: options.effort,
           references: options.references,
           context: [
-            "The user chose to build a full app from the attached document.",
+            "The user chose to build a full app from the attached context.",
             formatComposerContext(options.contextItems),
             fileContext,
             ...referenceImageContextDirectives(images.length),

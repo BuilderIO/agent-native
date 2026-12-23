@@ -34,6 +34,7 @@ import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls"
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
+import { TOGGLE_MINIMAL_UI_SHORTCUT } from "@/components/design/keyboard-shortcuts";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
 import { LiveContextMenu } from "@/components/design/LiveContextMenu";
@@ -640,7 +641,7 @@ export function useDesignEditorView(editor: {
       </TooltipTrigger>
       <ShortcutTooltipContent
         label={minimalUiToggleLabel}
-        shortcut={"$mod+shift+\\"}
+        shortcut={TOGGLE_MINIMAL_UI_SHORTCUT}
       />
     </Tooltip>
   );
@@ -1481,6 +1482,7 @@ export function useDesignEditorView(editor: {
             {!(activeFileId && activeFileId in pendingChanges.captureByFrame) &&
             shouldShowVisualEditApplyHint({
               editorCore,
+              editorHistory,
               editorFilesAndSaving,
               editorExportAndHandoff,
             }) ? (

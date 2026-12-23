@@ -614,6 +614,40 @@ describe("Index skip to editor", () => {
     expect(mocks.createDesign).not.toHaveBeenCalled();
   });
 
+  it("forwards image payloads with attachment-only full-app handoffs", async () => {
+    mocks.anStudio = true;
+    await act(async () => root.render(<Index />));
+    const imageData = "data:image/png;base64,AQID";
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "",
+        [
+          {
+            path: "/u/spec.txt",
+            originalName: "spec.txt",
+            filename: "spec.txt",
+            type: "text/plain",
+            size: 10,
+            textContent: "Build a companion app",
+          },
+          {
+            path: "/u/reference.png",
+            originalName: "reference.png",
+            filename: "reference.png",
+            type: "image/png",
+            size: 10,
+            dataUrl: imageData,
+          },
+        ],
+        {},
+      );
+    });
+
+    expect(vi.mocked(sendToDesignAgentChat)).toHaveBeenCalledWith(
+      expect.objectContaining({ images: [imageData] }),
+    );
+  });
+
   it("does not offer a full-app mode when the lab is enabled", async () => {
     mocks.fullAppBuilding = true;
     await act(async () => root.render(<Index />));

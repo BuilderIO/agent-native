@@ -6,7 +6,7 @@ export const appleNotes: OriginalGuide = {
   name: "Apple Notes",
   icon: "/store-preview/brands/apple-notes.png",
   plans:
-    "Free with every Mac, iPhone and iPad. Extra iCloud storage costs more. Checked December 2026.",
+    "Apple Notes is free with every Mac, iPhone and iPad. Extra iCloud storage costs more. Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/apple-notes/official-apple-notes.webp",

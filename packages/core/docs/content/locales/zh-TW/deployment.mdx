@@ -1,94 +1,69 @@
 ---
 title: "部署"
-description: "使用持久性 PostgreSQL 資料庫，將 Agent-Native 應用程式或工作區部署到相容於 Nitro 的平台。"
+description: "為獨立應用程式或工作區選擇代管平台。比較 Node.js、Docker、無伺服器函式和 Workers，並規劃資料儲存、登入和代理長時間執行的方式。"
+search: "部署 應用程式 工作區 代管 資料庫 Nitro Node.js Render Docker Vercel Netlify Cloudflare"
 ---
 
-# 部署
+# 部署 {#deployment}
 
-Agent-Native 應用程式執行於 [Nitro](https://nitro.build)，因此同一個應用程式可以部署到
-Node.js、無伺服器函式、邊緣 worker 或代管主機。請選擇符合部署內容的路徑：
+## 部署應用程式 {#deploy-an-app}
 
-<Cards columns={2}>
+如果只要部署一個獨立應用程式，請先閱讀[部署應用程式](/docs/deploy-an-app)，瞭解所有代管平台共通的五個步驟。接著，依照下方對應平台的指南操作。
 
-### :server: [部署應用程式](/docs/deploy-an-app)
+## 部署工作區 {#deploy-a-workspace}
 
-建置並發布一個獨立應用程式，執行於 Node.js、Docker、Vercel、Netlify 或
-Cloudflare Workers。
+如果多個應用程式在同一個網址共用登入機制，請參閱[部署工作區](/docs/workspace-deployment)。這份指南說明如何將請求轉送給對應的應用程式，以及如何共用設定。
 
-### :network: [部署工作區](/docs/workspace-deployment)
+## 選擇代管平台 {#supported-deployment-targets}
 
-在單一來源下建置多個應用程式，共用登入狀態，並支援同源的應用程式間通訊。
+Nitro 負責建置伺服器端程式。每個平台都有對應的預設組態，指定 Nitro 要產生哪些檔案。以下各份指南都列出建置指令，以及啟動或上傳指令。
 
-</Cards>
+- 如果您有虛擬機器，或有能讓 Node 處理程序持續執行的服務，[Node.js](/docs/node-js) 就很適合。只用一個處理程序就能同時提供網頁和 API。
+- [Docker](/docs/docker) 會將伺服器端程式及其相依套件封裝成容器映像檔。如果您的平台執行容器，請選擇這個方式。
+- [Vercel](/docs/vercel) 會以函式的形式執行伺服器端程式。如果您已在 Vercel 管理專案，而且想上傳[預先建置好的部署套件](https://vercel.com/docs/cli/deploy#prebuilt)，可以選擇這個平台。
+- [Netlify](/docs/netlify) 會提供建置好的網站並執行函式。對於耗時較長的代理請求，它也支援[背景函式](/docs/durable-background-runs)。
+- [Cloudflare Workers](/docs/cloudflare) 會在 Cloudflare 的 Worker 執行環境中執行應用程式。新增伺服器端程式庫時，請檢查 [Node.js API 相容性](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)。
 
-## 超越函式生命週期的代理 {#durable-agents}
+我們也提供 [Render](/docs/render)、[Koyeb](/docs/koyeb)、[Deno Deploy](/docs/deno-deploy)、[AWS Amplify](/docs/aws-amplify)、[AWS Lambda](/docs/aws-lambda) 和 [Azure Static Web Apps](/docs/azure-static-web-apps) 的指南。
 
-代理回合不依賴於啟動它的函式保持運行狀態。每個
-回合都在你的資料庫中被追蹤，所以到達無伺服器時間限制的回合
-會在新的調用中繼續，重新連接的瀏覽器會
-重新獲得回覆，而在回合中途失敗的函式會被復原而不是讓聊天
-卡住。這就是讓相同的代理在無伺服器主機上經濟地執行、無需程式碼更改即可在提供者之間移動，以及將部署與
-你的應用其餘部分共享的原因。參見[在任何主機上存續的代理](/docs/durable-background-runs#survive-any-host)。
+### 代理長時間執行 {#durable-agents}
 
-## 部署前：選擇持久性資料庫 {#persistent-database}
+無伺服器平台會限制單次請求的執行時間。框架會將代理的進度記錄在資料庫中，讓瀏覽器能重新連線至執行中的工作。如果代理需要幾分鐘才能完成工作，請確認平台如何處理[工作的接續執行與復原](/docs/durable-background-runs#survive-any-host)，並在上線前測試耗時較長的請求。
 
-每個已部署的應用程式都需要持久性的 PostgreSQL 資料庫。本機開發可以使用位於 `data/pglite`
-的 PGlite 資料庫，但容器、預覽和無伺服器環境的檔案系統隨時可能被重設。
+## 選擇持久性資料庫 {#persistent-database}
 
-<Steps>
+本機開發用的資料庫儲存在磁碟上。許多平台會在重新部署時更換這顆磁碟。請使用持久性 PostgreSQL 資料庫儲存應用程式資料和帳戶，並另外設定[檔案儲存空間](/docs/file-uploads)來存放上傳的檔案。
 
-### 選擇提供者
+### 選擇供應商 {#choose-a-provider}
 
-請使用代管的 PostgreSQL 提供者，例如 [Neon](/docs/neon)、
-[Supabase](/docs/supabase)、[Prisma Postgres](/docs/prisma-postgres)、Railway、Render、[Amazon RDS for PostgreSQL](/docs/aws-rds)、
-[Cloud SQL for PostgreSQL](/docs/cloud-sql) 或 [Azure Database for PostgreSQL](/docs/azure-postgresql)。
-其他代管服務與自行託管的 PostgreSQL 伺服器請參閱 [Plain Postgres](/docs/postgres) 指南。
-框架會根據連線 URL 設定 PostgreSQL。
+如果代管平台提供 PostgreSQL，請將資料庫與應用程式放在同一區域，縮短請求的傳輸距離。否則，可以使用 [Neon](/docs/neon)、[Supabase](/docs/supabase) 或 [Prisma Postgres](/docs/prisma-postgres)。若要使用現有的資料庫，請參閱 [Amazon RDS](/docs/aws-rds)、[Cloud SQL](/docs/cloud-sql)、[Azure Database for PostgreSQL](/docs/azure-postgresql) 或[其他 PostgreSQL 伺服器](/docs/postgres)。
 
-### 設定連線字串
+### 設定連線字串 {#set-the-connection-string}
 
-在第一次正式環境部署之前，請在代管提供者的環境變數或密鑰設定中設定 `DATABASE_URL`。
-本機 `.env` 只會設定你自己的電腦，部署指令不會上傳它。
+在代管平台上，將資料庫連線網址儲存為 `DATABASE_URL`。本機的 `.env` 只會套用到您自己的電腦。工作區中的應用程式會繼承根目錄的 `DATABASE_URL`，除非您為個別應用程式設定了 `<APP_NAME>_DATABASE_URL`。
 
-### 新增正式環境密鑰
+### 新增正式環境密鑰 {#add-production-secrets}
 
-使用 `openssl rand -hex 32` 產生一個穩定的簽章密鑰，然後在獨立應用程式中將它設定為
-`BETTER_AUTH_SECRET`。如果工作區使用簽章的跨應用程式請求或背景交接，還需要設定
-`A2A_SECRET`。[部署環境變數參考](/docs/deployment-environment-variables)說明了
-其餘的正式環境設定。
+為 `BETTER_AUTH_SECRET` 設定固定值，用來簽署工作階段。使用 `openssl rand -hex 32` 產生一次，然後儲存到代管平台的密鑰設定中。由平台代管的工作區還需要 `A2A_SECRET`，用來簽署應用程式之間的請求，並將工作交給背景處理程序。請參閱[環境變數參考資料](/docs/deployment-environment-variables)。
 
-### 執行遷移
+### 執行遷移 {#run-migrations}
 
-在第一次造訪之前，針對正式環境資料庫執行 `pnpm migrate:production`。它會建立應用程式所需的
-資料表。每次升級之後、新版本上線之前，請再執行一次。每篇代管指南都會說明這個步驟在流程中的
-位置。
+首次造訪前和每次升級後，請在獨立應用程式的資料夾中，針對正式環境資料庫執行 `pnpm migrate:production`。這個指令會建立和更新資料表。請依照代管平台的指南，將這個步驟納入發布流程。
 
-</Steps>
+## 決定是否需要傳送電子郵件 {#email-provider}
 
-<Callout tone="info">
+在預設設定下，即使沒有電子郵件服務供應商，使用者也能以電子郵件地址和密碼註冊及登入。不過，應用程式無法確認該地址是否屬於本人。若要驗證電子郵件地址、重設密碼、傳送邀請或登入連結，請在代管平台上設定寄件者。
 
-在工作區中，每個應用程式預設會繼承根目錄的 `DATABASE_URL`。只有當某個應用程式需要不同的
-資料庫時，才需要設定 `<APP_NAME>_DATABASE_URL`。
+- **Resend** 使用 `RESEND_API_KEY`。請將 `EMAIL_FROM` 設為[已驗證網域](https://resend.com/docs/dashboard/domains/introduction)下的寄件地址。
+- **SendGrid** 同時需要 `SENDGRID_API_KEY` 和 `EMAIL_FROM`。請使用[已驗證的寄件者](https://www.twilio.com/docs/sendgrid/ui/sending-email/sender-verification)。
 
-</Callout>
+如需瞭解登入和驗證選項，請參閱[驗證](/docs/authentication#email-verification-policy)。
 
-## 電子郵件傳送是選用功能，但建議設定 {#email-provider}
+### 自訂框架寄出的電子郵件 {#email-templates}
 
-電子郵件供應商不是電子郵件/密碼驗證的必要條件。沒有供應商時，已部署的應用程式會使用電子郵件/
-密碼註冊與登入，略過註冊時的電子郵件驗證，也不會提供魔術連結驗證。
+框架會決定收件者並寄出郵件。您可以使用伺服器外掛程式變更主旨和內文。下列範例會自訂使用者共用資源時寄出的郵件。
 
-Agent-Native 不包含電子郵件傳送帳戶。如果需要魔術連結、電子郵件驗證、密碼重設、邀請或分享
-通知，請在部署前連接 Resend 或 SendGrid。在部署環境設定 `RESEND_API_KEY` 或
-`SENDGRID_API_KEY`。SendGrid 也需要 `EMAIL_FROM`。如需了解可用的驗證模式，請參閱
-[驗證](/docs/authentication)。
-
-### 自訂框架郵件 {#email-templates}
-
-框架寄出的每封郵件都有預設範本。若要使用自己的設計，請在伺服器外掛中註冊 override。
-收件人、寄件人與投遞仍由框架負責。郵件的內容與外觀由你的 override 決定。
-
-```ts
-// server/plugins/email-templates.ts
+```ts filename="server/plugins/email-templates.ts"
 import {
   escapeEmailHtml,
   overrideTransactionalEmail,
@@ -104,172 +79,42 @@ export default function registerEmailTemplates(): void {
 }
 ```
 
-| Email id                         | Props                                                                              |
-| -------------------------------- | ---------------------------------------------------------------------------------- |
-| `core.verify-signup`             | `email`, `verifyUrl`                                                               |
-| `core.reset-password`            | `email`, `resetUrl`                                                                |
-| `core.magic-link`                | `email`, `magicLinkUrl`                                                            |
-| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                             |
-| `core.change-email-verification` | `email`, `verifyUrl`                                                               |
-| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                       |
-| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                         |
-| `core.resource-shared`           | `recipientEmail`, `sender`, `resource` (`type`, `title`, `url`), `role`, `message` |
+下表列出自訂各種郵件時可用的欄位。`resource` 包含 `type`、`label`、`title` 和 `url`。部分欄位為選填。
 
-每個 override 也會收到 `app`（`name`、`logoUrl`）。第二個參數是預設的渲染結果，方便重用其主旨或文字。
+| 郵件 ID                          | 屬性                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `core.verify-signup`             | `email`, `verifyUrl`                                                            |
+| `core.reset-password`            | `email`, `resetUrl`                                                             |
+| `core.magic-link`                | `email`, `magicLinkUrl`                                                         |
+| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                          |
+| `core.change-email-verification` | `email`, `verifyUrl`                                                            |
+| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                    |
+| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                      |
+| `core.resource-shared`           | `recipientEmail`, `sender`, `resource`, `role`, `message`, `heroHtml`, `extras` |
+| `core.access-requested`          | `recipientEmail`, `requester`, `resource`, `reviewUrl`, `note`                  |
+| `core.access-granted`            | `recipientEmail`, `approver`, `resource`, `role`                                |
 
-- Props 是未跳脫的原始值。放入 HTML 字串前，請用 `escapeEmailHtml` 跳脫。
-- 回傳帶有 React 元素的 `react`（而非 `html`）即可渲染元件。React 會自動跳脫 props。
-- 省略 `subject` 會保留預設主旨。省略 `text` 會從你的 HTML 產生純文字內容。
-- 如果 override 擲出錯誤，寄送就會失敗。框架不會退回預設設計。交易郵件預覽會渲染你的
-  override，請在那裡檢查。
+每個自訂函式也會收到 `app`（`name`、`logoUrl`）。第二個引數包含預設的轉譯結果，方便您重複使用其中的主旨或文字。
 
-## 支援的部署目標 {#supported-deployment-targets}
-
-每個目標都有一篇逐步指南。無論選擇哪個目標，應用程式程式碼和資料庫都保持不變。只有建置
-預設和部署指令會有所不同。
-
-<!-- i18n-copy-ignore: renderer-only Diagram attributes keep this shared UI block in clean mode. -->
-
-<Diagram id="doc-block-deployment-targets" title="支援的部署目標" summary="Agent-Native 應用程式可以部署到 Node.js、Docker、Vercel、Netlify 和 Cloudflare Workers。" frame="hide" renderMode="design">
-
-```html
-<!-- i18n-copy-ignore: deployment target logo markup is visual-only; labels are unchanged. -->
-<div class="deployment-target-grid">
-  <a class="deployment-target" href="/docs/node-js">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/nodejs.svg"
-        alt=""
-      />
-    </span>
-    <strong>Node.js</strong>
-  </a>
-  <a class="deployment-target" href="/docs/docker">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/docker.svg"
-        alt=""
-      />
-    </span>
-    <strong>Docker</strong>
-  </a>
-  <a class="deployment-target" href="/docs/vercel">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/vercel.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/vercel-white.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Vercel</strong>
-  </a>
-  <a class="deployment-target" href="/docs/netlify">
-    <span class="deployment-target-mark">
-      <!-- i18n-copy-ignore: Netlify's light/dark logo pair is image markup; localized deployment pages have no logo grid. -->
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/netlify.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/netlify-darkmode.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Netlify</strong>
-  </a>
-  <a class="deployment-target" href="/docs/cloudflare#cloudflare-workers">
-    <span class="deployment-target-mark">
-      <img src="/integration-logos/cloudflare.svg" alt="" />
-    </span>
-    <strong>Cloudflare Workers</strong>
-  </a>
-</div>
-```
-
-```css
-.deployment-target-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.deployment-target {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-.deployment-target:hover {
-  border-color: hsl(var(--primary));
-}
-.deployment-target-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  flex: 0 0 auto;
-}
-.deployment-target-logo {
-  display: block;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-.deployment-target-logo-dark {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-light {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-dark {
-  display: block;
-}
-@media (max-width: 640px) {
-  .deployment-target-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-```
-
-</Diagram>
+- `props` 中的值尚未跳脫。放入 HTML 字串之前，請先用 `escapeEmailHtml()` 處理跳脫字元。
+- 若要轉譯 React 元件，請在 `react` 欄位中傳回該元件。React 會自動為屬性值進行跳脫處理。
+- 省略 `subject` 即可保留預設主旨。省略 `text` 則會根據 HTML 產生純文字內文。
+- 如果自訂函式擲回錯誤，郵件就會傳送失敗。寄出前，請使用 `@agent-native/core/server` 中的 `renderTransactionalEmailPreviewAsync("core.resource-shared")` 檢查結果。
 
 ## 進階部署 {#advanced-deployment}
 
-請先依照上面的路徑操作。當你需要特定提供者的設定或正式環境控制時，請參閱以下頁面：
-
-- [**Node.js**](/docs/node-js) - 執行預設的 Nitro 伺服器預設
-- [**Docker**](/docs/docker) - 將 Node.js 伺服器封裝到容器中
-- [**Vercel**](/docs/vercel)、[**Netlify**](/docs/netlify) 和 [**Cloudflare Workers**](/docs/cloudflare#cloudflare-workers) - 設定代管目標
-- [**SSR 快取**](/docs/ssr-caching) - 設定公開外殼快取
-- [**部署環境變數**](/docs/deployment-environment-variables) - 正式環境密鑰、執行階段旗標和工作區繼承
-- [**正式環境代理存取權**](/docs/actions-agent-tools) - 控制框架工具和程式碼執行
-- [**在正式環境中更新 UI**](/docs/updating-ui-in-production) - 了解代管的視覺化編輯工作流程
-
 <a id="self-host-quickstart"></a>
+
+- [使用 Docker Compose 自行代管工作區](/docs/workspace-deployment#workspace-docker-compose)，即可一併執行應用程式、資料庫和網頁代理伺服器。
+- [正式環境中的代理存取權](/docs/actions-agent-tools)決定代理可以執行哪些工具和程式碼。
+- [頁面快取](/docs/ssr-caching)說明哪些內容可以安全地讓不同訪客共用。
+
 <a id="skip-ensure-tables"></a>
 
-這些錨點讓舊連結繼續有效。使用容器自行託管的內容請參閱 [Docker 指南](/docs/docker)。
-資料庫結構設定和冷啟動指引請參閱[部署環境變數參考](/docs/deployment-environment-variables#skip-ensure-tables)。
+如果每次發布都會執行遷移，請在變更預設設定前，先瞭解[何時可略過按需執行的資料表檢查](/docs/deployment-environment-variables#skip-ensure-tables)。
 
 ## 接下來呢 {#whats-next}
 
-- [**部署應用程式**](/docs/deploy-an-app)
-- [**部署工作區**](/docs/workspace-deployment)
-- [**資料庫**](/docs/server-database#production)
-- [**安全**](/docs/security)
-- [**驗證**](/docs/authentication)
+- [部署單一應用程式](/docs/deploy-an-app)
+- [部署工作區](/docs/workspace-deployment)
+- [檢查正式環境安全性](/docs/security#production-checklist)

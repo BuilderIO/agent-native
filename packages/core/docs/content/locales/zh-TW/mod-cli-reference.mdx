@@ -1,107 +1,116 @@
 ---
 title: "Mod CLI 參考"
-description: "Mod CLI 管理原始碼檢出、修補檔堆疊和審查分支。本參考涵蓋指令、旗標、鎖檔與結束代碼。"
+description: "an-mod CLI 用於管理本機應用程式副本和模組。本頁介紹旗標、預設值和結束代碼。"
 ---
 
-# Mod CLI 參考
+# Mod CLI 參考 {#mod-cli-reference}
+
+每條指令都以 `npx an-mod@latest` 開頭。設定方法見[快速入門](/docs/mod-cli/)。
 
 ```bash
-npx an-mod --help
-npx an-mod find "paste table" --json
+npx an-mod@latest --help
+npx an-mod@latest find "paste table" --json
 ```
 
-如果 CLI 支援自動選擇應用程式，且只有一個相符的安裝副本，即可在任意資料夾執行下列指令。
+## 下載、套用並執行 {#download-apply-and-run}
 
-```bash
-npx an-mod search "paste table"
-npx an-mod add excalidraw-paste-table --plan
-```
-
-[快速入門](/docs/mod-cli/)
-
-## `an-mod <app> <mod>`
+`<app> <mod>` 使用內建目錄中的 ID。`--plan` 會顯示儲存庫、提交和檔案，不會執行安裝。
 
 ```bash
 npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks
+npx an-mod@latest opencode opencode-diff-bookmarks --plan
 ```
 
-使用 `--plan` 預覽變更，用 `--dir <parent>` 指定上層資料夾，用 `--foreground` 等待應用程式結束。
+[提交 `38bf07b` 對應的 T3 Code](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) 指定使用 Node.js 26.14.0 和 pnpm 12.26.0。[提交 `d98c6c1` 對應的 OpenCode](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) 指定使用 Bun 1.4.4。如果提交有變，請檢查計畫中 `mod.base` 對應的 `package.json`。
 
-## 共用旗標 {#flags}
+省略 `--plan` 時，指令會套用模組並執行應用程式的指令碼。如果出現提示，按 **Enter** 安裝，或輸入 **2** 選擇 **Use an existing clone and remember it**。
 
-| 旗標               | 意義                                                                                                                                            |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | 顯示指令清單。執行 `help` 或省略指令效果相同。                                                                                                  |
-| `--json`           | 傳回包含 `protocolVersion` 和 `state` 的機器可讀輸出。每個指令都可用。                                                                          |
-| `--repo <target>`  | 選擇已安裝的應用程式或 Git 工作副本。提供商店 ID 時，`add` 會使用模組的目標應用程式。若有多個相符項目，請用 `--dir` 指定 CLI 副本的上層資料夾。 |
-| `--dir <parent>`   | 覆寫 `AGENT_NATIVE_APPS_DIR` 或預設的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的指令都接受。                    |
-| `--catalog <file>` | 為 `install`、`search`、`info`、`add` 或 `update` 使用本機索引。覆寫 `AGENT_NATIVE_MODS_CATALOG`。                                              |
+- `--repo <clone>` 用於選擇 Git 副本，套用模組後會儲存其路徑。使用 `--plan` 時不會儲存選擇。
+- `--dir <folder>` 只為本次執行選擇 CLI 副本。`<app> <mod>` 接受 `--dir` 或 `--repo`，兩者不能同時使用。
+- `--yes` 會跳過提示。CLI 會使用已儲存的 Git 副本或預設副本。如果都沒有，就會安裝並執行一個副本。使用 `--json`、`--dir`、CI 或在沒有終端機的環境中執行時也會跳過提示。
+- `--foreground` 會等待應用程式結束。
 
-## 應用程式與探索 {#apps}
+T3 Code 會在瀏覽器中開啟，使用獨立的資料，因此你看不到已有的聊天記錄。CLI 不會隔離其他應用程式的資料，這些應用程式可能與已安裝的版本共用資料。
 
-使用 `list --apps` 尋找 CLI 和 Desktop 已安裝的應用程式。若 ID 重複，請用 `--dir` 選擇 CLI 資料夾，或指定 `desktop:excalidraw`。在 macOS 上，`open` 可以在 Desktop 預設設定檔中啟動應用程式。請在 Desktop 中管理其模組。對於相符的商店模組，`add` 會傳回檢視連結。
+## 通用旗標 {#flags}
 
-| 指令                    | 行為                                                                                                                                               |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `install <app>`         | 複製目錄別名或 `owner/repo@ref`。ref 可省略。用 `--no-setup` 跳過自動設定，用 `--dock` 建立 macOS 啟動器，用 `--desktop-base` 套用可用的桌面配方。 |
-| `open <app>`            | 啟動已註冊應用程式。用 `--foreground` 讓它保持連接到終端機。                                                                                       |
-| `shortcut add <app>`    | 在 `~/Applications` 中建立一個 macOS 啟動器。                                                                                                      |
-| `shortcut remove <app>` | 移除啟動器並保留原始碼檢出。                                                                                                                       |
-| `search`, `find`        | 搜尋 ID、標題、摘要和應用程式。多詞查詢請加引號。                                                                                                  |
-| `skills install`        | 安裝五項[代理程式技能](/docs/skills/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                               |
-| `info <ref>`            | 用 ID 或 source ID 查看商店條目。                                                                                                                  |
+- 使用 `--help`、`help` 或不指定指令時，會顯示指令清單。
+- `--json` 將 `protocolVersion` 和 `state` 寫入標準輸出。使用 `skills install --json` 時必須加上 `--yes`。
+- `--repo <target>` 在 `search`、堆疊指令、`diff` 和 `init` 中接受應用程式 ID 或 Git 工作目錄路徑。
+- `--dir <folder>` 指定存放 CLI 安裝副本的資料夾，優先於 `AGENT_NATIVE_APPS_DIR`。新副本預設安裝在 `~/.agent-native/apps`。
+- `--catalog <file>` 會覆蓋 `AGENT_NATIVE_MODS_CATALOG`，供 `install`、`search`、`info`、`add` 和 `update` 查詢目錄。否則，CLI 會依次嘗試線上索引、快取和內建目錄。
 
-探索過程先試即時索引，再試已驗證的快取，再試內建目錄。取得未快取的原始碼檔案仍需要連線。
+## 應用程式與搜尋 {#apps}
+
+| 指令                             | 作用                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list --apps`                    | 列出 CLI 和 Desktop 安裝的副本。加上 `--dir` 可列出指定資料夾中的 CLI 副本。                                                                      |
+| `install <app>`                  | 依目錄 ID 或 `owner/repo[@ref]` 複製應用程式。[安裝選項](/docs/mod-cli-install/#source)包括 `--dir`、`--no-setup`、`--desktop-base` 和 `--dock`。 |
+| `open <app>`                     | 在背景啟動已註冊的應用程式。使用 `--foreground` 可在終端機檢視輸出並按 **Ctrl+C** 停止應用程式。使用 `--dir` 選擇副本。                           |
+| `shortcut add <app>`             | 在 `~/Applications` 中建立 macOS 啟動器。支援 `--dir`。                                                                                           |
+| `shortcut remove <app>`          | 移除啟動器，保留工作目錄。支援 `--dir`。                                                                                                          |
+| `search [query]`, `find [query]` | 搜尋 ID、標題、摘要和應用程式名稱。省略搜尋詞即可瀏覽。用 `--repo` 篩選。                                                                         |
+| `info <ref>`                     | 檢視商店 ID、原始碼 ID、本機套件或 GitHub 模組的詳情。                                                                                            |
+| `skills install`                 | 安裝[五項技能](/docs/skills/#skills)。使用 `--agent <name>` 選擇代理。`--yes` 會跳過提示，預設安裝到專案中，除非你加上 `--global`。               |
 
 ## 堆疊指令 {#stack}
 
-| 指令                  | 行為                                                                           |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `add <ref>...`        | 依順序套用 1 到 100 個商店 ID、本機資料夾或 Git 參照。用 `--plan` 先檢視步驟。 |
-| `list`, `status`      | 傳回相同的分支、提交、檢出和堆疊詳情。                                         |
-| `resolve <operation>` | 在 `--verify` 和 `--commit` 中恰選一個。提交需要之前已驗證的候選樹。           |
-| `remove <id>...`      | 移除 1 到 100 個已安裝 ID。請先移除依賴它的變更。                              |
-| `rollback`            | 在新提交中還原上一次本機結果。                                                 |
+對於 `~/Projects/apps/excalidraw` 中的[模組堆疊](/docs/mod-cli-stack/)，請使用 `--repo excalidraw --dir ~/Projects/apps`。在 Git 副本中只需使用 `--repo .`。
 
-對於不在商店中的 mod，`add` 和 `info` 也接受 GitHub URL 或 `github:owner/repo/path[@ref]`。請參閱[從 GitHub URL 安裝任意 mod](/docs/mod-cli-stack/#github)。
+| 指令                  | 作用                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `add <ref>...`        | 依次為一個應用程式新增 1 到 100 個模組。使用 `--plan` 可先檢視步驟。                                               |
+| `list`, `status`      | 顯示選定或目前的工作目錄的分支、提交和模組。在 Git 儲存庫外未指定目標時，或只指定 `--dir` 時，會列出已安裝的副本。 |
+| `resolve <operation>` | 使用 `--verify` [修復衝突](/docs/mod-cli-stack/#conflicts)，然後加上 `--commit` 再執行一次。                       |
+| `remove <id>...`      | 按 ID 移除 1 到 100 個已安裝的模組。                                                                               |
+| `rollback`            | 透過一次新提交復原上次對堆疊的變更。                                                                               |
 
-## 編寫 {#authoring}
+`add` 接受商店 ID、本機套件資料夾、`owner/repo/path@ref` 和 [GitHub 連結](/docs/mod-cli-stack/#github)。省略 `--repo` 時，會先尋找相符的已安裝副本，再嘗試目前的工作目錄。
 
-| 指令                                 | 行為                                                                          |
-| ------------------------------------ | ----------------------------------------------------------------------------- |
-| `diff`                               | 列印已追蹤的修補檔。`--base <ref>` 預設是 HEAD。                              |
-| `init <id>`                          | 從差異在 `.agent-native/mods/<id>` 下建立一個套件。接受相同的 `--base` 選項。 |
-| `validate [dir]`                     | 檢查本機套件並傳回其清單與摘要。目錄預設是目前資料夾。                        |
-| `publish [dir] --to owner/repo/path` | 為所選資料夾或目前目錄推送一個審查分支。用 `--dry-run` 預覽而不推送。         |
+## 製作模組 {#authoring}
 
-## 更新檢查 {#updates}
+| 指令                                 | 作用                                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | 輸出已追蹤檔案相對於 `--base <ref>`（預設為 `HEAD`）的變更。                                                          |
+| `init <id>`                          | 把上述差異儲存到 `.agent-native/mods/<id>`。支援相同的 `--base` 選項。                                                |
+| `validate [dir]`                     | 檢查套件並顯示清單和摘要值。預設使用目前的資料夾。                                                                    |
+| `publish [dir] --to owner/repo/path` | 將指定資料夾或目前的資料夾中的套件推送到一個分支，無需確認。請用 `--dry-run` [先預覽](/docs/mod-cli-publish/#share)。 |
 
-排程檢查只涵蓋過去 30 天內開啟過的 CLI 應用程式。透過 `open` 或 macOS 捷徑啟動時會記錄 `lastOpenedAt`。使用 `update --check` 也能檢查閒置的應用程式，使用 `updates status` 可查看變更。檢查不會呼叫 AI 或執行重定基底。
-
-`update --check` 把已註冊應用程式與目錄進行比較。排程器還會傳入 `--scheduled` 以跳過未到期的執行。檢查會跳過有未提交變更、忙碌或離線的目標，並且從不套用 mod。
+## 檢查更新 {#updates}
 
 ```bash
-npx an-mod update --check
-npx an-mod updates enable --weekly
-npx an-mod updates status
-npx an-mod updates disable
+npx an-mod@latest update --check
+npx an-mod@latest updates status
 ```
 
-`updates enable` 使用已建置的 CLI 和已安裝的 Node 執行階段。請選擇 `--daily`（預設）或 `--weekly`（週一）。使用者工作透過 launchd、systemd 使用者計時器或 Windows 工作排程器在本機時間上午 10 點執行。
+`update --check` 將 CLI 安裝的副本及其商店模組與目錄進行比較。檢查範圍包括閒置應用程式，並會列出跳過的副本，例如有未提交變更的副本。不會套用更新。
 
-## 鎖檔與桌面版 {#lockfile}
+`updates enable` 會安排在當地時間每天（`--daily`）或每週一（`--weekly`）上午 10 點檢查更新。它使用已安裝的 Node 執行環境和一份 CLI 副本。排程器會傳入 `--scheduled`，跳過尚未到期的檢查，並且只檢查過去 30 天內透過 CLI 或其啟動器開啟過的應用程式。
 
-審查分支追蹤 `.agent-native/mods.lock.json`。它記錄上游提交、儲存庫、原始碼樹、有序基底修補檔和每個 mod 的收據。每份收據包含 ID、來源、摘要、意圖、檢查以及是否需要修復。請結合修補檔一起審查該檔案。
+`updates status` 顯示檢查計畫。啟用時，如果有已儲存的報告，還會顯示最近一份。要變更頻率或停止檢查，請先執行 `updates disable`。
 
-除非你在安裝時要求 `--desktop-base`，否則 CLI 從普通上游開始。這個選項會套用目錄中有序的基底修補檔。它不會更動 Agent-Native Desktop 設定檔。僅主機條目請用 [Desktop](/apps/mods/)。原始碼變更請分享[固定的 Git 參照](/docs/mod-cli-publish/#share)，或在 Git 中審查該分支。
+## 鎖檔與 Desktop {#lockfile}
+
+鎖檔 `.agent-native/mods.lock.json` 記錄本機模組分支的起始提交和修補檔。`status` 會顯示每個模組的來源、修補檔指紋、提交和檢查項目。
+
+預設情況下，`install` 從原始專案開始。如果目錄提供了 Desktop 修補檔，`--desktop-base` 會將其套用到新的 CLI 副本，不會變更 Desktop 的副本。
+
+使用 `desktop:excalidraw` 選擇 Desktop 安裝的副本。在 macOS 上，`open` 可以請求使用預設的 Desktop 設定檔啟動應用程式。對於單個相符的商店模組，`add` 會傳回 `requires_desktop` 和一個連結。請在 Desktop 中完成變更。
 
 ## 結束代碼 {#exit-codes}
 
-| 代碼 | 下一步                                                         |
-| ---- | -------------------------------------------------------------- |
-| 0    | 指令成功。變更後請測試應用程式行為。                           |
-| 1    | 查看操作錯誤，例如失敗的 Git 指令。                            |
-| 2    | 修正無效輸入或查看政策拒絕。                                   |
-| 3    | 目標忙碌或已過期。等其他操作結束後再重新整理狀態並重新計畫。   |
-| 4    | [修復候選](/docs/mod-cli-stack/#conflicts)，驗證後再提交修復。 |
+還要檢查 JSON 中的 `state`。產生計畫、請求啟動和傳回 Desktop 連結時，都可能在未套用修補檔的情況下傳回 `0`。
+
+| 代碼 | 狀態               | 後續操作                                                               |
+| ---- | ------------------ | ---------------------------------------------------------------------- |
+| `0`  | 依指令而異         | 檢視結果，套用後測試功能。                                             |
+| `1`  | `error`            | 檢視報告的錯誤，例如 Git 拉取失敗。                                    |
+| `2`  | `invalid`          | 更正輸入或檢視提示中的限制。                                           |
+| `3`  | `busy_or_stale`    | 閱讀錯誤訊息。可能有其他指令正在執行，存在多個副本，或工作目錄已變更。 |
+| `4`  | `needs_resolution` | [修復已儲存的檔案](/docs/mod-cli-stack/#conflicts)，驗證後提交。       |
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `Multiple installs of excalidraw` 執行 `npx an-mod@latest list --apps`。用 `--dir` 選擇 CLI 副本，或使用 `desktop:excalidraw`。
+- `Use --yes for noninteractive skills installation with --json` 加上 `--yes` 並指定 `--agent`，或省略 `--json` 以顯示提示。
+- `Disable before changing frequency` 啟用新計畫前，請執行 `npx an-mod@latest updates disable`。

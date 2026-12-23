@@ -23,6 +23,7 @@ import {
   agentRecordingAccessFilter,
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
+import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import {
   liveRecordingComments,
@@ -297,13 +298,32 @@ export default defineAction({
           )
           .limit(args.limit));
 
+    // Both search indexes describe the original transcript. Even a match
+    // without a snippet confirms the query, so omit it for shared cuts.
+    const canSearchSource = (row: {
+      ownerEmail: string | null;
+      editsJson: string | null;
+    }) => {
+      if (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail)
+        return true;
+      // The editor tolerates unreadable edits by returning an empty timeline.
+      // Only search the original when the stored data confirms there are no cuts.
+      const edits = readEditsRecord(row.editsJson);
+      if (!edits) return false;
+      return (
+        edits.trims === undefined ||
+        (Array.isArray(edits.trims) &&
+          edits.trims.every((trim) => trim?.excluded === false))
+      );
+    };
     const transcriptColumns = {
+      editsJson: schema.recordings.editsJson,
       recordingId: schema.recordingTranscripts.recordingId,
       fullText: schema.recordingTranscripts.fullText,
       segmentsJson: schema.recordingTranscripts.segmentsJson,
       ...recordingColumns,
     };
-    const transcriptRows = await (transcriptSearch
+    const sourceRows = await (transcriptSearch
       ? db
           .select(transcriptColumns)
           .from(schema.recordingTranscripts)
@@ -340,6 +360,7 @@ export default defineAction({
           )
           .limit(args.limit));
 
+    const transcriptRows = sourceRows.filter(canSearchSource);
     const commentRows = await db
       .select({
         recordingId: reviewComments.resourceId,
@@ -503,7 +524,7 @@ export default defineAction({
       const meaning = await meaningPending;
       semanticSearch = meaning.status;
       const [recordingHits, transcriptHits] = meaning.hits;
-      const [recordingVisible, transcriptVisible] = await Promise.all([
+      const [recordingVisible, sourceVisible] = await Promise.all([
         recordingHits.length
           ? db
               .select(recordingColumns)
@@ -521,7 +542,10 @@ export default defineAction({
           : [],
         transcriptHits.length
           ? db
-              .select(recordingColumns)
+              .select({
+                ...recordingColumns,
+                editsJson: schema.recordings.editsJson,
+              })
               .from(schema.recordings)
               .where(
                 and(
@@ -536,6 +560,7 @@ export default defineAction({
               )
           : [],
       ]);
+      const transcriptVisible = sourceVisible.filter(canSearchSource);
       meaningRows.push(...recordingVisible, ...transcriptVisible);
       const recordingVisibleIds = new Set(recordingVisible.map((r) => r.id));
       const transcriptVisibleIds = new Set(transcriptVisible.map((r) => r.id));

@@ -118,21 +118,21 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the shop need the shape or the design steps?", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SolidWorks master and check which dimensions they can actually edit in the exchanged file.",
+          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SOLIDWORKS master and check which dimensions they can actually edit in the exchanged file.",
         label: "SolidCraft’s supported formats", // i18n-ignore: English editorial edition only.
         url: "https://github.com/tangency-labs/solidcraft#readme",
       },
       {
         title: "Try moving a hinge", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidWorks mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
-        label: "How SolidWorks mates work", // i18n-ignore: English editorial edition only.
+          "SOLIDWORKS mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
+        label: "How SOLIDWORKS mates work", // i18n-ignore: English editorial edition only.
         url: "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
       },
     ],
   },
   "substance-3d-painter": {
-    lead: "Keep Substance Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. We exported five maps in a ZIP but didn’t check how they looked in a game engine.",
+    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. In TextureCraft’s web version, we exported five maps in a ZIP but didn’t check how they looked in a game engine.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "Keep Substance Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
+    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",
@@ -177,7 +177,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "For an adjustable material", // i18n-ignore: English editorial edition only.
         detail:
-          "Substance Designer can publish an SBSAR file with controls the recipient can adjust. If your pipeline requires SBSAR, keep Designer available until you can open a replacement asset in the target app and change the wear there.",
+          "Substance 3D Designer can publish an SBSAR file with controls the recipient can adjust. If your pipeline requires SBSAR, keep Designer available until you can open a replacement asset in the target app and change the wear there.",
         label: "Adobe’s guide to publishing SBSAR files", // i18n-ignore: English editorial edition only.
         url: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
       },
