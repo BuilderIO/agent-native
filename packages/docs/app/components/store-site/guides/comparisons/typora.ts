@@ -48,7 +48,7 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext/issues/1644",
           "https://docs.zettlr.com/en/editor/citations.html",
         ],
-        note: "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to link the two. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file.",
+        note: "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file.",
       },
       {
         id: "one-document",

@@ -284,7 +284,7 @@ export const zettlr: AppGuide = {
   ],
   notes: {
     citations:
-      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to link the two. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it.",
+      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it.",
     "one-document":
       "In Zettlr, a folder can become one project. Typora’s export guide covers one file at a time.",
     "daily-count": "Typora counts the words in a document.",
