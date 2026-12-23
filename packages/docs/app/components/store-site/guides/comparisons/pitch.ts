@@ -30,7 +30,7 @@ export const pitch: GuideData = {
         id: "powerpoint-import",
         name: "Open PowerPoint files",
         values: ["partial", "missing"],
-        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Open Slide decks are built from scratch.",
+        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Our NASA cover kept its logo and title, but lost the big telescope picture. Its black background turned cream. Open Slide doesn’t import PowerPoint files.",
         sources: [
           "https://help.pitch.com/en/articles/4615453-import-a-presentation",
           "https://github.com/open-slide/open-slide#readme",
@@ -153,7 +153,7 @@ export const pitch: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we read come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",

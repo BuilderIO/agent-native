@@ -24494,7 +24494,7 @@ describe("runAgentLoop", () => {
     ]);
   });
 
-  it("clears streamed final-answer text when the guard throws", async () => {
+  it("replaces an unchecked final answer with a bounded fallback when the guard throws", async () => {
     const engine: AgentEngine = {
       name: "test",
       label: "Test",
@@ -24516,8 +24516,57 @@ describe("runAgentLoop", () => {
         yield { type: "stop", reason: "end_turn" };
       },
     };
-    const events: any[] = [];
+    const events: AgentChatEvent[] = [];
+    const provider = vi.fn(() => "guard-error");
+    const unregister = registerErrorCaptureProvider(
+      "agent-final-response-guard-test",
+      provider,
+    );
+    onTestFinished(unregister);
 
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {},
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+      finalResponseGuard: async () => {
+        throw new Error("guard unavailable");
+      },
+    });
+
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(provider).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({
+        route: "agent-chat",
+        errorMessagePolicy: "omit",
+        tags: expect.objectContaining({
+          source: "agent-chat",
+          phase: "final-response-guard",
+        }),
+      }),
+    );
+
+    const visible = visibleEvents(events);
+    expect(visible.slice(0, 2)).toEqual([
+      { type: "text", text: "Unverified answer." },
+      { type: "clear" },
+    ]);
+    expect(visible.slice(2)).toEqual([
+      {
+        type: "text",
+        text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+      },
+      { type: "done" },
+    ]);
+
+    const abortController = new AbortController();
+    const abortEvents: AgentChatEvent[] = [];
+    const abortError = new Error("guard cancelled");
     await expect(
       runAgentLoop({
         engine,
@@ -24526,18 +24575,20 @@ describe("runAgentLoop", () => {
         tools: [],
         messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
         actions: {},
-        send: (event) => events.push(event),
-        signal: new AbortController().signal,
-        finalResponseGuard: () => {
-          throw new Error("guard unavailable");
+        send: (event) => abortEvents.push(event),
+        signal: abortController.signal,
+        finalResponseGuard: async () => {
+          abortController.abort();
+          throw abortError;
         },
       }),
-    ).rejects.toThrow("guard unavailable");
-
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      { type: "text", text: "Unverified answer." },
-      { type: "clear" },
-    ]);
+    ).rejects.toBe(abortError);
+    const abortedVisible = visibleEvents(abortEvents);
+    expect(abortedVisible).not.toContainEqual({
+      type: "text",
+      text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+    });
+    expect(abortedVisible).not.toContainEqual({ type: "done" });
   });
 
   it("uses the final-response guard fallback after one failed corrective retry", async () => {
@@ -27947,6 +27998,120 @@ describe("runAgentLoop", () => {
           allowPersistentApproval: false,
         }),
       );
+    }
+  });
+
+  it("shows the exact stored content and organization audience when approving shared writes", async () => {
+    const entries = await createResourceScriptEntries();
+    const content =
+      "# Learnings\n\n- Intake goes to the Ops board\n- Line  with  spaces\n";
+    const cases = [
+      {
+        name: "resources",
+        input: { action: "write", path: "LEARNINGS.md", content },
+        stored: [content],
+      },
+      {
+        name: "write-resource",
+        input: { path: "LEARNINGS.md", content, scope: "" },
+        stored: [content],
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "intake",
+          type: "reference",
+          description: "Where intake goes",
+          content,
+          scope: "current-org",
+        },
+        stored: [
+          "type: reference\ndescription: Where intake goes\nupdated: ",
+          `---\n\n${content}`,
+          "- [intake](intake.md) — Where intake goes",
+        ],
+      },
+    ] as const;
+
+    for (const { name, input, stored } of cases) {
+      const entry = entries[name];
+      const { engine } = approvalEngine(input, name);
+      const events: AgentChatEvent[] = [];
+
+      await runWithRequestContext({ orgId: "test-org" }, () =>
+        runAgentLoop({
+          engine,
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: { [name]: { ...entry, run: vi.fn(async () => "saved") } },
+          send: (event) => events.push(event),
+          signal: new AbortController().signal,
+        }),
+      );
+
+      const approval = events.find(
+        (event) => event.type === "approval_required",
+      );
+      const audience =
+        name === "save-memory"
+          ? [
+              "active organization",
+              "Every member",
+              "Only this entry is added or replaced; other existing index entries are preserved.",
+            ]
+          : ["active-organization shared scope", "every organization member"];
+      for (const part of [...audience, ...stored])
+        expect(approval?.label).toContain(part);
+    }
+  });
+
+  it("does not ask or label personal resource and memory writes as shared", async () => {
+    const entries = await createResourceScriptEntries();
+    const cases = [
+      {
+        name: "resources",
+        input: {
+          action: "write",
+          path: "LEARNINGS.md",
+          content: "Private note",
+          scope: "personal",
+        },
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "coding-style",
+          type: "user",
+          description: "A private preference",
+          content: "Private note",
+        },
+      },
+    ] as const;
+
+    for (const { name, input } of cases) {
+      const entry = entries[name];
+      const { engine } = approvalEngine(input, name);
+      const run = vi.fn(async () => "saved");
+      const events: AgentChatEvent[] = [];
+
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: { [name]: { ...entry, run } },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      expect(events.some((event) => event.type === "approval_required")).toBe(
+        false,
+      );
+      expect(run).toHaveBeenCalled();
+      expect(entry.approvalLabel?.(input as never)).toBeFalsy();
     }
   });
 

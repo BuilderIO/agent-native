@@ -1,27 +1,25 @@
 ---
 title: "Primeiros passos"
-description: "Crie um agente com uma UI de chat e chame a mesma ação pelo agente e pela UI."
+description: "Crie um app Agent-Native no seu computador e chame a mesma ação pelo terminal, pelo agente e por uma página React."
 ---
 
-# Primeiros passos
+# Primeiros passos {#getting-started}
 
 <GettingStartedPaths />
 
-Agent-Native é um framework TypeScript de código aberto para criar agentes autônomos com interfaces intuitivas. Você define cada capacidade uma vez como uma [ação](/docs/actions-overview) — uma função tipada que o agente usa como ferramenta e a UI chama pelo código.
+Em poucos minutos, você terá um app web com chat integrado rodando no seu computador. Depois, vai chamar a ação `hello`, escrever uma página que usa essa ação e modificar a ação. Uma [ação](/docs/actions-overview) é uma função que você escreve uma vez. Tanto as páginas quanto o agente de IA do app podem chamá-la.
 
-Neste guia, você criará um agente com uma UI de chat e chamará a ação `hello` incluída pelo agente e pela UI.
+Esta página é para quem quer executar os comandos e escrever um pouco de código. Para deixar as duas tarefas com um agente de IA, veja [Crie um app com um agente de IA](/docs/create-with-an-agent). Se preferir um app pronto ou um mod, veja [O que é Agent-Native?](/docs/what-is-agent-native#framework-or-mod).
 
-Prefere que um agente de IA faça a configuração? Veja [Crie um app com um agente de IA](/docs/create-with-an-agent).
+## Pré-requisitos {#prerequisites}
 
-## Pré-requisitos
+- [Node.js](https://nodejs.org) 22.22 ou posterior. Confira com `node -v`.
+- pnpm. O comando `corepack enable` abaixo ativa o pnpm. Se o Node.js não incluir o `corepack`, execute `npm install -g pnpm` no lugar desse comando.
+- Você só precisa de um modelo de IA para que o agente do app responda. Dá para configurar o app e seguir quase todo este guia sem um modelo.
 
-- [Node.js](https://nodejs.org) 22.22 ou posterior
-- [pnpm](https://pnpm.io) instalado e disponível no seu `PATH`
-- Opcional durante a configuração; necessário para executar o agente: Builder.io, uma chave Anthropic/OpenAI ou Ollama local
+## Crie seu app {#create-an-agent}
 
-## Crie um agente
-
-Em um novo diretório, comece pelo modelo de Chat:
+Em uma pasta vazia, execute os comandos a seguir.
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
@@ -30,61 +28,72 @@ corepack enable
 pnpm install
 ```
 
-O modelo oferece ao seu agente uma UI de navegador, autenticação, conversas duráveis, sincronização em tempo real, contexto da aplicação e um diretório `actions/`. Ele também inclui uma pequena ação `hello`, que você usará ao longo deste guia.
+O primeiro comando termina com `Standalone app ready`. Tanto ele quanto `pnpm install` podem levar um ou dois minutos cada. Se o Corepack pedir para baixar o pnpm, responda `Y`.
 
-A CLI coleta dados de uso anônimos e avisa sobre isso na primeira execução. A página [Telemetria](/docs/telemetry) lista o que ela envia e como desativar.
+Agora você tem um app com login, histórico de conversas, banco de dados e uma pasta `actions/` com uma pequena ação chamada `hello`.
 
-<Callout tone="info">
+A ferramenta de linha de comando coleta dados anônimos de uso e avisa sobre isso na primeira execução. Veja o que ela envia e como desativar a coleta em [Telemetria](/docs/telemetry).
 
-Se esses comandos falharem com erros de dependências peer, a causa pode ser uma cópia desatualizada de um pacote no seu cache do npx. Execute `npx clear-npx-cache` para limpar o cache e depois execute os comandos novamente.
-
-</Callout>
-
-## Inicie o servidor de desenvolvimento
-
-Inicie o servidor de desenvolvimento:
+## Inicie o servidor de desenvolvimento {#start-the-development-server}
 
 ```bash
 pnpm dev
 ```
 
-A UI abre automaticamente. Se isso não acontecer, use a URL local exibida por `pnpm dev`; a porta aumenta quando outro app já usa 8080.
+O app abre no navegador. Se isso não acontecer, abra o endereço que aparece ao lado de `Local:` no terminal, geralmente `http://localhost:8080`. Deixe esse terminal aberto com o servidor em execução e use outro para os próximos comandos.
 
-<Callout tone="info">
+Na tela de **Boas-vindas**, escolha **Continuar como desenvolvedor local**. Você não precisa de e-mail nem de senha. A página **Comece aqui** será exibida.
 
-Na tela de Boas-vindas, selecione **Continue as local dev**. Você não precisa informar e-mail nem senha para o desenvolvimento local.
+![Página Comece aqui com o cartão Conectar IA acima do campo de prompt e as opções Usar Builder.io e Chaves personalizadas](/screenshots/framework-get-started.webp)
 
-</Callout>
+## Execute a ação pelo terminal {#run-from-terminal}
 
-## Conectar um LLM (opcional) {#connect-an-llm}
+Este passo funciona sem um modelo de IA. No segundo terminal, execute os comandos abaixo.
 
-Opcional: conecte-se com **Use Builder.io**, adicione uma chave em **Custom keys** ou defina uma chave do provedor em `.env` para desenvolvimento local. Em implantações auto-hospedadas, uma chave no servidor pode servir como fallback para todo o app. Consulte [Chaves de provedor LLM](/docs/environment-variables#llm-provider-keys).
-
-## Execute a ação pelo agente
-
-Uma ação é uma função tipada que sua UI React pode chamar pelo código e que os agentes podem usar como ferramenta. O modelo de Chat inclui uma ação `hello` simples para que você possa experimentar o padrão antes de escrever uma.
-
-No campo de prompt da página **Comece aqui**, peça:
-
-> Call the hello action for Alex.
-
-O agente encontra `hello` pela descrição e pelo esquema de entrada, passa `Alex` como entrada `name` e responde:
-
-```text
-Hello, Alex!
+```bash
+cd my-app
+pnpm action hello --name=Alex
 ```
 
-## Inspecione a ação
+A saída será a seguinte.
 
-No diretório local `my-app`, abra `actions/hello.ts` no editor de código:
+```text
+{ message: 'Hello, Alex!' }
+```
+
+## Conecte um modelo de IA (opcional) {#connect-an-llm}
+
+O campo de prompt fica desativado até você conectar um modelo. Escolha uma das opções abaixo.
+
+- No cartão **Conectar IA**, escolha **Usar Builder.io** e entre no Builder.
+- Escolha **Chaves personalizadas**, depois **Adicionar uma chave nas Configurações** e cole uma chave do provedor do modelo.
+- Crie um arquivo chamado `.env` em `my-app` com a sua chave. Depois, pare `pnpm dev` e inicie-o novamente.
+
+  ```bash filename=".env"
+  ANTHROPIC_API_KEY=your-key
+  ```
+
+`OPENAI_API_KEY`, `OPENROUTER_API_KEY` e `GOOGLE_GENERATIVE_AI_API_KEY` funcionam da mesma maneira. O Git ignora o arquivo `.env`. Para um app já publicado, veja [Chaves de provedores de LLM](/docs/environment-variables#llm-provider-keys).
+
+## Execute a ação pelo agente {#run-the-action-from-the-agent}
+
+Com o modelo conectado, digite o pedido abaixo no campo de prompt.
+
+> Chame a ação hello para Alex.
+
+O agente escolhe `hello` pela descrição, passa `Alex` como `name` e informa a saudação `Hello, Alex!`. As palavras da resposta podem variar. Para confirmar que a ação foi executada, procure uma chamada à ferramenta `hello` na conversa.
+
+## Examine a ação {#inspect-the-action}
+
+Abra `actions/hello.ts`.
 
 ```ts filename="actions/hello.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
   description: "Return a friendly greeting.",
+  mcpTool: true,
   schema: z.object({
     name: z.string().default("world").describe("Name to greet"),
   }),
@@ -95,19 +104,17 @@ export default defineAction({
 });
 ```
 
-Por enquanto, concentre-se em quatro partes:
-
 - `description` informa ao agente quando usar a ação.
-- `schema` valida a entrada e fornece ao agente uma definição de ferramenta tipada.
-- `http` expõe esta ação somente de leitura por `GET`, o que permite que `useActionQuery` a chame a partir do React.
-- `run` contém a lógica da aplicação compartilhada pelo agente e pela UI.
+- `schema` valida a entrada e informa ao agente o que enviar.
+- `http` permite que o app chame a ação com uma requisição `GET`, como faz `useActionQuery()`.
+- `run` executa o trabalho, independentemente de quem chama a ação.
+- `mcpTool` também disponibiliza a ação para [ferramentas externas de IA](/docs/actions-other-surfaces#mcp) que se conectam ao app.
 
-Leia [Definindo ações](/docs/actions-defining) para a API completa.
+Veja as opções em [Definir ações](/docs/actions-defining).
 
-## Chame a ação pelo React
+## Chame a ação pelo React {#call-the-action-from-react}
 
-O modelo inclui `actions/hello.ts`, mas não uma página para ela. Crie
-`app/routes/hello.tsx`:
+Crie o arquivo `app/routes/hello.tsx`.
 
 ```tsx filename="app/routes/hello.tsx"
 import { useActionQuery } from "@agent-native/core/client/hooks";
@@ -137,59 +144,69 @@ export default function HelloRoute() {
 }
 ```
 
-<Callout tone="info">
+Acrescente `/hello` ao endereço local do app e abra o resultado, por exemplo, `http://localhost:8080/hello`. Você verá **Hello, Alex!**. A saudação muda à medida que você digita outro nome. Se a página não for encontrada, pare `pnpm dev` e inicie-o novamente. Você não precisou escrever uma rota de API.
 
-Reinicie o servidor de desenvolvimento para que ele descubra a nova rota e abra `http://localhost:<port>/hello`.
+## Altere a ação {#change-the-action}
 
-</Callout>
-
-À medida que você digita um nome, `useActionQuery` chama `hello` e renderiza o resultado. Ele infere os tipos de entrada e resultado da ação, portanto a página não precisa de uma rota de API personalizada nem de uma segunda implementação da saudação.
-
-## Altere a ação
-
-Em `actions/hello.ts`, altere o valor retornado:
+Em `actions/hello.ts`, altere a linha de retorno.
 
 ```ts
 return { message: `Welcome, ${name}.` };
 ```
 
-Atualize `/hello` e peça ao agente para chamar `hello` novamente. Ambos retornam a saudação atualizada porque chamam a mesma ação.
+Recarregue `/hello`. Agora aparece **Welcome, Alex.** O comando do terminal e o agente também recebem a nova saudação porque executam a mesma ação.
 
-## Chame ações de outras formas
+## Outras maneiras de chamar ações {#call-actions-in-other-ways}
 
-Você chamou a mesma ação pelo agente e pela UI. A mesma ação também pode ser chamada por:
+- [API HTTP](/docs/http-api) para chamar a ação a partir de um script ou de outro serviço. Quem chama faz a autenticação com um cookie de sessão ou um [token](/docs/http-api#mint-token).
+- [Linha de comando](/docs/actions-other-surfaces#cli) para executar ou testar uma ação, como você fez acima.
+- [MCP](/docs/actions-other-surfaces#mcp) para permitir que uma ferramenta externa de IA use suas ações.
+- [A2A](/docs/actions-other-surfaces#a2a) para que outro agente possa passar tarefas ao seu.
 
-| Chamar a partir de                      | Use para                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------------------ |
-| [API HTTP](/docs/http-api)              | Chamar uma ação a partir de um script, backend ou integração.                  |
-| [CLI](/docs/actions-other-surfaces#cli) | Executar ou testar uma ação em um terminal.                                    |
-| [MCP](/docs/actions-other-surfaces#mcp) | Permitir que um cliente externo de IA descubra e chame ações como ferramentas. |
-| [A2A](/docs/actions-other-surfaces#a2a) | Permitir que outro agente delegue trabalho ao seu.                             |
+## Pare, reinicie ou remova o app {#stop-or-remove}
 
-Cada chamador usa a mesma definição de ação. Você não precisa de uma implementação separada para cada um. Esse modelo de ação compartilhado é central para o Agent-Native: comportamento, validação e permissões permanecem alinhados entre a UI, os agentes e as integrações conforme você adiciona capacidades.
+Pressione `Ctrl+C` no terminal para parar o app. Execute `pnpm dev` em `my-app` para iniciá-lo novamente. Para remover o app, exclua a pasta `my-app`. Seus dados locais ficam nela.
 
-## O que você criou
+## Resolva problemas comuns {#troubleshooting}
 
-Você criou um agente com uma UI de chat, chamou a mesma ação `hello` pelo agente e por uma UI React, depois alterou a saudação uma vez e viu as duas atualizarem. Cada ação que você escrever daqui em diante seguirá esse mesmo padrão.
+**`agent-native requires Node.js 22.22.0 or newer`.** Sua versão do Node.js é antiga demais. Instale uma mais recente, confira com `node -v` e execute o comando de novo.
 
-## Próximos passos
+**`Directory "my-app" already exists.`** Escolha outro nome ou exclua a pasta se não precisar dela.
+
+**`PGlite database directory "./data/pglite" is already owned by process`.** Só um programa por vez pode abrir o banco de dados local. Se você executar `pnpm dev` uma segunda vez para o mesmo app, verá um endereço, mas as páginas não vão funcionar. Volte ao primeiro terminal ou pare o processo nele com `Ctrl+C`. Comandos que leem o banco, como `pnpm action db-schema`, também exigem que você pare `pnpm dev`.
+
+**`Port 8080 was in use`.** Outro programa está usando essa porta. Use o endereço exibido no terminal.
+
+**`Command "action" not found`.** Você está fora da pasta do app. Execute `cd my-app` primeiro.
+
+**Não consigo digitar no campo de prompt.** Conecte um [modelo de IA](#connect-an-llm).
+
+**`The model provider rejected the saved API key.`** A chave está incorreta ou deixou de funcionar. Corrija-a em **Configurações** ou edite `.env` e reinicie `pnpm dev`.
+
+**Erros de dependências de pares ao criar o app.** Pode haver uma cópia antiga no cache do npx. Execute `npx clear-npx-cache` e tente de novo.
+
+## O que você criou {#what-you-built}
+
+Você criou um app com chat, chamou a mesma ação pelo terminal e pela sua própria página React e alterou a ação em um só lugar. Todas as ações que você escrever seguem esse padrão.
+
+## Próximos passos {#next-steps}
 
 <Cards>
 
 ### [O que é Agent-Native?](/docs/what-is-agent-native)
 
-Entenda por que a UI e o agente compartilham ações, dados e contexto.
+Para que serve o framework e quando é melhor usar um mod.
 
-### [Conceitos principais](/docs/key-concepts)
+### [Conceitos-chave](/docs/key-concepts)
 
-Aprenda como ações, dados SQL, contexto da aplicação, acesso e sincronização em tempo real se encaixam.
+Como se relacionam as ações, os dados, o contexto da tela e as atualizações em tempo real.
 
 ### [Ações](/docs/actions-overview)
 
-Defina ações para leituras, gravações e aprovações, depois chame-as pela UI, por agentes e por clientes externos.
+Defina leituras, gravações e aprovações e chame essas operações de qualquer lugar.
 
 ### [Fazer deploy de um app](/docs/deploy-an-app)
 
-Passe do desenvolvimento local para um banco persistente, autenticação de produção e um destino de deploy compatível.
+Passe a usar um banco de dados real, login de produção e um serviço de hospedagem.
 
 </Cards>

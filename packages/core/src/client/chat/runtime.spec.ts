@@ -723,6 +723,7 @@ describe("createHttpAgentChatRuntime", () => {
         prompt: "Update the slide",
       }),
     ).rejects.toMatchObject({
+      message: "Connect an AI provider before chatting.",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
       status: 403,
     });

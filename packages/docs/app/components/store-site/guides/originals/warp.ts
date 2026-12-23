@@ -41,7 +41,7 @@ export const warp: OriginalGuide = {
     },
   ],
   plans:
-    "The terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
+    "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
   choices: [
     [
       "iTerm2",

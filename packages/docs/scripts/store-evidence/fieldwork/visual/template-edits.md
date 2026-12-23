@@ -91,3 +91,13 @@ Bug Nebula from [ESA](https://www.esa.int/)/[NASA](https://www.nasa.gov/) and Al
 The Omega Nebula (Messier 17) details are lossless 680 × 680 crops from (794, 842). The first shows the PSD composite. The other two show the red adjustment hidden. The largest difference between editors was seven levels before the change and six after it. [ESA](https://www.esa.int/), [NASA](https://www.nasa.gov/) and J. Hester (Arizona State University) · [Image credit](https://esahubble.org/images/heic0305a/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [Illuminated reeds comparison](../../psd-import/edits/README.md) uses the original embedded composite of the CC0 PSD by 34j as the starting image. The second image is the PhotoCraft export with the lights brighter.
+
+## The same checks in Compositor 2.1.1
+
+On December 22, 2026 we repeated three Compositor checks in version 2.1.1 on the M4 Max. Our test copy ran with network access, update checks and access to coding agents’ folders turned off.
+
+- **Riviera city name.** The poster still opened as NIC, and LYON still showed as LYO on the canvas and in the PNG. The pictured part of the PNG is identical to the 1.9.5 one. Dragging the text box wider brought the N back, but the name was no longer centered.
+- **Bug Nebula.** The PNG still had a blue value of zero at every pixel. Before importing, Compositor listed the color adjustments as ones that “may not match Photoshop exactly”.
+- **Info-box.** All 12 Smart Objects became pixels again, and Vibrance, Exposure and Photo Filter were skipped. Compositor listed each of these before importing.
+
+We didn’t repeat the edits to the template, the poster sent back to Photoshop or the timings. Those results are from 1.9.5.

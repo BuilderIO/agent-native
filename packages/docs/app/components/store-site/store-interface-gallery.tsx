@@ -5,7 +5,7 @@ import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
-export const publisherScreenshot = "Publisher screenshot"; // i18n-ignore: English comparison articles only.
+export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
 
 export function InterfaceGallery({
   slides,

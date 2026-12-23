@@ -302,8 +302,9 @@ export function featureReport(
               : note + " " + extra,
         sources:
           id === "open-psd"
-            ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
-                evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
+            ? ["psd-import/mac-apps", "psd-import", "psd-import/mac-apps"].map(
+                (dir) =>
+                  evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
               )
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
@@ -337,8 +338,21 @@ export function featureReport(
     }),
   };
 }
-export const evidenceNote =
+// Source access is graded under Customization, so these rows aren’t counted.
+const sourceRows: Record<string, string> = {
+  "open-source": "open source",
+  "source-code": "source code",
+};
+export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
+  !(id in sourceRows);
+const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
+export function featuresNote(rows: FeatureGrid["rows"]) {
+  const row = rows.find((item) => !countsTowardFeatures(item));
+  return row
+    ? `${evidenceNote} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
+    : evidenceNote;
+}
 export function featureReportMarkdown(
   slug: string,
   report = featureReport(slug),
@@ -349,39 +363,32 @@ export function featureReportMarkdown(
     "## " + reportCopy.heading,
     "",
     ...(introduction ? [introduction, ""] : []),
-    evidenceNote,
+    featuresNote(report.rows),
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
     "",
-    ...report.rows.flatMap(
-      ({ id, name, values, note, sources, mod, tested }) => [
-        "### " + name,
-        "",
-        ...report.apps.map((app, i) => {
-          const status = values.at(i);
-          if (!status)
-            throw new Error(`Missing feature status: ${app}/${name}`);
-          const text =
-            app +
-            " · " +
-            (status === "mod"
-              ? app === "Compositor"
-                ? "Compare edits"
-                : mod
-              : labels[status]) +
-            (id === "open-psd" && app === "Compositor"
-              ? " (decoder test)"
-              : tested?.includes(i)
-                ? " (hands-on)"
-                : "");
-          return (
-            "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
-          );
-        }),
-        "",
-        ...(note ? [note, ""] : []),
-      ],
-    ),
+    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
+      "### " + name,
+      "",
+      ...report.apps.map((app, i) => {
+        const status = values.at(i);
+        if (!status) throw new Error(`Missing feature status: ${app}/${name}`);
+        const text =
+          app +
+          " · " +
+          (status === "mod"
+            ? app === "Compositor"
+              ? "Compare edits"
+              : mod
+            : labels[status]) +
+          (tested?.includes(i) ? " (hands-on)" : "");
+        return (
+          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+        );
+      }),
+      "",
+      ...(note ? [note, ""] : []),
+    ]),
     reportCopy.date,
     "",
   ];

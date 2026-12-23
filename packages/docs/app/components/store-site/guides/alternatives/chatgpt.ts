@@ -4,13 +4,11 @@ import type { AlternativesGuide } from "../types";
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
   lead: "ChatGPT is ready the moment you open it, and every word you type goes to OpenAI. Open WebUI gives you much the same chat window, except you choose the model and can keep the whole conversation on your own computer. The question is how much setup that freedom is worth to you.",
+  overview:
+    "The chat window will feel familiar. **Open WebUI gets interesting when you ask two models the same question.** Their answers appear side by side, and you can carry on with the one you prefer.",
   original: {
     intro:
       "ChatGPT is OpenAI’s own assistant, and the only one here where a strong model, web search, voice and image making all work with no setup.",
-    unique:
-      "ChatGPT puts chats on the left, the conversation in the middle and the message box at the bottom. The desktop app now also holds coding and agent work, and **some people find the extra modes make ordinary chats harder to find**.",
-    good: "**You open it and start.** The free plan includes unlimited text chats within fair-use limits, plus limited uploads, images, voice and deep research. It searches the web with sources, runs code on your spreadsheets, and carries on across Mac, Windows, web and phone. Its desktop app loses support on Intel Macs on January 15, 2027.",
-    bad: "**You can only use OpenAI’s models, on OpenAI’s servers.** On personal plans your chats help train those models unless you turn that off. Longer memory starts at $8 a month, stronger reasoning at $20, and its most capable model at $100. Custom GPTs were retired on December 11, 2026, so a workflow you built as one has to be rebuilt as a plugin.",
     slides: [
       {
         src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
@@ -29,21 +27,89 @@ export const chatgptAlternatives: AlternativesGuide = {
         height: 1463,
       },
     ],
+    review: {
+      intro:
+        "ChatGPT is a text box that takes almost anything: a question, a photo, a spreadsheet, or just your voice. You don’t choose a server or install a model. That ease is why people stay, even as coding and agent tools crowd the same window.",
+      good: [
+        "**There’s nothing to set up.** Open it and ask. You can even search the web before you’ve signed in.",
+        "**It can do the sums, not only talk about them.** Upload a spreadsheet and it writes and runs Python code, then gives you a chart you can point at to read each value.",
+        "**It’s a patient teacher.** One person uploads research papers a little beyond them, asks questions until it makes sense, then has ChatGPT set a quiz.",
+      ],
+      bad: [
+        "**Your chats teach it unless you object.** On personal plans that’s on from the start. Turn off “Improve the model for everyone” and you still keep your history.",
+        "**Finding an old chat can be work.** One person calls the sidebar a jungle, with ordinary chats, work and code all kept in different places.",
+        "**The web version can be glitchy.** One person describes the page jumping to the top when they tap the message box, and letters that appear a second or more after they’re typed.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I use ChatGPT cranked to Pro with “extended” thinking to one-shot whatever I would’ve spent time looking into with Google.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49251561",
+        },
+        {
+          kind: "good",
+          text: "I use ChatGPT extensively and I don't often get obvious nonsense any more.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49396092",
+        },
+        {
+          kind: "bad",
+          text: "The sidebar is jungle, and trying to find chats is tough…",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49948888",
+        },
+        {
+          kind: "bad",
+          text: "Ever since they combined all ChatGPT into one app though it has become a mess.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49286311",
+        },
+      ],
+      link: ["Visit ChatGPT", "https://chatgpt.com/"],
+      questions: [
+        {
+          q: "Does turning off memory make ChatGPT forget you?",
+          a: "Not completely. Your old chats stay, and it can learn from them again if you turn memory back on. “Delete and turn off memory” clears what it had remembered, but you delete the chats themselves separately.",
+          sources: [
+            [
+              "ChatGPT’s memory",
+              "https://help.openai.com/en/articles/8590148-memory-faq",
+            ],
+          ],
+        },
+        {
+          q: "Can you keep going when ChatGPT says your chat is full?",
+          a: "Not in that chat, unless you’re offered an upgrade. ChatGPT can only keep so much of one conversation in mind, and long messages fill it sooner. Start a new chat and paste in the part you’re working on. Deleting memories or other chats won’t help.",
+          sources: [
+            [
+              "ChatGPT’s free plan",
+              "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+            ],
+          ],
+        },
+        {
+          q: "Does free ChatGPT run out?",
+          a: "It depends on what you’re doing. Everyday text messages have no set limit, though OpenAI can step in against abuse. Uploads, images and data analysis each have their own limit, and ChatGPT tells you when you can try again.",
+          sources: [
+            [
+              "ChatGPT’s free plan",
+              "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+            ],
+          ],
+        },
+      ],
+    },
   },
   apps: {
     "open-webui": {
       intro:
         "Open WebUI is a chat app you run yourself. It connects to almost any model, including ones that never leave your computer.",
-      unique:
-        "Open WebUI follows the same plan, so **your habits carry over on the first day**. The model picker sits beside the message box, and every reply has buttons to edit it, copy it, hear it or branch into a new line of thought. The difference is everything behind the window: settings for models, users, search and documents that ChatGPT handles for you.",
-      good: "**You pick the model for every chat**, from a small one on your laptop to a paid one from OpenAI, Anthropic or Google. You can ask two models the same thing and read the answers side by side. It also covers documents, folders, memory, schedules and voice, and one installation can serve a whole family or team for free.",
-      bad: "**Nothing works until you connect a model**: you download one to your computer or paste in a key from a model company. The desktop app installs Open WebUI itself for you. Web search and image making each need switching on. A model small enough for a laptop knows less than ChatGPT and makes more mistakes. The desktop app asks for at least 5 GB of disk space, and local models can be large: the one in our pictures is a 7.6 GB download.",
       slides: [
         {
           src: "/store-preview/guides/chatgpt/open-webui-picture.webp",
           alt: "Open WebUI with a written label about the Carina Nebula and a table of three things to look for",
-          caption:
-            "Open WebUI writes a label and a table about a photo. The small local model gets some of the science wrong.",
+          caption: "Open WebUI writes a label and a table about a photo.",
         },
         {
           src: "/store-preview/guides/chatgpt/open-webui-rewrite.webp",
@@ -60,10 +126,71 @@ export const chatgptAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/chatgpt/open-webui-import.webp",
           alt: "Open WebUI’s Data Controls page with the message Successfully imported 3 chats",
-          caption:
-            "Open WebUI imports three sample chats in ChatGPT’s export format.",
+          caption: "Open WebUI can bring in chats you export from ChatGPT.",
         },
       ],
+      review: {
+        intro:
+          "Open WebUI looks so much like ChatGPT that you may forget which one you’re in. Then you open the model list and find whatever you put there: a small model on your laptop, Claude, Gemini, or several answering the same question. You’re also the one who keeps it running.",
+        good: [
+          "**You can ask two models at once.** Their answers appear side by side, and you carry on from the one you prefer.",
+          "**The family can share it.** One parent runs it on a home server, and their teenager has a separate account that stays on the home network.",
+          "**An old chat can feed a new one.** Attach last week’s conversation and the model reads all of it, so you don’t explain everything twice.",
+        ],
+        bad: [
+          "**It can’t answer anything until you add a model.** Download one, or paste in a key from an AI company. The model in our pictures was a 7.6 GB download.",
+          "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
+          "**You’re the help desk.** When something’s missing, you go looking through the settings. If the web search switch isn’t there, for example, it can have three different causes.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44740421",
+          },
+          {
+            kind: "good",
+            text: "It has a great feature set, good support for MCPs, and is easy to stand up and maintain.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44741098",
+          },
+          {
+            kind: "good",
+            text: "My teen isn't super interested in AI, but whenever they do feel curious they have their own account they can use on our home network.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=48650822",
+          },
+          {
+            kind: "bad",
+            text: "I use Open WebUI a lot, but it's lacking in a few aspects (UI, huge Docker images)…",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43903154",
+          },
+        ],
+        questions: [
+          {
+            q: "Can whoever runs Open WebUI read your chats?",
+            a: "Yes. An admin can open other people’s chats unless that’s switched off for everyone. Even then, someone who can get into the database can still read them. If you’re setting it up for family or colleagues, tell them first.",
+            sources: [
+              [
+                "Open WebUI’s roles",
+                "https://docs.openwebui.com/features/authentication-access/rbac/roles/",
+              ],
+            ],
+          },
+          {
+            q: "Can you talk to Open WebUI from your phone?",
+            a: "It depends on the address. Browsers only allow the microphone on an https address or on the computer running Open WebUI itself. Set up a secure address and it should ask for permission.",
+            sources: [
+              [
+                "Open WebUI’s voice help",
+                "https://docs.openwebui.com/features/voice/",
+              ],
+            ],
+          },
+        ],
+      },
     },
   },
 };

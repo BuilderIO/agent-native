@@ -7,11 +7,12 @@ import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
 import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
-import { weightsText } from "./store-scoring";
+import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
 const copy = {
@@ -337,12 +338,14 @@ export function Prices({
 
 export function FileCompatibility({
   heading: title,
+  table,
   body,
   evidence,
 }: Omit<Compatibility, "samples">) {
   return (
     <section id="file-compatibility" className={"grid gap-4 " + section}>
       <h2 className={heading}>{title}</h2>
+      {table && <FileTable {...table} />}
       {body.split("\n\n").map((paragraph) => (
         <p
           key={paragraph}
@@ -368,7 +371,11 @@ export function CreditLine({ text, href, license }: Credit) {
       {license && (
         <>
           {" · "}
-          <a href={license}>{copy.license}</a>
+          {/^(https:\/)?\//.test(license) ? (
+            <a href={license}>{copy.license}</a>
+          ) : (
+            license
+          )}
         </>
       )}
     </>
@@ -390,7 +397,14 @@ export function Credits({ items }: { items: Credit[] }) {
   );
 }
 
-export function HowWeGrade({ children }: { children: ReactNode }) {
+export function HowWeGrade({
+  original,
+  children,
+}: {
+  /** The app a review compares with. */
+  original?: string;
+  children: ReactNode;
+}) {
   const path = useStorePath();
   const text = "m-0 max-w-[80ch] leading-relaxed";
   return (
@@ -407,6 +421,7 @@ export function HowWeGrade({ children }: { children: ReactNode }) {
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
           <p className={text}>{weightsText()}</p>
+          <p className={text}>{featuresText(original)}</p>
           <p className={text}>
             <Highlights
               text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}

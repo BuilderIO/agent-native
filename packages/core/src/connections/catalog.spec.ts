@@ -222,6 +222,9 @@ describe("workspace connection provider catalog", () => {
 
   it("filters providers by template use and capability", () => {
     expect(
+      getWorkspaceConnectionProvider("notion")?.recommendedTemplateUses,
+    ).toEqual(["brain", "content", "dispatch", "slides"]);
+    expect(
       listWorkspaceConnectionProvidersForTemplate("mail").map(
         (provider) => provider.id,
       ),
@@ -259,7 +262,13 @@ describe("workspace connection provider catalog", () => {
       listWorkspaceConnectionProvidersForTemplate("slides").map(
         (provider) => provider.id,
       ),
-    ).toEqual(["figma", "google_drive", "google_docs", "google_slides"]);
+    ).toEqual([
+      "figma",
+      "notion",
+      "google_drive",
+      "google_docs",
+      "google_slides",
+    ]);
   });
 
   it("checks provider capabilities without exposing credential values", () => {

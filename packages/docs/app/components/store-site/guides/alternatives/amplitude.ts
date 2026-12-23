@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
   lead: "Price is a common reason to look beyond Amplitude, so here’s a surprise: its free plan now covers more events than PostHog’s. That makes choosing between them more interesting. Is this about price, or about how you like to work?",
+  overview:
+    "Amplitude’s example shows one chart of what people bought. PostHog’s dashboard puts several charts together, so you can see how many people started a task and how many finished. **PostHog’s guides also show how to watch a recorded visit to see where someone got stuck.**",
   original: {
     intro:
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",
@@ -91,7 +93,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   apps: {
     posthog: {
       intro:
-        "PostHog is an open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place.",
+        "PostHog is an open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, proprietary license, and PostHog Cloud includes them.",
       slides: [
         {
           src: "/store-preview/guides/amplitude/dashboard-posthog.webp",

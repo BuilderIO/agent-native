@@ -1375,8 +1375,6 @@ const messages = {
     pickAtLeastTwo: "Elige al menos 2 grabaciones para unir",
     videoUrlMissing:
       "Una o más grabaciones aún no tienen una URL de video lista",
-    connectStorage:
-      "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
     timeout:
       "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
@@ -1388,6 +1386,9 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando con ffmpeg.wasm — {{progress}}%. Las uniones grandes pueden tardar un minuto.",
+    redactionsPending:
+      "{{title}} tiene ocultaciones pendientes. Aplícalas o descártalas antes de unir.",
+    uploading: "Subiendo — {{progress}}%.",
     combiningWithoutProgress:
       "Combinando con ffmpeg.wasm. Las uniones grandes pueden tardar un minuto.",
     combine: "Combinar",

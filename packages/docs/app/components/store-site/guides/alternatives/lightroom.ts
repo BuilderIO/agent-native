@@ -68,7 +68,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         "**Dark photos can be saved.** People praise its Denoise for making grainy, low-light shots usable again.",
       ],
       bad: [
-        "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more. Price is what people complain about most.",
+        "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more.",
         "**It can feel slow.** People report long waits even on capable computers.",
         "**Some people report crashes,** and a few, including phone users, say they lost edits.",
       ],
@@ -143,7 +143,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "The same RAW photo and slider values in LightCraft. **The controls sit where you expect them, but the picture isn't identical.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "The same photo in LightCraft. **The light and color sliders are on the right, with the rest of the shoot below the photo.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",

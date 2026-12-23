@@ -36,8 +36,8 @@ export const lightcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Well, PhotoCraft and LightCraft are completely unable to deal with RAW files from Olympus/OM Systems cameras.",
+    text: "LightCraft's exposure slider doesn't even work well. Blows everything out.",
     source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50488212",
+    url: "https://news.ycombinator.com/item?id=50068894",
   },
 ];

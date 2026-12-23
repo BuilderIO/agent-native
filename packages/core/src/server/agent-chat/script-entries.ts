@@ -40,6 +40,7 @@ function wrapCliScript(
     readOnly?: boolean;
     needsApproval?: ActionEntry["needsApproval"];
     allowPersistentApproval?: ActionEntry["allowPersistentApproval"];
+    approvalLabel?: (args: Record<string, unknown>) => string;
   },
 ): ActionEntry {
   return {
@@ -48,6 +49,7 @@ function wrapCliScript(
     ...(opts?.needsApproval !== undefined
       ? { needsApproval: opts.needsApproval }
       : {}),
+    ...(opts?.approvalLabel ? { approvalLabel: opts.approvalLabel } : {}),
     ...(opts?.allowPersistentApproval !== undefined
       ? { allowPersistentApproval: opts.allowPersistentApproval }
       : {}),
@@ -401,6 +403,93 @@ function requiresSharedResourceApproval(
   );
 }
 
+function sharedAudienceLabel(orgId = getRequestOrgId()): string {
+  return orgId
+    ? "Audience: the active organization. Every member of the active organization can see this."
+    : "Audience: deployment-wide shared resources. Agent contexts across this deployment can read this shared fallback.";
+}
+
+function sharedResourceWriteApprovalLabel(
+  args: Record<string, unknown>,
+): string {
+  const { path, content } = args;
+  if (args.action !== "write") return "";
+  if (typeof path !== "string" || typeof content !== "string") return "";
+  const shared =
+    args.scope === "shared" ||
+    (args.scope == null && shouldDefaultResourceWriteToShared(path));
+  if (!shared) return "";
+  const organizationScoped = Boolean(getRequestOrgId());
+  const target = organizationScoped
+    ? `the shared organization file ${path}`
+    : `the deployment-wide shared file ${path}`;
+  const visibility =
+    args.visibility === "workspace" ||
+    (args.visibility !== "agent_scratch" &&
+      shouldDefaultResourceWriteToWorkspace(path))
+      ? "workspace"
+      : "agent_scratch";
+  const audience =
+    visibility === "agent_scratch"
+      ? `Audience: stored in the ${organizationScoped ? "active organization's" : "deployment-wide"} shared resource scope, but hidden from normal workspace listings.`
+      : organizationScoped
+        ? "Audience: active-organization shared scope. Workspace-visible files are readable by every organization member."
+        : "Audience: deployment-wide shared scope. Workspace-visible files can be read by agent contexts across this deployment.";
+  const visibilityDetails =
+    visibility === "agent_scratch"
+      ? "Visibility: temporary agent scratch, hidden from normal workspace listings. New files and existing workspace files expire after 24 hours; an existing scratch file keeps its current expiry."
+      : "Visibility: workspace-visible with no expiry. Replacing an existing hidden scratch file makes it workspace-visible and clears its expiry.";
+  return [
+    `Write this to ${target}?`,
+    audience,
+    visibilityDetails,
+    "",
+    "Exact content that will be stored:",
+    content === "" ? "(empty: this clears the file)" : content,
+    "",
+    "(End of content.)",
+  ].join("\n");
+}
+
+function sharedMemoryApprovalLabel(
+  args: Record<string, unknown>,
+  memory: Pick<
+    typeof import("../../scripts/resources/save-memory.js"),
+    "memoryFileContent" | "memoryIndexLine"
+  >,
+): string {
+  const { name, type, description, content } = args;
+  if (args.scope !== "current-org") return "";
+  if (!getRequestOrgId()) {
+    return "This memory requires an active organization and cannot be saved in the current context.";
+  }
+  if (
+    typeof name !== "string" ||
+    typeof type !== "string" ||
+    typeof description !== "string" ||
+    typeof content !== "string"
+  ) {
+    return "";
+  }
+  const entry = {
+    name,
+    type: type as "user" | "feedback" | "project" | "reference",
+    description,
+    content,
+  };
+  return [
+    `Save this memory for the active organization as memory/${name}.md?`,
+    sharedAudienceLabel(),
+    "",
+    "File preview (the updated date is set when saved):",
+    memory.memoryFileContent(entry, "[set when saved]"),
+    "",
+    "It is also listed in the organization memory index (memory/MEMORY.md) as:",
+    memory.memoryIndexLine(entry),
+    "Only this entry is added or replaced; other existing index entries are preserved.",
+  ].join("\n");
+}
+
 export async function createResourceScriptEntries(): Promise<
   Record<string, ActionEntry>
 > {
@@ -539,6 +628,7 @@ export async function createResourceScriptEntries(): Promise<
             "Plan mode allows listing and reading workspace resources.",
         },
         needsApproval: requiresSharedResourceApproval,
+        approvalLabel: sharedResourceWriteApprovalLabel,
         allowPersistentApproval: false,
         run: async (args: Record<string, string>, context) => {
           const { action: a, ...rest } = args;
@@ -682,6 +772,7 @@ export async function createResourceScriptEntries(): Promise<
         {
           needsApproval: (args: Record<string, unknown>) =>
             args.scope === "current-org",
+          approvalLabel: (args) => sharedMemoryApprovalLabel(args, saveMem),
           allowPersistentApproval: false,
         },
       ),

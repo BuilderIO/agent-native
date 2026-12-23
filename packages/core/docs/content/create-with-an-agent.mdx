@@ -12,14 +12,14 @@ If you would rather type the commands yourself, follow [Getting Started](/docs/g
 ## Before you start
 
 - An AI agent that can run terminal commands, such as Claude Code, Codex, or Cursor. Agents that only chat, such as ChatGPT or Claude on the web, can still help. See [Agents that can't run commands](#chat-only-agents).
-- [Node.js](https://nodejs.org) 22.22 or later.
+- [Node.js](https://nodejs.org) 22.22 or later. If you're not sure you have it, paste the prompt anyway. The agent checks first.
 - An empty folder where the new app can live.
 
-You don't need an API key to create the app. You only need one when you want the app's own agent to answer you. See [Connect an LLM](/docs/getting-started#connect-an-llm).
+You don't need to connect an AI model to create the app. You need one when you want the app's own agent to answer you. You can sign in to Builder.io or add a key from an AI provider. See [Connect an LLM](/docs/getting-started#connect-an-llm).
 
 ## Paste this prompt
 
-Open your agent in the empty folder and paste the prompt below. Change `my-app` in the first line to the name you want. You only need to change it once.
+Open your agent in the empty folder and paste the prompt below. Change `my-app` in the first line to your app's name. Start with a lowercase letter and use only lowercase letters, numbers, and hyphens, such as `support-tracker`. You only need to change it once.
 
 ```markdown
 Create a new Agent-Native app in a new folder named my-app, and start
@@ -33,7 +33,7 @@ it. Use that name wherever a step below says APP_NAME.
    npx --yes @agent-native/core@latest create APP_NAME \
     --standalone --template chat
 3. In the new APP_NAME folder, run `pnpm install`.
-4. Read APP_NAME/AGENTS.md so you know how the app is laid out.
+4. Read AGENTS.md in that folder so you know how the app is laid out.
 5. Start the app with `pnpm dev --no-open` and keep it running in the background.
 6. Read the local URL that `pnpm dev` prints. Check that it responds,
    with `curl "<url>/_agent-native/ping?configuration=1"`. The reply
@@ -41,14 +41,14 @@ it. Use that name wherever a step below says APP_NAME.
    `"ok"`. Do not open a browser and do not use headless browser
    tools. I will open the app myself.
 7. In the APP_NAME folder, run `pnpm action hello`. It runs the
-   app's sample action and should print "Hello, world!".
+   app's sample action. The output should include "Hello, world!".
 8. Show me the result. Give me the local URL and what both checks
    printed. Do not just say that setup is complete.
 
 Rules:
 
-- Do not invent or ask me to paste API keys. Connecting an LLM is
-  optional and I will do it myself.
+- Do not invent API keys or ask me for them. Connecting an AI model
+  is optional and I will do it myself.
 - Do not print secrets from any .env file.
 - If a command fails, show me the error and what you tried. Do not hide
   it.
@@ -62,9 +62,9 @@ A good run ends with these results, and you can check each one yourself:
 - `pnpm dev` running without errors.
 - A local URL, usually `http://localhost:8080`, that the agent has checked responds.
 - A reply from `<url>/_agent-native/ping?configuration=1` with a configuration status of `ok`.
-- `pnpm action hello` printing "Hello, world!".
+- `pnpm action hello` printing `Hello, world!`.
 
-Then open the local URL in your own browser. On the Welcome screen, choose **Continue as local dev**. The Get started page appears.
+Then open the local URL in your own browser. On the Welcome screen, choose **Continue as local dev**. The Get started page appears. You can't send messages in its chat until you [connect an AI model](/docs/getting-started#connect-an-llm). You can do that later.
 
 If anything is missing, ask the agent to show the last command it ran and its output.
 
@@ -74,16 +74,35 @@ If the commands fail with peer dependency errors, an old copy of a package in th
 
 </Callout>
 
+## Stop it, start it again, or remove it {#stop-or-remove}
+
+- **Stop:** ask your agent to stop the app it started. If you started it
+  yourself in a terminal, press **Ctrl+C** there.
+- **Start again:** open your agent in the app's folder, such as `my-app`, and ask
+  it to start the app. Or open a terminal in that folder and run `pnpm dev`.
+- **Remove:** stop the app, then delete its folder. This also deletes everything
+  you saved in the app on this computer, including its chats.
+
+## Fix common problems {#troubleshooting}
+
+- **The agent says Node.js is too old.** Install version 22.22 or later from
+  [nodejs.org](https://nodejs.org), then paste the prompt again.
+- **The folder already exists.** Change `my-app` in the first line of the prompt.
+- **The page stops loading, or an error says the database is "already owned".**
+  Two copies of the app are running. Ask your agent to stop both and start one.
+
+[Getting Started](/docs/getting-started#troubleshooting) covers more errors.
+
 ## Pick the right setup for your agent
 
-| Agent type              | Examples                                              | How it works                                            |
-| ----------------------- | ----------------------------------------------------- | ------------------------------------------------------- |
-| Terminal and IDE agents | Claude Code, Codex, Cursor, GitHub Copilot in VS Code | Paste the prompt. The agent runs every command for you. |
-| Chat-only agents        | ChatGPT, Claude on the web                            | Ask for the commands, then run them yourself.           |
+- **Claude Code, Codex, Cursor, GitHub Copilot in VS Code, and other agents
+  that can use your terminal:** paste the prompt. The agent runs every command.
+- **Chat apps that can't run commands on your computer:** ask for the commands
+  and run them yourself, as below.
 
 ### Agents that can't run commands {#chat-only-agents}
 
-A chat-only agent can't open a terminal, so it can't create the app. Paste the prompt anyway and add this line at the top:
+A chat-only agent can't use your terminal, so it can't create the app. Paste the prompt anyway and add this line at the top:
 
 ```markdown
 You can't run commands. Give me each command to run in my terminal,
@@ -100,15 +119,22 @@ Two agents can work on your app, and they do different jobs.
 - **Your own agent** is the one you pasted the prompt into, such as Claude Code, Codex, or Cursor. It lives outside the app, in your terminal or editor.
 - **The app's agent** is the chat that comes built into the app. You open it in the browser while the app runs.
 
-|                                   | Your own agent (outside the app)                                                                                                 | The app's agent (inside the app)                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Where you use it                  | Your terminal or editor                                                                                                          | The app's chat in the browser                                                                                 |
-| What it works on                  | Your project's files                                                                                                             | The app's data and the screen you are looking at                                                              |
-| What it can do                    | Create the project, install packages, run `pnpm dev`, write and change actions, pages, and database tables, and prepare a deploy | Call the app's actions as tools, read and update the app's data, and answer questions about what is on screen |
-| Needs an LLM connected to the app | No, it uses its own model                                                                                                        | Yes. See [Connect an LLM](/docs/getting-started#connect-an-llm)                                               |
-| Best for                          | Building and changing the app                                                                                                    | Using the app and doing its everyday work                                                                     |
+**Your own agent:**
 
-Your own agent builds the app. The app's agent runs it. When your own agent adds an action, the app's agent can call that action right away because both use the same action.
+- Works on your project's files, from your terminal or editor.
+- Creates the project, installs packages, runs `pnpm dev`, writes actions,
+  pages, and database tables, and prepares a deploy.
+- Uses its own AI model.
+- Is best for building and changing the app.
+
+**The app's agent:**
+
+- Works on the app's data and knows which screen you're on, from the app's chat.
+- Runs the app's [actions](/docs/actions-overview), the things the app can do, and answers questions about your data.
+- Needs a model [connected to the app](/docs/getting-started#connect-an-llm).
+- Is best for everyday work in the app.
+
+Your own agent builds the app. The app's agent works in it. When your own agent adds an action, the app's agent can find and use it too, while `pnpm dev` is running.
 
 ### Help your own agent build well
 
