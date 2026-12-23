@@ -70,10 +70,10 @@ describe("action change markers", () => {
     };
     const a = { ...target, resourceOrgId: "org-a" };
     const b = { ...target, resourceOrgId: "org-b" };
-    const slot = actionChangeMarkerSession(a);
+    const slot = actionChangeMarkerSession(a, "org-a");
     expect(slot).toBeTruthy();
-    expect(slot).not.toBe(actionChangeMarkerSession(b));
-    expect(slot).not.toBe(actionChangeMarkerSession(target));
+    expect(slot).not.toBe(actionChangeMarkerSession(b, "org-a"));
+    expect(slot).not.toBe(actionChangeMarkerSession(target, "org-a"));
     expect(actionChangeDedupeKey(a, "shared")).not.toBe(
       actionChangeDedupeKey(b, "shared"),
     );

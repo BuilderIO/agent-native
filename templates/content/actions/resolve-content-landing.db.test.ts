@@ -386,6 +386,14 @@ describe("resolve-content-landing", () => {
     );
 
     expect(result.account).toEqual({ email: userEmail, orgId });
+    expect(result.resolution).toBe("welcome-created");
+    const next = await runWithRequestContext({ userEmail, orgId }, () =>
+      resolveContentLandingAction.run({}),
+    );
+    expect(next).toMatchObject({
+      documentId: result.documentId,
+      resolution: "welcome-reused",
+    });
   });
 
   it("falls back without exposing an inaccessible saved document", async () => {

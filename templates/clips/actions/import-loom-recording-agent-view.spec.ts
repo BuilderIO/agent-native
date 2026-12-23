@@ -81,6 +81,7 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
   return await runWithRequestContext(
     {
       userEmail: USER_EMAIL,
+      orgScope: "personal",
       run: { browserTabId: TAB_ID },
     },
     fn,

@@ -101,7 +101,7 @@ function asAgent<T>(
   return runWithRequestContext(
     {
       userEmail: OWNER,
-      orgId: null,
+      orgScope: "personal",
       run: {
         actionScope: { kind: "content-comment-ai", requestId },
         threadId: agentThreadId,
@@ -410,7 +410,7 @@ describe("Ask AI on a Blocks field tab's thread", () => {
     await runWithRequestContext(
       {
         userEmail: OWNER,
-        orgId: null,
+        orgScope: "personal",
         run: {
           actionScope: { kind: "content-comment-ai-classifier", requestId },
           threadId: present(

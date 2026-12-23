@@ -69,6 +69,7 @@ describe("AppSyncState multi-app isolation", () => {
         writeActionChangeMarker({
           actionName: "update-ticket",
           owner: "u@example.com",
+          orgId: "org-a",
           resourceType: "hosted-gate-ticket",
           resourceId: "same-id",
           resourceOrgId: "org-a",

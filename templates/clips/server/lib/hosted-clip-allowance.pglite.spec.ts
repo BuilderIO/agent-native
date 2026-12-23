@@ -1,5 +1,6 @@
 // guard:allow-unscoped — isolated PostgreSQL-compatible fixtures.
 import { closeDbExec, getDbExec } from "@agent-native/core/db";
+import { runWithRequestContext } from "@agent-native/core/server";
 import { getTableConfig, type PgTable } from "drizzle-orm/pg-core";
 import {
   afterAll,
@@ -64,20 +65,25 @@ async function retainedBytes(): Promise<number> {
   return Number(result.rows[0]?.quota_bytes);
 }
 
+const asOwner = <T>(run: () => Promise<T>) =>
+  runWithRequestContext({ userEmail: OWNER, orgScope: "personal" }, run);
+const readMark = () => asOwner(() => readAppState(MARK_KEY));
+
 function charge(whileCharging: () => Promise<void>) {
-  return addHostedClipRetainedBytesWithinCap({
-    recordingId: "rec-1",
-    userId: "user-1",
-    additionalBytes: 5,
-    whileCharging,
-  });
+  return asOwner(() =>
+    addHostedClipRetainedBytesWithinCap({
+      recordingId: "rec-1",
+      userId: "user-1",
+      additionalBytes: 5,
+      whileCharging,
+    }),
+  );
 }
 
 beforeAll(async () => {
   vi.stubEnv("DATABASE_URL", "pglite:memory");
-  vi.stubEnv("AGENT_USER_EMAIL", OWNER);
   await getDbExec().execute(createTable(schema.hostedClipAllowances));
-  await readAppState(MARK_KEY);
+  await readMark();
   await getDbExec().execute(
     `CREATE TABLE clips_backfill_leases (
       lease_key TEXT PRIMARY KEY,
@@ -119,7 +125,7 @@ describe("a hosted byte charge and the mark written while it runs", () => {
 
     expect(result).toMatchObject({ ok: true });
     expect(await retainedBytes()).toBe(15);
-    expect(await readAppState(MARK_KEY)).toEqual({ counted: true });
+    expect(await readMark()).toEqual({ counted: true });
   });
 
   it("roll back together when the step inside the charge fails", async () => {
@@ -131,7 +137,7 @@ describe("a hosted byte charge and the mark written while it runs", () => {
     ).rejects.toThrow("The track's upload changed.");
 
     expect(await retainedBytes()).toBe(10);
-    expect(await readAppState(MARK_KEY)).toBeNull();
+    expect(await readMark()).toBeNull();
   });
 
   it("charge nothing when the finalize's lease lapsed before the mark", async () => {
@@ -146,6 +152,6 @@ describe("a hosted byte charge and the mark written while it runs", () => {
 
     await expect(charged).rejects.toSatisfy(isLeaseLost);
     expect(await retainedBytes()).toBe(10);
-    expect(await readAppState(MARK_KEY)).toBeNull();
+    expect(await readMark()).toBeNull();
   });
 });

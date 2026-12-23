@@ -194,7 +194,7 @@ describe("local-folder Content source", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: "another-user@example.com" }, () =>
+      runAsPersonalUser("another-user@example.com", () =>
         shareLocalFileDocument.run({ id }),
       ),
     ).rejects.toThrow("Only local file documents");
@@ -2891,7 +2891,7 @@ describe("local-folder Content source", () => {
     expect((await folderSourceState(connection)).pageIds).toContain(pageId);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         deleteContentSpace.run({ spaceId: connection.spaceId }),
       ),
     ).rejects.toMatchObject({
@@ -2922,7 +2922,7 @@ describe("local-folder Content source", () => {
     });
     const pageId = synced.idByPath["keep.md"];
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       disconnectLocalFolder.run({ sourceId: connection.sourceId }),
     );
     expect(await pageRow(pageId)).toMatchObject({
@@ -2932,7 +2932,7 @@ describe("local-folder Content source", () => {
     expect((await folderSourceState(connection)).pageIds).toContain(pageId);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         deleteContentSpace.run({ spaceId: connection.spaceId }),
       ),
     ).resolves.toMatchObject({ success: true, spaceId: connection.spaceId });

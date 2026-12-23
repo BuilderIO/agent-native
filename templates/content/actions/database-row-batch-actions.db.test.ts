@@ -1319,8 +1319,7 @@ describe("database row batch actions", () => {
 
     const contract = discovered.mutationContract;
     const revision = discovered.items[0].rowRevision;
-    if (revision == null)
-      throw new Error("Expected a guarded row update");
+    if (revision == null) throw new Error("Expected a guarded row update");
     const guardedResult = await runAsPersonalUser(OWNER, () =>
       updateDatabaseItemAction.run({
         target: contract.target,
