@@ -686,6 +686,7 @@ const zhCN = {
     all: "所有应用",
     get: "下载 Agent-Native",
     source: "查看源码",
+    builtWith: "用 Agent-Native 构建",
     explore: "探索更多",
     open: "打开 {{app}}",
     desktop: "桌面预览版",

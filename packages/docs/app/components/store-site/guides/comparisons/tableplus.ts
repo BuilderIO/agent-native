@@ -286,7 +286,7 @@ export const tableplus: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups, too many clicks and a dated look.",
+      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
       quotes: [
         {
           text: "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities.",

@@ -33,7 +33,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       intro:
         "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions at the top, above work in progress and finished jobs.",
       good: [
-        "**It can remember the little things.** One developer says Claude Code remembers the terms they use and details they’d otherwise forget.",
+        "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
         "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
         "**You can review code inside your editor.** Anthropic’s VS Code example shows the conversation, the original function and the new test together.",
       ],
@@ -133,7 +133,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You can keep working in the same project when you change models. One developer switches between subscriptions depending on the task and how much of each plan they have left.",
+          "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
         good: [
           "**You can start for free.** OpenCode offers free models. One developer says they’ve built working products with those and an occasional paid subscription.",
           "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",

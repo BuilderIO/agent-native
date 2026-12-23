@@ -73,6 +73,7 @@ const mockForwardedDbScripts = vi.hoisted(() => ({
   exec: vi.fn(async (_args: string[]) => {}),
   patch: vi.fn(async (_args: string[]) => {}),
   resetDevOwner: vi.fn(async (_args: string[]) => {}),
+  schema: vi.fn(async (_args: string[]) => {}),
   wipeLeakedBuilderKeys: vi.fn(async (_args: string[]) => {}),
 }));
 vi.mock("../scripts/db/check-scoping.js", () => ({
@@ -86,6 +87,9 @@ vi.mock("../scripts/db/patch.js", () => ({
 }));
 vi.mock("../scripts/db/reset-dev-owner.js", () => ({
   default: (args: string[]) => mockForwardedDbScripts.resetDevOwner(args),
+}));
+vi.mock("../scripts/db/schema.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.schema(args),
 }));
 vi.mock("../scripts/db/wipe-leaked-builder-keys.js", () => ({
   default: (args: string[]) =>
@@ -437,6 +441,7 @@ describe("mountDevActionForwardRoute", () => {
         ["--to", "owner@example.test"],
         mockForwardedDbScripts.resetDevOwner,
       ],
+      ["db-schema", ["--format", "json"], mockForwardedDbScripts.schema],
       [
         "db-wipe-leaked-builder-keys",
         [],
@@ -496,6 +501,7 @@ describe("mountDevActionForwardRoute", () => {
     expect(
       isForwardedDevDbScript("db-check-scoping", ["--format", "json"]),
     ).toBe(true);
+    expect(isForwardedDevDbScript("db-schema", [])).toBe(true);
     expect(isForwardedDevDbScript("db-query", [])).toBe(false);
     expect(isForwardedDevDbScript("db-exec", ["--db", "other"])).toBe(false);
     expect(isForwardedDevDbScript("db-exec", ["--db=other"])).toBe(false);
