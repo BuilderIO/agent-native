@@ -53,6 +53,9 @@ const mocks = vi.hoisted(() => ({
   },
   outputRead: null as null | (() => Promise<{ status: string }>),
   questionFlow: {
+    isContinuing: false,
+    refetchPendingQuestionStatus:
+      vi.fn<() => Promise<{ status: "pending" | "none" | "error" }>>(),
     questions: null as null | Array<{ id: string; question: string }>,
     handleSubmit: () => {},
     handleSkip: () => {},
@@ -448,10 +451,72 @@ describe("automatic canonical source persistence", () => {
     mocks.failIds.clear();
     mocks.outputRead = null;
     mocks.questionFlow.questions = null;
+    mocks.questionFlow.isContinuing = false;
+    mocks.questionFlow.refetchPendingQuestionStatus
+      .mockReset()
+      .mockResolvedValue({ status: "none" });
   });
 
   afterEach(async () => {
     while (unmounts.length) await required(unmounts.pop())();
+  });
+
+  it("waits for late intake data before discarding a stale prompt", async () => {
+    const key = "design.pending-generation.design-1";
+    window.sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "Draw the form",
+        runTabId: "run-tab",
+        createdAt: Date.now(),
+      }),
+    );
+    let showQuestions = () => {};
+    const lookup = new Promise<{ status: "pending" }>((resolve) => {
+      showQuestions = () => resolve({ status: "pending" });
+    });
+    mocks.questionFlow.refetchPendingQuestionStatus.mockReturnValue(lookup);
+    const { access } = await mountAccess(VISUAL_EDIT_SIGNED_IN, designData({}));
+    access().generationOutputReadyRef.current = false;
+    await act(async () => {
+      access().markGenerationStale();
+    });
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
+    await act(async () => {
+      showQuestions();
+      await lookup;
+    });
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
+  });
+
+  it("retires a retry callout but retains the brief for a late question", async () => {
+    const key = "design.pending-generation.design-1";
+    window.sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "Draw the form",
+        runTabId: "run-tab",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access, rerender } = await mountAccess(
+      VISUAL_EDIT_SIGNED_IN,
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    await act(async () => {
+      access().markGenerationStale();
+    });
+    expect(access().retryablePrompt?.prompt).toBe("Draw the form");
+    mocks.questionFlow.questions = [
+      { id: "device", question: "Which screen?" },
+    ];
+    await rerender(VISUAL_EDIT_SIGNED_IN, designData({}));
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
   });
 
   it("does not report or retry a stale generation while intake questions are visible", async () => {

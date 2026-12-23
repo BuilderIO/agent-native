@@ -8,7 +8,7 @@ import {
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { formatComposerContext } from "@/lib/composer-context";
@@ -159,6 +159,7 @@ export function useQuestionFlow(
         .join(" "),
   });
 
+  const [isContinuing, setIsContinuing] = useState(false);
   const sendContinuation = useCallback(
     async (message: string, context?: string) => {
       const selection = getModelSelection?.() ?? {};
@@ -168,31 +169,39 @@ export function useQuestionFlow(
         flow.clear();
         return;
       }
-      const previousRunBaselinePromise =
-        getPreviousRunBaseline?.(continuationTabId) ?? null;
-      flow.clear();
-      const previousRunBaseline = await previousRunBaselinePromise;
-      const briefContext = buildGenerationBriefContext(brief);
-      const tabId = sendToDesignAgentChat({
-        message,
-        context: [
-          briefContext,
-          ...designTaskDirectives(brief?.designOptions, brief?.images?.length),
-          designCanvasIntentDirectives(brief?.prompt).join("\n"),
-          context,
-          DESIGN_MUTATION_REQUIRED_DIRECTIVE,
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
-        submit: true,
-        newTab: true,
-        ...(brief?.images?.length ? { images: brief.images } : {}),
-        ...(continuationTabId ? { tabId: continuationTabId } : {}),
-        ...(model ? { model } : {}),
-        ...(engine ? { engine } : {}),
-        ...(effort ? { effort } : {}),
-      });
-      onContinue?.(tabId, previousRunBaseline);
+      setIsContinuing(true);
+      try {
+        const previousRunBaselinePromise =
+          getPreviousRunBaseline?.(continuationTabId) ?? null;
+        flow.clear();
+        const previousRunBaseline = await previousRunBaselinePromise;
+        const briefContext = buildGenerationBriefContext(brief);
+        const tabId = sendToDesignAgentChat({
+          message,
+          context: [
+            briefContext,
+            ...designTaskDirectives(
+              brief?.designOptions,
+              brief?.images?.length,
+            ),
+            designCanvasIntentDirectives(brief?.prompt).join("\n"),
+            context,
+            DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+          submit: true,
+          newTab: true,
+          ...(brief?.images?.length ? { images: brief.images } : {}),
+          ...(continuationTabId ? { tabId: continuationTabId } : {}),
+          ...(model ? { model } : {}),
+          ...(engine ? { engine } : {}),
+          ...(effort ? { effort } : {}),
+        });
+        onContinue?.(tabId, previousRunBaseline);
+      } finally {
+        setIsContinuing(false);
+      }
     },
     [
       continuationTabId,
@@ -252,6 +261,7 @@ export function useQuestionFlow(
 
   return {
     ...flow,
+    isContinuing,
     handleSubmit,
     handleSkip,
   };

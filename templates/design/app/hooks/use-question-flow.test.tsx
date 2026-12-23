@@ -183,6 +183,34 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     await cleanup();
   });
 
+  it.each(["skip", "answer"])(
+    "keeps recovery paused through the %s baseline read",
+    async (action) => {
+      let finish = () => {};
+      const baseline = new Promise<null>((resolve) => {
+        finish = () => resolve(null);
+      });
+      const { cleanup } = await renderProbe({
+        designId: "design-1",
+        getPreviousRunBaseline: () => baseline,
+      });
+      await act(async () => {
+        if (action === "skip") latestHook?.handleSkip();
+        else latestHook?.handleSubmit({ q1: "answer" });
+      });
+      expect(clearMock).toHaveBeenCalledOnce();
+      expect(latestHook?.isContinuing).toBe(true);
+      expect(agentChatMocks.sendToDesignAgentChat).not.toHaveBeenCalled();
+      await act(async () => {
+        finish();
+        await baseline;
+      });
+      expect(agentChatMocks.sendToDesignAgentChat).toHaveBeenCalledOnce();
+      expect(latestHook?.isContinuing).toBe(false);
+      await cleanup();
+    },
+  );
+
   it("passes an explicit idle baseline through the answered continuation", async () => {
     const baseline = { runId: null, verified: true };
     const getPreviousRunBaseline = vi.fn(async () => baseline);
