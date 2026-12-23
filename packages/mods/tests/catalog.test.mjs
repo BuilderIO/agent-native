@@ -163,6 +163,44 @@ test("a refused download stops instead of trying another route", async (t) => {
   }
 });
 
+test("a slow download finishes, and one that stops sending data fails", async (t) => {
+  const { data, manifest } = setup(t);
+  data.revision = "c".repeat(40);
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let last;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("mod.json")) return new Response(manifest);
+    const body = Buffer.from(patch);
+    let at = 0;
+    // Ignores the abort signal, as Node's fetch can once the body is streaming.
+    return new Response(
+      new ReadableStream(
+        {
+          async pull(c) {
+            // Let the reader start its timer before moving the clock.
+            await new Promise(setImmediate);
+            if (at === last) {
+              t.mock.timers.tick(12000);
+              return new Promise(() => {});
+            }
+            t.mock.timers.tick(11000);
+            c.enqueue(body.subarray(at, at + 1));
+            if (++at === body.length) c.close();
+          },
+        },
+        { highWaterMark: 0 },
+      ),
+    );
+  });
+  last = 2;
+  await assert.rejects(
+    fromStore(data, "custom"),
+    /No data arrived for 12 seconds/,
+  );
+  last = undefined;
+  assert.equal((await fromStore(data, "custom")).patch, patch);
+});
+
 test("a revision outside main's history is refused even when GitHub serves it", async (t) => {
   const { home, data, fork } = setup(t);
   data.revision = fork("evil\n");
