@@ -211,7 +211,7 @@ export const excel: GuideData = {
     ],
     [
       "Which apps protect my work if they crash?",
-      "**LibreOffice Calc saves recovery copies while you work.** GenOffice Sheets and GridCraft each have an AutoSave switch that starts off, so save the file once and turn it on. In GridCraft’s web version, Save downloads a copy. We haven’t tested what either app recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
+      "**LibreOffice Calc saves recovery copies while you work.** AutoSave starts off in GenOffice Sheets and GridCraft. In GenOffice Sheets, save the file once, then turn it on. In GridCraft, it needs an XLSX file that already has a place to save to, and Save in the web version downloads a copy. We haven’t tested what either app recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
       "How recovery works in LibreOffice",
       "https://help.libreoffice.org/latest/en-US/text/shared/guide/doc_autosave.html",
     ],
