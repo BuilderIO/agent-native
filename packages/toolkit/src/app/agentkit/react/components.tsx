@@ -140,6 +140,7 @@ import {
 } from "../../../ui/base-ui/item.js";
 import { Link as SourceLink } from "../../../ui/base-ui/link.js";
 import { Skeleton } from "../../../ui/base-ui/skeleton.js";
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   ApprovalCard,
   approvalDescription,
@@ -163,6 +164,7 @@ export type { AgentKitComposerSubmission } from "./composer-submission.js";
 
 import {
   readAgentKitGuidedAnswers,
+  resolveLeaseLossContinuation,
   splitAgentKitMessageContext,
   type AgentKitGuidedAnswer,
 } from "@agent-native/agentkit";
@@ -7622,25 +7624,34 @@ export function AgentRunFailure({
   const [continueFailed, setContinueFailed] = useState(false);
   // Continuing resumes the stopped run's own turn, so only that turn's newest
   // run can be continued; once anything ran after it, the card is history.
-  const { superseded, latestFailure } = useAgentKitSelector((snapshot) => {
-    const runs = Object.values(
-      (snapshot.threads[threadId] ?? controller.getThread(threadId)).runs,
-    );
-    const startedAt = runs.find((run) => run.id === runId)?.startedAt;
-    const laterRun = (run: (typeof runs)[number]) =>
-      run.id !== runId &&
-      Boolean(run.startedAt && startedAt && run.startedAt > startedAt);
-    return {
-      superseded: runs.some(laterRun),
-      latestFailure: !runs.some(
-        (run) => run.status === "failed" && laterRun(run),
-      ),
-    };
-  }, shallowEqualValues);
+  const leaseLost = error.code === "aborted_execution_lease_lost";
+  const { superseded, latestFailure, successorStatus } = useAgentKitSelector(
+    (snapshot) => {
+      const thread =
+        snapshot.threads[threadId] ?? controller.getThread(threadId);
+      const runs = Object.values(thread.runs);
+      const startedAt = runs.find((run) => run.id === runId)?.startedAt;
+      const laterRun = (run: (typeof runs)[number]) =>
+        run.id !== runId &&
+        Boolean(run.startedAt && startedAt && run.startedAt > startedAt);
+      return {
+        successorStatus: leaseLost
+          ? resolveLeaseLossContinuation(thread, runId)?.status
+          : undefined,
+        superseded: runs.some(laterRun),
+        latestFailure: !runs.some(
+          (run) => run.status === "failed" && laterRun(run),
+        ),
+      };
+    },
+    shallowEqualValues,
+  );
   const peerBlocked = isPeerEndpointBlocked(error.code, error.message);
+  // An explicit Continue starts a successor under the turn's journal. The
+  // fenced execution itself cannot be retried.
   const canContinue =
     !peerBlocked &&
-    error.retryable === true &&
+    (leaseLost ? successorStatus === "ready" : error.retryable === true) &&
     control.canContinueRun &&
     !superseded;
   const continueRun = () => {
@@ -7689,7 +7700,13 @@ export function AgentRunFailure({
         </>
       ) : (
         <CalloutText {...SESSION_REPLAY_MASK_PROPS}>
-          {error.message}
+          {leaseLost ? (labels.runLeaseLost ?? error.message) : error.message}
+        </CalloutText>
+      )}
+      {successorStatus === "attachment-unavailable" && (
+        <CalloutText className="text-fg-muted">
+          {labels.runLeaseAttachmentUnavailable ??
+            englishMessages["recovery.leaseAttachmentUnavailable"]}
         </CalloutText>
       )}
       {canContinue ? (
