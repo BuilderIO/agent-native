@@ -64,6 +64,9 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
+      "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
     ],
     [
