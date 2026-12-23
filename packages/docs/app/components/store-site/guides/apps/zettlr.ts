@@ -22,7 +22,7 @@ export const zettlr: AppGuide = {
     bad: [
       "**Autosave is off at first.** When we forced Zettlr to quit with a new sentence unsaved, the sentence was gone. Turn autosave on before you write anything.",
       "**Linked names can vanish from your finished document.** Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”. Read the finished document before you send it.",
-      "**There’s a lot to learn.** One person who wrote a thesis in Zettlr found the learning curve steep. A PDF laid out like a printed paper usually needs LaTeX, another free program.",
+      "**A print layout takes extra setup.** For a PDF laid out like a printed paper, you usually need another free program called LaTeX.",
     ],
   },
   edition: "Tested December 2026 · Zettlr 4.11.1 · On a Mac and on Linux",
@@ -168,7 +168,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "learning-zettlr",
       heading: "Is Zettlr hard to learn?",
-      body: "Harder than Typora. This is where Zettlr struggles. **Someone who wrote a thesis in it found the learning curve steep, and spent a long time on the export settings.** They also say the curve flattens later. Saving your work as a web page, a Word document or a simple PDF needs nothing extra. For a PDF laid out like a printed paper, you usually install a free program called LaTeX. Turn on autosave in the settings before you start, because it’s off at first. Twice we forced Zettlr to quit with a new sentence unsaved, and both times the sentence was gone. People report crashes too. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening Zettlr. The last two, in October 2026, came while writing in a chapter with about 300 pictures. The report is still open. Zettlr didn’t crash on its own while we used it on Linux.",
+      body: "**It depends on what you want to export.** Saving your work as a web page, a Word document or a simple PDF needs nothing extra. For a PDF laid out like a printed paper, you usually install a free program called LaTeX. Turn on autosave in the settings before you start, because it’s off at first. Twice we forced Zettlr to quit with a new sentence unsaved, and both times the sentence was gone. People report crashes too. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening Zettlr. The last two, in October 2026, came while writing in a chapter with about 300 pictures. The report is still open. Zettlr didn’t crash on its own while we used it on Linux.",
       images: [
         {
           label: "Zettlr, the export window among its panels",
@@ -184,10 +184,6 @@ export const zettlr: AppGuide = {
         {
           text: "Storm below Mount Fuji by Katsushika Hokusai, The Metropolitan Museum of Art",
           href: "https://www.metmuseum.org/art/collection/search/36492",
-        },
-        {
-          text: "The steep learning curve",
-          href: "https://bsky.app/profile/rs-j.eurosky.social/post/3n3h6jnrwxs2l",
         },
         {
           text: "Setting up LaTeX",

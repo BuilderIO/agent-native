@@ -18,9 +18,9 @@ export const vectorcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "Not tried everything yet, but the shape-builder tool is cleaner than the one from Inkscape.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/sachapfister.bsky.social/post/3n3ajtj5ebk2j",
+    text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=50571295",
   },
   {
     kind: "bad",
