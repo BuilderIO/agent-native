@@ -42,9 +42,9 @@
       "CADCraft": 0
     },
     "notes": {
-      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
-      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
-      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were missing."
+      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
+      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
+      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
     }
   },
   "acrobat": {
