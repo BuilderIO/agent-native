@@ -26,6 +26,7 @@ import {
   type Feedback,
   speedScores,
 } from "../components/store-site/store-fieldwork";
+import { fileGrade } from "../components/store-site/store-file-results";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -199,6 +200,10 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+// A count that barely moves Overall lifts the hold on its own guide only.
+const holdLifted = new Map<string, string[]>(
+  Object.entries(ranking.fileHoldLifted),
+);
 
 function feedbackSource(
   { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
@@ -272,7 +277,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedbackCount: feedback.count,
         reports: feedback.total,
         own: Object.hasOwn(firstPartyNames, id),
-        testing: ranking.fileTestInProgress.includes(id),
+        testing:
+          ranking.fileTestInProgress.includes(id) &&
+          !holdLifted.get(guide.slug)?.includes(id),
         whyMissing: {
           Compatibility: noFileTest.get(id),
         },
@@ -292,6 +299,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    fileNote: fileGrade(guide.slug, guide.name)?.note,
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };

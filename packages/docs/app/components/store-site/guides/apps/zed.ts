@@ -263,6 +263,8 @@ export const zed: AppGuide = {
       ],
     },
   ],
+  performance:
+    "In our test with a file of 520,000 lines, Zed sorted the lines almost eight times as fast as VS Code and changed 10,000 matches at once in about two thirds of the time. VS Code replaced 260,000 matches faster.",
   compatibility: {
     heading: "Does your VS Code setup work in Zed?",
     body: "Partly. Zed’s documentation says it can import your VS Code settings, such as fonts, tabs, autosave and the terminal, and use VS Code’s standard shortcuts. It also reads the debug setups saved in your project. **It doesn’t bring over your extensions or your own shortcuts.** Cursor’s documentation says it does, in one click, though not every VS Code extension is in the catalog it uses. Your code needs no changes, so you can open the same folder in both editors while you decide.",
