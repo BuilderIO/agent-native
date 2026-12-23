@@ -62,7 +62,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
         {
           q: "Does it cost anything to cancel InDesign early?",
-          a: "It can. One reader chose monthly payments for a single project and only realized later that the plan ran for a year. Check the cancellation terms on your plan before you sign up.",
+          a: "It can. One person chose monthly payments for a single project and only realized later that the plan ran for a year. Check the cancellation terms on your plan before you sign up.",
           sources: [
             [
               "Adobe on cancelling",
@@ -133,7 +133,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
+            text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },

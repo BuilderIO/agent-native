@@ -1,10 +1,15 @@
 {
-  "google-sheets": {
-    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
-    "passed": {},
-    "counts": {
-      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    "passed": {
+      "Audacity": 20,
+      "SoundCraft": 20
+    },
+    "notes": {
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
     }
   },
   "premiere-pro": {
@@ -52,6 +57,34 @@
     },
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
+    }
+  },
+  "google-sheets": {
+    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
     }
   }
 }

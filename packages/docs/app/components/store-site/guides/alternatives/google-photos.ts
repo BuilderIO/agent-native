@@ -98,7 +98,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I download everything from Google Photos at once?",
-          a: "Yes. Select Google Photos in Google Takeout. One reader got their whole library back and another reported missing pictures. Check every download before deleting anything.",
+          a: "Yes. Select Google Photos in Google Takeout. One person got their whole library back and another reported missing pictures. Check every download before deleting anything.",
           sources: [
             [
               "Google on downloading your data",
