@@ -6,9 +6,9 @@ export const googlePhotos: OriginalGuide = {
   name: "Google Photos",
   icon: "/store-preview/brands/google-photos.png",
   window: {
-    src: "/store-preview/guides/google-photos/hero-google-photos.webp",
-    width: 1200,
-    height: 750,
+    src: "/store-preview/guides/google-photos/phone-google-photos.webp",
+    width: 568,
+    height: 893,
     alt: "The Google Photos home screen on a phone, with memories above recent photos",
   },
   slides: [

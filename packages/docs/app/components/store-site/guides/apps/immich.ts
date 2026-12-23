@@ -77,6 +77,9 @@ export const immich: AppGuide = {
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
     ],
+    [
+      "Google Photos is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
   ],
   original: "google-photos",
   studies: {},
