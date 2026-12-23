@@ -209,7 +209,18 @@ export const powerpointAlternatives: AlternativesGuide = {
     openslide: {
       intro:
         "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
+          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+          caption:
+            "We pinned a comment to the title of our Coast walk slide in Open Slide’s Agent-Native version. Our own screenshot.",
+          credit: {
+            text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
+            href: "https://www.loc.gov/item/2013632217/",
+          },
+        },
+      ],
       review: {
         intro:
           "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",

@@ -67,6 +67,12 @@ export const loomAlternatives: AlternativesGuide = {
         "We make Agent-Native Clips, a free, open-source screen recorder. It’s in beta.",
       slides: [
         {
+          src: "/store-preview/guides/loom-alternatives/clips-recording.png",
+          alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
+          caption:
+            "A recording in Agent-Native Clips with comments and chapters. The shop and the comments are made up.",
+        },
+        {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
           alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
           caption:
