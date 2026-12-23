@@ -86,6 +86,6 @@ We planned at least three rounds, and up to five if any app's slowest run was mo
 
 Before starting each app, we waited up to a minute for everything else on the Mac to use less than two processor cores in total. In rounds 11 to 14, the Mac never got that quiet, so each app started after a minute anyway. Background work during the jobs still stayed within the limits we'd set before the rounds. Round 15 started on a quiet Mac.
 
-We checked background work every two seconds, and counted it until one second after each job had finished. The script already worked that way before round 11. Without that extra second, filtering in round 13 and the PivotTable in round 21 would have been left out too. The PivotTable would then have only two rounds, too few to count, but every app would keep its grade.
-
 That matters most for LibreOffice Calc, whose grade is close to a cutoff. Using only rounds 11 to 14 for recalculating, filtering, sorting and saving, it scores 75.9, a B. Using only round 15, it scores 74.7, a C. The other two apps get the same grade either way.
+
+We checked background work every two seconds. After each job, the script waited two or three seconds to be sure nothing else changed, and we counted background work until one second after that wait. The script already worked that way before round 11. Without that extra second, filtering in round 13 and the PivotTable in round 21 would have been left out too. The PivotTable would then have only two rounds, too few to count, but every app would keep its grade.
