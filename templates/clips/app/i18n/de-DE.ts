@@ -1374,8 +1374,6 @@ const messages = {
     pickAtLeastTwo: "Wähle mindestens 2 Aufzeichnungen zum Zusammenfügen aus",
     videoUrlMissing:
       "Eine oder mehrere Aufzeichnungen haben noch keine fertige Video-URL",
-    connectStorage:
-      "Nutze Builder.io-Speicher (Speicher und KI im kostenlosen Tarif) oder S3-kompatiblen Speicher, bevor du Aufnahmen zusammenfügst.",
     created: "Zusammengefügte Aufzeichnung erstellt",
     timeout:
       "Das Zusammenfügen der Aufzeichnungen hat zu lange gedauert. Versuche kürzere Aufzeichnungen oder starte es erneut.",
@@ -1387,6 +1385,9 @@ const messages = {
     titleLabel: "Titel",
     combining:
       "Kombinieren mit ffmpeg.wasm — {{progress}} %. Große Zusammenfügungen können eine Minute dauern.",
+    redactionsPending:
+      "{{title}} hat ausstehende Schwärzungen. Wende sie an oder verwirf sie, bevor du zusammenfügst.",
+    uploading: "Wird hochgeladen — {{progress}} %.",
     combiningWithoutProgress:
       "Kombinieren mit ffmpeg.wasm. Große Zusammenfügungen können eine Minute dauern.",
     combine: "Kombinieren",
