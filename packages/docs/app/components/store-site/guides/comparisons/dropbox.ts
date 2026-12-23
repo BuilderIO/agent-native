@@ -42,7 +42,10 @@ export const dropbox: GuideData = {
         id: "files-that-stay-online-until-you-open-them",
         name: "Files that stay online until you open them",
         values: ["verified", "missing"],
-        sources: ["https://help.dropbox.com/sync/make-files-online-only", ""],
+        sources: [
+          "https://help.dropbox.com/sync/make-files-online-only",
+          "https://docs.syncthing.net/users/faq.html",
+        ],
         note: "",
       },
       {
@@ -69,7 +72,10 @@ export const dropbox: GuideData = {
         id: "files-stay-off-a-companys-servers",
         name: "Files stay off a company’s servers",
         values: ["missing", "verified"],
-        sources: ["", "https://syncthing.net/"],
+        sources: [
+          "https://help.dropbox.com/security/physical-location-data-storage",
+          "https://syncthing.net/",
+        ],
         note: "",
       },
       {
