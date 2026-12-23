@@ -37,7 +37,7 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
-      "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos were missing until we chose each clip again.",
+      "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
     ],
     [
       "We checked EffectCraft’s features against its documentation and source code. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
