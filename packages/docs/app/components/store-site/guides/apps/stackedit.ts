@@ -35,7 +35,7 @@ export const stackedit: AppGuide = {
   headline: "How does StackEdit feel next to Typora?",
   body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
-  snag: "A picture stored beside one Markdown file was missing in all four places where it belonged.",
+  snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
   tradeoff:
     "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
@@ -75,7 +75,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the reading view before you share a page.** In one file, a picture of a fish was missing in four places. Some picture settings appeared as text, and the lines of a diagram inside a comment ran together. In another file, all four Mermaid diagrams appeared as code.",
+            "**Check the reading view before you share a page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. A picture of a fish in one of our files didn’t show for that reason. In another file, all four Mermaid diagrams appeared as code.",
           ],
         },
       ],
