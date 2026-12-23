@@ -215,33 +215,25 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "PhotoCraft is a free editor for Mac, Windows and Linux, laid out so a Photoshop user can sit down and start.",
       unique:
-        "In **PhotoCraft’s Mac app**, we changed a poster headline and saved a PSD. The text was still editable in Photoshop.",
+        "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
       bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
-          src: "/store-preview/samples/lake-photocraft.webp",
-          alt: "The same alpine lake photo open in PhotoCraft with color, properties and layers panels",
+          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
+          alt: "The Bug Nebula in turquoise in PhotoCraft, with adjustment settings and a long list of layers on the right",
           caption:
-            "PhotoCraft keeps panels for color, properties and layers beside the lake photo.",
-          width: 1560,
-          height: 1020,
-        },
-        {
-          src: "/store-preview/samples/riviera-editor.webp",
-          alt: "The Riviera poster in PhotoCraft with its layers listed",
-          caption:
-            "The Riviera poster in PhotoCraft, with five layers in the panel on the right.",
+            "A layered photo of the Bug Nebula in PhotoCraft’s Mac app. The settings for the selected layer sit above the list.",
           width: 2000,
-          height: 1660,
+          height: 1250,
         },
         {
-          src: "/store-preview/samples/curves-photocraft.webp",
-          alt: "A sunset over the sea in PhotoCraft with the Curves graph open",
+          src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
+          alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
-            "Curves gets a tall graph in PhotoCraft, though it leaves less room for the layer list.",
-          width: 1560,
-          height: 1020,
+            "We drew a box around the owl in PhotoCraft’s Mac app. Some background stayed behind its head and between its ear tufts.",
+          width: 2000,
+          height: 1250,
         },
       ],
       review: {
@@ -302,7 +294,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   },
   credits: [
     {
-      text: "Bug Nebula in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
+      text: "Bug Nebula, on its own and in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
       href: "https://esahubble.org/images/heic0407a/",
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
