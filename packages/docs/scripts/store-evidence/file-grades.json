@@ -97,5 +97,15 @@
     "counts": {
       "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
     }
+  },
+  "illustrator": {
+    "label": "Drawings that opened, kept our edit and reopened correctly",
+    "total": 20,
+    "passed": { "VectorCraft": 11, "SVG-Edit": 13 },
+    "note": "Graded on 20 published drawings exported from Illustrator as SVG. Most are small icons, maps and diagrams.",
+    "notes": {
+      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces.",
+      "VectorCraft": "On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    }
   }
 }

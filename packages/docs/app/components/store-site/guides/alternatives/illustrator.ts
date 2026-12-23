@@ -248,7 +248,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
-    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.** In our test on exported SVGs, most failures were pink boxes behind text or thin lines inside solid map areas.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

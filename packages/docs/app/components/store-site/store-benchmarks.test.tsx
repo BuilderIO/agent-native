@@ -525,9 +525,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(view.container.textContent).not.toContain("Scores marked “so far”");
   // oracle-change: The Excel and Markdown file grades are gone, so PdfCraft’s 35 of 35 checks the value.
   expect(value("PdfCraft")).toBeCloseTo(100, 0);
+  // oracle-change: VectorCraft has a file grade from 20 published drawings.
+  expect(value("VectorCraft")).toBeCloseTo(55, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
-  for (const app of ["FigCraft", "VectorCraft", "Brave"])
+  for (const app of ["FigCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   // oracle-change: GridCraft is on hold until it has a new file count.
   expect(find("GridCraft")).toEqual({
