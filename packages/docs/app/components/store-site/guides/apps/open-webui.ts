@@ -24,8 +24,7 @@ export const openWebui: AppGuide = {
       "**Your phone needs a connection to your server.** Open WebUI’s phone guide shows how to open it in a browser. Away from home, you’ll need a way to reach that computer.",
     ],
   },
-  edition:
-    "Documentation reviewed December 2026",
+  edition: "Documentation reviewed December 2026",
   choice: "A chat app for people who want to choose their own models",
   reason:
     "**You choose which model answers your questions.** Open WebUI’s guide covers both local and hosted models.",
@@ -128,9 +127,7 @@ export const openWebui: AppGuide = {
     [
       "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
     ],
-    [
-      "OpenAI supplied the ChatGPT pictures on its App Store page.",
-    ],
+    ["OpenAI supplied the ChatGPT pictures on its App Store page."],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. OpenAI makes GPT and ChatGPT, while Anthropic, Google and Meta make competing assistants.",
     ],
