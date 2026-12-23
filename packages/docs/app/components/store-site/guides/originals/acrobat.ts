@@ -16,19 +16,19 @@ export const acrobat: OriginalGuide = {
       src: "/store-preview/guides/acrobat/document-acrobat.webp",
       alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
       caption:
-        "Acrobat Pro puts the page in the middle, with a short tool strip on the left and bookmarks on the right.",
+        "Acrobat Pro for Mac shows Naples across two pages of NASA’s Earth at Night. The bookmarks on the right take you to another chapter.",
     },
     {
       src: "/store-preview/guides/acrobat/cover-acrobat.webp",
       alt: "The cover of Earth at Night in Acrobat Pro for Mac.",
       caption:
-        "Acrobat Pro opens NASA’s 200-page book with its bookmarks ready to use.",
+        "Acrobat Pro keeps the cover in view while you browse the book’s chapters.",
     },
     {
       src: "/store-preview/guides/acrobat/edit-acrobat.webp",
       alt: "Acrobat Pro in editing mode with boxes around the text and labels on a page about Mount Etna.",
       caption:
-        "Acrobat Pro draws a box around text you can change, including labels on top of a photo.",
+        "In Edit mode, Acrobat Pro draws boxes around the text, even on top of the Mount Etna photo.",
     },
     {
       src: "/store-preview/guides/acrobat/organize-acrobat.webp",
@@ -37,8 +37,7 @@ export const acrobat: OriginalGuide = {
         "Acrobat Pro’s Organize pages lets you insert, replace, split, turn or delete pages.",
     },
   ],
-  plans:
-    "Acrobat Pro is **$19.99 a month in the US** on a yearly plan, billed monthly. Standard is $14.99, and Studio, which adds the AI Assistant to Pro, is $24.99. Cancel after the first 14 days and you can owe up to half of what’s left of the year. Prices checked in December 2026. Acrobat Reader is free for reading, commenting and filling in many forms.",
+  plans: "Acrobat Pro costs $19.99 a month on a yearly plan billed monthly.",
   choices: [
     [
       "Preview",
@@ -57,7 +56,7 @@ export const acrobat: OriginalGuide = {
       kind: "images",
       id: "redacting-a-page-with-a-photo",
       heading: "What disappears when you redact a page?",
-      body: "In our test, PdfCraft took a word off every page instead of just covering it. **But if the word sits on top of a photo, the whole photo goes too**, without a warning. Acrobat removed the same word and kept the photo, though it also took a little neighboring text on two other pages. Color scans are at risk in PdfCraft as well, because the page is one big picture. With Acrobat’s hidden-information cleanup off, both files still had the word in bookmark titles and hidden picture descriptions, and PdfCraft’s cleanup command didn’t clear the descriptions either. With Acrobat’s cleanup on, as it normally is, the word was gone everywhere we looked. But 155 of the 200 pages became pictures with no selectable text, and we saw no warning first. Don’t rely on PdfCraft for anything truly sensitive.",
+      body: "**Check what’s left after you black out a name.** When we removed “Etna” in PdfCraft’s Mac app, the whole photo behind the label disappeared. Acrobat Pro kept the photo but removed some neighboring words elsewhere in the book.\n\n**The word survived in hidden picture descriptions** in a copy made with PdfCraft’s command-line tool, even after cleanup. Acrobat Pro left it there with cleanup off. With the default cleanup on, Acrobat removed the word everywhere we checked, but 155 of the book’s 200 pages lost selectable text.",
       images: [
         {
           label: "Original page",
@@ -65,12 +64,12 @@ export const acrobat: OriginalGuide = {
           alt: "A page about Mount Etna with a night photo of lava and city lights",
         },
         {
-          label: "PdfCraft, after redacting one word",
+          label: "PdfCraft",
           src: "/store-preview/guides/acrobat/redaction-pdfcraft.webp",
-          alt: "The same page after redaction in PdfCraft. The name is blacked out and the photo is missing",
+          alt: "The same page after redaction in PdfCraft for Mac. The name is blacked out and the photo is missing",
         },
         {
-          label: "Acrobat, after redacting one word",
+          label: "Adobe Acrobat",
           src: "/store-preview/guides/acrobat/redaction-acrobat.webp",
           alt: "The same page after redaction in Acrobat Pro. The name is blacked out and the photo is still there",
         },

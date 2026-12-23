@@ -48,12 +48,12 @@ export const pixelmator: OriginalGuide = {
       src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
       alt: "The template browser in Pixelmator Pro with posters and social media posts",
       caption:
-        "Pixelmator Pro starts you off with posters, social posts and product mockups. **Neither free app has a gallery like this.** Picture: Apple.",
+        "Pixelmator Pro's template browser includes posters and social posts.",
       source: "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
     },
   ],
   plans:
-    "Pixelmator Pro costs $49.99 once for the Mac, or comes with Apple Creator Studio for $12.99 a month or $129 a year. They are two separate apps. The one-time app was last updated in April 2026, to version 3.8. The subscription app has had three more updates since then and is at version 5.0. The one-time app can make pictures with Apple's Image Playground on Macs that support it. Warp, the newer Generate Image, Generate Shape and Generate Fill tools, and the iPad app need the subscription, which also includes Final Cut Pro and Logic Pro. US prices checked in December 2026.",
+    "Pixelmator Pro costs $49.99 once for the Mac, or comes with Apple Creator Studio for $12.99 a month or $129 a year. They are two separate apps. Apple released version 3.8 of the one-time Mac app in April 2026. We tested the subscription app, version 5.0. Apple Creator Studio includes the Warp tool. US prices checked in December 2026.",
   choices: [
     [
       "GIMP",

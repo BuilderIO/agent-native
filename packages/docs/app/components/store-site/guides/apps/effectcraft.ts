@@ -37,6 +37,9 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
+      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We checked EffectCraft’s features against its documentation and source code. We used its 0.27.0 Mac command-line tool to export a transparent ProRes 4444 title and checked it over another clip with FFmpeg. We measured memory during a separate one-minute export with software rendering.",
     ],
   ],

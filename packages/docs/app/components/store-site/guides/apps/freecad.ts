@@ -167,6 +167,11 @@ export const freecad: AppGuide = {
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
     "We used FreeCAD 26.3.0 on Linux by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. We repeated 12 of those checks by hand and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. FreeCAD’s user feedback comes from Hacker News and Linux app store reviews. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+  method: [
+    [
+      "SOLIDWORKS sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "solidworks",
   studies: {},
   questions: [

@@ -5,6 +5,12 @@ import type { ReviewQuote } from "../types";
 /** What people say about openDAW, most useful first. */
 export const opendawHighlights: ReviewQuote[] = [
   {
+    kind: "good",
+    text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+    source: "GitHub, 2026",
+    url: "https://github.com/andremichelle/openDAW/issues/589",
+  },
+  {
     kind: "bad",
     text: "It's a neat idea although I don't see anything indicating it supports VST and I'm not sure if it is even possible in a browser app. I'd need that for it to be useful.",
     source: "Hacker News, 2025",

@@ -266,18 +266,18 @@ const frFR = {
         task: "Supprime le silence entre les phrases vocales",
         workflow:
           "Clique avec le bouton droit sur une région audio et choisis Strip silence. Vérifie les espaces ombrés avant d'appliquer la modification. Baisse Threshold pour garder une syllabe douce, augmente Min gap pour garder une courte respiration et règle Fade pour adoucir les coupes. Les phrases restantes restent dans le temps avec les autres pistes.",
-        alt: "Une forme d'onde vocale divisée en six phrases avec des contrôles threshold, gap et fade.",
+        alt: "Dans openDAW, six extraits de chant principal apparaissent au-dessus des pistes continues de chœurs, de piano électrique, de basse et de batterie.",
         detailAlt:
-          "Dans openDAW, six extraits de chant principal apparaissent au-dessus des pistes continues de chœurs, de piano électrique, de basse et de batterie.",
+          "Une forme d'onde vocale divisée en six phrases avec des contrôles threshold, gap et fade.",
         link: "Comment les utilisateurs d'Ableton coupent les pauses des clips enregistrés",
       },
       "openpencil-merge-shades": {
         task: "Unifie les couleurs d'un jeu d'icônes",
         workflow:
           "Sélectionne les cadres d'icônes et choisis Edit → Merge shades. OpenPencil compare les remplissages et contours pleins visibles, puis utilise la teinte la plus fréquente dans chaque groupe. Vérifie les contours sur les arrière-plans. Si une différence subtile était intentionnelle, annule la fusion en une étape.",
-        alt: "Six icônes de navigation sélectionnées avec des arrière-plans charbon assortis et des contours blancs.",
+        alt: "Dans OpenPencil, les six arrière-plans d’icônes sélectionnés ont désormais le même gris de remplissage (#404040).",
         detailAlt:
-          "Dans OpenPencil, les six arrière-plans d’icônes sélectionnés ont désormais le même gris de remplissage (#404040).",
+          "Six icônes de navigation sélectionnées avec des arrière-plans charbon assortis et des contours blancs.",
         link: "Une discussion Figma sur le nettoyage des couleurs similaires",
       },
       "openpencil-remap-fonts": {
@@ -322,9 +322,9 @@ const frFR = {
         task: "Trouve les dos blancs dans un scan PDF recto verso",
         workflow:
           "Choisis Edit → Pages → Find blank pages. PDFCraft vérifie le scan localement et sélectionne les pages probablement blanches. Parcours les vignettes sélectionnées à la recherche de signatures pâles, de marques de crayon ou d'un court paragraphe final. Décoche les pages à conserver avant de supprimer le reste ensemble.",
-        alt: "La commande Find blank pages dans le menu des vignettes des pages PDF.",
+        alt: "PDFCraft affiche un exemple de bon de commande à côté d’une page numérisée vierge. Les pages 2, 4 et 6 sont sélectionnées dans le volet des miniatures.",
         detailAlt:
-          "PDFCraft affiche un exemple de bon de commande à côté d’une page numérisée vierge. Les pages 2, 4 et 6 sont sélectionnées dans le volet des miniatures.",
+          "La commande Find blank pages dans le menu des vignettes des pages PDF.",
         link: "Comment les utilisateurs d'Acrobat gèrent les pages blanches dans les scans",
       },
       "photocraft-separate-texture": {
@@ -532,6 +532,14 @@ const frFR = {
       "audacity-tame-sibilance": "Atténuer les sifflantes",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Pour les personnes qui ont déjà installé Mailspring. Repérez les réponses destinées à tout le groupe et choisissez de répondre uniquement à l’expéditeur avant l’envoi.",
+      "mailspring-palette":
+        "Pour les personnes qui ont déjà installé Mailspring. Saisissez une action et appliquez-la au message sélectionné.",
+      "mailspring-smart-followups":
+        "Pour les personnes qui ont déjà installé Mailspring. Repérez les conversations restées sans réponse. En un clic, reportez le rappel ou préparez une relance.",
+      "mailspring-split-inbox":
+        "Pour les personnes qui ont déjà installé Mailspring. Concentrez-vous sur vos échanges et retrouvez les newsletters dans une vue séparée pour les lire plus tard.",
       "drawdb-copy-join":
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":

@@ -1,12 +1,15 @@
 {
-  "autocad": {
-    "label": "Drawings that matched the original apart from our edit",
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     "passed": {
-      "QCAD Community": 0
+      "Audacity": 20,
+      "SoundCraft": 20
     },
     "notes": {
-      "QCAD Community": "12 of 20 drawings looked right in QCAD and again when we reopened them in AutoCAD, but QCAD added an empty page tab to each, so none counts as an exact copy."
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
     }
   },
   "premiere-pro": {
@@ -29,11 +32,65 @@
       "Shotcut": "No way to open Final Cut Pro projects"
     }
   },
+  "autocad": {
+    "label": "Drawings that matched the original apart from our edit",
+    "total": 20,
+    "note": "Graded on 20 public drawings, mostly of single parts and panels. They don’t show how a full set of construction sheets opens.",
+    "passed": {
+      "QCAD Community": 0,
+      "LibreCAD": 0
+    },
+    "notes": {
+      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
+      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked."
+    }
+  },
   "acrobat": {
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
     "total": 35,
     "passed": {
       "PdfCraft": 35
+    },
+    "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
     }
   }
 }

@@ -19,6 +19,7 @@ import {
   onPendingTextCaptureCancel,
   peekPendingTextCapture,
   registerPendingTextHostCommit,
+  requestTextEditFromOwner,
   takePendingTextCapture,
 } from "./design-canvas/pending-text-capture";
 import { PENDING_TEXT_INTERCEPT_CAP_MS } from "./design-canvas/pending-text-edit";
@@ -898,6 +899,67 @@ it("commits owed text when Escape ends the session before the text lands, withou
     insertText: "Sta",
     commitImmediately: true,
   });
+});
+
+it("commits owed text that lands in a session reopened after Escape", async () => {
+  const canvas = await mountCanvas("text-edit-reopened-preview-token");
+  await canvas.markReady(canvas.iframeWindow);
+
+  const capture = armPendingTextCapture({ owner: "screen-live" });
+  capture.bind("text-reopened");
+  await act(async () => {
+    beginTextEditForOwner("screen-live", "text-reopened");
+  });
+  await act(async () => {
+    for (const char of "Sta") {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: char }));
+    }
+  });
+  for (const active of [true, false, true]) {
+    await canvas.fromFrame(canvas.iframeWindow, {
+      type: "text-editing-state",
+      active,
+      sourceId: "text-reopened",
+    });
+  }
+  expect(canvas.typed("text-edit-insert-text")).toEqual([
+    { type: "text-edit-insert-text", nodeId: "text-reopened", text: "Sta" },
+  ]);
+  const beginsBefore = canvas.typed("begin-text-edit").length;
+
+  await canvas.fromFrame(canvas.iframeWindow, {
+    type: "text-edit-insert-result",
+    nodeId: "text-reopened",
+    inserted: true,
+  });
+
+  expect(canvas.typed("begin-text-edit").slice(beginsBefore)).toEqual([
+    {
+      type: "begin-text-edit",
+      nodeId: "text-reopened",
+      force: true,
+      isTextCreation: false,
+      insertText: "",
+      commitImmediately: true,
+    },
+  ]);
+  expect(canvas.typed("agent-native:cancel-text-edit")).toHaveLength(0);
+});
+
+it("sends one begin however many retries ran before the frame was ready", async () => {
+  const canvas = await mountCanvas("text-edit-queued-retries-preview-token");
+
+  const capture = armPendingTextCapture({ owner: "screen-live" });
+  capture.bind("text-retried");
+  await act(async () => {
+    beginTextEditForOwner("screen-live", "text-retried");
+    requestTextEditFromOwner("screen-live", "text-retried");
+    requestTextEditFromOwner("screen-live", "text-retried");
+  });
+  expect(canvas.typed("begin-text-edit")).toHaveLength(0);
+
+  await canvas.markReady(canvas.iframeWindow);
+  expect(canvas.typed("begin-text-edit")).toHaveLength(1);
 });
 
 it("marks a commit made before the owed text lands so it does not create the box", async () => {

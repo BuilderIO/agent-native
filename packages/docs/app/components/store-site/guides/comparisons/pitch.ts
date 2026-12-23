@@ -30,10 +30,10 @@ export const pitch: GuideData = {
         id: "powerpoint-import",
         name: "Open PowerPoint files",
         values: ["partial", "missing"],
-        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Our NASA cover kept its logo and title, but lost the big telescope picture. Its black background turned cream. Open Slide doesn’t import PowerPoint files.",
+        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Our NASA cover kept its logo and title, but lost the big telescope picture. Its black background turned cream. We found no PowerPoint importer in Open Slide’s 2.6.0 source code.",
         sources: [
           "https://help.pitch.com/en/articles/4615453-import-a-presentation",
-          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/open-slide/open-slide/blob/f6fbfe2424429b030f761a2e2cea269550c639cf/packages/core/src/vite/open-slide-plugin.ts#L29-L38",
         ],
         tested: [0],
       },
@@ -92,12 +92,11 @@ export const pitch: GuideData = {
         id: "speaker-view",
         name: "Speaker view",
         values: ["verified", "verified"],
-        note: "Open Slide shows the next slide, notes and a timer.",
+        note: "Open Slide’s 2.6.0 source code shows a presenter view with speaker notes.",
         sources: [
           "https://help.pitch.com/en/articles/4056889-present-using-speaker-view",
-          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/routes/presenter.tsx",
         ],
-        tested: [1],
       },
       {
         id: "slide-transitions",
@@ -113,12 +112,11 @@ export const pitch: GuideData = {
         id: "powerpoint-export",
         name: "Export to PowerPoint",
         values: ["partial", "partial"],
-        note: "Pitch needs a paid plan, so check that Plus includes it. Both keep text editable and drop animations.",
+        note: "Pitch needs a paid plan, so check that Plus includes it. Open Slide’s release notes describe editable text, but two users report losing animations.",
         sources: [
           "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
         ],
-        tested: [1],
       },
     ],
   },
@@ -153,7 +151,7 @@ export const pitch: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
@@ -188,7 +186,7 @@ export const pitch: GuideData = {
     ],
     [
       "Can I move my Pitch decks to Open Slide?",
-      "**Not directly.** Export them from Pitch and ask your agent to rebuild the ones you need.",
+      "**Keep the original in Pitch.** We didn’t test a file from Pitch itself. We found no PowerPoint importer in Open Slide’s 2.6.0 source code.",
       "Exporting from Pitch",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],
@@ -208,5 +206,5 @@ export const pitch: GuideData = {
   takeaway:
     "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and nothing in Open Slide replaces it. Stay, too, if several people edit at once.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep. It’s a good fit for conference talks and product demos you can publish as a page.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first. If PowerPoint files matter most, read our PowerPoint alternatives instead.",
   method:
-    "We rebuilt 14 slides of a public NASA presentation in Open Slide 2.6.0 with a script, edited them by hand, presented them and opened the exported file in PowerPoint for Mac. We also imported the original PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in either app.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in either app.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade. Performance is ungraded because the demanding jobs haven’t been timed.",
 };

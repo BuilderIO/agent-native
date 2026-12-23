@@ -24,6 +24,8 @@ export type FileResult = {
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
+  detail?: string | undefined;
+  /** What the files are. Shown under every table that has the grade. */
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
@@ -452,7 +454,11 @@ export function appValues(
         : { waiting: ["Features"], hold: "features" },
       cells: [
         { value: features },
-        { value: files, applies: result?.compares ?? true },
+        {
+          value: files,
+          applies: result?.compares ?? true,
+          note: result?.compatibility?.note,
+        },
         {
           value: speed,
           range: result?.performanceRange,
@@ -641,11 +647,29 @@ function gradeReasons(products: ProductGrades[]) {
   }));
 }
 
+/** What the files behind these letters are, or an app’s count without a letter. Apps with the same note share a line. */
+export function fileNotes(products: ProductGrades[]) {
+  const apps = products.filter(({ original }) => !original);
+  const notes = new Map<string, string[]>();
+  for (const { name, cells } of apps) {
+    const { note } = cells.at(1) ?? {};
+    if (!note || !name) continue;
+    notes.set(note, [...(notes.get(note) ?? []), name]);
+  }
+  return [...notes].map(([note, names]) =>
+    apps.length > 1
+      ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
+      : note,
+  );
+}
+
 export function gradeNotesMarkdown({
+  files,
   reasons,
   note,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     note,
   ]
@@ -696,7 +720,9 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
       : undefined,
     ...products.flatMap(({ cells }) =>
-      cells.flatMap(({ value, note }) => (value != null && note ? [note] : [])),
+      cells.flatMap(({ value, note }, i) =>
+        i !== 1 && value != null && note ? [note] : [],
+      ),
     ),
     shown[0]
       ? notCountedText(
@@ -718,6 +744,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   ];
   return {
     shown,
+    files: fileNotes(products),
     reasons: gradeReasons(products),
     note: notes.filter(Boolean).join(" ") || undefined,
   };

@@ -35,6 +35,7 @@ const text = {
   heading: "Rankings",
   untested: "Not tested",
   blocked: "Can't test yet",
+  counted: "Not graded",
   started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
@@ -50,6 +51,8 @@ const text = {
   compared: "Compared with ",
   months: "Months with a release",
   open: "See its grades",
+  files:
+    "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
 const performance = "Performance";
@@ -321,6 +324,19 @@ export function Ranking({
           </tbody>
         </table>
       )}
+      {[...ranked, ...testing].some(
+        ({ compatibility }) => compatibility?.note,
+      ) && (
+        <p
+          className={
+            rule +
+            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
+            muted
+          }
+        >
+          {text.files}
+        </p>
+      )}
       {unranked && (
         <p
           className={rule + " mt-0 mb-0 pt-4 text-sm leading-relaxed " + muted}
@@ -354,6 +370,15 @@ function Row({
   /** Its file test could still move it a long way, so it has no score. */
   testing?: boolean;
 }) {
+  const fileStatus = r.reasons?.Compatibility?.status;
+  const missingFileLabel =
+    fileStatus === "Not graded"
+      ? fileStatus
+      : testing
+        ? text.started
+        : r.whyMissing.Compatibility
+          ? text.blocked
+          : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -433,12 +458,43 @@ function Row({
       </td>
       {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
+        const files =
+          field === "Compatibility" && r.compatibility?.note
+            ? r.compatibility
+            : undefined;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : value !== null ? (
+            {testing && apart ? null : files ? (
+              <GradeLink
+                name={r.app}
+                label={field}
+                href={r.href}
+                go={text.open}
+                side="bottom"
+                className="relative z-10 inline-flex rounded py-1"
+                panel={
+                  <p className={"m-0 text-sm " + muted}>
+                    {[
+                      files.total > 0 &&
+                        `${files.label}: ${files.passed} of ${files.total}.`,
+                      files.detail,
+                      files.note,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  </p>
+                }
+              >
+                {value === null ? (
+                  <span className={fine}>{text.counted}</span>
+                ) : (
+                  <Grade value={value} />
+                )}
+              </GradeLink>
+            ) : value !== null ? (
               <>
                 <Grade
                   value={value}
@@ -451,13 +507,7 @@ function Row({
                 )}
               </>
             ) : i === 1 && r.compares ? (
-              <span className={fine}>
-                {testing
-                  ? text.started
-                  : r.whyMissing.Compatibility
-                    ? text.blocked
-                    : text.untested}
-              </span>
+              <span className={fine}>{missingFileLabel}</span>
             ) : field === development ? (
               <span className={fine}>
                 {gradeStatusLabel(r.project?.status ?? "No public record")}

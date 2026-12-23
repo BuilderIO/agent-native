@@ -3,18 +3,27 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
+  heroNote:
+    "Get installs PhotoCraft’s web edition, while our editing examples and PSD grade come from the Mac app.",
+  lead: "A Photoshop file can look right and still leave you with a headline you can’t edit. We tried **PhotoCraft** and **Compositor** to see what you can change for free and what a teammate gets back in Photoshop.",
+  overview:
+    "**PhotoCraft is the closer fit if you trade PSDs.** We changed a city name in the Mac app and could still edit the text in Photoshop. **Try Compositor on a recent Mac** if you make your own posters and share finished images. Keep Photoshop if you rely on plug-ins or need clean cutouts of hair and feathers.",
   original: {
     intro:
       "Photoshop is the one to keep if your work arrives as layered PSDs or runs on plug-ins and actions.",
     review: {
       intro:
-        "You probably know Photoshop already. It has a tool for almost any job, and **your files, brushes and habits already fit it**. It was quick when we timed it on a new Mac. The catch is that you never finish paying for it: it’s $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom.",
+        "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
-        "**Simple edits can be harder elsewhere.** One person says some simple Photoshop edits are still a struggle in GIMP.",
+        "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app.",
       ],
-      bad: [],
+      bad: [
+        "**You never finish paying for it.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom. Cancel an annual plan early and you may still owe a fee.",
+        "**A crash can cost you work.** Photoshop tries to recover your file, but you can lose the changes since the last recovery copy.",
+        "**A simple edit can mean a lot of menus.** If you mostly add captions and adjust colors, Compositor leaves more room for your picture.",
+      ],
       quotes: [
         {
           kind: "good",
@@ -89,15 +98,15 @@ export const photoshopAlternatives: AlternativesGuide = {
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       review: {
         intro:
-          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to Curves above the layers. It’s only months old and calls itself early alpha, so expect some rough edges between the familiar parts.",
+          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. In PhotoCraft 0.24.6 for Mac, 17 of the 22 small sample PSDs we could compare looked right, both in the app and back in Photoshop. We haven’t graded large projects, so try one of yours first. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
         good: [
-          "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
+          "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, layers and masks.",
+          "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
         ],
         bad: [
-          "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
-          "**Quick strokes with a small, hard brush can have corners.** A fast mouse stroke came out as short straight lines in our test. Some artists say the brushes don’t work for them at all.",
+          "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow, with menus taking seconds to open. Save often and keep the original.",
+          "**Quick strokes with a small, hard brush can have corners.** In the Mac app, a fast mouse stroke came out as short straight lines. Try your favorite brushes before you switch.",
           "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand.",
         ],
         quotes: [
@@ -143,11 +152,15 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Does PhotoCraft work with a drawing tablet?",
-            a: "It depends on your tablet and your system, and we haven’t tried one. Its documentation lists pen pressure on Mac, Windows and Linux, though it can jump suddenly on Windows. Tilt on Windows needs a mode called WinTab, which you turn on yourself, and a tablet that supports it. One person says their tablet’s buttons stopped working in version 0.24.6. Try yours before you switch.",
+            a: "It depends on your tablet and your system, and we haven’t tried one. Its documentation lists pen pressure on Mac, Windows and Linux. One Windows user reported sudden jumps in pressure. Tilt on Windows needs a mode called WinTab, which you turn on yourself, and a tablet that supports it. One person says their tablet’s buttons stopped working in version 0.24.6. Try yours before you switch.",
             sources: [
               [
                 "PhotoCraft’s tablet support",
                 "https://github.com/storytold/photocraft/blob/v0.24.6/docs/hardware-parity.md#pen-tablets",
+              ],
+              [
+                "The report about pressure on Windows",
+                "https://github.com/storytold/photocraft/issues/2046",
               ],
               [
                 "The report about buttons",
@@ -157,7 +170,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Is there a Generative Fill for PhotoCraft?",
-            a: "Not in the app itself. A free add-on in beta called OpenFill lets you select an area and type what you want there. It runs on a recent graphics card or an Apple silicon Mac. Without one, you can connect a paid cloud service, which gets a copy of your picture. We haven’t tried it, and its notes only list PhotoCraft versions up to 0.23.",
+            a: "Not in the app itself. According to its guide, a free add-on called OpenFill lets you select an area and type what you want there. It’s still in beta. It runs on a recent graphics card or an Apple silicon Mac. Without one, you can connect a paid cloud service, which gets a copy of your picture. We haven’t tried it, and its notes only list PhotoCraft versions up to 0.23.",
             sources: [
               [
                 "OpenFill on GitHub",
@@ -167,7 +180,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will PhotoCraft run on an older Mac or on Linux?",
-            a: "Usually. The Mac app covers both Apple silicon and Intel, and there are several Linux downloads, including Flatpak and AppImage. The exception is an old Intel Mac patched to run macOS 15, which Apple doesn’t support on it. Several people with one couldn’t start PhotoCraft, including on version 0.24.6.",
+            a: "Usually. The Mac app covers both Apple silicon and Intel, and there are several Linux downloads, including Flatpak and AppImage. Several people with older Intel Macs patched to run macOS 15 couldn’t start the separate Mac app, including version 0.24.6.",
             sources: [
               [
                 "PhotoCraft’s downloads",
@@ -190,12 +203,12 @@ export const photoshopAlternatives: AlternativesGuide = {
           "Compositor feels like a Mac app that happens to do Photoshop’s job. **The photo fills most of the window**, and the row above it changes with the tool you pick. It’s free, and one person maintains it.",
         good: [
           "**There’s less to learn.** Far fewer panels compete for space. Its documentation says many shortcuts match Photoshop’s, and that ⌘F finds any tool or command by name.",
-          "**It cut out an owl better than PhotoCraft did.** In version 2.1.1, Remove Background took away nearly all of the background, while PhotoCraft left much of it attached. You’d still want to clean up the edges.",
+          "**It cut out an owl better than PhotoCraft did.** In version 2.1.1, Remove Background took away nearly all of the background, while PhotoCraft’s Mac app left much of it attached. You’d still want to clean up the edges.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
           "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**PSDs don’t travel well.** Fewer than half of the sample files we could score looked right in Compositor and again in Photoshop after saving. More than half of those came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
+          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
@@ -204,12 +217,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
             source: "GitHub, 2026",
             url: "https://github.com/robbietilton/Compositor/issues/225",
-          },
-          {
-            kind: "good",
-            text: "First of all, thank you for building Compositor — it's an amazing lightweight Photoshop alternative,",
-            source: "GitHub, 2026",
-            url: "https://github.com/robbietilton/Compositor/issues/260",
           },
           {
             kind: "bad",
@@ -237,7 +244,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 opened 23 of our 26 sample files and turned down the three 32-bit ones. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. Smart Objects, for example, become ordinary pictures.",
+            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 turned down our 32-bit files. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. In our template, Smart Objects became ordinary pictures.",
             sources: [
               [
                 "What Compositor imports",

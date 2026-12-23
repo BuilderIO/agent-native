@@ -67,10 +67,16 @@ opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
 
 mailspring-smart-followups.webp
-  Captured from Mailspring with Follow-up nudges enabled using purely synthetic local fixtures.
+  Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
 
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
+
+photocraft-darkroom.mp4
+photocraft-darkroom.webp
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is the first frame of the saturation adjustment.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+  Unsplash License, https://unsplash.com/license
 
 photocraft-darkroom-before.webp
 photocraft-darkroom-after.webp
@@ -88,10 +94,10 @@ dbeaver-copy-mermaid-detail.webp
 excalidraw-paste-table-detail.webp
   Sample May release plan on the Excalidraw canvas.
 
-opendaw-strip-silence-detail.webp
+opendaw-strip-silence.webp
   Multitrack example with six separate lead vocal clips.
 
-openpencil-merge-shades-detail.webp
+openpencil-merge-shades.webp
   Sample icon grid with a shared gray fill.
 
 photocraft-separate-texture-detail.webp
@@ -188,3 +194,10 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and
+poster show the same fictional Riptide film festival design. The surfing
+photograph by Jess Loiterton is used under the Pexels License.
+https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
+https://www.pexels.com/license/
