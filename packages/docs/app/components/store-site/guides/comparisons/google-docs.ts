@@ -348,11 +348,11 @@ export const googleDocs: GuideData = {
       {
         id: "pdf-export",
         name: "PDF export",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five can make a PDF for readers who won’t be editing.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
-          "https://github.com/storytold/wordcraft#readme",
+          "",
           "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export.html",
           "https://www.onlyoffice.com/desktop.aspx",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
@@ -386,18 +386,18 @@ export const googleDocs: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "One writer found it easy to **make a document and print it to PDF**.",
+      love: "One person says WordCraft **hasn’t crashed on them** and estimates it already has 90% of the features.",
       miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
       quotes: [
         {
-          text: "Just get a nice document going -> print -> pdf. Very easy.",
+          text: "hasn't crashed on me and has 90% of the features already there.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50052553",
+          href: "https://news.ycombinator.com/item?id=50046901",
         },
         {
-          text: "Maybe it won't do everything Word does, but it did this task well.",
+          text: "I’ve been using PhotoCraft and WordCraft along with others in the suite and honestly I haven’t found any features yet that they are missing.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50260647",
+          href: "https://news.ycombinator.com/item?id=50486996",
         },
         {
           text: "changing a text to a headline made it just crash on my M4 MacBook",
@@ -500,7 +500,7 @@ export const googleDocs: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

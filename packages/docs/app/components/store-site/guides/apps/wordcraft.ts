@@ -64,6 +64,9 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
+      "WordCraft’s Features grade went from a B to a C because PDF export now counts as partly there. It worked in the Mac app, but the web edition gave us no file.",
+    ],
+    [
       "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
@@ -73,7 +76,7 @@ export const wordcraft: AppGuide = {
       "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
     ],
     [
-      "We changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files. This check did not include opening them in Word.",
+      "We changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files. This check did not include opening them in Word. Agent-Native installs the web edition, which we haven’t put through these file checks. We tested its Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
       "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
@@ -82,20 +85,14 @@ export const wordcraft: AppGuide = {
   studies: {},
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "word-files",
       heading: "Can WordCraft open Word files without changing the layout?",
-      body: "**Check the page breaks before you print.** In this library guide, the PDF from WordCraft’s command-line tool matches the original line for line. When we made PDFs with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE. If your readers need to refer to page numbers, send a PDF you’ve checked.",
-      images: [
+      blocks: [
         {
-          label: "The original, made with Word",
-          src: "/store-preview/guides/wordcraft/word-file-original.webp",
-          alt: "A page of a university library guide, as its authors published it from Word.",
-        },
-        {
-          label: "WordCraft",
-          src: "/store-preview/guides/wordcraft/word-file-wordcraft.webp",
-          alt: "The same page from WordCraft, with every line in the same place.",
+          text: [
+            "**Check the page breaks before you print.** For a University of Alberta library guide, the PDF from WordCraft’s command-line tool matched the original line for line. When we made PDFs with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
+          ],
         },
       ],
       credit: [
@@ -263,7 +260,8 @@ export const wordcraft: AppGuide = {
     "find-and-replace": "WordCraft can replace a word throughout a document.",
     "offline-writing":
       "The desktop editions of Word and WordCraft let you write offline.",
-    "pdf-export": "Both can make a PDF for readers who won’t be editing.",
+    "pdf-export":
+      "In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
   },
   reports: [
     {
@@ -302,13 +300,13 @@ export const wordcraft: AppGuide = {
     },
     {
       name: "WordCraft",
-      love: "**Making a PDF is straightforward.** One person calls it “very easy”.",
+      love: "**One person reports no crashes.** They estimate WordCraft already has 90% of the features.",
       miss: "**Fewer crashes and formatting snags.** One person’s copy crashed when they turned some text into a headline. Another couldn’t remove the space after paragraphs.",
       quotes: [
         {
-          text: "Maybe it won't do everything Word does, but it did this task well.",
+          text: "hasn't crashed on me and has 90% of the features already there.",
           source: "Hacker News, October 2026",
-          href: "https://news.ycombinator.com/item?id=50260647",
+          href: "https://news.ycombinator.com/item?id=50046901",
         },
         {
           text: "it should not be used for absolutely critical work unless you can verify the functions you need are fine.",

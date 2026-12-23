@@ -148,9 +148,9 @@ export const wordAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "Just get a nice document going -> print -> pdf. Very easy.",
+            text: "hasn't crashed on me and has 90% of the features already there.",
             source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50052553",
+            url: "https://news.ycombinator.com/item?id=50046901",
           },
           {
             kind: "bad",
@@ -192,7 +192,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "Check the finished pages and send a PDF for reading. Our checks of WordCraft’s saved files don’t establish how Word would display them.",
+            a: "If page breaks matter, check the final layout in the app your reader will use. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
             sources: [
               [
                 "WordCraft’s documentation",

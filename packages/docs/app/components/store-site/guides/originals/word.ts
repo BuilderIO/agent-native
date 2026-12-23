@@ -51,11 +51,6 @@ export const word: OriginalGuide = {
           alt: "Page 2 of a library’s licensing guide as Microsoft Word lays it out",
         },
         {
-          label: "WordCraft",
-          src: "/store-preview/guides/word/word-file-wordcraft.webp",
-          alt: "The same page in WordCraft, with every line where Word puts it",
-        },
-        {
           label: "LibreOffice Writer",
           src: "/store-preview/guides/word/word-file-libreoffice-writer.webp",
           alt: "The same page in LibreOffice Writer, with its first line gone to the page before and a note at the bottom that Word puts on the next page",
