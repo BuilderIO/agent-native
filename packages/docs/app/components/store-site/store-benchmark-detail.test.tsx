@@ -13,8 +13,9 @@ import { loader as guide } from "../../routes/apps.alternatives.$slug";
 import { loader as legacyReport } from "../../routes/apps.alternatives.report";
 import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
-import { alternativesGuide, reviewFor } from "./guides";
+import { reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
 import { development } from "./store-development";
 import { decodeHtml } from "./store-test-pages";
 
@@ -203,7 +204,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     'aria-label="Visual Studio Code · Performance · C · 51.3/100"',
   );
   // oracle-change: The underlying scores are 51.29 and 89.65 before the page rounds them to one decimal.
-  const vsGuide = alternativesGuide("vs-code");
+  const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
     "51.29",
@@ -236,7 +237,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   ]) {
     expect(html).toContain('id="option-original"');
     // oracle-change: The VS Code guide now has a Performance column for VS Code and Zed. Photoshop still has none.
-    expect(html.includes(original + " · Performance")).toBe(
+    expect(html?.includes(original + " · Performance")).toBe(
       original === "Visual Studio Code",
     );
     // oracle-change: Photoshop has a report link in its own section and no feedback letter.
