@@ -29,6 +29,7 @@ export type Feedback = {
   sources: {
     label: string;
     counts: [number, number, number];
+    reviewYears?: string;
     graded?: boolean;
     /** Collected and labeled again under the final grade rule. */
     rechecked?: boolean;

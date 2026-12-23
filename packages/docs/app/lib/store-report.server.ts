@@ -22,7 +22,10 @@ import {
   storeApps,
 } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
-import { speedRatios } from "../components/store-site/store-fieldwork";
+import {
+  type Feedback,
+  speedRatios,
+} from "../components/store-site/store-fieldwork";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -199,12 +202,16 @@ const noReleaseDates = new Map<string, string>(
   Object.entries(ranking.noReleaseDates),
 );
 
-function feedbackSource({
-  score,
-  singleSource,
-  majoritySource,
-}: ReturnType<typeof benchmarkFeedback>) {
+function feedbackSource(
+  { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
+  sources: Feedback["sources"],
+) {
   if (score == null) return undefined;
+  const dated = sources.find((source) => source.reviewYears);
+  if (dated) {
+    const count = dated.counts.reduce((a, b) => a + b, 0);
+    return `${count} of these reports are ${dated.label} reviews from ${dated.reviewYears}.`;
+  }
   if (singleSource)
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
   return majoritySource
@@ -250,7 +257,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         performance: speed(ratio),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
-        feedbackSource: feedbackSource(feedback),
+        feedbackSource: feedbackSource(feedback, sources),
         reports: feedback.total,
         own: Object.hasOwn(firstPartyNames, id),
         testing: ranking.fileTestInProgress.includes(id),
@@ -266,14 +273,15 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     ];
   });
   const ratio = ratios.at(original);
-  const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
+  const originalSources = products.at(original)?.sources ?? [];
+  const feedback = benchmarkFeedback(originalSources);
   const originalScores = {
     name: guide.name,
     features: originalFeatures,
     performance: speed(ratio),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
-    feedbackSource: feedbackSource(feedback),
+    feedbackSource: feedbackSource(feedback, originalSources),
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     standard: standardFor(guide.slug, guide.name),
