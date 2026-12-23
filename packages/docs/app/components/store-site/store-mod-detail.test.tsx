@@ -429,9 +429,11 @@ it.each([720, 800])(
       />,
     );
     const video = container.querySelector("video");
-    expect(
-      Number.parseFloat(video?.parentElement?.style.aspectRatio ?? ""),
-    ).toBeCloseTo(1280 / height);
+    // oracle-change: the video sits in a layer that clips it to the frame.
+    const frame = video?.parentElement?.parentElement;
+    expect(Number.parseFloat(frame?.style.aspectRatio ?? "")).toBeCloseTo(
+      1280 / height,
+    );
     expect(video?.getAttribute("src")).toBeNull();
     expect(video?.preload).toBe("none");
     expect(video?.loop).toBe(true);
