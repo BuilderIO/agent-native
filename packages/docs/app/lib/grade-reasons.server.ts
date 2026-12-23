@@ -903,8 +903,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Compatibility: {
         sentence:
-          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
-        status: "Can't test yet",
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -942,8 +942,8 @@ export const gradeReasons: Partial<
     "LibreOffice Writer": {
       Compatibility: {
         sentence:
-          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
-        status: "Can't test yet",
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -954,8 +954,8 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
-        status: "Can't test yet",
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -971,8 +971,8 @@ export const gradeReasons: Partial<
     WordCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
-        status: "Can't test yet",
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
       },
       Development: {
         sentence:
