@@ -600,7 +600,14 @@ it("keeps the layered poster and decoder results separate", async () => {
   expect(
     photo.getByText("Opening the Riviera poster").closest("details")?.open,
   ).toBe(false);
-  expect(photo.container.textContent).toContain("two levels per color channel");
+  // oracle-change: Only the layer check in the Compositor Mac app stays with the poster.
+  expect(photo.container.textContent).toContain(
+    "We moved the sun without moving the coastline or the title.",
+  );
+  expect(photo.container.textContent).not.toContain(
+    "two levels per color channel",
+  );
+  expect(photo.container.querySelector('a[href*="workflow"]')).toBeNull();
   expect(photo.container.textContent).toContain("23 of 26 files");
   expect(photo.container.textContent).not.toMatch(/\d+ ms|5\.59 seconds/);
 });
@@ -664,9 +671,12 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    ["panels", ["verified", "verified", "missing"]],
-    ["notebooks", ["verified", "verified", "partial"]],
-    ["merge", ["verified", "verified", "partial"]],
+    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
+    ["panels", ["verified", "unknown", "missing"]],
+    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
+    ["notebooks", ["verified", "unknown", "partial"]],
+    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
+    ["merge", ["verified", "unknown", "partial"]],
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -681,22 +691,48 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  for (const id of ["masks", "curves", "smart-filters", "history"]) {
+  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  for (const [id, source] of [
+    [
+      "masks",
+      "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+    ],
+    ["curves", "/psd-import/mac-apps/README.md#results"],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
+    expect(row.values[0]).toBe("verified");
     expect(row.tested).toEqual([0]);
-    expect(row.sources[0]).toContain("/photocraft/editing/README.md");
+    expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
-  // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
+  for (const [id, source] of [
+    [
+      "smart-filters",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
+    ],
+    [
+      "history",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
+    ],
+  ] as const) {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    expect(row.values[0]).toBe("verified");
+    expect(row.tested).toEqual([]);
+    expect(row.sources[0]).toMatch(source);
+  }
+  // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
   expect(handoff.values).toEqual(["partial", "verified", "partial"]);
-  expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
-  expect(handoff.note).toContain("missing font");
-  expect(handoff.note).toContain("linked and enabled");
-  expect(rows.find((row) => row.id === "smart-filters")?.note).toContain(
-    "same radius",
+  for (const source of handoff.sources.slice(0, 2))
+    expect(source).toContain(
+      "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
+    );
+  expect(handoff.note).toContain("PhotoCraft’s Mac app");
+  expect(handoff.note).toContain(
+    "We haven’t checked whether a painted mask stays editable there.",
   );
 });
 
@@ -830,30 +866,41 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   );
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
   expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
-  expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
-    "/store-preview/samples/psd/results.csv",
-  );
+  // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.getByText("Results in both Mac apps").getAttribute("href"),
+  ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
+  expect(
+    view.container.querySelector('a[href$="/psd/results.csv"]'),
+  ).toBeNull();
 });
 
 it("reopens a real PSD example from a shared link and tracks later selections", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+  const { FileGallery, psdExamples } = await import("./store-file-fidelity");
+  // oracle-change: The page has one PSD sample, so a second entry stands in for the next one.
+  const [nebula] = psdExamples;
+  ok(nebula);
+  const files = [
+    { ...nebula, name: "Second sample", anchor: "psd-second" },
+    nebula,
+  ];
   const previous = location.href;
   try {
     history.replaceState(null, "", "/apps/alternatives/photoshop/");
-    const gallery = render(<PsdFidelity />);
+    const gallery = render(<FileGallery files={files} />);
     // oracle-change: Preserve deep links and history navigation on the new native artwork examples.
     fireEvent.click(gallery.getByRole("button", { name: "Omega Nebula" }));
     expect(location.hash).toBe("#psd-m17");
     gallery.unmount();
-    const reopened = render(<PsdFidelity />);
+    const reopened = render(<FileGallery files={files} />);
     expect(
       reopened.getByRole("button", { name: "Omega Nebula", pressed: true }),
     ).toBeTruthy();
-    history.replaceState(null, "", "#psd-summit");
+    history.replaceState(null, "", "#psd-second");
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(
       reopened.getByRole("button", {
-        name: "Mountain landscape",
+        name: "Second sample",
         pressed: true,
       }),
     ).toBeTruthy();

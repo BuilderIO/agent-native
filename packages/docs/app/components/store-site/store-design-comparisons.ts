@@ -3,38 +3,38 @@
 const guides = {
   photoshop: {
     app: "photocraft",
-    alt: "PhotoCraft with a photo of an alpine lake open",
+    alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
     galleryPair: {
       app: {
-        src: "/store-preview/samples/curves-photocraft.webp",
-        alt: "A sunset in PhotoCraft with the Curves adjustment expanded",
+        src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+        alt: "Loops with visible corners above a smooth wave in PhotoCraft",
       },
       original: {
-        src: "/store-preview/samples/curves-photoshop-window.webp",
-        alt: "The same sunset in Photoshop with the Curves properties open",
+        src: "/store-preview/guides/photocraft/photoshop-brush.webp",
+        alt: "Smooth loops above a soft wave in Photoshop",
       },
     },
     editor: {
-      src: "/store-preview/samples/lake-photoshop-window.webp",
-      width: 3110,
-      height: 1952,
-      alt: "Photoshop with the same alpine lake photograph open",
+      src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
+      width: 2000,
+      height: 1250,
+      alt: "The same Bug Nebula edit in Photoshop",
     },
     canvas:
-      "The Curves adjustment sits just above the layers, so you can see which part of the picture you’re changing.",
+      "A hard brush left corners in the loops we drew quickly. With a soft brush the stroke looked smooth.",
     originalCanvas:
-      "Photoshop gives Curves its own panel, with the image and adjustment layers visible alongside it.",
+      "Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
     detail: {
-      src: "/store-preview/samples/riviera-editor.webp",
-      alt: "Riviera poster with five layers visible in PhotoCraft",
+      src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
+      alt: "An owl with much of its background still visible in PhotoCraft",
       caption: // i18n-ignore: English editorial edition only.
-        "The title, coastline, sun and sky sit on separate layers. Select the sun to move it without disturbing the lettering.",
+        "One click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
     },
     originalDetail: {
-      src: "/store-preview/samples/riviera-photoshop.webp",
-      alt: "Riviera poster with the same layers in Photoshop",
+      src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
+      alt: "An owl cut out against transparency in Photoshop",
       caption: // i18n-ignore: English editorial edition only.
-        "Photoshop opens the same five layers. The title is an image in this file, so changing the wording means replacing the lettering.",
+        "Photoshop separated the owl from the background in one click and kept the fine feathers around its face.",
     },
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
