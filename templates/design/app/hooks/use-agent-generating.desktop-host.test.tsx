@@ -84,12 +84,12 @@ describe("design generation when Agent-Native Desktop owns the chat", () => {
           />,
         );
       });
-      await act(async () => current().track("host-tab", options));
+      await act(async () => current().track("host_tab", options));
       expect(current().generating).toBe(false);
       await act(async () => {
         window.dispatchEvent(
           new CustomEvent("agentNative.chatRunning", {
-            detail: { tabId: "host-tab", isRunning: true },
+            detail: { tabId: "host_tab", isRunning: true },
           }),
         );
         await vi.advanceTimersByTimeAsync(6 * 60_000);
