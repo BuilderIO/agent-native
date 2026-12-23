@@ -13,6 +13,19 @@ import {
 import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
+// oracle-change: These guides lost their card with its picture, and share the site’s default.
+const withoutCard = [
+  "after-effects",
+  "amplitude",
+  "chatgpt",
+  "gmail",
+  "google-calendar",
+  "google-photos",
+  "loom",
+  "solidworks",
+  "superhuman",
+  "vs-code",
+];
 
 const cardFile = (image: string) =>
   new URL("../../../public" + new URL(image).pathname, import.meta.url);
@@ -27,7 +40,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     { slug: undefined, locale: undefined },
     ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
     { slug: "miro", locale: "fr-fr" },
-    { slug: "amplitude", locale: "fr-fr" },
+    ...withoutCard.map((slug) => ({ slug, locale: "fr-fr" })),
   ]) {
     const pathname =
       (locale ? "/" + locale : "") +
@@ -57,10 +70,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(page.title).not.toContain("and user feedback");
     const own =
       site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
-    // oracle-change: Three guides lost their card with its picture, and share the site’s default.
-    const shared = ["after-effects", "amplitude", "solidworks"].includes(
-      slug ?? "",
-    );
+    const shared = withoutCard.includes(slug ?? "");
     const image = shared ? DEFAULT_SOCIAL_IMAGE : own;
     if (shared) expect(existsSync(cardFile(own))).toBe(false);
     else expectSocialCard(own);

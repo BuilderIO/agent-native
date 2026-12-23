@@ -88,7 +88,14 @@ export function withDefaultSocialImage(
 const guidesWithoutCard: readonly string[] = [
   "after-effects",
   "amplitude",
+  "chatgpt",
+  "gmail",
+  "google-calendar",
+  "google-photos",
+  "loom",
   "solidworks",
+  "superhuman",
+  "vs-code",
 ];
 
 /** The page’s own card, or nothing, so that withDefaultSocialImage adds the default. */
