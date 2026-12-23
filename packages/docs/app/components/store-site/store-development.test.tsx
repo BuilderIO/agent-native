@@ -85,9 +85,11 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   const { changes } = required("MaterialCraft");
   expect(changes?.period).toBe("November 2026");
   const view = render(<Development names={["MaterialCraft"]} />);
-  expect(
-    view.getByRole("img").querySelector("polyline")?.getAttribute("points"),
-  ).not.toContain("NaN");
+  // oracle-change: One month is no line, so its number is written out instead.
+  expect(view.queryByRole("img")).toBeNull();
+  expect(view.getByText(/changes in November 2026/).textContent).toMatch(
+    /^[\d,]+ changes in November 2026$/,
+  );
 });
 
 it("draws public projects on one scale and leaves out private code", () => {

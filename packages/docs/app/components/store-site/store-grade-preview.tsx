@@ -319,26 +319,32 @@ function DevelopmentPanel({
           <div className="mt-3">
             <ChangesLine item={charted} peak={chartPeak(charts)} alone />
           </div>
-          <ol
-            aria-hidden
-            className={
-              "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
-              muted
-            }
-          >
-            {charted.changes.commits.map((count, i) => (
-              <li key={charted.changes.labels[i]} className="text-center">
-                <span className="block text-[var(--b-text-primary)]">
-                  {count.toLocaleString("en-US")}
-                </span>
-                {charted.changes.labels[i]}
-              </li>
-            ))}
-          </ol>
+          {charted.changes.commits.length > 1 && (
+            <ol
+              aria-hidden
+              className={
+                "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
+                muted
+              }
+            >
+              {charted.changes.commits.map((count, i) => (
+                <li key={charted.changes.labels[i]} className="text-center">
+                  <span className="block text-[var(--b-text-primary)]">
+                    {count.toLocaleString("en-US")}
+                  </span>
+                  {charted.changes.labels[i]}
+                </li>
+              ))}
+            </ol>
+          )}
           <p className={line + " mt-2"}>
             {copy.changes.replace("{{period}}", charted.changes.period)}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {charts.length > 1 ? copy.scale + copy.line : copy.oneLine}
+            {charted.changes.commits.length === 1
+              ? copy.line
+              : charts.length > 1
+                ? copy.scale + copy.line
+                : copy.oneLine}
           </p>
         </>
       )}

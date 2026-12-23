@@ -34,7 +34,12 @@ export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
 export function chartPeak(items: readonly Charted[]) {
-  return Math.max(1, ...items.flatMap(({ changes }) => changes.commits));
+  return Math.max(
+    1,
+    ...items.flatMap(({ changes }) =>
+      changes.commits.length > 1 ? changes.commits : [],
+    ),
+  );
 }
 
 /** `alone` fills the width. Charts side by side keep one time axis instead. */
@@ -48,6 +53,16 @@ export function ChangesLine({
   alone?: boolean;
 }) {
   const { commits, start, period } = item.changes;
+  const [only = 0] = commits;
+  if (commits.length === 1)
+    return (
+      <p className="m-0 flex min-h-12 flex-wrap content-end items-baseline gap-x-1.5 text-sm">
+        <span className="text-xl font-medium tabular-nums">
+          {only.toLocaleString("en-US")}
+        </span>{" "}
+        {only === 1 ? "change" : "changes"} in {period}
+      </p>
+    );
   const skipped = alone ? 0 : start;
   const steps = Math.max(1, skipped + commits.length - 1);
   const points = commits.map((count, i) =>
@@ -56,8 +71,6 @@ export function ChangesLine({
       (46 - (44 * count) / peak).toFixed(1),
     ].join(","),
   );
-  // One month alone is a dot.
-  if (points.length === 1) points.push(...points);
   return (
     <div
       role="img"
