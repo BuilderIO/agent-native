@@ -32,7 +32,7 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "ArmorPaint",
-      miss: "**One person found the layer controls confusing.**",
+      miss: "**One person found its layers baffling in 2023.** That was before version 1.0.",
     },
     {
       name: "Material Maker",
