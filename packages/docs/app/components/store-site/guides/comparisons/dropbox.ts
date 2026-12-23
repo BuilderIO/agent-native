@@ -161,7 +161,7 @@ export const dropbox: GuideData = {
     {
       name: "Syncthing",
       love: "**Years of quiet service.** Several people have kept it running for years without trouble.",
-      miss: "**Something to fill the gap when devices sleep.** Editing the same note in two places also leaves extra copies to sort out.",
+      miss: "**Something to fill the gap when devices sleep.** Editing the same note in two places can also leave an extra copy to sort out.",
       quotes: [
         {
           text: "about 10 years and it has worked great",

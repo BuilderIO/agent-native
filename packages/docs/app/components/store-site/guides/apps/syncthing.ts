@@ -202,7 +202,7 @@ export const syncthing: AppGuide = {
     {
       name: "Syncthing",
       love: "**It keeps going for years** with hardly any attention.",
-      miss: "**Something that’s always on**, and less tidying up after two people change the same note.",
+      miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {
           text: "I have never had any issues, and I have been running this setup for many years",
