@@ -44,7 +44,7 @@ export const immich: AppGuide = {
   body: "On screen, the layout is close. Photos run by date, and albums, favorites, the map and sharing are down the side. **The unfamiliar part is behind the scenes.** Someone has to set up the server, add an account for each person and keep an eye on the drive. This review is about that full version. The Immich in our Store is a smaller one, for browsing copies of your photos on one Linux computer.",
   result:
     "Immich has no monthly fee and no storage limit except the size of your drive. Google gives you 15 GB free, shared with Gmail and Drive.",
-  snag: "Immich needs a computer that stays on, a second copy of everything and someone to handle updates.",
+  snag: "With Immich, you look after the server, the updates and a second copy of everything.",
   comparison: "Features",
   tradeoff:
     "Immich covers phone backup, search by description, faces, maps, memories and shared albums. **It only crops, rotates and flips photos, and it can't answer a full question about them.** Google Photos has light, color and object-removal tools, and its Ask Photos answers questions on phones where it's available.",
@@ -57,7 +57,7 @@ export const immich: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Immich if you have a big library, a computer you can leave on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
+    "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
     "Speed and compatibility aren't graded yet, so Immich has no overall grade. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder.",
   original: "google-photos",
@@ -173,7 +173,7 @@ export const immich: AppGuide = {
     ],
     [
       "What kind of computer does Immich need?",
-      "One that stays on, with at least 6 GB of memory. **Linux is the safe choice.** A Mac or Windows PC can run it through Docker, but Immich's makers advise against it and offer little help there.",
+      "One with at least 6 GB of memory. The makers suggest 8. **Linux is the safe choice.** A Mac or Windows PC can run it through Docker, but Immich's makers advise against it and offer little help there.",
       "Immich's requirements",
       "https://docs.immich.app/install/requirements",
     ],

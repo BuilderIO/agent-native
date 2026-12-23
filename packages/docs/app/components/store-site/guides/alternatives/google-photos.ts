@@ -8,7 +8,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     "The Store edition is a private library on this computer. It needs Docker and Linux on an Intel or AMD computer. It leaves out phone backup, face and object search, map backgrounds and sharing links. Get the full version from immich.app for those.",
   original: {
     intro:
-      "The photo library that's already on your phone, with search that can find a picture from a half-remembered detail.",
+      "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
     slides: [
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
@@ -31,7 +31,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Photos is one long scroll of your life, newest at the top. You take a picture, forget about it, and find it years later by typing “beach” or “red car”. **Most of the time you don’t manage it at all, and that’s the appeal.**",
+        "Google Photos is one long scroll of your life, newest at the top. Once backup is on, you can take a picture, forget about it, and find it years later by typing “beach” or “red car”. **Most of the time you don’t manage it at all, and that’s the appeal.**",
       good: [
         "**You can find a photo you barely remember.** Type a thing or a place, and you don’t need to have sorted anything first. In most places, you can also put a name to a face once and search for that.",
         "**Old holidays come back on their own.** Open the app and it may show you what you were doing this same week years ago.",
@@ -169,7 +169,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Immich looks so much like Google Photos that you may tap the wrong one. There’s the same endless timeline, the same row of faces and the same memories from years ago. **The difference is a computer in your home that has to stay switched on.**",
+          "Immich looks so much like Google Photos that you may tap the wrong one. There’s the same endless timeline, the same row of faces and the same memories from years ago. **The difference is that you run the server it lives on.**",
         good: [
           "**It covers most of what you’d miss.** Phone backup, faces, a map and search all work on your own computer. One recent convert says they only open Google’s app to edit.",
           "**Your storage is a drive you bought once.** Need more room? Add a bigger drive. There’s no monthly bill and no email to clog up.",
@@ -234,7 +234,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Immich in your Store back up my phone?",
-            a: "No. The Store edition keeps a photo library on one computer, without phone backup, search or face groups. To replace Google Photos, install the full version on a computer that stays on.",
+            a: "No. The Store edition keeps a photo library on one computer, without phone backup, search or face groups. To replace Google Photos, run the full version on your own server and turn on backup in Immich’s phone app.",
             sources: [
               [
                 "Immich in our Store",
