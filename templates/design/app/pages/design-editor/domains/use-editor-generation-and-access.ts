@@ -32,6 +32,7 @@ import {
   useCallback,
   useRef,
   useMemo,
+  type SetStateAction,
 } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "react-router";
@@ -47,6 +48,7 @@ import {
 import { designEditorCommandKey } from "@/hooks/use-navigation-state";
 import { useQuestionFlow } from "@/hooks/use-question-flow";
 import { readPreviousRunBaseline } from "@/lib/agent-run-status";
+import { isAttachmentOnlyGeneration } from "@/lib/attachment-only-generation";
 import {
   publishClipboardContentMutation,
   type ClipboardContentMutationOrigin,
@@ -232,7 +234,23 @@ export function useEditorGenerationAndAccess({
   const [generationChatTabId, setGenerationChatTabId] = useState<string | null>(
     null,
   );
-  const [generationIssue, setGenerationIssue] = useState<string | null>(null);
+  const [generationIssueState, setGenerationIssueState] = useState<{
+    message: string | null;
+    isNotice: boolean;
+  }>({ message: null, isNotice: false });
+  const generationIssue = generationIssueState.message;
+  const generationIssueIsNotice = generationIssueState.isNotice;
+  const setGenerationIssue = useCallback(
+    (next: SetStateAction<string | null>) =>
+      setGenerationIssueState((current) => {
+        const message =
+          typeof next === "function" ? next(current.message) : next;
+        return message === current.message && !current.isNotice
+          ? current
+          : { message, isNotice: false };
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -308,10 +326,13 @@ export function useEditorGenerationAndAccess({
   const rememberPendingGenerationForRetry = useCallback(
     (autoRetry = true) => {
       const pending = readPendingGeneration(id);
-      if (!pending?.prompt) return null;
+      if (!pending) return null;
+      const files = Array.isArray(pending.files) ? pending.files : [];
+      if (!pending.prompt && !isAttachmentOnlyGeneration(pending.prompt, files))
+        return null;
       const retryable = {
-        prompt: pending.prompt,
-        files: Array.isArray(pending.files) ? pending.files : [],
+        prompt: pending.prompt ?? "",
+        files,
         model: pending.model,
         engine: pending.engine,
         effort: pending.effort,
@@ -492,14 +513,22 @@ export function useEditorGenerationAndAccess({
 
         if (outputState !== "has_output") {
           const preservedForRetry = rememberPendingGenerationForRetry(false);
+          const mayHaveOnlyReplied = isAttachmentOnlyGeneration(
+            completedPending?.prompt,
+            completedPending?.files ?? [],
+          );
           clearPendingGeneration(id);
           setHasPendingGeneration(false);
           setRetryablePrompt(preservedForRetry);
-          const issue = preservedForRetry
-            ? t("designEditor.generationStoppedRetry")
-            : t("designEditor.generationStoppedCheckAgent");
-          setGenerationIssue(issue);
-          if (preservedForRetry) {
+          const issue =
+            preservedForRetry && !mayHaveOnlyReplied
+              ? t("designEditor.generationStoppedRetry")
+              : t("designEditor.generationStoppedCheckAgent");
+          setGenerationIssueState({
+            message: issue,
+            isNotice: mayHaveOnlyReplied,
+          });
+          if (preservedForRetry && !mayHaveOnlyReplied) {
             const retryToastId = toast.add({
               type: "error",
               title: issue,
@@ -2045,6 +2074,7 @@ export function useEditorGenerationAndAccess({
     setHasPendingGeneration,
     setGenerationChatTabId,
     generationIssue,
+    generationIssueIsNotice,
     setGenerationIssue,
     retryablePrompt,
     setRetryablePrompt,
