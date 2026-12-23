@@ -31,6 +31,9 @@ export {
 // i18n-ignore: English research edition.
 const text = {
   heading: "Rankings",
+  untested: "Not tested",
+  blocked: "Can't test yet",
+  started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
@@ -112,7 +115,11 @@ export function Ranking({
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
   const result = rankApps(rows, weights);
-  const note = rankingNote(result);
+  const compared = result.ranked.filter((row) => row.compares);
+  const missing = compared.filter((row) => row.values[1] == null).length;
+  const note = missing
+    ? `${missing} of the ${compared.length} ranked apps that need a file test still lack a file grade, so their scores could change.`
+    : rankingNote(result);
   const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
     const icon =
@@ -445,6 +452,14 @@ function Row({
                   </span>
                 )}
               </>
+            ) : i === 1 && r.compares ? (
+              <span className={fine}>
+                {testing
+                  ? text.started
+                  : r.whyMissing?.Compatibility
+                    ? text.blocked
+                    : text.untested}
+              </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
             ) : (
