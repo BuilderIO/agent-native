@@ -23,13 +23,13 @@ export const clips: AppGuide = {
       "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private.",
     ],
   },
+  window: {
+    src: "/store-preview/mods/clips-copy-chapters.webp",
+    width: 1184,
+    height: 740,
+    alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
+  },
   slides: [
-    {
-      src: "/store-preview/mods/clips-copy-chapters.webp",
-      alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-      caption:
-        "The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
-    },
     {
       src: "/store-preview/mods/clips-loop-selection.webp",
       alt: "The Loop selection mod in Agent-Native Clips showing a highlighted line of a transcript and a Stop looping button",
@@ -40,7 +40,7 @@ export const clips: AppGuide = {
   originalLead:
     "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "As in Loom, you record your screen, stop and send a link. Each recording has its own page where people can react or leave a comment at a particular moment in the video.",
+  body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
   snag: "We couldn’t find a Clips phone app to install. Its release notes describe camera recording on the mobile website. If you need to record your phone’s screen, stay with Loom.",

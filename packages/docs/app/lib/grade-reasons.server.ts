@@ -159,7 +159,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
+          "None of the 13 notes we could test passed, but seven originals were missing, so we can’t give AFFiNE a compatibility grade.",
         status: "Can't test yet",
       },
       Performance: {
