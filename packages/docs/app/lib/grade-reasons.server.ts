@@ -737,6 +737,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
           "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
@@ -1818,6 +1823,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify 14 of the 19 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
           "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
@@ -2836,6 +2846,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
       },
       Overall: {
         sentence:
