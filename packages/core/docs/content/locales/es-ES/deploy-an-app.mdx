@@ -22,13 +22,22 @@ Se requiere Node.js `22.22+`.
 | --------------------------------------------------------- | ---------------------------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | Un servidor que administras tú, como una máquina virtual               |
 | [Docker](/docs/docker)                                    | Un contenedor en un servidor o host de contenedores que administras tú |
+| [Render](/docs/render)                                    | Un servicio web que Render compila a partir de tu repositorio de Git   |
 | [Vercel](/docs/vercel)                                    | El alojamiento de Vercel, sin ningún servidor que administrar          |
 | [Netlify](/docs/netlify)                                  | El alojamiento de Netlify, sin ningún servidor que administrar         |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | La red de Cloudflare, sin ningún servidor que administrar              |
 
 Elige Node.js o Docker cuando quieras tener control total sobre la máquina en la que se ejecuta la
-aplicación. Elige Vercel, Netlify o Cloudflare Workers cuando quieras que el host
+aplicación. Elige una de las demás opciones cuando quieras que el host
 ejecute la aplicación por ti y le dé una dirección pública con HTTPS.
+
+También hay guías para [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) y [Azure Static Web Apps](/docs/azure-static-web-apps).
+
+<Callout tone="warning">
+
+De forma predeterminada, cualquier persona que abra la aplicación Chat puede crear una cuenta. Si la aplicación es solo para tu equipo, [restringe el registro](/docs/administered-deployments#close-signup-and-organization-creation) antes de compartir la dirección.
+
+</Callout>
 
 ## Los pasos que sigue toda implementación {#the-steps-every-deployment-follows}
 
@@ -65,7 +74,7 @@ enumera el resto de la configuración de producción.
 
 Las migraciones crean y actualizan las tablas que la aplicación necesita en tu base de datos. Ejecútalas
 contra la base de datos de producción antes de la primera visita y otra vez después de cada
-actualización:
+actualización. Define `DATABASE_URL` en el terminal donde vayas a ejecutar este comando:
 
 ```bash
 pnpm migrate:production
@@ -77,14 +86,14 @@ que falle la primera consulta real.
 
 ### Paso 4: Compila {#step-4-build}
 
-Compila la aplicación para tu host. Cada guía define `NITRO_PRESET` para que la compilación
+Compila la aplicación para tu host. La mayoría de las guías definen `NITRO_PRESET` para que la compilación
 produzca el formato que espera ese host, como `node`, `vercel`, `netlify` o
 `cloudflare_module`.
 
 ### Paso 5: Implementa {#step-5-deploy}
 
 Inicia o sube la compilación. En Node.js y Docker, inicias tú mismo el servidor o el
-contenedor. En Vercel, Netlify y Cloudflare Workers, una herramienta de línea de comandos
+contenedor. En Render, conectas un repositorio de Git. En Vercel, Netlify y Cloudflare Workers, una herramienta de línea de comandos
 sube la compilación y muestra la dirección pública de la aplicación.
 
 <Callout tone="warning">
@@ -104,6 +113,20 @@ Después de la primera implementación, abre la dirección pública de la aplica
 - Puedes crear una cuenta e iniciar sesión.
 - Los datos que creas siguen ahí después de recargar la página.
 - Cualquier inicio de sesión con OAuth o webhook que use tu aplicación apunta a la dirección pública.
+
+## Prueba primero el servidor de producción {#test-the-production-server-locally}
+
+Puedes ejecutar la versión de producción en tu ordenador antes de pagar por el alojamiento. Usa una base de datos PostgreSQL independiente y vacía, y sustituye la dirección de ejemplo por su cadena de conexión. Abre un terminal nuevo en la carpeta de la aplicación y ejecuta estos comandos:
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+Abre `http://127.0.0.1:3000` y crea una cuenta con datos de prueba. Pulsa **Ctrl+C** en el terminal para detener el servidor. Este secreto solo sirve para la prueba.
 
 ## Qué sigue {#whats-next}
 

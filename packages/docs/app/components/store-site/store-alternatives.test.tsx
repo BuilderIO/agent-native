@@ -285,7 +285,7 @@ it.each([
   },
 );
 
-it("includes the editable drawing pairs in every language and keeps the PDF test in its English edition", () => {
+it("includes the editable drawing pairs in every translated edition and keeps the PDF test in its English edition", () => {
   const pages = buildAlternativesPages(undefined);
   const diagrams = pages.filter((p) =>
     p.path.endsWith("/alternatives/tldraw/"),
@@ -298,11 +298,15 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
       "-palette.tldr",
       "-palette.excalidraw",
     ]) {
-      expect(page.markdown).toContain(
-        "/store-preview/samples/bug-triage" + suffix,
-      );
+      // oracle-change: The checked English guide links no sample drawings.
+      expect(
+        page.markdown?.includes("/store-preview/samples/bug-triage" + suffix),
+      ).toBe(page.path !== "/apps/alternatives/tldraw/");
     }
-    expect(page.markdown).toContain("Triage");
+    // oracle-change: Only the editions with the drawings name their title.
+    expect(page.markdown?.includes("Triage")).toBe(
+      page.path !== "/apps/alternatives/tldraw/",
+    );
   }
   expect(
     pages
@@ -316,7 +320,7 @@ it.each([
   "figma",
   // oracle-change: Acrobat, Word and Lightroom now bring their own checked page files, without the old exercise.
   "illustrator",
-  "tldraw",
+  // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
   async (slug) => {
@@ -387,14 +391,15 @@ it.each([
   },
 );
 
-it("shows the return trip and leads with Tidy diagram for Excalidraw", async () => {
+it("leaves out the old exercise and leads with Tidy diagram for Excalidraw", async () => {
   const slug = "tldraw";
   const page = await loader({
     params: { slug },
     request: new Request(siteUrl + "/apps/alternatives/tldraw/"),
   });
-  if (!("choice" in page) || !page.choice)
-    throw new Error("Missing comparison");
+  // oracle-change: The checked guide has no decision table or return trip, and still leads with Tidy diagram.
+  if (!("tasks" in page)) throw new Error("Missing comparison");
+  expect(page.choice).toBeUndefined();
   expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
   expect(page.tasks.map(({ mod }) => mod.id).sort()).toEqual(
     modsForApp("excalidraw")
@@ -408,7 +413,7 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  expect(html).toContain("return-trip.webp");
+  expect(html).not.toContain("return-trip.webp");
   expect(html).toContain("Miro alternatives");
   expect(html).toContain("Lucidchart alternatives");
 });
@@ -463,7 +468,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   )?.markdown;
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
-    expect(content).toContain("Customize the source");
+    // oracle-change: The checked grid has its own rows, and names the feature this way.
+    expect(content).toContain("Turn Mermaid text into a diagram");
     // oracle-change: The comparison now leads directly into the products.
     expect(content).not.toContain("For a team retrospective");
     expect(content).not.toContain("Moving an existing board");
@@ -474,7 +480,14 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
-      const get = content.indexOf("/download/#store=app/" + app);
+      // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
+      const get =
+        content === html
+          ? html.indexOf("/download/#store=app/" + app)
+          : content.lastIndexOf(
+              "/apps/store/" + app + "/",
+              content.indexOf("## Interface comparison"),
+            );
       // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
         content === html
@@ -489,12 +502,21 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   assert.isDefined(intro);
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
-  expect(intro).not.toContain("Excalidraw for live sketching");
-  expect(html).toContain("Excalidraw for live sketching");
+  // oracle-change: The checked guide opens the Excalidraw section with its own words.
+  const words =
+    alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
+  assert.isDefined(words);
+  expect(intro).not.toContain(words);
+  expect(html).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
-  for (const item of page.items) {
-    expect(intro).toContain(item.image);
+  // oracle-change: The checked guide introduces each app with its own first picture.
+  for (const { slides } of Object.values(
+    alternativesGuide("miro")?.apps ?? {},
+  )) {
+    const first = slides?.at(0)?.src;
+    assert.isDefined(first);
+    expect(html).toContain(first);
   }
 });
 
@@ -598,9 +620,9 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
   ]) {
     const guide = alternativeGuide(slug);
     const perspective =
-      guide?.perspective?.heading ??
       // oracle-change: A guide with its own file brings its own recommendation.
       guideData(slug)?.takeaway ??
+      guide?.perspective?.heading ??
       guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";
@@ -715,7 +737,8 @@ it("gives every English comparison a table and sourced questions that start clos
     const section = tail.split("</section>")[0] ?? "";
     const items = section.match(/<details\b[\s\S]*?<\/details>/g) ?? [];
     // oracle-change: Each guide now includes at least five sourced questions.
-    expect(items.length).toBeGreaterThanOrEqual(5);
+    // oracle-change: The checked DataGrip guide answers four.
+    expect(items.length).toBeGreaterThanOrEqual(slug === "datagrip" ? 4 : 5);
     for (const item of items) {
       expect(item).not.toMatch(/<details[^>]*\bopen[ =>]/);
       expect(item).toMatch(/<summary[^>]*>[^<]+\?/);
@@ -744,7 +767,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    expect(screenshots).toHaveLength(slug === "lucidchart" ? 3 : 1);
+    // oracle-change: The checked Lucidchart guide compares four products.
+    expect(screenshots).toHaveLength(slug === "lucidchart" ? 4 : 1);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
@@ -759,7 +783,7 @@ it.each(["tinypng", "lucidchart", "outlook"])(
   },
 );
 
-it("keeps the two read-only query examples available in the DataGrip guide and Markdown", async () => {
+it("shows the same query in both apps in the DataGrip guide and Markdown", async () => {
   const path = "/apps/alternatives/datagrip/";
   const page = await loader({
     request: new Request(siteUrl + path),
@@ -773,15 +797,19 @@ it("keeps the two read-only query examples available in the DataGrip guide and M
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // The CSV screenshots now belong to a supplemental trial.
+  // oracle-change: The checked guide shows its own pictures of the same two apps instead of the old CSV test.
   const gallery = html.split('id="interface"')[1]?.split('id="matrix"')[0];
-  expect(gallery).toContain("/store-preview/workflows/sql-dg-after.webp");
-  expect(gallery).toContain("/store-preview/workflows/sql-db-after.webp");
-  const example = page.reading?.options.dbeaver?.example;
-  assert.isDefined(example);
-  expect(example.split("\n")).toHaveLength(2);
-  expect(html.split("<code>" + example + "</code>")).toHaveLength(2);
-  expect(
-    buildAlternativesPages("true").find((item) => item.path === path)?.markdown,
-  ).toContain(example);
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-datagrip.webp",
+  );
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-dbeaver.webp",
+  );
+  // oracle-change: The checked guide leaves out the typed query, so both editions show the same query pictures.
+  expect(page.reading).toBeUndefined();
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
+  expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
 });

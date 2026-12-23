@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import type { Page } from "@playwright/test";
+
+import { runStep, type QaStep, type QaStepRuntime } from "./qa-live-steps.ts";
 import {
   assertMailConnected,
   MailPreconditionStateUnreadableError,
@@ -13,6 +16,7 @@ type MailState = "connected" | "disconnected" | "unreadable";
 
 function mailPage(state: MailState) {
   let waits = 0;
+  let clicks = 0;
   const locator = (visible: boolean) => ({
     or(other: MailLocator): MailLocator {
       return locator(visible || ("visible" in other && other.visible === true));
@@ -32,6 +36,9 @@ function mailPage(state: MailState) {
     async isVisible() {
       return visible;
     },
+    async click() {
+      clicks++;
+    },
     visible,
   });
   return {
@@ -39,34 +46,53 @@ function mailPage(state: MailState) {
     getByText: (text: string) =>
       locator(text === "Gmail is not connected" && state === "disconnected"),
     waits: () => waits,
+    clicks: () => clicks,
   };
 }
 
-await test("reports a disconnected mailbox before a row assertion can time out", async () => {
-  const page = mailPage("disconnected");
-  await assert.rejects(
-    assertMailConnected(
-      page,
-      "mail-2",
-      { expectVisible: "[data-mail-row-index], [data-inbox-thread-id]" },
-      20_000,
-    ),
-    /QA precondition: Mail-2 shows "Gmail is not connected"/,
-  );
-  assert.equal(page.waits(), 1);
+const runtime: QaStepRuntime = {
+  target: { app: "mail-2", write: "none" },
+  appBase: "https://qa.example/mail-2",
+  vars: {},
+  actionReadbacks: [],
+  interpolate: <T>(value: T) => value,
+  callAction: async () => {
+    throw new Error("unexpected action");
+  },
+  shot: async () => {
+    throw new Error("unexpected screenshot");
+  },
+};
+
+await test("the runner stops disconnected inbox reads and clicks before using a row", async () => {
+  const row = "[data-mail-row-index], [data-inbox-thread-id]";
+  const steps: QaStep[] = [
+    { expectVisible: row },
+    { expectText: "QA conversation 1" },
+    { expectAttr: row, attr: "aria-selected", value: "true" },
+    { expectValue: row, value: "fixture" },
+    { click: row },
+  ];
+  for (const step of steps) {
+    const page = mailPage("disconnected");
+    await assert.rejects(
+      runStep(page as unknown as Page, step, runtime),
+      /QA precondition: Mail-2 shows "Gmail is not connected"/,
+    );
+    assert.equal(page.waits(), 1);
+    assert.equal(page.clicks(), 0);
+  }
 });
 
-await test("allows a visible row for a connected mailbox", async () => {
+await test("the runner clicks a visible row once for a connected mailbox", async () => {
   const page = mailPage("connected");
-  assert.equal(
-    await assertMailConnected(
-      page,
-      "mail-2",
-      { expectVisible: "[data-mail-row-index]" },
-      20_000,
-    ),
-    true,
+  await runStep(
+    page as unknown as Page,
+    { click: "[data-mail-row-index]" },
+    runtime,
   );
+  assert.equal(page.waits(), 1);
+  assert.equal(page.clicks(), 1);
 });
 
 await test("detects row selectors with attribute values", async () => {

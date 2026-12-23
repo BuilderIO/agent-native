@@ -2500,6 +2500,7 @@ export default {
     screens: "الإطارات",
     pages: "الصفحات",
     components: "المكوّنات",
+    noComponents: "لا توجد مكوّنات",
     resizeScreens: "تغيير حجم قسم الصفحات",
     thumbnail: "الصورة المصغرة",
     addScreen: "إضافة صفحة",
