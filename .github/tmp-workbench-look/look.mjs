@@ -11,8 +11,15 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
-import { absent, captures, size, views } from "./media.mjs";
-import { describe, drags, facts, notices, watchForLook } from "./page.mjs";
+import { absent, captures, size, titles, views, widths } from "./media.mjs";
+import {
+  describe,
+  drags,
+  facts,
+  notices,
+  titleBar,
+  watchForLook,
+} from "./page.mjs";
 import { makeProject } from "./project.mjs";
 import { compare, lineOf, runCases } from "./runner.mjs";
 
@@ -26,6 +33,7 @@ const { mod, vscode } = JSON.parse(
     "utf8",
   ),
 );
+const fullSize = size;
 const editorRoot = ".monaco-workbench:not(.agent-sessions-workbench)";
 const agentsRoot = ".monaco-workbench.agent-sessions-workbench";
 
@@ -210,7 +218,7 @@ async function findWindow(selector, known = []) {
   page.setDefaultTimeout(15_000);
   return page;
 }
-async function sizeWindow(page) {
+async function sizeWindow(page, size = fullSize) {
   const { x, y } = await app.evaluate(
     ({ screen }) => screen.getPrimaryDisplay().workArea,
   );
@@ -233,9 +241,10 @@ async function sizeWindow(page) {
   return Number(id.split(":")[1]);
 }
 
+/** Without options it opens the same profile again. */
 async function launch(options) {
   stage = "PROFILE";
-  profile = makeProfile(options);
+  if (options) profile = makeProfile(options);
   const { root, work, env } = profile;
   const { _electron } = createRequire(join(src, "package.json"))("playwright");
   stage = "LAUNCH";
@@ -386,6 +395,32 @@ async function realWindow(page, name, id, during) {
   log("WINDOW", { name, result: code });
   assert.equal(code, "OK");
   await quiet(page);
+}
+
+/** The title's text must not touch a button, and a click must reach Sign In. Nothing is pressed. */
+async function checkTitle(page, name, { needsSignIn = true, hidden } = {}) {
+  stage = "TITLE_BAR";
+  const bar = await page.evaluate(titleBar);
+  check(
+    name,
+    bar.words > 0 === !hidden &&
+      bar.titleClear &&
+      bar.buttonsClear &&
+      (needsSignIn ? bar.signInReached : !bar.signIn.length || bar.signInReached),
+    bar,
+  );
+}
+/** The title bar at every width, from narrow to the Store's. Below 650 the look hides the title on purpose. */
+async function titleAtAllWidths(page, name) {
+  for (const width of [640, 1024, 1280, undefined]) {
+    await sizeWindow(page, widths[width]);
+    await settle(page);
+    await checkTitle(page, `${name}_${width ?? size.width}`, {
+      hidden: width === 640,
+    });
+    const picture = width ? `${name}-${width}` : name;
+    if (titles.includes(picture)) await shot(page, picture);
+  }
 }
 
 async function palette(page, title) {
@@ -543,6 +578,8 @@ const cases = {
     await lookIs(page, true);
     await page.bringToFront();
     await shot(page, "editor");
+    await checkTitle(page, "store_title", { needsSignIn: false });
+    assert(!failed); // No Store picture of a title bar with a fault.
     await realWindow(page, "editor", id);
     for (const take of [1, 2])
       await realWindow(page, "look-" + take, id, async () => {
@@ -688,6 +725,50 @@ const cases = {
     check("chip_back", (await state()).edge === "solid");
   },
 
+  /** The title bar for someone who isn't signed in: a long name, the look off and on again, and after quitting. */
+  async title() {
+    const { page } = await launch({ look: true });
+    await lookIs(page, true);
+    await titleAtAllWidths(page, "first");
+
+    stage = "LONG_NAME";
+    const long = "how-the-moon-moves-the-water-in-every-harbor-along-the-coast";
+    fs.writeFileSync(
+      join(profile.work, "src", long + ".ts"),
+      "export const pull = 1;\n",
+      { flag: "wx" },
+    );
+    const opened = page
+      .locator(".part.editor .view-line")
+      .filter({ hasText: "pull" })
+      .first();
+    await until(async () => {
+      await page.keyboard.press("Meta+p");
+      await page
+        .locator(".quick-input-widget input:visible")
+        .first()
+        .fill(long);
+      await delay(800);
+      await page.keyboard.press("Enter");
+      await opened.waitFor({ timeout: 2000 }).catch(() => {});
+      if (await opened.isVisible()) return true;
+      await page.keyboard.press("Escape");
+    }, 30_000);
+    await titleAtAllWidths(page, "long");
+    await page.keyboard.press("Meta+w");
+    await opened.waitFor({ state: "hidden" });
+
+    setLook(false);
+    await lookIs(page, false);
+    setLook(true);
+    await lookIs(page, true);
+    await titleAtAllWidths(page, "again");
+    assert(await closeApp());
+    const { page: reopened } = await launch();
+    await lookIs(reopened, true);
+    await titleAtAllWidths(reopened, "reopened");
+  },
+
   /** Steps 8 and 9: a first start with the look off, and VS Code without the mod. */
   async off() {
     const { page } = await launch({ look: false });
@@ -770,7 +851,7 @@ try {
   } else {
     assert(phase === "store" || phase === "look");
     verifyBuild(true);
-    const names = phase === "store" ? ["store"] : ["on", "chip", "off"];
+    const names = phase === "store" ? ["store"] : ["on", "title", "chip", "off"];
     if (!(await runAll(names))) failed = true;
   }
   if (!failed) {

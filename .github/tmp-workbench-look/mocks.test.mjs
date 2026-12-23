@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { captures, fileOf, published } from "./media.mjs";
+import { captures, fileOf, published, widths } from "./media.mjs";
 import { compare, runCases } from "./runner.mjs";
 import { run, shoot } from "./shoot.mjs";
 import { stage } from "./stage.mjs";
@@ -225,7 +225,10 @@ test("comparison", () => {
 test("only the named pictures of a passed phase are staged", (t) => {
   const make = (change) => {
     const dir = folder(t);
-    for (const name of published.look) writeFileSync(join(dir, name), png());
+    for (const name of published.look) {
+      const other = widths[/-(\d+)\.png$/.exec(name)?.[1]];
+      writeFileSync(join(dir, name), png(other?.width, other?.height));
+    }
     writeFileSync(join(dir, "on-editor.json"), "{}");
     writeFileSync(join(dir, "look.ok"), "look");
     change?.(dir);
@@ -239,6 +242,7 @@ test("only the named pictures of a passed phase are staged", (t) => {
     (d) => rmSync(join(d, "look.ok")),
     (d) => rmSync(join(d, "off-menu.png")),
     (d) => writeFileSync(join(d, "on-menu.png"), png(800, 600)),
+    (d) => writeFileSync(join(d, "title-first-1024.png"), png()),
     (d) => {
       rmSync(join(d, "on-menu.png"));
       symlinkSync(join(d, "off-menu.png"), join(d, "on-menu.png"));

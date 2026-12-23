@@ -129,6 +129,71 @@ export function notices() {
   };
 }
 
+/** Where the window title's text and the title bar's buttons really are, and whether a click would reach Sign In. */
+export function titleBar() {
+  const bar = document.querySelector(".part.titlebar");
+  const box = (r) => [r.left, r.top, r.right, r.bottom];
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && el.checkVisibility();
+  };
+  const title = bar.querySelector(".window-title");
+  const clip = title?.getBoundingClientRect();
+  const words = [];
+  const walk = title && document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+  while (walk?.nextNode()) {
+    const range = document.createRange();
+    range.selectNodeContents(walk.currentNode);
+    for (const r of range.getClientRects())
+      if (r.width > 0)
+        // A long title is cut off at its own box.
+        words.push([
+          Math.max(r.left, clip.left),
+          Math.max(r.top, clip.top),
+          Math.min(r.right, clip.right),
+          Math.min(r.bottom, clip.bottom),
+        ]);
+  }
+  const buttons = [
+    ...bar.querySelectorAll(".frame-button, .action-item, .window-controls-container"),
+  ].filter((el) => !title?.contains(el) && visible(el));
+  const touches = (a, b) =>
+    a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const signIn = buttons.find((el) => /^Sign In$/.test(el.innerText.trim()));
+  const r = signIn?.getBoundingClientRect();
+  const reached = (x, y) => signIn.contains(document.elementFromPoint(x, y));
+  return {
+    words: words.length,
+    title: words.length
+      ? [
+          Math.round(Math.min(...words.map((w) => w[0]))),
+          Math.round(Math.max(...words.map((w) => w[2]))),
+        ]
+      : [],
+    signIn: r ? [Math.round(r.left), Math.round(r.right)] : [],
+    titleClear: !buttons.some((el) =>
+      words.some((w) => touches(w, box(el.getBoundingClientRect()))),
+    ),
+    buttonsClear: buttons.every((a) =>
+      buttons.every(
+        (b) =>
+          a.contains(b) ||
+          b.contains(a) ||
+          !touches(
+            box(a.getBoundingClientRect()).map((v, i) => v + (i < 2 ? 1 : -1)),
+            box(b.getBoundingClientRect()),
+          ),
+      ),
+    ),
+    signInReached:
+      !!r &&
+      reached((r.left + r.right) / 2, (r.top + r.bottom) / 2) &&
+      reached(r.left + 4, (r.top + r.bottom) / 2) &&
+      reached(r.right - 4, (r.top + r.bottom) / 2) &&
+      getComputedStyle(signIn.closest(".center-adjacent-toolbar-container") ?? signIn).getPropertyValue("app-region") === "no-drag",
+  };
+}
+
 /** Whether the page marks this point as a place to drag the window. It reads the marks and moves nothing. */
 export function drags({ x, y }) {
   const inside = [...document.querySelectorAll("*")].filter((el) => {

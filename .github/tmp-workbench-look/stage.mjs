@@ -9,7 +9,7 @@ export function stage(phase, local, target) {
     throw Error("phase");
   const files = published[phase].map((name) => {
     const data = readOwn(join(local, name), 40 * 1024 ** 2);
-    if (name.endsWith(".png") ? !wholePicture(data) : !data.length)
+    if (name.endsWith(".png") ? !wholePicture(data, name) : !data.length)
       throw Error("picture");
     return [basename(name), data];
   });
