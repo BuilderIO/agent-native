@@ -57,9 +57,11 @@ it("shows how each app did with the test files, before the text", () => {
     />,
   );
   const shown = view.getByRole("table");
-  const [, calc, univer] = within(shown).getAllByRole("row");
-  expect(calc?.textContent).toBe("LibreOffice CalcOpens14Looks right0");
-  expect(univer?.textContent).toBe("Univer SheetsCan’t open them.");
+  const rows = within(shown).getAllByRole("row").slice(1);
+  expect(rows.map((row) => row.textContent)).toEqual([
+    "LibreOffice CalcOpens14Looks right0",
+    "Univer SheetsCan’t open them.",
+  ]);
   expect(
     shown.compareDocumentPosition(view.getByText("Some do.")) &
       Node.DOCUMENT_POSITION_FOLLOWING,

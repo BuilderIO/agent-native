@@ -35,6 +35,7 @@ const fills: [share: number, files: string[]][] = [
   [0.87, ["brands/omnigraffle.png"]],
   [0.88, ["icons/libreoffice.png"]],
   [0.91, ["icons/markmap.png"]],
+  [0.92, ["icons/kdenlive.png"]],
   [0.93, ["icons/affine.png", "icons/deckcraft.png"]],
   [
     0.95,
@@ -44,6 +45,7 @@ const fills: [share: number, files: string[]][] = [
       "icons/clips.png",
       "icons/design.png",
       "icons/openclaw.png",
+      "icons/openslide.svg",
       "icons/sculta.png",
     ],
   ],
