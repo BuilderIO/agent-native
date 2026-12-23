@@ -21,13 +21,13 @@ export const todoist: GuideData = {
       {
         id: "time-tracking",
         name: "A built-in timer for your work",
-        values: ["missing", "verified", "partial"],
+        values: ["missing", "verified", "missing"],
         sources: [
           "https://www.todoist.com/help/todoist/integrations/use-toggl-track-with-todoist-mgRQcf",
           "https://super-productivity.com/docs/explanation/how-time-is-logged/",
           "https://vikunja.io/pricing/",
         ],
-        note: "Todoist works with separate timers such as Toggl Track. Vikunja has a timer in Pro, a paid add-on for people who run their own server, which is still in private testing.",
+        note: "Todoist works with separate timers such as Toggl Track. A timer is planned for Vikunja Pro, a paid add-on for people who run their own server. It’s in private testing, with a waiting list.",
         tested: [1],
       },
       {
