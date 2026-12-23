@@ -152,6 +152,22 @@ describe("recording search with PostgreSQL queries", () => {
     },
   );
 
+  it.each([
+    ["{", 0],
+    ['{"trims":"unreadable"}', 0],
+    ['{"trims":[{"excluded":true}]}', 0],
+    ['{"trims":[{"startMs":500,"endMs":500,"excluded":false}]}', 1],
+  ] as const)(
+    "checks stored edits before matching a shared transcript (%s)",
+    async (editsJson, count) => {
+      await seedMatch("transcript", "stored", null, { editsJson });
+      const result = await action.run({ query: "needle", limit: 30 }, {
+        userEmail: "viewer@example.test",
+      } as never);
+      expect(result.results).toHaveLength(count);
+    },
+  );
+
   describe("password-gated transcripts", () => {
     it.each([
       {

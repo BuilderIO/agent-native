@@ -14,7 +14,6 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 
-import { getExcludedRanges, parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
   recordingSearchIndex,
@@ -24,6 +23,7 @@ import {
   agentRecordingAccessFilter,
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
+import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import {
   liveRecordingComments,
@@ -303,9 +303,19 @@ export default defineAction({
     const canSearchSource = (row: {
       ownerEmail: string | null;
       editsJson: string | null;
-    }) =>
-      (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail) ||
-      !getExcludedRanges(parseEdits(row.editsJson)).length;
+    }) => {
+      if (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail)
+        return true;
+      // The editor tolerates unreadable edits by returning an empty timeline.
+      // Only search the original when the stored data confirms there are no cuts.
+      const edits = readEditsRecord(row.editsJson);
+      if (!edits) return false;
+      return (
+        edits.trims === undefined ||
+        (Array.isArray(edits.trims) &&
+          edits.trims.every((trim) => trim?.excluded === false))
+      );
+    };
     const transcriptColumns = {
       editsJson: schema.recordings.editsJson,
       recordingId: schema.recordingTranscripts.recordingId,
