@@ -5,7 +5,7 @@ export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   lead: "The menu, the catalog, the parish newsletter: once a layout lives in InDesign, you keep paying just to change a phone number. DesignCraft is free, looks familiar and can open those files. It's also very young, and a page can shift on the way in. **It's a good place for your next layout, and a risky one for tomorrow's print deadline.**",
   overview:
-    "InDesign and DesignCraft both show two facing pages, with the list of pages on the right. Click into a paragraph in either one and its style and font appear there too. **We opened the same 28-page booklet in both, and DesignCraft lost a line of text on its worst page.**",
+    "InDesign and DesignCraft’s web version show facing pages, with a list of pages on the right. Click a paragraph and you’ll find its font and style there too. **DesignCraft’s Preflight list points you to pages where the text no longer fits.**",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",

@@ -5,7 +5,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
   lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
   overview:
-    "Illustrator and VectorCraft both keep their tools on the left and properties on the right, and both list all 24 layers of our park map. SVG-Edit is much smaller, with a strip of tools and a white canvas. **It can’t open an .ai file, so we gave it an SVG copy of the map.**",
+    "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
       "The standard for professional logos, packaging and print, and the file format everyone else asks for.",
