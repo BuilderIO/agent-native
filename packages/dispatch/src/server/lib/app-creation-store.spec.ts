@@ -2602,7 +2602,9 @@ describe("listWorkspaceApps", () => {
           key.includes("workspace-app-metadata") &&
           ++metadataReads === failedRead
         ) {
-          throw new Error("sensitive settings detail");
+          throw Object.assign(new Error("sensitive settings detail"), {
+            code: "ECONNRESET",
+          });
         }
         return getSetting?.(key);
       });
@@ -2635,7 +2637,11 @@ describe("listWorkspaceApps", () => {
     mocks.getDbExec.mockImplementation(() => ({
       execute: vi
         .fn()
-        .mockRejectedValue(new Error("sensitive database detail")),
+        .mockRejectedValue(
+          Object.assign(new Error("sensitive database detail"), {
+            code: "ECONNRESET",
+          }),
+        ),
     }));
 
     await expect(
@@ -2840,14 +2846,25 @@ describe("listWorkspaceApps", () => {
         mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(true);
       });
 
+      const outage = {
+        statusCode: 503,
+        errorCode: "workspace_app_access_unavailable",
+        message: "Workspace app access is temporarily unavailable.",
+      };
+      const operatorFailure = {
+        statusCode: 500,
+        errorCode: "workspace_app_access_record_failed",
+        message:
+          "Workspace app access records require administrator attention.",
+      };
       it.each([
-        "unrelated constraint",
-        "outage",
-        "missing winner",
-        "wrong winner",
-      ])(
-        "keeps a retryable refusal after %s during registration",
-        async (failure) => {
+        ["unrelated constraint", operatorFailure],
+        ["outage", outage],
+        ["missing winner", outage],
+        ["wrong winner", operatorFailure],
+      ] as const)(
+        "fails closed with the correct disposition after %s during registration",
+        async (failure, expected) => {
           const execute = stubDb();
           let attempted = false;
           execute.mockImplementation(async (statement) => {
@@ -2878,15 +2895,46 @@ describe("listWorkspaceApps", () => {
                 userEmail: "outside@example.test",
                 orgId: "org-second",
               }),
-            ).rejects.toMatchObject({
-              statusCode: 503,
-              errorCode: "workspace_app_access_unavailable",
-              message: "Workspace app access is temporarily unavailable.",
-            });
+            ).rejects.toMatchObject(expected);
             expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
               "fixture-private-detail",
             );
             expect(writesTo(execute, "INSERT INTO")).toHaveLength(1);
+            expect(writesTo(execute, "UPDATE")).toHaveLength(0);
+            expect(rowsAskedAbout("clips")).toBe(false);
+          } finally {
+            diagnostic.mockRestore();
+          }
+        },
+      );
+
+      it.each(["42P01", "42703", "42501", "unknown"])(
+        "does not advertise a retry for access record read failure %s",
+        async (code) => {
+          const execute = stubDb();
+          execute.mockRejectedValueOnce(
+            Object.assign(new Error("private fixture detail"), { code }),
+          );
+          const diagnostic = vi
+            .spyOn(console, "error")
+            .mockImplementation(() => {});
+          try {
+            await expect(
+              listAs({
+                userEmail: "outside@example.test",
+                orgId: "org-second",
+              }),
+            ).rejects.toMatchObject(operatorFailure);
+            expect(diagnostic).toHaveBeenCalledWith(
+              "[dispatch] workspace app access record lookup failed (operator action required)",
+              code === "unknown"
+                ? { kind: "Error" }
+                : { kind: "Error", databaseCode: code },
+            );
+            expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
+              "private fixture detail",
+            );
+            expect(writesTo(execute, "INSERT INTO")).toHaveLength(0);
             expect(writesTo(execute, "UPDATE")).toHaveLength(0);
             expect(rowsAskedAbout("clips")).toBe(false);
           } finally {
@@ -3727,7 +3775,9 @@ describe("listWorkspaceApps", () => {
       if (sql.includes("SELECT id, owner_email, org_id, visibility")) {
         return { rows: [], rowsAffected: 0 };
       }
-      throw new Error("workspace app access insert failed");
+      throw Object.assign(new Error("workspace app access insert failed"), {
+        code: "57014",
+      });
     });
     mocks.getDbExec.mockReturnValue({ execute });
     mocks.resolveAccess.mockResolvedValue(null);
@@ -3895,7 +3945,9 @@ describe("listWorkspaceApps", () => {
     let metadataReads = 0;
     mocks.getSetting.mockImplementation(async (settingKey: string) => {
       if (settingKey === key && ++metadataReads === 2) {
-        throw new Error("metadata settings unavailable");
+        throw Object.assign(new Error("metadata settings unavailable"), {
+          code: "08006",
+        });
       }
       return mocks.settings.get(settingKey) ?? null;
     });

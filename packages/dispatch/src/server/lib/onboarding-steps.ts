@@ -38,7 +38,11 @@ export function registerDispatchOnboardingSteps(): void {
         });
         return apps.some((app) => !app.isDispatch);
       } catch (error) {
-        if (isActionContractError(error) && error.statusCode === 503)
+        if (
+          isActionContractError(error) &&
+          (error.statusCode === 503 ||
+            error.errorCode === "workspace_app_access_record_failed")
+        )
           throw error;
         return false;
       }

@@ -1251,12 +1251,17 @@ export async function listGrantedDispatchMcpApps(): Promise<
 export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
   const { apps, degradedSources } =
     await listGrantedDispatchMcpAppsWithStatus();
-  if (
-    degradedSources.some(
-      (source) =>
-        source.source === "workspace-mounts" && source.status === "unavailable",
-    )
-  ) {
+  const unavailable = degradedSources.find(
+    (source) =>
+      source.source === "workspace-mounts" && source.status === "unavailable",
+  );
+  if (unavailable?.errorCode === "workspace_app_access_record_failed") {
+    fail("Workspace app access records require administrator attention.", {
+      statusCode: 500,
+      errorCode: unavailable.errorCode,
+    });
+  }
+  if (unavailable) {
     fail("Workspace app access is temporarily unavailable.", {
       statusCode: 503,
       errorCode: "workspace_app_access_unavailable",

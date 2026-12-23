@@ -1009,6 +1009,19 @@ describe("Dispatch MCP gateway app discovery", () => {
       },
     ]);
     mocks.listWorkspaceApps.mockRejectedValue(
+      new ActionContractError("private schema detail", {
+        statusCode: 500,
+        errorCode: "workspace_app_access_record_failed",
+      }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    });
+    mocks.listWorkspaceApps.mockRejectedValue(
       new Error("private settings read failure"),
     );
     await expect(

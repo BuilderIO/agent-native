@@ -172,47 +172,75 @@ describe("scaffoldWorkspaceAppFromTemplate write observation", () => {
     expect(rmSync).not.toHaveBeenCalled();
   });
 
-  it("returns the committed scaffold once when its access record insert fails", async () => {
-    const root = workspace();
-    const appDir = path.join(root, "apps", "mail");
-    fakeCli({
-      code: 0,
-      beforeExit: () => {
-        fs.mkdirSync(appDir, { recursive: true });
-      },
-    });
-    const diagnostic = vi.spyOn(console, "error").mockImplementation(() => {});
-    spies.push(diagnostic);
-    mocks.execute.mockImplementation(async ({ sql }) => {
-      if (sql.includes("INSERT INTO workspace_apps"))
-        throw new Error("private fixture message");
-      return { rows: [], rowsAffected: 0 };
-    });
+  it.each([
+    [
+      "08006",
+      undefined,
+      "[dispatch] workspace app access record lookup failed",
+    ],
+    [
+      "42501",
+      "operator-action-required",
+      "[dispatch] workspace app access record lookup failed (operator action required)",
+    ],
+    [
+      "23505",
+      "operator-action-required",
+      "[dispatch] workspace app access record lookup failed (operator action required)",
+    ],
+  ] as const)(
+    "returns the committed scaffold once when its access record insert fails with %s",
+    async (code, expected, log) => {
+      const root = workspace();
+      const appDir = path.join(root, "apps", "mail");
+      fakeCli({
+        code: 0,
+        beforeExit: () => {
+          fs.mkdirSync(appDir, { recursive: true });
+        },
+      });
+      const diagnostic = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      spies.push(diagnostic);
+      mocks.execute.mockImplementation(async ({ sql }) => {
+        if (sql.includes("INSERT INTO workspace_apps"))
+          throw Object.assign(new Error("private fixture message"), { code });
+        return { rows: [], rowsAffected: 0 };
+      });
 
-    await expect(scaffold()).resolves.toMatchObject({
-      appId: "mail",
-      template: "mail",
-    });
-    expect(fs.existsSync(appDir)).toBe(true);
-    expect(mocks.spawn).toHaveBeenCalledOnce();
-    expect(mocks.putSetting).toHaveBeenCalledOnce();
-    expect(mocks.recordAudit).toHaveBeenCalledOnce();
-    expect(mocks.recordAudit).toHaveBeenCalledWith(
-      expect.objectContaining({
-        action: "workspace-app.scaffolded",
-        targetId: "mail",
-      }),
-    );
-    expect(
-      mocks.execute.mock.calls.filter(([query]) =>
-        query.sql.includes("INSERT INTO workspace_apps"),
-      ),
-    ).toHaveLength(1);
-    expect(diagnostic).toHaveBeenCalledOnce();
-    expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
-      "private fixture message",
-    );
-  });
+      const result = await scaffold();
+      expect(result.accessRegistration).toBe(expected);
+      expect(result).toMatchObject({
+        appId: "mail",
+        template: "mail",
+      });
+      expect(fs.existsSync(appDir)).toBe(true);
+      expect(mocks.spawn).toHaveBeenCalledOnce();
+      expect(mocks.putSetting).toHaveBeenCalledOnce();
+      expect(mocks.recordAudit).toHaveBeenCalledOnce();
+      expect(mocks.recordAudit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: "workspace-app.scaffolded",
+          targetId: "mail",
+        }),
+      );
+      expect(
+        mocks.execute.mock.calls.filter(([query]) =>
+          query.sql.includes("INSERT INTO workspace_apps"),
+        ),
+      ).toHaveLength(1);
+      expect(diagnostic).toHaveBeenCalledOnce();
+      expect(diagnostic).toHaveBeenCalledWith(log, {
+        kind: "Error",
+        databaseCode: code,
+      });
+      expect(result).not.toHaveProperty("retryable");
+      expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
+        "private fixture message",
+      );
+    },
+  );
 
   it("notes the local-disk write before removing a half-made app when the CLI fails", async () => {
     const root = workspace();

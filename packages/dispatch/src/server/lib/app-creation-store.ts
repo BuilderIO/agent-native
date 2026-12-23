@@ -15,7 +15,7 @@ import {
 } from "@agent-native/core/action";
 import { describeErrorWithCauses } from "@agent-native/core/agent/engine/error-detail";
 import { getAppConfig } from "@agent-native/core/app-config";
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, isTransientDatabaseError } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
   checkWorkspaceAppAccessFromRowsOutcome,
@@ -222,6 +222,29 @@ function workspaceAppAccessUnavailableError(): ActionContractError {
     {
       statusCode: 503,
       errorCode: "workspace_app_access_unavailable",
+    },
+  );
+}
+
+function workspaceAccessRecordError(
+  error: unknown,
+  operation: string,
+): ActionContractError {
+  const unavailable =
+    (isActionContractError(error) &&
+      error.statusCode === 503 &&
+      error.errorCode === "workspace_app_access_unavailable") ||
+    isTransientDatabaseError(error, { source: "database" });
+  console.error(
+    unavailable ? operation : operation + " (operator action required)",
+    workspaceAccessFailureDiagnostic(error),
+  );
+  if (unavailable) return workspaceAppAccessUnavailableError();
+  return new ActionContractError(
+    "Workspace app access records require administrator attention.",
+    {
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
     },
   );
 }
@@ -1809,8 +1832,10 @@ async function ensureWorkspaceAppRecords(
           args: [app.id],
         });
         const registered: Record<string, unknown> | undefined = winner.rows[0];
-        if (winner.rows.length !== 1 || !registered || registered.id !== app.id)
+        if (winner.rows.length === 0)
           throw workspaceAppAccessUnavailableError();
+        if (winner.rows.length !== 1 || !registered || registered.id !== app.id)
+          throw new Error("Invalid workspace app registration result.");
         existing = registered;
       }
       const existingOwnerEmail = cleanOptionalText(existing.owner_email) ?? "";
@@ -1886,11 +1911,10 @@ async function ensureWorkspaceAppRecords(
       );
     }
   } catch (error) {
-    console.error(
+    throw workspaceAccessRecordError(
+      error,
       "[dispatch] workspace app access record lookup failed",
-      workspaceAccessFailureDiagnostic(error),
     );
-    throw workspaceAppAccessUnavailableError();
   }
 
   for (const [id, record] of records) {
@@ -2633,11 +2657,10 @@ async function applyArchivedAndPending(
     appendPendingWorkspaceApps(apps),
     listArchivedAppIds(),
     readWorkspaceAppMetadataSettings().catch((error: unknown) => {
-      console.error(
+      throw workspaceAccessRecordError(
+        error,
         "[dispatch] workspace app metadata lookup failed",
-        workspaceAccessFailureDiagnostic(error),
       );
-      throw workspaceAppAccessUnavailableError();
     }),
   ]);
   const archivedSet = new Set(archivedIds);
@@ -2982,7 +3005,12 @@ const SCAFFOLD_TIMEOUT_MS = 90_000;
 export async function scaffoldWorkspaceAppFromTemplate(input: {
   template: string;
   appId?: string | null;
-}): Promise<{ appId: string; template: string; output: string }> {
+}): Promise<{
+  appId: string;
+  template: string;
+  output: string;
+  accessRegistration?: "operator-action-required";
+}> {
   const builderWorkspaceUrl = getBuilderWorkspaceUrl();
   if (builderWorkspaceUrl) {
     throw new Error(builderManagedCreationResult(builderWorkspaceUrl).message);
@@ -3074,8 +3102,9 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
     metadata: { template },
   });
 
-  // The CLI, ownership metadata and audit have committed. A verified listing
-  // will reconcile the access record. Never replay the scaffold on that error.
+  // The CLI, ownership metadata and audit have committed. A verified list
+  // can reconcile a transient outage. Never replay the scaffold for either fault.
+  const completed = { appId, template, output };
   try {
     await ensureWorkspaceAppRecords([
       {
@@ -3095,15 +3124,23 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
       },
     ]);
   } catch (error) {
+    if (!isActionContractError(error)) throw error;
     if (
-      !isActionContractError(error) ||
+      error.statusCode === 500 &&
+      error.errorCode === "workspace_app_access_record_failed"
+    ) {
+      return { ...completed, accessRegistration: "operator-action-required" };
+    }
+    if (
+      error.statusCode !== 503 ||
       error.errorCode !== "workspace_app_access_unavailable"
     )
       throw error;
+  } finally {
+    invalidateOrgAppsDirectoryCache();
   }
-  invalidateOrgAppsDirectoryCache();
 
-  return { appId, template, output };
+  return completed;
 }
 
 function runScaffoldCli(input: {

@@ -36,6 +36,14 @@ describe("first workspace app status", () => {
     await expect(step.isComplete()).rejects.toBe(outage);
     expect(await step.isComplete()).toBe(true);
   });
+  it("surfaces a permanent access record failure without reporting an incomplete step", async () => {
+    const failure = new ActionContractError("Access record failed", {
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+    });
+    mocks.list.mockRejectedValueOnce(failure);
+    await expect(step.isComplete()).rejects.toBe(failure);
+  });
   it("leaves denied and Dispatch-only accounts incomplete", async () => {
     mocks.list
       .mockRejectedValueOnce(
