@@ -206,12 +206,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48558610",
           },
-          {
-            kind: "bad",
-            text: "I've been trying zen browser as an alternative but many features are missing.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50202021",
-          },
         ],
         questions: [
           {

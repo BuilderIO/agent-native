@@ -176,7 +176,7 @@ export const googleChrome: GuideData = {
           href: "https://news.ycombinator.com/item?id=43262727",
         },
         {
-          text: "Happy using brave after disabling most of their own features",
+          text: "happy using brave after disabling most of their own features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45374768",
         },

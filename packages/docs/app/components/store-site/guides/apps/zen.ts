@@ -184,7 +184,7 @@ export const zen: AppGuide = {
     {
       name: "Zen",
       love: "**The way it organizes a day.**",
-      miss: "**Polish and speed.** Some see it use a lot of memory. The data-loss report is one person’s account, and the same post describes a falling-out with Zen’s author. Still, turn on sync and keep a backup.",
+      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",
@@ -197,9 +197,9 @@ export const zen: AppGuide = {
           href: "https://news.ycombinator.com/item?id=49515282",
         },
         {
-          text: "notorious for losing user data",
+          text: "I really want to like zen but every so often it eats all my RAM.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=49949314",
+          href: "https://news.ycombinator.com/item?id=48558610",
         },
       ],
     },
