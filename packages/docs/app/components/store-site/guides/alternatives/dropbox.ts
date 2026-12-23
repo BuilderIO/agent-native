@@ -227,7 +227,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you keep big folders off your laptop?",
-            a: "Yes. Share only the folders that laptop needs, or list what to skip in a small text file called .stignore. Each device has its own list. On a computer, Syncthing itself has nothing like Dropbox’s online-only files, so whatever you skip isn’t there at all. Synctrain is a separate app that works with Syncthing. Its developer says the Mac version lets you choose which files to keep and stream others on demand. We haven’t tried it.",
+            a: "Yes. Share only the folders that laptop needs, or list what to skip in a small text file called .stignore. Each device has its own list. Syncthing won’t download the files you skip. Unlike Dropbox, it won’t show them as online-only files either. Synctrain is a separate app that works with Syncthing. Its developer says the Mac version lets you choose which files to keep and stream others on demand. We haven’t tried it.",
             sources: [
               [
                 "Syncthing on ignoring files",

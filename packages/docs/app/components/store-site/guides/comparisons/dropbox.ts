@@ -46,7 +46,7 @@ export const dropbox: GuideData = {
           "https://help.dropbox.com/sync/make-files-online-only",
           "https://docs.syncthing.net/users/contrib.html",
         ],
-        note: "Syncthing: Not in Syncthing itself. Synctrain, a separate app, offers files on demand. We haven’t tried it.",
+        note: "Syncthing: No online-only files. Synctrain, a separate Mac app, lets you download only the files you choose. We haven’t tried it.",
       },
       {
         id: "iphone-and-ipad-app",
