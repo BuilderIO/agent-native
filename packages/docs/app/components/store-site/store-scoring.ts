@@ -260,7 +260,13 @@ export function rankApps(
   };
 }
 
-/** A grade that doesn’t count gets its column with the first app that has one. */
+/** How many listed apps need a speed grade before the ranking shows them. */
+export const speedColumnMinimum = 10;
+
+/**
+ * A grade that doesn’t count gets its column with the first app that has one.
+ * Performance waits until enough apps do.
+ */
 export const rankingFields = ({
   ranked,
   testing,
@@ -271,7 +277,8 @@ export const rankingFields = ({
       ranked.some(
         ({ feedbackCount }) => field === "User feedback" && feedbackCount,
       ) ||
-      [...ranked, ...testing].some(({ values }) => values[i] != null),
+      [...ranked, ...testing].filter(({ values }) => values[i] != null)
+        .length >= (field === "Performance" ? speedColumnMinimum : 1),
   );
 
 export type OriginalScores = {
