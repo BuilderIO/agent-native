@@ -145,6 +145,11 @@ export const powerpoint: GuideData = {
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31672767",
         },
+        {
+          text: "I’ve worked in academia for years (in computer vision labs) and I can confidently say that PowerPoint is the best tool to prepare research presentations.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47716965",
+        },
       ],
     },
     {

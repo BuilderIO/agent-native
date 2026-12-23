@@ -1759,7 +1759,7 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+          "We checked PowerPoint files with DeckCraft’s command-line tool. We couldn’t find enough PowerPoint files we’re allowed to use to test its web version.",
         status: "Not tested",
       },
       Development: {
@@ -2677,7 +2677,7 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+          "We checked PowerPoint files with DeckCraft’s command-line tool. We couldn’t find enough PowerPoint files we’re allowed to use to test its web version.",
         status: "Not tested",
       },
       Development: {
