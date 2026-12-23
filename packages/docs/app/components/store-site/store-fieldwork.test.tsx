@@ -477,6 +477,7 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   const data = storeFieldwork("en-US", "dbdiagram-io");
   const recorded = recordedFieldwork("dbdiagram-io")?.trial;
   assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
   assert.isDefined(recorded);
   expect(data.trial.runs).toEqual(recorded.runs);
   expect(data.trial.unranked).toBe(true);
