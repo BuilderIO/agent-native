@@ -237,7 +237,7 @@ export const vikunja: AppGuide = {
     "focus-timer":
       "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. A separate app for Vikunja on iPhone, iPad and Mac, called mDone, has a focus timer, but its page doesn’t mention breaks.",
     calendar:
-      "Todoist’s calendar needs Pro. Vikunja can send tasks to some other apps, such as Apple Reminders, but that part is at an early stage.",
+      "Todoist’s calendar needs Pro. Vikunja has no built-in calendar. People have asked for one.",
     "custom-reminders":
       "On Todoist’s free plan, one setting decides how far ahead every reminder comes. A separate reminder for one task needs Pro. Vikunja reminds you inside the app, by email if you switch that on and the server can send it, and on your phone in the Android test version.",
     "share-project":

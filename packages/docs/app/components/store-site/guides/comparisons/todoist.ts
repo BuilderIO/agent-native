@@ -63,7 +63,7 @@ export const todoist: GuideData = {
           "https://super-productivity.com/docs/explanation/schedule-view/",
           "https://github.com/go-vikunja/vikunja/issues/1364",
         ],
-        note: "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first. Vikunja can send tasks to some other apps, such as Apple Reminders, but that part is at an early stage.",
+        note: "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first. Vikunja has no built-in calendar. People have asked for one.",
         tested: [1],
       },
       {
