@@ -1,4 +1,4 @@
-import { IconChevronRight } from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
@@ -107,11 +107,11 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
           >
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
               {q}
-              <IconChevronRight
+              <IconChevronDown
                 size={18}
                 aria-hidden
                 className={
-                  "shrink-0 transition-transform group-open:rotate-90 " + muted
+                  "shrink-0 transition-transform group-open:rotate-180 " + muted
                 }
               />
             </summary>
@@ -182,10 +182,10 @@ export function LeadQuote({
           className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm lg:min-h-8"
         >
           {rest.length + copy.more + (rest.length > 1 ? "s" : "")}
-          <IconChevronRight
+          <IconChevronDown
             size={15}
             aria-hidden
-            className={"transition-transform " + (open ? "rotate-90" : "")}
+            className={"transition-transform " + (open ? "rotate-180" : "")}
           />
         </button>
       )}
