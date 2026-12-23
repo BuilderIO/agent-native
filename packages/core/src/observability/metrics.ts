@@ -320,6 +320,7 @@ function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
   if (isBuilderCreditLimitErrorCode(normalized)) return "quota_exhausted";
   if (normalized && /^http_[45]\d\d$/.test(normalized)) return normalized;
+  if (normalized === "email_verification_required") return normalized;
   return agentTroubleCauseForCode(normalized) ?? "_OTHER";
 }
 
