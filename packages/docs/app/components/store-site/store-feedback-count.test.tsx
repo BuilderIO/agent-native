@@ -88,31 +88,31 @@ it.each([
     const values = originalValues(scores(item));
     expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
     expect(values.cells.at(3)?.count?.reason).toBe(reason);
-    const coverage = gradeCoverage([values]);
-    const { shown } = coverage;
-    if (counts === split) {
-      expect(values.cells.at(3)?.reason).toBeUndefined();
-      // oracle-change: Explain the split once below the table, including in Markdown.
-      expect(feedbackMarkdown(item)).not.toContain(countReasons.split);
-      const page = render(
-        <>
-          <GradeTable products={[product(item)]} />
-          <UserFeedback id="reports" name="Example" reports={item} />
-        </>,
-      );
-      expect(
-        page.container.textContent?.split(countReasons.split),
-      ).toHaveLength(2);
-      expect(gradeNotesMarkdown(coverage)).toContain(
-        "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
-      );
-    }
+    const { shown } = gradeCoverage([values]);
     expect(shown[4]).toBe(cell !== "Too few reports");
     expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
       "- User feedback · " + cell,
     );
   },
 );
+
+// oracle-change: Explain the split once below the table, including in Markdown.
+it("explains a split between sources once", () => {
+  const item = reports(true, ...split);
+  const values = originalValues(scores(item));
+  expect(values.cells.at(3)?.reason).toBeUndefined();
+  expect(feedbackMarkdown(item)).not.toContain(countReasons.split);
+  const page = render(
+    <>
+      <GradeTable products={[product(item)]} />
+      <UserFeedback id="reports" name="Example" reports={item} />
+    </>,
+  );
+  expect(page.container.textContent.split(countReasons.split)).toHaveLength(2);
+  expect(gradeNotesMarkdown(gradeCoverage([values]))).toContain(
+    "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
+  );
+});
 
 it("shows the column, cell and reason on a page where no app has a letter", () => {
   const item = reports(true, [12, 2, 6]);

@@ -8,6 +8,7 @@ import { Fragment, useLayoutEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
+import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
@@ -20,10 +21,11 @@ import {
   storePanel,
   useSeeAll,
 } from "./store-browse";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type App,
   appGroups,
+  firstPartyNames,
   mixApps,
   groupForApp,
   relatedApps,
@@ -31,7 +33,12 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
+import {
+  listingCopy,
+  listingText,
+  screenshotAlt,
+  useListingCopy,
+} from "./store-listing-copy";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -374,9 +381,10 @@ export function AppDetail({ app }: { app: App }) {
         height={shot.height}
         style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
         alt={
-          shots.length > 1
+          screenshotAlt(shot.src, t) ??
+          (shots.length > 1
             ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name
+            : app.name)
         }
         className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
       />
@@ -429,7 +437,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative && !withoutPublicSource.has(app.id)
+                    {alternative && !notPlainlyOpenSource.has(app.id)
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",
@@ -437,6 +445,16 @@ export function AppDetail({ app }: { app: App }) {
                         })
                       : tagline}
                   </p>
+                  {Object.hasOwn(firstPartyNames, app.id) && (
+                    <Link
+                      data-an-prefetch="viewport"
+                      to={storePath("/framework")}
+                      className="mt-2 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+                    >
+                      <LogoMark className="h-3 w-auto shrink-0" />
+                      {t("store.builtWith")}
+                    </Link>
+                  )}
                 </div>
               </div>
               {canOpenInDesktop && (
@@ -516,7 +534,13 @@ export function AppDetail({ app }: { app: App }) {
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (
-            <Shelf title={t("alternatives.hub")}>
+            <Shelf
+              title={
+                notPlainlyOpenSource.has(app.id)
+                  ? t("alternatives.compare")
+                  : t("alternatives.hub")
+              }
+            >
               <GuideLinks list={relatedGuides} />
             </Shelf>
           )}

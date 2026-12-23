@@ -186,7 +186,7 @@ export const googlePhotos: GuideData = {
     {
       name: "Immich",
       love: "**Owning their files without losing the comforts of Google Photos.** One user says the phone apps have improved.",
-      miss: "**An easier way to share with friends and updates they can trust.** Both ask for some know-how.",
+      miss: "**Sharing with friends took some know-how for one person.** Several found updates tricky, and some were wary of upgrading again.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

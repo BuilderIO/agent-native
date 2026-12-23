@@ -33,7 +33,7 @@ export const hyperframes: AppGuide = {
   takeaway:
     "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly. Stay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing.",
   feedback:
-    "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit 4K footage on Linux.",
+    "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
   original: "after-effects",
   studies: {},
   method: [
@@ -52,7 +52,7 @@ export const hyperframes: AppGuide = {
     bad: [
       "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
       "**Some edits take code.** If you’re bringing over After Effects expressions such as wiggle, you’ll have to rewrite them in JavaScript.",
-      "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer. HeyGen traced it to their camera’s 4K video format, which the app has to convert first on Linux. If your camera can record in H.264, use that.",
+      "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
     ],
   },
   notes: {

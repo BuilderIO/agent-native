@@ -243,5 +243,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if you book meeting rooms, need to change a Google calendar, do your mail on an iPhone or can’t get MailCraft approved at work.",
   method:
-    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used MailCraft’s browser version with its sample mailbox. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We relied on documentation and user reports for sign-in, sending mail and arranging meetings.",
 };
