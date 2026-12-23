@@ -3,7 +3,7 @@ import {
   appStateGet,
   appStateSessionIdForUser,
 } from "@agent-native/core/application-state";
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, sql } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import exportToBrain from "../../actions/export-to-brain.js";
@@ -56,14 +56,25 @@ async function moveLegacyBrainExportState(
   await appStateCompareAndSet(sourceSessionId, key, stateValue, null);
 }
 
+type ExportCandidate = {
+  recordingId: string;
+  ownerEmail: string;
+  orgId: string;
+  scopedSessionId: string;
+  sessionId: unknown;
+  value: unknown;
+};
+
 // Collect before writing any state: a successful export or newly seeded row
 // leaves its query, so offset pagination while writing would skip candidates.
 async function* eligibleRecordings(
   fetchPage: (limit: number, offset: number) => Promise<{ rows: unknown[] }>,
+  filterPage?: (candidates: ExportCandidate[]) => Promise<ExportCandidate[]>,
 ) {
   const pageSize = DISCOVERY_LIMIT;
   for (let offset = 0; ; offset += pageSize) {
     const { rows } = await fetchPage(pageSize, offset);
+    const candidates: ExportCandidate[] = [];
     for (const row of rows as Array<Record<string, unknown>>) {
       const recordingId = typeof row.id === "string" ? row.id.trim() : "";
       const ownerEmail =
@@ -86,24 +97,42 @@ async function* eligibleRecordings(
         });
         continue;
       }
-      yield {
+      candidates.push({
         recordingId,
         ownerEmail,
         orgId,
         scopedSessionId,
         sessionId: row.session_id,
         value: row.value,
-      };
+      });
     }
+    yield* filterPage && candidates.length
+      ? await filterPage(candidates)
+      : candidates;
     if (rows.length < pageSize) break;
   }
 }
 
+async function withoutScopedReceipts(candidates: ExportCandidate[]) {
+  const matches = candidates.map(
+    ({ recordingId, scopedSessionId }) =>
+      sql`(session_id = ${sql.value(scopedSessionId)} AND key = ${sql.value(brainExportStateKey(recordingId))})`,
+  );
+  const { rows } = await getDbExec().execute(
+    sql`SELECT key FROM application_state WHERE ${sql.join(matches, sql` OR `)}`,
+  );
+  const existingKeys = new Set(rows.map((row) => row.key));
+  return candidates.filter(
+    ({ recordingId }) => !existingKeys.has(brainExportStateKey(recordingId)),
+  );
+}
+
 async function seedRecentBrainExports(): Promise<void> {
   const now = new Date();
-  const candidates = eligibleRecordings((limit, offset) =>
-    getDbExec().execute({
-      sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
+  const candidates = eligibleRecordings(
+    (limit, offset) =>
+      getDbExec().execute({
+        sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
       FROM recordings
       INNER JOIN recording_transcripts
         ON recording_transcripts.recording_id = recordings.id
@@ -116,35 +145,40 @@ async function seedRecentBrainExports(): Promise<void> {
         AND NOT EXISTS (
           SELECT 1 FROM application_state
           WHERE application_state.key = $4 || recordings.id
+            AND LOWER(TRIM(application_state.session_id)) = LOWER(TRIM(recordings.owner_email))
         )
       ORDER BY recordings.created_at DESC, recordings.id DESC
       LIMIT $5 OFFSET $6`,
-      args: [
-        "ready",
-        new Date(
-          now.getTime() - BACKFILL_DAYS * 24 * 60 * 60 * 1000,
-        ).toISOString(),
-        "ready",
-        BRAIN_EXPORT_STATE_PREFIX,
-        limit,
-        offset,
-      ],
-    }),
+        args: [
+          "ready",
+          new Date(
+            now.getTime() - BACKFILL_DAYS * 24 * 60 * 60 * 1000,
+          ).toISOString(),
+          "ready",
+          BRAIN_EXPORT_STATE_PREFIX,
+          limit,
+          offset,
+        ],
+      }),
+    withoutScopedReceipts,
   );
   const batch = [];
   for await (const candidate of candidates) {
     batch.push(candidate);
     if (batch.length === DISCOVERY_LIMIT) break;
   }
-  for (const { recordingId, ownerEmail, orgId } of batch) {
-    await runWithRequestContext({ userEmail: ownerEmail, orgId }, () =>
-      writeBrainExportState({
+  for (const { recordingId, scopedSessionId } of batch) {
+    await appStateCompareAndSet(
+      scopedSessionId,
+      brainExportStateKey(recordingId),
+      null,
+      {
         recordingId,
         status: "pending",
         attempts: 0,
         updatedAt: now.toISOString(),
         nextAttemptAt: now.toISOString(),
-      }),
+      },
     );
   }
 }

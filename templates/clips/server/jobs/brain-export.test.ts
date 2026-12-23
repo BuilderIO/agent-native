@@ -1,4 +1,5 @@
 import { appStateSessionIdForUser } from "@agent-native/core/application-state";
+import type { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -19,7 +20,8 @@ vi.mock("@agent-native/core/application-state", async (importOriginal) => ({
   writeAppState: mocks.writeAppState,
 }));
 
-vi.mock("@agent-native/core/db", () => ({
+vi.mock("@agent-native/core/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/db")>()),
   getDbExec: () => ({ execute: mocks.execute }),
 }));
 
@@ -40,6 +42,16 @@ vi.mock("../lib/rich-track-recovery.js", () => ({
 }));
 
 import { runBrainExportSweepOnce } from "./brain-export.js";
+
+function usePgliteQueries(db: PGlite) {
+  mocks.execute.mockImplementation(({ sql, args }) => {
+    let parameter = 0;
+    return db.query(
+      sql.replace(/\?/g, () => "$" + ++parameter),
+      args,
+    );
+  });
+}
 
 describe("Brain export recovery sweep", () => {
   beforeEach(() => {
@@ -89,6 +101,7 @@ describe("Brain export recovery sweep", () => {
           },
         ],
       })
+      .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({
         rows: [
           {
@@ -126,7 +139,7 @@ describe("Brain export recovery sweep", () => {
       ],
     });
     // raw-sql-ok: This matcher checks the ordering of the captured statement.
-    expect(mocks.execute).toHaveBeenNthCalledWith(2, {
+    expect(mocks.execute).toHaveBeenNthCalledWith(3, {
       sql: expect.stringContaining("ORDER BY application_state.updated_at ASC"),
       args: [
         "clips-brain-export-",
@@ -136,8 +149,10 @@ describe("Brain export recovery sweep", () => {
         0,
       ],
     });
-    expect(mocks.writeAppState).toHaveBeenCalledWith(
+    expect(mocks.appStateCompareAndSet).toHaveBeenCalledWith(
+      appStateSessionIdForUser("person@example.com", "org-example"),
       "clips-brain-export-recent-recording",
+      null,
       expect.objectContaining({
         recordingId: "recent-recording",
         status: "pending",
@@ -186,7 +201,7 @@ describe("Brain export recovery sweep", () => {
           updatedAt: "2026-01-01T00:00:00Z",
         }),
       ]);
-      mocks.execute.mockImplementation(({ sql, args }) => db.query(sql, args));
+      usePgliteQueries(db);
       mocks.appStateCompareAndSet.mockImplementation(
         async (sessionId, stateKey, expected, value) => {
           const result =
@@ -264,13 +279,15 @@ describe("Brain export recovery sweep", () => {
         INSERT INTO recordings
         SELECT cohort || i, 'person@example.com', 'org-example',
           CASE
+            WHEN cohort = 'settled' THEN '{}'
             WHEN i > 20 THEN '{"trims":[{"startMs":0,"endMs":2,"excluded":false}]}'
             WHEN i % 2 = 0 THEN '{"trims":[{"startMs":0,"endMs":2,"excluded":true}]}'
             ELSE '{'
           END,
-          'ready', NULL, (now() - i * interval '1 minute')::text
+          'ready', NULL,
+          (now() - i * CASE WHEN cohort = 'settled' THEN interval '1 second' ELSE interval '1 minute' END)::text
         FROM generate_series(1, 45) AS i
-        CROSS JOIN (VALUES ('seed'), ('retry')) AS cohorts(cohort);
+        CROSS JOIN (VALUES ('seed'), ('retry'), ('settled')) AS cohorts(cohort);
         UPDATE recordings SET org_id = NULL, edits_json='{}' WHERE id='retry1';
         INSERT INTO recording_transcripts
           SELECT id, 'ready', 'Synthetic text' FROM recordings;
@@ -279,17 +296,20 @@ describe("Brain export recovery sweep", () => {
         `INSERT INTO application_state
          SELECT $1, 'clips-brain-export-' || id,
            replace(json_build_object(
-             'recordingId', id, 'status', 'failed', 'attempts', 2,
+             'recordingId', id, 'status',
+             CASE WHEN id LIKE 'retry%' THEN 'failed' ELSE 'exported' END, 'attempts', 2,
              'updatedAt', '2026-01-01T00:00:00Z'
-           )::jsonb::text, ': ', ':'), substring(id from 6)::integer
-         FROM recordings WHERE id LIKE 'retry%'`,
+           )::jsonb::text, ': ', ':'), regexp_replace(id, '[^0-9]', '', 'g')::integer
+         FROM recordings WHERE id LIKE 'retry%' OR id LIKE 'settled%'`,
         [appStateSessionIdForUser("person@example.com", "org-example")],
       );
-      mocks.execute.mockImplementation(({ sql, args }) => db.query(sql, args));
+      usePgliteQueries(db);
       mocks.exportRun.mockResolvedValue({ status: "exported" });
       await runBrainExportSweepOnce();
       expect(
-        mocks.writeAppState.mock.calls.map(([, state]) => state.recordingId),
+        mocks.appStateCompareAndSet.mock.calls.map(
+          ([, , , state]) => state.recordingId,
+        ),
       ).toEqual(Array.from({ length: 20 }, (_, i) => "seed" + (i + 21)));
       expect(mocks.exportRun.mock.calls.map(([args]) => args)).toEqual(
         [21, 22, 23, 24].map((i) => ({
@@ -306,10 +326,12 @@ describe("Brain export recovery sweep", () => {
       `);
       mocks.exportRun.mockClear();
       mocks.writeAppState.mockClear();
+      mocks.appStateCompareAndSet.mockClear();
       await runBrainExportSweepOnce();
       await runBrainExportSweepOnce();
       expect(mocks.exportRun).not.toHaveBeenCalled();
       expect(mocks.writeAppState).not.toHaveBeenCalled();
+      expect(mocks.appStateCompareAndSet).not.toHaveBeenCalled();
       await db.exec("UPDATE recordings SET edits_json='{}' WHERE id='retry2'");
       mocks.exportRun.mockImplementationOnce(async () => {
         await db.exec(
@@ -406,5 +428,131 @@ describe("Brain export recovery sweep", () => {
     expect(mocks.exportRun).not.toHaveBeenCalled();
     expect(mocks.writeAppState).not.toHaveBeenCalled();
     expect(mocks.appStateCompareAndSet).toHaveBeenCalledTimes(2);
+  });
+
+  it("discovers exports by owner and scope and preserves a receipt created during discovery", async () => {
+    const { getDatabaseUrl, getDbExec, closeDbExec } = await vi.importActual<
+      typeof import("@agent-native/core/db")
+    >("@agent-native/core/db");
+    const { appStateGet, appStatePut, appStateCompareAndSet } =
+      await vi.importActual<
+        typeof import("@agent-native/core/application-state")
+      >("@agent-native/core/application-state");
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    try {
+      expect(getDatabaseUrl()).toBe("pglite:memory");
+      const db = getDbExec();
+      const owner = "owner@example.test";
+      const org = "org-example";
+      const scoped = appStateSessionIdForUser(owner, org);
+      const key = (id: string) => `clips-brain-export-${id}`;
+      const ids = [
+        "fresh",
+        "foreign-owner",
+        "foreign-org",
+        "legacy",
+        "completed",
+        "racing",
+      ];
+      await db.execute(`CREATE TABLE recordings (
+        id text PRIMARY KEY, owner_email text, org_id text, edits_json text,
+        status text, trashed_at text, created_at text
+      )`);
+      await db.execute(`CREATE TABLE recording_transcripts (
+        recording_id text, status text, full_text text
+      )`);
+      for (const id of ids) {
+        await db.execute({
+          sql: "INSERT INTO recordings VALUES ($1,$2,$3,'{}','ready',NULL,$4)",
+          args: [id, owner, org, new Date().toISOString()],
+        });
+        await db.execute({
+          sql: "INSERT INTO recording_transcripts VALUES ($1,'ready','Synthetic text')",
+          args: [id],
+        });
+      }
+      const foreignOwner = appStateSessionIdForUser("other@example.test", org);
+      const foreignOrg = appStateSessionIdForUser(owner, "org-other");
+      const legacy = " Owner@EXAMPLE.test ";
+      const pending = (id: string) => ({
+        recordingId: id,
+        status: "pending",
+        attempts: 7,
+        updatedAt: "2026-01-01T00:00:00Z",
+      });
+      const completed = (id: string) => ({
+        ...pending(id),
+        status: "exported",
+      });
+      await appStatePut(
+        foreignOwner,
+        key("foreign-owner"),
+        pending("foreign-owner"),
+      );
+      await appStatePut(foreignOrg, key("foreign-org"), pending("foreign-org"));
+      await appStatePut(legacy, key("legacy"), completed("legacy"));
+      await appStatePut(scoped, key("completed"), completed("completed"));
+
+      const publishPeerReceipt = async (stateKey: string) => {
+        if (stateKey === key("racing")) {
+          await appStatePut(scoped, stateKey, completed("racing"));
+        }
+      };
+      mocks.execute.mockImplementation((statement) => db.execute(statement));
+      mocks.writeAppState.mockImplementation(async (stateKey, value) => {
+        await publishPeerReceipt(stateKey);
+        await appStatePut(scoped, stateKey, value);
+      });
+      mocks.appStateCompareAndSet.mockImplementation(
+        async (session, stateKey, expected, value) => {
+          await publishPeerReceipt(stateKey);
+          return appStateCompareAndSet(session, stateKey, expected, value);
+        },
+      );
+
+      await runBrainExportSweepOnce();
+
+      expect.soft(await appStateGet(scoped, key("fresh"))).toMatchObject({
+        status: "pending",
+        attempts: 0,
+      });
+      for (const [id, foreignSession] of [
+        ["foreign-owner", foreignOwner],
+        ["foreign-org", foreignOrg],
+      ]) {
+        expect
+          .soft(await appStateGet(foreignSession, key(id)))
+          .toEqual(pending(id));
+        expect.soft(await appStateGet(scoped, key(id))).toMatchObject({
+          status: "pending",
+          attempts: 0,
+        });
+      }
+      expect
+        .soft(await appStateGet(legacy, key("legacy")))
+        .toEqual(completed("legacy"));
+      expect.soft(await appStateGet(scoped, key("legacy"))).toBeNull();
+      expect
+        .soft(await appStateGet(scoped, key("completed")))
+        .toEqual(completed("completed"));
+      expect
+        .soft(await appStateGet(scoped, key("racing")))
+        .toEqual(completed("racing"));
+      expect(mocks.exportRun.mock.calls.flat()).toEqual(
+        expect.arrayContaining(
+          ["fresh", "foreign-owner", "foreign-org"].map((recordingId) => ({
+            recordingId,
+            retryAttempt: 1,
+          })),
+        ),
+      );
+      expect(mocks.exportRun).toHaveBeenCalledTimes(3);
+    } finally {
+      mocks.execute.mockReset();
+      mocks.writeAppState.mockReset();
+      mocks.appStateCompareAndSet.mockReset();
+      await closeDbExec();
+      vi.unstubAllEnvs();
+    }
   });
 });
