@@ -8,9 +8,13 @@ With no selection, FigCraft uses the frame at the centre of the canvas or the ne
 
 ## Install
 
+Requires [Rust and Cargo](https://rustup.rs) (Rust 1.95 or later) and 8 GB of free disk space.
+
 ```bash
 npx an-mod@latest figcraft figcraft-explode-layers
 ```
+
+The first build took 20 minutes and 3.7 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree with its own settings folder. Reopen later with `npx an-mod@latest open figcraft`.
 
 ## Controls
 

@@ -22,7 +22,7 @@
   "figcraft/figcraft-check-tap-zones": "56d5115b5f42eebe0102a6a1bf48c641dc4d9004f694e39bb48214882961e2af",
   "figcraft/figcraft-classic": "156cb5e80cab186409e38d011bcdb29493b015216122e3363eaab4adcdf7c42b",
   "figcraft/figcraft-compare-gaps": "ed870e615c2000b5e686e7de7ba9aca770aea3c1e1a40ba7fbcf30a88b1963b6",
-  "figcraft/figcraft-explode-layers": "eea51be8ef8321a00c0b8827b6111815df819df565db4ee70bad6082084cce4b",
+  "figcraft/figcraft-explode-layers": "a7e88535470ef238c5621d9e6de04b44c8993c7f5e85a97b3ea680819a02caea",
   "figcraft/figcraft-export-presets": "80f506b857396ede17d933270dd1af01143eec2748f195e6fde470a5e4d129fb",
   "figcraft/figcraft-merge-shades": "93150203b2092e356dc042485d816151e3041cacb48b459bc755f7c7f87f3c0c",
   "figcraft/figcraft-pdf-page-order": "5086a935632a6a24e324e9057a8aad8ec5daa83543d362da99a98d2428feb2a3",
@@ -112,7 +112,7 @@
   "univer/univer-unpivot-columns": "5fa324362da7b46221e82048444d36c5b638050ed8d4a06c202d6b4ff2a91ac2",
   "vectorcraft/vectorcraft-compare-gaps": "1e1a11194d72a7cc3d1e987428070a9b08528f9910859607ed7e66497de46e8b",
   "vectorcraft/vectorcraft-flag-fractional-edges": "659e4ffb5ab9174a04c825cfb4aba5ad28b6db6d5e13894f5c5f90e60d14d0ed",
-  "vscode/vscode-live-component": "b6f2c270f75e87e605011e7e83cd0a2530fff61cacfb8c9ce2be62f20d8b05aa",
+  "vscode/vscode-live-component": "8eadadd57187c06e2570bc793fd608606796fb2b15ca5985728c447889b45fc0",
   "wordcraft/wordcraft-check-acronyms": "8985f3129e037a158912629de78b16baf974a77c0699b2ca52c81367651b0f08",
   "wordcraft/wordcraft-find-repeats": "a5b30411ec9fafd2c70c23798fcfac1b557c64198802482981322e72ec135ff4"
 }
