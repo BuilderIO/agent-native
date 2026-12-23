@@ -202,24 +202,18 @@ export const lightcraft: AppGuide = {
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "ratings-travel",
       heading: "Does a LightCraft star rating travel with a JPEG?",
-      body: "**The five stars made it into the JPEG.** In LightCraft 0.22.0 for Mac, we set Metadata to All and found the rating in both EXIF and XMP. We couldn’t find the Pick flag in either. We haven’t opened that JPEG in Lightroom.",
-      images: [
+      blocks: [
         {
-          label: "LightCraft for Mac",
-          src: "/store-preview/guides/lightroom/export-lightcraft.webp",
-          alt: "LightCraft's Export window with the size set to 2048 pixels, Metadata set to All and a box for removing location info",
-          width: 1440,
-          height: 960,
-        },
-      ],
-      credit: [
-        "Photo: ",
-        {
-          text: "NASA, Apollo 11",
-          href: "https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg",
+          text: [
+            "**The five stars made it into the JPEG.** In LightCraft 0.22.0 for Mac, we set Metadata to All and found the rating in both EXIF and XMP. We couldn’t find the Pick flag in either. We haven’t opened that JPEG in Lightroom. ",
+            {
+              text: "How we checked the JPEG",
+              href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",
+            },
+          ],
         },
       ],
     },
