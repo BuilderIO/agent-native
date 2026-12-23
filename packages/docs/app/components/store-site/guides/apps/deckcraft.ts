@@ -97,8 +97,6 @@ export const deckcraft: AppGuide = {
         " · ",
         "Chart: ICS course, nesfit, GPL-3.0",
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
-        " · ",
         "DeckCraft shows a copy of each deck shortened to eight slides.",
         " · ",
         {
@@ -131,8 +129,6 @@ export const deckcraft: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
-        " · ",
-        "PowerPoint: Used with permission from Microsoft.",
         " · ",
         {
           text: "Crash with a Touch Bar",
@@ -189,8 +185,6 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
-        " · ",
         {
           text: "A font that isn’t recognized",
           href: "https://github.com/storytold/deckcraft/issues/2479",
@@ -224,8 +218,6 @@ export const deckcraft: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
-        " · ",
-        "PowerPoint: Used with permission from Microsoft.",
         " · ",
         {
           text: "The Paste button",

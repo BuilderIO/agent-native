@@ -137,11 +137,6 @@ export const openslide: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
-        " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
-        },
       ],
     },
     {
@@ -214,11 +209,6 @@ export const openslide: AppGuide = {
         {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
         },
       ],
     },
