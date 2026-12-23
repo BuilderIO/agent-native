@@ -6,12 +6,12 @@ export const outlook: OriginalGuide = {
   icon: "/store-preview/brands/outlook.png",
   slides: [
     {
-      src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
-      alt: "Outlook’s settings window with the Focused Inbox option switched on",
+      src: "/store-preview/interfaces/notesui-outlook.webp",
+      alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
       caption:
-        "Turning on Focused Inbox in Outlook’s settings. Picture by Microsoft.",
+        "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other. Picture by Microsoft.",
       source:
-        "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
+        "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
       width: 1800,
       height: 414,
     },
