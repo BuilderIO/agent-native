@@ -1,0 +1,50 @@
+name: Temporary Agent Workbench install, use and removal
+
+on:
+  push:
+    branches: [steve8708/tmp-agent-workbench-install]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-workbench-install-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/steve8708/tmp-agent-workbench-install'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-workbench-install
+            packages/mods
+            packages/docs/public/mods
+            mods
+            skills
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Install, use, reopen and remove Agent Workbench
+        env:
+          # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          unset AN_MOD_TEST_PROFILE
+          node .github/tmp-workbench-install/check.mjs
+      - name: Save pictures and measured steps
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-install-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7
