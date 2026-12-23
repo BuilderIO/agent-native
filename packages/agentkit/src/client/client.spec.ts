@@ -1894,6 +1894,165 @@ describe("AgentKitClient", () => {
       return { client, continueRun };
     }
 
+    it("recovers the original prompt on reconnect and sends only its optimized image on explicit Continue", async () => {
+      const optimized = "https://files.example.test/resized.png";
+      const continueRun = vi.fn<NonNullable<AgentTransport["continueRun"]>>(
+        async () => ({ runId: "run-2" }),
+      );
+      const transport = createTransport([]);
+      const release = Promise.withResolvers<void>();
+      const persist = vi.fn<
+        NonNullable<AgentTransport["persistThreadSnapshot"]>
+      >(async () => {});
+      transport.continueRun = continueRun;
+      transport.persistThreadSnapshot = persist;
+      transport.getThreadSnapshot = async () => ({
+        id: "thread-1",
+        createdAt: "2026-08-29T00:00:00.000Z",
+        updatedAt: "2026-08-29T00:00:01.000Z",
+        messages: [
+          {
+            id: "source",
+            role: "user",
+            parts: [{ ...original, fileId: "original-file" }],
+            metadata: {
+              custom: {
+                agentNativeRetryRequestAttachments: [
+                  {
+                    type: "image",
+                    name: original.name,
+                    contentType: "image/png",
+                    url: optimized,
+                    referenceUrl: original.url,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            id: "later",
+            role: "user",
+            parts: [refused],
+            metadata: { custom: { agentNativeRunNotStarted: true } },
+          },
+        ],
+        activeRunIds: ["run-1"],
+        runs: [
+          {
+            id: "run-1",
+            threadId: "thread-1",
+            status: "running",
+            lastSequence: 1,
+            startedAt: "2026-08-29T00:00:00.000Z",
+          },
+        ],
+      });
+      transport.subscribeToRun = async function* ({ runId }) {
+        if (runId !== "run-1") {
+          yield {
+            ...protocolEvent(1, { type: "run.completed" }),
+            id: "completed-2",
+            runId,
+          };
+          return;
+        }
+        await release.promise;
+        yield {
+          ...protocolEvent(2, { type: "run.failed" }),
+          type: "run.failed",
+          error: {
+            code: "aborted_execution_lease_lost",
+            message: "Run interrupted.",
+            retryable: false,
+          },
+          metadata: { "x-agent-native.startMessageId": "source" },
+        };
+      };
+      const client = new AgentKitClient({ transport });
+      try {
+        await client.loadThread("thread-1");
+        expect(client.getThread("thread-1").activeRunIds).toEqual(["run-1"]);
+        release.resolve();
+        await vi.waitFor(() =>
+          expect(persist).toHaveBeenCalledWith(
+            expect.objectContaining({
+              snapshot: expect.objectContaining({
+                messages: expect.arrayContaining([
+                  expect.objectContaining({
+                    id: "source",
+                    metadata: expect.objectContaining({
+                      custom: expect.objectContaining({
+                        submittedRunId: "run-1",
+                      }),
+                    }),
+                  }),
+                ]),
+              }),
+            }),
+            expect.anything(),
+          ),
+        );
+        expect(continueRun).not.toHaveBeenCalled();
+        await client.continueRun("thread-1", "run-1");
+        expect(continueRun).toHaveBeenCalledOnce();
+        expect(continueRun.mock.calls[0]?.[0]).toEqual({
+          threadId: "thread-1",
+          runId: "run-1",
+          attachments: [
+            {
+              type: "file",
+              name: original.name,
+              url: optimized,
+              mediaType: "image/png",
+            },
+          ],
+        });
+        expect(client.getThread("thread-1").messages.at(0)?.parts).toEqual([
+          { ...original, fileId: "original-file" },
+        ]);
+      } finally {
+        release.resolve();
+        await client.shutdown();
+      }
+    });
+
+    it.each(["missing", "duplicate", "unsafe"] as const)(
+      "refuses a %s optimized image mapping",
+      async (problem) => {
+        const { client, continueRun } = await reload([
+          {
+            id: "source",
+            role: "user",
+            parts: problem === "duplicate" ? [original, original] : [original],
+            metadata: {
+              custom: {
+                submittedRunId: "run-1",
+                agentNativeRetryRequestAttachments: [
+                  {
+                    type: "image",
+                    name: original.name,
+                    contentType: "image/png",
+                    url: "https://files.example.test/resized.png",
+                    referenceUrl:
+                      problem === "unsafe"
+                        ? "data:image/png;base64,AA=="
+                        : problem === "missing"
+                          ? refused.url
+                          : original.url,
+                  },
+                ],
+              },
+            },
+          },
+        ]);
+        await expect(
+          client.continueRun("thread-1", "run-1"),
+        ).rejects.toBeInstanceOf(AgentKitOperationError);
+        expect(continueRun).not.toHaveBeenCalled();
+        await client.shutdown();
+      },
+    );
+
     it("sends only the linked prompt's files even after a later refused prompt", async () => {
       const { client, continueRun } = await reload([
         {

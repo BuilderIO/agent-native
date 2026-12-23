@@ -319,6 +319,7 @@ describe("createAgentKitProtocolAdapter", () => {
     await transport.startRun({
       threadId: "thread-1",
       messages: [userMessage("Start")],
+      metadata: { "x-agent-native.startMessageId": "unrelated" },
     });
     const received = await drain(
       transport.subscribeToRun({ threadId: "thread-1", runId: "core-run-1" }),
@@ -327,6 +328,7 @@ describe("createAgentKitProtocolAdapter", () => {
       received.filter((event) => event.type === "run.failed"),
     ).toMatchObject([
       {
+        metadata: { "x-agent-native.startMessageId": "user-1" },
         error: {
           code: "aborted_execution_lease_lost",
           message:
@@ -336,6 +338,41 @@ describe("createAgentKitProtocolAdapter", () => {
       },
     ]);
     await transport.dispose();
+  });
+
+  it("identifies the initiating prompt when a reconnected worker loses its lease", async () => {
+    let running = true;
+    const transport = createAgentKitProtocolAdapter(
+      createRuntime(async function* () {}, {
+        capabilities: { messages: { streaming: true }, resumableRuns: true },
+        async readRunState() {
+          return {
+            runId: "restored",
+            turnId: "turn-1",
+            startMessageId: "source",
+            status: running ? "running" : "aborted",
+            terminalReason: running ? null : "aborted:execution_lease_lost",
+          };
+        },
+        async subscribe() {
+          running = false;
+          return (async function* (): AsyncIterable<AgentChatRuntimeEvent> {})();
+        },
+      }),
+    );
+    try {
+      const events = await drain(
+        transport.subscribeToRun({ threadId: "thread-1", runId: "restored" }),
+      );
+      expect(events.find((event) => event.type === "run.failed")).toMatchObject(
+        {
+          metadata: { "x-agent-native.startMessageId": "source" },
+          error: { code: "aborted_execution_lease_lost", retryable: false },
+        },
+      );
+    } finally {
+      await transport.dispose();
+    }
   });
 
   it("maps runtime suggestion IDs to the protocol run ID", async () => {

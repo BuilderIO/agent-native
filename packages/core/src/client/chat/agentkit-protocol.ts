@@ -2449,7 +2449,16 @@ export function createAgentKitProtocolAdapter(
       runId: run.runId,
       sequence,
       occurredAt: eventTime ?? now(),
-      metadata: mergeProtocolMetadata(run.metadata, event.metadata),
+      metadata: mergeProtocolMetadata(
+        run.metadata,
+        event.metadata,
+        // A resumed stream may start after run.started. Only the run owner can
+        // associate the terminal event with the initiating AgentKit message.
+        event.type === "run.failed" &&
+          event.error.code === EXECUTION_LEASE_LOST_ERROR.code
+          ? { "x-agent-native.startMessageId": run.startMessageId ?? null }
+          : undefined,
+      ),
     } as AgentEvent;
     run.events.push(protocolEvent);
     if (

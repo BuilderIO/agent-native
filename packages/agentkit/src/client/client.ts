@@ -344,15 +344,48 @@ export function leaseLossContinuationFiles(
   const images = custom?.agentNativeRetryRequestAttachments;
   if (images !== undefined) {
     if (!Array.isArray(images)) return undefined;
+    const originals = [...files];
+    const used = new Set<string>();
     for (const image of images) {
       const item = metadataRecord(image);
       if (
         item?.type !== "image" ||
         item.data !== undefined ||
         !isPersistableAttachmentUrl(item.url) ||
-        !files.some((file) => file.name === item.name && file.url === item.url)
+        (item.referenceUrl !== undefined &&
+          !isPersistableAttachmentUrl(item.referenceUrl))
       )
         return undefined;
+      // The uploader retains the original URL in referenceUrl when it stores
+      // a resized request image separately. Match it to exactly one original.
+      const reference = item.referenceUrl ?? item.url;
+      const index = originals.findIndex((file) => file.url === reference);
+      const file = originals.at(index);
+      if (
+        index < 0 ||
+        !file ||
+        file.name !== item.name ||
+        originals.some((other, i) => i !== index && other.url === reference) ||
+        used.has(reference)
+      )
+        return undefined;
+      used.add(reference);
+      if (item.url !== reference) {
+        const mediaType = item.contentType ?? file.mediaType;
+        if (
+          typeof mediaType !== "string" ||
+          !/^image\/[a-z0-9.+-]+$/i.test(mediaType)
+        )
+          return undefined;
+        // A provider fileId identifies the original upload. Only the image
+        // URL identifies the optimized bytes sent to the model.
+        files[index] = {
+          type: "file",
+          name: file.name,
+          mediaType,
+          url: item.url,
+        };
+      }
     }
   }
   return files;
@@ -5630,18 +5663,33 @@ export class AgentKitClient implements AgentKitController {
     options: { projectionAlreadyCaughtUp?: boolean } = {},
   ): Promise<void> {
     const key = this.runKey(threadId, terminalEvent.runId);
-    const submittedId = this.submittedUserMessages.get(key);
     const current = this.getThread(threadId);
+    const startId = terminalEvent.metadata?.["x-agent-native.startMessageId"];
+    const submittedId =
+      this.submittedUserMessages.get(key) ??
+      (typeof startId === "string" && startId.trim() ? startId : undefined);
     if (
       submittedId &&
       current.runs[terminalEvent.runId]?.error?.code ===
         "aborted_execution_lease_lost"
     ) {
+      const candidates = current.messages.filter((message) => {
+        const custom = metadataRecord(message.metadata?.custom);
+        return (
+          message.role === "user" &&
+          (message.id === submittedId ||
+            custom?.agentKitMessageId === submittedId)
+        );
+      });
       const messages = current.messages.map((message) => {
-        if (message.id !== submittedId || message.role !== "user")
+        if (candidates.length !== 1 || message !== candidates.at(0))
           return message;
         const custom = metadataRecord(message.metadata?.custom);
-        if (custom?.submittedRunId !== undefined) return message;
+        if (
+          custom?.submittedRunId !== undefined ||
+          custom?.agentNativeRunNotStarted === true
+        )
+          return message;
         return {
           ...message,
           metadata: {
