@@ -3630,7 +3630,7 @@
             "operation": "slack.postMessage",
             "fields": {
               "to": "triage-owner@example.test",
-              "text": "\"Checkout button does nothing\": the assess step failed (credential_missing): The AI turn failed (credentials): No usable model credential for the \"builder\" engine for triage-owner@example.test. Connect a provider in Settings > Agent > AI providers, or ask a workspace admin to. No Builder task was started. Needs a person."
+              "text": "\"Checkout button does nothing\": the assess step failed (credential_missing): The AI turn failed (credentials): No usable model credential for the \"builder\" engine for triage-owner@example.test. Connect a provider in Settings > Agent > Model, or ask a workspace admin to. No Builder task was started. Needs a person."
             },
             "receipt": {
               "status": "done",

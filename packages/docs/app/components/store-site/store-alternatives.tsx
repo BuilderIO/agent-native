@@ -91,6 +91,7 @@ import {
   interfaceReferences,
   webScreens,
 } from "./store-interface-sources";
+import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
@@ -528,7 +529,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   vectorcraft: "A neon poster with its vector objects in the Layers panel",
   designcraft: "A two-page spread with columns and layout guides",
   lightcraft: "A black-and-white landscape with a filmstrip and tone controls",
-  clips: "A video library with screen recording options open",
+  clips: "The Copy chapters mod with five chapter titles and start times",
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
@@ -1193,7 +1194,7 @@ function AppSections({
                     <StoreScreenshot
                       {...(guideIllustration(page, app.id) ?? {
                         ...shot,
-                        alt: app.name,
+                        alt: screenshotAlt(shot.src, t) ?? app.name,
                       })}
                       hero={false}
                       className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"

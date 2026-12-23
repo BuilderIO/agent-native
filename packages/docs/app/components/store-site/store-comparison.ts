@@ -14,7 +14,7 @@ import {
 import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
-import { listingCopy, listingText } from "./store-listing-copy";
+import { listingCopy, listingText, screenshotAlt } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { featuredMods, modsForApp } from "./store-mods-data";
@@ -151,6 +151,11 @@ export function comparisonPage(
         source: "",
       }));
   const description = introduction.replaceAll("**", "");
+  const shot = withoutPictures((primary ?? cover.cover).id)
+    ? undefined
+    : (choice?.artwork ??
+      appScreenshots(primary ?? cover.cover).at(0) ??
+      cover.shot);
   return {
     title,
     description,
@@ -172,12 +177,11 @@ export function comparisonPage(
         : undefined,
     primaryId: primary?.id,
     /** Unset when the first app has no picture we may show. */
-    shot: withoutPictures((primary ?? cover.cover).id)
-      ? undefined
-      : (choice?.artwork ??
-        appScreenshots(primary ?? cover.cover).at(0) ??
-        cover.shot),
-    imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
+    shot,
+    imageAlt:
+      decision?.alt ??
+      (shot && screenshotAlt(shot.src, store)) ??
+      (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,
   };
