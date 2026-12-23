@@ -58,10 +58,29 @@ openslide-speaker-notes.webp
 
 openslide-print-handouts.webp
 openslide-print-handouts-detail.webp
-  Product Launch Brief in a local Open Slide build with Print handouts enabled.
+  Papercut Zine Fest 2027, a sample deck from the Open Slide project (MIT), in
+  a local Open Slide build. The first picture shows two pages of the PDF.
 
 openslide-loop-slides.webp
-  Product Launch Brief in a local Open Slide build with Loop slides enabled.
+  Papercut Zine Fest 2027 in a local Open Slide build with Loop slides enabled.
+
+openslide-speaker-teleprompter.webp
+  SELENE-4 Flight Readiness Briefing, a sample deck from the Open Slide project
+  (MIT), in a local Open Slide build with Speaker teleprompter enabled.
+
+univer-keep-latest.webp
+  Local Univer Sheets build with Keep latest enabled on a made-up price list.
+
+super-productivity-focus3.webp and super-productivity-quick-capture.webp
+  Local Super Productivity build with a made-up task list.
+
+squoosh-choose-background.webp
+  Teapot with Begonias by Seifu Yohei III, with the background removed by us
+  The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
+
+svgedit-merge-shades.webp
+  May Milton by Henri de Toulouse-Lautrec, traced to SVG by us
+  The Cleveland Museum of Art, 1952.10, CC0, https://clevelandart.org/art/1952.10
 
 opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.

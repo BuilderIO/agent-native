@@ -312,7 +312,7 @@ const enUS = {
         workflow:
           "Open Download and choose Print handouts. Each A4 page pairs three slide thumbnails with eight ruled lines per slide. Save a PDF first to check small chart labels, then print copies for the room. A short final page keeps the same space for writing.",
         detailAlt:
-          "Print handouts is highlighted in the Open Slide export menu above the Product Launch Brief deck.",
+          "Print handouts is highlighted in the Open Slide export menu above the Papercut Zine Fest 2027 deck.",
         alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
         link: "PowerPoint users on leaving room for handwritten notes",
       },
@@ -346,7 +346,7 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        alt: "The Merge shades dialog in SVG-Edit groups similar shades of blue.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",

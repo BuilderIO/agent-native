@@ -58,8 +58,8 @@ export const mods = [
   {
     id: "super-productivity-focus3",
     app: "super-productivity",
-    width: 2160,
-    height: 1440,
+    width: 2880,
+    height: 1800,
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
   { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
@@ -284,12 +284,12 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "openslide-loop-slides", app: "openslide", width: 2240, height: 1400 },
+  { id: "openslide-loop-slides", app: "openslide", width: 2880, height: 1800 },
   {
     id: "openslide-print-handouts",
     app: "openslide",
-    width: 2240,
-    height: 1400,
+    width: 2880,
+    height: 1800,
   },
   { id: "openslide-skip-slides", app: "openslide", width: 2400, height: 1500 },
   {
@@ -494,8 +494,8 @@ export const mods = [
   {
     id: "super-productivity-quick-capture",
     app: "super-productivity",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "univer-highlight-duplicates",
@@ -515,7 +515,7 @@ export const mods = [
   { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
   { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
-  { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
+  { id: "univer-keep-latest", app: "univer", width: 2880, height: 1800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
@@ -556,7 +556,7 @@ export const mods = [
     width: 1280,
     height: 800,
   },
-  { id: "svgedit-merge-shades", app: "svgedit", width: 1280, height: 800 },
+  { id: "svgedit-merge-shades", app: "svgedit", width: 2880, height: 1800 },
   { id: "graphviz-trace-branch", app: "graphviz", width: 1280, height: 800 },
   { id: "graphviz-shortest-route", app: "graphviz", width: 1280, height: 800 },
   { id: "jsoncrack-create-patch", app: "jsoncrack", width: 1280, height: 800 },
@@ -577,8 +577,8 @@ export const mods = [
   {
     id: "openslide-speaker-teleprompter",
     app: "openslide",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "hyperframes-zoom-clicks",

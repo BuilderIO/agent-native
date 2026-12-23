@@ -100,9 +100,9 @@ const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
     focus: { after: [715, 520], width: 1290, height: 490 },
   },
   "super-productivity-focus3": {
-    width: 2160,
-    height: 1440,
-    focus: { after: [468, 0], width: 1340, height: 640 },
+    width: 2880,
+    height: 1800,
+    focus: { after: [780, 0], width: 1840, height: 880 },
   },
   "squoosh-batch-compression": {
     width: 1170,
@@ -243,7 +243,7 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "excalidraw-paste-table": [2048, 1280],
   "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
-  "openslide-print-handouts": [2240, 1400],
+  "openslide-print-handouts": [2880, 1800],
   "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
   "univer-formula-auditor": [2400, 1500],

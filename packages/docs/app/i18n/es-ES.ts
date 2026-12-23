@@ -312,7 +312,7 @@ const esES = {
           "Abre Download y elige Print handouts. Cada página A4 combina tres miniaturas de diapositiva con ocho líneas pautadas por diapositiva. Guarda primero un PDF para comprobar las etiquetas pequeñas del gráfico y luego imprime copias para la sala. Una última página breve mantiene el mismo espacio para escribir.",
         alt: "Dos páginas de folletos con miniaturas de diapositivas a la izquierda y espacio pautado para notas a la derecha.",
         detailAlt:
-          "La opción «Print handouts» aparece resaltada en el menú de exportación de Open Slide, sobre la presentación «Product Launch Brief».",
+          "La opción «Print handouts» aparece resaltada en el menú de exportación de Open Slide, sobre la presentación «Papercut Zine Fest 2027».",
         link: "Usuarios de PowerPoint sobre dejar espacio para notas manuscritas",
       },
       "pdfcraft-find-blanks": {
@@ -345,7 +345,7 @@ const esES = {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        alt: "El cuadro Merge shades de SVG-Edit agrupa tonos de azul similares.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa los colores similares de un cartel de May Milton.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",

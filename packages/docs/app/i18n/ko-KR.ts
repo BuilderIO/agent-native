@@ -301,7 +301,7 @@ const koKR = {
         workflow:
           "Download를 열고 Print handouts를 선택합니다. 각 A4 페이지에 슬라이드 썸네일 세 장과 슬라이드당 줄 여덟 개가 짝을 이룹니다. 먼저 PDF로 저장해 작은 차트 라벨을 확인한 뒤 방에 배포할 인쇄본을 만듭니다. 짧은 마지막 페이지도 같은 필기 공간을 유지합니다.",
         detailAlt:
-          "Open Slide에서 Product Launch Brief 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
+          "Open Slide에서 Papercut Zine Fest 2027 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
         alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
         link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
       },
@@ -333,7 +333,7 @@ const koKR = {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색이 묶여 있습니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "200 KB 제한에 맞게 JPEG 압축하기",
