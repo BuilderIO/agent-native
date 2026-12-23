@@ -261,29 +261,35 @@ export function dragMarks({ from, to, height }) {
   };
 }
 
-/** Counts real presses at the top of the window and keeps them from doing anything. */
-export function catchPresses(on) {
-  const names = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
-  globalThis.__presses ??= {
-    clicks: [],
-    take(e) {
-      if (e.type === "click") this.clicks.push([Math.round(e.clientX), Math.round(e.clientY)]);
-      e.stopImmediatePropagation();
-      e.preventDefault();
-    },
-    handleEvent(e) {
-      this.take(e);
+/**
+ * Gets ready for one real click on the button at this point. False when no button is there. Every press is noted with
+ * whether its way led through that button. Unless `act`, the page's own code never hears of it.
+ */
+export function armPress({ point, act }) {
+  globalThis.__press?.end();
+  const button = document
+    .elementFromPoint(...point)
+    ?.closest(".frame-button, .action-label");
+  if (!button || button.closest(".disabled")) return false;
+  const types = ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dblclick"];
+  const events = [];
+  const note = (e) => {
+    events.push({ type: e.type, inside: e.composedPath().includes(button) });
+    if (act) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  };
+  for (const type of types) addEventListener(type, note, true);
+  globalThis.__press = {
+    events,
+    end() {
+      for (const type of types) removeEventListener(type, note, true);
     },
   };
-  for (const name of names)
-    globalThis[on ? "addEventListener" : "removeEventListener"](
-      name,
-      globalThis.__presses,
-      true,
-    );
-  globalThis.__presses.clicks = [];
+  return true;
 }
-export const presses = () => globalThis.__presses.clicks;
+export const pressEvents = () => globalThis.__press.events;
+export const disarmPress = () => globalThis.__press?.end();
 
 /** Remembers whether any part of the look ever appeared, from the first moment of a page. */
 export function watchForLook() {

@@ -13,15 +13,17 @@ import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { absent, captures, size, titles, views, widths } from "./media.mjs";
 import {
-  catchPresses,
+  armPress,
   describe,
+  disarmPress,
   dragMarks,
   facts,
   notices,
-  presses,
+  pressEvents,
   titleBar,
   watchForLook,
 } from "./page.mjs";
+import { Stopped, clickButton, clickButtons, moveAndReturn } from "./press.mjs";
 import { makeProject } from "./project.mjs";
 import { compare, lineOf, runCases, until } from "./runner.mjs";
 
@@ -244,56 +246,54 @@ function makeProfile({ look, agents = true, standIn = false }) {
   return { root, work, env, settings, stores };
 }
 
-/** One real click or drag at a point of the window. Only fixed codes and numbers come back. */
-function press(id, x, y, ...by) {
-  return JSON.parse(
-    execFileSync(
-      mouse,
-      [id, app.process().pid, x, y, ...by].map((n) => String(Math.round(n))),
-      { encoding: "utf8", timeout: 15_000, env: { GITHUB_ACTIONS: "true" } },
-    ),
-  );
-}
-/** Clicks every button at the top with the real mouse, without letting it act, and moves the window by its free strips. */
-async function pressTop(page, id, name, strips) {
-  stage = "PRESS_" + name.toUpperCase();
+/** What press.mjs needs to use the real mouse on one window. Only fixed codes and numbers come back. */
+async function hand(page, id) {
   const window = await app.browserWindow(page);
   await app.evaluate(({ app }) => app.focus({ steal: true }));
   await window.evaluate((w) => w.focus());
   await delay(500);
+  return {
+    wait: delay,
+    bounds: () => window.evaluate((w) => w.getBounds()),
+    arm: (point, act) => page.evaluate(armPress, { point, act }),
+    events: () => page.evaluate(pressEvents),
+    disarm: () => page.evaluate(disarmPress),
+    press: (b, point, by) =>
+      JSON.parse(
+        execFileSync(
+          mouse,
+          [id, app.process().pid, b.x, b.y, b.width, b.height, ...point, ...by].map(String),
+          { encoding: "utf8", timeout: 20_000, env: { GITHUB_ACTIONS: "true" } },
+        ),
+      ),
+  };
+}
+/** Runs one part with the real mouse. Anything unexpected is logged as a fixed code and ends the case. */
+async function byHand(name, fields, part) {
+  stage = "MOUSE";
+  try {
+    await part();
+  } catch (error) {
+    const result = error instanceof Stopped ? error.code : "FAILED";
+    check(name, false, { ...fields, result });
+    throw error;
+  }
+  check(name, true, fields);
+}
+/** Clicks every button at the top without letting it act, then moves the window by its free strips and back. */
+async function pressTop(page, id, name, strips) {
+  const tools = await hand(page, id);
   const found = [];
   for (const strip of strips)
     found.push(await page.evaluate(dragMarks, { ...strip, height: 40 }));
   const { buttons } = found[0];
-  await page.evaluate(catchPresses, true);
-  let reached = 0;
-  let still = 0;
-  for (const [x, y] of buttons) {
-    const { code, movedX, movedY } = press(id, x, y);
-    if (code !== "OK") log("PRESS", { result: code });
-    assert.equal(code, "OK");
-    const clicks = await page.evaluate(presses);
-    if (clicks.length === reached + 1) reached++;
-    else await page.evaluate(catchPresses, true).then(() => (reached = -99));
-    if (!movedX && !movedY) still++;
-  }
-  await page.evaluate(catchPresses, false);
-  check(name + "_buttons_get_clicks", buttons.length > 0 && reached === buttons.length, {
-    buttons: buttons.length,
-    reached: Math.max(reached, 0),
-    still,
-  });
-  for (const [n, { strip }] of found.entries()) {
-    const moved = strip ? press(id, ...strip, 60, 40) : { code: "NO_STRIP" };
-    check(`${name}_strip_${n + 1}_moves_window`, moved.movedX === 60 && moved.movedY === 40, {
-      result: moved.code,
-      by: [moved.movedX ?? 0, moved.movedY ?? 0],
-    });
-    if (strip && moved.movedX) {
-      await delay(800); // Not a double-click, which would zoom the window.
-      press(id, ...strip, -60, -40);
-    }
-  }
+  await byHand(name + "_buttons_get_clicks", { buttons: buttons.length }, () =>
+    clickButtons(tools, buttons),
+  );
+  for (const [n, { strip }] of found.entries())
+    await byHand(`${name}_strip_${n + 1}_moves_window`, {}, () =>
+      moveAndReturn(tools, strip),
+    );
 }
 
 /** Changes a setting the way the Settings editor does: in the file, while the app runs. */
@@ -844,6 +844,11 @@ const cases = {
     });
     check("off_command_center_back", off.commandCenter);
     check("off_chat_open", off.chat > 0, { width: off.chat });
+    setLook(true);
+    await lookIs(page, true);
+    page = await reopen();
+    await lookIs(page, true);
+    await chatPane(page, "chat_open_after_off_and_on", off.chat);
   },
 
   /** The real mouse of this disposable Mac: every button at the top gets its click, and the strip moves the window. */
@@ -863,16 +868,13 @@ const cases = {
       .first()
       .boundingBox();
     const list = agents.locator(".quick-input-widget:visible");
-    const { code } = press(
-      agentsId,
-      search.x + search.width / 2,
-      search.y + search.height / 2,
-    );
-    check(
-      "agents_search_opens",
-      await list.waitFor({ timeout: 5000 }).then(() => true, () => false),
-      { result: code },
-    );
+    const tools = await hand(agents, agentsId);
+    await byHand("agents_search_opens", {}, async () => {
+      const middle = [search.x + search.width / 2, search.y + search.height / 2];
+      await clickButton(tools, middle.map(Math.round), { act: true });
+      await list.waitFor({ timeout: 5000 });
+      await tools.disarm();
+    });
     await agents.keyboard.press("Escape");
     await list.waitFor({ state: "hidden", timeout: 5000 });
     // Without the side bar, the chat column alone has to move the window.
@@ -882,6 +884,7 @@ const cases = {
       5000,
     ).then(() => true, () => false);
     check("agents_side_bar_hidden", hidden);
+    assert(hidden);
     await pressTop(agents, agentsId, "agents_no_side_bar", [
       { from: 300, to: 1440 },
     ]);

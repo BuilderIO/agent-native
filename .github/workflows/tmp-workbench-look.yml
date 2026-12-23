@@ -69,6 +69,7 @@ jobs:
           swiftc "$LOOK/mouse.swift" -o "$RUNNER_TEMP/look-mouse"
           swiftc "$LOOK/screen.swift" -o "$RUNNER_TEMP/screen"
           "$RUNNER_TEMP/screen"
+          "$RUNNER_TEMP/look-mouse" selftest
           "$RUNNER_TEMP/look-mouse" allowed
           node "$LOOK/build.mjs" "$RUNNER_TEMP/code" "$PATCH"
 

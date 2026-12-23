@@ -18,6 +18,7 @@ import test from "node:test";
 
 import { plainGit, verifySource } from "./identity.mjs";
 import { captures, fileOf, published, widths } from "./media.mjs";
+import { clickButtons, moveAndReturn } from "./press.mjs";
 import { compare, runCases, until } from "./runner.mjs";
 import { run, shoot } from "./shoot.mjs";
 import { stage } from "./stage.mjs";
@@ -346,4 +347,74 @@ test("a question that throws has no answer yet, and stops in time", async () => 
   assert.equal(await until(answer), "yes");
   await assert.rejects(until(() => assert.fail(), 50), /timeout/);
   await assert.rejects(until(async () => assert.fail(), 50), /timeout/);
+});
+
+/** A made-up window for the real mouse. `answer` changes what one press reports or does. */
+function hand({ armed = true, events, answer = () => ({}), app = () => {} } = {}) {
+  const place = { x: 0, y: 30, width: 1440, height: 900 };
+  let presses = 0;
+  let disarmed = 0;
+  const good = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
+  return {
+    tools: {
+      wait: async () => {},
+      bounds: async () => ({ ...place }),
+      arm: async () => armed,
+      disarm: async () => disarmed++,
+      events: async () => events?.(presses) ?? good.map((type) => ({ type, inside: true })),
+      press(from, point, [dx = 0, dy = 0]) {
+        assert.deepEqual(from, place);
+        presses++;
+        place.x += dx;
+        place.y += dy;
+        app(place, presses);
+        return { code: "OK", movedX: dx, movedY: dy, ...answer(presses) };
+      },
+    },
+    result: () => ({ presses, disarmed }),
+  };
+}
+const three = [[10, 20], [40, 20], [70, 20]];
+const all = (inside) =>
+  ["mousedown", "mouseup", "click"].map((type) => ({ type, inside }));
+test("real clicks and drags that go well", async () => {
+  const click = hand();
+  await clickButtons(click.tools, three);
+  assert.deepEqual(click.result(), { presses: 3, disarmed: 1 });
+  const drag = hand();
+  await moveAndReturn(drag.tools, [100, 20]);
+  assert.equal(drag.result().presses, 2);
+});
+for (const [name, options, code, presses] of [
+  ["no button at the point", { armed: false }, "NO_BUTTON_THERE", 0],
+  ["a denied press", { answer: () => ({ code: "NOT_ALLOWED" }) }, "NOT_ALLOWED", 1],
+  ["a covered window", { answer: (n) => (n === 2 ? { code: "COVERED" } : {}) }, "COVERED", 2],
+  ["an answer that isn't a code", { answer: () => ({ code: "some text" }) }, "NO_ANSWER", 1],
+  ["a click on another button", { events: (n) => all(n < 2) }, "WRONG_BUTTON", 2],
+  ["a click that never came", { events: () => [] }, "CLICK_MISSING", 1],
+  ["two clicks", { events: () => [...all(true), ...all(true)] }, "PRESSED_TWICE", 1],
+  ["a click that moves the window", { answer: () => ({ movedX: 3 }) }, "CLICK_MOVED_WINDOW", 1],
+  ["a move that only the app knows of", { app: (place) => (place.y += 1) }, "CLICK_MOVED_WINDOW", 1],
+])
+  test("stops at " + name, async () => {
+    const h = hand(options);
+    await assert.rejects(clickButtons(h.tools, three), { code });
+    assert.deepEqual(h.result(), { presses, disarmed: 1 });
+  });
+for (const [name, options, code, presses] of [
+  ["a window that stays", { answer: () => ({ movedX: 0 }) }, "WINDOW_DID_NOT_FOLLOW", 1],
+  ["a lost drag", { answer: () => ({ code: "LOST_DURING_DRAG" }) }, "LOST_DURING_DRAG", 1],
+  ["a failed return", { answer: (n) => (n === 2 ? { movedX: -10 } : {}) }, "WINDOW_DID_NOT_FOLLOW", 2],
+  ["a return to another place", { app: (place, n) => n === 2 && (place.x += 4) }, "WINDOW_DID_NOT_FOLLOW", 2],
+])
+  test("stops at " + name, async () => {
+    const h = hand(options);
+    await assert.rejects(moveAndReturn(h.tools, [100, 20]), { code });
+    assert.equal(h.result().presses, presses);
+  });
+test("no strip, no buttons", async () => {
+  const h = hand();
+  await assert.rejects(moveAndReturn(h.tools, undefined), { code: "NO_STRIP" });
+  await assert.rejects(clickButtons(h.tools, []), { code: "NO_BUTTONS" });
+  assert.equal(h.result().presses, 0);
 });
