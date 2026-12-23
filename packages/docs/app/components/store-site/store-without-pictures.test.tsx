@@ -86,7 +86,7 @@ async function guide(slug: string, locale?: string) {
 const part = (html: string, id: string) =>
   html.split('id="' + id + '"')[1]?.split("</section>")[0];
 /** Everything above the grades. */
-const heading = (html: string) => html.split("<table")[0];
+const heading = (html: string) => html.split("<table").at(0);
 
 function head(review: AppGuide) {
   const tags = meta({

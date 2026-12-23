@@ -108,7 +108,7 @@ it("explains a split between sources once", () => {
       <UserFeedback id="reports" name="Example" reports={item} />
     </>,
   );
-  expect(page.container.textContent?.split(countReasons.split)).toHaveLength(2);
+  expect(page.container.textContent.split(countReasons.split)).toHaveLength(2);
   expect(gradeNotesMarkdown(gradeCoverage([values]))).toContain(
     "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
   );
