@@ -59,6 +59,7 @@ import {
 } from "../org/context.js";
 import {
   isWorkspaceAppAccessUnavailable,
+  workspaceAppAccessFailure,
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
@@ -744,7 +745,7 @@ async function denyWithoutWorkspaceAppAccess(
   resolvedCaller: ActionRouteResolvedCaller | null,
   resolveOrgId: MountActionRoutesInternalOptions["resolveOrgId"],
 ): Promise<{
-  status: 403 | 503;
+  status: 403 | 500 | 503;
   body: { error: string } & Record<string, unknown>;
 } | null> {
   const workspaceOrgId = resolvedCaller
@@ -776,7 +777,7 @@ async function denyWithoutWorkspaceAppAccess(
       : await checkWorkspaceAccess();
   if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
     return {
-      status: 503,
+      status: workspaceAppAccessFailure(workspaceAppAccess.reason).statusCode,
       body: workspaceAppAccessUnavailableBody(workspaceAppAccess),
     };
   }

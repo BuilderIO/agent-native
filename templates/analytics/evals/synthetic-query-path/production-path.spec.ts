@@ -1958,7 +1958,7 @@ async function runCase(
                   name: "product_category",
                   description: "Synthetic product category.",
                   type: "CATEGORICAL",
-                  queryableGranularities: [],
+                  queryableTimeGranularities: [],
                 },
               ]
             : isMonthlyCreditsCase
@@ -1967,7 +1967,7 @@ async function runCase(
                     name: "synthetic_workspace_id",
                     description: "Synthetic workspace grouping.",
                     type: "CATEGORICAL",
-                    queryableGranularities: [],
+                    queryableTimeGranularities: [],
                   },
                 ]
               : [
@@ -1977,10 +1977,10 @@ async function runCase(
                       ? "Top-level tier of each organization."
                       : "Synthetic organization grouping.",
                     type: "CATEGORICAL",
-                    queryableGranularities: [],
+                    queryableTimeGranularities: [],
                   },
                 ],
-          queryableGranularities: isMonthlyCreditsCase
+          queryableTimeGranularities: isMonthlyCreditsCase
             ? ["MONTH"]
             : ["DAY", "WEEK"],
         };
