@@ -431,7 +431,7 @@ let runGitHubSourceSweep: typeof import("./_github-source-freshness.js").runGitH
 let spaceId: string;
 
 const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: owner }, run);
+  await runWithRequestContext({ userEmail: owner, orgScope: "personal" }, run);
 
 /** The test's clock, which only moves when a test moves it. */
 let clock = Date.now();

@@ -469,6 +469,18 @@ describe("present-design-variants", () => {
         }),
       ]),
     });
+    for (const instructions of [
+      result.nextRequiredAction,
+      result.fallbackInstructions,
+    ]) {
+      expect(instructions).toContain("Use the inline picker if it is visible");
+      expect(instructions).toContain(
+        "share the overview link and screen names in your reply and ask the user to choose one by name",
+      );
+      expect(instructions).toContain(
+        "End this turn without editing or deleting any screens. Only after an explicit choice, delete",
+      );
+    }
     expect(result.nextRequiredAction).toContain("get-design-snapshot");
     expect(result.nextRequiredAction).toContain(
       "delete each unchosen variant screen with delete-file at most once",
@@ -491,6 +503,24 @@ describe("present-design-variants", () => {
       "Do not call generate-design after a variant pick",
     );
     expect(result.nextRequiredAction).toContain("bounded pass");
+    for (const instruction of [
+      firstOption.value,
+      result.nextRequiredAction,
+      result.fallbackInstructions,
+    ]) {
+      expect(instruction).toContain(
+        "Only if edit-design explicitly rejects the first batch and confirms no edits were saved",
+      );
+      expect(instruction).toContain(
+        "get-design-snapshot once more for the same kept fileId",
+      );
+      expect(instruction).toContain(
+        "retry the entire rejected batch once with unique context",
+      );
+      expect(instruction).toContain(
+        "Never repeat cleanup or retry an uncertain write",
+      );
+    }
   });
 
   it("preserves exact prompt dimensions and suppresses generated breakpoints", async () => {

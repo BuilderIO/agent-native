@@ -316,16 +316,8 @@ describe("authenticated recording route loading", () => {
     // Window widened when the screenshot fallback was added to this branch.
     const effect = shareRoute.slice(effectStart, effectStart + 900);
     expect(effect).toContain('if (panelParam === "comments") {');
+    // oracle-change: source-text checks for the fallback panel are replaced by behavior tests of panelWhenCommentsOff and rendered Desktop panel availability.
     expect(effect).toContain("selectCommentsPanel();");
-
-    expect(effect).toContain(
-      'setPanel((current) => (current === "comments" ? fallback : current));',
-    );
-    // ...and a screenshot has no transcript tab either, so its fallback is
-    // the agent rather than a tab that is never rendered for it.
-    expect(effect).toContain(
-      'const fallback = isImageRecording(recording) ? "agent" : "transcript";',
-    );
   });
 
   it("does not re-select comments every time the viewer changes tabs", () => {

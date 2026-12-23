@@ -446,6 +446,12 @@ const messages = {
       "Views, completion, and viewer details are visible to editors of this clip.",
   },
   sharePage: {
+    preparingCopy: "Preparing this clip",
+    preparingCopyMessage: "Playback will start when the clip is ready.",
+    failedCopy: "This clip is unavailable",
+    failedCopyMessage: "Its owner can try again.",
+    preparingForViewers: "Preparing the trimmed video for viewers…",
+    failedForViewers: "The trimmed video couldn’t be prepared for viewers.",
     beingEdited: "Being edited",
     beingEditedMessage:
       "The owner is making changes to this clip. The link will start working again when they have finished.",

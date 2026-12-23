@@ -6,6 +6,7 @@ try {
   const result = await run(args);
   const output = { protocolVersion: 1, state: "ok", ...result };
   if (machine) console.log(JSON.stringify(output));
+  else if (typeof result.brief === "string") console.log(result.brief);
   else if (typeof result.patch === "string") process.stdout.write(result.patch);
   else if (typeof result.help === "string") console.log(result.help);
   else if (result.catalogOrigin && Array.isArray(result.mods))

@@ -168,7 +168,7 @@ Codex 有兩個表面：
 
 - **Agent-Native 程式碼/桌面**在使用者電腦上執行 `codex exec`，並重用
   `codex login status` 報告的本機 Codex CLI 登入。
-- **`ai-sdk-harness:codex`**在底層 Harness 支援時使用 AI SDK Harness 的原生
+- **`ai-sdk-harness:codex`** 在底層 Harness 支援時使用 AI SDK Harness 的原生
   訂閱流程。無需額外設定：憑證保留在主機上，明確的 API 金鑰憑證優先，
   並且不必將本機驗證檔案複製到沙箱即可傳遞產生的驗證。若只使用 AI Gateway，
   請將 `harnessOptions.auth` 設為 `"ai-gateway"`；此模式不會讀取原生訂閱。

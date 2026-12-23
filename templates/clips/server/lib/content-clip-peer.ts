@@ -84,6 +84,7 @@ import {
   recordingUsesSharePassword,
 } from "./recording-page-access.js";
 import { hydrateCommentAuthorNames } from "./user-identities.js";
+import { playerCopy, viewerMessage } from "./viewer-cuts.js";
 
 type Recording = typeof schema.recordings.$inferSelect;
 
@@ -556,6 +557,19 @@ export async function handleContentClipPlayback(
     if (isHeldForRedaction(recording.editsJson, role)) {
       return errorResponse(409, REDACTION_HOLD_MESSAGE, "redaction_pending");
     }
+    const copy = await playerCopy(
+      recording.id,
+      recording.editsJson,
+      ["owner", "admin", "editor"].includes(String(role)),
+      recording.ownerEmail,
+    );
+    if (copy.blocked)
+      return errorResponse(
+        409,
+        viewerMessage(copy.state === "preparing" ? "preparing" : "failed"),
+        "viewer_copy_unavailable",
+      );
+    const media = copy.media(recording);
     const grant = signContentPlaybackGrant({
       recordingId: recording.id,
       bindingId: binding?.id ?? null,
@@ -575,17 +589,17 @@ export async function handleContentClipPlayback(
         title: recording.title.slice(0, CONTENT_CLIP_RECORDING_TITLE_CHARS),
         kind: recording.kind,
         status: recording.status,
-        durationMs: recording.durationMs,
+        durationMs: copy.time(recording.durationMs),
         width: recording.width,
         height: recording.height,
         enableComments: Boolean(recording.enableComments),
-        embedProvider: recordingEmbedProvider(recording),
+        embedProvider: recordingEmbedProvider(media),
       },
       playback: {
         videoUrl: playable(
-          resolvePlayerVideoUrl(recording, { proxyRemoteMedia: true }),
+          resolvePlayerVideoUrl(media, { proxyRemoteMedia: true }),
         ),
-        posterUrl: playable(resolvePlayerThumbnailUrl(recording)),
+        posterUrl: playable(resolvePlayerThumbnailUrl(media)),
         expiresAt: grant.expiresAt,
       },
       viewer: {
