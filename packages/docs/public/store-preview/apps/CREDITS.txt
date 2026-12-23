@@ -117,8 +117,7 @@ Readest (AGPL-3.0), Meditations by Marcus Aurelius, public-domain work
 https://web.readest.com/
 https://github.com/readest/readest/blob/29ef99a38f244b461dc8e11a14b14b5e37572e8c/apps/readest-app/src-tauri/icons/icon.png
 
-drawDB (AGPL-3.0), upstream example schema
-https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/drawdb.png
+drawDB (AGPL-3.0)
 https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/src/assets/icon-dark.png
 
 Sculta (GPL-3.0-or-later), original flange example in the hosted workbench at https://sculta.org/
@@ -144,7 +143,7 @@ T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
 OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
-Mermaid Live, Graphviz Online, StackEdit and SVG-Edit show editor examples.
+Mermaid Live and Graphviz Online show editor examples we made ourselves (our own test pictures, Dec 23, 2026). drawDB shows an example schema we made ourselves (our own test picture, Dec 23, 2026). StackEdit and SVG-Edit show editor examples.
 ArtCraft shows a torus in an empty hosted project. FontCraft shows local type samples.
 JS Paint includes an original poster. JSON Crack includes a fruit diagram.
 T3 https://github.com/pingdotgg/t3code

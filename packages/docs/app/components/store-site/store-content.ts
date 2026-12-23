@@ -781,7 +781,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1200, 750],
   ],
   designcraft: [[1600, 1000]],
-  drawdb: [[1918, 911]],
+  drawdb: [[1918, 911, "28fd662774fd"]],
   effectcraft: [
     [2400, 1457],
     [2400, 1457],
@@ -810,8 +810,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1588, 996],
   ],
   graphviz: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "8cbc800a2598"],
+    [2880, 1800, "75b6077aa065"],
   ],
   gridcraft: [
     [2000, 1250],
@@ -870,8 +870,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   memos: [[1448, 1086]],
   mermaid: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "f7006a73aa4a"],
+    [2880, 1800, "45436e167cdf"],
   ],
   musescore: [
     [1600, 1000],
