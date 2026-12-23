@@ -322,7 +322,7 @@ export function leaseLossContinuationFiles(
       (custom?.submittedRunId ?? custom?.submittedTurnId) === runId
     );
   });
-  const [prompt] = prompts;
+  const prompt = prompts.at(0);
   if (!prompt || prompts.length !== 1) return undefined;
   const custom = metadataRecord(prompt.metadata?.custom);
   if (custom?.agentNativeRetryAttachmentsUnavailable === true) return undefined;
@@ -341,7 +341,6 @@ export function leaseLossContinuationFiles(
       return undefined;
     files.push(stored);
   }
-  // Optimized request images are not a separate continuation payload.
   const images = custom?.agentNativeRetryRequestAttachments;
   if (images !== undefined) {
     if (!Array.isArray(images)) return undefined;
@@ -5638,7 +5637,6 @@ export class AgentKitClient implements AgentKitController {
       current.runs[terminalEvent.runId]?.error?.code ===
         "aborted_execution_lease_lost"
     ) {
-      // Retain the confirmed association before terminal cleanup drops the live map.
       const messages = current.messages.map((message) => {
         if (message.id !== submittedId || message.role !== "user")
           return message;

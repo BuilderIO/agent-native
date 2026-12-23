@@ -5042,6 +5042,15 @@ describe("createAgentNativeAgentKitTransport", () => {
                 },
               },
             },
+            {
+              id: "no-reference",
+              role: "user",
+              parts: [
+                { type: "text", text: "Read the file" },
+                { type: "file", name: "missing.txt" },
+              ],
+              metadata: { custom: { submittedRunId: "run-missing" } },
+            },
           ],
         },
       });
@@ -5049,6 +5058,12 @@ describe("createAgentNativeAgentKitTransport", () => {
       expect(reloaded?.messages[0]?.metadata).toEqual({
         custom: {
           submittedRunId: "run-original",
+          agentNativeRetryAttachmentsUnavailable: true,
+        },
+      });
+      expect(reloaded?.messages[1]?.metadata).toEqual({
+        custom: {
+          submittedRunId: "run-missing",
           agentNativeRetryAttachmentsUnavailable: true,
         },
       });

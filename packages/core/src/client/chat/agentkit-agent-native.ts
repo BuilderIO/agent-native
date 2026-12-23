@@ -2794,7 +2794,7 @@ function persistedMessageMetadata(
     message.parts.some((part) => {
       if (part.type !== "file") return false;
       const stored = persistableFilePart(part);
-      return !stored.url && !stored.fileId;
+      return !stored.url && !stored.fileId && !stored.omitted;
     });
   const keptCustom = {
     ...refusedCustom,
