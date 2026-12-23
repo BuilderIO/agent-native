@@ -452,10 +452,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "ranked apps that need a file test",
   );
   expect(view.container.textContent).not.toContain("Scores marked “so far”");
-  expect(value("GridCraft")).toBeCloseTo(30, 0);
+  // oracle-change: GridCraft’s Excel file grade is gone, so MarkText’s 7 of 20 checks the value.
+  expect(value("MarkText")).toBeCloseTo(35, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
-  for (const app of ["FigCraft", "FilmCraft", "Brave"])
+  for (const app of ["GridCraft", "FigCraft", "FilmCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
