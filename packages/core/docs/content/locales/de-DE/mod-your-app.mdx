@@ -104,7 +104,7 @@ git -C my-app-with-mods switch --detach BRANCH
 Mods werden nicht automatisch auf eine neue Version übertragen. Gehen Sie von der neuen Version aus und fügen Sie die Mods erneut hinzu.
 
 - **Für eine neue Kopie** klonen Sie die neue Version und führen wie in Schritt 3 `add` aus.
-- **In einer Kopie mit Mods** rufen Sie die neue Version mit einem Pull ab. `status` endet dann mit Exit-Code `3`, weil sich die App seit dem Hinzufügen der Mods geändert hat. Erstellen Sie dort einen Branch und fügen Sie jeden Mod erneut hinzu.
+- **In einer Kopie mit Mods** rufen Sie die neue Version mit einem Pull ab. `npx an-mod@latest status --repo ./my-app-copy` endet dann mit Exit-Code `3`, weil sich die App seit dem Hinzufügen der Mods geändert hat. Erstellen Sie dort einen Branch und fügen Sie jeden Mod erneut hinzu.
 
 ```bash
 git -C my-app-copy switch -c updated

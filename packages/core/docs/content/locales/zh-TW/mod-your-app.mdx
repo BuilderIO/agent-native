@@ -100,7 +100,7 @@ git -C my-app-with-mods switch --detach BRANCH
 模組不會自動移轉至新版本。請以新版本為基礎，重新加入模組。
 
 - **使用新副本時**，請複製新版本，依照步驟 3 執行 `add`。
-- **使用已有模組的副本時**，請先提取新版本。由於應用程式在加入模組後有所變更，`status` 會以結束代碼 `3` 停止執行。請在這裡建立分支，重新加入所有模組。
+- **使用已有模組的副本時**，請先提取新版本。由於應用程式在加入模組後有所變更，`npx an-mod@latest status --repo ./my-app-copy` 會以結束代碼 `3` 停止執行。請在這裡建立分支，重新加入所有模組。
 
 ```bash
 git -C my-app-copy switch -c updated

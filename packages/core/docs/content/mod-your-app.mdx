@@ -103,7 +103,7 @@ git -C my-app-with-mods switch --detach BRANCH
 Mods don't move to a new version on their own. Start from the new version and add them again.
 
 - **In a fresh copy,** clone the new version and run `add` as in step 3.
-- **In a copy that already has mods,** pull the new version. `status` then stops with exit code `3`, because the app has changed since you added the mods. Make a branch there and add every mod again.
+- **In a copy that already has mods,** pull the new version. `npx an-mod@latest status --repo ./my-app-copy` then stops with exit code `3`, because the app has changed since you added the mods. Make a branch there and add every mod again.
 
 ```bash
 git -C my-app-copy switch -c updated
