@@ -5080,7 +5080,8 @@ function reportRuntimeConfigDiagnostics(
   if (report.issues.length === 0) return;
 
   const required = new Set<string>();
-  const warnings = new Set<string>();
+  const warnings = new Map<string, string>();
+  let localDatabase: string | undefined;
   const missingWorkspaceSecret = report.issues.some(
     (issue) => issue.code === "missing-a2a-secret",
   );
@@ -5095,6 +5096,8 @@ function reportRuntimeConfigDiagnostics(
         required.add("DATABASE_URL");
         break;
       case "local-database-in-production":
+        localDatabase = issue.envKeys[0];
+        break;
       case "missing-required-env":
         for (const name of issue.envKeys) required.add(name);
         break;
@@ -5103,7 +5106,14 @@ function reportRuntimeConfigDiagnostics(
       case "missing-a2a-secret":
       case "weak-auth-secret":
       case "weak-a2a-secret":
-        for (const name of issue.envKeys) warnings.add(name);
+        for (const name of issue.envKeys) {
+          warnings.set(
+            name,
+            issue.title.includes(name)
+              ? `${issue.title}.`
+              : `${issue.title} (${name}).`,
+          );
+        }
     }
   }
   for (const name of required) warnings.delete(name);
@@ -5111,13 +5121,14 @@ function reportRuntimeConfigDiagnostics(
   const fail =
     context.isBuild &&
     appConfig.diagnostics?.failOnBuild === true &&
-    required.size > 0;
+    (required.size > 0 || localDatabase !== undefined);
   const message = [
     fail
       ? "[agent-native] Production build failed."
       : "[agent-native] Warning.",
     required.size && `Set ${[...required].join(", ")} before deployment.`,
-    warnings.size && `Check ${[...warnings].join(", ")}.`,
+    localDatabase && `Point ${localDatabase} to a hosted PostgreSQL database.`,
+    ...warnings.values(),
     fail &&
       "If your host supplies settings at startup, set diagnostics.failOnBuild to false in agent-native.json.",
     "https://www.agent-native.com/docs/deployment",

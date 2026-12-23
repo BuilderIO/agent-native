@@ -116,7 +116,7 @@ describe("production build settings", () => {
     vi.stubEnv("DATABASE_URL", database);
     await buildApp();
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Check A2A_SECRET. ${docs}`,
+      `[agent-native] Warning. The workspace runtime needs A2A_SECRET. ${docs}`,
     );
   });
 
@@ -164,24 +164,42 @@ describe("production build settings", () => {
     vi.stubEnv("A2A_SECRET", "fictional-example");
     await buildApp();
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Check AUTH_DISABLED, A2A_SECRET. ${docs}`,
+      `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). A2A_SECRET is too short. ${docs}`,
+    );
+  });
+
+  it("rejects a local app database even when a shared hosted database is set", async () => {
+    vi.stubEnv("APP_NAME", "my-app");
+    vi.stubEnv("MY_APP_DATABASE_URL", "pglite:example-path");
+    vi.stubEnv("DATABASE_URL", database);
+    vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+    await expect(buildApp()).rejects.toThrow(
+      new Error(
+        `[agent-native] Production build failed. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${optOut} ${docs}`,
+      ),
+    );
+    vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "false");
+    await buildApp();
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+      `[agent-native] Warning. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${docs}`,
     );
   });
 
   it("reports only names for local databases, weak secrets and invalid auth URLs", async () => {
+    vi.stubEnv("AUTH_DISABLED", "true");
     vi.stubEnv("BETTER_AUTH_SECRET", "fictional-example");
     vi.stubEnv("APP_URL", "invalid-example");
     vi.stubEnv("DATABASE_URL", "pglite:example-path");
     await expect(buildApp()).rejects.toThrow(
       new Error(
-        `[agent-native] Production build failed. Set DATABASE_URL before deployment. Check BETTER_AUTH_SECRET, APP_URL. ${optOut} ${docs}`,
+        `[agent-native] Production build failed. Point DATABASE_URL to a hosted PostgreSQL database. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${optOut} ${docs}`,
       ),
     );
     vi.stubEnv("DATABASE_URL", undefined);
     vi.stubEnv("NETLIFY_DATABASE_URL", database);
     await buildApp();
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Check BETTER_AUTH_SECRET, APP_URL. ${docs}`,
+      `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${docs}`,
     );
   });
 });
