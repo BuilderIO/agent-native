@@ -136,7 +136,7 @@ export const photocraft: AppGuide = {
       },
       " and ",
       {
-        text: "slow editing fixed by changing settings",
+        text: "slow menus and level adjustments in version 0.24.6",
         href: "https://github.com/storytold/photocraft/issues/24688",
       },
       ". We haven’t reproduced them ourselves.",
