@@ -1867,6 +1867,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing enough Premiere Pro timelines in FilmCraft to show a result.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -1884,6 +1889,11 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
+        status: "Not tested",
+      },
       Overall: {
         sentence:
           "We’re still checking its files. The result could change its Overall score a lot.",
