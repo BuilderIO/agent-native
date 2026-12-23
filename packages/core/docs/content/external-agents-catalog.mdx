@@ -93,7 +93,7 @@ By default every connected agent sees a small, curated catalog (~20–30 tools v
 - **Builtin cross-app tools** — `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** is always present for discovery. It searches the tools the connection is served: the listed ones, and `mcpTool: "search"` actions it marks `callWith: "call-tool"`. An action outside them isn't callable on this connection, so the search names it under `notServed` instead, as described below.
 
-Tools outside the list — for example `db-exec`, `seed-*`, browser-session tools, and context-xray tools — are not advertised, and calls to them are rejected with "Unknown tool" unless the caller has opted into the full catalog. This keeps each connected agent's context window small and removes footguns that are only safe for single-tenant local development.
+Tools outside the list — for example `db-exec`, `seed-*`, browser-session tools, and context-xray tools — are not advertised, and calls to them are rejected with "Unknown tool". Neither the full catalog nor `connectorCatalog` exposes them. This keeps each connected agent's context window small and removes footguns that are only safe for single-tenant local development.
 
 To see what a catalog costs a connected model, `packages/core/src/mcp/tools-list-size.perf.spec.ts` builds every first-party app's default production catalog and counts its `tools/list` result with Anthropic's tokenizer, once for a read-only connection and once for read and write. It prints a table with each app's tool count, total tokens, the tokens its own tools take and its largest tool. Run it with `pnpm --filter @agent-native/core exec vitest run src/mcp/tools-list-size.perf.spec.ts`; CI skips it, like the other `*.perf.spec.ts` files.
 
@@ -134,7 +134,7 @@ The policy is authenticated, not anonymous. MCP OAuth/connect identity is still 
 
 Generic core `db-schema` and `db-query` are intentionally **not** automatic external reads. They remain available to the in-app agent through the normal scoped SQL path, but broad schema/SQL access is too powerful to infer from read-only metadata alone. If an app needs direct external querying, expose an app-owned GET action with its own access checks and bounded query contract, or add an explicit app-level table/column allow-list with row, byte, timeout, and audit limits. `db-exec` and `db-patch` remain outside the automatic surface.
 
-This is a hard, name-based exclusion, not just a metadata omission: generic database/seed/browser-session/Context X-Ray tools are never auto-exposed even if a future change accidentally annotates one with the full authenticated-read flag set — they always require an explicit `connectorCatalog` entry.
+This is a hard, name-based exclusion, not just a metadata omission: generic database/seed/browser-session/Context X-Ray tools are never auto-exposed even if a future change accidentally annotates one with the full authenticated-read flag set. Adding their names to `connectorCatalog` doesn't expose them either.
 
 #### Identity and authorization
 

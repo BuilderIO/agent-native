@@ -1,0 +1,133 @@
+---
+title: "为自己开发的应用添加模组"
+description: "把对自建应用的改动保存为模组。你可以将它添加到其他副本、撤销改动，或在应用更新后重新添加。"
+---
+
+# 为自己开发的应用添加模组 {#mod-your-own-app}
+
+模组把对应用代码的一项改动保存成一个小包。你可以将它添加到应用的其他副本，随时移除，或与其他模组叠加使用。用 Agent-Native 开发的应用即使没有上架 Store，也能使用模组。
+
+<Callout tone="info">
+  **在找扩展功能吗**？扩展功能已弃用，请勿用于新项目。已有的扩展仍可正常使用。如果你有应用的源代码，请直接修改代码，再将改动保存为模组。
+</Callout>
+
+## 准备工作 {#requirements}
+
+- **应用代码副本**。在电脑上把代码放在 Git 仓库中。添加模组的人也需要一份副本。
+- **应用的 GitHub 地址**。保存模组前，将它设为 `origin`。要添加模组的每个副本都必须将同一地址设为 `origin` 或 `upstream`。
+- **Node.js 22.18 或更高版本**。每一步都可以用 [`an-mod` 命令](/docs/mod-cli/)执行，也可以交给编程智能体。
+
+<Callout tone="info">
+  目前还不能在托管的应用内直接添加模组。Agent-Native Desktop 也无法为 Store
+  以外的应用安装模组，所以请用命令行为自己的应用添加模组。
+</Callout>
+
+以下示例会为用 [Chat 模板](/docs/template-chat)创建的 `my-app` 应用添加单词计数器。
+
+## 1. 修改应用 {#make}
+
+先提交手头的改动，再检查应用的 GitHub 地址。
+
+```bash
+git remote get-url origin
+```
+
+如果还没设置，请用 `git remote add origin https://github.com/YOUR-NAME/my-app.git` 添加。
+
+接下来，请编程智能体做一项改动。
+
+> 在 `actions/count-words.ts` 中创建 `count-words` 操作。在首页添加一个文本输入框和一个“统计单词数”按钮，并在该页显示操作结果。
+
+在运行中的应用里试一下，先别提交改动。
+
+新应用自带 `AGENTS.md` 文件和技能，帮助编程智能体了解应用的构建方式。把功能实现为[操作](/docs/actions-overview)后，一个模组就能同时添加按钮和智能体工具。
+
+## 2. 保存为模组 {#save}
+
+在应用文件夹中运行以下命令。Git 在暂存新文件后才将其纳入差异，因此请先添加新文件。
+
+```bash
+git add actions/count-words.ts
+git diff HEAD --stat
+npx an-mod@latest init count-words --base HEAD
+```
+
+确认列表中包含所有改过的文件。模组已保存在 `.agent-native/mods/count-words/` 中。按照[创建并发布模组](/docs/mod-cli-publish/#package)的说明，在其中的 `mod.json` 里填写 `title`、`summary`、`description`、`author` 和 `metadata.intent`，然后验证模组。
+
+```bash
+npx an-mod@latest validate .agent-native/mods/count-words
+```
+
+## 3. 添加到未修改的副本 {#add}
+
+把应用克隆到另一个文件夹。如果是从电脑上的文件夹克隆的，请重新设置 GitHub 地址，使用第 1 步中的地址。
+
+```bash
+cd ..
+git clone my-app my-app-copy
+git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` 将结果保存到单独的本地分支，保留 `my-app-copy` 中的文件不变，并输出分支名。要运行已应用模组的版本，请在另一个文件夹中打开该分支。将 `BRANCH` 替换为刚才看到的分支名。
+
+```bash
+git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
+```
+
+在 `my-app-with-mods` 中安装依赖包，照常启动应用。接下来，在包含 `my-app` 和 `my-app-copy` 的父文件夹中另开一个终端。
+
+要分享模组，把模组文件夹交给对方即可。对方可以对自己的应用代码副本运行相同的 `add` 命令。
+
+## 4. 撤销改动 {#undo}
+
+`remove` 只移除一个模组，保留其他模组。正在运行应用的文件夹不会自动更新，请切换到新的结果，确认单词计数器已消失。`BRANCH` 与第 3 步中的名称相同。
+
+```bash
+npx an-mod@latest remove count-words --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+`rollback` 会撤销上一步的全部操作。紧接着 `remove` 运行就能恢复刚移除的模组。
+
+```bash
+npx an-mod@latest rollback --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+## 5. 更新应用 {#update}
+
+模组不会自动迁移到新版本。请以新版本为基础，重新添加模组。
+
+- **使用新副本时**，克隆新版本，按第 3 步运行 `add`。
+- **使用已有模组的副本时**，先拉取新版本。由于应用在添加模组后发生了变化，`status` 会以退出码 `3` 停止运行。在这里新建分支，重新添加所有模组。
+
+```bash
+git -C my-app-copy switch -c updated
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` 成功后会输出新分支的名称。在测试文件夹中打开这个分支，安装有变动的依赖包，重启应用并试用。
+
+```bash
+git -C my-app-with-mods switch --detach NEW-BRANCH
+```
+
+### 模组无法再应用时 {#conflicts}
+
+如果更新和模组修改了相同的代码行，`add` 会以退出码 `4` 停止运行，并保存一个修复文件夹。提示信息会显示文件夹路径和操作 ID。
+
+1. 在修复文件夹中打开列出的文件。保留双方的改动，删除冲突标记。也可以交给编程智能体处理。
+2. 将 `OPERATION` 替换为操作 ID，运行以下两条命令。看到 `verified` 后再提交。
+3. 和之前一样，在测试文件夹中打开 `--commit` 输出的分支，试用这两项功能。
+
+```bash
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
+```
+
+## 后续步骤 {#next-steps}
+
+- [查找并堆叠模组](/docs/mod-cli-stack/)详细介绍了计划、堆叠和修复。
+- [Mod CLI 参考](/docs/mod-cli-reference/)列出了所有命令和退出码。
+- [用模组自定义应用](/docs/mods/)介绍了 Store 中的应用。

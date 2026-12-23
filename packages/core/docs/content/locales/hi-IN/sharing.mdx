@@ -102,7 +102,6 @@ description: "फ़्रेमवर्क में निर्मित प
 - **फ़ॉर्म** — फॉर्म परिभाषाएँ
 - **कैलेंडर** — ईवेंट और बुकिंग लिंक
 - **एनालिटिक्स** - dashboards, saved analyses, and tokenized session replays
-- **एक्सटेंशन** — सैंडबॉक्स्ड मिनी-ऐप्स ([Extensions](/docs/extensions#sharing) देखें)
 
 इनमें से हर एक समान `ownableColumns()` स्कीमा हेल्पर, समान `share-resource` क्रिया और समान `<ShareButton>` UI का उपयोग करता है। एक टेम्प्लेट से दूसरे टेम्प्लेट पर जाएं और शेयर डायलॉग समान दिखता है।
 
@@ -337,20 +336,20 @@ registerShareableResource({
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` किसी भी कॉलर - एजेंट या UI - को संसाधन की दृश्यता को `public` पर सेट करने से रोकता है। `requireOrgMemberForUserShares: true` संसाधन स्वामी के संगठन के बाहर के ईमेल पतों पर व्यक्तिगत उपयोगकर्ता अनुदान को अस्वीकार करता है। एक्सटेंशन दोनों सेट करते हैं: एक एक्सटेंशन का HTML एक iframe के अंदर चलता है जो actions और DB को _viewer_ कहता है, इसलिए सार्वजनिक पहुंच दर्शक के क्रेडेंशियल के साथ मनमाना कोड होगा।
+`allowPublic: false` किसी भी कॉलर - एजेंट या UI - को संसाधन की दृश्यता को `public` पर सेट करने से रोकता है। `requireOrgMemberForUserShares: true` संसाधन स्वामी के संगठन के बाहर के ईमेल पतों पर व्यक्तिगत उपयोगकर्ता अनुदान को अस्वीकार करता है। [डेटा प्रोग्राम](/docs/data-programs) में दोनों विकल्प सेट हैं। कोड दर्शक के क्रेडेंशियल से चलता है, इसलिए सार्वजनिक होने पर कोई भी इसे अपनी पहचान से चला सकेगा।
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+डेटा प्रोग्राम जैसे कोड चलाने वाले या अधिक भरोसे की ज़रूरत वाले संसाधनों के लिए `allowPublic: false` और `requireOrgMemberForUserShares: true` सेट करें। वरना सार्वजनिक रूप से साझा करने पर दर्शक के क्रेडेंशियल से मनमाना कोड चल सकता है।
 
 </Callout>
 
@@ -364,7 +363,6 @@ For resources that execute code or carry elevated trust (like extensions), set `
 
 - [**सुरक्षा — डेटा स्कोपिंग**](/docs/security#data-scoping) — एक्सेस-फ़िल्टर और स्वामित्व मॉडल जिस पर साझाकरण आधारित है
 - [**प्रमाणीकरण**](/docs/authentication) — सत्र, संगठन और अनुरोध संदर्भ में पहचान का प्रवाह
-- [**Extensions**](/docs/extensions#sharing) — सैंडबॉक्स किए गए मिनी-ऐप सतह में साझाकरण
 - [**टेम्पलेट बनाना**](/docs/creating-templates) — नए टेम्पलेट की स्कीमा में `ownableColumns` जोड़ना
 
 ## साझा चैट इतिहास

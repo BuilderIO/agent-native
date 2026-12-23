@@ -1,7 +1,7 @@
 ---
 title: "Generative UI"
 description: "Let the agent generate sandboxed interactive UI inline in chat for one turn."
-search: "generative UI inline extension render-inline-extension sandboxed Alpine Tailwind slotContext sendToAgentChat agentNative.chat.send agentNative.ui.output"
+search: "generative UI inline controls render-inline-extension sandboxed Alpine Tailwind slotContext sendToAgentChat agentNative.chat.send agentNative.ui.output"
 ---
 
 # Generative UI
@@ -26,8 +26,8 @@ app only through scoped helper functions. When people need the same control
 again, add it to the app's code. If the app isn't yours alone, you can save that
 change as [a mod](/docs/mod-your-app).
 
-Generative UI is off by default. Turn it on for the agent in
-`server/plugins/agent-chat.ts`:
+Generative UI is off by default. One switch in `server/plugins/agent-chat.ts`
+turns it on:
 
 ```ts filename="server/plugins/agent-chat.ts"
 export default createAgentChatPlugin({
@@ -35,7 +35,11 @@ export default createAgentChatPlugin({
 });
 ```
 
-<Diagram id="doc-block-1fq3zwu" title="Generated UI in chat" summary="The agent chooses a lifetime, returns the generated HTML, and chat shows it in a sandboxed frame.">
+The same switch lets the agent create, change and delete saved extensions. Those
+are deprecated, so don't use them for new work. Turn it on only if you accept
+both.
+
+<Diagram id="doc-block-1fq3zwu" title="Generated UI in chat" summary="The agent writes the HTML, and chat shows it in a sandboxed frame.">
 
 ```html
 <div class="diagram-generative-ui">
@@ -47,10 +51,6 @@ export default createAgentChatPlugin({
   <div class="diagram-panel">
     <span class="diagram-pill accent">Agent</span
     ><small class="diagram-muted">writes Alpine + Tailwind</small>
-    <div class="diagram-row">
-      <span class="diagram-pill">transient</span
-      ><span class="diagram-pill">persisted</span>
-    </div>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-card" data-rough>
@@ -74,11 +74,6 @@ export default createAgentChatPlugin({
   gap: 7px;
   padding: 14px 16px;
   min-width: 180px;
-}
-.diagram-generative-ui .diagram-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
 }
 .diagram-generative-ui .diagram-arrow {
   font-size: 22px;

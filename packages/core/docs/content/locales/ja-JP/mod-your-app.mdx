@@ -1,0 +1,136 @@
+---
+title: "自作アプリに Mod を追加する"
+description: "自作アプリの変更を Mod として保存します。別のコピーに適用したり、元に戻したり、更新後に再適用したりできます。"
+---
+
+# 自作アプリに Mod を追加する {#mod-your-own-app}
+
+Mod はアプリのコードに加えた変更を 1 つの小さなパッケージにまとめたものです。アプリの別のコピーに追加したり、取り外したり、ほかの Mod と組み合わせたりできます。Agent-Native で作ったアプリなら、Store に登録していなくても使えます。
+
+<Callout tone="info">
+  **拡張機能をお探しですか**？
+  拡張機能は非推奨です。既存のものは引き続き動作しますが、新規開発には使わないでください。アプリのコードが手元にあれば、そこに変更を加えて
+  Mod として保存してください。
+</Callout>
+
+## 必要なもの {#requirements}
+
+- **アプリのコードのコピー**を手元のコンピューターの Git リポジトリに用意します。Mod を追加する人にも必要です。
+- **アプリの GitHub URL** を Mod の保存前に `origin` に設定します。Mod を追加するすべてのコピーで、同じ URL を `origin` または `upstream` に設定してください。
+- **Node.js 22.18 以降**を使います。各手順は [`an-mod` コマンド](/docs/mod-cli/) で実行します。コーディングエージェントに任せることもできます。
+
+<Callout tone="info">
+  ホスティングされているアプリの中から直接 Mod
+  を追加することはまだできません。Agent-Native Desktop も Store 以外のアプリには
+  Mod をインストールできないため、自作アプリにはコマンドラインを使ってください。
+</Callout>
+
+ここでは [Chat テンプレート](/docs/template-chat) で作った `my-app` というアプリに単語数カウンターを追加します。
+
+## 1. 変更を加える {#make}
+
+まず作業中の変更をコミットし、アプリの GitHub URL を確認します。
+
+```bash
+git remote get-url origin
+```
+
+未設定なら `git remote add origin https://github.com/YOUR-NAME/my-app.git` で追加します。
+
+次に、コーディングエージェントに変更を 1 つ依頼します。
+
+> `actions/count-words.ts` に `count-words` アクションを作成してください。ホームページにテキスト入力欄と「単語数を数える」ボタンを追加し、アクションの結果をそこに表示してください。
+
+アプリを起動して動作を確認します。変更はまだコミットしないでください。
+
+新しいアプリには、構成をコーディングエージェントに伝える `AGENTS.md` ファイルとスキルが含まれています。機能を[アクション](/docs/actions-overview)として実装すると、ボタンとエージェント用のツールを 1 つの Mod でまとめて追加できます。
+
+## 2. Mod として保存する {#save}
+
+アプリのフォルダーで次のコマンドを実行します。新規ファイルはステージするまで Git の差分に含まれないので、先に追加します。
+
+```bash
+git add actions/count-words.ts
+git diff HEAD --stat
+npx an-mod@latest init count-words --base HEAD
+```
+
+変更したファイルがすべて一覧にあることを確認します。Mod は `.agent-native/mods/count-words/` に保存されています。[Mod を作成して公開する](/docs/mod-cli-publish/#package)に従い、その中の `mod.json` に `title`、`summary`、`description`、`author`、`metadata.intent` を入力してから検証します。
+
+```bash
+npx an-mod@latest validate .agent-native/mods/count-words
+```
+
+## 3. 変更のないコピーに追加する {#add}
+
+別のフォルダーにアプリをクローンします。手元のフォルダーからクローンした場合は、手順 1 の GitHub URL を再設定します。
+
+```bash
+cd ..
+git clone my-app my-app-copy
+git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` は結果を専用のローカルブランチに保存し、`my-app-copy` 内のファイルはそのままにして、ブランチ名を出力します。Mod を適用したアプリを実行するには、別のフォルダーでそのブランチを開きます。`BRANCH` を表示された名前に置き換えてください。
+
+```bash
+git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
+```
+
+`my-app-with-mods` でパッケージをインストールし、いつもどおりアプリを起動します。以降の操作には、`my-app` と `my-app-copy` が入っているフォルダーで別のターミナルを開きます。
+
+共有するには Mod のフォルダーを相手に渡します。受け取った人は自分のアプリのコードのコピーに対して同じ `add` コマンドを実行します。
+
+## 4. 元に戻す {#undo}
+
+`remove` は指定した Mod だけを削除し、ほかの Mod は残します。実行中のアプリのフォルダーは自動で切り替わらないので、新しい結果に切り替え、単語数カウンターが消えたことを確認します。`BRANCH` は手順 3 と同じ名前です。
+
+```bash
+npx an-mod@latest remove count-words --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+`rollback` は直前の操作全体を取り消します。`remove` の直後に実行すると Mod が復元されます。
+
+```bash
+npx an-mod@latest rollback --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+## 5. アプリを更新する {#update}
+
+Mod は新しいバージョンに自動では引き継がれません。新しいバージョンをベースにもう一度追加します。
+
+- **新しいコピーを使う場合**は、新しいバージョンをクローンし、手順 3 と同様に `add` を実行します。
+- **すでに Mod があるコピーを使う場合**は、新しいバージョンをプルします。Mod の追加後にアプリが変わったため、`status` は終了コード `3` で停止します。そこでブランチを作り、すべての Mod を追加し直します。
+
+```bash
+git -C my-app-copy switch -c updated
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` が成功すると新しいブランチ名が表示されます。テスト用フォルダーでそのブランチを開き、変更のあったパッケージをインストールしてアプリを再起動し、動作を確認します。
+
+```bash
+git -C my-app-with-mods switch --detach NEW-BRANCH
+```
+
+### Mod が適用できなくなった場合 {#conflicts}
+
+更新で Mod と同じ行が変更されると、`add` は終了コード `4` で停止し、修復用フォルダーを保存します。メッセージにフォルダーと操作 ID が表示されます。
+
+1. 修復用フォルダーで一覧にあるファイルを開き、両方の変更を残して競合マーカーを削除します。コーディングエージェントに依頼しても構いません。
+2. `OPERATION` を操作 ID に置き換え、次の 2 つのコマンドを実行します。`verified` が表示されてからコミットしてください。
+3. 先ほどと同様に、`--commit` が出力したブランチをテスト用フォルダーで開き、両方の機能を試します。
+
+```bash
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
+```
+
+## 次のステップ {#next-steps}
+
+- [Mod を探してスタックする](/docs/mod-cli-stack/)では、プラン、スタック、修復について詳しく説明しています。
+- [Mod CLI リファレンス](/docs/mod-cli-reference/)には、すべてのコマンドと終了コードが載っています。
+- [Mod でアプリをカスタマイズする](/docs/mods/)では、Store のアプリを扱います。

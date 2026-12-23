@@ -424,6 +424,11 @@ fill and hug sizing, min and max sizes, auto-fit grid columns), not through
 per-width overrides. Device frames and resized screens preview that one
 document at other widths.
 
+When the agent edits a design, it calls `view-screen` first to read the current
+selection. `apply-visual-edit` changes an element's text, style, classes or
+position. `update-design` moves an existing screen with `dataOperations` on
+`canvasFrames`. `generate-design` takes `canvasFrames` to place new screens.
+
 ## Routes reference
 
 <FileTree
