@@ -75,7 +75,7 @@ export const designcraft: AppGuide = {
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
   feedback:
-    "DesignCraft has grades for features and development. Speed, compatibility and user feedback aren't graded yet, so there's no overall grade.",
+    "DesignCraft has grades for features and development. Compatibility isn't graded yet, so there's no overall grade. Speed and user feedback aren't graded either.",
   original: "indesign",
   studies: {},
   stories: [

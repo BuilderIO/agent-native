@@ -357,8 +357,7 @@ it("leads the Figma guide with FigCraft, its mods and everyone’s price", async
 
 it.each([
   "photoshop",
-  // oracle-change: Acrobat, Word, Lightroom and Figma now bring their own checked page files, without the old exercise.
-  "illustrator",
+  // oracle-change: Acrobat, Word, Lightroom, Figma and Illustrator now bring their own checked page files, without the old exercise.
   // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",

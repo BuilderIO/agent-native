@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
   lead: "A slow website often comes down to a few heavy pictures. TinyPNG shrinks them with one drag and nothing to set. Squoosh asks you to look, one picture at a time, and never sends that picture anywhere. **One decides how far to shrink each picture. The other gives you control and keeps your pictures private.**",
+  overview:
+    "TinyPNG takes up to 20 pictures in one drag, and there’s nothing to set. Squoosh opens one at a time and shows the original beside the smaller copy while you change the settings. **With Squoosh, your picture never leaves your computer. TinyPNG can keep it on its servers for up to 48 hours.**",
   original: {
     intro:
       "A website that shrinks a batch of pictures for you, with nothing to set.",
