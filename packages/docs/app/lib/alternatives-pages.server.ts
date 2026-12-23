@@ -135,6 +135,12 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     const timed = names.filter((name) =>
       trial.runs.some(({ app }) => app === name),
     );
+    lines.push(
+      ...timed.flatMap((name) => {
+        const note = trial.gradeNotes?.[name];
+        return note ? [note, ""] : [];
+      }),
+    );
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
