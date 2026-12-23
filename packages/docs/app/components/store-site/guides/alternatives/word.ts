@@ -192,7 +192,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "If page breaks matter, check the final layout in the app your reader will use. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
+            a: "If page breaks matter, check the final layout in the app your reader will use. To keep the pages fixed, send a PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
             sources: [
               [
                 "WordCraft’s documentation",

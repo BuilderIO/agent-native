@@ -20,7 +20,7 @@ const questions: Partial<Record<string, Question[]>> = {
   word: [
     [
       "Can I send a WordCraft document to someone who uses Word?",
-      "**Save a copy as a DOCX.** Ask your recipient to check the layout before you rely on it. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
+      "**Send a test copy first.** WordCraft saves .docx files, but we haven’t finished testing them in Word. If your reader only needs a PDF, try the Mac app. In our test, it exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
       "WordCraft’s supported formats",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
     ],

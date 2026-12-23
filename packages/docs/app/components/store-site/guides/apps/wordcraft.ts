@@ -64,7 +64,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export now counts as partly there. It worked in the Mac app, but the web edition gave us no file.",
+      "WordCraft’s Features grade went from a B to a C because PDF export now counts as partly there. It worked on a short document in the Mac app, but the web edition gave us no file.",
     ],
     [
       "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
@@ -261,7 +261,7 @@ export const wordcraft: AppGuide = {
     "offline-writing":
       "The desktop editions of Word and WordCraft let you write offline.",
     "pdf-export":
-      "In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing. Saving as .docx worked.",
+      "In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
   },
   reports: [
     {
