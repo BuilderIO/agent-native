@@ -213,7 +213,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. One user reports losing animations, and another says videos stopped playing.",
+      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. One user reports losing animations, and another says tables are hard to edit.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],
