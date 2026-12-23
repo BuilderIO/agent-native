@@ -361,7 +361,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our own free, open-source design app, where **you describe a screen and an AI agent builds it as a working web page**.",
+        "Agent-Native Design is our own free, open-source design app. **Its documentation says you describe a screen and an AI agent builds it as a working web page.** We haven’t tested the app for this guide.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -382,7 +382,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. You type what you want, an agent draws a few directions, and you adjust the winner with layers and settings that look a lot like Figma’s. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. In our product pictures, those sit where Figma puts them. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
         good: [
           "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
           "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",
