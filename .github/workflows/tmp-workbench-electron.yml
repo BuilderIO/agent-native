@@ -1,0 +1,99 @@
+name: Temporary Agent Workbench Electron comparison
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/tmp-workbench-electron.yml"
+      - ".github/tmp-native-mod/compare.py"
+      - "mods/vscode/vscode-agent-workbench/changes.patch"
+
+permissions:
+  contents: read
+
+jobs:
+  electron:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'steve8708/mods-vscode-agent-workbench'
+    runs-on: macos-15
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [stock, patched]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            mods/vscode/vscode-agent-workbench
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: microsoft/vscode
+          ref: 5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+          persist-credentials: false
+          path: vscode
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Prepare Code - OSS
+        working-directory: vscode
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results"
+          test "$(git rev-parse HEAD)" = 5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+          if [[ "${{ matrix.variant }}" == patched ]]; then
+            git apply --index ../mods/vscode/vscode-agent-workbench/changes.patch
+            git diff --cached --name-only -- 'src/**/*.test.ts' > "$RUNNER_TEMP/results/changed.txt"
+            test -s "$RUNNER_TEMP/results/changed.txt"
+          fi
+          npm install --global pnpm@12.26.0 --no-audit --no-fund
+          test "$(pnpm --version)" = 12.26.0
+          pnpm install --frozen-lockfile
+          pnpm run build-fast
+      - name: Full Electron unit suite and retry records
+        working-directory: vscode
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BUILD_ARTIFACTSTAGINGDIRECTORY="$RUNNER_TEMP/results"
+          result="$BUILD_ARTIFACTSTAGINGDIRECTORY"
+          status=0
+          ./scripts/test.sh --reporter spec --tfs full --rerun-failed-files 2 --use-mock-keychain --password-store=basic 2>&1 | tee "$result/full.log" || status=$?
+          echo "$status" > "$result/status"
+          if [[ "${{ matrix.variant }}" == patched ]]; then
+            ./scripts/test.sh --runList "$result/changed.txt" --reporter spec --tfs changed --use-mock-keychain --password-store=basic 2>&1 | tee "$result/changed.log"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: electron-${{ matrix.variant }}
+          path: |
+            ${{ runner.temp }}/results/full.log
+            ${{ runner.temp }}/results/status
+            ${{ runner.temp }}/results/changed.txt
+            ${{ runner.temp }}/results/changed.log
+            ${{ runner.temp }}/results/test-results/*.xml
+          retention-days: 7
+          if-no-files-found: error
+
+  compare:
+    needs: electron
+    if: always() && needs.electron.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/tmp-native-mod
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: electron-*
+          path: results
+      - run: python3 .github/tmp-native-mod/compare.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

@@ -40,14 +40,17 @@ PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the buil
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
-### Install Canvas or Live Component for VS Code on macOS
+### Install VS Code mods on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
+npx an-mod vscode vscode-agent-workbench
 npx an-mod vscode vscode-canvas
 npx an-mod vscode vscode-live-component
 ```
+
+[Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.skin` to restore the standard layout.
 
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 

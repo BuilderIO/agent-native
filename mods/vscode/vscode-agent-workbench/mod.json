@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-agent-workbench",
+  "app": "vscode",
+  "title": "Agent Workbench",
+  "summary": "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
+  "description": "Open chat beside the editor, attach selected code, and switch to a dedicated window to browse agent sessions. One setting restores the standard layout in both windows.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/icon.svg",
+  "screenshots": ["assets/icon.svg"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Give the editor and Agents windows a compact dark layout controlled by one setting.",
+    "checks": [
+      {
+        "file": "src/vs/workbench/contrib/skin/common/skin.ts",
+        "includes": "workbench.skin"
+      },
+      {
+        "file": "src/vs/sessions/contrib/skin/browser/agentsSkin.contribution.ts",
+        "includes": "sessions.skin.openEditor"
+      }
+    ]
+  }
+}
