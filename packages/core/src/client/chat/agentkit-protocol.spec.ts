@@ -3750,7 +3750,7 @@ describe("createAgentKitProtocolAdapter", () => {
             };
           },
           async startTurn(input) {
-            const toolCall = input.messages[0]?.content[0];
+            const toolCall = input.messages.at(0)?.content.at(0);
             if (toolCall?.type === "tool-call") {
               resumedApprovalLabel = toolCall.approval?.label;
             }

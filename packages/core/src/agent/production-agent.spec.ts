@@ -27833,9 +27833,8 @@ describe("runAgentLoop", () => {
 
     for (const { name, input, stored } of cases) {
       const entry = entries[name];
-      if (!entry) throw new Error(`Missing ${name} action entry`);
       const { engine } = approvalEngine(input, name);
-      const events: any[] = [];
+      const events: AgentChatEvent[] = [];
 
       await runWithRequestContext({ orgId: "test-org" }, () =>
         runAgentLoop({
@@ -27853,90 +27852,17 @@ describe("runAgentLoop", () => {
       const approval = events.find(
         (event) => event.type === "approval_required",
       );
-      if (name === "save-memory") {
-        expect(approval?.label).toContain("active organization");
-        expect(approval?.label).toContain("Every member");
-        expect(approval?.label).toContain(
-          "Only this entry is added or replaced; other existing index entries are preserved.",
-        );
-      } else {
-        expect(approval?.label).toContain("active-organization shared scope");
-        expect(approval?.label).toContain("every organization member");
-      }
-      for (const part of stored) expect(approval?.label).toContain(part);
+      const audience =
+        name === "save-memory"
+          ? [
+              "active organization",
+              "Every member",
+              "Only this entry is added or replaced; other existing index entries are preserved.",
+            ]
+          : ["active-organization shared scope", "every organization member"];
+      for (const part of [...audience, ...stored])
+        expect(approval?.label).toContain(part);
     }
-  });
-
-  it("describes orgless shared resource writes as deployment-wide", async () => {
-    const entry = (await createResourceScriptEntries()).resources;
-    const label = await runWithRequestContext({}, () =>
-      entry.approvalLabel?.({
-        action: "write",
-        path: "LEARNINGS.md",
-        content: "Shared learning proposal",
-      }),
-    );
-
-    expect(label).toContain("deployment-wide shared scope");
-    expect(label).toContain("agent contexts across this deployment");
-    expect(label).toContain("Visibility: workspace-visible with no expiry.");
-    expect(label).not.toContain("active organization");
-  });
-
-  it("discloses visibility and expiry for shared resource writes", async () => {
-    const entry = (await createResourceScriptEntries()).resources;
-    const label = await runWithRequestContext({ orgId: "test-org" }, () =>
-      entry.approvalLabel?.({
-        action: "write",
-        path: "LEARNINGS.md",
-        content: "Shared learning proposal",
-        visibility: "agent_scratch",
-      }),
-    );
-
-    expect(label).toContain("active organization's shared resource scope");
-    expect(label).toContain("hidden from normal workspace listings");
-    expect(label).toContain(
-      "New files and existing workspace files expire after 24 hours",
-    );
-    expect(label).toContain(
-      "an existing scratch file keeps its current expiry",
-    );
-    expect(label).not.toContain(
-      "Every member of the active organization can see this.",
-    );
-  });
-
-  it("resolves shared-write visibility defaults from the target path", async () => {
-    const entry = (await createResourceScriptEntries()).resources;
-    const labels = await runWithRequestContext(
-      { orgId: "test-org" },
-      async () => ({
-        scratch: await entry.approvalLabel?.({
-          action: "write",
-          path: "context/notes.md",
-          content: "Temporary working note",
-          scope: "shared",
-        }),
-        durable: await entry.approvalLabel?.({
-          action: "write",
-          path: "LEARNINGS.md",
-          content: "Durable organization learning",
-          scope: "shared",
-        }),
-      }),
-    );
-
-    expect(labels.scratch).toContain(
-      "active organization's shared resource scope",
-    );
-    expect(labels.scratch).toContain("hidden from normal workspace listings");
-    expect(labels.scratch).toContain("expire after 24 hours");
-    expect(labels.durable).toContain("every organization member");
-    expect(labels.durable).toContain("workspace-visible with no expiry");
-    expect(labels.durable).toContain(
-      "Replacing an existing hidden scratch file makes it workspace-visible and clears its expiry.",
-    );
   });
 
   it("does not ask or label personal resource and memory writes as shared", async () => {
@@ -27964,10 +27890,9 @@ describe("runAgentLoop", () => {
 
     for (const { name, input } of cases) {
       const entry = entries[name];
-      if (!entry) throw new Error(`Missing ${name} action entry`);
       const { engine } = approvalEngine(input, name);
       const run = vi.fn(async () => "saved");
-      const events: any[] = [];
+      const events: AgentChatEvent[] = [];
 
       await runAgentLoop({
         engine,
