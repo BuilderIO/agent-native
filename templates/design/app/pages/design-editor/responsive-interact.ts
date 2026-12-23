@@ -141,6 +141,17 @@ export function findInteractToolbar(root: ParentNode): HTMLElement | null {
   return toolbar?.isConnected ? toolbar : null;
 }
 
+const INTERACT_CHROME_SELECTOR = `${INTERACT_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+
+/** The open Ask Agent bar sits above the toolbar inside the same flex dock. */
+export function findInteractDock(root: ParentNode): HTMLElement | null {
+  const toolbar = findInteractToolbar(root);
+  return (
+    toolbar?.closest<HTMLElement>("[data-design-bottom-toolbar-dock]") ??
+    toolbar
+  );
+}
+
 export function mutationsTouchInteractToolbar(
   records: ReadonlyArray<{
     addedNodes: ArrayLike<Node>;
@@ -151,8 +162,8 @@ export function mutationsTouchInteractToolbar(
     Array.from(nodes).some(
       (node) =>
         node instanceof Element &&
-        (node.matches(INTERACT_TOOLBAR_SELECTOR) ||
-          node.querySelector(INTERACT_TOOLBAR_SELECTOR) !== null),
+        (node.matches(INTERACT_CHROME_SELECTOR) ||
+          node.querySelector(INTERACT_CHROME_SELECTOR) !== null),
     );
   return records.some(
     (record) => touches(record.addedNodes) || touches(record.removedNodes),
