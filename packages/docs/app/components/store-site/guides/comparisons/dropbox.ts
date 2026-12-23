@@ -174,7 +174,7 @@ export const dropbox: GuideData = {
           href: "https://news.ycombinator.com/item?id=32706097",
         },
         {
-          text: "I have regular conflicts which i just deal with manually",
+          text: "i have regular conflicts which i just deal with manually",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37253055",
         },

@@ -177,7 +177,7 @@ export const googleCalendar: GuideData = {
   questions: [
     [
       "Will my Google Calendar events move?",
-      "**No.** Agent-Native Calendar is made to work with the events in your Google account, so there’s nothing to import. With your permission it can also add, move and delete them.",
+      "**They don’t need to.** Agent-Native Calendar works with the events already in your Google account. With your permission it can also add, move and delete them. To bring in events from a file, open Settings, then Import & export, and choose an .ics or .csv file. You can export a calendar as an .ics file from the same place.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],

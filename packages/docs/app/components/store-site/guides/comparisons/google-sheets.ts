@@ -200,7 +200,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "Is Excel a better choice than either?",
-      "It can be, if you need live editing outside Google. Excel on the web is free with a Microsoft account and lets several people edit at once, but those shared files live in Microsoft’s cloud instead. The desktop app costs money.",
+      "It can be, if you need live editing outside Google. Excel on the web is free and lets several people edit at once, but those shared files live in Microsoft’s cloud instead. The desktop app costs money.",
       "Compare Excel alternatives",
       "/apps/alternatives/excel/",
     ],

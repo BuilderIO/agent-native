@@ -19,7 +19,7 @@ export const excel: GuideData = {
         values: ["verified", "missing", "partial", "missing", "missing"],
         note: "LibreOffice Calc runs some of them if you allow it in its security settings. GenOffice Sheets doesn’t run them but leaves them in the file. GridCraft’s web version, the one in our Store, leaves them out. Its command-line tool kept them. We haven’t tested whether its desktop app does.",
         sources: [
-          "https://support.microsoft.com/en-us/excel/get-started-with-excel/quick-start-create-a-macro",
+          "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
@@ -45,7 +45,7 @@ export const excel: GuideData = {
         values: ["verified", "missing", "partial", "missing", "missing"],
         note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets has it only in its paid version. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
         sources: [
-          "https://support.microsoft.com/en-us/office/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring-7152aa8b-b791-414c-a3bb-3024e46fb104",
+          "https://support.microsoft.com/en-us/excel/co-author-a-workbook",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
           "https://github.com/genspark-ai/genoffice/pull/2826",
@@ -58,7 +58,7 @@ export const excel: GuideData = {
         values: ["verified", "partial", "verified", "verified", "mod"],
         note: "A PivotTable sums up a long list by group. We made a simple one in GridCraft’s Mac app, and its totals matched Excel’s. GridCraft has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. People report that some PivotTables lose fields when it saves, or turn into plain numbers that no longer update. GenOffice Sheets has them too, according to its documentation, but we haven’t tested those. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
-          "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+          "https://support.microsoft.com/en-us/excel/calculate-values-in-a-pivottable",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/datapilot.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
@@ -71,7 +71,7 @@ export const excel: GuideData = {
         values: ["verified", "partial", "partial", "partial", "missing"],
         note: "Ordinary charts work in all of them except Univer Sheets, which sells charts as a paid add-on. Special types are harder. A Pareto chart becomes a different chart in GridCraft, and stays blank in LibreOffice Calc and GenOffice Sheets. GenOffice Sheets also leaves out some details, such as second axes and trendlines.",
         sources: [
-          "https://support.microsoft.com/en-us/excel/get-started/create-a-chart-from-start-to-finish",
+          "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/chart_insert.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
@@ -97,7 +97,7 @@ export const excel: GuideData = {
         values: ["verified", "verified", "verified", "verified", "verified"],
         note: "Every app sorts a column and filters a table down to the rows you want. In GridCraft, clear the filter before you delete rows. People report that it deletes the hidden ones too.",
         sources: [
-          "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel",
+          "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/autofilter.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
@@ -110,7 +110,7 @@ export const excel: GuideData = {
         values: ["verified", "verified", "verified", "verified", "verified"],
         note: "All five calculate everyday formulas like SUM, IF and COUNTIF. The formulas we saved from GridCraft’s web version kept working in Excel.",
         sources: [
-          "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
+          "https://support.microsoft.com/en-us/excel/overview-of-formulas-in-excel-for-the-web",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060100.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
@@ -205,13 +205,13 @@ export const excel: GuideData = {
     ],
     [
       "Will it change my codes into dates, like Excel does?",
-      "**Sometimes, but less often than Excel’s usual settings.** All four free apps leave a code like MAR1 alone. Excel turns it into a date unless you switch that off. A code like 1-2 still becomes a date in GridCraft, GenOffice Sheets and Univer Sheets, but not in LibreOffice Calc. Like Excel, all four drop the zeros from 00123 as you type. Start with an apostrophe to keep a code exactly as typed. GenOffice Sheets also leaves codes alone when you open a CSV file.",
-      "How to change Excel’s automatic conversions",
-      "https://support.microsoft.com/en-us/excel/set-automatic-data-conversions",
+      "**Sometimes, but less often than Excel did for us.** All four free apps leave a code like MAR1 alone. Excel for Mac turned it into a date. A code like 1-2 still becomes a date in GridCraft, GenOffice Sheets and Univer Sheets, but not in LibreOffice Calc. Like Excel, all four drop the zeros from 00123 as you type. Start with an apostrophe to keep a code exactly as typed. GenOffice Sheets also leaves codes alone when you open a CSV file.",
+      "How we tested the files",
+      "#scoring",
     ],
     [
       "Which apps protect my work if they crash?",
-      "**Excel, LibreOffice Calc and GenOffice Sheets save recovery copies.** GridCraft has an AutoSave switch that starts off, so save the file once and turn it on. We haven’t tested what GridCraft recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
+      "**LibreOffice Calc saves recovery copies while you work.** GenOffice Sheets and GridCraft each have an AutoSave switch that starts off, so save the file once and turn it on. We haven’t tested what GridCraft recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
       "How recovery works in LibreOffice",
       "https://help.libreoffice.org/latest/en-US/text/shared/guide/doc_autosave.html",
     ],
