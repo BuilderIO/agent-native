@@ -328,7 +328,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   expect(view.getAllByText("Can't test yet")).toHaveLength(
     compared.filter(
-      (row) => !row.compatibility && row.whyMissing?.Compatibility,
+      (row) => !row.compatibility && row.whyMissing.Compatibility,
     ).length,
   );
   expect(
