@@ -196,9 +196,6 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-const noReleaseDates = new Map<string, string>(
-  Object.entries(ranking.noReleaseDates),
-);
 
 function feedbackSource({
   score,
@@ -269,11 +266,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         testing: ranking.fileTestInProgress.includes(id),
         whyMissing: {
           Compatibility: noFileTest.get(id),
-          Development:
-            noReleaseDates.get(id) ??
-            (development(row.app)?.releases?.counted === 0
-              ? "It hasn’t been out for a full month yet."
-              : undefined),
         },
       },
     ];

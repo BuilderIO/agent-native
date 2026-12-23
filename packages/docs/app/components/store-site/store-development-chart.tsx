@@ -192,6 +192,16 @@ export function Development({
               ) : (
                 item.name
               )}
+              {item.releases?.secondSource && (
+                <>
+                  {" "}
+                  (
+                  <a className={link} href={item.releases.secondSource}>
+                    second source
+                  </a>
+                  )
+                </>
+              )}
               {": " + releaseSummary(item)}
             </li>
           ))}

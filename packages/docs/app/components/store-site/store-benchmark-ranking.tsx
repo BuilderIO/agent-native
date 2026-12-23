@@ -4,7 +4,7 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { releaseMonths } from "./store-development";
-import { Grade, display, soFarLabel } from "./store-grade";
+import { Grade, display, gradeStatusLabel, soFarLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
   benchmarkFields,
@@ -457,6 +457,10 @@ function Row({
                   : r.whyMissing.Compatibility
                     ? text.blocked
                     : text.untested}
+              </span>
+            ) : field === development ? (
+              <span className={fine}>
+                {gradeStatusLabel(r.project?.status ?? "No public record")}
               </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
