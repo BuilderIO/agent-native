@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
+import choices from "../../../scripts/store-evidence/ranking.json";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
@@ -12,7 +13,7 @@ type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
   intro:
-    "Compare each open-source app with the product it could replace. Choose a row to see the feature checks, file tests and measurements behind its score.",
+    "Compare open source apps to the products they could replace. Some of these apps also have paid or closed parts. Open a row to see what we checked.",
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
@@ -45,6 +46,9 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const ranked = rows
     .filter((r) => category === "all" || category === r.category)
     .map(guideScore);
+  const notes = choices.notRanked
+    .filter((app) => category === "all" || category === app.category)
+    .map(({ why }) => why);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -63,7 +67,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.intro}
             </p>
           </header>
-          <Ranking rows={ranked}>
+          <Ranking rows={ranked} notes={notes}>
             <div
               role="group"
               aria-label={copy.filterCategoryGroup}

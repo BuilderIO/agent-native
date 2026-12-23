@@ -381,44 +381,6 @@ const questions: Partial<Record<string, Question[]>> = {
       "#matrix-actions",
     ],
   ],
-  figma: [
-    [
-      "Can I open my Figma files in FigCraft or OpenPencil?",
-      "**Both command-line importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate test, the FigCraft browser editor couldn’t open an 85.7 MB design kit.",
-      "Compare the imported designs",
-      "#file-compatibility",
-    ],
-    [
-      "Will my components still work if I go back to Figma?",
-      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. We tested the links inside one file.",
-      "See the component test",
-      "#matrix-fig",
-    ],
-    [
-      "How do I export a Figma design as one PDF?",
-      "In Figma, put each page in its own top-level frame, then choose **File → Export frames to PDF**. Figma reads the frames from the top left, so check the order before sending it. If you only need some frames, copy those to a separate page first.",
-      "Figma’s export guide",
-      "https://www.figma.com/blog/our-path-to-creating-the-highest-quality-pdf-exporter/",
-    ],
-    [
-      "Can a developer change the text in my exported SVG?",
-      "**Only if the letters are still text.** Figma kept our labels editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
-      "See the SVG export settings",
-      evidenceUrl.replace("/README.md", "/storefront/README.md"),
-    ],
-    [
-      "Can a client try my FigCraft prototype offline?",
-      "Choose **File → Export prototype as HTML**. Each visible top-level frame becomes an image with clickable links. Overlays and transitions disappear. If a confirmation appears in an overlay, put it in its own frame and link the button to that frame. Open the HTML file and try the flow before sending it.",
-      "FigCraft’s HTML export limits",
-      "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/prototyping-parity.md?plain=1#L108",
-    ],
-    [
-      "Does FigCraft keep auto layout when I reopen a design?",
-      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it.",
-      "Check the layout test",
-      "#matrix-layout",
-    ],
-  ],
   miro: [
     [
       "Can we sketch together in Miro without creating accounts?",

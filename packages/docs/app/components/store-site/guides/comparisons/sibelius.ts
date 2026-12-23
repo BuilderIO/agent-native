@@ -10,7 +10,7 @@ export const sibelius: GuideData = {
         id: "musicxml",
         name: "Sharing scores as MusicXML",
         values: ["verified", "verified"],
-        note: "The notes travel well. Check spacing and page turns afterwards. In Sibelius you need a paid edition to export MusicXML. The free one can only open it.",
+        note: "Check the notes, spacing and page turns after import. In Sibelius you need a paid edition to export MusicXML. The free one can only open it.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
@@ -168,11 +168,6 @@ export const sibelius: GuideData = {
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/iamed2.bsky.social/post/3mo7xht2vj22x",
         },
-        {
-          text: "I love their composing software but absolutely cannot stand the music sharing site. The fact that now pressing full screen on a score is NOT full screen just so MS can promote “other versions of this score” is so stupid",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/ericlbacon.bsky.social/post/3lh2nbnj3yk2w",
-        },
       ],
     },
   ],
@@ -191,13 +186,13 @@ export const sibelius: GuideData = {
     ],
     [
       "Why does my part need an extra page after I move it?",
-      "**The spacing changed.** MuseScore Studio keeps the page breaks from a MusicXML file, but different fonts and spacing can still push a line onto a new page. Compare it with the old printout, then adjust the staff spacing or add your own breaks.",
+      "**Check the spacing first.** Even if you import the page breaks from MusicXML, different fonts and spacing can push a line onto a new page. Compare it with the old printout, then adjust the staff spacing or add your own breaks.",
       "Import options for MusicXML",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
     [
       "Why does my clarinet part look a step too high?",
-      "**It probably isn’t wrong.** Clarinets read higher than they sound, and MuseScore Studio can show either. Switch Concert pitch on and off before you transpose anything.",
+      "**It probably isn’t wrong.** For a B-flat clarinet, the written note is a whole step above the sounding pitch. MuseScore Studio can show either. Switch Concert pitch on and off before you transpose anything.",
       "Concert pitch in MuseScore Studio",
       "https://handbook.musescore.org/notation/pitch/transposition",
     ],
@@ -215,7 +210,7 @@ export const sibelius: GuideData = {
     ],
     [
       "Will my Sibelius scores survive the move?",
-      "**The notes should. The page needs checking.** Export MusicXML from a paid edition of Sibelius, because the free one can’t, and open it in MuseScore Studio. The format carries the notes, and a score you transpose in MuseScore Studio keeps its new notes when it’s saved and opened again. **Page turns are the real risk**, because spacing changes, and a turn that fell on a rest can land in the middle of a phrase.\n\nSo don’t move a concert the week before. Keep the printed Sibelius parts for anything already in rehearsal, and put the old printout or PDF beside the new part before you hand it out. One person who has tried it in both directions had little success, so test one real score before you commit.",
+      "**Check the parts before rehearsal.** Export MusicXML from a paid edition of Sibelius and open it in MuseScore Studio. Compare the notes and spacing with the original. A page turn that fell on a rest can land in the middle of a phrase.\n\nSo don’t move a concert the week before. Keep the printed Sibelius parts for anything already in rehearsal, and put the old printout or PDF beside the new part before you hand it out. One person who has tried it in both directions had little success, so test one real score before you commit.",
       "Someone who tried it both ways",
       "https://news.ycombinator.com/item?id=38460821",
     ],
@@ -223,5 +218,5 @@ export const sibelius: GuideData = {
   takeaway:
     "**Choose MuseScore Studio** if you teach, arrange for a school or community group, or write for more than eight staves and don’t want to pay for it. Starting a new piece there is the easy way in.\n\n**Stay with Sibelius** if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\n**Keep both for a while** if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can.",
   method:
-    "Sibelius and MuseScore Studio were compared on what each can do, what people say about them, what they cost and how actively MuseScore Studio is developed. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. App Store reviews of Sibelius’s iPhone and iPad app don’t count toward user feedback. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening a long quartet, transposing all of it and exporting a PDF. Moving real scores from Sibelius to MuseScore Studio and back hasn’t been graded either.",
+    "Sibelius and MuseScore Studio were compared on what each can do, what people say about them, what they cost and how actively MuseScore Studio is developed. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. App Store reviews of Sibelius’s iPhone and iPad app don’t count toward user feedback. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score. We haven’t moved a score from Sibelius to MuseScore Studio and back. Speed is also ungraded because we haven’t timed both apps on the same Mac.",
 };

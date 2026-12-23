@@ -199,7 +199,7 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
     ],
     [
-      "Can I keep editing a Substance Painter project in TextureCraft?",
+      "Can I keep editing a Substance 3D Painter project in TextureCraft?",
       "**Keep the .spp project for layer edits.** Export the texture set from Painter and bring the mesh and maps into TextureCraft. The original Painter layer stack won’t transfer this way.",
       "TextureCraft’s supported files",
       "https://github.com/storytold/texturecraft#readme",

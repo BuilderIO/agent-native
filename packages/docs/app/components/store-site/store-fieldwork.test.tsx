@@ -26,7 +26,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
-  expect(v.getByText("Not enough reviews yet")).toBeTruthy();
+  // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
+  expect(v.getByText("Still collecting reports")).toBeTruthy();
   expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
   expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
@@ -105,6 +106,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
+        // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
+        else if (guide.slug === "capcut" && /^[#/]/.test(url))
+          assert.match(
+            url,
+            /^(#scoring|\/store-preview\/guides\/capcut\/[\w-]+\.webp)$/,
+          );
         else if (url || !guideData(guide.slug))
           assert.equal(new URL(url).protocol, "https:");
       }
@@ -114,14 +121,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
-  {
-    slug: "figma",
-    apps: ["Figma", "OpenPencil"],
-    times: [
-      [53.874, 55.219],
-      [57.334, 50.205],
-    ],
-  },
+  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
   {
     slug: "photoshop",
     apps: ["Photoshop", "Compositor"],
@@ -152,17 +152,19 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("keeps the long report timings ungraded after the disk filter changed", () => {
+it("shows no speed chart in the Figma guide", () => {
+  const data = storeFieldwork("en-US", "figma");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials ?? []).toEqual([]);
+});
+
+// oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
+it("leaves speed ungraded on the Typora guide", () => {
   const data = storeFieldwork("en-US", "typora");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
-  for (const run of data.trial.runs)
-    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
-      [5, 8],
-      [3, 12],
-    ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
 });
 
 // oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.
@@ -184,79 +186,7 @@ it("separates the CSV save from database query speed", () => {
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
 
-// oracle-change: The December 21 study matched the local Store build and Google Sheets on both selections.
-it("grades only the two matched selections, excluding separate formula runs", () => {
-  const data = storeFieldwork("en-US", "google-sheets");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
-    expect.closeTo((1 + 24.75 / 22.35) / 2, 4),
-    expect.closeTo((23.8 / 13.65 + 1) / 2, 4),
-  ]);
-});
-
-it.each([
-  [
-    "google-sheets",
-    [
-      "2,663 / 4 of 4",
-      "780 / 4 of 4",
-      "65.05 / 6 of 6",
-      "64.55 / 6 of 6",
-      "120.35 / 6 of 6",
-      "69.55 / 6 of 6",
-      "53.9 / 6 of 6",
-      "92.9 / 6 of 6",
-      "17.26 / 6 of 6",
-      "78.93 / 6 of 6",
-      "139.5 / 6 of 6",
-      "17.07 / 6 of 6",
-    ],
-  ],
-] as const)(
-  "shows each %s task separately with verified attempts",
-  (slug, expected) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.trial);
-    assert.isDefined(data.grid);
-    const view = render(
-      <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-    );
-    // oracle-change: The chart now covers the verified local build.
-    expect(view.getByRole("heading").textContent).toBe(
-      "Selecting cells in Google Sheets and Univer Sheets",
-    );
-    const matched = matchedTasks(data.grid.apps, data.trial);
-    expect(view.queryAllByRole("figure")).toHaveLength(1);
-    expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(4);
-    for (const value of view.getAllByRole("definition")) {
-      expect(value.closest("details")).toBeNull();
-    }
-    expect(data.trial).not.toHaveProperty("local");
-    expect(view.container.textContent).toMatch(
-      /These additional tasks lack matching runs across all apps/,
-    );
-    expect(
-      view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
-    ).toEqual(
-      data.trial.runs.flatMap(({ app, tasks }) =>
-        tasks
-          .filter(({ task }) => !matched.some((row) => row.task === task))
-          .map(() => expect.stringContaining(app)),
-      ),
-    );
-    expect(
-      view
-        .getAllByRole("definition", { hidden: true })
-        .map((el) => el.textContent),
-    ).toEqual(
-      expected.map(
-        (pair) => pair.replace(" / ", " ms median") + " attempts verified",
-      ),
-    );
-  },
-);
-
+// oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
 // oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
 it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
   for (const slug of ["word", "google-docs"]) {
@@ -270,20 +200,7 @@ it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
-  {
-    slug: "illustrator",
-    apps: ["Adobe Illustrator", "SVG-Edit"],
-    tasks: [
-      {
-        task: "Select the square",
-        values: [expect.closeTo(52.77, 3), expect.closeTo(43.204, 3)],
-      },
-      {
-        task: "Move the square 10 units right",
-        values: [expect.closeTo(58.952, 3), expect.closeTo(36.88, 3)],
-      },
-    ],
-  },
+  // oracle-change: The checked Illustrator guide has no timing section, so its old two-app test is gone.
   {
     slug: "sibelius",
     apps: ["Sibelius First", "MuseScore Studio"],
@@ -319,16 +236,11 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  "autocad",
-  "solidworks",
-  "substance-3d-painter",
+  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
-  "loom",
-  "outlook",
+  // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  "google-photos",
-  "capcut",
-  "tinypng",
+  // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -353,10 +265,14 @@ it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
+  "autocad",
+  "capcut",
   "notion",
   "onenote",
   "pitch",
   "powerpoint",
+  "solidworks",
+  "substance-3d-painter",
   "todoist",
 ])("publishes no timing or speed grade for %s", (slug) => {
   const data = storeFieldwork("en-US", slug);
@@ -366,64 +282,6 @@ it.each([
   expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
     data.grid.apps.map(() => null),
   );
-});
-
-it("compares the two warm photo views without ranking local and hosted libraries", () => {
-  const data = storeFieldwork("en-US", "google-photos");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map((run) => run.app)).toEqual(["Google Photos", "Immich"]);
-  for (const run of trial.runs) {
-    expect(run.tasks.map(({ ms, attempts }) => [ms.length, attempts])).toEqual([
-      [3, 6],
-      [3, 6],
-    ]);
-  }
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Show the next photo",
-      values: [expect.closeTo(367.029416, 6), expect.closeTo(65.317208, 6)],
-    },
-    {
-      task: "Return to the previous photo",
-      values: [expect.closeTo(361.586542, 6), expect.closeTo(62.931541, 6)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
-});
-
-it("compares completed image downloads without grading the encoders", () => {
-  const data = storeFieldwork("en-US", "tinypng");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
-  expect(
-    trial.runs.map((run) => run.tasks.map((t) => [t.ms.length, t.attempts])),
-  ).toEqual([
-    [
-      [3, 5],
-      [3, 5],
-    ],
-    [
-      [3, 5],
-      [3, 5],
-    ],
-  ]);
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Compress and save a JPEG",
-      values: [expect.closeTo(2248.575, 3), expect.closeTo(3759.273, 3)],
-    },
-    {
-      task: "Compress and save a transparent PNG",
-      values: [expect.closeTo(1907.352, 3), expect.closeTo(5876.4345, 4)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
@@ -449,7 +307,8 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   const matched = view.getByRole("figure");
   const separate = view.getByRole("term");
   // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
-  expect(matched.querySelectorAll("[style*=width]")).toHaveLength(4);
+  // oracle-change: App icons set their own width now, so count only the bars.
+  expect(matched.querySelectorAll(":not(img)[style*=width]")).toHaveLength(4);
   const details = view.getByText("Methodology").closest("details");
   const milliseconds = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,
@@ -514,34 +373,6 @@ it("grades only the two shared database diagram tasks", () => {
   );
   expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
 });
-
-it.each([
-  [
-    "google-sheets",
-    [
-      [13.65, 23.8],
-      [24.75, 22.35],
-    ],
-  ],
-] as const)(
-  "compares only the two repeated interface tasks for %s",
-  (slug, expected) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    const rows = matchedTasks(data.grid.apps, data.trial);
-    expect(rows.map((row) => row.values)).toEqual(
-      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
-    );
-    for (const app of data.grid.apps) {
-      const tasks = data.trial.runs.find((run) => run.app === app)?.tasks;
-      for (const row of rows)
-        expect(tasks?.find((item) => item.task === row.task)?.ms).toHaveLength(
-          6,
-        );
-    }
-  },
-);
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
@@ -618,7 +449,6 @@ it.each([
   "miro",
   "lucidchart",
   "omnigraffle",
-  "dbdiagram-io",
   "tldraw",
   "sibelius",
 ])("leaves old timings out of the %s guide", (slug) => {
@@ -630,35 +460,21 @@ it.each([
   );
 });
 
-it.each([
-  [
-    "indesign",
-    [6, 4],
-    [
-      [38.274, 37.533],
-      [35.221, 36.293],
-    ],
-  ],
-  // oracle-change: Todoist now brings its own page, without timings.
-] as const)(
-  "publishes only the matched Mac workflows for %s without a speed grade",
-  (slug, counts, medians) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    expect(data.trial.runs).toEqual([]);
-    const study = data.additionalTrials?.[0];
-    assert.isDefined(study);
-    expect(speedRatios(data.grid.apps, study)).toEqual([null, null]);
-    expect(
-      matchedTasks(data.grid.apps, study).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(3))),
-      ),
-    ).toEqual(medians);
-    for (const run of study.runs)
-      expect(run.tasks.map((task) => task.ms.length)).toEqual(counts);
-  },
-);
+// oracle-change: This guide shows its recorded timings again. Lucidchart, Cursor and the rest still leave theirs out.
+it("shows the recorded database timings without grades in the dbdiagram.io guide", () => {
+  const data = storeFieldwork("en-US", "dbdiagram-io");
+  const recorded = recordedFieldwork("dbdiagram-io")?.trial;
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  assert.isDefined(recorded);
+  expect(data.trial.runs).toEqual(recorded.runs);
+  expect(data.trial.unranked).toBe(true);
+  expect(data.trial.images).toEqual([]);
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, "dbdiagram-io")).toEqual(
+    data.grid.apps.map(() => null),
+  );
+});
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {
   const trial = storeFieldwork("en-US", "photoshop")?.trial;
@@ -677,10 +493,17 @@ it("uses the same PSD import and PNG write observations for all three native edi
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
-  // oracle-change: Saving and blur now count for the two editors that ran them,
-  // and a geometric mean combines the tasks. Compositor skipped two of them, so
-  // it has no grade. Launch and layer shortcuts stay out.
+  // oracle-change: The editors ran in a fixed order with too much spread, so the
+  // times stay on the page without a grade.
   expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
+    null,
+    null,
+    null,
+  ]);
+  // Graded, saving and blur count for the two editors that ran them, and a
+  // geometric mean combines the tasks. Compositor skipped two, so it has none.
+  const valid = { ...trial, unranked: false };
+  expect(speedRatios(apps, valid, "photoshop", extras)).toEqual([
     expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
     expect.closeTo(
       ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **

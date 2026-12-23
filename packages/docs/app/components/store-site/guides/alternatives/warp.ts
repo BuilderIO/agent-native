@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
-  lead: "Warp treats every command as a block you can copy, search and share, with an AI agent close by. Ghostty is a fast, native terminal that stays out of your way. Both are free and open source now, so the real question is how much you want your terminal to do for you.",
+  lead: "Warp treats every command as a block you can copy, search and share, with an AI agent close by. Ghostty is a fast, native terminal that stays out of your way. Both are free, and both apps are open source now, though Warp’s cloud services aren’t. The real question is how much you want your terminal to do for you.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. Ghostty keeps everything together, but you can still jump between commands and select what each one printed.",
   original: {

@@ -213,7 +213,7 @@ export const acrobat: GuideData = {
   questions: [
     [
       "Is there a free PDF editor as good as Acrobat?",
-      "**For everyday jobs, PdfCraft comes close.** Acrobat is still ahead with editing text, exporting to Word and trusted timestamps on signatures. PdfCraft is also only a few months old.",
+      "**For everyday jobs, PdfCraft comes close.** Acrobat is still ahead with editing text, exporting to Word and trusted timestamps on signatures.",
       "PdfCraft’s features",
       "https://github.com/storytold/pdfcraft#readme",
     ],
