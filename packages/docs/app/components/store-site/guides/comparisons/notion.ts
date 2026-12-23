@@ -308,7 +308,6 @@ export const notion: GuideData = {
         },
       ],
     },
-    { name: "AFFiNE" },
   ],
   questions: [
     [

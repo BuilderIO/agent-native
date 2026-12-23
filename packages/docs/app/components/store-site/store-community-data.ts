@@ -140,7 +140,11 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
+const lettersAwaitingLabelCheck = new Set<string>([
+  "Pixelmator Pro",
+  "Todoist",
+  "Super Productivity",
+]);
 
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";

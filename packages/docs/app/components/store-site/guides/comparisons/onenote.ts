@@ -282,7 +282,6 @@ export const onenote: GuideData = {
         },
       ],
     },
-    { name: "AFFiNE" },
   ],
   questions: [
     [
@@ -319,5 +318,5 @@ export const onenote: GuideData = {
   takeaway:
     "**Switch to NoteCraft** if you want your notes as files on your own computer, or need to open old OneNote notebooks. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand on a tablet, share notebooks with others or need them on your phone. Stay, too, if your notebooks belong to your school or employer. Even then, export a copy of anything personal while you still can.",
   method:
-    "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, app stores and XDA Developers, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. Apple’s App Store reviews cover OneNote on Mac, iPhone and iPad and AFFiNE on iPhone and iPad.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, the App Store and XDA Developers, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. The App Store reviews cover OneNote’s Mac, iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
