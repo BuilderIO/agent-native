@@ -90,10 +90,11 @@ describe("docs agent web generation", () => {
     const cards = new Map(
       Array.from(socialCards(publicDir), (card) => [card.path, card]),
     );
-    for (const card of cards.values()) {
-      if (!card.pictures) continue;
-      expect(card.pictures.join(" "), card.path).not.toMatch(/denali-|zion-/i);
-    }
+    const pictures = Array.from(
+      cards.values(),
+      (card) => card.pictures ?? [],
+    ).flat();
+    expect(pictures.filter((src) => /denali-|zion-/i.test(src))).toEqual([]);
     const manifestFile = path.join(rootDir, ".generated/social-cards.json");
     const manifest = fs.existsSync(manifestFile)
       ? new Map(
@@ -102,20 +103,21 @@ describe("docs agent web generation", () => {
           ),
         )
       : undefined;
+    const missing: string[] = [];
+    const wrong: string[] = [];
     for (const page of socialCardPaths(pages)) {
       const card = cards.get(page);
       if (!card) throw new Error("Missing card for " + page);
-      for (const src of card.pictures ?? [])
-        expect(
-          fs.existsSync(path.join(publicDir, src.replace(/\?.*$/, ""))),
-          page,
-        ).toBe(true);
+      for (const src of card.pictures ?? []) {
+        if (!fs.existsSync(path.join(publicDir, src.replace(/\?.*$/, ""))))
+          missing.push(page + " " + src);
+      }
       // The manifest exists only after a build.
-      expect(
-        !manifest || servesCard(publicDir, card, manifest.get(page)),
-        page,
-      ).toBe(true);
+      if (manifest && !servesCard(publicDir, card, manifest.get(page)))
+        wrong.push(page);
     }
+    expect(missing).toEqual([]);
+    expect(wrong).toEqual([]);
   });
 
   // oracle-change: Each comparison has one canonical page for the article and its benchmark results.

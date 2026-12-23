@@ -55,7 +55,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
   const { app, card } = result;
   function tags(slug: string) {
     return meta({
-      loaderData: { card, app: { ...app, id: slug } },
+      loaderData: { ...(card && { card }), app: { ...app, id: slug } },
       matches: [],
       params: { slug },
       location: {

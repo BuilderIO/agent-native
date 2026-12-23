@@ -43,10 +43,13 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
 });
 
 it("capitalizes card subtitles while preserving product names", () => {
-  for (const { path, subtitle } of socialCards("public")) {
-    if (!subtitle || /^(openDAW|drawDB)\b/.test(subtitle)) continue;
-    expect(subtitle, path).not.toMatch(/^\p{Ll}/u);
-  }
+  const lowercase = Array.from(socialCards("public"))
+    .filter(
+      ({ subtitle = "" }) =>
+        /^\p{Ll}/u.test(subtitle) && !/^(openDAW|drawDB)\b/.test(subtitle),
+    )
+    .map((card) => card.path);
+  expect(lowercase).toEqual([]);
 });
 
 it("avoids blanket open source claims on cards for restricted or mixed licenses", () => {
@@ -62,11 +65,15 @@ it("avoids blanket open source claims on cards for restricted or mixed licenses"
       )
       .map((guide) => guide.slug),
   ]);
-  for (const card of socialCards("public")) {
-    if (!keys.has(card.key)) continue;
-    expect(card.subtitle, card.path).toBeTruthy();
-    expect(card.subtitle, card.path).not.toMatch(/open source/i);
-  }
+  const checked = Array.from(socialCards("public")).filter((card) =>
+    keys.has(card.key),
+  );
+  expect(checked).not.toEqual([]);
+  expect(
+    checked
+      .filter(({ subtitle }) => !subtitle || /open source/i.test(subtitle))
+      .map((card) => card.path),
+  ).toEqual([]);
 });
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
