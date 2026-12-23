@@ -641,7 +641,8 @@ it("distinguishes the tested button handoff from full design system support", as
   // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
   for (const [id, values] of [
     ["auto-layout", ["verified", "verified", "verified", "verified"]],
-    ["components", ["verified", "verified", "verified", "unknown"]],
+    // oracle-change: Agent-Native Design's public code and tests show linked copies updating in designs kept inside the app.
+    ["components", ["verified", "verified", "verified", "partial"]],
     ["handoff", ["verified", "partial", "partial", "partial"]],
     ["open-figma", ["verified", "partial", "partial", "partial"]],
     ["save-figma", ["verified", "partial", "partial", "missing"]],

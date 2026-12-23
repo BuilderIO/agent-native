@@ -61,64 +61,6 @@ export const figma: OriginalGuide = {
   studies: [
     {
       kind: "images",
-      id: "back-to-figma",
-      heading: "What happens when the file goes back to Figma?",
-      body: "We saved the same design from FigCraft and OpenPencil with their command-line tools, then opened both copies in Figma. **OpenPencil’s looked like the original** on the two screens we compared, with its text, components and layout in place. FigCraft’s lost its header, its text and most of its buttons, and its components became plain frames. Other files may do better or worse, so keep your original and check the copy.",
-      images: [
-        {
-          label: "Original in Figma",
-          src: img + "it-wallet-figma.webp",
-          width: 2880,
-          height: 1800,
-          alt: "The original wallet page in Figma, with a blue header, a heading and three buttons",
-        },
-        {
-          label: "OpenPencil’s copy in Figma",
-          src: img + "returned-copy-openpencil.webp",
-          width: 2880,
-          height: 1800,
-          alt: "OpenPencil’s saved copy open in Figma, with the same header, heading and buttons",
-        },
-        {
-          label: "FigCraft’s copy in Figma",
-          src: img + "returned-copy-figcraft.webp",
-          width: 2880,
-          height: 1800,
-          alt: "FigCraft’s saved copy open in Figma, nearly empty except for one blue button without a label",
-        },
-      ],
-      credit: [wallet],
-    },
-    {
-      kind: "images",
-      id: "older-files",
-      heading: "Will your older Figma files open?",
-      body: "They should open in FigCraft and OpenPencil, but look closely in OpenPencil. **Files saved from Figma in 2022 or earlier often showed blank photos, missing icons or the wrong colors there.** FigCraft showed them properly. These pictures were exported with each app’s command-line tool, and each app’s web version showed this food app the same way as its own export. The files from 2023 and later that OpenPencil opened kept their pictures.",
-      images: [
-        {
-          label: "FigCraft",
-          src: img + "food-app-figcraft.webp",
-          width: 1652,
-          height: 849,
-          alt: "Four food app screens exported from FigCraft with photos of pancakes, salads and soups",
-        },
-        {
-          label: "OpenPencil",
-          src: img + "food-app-openpencil.webp",
-          width: 1652,
-          height: 849,
-          alt: "The same four food app screens exported from OpenPencil, with blank areas where the photos should be",
-        },
-      ],
-      credit: [
-        {
-          text: "Social Food App by Daniyal Ahmadi for Tuts+, with photos from Unsplash",
-          href: "https://github.com/tutsplus/free-ui-kit-social-food-app",
-        },
-      ],
-    },
-    {
-      kind: "images",
       id: "auto-layout",
       heading: "Do the controls feel familiar?",
       body: "**If you know Figma’s auto layout panel, you already know FigCraft’s and OpenPencil’s.** Direction, size, gap and padding are all there. Figma labels each group of settings, while FigCraft and OpenPencil leave more of it to icons. FigCraft is shown in its web version, and OpenPencil in its Mac app.",
