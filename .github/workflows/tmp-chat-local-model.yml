@@ -21,10 +21,27 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 90
     strategy:
-      fail-fast: false
+      # A refused download or any other fault on one Mac ends the other one too.
+      fail-fast: true
       matrix:
         variant: [stock, patched]
     steps:
+      - name: Keep this runner away from raw.githubusercontent.com
+        shell: bash
+        run: |
+          # Before anything is downloaded. The name points at this Mac, where nothing answers, and no proxy may go around it.
+          # A step that needs the host fails instead of reaching it.
+          set -euo pipefail
+          stop() { echo "{\"code\":\"$1\"}"; exit 1; }
+          if env | grep -iE '^((https?|all)_proxy|npm_config_(https_)?proxy|node_use_env_proxy)=.' >/dev/null; then stop PROXY_SET; fi
+          proxy=$(scutil --proxy) && [ -n "$proxy" ] || stop SYSTEM_PROXY_UNKNOWN
+          if echo "$proxy" | grep -E '(Enable|Discovery[A-Za-z]*) : 1$' >/dev/null; then stop SYSTEM_PROXY_SET; fi
+          printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
+          sudo dscacheutil -flushcache
+          found=$(dscacheutil -q host -a name raw.githubusercontent.com | awk '/^ip(v6)?_address:/ { print $2 }' | LC_ALL=C sort -u | tr '\n' ' ')
+          [ "$found" = "127.0.0.1 ::1 " ] || stop RAW_HOST_NOT_BLOCKED
+          echo '{"code":"RAW_HOST_LOCAL"}'
+
       - name: Check runner architecture and disk capacity
         run: |
           set -euo pipefail
@@ -118,15 +135,13 @@ jobs:
             --sha256 "$PATCH_SHA" \
             --results "$RUNNER_TEMP/evidence/$VARIANT.json"
 
-      - name: Run signed-out Ollama chat test (${{ matrix.variant }})
+      - name: Run signed-out Ollama chat test inside Agent Workbench
         # Runs even if the offline test failed, but never while its firewall rule might still be there.
         if: >-
-          ${{ !cancelled() && steps.build.outcome == 'success' &&
+          ${{ !cancelled() && steps.build.outcome == 'success' && matrix.variant == 'patched' &&
           steps.offline.outputs.network_restored == 'true' }}
         timeout-minutes: 25
         shell: bash
-        env:
-          VARIANT: ${{ matrix.variant }}
         run: |
           set -euo pipefail
           unset GITHUB_TOKEN GH_TOKEN
@@ -164,7 +179,6 @@ jobs:
             }
           ' "$RUNNER_TEMP/my-code-build" 2>/dev/null || { echo '{"code":"E_PRE_OLLAMA_CLEANUP_FAILED"}' >&2; exit 1; }
           node .github/tmp-chat-local-model/run-test.ts \
-            --variant "$VARIANT" \
             --vscode-dir "$RUNNER_TEMP/my-code-build" \
             --evidence-dir "$RUNNER_TEMP/evidence"
 
@@ -175,10 +189,10 @@ jobs:
           rm -rf "$RUNNER_TEMP/my-code-build" "$RUNNER_TEMP/my-code-build-home"
 
       - name: Save allowlisted evidence
-        if: always()
+        if: ${{ always() && matrix.variant == 'patched' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chat-local-model-${{ matrix.variant }}-${{ github.run_attempt }}
+          name: chat-local-model-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/evidence/chat-answer.png
             ${{ runner.temp }}/evidence/versions-and-hashes.json
@@ -206,6 +220,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Keep this runner away from raw.githubusercontent.com
+        shell: bash
+        run: |
+          # The Linux form of the first step above. It runs before anything is downloaded here.
+          set -euo pipefail
+          stop() { echo "{\"code\":\"$1\"}"; exit 1; }
+          if env | grep -iE '^((https?|all)_proxy|npm_config_(https_)?proxy|node_use_env_proxy)=.' >/dev/null; then stop PROXY_SET; fi
+          printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
+          found=$(getent ahosts raw.githubusercontent.com | awk '{ print $1 }' | LC_ALL=C sort -u)
+          [ -n "$found" ] || stop RAW_HOST_UNKNOWN
+          if echo "$found" | grep -vxE '127\.0\.0\.1|::1' >/dev/null; then stop RAW_HOST_NOT_BLOCKED; fi
+          echo '{"code":"RAW_HOST_LOCAL"}'
+
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false

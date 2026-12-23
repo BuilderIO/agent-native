@@ -1,12 +1,12 @@
 # Combined Signed-Out Local Model and Stand-In Chat Check for Agent Workbench
 
-Self-contained workflow and scripts that build My Code (`com.agentnative.mycode`) for both `stock` (unpatched) and `patched` (Agent Workbench) variants on macOS, run the offline stand-in routing parity suite on both variants, run the signed-out local Ollama model chat test on both variants, and compare `stock` vs `patched` routing results.
+Self-contained workflow and scripts that build My Code (`com.agentnative.mycode`) for both `stock` (unpatched) and `patched` (Agent Workbench) variants on macOS, run the offline stand-in routing parity suite on both variants, run the signed-out local Ollama model chat test on the `patched` variant, and compare `stock` vs `patched` routing results.
 
 ## Files
 
 - `.github/tmp-chat-local-model/config.json` - Single source of truth for pinned mod commit, patch path, patch SHA-256, VS Code base commit, ripgrep archive, Ollama archive, and model digests.
 - `.github/tmp-chat-local-model/build-mycode.ts` - Builds either `stock` or `patched` (`--variant` strictly required; only `"stock"` or `"patched"` accepted). Verifies patch SHA-256 in both variants, applies the patch only for `patched`, verifies the entire source tree (excluding `product.json` and gitignored build output) matches the requested variant both before and after `build-fast`, prefetches `@vscode/ripgrep` 1.17.1 from the public release URL without a token, passes `GITHUB_TOKEN` solely to `pnpm run electron`, and emits only fixed-enum failure facts (no child output, URLs, or paths).
-- `.github/tmp-chat-local-model/run-test.ts` - Signed-out local Ollama (`qwen2.5:1.5b`) chat test on either build (`--variant` required). Turns on the local model provider through **Chat: Manage Language Models**, then picks the model and sends one message. Saves `chat-answer.png` only after all checks pass, plus allowlisted `versions-and-hashes.json` and `diagnostics.json`.
+- `.github/tmp-chat-local-model/run-test.ts` - Signed-out local Ollama (`qwen2.5:1.5b`) chat test on the `patched` build. Saves `chat-answer.png` only after all checks pass, plus allowlisted `versions-and-hashes.json` and `diagnostics.json`.
 - `.github/tmp-chat-standin/run-test.mjs` and `standin.cjs` - Offline stdio stand-in chat routing parity suite (editor and Agents windows, look off vs on, stock vs patched).
 - `.github/workflows/tmp-chat-local-model.yml` - Matrix workflow (`stock`, `patched`) on `macos-15` plus `compare-routing` on `ubuntu-latest`.
 
@@ -22,7 +22,6 @@ When the final patch is ready, only the patch file and `config.json` need to cha
 ## What the Local-Model Test Does Not Prove
 
 - The Ollama provider entry is written directly into the profile's `chatLanguageModels.json`, so the manual **Add Models** UI clicks are untested.
-- A new signed-out profile lists no local models until **Chat: Manage Language Models** is opened once. That is VS Code's own first-run rule, in both builds, and the test does it first.
 - No ChatGPT login (or any other account/API key login) is tested.
 - The Agents window chat is not covered by the Ollama test (it is covered offline by the stand-in routing suite).
 

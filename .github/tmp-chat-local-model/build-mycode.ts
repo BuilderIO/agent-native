@@ -13,6 +13,8 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
 
+import { guarded } from "./guarded.mjs";
+
 interface Config {
   mod: {
     repository: string;
@@ -428,6 +430,39 @@ function runQuiet(
   return (res.stdout ?? "").trim();
 }
 
+/** The same for a step that downloads. It ends, with everything it started, as soon as a refusal shows in its output. */
+async function runDownload(
+  stepName: string,
+  errorCode: string,
+  cmd: string,
+  args: string[],
+  opts: { cwd: string; env: NodeJS.ProcessEnv },
+): Promise<void> {
+  const started = Date.now();
+  let errors = "";
+  const res = await guarded(cmd, args, {
+    cwd: opts.cwd,
+    env: opts.env,
+    buildLog: "",
+    onError: (chunk: Buffer) => {
+      errors += chunk;
+    },
+  });
+  const elapsedMs = Date.now() - started;
+  if (res.refused || res.status !== 0) {
+    const facts = classifyCommandFailure(
+      stepName,
+      `${res.output}\n${errors}`,
+      res.status,
+      null,
+      1,
+      elapsedMs,
+    );
+    throw new BuildError(res.refused ? "E_DOWNLOAD_REFUSED" : errorCode, facts);
+  }
+  console.log(`[build] step=${stepName} status=ok duration_ms=${elapsedMs}`);
+}
+
 async function fetchVerifiedArchive(opts: {
   step: string;
   packageName: KnownPackage | null;
@@ -631,7 +666,7 @@ async function main(): Promise<void> {
       ["remote", "add", "origin", config.vscode.repository],
       { cwd: outDir, env: cleanEnv },
     );
-    runQuiet(
+    await runDownload(
       "git_fetch",
       "E_GIT_FETCH_FAILED",
       "git",
@@ -716,7 +751,7 @@ async function main(): Promise<void> {
     ) {
       mkdirSync(join(buildHome, ".pnpm-home"), { recursive: true });
       const pnpmPrefix = join(buildHome, ".pnpm-prefix");
-      runQuiet(
+      await runDownload(
         "install_pnpm",
         "E_PNPM_BOOTSTRAP_FAILED",
         "npm",
@@ -773,7 +808,7 @@ async function main(): Promise<void> {
       expectedSizeBytes: config.ripgrep.sizeBytes,
       expectedSha256: config.ripgrep.sha256,
       destPath: join(rgCacheDir, config.ripgrep.assetName),
-      maxAttempts: 4,
+      maxAttempts: 1,
       downloadErrorCode: "E_RIPGREP_DOWNLOAD_FAILED",
       sizeErrorCode: "E_RIPGREP_SIZE_MISMATCH",
       checksumErrorCode: "E_RIPGREP_SHA256_MISMATCH",
@@ -784,7 +819,7 @@ async function main(): Promise<void> {
 
     // 7. Install dependencies without GITHUB_TOKEN / GH_TOKEN (ELECTRON_SKIP_BINARY_DOWNLOAD=1).
     stepReached = "pnpm_install";
-    runQuiet(
+    await runDownload(
       "pnpm_install",
       "E_PNPM_INSTALL_FAILED",
       pnpmCmd,
@@ -799,7 +834,7 @@ async function main(): Promise<void> {
     if (electronGithubToken) {
       electronEnv.GITHUB_TOKEN = electronGithubToken;
     }
-    runQuiet(
+    await runDownload(
       "pnpm_electron",
       "E_ELECTRON_DOWNLOAD_FAILED",
       pnpmCmd,
@@ -809,7 +844,7 @@ async function main(): Promise<void> {
 
     // 9. Build client, extensions, and copilot without any token.
     stepReached = "pnpm_build_fast";
-    runQuiet(
+    await runDownload(
       "pnpm_build_fast",
       "E_BUILD_FAST_FAILED",
       pnpmCmd,

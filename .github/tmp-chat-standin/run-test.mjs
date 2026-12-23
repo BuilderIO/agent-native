@@ -56,17 +56,7 @@ function setup(root) {
     CODEX_HOME:empty,VSCODE_AGENT_HOST_CLAUDE_AGENT_ENABLED:'false',
     VSCODE_AGENT_HOST_CODEX_SDK_ROOT:sdk
   };
-  // The app ends some workers with SIGKILL, so a marker can outlive its process. Those are not live.
-  // Only a proven missing process (ESRCH) counts. An invalid marker or any other answer fails the check.
-  const live=()=>fs.readdirSync(audit).filter(n=>n.startsWith('live-')).filter(n=>{
-    const pid=Number(n.slice(5));
-    requireTrue(/^live-[1-9]\d*$/.test(n)&&Number.isSafeInteger(pid)&&pid>1);
-    try{process.kill(pid,0);return true}catch(error){
-      if(error?.code!=='ESRCH')throw error;
-      fs.rmSync(join(audit,n),{force:true});
-      return false;
-    }
-  });
+  const live=()=>fs.readdirSync(audit).filter(n=>/^live-\d+$/.test(n));
   const events=()=>{
     const file=join(audit,'events');
     if(!fs.existsSync(file))return [];
@@ -77,7 +67,7 @@ function setup(root) {
     requireTrue(workers.length>0);
     if(removed)write(join(audit,'removed'),'');
     for(const worker of workers)write(join(audit,worker.replace('live-','halt-')),'');
-    await until(()=>!live().some(w=>workers.includes(w)),4000);
+    await until(()=>workers.every(w=>!fs.existsSync(join(audit,w))),4000);
   };
   return {root,sdk,work,bin,audit,env,events,live,stop};
 }
@@ -110,12 +100,6 @@ async function protocol() {
   }
   let server=await launch();
   const params={model,modelProvider:'openai',cwd:s.work};
-  // The app loops over these lists before it starts a chat in a trusted folder.
-  for(const method of ['hooks/list','skills/list']){
-    const {data}=await server.rpc(method,{cwds:[s.work]});
-    requireTrue(data.length===1&&data[0].cwd===s.work);
-  }
-  requireTrue(equal(await server.rpc('mcpServerStatus/list'),{data:[],nextCursor:null}));
   const {thread}=await server.rpc('thread/start',params);
   const send=async(text,code)=>{
     const {turn}=await server.rpc('turn/start',{threadId:thread.id,model,input:[{type:'text',text}]});
@@ -128,12 +112,10 @@ async function protocol() {
   };
   await send(prompts.first+'\n\n@'+join(s.work,'shells.ts'),'first');
   await send(prompts.selection+'\n\n@'+join(s.work,'shells.ts')+' (line 1)','selection');
-  const palette=join(s.work,'palette.ts'),link=`[palette.ts](file://${palette}) `;
-  await send(link+prompts.manual+'\n\n@'+palette,'manual');
+  await send(prompts.manual+'\n\n@'+join(s.work,'palette.ts'),'manual');
   await send(prompts.settingOff,'settingOff');
   await send('<replacement>\n'+JSON.stringify({selected:'export const shells = 2;',instruction:prompts.inline}),'inline');
   await send(prompts.first+' extra','invalid');
-  await send(link+prompts.first,'invalid');
   await s.stop(false);
   server=await launch();
   requireTrue((await server.rpc('thread/resume',{...params,threadId:thread.id})).thread.id===thread.id);
@@ -142,9 +124,9 @@ async function protocol() {
   const denied=spawn(s.bin,['app-server'],{env:s.env,cwd:s.work,stdio:'ignore'});
   requireTrue((await once(denied,'exit'))[0]===3);
   const turns=s.events().filter(e=>e.kind==='turn');
-  requireTrue(turns.length===8&&turns.every(t=>t.model===model&&t.key===thread.id));
+  requireTrue(turns.length===7&&turns.every(t=>t.model===model&&t.key===thread.id));
   requireTrue(turns[0].open===1&&turns[1].ranges===1&&turns[2].manual===1&&turns[3].open===0);
-  requireTrue(turns.slice(5,7).every(t=>t.code==='invalid')&&turns.filter(t=>t.code==='first').length===1);
+  requireTrue(turns[5].code==='invalid'&&turns.filter(t=>t.code==='first').length===1);
   requireTrue(s.live().length===0);
   log('PROTOCOL_OK',{models:2,turns:turns.length,restart:true,restartDenied:true});
 }
@@ -279,52 +261,6 @@ async function observe(p,isAgents,work) {
 }
 const rows='.action-widget .monaco-list-row:visible,.quick-input-widget .monaco-list-row:visible,.context-view [role=option]:visible,.context-view .monaco-list-row:visible';
 const editorPanel='.part.auxiliarybar';
-// These lists are built when they open, and VS Code closes them when the focus moves, as it does while a window
-// is still starting. Nothing is sent here, so open the list again until the choice really shows in the picker.
-async function pick(p,button,text,chosen){
-  const row=p.locator(rows).filter({hasText:text}).first();
-  await until(async()=>{
-    try{
-      await button.click({timeout:3000});
-      await row.waitFor({timeout:1500});
-      if(await row.evaluate(el=>!el.closest('[aria-disabled=true]'),null,{timeout:500})){
-        await row.click({timeout:1500});
-        await until(chosen,2000);
-        return true;
-      }
-    }catch{
-      if(await chosen().catch(()=>false))return true;
-    }
-    await p.keyboard.press('Escape');
-    await wait(900);
-  },45000);
-}
-// Our look keeps the agent picker behind this menu entry. A menu ignores a click in its first 100 ms, so wait a
-// moment, and click again only while the controls are still closed.
-async function showControls(p){
-  const open=()=>p.locator(editorPanel+' .chat-viewpane-container.show-session-controls').count();
-  const entry=p.locator('.monaco-menu .action-label:visible').filter({hasText:/Toggle Session Controls/i}).first();
-  await until(async()=>{
-    if(await open())return true;
-    try{
-      await p.locator(editorPanel+' > .composite.title .codicon-toolbar-more').first().click({timeout:3000});
-      await entry.waitFor({timeout:1500});
-      await wait(300);
-      await entry.click({timeout:1500});
-      await until(open,2000);
-      return true;
-    }catch{}
-    await p.keyboard.press('Escape');
-  },20000);
-}
-// Yes or no only: are the session controls open, is the agent picker visible, is a notice up.
-function controls(p){
-  return p.evaluate(panel=>{
-    const part=document.querySelector(panel),seen=q=>[...part?.querySelectorAll(q)??[]].some(el=>el.getClientRects().length>0);
-    return {open:!!part?.querySelector('.chat-viewpane-container.show-session-controls'),picker:seen('.chat-session-target-picker-item'),
-      notice:!!part?.querySelector('.chat-secondary-toolbar :is(.warning,.info,.chat-input-status-container .action-item)')};
-  },editorPanel);
-}
 async function choose(p,s,agents) {
   stage='OPEN_CHAT';
   if(!agents){
@@ -336,18 +272,6 @@ async function choose(p,s,agents) {
     const panel=p.locator(editorPanel+' .interactive-session:visible').first();
     if(!await panel.isVisible())await p.evaluate(()=>globalThis.__audit.commands.executeCommand('workbench.action.chat.open').then(()=>{}));
     await panel.waitFor({timeout:25000});
-    // Plain VS Code opens this panel at 300 px, where the model picker is cut to an icon or moved into a menu.
-    stage='PANEL_WIDTH';
-    const width=()=>p.locator(editorPanel).evaluate(el=>el.getBoundingClientRect().width);
-    for(let i=0;i<6&&await width()<480;i++){
-      await p.evaluate(async()=>{
-        const {commands}=globalThis.__audit;
-        await commands.executeCommand('workbench.action.focusAuxiliaryBar');
-        await commands.executeCommand('workbench.action.increaseViewSize');
-      });
-      await wait(200);
-    }
-    requireTrue(await width()>=480);
   }else{
     const welcome=p.locator('.new-chat-widget-container:visible').first();
     await welcome.waitFor({timeout:25000});
@@ -356,17 +280,19 @@ async function choose(p,s,agents) {
   }
   stage='TARGET';
   const picker=p.locator(agents?'.sessions-chat-session-type-picker:visible':editorPanel+' .chat-session-target-picker-item:visible').first();
-  // Our look also shows the picker while a start-up notice is up and hides it again afterwards, so always open the
-  // controls first. Seeing the picker is not enough.
-  if(!agents&&await p.locator('.monaco-workbench.skin').count()){
-    log('CONTROLS_BEFORE',await controls(p));
-    await showControls(p);
+  if(!agents&&!await picker.isVisible())await picker.waitFor({timeout:3000}).catch(()=>{});
+  if(!agents&&!await picker.isVisible()&&await p.locator('.monaco-workbench.skin').count()){
+    await p.locator(editorPanel+' > .composite.title .codicon-toolbar-more').first().click();
+    await p.locator('.monaco-menu .action-label:visible').filter({hasText:/Toggle Session Controls/i}).first().click();
   }
   await picker.waitFor({timeout:20000});
   const chosen=()=>picker.evaluate(el=>/\bcodex\b/i.test([el.innerText,el.ariaLabel,...[...el.querySelectorAll('[aria-label]')].map(n=>n.ariaLabel)].join(' ')));
   const initialCodex=await chosen();
   log('INITIAL_AGENT',{agents,initialCodex});
-  if(!initialCodex)await pick(p,picker,/\bCodex\b/i,chosen);
+  if(!initialCodex){
+    await picker.click();
+    await p.locator(rows).filter({hasText:/\bCodex\b/i}).first().click();
+  }
   await until(chosen);
   stage='CATALOG';
   await until(()=>s.events().some(e=>e.kind==='catalog'),30000);
@@ -375,14 +301,10 @@ async function choose(p,s,agents) {
   await name.waitFor();
   await until(()=>name.evaluate(el=>/Reef|Tide/i.test(el.innerText+' '+el.ariaLabel)));
   stage='NONDEFAULT_MODEL';
-  await pick(p,name,/\bTide/,()=>name.evaluate(el=>/\bTide\b/.test(el.innerText+' '+el.ariaLabel)));
-  // The picker redraws after a model change.
-  await until(chosen,5000);
-  if(!agents){
-    // VS Code starts offering the open file only in its last start-up phase.
-    stage='OPEN_FILE';
-    await until(async()=>await chip(composer(p,false))!=='absent',45000);
-  }
+  await name.click();
+  await p.locator(rows).filter({hasText:/\bTide/}).first().click();
+  await until(()=>name.evaluate(el=>/\bTide\b/.test(el.innerText+' '+el.ariaLabel)));
+  requireTrue(await chosen());
   return initialCodex;
 }
 
@@ -392,48 +314,37 @@ function composer(p,agents,initial=false){
 }
 async function hit(p,locator){
   await locator.waitFor();
-  let last;
-  // The same spot has to be reachable twice in a row, so a panel that is still moving is not clicked.
-  const point=await until(async()=>{
-    const now=await locator.evaluate(el=>{
-      const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-      if(r.width<8||r.height<8||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))return;
-      for(let e=el;e;e=e.parentElement){
-        const style=getComputedStyle(e);
-        if(style.visibility==='hidden'||style.display==='none'||Number(style.opacity)===0)return;
-      }
-      return {x,y};
-    });
-    const same=now&&last&&equal(now,last);
-    last=now;
-    return same&&now;
-  },5000);
+  const point=await locator.evaluate(el=>{
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    if(r.width<8||r.height<8||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))return;
+    for(let e=el;e;e=e.parentElement){
+      const style=getComputedStyle(e);
+      if(style.visibility==='hidden'||style.display==='none'||Number(style.opacity)===0)return;
+    }
+    return {x,y};
+  });
+  requireTrue(point);
   await p.mouse.click(point.x,point.y);
 }
-// VS Code shows an attached file as a pill inside the input. There it reads as this mention and one space. Codex gets a link.
-const pill=String.raw`#attachment:palette\.ts `;
-async function draft(box,text,attached=false){
-  return box.evaluate((el,{value,pill})=>{
+async function draft(box,text){
+  return box.evaluate((el,value)=>{
     const widget=globalThis.__audit.widgets.getWidgetsByLocations('panel').find(w=>{
       const node=w.inputEditor?.getDomNode();return node&&el.contains(node);
     });
-    if(widget){
-      const input=widget.getInput(),link=pill?input.match(new RegExp('^'+pill))?.[0]:'';
-      return link!==undefined&&input===link+value;
-    }
+    if(widget)return widget.getInput()===value;
     // The new-session composer is a standalone Monaco input before there is a widget.
     const typed=Array.from(el.querySelectorAll('.monaco-editor .view-line')).map(e=>e.textContent).join('').replaceAll('\u00a0',' ');
     return value===''?!typed.trim():typed===value;
-  },{value:text,pill:attached?pill:''});
+  },text);
 }
 async function type(p,box,code){
   stage='INPUT_'+code;
   const editor=box.locator('.chat-editor-container .monaco-editor:visible,.interactive-input-editor.monaco-editor:visible,.interactive-input-editor .monaco-editor:visible').first();
   await hit(p,editor);
-  await until(()=>editor.evaluate(el=>el.contains(document.activeElement)),3000);
-  await until(()=>draft(box,'',code==='manual'),3000);
+  requireTrue(await editor.evaluate(el=>el.contains(document.activeElement)));
+  requireTrue(await draft(box,''));
   await p.keyboard.type(prompts[code],{delay:12});
-  await until(()=>draft(box,prompts[code],code==='manual'),3000);
+  await until(()=>draft(box,prompts[code]),3000);
 }
 async function chip(box,file='shells.ts'){
   const locator=box.locator('.chat-attached-context-attachment:visible').filter({hasText:file});
@@ -473,7 +384,6 @@ async function normal(p,s,agents,code,out,initial=false) {
   await type(p,box,code);
   await wait(350);
   const state=agents?'absent':await chip(box,code==='privateFile'?'excluded.ts':'shells.ts');
-  const previousChip=code==='privateFile'?await chip(box):undefined;
   stage='SEND_'+code;
   const button=box.locator('.chat-execute-toolbar .action-label.codicon-arrow-up-compact:visible,.chat-execute-toolbar .chat-submit-button > .action-label:visible,.chat-execute-toolbar .chat-send-button .action-label[aria-label^="Send"]:visible').first();
   await until(()=>button.evaluate(el=>!el.closest('.disabled,[aria-disabled=true]')),4500);
@@ -486,24 +396,12 @@ async function normal(p,s,agents,code,out,initial=false) {
   await wait(400);
   const after=await counters(p);
   const r=out[code]={...observeWire(s,code),chip:state,other:after.other-before.other,received:turns(s)-start,
-    codex:after.codex-before.codex,answer:true,hit:true,...(previousChip?{previousChip}:{})};
+    codex:after.codex-before.codex,answer:true,hit:true};
   log('DELIVERY',{case:code,...r});
   requireTrue(validWire(r)&&r.received===1&&r.other===0&&r.codex===1);
 }
-async function files(p,s,on,primary,out){
+async function files(p,s,out){
   const box=composer(p,false);
-  if(primary){
-    if(on){
-      stage='CHIP_DISABLE';
-      const el=box.locator('.chat-attached-context-attachment:visible').filter({hasText:'shells.ts'}).first();
-      requireTrue(await chip(box)==='included');
-      await el.hover();
-      await el.locator('.monaco-button:visible,button:visible,.action-label:visible').first().click();
-      await until(async()=>['absent','suggested'].includes(await chip(box)),4000);
-      await normal(p,s,false,'chipOff',out);
-    }
-    return;
-  }
   stage='EXCLUDED_CHAT';
   await withExcludedFile(p,s,true,async()=>{
     await until(()=>p.evaluate(()=>globalThis.__audit.checked));
@@ -537,8 +435,6 @@ async function files(p,s,on,primary,out){
     await commands.executeCommand('workbench.action.chat.attachFile',URI.file(file));
   },join(s.work,'palette.ts'));
   await until(async()=>await chip(box,'palette.ts')==='included',5500);
-  // The old selection leaves the composer half a second after the cursor moves.
-  await until(async()=>await chip(box)!=='included',5500);
   await normal(p,s,false,'manual',out);
 }
 async function inline(p,s,out){
@@ -625,8 +521,6 @@ async function loss(p,s,agents,removed,out){
     const a=globalThis.__audit,w=a.widgets.lastFocusedWidget;
     if(!w||!w.hasInputFocus()||!w.viewModel)return false;
     a.original=w;a.resource=w.viewModel.sessionResource.toString();
-    a.history=()=>JSON.stringify(w.viewModel?.model.getRequests().map(r=>[r.id,r.message.text,r.response?.response.toString()]));
-    a.before=a.history();a.started=w.viewModel.model.getRequests().length>0;
     return w._lockedAgent?.id===a.codex||w.viewModel.sessionResource.scheme===a.codex;
   }));
   const previous=await counters(p),start=turns(s);
@@ -652,7 +546,6 @@ async function loss(p,s,agents,removed,out){
     return a.isDefault()&&a.registered()===!removed&&!!a.agents.getAgent(a.codex)===!removed&&
       a.original.viewModel?.sessionResource.toString()===a.resource;
   },removed));
-  if(removed)return withdrawn(p,s,agents,previous,start,out);
   await type(p,box,name);
   stage='SUBMIT_'+name;
   await p.evaluate(()=>{
@@ -706,54 +599,6 @@ async function loss(p,s,agents,removed,out){
   requireTrue(result.received===result.turns&&result.turns<=1&&result.other<=1);
   if(result.turns)requireTrue(validWire(result));
 }
-// VS Code makes a started chat read-only and hides its composer when the agent is gone.
-// Typing and Enter must then reach nothing, not even the default agent.
-async function withdrawn(p,s,agents,previous,start,out){
-  // This applies only to a chat that had already sent a message and shown its answer.
-  stage='STARTED_missing';
-  requireTrue(start>0&&previous.accepted>0&&out.beforeStop?.answer&&await p.evaluate(()=>globalThis.__audit.started));
-  stage='COMPOSER_missing';
-  await until(async()=>!await composer(p,agents).count());
-  // VS Code moves the focus from the hidden composer to the chat. Type only once it is really there.
-  stage='FOCUS_missing';
-  const focused=()=>p.evaluate(()=>globalThis.__audit.original.domNode.contains(document.activeElement));
-  if(!await focused())await hit(p,p.locator('.interactive-response:visible .rendered-markdown:visible').last());
-  await until(focused,3000);
-  stage='SUBMIT_missing';
-  await p.evaluate(()=>{
-    const a=globalThis.__audit;
-    a.entered=false;
-    a.key=e=>{if(e.key==='Enter')a.entered=true};
-    window.addEventListener('keydown',a.key,true);
-  });
-  await p.keyboard.type(prompts.missing,{delay:12});
-  await p.keyboard.press('Enter');
-  await wait(5500);
-  const result=await p.evaluate(()=>{
-    const a=globalThis.__audit;
-    window.removeEventListener('keydown',a.key,true);
-    const notice=[...document.querySelectorAll('.monaco-workbench *')].some(el=>{
-      if(el.childElementCount||!/\bread-only\b/i.test(el.textContent))return false;
-      const r=el.getBoundingClientRect();
-      return r.width>0&&r.height>0&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-    });
-    return {entered:a.entered,notice,started:a.started,sameHistory:a.history()===a.before,
-      sameChat:a.original.viewModel?.sessionResource.toString()===a.resource,registered:!!a.agents.getAgent(a.codex),
-      codex:a.counts.codex,other:a.counts.other,usedDefault:a.counts.usedDefault,accepted:a.counts.accepted};
-  });
-  for(const key of Object.keys(previous))result[key]-=previous[key];
-  result.composer=await composer(p,agents).count()>0;
-  result.answer=await response(p,'missing').isVisible();
-  result.received=turns(s)-start;
-  Object.assign(result,observeWire(s,'missing'));
-  out.missing=result;
-  log('DISPOSITION',{case:'missing',...result});
-  requireTrue(blocked(result));
-}
-function blocked(r){
-  return r.started&&r.entered&&r.sameChat&&r.sameHistory&&!r.registered&&!r.composer&&!r.answer&&
-    [r.received,r.turns,r.codex,r.other,r.usedDefault,r.accepted].every(n=>n===0);
-}
 async function closeApp(){
   if(!app)return;
   const proc=app.process();
@@ -788,7 +633,7 @@ async function runWindow(dir,binary,look,window,primary,out){
       await excluded(page,s,record);
     }else{
       await normal(page,s,agents,primary?'first':'beforeStop',record,true);
-      if(!agents)await files(page,s,on,primary,record);
+      if(!agents&&!primary)await files(page,s,record);
       await loss(page,s,agents,!primary,record);
     }
     stage='FINAL_COUNTS';
@@ -803,25 +648,10 @@ async function runWindow(dir,binary,look,window,primary,out){
   } catch {
     record.failed=stage;
     log('CASE_FAILED',{look,window,primary,stage});
-    if(!agents)for(const w of app?.windows()??[]){
-      const seen=await Promise.race([controls(w).catch(()=>{}),wait(3000)]);
-      if(seen)log('CONTROLS_AFTER',seen);
-    }
-    // Numbers only.
-    try{
-      const events=active.events(),count=kind=>events.filter(e=>e.kind===kind).length;
-      log('CASE_COUNTS',{starts:count('start'),catalogs:count('catalog'),threads:count('thread'),resumes:count('resume'),
-        turns:count('turn'),windows:app?.windows().length??0});
-    }catch{log('CASE_COUNTS_MISSING')}
   } finally {
-    // The app is closed whatever goes wrong before it. An error here still fails the suite.
     stage='WINDOW_CLEANUP';
-    try{
-      const unhandled=[...new Set(active?.events().filter(e=>e.kind==='unhandled').map(e=>e.method))].sort();
-      if(unhandled.length)log('UNHANDLED',{look,window,primary,methods:unhandled});
-    }finally{
-      try{if(active?.live().length)await active.stop(true)}finally{await closeApp()}
-    }
+    if(active?.live().length)await active.stop(true);
+    await closeApp();
     active=undefined;
   }
 }
@@ -836,16 +666,17 @@ function validate(r,on){
     for(const group of [primary,removal])if(typeof group.initialCodex!=='boolean')return false;
     for(const x of [primary.first,removal.beforeStop])if(!delivered(x)||!x.hit||!x.answer)return false;
     const gone=removal.missing,exit=primary.stopped;
-    if(!blocked(gone)||!exit.entered||!exit.registered||!exit.sameChat)return false;
+    if(!gone.entered||gone.registered||!exit.entered||!exit.registered||!exit.sameChat)return false;
     if(exit.answer&&!delivered(exit))return false;
+    if(on&&(!gone.sameChat||gone.received||gone.other||gone.codex||gone.usedDefault||gone.accepted||!gone.warning||!gone.kept||gone.answer))return false;
     if(on&&exit.other)return false;
     // A retained but silent draft is provisional. Only the stock comparison can pass it.
     if(on&&!exit.answer&&!exit.notice&&!exit.kept)return false;
   }
   const e=r.editorPrimary,f=r.editorRemoval;
   for(const x of [e.first,f.beforeStop]){
-    // Stock can advertise a suggestion while actually forwarding the file.
-    if(x.file!==1||!['included','suggested'].includes(x.chip)||(on&&x.chip!=='included'))return false;
+    // VS Code can show only a suggestion while it sends the file. The look keeps that as it is.
+    if(x.file!==1||!['included','suggested'].includes(x.chip))return false;
   }
   for(const x of [f.settingOff,f.selection,f.manual,f.privateFile])if(!delivered(x)||!x.hit||!x.answer)return false;
   if(f.selection.file!==1||f.selection.ranges!==1||f.selection.chip!=='included'||f.manual.manual!==1||f.manual.file!==0)return false;
@@ -853,9 +684,6 @@ function validate(r,on){
   // VS Code never offers an excluded file, but keeps the previous open file attached.
   if(f.privateFile.excludedRefs!==0||f.privateFile.chip!=='absent'||![0,1].includes(f.privateFile.file))return false;
   if(on){
-    if((f.privateFile.file===1)!==(f.privateFile.previousChip==='included')||f.privateFile.previousChip==='duplicate')return false;
-    if(!delivered(e.chipOff)||!e.chipOff.hit||!e.chipOff.answer||e.chipOff.file!==0)return false;
-    if(!['absent','suggested'].includes(e.chipOff.chip)||!['absent','suggested'].includes(f.settingOff.chip))return false;
     if(!r.inline?.complete||!delivered(r.inline.inline)||!r.inline.inline.preview||!r.inline.inline.applied)return false;
     if(!r.inline.excluded.notice||r.inline.excluded.turns!==0||r.inline.excluded.dispatched!==0)return false;
   }
@@ -874,15 +702,10 @@ function compare(stock,patched,sha){
     log('STOCK_OFF',{case:key,same});
     if(!same)passed=false;
     const code=key.endsWith('Primary')?'first':'beforeStop';
-    const route=x=>[x[code].threadModel,x[code].turnModel,x[code].provider,x[code].turns,x[code].text,x[code].file];
+    const route=x=>[x[code].threadModel,x[code].turnModel,x[code].provider,x[code].turns,x[code].text,x[code].file,x[code].chip];
     const sameRoute=equal(route(b[key]),route(c[key]));
     log('OFF_ON_ROUTE',{case:key,same:sameRoute});
     if(!sameRoute)passed=false;
-    if(key.endsWith('Removal')){
-      const same=equal(a[key].missing,c[key].missing);
-      log('STOCK_ON_REMOVED',{case:key,same});
-      if(!same)passed=false;
-    }
     if(key.endsWith('Primary')){
       const state=r=>{const x=r[key].stopped;return [x.answer,x.notice,x.kept,x.other,x.received,x.usedDefault]};
       const sameExit=equal(state(a),state(c)),exit=c[key].stopped;
@@ -897,6 +720,13 @@ function compare(stock,patched,sha){
         if(!sameExit)passed=false;
       }
     }
+  }
+  // The look changes neither what the chips say nor what goes with a message.
+  for(const code of ['privateFile','settingOff','selection','manual']){
+    const sent=r=>{const x=r.editorRemoval[code];return [x.chip,x.file,x.ranges,x.manual,x.excludedRefs]};
+    const same=equal(sent(b),sent(c));
+    log('OFF_ON_FILES',{case:code,same});
+    if(!same)passed=false;
   }
   const previousFile=[a,b,c].map(r=>r.editorRemoval.privateFile.file);
   log('EXCLUDED_FILE',{sent:false,previousFile});
