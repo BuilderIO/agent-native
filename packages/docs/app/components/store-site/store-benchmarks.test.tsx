@@ -484,13 +484,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(find("PhotoCraft")?.score).toBe("C73.9");
 });
 
-it("switches FigCraft screenshots, captions and full-size links together", async () => {
-  // oracle-change: The checked Figma guide brings its own pictures. FigCraft’s gallery is the one with three or more.
-  const slides = alternativesGuide("figma")?.apps.figcraft?.slides ?? [];
+it("switches AppFlowy screenshots, captions and full-size links together", async () => {
+  // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
+  const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   const next = slides.at(1);
-  if (!next) throw Error("Missing the second FigCraft screenshot");
+  if (!next) throw Error("Missing the second AppFlowy screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
-  const view = await showGuide("figma");
+  const view = await showGuide("notion");
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");
