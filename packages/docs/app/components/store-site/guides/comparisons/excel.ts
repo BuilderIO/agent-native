@@ -206,7 +206,7 @@ export const excel: GuideData = {
     ],
     [
       "Will it change my codes into dates, like Excel does?",
-      "Excel for Mac turned MAR1 and 1-2 into dates. GenOffice Sheets kept MAR1 as text but treated 1-2 as a date. Univer Sheets did the same, though its date still looks like 1-2. LibreOffice Calc kept both as text. All four dropped the leading zeros from 00123. In Univer Sheets, starting with an apostrophe kept 1-2 and 00123 as typed. We typed the codes in Excel and GenOffice Sheets and used a script in Calc and Univer Sheets.",
+      "Excel for Mac turned MAR1 and 1-2 into dates. GenOffice Sheets kept MAR1 as text but treated 1-2 as a date. GridCraft’s web version and Univer Sheets did the same, though Univer’s date still looks like 1-2. LibreOffice Calc kept both as text. All five dropped the leading zeros from 00123. In GridCraft’s web version and Univer Sheets, starting with an apostrophe kept 1-2 and 00123 as typed. We typed the codes in Excel and GenOffice Sheets and used a script in the other three.",
       "How we tested the files",
       "#scoring",
     ],
