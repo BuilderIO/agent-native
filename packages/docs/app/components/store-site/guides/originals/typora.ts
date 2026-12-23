@@ -6,7 +6,7 @@ export const typora: OriginalGuide = {
   name: "Typora",
   icon: "/store-preview/brands/typora.png",
   plans:
-    "$14.99 once before tax, for one person on three devices. Free for 15 days. Checked December 2026.",
+    "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/typora/plan-typora.webp",
