@@ -112,6 +112,8 @@ vi.mock("../server/lib/dashboard-panel-source-resolver", () => ({
   resolveAnalyticsPanelSource: mocks.resolvePanel,
 }));
 
+const { DashboardConflictError } =
+  await import("../server/lib/dashboards-store");
 const { default: updateDashboard, validatePanelSql } =
   await import("./update-dashboard");
 
@@ -403,57 +405,87 @@ describe("update-dashboard proof-of-done summary", () => {
     expect(mocks.upsertDashboard).not.toHaveBeenCalled();
   });
 
-  it("recomputes ops against fresh state on retry so a concurrent writer's insert is never dropped", async () => {
-    const beforeConcurrentWrite = {
+  it("rejects a fenced insert on a concurrent change and applies it only after an explicit fresh request", async () => {
+    const before = {
       kind: "sql",
       config: { name: "Weekly", panels: [panel("a")] },
       updatedAt: "2026-10-06T00:00:00.000Z",
     };
-    const afterConcurrentWrite = {
-      kind: "sql",
+    const peer = {
+      ...before,
       config: { name: "Weekly", panels: [panel("a"), panel("writer-a")] },
+      updatedAt: "2026-10-06T00:00:01.000Z",
     };
-
-    let mutateCallCount = 0;
+    const conflict = new DashboardConflictError(
+      "weekly",
+      peer.updatedAt,
+      before.updatedAt,
+    );
+    let mutations = 0;
     mocks.upsertDashboardWithRetryOutcome.mockImplementationOnce(
-      async (id: string, ctx: unknown, mutate: (existing: any) => any) => {
-        mutateCallCount += 1;
-        await mutate(beforeConcurrentWrite);
-        mutateCallCount += 1;
-        const { kind, body } = await mutate(afterConcurrentWrite);
+      async (
+        id: string,
+        ctx: unknown,
+        mutate: Parameters<typeof defaultUpsertDashboardWithRetryOutcome>[2],
+        _attempts: unknown,
+        guard: { expectedUpdatedAt?: string },
+      ) => {
+        const { kind, body } = await mutate(structuredClone(before));
+        mutations += 1;
+        // The peer commits between the initial read and compare-and-set.
+        mocks.getDashboard.mockResolvedValue(structuredClone(peer));
+        if (guard.expectedUpdatedAt !== peer.updatedAt) throw conflict;
         await mocks.upsertDashboard(id, kind, body, ctx);
-        return {
-          dashboard: {
-            ...afterConcurrentWrite,
-            kind,
-            config: body,
-            updatedAt: "moved",
-          },
-          didWrite: true,
-        };
+        return { dashboard: { ...peer, kind, config: body }, didWrite: true };
       },
     );
 
-    const result = await runWithRequestContext({ provenUiRequest: true }, () =>
-      updateDashboard.run(
-        {
-          dashboardId: "weekly",
-          expectedUpdatedAt: beforeConcurrentWrite.updatedAt,
-          ops: [{ op: "insert", path: "/panels/-", value: panel("writer-b") }],
-        },
-        { caller: "frontend" },
-      ),
-    );
+    const insert = (expectedUpdatedAt: string) =>
+      runWithRequestContext({ provenUiRequest: true }, () =>
+        updateDashboard.run(
+          {
+            dashboardId: "weekly",
+            expectedUpdatedAt,
+            ops: [
+              { op: "insert", path: "/panels/-", value: panel("writer-b") },
+            ],
+          },
+          { caller: "frontend" },
+        ),
+      );
 
-    expect(mutateCallCount).toBe(2);
+    await expect(insert(before.updatedAt)).rejects.toBe(conflict);
+    expect(mocks.upsertDashboardWithRetryOutcome).toHaveBeenCalledTimes(1);
+    expect(mocks.upsertDashboardWithRetryOutcome).toHaveBeenNthCalledWith(
+      1,
+      "weekly",
+      expect.anything(),
+      expect.any(Function),
+      undefined,
+      expect.objectContaining({ expectedUpdatedAt: before.updatedAt }),
+    );
+    expect(mutations).toBe(1);
+    expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+    expect(await mocks.getDashboard("weekly")).toEqual(peer);
+
+    const result = await insert(peer.updatedAt);
+    expect(mocks.upsertDashboardWithRetryOutcome).toHaveBeenNthCalledWith(
+      2,
+      "weekly",
+      expect.anything(),
+      expect.any(Function),
+      undefined,
+      expect.objectContaining({ expectedUpdatedAt: peer.updatedAt }),
+    );
+    expect(mocks.upsertDashboard).toHaveBeenCalledTimes(1);
     expect(result.panelOrder).toEqual(["a", "writer-a", "writer-b"]);
-    const saved = mocks.upsertDashboard.mock.calls[0][2] as {
-      panels: Array<{ id: string }>;
-    };
-    expect(saved.panels.map((p) => p.id)).toEqual([
-      "a",
-      "writer-a",
-      "writer-b",
-    ]);
+    expect(mocks.upsertDashboard).toHaveBeenCalledWith(
+      "weekly",
+      "sql",
+      expect.objectContaining({
+        panels: [panel("a"), panel("writer-a"), panel("writer-b")],
+      }),
+      expect.anything(),
+    );
   });
 });
