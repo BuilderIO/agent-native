@@ -113,7 +113,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           "**An AI agent can paint too.** The makers say it can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
         bad: [
-          "**It may crash on your computer.** One person says 0.7.3 crashes when they bring in a model. Try your own model before you plan around it.",
+          "**Check that your model opens.** On our Mac, opening an OBJ file directly failed in TextureCraft 0.7.3. Choosing it from File > New Project worked.",
           "**Projects can get huge.** In version 0.3, one model with a couple of layers made a file of more than 1 GB.",
         ],
         quotes: [

@@ -9,7 +9,7 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "TextureCraft",
-      miss: "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes. Another user reported a crash importing a model in 0.7.3.",
+      miss: "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes.",
     },
   ],
   grid: {

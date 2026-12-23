@@ -143,17 +143,12 @@ export const materialcraft: AppGuide = {
   reports: [
     {
       name: "MaterialCraft",
-      miss: "**Room for detail.** People report noises and patterns that stop with an error once they get fine or large. One also got base colors that were too bright.",
+      miss: "One user reported that **some noise patterns fail at larger sizes**.",
       quotes: [
         {
           text: "some library noises fail at higher scales",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/materialcraft/issues/548",
-        },
-        {
-          text: "Base color comes out too bright.",
-          source: "GitHub, 2026",
-          href: "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
         },
       ],
     },

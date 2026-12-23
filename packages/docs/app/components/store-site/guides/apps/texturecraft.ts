@@ -23,7 +23,7 @@ export const texturecraft: AppGuide = {
       "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
     ],
     bad: [
-      "**Try importing your own model early.** A Windows user reported startup crashes in 0.7.0 through 0.7.2. Version 0.7.3 disabled a memory check suspected in those crashes. Another user reported a crash importing a model in 0.7.3.",
+      "**Try the app on your computer first.** One Windows 11 user reported that versions 0.7.0 through 0.7.2 closed at startup. Version 0.7.3 disabled a memory check suspected in those crashes.",
       "**Keep Painter for your material library.** TextureCraft’s file guide doesn’t list an importer for Adobe’s adjustable SBSAR materials.",
       "**Its own project files may change.** TextureCraft's makers call it an alpha and haven't settled the format. Export your finished textures as well as saving the project.",
     ],
@@ -130,7 +130,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "TextureCraft’s guide says you can paint directly on the model. **You can also paint on the flat texture and see where the stroke lands.** In TextureCraft 0.7.3 on Mac, we drew a checkmark in the flat view. It appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One pen user found it difficult to change size without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
+      body: "TextureCraft’s guide says you can paint directly on the model. **You can also paint on the flat texture and see where the stroke lands.** In TextureCraft 0.7.3 on Mac, we drew a checkmark in the flat view. It appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -199,18 +199,13 @@ export const texturecraft: AppGuide = {
     ],
     [
       {
-        text: "Startup and import reports",
+        text: "Windows startup report",
         href: "https://github.com/storytold/texturecraft/issues/1048",
       },
       " · ",
       {
         text: "The memory check change",
         href: "https://github.com/storytold/texturecraft/pull/1040",
-      },
-      " · ",
-      {
-        text: "Command-line baking on Windows",
-        href: "https://github.com/storytold/texturecraft/issues/1287",
       },
     ],
     [
@@ -281,7 +276,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Can Claude or another AI agent do the texturing?",
-      "**TextureCraft’s documentation says an agent can bake maps, add layers, paint and export.** We used its command-line tool to texture the camera, without handing the job to an agent. One Windows user reported that command-line baking could hang on an RTX 3090. Adobe documents Python scripting for Painter.",
+      "**TextureCraft’s documentation says an agent can bake maps, add layers, paint and export.** We used its command-line tool to texture the camera, without handing the job to an agent. Adobe documents Python scripting for Painter.",
       "How agents control TextureCraft",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/control-protocol.md",
     ],
@@ -295,12 +290,12 @@ export const texturecraft: AppGuide = {
   reports: [
     {
       name: "TextureCraft",
-      miss: "**More reliable imports and finer brush control.** One user reported a crash when importing a model in 0.7.3. Another found it hard to change brush size with a pen without also changing hardness.",
+      miss: "**Startup problems and brush control.** One Windows user couldn’t launch three older versions. Another says it’s hard to change brush size with a pen without also changing hardness.",
       quotes: [
         {
-          text: "just bombs all the time, no matter what I open",
+          text: "TextureCraft 0.7.0, 0.7.1 and 0.7.2 close at startup on my Windows 11 PC",
           source: "GitHub, 2026",
-          href: "https://github.com/storytold/texturecraft/issues/1386",
+          href: "https://github.com/storytold/texturecraft/issues/1048",
         },
         {
           text: "For pen users it is difficult to perform a perfectly horizontal drag.",
