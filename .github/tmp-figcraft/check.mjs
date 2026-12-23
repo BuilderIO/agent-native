@@ -38,6 +38,7 @@ const root = join(home, ".agent-native/apps/figcraft");
 const profile = join(root, ".git/agent-native/figcraft/config");
 const stock = join(home, "Library/Application Support/FigCraft");
 const windowTool = join(tmp, "window");
+const mouseTool = join(tmp, "figcraft-mouse");
 const run = (cmd, ...args) =>
   execFileSync(cmd, args, { encoding: "utf8" }).trim();
 const read = (file) => readFileSync(file, "utf8").trim();
@@ -634,15 +635,18 @@ async function checkExplodeLayers(bin) {
     const endY = Math.round(cy - 35);
     await logPointer("rotate:before");
     try {
-      console.log(
-        run(
-          windowTool,
-          "drag",
-          String(child.pid),
-          winId,
-          ...[startX, startY, endX, endY].map(String),
-        ),
+      // The canvas must turn while the window stays where it is. The helper checks everything again before each step.
+      const place = run(windowTool, "front", String(child.pid), winId);
+      const answer = run(
+        mouseTool,
+        winId,
+        String(child.pid),
+        ...place.split(" "),
+        ...[startX, startY, endX - startX, endY - startY, 1].map(String),
       );
+      console.log("MOUSE", answer);
+      const { code, movedX, movedY } = JSON.parse(answer);
+      assert.deepEqual([code, movedX, movedY], ["OK", 0, 0]);
     } catch (err) {
       const details =
         (err?.stderr ? String(err.stderr).trim() : "") ||
@@ -912,6 +916,8 @@ await step("CLI build", () => {
 run("git", "config", "--global", "user.name", "Local Fixture");
 run("git", "config", "--global", "user.email", "fixture");
 run("swiftc", join(import.meta.dirname, "window.swift"), "-o", windowTool);
+run("swiftc", join(import.meta.dirname, "mouse.swift"), "-o", mouseTool);
+console.log(run(mouseTool, "selftest"));
 requireSpace();
 inventory("before");
 const watcher = spawn(windowTool, ["watch", join(out, "keychain.txt")], {
