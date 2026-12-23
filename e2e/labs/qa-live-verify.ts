@@ -33,13 +33,11 @@ import {
   planSnippetsLab,
 } from "./qa-mail-snippets-lab.ts";
 import {
+  assertContentQaReady,
   readOnlyQaVisibleSelector,
-  shouldCompleteContentFirstRun,
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
   resolveReadOnlyQaPath,
-  runQaTargetAfterSetup,
-  verifyQaFirstRunSetup,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -619,51 +617,6 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("screenshot" in s) await shot(page, s.screenshot);
 }
 
-async function contentFirstRunRequired(page: Page): Promise<boolean> {
-  const status = await inPage<{ firstRun?: unknown }>(
-    page,
-    "GET",
-    `${appBase}/_agent-native/onboarding/first-run/status`,
-  );
-  const firstRun = status.json?.firstRun;
-  if (status.status !== 200 || typeof firstRun !== "boolean")
-    throw new Error(
-      `first-run status unreadable: HTTP ${status.status} ${status.text}`,
-    );
-  return firstRun;
-}
-
-async function completeContentFirstRun(page: Page): Promise<void> {
-  const dialog = page.getByRole("dialog", { name: "Set up your workspace" });
-  await dialog.waitFor({ state: "visible", timeout: 30_000 });
-  const name = dialog.locator("#workspace-welcome-name");
-  const teamPurpose = dialog.locator(
-    'input[name="workspace-purpose"][value="team"]',
-  );
-  const [progress, profile] = await Promise.all([
-    callAction<{ profileName: string | null }>(
-      page,
-      "get-content-welcome-progress",
-      {},
-      "GET",
-    ),
-    callAction<{ name?: string }>(page, "get-user-profile", {}, "GET"),
-  ]);
-  if (progress.profileName && progress.profileName === profile.name) {
-    await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
-  } else {
-    await name.waitFor({ state: "visible", timeout: 30_000 });
-    await name.fill("QA Fleet");
-    await dialog
-      .locator('form button[type="submit"]')
-      .click({ timeout: 30_000 });
-    await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
-  }
-  await teamPurpose.check({ timeout: 30_000 });
-  await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
-  await dialog.waitFor({ state: "hidden", timeout: 30_000 });
-}
-
 interface Readback {
   kind: string;
   key: string;
@@ -798,6 +751,7 @@ async function main() {
   let failure: string | undefined;
   let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
+  let contentReady = !(readOnlyMode && target.app === "content-2");
   const cleanups: (() => Promise<void>)[] = [];
   try {
     const signIn = emailLinkMode ? signInWithQaEmailLink : await legacySignIn();
@@ -832,7 +786,6 @@ async function main() {
     });
     await page.setViewportSize({ width: 1280, height: 800 });
     let signingIn = true;
-    let onboardingWrites = false;
     if (readOnlyMode) {
       await context.route("**/*", (route) => {
         const request = route.request();
@@ -843,7 +796,6 @@ async function main() {
           origin,
           target.app,
           signingIn,
-          onboardingWrites,
         )
           ? route.continue()
           : route.abort("blockedbyclient");
@@ -912,114 +864,86 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
-    let firstRunSetup:
-      | { required: boolean; completed: boolean; writesAllowed: boolean }
-      | undefined;
-    await runQaTargetAfterSetup(
-      async () => {
-        if (readOnlyMode && target.app === "content-2") {
-          const setup = {
-            required: false,
-            completed: false,
-            writesAllowed: false,
-          };
-          firstRunSetup = setup;
-          receipt.firstRunSetup = setup;
-          await timed("content-2 first-run setup", async () => {
-            const firstRunRequired = await contentFirstRunRequired(page);
-            const setupDialogVisible = await page
-              .getByRole("dialog", { name: "Set up your workspace" })
-              .isVisible();
-            setup.required = shouldCompleteContentFirstRun(
-              firstRunRequired,
-              setupDialogVisible,
-            );
-            if (!setup.required) return;
-            setup.writesAllowed = true;
-            onboardingWrites = true;
-            try {
-              await completeContentFirstRun(page);
-            } finally {
-              onboardingWrites = false;
-            }
-          });
-        }
-      },
-      async () => {
-        const setup = firstRunSetup;
-        if (!setup) return;
-        await timed("content-2 first-run verification", async () => {
-          setup.completed = await verifyQaFirstRunSetup(setup.required, () =>
-            contentFirstRunRequired(page),
-          );
-        });
-      },
-      async () => {
-        buildEvidence.before = await readQaBuildEvidence(
+    if (!contentReady) {
+      await timed("check Content-2 workspace readiness", async () => {
+        const status = await inPage<{ firstRun?: unknown }>(
           page,
-          appBase,
-          qaSlotEmail(),
+          "GET",
+          appBase + "/_agent-native/onboarding/first-run/status",
         );
-        if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
-        await shot(page, "before");
-        for (const [i, step] of (target.steps ?? []).entries()) {
-          await timed(
-            `step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
-            () => runStep(page, step),
-          );
-        }
-        if (target.sharedObject) {
-          await runSharedObject(browser, {
-            app: target.app,
-            appBase,
-            primaryPage: page,
-            slots: [slot, target.sharedObject.peerSlot],
-            email: qaSlotEmail,
-            signIn: signInWithQaEmailLink,
-            record: timed,
-            screenshot: shot,
-          });
-        }
-        if (!readOnlyMode && !target.sharedObject) {
-          let readback: Readback | undefined;
-          await timed("qa-tmp write + reload + read back", async () => {
-            const result = await writeAndReadBack(page);
-            cleanups.push(result.cleanup);
-            readback = result.readback;
-            if (!readback.apiAfterReload || readback.uiAfterReload === false) {
-              throw new Error(`read back failed ${JSON.stringify(readback)}`);
-            }
-          });
-          receipt.readback = readback;
-          vars.write = readback;
-        }
-        await shot(page, "after");
-        for (const [i, step] of (target.verify ?? []).entries()) {
-          const beforeFocus =
-            provider === "browserbase" &&
-            target.app === "calendar-2" &&
-            "expectVisible" in step &&
-            step.expectVisible === ".calendar-settings-dialog:focus-within"
-              ? readCalendarSettingsFocus(page)
-              : undefined;
-          try {
-            await timed(
-              `verify ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
-              () => runStep(page, step),
-            );
-          } catch (error) {
-            if (beforeFocus) {
-              const [before, afterFailure] = await Promise.all([
-                beforeFocus,
-                readCalendarSettingsFocus(page),
-              ]);
-              receipt.calendarSettingsFocus = { before, afterFailure };
-            }
-            throw error;
-          }
-        }
-      },
+        const setupDialogVisible = await page
+          .getByRole("dialog", { name: "Set up your workspace" })
+          .isVisible();
+        assertContentQaReady(
+          status.status,
+          status.json?.firstRun,
+          setupDialogVisible,
+        );
+      });
+      contentReady = true;
+    }
+    buildEvidence.before = await readQaBuildEvidence(
+      page,
+      appBase,
+      qaSlotEmail(),
     );
+    if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
+    await shot(page, "before");
+    for (const [i, step] of (target.steps ?? []).entries()) {
+      await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
+        runStep(page, step),
+      );
+    }
+    if (target.sharedObject) {
+      await runSharedObject(browser, {
+        app: target.app,
+        appBase,
+        primaryPage: page,
+        slots: [slot, target.sharedObject.peerSlot],
+        email: qaSlotEmail,
+        signIn: signInWithQaEmailLink,
+        record: timed,
+        screenshot: shot,
+      });
+    }
+    if (!readOnlyMode && !target.sharedObject) {
+      let readback: Readback | undefined;
+      await timed("qa-tmp write + reload + read back", async () => {
+        const result = await writeAndReadBack(page);
+        cleanups.push(result.cleanup);
+        readback = result.readback;
+        if (!readback.apiAfterReload || readback.uiAfterReload === false) {
+          throw new Error(`read back failed ${JSON.stringify(readback)}`);
+        }
+      });
+      receipt.readback = readback;
+      vars.write = readback;
+    }
+    await shot(page, "after");
+    for (const [i, step] of (target.verify ?? []).entries()) {
+      const beforeFocus =
+        provider === "browserbase" &&
+        target.app === "calendar-2" &&
+        "expectVisible" in step &&
+        step.expectVisible === ".calendar-settings-dialog:focus-within"
+          ? readCalendarSettingsFocus(page)
+          : undefined;
+      try {
+        await timed(
+          `verify ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
+          () => runStep(page, step),
+        );
+      } catch (error) {
+        if (beforeFocus) {
+          const [before, afterFailure] = await Promise.all([
+            beforeFocus,
+            readCalendarSettingsFocus(page),
+          ]);
+          receipt.calendarSettingsFocus = { before, afterFailure };
+        }
+        throw error;
+      }
+    }
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
     const signInFailed = steps.some(
@@ -1032,7 +956,7 @@ async function main() {
           ? formatQaSetupFailure(setupStage, err)
           : detail;
     const page = activePage;
-    if (page && (!emailLinkMode || identityVerified))
+    if (page && contentReady && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
       });
