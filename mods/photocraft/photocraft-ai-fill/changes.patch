@@ -446,10 +446,10 @@ index 8443fc5..4e206dd 100644
          "edit.presets.presetManager" => Some(Ok(json!({"dialog": super::presets::open_manager(app).value().to_string()}))),
 diff --git a/crates/ui-egui/src/selection_fill.rs b/crates/ui-egui/src/selection_fill.rs
 new file mode 100644
-index 0000000..52cbc8e
+index 0000000..8ae6535
 --- /dev/null
 +++ b/crates/ui-egui/src/selection_fill.rs
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,196 @@
 +//! The existing fill command and image task bar share one pending operation.
 +//! Only the embedding host can supply a ready, previously disclosed provider.
 +use crate::PhotocraftApp;
@@ -468,6 +468,7 @@ index 0000000..52cbc8e
 +    available: bool,
 +    prompt: String,
 +    prompt_focused: bool,
++    buttons: Option<(u64, egui::Rect, egui::Rect)>,
 +    owner: Option<(u64, u64)>,
 +    pending: Option<Pending>,
 +    crop: Option<Crop>,
@@ -518,6 +519,8 @@ index 0000000..52cbc8e
 +
 +pub(crate) fn controls(app: &mut PhotocraftApp, ui: &mut egui::Ui) -> bool {
 +    if !app.jobs.fill.available || !app.session.is_enabled(COMMAND) {
++        app.jobs.fill.buttons = None;
++        app.jobs.fill.prompt_focused = false;
 +        return false;
 +    }
 +    let Some(st) = app.session.active() else { return false };
@@ -525,10 +528,13 @@ index 0000000..52cbc8e
 +    let state = &mut app.jobs.fill;
 +    if state.owner != Some(target) {
 +        state.owner = Some(target);
++        state.buttons = None;
 +        state.prompt_focused = false;
 +        state.prompt.clear();
 +    }
 +    if state.pending.is_some() {
++        state.buttons = None;
++        state.prompt_focused = false;
 +        ui.spinner();
 +        // A bare egui label takes the entire available height of a task bar.
 +        ui.vertical(|ui| ui.add_sized([106.0, 24.0], egui::Label::new(tl!("Filling selection…"))));
@@ -538,25 +544,39 @@ index 0000000..52cbc8e
 +        return true;
 +    }
 +    let submitted = if state.provider.is_some() {
++        let enter_pressed = state.prompt_focused && ui.input(|i| i.key_pressed(egui::Key::Enter));
 +        let edit = TextField::new(tl!("Describe a change"), Bind::bound(&mut state.prompt))
 +            .placeholder(tl!("Describe a change, or leave empty to remove"))
 +            .width_chars(37).limit(1000usize).submits().show(ui);
-+        let enter = edit.submitted && state.prompt_focused;
++        let enter = enter_pressed && (edit.submitted || edit.response.has_focus() || edit.text_lost_focus);
 +        state.prompt_focused = edit.response.has_focus() && !edit.text_lost_focus && !edit.escaped;
 +        enter
 +    } else {
 +        state.prompt_focused = false;
 +        false
 +    };
-+    // A toolbar control can retain keyboard focus as the selection changes.
-+    // A space in fast typing must never activate Fill or change the provider.
++    // The bar moves as it replaces the image controls after a selection.
++    // A click on the old controls must not activate a newly positioned button.
 +    let button = Button::new(tl!("Fill")).variant(Variant::PRIMARY).show(ui);
-+    let fill = (button.clicked() && button.hover.clicked) || submitted;
 +    let provider = match state.provider {
 +        Some(label) => Button::new(label).variant(Variant::GHOST).show(ui),
 +        None => Button::new(tl!("Connect AI")).show(ui),
 +    };
-+    if provider.clicked() && provider.hover.clicked {
++    let frame = ui.ctx().cumulative_frame_nr();
++    let screen = |r: &egui::Response| ui.ctx().layer_transform_to_global(r.layer_id)
++        .map_or(r.rect, |transform| transform * r.rect);
++    let fill_rect = screen(&button.response);
++    let provider_rect = screen(&provider.response);
++    let stable = state.buttons.is_some_and(|(last, f, p)|
++        frame <= last + 1 && f == fill_rect && p == provider_rect);
++    if !stable {
++        ui.ctx().request_repaint();
++    }
++    state.buttons = Some((frame, fill_rect, provider_rect));
++    let clicked = |rect: egui::Rect| stable && ui.input(|i|
++        i.pointer.primary_clicked() && i.pointer.interact_pos().is_some_and(|pos| rect.contains(pos)));
++    let fill = submitted || (button.clicked() && clicked(fill_rect));
++    if provider.clicked() && clicked(provider_rect) {
 +        state.configure = true;
 +    }
 +    if fill && let Err(e) = crate::menus::invoke(app, ui.ctx(), COMMAND, json!({})) {
@@ -577,6 +597,7 @@ index 0000000..52cbc8e
 +        };
 +        if state.provider != provider {
 +            state.stop();
++            state.buttons = None;
 +            state.provider = provider;
 +        }
 +    }
