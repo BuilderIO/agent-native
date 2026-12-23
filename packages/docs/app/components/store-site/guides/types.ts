@@ -68,7 +68,6 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  extraEvidence?: string;
   /** Short chart labels for long task names. */
   shortLabels?: Record<string, string>;
 };

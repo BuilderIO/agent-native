@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "Apple Notes is already on your Mac and your phone, it costs nothing, and it’s better than most people give it credit for. That makes it hard to replace. The usual reasons to try are practical ones: a Windows or Android device joins the family, you want your notes kept somewhere you control, or the app has started to crash.",
+  lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
   overview:
     "Memos is a private stream of quick notes that you host yourself and open in any browser that can reach it. AFFiNE is for notes that keep growing into plans, documents and drawings. **If everyone you share with uses Apple devices, neither is as effortless as Apple Notes.**",
   original: {
@@ -34,16 +34,15 @@ export const appleNotesAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Apple Notes keeps your notes in folders, with a plain page to type on. What you write turns up on your other Apple devices. Underneath that plain look there’s a scanner, a sketchpad, a voice recorder and a lock.",
+        "Apple Notes keeps your notes in folders. You can also tag a note, link it to another one or lock it.",
       good: [
-        "**You can find things you never typed.** Search reads your handwriting and the words inside photos and scans, so a snapped receipt turns up when you look for the shop’s name.",
-        "**It takes whatever you throw at it.** Scan a form with your iPhone, sketch with a finger, or record a meeting and get a transcript you can search. Transcripts need a newer Mac and a supported language.",
-        "**A shared list is one everybody can use.** Invite your family to a note and they can add to it and tick things off, not only read it.",
+        "**You can search inside scans.** Look up a shop’s name to find a receipt you scanned into Apple Notes.",
+        "**You can do more than type.** Scan paper, sketch by hand or record audio and get a transcript in a note.",
+        "**Your family can help with a list.** Invite them to a note and they can add items and tick them off.",
       ],
       bad: [
-        "**One Windows or Android device spoils it.** From there you’re using a website, with no app to install. That’s a recurring reason people start looking.",
-        "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries.",
-        "**When it goes wrong, it can go badly.** Some people describe crashes in the middle of typing, and a few have lost notes. Save a copy of anything you couldn’t replace.",
+        "**Exports go one note at a time.** On a Mac you can save a note as PDF or Markdown.",
+        "**Two people editing at once can scramble a note.** One person says their shared shopping list “gets mangled” that way.",
       ],
       quotes: [
         {
@@ -54,29 +53,15 @@ export const appleNotesAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "today I went onto my notes app and found out that half of my notes have disappeared…",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/gb/app/id1110145109?see-all=reviews",
+          text: "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=41690522",
         },
       ],
       questions: [
         {
-          q: "What happens to locked notes if I leave Apple Notes?",
-          a: "It depends on whether you can still open them. Unlock them before you export, because one person who exported in bulk got blank pages for the locked ones. If you’ve forgotten a password you made just for notes, Apple can’t get you back in.",
-          sources: [
-            [
-              "Apple’s guide",
-              "https://support.apple.com/guide/notes/lock-your-notes-not28c5f5468/mac",
-            ],
-            [
-              "A Hacker News post",
-              "https://news.ycombinator.com/item?id=43935482",
-            ],
-          ],
-        },
-        {
           q: "Can I try another app and still come back?",
-          a: "Yes. Leave your old notes where they are while you try it. If you return, Apple Notes can import a whole folder of Markdown files and keep the folders inside it.",
+          a: "Yes. Leave your old notes where they are while you try it. Apple’s guide says Notes can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies.",
           sources: [
             [
               "Apple’s guide",
@@ -155,7 +140,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "No, not in one go. Memos only imports files that Memos itself exported, so you’d copy each note over by hand. It’s easier to leave the old ones in Apple Notes and start fresh.",
+            a: "Memos explains how to restore its own backups. We couldn’t verify a way to import an Apple Notes export. Try writing new notes in Memos and leave the old ones in Apple Notes for now.",
             sources: [
               [
                 "Memos documentation",
@@ -213,7 +198,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         intro:
           "AFFiNE is a tidy page with a whiteboard behind it. You write a normal note, press one button, and the same words sit on an endless board where you can draw, add sticky notes and pull arrows between things. It’s a bigger, busier app than Apple Notes.",
         good: [
-          "**It goes where Apple Notes won’t.** There are apps for Windows, Linux and Android as well as Mac and iPhone. You can try it in a browser before making an account.",
+          "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
           "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
           "**It takes a whole pile of notes at once.** AFFiNE opens a zip of Markdown files and keeps the pictures in it. Try it with a few notes saved from Apple Notes before you move them all.",
         ],
@@ -225,7 +210,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "Yes, but the slow half is getting them out. You save each note from Apple Notes as Markdown, one at a time. Start with the notes you still open, and check the first few in AFFiNE before you do the rest.",
+            a: "On a Mac, save a few notes as Markdown, one at a time. Open them in AFFiNE and compare the text and pictures with the originals before moving more.",
             sources: [
               [
                 "Apple’s guide",

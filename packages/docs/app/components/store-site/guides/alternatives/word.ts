@@ -45,8 +45,7 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you only write the occasional letter, try Word for the web first.",
-        "**Signing in can lock you out.** Recent Mac reviews are full of people whose subscription wasn’t recognized, or whose work and personal accounts got tangled.",
-        "**Pictures have a mind of their own.** Nudge a photo and the text around it can jump. One person has used Word nearly all their life and still can’t say what the rules are.",
+        "**Moving pictures is confusing.** One person has used Word nearly all their life and still can’t say what the rules are.",
       ],
       quotes: [
         {
@@ -136,12 +135,6 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
-            source: "LinkedIn, 2026",
-            url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
-          },
           {
             kind: "good",
             text: "Just get a nice document going -> print -> pdf. Very easy.",
@@ -244,7 +237,7 @@ export const wordAlternatives: AlternativesGuide = {
         bad: [
           "**Word files can shift.** Lines break in different places and pages can grow. In our tests, the layout often moved again after one save.",
           "**The buttons are small and there are many.** If you only know Word’s tabs, expect to hunt at first.",
-          "**The Mac App Store copy costs money and causes trouble.** It’s $8.99 there, and buyers reported freezes in 2024. The same app is free from LibreOffice’s own site.",
+          "**The Mac App Store copy costs money.** It’s $8.99 there. The same app is free from LibreOffice’s own site.",
         ],
         quotes: [
           {

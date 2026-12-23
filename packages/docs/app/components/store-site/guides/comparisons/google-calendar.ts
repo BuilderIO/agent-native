@@ -146,8 +146,8 @@ export const googleCalendar: GuideData = {
   feedback: [
     {
       name: "Google Calendar",
-      love: "**Everyday scheduling that just works.** People like sharing Google Calendar with family and coworkers, its reminders and its color coding.",
-      miss: "**Events they can trust.** People report Google Calendar events that move or disappear, options that were taken away and views that are hard to read.",
+      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before.",
+      miss: "**Staying in step with Outlook.** One person who uses Outlook at work and Google Calendar at home says syncing the two over HTTP is “completely unreliable”.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
@@ -155,9 +155,9 @@ export const googleCalendar: GuideData = {
           href: "https://news.ycombinator.com/item?id=43647404",
         },
         {
-          text: "it has suddenly deleted all my evening events. I rely on this app: it is my only diary, so it is a disaster.",
-          source: "Apple App Store (iPhone and iPad), November 2026",
-          href: "https://apps.apple.com/gb/app/id909319292?see-all=reviews",
+          text: "I have Outlook (at work) and Google Calendar (at home) and synchronising them through HTTP is completely unreliable.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43644178",
         },
       ],
     },

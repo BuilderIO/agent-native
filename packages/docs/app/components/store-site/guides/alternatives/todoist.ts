@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Todoist is very good at one small thing: you type “call the framer every other Tuesday” and it understands. That’s why people stay for a decade. They start looking around when the free plan runs out of projects, or when a to-do list starts to feel like one more subscription.",
+  lead: "Todoist is very good at one small thing: you type “call the framer every other Tuesday” and it understands. Look around if the free plan runs out of projects, or if a to-do list starts to feel like one more subscription.",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. **Both can bring your Todoist tasks across. Neither is as easy to live with on a phone.**",
   original: {
@@ -21,8 +21,8 @@ export const todoistAlternatives: AlternativesGuide = {
       intro:
         "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",
       good: [
-        "**Adding a task takes one sentence.** The date, the time and the repeat can all go in the same line, down to “every third Friday”. People name this quick capture as a reason they stay.",
-        "**People trust it to remember.** Some have used Todoist for close to a decade, and several say they’ve stopped worrying that something will slip.",
+        "**Adding a task takes one sentence.** The date, the time and the repeat can all go in the same line, down to “every third Friday”.",
+        "**It remembers for you.** One person says recurring tasks and tasks far in the future are what keep them on Todoist.",
         "**You can say your list out loud.** Todoist’s Ramble mode listens while you talk and splits what you say into separate tasks. The free plan includes ten sessions a month, shared with Todoist’s other capture tool.",
       ],
       bad: [
@@ -38,22 +38,10 @@ export const todoistAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=44864719",
         },
         {
-          kind: "good",
-          text: "My favorite thing about Todoist is that it works and gets out of the way.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id572688855?see-all=reviews",
-        },
-        {
           kind: "bad",
           text: "I spend a good few hours a week trying to work around the lack of start dates in Todoist haha.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=28035376",
-        },
-        {
-          kind: "bad",
-          text: "The subscription basis makes this app very expensive and they do withhold important tools in order to encourage you to pay up.",
-          source: "App Store (Mac), 2021",
-          url: "https://apps.apple.com/us/app/id585829637?see-all=reviews",
         },
       ],
       questions: [
@@ -130,22 +118,22 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
-          "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version. Sync trouble is among the most common complaints, mostly in its bug reports.",
+          "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
-          "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there. One person also says updates cost them notes, so keep a backup.",
+          "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
-            source: "App Store, 2026",
-            url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+            text: "It makes tracking my time and planning my day so much easier.",
+            source: "Linux app store, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
           },
           {
             kind: "bad",
-            text: "Every update breaks basic functions to the point where you're losing notes, losing data, and the app just does not work.",
-            source: "App Store (iPhone and iPad), 2026",
-            url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+            text: "When on focus mode, minimizing the app causes it to crash and hide.",
+            source: "Linux app store, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
           },
         ],
         questions: [

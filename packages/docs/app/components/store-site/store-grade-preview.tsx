@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { comparedFiles } from "./guides/formats";
 import {
+  countReasons,
   feedbackSummary,
+  type FeedbackCount,
   type FeedbackGap,
   type Reports,
 } from "./store-community-data";
@@ -12,7 +14,12 @@ import {
   releaseSummary,
   type ProductDevelopment,
 } from "./store-development";
-import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
+import {
+  ChangesLine,
+  chartPeak,
+  hasChanges,
+  hasLine,
+} from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
@@ -24,7 +31,8 @@ import {
   gradeColumns,
   gradeCoverage,
   notCountedText,
-  notGraded,
+  gradeText,
+  type GradeValue,
   overallValue,
   pendingText,
   type RankingRows,
@@ -42,9 +50,10 @@ const copy = {
   noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
-  scale: "The line uses one scale for every app here. ",
+  scale: "All line charts use the same scale. ",
   line: "It doesn’t affect the grade.",
   oneLine: "The line doesn’t affect the grade.",
+  month: "This count includes automated changes to public code. ",
   half: "Partial support or a mod counts as half.",
   share:
     "The score is the share that are positive, with mixed reports counting as half.",
@@ -57,7 +66,6 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: "We’re still collecting reports. We grade once we have 40.",
-  split: "The sources disagree too much for a grade.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
@@ -319,26 +327,34 @@ function DevelopmentPanel({
           <div className="mt-3">
             <ChangesLine item={charted} peak={chartPeak(charts)} alone />
           </div>
-          <ol
-            aria-hidden
-            className={
-              "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
-              muted
-            }
-          >
-            {charted.changes.commits.map((count, i) => (
-              <li key={charted.changes.labels[i]} className="text-center">
-                <span className="block text-[var(--b-text-primary)]">
-                  {count.toLocaleString("en-US")}
-                </span>
-                {charted.changes.labels[i]}
-              </li>
-            ))}
-          </ol>
+          {hasLine(charted) && (
+            <ol
+              aria-hidden
+              className={
+                "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
+                muted
+              }
+            >
+              {charted.changes.commits.map((count, i) => (
+                <li key={charted.changes.labels[i]} className="text-center">
+                  <span className="block text-[var(--b-text-primary)]">
+                    {count.toLocaleString("en-US")}
+                  </span>
+                  {charted.changes.labels[i]}
+                </li>
+              ))}
+            </ol>
+          )}
           <p className={line + " mt-2"}>
-            {copy.changes.replace("{{period}}", charted.changes.period)}
+            {hasLine(charted)
+              ? copy.changes.replace("{{period}}", charted.changes.period)
+              : copy.month}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {charts.length > 1 ? copy.scale + copy.line : copy.oneLine}
+            {!hasLine(charted)
+              ? copy.line
+              : charts.filter(hasLine).length > 1
+                ? copy.scale + copy.oneLine
+                : copy.oneLine}
           </p>
         </>
       )}
@@ -433,23 +449,28 @@ const gapText = {
   few: copy.fewReports,
   unsearched: copy.fewReports,
   checking: copy.held,
-  split: copy.split,
+  split: countReasons.split,
 } satisfies Record<FeedbackGap, string>;
 
 function FeedbackPanel({
   product,
   graded,
   gap = "few",
+  count,
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
   gap?: FeedbackGap | undefined;
+  count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
+  const explanation = product.cells
+    .at(3)
+    ?.reason?.sentence?.replaceAll("'", "’");
   const summary = reports && feedbackSummary(reports);
   if (!reports || !summary?.counts)
-    return <p className={line}>{copy.fewReports}</p>;
+    return <p className={line}>{explanation ?? copy.fewReports}</p>;
   const { counts, text, plus, phoneNote } = summary;
   const sources = reports.sources
     .map(({ label, counts }) => ({
@@ -492,14 +513,14 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{gapText[gap]}</p>
+          <p className={line}>{explanation ?? count?.reason ?? gapText[gap]}</p>
         )}
       </div>
     </>
   );
 }
 
-type Graded = {
+type Graded = GradeValue & {
   label: string;
   value: number | null;
   standard?: string | undefined;
@@ -530,7 +551,7 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard }, i) => (
+          {counted.map(({ label, value, standard, reason }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
@@ -544,7 +565,7 @@ function OverallPanel({
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
-                  notGraded
+                  gradeText({ value, reason })
                 ) : (
                   <Grade value={value} standard={Boolean(standard)} />
                 )}
@@ -592,7 +613,11 @@ export function gradePanels({
           {
             label: gradeColumns.at(i + 1) ?? "",
             value: cell.value ?? null,
+            reason: cell.reason,
             standard: cell.standard,
+            range: cell.range,
+            note: cell.value == null ? undefined : cell.note,
+            count: cell.count,
             href: cell.href,
           },
         ]
@@ -642,45 +667,57 @@ export function gradePanels({
     {
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
+      reason: product.overallReason,
       standard: undefined,
+      range: undefined,
+      note: undefined,
+      count: undefined,
       soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
-    ...grades.map(({ label, value, standard, href }) => {
-      // Nothing to jump to until the tests are on the page.
-      const untested =
-        value === null &&
-        (label === "Compatibility" || label === "Performance");
-      const target = untested ? "scoring" : href;
-      const apart = notCountedText([label]);
-      return {
-        label,
-        value,
-        standard,
-        soFar: undefined,
-        href: "#" + target,
-        go: (target === "scoring" ? copy.method : go[label]) ?? "",
-        panel: (
-          <>
-            {label === "User feedback" ? (
-              <FeedbackPanel
-                product={product}
-                graded={value !== null}
-                gap={feedback?.gap}
-                reports={reports}
-              />
-            ) : (
-              panels[label]
-            )}
-            {value !== null && apart && (
-              <p className={line + " mt-1.5"}>{apart}</p>
-            )}
-          </>
-        ),
-      };
-    }),
+    ...grades.map(
+      ({ label, value, standard, range, note, count, href, reason }) => {
+        // Nothing to jump to until the tests are on the page.
+        const untested =
+          value === null &&
+          (label === "Compatibility" || label === "Performance");
+        const target = untested ? "scoring" : href;
+        const apart = notCountedText([label]);
+        return {
+          label,
+          value,
+          standard,
+          range,
+          note,
+          count,
+          reason,
+          soFar: undefined,
+          href: "#" + target,
+          go: (target === "scoring" ? copy.method : go[label]) ?? "",
+          panel: (
+            <>
+              {label === "User feedback" ? (
+                <FeedbackPanel
+                  product={product}
+                  graded={value !== null}
+                  gap={feedback?.gap}
+                  count={count}
+                  reports={reports}
+                />
+              ) : (
+                panels[label]
+              )}
+              {note && <p className={line + " mt-1.5"}>{note}</p>}
+              {(value !== null || count) && apart && (
+                <p className={line + " mt-1.5"}>{apart}</p>
+              )}
+            </>
+          ),
+        };
+      },
+    ),
   ];
 }
 
@@ -696,37 +733,59 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const graded = gradePanels(props).filter(({ label, value }) =>
     value === null
       ? label === "User feedback" && bar
-      : shown[gradeColumns.indexOf(label)],
+      : shown[gradeColumns.findIndex((grade) => grade === label)],
   );
   if (!graded.length && !since) return null;
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
-        {graded.map(({ label, value, standard, soFar, ...rest }) => (
-          <GradeLink
-            key={label}
-            name={props.product.name}
-            label={label}
-            className="block rounded"
-            {...rest}
-          >
-            <span aria-hidden className={"block text-xs leading-5 " + muted}>
-              {label}
-            </span>
-            <span className="mt-0.5 flex min-h-7 items-center">
-              {value === null ? (
-                <span className="text-sm">{notGraded}</span>
-              ) : (
-                <Grade
-                  value={value}
-                  standard={Boolean(standard)}
-                  soFar={soFar}
-                />
-              )}
-            </span>
-          </GradeLink>
-        ))}
+        {graded.map(
+          ({
+            label,
+            value,
+            standard,
+            range,
+            count,
+            soFar,
+            reason,
+            ...rest
+          }) => (
+            <GradeLink
+              key={label}
+              name={props.product.name}
+              label={label}
+              className="block rounded"
+              {...rest}
+            >
+              <span aria-hidden className={"block text-xs leading-5 " + muted}>
+                {label}
+              </span>
+              <span className="mt-0.5 flex min-h-7 items-center">
+                {value === null ? (
+                  <span className={"text-xs " + muted}>
+                    {gradeText({ value, count, reason })}
+                  </span>
+                ) : (
+                  <Grade
+                    value={value}
+                    standard={Boolean(standard)}
+                    range={range}
+                    soFar={soFar}
+                  />
+                )}
+              </span>
+            </GradeLink>
+          ),
+        )}
       </div>
+      {graded.map(
+        ({ label, note }) =>
+          note && (
+            <p key={label} className={line + " mt-2"}>
+              {note}
+            </p>
+          ),
+      )}
       {since && <p className={line + " mt-2"}>{since}</p>}
     </div>
   );

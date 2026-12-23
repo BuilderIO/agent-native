@@ -123,12 +123,6 @@ export const indesignAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=50053116",
           },
           {
-            kind: "good",
-            text: "But it works. Blend modes are fine. I can kern to my heart’s content.",
-            source: "LinkedIn, 2026",
-            url: "https://www.linkedin.com/posts/smithern_design-software-llms-activity-7513985829233381376-CKOf",
-          },
-          {
             kind: "bad",
             text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
             source: "GitHub, 2026",

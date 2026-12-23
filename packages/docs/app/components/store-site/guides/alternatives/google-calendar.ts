@@ -36,7 +36,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       intro:
         "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
       good: [
-        "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than anything their family tried before.",
+        "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than what they used before.",
         "**It gets your attention.** Reminders pop up on your phone and computer.",
         "**Other apps can build on it.** It has add-ons, and developers can connect their own apps. Agent-Native Calendar works that way, so you can try it and keep your calendar.",
       ],
@@ -53,9 +53,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Our family shared calendar just disappeared overnight. It’s not even listed on the list of calendars anymore.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id909319292?see-all=reviews",
+          text: "I have Outlook (at work) and Google Calendar (at home) and synchronising them through HTTP is completely unreliable.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43644178",
         },
       ],
       questions: [

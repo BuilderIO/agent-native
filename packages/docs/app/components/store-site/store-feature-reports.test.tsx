@@ -741,7 +741,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      expect(gradeText(cell)).toBe("Not yet graded");
+      // oracle-change: File tests have a specific status until there is a result.
+      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
     }
   },
 );

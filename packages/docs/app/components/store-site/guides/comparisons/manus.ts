@@ -130,8 +130,8 @@ export const manus: GuideData = {
   feedback: [
     {
       name: "Manus",
-      love: "Finished work from a short request. One person “used it for months for exploring ideas, making reports”. Another says it helped them make “an American football game” and a children’s book.",
-      miss: "Predictable costs. One person calls the cost “ridiculous”.",
+      love: "Exploring ideas and making reports. One person used it for that “for months”.",
+      miss: "A lower price. One person says it “ends up being expensive”.",
       quotes: [
         {
           text: "used it for months for exploring ideas, making reports",
@@ -139,14 +139,9 @@ export const manus: GuideData = {
           href: "https://news.ycombinator.com/item?id=48094286",
         },
         {
-          text: "an American football game",
-          source: "App Store",
-          href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
-        },
-        {
-          text: "but the cost is ridiculous",
-          source: "App Store",
-          href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
+          text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49260781",
         },
       ],
     },

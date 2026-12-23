@@ -246,13 +246,18 @@ export const onlyoffice: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**People who like Word name what it’s hard to replace**: writing together, heading styles that hold a document together, and macros for repeated work.",
-      miss: "**Many complaints are about interruptions.** People want Copilot and its suggestions out of the way, and some are asked to prove again that they paid. Others lost work or fought with a picture.",
+      love: "**Writing together.** One person says that, above all, is what can’t be replaced in Word.",
+      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
       quotes: [
         {
           text: "Word, especially co-authoring, can't be replaced.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39669554",
+        },
+        {
+          text: "try moving an image in the word doc. I have been using MS word my entire life it seems, still don't know what the rules are lol.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48717420",
         },
       ],
     },

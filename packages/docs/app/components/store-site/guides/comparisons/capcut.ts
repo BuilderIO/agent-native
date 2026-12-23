@@ -244,8 +244,8 @@ export const capcut: GuideData = {
   feedback: [
     {
       name: "CapCut",
-      love: "People praise **automatic captions and quick cuts** for short videos. One desktop user particularly liked the layout.",
-      miss: "People miss **tools that used to be free**, including smooth slow motion, transitions and text animations. Some also report trouble canceling.",
+      love: "**How it looks and what you get for free.** One person says no video editor they’ve used has a better interface.",
+      miss: "**The phone app’s tools on a computer.** One person says the desktop app is missing a bunch of them.",
       quotes: [
         {
           text: "IMO it has the best UI of any video editing software I've used",

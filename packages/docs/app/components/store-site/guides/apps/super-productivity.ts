@@ -39,8 +39,8 @@ export const superProductivity: AppGuide = {
       "**There’s an importer made for Todoist.** It brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
     ],
     bad: [
-      "**Your phone won’t match until you set it up.** You pick a sync service and connect it on each device. Its own service is free and encrypted, but still a test version, so its guide suggests Dropbox or Nextcloud if you’d rather wait. Some people praise the syncing, but failures come up often in the bug reports we read.",
-      "**The iPhone app needs care.** A reminder you set on another device arrives only after you open the app. One person says updates cost them notes, so save a backup file now and then.",
+      "**Your phone won’t match until you set it up.** You pick a sync service and connect it on each device. Its own service is free and encrypted, but still a test version, so its guide suggests Dropbox or Nextcloud if you’d rather wait. One person reported that their phone and computer fell out of sync.",
+      "**The iPhone app needs care.** A reminder you set on another device arrives only after you open the app. Save a backup file now and then.",
       "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
       "**There’s more to learn.** Estimates, timers and totals put more on screen than a plain list does, and some of it needs explaining. Give it a week before you decide.",
     ],
@@ -133,7 +133,7 @@ export const superProductivity: AppGuide = {
       kind: "images",
       id: "syncing-super-productivity",
       heading: "Will your Super Productivity tasks be on your phone?",
-      body: "This is where Super Productivity struggles. It has phone apps, but **you choose a sync service and set it up on each device**. Super Productivity suggests its own free one, which is still a test version. Dropbox and Nextcloud are the steadier choices. Todoist does all this when you sign in. Some people praise the syncing. Others report problems on the project’s bug tracker. On an iPhone, a reminder set on your computer arrives only after you open the app. Two people using it on iOS report worse: one lost notes after updates, and one, on an older iOS, never got past the opening screen. It now needs iOS 16 or later. Keep a backup.",
+      body: "This is where Super Productivity struggles. It has phone apps, but **you choose a sync service and set it up on each device**. Super Productivity suggests its own free one, which is still a test version. Dropbox and Nextcloud are the steadier choices. Todoist does all this when you sign in. One person reported that their phone and computer fell out of sync. On an iPhone, a reminder set on your computer arrives only after you open the app. It needs iOS 16 or later. Keep a backup.",
       images: [
         {
           label: "Super Productivity sync choices",

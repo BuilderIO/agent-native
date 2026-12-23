@@ -34,6 +34,7 @@ export function EditorPerformance({
   summary: string;
 }) {
   const names = trial.runs.map((r) => r.app);
+  const notes = names.flatMap((name) => trial.gradeNotes?.[name] ?? []);
   // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
   const rows = [trial, ...extras].flatMap((t) => {
@@ -67,13 +68,26 @@ export function EditorPerformance({
           </li>
         ))}
       </ul>
+      {notes.map((note) => (
+        <p
+          key={note}
+          className="mt-0 mb-5 max-w-[74ch] text-sm text-[var(--b-text-secondary)]"
+        >
+          {note}
+        </p>
+      ))}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
           <span className="block pt-4 group-open:hidden" aria-hidden="true">
             <span className="mb-3 block text-xs text-[var(--b-text-secondary)]">
               {copy.mini}
             </span>
-            <span className="grid grid-cols-4 gap-2 pb-1 sm:flex sm:gap-6">
+            <span
+              className={
+                "gap-2 pb-1 sm:flex sm:gap-6 " +
+                (graded.length < 4 ? "flex" : "grid grid-cols-4")
+              }
+            >
               {graded.map((row) => {
                 const fastest = Math.min(...row.values);
                 return (
@@ -126,7 +140,7 @@ export function EditorPerformance({
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {text.extraEvidence ?? text.evidence}
+                  {text.evidence}
                 </a>
               ))}
             <MeasurementsDownload

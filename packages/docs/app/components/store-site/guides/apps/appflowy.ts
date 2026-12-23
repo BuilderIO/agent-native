@@ -45,8 +45,7 @@ export const appflowy: AppGuide = {
     bad: [
       "**Dates and pictures can go wrong when you move.** Every date we brought in landed a day early, on a Mac set to US Pacific time. Pictures kept in a folder beside the page, the way Notion exports them, never appeared. Move one small table first and check it against Notion.",
       "**A team pays more than on Notion Plus.** Adding people to AppFlowy’s cloud takes Pro, at $12 a person each month when you pay for a year. Notion Plus is $10. The timeline needs Pro too, and forms need at least a free cloud account.",
-      "**You need a second copy of important work.** Lost or unsynced work is the most common problem in the bug reports we read. Export any page you couldn’t replace.",
-      "**It’s awkward on an iPad.** There is an app, but people describe it as a stretched phone app. If you work mostly on a tablet, try it there before you move anything.",
+      "**You need a second copy of important work.** In 2024, one person called syncing notes between devices “very unreliable”. Export any page you couldn’t replace.",
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
@@ -66,7 +65,7 @@ export const appflowy: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to AppFlowy if you love how Notion works, mostly use it alone at a desk, and want your notes on your own computer.** Stay with Notion if a team shares your workspace. If you work from an iPad, neither app gets good reports there.",
+    "**Switch to AppFlowy if you love how Notion works, mostly use it alone at a desk, and want your notes on your own computer.** Stay with Notion if a team shares your workspace.",
   original: "notion",
   studies: {},
   stories: [
@@ -153,9 +152,9 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy work on iPhone and iPad?",
-      "Yes, and on Android. On an iPad, people say AppFlowy looks like an enlarged phone app.",
-      "AppFlowy’s iPhone and iPad reviews",
-      "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+      "Yes. AppFlowy offers mobile apps for iPhone, iPad and Android.",
+      "AppFlowy on GitHub",
+      "https://github.com/AppFlowy-IO/AppFlowy",
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
@@ -167,18 +166,18 @@ export const appflowy: AppGuide = {
   reports: [
     {
       name: "Notion",
-      love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
-      miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy has AI too, so switching won’t end that.",
+      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
+      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
       quotes: [
         {
-          text: "It was great before they put all their AI features front and center.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "The collaborative components feel really powerful.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43378851",
         },
         {
-          text: "Limiting our blocks now on the free plan, huh? Time to move on to another app, then. I suggest Obsidian.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45214412",
         },
       ],
     },

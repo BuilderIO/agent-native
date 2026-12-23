@@ -18,9 +18,12 @@ const text = {
   scale: "Changes to each project’s public code per month, ",
   shared: ", all on the same scale.",
   one: "Changes to its public code per month, ",
+  month: "Changes to its public code, including automated changes.",
+  mixed: "Monthly changes to public code.",
+  lines: " All line charts use the same scale.",
   method: "How we grade development",
   charts:
-    "The charts count changes on each project’s main branch, automated ones included. They don’t affect the grade.",
+    "We count changes on each project’s main branch, including automated changes. These counts don’t affect the grade.",
   source: "Data and method",
 };
 const muted = "text-[var(--b-text-secondary)]";
@@ -33,8 +36,22 @@ type Charted = ProductDevelopment & {
 export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
+/** One month is a number, not a line. */
+export const hasLine = ({ changes }: Charted) => changes.commits.length > 1;
+
 export function chartPeak(items: readonly Charted[]) {
-  return Math.max(1, ...items.flatMap(({ changes }) => changes.commits));
+  return Math.max(
+    1,
+    ...items.filter(hasLine).flatMap(({ changes }) => changes.commits),
+  );
+}
+
+function chartNote(charts: readonly Charted[]) {
+  const lines = charts.filter(hasLine).length;
+  if (charts.length === 1)
+    return lines ? text.one + activityPeriod + "." : text.month;
+  if (lines === charts.length) return text.scale + activityPeriod + text.shared;
+  return text.mixed + (lines > 1 ? text.lines : "");
 }
 
 /** `alone` fills the width. Charts side by side keep one time axis instead. */
@@ -48,6 +65,16 @@ export function ChangesLine({
   alone?: boolean;
 }) {
   const { commits, start, period } = item.changes;
+  const [only = 0] = commits;
+  if (!hasLine(item))
+    return (
+      <p className="m-0 flex min-h-12 flex-wrap content-end items-baseline gap-x-1.5 text-sm">
+        <span className="text-xl font-medium tabular-nums">
+          {only.toLocaleString("en-US")}
+        </span>{" "}
+        {only === 1 ? "change" : "changes"} in {period}
+      </p>
+    );
   const skipped = alone ? 0 : start;
   const steps = Math.max(1, skipped + commits.length - 1);
   const points = commits.map((count, i) =>
@@ -56,8 +83,6 @@ export function ChangesLine({
       (46 - (44 * count) / peak).toFixed(1),
     ].join(","),
   );
-  // One month alone is a dot.
-  if (points.length === 1) points.push(...points);
   return (
     <div
       role="img"
@@ -119,9 +144,9 @@ export function Development({
             {charts.map((item) => (
               <li
                 key={item.name}
-                className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0"
+                className="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
               >
-                <div className="mb-2 flex items-end justify-between gap-x-3">
+                <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                   <a
                     href={item.changes.url}
                     className="min-w-0 font-medium underline-offset-4 hover:underline"
@@ -146,11 +171,7 @@ export function Development({
               </li>
             ))}
           </ul>
-          <p className={"mt-4 mb-0 text-sm " + muted}>
-            {charts.length > 1
-              ? text.scale + activityPeriod + text.shared
-              : text.one + activityPeriod + "."}
-          </p>
+          <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
         </>
       )}
       <details

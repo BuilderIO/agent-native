@@ -237,14 +237,9 @@ export const todoist: GuideData = {
   feedback: [
     {
       name: "Todoist",
-      love: "**Todoist is quick to add to and easy to trust.** People who like it say it stays out of the way, and that they’ve stopped worrying about forgetting things.",
-      miss: "**What Todoist keeps for paying customers.** Some find Todoist slow. One person wants start dates that hide a task until it matters.",
+      love: "**Todoist remembers what’s coming.** One person says recurring tasks and tasks far into the future have them “locked into Todoist”.",
+      miss: "**Start dates.** One person spends a few hours a week working around not having them.",
       quotes: [
-        {
-          text: "My favorite thing about Todoist is that it works and gets out of the way.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id572688855?see-all=reviews",
-        },
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
           source: "Hacker News, 2025",
@@ -259,23 +254,18 @@ export const todoist: GuideData = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One person who switched from Todoist likes the time tracking.",
-      miss: "Users asked for **a home screen widget**, which the iPhone app added in December 2026.",
+      love: "**Super Productivity helps with planning the day.** One person says that and tracking their time are both much easier with it.",
+      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
       quotes: [
         {
-          text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
-          source: "App Store, 2026",
-          href: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+          text: "It makes tracking my time and planning my day so much easier.",
+          source: "Linux app store, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
         },
         {
-          text: "sync is always on point, I haven’t had any support issues even after months of using it, & the reminders work better than even some paid apps I’ve used.",
-          source: "App Store, 2026",
-          href: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
-        },
-        {
-          text: "It’s very effective, though like with most of the more capable managers, there is a little bit of a learning curve.",
-          source: "App Store, 2026",
-          href: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+          text: "When on focus mode, minimizing the app causes it to crash and hide.",
+          source: "Linux app store, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
         },
       ],
     },

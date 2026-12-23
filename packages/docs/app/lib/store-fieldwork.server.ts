@@ -10,10 +10,11 @@ import {
   pilotIds,
   type Reports,
 } from "../components/store-site/store-community-data";
-import type {
-  Fieldwork,
-  Feedback,
-  Trial,
+import {
+  withoutQuickTasks,
+  type Fieldwork,
+  type Feedback,
+  type Trial,
 } from "../components/store-site/store-fieldwork";
 import { evidenceUrl } from "../components/store-site/store-photo-report-data";
 
@@ -153,6 +154,8 @@ const docsNavigation: RecordedTrial = {
 type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
   trial?: RecordedTrial;
   additionalTrials?: RecordedTrial[];
+  /** Keeps ungraded times on record but off every page. */
+  hideUngraded?: true;
 };
 const reports: Partial<Record<string, Report>> = {
   "ableton-live": {
@@ -2582,11 +2585,11 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
       summary:
-        "drawDB **imported the PostgreSQL file sooner in all six pairs**. Both editors took about 0.56 seconds to expand the diagram from two tables to five.",
+        "In the web versions, drawDB **imported the PostgreSQL file sooner in all six pairs**.",
       method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed two.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. We checked the diagram every 10 milliseconds. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed fewer.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
@@ -3225,57 +3228,6 @@ const reports: Partial<Record<string, Report>> = {
             "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
             "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/ContextMenus.swift#L157-L178",
           ],
-        },
-      ],
-    },
-    trial: {
-      timing: { kind: "desktop", apps: ["Finder", "RustyFiles"] },
-      metric: "Grouping and compressing photos on Mac",
-      scope:
-        "Both apps put **just the two selected photos** in a new folder or ZIP. RustyFiles finished about 30 ms sooner for the folder and 18 ms sooner for the ZIP. Both commands took less than half a second in each app.",
-      summary:
-        "Both ZIPs preserved the original image bytes. Finder also included two hidden Mac metadata files. Neither app changed the other two photos.",
-      method:
-        "December 21, 2026 · M4 Max · macOS 27.2 · Finder 27.2 and RustyFiles 1.3.0. We selected two of four small JPEGs in a fresh folder for each task. We timed from releasing the mouse on the open menu command until the files reached the new folder or the ZIP had an end record. We checked all files and archive contents separately. After warmup we alternated which app went first across four pairs per task. The times include menu dismissal and exclude finding the command, renaming the folder and waiting for the window to refresh. The screenshots show an earlier folder copy test in Finder 26.4 and RustyFiles 1.3.1.",
-      source: "finder/README.md",
-      runs: [
-        {
-          app: "Finder",
-          tasks: [
-            {
-              task: "Group two photos in a new folder",
-              ms: [381.976, 388.468, 379.913, 387.687],
-            },
-            {
-              task: "Compress two photos into a ZIP",
-              ms: [382.019, 359.812, 383.767, 365.635],
-            },
-          ],
-        },
-        {
-          app: "RustyFiles",
-          tasks: [
-            {
-              task: "Group two photos in a new folder",
-              ms: [354.914, 355.112, 353.817, 356.756],
-            },
-            {
-              task: "Compress two photos into a ZIP",
-              ms: [351.315, 357.403, 357.637, 354.602],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "RustyFiles",
-          src: "/store-preview/workflows/finder-rust.webp",
-          caption: "RustyFiles selects the new folder, “Sample1 - Copy”.",
-        },
-        {
-          app: "Finder",
-          src: "/store-preview/workflows/finder-finder.webp",
-          caption: "Finder lists “Sample1 copy” beside the original folder.",
         },
       ],
     },
@@ -5954,20 +5906,21 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
   photoshop: {
+    hideUngraded: true,
     trial: {
-      // Timed in a fixed order, with too much spread for three runs. Set this
-      // back to "desktop" to grade speed once rotating rounds replace these.
+      // Timed in a fixed order, with too much spread for three runs. Rotating
+      // rounds go in as "desktop", and then the pages show their times.
       timing: {
         kind: "diagnostic",
         apps: ["Photoshop", "PhotoCraft", "Compositor"],
       },
-      metric: "Opening a 340 MB PSD and writing a full-size PNG",
+      metric: "Opening a 340 MB PSD",
       scope:
-        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
+        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import.",
       summary:
-        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
+        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur, but not in Compositor. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We leave out jobs with a median under a second in every app we timed. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
       source: "visual/large-psd.md",
       runs: [
         {
@@ -6051,7 +6004,7 @@ const reports: Partial<Record<string, Report>> = {
         },
         metric: "How soon could we open a file after launch?",
         scope:
-          "PhotoCraft and Compositor reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
+          "PhotoCraft and Compositor 1.9.5 reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
         summary:
           "Each app started from a fresh process with the system cache warm. Photoshop and PhotoCraft alternated first position in three pairs. Compositor ran afterward. Photoshop’s first run took almost 12 seconds. Its other two took under four.",
         method:
@@ -8521,7 +8474,27 @@ const reports: Partial<Record<string, Report>> = {
 export function ownReports(item: GuideFeedback) {
   return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
 }
-export function storeFieldwork(locale: string, slug?: string) {
+/** What a page shows. Tasks that take every app less than a second stay out. */
+export function storeFieldwork(
+  locale: string,
+  slug?: string,
+): Fieldwork | undefined {
+  const all = allFieldwork(locale, slug);
+  if (!all) return undefined;
+  const { trial: whole, additionalTrials: extras, ...rest } = all;
+  if (slug && reports[slug]?.hideUngraded && whole?.unranked) return rest;
+  const trial = whole && withoutQuickTasks(whole);
+  const additionalTrials = extras?.flatMap(
+    (extra) => withoutQuickTasks(extra) ?? [],
+  );
+  return {
+    ...rest,
+    ...(trial && { trial }),
+    ...(additionalTrials?.length && { additionalTrials }),
+  };
+}
+
+function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;

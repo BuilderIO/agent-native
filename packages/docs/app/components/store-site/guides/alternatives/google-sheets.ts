@@ -132,12 +132,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
-            source: "Lemmy, 2026",
-            url: "https://feddit.org/comment/16159822",
-          },
-          {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
             source: "GitHub, 2026, about a CSV file",
@@ -147,7 +141,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "They show the last result Google saved and never change again. The same goes for any formula that uses a function only Google has. Before you rely on the file, rewrite those formulas, or paste their results as plain values so nobody mistakes them for live ones. Check FILTER and SORT too. GridCraft has both, but a FILTER with two conditions gave a wrong total, and a SORT formula written to go from high to low showed an error. We tested QUERY, FILTER and SORT with GridCraft’s command-line tool, which works without opening the app. For IMPORTRANGE, we’re going by GridCraft’s documentation.",
+            a: "They keep Google’s last result and stop updating. Rewrite Google-only formulas or paste the results as plain values so nobody mistakes them for live ones. **Check FILTER and SORT too.** In a test with GridCraft’s command-line tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error. We tested QUERY with GridCraft’s command-line tool too, but relied on GridCraft’s documentation for IMPORTRANGE.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",

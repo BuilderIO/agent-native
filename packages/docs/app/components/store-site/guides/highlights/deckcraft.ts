@@ -16,10 +16,4 @@ export const deckcraftHighlights: ReviewQuote[] = [
     source: "How-To Geek, 2026",
     url: "https://www.howtogeek.com/i-ran-a-free-open-source-app-stack-instead-of-microsoft-365-for-a-month/",
   },
-  {
-    kind: "bad",
-    text: "Opened our corporate template and hit present. Presentation mode runs sluggish as hell. OnlyOffice is way smoother by comparison.",
-    source: "Lemmy, 2026",
-    url: "https://lemmy.world/comment/26293315",
-  },
 ];

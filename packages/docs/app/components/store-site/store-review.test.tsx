@@ -22,8 +22,6 @@ import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { storeApps } from "./store-content";
-import { dataDate } from "./store-data-date";
-import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -254,15 +252,6 @@ it.each(reviews)(
     expect(html).not.toContain("Median read");
     if (!photos) return;
 
-    const speed = html.split('id="performance"')[1]?.split("</section>")[0];
-    assert.isDefined(speed);
-    expect(speed.match(/<details/g)).toHaveLength(1);
-    expect(speed.split("</details>")[1]).toContain(dataDate("performance"));
-    expect(speed).toContain("Show all timings");
-    expect(speed).toContain("Open a 340 MB PSD");
-    expect(
-      md?.split("## Performance")[1]?.split("## What does it cost?")[0],
-    ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
     // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
@@ -273,37 +262,19 @@ it.each(reviews)(
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
-    expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
-    expect(html.includes("Duplicate a layer")).toBe(!photo);
-    expect(html.includes("Save a layered PSD")).toBe(photo);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
     expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
-    // oracle-change: The timings stay, but no page shows a speed grade for now.
+    // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
-    // The names run in the trial’s order, not the review’s.
-    const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
-    expect(legend).toMatch(
-      photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/,
-    );
-    expect(speed).not.toMatch(/Not yet graded|97\.9/);
     expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);
-    const trial = report.trials[0];
-    assert(trial);
-    expect(
-      matchedTasks(
-        trial.runs.map((run) => run.app),
-        trial,
-      )[0],
-    ).toEqual({
-      task: "Open a 340 MB PSD",
-      values: [
-        expect.closeTo(378.908, 3),
-        expect.closeTo(photo ? 418.804 : 1209.352, 3),
-      ],
-    });
+    expect(timed).toBe(false);
+    expect(html + md).not.toMatch(
+      /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
+    );
+    expect(html + md).not.toContain("large-psd.md");
   },
 );
 it("does not route unknown apps to a default review", () => {
