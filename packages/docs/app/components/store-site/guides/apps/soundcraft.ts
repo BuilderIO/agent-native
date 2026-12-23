@@ -9,8 +9,7 @@ export const soundcraft: AppGuide = {
     "SoundCraft review: A free mixing studio compared with Audition in 2027",
   description:
     "SoundCraft suits mixing voices that are already clean with music. Keep Audition if you rescue noisy recordings or share sessions with a team.",
-  edition:
-    "Tested December 2026 · SoundCraft 0.21.0 on a Mac with Apple silicon",
+  edition: "December 2026 · SoundCraft 0.21.0 · Get installs the web edition",
   choice:
     "A free, open-source mixing studio for people whose recordings are already clean",
   reason:
@@ -26,14 +25,14 @@ export const soundcraft: AppGuide = {
       src: "/store-preview/guides/audition/soundcraft-mixer.webp",
       alt: "The SoundCraft mixer with EQ, compressor and maximizer windows open",
       caption:
-        "The episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show.",
+        "The episode in SoundCraft’s mixer on a Mac. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
     },
   ],
   headline: "Can SoundCraft replace Audition?",
   body: "**For mixing a podcast with music, yes, if you check your work.** SoundCraft is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "We adjusted the master maximizer and measured the exported episode at -16 LUFS with FFmpeg.",
-  snag: "SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
+    "On a Mac, we used the maximizer to raise the episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
+  snag: "On the Mac, SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
     "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Store version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
@@ -49,7 +48,7 @@ export const soundcraft: AppGuide = {
     "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Keep the original recordings, because its makers still call it pre-alpha. Stay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
   method: [
     [
-      "We mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
+      "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
     ],
   ],
   original: "audition",
@@ -58,7 +57,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "music-under-voice",
       heading: "Can SoundCraft fade music under a voice?",
-      body: "**Yes, and you can see every fade in the show at once.** The white lines are the music’s volume, and moving a dot moves the fade. What doesn’t work so well: if a clip is still selected when you export, SoundCraft saves only that clip. The export window says so, but in small type, so clear the selection first.",
+      body: "**Yes, and you can see every fade in the show at once.** The white lines are the music’s volume, and moving a dot moves the fade. Clear the selection before exporting the whole show. On the Mac, leaving one clip selected gave us just 20 seconds of a four-minute episode.",
       images: [
         {
           label: "SoundCraft",
@@ -85,7 +84,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Use the maximizer on the master track.** Lowering the threshold raised the level of our episode. SoundCraft shows loudness after export, so check the finished mix and adjust again if needed.",
+      body: "**Use the maximizer on the master track.** On the Mac, lowering the threshold raised the level of our episode. SoundCraft shows loudness after export, so check the finished mix and adjust again if needed.",
       images: [
         {
           label: "SoundCraft",
@@ -112,7 +111,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Check the sample rate before importing a long interview.** We marked where the same 44.1 kHz recording should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
+      body: "**Check the sample rate before importing a long interview.** On a Mac, we marked where the same 44.1 kHz recording should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
       images: [
         {
           label: "48 kHz session",
@@ -139,23 +138,37 @@ export const soundcraft: AppGuide = {
     intro:
       "SoundCraft is where a show comes together once the recording is done. You line up voices and music on a timeline, then switch to a mixer to set how loud each one sits. If you’ve used Pro Tools, you’ll know your way around. If you’ve only used Audacity, set aside an evening to get your bearings.",
     good: [
-      "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room. We used the mixer to balance the narrator’s voice against the music.",
-      "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. Ours added up to the mix as it was before we raised the loudness. In the app, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
+      "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room. On the Mac, we used the mixer to balance the narrator’s voice against the music.",
+      "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. The tracks we exported with the Mac command-line tool added up to the mix as it was before we raised the loudness. In the app, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
       "**You can hand the tedious parts to an AI agent.** SoundCraft can be controlled by the agent you already use. On GitHub, a Linux audio engineer says this runs remarkably smoothly in real work.",
     ],
     bad: [
-      "**Check that long recordings are all there.** In version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. It happens when a long file’s sample rate doesn’t match the session’s. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
-      "**A mono voice comes out in stereo, with each side 3 dB lower.** On Linux, Bounce Mix in version 0.21.0 did this to every mono field recording we tried, so check the level before you send a file on. To keep a recording mono at its original level, select the clips you want, press Cmd+Shift+K on Mac or Ctrl+Shift+K on Windows and Linux, and choose a folder. You’ll get a separate WAV for each clip, without anything you did in the mixer. If you need the mixer, raise the voice’s track by 3 dB. The file will still be stereo.",
+      "**Check that long recordings are all there.** On a Mac with version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. We saw this with a 44.1 kHz recording in a 48 kHz session. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
+      "**Check the level of a mono voice.** In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower. If you want the clips without mixer effects, use Export Clips as Files instead.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
     ],
   },
-  notes: {},
+  notes: {
+    "noise-reduction":
+      "SoundCraft’s noise gate can quiet the gaps between words. It can’t learn a fan’s hum and remove it from speech.",
+    "spectral-selection":
+      "Audition lets you select a beep by time and frequency. SoundCraft selects a stretch of time across tracks.",
+    "volume-automation":
+      "In SoundCraft, move the fader as the show plays to record changes in volume.",
+    "wav-mix":
+      "In our Linux test, SoundCraft’s Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
+    mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
+    omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
+    macros:
+      "Audition can process a folder of recordings at once. We couldn’t confirm that SoundCraft can do the same.",
+    sibilance: "Both apps have a de-esser built in.",
+  },
   studies: {},
   questions: [
     [
       "Is SoundCraft free?",
-      "**Yes, and it’s open source.** Its makers sell credits for AI tools, and you never need those to mix.",
+      "**Yes.** SoundCraft is open source, and you can mix a show for free.",
       "SoundCraft on GitHub",
       "https://github.com/storytold/soundcraft",
     ],
@@ -167,7 +180,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**Not in the Store version.** The desktop version from its own site can load VST3, CLAP and Audio Units. Users reported nearly silent playback on a Mac and a silent exported track on Windows. Check both playback and a short export before you count on a plug-in.",
+      "**We couldn’t verify plug-ins in the Store’s web edition.** It found no VST3 or CLAP plug-ins on our machine. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Users reported nearly silent playback on a Mac and a silent exported track on Windows. Check both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],
