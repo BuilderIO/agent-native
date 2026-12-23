@@ -98,13 +98,13 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights, so scores there can say “so far” too. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
       },
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],

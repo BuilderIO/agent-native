@@ -59,7 +59,7 @@ export const immich: AppGuide = {
   takeaway:
     "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "Compatibility isn't graded yet, so Immich has no overall grade. Speed isn't graded either. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
+    "Compatibility isn't graded yet, so Immich's overall score says “so far”. Speed isn't graded either. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
   original: "google-photos",
   studies: {},
   stories: [
