@@ -102,7 +102,6 @@ description: "مشاركة مألوفة ومتسقة مدمجة في إطار ا
 - **النماذج** — تعريفات النماذج
 - **التقويم** — الأحداث وروابط الحجز
 - **التحليلات** — dashboards, saved analyses, and tokenized session replays
-- **الإضافات** — تطبيقات صغيرة في وضع الحماية (راجع [Extensions](/docs/extensions#sharing))
 
 يستخدم كل واحد من هؤلاء نفس مساعد مخطط `ownableColumns()`، ونفس إجراء `share-resource`، ونفس `<ShareButton>` UI. انتقل من قالب إلى آخر وسيبدو مربع حوار المشاركة متطابقًا.
 
@@ -337,20 +336,20 @@ registerShareableResource({
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-يمنع `allowPublic: false` أي متصل - الوكيل أو UI - من ضبط رؤية المورد على `public`. يرفض `requireOrgMemberForUserShares: true` منح المستخدم الفردي لعناوين البريد الإلكتروني خارج مؤسسة مالك المورد. تقوم الامتدادات بتعيين كليهما: يتم تشغيل HTML للامتداد داخل إطار iframe الذي يستدعي actions وDB باعتباره _viewer_، لذا فإن الوصول العام سيكون رمزًا عشوائيًا باستخدام بيانات اعتماد العارض.
+يمنع `allowPublic: false` الوكيل والواجهة من ضبط مستوى ظهور المورد على `public`. يمنع `requireOrgMemberForUserShares: true` منح وصول فردي لعناوين بريد إلكتروني من خارج مؤسسة مالك المورد. تستخدم [برامج البيانات](/docs/data-programs) كلا الإعدادين. تعمل شيفرتها ببيانات اعتماد _المشاهد_، لذا فإن إتاحتها للعامة تسمح لأي شخص بتشغيلها بهويته.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+للموارد التي تشغّل شيفرة أو تتطلب مستوى ثقة مرتفعًا، مثل برامج البيانات، اضبط `allowPublic: false` و`requireOrgMemberForUserShares: true`. وإلا أتاحت المشاركة العامة تشغيل شيفرة عشوائية ببيانات اعتماد _المشاهد_.
 
 </Callout>
 
@@ -364,7 +363,6 @@ For resources that execute code or carry elevated trust (like extensions), set `
 
 - [**الأمان — تحديد نطاق البيانات**](/docs/security#data-scoping) — نموذج تصفية الوصول والملكية الذي تعتمد عليه المشاركة
 - [**المصادقة**](/docs/authentication) — الجلسات والمؤسسات وكيف تتدفق الهوية إلى سياق الطلب
-- [**الإضافات**](/docs/extensions#sharing) — المشاركة في سطح التطبيقات المصغرة المعزول
 - [**إنشاء القوالب**](/docs/creating-templates) — توصيل `ownableColumns` بمخطط قالب جديد
 
 ## سجل المحادثات المشتركة

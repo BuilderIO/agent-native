@@ -5,23 +5,23 @@ description: "谁可以调用一个 action:暴露 flag(agentTool、mcpTool、too
 
 # 访问与授权
 
-七个设置项决定谁可以调用一个 action:代理、前端、扩展、外部 API 调用者,或者在没有人工先批准的情况下谁都不行。大多数 action 从来不需要碰这些设置,因为默认值已经适合普通的 UI 和代理使用场景。
+七个设置项决定谁可以调用一个 action:代理、前端、生成的 UI、外部 API 调用者,或者在没有人工先批准的情况下谁都不行。大多数 action 从来不需要碰这些设置,因为默认值已经适合普通的 UI 和代理使用场景。
 
 ### 暴露 flag {#exposure-flags}
 
 全部七个 flag 都默认取宽松值——`mcpTool` 是通过继承 `agentTool` 取到的——所以只有在需要收紧某个特定界面时才需要设置其中之一。下表是一份速览,后面的小节会补充每个 flag 所需的那一个细节。
 
-| Flag            | 默认值      | 限制值 → 谁仍然可以调用                                                 | 典型用途                                              |
-| --------------- | ----------- | ----------------------------------------------------------------------- | ----------------------------------------------------- |
-| `agentTool`     | `true`      | `false` → 仅 UI、HTTP 和 CLI(对模型、MCP 和 A2A 隐藏)                   | 不应占用工具位置的仅 UI 或程序化 action               |
-| `mcpTool`       | `agentTool` | `false` → 只有你自己应用的代理(对 MCP 和 A2A 隐藏)                      | 需要对端有应用界面或会话的 action                     |
-| `toolCallable`  | `true`      | `false` → 除沙盒化的扩展 iframe 桥接之外的一切(403)                     | 敏感的账户或组织变更(删除账户、变更成员关系)          |
-| `publicAgent`   | 关闭(私有)  | `{ expose: true }` → 把该 action 加入**公共** MCP/A2A/OpenAPI 界面      | 不需要身份验证的安全读取或摄取类工具                  |
-| `needsApproval` | `false`     | `true` → 代理**暂停**,必须由人工批准这次具体的调用                      | 有实际后果的副作用(发送邮件、扣款、删除)              |
-| `access`        | 无          | 一个声明的策略 → 只有持有它所指定角色的调用者才能在**每一个**界面上调用 | 读取或变更单个共享资源的 action(编辑一个表单)         |
-| `authorize`     | 无          | 一个守卫函数 → 只有它接受的调用者才能在**每一个**界面上调用             | 限定于某个角色的操作(按应用划分的 RBAC、仅管理员操作) |
+| Flag            | 默认值      | 限制值 → 谁仍然可以调用                                                  | 典型用途                                              |
+| --------------- | ----------- | ------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `agentTool`     | `true`      | `false` → 仅 UI、HTTP 和 CLI(对模型、MCP 和 A2A 隐藏)                    | 不应占用工具位置的仅 UI 或程序化 action               |
+| `mcpTool`       | `agentTool` | `false` → 只有你自己应用的代理(对 MCP 和 A2A 隐藏)                       | 需要对端有应用界面或会话的 action                     |
+| `toolCallable`  | `true`      | `false` → 仅拒绝沙盒中[生成的 UI](/docs/generative-ui) 发起的调用（403） | 敏感的账户或组织变更(删除账户、变更成员关系)          |
+| `publicAgent`   | 关闭(私有)  | `{ expose: true }` → 把该 action 加入**公共** MCP/A2A/OpenAPI 界面       | 不需要身份验证的安全读取或摄取类工具                  |
+| `needsApproval` | `false`     | `true` → 代理**暂停**,必须由人工批准这次具体的调用                       | 有实际后果的副作用(发送邮件、扣款、删除)              |
+| `access`        | 无          | 一个声明的策略 → 只有持有它所指定角色的调用者才能在**每一个**界面上调用  | 读取或变更单个共享资源的 action(编辑一个表单)         |
+| `authorize`     | 无          | 一个守卫函数 → 只有它接受的调用者才能在**每一个**界面上调用              | 限定于某个角色的操作(按应用划分的 RBAC、仅管理员操作) |
 
-这些 flag 相互独立,只有一个例外:未声明的 `mcpTool` 会继承 `agentTool`。`agentTool` 控制模型能看到什么,见下方[对模型隐藏](#agent-tool)。`mcpTool` 把这一点进一步收紧到只针对外部代理,见下方[对外部代理隐藏](#mcp-tool)。`toolCallable` 只控制扩展 iframe,见下方[阻止扩展 iframe](#tool-callable)。`publicAgent` 增加了一个可选的公共界面,一个公开的网页路由从不意味着公开的工具暴露,见下方[对公共代理暴露](#public-agent)。`needsApproval` 是在调用已经发生之后才对执行进行门控,见下方[要求人工批准](#needs-approval)。`access` 声明调用者在某个资源上必须持有的角色,适用于每一条调用路径,在进入 `run()` 之前检查,见下方[要求具备资源访问权限](#access)。`authorize` 决定这个调用者是否可以运行该 action,适用于每一条调用路径,在进入 `run()` 之前生效,见下方[按角色限制调用者](#authorize)。
+这些 flag 相互独立,只有一个例外:未声明的 `mcpTool` 会继承 `agentTool`。`agentTool` 控制模型能看到什么,见下方[对模型隐藏](#agent-tool)。`mcpTool` 把这一点进一步收紧到只针对外部代理,见下方[对外部代理隐藏](#mcp-tool)。`toolCallable` 只控制来自生成的 UI 的调用，见下方[阻止生成的 UI 调用操作](#tool-callable)。`publicAgent` 增加了一个可选的公共界面,一个公开的网页路由从不意味着公开的工具暴露,见下方[对公共代理暴露](#public-agent)。`needsApproval` 是在调用已经发生之后才对执行进行门控,见下方[要求人工批准](#needs-approval)。`access` 声明调用者在某个资源上必须持有的角色,适用于每一条调用路径,在进入 `run()` 之前检查,见下方[要求具备资源访问权限](#access)。`authorize` 决定这个调用者是否可以运行该 action,适用于每一条调用路径,在进入 `run()` 之前生效,见下方[按角色限制调用者](#authorize)。
 
 ## 对模型隐藏 {#agent-tool}
 
@@ -79,14 +79,14 @@ export default defineAction({
 
 在目录里并不等于有权限。外部调用者仍然要通过 OAuth scope 检查和 `externalAgents` 策略;在不经过模型的直接 A2A 路径上,还要通过下方的 `publicAgent` 选择加入。
 
-## 阻止扩展 iframe {#tool-callable}
+## 阻止生成的 UI 调用操作 {#tool-callable}
 
-扩展([沙盒 iframe 中的 Alpine.js 迷你应用](/docs/extensions))通过 `appAction(name, params)` 调用 action,并以查看者自己的权限、密钥和 SQL 范围运行。对于敏感操作,默认给予的信任太多。设置 `toolCallable: false` 会让扩展桥接返回 403,同时保持该 action 仍可从 UI、代理、CLI、MCP 和 A2A 调用:
+[生成的 UI](/docs/generative-ui) 在沙盒 iframe 中运行，通过 `appAction(name, params)` 以查看者自己的权限、密钥和 SQL 范围调用操作。对敏感操作而言，默认权限过大。`toolCallable: false` 会向 iframe 返回 403，UI、代理、CLI、MCP 和 A2A 仍可调用该操作。
 
 ```ts
 export default defineAction({
   description: "Delete the current user's account.",
-  toolCallable: false, // never callable from an extension iframe
+  toolCallable: false, // never callable from generated UI
   schema: z.object({ confirm: z.literal("yes") }),
   run: async () => {
     /* ... */
@@ -445,5 +445,5 @@ export default defineAction({
 - [**运行上下文**](/docs/actions-run-context) — 这些检查所读取的 `ctx` 参数
 - [**Mail 模板**](/docs/template-mail) — `send-email` 是 `needsApproval` 的参考示例
 - [**审核日志**](/docs/audit-log) — 自动化的谁改了什么的记录
-- [**安全**](/docs/security) — `accessFilter`/`assertAccess`,以及扩展 iframe 的信任边界
+- [**安全**](/docs/security) — `accessFilter`/`assertAccess` 和数据范围控制
 - [**共享**](/docs/sharing) — 这些辅助函数所依托的框架共享系统

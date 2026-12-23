@@ -16,7 +16,7 @@ export const drawdb: AppGuide = {
     intro:
       "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** If a colleague needs to edit alongside you, compare the cost of two drawDB seats with the guest editors included in dbdiagram.io’s Personal Pro plan.",
     good: [
-      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. You can also start with the SQL that creates your tables.",
+      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. Check the result, because 4 of the 12 files we tried didn’t open in the drawDB edition Get installs. You can also start with the SQL that creates your tables.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
       "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
     ],

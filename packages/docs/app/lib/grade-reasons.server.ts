@@ -1883,7 +1883,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -2095,9 +2095,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2107,9 +2106,8 @@ export const gradeReasons: Partial<
     },
     "Material Maker": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2119,9 +2117,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Painter": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2146,9 +2143,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2459,7 +2455,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2887,7 +2883,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -3748,7 +3744,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {
@@ -3922,7 +3918,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -4330,9 +4326,8 @@ export const gradeReasons: Partial<
   "reviews/texturecraft": {
     "Substance 3D Painter": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4357,9 +4352,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4451,7 +4445,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {

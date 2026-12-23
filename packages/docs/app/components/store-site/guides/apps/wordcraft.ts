@@ -76,7 +76,7 @@ export const wordcraft: AppGuide = {
       "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
     ],
     [
-      "We took 20 Word documents published on GOV.UK, the UK government’s website. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
+      "We took 20 Word documents published on GOV.UK, the UK government’s website. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs. An app needs 20 different files for a letter, so we show only the count.",
     ],
     [
       "The count shows whether a document came back right in Word, not whether it looked right in the app. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In the eight documents where the edit itself could have moved something, we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. In WordCraft, one more document passed and another failed, so the count stayed at nine.",

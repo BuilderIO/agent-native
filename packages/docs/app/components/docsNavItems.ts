@@ -40,6 +40,7 @@ type NavGroupConfig = {
 const APPS_ITEMS: NavItemConfig[] = [
   { id: "desktop", labelKey: "gettingStarted", slug: "desktop" },
   { id: "mods", labelKey: "mods", slug: "mods" },
+  { id: "mod-your-app", labelKey: "modYourApp", slug: "mod-your-app" },
   {
     id: "custom-frontends",
     labelKey: "customFrontend",
@@ -681,7 +682,6 @@ const FRAMEWORK_GROUPS: NavGroupConfig[] = [
         slug: "recurring-jobs",
       },
       { id: "automations", labelKey: "automations", slug: "automations" },
-      { id: "extensions", labelKey: "extensions", slug: "extensions" },
       {
         id: "data-programs",
         labelKey: "dataPrograms",

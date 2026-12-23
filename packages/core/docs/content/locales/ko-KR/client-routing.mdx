@@ -63,7 +63,7 @@ Chat에서는 홈 경로 설정에 따라 `rootAuth: true`가 React Router의 `_
 | -------------------------- | ---------------------- | -------------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | 인덱스 경로                                                                            |
 | `dashboard.tsx`            | `/dashboard`           | 단순한 페이지                                                                          |
-| `extensions.$id.tsx`       | `/extensions/:id`      | `extensions.tsx`의 `<Outlet/>` 안에 중첩됩니다. `$`는 동적 매개변수입니다              |
+| `reports.$id.tsx`          | `/reports/:id`         | `reports.tsx`의 `<Outlet/>` 안에 중첩됩니다. `$`는 동적 매개변수입니다                 |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | 뒤에 붙은 `_`는 `dashboard.tsx` 아래 중첩되는 것을 건너뛰므로 이는 독립된 페이지입니다 |
 | `_app.tsx`                 | (URL 세그먼트 없음)    | 경로 없는 레이아웃입니다. `_`를 접두사로 붙입니다                                      |
 | `inbox/route.tsx`          | `/inbox`               | 폴더 형식입니다. `route.tsx`가 인덱스입니다                                            |

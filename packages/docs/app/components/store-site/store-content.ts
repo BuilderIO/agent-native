@@ -739,7 +739,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 940],
     [1600, 940],
   ],
-  appflowy: [[1248, 756]],
+  appflowy: [[1920, 960, "bffc6d60f579"]],
   audacity: [
     [1600, 1000],
     [1600, 1000],
@@ -1126,9 +1126,16 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Never drawn for a large or featured card. Its own page keeps its pictures.
+const rowOnly = new Set(["jspaint"]);
+
 // A branded app can show artwork on its own page, but stays a row in discovery.
 export function canPromote(appId: string) {
-  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
+  return (
+    !Object.hasOwn(firstPartyNames, appId) &&
+    !rowOnly.has(appId) &&
+    supportsLargeCards(appId)
+  );
 }
 export function eligibleApp(app: App) {
   return canPromote(app.id) && appScreenshots(app).length > 0;

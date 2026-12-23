@@ -421,7 +421,7 @@ MCP 服务器默认为每个调用者提供一个**紧凑的目录** — 托管�
 - **内置跨应用工具** - `list_apps`、`open_app`、`ask_app`、`create_embed_session`。
 - **`tool-search`** 始终用于发现。发现的 action 必须获得连接器目录、已认证读取策略或明确的完整目录选择允许，`tools/call` 才能执行它。
 
-列表之外的工具（例如 `db-exec`、`seed-*`、扩展套件、浏览器会话工具和上下文 X 射线工具）不会公布，并且对它们的调用将被拒绝并显示“未知工具”，除非调用者选择加入完整目录。这使每个连接的代理的上下文窗口保持较小，并消除了仅对单租户本地开发安全的危险工具。
+列表之外的工具（如 `db-exec`、`seed-*`、浏览器会话工具和 Context X-Ray 工具）不会对外公布，调用时会返回“Unknown tool”。完整目录和 `connectorCatalog` 都不会公开这些工具。这样可减少每个已连接代理占用的上下文空间，避免误用仅适合单租户本地开发的工具。
 
 `tool-search` 有两种工作方式：使用**无查询**调用它，以获取工具名称的完整菜单及单行描述（开销低、无 schema），或使用查询获取带参数摘要的排序匹配项。它帮助精简客户端发现功能；需要应用代理进行更广泛推理或写入时，请使用 `ask_app`。
 
@@ -455,7 +455,7 @@ export default createAgentChatPlugin({
 
 Core `db-schema` 和 `db-query` 不会自动作为外部读取公开。它们仍可通过正常的作用域 SQL 路径供应用内代理使用，但广泛的架构/SQL 访问过于强大，不能仅凭只读元数据推断。如果应用需要直接外部查询，应提供带访问检查和边界的应用自有 GET action，或明确的表/列允许列表，并限制行数、字节数、超时和审计。`db-exec` 和 `db-patch` 仍不属于自动公开范围。
 
-这是一种基于名称的硬性排除，而不仅仅是元数据遗漏：通用的数据库、seed、浏览器会话、扩展和上下文 X 射线工具永远不会被自动公开，即使未来的更改意外地为其中某个工具标注了完整的已认证读取标志组合也是如此 — 它们始终需要在 `connectorCatalog` 中显式声明。
+系统按名称强制排除工具。即使日后误加了所有已认证读取标志，通用数据库、种子数据、浏览器会话和 Context X-Ray 工具也不会自动公开。将名称加入 `connectorCatalog` 也无法公开这些工具。
 
 提供 `resolveExecutionContext` 的应用会明确替换此默认身份判定流程。其解析器必须在返回主体前自行拒绝未经验证的调用者、访客、外部成员以及未关联的工作区。
 
@@ -547,7 +547,7 @@ CSP 和沙箱权限等安全元数据存在于资源中
 
 `embedApp()` 从操作的 `link` 目标开始，创建一个短期嵌入会话，并启动该签名的应用程序路由。 Claude web采用单框架移植路径； ChatGPT 通过 `window.openai` 主机 API 获得受控路由 iframe。所有路径均呈现正常的 React 路线。直接水合路由通过主桥调用`ui/update-model-context`、`ui/message`、`ui/open-link`、`ui/request-display-mode`； ChatGPT 路径通过 `agentNative.mcpHost.*` postMessage 中继相同的请求。 `embedApp({ height })` 默认为 `560px`，并钳位为 `320-900px`。
 
-有关完整桥接详细信息，请参阅 [MCP Apps](/docs/mcp-apps) - 移植与受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 规则、扩展 `srcDoc` 嵌入、高度限制以及完整的主桥客户端 API。
+有关完整桥接详细信息，请参阅 [MCP Apps](/docs/mcp-apps) - 移植与受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 规则、高度限制以及完整的主桥客户端 API。
 
 ### 通用跨应用动词 {#cross-app}
 

@@ -112,7 +112,20 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
-      slides: [],
+      slides: [
+        {
+          src: img + "mountain-weather-figcraft.webp",
+          width: 2880,
+          height: 1800,
+          alt: "FigCraft with a poster, a programme cover and a ticket on the canvas, all showing Hokusai's print of Mount Fuji. The poster is selected, with layers on the left and its size and colors on the right.",
+          caption:
+            "FigCraft in the browser with a poster selected. This is our own build with nine mods in it and Classic tools switched off, not an untouched download.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+      ],
       review: {
         intro:
           "One reviewer found familiar tools where Figma puts them. **You can start drawing without an account** and keep your designs on your computer.",
@@ -170,7 +183,20 @@ export const figmaAlternatives: AlternativesGuide = {
     openpencil: {
       intro:
         "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
-      slides: [],
+      slides: [
+        {
+          src: img + "mountain-weather-openpencil.webp",
+          width: 2880,
+          height: 1800,
+          alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+          caption:
+            "OpenPencil in the browser with three designs open. This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+      ],
       review: {
         intro:
           "**OpenPencil suits small edits to a Figma design.** You can change a heading and save a separate copy in the same format. If a client needs to click through a whole checkout flow, you’ll need another tool.",

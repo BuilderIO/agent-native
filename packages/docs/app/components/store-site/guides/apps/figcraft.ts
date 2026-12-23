@@ -31,7 +31,20 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source design app for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/figma-alternatives/mountain-weather-figcraft.webp",
+      width: 2880,
+      height: 1800,
+      alt: "FigCraft with a poster, a programme cover and a ticket on the canvas, all showing Hokusai's print of Mount Fuji. The poster is selected, with layers on the left and its size and colors on the right.",
+      caption:
+        "FigCraft in the browser with a poster selected. This is our own build with nine mods in it and Classic tools switched off, not an untouched download.",
+      credit: {
+        text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
+    },
+  ],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",
   result:
