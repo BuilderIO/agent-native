@@ -4030,7 +4030,10 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
     },
   );
 
-  it("opens another author's suggestion without saving what was typed", async () => {
+  it.each([
+    ["an agent", { actorKind: "agent" as const }],
+    ["another person", { authorEmail: "another@example.test" }],
+  ])("opens %s's suggestion without saving what was typed", async (_, owner) => {
     fixture.suggestions = {
       ...mounted(fixture.suggestions),
       data: {
@@ -4041,7 +4044,7 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
               "r1",
               markdownSuggestionOperations(opened, elsewhere),
             ),
-            actorKind: "agent",
+            ...owner,
           },
         ],
       },
@@ -4059,7 +4062,11 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
     await advance(100);
     expect(fixture.save).not.toHaveBeenCalled();
     expect(toastError).not.toHaveBeenCalled();
-    expect(fixture.editor?.suggesting).toBe(false);
+    expect(fixture.editor).toMatchObject({
+      activeSuggestionId: "saved-0",
+      content: typed,
+      suggesting: false,
+    });
   });
 
   it("stays out of Suggesting when the words typed before it can't be saved", async () => {
