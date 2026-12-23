@@ -5,7 +5,7 @@ description: "把对自建应用的改动保存为模组。你可以将它添加
 
 # 为自己开发的应用添加模组 {#mod-your-own-app}
 
-模组把对应用代码的一项改动保存成一个小包。你可以将它添加到应用的其他副本，随时移除，或与其他模组叠加使用。用 Agent-Native 开发的应用即使没有上架 Store，也能使用模组。
+模组把对应用代码的一项改动保存成一个小包。你可以将它添加到应用的其他副本，随时移除，或与其他模组叠加使用。用 Agent-Native 开发的应用即使没有上架“应用和模组”，也能使用模组。
 
 <Callout tone="info">
   **在找扩展功能吗**？扩展功能已弃用，请勿用于新项目。已有的扩展仍可正常使用。如果你有应用的源代码，请直接修改代码，再将改动保存为模组。
@@ -18,8 +18,8 @@ description: "把对自建应用的改动保存为模组。你可以将它添加
 - **Node.js 22.18 或更高版本**。每一步都可以用 [`an-mod` 命令](/docs/mod-cli/)执行，也可以交给编程智能体。
 
 <Callout tone="info">
-  目前还不能在托管的应用内直接添加模组。Agent-Native Desktop 也无法为 Store
-  以外的应用安装模组，所以请用命令行为自己的应用添加模组。
+  目前还不能在托管的应用内直接添加模组。Agent-Native Desktop
+  也无法为“应用和模组”以外的应用安装模组，所以请用命令行为自己的应用添加模组。
 </Callout>
 
 以下示例会为用 [Chat 模板](/docs/template-chat)创建的 `my-app` 应用添加单词计数器。
@@ -130,4 +130,4 @@ npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
 
 - [查找并堆叠模组](/docs/mod-cli-stack/)详细介绍了计划、堆叠和修复。
 - [Mod CLI 参考](/docs/mod-cli-reference/)列出了所有命令和退出码。
-- [用模组自定义应用](/docs/mods/)介绍了 Store 中的应用。
+- [用模组自定义应用](/docs/mods/)介绍了“应用和模组”中的应用。
