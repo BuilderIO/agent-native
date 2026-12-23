@@ -51,6 +51,10 @@ it("gives an index card another app’s picture, or an icon when there’s none"
   const photoshop = card(html, "photoshop");
   expect(photoshop).toContain("/store-preview/icons/photocraft");
   expect(photoshop).not.toContain("/store-preview/apps/");
+  // Once, at a set size, and without the badge that would repeat it.
+  expect(photoshop?.match(/<img/g)).toHaveLength(1);
+  expect(photoshop).toContain('width="64"');
+  expect(card(html, "figma")).toContain("/store-preview/brands/figma");
   // The first app stays first, whichever picture the card shows.
   expect(
     ["figma", "photoshop"].map(

@@ -231,6 +231,11 @@ function GuideCards({
           action={t("alternatives.compare")}
           image={item.shot?.src ?? appIcon(item.cover)}
           dimensions={item.shot}
+          icon={
+            item.shot ? undefined : (
+              <EvenIcon src={appIcon(item.cover)} size={64} />
+            )
+          }
           eager={eager}
           summary={item.apps.map((app) => app.name).join(", ")}
           to={path(item.path)}
