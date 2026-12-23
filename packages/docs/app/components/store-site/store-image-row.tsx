@@ -27,6 +27,8 @@ const columns: Record<number, string> = {
   3: "grid-cols-3",
   4: "grid-cols-2 sm:grid-cols-4",
 };
+// A tall picture gets narrower instead of filling more than a screen.
+const tallest = 800;
 const step =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80";
 
@@ -64,6 +66,11 @@ export function ImageRow({
               target="_blank"
               rel="noreferrer"
               className="cursor-zoom-in"
+              style={
+                !wide && width && height
+                  ? { maxWidth: Math.round((tallest * width) / height) }
+                  : undefined
+              }
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                 event.preventDefault();
