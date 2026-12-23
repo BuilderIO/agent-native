@@ -25,13 +25,6 @@ export const openslide: AppGuide = {
       caption: "Open Slide with a NASA slide and its Format panel.",
       source: "https://svs.gsfc.nasa.gov/14175",
     },
-    {
-      src: "/store-preview/guides/openslide-review/galaxy-powerpoint.webp",
-      alt: "The same NASA slide in PowerPoint for Mac, with a ribbon of tools across the top and speaker notes below",
-      caption:
-        "PowerPoint for Mac with the same slide. Used with permission from Microsoft.",
-      source: "https://svs.gsfc.nasa.gov/14175",
-    },
   ],
   verdict: {
     intro:

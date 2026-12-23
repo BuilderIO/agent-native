@@ -64,26 +64,6 @@ export const solidcraft: AppGuide = {
       caption:
         "Pick SolidWorks in SolidCraft’s mouse settings and dragging with the middle button turns the model.",
     },
-    {
-      src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
-      alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
-      caption:
-        "SOLIDWORKS 2026 picking out every small part in a control panel at once. SOLIDWORKS’ own picture.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
-      width: 800,
-      height: 450,
-    },
-    {
-      src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
-      alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-      caption:
-        "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year. SOLIDWORKS’ own picture.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
-      width: 800,
-      height: 450,
-    },
   ],
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",

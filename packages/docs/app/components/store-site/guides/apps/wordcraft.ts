@@ -26,21 +26,6 @@ export const wordcraft: AppGuide = {
       caption:
         "WordCraft sets a newsletter in two columns under a wide photo. Photo by NASA, ESA, CSA and STScI.",
     },
-    {
-      src: "/store-preview/guides/wordcraft/editor-microsoft-word.webp",
-      alt: "Microsoft’s illustration of Word, with its text tools, styles and Editor panel around a page.",
-      caption:
-        "Microsoft Word can check your spelling and grammar in its Editor panel. Illustration by Microsoft, CC BY 4.0.",
-      source:
-        "https://learn.microsoft.com/en-us/training/modules/copilot-office-applications/3-copilot-in-word",
-    },
-    {
-      src: "/store-preview/guides/wordcraft/version-history-google-docs.webp",
-      alt: "Google’s illustration of version history in Google Docs, with a button to restore an earlier version.",
-      caption:
-        "Google Docs keeps earlier versions of a document. WordCraft doesn’t. Illustration by Google.",
-      source: "https://workspace.google.com/products/docs/",
-    },
   ],
   verdict: {
     intro:
