@@ -89,6 +89,7 @@ function actionUrl(basePath: string | null, action: string): string {
 
 const ERROR_FAILURE_REASONS = new Set([
   "builder-error",
+  "builder-rejected",
   "builder-not-connected",
   "credential-store-unavailable",
   "settings-management-required",

@@ -6,7 +6,7 @@ import type { ReviewQuote } from "../types";
 export const lightcraftHighlights: ReviewQuote[] = [
   {
     kind: "bad",
-    text: "The result isn’t the same, though: same preset, same photo, and in most cases you can see the difference, especially with colour presets.",
+    text: "The result isn’t the same, though: same preset, same photo, and in most cases you can see the difference",
     source: "manuelrossi.com, 2026",
     url: "https://www.manuelrossi.com/en/blog/lightroom-presets-lightcraft/",
   },

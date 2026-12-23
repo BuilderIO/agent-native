@@ -890,7 +890,7 @@ describe("a builder operation", () => {
     });
   });
 
-  it("starts the task as the job's owner", async () => {
+  it("starts the task without naming a user to Builder", async () => {
     const startAgent = vi.fn(async (args: { branchName?: string }) => ({
       branchName: args.branchName ?? "",
       projectId: "proj-1",
@@ -912,9 +912,8 @@ describe("a builder operation", () => {
       request("builder.start", { ...startFields, projectId: "proj-1" }),
     );
     expect(result).toMatchObject({ ok: true, externalRef: "factory-g1" });
-    expect(startAgent).toHaveBeenCalledWith(
-      expect.objectContaining({ userEmail: "owner@example.test" }),
-    );
+    // oracle-change: Builder runs as the connected account, so the job owner is no longer sent.
+    expect(startAgent.mock.calls[0]?.[0]).not.toHaveProperty("userEmail");
   });
 
   it("refuses a start the dispatch gate refuses, before Builder is asked anything", async () => {

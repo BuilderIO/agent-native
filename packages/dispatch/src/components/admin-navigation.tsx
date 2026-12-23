@@ -23,6 +23,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
 
 import { cn } from "../lib/utils";
+import { useDispatchAdminAccess } from "./admin-access";
 import { DISPATCH_DOCS, DocsLink } from "./docs-link";
 import { useDispatchExtensions, type DispatchNavItem } from "./layout/Layout";
 
@@ -309,21 +310,38 @@ export function AdminShell({
 
 export { BUILT_IN_ADMIN_NAV_GROUPS };
 
+/** Pages wrapped in `DispatchAdminGate`; members never see their links. */
+const ADMIN_ONLY_NAV_IDS: ReadonlySet<string> = new Set([
+  "operations",
+  "audit",
+  "approvals",
+]);
+
 export function useAdminNavGroups(): readonly AdminNavGroup[] {
   const extensions = useDispatchExtensions();
-  const extensionItems = (extensions?.navItems ?? []).filter(
-    (item) => item.section === "operations",
-  );
+  const isAdmin = useDispatchAdminAccess().status === "admin";
 
-  return extensionItems.length
-    ? [
-        ...BUILT_IN_ADMIN_NAV_GROUPS,
-        {
-          id: "workspace-extensions",
-          label: "Workspace extensions",
-          labelKey: "dispatch.pages.adminWorkspaceExtensions",
-          items: extensionItems,
-        },
-      ]
-    : BUILT_IN_ADMIN_NAV_GROUPS;
+  return useMemo(() => {
+    const extensionItems = (extensions?.navItems ?? []).filter(
+      (item) => item.section === "operations",
+    );
+    const groups = extensionItems.length
+      ? [
+          ...BUILT_IN_ADMIN_NAV_GROUPS,
+          {
+            id: "workspace-extensions",
+            label: "Workspace extensions",
+            labelKey: "dispatch.pages.adminWorkspaceExtensions",
+            items: extensionItems,
+          },
+        ]
+      : BUILT_IN_ADMIN_NAV_GROUPS;
+    if (isAdmin) return groups;
+    return groups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => !ADMIN_ONLY_NAV_IDS.has(item.id)),
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [extensions, isAdmin]);
 }
