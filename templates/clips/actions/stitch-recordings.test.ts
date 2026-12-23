@@ -137,16 +137,18 @@ describe("stitch-recordings provenance", () => {
   });
 
   it.each([
-    { visibility: "private" },
-    { visibility: "org" },
-    { password: "set" },
-    { expiresAt: "2030-01-01" },
+    [{ visibility: "private" }, { visibility: "private" }],
+    [{ visibility: "private" }, { visibility: "public" }],
+    [{ visibility: "org" }, { visibility: "private" }],
+    [{ visibility: "public" }, { visibility: "org" }],
+    [{ visibility: "public" }, { password: "set" }],
+    [{ visibility: "public" }, { expiresAt: "2030-01-01" }],
   ])(
-    "keeps a join private when one source is restricted (%o)",
-    async (restriction) => {
+    "keeps %o plus %o private for both reserved uploads and direct action calls",
+    async (first, second) => {
       const sources = [
-        source("recording-one"),
-        source("recording-two", restriction),
+        source("recording-one", first),
+        source("recording-two", second),
       ];
       selectResults.queue = [
         sources,
@@ -163,7 +165,10 @@ describe("stitch-recordings provenance", () => {
       await run();
       expect(updated.set).toMatchObject({ visibility: "private" });
       selectResults.queue = [sources];
-      await run({ videoUrl: "https://example.test/join.mp4" });
+      await run({
+        visibility: "public",
+        videoUrl: "https://example.test/join.mp4",
+      });
       expect(insertValues).toHaveBeenCalledWith(
         expect.objectContaining({ visibility: "private" }),
       );
