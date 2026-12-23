@@ -123,8 +123,8 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
-    expect(rows).toHaveLength(68);
+    // oracle-change: VS Code (OSS) lost its Features grade, and three video apps are on hold now, leaving 56 ranked apps and eleven waiting for file grades.
+    expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
@@ -133,8 +133,8 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: MuseScore Studio, four Excel apps and three Markdown apps are waiting for a file count.
-    expect(held).toHaveLength(8);
+    // oracle-change: MuseScore Studio, four Excel apps, three Markdown apps and three video apps are waiting for a file count.
+    expect(held).toHaveLength(11);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
@@ -192,7 +192,12 @@ describe("docs agent web generation", () => {
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",
     );
-    expect(study).toContain("/store-preview/samples/psd/results.csv");
+    // oracle-change: The Mac study is the source for both editors' PSD results.
+    expect(study).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(study).not.toContain("/store-preview/samples/psd/results.csv");
+    expect(study).not.toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",

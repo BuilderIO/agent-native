@@ -34,8 +34,8 @@ export const mods = [
   {
     id: "photocraft-history-wipe",
     app: "photocraft",
-    width: 1440,
-    height: 900,
+    width: 1280,
+    height: 800,
   },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
@@ -137,8 +137,8 @@ export const mods = [
   {
     id: "excalidraw-insert-equation",
     app: "excalidraw",
-    width: 1536,
-    height: 960,
+    width: 2048,
+    height: 1280,
   },
   { id: "excalidraw-paste-table", app: "excalidraw", width: 1536, height: 960 },
   { id: "figcraft-compare-gaps", app: "figcraft", width: 1472, height: 920 },
@@ -240,8 +240,13 @@ export const mods = [
     openApp: true,
   },
   { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
-  { id: "opendaw-select-alternates", app: "opendaw", width: 832, height: 520 },
-  { id: "opendaw-strip-silence", app: "opendaw", width: 1440, height: 900 },
+  {
+    id: "opendaw-select-alternates",
+    app: "opendaw",
+    width: 2560,
+    height: 1600,
+  },
+  { id: "opendaw-strip-silence", app: "opendaw", width: 2880, height: 1800 },
   {
     id: "openpencil-agent-mentions",
     app: "openpencil",
@@ -264,8 +269,8 @@ export const mods = [
   {
     id: "openpencil-spacing-guides",
     app: "openpencil",
-    width: 1848,
-    height: 1280,
+    width: 2880,
+    height: 1880,
   },
   {
     id: "openpencil-stress-test-text",
@@ -287,9 +292,14 @@ export const mods = [
     height: 1400,
   },
   { id: "openslide-skip-slides", app: "openslide", width: 2400, height: 1500 },
-  { id: "openslide-speaker-notes", app: "openslide", width: 898, height: 780 },
+  {
+    id: "openslide-speaker-notes",
+    app: "openslide",
+    width: 2400,
+    height: 1600,
+  },
   { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
-  { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 896, height: 560 },
+  { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 2560, height: 1600 },
   {
     id: "photocraft-separate-texture",
     app: "photocraft",
@@ -446,8 +456,8 @@ export const mods = [
   {
     id: "excalidraw-tidy-diagram",
     app: "excalidraw",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "gridcraft-compare-sheets",
@@ -597,12 +607,12 @@ export const mods = [
     width: 2208,
     height: 1380,
   },
-  { id: "wordcraft-find-repeats", app: "wordcraft", width: 2360, height: 1475 },
+  { id: "wordcraft-find-repeats", app: "wordcraft", width: 2720, height: 1700 },
   {
     id: "wordcraft-check-acronyms",
     app: "wordcraft",
-    width: 2360,
-    height: 1475,
+    width: 2720,
+    height: 1700,
   },
   {
     id: "designcraft-size-cover",
@@ -623,8 +633,8 @@ export const mods = [
   {
     id: "soundcraft-select-alternates",
     app: "soundcraft",
-    width: 1280,
-    height: 800,
+    width: 2560,
+    height: 1600,
   },
   {
     id: "soundcraft-strum-chords",
@@ -743,8 +753,13 @@ export const mods = [
     height: 820,
   },
   { id: "presenton-comments", app: "presenton", width: 1440, height: 1020 },
-  { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
-  { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
+  {
+    id: "presenton-flag-overflow",
+    app: "presenton",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "pireel-import-captions", app: "pireel", width: 2560, height: 1600 },
   { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
   {
     id: "musescore-find-parallels",
@@ -763,8 +778,8 @@ export const mods = [
   {
     id: "audacity-detect-plosives",
     app: "audacity",
-    width: 1600,
-    height: 1000,
+    width: 3456,
+    height: 2160,
     openApp: true,
   },
   {
@@ -779,6 +794,8 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
+  if (mod.id === "photocraft-history-wipe")
+    return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";

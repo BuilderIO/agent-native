@@ -132,7 +132,7 @@ it("publishes the flowchart result", () => {
   const flowchart = pages.find(
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
-  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
+  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram.webp");
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
 });
 

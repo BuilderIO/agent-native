@@ -232,23 +232,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW and Helio **kept both MIDI edits** after we reopened each project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
+        "Helio **kept both MIDI edits** after we reopened the project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
       method:
-        "December 19–22, 2026 · openDAW Studio 0.5.2 kept all 16 velocities at 96 but left tempo and meter out of the region export. Helio 3.18 for Mac exported every velocity at 95. A separate openDAW WAV test added 245 ms of silence after eight seconds of music. We didn’t run Ableton Live.",
-      source: "media/README.md#editing-a-midi-note-in-opendaw-and-helio",
+        "December 22, 2026 · Helio 3.18 for Mac changed all 16 velocities from 96 to 95 on the first export. We didn’t run Ableton Live.",
+      source: "media/README.md#editing-a-midi-note-in-helio",
       runs: [],
       images: [
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/media-opendaw.webp",
-          caption: "The waveform in openDAW starts one bar into the project.",
-        },
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/opendaw-midi-reopen.webp",
-          caption:
-            "After reopening, the selected note in openDAW’s lower editor sits halfway between beats three and four of bar three.",
-        },
         {
           app: "Helio",
           src: "/store-preview/workflows/helio-mac-pitch.webp",
@@ -2730,14 +2719,7 @@ const reports: Partial<Record<string, Report>> = {
           ],
         },
       ],
-      images: [
-        {
-          app: "Syncthing",
-          src: "/store-preview/workflows/files-syncthing.webp",
-          caption:
-            "Syncthing marks the shared Survey records folder as up to date on our local test device.",
-        },
-      ],
+      images: [],
     },
     feedback: [
       {
@@ -3194,7 +3176,7 @@ const reports: Partial<Record<string, Report>> = {
           values: ["verified", "verified"],
           note: "RustyFiles reads and changes Finder tags on your files. It keeps its own list of tag names and colors for the menu and sidebar.",
           sources: [
-            "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+            "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
             "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/ContextMenus.swift#L157-L178",
           ],
         },

@@ -25,5 +25,25 @@
     "passed": {
       "PdfCraft": 35
     }
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
   }
 }

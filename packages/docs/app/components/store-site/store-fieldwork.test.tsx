@@ -564,27 +564,12 @@ it.each([
   );
 });
 
-// oracle-change: This guide shows its recorded timings again. Lucidchart, Cursor and the rest still leave theirs out.
-it("shows the recorded database timings without grades in the dbdiagram.io guide", () => {
+it("keeps the recorded database import times out of the dbdiagram.io guide", () => {
+  // oracle-change: Keep the original runs for the record and omit the timing chart.
   const data = storeFieldwork("en-US", "dbdiagram-io");
-  const recorded = recordedFieldwork("dbdiagram-io")?.trial;
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  assert.isDefined(recorded);
-  // oracle-change: The page leaves out the tasks that took both apps less than a second.
-  expect(data.trial.runs).toEqual(
-    recorded.runs.map((run) => ({ ...run, tasks: run.tasks.slice(0, 1) })),
-  );
-  expect(data.trial.runs.flatMap(({ tasks }) => tasks)).toMatchObject([
-    { task: "Import a two-table PostgreSQL file" },
-    { task: "Import a two-table PostgreSQL file" },
-  ]);
-  expect(data.trial.unranked).toBe(true);
-  expect(data.trial.images).toEqual([]);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-    data.grid.apps.map(() => null),
-  );
 });
 
 it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
