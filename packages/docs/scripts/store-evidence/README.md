@@ -131,11 +131,13 @@ Each guide shows separate grades so you can focus on the tasks that matter to yo
 - **Sampling.** Aim for 40 distinct firsthand accounts per product and source. Disclose shortfalls and keep issue reports separate from broader discussion.
 - **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
 
-### How the benchmark ranking differs
+### How we work out Overall
 
-The default ranking weights core features at 40%, file or extension compatibility at 20%, performance at 20%, project activity at 10% and user feedback at 10%. For core features, it counts unverified support as zero. For feedback, it uses only individual sources with at least 40 reports each after excluding support sources.
+Guides, reviews and the ranking use the same rule. Features weighs 40, Compatibility 20 and Development 10. Performance and User feedback have their own grades and don’t count toward Overall.
 
-We divide the weighted sum by the combined weight of the available scores. For example, a product with only 90 for features and 75 for activity scores (90 × 40 + 75 × 10) ÷ 50 = 87. If no available score has weight, the ranking shows a dash.
+We add up each score times its weight, then divide by the combined weight of the scores the app has. When all three apply, that’s about 57% for Features, 29% for Compatibility and 14% for Development. Compatibility doesn’t apply when there are no work files to move, as with a browser. A browser with 100 for Features and 90 for Development scores (100 × 40 + 90 × 10) ÷ 50 = 98.
+
+Overall gets a letter once every grade that applies and counts is in. Until then it says “so far”, or we hold it back. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) explains when.
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 
