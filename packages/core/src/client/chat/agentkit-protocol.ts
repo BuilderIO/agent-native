@@ -2455,7 +2455,7 @@ export function createAgentKitProtocolAdapter(
         // A resumed stream may start after run.started. Only the run owner can
         // associate the terminal event with the initiating AgentKit message.
         event.type === "run.failed" &&
-          event.error.code === EXECUTION_LEASE_LOST_ERROR.code
+          asRecord(event.error)?.code === EXECUTION_LEASE_LOST_ERROR.code
           ? { "x-agent-native.startMessageId": run.startMessageId ?? null }
           : undefined,
       ),
