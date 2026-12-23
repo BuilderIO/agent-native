@@ -191,7 +191,7 @@ const comparisons: Partial<
     verifiedInApp: true,
   },
   "figcraft-explode-layers": {
-    step: "before",
+    step: "after",
     width: 2720,
     height: 1700,
     verifiedInApp: true,
