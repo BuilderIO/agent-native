@@ -297,6 +297,8 @@ export type OriginalScores = {
   performance: number | null;
   /** Set when the speed grade is borderline. */
   performanceRange?: ScoreRange | undefined;
+  /** What readers need to know beside the speed grade. */
+  performanceNote?: string | undefined;
   feedback: number | null;
   development: number | null;
   compares: boolean;
@@ -315,6 +317,8 @@ export type GradeValue = {
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
+  /** What readers need to know beside this grade. Shown under the table. */
+  note?: string | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
   /** A score without every grade that counts. It has no letter. */
@@ -400,7 +404,12 @@ export function originalValues(
       cells: [
         { value: values[0], gone },
         { value: files, applies: scores?.compares ?? true, standard },
-        { value: scores?.performance, range: scores?.performanceRange, gone },
+        {
+          value: scores?.performance,
+          range: scores?.performanceRange,
+          note: scores?.performanceNote,
+          gone,
+        },
         {
           value: scores?.feedback,
           gap: scores?.feedbackGap,
@@ -431,7 +440,11 @@ export function appValues(
       cells: [
         { value: features },
         { value: files, applies: result?.compares ?? true },
-        { value: speed, range: result?.performanceRange },
+        {
+          value: speed,
+          range: result?.performanceRange,
+          note: result?.performanceNote,
+        },
         {
           value: feedback,
           gap: result?.feedbackGap,
@@ -669,6 +682,9 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     alone.length
       ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
       : undefined,
+    ...products.flatMap(({ cells }) =>
+      cells.flatMap(({ value, note }) => (value != null && note ? [note] : [])),
+    ),
     shown[0]
       ? notCountedText(
           columns.flatMap((column) => (column.shown ? [column.label] : [])),

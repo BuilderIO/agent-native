@@ -616,6 +616,7 @@ export function gradePanels({
             reason: cell.reason,
             standard: cell.standard,
             range: cell.range,
+            note: cell.value == null ? undefined : cell.note,
             count: cell.count,
             href: cell.href,
           },
@@ -669,49 +670,54 @@ export function gradePanels({
       reason: product.overallReason,
       standard: undefined,
       range: undefined,
+      note: undefined,
       count: undefined,
       soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
-    ...grades.map(({ label, value, standard, range, count, href, reason }) => {
-      // Nothing to jump to until the tests are on the page.
-      const untested =
-        value === null &&
-        (label === "Compatibility" || label === "Performance");
-      const target = untested ? "scoring" : href;
-      const apart = notCountedText([label]);
-      return {
-        label,
-        value,
-        standard,
-        range,
-        count,
-        reason,
-        soFar: undefined,
-        href: "#" + target,
-        go: (target === "scoring" ? copy.method : go[label]) ?? "",
-        panel: (
-          <>
-            {label === "User feedback" ? (
-              <FeedbackPanel
-                product={product}
-                graded={value !== null}
-                gap={feedback?.gap}
-                count={count}
-                reports={reports}
-              />
-            ) : (
-              panels[label]
-            )}
-            {(value !== null || count) && apart && (
-              <p className={line + " mt-1.5"}>{apart}</p>
-            )}
-          </>
-        ),
-      };
-    }),
+    ...grades.map(
+      ({ label, value, standard, range, note, count, href, reason }) => {
+        // Nothing to jump to until the tests are on the page.
+        const untested =
+          value === null &&
+          (label === "Compatibility" || label === "Performance");
+        const target = untested ? "scoring" : href;
+        const apart = notCountedText([label]);
+        return {
+          label,
+          value,
+          standard,
+          range,
+          note,
+          count,
+          reason,
+          soFar: undefined,
+          href: "#" + target,
+          go: (target === "scoring" ? copy.method : go[label]) ?? "",
+          panel: (
+            <>
+              {label === "User feedback" ? (
+                <FeedbackPanel
+                  product={product}
+                  graded={value !== null}
+                  gap={feedback?.gap}
+                  count={count}
+                  reports={reports}
+                />
+              ) : (
+                panels[label]
+              )}
+              {note && <p className={line + " mt-1.5"}>{note}</p>}
+              {(value !== null || count) && apart && (
+                <p className={line + " mt-1.5"}>{apart}</p>
+              )}
+            </>
+          ),
+        };
+      },
+    ),
   ];
 }
 
@@ -772,6 +778,14 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
           ),
         )}
       </div>
+      {graded.map(
+        ({ label, note }) =>
+          note && (
+            <p key={label} className={line + " mt-2"}>
+              {note}
+            </p>
+          ),
+      )}
       {since && <p className={line + " mt-2"}>{since}</p>}
     </div>
   );

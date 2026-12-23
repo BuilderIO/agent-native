@@ -232,9 +232,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     : [];
   const speed = (index: number) => {
     const result = speeds.at(index);
+    const note = result && trial?.gradeNotes?.[grid.apps[index] ?? ""];
     return {
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),
+      ...(note && { performanceNote: note }),
     };
   };
   const rows = byApp.flatMap((row) => {

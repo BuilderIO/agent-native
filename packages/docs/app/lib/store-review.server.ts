@@ -262,6 +262,7 @@ export function buildReviewPages(
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
+        ...t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? []),
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>

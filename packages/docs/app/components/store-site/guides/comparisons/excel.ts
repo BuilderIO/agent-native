@@ -184,6 +184,10 @@ export const excel: GuideData = {
       "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, LibreOffice Calc would get a C, and the other grades would stay the same.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
+    gradeNotes: {
+      GridCraft:
+        "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+    },
     runs: speed.runs,
     images: [],
   },
