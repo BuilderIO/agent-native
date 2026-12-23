@@ -24,7 +24,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
-        "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
+        "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
         "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
       ],
       bad: [
