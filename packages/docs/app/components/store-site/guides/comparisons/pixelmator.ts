@@ -56,7 +56,7 @@ export const pixelmator: GuideData = {
         id: "warp-a-layer",
         name: "Bend or warp a layer",
         values: ["partial", "verified", "verified"],
-        note: "Pixelmator Pro's Warp tool needs the Apple Creator Studio subscription. Both free apps include one.",
+        note: "The Apple Creator Studio version of Pixelmator Pro includes Warp. Both free apps have a warp tool too.",
         sources: [
           "https://www.apple.com/pixelmator-pro/",
           "https://github.com/robbietilton/Compositor#readme",
@@ -135,10 +135,10 @@ export const pixelmator: GuideData = {
       {
         id: "edit-svg-files",
         name: "Edit the shapes in an SVG",
-        values: ["verified", "missing", "partial"],
-        note: "PhotoCraft opens an SVG as editable shapes but can't save one. Compositor imports it as a picture, so its shapes can't be changed.",
+        values: ["unknown", "missing", "partial"],
+        note: "PhotoCraft opens an SVG as editable shapes but can't save one. Compositor imports it as a picture, so its shapes can't be changed. We couldn’t confirm this for Pixelmator Pro.",
         sources: [
-          "https://www.apple.com/pixelmator-pro/",
+          "",
           "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/IO/ImageImporter.swift#L89-L104",
           "https://github.com/storytold/photocraft/blob/e843793ed899253194a5a771b2064d0d8d70d59e/docs/file-format-parity.md",
         ],
@@ -168,10 +168,10 @@ export const pixelmator: GuideData = {
       {
         id: "ipad",
         name: "Edit on an iPad",
-        values: ["partial", "missing", "missing"],
-        note: "Pixelmator Pro for iPad comes only with the subscription. The older Pixelmator Classic for iPhone and iPad is no longer updated.",
+        values: ["unknown", "missing", "missing"],
+        note: "We couldn’t confirm this for Pixelmator Pro.",
         sources: [
-          "https://www.apple.com/pixelmator-pro/",
+          "",
           "https://github.com/robbietilton/Compositor#readme",
           "https://github.com/storytold/photocraft#readme",
         ],
@@ -180,9 +180,9 @@ export const pixelmator: GuideData = {
         id: "windows-or-linux",
         name: "Runs on Windows or Linux",
         values: ["missing", "missing", "verified"],
-        note: "Pixelmator Pro is made for Mac and iPad, and Compositor for Mac. Other people make unofficial Windows and Linux versions of Compositor, which its maker doesn't support.",
+        note: "Pixelmator Pro is sold in the Mac App Store, and Compositor is made for Mac. Other people make unofficial Windows and Linux versions of Compositor, which its maker doesn't support.",
         sources: [
-          "https://www.apple.com/pixelmator-pro/",
+          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
           "https://github.com/robbietilton/Compositor#readme",
           "https://github.com/storytold/photocraft#readme",
         ],
@@ -228,7 +228,7 @@ export const pixelmator: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "All three offer adjustment layers, so the original photo stays untouched underneath.",
         sources: [
-          "https://www.apple.com/pixelmator-pro/",
+          "https://support.apple.com/guide/pixelmator-pro/pixea4964220/mac",
           "https://github.com/robbietilton/Compositor#readme",
           "https://github.com/storytold/photocraft#readme",
         ],
@@ -329,8 +329,8 @@ export const pixelmator: GuideData = {
   questions: [
     [
       "Do I have to subscribe to get Pixelmator Pro?",
-      "**No. Apple still sells the Mac app for $49.99 once.** It leaves out Warp and the iPad app, which come with Apple Creator Studio.",
-      "Apple's comparison of the two versions",
+      "**No. Apple sells Pixelmator Pro for Mac for $49.99 once.** It’s also part of the Apple Creator Studio subscription, which includes the Warp tool.",
+      "Apple's Pixelmator Pro page",
       "https://www.apple.com/pixelmator-pro/",
     ],
     [
