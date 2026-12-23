@@ -753,10 +753,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 1000],
     [1600, 1000],
   ],
-  calendar: [
-    [1860, 1215, "briefs"],
-    [1860, 1215, "focus"],
-  ],
+  calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
     [1280, 800],
     [1440, 900],
@@ -934,10 +931,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1850, 1070],
     [1132, 1274],
   ],
-  plannotator: [
-    [1996, 1252],
-    [2000, 1250],
-  ],
+  plannotator: [[2000, 1250, "bf6f88170dfa"]],
   posthog: [[1644, 1164]],
   readest: [[1440, 930]],
   presenton: [

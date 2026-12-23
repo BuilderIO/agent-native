@@ -8,55 +8,15 @@ export const illustratorAlternatives: AlternativesGuide = {
     "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
-      "The standard for professional logos, packaging and print, and the file format everyone else asks for.",
+      "The standard for professional logos, packaging and print, with native support for .ai files.",
     slides: [
       {
-        src: "/store-preview/guides/illustrator/denali-map-window-illustrator.webp",
-        alt: "National Park Service map of the Denali visitor area open in Adobe Illustrator",
+        src: "/store-preview/workflows/illustrator-window.webp",
+        alt: "A blue square selected in Adobe Illustrator with the Properties panel open",
         caption:
-          "This is the original park map in Illustrator. **Tools sit on the left and properties on the right.**",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Map: U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
-      },
-      {
-        src: "/store-preview/guides/illustrator/layers-illustrator.webp",
-        alt: "The Denali map in Illustrator with its list of 24 layers open",
-        caption:
-          "Illustrator lists the map's 24 layers by name, **so you can hide the trails or lock the rivers**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Map: U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
-      },
-      {
-        src: "/store-preview/guides/illustrator/curves-illustrator.webp",
-        alt: "A river selected in Illustrator with hundreds of points along its banks",
-        caption:
-          "Click the river in Illustrator and **every point along its banks is there to move**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Map: U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
-      },
-      {
-        src: "/store-preview/guides/illustrator/inks-illustrator.webp",
-        alt: "Illustrator's Separations Preview beside the Denali map",
-        caption:
-          "Illustrator's Separations Preview lists each ink. **Turn one off to check what the others will print.**",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Map: U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
+          "Select a shape in Illustrator to see its size and position on the right.",
+        width: 2804,
+        height: 2156,
       },
     ],
     review: {
@@ -64,7 +24,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
-        "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
+        "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
         "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
       ],
       bad: [
@@ -112,7 +72,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
         {
           q: "Will an .ai file open in other apps?",
-          a: "It depends how it was saved. Adobe says the file needs its PDF-compatible option switched on, and even then another app may not be able to edit all of it. VectorCraft did open two of our maps that were saved without it. If you’re about to leave Illustrator, save SVG and PDF copies of your work first.",
+          a: "It depends how it was saved. Adobe recommends keeping a PDF copy inside the .ai file, and even then another app may not be able to edit all of it. If you’re about to leave Illustrator, save SVG and PDF copies of your work first.",
           sources: [
             [
               "Adobe on .ai files",
@@ -129,63 +89,16 @@ export const illustratorAlternatives: AlternativesGuide = {
         "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
       slides: [
         {
-          src: "/store-preview/guides/illustrator/denali-map-window-vectorcraft.webp",
-          alt: "National Park Service map of the Denali visitor area open in VectorCraft",
+          src: "/store-preview/apps/vectorcraft-2.webp",
+          alt: "Colorful ribbons in VectorCraft with Layer 1 expanded",
           caption:
-            "A park map in VectorCraft. **Tools sit on the left and properties on the right**, as they do in Illustrator.",
-          width: 2200,
-          height: 1375,
+            "Open Layer 1 to see the lettering and shapes that make up the drawing.",
+          width: 2240,
+          height: 1400,
           credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/layers-vectorcraft.webp",
-          alt: "The Denali map in VectorCraft with its list of layers open",
-          caption:
-            "VectorCraft lists the map's layers by name, **so you can hide the trails or lock the rivers**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/curves-vectorcraft.webp",
-          alt: "A river selected in VectorCraft, with the points along its curve showing",
-          caption:
-            "Click a river in VectorCraft and **every point on its curve is there to move**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/inks-vectorcraft.webp",
-          alt: "VectorCraft showing only the cyan ink of the Denali map, in shades of gray",
-          caption:
-            "Before you print, VectorCraft can **show one ink at a time**. This is only the map's cyan.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/zion-map-vectorcraft.webp",
-          alt: "Shaded relief map of Zion National Park open in VectorCraft",
-          caption:
-            "A map of Zion National Park in VectorCraft, **with shaded mountains, roads and labels**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
+            text: "Screenshot and Live Blends artwork by the VectorCraft contributors (MIT)",
+            href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+            license: "/store-preview/apps/CREDITS.txt",
           },
         },
       ],
@@ -193,12 +106,11 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
         good: [
-          "**It opens real Illustrator files.** The park maps we tried all opened. On one, about 1% of the picture looked different.",
-          "**What comes in can still be changed.** That map kept its 24 named layers, and its labels were still text. Install the original font before you retype one.",
+          "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
         bad: [
-          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Files change a little on the way in too. On our map, one label ran into a road sign.",
+          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
@@ -243,7 +155,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use VectorCraft without installing it?",
-            a: "Yes. It has a browser version, and that’s where we took our pictures. For everyday work there are apps for Mac, Windows and Linux.",
+            a: "Yes. It has a browser version. For everyday work there are apps for Mac, Windows and Linux.",
             sources: [
               [
                 "VectorCraft’s project page",
@@ -259,63 +171,14 @@ export const illustratorAlternatives: AlternativesGuide = {
         "A small, free drawing editor that opens in your browser and does one thing: change SVG files.",
       slides: [
         {
-          src: "/store-preview/guides/illustrator/icon-svgedit.webp",
-          alt: "A campground icon in SVG-Edit with its three tents in different greens",
+          src: "/store-preview/apps/svgedit.webp",
+          alt: "A poster of a sailboat at sunset in SVG-Edit",
           caption:
-            "Recoloring an icon in SVG-Edit takes two clicks: **the part, then a color along the bottom**.",
-          width: 2200,
-          height: 1375,
+            "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
+          width: 2560,
+          height: 1600,
           credit: {
-            text: "Icon: U.S. National Park Service",
-            href: "https://github.com/nationalparkservice/symbol-library",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/code-svgedit.webp",
-          alt: "The code of the campground icon open in SVG-Edit",
-          caption:
-            "SVG-Edit shows the code behind the icon too, **so you can type an exact color**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Icon: U.S. National Park Service",
-            href: "https://github.com/nationalparkservice/symbol-library",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/denali-map-window-svgedit.webp",
-          alt: "The Denali map open in SVG-Edit in a browser",
-          caption:
-            "A park map in SVG-Edit. **The tools are down the left and the colors run along the bottom.**",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/text-svgedit.webp",
-          alt: "The Denali Visitor Center label selected in SVG-Edit",
-          caption:
-            "Ungroup the labels in SVG-Edit and you can click one. **Its size is along the top** and its color along the bottom.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-          },
-        },
-        {
-          src: "/store-preview/guides/illustrator/layers-svgedit.webp",
-          alt: "The Denali map in SVG-Edit with the Layers panel open",
-          caption:
-            "SVG-Edit's Layers panel **opens on the right, beside your drawing**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Map: U.S. National Park Service",
-            href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
+            text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
           },
         },
       ],
@@ -325,11 +188,10 @@ export const illustratorAlternatives: AlternativesGuide = {
         good: [
           "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, click the shape, pick a new color and save.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
-          "**Illustrator can open what you save.** SVG is a format both understand, so a quick fix here doesn’t cut you off from anyone.",
+          "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
-          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one, because SVG-Edit only recognizes its own kind of layer. The lettering changed to another font too.",
           "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
         ],
         quotes: [
@@ -361,7 +223,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my text look the same in SVG-Edit?",
-            a: "It depends on the font. If it isn’t there, you’ll see another one, which is what happened to our map. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
+            a: "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
             sources: [
               [
                 "Adobe on outlining text",
@@ -371,7 +233,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SVG-Edit make a PDF for a printer?",
-            a: "No, not one a printer will want. Its PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
+            a: "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
             sources: [
               [
                 "SVG-Edit’s PDF code",
@@ -399,7 +261,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
-    body: "Usually. On this Denali map, **about 1% of the picture differed from the Park Service's own PDF**, mostly lettering that moved slightly. On other maps, some pale-edged labels faded and one lost its mountain shading. Install the original fonts first, then compare the result with a PDF.",
+    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

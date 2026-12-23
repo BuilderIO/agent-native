@@ -11,34 +11,12 @@ export const indesignAlternatives: AlternativesGuide = {
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
     slides: [
       {
-        src: "/store-preview/guides/indesign/pages-indesign.webp",
-        alt: "InDesign's Pages panel beside a spread from the booklet",
+        src: "/store-preview/workflows/indesign-window.webp",
+        width: 2804,
+        height: 2156,
+        alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
         caption:
-          "Two facing pages of a 28-page booklet in InDesign. **The Pages panel on the right takes you to any spread.**",
-        credit: {
-          text: "Booklet: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-        },
-      },
-      {
-        src: "/store-preview/guides/indesign/text-indesign.webp",
-        alt: "A paragraph selected in InDesign with its paragraph styles open",
-        caption:
-          "Select a paragraph in InDesign and **its style, font and spacing appear on the right**.",
-        credit: {
-          text: "Booklet: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-        },
-      },
-      {
-        src: "/store-preview/guides/indesign/export-indesign.webp",
-        alt: "InDesign's Export Adobe PDF window over the booklet",
-        caption:
-          "InDesign gives you **fine control over the PDF you hand over**, from picture quality to crop marks.",
-        credit: {
-          text: "Booklet: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-        },
+          "The center square is selected in InDesign. Its settings are on the right.",
       },
     ],
     review: {
@@ -112,43 +90,15 @@ export const indesignAlternatives: AlternativesGuide = {
         "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
       slides: [
         {
-          src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
-          alt: "A spread from an electronics booklet open in DesignCraft, with pages and layers on the right",
+          src: "/store-preview/apps/designcraft.webp",
+          width: 1600,
+          height: 1000,
+          alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
           caption:
-            "Two facing pages of a booklet in DesignCraft. **The Pages and Layers panels are on the right.**",
+            "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
           credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          },
-        },
-        {
-          src: "/store-preview/guides/indesign/text-designcraft.webp",
-          alt: "A paragraph selected in DesignCraft with its style, font and size on the right",
-          caption:
-            "Click into a paragraph in DesignCraft and **its style and font appear on the right**, ready to change.",
-          credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          },
-        },
-        {
-          src: "/store-preview/guides/indesign/preflight-designcraft.webp",
-          alt: "DesignCraft's Preflight list reporting text that doesn't fit on pages 1 and 2",
-          caption:
-            "DesignCraft's Preflight list **tells you which pages have text that no longer fits**.",
-          credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          },
-        },
-        {
-          src: "/store-preview/guides/indesign/export-designcraft.webp",
-          alt: "DesignCraft's Export PDF window with PDF/X-1a and PDF/X-4 in the preset list",
-          caption:
-            "DesignCraft can save **the PDF/X files many printers ask for**.",
-          credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+            text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
+            href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
           },
         },
       ],
@@ -188,13 +138,8 @@ export const indesignAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my InDesign layout look the same in DesignCraft?",
-            a: "It depends on the page. In our 28-page booklet, most pages looked slightly different, and text was cut off in three places. Install the original fonts first. The booklet came from a public collection the makers used while building this feature, so your files may do worse.",
-            sources: [
-              [
-                "The booklet we used",
-                "https://github.com/id-studiolab/Connected-Interaction-Kit",
-              ],
-            ],
+            a: "It depends on the page. When we opened a 28-page booklet with DesignCraft’s command-line tool, most pages looked slightly different, and text was cut off in three places. Install the original fonts first. The booklet came from a public collection the makers used while building this feature, so your files may do worse.",
+            sources: [["How we compared the layouts", "#scoring"]],
           },
           {
             q: "Can I send a DesignCraft PDF to a professional printer?",
@@ -228,10 +173,4 @@ export const indesignAlternatives: AlternativesGuide = {
       href: "https://github.com/storytold/designcraft/issues/3941",
     },
   },
-  credits: [
-    {
-      text: "Connected Interaction Kit booklet: TU Delft, layout and graphic design by Adriaan Bernstein, Frederik Ueberschär and Yeun Kim, CERN Open Hardware Licence",
-      href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-    },
-  ],
 };
