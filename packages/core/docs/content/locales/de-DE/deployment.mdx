@@ -46,7 +46,7 @@ Speichern Sie die Verbindungs-URL der Datenbank beim Hoster als `DATABASE_URL`. 
 
 Legen Sie zum Signieren von Sitzungen ein dauerhaftes `BETTER_AUTH_SECRET` fest. Erzeugen Sie es einmal mit `openssl rand -hex 32` und speichern Sie es in den Secret-Einstellungen des Hosters. Gehostete Workspaces benötigen außerdem `A2A_SECRET`, um Anfragen zwischen Apps zu signieren und Aufgaben an Hintergrundprozesse zu übergeben. Siehe [Referenz der Umgebungsvariablen](/docs/deployment-environment-variables).
 
-Bei neuen Apps ist `diagnostics.failOnBuild` in `agent-native.json` auf `"hosted"` gesetzt. Auf Netlify, Vercel, Render und Koyeb bricht der Produktionsbuild ab, wenn eine erforderliche Einstellung fehlt oder die Datenbank lokal ist. Bei lokalen Builds und auf anderen Plattformen erscheint nur eine Warnung. Mit `false` erhalten Sie immer nur eine Warnung, mit `true` bricht der Build bei jedem Problem ab.
+Bei neuen Apps ist `diagnostics.failOnBuild` in `agent-native.json` auf `"hosted"` gesetzt. Auf Netlify, Vercel, Render und Koyeb bricht der Produktionsbuild ab, wenn eine erforderliche Einstellung fehlt, die Datenbank lokal ist oder `AUTH_DISABLED` aktiviert ist. Bei lokalen Builds und auf anderen Plattformen erscheint nur eine Warnung. Mit `false` erhalten Sie immer nur eine Warnung, mit `true` bricht der Build bei jedem Problem ab.
 
 ### Migrationen ausführen {#run-migrations}
 

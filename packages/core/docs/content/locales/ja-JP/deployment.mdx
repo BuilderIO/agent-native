@@ -46,7 +46,7 @@ search: "デプロイ アプリ ワークスペース ホスティング デー�
 
 セッションの署名には、固定の `BETTER_AUTH_SECRET` を設定します。`openssl rand -hex 32` で一度だけ生成し、ホストのシークレット設定に保存してください。ホスト上のワークスペースでは、アプリ間のリクエストへの署名とバックグラウンドプロセスへの作業の引き渡しに `A2A_SECRET` も必要です。[環境変数リファレンス](/docs/deployment-environment-variables)を参照してください。
 
-新しいアプリでは、`agent-native.json` の `diagnostics.failOnBuild` は `"hosted"` に設定されています。Netlify、Vercel、Render、Koyeb では、必須の設定が不足している場合やデータベースがローカルにある場合に本番ビルドが停止します。手元の環境やほかのホストでは警告だけが表示されます。どの環境でも警告だけにするには `false` を、問題が一つでもあればビルドを停止するには `true` を指定します。
+新しいアプリでは、`agent-native.json` の `diagnostics.failOnBuild` は `"hosted"` に設定されています。Netlify、Vercel、Render、Koyeb では、必須の設定が不足している場合、データベースがローカルにある場合、または `AUTH_DISABLED` が有効な場合に本番ビルドが停止します。手元の環境やほかのホストでは警告だけが表示されます。どの環境でも警告だけにするには `false` を、問題が一つでもあればビルドを停止するには `true` を指定します。
 
 ### マイグレーションを実行する {#run-migrations}
 

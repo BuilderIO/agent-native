@@ -46,7 +46,7 @@ Enregistrez l’URL de connexion à la base chez l’hébergeur dans `DATABASE_U
 
 Définissez une valeur stable pour `BETTER_AUTH_SECRET` afin de signer les sessions. Générez-la une seule fois avec `openssl rand -hex 32` et enregistrez-la dans les paramètres des secrets de l’hébergeur. Les workspaces hébergés ont aussi besoin de `A2A_SECRET` pour signer les requêtes entre applications et confier des tâches aux processus en arrière-plan. Consultez la [référence des variables d’environnement](/docs/deployment-environment-variables).
 
-Dans les nouvelles applications, `diagnostics.failOnBuild` vaut `"hosted"` dans `agent-native.json`. Sur Netlify, Vercel, Render et Koyeb, le build de production s’arrête si un paramètre obligatoire manque ou si la base de données est locale. En local et sur les autres plateformes, seul un avertissement s’affiche. Choisissez `false` pour toujours vous limiter à un avertissement ou `true` pour arrêter le build au moindre problème.
+Dans les nouvelles applications, `diagnostics.failOnBuild` vaut `"hosted"` dans `agent-native.json`. Sur Netlify, Vercel, Render et Koyeb, le build de production s’arrête si un paramètre obligatoire manque, si la base de données est locale ou si `AUTH_DISABLED` est activé. En local et sur les autres plateformes, seul un avertissement s’affiche. Choisissez `false` pour toujours vous limiter à un avertissement ou `true` pour arrêter le build au moindre problème.
 
 ### Exécuter les migrations {#run-migrations}
 

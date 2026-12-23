@@ -46,7 +46,7 @@ Nitro가 서버를 빌드합니다. 호스트별 프리셋에 따라 Nitro가 �
 
 세션 서명에는 고정된 `BETTER_AUTH_SECRET` 값을 사용하세요. `openssl rand -hex 32`로 한 번만 생성한 뒤 호스트의 시크릿 설정에 저장하세요. 호스팅된 워크스페이스에서는 앱 간 요청에 서명하고 백그라운드 프로세스에 작업을 넘기기 위해 `A2A_SECRET`도 필요합니다. [환경 변수 참고 자료](/docs/deployment-environment-variables)를 확인하세요.
 
-새 앱에서는 `agent-native.json`의 `diagnostics.failOnBuild`가 `"hosted"`로 설정됩니다. Netlify, Vercel, Render, Koyeb에서는 필수 설정이 빠지거나 로컬 데이터베이스를 사용하면 프로덕션 빌드가 중단됩니다. 로컬 빌드나 다른 호스트에서는 경고만 표시됩니다. 모든 환경에서 경고만 표시하려면 `false`로, 문제가 하나라도 있을 때 빌드를 중단하려면 `true`로 설정하세요.
+새 앱에서는 `agent-native.json`의 `diagnostics.failOnBuild`가 `"hosted"`로 설정됩니다. Netlify, Vercel, Render, Koyeb에서는 필수 설정이 빠지거나, 로컬 데이터베이스를 사용하거나, `AUTH_DISABLED`가 켜져 있으면 프로덕션 빌드가 중단됩니다. 로컬 빌드나 다른 호스트에서는 경고만 표시됩니다. 모든 환경에서 경고만 표시하려면 `false`로, 문제가 하나라도 있을 때 빌드를 중단하려면 `true`로 설정하세요.
 
 ### 마이그레이션 실행하기 {#run-migrations}
 

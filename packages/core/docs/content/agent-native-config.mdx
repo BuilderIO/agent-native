@@ -106,7 +106,7 @@ configuration portion of `agent-native.json`:
 | `deployment.environment`             | `"local"`, `"beta"`, `"production"`, or `"preview"`               | Records the release lane that produced the current client bundle.                                                                                                                                                                                                 |
 | `deployment.workspace.appsDirectory` | `string`                                                          | Relative directory containing app packages for a workspace deploy. Defaults to `apps/`; set `"."` for a workspace whose apps live at its root.                                                                                                                    |
 | `deployment.workspace.authMode`      | `"shared"` or `"isolated"`                                        | Controls whether apps mounted by a workspace deploy share auth. Defaults to `"shared"`; `"isolated"` keeps one login per app.                                                                                                                                     |
-| `diagnostics.failOnBuild`            | `boolean` or `"hosted"`                                           | `true` fails any production build on any reported issue, including a weak secret. `"hosted"` checks required settings on supported hosts. `false` or omitted only warns.                                                                                          |
+| `diagnostics.failOnBuild`            | `boolean` or `"hosted"`                                           | `true` fails any production build on any reported issue, including a weak secret. `"hosted"` stops unsafe or incomplete builds on supported hosts. `false` or omitted only warns.                                                                                 |
 | `instructions.runtime`               | `string`                                                          | Optional relative Markdown path for the in-app runtime agent. Defaults to `AGENTS.md`.                                                                                                                                                                            |
 | `instructions.development`           | `string`                                                          | Optional relative Markdown path for development/coding agents. Defaults to `AGENTS.md`.                                                                                                                                                                           |
 | `translations.locales`               | `string[]`                                                        | Lists the locales the app intentionally ships. `en-US` remains the source locale.                                                                                                                                                                                 |
@@ -313,8 +313,9 @@ is absent, the framework uses these defaults:
 | `diagnostics.failOnBuild`      | `false` | Apps that omit this option get one warning. New apps set it to `"hosted"` in `agent-native.json`.                                                                                                           |
 
 With `"hosted"`, production builds on Netlify, Vercel, Render and Koyeb fail
-if a required setting is missing or the database is local. Other issues only
-trigger a warning. Local builds, Docker builds and other hosts only warn.
+if a required setting is missing, the database is local or `AUTH_DISABLED` is
+on. Other issues only trigger a warning. Local builds, Docker builds and other
+hosts only warn.
 
 If your host supplies settings only at startup, set `diagnostics.failOnBuild` to
 `false` in the app's `agent-native.json`. For one build, run

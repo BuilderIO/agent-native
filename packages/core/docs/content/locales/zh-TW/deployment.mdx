@@ -46,7 +46,7 @@ Nitro 負責建置伺服器端程式。每個平台都有對應的預設組態�
 
 為 `BETTER_AUTH_SECRET` 設定固定值，用來簽署工作階段。使用 `openssl rand -hex 32` 產生一次，然後儲存到代管平台的密鑰設定中。由平台代管的工作區還需要 `A2A_SECRET`，用來簽署應用程式之間的請求，並將工作交給背景處理程序。請參閱[環境變數參考資料](/docs/deployment-environment-variables)。
 
-新應用程式的 `agent-native.json` 中，`diagnostics.failOnBuild` 預設為 `"hosted"`。在 Netlify、Vercel、Render 和 Koyeb 上，如果缺少必要設定或使用本機資料庫，正式版建置就會停止。在本機或其他平台上建置時，只會顯示警告。設為 `false` 可讓所有環境都只顯示警告，設為 `true` 則會在發現任何問題時停止建置。
+新應用程式的 `agent-native.json` 中，`diagnostics.failOnBuild` 預設為 `"hosted"`。在 Netlify、Vercel、Render 和 Koyeb 上，如果缺少必要設定、使用本機資料庫或啟用了 `AUTH_DISABLED`，正式版建置就會停止。在本機或其他平台上建置時，只會顯示警告。設為 `false` 可讓所有環境都只顯示警告，設為 `true` 則會在發現任何問題時停止建置。
 
 ### 執行遷移 {#run-migrations}
 
