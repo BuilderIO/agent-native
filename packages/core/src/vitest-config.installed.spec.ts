@@ -45,12 +45,19 @@ it("mocks a dependency imported by an installed Core module", async () => {
     expect((await lstat(installedCore)).isDirectory()).toBe(true);
 
     const sourceDir = path.join(coreRoot, "src");
+    // Include the real config's transitive plugins, including registry generation.
+    // Leave the mock target and its consumer as distinct installed modules.
+    await build({
+      entryPoints: [path.join(sourceDir, "vitest-config.ts")],
+      outfile: path.join(installedCore, "dist", "vitest-config.js"),
+      bundle: true,
+      external: ["esbuild"],
+      platform: "node",
+      format: "esm",
+      logLevel: "silent",
+    });
     await build({
       entryPoints: [
-        "vitest-config.ts",
-        "vite/bounded-task-plugin.ts",
-        "collab/bounded-task-bundle.ts",
-        "collab/bounded-task-source.ts",
         "shared/optional-peer.ts",
         "package-lifecycle/migration-message.ts",
       ].map((file) => path.join(sourceDir, file)),
