@@ -128,10 +128,12 @@ async function protocol() {
   };
   await send(prompts.first+'\n\n@'+join(s.work,'shells.ts'),'first');
   await send(prompts.selection+'\n\n@'+join(s.work,'shells.ts')+' (line 1)','selection');
-  await send(prompts.manual+'\n\n@'+join(s.work,'palette.ts'),'manual');
+  const palette=join(s.work,'palette.ts'),link=`[palette.ts](file://${palette}) `;
+  await send(link+prompts.manual+'\n\n@'+palette,'manual');
   await send(prompts.settingOff,'settingOff');
   await send('<replacement>\n'+JSON.stringify({selected:'export const shells = 2;',instruction:prompts.inline}),'inline');
   await send(prompts.first+' extra','invalid');
+  await send(link+prompts.first,'invalid');
   await s.stop(false);
   server=await launch();
   requireTrue((await server.rpc('thread/resume',{...params,threadId:thread.id})).thread.id===thread.id);
@@ -140,9 +142,9 @@ async function protocol() {
   const denied=spawn(s.bin,['app-server'],{env:s.env,cwd:s.work,stdio:'ignore'});
   requireTrue((await once(denied,'exit'))[0]===3);
   const turns=s.events().filter(e=>e.kind==='turn');
-  requireTrue(turns.length===7&&turns.every(t=>t.model===model&&t.key===thread.id));
+  requireTrue(turns.length===8&&turns.every(t=>t.model===model&&t.key===thread.id));
   requireTrue(turns[0].open===1&&turns[1].ranges===1&&turns[2].manual===1&&turns[3].open===0);
-  requireTrue(turns[5].code==='invalid'&&turns.filter(t=>t.code==='first').length===1);
+  requireTrue(turns.slice(5,7).every(t=>t.code==='invalid')&&turns.filter(t=>t.code==='first').length===1);
   requireTrue(s.live().length===0);
   log('PROTOCOL_OK',{models:2,turns:turns.length,restart:true,restartDenied:true});
 }
@@ -277,6 +279,26 @@ async function observe(p,isAgents,work) {
 }
 const rows='.action-widget .monaco-list-row:visible,.quick-input-widget .monaco-list-row:visible,.context-view [role=option]:visible,.context-view .monaco-list-row:visible';
 const editorPanel='.part.auxiliarybar';
+// These lists are built when they open, and VS Code closes them when the focus moves, as it does while a window
+// is still starting. Nothing is sent here, so open the list again until the choice really shows in the picker.
+async function pick(p,button,text,chosen){
+  const row=p.locator(rows).filter({hasText:text}).first();
+  await until(async()=>{
+    try{
+      await button.click({timeout:3000});
+      await row.waitFor({timeout:1500});
+      if(await row.evaluate(el=>!el.closest('[aria-disabled=true]'),null,{timeout:500})){
+        await row.click({timeout:1500});
+        await until(chosen,2000);
+        return true;
+      }
+    }catch{
+      if(await chosen().catch(()=>false))return true;
+    }
+    await p.keyboard.press('Escape');
+    await wait(900);
+  },45000);
+}
 async function choose(p,s,agents) {
   stage='OPEN_CHAT';
   if(!agents){
@@ -317,18 +339,7 @@ async function choose(p,s,agents) {
   const chosen=()=>picker.evaluate(el=>/\bcodex\b/i.test([el.innerText,el.ariaLabel,...[...el.querySelectorAll('[aria-label]')].map(n=>n.ariaLabel)].join(' ')));
   const initialCodex=await chosen();
   log('INITIAL_AGENT',{agents,initialCodex});
-  if(!initialCodex){
-    // The list is built when it opens. The Codex row stays disabled in it until Codex is ready, so open it again.
-    const row=p.locator(rows).filter({hasText:/\bCodex\b/i}).first();
-    await until(async()=>{
-      await picker.click();
-      await row.waitFor({timeout:1500}).catch(()=>{});
-      if(await row.isVisible()&&await row.evaluate(el=>!el.closest('[aria-disabled=true]')))return true;
-      await p.keyboard.press('Escape');
-      await wait(900);
-    },45000);
-    await row.click();
-  }
+  if(!initialCodex)await pick(p,picker,/\bCodex\b/i,chosen);
   await until(chosen);
   stage='CATALOG';
   await until(()=>s.events().some(e=>e.kind==='catalog'),30000);
@@ -337,9 +348,7 @@ async function choose(p,s,agents) {
   await name.waitFor();
   await until(()=>name.evaluate(el=>/Reef|Tide/i.test(el.innerText+' '+el.ariaLabel)));
   stage='NONDEFAULT_MODEL';
-  await name.click();
-  await p.locator(rows).filter({hasText:/\bTide/}).first().click();
-  await until(()=>name.evaluate(el=>/\bTide\b/.test(el.innerText+' '+el.ariaLabel)));
+  await pick(p,name,/\bTide/,()=>name.evaluate(el=>/\bTide\b/.test(el.innerText+' '+el.ariaLabel)));
   // The picker redraws after a model change.
   await until(chosen,5000);
   if(!agents){
@@ -374,25 +383,30 @@ async function hit(p,locator){
   },5000);
   await p.mouse.click(point.x,point.y);
 }
-async function draft(box,text){
-  return box.evaluate((el,value)=>{
+// VS Code shows an attached file as a pill inside the input. It counts there as this link and one space.
+const pill=String.raw`\[palette\.ts\]\(file:\/\/\/[^\s()]+\/palette\.ts\) `;
+async function draft(box,text,attached=false){
+  return box.evaluate((el,{value,pill})=>{
     const widget=globalThis.__audit.widgets.getWidgetsByLocations('panel').find(w=>{
       const node=w.inputEditor?.getDomNode();return node&&el.contains(node);
     });
-    if(widget)return widget.getInput()===value;
+    if(widget){
+      const input=widget.getInput(),link=pill?input.match(new RegExp('^'+pill))?.[0]:'';
+      return link!==undefined&&input===link+value;
+    }
     // The new-session composer is a standalone Monaco input before there is a widget.
     const typed=Array.from(el.querySelectorAll('.monaco-editor .view-line')).map(e=>e.textContent).join('').replaceAll('\u00a0',' ');
     return value===''?!typed.trim():typed===value;
-  },text);
+  },{value:text,pill:attached?pill:''});
 }
 async function type(p,box,code){
   stage='INPUT_'+code;
   const editor=box.locator('.chat-editor-container .monaco-editor:visible,.interactive-input-editor.monaco-editor:visible,.interactive-input-editor .monaco-editor:visible').first();
   await hit(p,editor);
   await until(()=>editor.evaluate(el=>el.contains(document.activeElement)),3000);
-  await until(()=>draft(box,''),3000);
+  await until(()=>draft(box,'',code==='manual'),3000);
   await p.keyboard.type(prompts[code],{delay:12});
-  await until(()=>draft(box,prompts[code]),3000);
+  await until(()=>draft(box,prompts[code],code==='manual'),3000);
 }
 async function chip(box,file='shells.ts'){
   const locator=box.locator('.chat-attached-context-attachment:visible').filter({hasText:file});

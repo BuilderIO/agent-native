@@ -85,6 +85,7 @@ class CheckError extends Error {
 
 interface Diagnostics {
   passed: boolean;
+  cleanupVerified: boolean;
   stepReached: string;
   errorCode: string;
   ollamaCodesign: {
@@ -103,6 +104,7 @@ interface Diagnostics {
     directWarmupPromptEvalCount: number | null;
     directWarmupEvalCount: number | null;
     ollamaLogTokenLineCount: number;
+    ollamaLargestTokenCount: number;
     statusBarInTokens: number | null;
     statusBarOutTokens: number | null;
   };
@@ -136,6 +138,8 @@ interface Diagnostics {
     chosenModelMatchedAfterSend: boolean | null;
     inputEditorFound: boolean;
     chatMessageSent: boolean;
+    askModeShown: boolean | null;
+    pendingConfirmationCount: number;
     responseRowVisible: boolean;
     responseFinished: boolean;
     responseErrorWidgetFound: boolean;
@@ -585,6 +589,7 @@ async function main(): Promise<void> {
   const totalStarted = Date.now();
   const diag: Diagnostics = {
     passed: false,
+    cleanupVerified: false,
     stepReached: "parse_args",
     errorCode: "NONE",
     ollamaCodesign: {
@@ -603,6 +608,7 @@ async function main(): Promise<void> {
       directWarmupPromptEvalCount: null,
       directWarmupEvalCount: null,
       ollamaLogTokenLineCount: 0,
+      ollamaLargestTokenCount: 0,
       statusBarInTokens: null,
       statusBarOutTokens: null,
     },
@@ -636,6 +642,8 @@ async function main(): Promise<void> {
       chosenModelMatchedAfterSend: null,
       inputEditorFound: false,
       chatMessageSent: false,
+      askModeShown: null,
+      pendingConfirmationCount: 0,
       responseRowVisible: false,
       responseFinished: false,
       responseErrorWidgetFound: false,
@@ -665,6 +673,7 @@ async function main(): Promise<void> {
   let ollamaProc: ChildProcess | undefined;
   let ollamaLogFd: number | undefined;
   let electronApp: any;
+  let countChatRequests: (() => void) | undefined;
 
   try {
     // 1. Validate CLI arguments BEFORE creating any directories or reading anything.
@@ -878,6 +887,8 @@ async function main(): Promise<void> {
           "window.restoreWindows": "none",
           "window.title": "Orchard",
           "window.menuStyle": "custom",
+          // Ask sends far fewer tools than Agent, which this small model can answer without a graphics chip.
+          "chat.newSession.defaultMode": "ask",
           "chat.notifyWindowOnConfirmation": "off",
           "chat.notifyWindowOnResponseReceived": "off",
         },
@@ -1266,6 +1277,43 @@ async function main(): Promise<void> {
     const logOffsetBeforeSend = existsSync(ollamaLogPath)
       ? statSync(ollamaLogPath).size
       : 0;
+    // Counts only. Also runs after a failure, so a missing answer can be explained.
+    countChatRequests = () => {
+      const postSendLog = readFileSync(ollamaLogPath)
+        .subarray(logOffsetBeforeSend)
+        .toString("utf8");
+      const postLines = postSendLog.split(/\r?\n/);
+
+      const postChatRequests = postLines.filter(
+        (line) =>
+          line.includes("127.0.0.1") &&
+          /POST\s+"\/(v1\/chat\/completions|api\/chat)"/.test(line),
+      );
+      diag.http.postSendChatRequestCount = postChatRequests.length;
+      diag.http.postSendChatHttp200Count = 0;
+      diag.http.postSendChatNon200Statuses = [];
+      for (const line of postChatRequests) {
+        const m = line.match(/\|\s*(\d{3})\s*\|/);
+        if (m) {
+          const code = Number.parseInt(m[1], 10);
+          if (code === 200) {
+            diag.http.postSendChatHttp200Count++;
+          } else {
+            diag.http.postSendChatNon200Statuses.push(code);
+          }
+        }
+      }
+      diag.tokens.ollamaLogTokenLineCount = postLines.filter((line) =>
+        /(eval[_ ]count|completion_tokens|output_tokens|n_decoded|eval\s+time|prompt\s+eval|done_reason)/i.test(
+          line,
+        ),
+      ).length;
+      diag.tokens.ollamaLargestTokenCount = postLines.reduce(
+        (max, line) =>
+          Math.max(max, Number(line.match(/\bn_tokens\s*=\s*(\d+)/)?.[1] ?? 0)),
+        0,
+      );
+    };
 
     if (diag.ui.chatMessageSent) {
       throw new CheckError("E_DUPLICATE_SEND_GUARD");
@@ -1283,6 +1331,17 @@ async function main(): Promise<void> {
     }
     // The entry can appear a little after the window opens, so check again here.
     await checkForRestrictedMode(page);
+    diag.ui.askModeShown = await page
+      .locator(".part.auxiliarybar .chat-mode-picker-item:visible")
+      .first()
+      .evaluate((el: Element) =>
+        /\bAsk\b/.test(
+          [el, ...Array.from(el.querySelectorAll("[aria-label]"))]
+            .map((n) => `${(n as HTMLElement).innerText} ${n.ariaLabel ?? ""}`)
+            .join(" "),
+        ),
+      )
+      .catch(() => null);
     await inputEditor.click();
     await page.keyboard.type(config.test.chatPrompt, { delay: 15 });
     diag.ui.chatMessageSent = true;
@@ -1304,7 +1363,9 @@ async function main(): Promise<void> {
       throw new CheckError("E_RESPONSE_ROW_TIMEOUT");
     }
 
-    const chatDeadline = Date.now() + config.test.chatTimeoutMs;
+    // Leaves about five of the step's 25 minutes for closing and cleaning up.
+    const chatDeadline =
+      Date.now() + Math.max(config.test.chatTimeoutMs, 15 * 60_000);
     while (Date.now() < chatDeadline) {
       await checkForBlockingDialog(page, diag);
       const state = await responseRow
@@ -1368,6 +1429,10 @@ async function main(): Promise<void> {
     diag.tokens.statusBarOutTokens = parsedUsage.outTokens;
 
     if (finalResponse.loading) {
+      diag.ui.pendingConfirmationCount = await responseRow
+        .locator(".chat-confirmation-widget:visible")
+        .count()
+        .catch(() => 0);
       throw new CheckError("E_RESPONSE_TIMEOUT_STILL_LOADING");
     }
     if (finalResponse.hasError) {
@@ -1404,33 +1469,7 @@ async function main(): Promise<void> {
     // 13. Verify Ollama log shows a new HTTP 200 chat request from 127.0.0.1 after send.
     diag.stepReached = "verify_ollama_http_log";
     await delay(1_000);
-    const postSendLog = readFileSync(ollamaLogPath)
-      .subarray(logOffsetBeforeSend)
-      .toString("utf8");
-    const postLines = postSendLog.split(/\r?\n/);
-
-    const postChatRequests = postLines.filter(
-      (line) =>
-        line.includes("127.0.0.1") &&
-        /POST\s+"\/(v1\/chat\/completions|api\/chat)"/.test(line),
-    );
-    diag.http.postSendChatRequestCount = postChatRequests.length;
-    for (const line of postChatRequests) {
-      const m = line.match(/\|\s*(\d{3})\s*\|/);
-      if (m) {
-        const code = Number.parseInt(m[1], 10);
-        if (code === 200) {
-          diag.http.postSendChatHttp200Count++;
-        } else {
-          diag.http.postSendChatNon200Statuses.push(code);
-        }
-      }
-    }
-    diag.tokens.ollamaLogTokenLineCount = postLines.filter((line) =>
-      /(eval[_ ]count|completion_tokens|output_tokens|n_decoded|eval\s+time|prompt\s+eval|done_reason)/i.test(
-        line,
-      ),
-    ).length;
+    countChatRequests();
 
     if (diag.http.postSendChatHttp200Count < 1) {
       throw new CheckError("E_OLLAMA_NO_POST_SEND_HTTP_200");
@@ -1456,6 +1495,9 @@ async function main(): Promise<void> {
         "A new signed-out profile has no local models until 'Chat: Manage Language Models' is opened once. The test does that first.",
         "No ChatGPT login (or any other account/API key login) is tested.",
         "The Agents window chat is not covered; this checks Local chat in the editor window only.",
+        diag.ui.askModeShown === true
+          ? "The local model chat was sent in Ask mode. Agent mode with a local model is not tested."
+          : "The chat mode was not confirmed, so this does not show which mode answered.",
       ],
       mod: {
         repository: config.mod.repository,
@@ -1510,9 +1552,6 @@ async function main(): Promise<void> {
       join(evidenceDir, "versions-and-hashes.json"),
       JSON.stringify(versionsSummary, null, 2) + "\n",
     );
-    console.log(
-      `[test] result=pass step=${diag.stepReached} http200=${diag.http.postSendChatHttp200Count} response_chars=${diag.ui.responseCharCount}`,
-    );
   } catch (err) {
     diag.passed = false;
     diag.errorCode =
@@ -1523,14 +1562,38 @@ async function main(): Promise<void> {
     process.exitCode = 1;
   } finally {
     // Clean up Electron, Ollama, and ONLY our mkdtempSync scratch folder. Never delete vscodeDir or evidenceDir.
+    // Nothing is deleted or called clean before both processes have really ended.
+    let ended = true;
+    const exited = async (
+      child: ChildProcess,
+      milliseconds: number,
+    ): Promise<boolean> => {
+      const end = Date.now() + milliseconds;
+      while (child.exitCode === null && child.signalCode === null) {
+        if (Date.now() > end) return false;
+        await delay(100);
+      }
+      return true;
+    };
     if (electronApp) {
-      await electronApp.close().catch(() => {});
+      // VS Code asks before it quits during an unfinished chat, and nobody is here to answer.
+      const child: ChildProcess = electronApp.process();
+      void electronApp.close().catch(() => {});
+      if (!(await exited(child, 15_000))) {
+        child.kill("SIGKILL");
+        ended = await exited(child, 10_000);
+      }
+    }
+    try {
+      countChatRequests?.();
+    } catch {
+      // do not hide original error
     }
     if (ollamaProc && ollamaProc.exitCode === null) {
       ollamaProc.kill("SIGTERM");
-      await delay(1_500);
-      if (ollamaProc.exitCode === null) {
+      if (!(await exited(ollamaProc, 5_000))) {
         ollamaProc.kill("SIGKILL");
+        ended = (await exited(ollamaProc, 5_000)) && ended;
       }
     }
     if (ollamaLogFd !== undefined) {
@@ -1540,9 +1603,28 @@ async function main(): Promise<void> {
         // ignore
       }
     }
+    let removed = true;
     if (scratchDir && scratchDir.startsWith(scratchPrefix)) {
-      rmSync(scratchDir, { recursive: true, force: true });
+      try {
+        if (ended) rmSync(scratchDir, { recursive: true, force: true });
+        removed = !existsSync(scratchDir);
+      } catch {
+        removed = false;
+      }
     }
+    const clean = ended && removed;
+    if (!clean) {
+      // An unproven cleanup is never a pass, so the passing summary is withdrawn too.
+      process.exitCode = 1;
+      diag.passed = false;
+      if (diag.errorCode === "NONE") diag.errorCode = "E_CLEANUP_UNCERTAIN";
+      if (evidenceDir) {
+        for (const name of ["versions-and-hashes.json", "chat-answer.png"]) {
+          rmSync(join(evidenceDir, name), { force: true });
+        }
+      }
+    }
+    diag.cleanupVerified = clean;
     diag.timingsMs.total = Date.now() - totalStarted;
     if (evidenceDir && existsSync(evidenceDir)) {
       diag.diskFreeGiB.end = freeGiB(evidenceDir);
@@ -1556,8 +1638,13 @@ async function main(): Promise<void> {
       }
     }
     console.log(
-      `[test] step=cleanup status=ok duration_ms=${diag.timingsMs.total}`,
+      `[test] step=cleanup status=${clean ? "ok" : "uncertain"} duration_ms=${diag.timingsMs.total}`,
     );
+    if (diag.passed) {
+      console.log(
+        `[test] result=pass step=${diag.stepReached} http200=${diag.http.postSendChatHttp200Count} response_chars=${diag.ui.responseCharCount}`,
+      );
+    }
   }
 }
 

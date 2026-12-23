@@ -73,7 +73,10 @@ function describe(p) {
   const text = p.input?.[0]?.text;
   if (p.input?.length!==1 || p.input[0].type!=='text' || typeof text!=='string') return {code:'invalid'};
   const [body,...context] = text.split('\n\n');
-  let code = Object.keys(prompts).find(k=>k!=='inline'&&prompts[k]===body) || 'invalid';
+  // Only the attached file is also named in the message itself, as a link where its pill was.
+  const link = body.match(/^\[palette\.ts\]\(file:\/\/\/[^\s()]+\/palette\.ts\) /)?.[0] ?? '';
+  const code0 = Object.keys(prompts).find(k=>k!=='inline'&&prompts[k]===body.slice(link.length));
+  let code = code0 && (code0==='manual')===(link!=='') ? code0 : 'invalid';
   if(text.includes('<replacement>')) {
     try {
       const data = JSON.parse(text.split('\n').at(-1));
