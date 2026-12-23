@@ -61,6 +61,7 @@ export const arcAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=37755051",
         },
       ],
+      link: ["Visit Arc", "https://arc.net/"],
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",

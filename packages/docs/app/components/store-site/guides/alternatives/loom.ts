@@ -54,6 +54,7 @@ export const loomAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=37858250",
         },
       ],
+      link: ["Visit Loom", "https://www.loom.com/"],
       questions: [
         {
           q: "Can I use Loom’s desktop app on the free plan?",

@@ -73,6 +73,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=31541688",
         },
       ],
+      link: ["Visit Google Chrome", "https://www.google.com/chrome/"],
       questions: [
         {
           q: "Is uBlock Origin Lite as good as the original?",

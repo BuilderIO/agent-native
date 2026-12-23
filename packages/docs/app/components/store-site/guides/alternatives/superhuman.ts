@@ -63,6 +63,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=25627119",
         },
       ],
+      link: ["Visit Superhuman Mail", "https://superhuman.com/mail"],
       questions: [
         {
           q: "Does Superhuman work offline?",

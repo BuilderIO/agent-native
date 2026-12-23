@@ -42,3 +42,11 @@ We then streamed the same 60.117-second MP4 in both players. With the first seco
 On December 20, 2026 we opened the [public Google Calendar holiday embed](https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FLos_Angeles&hl=en&mode=MONTH&dates=20261101%2F20261201) (build `boq_calendar-web-embed_20261215.07_p0`) and supplied the same nine U.S. holidays to a local Calendar month view. Both used Pacific time in headless Chromium 159.0.8154.6 on the M4 Max.
 
 Start in November 2026. Go to December and check for four holidays. Return to November and check for five. A holiday was missing on the first practice return and on one later attempt. Open Thanksgiving Day, verify the date of November 26 and its public holiday label, then close the details and confirm November remains visible. The public calendar could sync over the network. The local view used fixed data. Neither exercise checked availability on a connected account.
+
+## December 23, 2026 · Agent-Native Calendar bookings
+
+We made our own bookings on the web with one test account and invited no guests. In two runs, deleting the event as the host freed the time again. We could then delete each new booking link. The guest’s page said the link no longer worked. It didn’t say the booking was canceled. In one run the page still showed the booking after about 30 seconds and stopped showing it within a minute.
+
+Two inactive links from December 22 still asked us to cancel their bookings before deleting the links. We left both inactive.
+
+On December 22, 2026 we made one booking as a signed-out guest with an invented name. The guest’s page let us cancel the booking, and it offered no way to change the time.

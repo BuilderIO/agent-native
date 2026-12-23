@@ -34,8 +34,8 @@ export const googleChrome: GuideData = {
       {
         id: "ads-blocked-from-the-start",
         name: "Ads blocked from the start",
-        values: ["partial", "verified", "missing"],
-        note: "Google Chrome: Only very intrusive ads. Zen: Add uBlock Origin.",
+        values: ["partial", "verified", "unknown"],
+        note: "Google Chrome: Only very intrusive ads. Zen: We couldn’t confirm it, but you can add uBlock Origin.",
         sources: [
           "https://support.google.com/chrome/answer/7632919",
           "https://brave.com/shields/",
@@ -58,8 +58,8 @@ export const googleChrome: GuideData = {
       {
         id: "built-in-ai-assistant",
         name: "Built-in AI assistant",
-        values: ["verified", "verified", "missing"],
-        note: "Google Chrome: Gemini. Brave: Leo.",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
         sources: [
           "https://www.google.com/chrome/",
           "https://brave.com/leo/",
@@ -215,13 +215,13 @@ export const googleChrome: GuideData = {
   questions: [
     [
       "Can I bring everything with me?",
-      "Bookmarks and history move easily. Both browsers import them straight from Chrome.\n\nExtensions follow you to Brave. For Zen, look for a Firefox version of each one before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nPasswords saved in your Google Account take one extra step. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Import that file into the new browser, then delete it. It’s readable by anyone who opens it.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave can do that. Zen can’t, although it can sync with Firefox on your phone.",
+      "On our Mac, Brave imported a folder of Chrome bookmarks and offered to bring over history and extensions. Zen’s release notes say it imports Chrome bookmarks and history.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nPasswords saved in your Google Account take one extra step. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Import that file into the new browser, then delete it. It’s readable by anyone who opens it.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
       "Google’s steps for exporting passwords",
       "https://support.google.com/chrome/answer/95606",
     ],
     [
       "What do they cost?",
-      "All three browsers are free. Brave also sells extras you can ignore: ad-free search at $3 a month, a VPN at $9.99 a month, a stronger plan for its Leo assistant at $14.99 a month, and Brave Origin, a version without the extras, for $59.99 once. Origin is free on Linux. Some of Chrome’s Gemini features need a paid Google AI plan, from $4.99 a month.",
+      "All three browsers are free. Brave sells optional extras, including a VPN at $9.99 a month and Brave Origin for $59.99 once. Some Gemini features in Chrome need a paid Google AI plan.",
       "What Brave Origin costs",
       "https://brave.com/origin/",
     ],
@@ -245,7 +245,7 @@ export const googleChrome: GuideData = {
     ],
     [
       "Is Brave more private than Chrome?",
-      "By default, yes. It blocks third-party ads, trackers and fingerprinting on every site. You’re still visible to any site you sign in to.",
+      "By default, yes. Brave says Shields blocks third-party ads and trackers by default and helps prevent fingerprinting. You’re still visible to any site you sign in to.",
       "How Brave Shields work",
       "https://brave.com/shields/",
     ],
@@ -259,5 +259,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It’s the easiest move on this page**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
   method:
-    "Last updated December 2026. Google Chrome 159, Brave 1.101 and Zen 1.27 on the same Mac, each with a new, empty profile. Answers come from using the browsers and from each maker’s documentation. Zen’s video answer is for Mac and Windows. The site comparison comes from new profiles: four visits in each browser for National Geographic, and one each for CNN and The Guardian. The pages in the pictures are from NASA and the National Park Service.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
+    "Last updated December 2026. Google Chrome 159, Brave 1.101 and Zen 1.27 on the same Mac, each with a new, empty profile. Answers come from using the browsers and from each maker’s documentation. Zen’s video answer is for Mac and Windows. The site comparison comes from new profiles: four visits in each browser for National Geographic, and one each for CNN and The Guardian. The pages in the pictures are from NASA and the National Park Service.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -58,6 +58,10 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=43644178",
         },
       ],
+      link: [
+        "Visit Google Calendar",
+        "https://workspace.google.com/products/calendar/",
+      ],
       questions: [
         {
           q: "Can I take my events with me if I leave Google Calendar?",
@@ -96,7 +100,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Calendar is made to work with the Google Calendar you already have. You can add events, drag them to a new time and share a booking link. There’s an older, open-source Calendar app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with a packed work calendar.",
+          "Agent-Native Calendar is made to work with the Google Calendar you already have. You can add events, drag them to a new time and share a booking link. There’s an older, open-source Calendar app too. This is the newer one. We used the web version with a test account, so we don’t know how it copes with a packed work calendar.",
         good: [
           "**Nothing has to move.** It works with the calendars in your Google account, so there’s nothing to export first.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
@@ -104,8 +108,8 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
-          "**Tell guests to keep their booking page open or save its link.** That’s where they cancel, and we got no email with it. They can’t change the time there. Deleting the event yourself doesn’t cancel the booking either.",
-          "**Its booking page is basic.** It asks guests only for a name and email, and we found no way to take payment. Google’s free booking page lets you add your own questions.",
+          "**Tell guests if you cancel.** Guests can cancel on their booking page, but they can’t change the time there. If you delete the event, the time opens up again. The guest’s booking page just says the link no longer works. It doesn’t say you canceled.",
+          "**We found no way to take payment.** Google also lets you add your own questions to a booking page. We couldn’t confirm whether Agent-Native Calendar does.",
         ],
         questions: [
           {

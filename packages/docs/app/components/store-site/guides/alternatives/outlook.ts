@@ -41,6 +41,10 @@ export const outlookAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=45678056",
         },
       ],
+      link: [
+        "Visit Outlook",
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
+      ],
       questions: [
         {
           q: "Is classic Outlook going away?",

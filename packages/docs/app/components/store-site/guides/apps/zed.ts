@@ -196,12 +196,17 @@ export const zed: AppGuide = {
           text: "Zed’s picture",
           href: "https://zed.dev/blog/split-diffs",
         },
-        ", ",
+        ". VS Code’s picture: ",
         {
-          text: "VS Code’s picture",
+          text: "Diff editor, Staging and committing changes",
           href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
         },
-        ".",
+        ". © Microsoft Corporation. ",
+        {
+          text: "Creative Commons Attribution 3.0 United States",
+          href: "https://creativecommons.org/licenses/by/3.0/us/",
+        },
+        ". Converted to WebP, full frame.",
       ],
     },
     {
