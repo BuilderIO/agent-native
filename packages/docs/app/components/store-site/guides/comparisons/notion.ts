@@ -139,7 +139,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy-SelfHost-Commercial",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
-        note: "AppFlowy’s free server takes one person and up to three guests, and doesn’t work with the desktop or phone apps. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people, under its own license.",
+        note: "AppFlowy’s free server takes one person and up to three guests, and doesn’t work with the desktop or phone apps. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
       },
       {
         id: "open-source",

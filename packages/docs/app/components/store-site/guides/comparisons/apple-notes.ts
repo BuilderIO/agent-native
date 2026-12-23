@@ -48,7 +48,7 @@ export const appleNotes: GuideData = {
           "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L33-L42",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
-        note: "The full version of Memos runs on your own server. The edition in our Store keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people, under its own license.",
+        note: "The full version of Memos runs on your own server. The edition in our Store keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
         tested: [1],
       },
       {

@@ -113,7 +113,7 @@ export const outlook: GuideData = {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
         values: ["unknown", "partial"],
-        note: "MailCraft’s desktop app imports the file for free, but can’t save one. The edition in our Store can’t import it.",
+        note: "MailCraft’s desktop app imports the file but can’t save one. The edition in our Store can’t import it.",
         sources: [
           "",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
