@@ -245,7 +245,7 @@ export const premierePro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor finished a group video with **controls that felt familiar from Premiere**.",
+      love: "One editor says they’ve had **no issues** editing video with it.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
