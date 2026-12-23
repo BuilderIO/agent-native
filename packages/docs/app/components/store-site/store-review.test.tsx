@@ -275,10 +275,9 @@ it.each(reviews)(
     expect(html.includes("New: first released October 2026")).toBe(photo);
     // oracle-change: Both editors open the large PSD in under a second, so this review shows no times.
     expect(timed).toBe(!photo);
-    if (photo) {
-      expect(html + md).not.toMatch(/four tenths|Open a 340 MB PSD/);
-      return;
-    }
+    const photoTimes = /four tenths|Open a 340 MB PSD/.test(html + md);
+    expect(photo && photoTimes).toBe(false);
+    if (photo) return;
 
     const speed = html.split('id="performance"')[1]?.split("</section>")[0];
     assert.isDefined(speed);
