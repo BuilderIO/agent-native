@@ -15,7 +15,7 @@ Choose a test to see its setup, measurements and checks on the result.
 | [Development tools](dev/README.md)              | Run local commands and read files with a scripted provider.      |
 | [Notes and tasks](notes/README.md)              | Render Markdown, open a timeline or add tasks.                   |
 | [Mail, calendars and captions](comms/README.md) | Inspect a sample message, search events or export subtitles.     |
-| [Artwork and photos](visual/README.md)          | Check exported graphics, documents and compressed images.        |
+| [Artwork and photos](visual/README.md)          | Check a JPEG rating, an editable text layer and a painted mask.  |
 | [CAD and materials](cad/README.md)              | Inspect the outputs of modeling and material workflows.          |
 | [Browsers and file sync](files/README.md)       | Restore a draft, verify a download or sync local folders.        |
 | [Zen sidebar](zen/README.md)                    | Check whether a pinned tab returns after restarting the browser. |

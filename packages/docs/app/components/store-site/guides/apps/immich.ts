@@ -213,7 +213,7 @@ export const immich: AppGuide = {
     {
       name: "Immich",
       love: "**Owning their photos without giving up search.** One now uses Google Photos only for editing.",
-      miss: "**Updates they can trust and an easier way to share with friends.** Both ask for some know-how.",
+      miss: "**Updates people can trust.** Upgrades can take some know-how. One person also found it tricky to share photos with friends while keeping their server private.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

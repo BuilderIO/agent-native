@@ -119,7 +119,7 @@ export const claudeCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Both cover the parts people build habits around**: project instructions, permissions, undo, skills, helper agents and connections to other tools. Claude Code pulls ahead when work should carry on without your computer. OpenCode pulls ahead when you want a choice of models.",
+    "**Both apps support project instructions, permissions, skills and helper agents.** Their guides describe limits on what each can undo. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off.",
   feedback: [
     {
       name: "Claude Code",
@@ -180,19 +180,19 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "Yes. Its Claude Agent option runs Claude Code on your computer, so install that and sign in first. Your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory aren’t loaded in that mode.",
+      "Yes. OpenCode’s guide says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
     [
       "Do I have to rewrite my CLAUDE.md?",
-      "No. If a folder has both files, OpenCode uses AGENTS.md, so check that nothing important is only in the other one.",
+      "Normally you can keep it. OpenCode’s guide says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions.",
       "OpenCode’s project instructions",
       "https://opencode.ai/docs/instructions/",
     ],
     [
       "Does my code stay on my computer?",
-      "Only with a model that runs there. With any hosted model, the parts of your code it reads go to that provider.",
+      "OpenCode lets you run a model locally. If you use a hosted model, the provider receives the code you send it. Check any connected tools separately before you use private code.",
       "OpenCode’s providers",
       "https://opencode.ai/docs/providers/",
     ],
@@ -204,13 +204,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "Mostly, yes. OpenCode reads CLAUDE.md in any folder that has no AGENTS.md, and it finds skills in your .claude folder. **Rewrite your permission rules by hand**, because in OpenCode the last matching rule wins. Your past Claude Code sessions stay where they are. If you’re unsure, run both. They work on the same files, and your commits don’t care which one made them.",
+      "OpenCode normally finds skills in your .claude folder. **Check permissions separately.** OpenCode’s guide says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],
   ],
   takeaway:
-    "**Switch to OpenCode** if you want to try an agent without paying, if you move between models, or if your code has to stay on your own machine.\n\n**Stay with Claude Code** if Claude is the model you want anyway, or you rely on cloud jobs that finish after you close your laptop.\n\nIf you already pay for Claude, you can try OpenCode with the same plan before deciding.",
+    "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
-    "Versions. Claude Code 2.1.355 and OpenCode 2.6.7, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We haven’t yet given both the same coding job, so this page doesn’t say which writes better code.\n\nFeature score. One point for supported, half for partial, across the 11 rows. Both score 10. Scheduled jobs with your computer off count as half a point for OpenCode, because the always-on server is yours to run.\n\nCompatibility. Doesn’t apply. Both work on the same project files, so nothing has to be converted.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. Earlier timings covered finding a version number and a one-line fix. They are too small to count as performance.\n\nPictures. All the pictures are the makers’ own, from their documentation and press pages. Some show earlier models.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Claude’s maker, Anthropic, also makes Claude Code, and Google and Meta make rival coding agents.",
+    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and OpenCode’s public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nBoth apps had a dated, numbered release in each month from December 2025 through November 2026.\n\nThe screenshots come from the makers and show different projects. Some show earlier models.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

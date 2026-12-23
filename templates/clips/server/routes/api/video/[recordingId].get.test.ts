@@ -1291,6 +1291,39 @@ describe("/api/video/:recordingId route", () => {
       videoUrl,
     };
 
+    it.each(["playback", "download"])(
+      "retains other owners' %s selection with an existing revision",
+      async (kind) => {
+        vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+        vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+        viewerCopy.mockClear();
+        const recording = {
+          ...privateRecording,
+          password: null,
+          expiresAt: null,
+          editsJson: cutEdits,
+        };
+        mockResolveAccess.mockResolvedValue({
+          role: "viewer",
+          resource: recording,
+        });
+        mockResolveRecordingDownloadAccess.mockResolvedValue({
+          ok: true,
+          recording,
+        });
+        mockFetchS3ObjectByUrl.mockResolvedValue(new Response("video"));
+        const event = makeEvent();
+        event.query =
+          kind === "download" ? { download_access: "download-token" } : {};
+        const result = await handler(event as never);
+        expect(await (result as Response).text()).toBe("video");
+        expect(mockFetchS3ObjectByUrl).toHaveBeenCalledWith(
+          videoUrl,
+          expect.anything(),
+        );
+        expect(viewerCopy).not.toHaveBeenCalled();
+      },
+    );
     it("uses the prepared video for a transferable download", async () => {
       mockGetSession.mockResolvedValue(null);
       viewerCopy.mockResolvedValue(prepared);

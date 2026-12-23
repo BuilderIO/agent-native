@@ -80,8 +80,8 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I get a photo under 200 KB without cropping it?",
-      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. An early download gave us the previous file. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
-      "See the photo before and after compression",
+      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
+      "How to set a file size limit",
       "/apps/mods/squoosh-limit-size/",
     ],
     [
