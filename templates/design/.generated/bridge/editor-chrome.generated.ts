@@ -9282,7 +9282,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         hideSelectionOverlay();
       }
       if (survivors.length > 0) {
-        postElementMarqueeSelect(survivors, false, void 0);
+        postElementMarqueeSelect(survivors, false, void 0, true);
       } else {
         window.parent.postMessage({ type: "clear-selection" }, "*");
       }

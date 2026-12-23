@@ -7975,7 +7975,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hideSelectionOverlay();
     }
     if (survivors.length > 0) {
-      postElementMarqueeSelect(survivors, false, undefined);
+      // A toggle has no later pointer-up marquee update to commit its survivors.
+      postElementMarqueeSelect(survivors, false, undefined, true);
     } else {
       (window.parent as Window).postMessage({ type: "clear-selection" }, "*");
     }
