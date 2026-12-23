@@ -446,6 +446,7 @@ export interface AgentKitLabels {
   renderError: string;
   runFailed: string;
   runLeaseLost?: string;
+  runLeaseAttachmentUnavailable?: string;
   continueRun: string;
   continueRunUnavailable: string;
   reconnect: string;

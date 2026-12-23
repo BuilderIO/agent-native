@@ -140,7 +140,7 @@ import {
 } from "../../../ui/base-ui/item.js";
 import { Link as SourceLink } from "../../../ui/base-ui/link.js";
 import { Skeleton } from "../../../ui/base-ui/skeleton.js";
-import { canStartLeaseLossSuccessor } from "../lease-loss-recovery.js";
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   ApprovalCard,
   approvalDescription,
@@ -164,6 +164,7 @@ export type { AgentKitComposerSubmission } from "./composer-submission.js";
 
 import {
   readAgentKitGuidedAnswers,
+  resolveLeaseLossContinuation,
   splitAgentKitMessageContext,
   type AgentKitGuidedAnswer,
 } from "@agent-native/agentkit";
@@ -7624,7 +7625,7 @@ export function AgentRunFailure({
   // Continuing resumes the stopped run's own turn, so only that turn's newest
   // run can be continued; once anything ran after it, the card is history.
   const leaseLost = error.code === "aborted_execution_lease_lost";
-  const { superseded, latestFailure, successorAllowed } = useAgentKitSelector(
+  const { superseded, latestFailure, successorStatus } = useAgentKitSelector(
     (snapshot) => {
       const thread =
         snapshot.threads[threadId] ?? controller.getThread(threadId);
@@ -7634,8 +7635,9 @@ export function AgentRunFailure({
         run.id !== runId &&
         Boolean(run.startedAt && startedAt && run.startedAt > startedAt);
       return {
-        successorAllowed:
-          leaseLost && canStartLeaseLossSuccessor(thread, runId),
+        successorStatus: leaseLost
+          ? resolveLeaseLossContinuation(thread, runId)?.status
+          : undefined,
         superseded: runs.some(laterRun),
         latestFailure: !runs.some(
           (run) => run.status === "failed" && laterRun(run),
@@ -7649,7 +7651,7 @@ export function AgentRunFailure({
   // fenced execution itself cannot be retried.
   const canContinue =
     !peerBlocked &&
-    (leaseLost ? successorAllowed : error.retryable === true) &&
+    (leaseLost ? successorStatus === "ready" : error.retryable === true) &&
     control.canContinueRun &&
     !superseded;
   const continueRun = () => {
@@ -7699,6 +7701,12 @@ export function AgentRunFailure({
       ) : (
         <CalloutText {...SESSION_REPLAY_MASK_PROPS}>
           {leaseLost ? (labels.runLeaseLost ?? error.message) : error.message}
+        </CalloutText>
+      )}
+      {successorStatus === "attachment-unavailable" && (
+        <CalloutText className="text-fg-muted">
+          {labels.runLeaseAttachmentUnavailable ??
+            englishMessages["recovery.leaseAttachmentUnavailable"]}
         </CalloutText>
       )}
       {canContinue ? (

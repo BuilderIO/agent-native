@@ -52,6 +52,7 @@ import {
 
 import { getComposerDraftKey } from "../../../composer/draft-key.js";
 import { ComposerRuntimeAdaptersProvider } from "../../../composer/runtime-adapters.js";
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   AgentActivityItem,
   AgentInteractionItem,
@@ -1202,6 +1203,13 @@ describe("AgentKitChat interactions", () => {
         );
         expect(container.textContent).not.toContain(error.message);
         expect(container.textContent).not.toContain("Continue");
+        const attachmentGuidance =
+          englishMessages["recovery.leaseAttachmentUnavailable"];
+        if (reason === "missing attachment") {
+          expect(container.textContent).toContain(attachmentGuidance);
+        } else {
+          expect(container.textContent).not.toContain(attachmentGuidance);
+        }
         expect(continueRun).not.toHaveBeenCalled();
       } finally {
         await act(async () => root.unmount());

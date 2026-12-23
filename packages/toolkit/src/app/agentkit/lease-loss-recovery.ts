@@ -1,8 +1,4 @@
 import {
-  resolveLeaseLossContinuation,
-  type AgentThreadState,
-} from "@agent-native/agentkit";
-import {
   isPersistableAttachmentUrl,
   type AgentMessage,
   type FilePart,
@@ -103,11 +99,4 @@ export function retryAttachments(message: AgentMessage | undefined) {
       fileParts.some((part) => !hasDurableFilePart(part)) ||
       parsed.unavailable,
   };
-}
-
-export function canStartLeaseLossSuccessor(
-  thread: AgentThreadState,
-  runId: string,
-): boolean {
-  return resolveLeaseLossContinuation(thread, runId)?.status === "ready";
 }
