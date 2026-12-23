@@ -246,10 +246,13 @@ describe("designCanvasIntentDirectives", () => {
     "snapshots each generated screen before screenshot-driven repairs for %s",
     (_label, prompt, canvasMarker) => {
       const directives = designGenerationDirectives("design-1", 0, prompt);
+      const text = directives.join("\n");
+      expect(text).toContain(
+        "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
+      );
       expect(directives).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
-      const text = directives.join("\n");
       const directive = text.indexOf(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
@@ -259,9 +262,6 @@ describe("designCanvasIntentDirectives", () => {
       expect(directive).toBeGreaterThan(-1);
       expect(screenshot).toBeGreaterThan(-1);
       expect(directive).toBeLessThan(screenshot);
-      expect(text).toContain(
-        "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
-      );
       expect(text).toContain("searches from the saved snapshot");
     },
   );

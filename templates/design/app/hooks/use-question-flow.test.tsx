@@ -317,10 +317,10 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       const snapshot = context.indexOf("get-design-snapshot");
       const screenshot = context.indexOf("take-design-screenshot");
 
+      expect(context).toContain("pass each `savedFiles[].id` it returns");
       expect(context).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
-      expect(context).toContain("pass each `savedFiles[].id` it returns");
       expect(context).toContain(
         "For `present-design-variants`, follow the variant pick instructions.",
       );
@@ -358,6 +358,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       };
       const context = call?.context ?? "";
 
+      expect(context).toContain("pass each `savedFiles[].id` it returns");
       expect(context).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
