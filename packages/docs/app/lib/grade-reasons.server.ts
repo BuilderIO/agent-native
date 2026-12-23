@@ -1,7 +1,9 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
 
 // Only the entries for the current page travel to the browser.
-export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
+export const gradeReasons: Partial<
+  Record<string, Record<string, GradeReasons>>
+> = {
   "alternatives/ableton-live": {
     "Ableton Live": {
       Performance: {
@@ -600,7 +602,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -644,7 +646,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -2047,6 +2049,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/typora": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -2059,6 +2071,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -2066,6 +2087,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
@@ -3031,6 +3066,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/marktext": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -3043,6 +3088,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3668,9 +3722,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/stackedit": {
     StackEdit: {
-      Performance: {
+      Compatibility: {
         sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3680,14 +3743,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
     },
@@ -3964,6 +4031,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/zettlr": {
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3971,6 +4047,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",

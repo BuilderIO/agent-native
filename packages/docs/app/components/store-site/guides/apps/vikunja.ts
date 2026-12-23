@@ -174,7 +174,7 @@ export const vikunja: AppGuide = {
   reports: [
     {
       name: "Vikunja",
-      love: "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk.",
+      love: "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk because of poor communication.",
       miss: "**Keyboard controls.** One person running Vikunja locally wished they could do more from the keyboard.",
       quotes: [
         {
@@ -212,8 +212,7 @@ export const vikunja: AppGuide = {
     widget: "Vikunja’s Android test version includes a home screen widget.",
     repeating:
       "Vikunja’s guide says monthly tasks repeat on the same date, and rules like the first Tuesday of the month aren’t supported yet.",
-    subtasks:
-      "In Vikunja, a subtask is a separate task linked to its parent. People have asked for a simpler way to add them.",
+    subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
       "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others.",

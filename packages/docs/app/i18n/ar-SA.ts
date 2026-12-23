@@ -742,6 +742,7 @@ const arSA = {
     all: "كل التطبيقات",
     get: "تنزيل Agent-Native",
     source: "عرض المصدر",
+    builtWith: "أُنشئ باستخدام Agent-Native",
     explore: "استكشف المزيد",
     open: "فتح {{app}}",
     desktop: "معاينة سطح المكتب",

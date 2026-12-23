@@ -28,7 +28,10 @@
     "gridcraft",
     "libreoffice",
     "genoffice",
-    "univer"
+    "univer",
+    "marktext",
+    "zettlr",
+    "stackedit"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
