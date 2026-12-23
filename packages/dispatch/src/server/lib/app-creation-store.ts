@@ -1808,8 +1808,8 @@ async function ensureWorkspaceAppRecords(
           sql: "SELECT id, owner_email, org_id, visibility, org_enabled FROM workspace_apps WHERE id = ?",
           args: [app.id],
         });
-        const [registered] = winner.rows;
-        if (winner.rows.length !== 1 || registered?.id !== app.id)
+        const registered: Record<string, unknown> | undefined = winner.rows[0];
+        if (winner.rows.length !== 1 || !registered || registered.id !== app.id)
           throw workspaceAppAccessUnavailableError();
         existing = registered;
       }
@@ -1851,11 +1851,10 @@ async function ensureWorkspaceAppRecords(
         ownerEmail !== existingOwnerEmail || nextOrgId !== existingOrgId;
 
       if (presentationChanged || ownershipChanged) {
-        const orgPredicate = existingOrgId ? "org_id = ?" : "org_id IS NULL";
         await db.execute({
-          sql: `UPDATE workspace_apps
-                  SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ?
-                  WHERE id = ? AND ${orgPredicate}`,
+          sql: existingOrgId
+            ? "UPDATE workspace_apps SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ? WHERE id = ? AND org_id = ?"
+            : "UPDATE workspace_apps SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ? WHERE id = ? AND org_id IS NULL",
           args: [
             ownerEmail,
             nextOrgId,

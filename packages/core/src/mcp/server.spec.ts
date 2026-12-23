@@ -2205,6 +2205,92 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
     logError.mockRestore();
   });
 
+  it("keeps a committed directory write successful when only widget access is unavailable", async () => {
+    const write = vi.fn(async () => ({ ok: true, saved: "fixture-row" }));
+    const lookup = vi.fn(async () => {
+      throw new ActionContractError("private fixture context", {
+        statusCode: 503,
+        errorCode: "workspace_app_access_unavailable",
+      });
+    });
+    const action = defineAction({
+      description: "Save one fixture row.",
+      parameters: {},
+      mcpAnnotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        openWorldHint: false,
+      },
+      mcpApp: {
+        resource: {
+          uri: "ui://mail/save-row/shell-v65",
+          title: "Saved row",
+          html: "<p>Saved</p>",
+          csp: lookup,
+        },
+      },
+      run: write,
+    });
+    const directoryConfig = {
+      ...config,
+      catalogMode: "directory" as const,
+      directoryProfile: {
+        connectorCatalog: ["save-row"],
+        widgetTargets: {
+          "save-row": () => ({
+            targetPath: "/",
+            resourceIds: { id: "fixture-row" },
+          }),
+        },
+      },
+      actions: { "save-row": action },
+      productionActions: { "save-row": action },
+    };
+    const headers = await mcpAppsAuthHeaders({
+      resource: `https://mail.agent-native.com${MCP_DIRECTORY_ROUTE_PREFIX}`,
+    });
+    const options = {
+      headers,
+      config: directoryConfig,
+      routePath: MCP_DIRECTORY_ROUTE_PREFIX,
+    };
+    const saved = await callWeb(
+      {
+        jsonrpc: "2.0",
+        id: 145,
+        method: "tools/call",
+        params: { name: "save-row", arguments: {} },
+      },
+      options,
+    );
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(lookup).toHaveBeenCalled();
+    expect(saved.error).toBeUndefined();
+    expect(saved.result.isError).not.toBe(true);
+    expect(JSON.stringify(saved.result)).toContain("fixture-row");
+    expect(JSON.stringify(saved.result)).not.toMatch(
+      /private fixture context|retryable|embedStartUrl|sourceTicket/,
+    );
+    const read = await callWeb(
+      {
+        jsonrpc: "2.0",
+        id: 146,
+        method: "resources/read",
+        params: { uri: "ui://mail/save-row/shell-v65" },
+      },
+      options,
+    );
+    expect(read.error).toMatchObject({
+      data: {
+        statusCode: 503,
+        errorCode: "workspace_app_access_unavailable",
+        retryable: true,
+      },
+    });
+    expect(JSON.stringify(read)).not.toContain("private fixture context");
+    expect(write).toHaveBeenCalledTimes(1);
+  });
+
   it("passes catalog mode to MCP App CSP and HTML builders", async () => {
     const cspContexts: any[] = [];
     const htmlContexts: any[] = [];
