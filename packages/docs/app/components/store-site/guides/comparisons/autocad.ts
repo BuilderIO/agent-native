@@ -6,7 +6,7 @@ export const autocad: GuideData = {
   feedback: [
     {
       name: "AutoCAD",
-      love: "One drafter likes **typing commands** while drawing.",
+      love: "One user likes **typing commands** while drawing.",
       miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
       quotes: [
         {
