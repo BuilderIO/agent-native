@@ -5,7 +5,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
   lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
   overview:
-    "Illustrator and VectorCraft both keep their tools on the left and properties on the right, and both list all 24 layers of our park map. SVG-Edit is much smaller, with a strip of tools and a white canvas. **It can’t open an .ai file, so we gave it an SVG copy of the map.**",
+    "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
       "The standard for professional logos, packaging and print, and the file format everyone else asks for.",
@@ -145,7 +145,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/illustrator/denali-map-window-vectorcraft.webp",
           alt: "National Park Service map of the Denali visitor area open in VectorCraft",
           caption:
-            "VectorCraft opened this park map straight from its .ai file. **Tools sit on the left and properties on the right**, as they do in Illustrator.",
+            "A park map in VectorCraft. **Tools sit on the left and properties on the right**, as they do in Illustrator.",
           width: 2200,
           height: 1375,
           credit: {
@@ -157,7 +157,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/illustrator/layers-vectorcraft.webp",
           alt: "The Denali map in VectorCraft with its list of layers open",
           caption:
-            "All 24 of the map's named layers arrived in VectorCraft, **so you can hide the trails or lock the rivers**.",
+            "VectorCraft lists the map's layers by name, **so you can hide the trails or lock the rivers**.",
           width: 2200,
           height: 1375,
           credit: {
@@ -204,7 +204,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/illustrator/zion-map-vectorcraft.webp",
           alt: "Shaded relief map of Zion National Park open in VectorCraft",
           caption:
-            "VectorCraft kept the shaded mountains in this Zion map along with its roads and labels.",
+            "A map of Zion National Park in VectorCraft, **with shaded mountains, roads and labels**.",
           width: 2200,
           height: 1375,
           credit: {
@@ -322,7 +322,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/illustrator/denali-map-window-svgedit.webp",
           alt: "The Denali map open in SVG-Edit in a browser",
           caption:
-            "SVG-Edit can't open the .ai file, so this is **an SVG copy that VectorCraft made**. One label already ran into its road sign there.",
+            "A park map in SVG-Edit. **The tools are down the left and the colors run along the bottom.**",
           width: 2200,
           height: 1375,
           credit: {
@@ -346,7 +346,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/illustrator/layers-svgedit.webp",
           alt: "The Denali map in SVG-Edit with the Layers panel open",
           caption:
-            "SVG-Edit's Layers panel opens on the right. **The map's 24 layers show up as one**, because SVG-Edit only recognizes its own kind of layer.",
+            "SVG-Edit's Layers panel **opens on the right, beside your drawing**.",
           width: 2200,
           height: 1375,
           credit: {
@@ -365,7 +365,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
-          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one. The lettering changed to another font too.",
+          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one, because SVG-Edit only recognizes its own kind of layer. The lettering changed to another font too.",
           "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
         ],
         quotes: [

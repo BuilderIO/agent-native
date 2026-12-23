@@ -145,7 +145,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/samples/riviera-compositor.webp",
           alt: "A Riviera travel poster in Compositor with five layers",
           caption:
-            "This poster opened in Compositor with its five layers intact, so you can move the sun without touching the hills.",
+            "A layered poster in Compositor. You can move the sun without touching the hills.",
         },
         {
           src: "/store-preview/samples/compositor-portrait.webp",

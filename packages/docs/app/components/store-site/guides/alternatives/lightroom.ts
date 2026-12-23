@@ -143,7 +143,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "The same RAW photo and slider values in LightCraft. **The controls sit where you expect them, but the picture isn't identical.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "The same photo in LightCraft. **The light and color sliders are on the right, with the rest of the shoot below the photo.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
