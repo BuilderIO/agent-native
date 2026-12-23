@@ -258,7 +258,7 @@ export const solidworks: GuideData = {
     },
     {
       name: "SolidCraft",
-      love: "Users describe modeling from a pencil sketch with an AI assistant and designing parts to print at home.",
+      love: "One person used an AI assistant to turn a pencil sketch into a 3D model. Several designed parts to 3D print.",
       miss: "One user who tried SolidCraft preferred FreeCAD after running into bugs and slowdowns.",
       quotes: [
         {

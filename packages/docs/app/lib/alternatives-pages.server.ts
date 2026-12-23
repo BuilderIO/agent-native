@@ -62,7 +62,6 @@ import { compositorPsdNote } from "../components/store-site/store-file-fidelity"
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
-  webScreens,
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -336,7 +335,6 @@ export function buildAlternativesPages(
         : [];
       const verdict =
         reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
-      const web = sharedEntry(webScreens, slug);
       const publisher = sharedEntry(publisherScreens, slug);
       const reference = sharedEntry(interfaceReferences, slug);
       const desktop = sharedEntry(desktopSuites, slug);
@@ -540,7 +538,6 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : [
-                      ...(web ? [capture(web.caption, web.src), ""] : []),
                       ...(publisher
                         ? [
                             capture(

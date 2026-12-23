@@ -159,8 +159,6 @@ it.each(["zen", "openclaw", "calendar", "plannotator"])(
   (id) => {
     const app = storeApps.find((entry) => entry.id === id);
     if (!app) throw new Error(`Missing ${id} listing`);
-    if (id === "calendar" || id === "plannotator")
-      expect(appScreenshots(app)).toHaveLength(1);
     const file = new URL(
       `../../../public/store-preview/apps/${id}.webp`,
       import.meta.url,
@@ -174,6 +172,12 @@ it.each(["zen", "openclaw", "calendar", "plannotator"])(
     );
   },
 );
+
+it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  expect(appScreenshots(app)).toHaveLength(1);
+});
 
 it("keeps Meeting Briefs available with its icon and no screenshot", () => {
   const mod = mods.find((entry) => entry.id === "calendar-meeting-briefs");

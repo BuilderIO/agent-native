@@ -116,7 +116,7 @@ export const gmail: GuideData = {
     {
       name: "Gmail",
       love: "**Labels, categories and a simple web page to work in.** Some people still call Gmail’s spam filter the best they’ve used.",
-      miss: "**A calmer inbox.** People find Gmail’s layout confusing, say search has got worse and are tired of AI prompts and ads they can’t remove.",
+      miss: "**A calmer inbox.** Some people find Gmail’s layout confusing or dislike the AI prompts and ads. One says search has got worse.",
       quotes: [
         {
           text: "Also, Gmail actually blocks true spam, whereas nothing I tried on my shared-hosting server with SpamAssassin ever worked.",

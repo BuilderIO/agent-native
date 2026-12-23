@@ -1,7 +1,9 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
 
 // Only the entries for the current page travel to the browser.
-export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
+export const gradeReasons: Partial<
+  Record<string, Record<string, GradeReasons>>
+> = {
   "alternatives/ableton-live": {
     "Ableton Live": {
       Performance: {
@@ -159,7 +161,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     AFFiNE: {
       Compatibility: {
         sentence:
-          "None of the 13 notes we could test passed, but seven originals were missing, so we can’t give AFFiNE a compatibility grade.",
+          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -578,10 +580,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -595,15 +607,37 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
-          "GridCraft first came out in October 2026. GridCraft’s overall grade went from a C to a D because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "LibreOffice Calc": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Microsoft Excel": {
@@ -613,6 +647,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -957,10 +1001,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -971,8 +1025,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Univer Sheets": {
       Compatibility: {
         sentence:
-          "The free version of Univer Sheets can’t open Excel files, and we haven’t verified another Google Sheets export format.",
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1322,6 +1381,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/notion": {
     AFFiNE: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
@@ -1329,6 +1393,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
@@ -1975,6 +2044,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/typora": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -1987,6 +2066,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -1994,6 +2082,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
@@ -2113,6 +2215,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/appflowy": {
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
@@ -2685,10 +2792,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/gridcraft": {
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2934,6 +3051,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/marktext": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -2946,6 +3073,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3576,9 +3712,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/stackedit": {
     StackEdit: {
-      Performance: {
+      Compatibility: {
         sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3588,14 +3733,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
     },
@@ -3721,6 +3870,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
@@ -3862,6 +4021,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/zettlr": {
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3869,6 +4037,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
