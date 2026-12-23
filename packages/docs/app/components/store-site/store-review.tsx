@@ -124,7 +124,7 @@ export function StoreReview({
   const hero = editors.flatMap(({ name, icon, shot, slides }) => {
     if (!windows[0] || !shot) return [];
     // A licensed opening slide already shows the maker and license below.
-    const first = slides[0];
+    const first = slides.at(0);
     const galleryCreditHref =
       first?.src === shot.src && first.credit?.license
         ? first.credit.href
