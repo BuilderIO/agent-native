@@ -86,7 +86,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   pixelmator:
     "Compositor suits posters and touch-ups on a recent Mac. PhotoCraft suits people who trade Photoshop files. Neither opens Pixelmator Pro’s own files.",
   powerpoint:
-    "DeckCraft suits people who want to stop paying and keep their decks. Open Slide suits people who build decks with an AI agent. Keep PowerPoint if you work in other people’s decks.",
+    "DeckCraft suits people who want to stop paying and keep their decks. Open Slide is for making decks with an AI agent. Keep PowerPoint to edit others’ decks.",
   "premiere-pro":
     "FilmCraft suits new videos you edit and finish yourself. Keep Premiere Pro if you work with Premiere projects, which FilmCraft can’t open or save.",
   sibelius:
