@@ -462,11 +462,15 @@ export function mountDevActionForwardRoute(
         !entry && Object.hasOwn(DEV_FORWARDED_DB_SCRIPTS, name)
           ? resolveForwardedDbScript(name, body?.cliArgs)
           : null;
-      if ((!entry && !dbScript) || entry?.cliWrapper) {
+      const target:
+        | { entry: ActionEntry }
+        | { dbScript: ForwardedDbScript }
+        | null = entry ? { entry } : dbScript ? { dbScript } : null;
+      if (!target || ("entry" in target && target.entry.cliWrapper)) {
         setResponseStatus(event, 404);
         return { ok: false, error: `Action "${name}" not found.` };
       }
-      if (entry?.uiOnly === true) {
+      if ("entry" in target && target.entry.uiOnly === true) {
         setResponseStatus(event, 403);
         return {
           ok: false,
@@ -487,8 +491,8 @@ export function mountDevActionForwardRoute(
       };
       return runWithRequestContext(context, async () => {
         try {
-          if (!entry) {
-            const { load, args } = dbScript!;
+          if ("dbScript" in target) {
+            const { load, args } = target.dbScript;
             const outcome = await queueForwardedDbScript(async () => {
               const previousExitCode = process.exitCode;
               process.exitCode = undefined;
@@ -509,6 +513,7 @@ export function mountDevActionForwardRoute(
             });
             return { ok: true, ...outcome };
           }
+          const { entry } = target;
           const ctx: ActionRunContext = {
             userEmail: getRequestUserEmail(),
             orgId: getRequestOrgId() ?? null,

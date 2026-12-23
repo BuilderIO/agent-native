@@ -326,6 +326,20 @@ export async function tryForwardToDevServer(
   actionName: string,
   args: string[],
 ): Promise<void> {
+  if (
+    isForwardedDevDbScript(actionName, args) &&
+    (fs.existsSync(
+      path.resolve(process.cwd(), "actions", `${actionName}.ts`),
+    ) ||
+      fs.existsSync(
+        path.resolve(process.cwd(), "scripts", `${actionName}.ts`),
+      ) ||
+      (actionName === "db-reset-dev-owner" &&
+        process.env.NODE_ENV === "production"))
+  ) {
+    // Local actions and scripts keep their precedence, and the caller's production check stays local.
+    return;
+  }
   const discovery = readDevActionDiscoveryFile(process.cwd());
   if (!discovery || !isProcessAlive(discovery.pid)) return;
   if (!isLoopbackDevActionOrigin(discovery.origin)) return;

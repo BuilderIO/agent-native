@@ -1,3 +1,5 @@
+import fs from "node:fs";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockReadDevActionDiscoveryFile = vi.hoisted(() => vi.fn());
@@ -114,7 +116,43 @@ describe("tryForwardToDevServer", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
+  });
+
+  it.each(["actions", "scripts"])(
+    "leaves a local %s override for a forwarded db script in the CLI",
+    async (directory) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      mockIsForwardedDevDbScript.mockReturnValue(true);
+      const exists = vi
+        .spyOn(fs, "existsSync")
+        .mockImplementation((candidate) =>
+          String(candidate).endsWith(`${directory}/db-exec.ts`),
+        );
+
+      await tryForwardToDevServer("db-exec", ["--sql", "select 1"]);
+
+      expect(exists).toHaveBeenCalledWith(
+        expect.stringMatching(new RegExp(`${directory}/db-exec\\.ts$`)),
+      );
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("leaves db-reset-dev-owner local when the caller runs in production", async () => {
+    mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+    mockIsProcessAlive.mockReturnValue(true);
+    mockIsForwardedDevDbScript.mockReturnValue(true);
+    vi.stubEnv("NODE_ENV", "production");
+
+    await tryForwardToDevServer("db-reset-dev-owner", [
+      "--to",
+      "owner@example.test",
+    ]);
+
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("forwards db script argv and exits with the server's exit code", async () => {
