@@ -1,25 +1,38 @@
-# Signed-Out Local Model Chat Check for Agent Workbench
+# Combined Signed-Out Local Model and Stand-In Chat Check for Agent Workbench
 
-Self-contained scripts that verify a real local AI model answers one short message inside My Code (`com.agentnative.mycode`) with the Agent Workbench skin active, signed out, with no account, API key, or login.
+Self-contained workflow and scripts that build My Code (`com.agentnative.mycode`) for both `stock` (unpatched) and `patched` (Agent Workbench) variants on macOS, run the offline stand-in routing parity suite on both variants, run the signed-out local Ollama model chat test on the `patched` variant, and compare `stock` vs `patched` routing results.
 
 ## Files
 
-- `config.json` - Pinned versions, URLs, SHA-256 hashes, licences, and test prompt.
-- `build-mycode.ts` - Clones `microsoft/vscode` at `5333c1dd678257d8b3d71cbd683e0923ad2d3d0d` into a new `--out-dir` (fails if it already exists, never deletes it), verifies and applies `mods/vscode/vscode-agent-workbench/changes.patch` (commit `275527745a44eb4fc628fd8553db47621dc9cd49`), stamps My Code identity, pre-populates the `@vscode/ripgrep` 1.17.1 cache from the public `microsoft/ripgrep-prebuilt` release URL with pinned SHA-256 verification (no API call, no token, refuses existing cache dir, cleans up only the cache dir it creates), and runs `pnpm install --frozen-lockfile`, `pnpm run electron`, `pnpm run build-fast`. Passes `GITHUB_TOKEN` only to `pnpm run electron`. Emits only fixed-enum structured failure facts (no child output, URLs, or paths) to console and `diagnostics.json`.
-- `run-test.ts` - Requires explicit `--vscode-dir` and `--evidence-dir`, creates its own scratch directory with `mkdtempSync` and deletes only that scratch directory on exit (never deletes the build). Downloads and verifies official Ollama `v0.40.25` (`ollama-darwin.tgz`, SHA-256 + macOS Developer ID signature), starts Ollama bound strictly to `127.0.0.1:11434`, pulls and verifies `qwen2.5:1.5b` (Apache 2.0, ~0.99 GB, tool calling enabled), runs a direct warmup prompt, launches My Code in a private profile with `--use-mock-keychain` and `--password-store=basic`, switches chat to `Local`, selects the Ollama model, sends exactly one prompt (no retry), verifies visible non-empty answer text and a post-send HTTP 200 chat request in Ollama's log, saves `chat-answer.png` only after all checks pass, and writes allowlisted `versions-and-hashes.json` and `diagnostics.json` with no raw page or Ollama text.
-- `.github/workflows/tmp-chat-local-model.yml` - Temporary GitHub Actions workflow (`macos-15`, actions pinned by commit SHA, `contents: read`, no repo secrets), triggered on push to the temporary check branch, uploading only `chat-answer.png`, `versions-and-hashes.json`, and `diagnostics.json`.
+- `.github/tmp-chat-local-model/config.json` - Single source of truth for pinned mod commit, patch path, patch SHA-256, VS Code base commit, ripgrep archive, Ollama archive, and model digests.
+- `.github/tmp-chat-local-model/build-mycode.ts` - Builds either `stock` or `patched` (`--variant` strictly required; only `"stock"` or `"patched"` accepted). Verifies patch SHA-256 in both variants, applies the patch only for `patched`, verifies the entire source tree (excluding `product.json` and gitignored build output) matches the requested variant both before and after `build-fast`, prefetches `@vscode/ripgrep` 1.17.1 from the public release URL without a token, passes `GITHUB_TOKEN` solely to `pnpm run electron`, and emits only fixed-enum failure facts (no child output, URLs, or paths).
+- `.github/tmp-chat-local-model/run-test.ts` - Signed-out local Ollama (`qwen2.5:1.5b`) chat test on the `patched` build. Saves `chat-answer.png` only after all checks pass, plus allowlisted `versions-and-hashes.json` and `diagnostics.json`.
+- `.github/tmp-chat-standin/run-test.mjs` and `standin.cjs` - Offline stdio stand-in chat routing parity suite (editor and Agents windows, look off vs on, stock vs patched).
+- `.github/workflows/tmp-chat-local-model.yml` - Matrix workflow (`stock`, `patched`) on `macos-15` plus `compare-routing` on `ubuntu-latest`.
 
-## What This Test Does Not Prove
+## Updating to the Final Patch (Exact Steps)
+
+When the final patch is ready, only the patch file and `config.json` need to change:
+
+1. Replace the patch file at the path named by `mod.patchPath` in `.github/tmp-chat-local-model/config.json` (currently `mods/vscode/vscode-agent-workbench/changes.patch`, which is already included in `sparse-checkout`).
+2. Compute its SHA-256 (`shasum -a 256 <patch-file>`).
+3. Update `mod.commit` and `mod.patchSha256` (and `mod.patchPath` only if moved inside a sparse-checked-out folder) in `.github/tmp-chat-local-model/config.json`.
+4. Rebuild the temporary commit with `git commit-tree` on the approved parent commit. Neither `build-mycode.ts`, `run-test.ts`, `run-test.mjs`, nor `tmp-chat-local-model.yml` needs edits because all read `mod.patchPath` and `mod.patchSha256` from `config.json`.
+
+## What the Local-Model Test Does Not Prove
 
 - The Ollama provider entry is written directly into the profile's `chatLanguageModels.json`, so the manual **Add Models** UI clicks are untested.
 - No ChatGPT login (or any other account/API key login) is tested.
-- The Agents window chat is not covered; this checks Local chat in the normal editor window only.
+- The Agents window chat is not covered by the Ollama test (it is covered offline by the stand-in routing suite).
 
-## Manual Click Path (Editor Window)
+## Short Profile Paths
 
-1. Open a trusted folder in My Code and open chat (`Cmd+I`).
-2. Click the model selector in the composer (reads `Models` while signed out) -> click the `+` button (`Add Models...`) in the picker header -> click **Add Models** -> **Ollama (Deprecated)** -> confirm `http://localhost:11434`.
-3. In the chat panel header, click `...` -> **Toggle Session Controls**.
-4. In the row below the composer, change the session target dropdown (the first menu in that row) to **Local** (must be done while the chat is empty).
-5. Click the model selector and choose the Ollama model.
-6. Send a short message.
+Both tests keep their scratch folder in `/private/tmp`. macOS rejects socket paths over 103 bytes, and VS Code creates one inside the profile folder. With the runner's default temporary folder the path is 109 bytes, so the app exits before it opens a window.
+
+## Protections That Stay On
+
+- The stand-in suite runs offline. `.github/tmp-chat-standin/offline.mjs` puts one firewall rule in an anchor of its own on the disposable runner. It blocks every outside TCP and UDP connection for the test and all the processes it starts. The runner's own rules are never reloaded. The block is checked before and after the suite.
+- The rule and its enable reference are removed afterwards, also after a failure. The local-model test starts only when that cleanup is confirmed.
+- Name lookups go through macOS itself, so they are not covered by that rule. The connections that would follow are blocked.
+- Electron's own sandbox stays on in both tests, and both check it in the running app.
+- Workspace Trust stays on in both tests. Only the made-up test folder is trusted, through the throwaway profile. No prompt is accepted.

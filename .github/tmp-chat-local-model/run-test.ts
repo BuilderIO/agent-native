@@ -14,9 +14,10 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+
+import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 
 interface Config {
   mod: {
@@ -106,6 +107,8 @@ interface Diagnostics {
     statusBarOutTokens: number | null;
   };
   ui: {
+    windowCount: number | null;
+    workbenchFound: boolean | null;
     skinActiveBefore: boolean | null;
     skinActiveAfter: boolean | null;
     dialogDetected: boolean;
@@ -283,7 +286,9 @@ function verifyMyCodeProduct(
   const plistRes = spawnSync(
     "/usr/bin/plutil",
     ["-convert", "json", "-o", "-", plistPath],
-    { encoding: "utf8" },
+    {
+      encoding: "utf8",
+    },
   );
   if (plistRes.status !== 0) {
     throw new CheckError("E_NOT_MY_CODE_BUNDLE");
@@ -296,7 +301,9 @@ function verifyMyCodeProduct(
     throw new CheckError("E_NOT_MY_CODE_BUNDLE");
   }
   if (
-    !existsSync(join(vscodeDir, "extensions", "copilot", "dist", "extension.js"))
+    !existsSync(
+      join(vscodeDir, "extensions", "copilot", "dist", "extension.js"),
+    )
   ) {
     throw new CheckError("E_MISSING_COPILOT_DIST");
   }
@@ -358,10 +365,14 @@ async function downloadAndVerifyOllama(
     throw new CheckError("E_OLLAMA_SHA256_MISMATCH");
   }
 
-  const tarRes = spawnSync("/usr/bin/tar", ["-xzf", tgzPath, "-C", extractDir], {
-    env: cleanEnv,
-    encoding: "utf8",
-  });
+  const tarRes = spawnSync(
+    "/usr/bin/tar",
+    ["-xzf", tgzPath, "-C", extractDir],
+    {
+      env: cleanEnv,
+      encoding: "utf8",
+    },
+  );
   rmSync(tgzPath, { force: true });
   if (tarRes.status !== 0) {
     throw new CheckError("E_OLLAMA_BINARY_MISSING");
@@ -385,7 +396,10 @@ async function downloadAndVerifyOllama(
   const inspect = spawnSync(
     "/usr/bin/codesign",
     ["-dv", "--verbose=4", binaryPath],
-    { env: cleanEnv, encoding: "utf8" },
+    {
+      env: cleanEnv,
+      encoding: "utf8",
+    },
   );
   if (inspect.status !== 0) {
     throw new CheckError("E_OLLAMA_CODESIGN_INVALID");
@@ -435,7 +449,10 @@ function verifyLoopbackOnly(port: number, cleanEnv: NodeJS.ProcessEnv): number {
   const res = spawnSync(
     "/usr/sbin/lsof",
     ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN"],
-    { env: cleanEnv, encoding: "utf8" },
+    {
+      env: cleanEnv,
+      encoding: "utf8",
+    },
   );
   if (res.status !== 0) {
     throw new CheckError("E_OLLAMA_NOT_LOOPBACK_ONLY");
@@ -466,7 +483,8 @@ async function waitForOllamaReady(baseUrl: string): Promise<string> {
       const resp = await fetch(`${baseUrl}/api/version`);
       if (resp.ok) {
         const body = (await resp.json()) as { version?: unknown };
-        const rawVer = typeof body.version === "string" ? body.version.trim() : "";
+        const rawVer =
+          typeof body.version === "string" ? body.version.trim() : "";
         if (/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?$/.test(rawVer)) {
           return rawVer;
         }
@@ -481,15 +499,29 @@ async function waitForOllamaReady(baseUrl: string): Promise<string> {
 }
 
 async function waitForWindowWithSelector(
-  app: { windows: () => any[] },
+  app: { windows: () => any[]; process: () => ChildProcess },
   selector: string,
+  seen: (windowCount: number, workbenchFound: boolean) => void,
   timeoutMs = 90_000,
 ) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
-    for (const page of app.windows()) {
+    const appProcess = app.process();
+    if (appProcess.exitCode !== null || appProcess.signalCode !== null) {
+      throw new CheckError("E_APP_EXITED_BEFORE_WINDOW");
+    }
+    const pages = app.windows();
+    if (pages.length === 0) seen(0, false);
+    for (const page of pages) {
+      const workbenchFound = await page
+        .evaluate(() => Boolean(document.querySelector(".monaco-workbench")))
+        .catch(() => false);
+      seen(pages.length, workbenchFound);
       const matched = await page
-        .evaluate((sel: string) => Boolean(document.querySelector(sel)), selector)
+        .evaluate(
+          (sel: string) => Boolean(document.querySelector(sel)),
+          selector,
+        )
         .catch(() => false);
       if (matched) return page;
     }
@@ -510,6 +542,16 @@ async function checkForBlockingDialog(
     diag.ui.dialogDetected = true;
     diag.ui.dialogCount = count;
     throw new CheckError("E_BLOCKING_DIALOG_APPEARED");
+  }
+}
+
+async function checkForRestrictedMode(page: any): Promise<void> {
+  const count = await page
+    .locator('[id="status.workspaceTrust"]:visible')
+    .count()
+    .catch(() => 1);
+  if (count > 0) {
+    throw new CheckError("E_WORKSPACE_RESTRICTED");
   }
 }
 
@@ -555,6 +597,8 @@ async function main(): Promise<void> {
       statusBarOutTokens: null,
     },
     ui: {
+      windowCount: null,
+      workbenchFound: null,
       skinActiveBefore: null,
       skinActiveAfter: null,
       dialogDetected: false,
@@ -601,7 +645,8 @@ async function main(): Promise<void> {
 
   let evidenceDir: string | undefined;
   let scratchDir: string | undefined;
-  const scratchPrefix = join(realpathSync(tmpdir()), "mycode-local-chat-");
+  // macOS rejects socket paths over 103 bytes. VS Code puts one in the profile folder, so keep this short.
+  const scratchPrefix = "/private/tmp/mc-";
   let ollamaProc: ChildProcess | undefined;
   let ollamaLogFd: number | undefined;
   let electronApp: any;
@@ -620,15 +665,20 @@ async function main(): Promise<void> {
     // 2. Verify My Code build BEFORE creating scratch folder.
     diag.stepReached = "verify_my_code";
     const myCode = verifyMyCodeProduct(config, vscodeDir);
-    console.log(`[test] step=verify_my_code status=ok bundle_id=${myCode.bundleId}`);
+    console.log(
+      `[test] step=verify_my_code status=ok bundle_id=${myCode.bundleId}`,
+    );
 
     mkdirSync(evidenceDir, { recursive: true });
     diag.diskFreeGiB.start = freeGiB(evidenceDir);
 
     // 3. Create our own scratch folder via mkdtempSync (the ONLY folder we ever delete).
-    scratchDir = realpathSync(mkdtempSync(join(tmpdir(), "mycode-local-chat-")));
+    scratchDir = realpathSync(mkdtempSync(scratchPrefix));
     const privateHome = join(scratchDir, "home");
     const profileDir = join(scratchDir, "profile");
+    if (Buffer.byteLength(join(profileDir, "data", "1.00-main.sock")) > 100) {
+      throw new CheckError("E_SOCKET_PATH_TOO_LONG");
+    }
     const ollamaModelsDir = join(scratchDir, "ollama-models");
     const sampleWorkspace = join(scratchDir, "orchard-workspace");
     const ollamaLogPath = join(scratchDir, "ollama.log");
@@ -688,7 +738,11 @@ async function main(): Promise<void> {
     const pullRes = spawnSync(
       ollamaInfo.binaryPath,
       ["pull", config.model.name],
-      { env: ollamaEnv, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+      {
+        env: ollamaEnv,
+        encoding: "utf8",
+        maxBuffer: 16 * 1024 * 1024,
+      },
     );
     if (pullRes.status !== 0) {
       throw new CheckError("E_MODEL_PULL_FAILED");
@@ -699,7 +753,12 @@ async function main(): Promise<void> {
       throw new CheckError("E_MODEL_MISSING_IN_TAGS");
     }
     const tagsData = (await tagsResp.json()) as {
-      models: Array<{ name: string; model: string; digest: string; size: number }>;
+      models: Array<{
+        name: string;
+        model: string;
+        digest: string;
+        size: number;
+      }>;
     };
     const tagEntry = tagsData.models.find(
       (m) => m.name === config.model.name || m.model === config.model.name,
@@ -776,7 +835,8 @@ async function main(): Promise<void> {
       prompt_eval_count?: number;
     };
     const warmupText = (warmupData.message?.content ?? "").trim();
-    diag.tokens.directWarmupPromptEvalCount = warmupData.prompt_eval_count ?? null;
+    diag.tokens.directWarmupPromptEvalCount =
+      warmupData.prompt_eval_count ?? null;
     diag.tokens.directWarmupEvalCount = warmupData.eval_count ?? null;
     if (warmupText.length === 0 || (warmupData.eval_count ?? 0) <= 0) {
       throw new CheckError("E_WARMUP_EMPTY_OR_ZERO_TOKENS");
@@ -823,6 +883,9 @@ async function main(): Promise<void> {
       ) + "\n",
     );
 
+    // Trust only the made-up workspace. Workspace Trust stays on.
+    trustOnly(join(profileDir, "shared"), sampleWorkspace);
+
     // 8. Launch My Code with Playwright in isolated profile.
     diag.stepReached = "app_launch";
     const launchStarted = Date.now();
@@ -850,7 +913,6 @@ async function main(): Promise<void> {
       "--skip-welcome",
       "--skip-release-notes",
       "--disable-extension=vscode.vscode-api-tests",
-      "--disable-workspace-trust",
       sampleWorkspace,
     ];
 
@@ -869,6 +931,10 @@ async function main(): Promise<void> {
     const page = await waitForWindowWithSelector(
       electronApp,
       ".monaco-workbench:not(.agent-sessions-workbench).skin",
+      (windowCount, workbenchFound) => {
+        diag.ui.windowCount = windowCount;
+        diag.ui.workbenchFound = workbenchFound;
+      },
       90_000,
     );
     await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
@@ -883,6 +949,10 @@ async function main(): Promise<void> {
     if (!diag.ui.skinActiveBefore) {
       throw new CheckError("E_EDITOR_WINDOW_SKIN_TIMEOUT");
     }
+    if (!(await sandboxed(electronApp))) {
+      throw new CheckError("E_APP_NOT_SANDBOXED");
+    }
+    await checkForRestrictedMode(page);
     diag.timingsMs.appLaunch = Date.now() - launchStarted;
     console.log(
       `[test] step=app_launch status=ok duration_ms=${diag.timingsMs.appLaunch}`,
@@ -964,9 +1034,13 @@ async function main(): Promise<void> {
     );
     if (!diag.ui.sessionTargetInitialMatchedLocal) {
       await targetPicker.click();
-      const targetOptions = page.locator(".action-widget .monaco-list-row:visible");
+      const targetOptions = page.locator(
+        ".action-widget .monaco-list-row:visible",
+      );
       try {
-        await targetOptions.first().waitFor({ state: "visible", timeout: 15_000 });
+        await targetOptions
+          .first()
+          .waitFor({ state: "visible", timeout: 15_000 });
         diag.ui.sessionTargetOptionCount = await targetOptions.count();
       } catch {
         throw new CheckError("E_SESSION_TARGET_LOCAL_OPTION_MISSING");
@@ -1006,7 +1080,9 @@ async function main(): Promise<void> {
     );
     const modelPattern = new RegExp(`${escapedDisplay}|qwen2\\.5`, "i");
 
-    const modelPickerButton = page.locator(".model-picker-name:visible").first();
+    const modelPickerButton = page
+      .locator(".model-picker-name:visible")
+      .first();
     try {
       await modelPickerButton.waitFor({ state: "visible", timeout: 30_000 });
       diag.ui.modelPickerButtonFound = true;
@@ -1031,10 +1107,15 @@ async function main(): Promise<void> {
       const popup = page.locator(".chat-model-picker-widget:visible").first();
       if (!(await popup.isVisible().catch(() => false))) {
         await modelPickerButton.click();
-        await popup.waitFor({ state: "visible", timeout: 5_000 }).catch(() => {});
+        await popup
+          .waitFor({ state: "visible", timeout: 5_000 })
+          .catch(() => {});
       }
       if (await popup.isVisible().catch(() => false)) {
         diag.ui.modelPickerPopupOpened = true;
+        // The popup opens on one provider's tab. Typing searches all of them.
+        await page.keyboard.type("qwen2.5", { delay: 40 });
+        await delay(700);
         const modelRows = popup.locator(
           ".monaco-list-row.chat-model-picker-model:visible",
         );
@@ -1052,7 +1133,14 @@ async function main(): Promise<void> {
             break;
           }
         } else {
-          await page.keyboard.press("Escape");
+          for (
+            let presses = 0;
+            presses < 3 && (await popup.isVisible().catch(() => false));
+            presses++
+          ) {
+            await page.keyboard.press("Escape");
+            await delay(300);
+          }
         }
       }
       await delay(2_000);
@@ -1095,6 +1183,8 @@ async function main(): Promise<void> {
     } catch {
       throw new CheckError("E_CHAT_INPUT_EDITOR_MISSING");
     }
+    // The entry can appear a little after the window opens, so check again here.
+    await checkForRestrictedMode(page);
     await inputEditor.click();
     await page.keyboard.type(config.test.chatPrompt, { delay: 15 });
     diag.ui.chatMessageSent = true;
@@ -1105,7 +1195,9 @@ async function main(): Promise<void> {
     diag.stepReached = "wait_chat_response";
     const chatStarted = Date.now();
     const responseRow = page
-      .locator(".part.auxiliarybar .interactive-item-container.interactive-response")
+      .locator(
+        ".part.auxiliarybar .interactive-item-container.interactive-response",
+      )
       .last();
     try {
       await responseRow.waitFor({ state: "visible", timeout: 60_000 });
@@ -1161,8 +1253,11 @@ async function main(): Promise<void> {
         .join("\n")
         .trim();
       const statusUsage =
-        (document.querySelector('[id="status.chatUsage"]') as HTMLElement | null)
-          ?.innerText?.trim() ?? "";
+        (
+          document.querySelector(
+            '[id="status.chatUsage"]',
+          ) as HTMLElement | null
+        )?.innerText?.trim() ?? "";
       return { loading, hasError, text, statusUsage };
     });
 
@@ -1322,7 +1417,8 @@ async function main(): Promise<void> {
     );
   } catch (err) {
     diag.passed = false;
-    diag.errorCode = err instanceof CheckError ? err.code : "E_UNEXPECTED_ERROR";
+    diag.errorCode =
+      err instanceof CheckError ? err.code : "E_UNEXPECTED_ERROR";
     console.error(
       `[test] result=fail step=${diag.stepReached} code=${diag.errorCode}`,
     );

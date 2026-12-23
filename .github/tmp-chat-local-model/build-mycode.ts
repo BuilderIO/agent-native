@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   existsSync,
@@ -6,10 +6,12 @@ import {
   readFileSync,
   rmSync,
   statfsSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { isDeepStrictEqual } from "node:util";
 
 interface Config {
   mod: {
@@ -108,13 +110,18 @@ class BuildError extends Error {
 }
 
 const ALLOWED_FLAGS = new Set([
+  "--variant",
   "--out-dir",
   "--build-home",
   "--evidence-dir",
   "--patch",
 ]);
 
-function normalizeSignal(sig: NodeJS.Signals | null | undefined): string | null {
+type BuildVariant = "stock" | "patched";
+
+function normalizeSignal(
+  sig: NodeJS.Signals | null | undefined,
+): string | null {
   if (!sig) return null;
   return KNOWN_SIGNALS.has(sig) ? sig : null;
 }
@@ -175,9 +182,7 @@ export function classifyCommandFailure(
     errorCategory = "http_403";
   } else if (httpStatus !== null) {
     errorCategory = "other_http_status";
-  } else if (
-    /\b(ENOSPC|no space left on device)\b/i.test(combinedOutput)
-  ) {
+  } else if (/\b(ENOSPC|no space left on device)\b/i.test(combinedOutput)) {
     errorCategory = "out_of_disk";
   } else if (
     /\b(ETIMEDOUT|ESOCKETTIMEDOUT|ERR_PNPM_FETCH_TIMEOUT|timed out)\b/i.test(
@@ -227,6 +232,7 @@ export function classifyCommandFailure(
 }
 
 function parseStrictArgs(argv: string[]): {
+  variant: BuildVariant;
   outDir: string;
   buildHome: string;
   evidenceDir?: string;
@@ -248,6 +254,13 @@ function parseStrictArgs(argv: string[]): {
     parsed.set(flag, next);
     i++;
   }
+  const variantRaw = parsed.get("--variant");
+  if (variantRaw !== "stock" && variantRaw !== "patched") {
+    throw new BuildError("E_ARGS_INVALID_VARIANT");
+  }
+  if (process.env.VARIANT !== undefined && process.env.VARIANT !== variantRaw) {
+    throw new BuildError("E_ARGS_INVALID_VARIANT");
+  }
   const outDirRaw = parsed.get("--out-dir");
   const buildHomeRaw = parsed.get("--build-home");
   if (!outDirRaw) {
@@ -268,11 +281,73 @@ function parseStrictArgs(argv: string[]): {
   const evidenceRaw = parsed.get("--evidence-dir");
   const patchRaw = parsed.get("--patch");
   return {
+    variant: variantRaw,
     outDir,
     buildHome,
     evidenceDir: evidenceRaw ? resolve(evidenceRaw) : undefined,
     patch: patchRaw ? resolve(patchRaw) : undefined,
   };
+}
+
+function verifyWholeTree(
+  stepName: string,
+  outDir: string,
+  baseCommit: string,
+  variant: BuildVariant,
+  patchFile: string,
+  buildHome: string,
+  cleanEnv: NodeJS.ProcessEnv,
+): void {
+  const tmpIndex = join(buildHome, `verify-index-${stepName}`);
+  rmSync(tmpIndex, { force: true });
+  const indexEnv: NodeJS.ProcessEnv = { ...cleanEnv, GIT_INDEX_FILE: tmpIndex };
+  try {
+    runQuiet(
+      `${stepName}_read_tree`,
+      "E_TREE_VERIFY_FAILED",
+      "git",
+      ["read-tree", baseCommit],
+      { cwd: outDir, env: indexEnv },
+    );
+    if (variant === "patched") {
+      runQuiet(
+        `${stepName}_apply_cached`,
+        "E_PATCH_NOT_APPLIED",
+        "git",
+        ["apply", "--cached", patchFile],
+        { cwd: outDir, env: indexEnv },
+      );
+    }
+    runQuiet(
+      `${stepName}_diff`,
+      variant === "stock" ? "E_STOCK_TREE_MODIFIED" : "E_PATCHED_TREE_DRIFT",
+      "git",
+      ["diff", "--quiet", "--", ".", ":(exclude,top)product.json"],
+      { cwd: outDir, env: indexEnv },
+    );
+    const untracked = runQuiet(
+      `${stepName}_untracked`,
+      variant === "stock" ? "E_STOCK_TREE_MODIFIED" : "E_PATCHED_TREE_DRIFT",
+      "git",
+      ["ls-files", "--others", "--exclude-standard"],
+      { cwd: outDir, env: indexEnv },
+    );
+    if (untracked.length > 0) {
+      throw new BuildError(
+        variant === "stock" ? "E_STOCK_TREE_MODIFIED" : "E_PATCHED_TREE_DRIFT",
+        {
+          step: `${stepName}_untracked`,
+          errorCategory: "build_failed",
+        },
+      );
+    }
+  } finally {
+    try {
+      rmSync(tmpIndex, { force: true });
+    } catch {
+      // ignore temp index cleanup error to avoid leaking paths or masking errors
+    }
+  }
 }
 
 function sha256Buffer(buf: Buffer): string {
@@ -312,6 +387,7 @@ function buildCleanEnv(
   env.COREPACK_HOME = join(buildHome, ".corepack");
   env.PNPM_HOME = join(buildHome, ".pnpm-home");
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+  env.npm_config_frozen_lockfile = "true";
   return env;
 }
 
@@ -348,9 +424,7 @@ function runQuiet(
     );
     throw new BuildError(errorCode, facts);
   }
-  console.log(
-    `[build] step=${stepName} status=ok duration_ms=${elapsedMs}`,
-  );
+  console.log(`[build] step=${stepName} status=ok duration_ms=${elapsedMs}`);
   return (res.stdout ?? "").trim();
 }
 
@@ -445,39 +519,10 @@ async function fetchVerifiedArchive(opts: {
   });
 }
 
-async function fetchPatch(
-  config: Config,
-  destPath: string,
-): Promise<void> {
-  const started = Date.now();
-  const url = `https://raw.githubusercontent.com/${config.mod.repository}/${config.mod.commit}/${config.mod.patchPath}`;
-  let response: Response;
-  try {
-    response = await fetch(url);
-  } catch {
-    throw new BuildError("E_PATCH_DOWNLOAD_FAILED", {
-      step: "verify_patch",
-      errorCategory: "connection_failed",
-      attempts: 1,
-      elapsedMs: Date.now() - started,
-    });
-  }
-  if (!response.ok) {
-    throw new BuildError("E_PATCH_DOWNLOAD_FAILED", {
-      step: "verify_patch",
-      httpStatus: response.status,
-      errorCategory:
-        response.status === 403 ? "http_403" : "other_http_status",
-      attempts: 1,
-      elapsedMs: Date.now() - started,
-    });
-  }
-  writeFileSync(destPath, Buffer.from(await response.arrayBuffer()));
-}
-
 async function main(): Promise<void> {
   const startedAll = Date.now();
   let stepReached = "parse_args";
+  let variant: BuildVariant | null = null;
   let evidenceDir: string | undefined;
   let diskStart: number | null = null;
   let createdRipgrepCacheDir: string | undefined;
@@ -490,8 +535,10 @@ async function main(): Promise<void> {
   try {
     // 1. Validate CLI arguments BEFORE touching any directory or reading config.
     const parsed = parseStrictArgs(process.argv.slice(2));
+    variant = parsed.variant;
     const { outDir, buildHome, patch: localPatch } = parsed;
     evidenceDir = parsed.evidenceDir;
+    console.log(`[build] step=parse_args status=ok variant=${variant}`);
 
     const config = JSON.parse(
       readFileSync(join(import.meta.dirname, "config.json"), "utf8"),
@@ -544,7 +591,7 @@ async function main(): Promise<void> {
     console.log(`[build] step=node_check status=ok version=${nodeActual}`);
 
     // 2. Obtain and verify mod patch (no token passed).
-    // Supports --patch, a local file at config.mod.patchPath in the checkout, or GitHub raw at config.mod.commit.
+    // Reads --patch or the file at config.mod.patchPath in the checkout. Never downloads it.
     stepReached = "verify_patch";
     const patchFile = join(buildHome, "changes.patch");
     const resolvedLocalPatch =
@@ -552,17 +599,13 @@ async function main(): Promise<void> {
       (existsSync(resolve(config.mod.patchPath))
         ? resolve(config.mod.patchPath)
         : undefined);
-    if (localPatch && !existsSync(localPatch)) {
+    if (!resolvedLocalPatch || !existsSync(resolvedLocalPatch)) {
       throw new BuildError("E_PATCH_FILE_MISSING", {
         step: stepReached,
         errorCategory: "unknown",
       });
     }
-    if (resolvedLocalPatch) {
-      writeFileSync(patchFile, readFileSync(resolvedLocalPatch));
-    } else {
-      await fetchPatch(config, patchFile);
-    }
+    writeFileSync(patchFile, readFileSync(resolvedLocalPatch));
     const actualPatchSha = sha256File(patchFile);
     if (actualPatchSha !== config.mod.patchSha256) {
       throw new BuildError("E_PATCH_SHA256_MISMATCH", {
@@ -616,21 +659,32 @@ async function main(): Promise<void> {
       });
     }
 
-    // 4. Apply verified patch and stamp My Code identity.
+    // 4. Apply verified patch ONLY for patched variant, then verify tree state and stamp My Code identity.
     stepReached = "apply_patch_and_brand";
-    runQuiet(
-      "git_apply_check",
-      "E_PATCH_APPLY_CHECK_FAILED",
-      "git",
-      ["apply", "--check", patchFile],
-      { cwd: outDir, env: cleanEnv },
-    );
-    runQuiet(
-      "git_apply",
-      "E_PATCH_APPLY_FAILED",
-      "git",
-      ["apply", patchFile],
-      { cwd: outDir, env: cleanEnv },
+    if (variant === "patched") {
+      runQuiet(
+        "git_apply_check",
+        "E_PATCH_APPLY_CHECK_FAILED",
+        "git",
+        ["apply", "--check", patchFile],
+        { cwd: outDir, env: cleanEnv },
+      );
+      runQuiet(
+        "git_apply",
+        "E_PATCH_APPLY_FAILED",
+        "git",
+        ["apply", patchFile],
+        { cwd: outDir, env: cleanEnv },
+      );
+    }
+    verifyWholeTree(
+      "pre_build_tree",
+      outDir,
+      config.vscode.commit,
+      variant,
+      patchFile,
+      buildHome,
+      cleanEnv,
     );
 
     const productPath = join(outDir, "product.json");
@@ -670,6 +724,7 @@ async function main(): Promise<void> {
           "install",
           "--prefix",
           pnpmPrefix,
+          "--no-save",
           "--no-audit",
           "--no-fund",
           `pnpm@${config.vscode.pnpmVersion}`,
@@ -762,8 +817,77 @@ async function main(): Promise<void> {
       { cwd: outDir, env: cleanEnv },
     );
 
-    // 10. Verify My Code bundle identity and required compiled outputs.
+    // 10. Verify whole source tree, product.json, mod compiled output, and My Code bundle identity.
     stepReached = "verify_bundle";
+    verifyWholeTree(
+      "post_build_tree",
+      outDir,
+      config.vscode.commit,
+      variant,
+      patchFile,
+      buildHome,
+      cleanEnv,
+    );
+    if (existsSync(join(outDir, "product.overrides.json"))) {
+      throw new BuildError("E_UNEXPECTED_PRODUCT_OVERRIDES", {
+        step: stepReached,
+        errorCategory: "build_failed",
+      });
+    }
+    const baseProductRaw = runQuiet(
+      "verify_base_product",
+      "E_PRODUCT_JSON_DRIFT",
+      "git",
+      ["show", `${config.vscode.commit}:product.json`],
+      { cwd: outDir, env: cleanEnv },
+    );
+    let actualProductObj: Record<string, unknown>;
+    let expectedProductObj: Record<string, unknown>;
+    try {
+      actualProductObj = JSON.parse(
+        readFileSync(join(outDir, "product.json"), "utf8"),
+      ) as Record<string, unknown>;
+      expectedProductObj = JSON.parse(baseProductRaw) as Record<
+        string,
+        unknown
+      >;
+    } catch {
+      throw new BuildError("E_PRODUCT_JSON_DRIFT", {
+        step: stepReached,
+        errorCategory: "build_failed",
+      });
+    }
+    Object.assign(expectedProductObj, config.vscode.productIdentity);
+    if (!isDeepStrictEqual(actualProductObj, expectedProductObj)) {
+      throw new BuildError("E_PRODUCT_JSON_DRIFT", {
+        step: stepReached,
+        errorCategory: "build_failed",
+      });
+    }
+
+    const modEntryRel = "vs/workbench/contrib/skin/browser/inlineEdit";
+    const modCompiledPath = join(outDir, "out", `${modEntryRel}.js`);
+    const modSourcePath = join(outDir, "src", `${modEntryRel}.ts`);
+    if (variant === "patched") {
+      if (!existsSync(modCompiledPath) || !existsSync(modSourcePath)) {
+        throw new BuildError("E_MOD_COMPILED_OUTPUT_MISSING", {
+          step: stepReached,
+          errorCategory: "build_failed",
+        });
+      }
+      if (statSync(modCompiledPath).mtimeMs < statSync(modSourcePath).mtimeMs) {
+        throw new BuildError("E_MOD_COMPILED_OUTPUT_STALE", {
+          step: stepReached,
+          errorCategory: "build_failed",
+        });
+      }
+    } else if (existsSync(modCompiledPath)) {
+      throw new BuildError("E_UNEXPECTED_MOD_OUTPUT_IN_STOCK", {
+        step: stepReached,
+        errorCategory: "build_failed",
+      });
+    }
+
     const appContents = join(
       outDir,
       ".build",
@@ -798,12 +922,28 @@ async function main(): Promise<void> {
       });
     }
 
-    const plistJson = execFileSync(
+    const plutilRes = spawnSync(
       "/usr/bin/plutil",
       ["-convert", "json", "-o", "-", join(appContents, "Info.plist")],
       { cwd: outDir, env: cleanEnv, encoding: "utf8" },
     );
-    const plist = JSON.parse(plistJson) as Record<string, string>;
+    if (plutilRes.error || plutilRes.status !== 0) {
+      throw new BuildError("E_PLUTIL_FAILED", {
+        step: stepReached,
+        exitCode: plutilRes.status,
+        signal: normalizeSignal(plutilRes.signal),
+        errorCategory: "build_failed",
+      });
+    }
+    let plist: Record<string, string>;
+    try {
+      plist = JSON.parse(plutilRes.stdout ?? "") as Record<string, string>;
+    } catch {
+      throw new BuildError("E_PLUTIL_JSON_INVALID", {
+        step: stepReached,
+        errorCategory: "build_failed",
+      });
+    }
     if (
       plist.CFBundleName !== config.vscode.productIdentity.nameLong ||
       plist.CFBundleIdentifier !==
@@ -815,7 +955,7 @@ async function main(): Promise<void> {
       });
     }
     console.log(
-      `[build] step=verify_bundle status=ok bundle_id=${config.vscode.productIdentity.darwinBundleIdentifier} free_gib=${freeGiB(outParent)}`,
+      `[build] step=verify_bundle status=ok variant=${variant} bundle_id=${config.vscode.productIdentity.darwinBundleIdentifier} free_gib=${freeGiB(outParent)}`,
     );
   } catch (err) {
     const isBuildErr = err instanceof BuildError;
@@ -831,13 +971,14 @@ async function main(): Promise<void> {
     const stepElapsedMs = f.elapsedMs ?? null;
 
     console.error(
-      `[build] result=fail step=${step} code=${code} category=${errorCategory} package=${packageName ?? "none"} http_status=${httpStatus ?? "none"} exit_code=${exitCode ?? "none"} signal=${signal ?? "none"} attempts=${attempts}`,
+      `[build] result=fail variant=${variant ?? "none"} step=${step} code=${code} category=${errorCategory} package=${packageName ?? "none"} http_status=${httpStatus ?? "none"} exit_code=${exitCode ?? "none"} signal=${signal ?? "none"} attempts=${attempts}`,
     );
     if (evidenceDir && existsSync(evidenceDir)) {
       try {
         const buildDiagnostics = {
           passed: false,
           phase: "build",
+          variant,
           stepReached: step,
           errorCode: code,
           errorCategory,
@@ -867,7 +1008,14 @@ async function main(): Promise<void> {
   } finally {
     // Clean up ONLY the ripgrep cache directory we created. Never delete outDir or buildHome.
     if (createdRipgrepCacheDir && existsSync(createdRipgrepCacheDir)) {
-      rmSync(createdRipgrepCacheDir, { recursive: true, force: true });
+      try {
+        rmSync(createdRipgrepCacheDir, { recursive: true, force: true });
+      } catch {
+        console.error(
+          "[build] step=cleanup_ripgrep_cache status=fail code=E_CLEANUP_FAILED",
+        );
+        process.exitCode = 1;
+      }
     }
   }
 }

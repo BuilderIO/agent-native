@@ -1,4 +1,4 @@
-name: Temporary signed-out local-model chat check on macOS
+name: Temporary signed-out local-model and stand-in chat check on macOS
 
 on:
   push:
@@ -20,6 +20,10 @@ jobs:
       github.ref == 'refs/heads/steve8708/tmp-agent-workbench-chat'
     runs-on: macos-15
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [stock, patched]
     steps:
       - name: Check runner architecture and disk capacity
         run: |
@@ -36,6 +40,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/tmp-chat-local-model
+            .github/tmp-chat-standin
             mods/vscode/vscode-agent-workbench
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -43,24 +48,119 @@ jobs:
           node-version: "24.22.3"
           package-manager-cache: false
 
-      - name: Build My Code with Agent Workbench patch
+      - name: Build My Code (${{ matrix.variant }})
+        id: build
+        timeout-minutes: 45
         shell: bash
         env:
           # Built-in read-only job token (no repo secrets); passed only to pnpm run electron inside build-mycode.ts.
           GITHUB_TOKEN: ${{ github.token }}
+          VARIANT: ${{ matrix.variant }}
         run: |
           set -euo pipefail
+          cfg=./.github/tmp-chat-local-model/config.json
+          read_cfg() {
+            local val
+            if ! val=$(node -e '
+              const fs = require("node:fs");
+              const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const val = process.argv[2].split(".").reduce((o, k) => (o && typeof o === "object" ? o[k] : undefined), cfg);
+              if (typeof val !== "string" || val.length === 0) process.exit(1);
+              process.stdout.write(val);
+            ' "$cfg" "$1" 2>/dev/null) || [ -z "$val" ]; then
+              echo '{"code":"E_CONFIG_READ_FAILED"}' >&2
+              exit 1
+            fi
+            printf '%s' "$val"
+          }
+          PATCH_PATH=$(read_cfg mod.patchPath)
           node .github/tmp-chat-local-model/build-mycode.ts \
+            --variant "$VARIANT" \
             --out-dir "$RUNNER_TEMP/my-code-build" \
             --build-home "$RUNNER_TEMP/my-code-build-home" \
             --evidence-dir "$RUNNER_TEMP/evidence" \
-            --patch "mods/vscode/vscode-agent-workbench/changes.patch"
+            --patch "$PATCH_PATH"
+
+      - name: Offline chat routing (${{ matrix.variant }})
+        id: offline
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        shell: bash
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          cfg=./.github/tmp-chat-local-model/config.json
+          read_cfg() {
+            local val
+            if ! val=$(node -e '
+              const fs = require("node:fs");
+              const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const val = process.argv[2].split(".").reduce((o, k) => (o && typeof o === "object" ? o[k] : undefined), cfg);
+              if (typeof val !== "string" || val.length === 0) process.exit(1);
+              process.stdout.write(val);
+            ' "$cfg" "$1" 2>/dev/null) || [ -z "$val" ]; then
+              echo '{"code":"E_CONFIG_READ_FAILED"}' >&2
+              exit 1
+            fi
+            printf '%s' "$val"
+          }
+          PATCH_PATH=$(read_cfg mod.patchPath)
+          PATCH_SHA=$(read_cfg mod.patchSha256)
+          sudo -n /usr/bin/env -i GITHUB_ACTIONS=true RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
+            GITHUB_OUTPUT="$GITHUB_OUTPUT" \
+            HOME="$HOME" PATH="$PATH" LANG=en_US.UTF-8 "$(command -v node)" \
+            .github/tmp-chat-standin/offline.mjs "$(id -u)" .github/tmp-chat-standin/run-test.mjs \
+            --variant "$VARIANT" \
+            --vscode-dir "$RUNNER_TEMP/my-code-build" \
+            --patch "$PATCH_PATH" \
+            --sha256 "$PATCH_SHA" \
+            --results "$RUNNER_TEMP/evidence/$VARIANT.json"
 
       - name: Run signed-out Ollama chat test inside Agent Workbench
+        # Runs even if the offline test failed, but never while its firewall rule might still be there.
+        if: >-
+          ${{ !cancelled() && steps.build.outcome == 'success' && matrix.variant == 'patched' &&
+          steps.offline.outputs.network_restored == 'true' }}
+        timeout-minutes: 25
         shell: bash
         run: |
           set -euo pipefail
           unset GITHUB_TOKEN GH_TOKEN
+          node -e '
+            const fs = require("node:fs");
+            const { spawnSync } = require("node:child_process");
+            const target = process.argv[1];
+            if (!target || !fs.existsSync(target)) process.exit(0);
+            const realTarget = fs.realpathSync(target).replace(/\/+$/, "") + "/";
+            const rawTarget = target.replace(/\/+$/, "") + "/";
+            const listPids = () => {
+              const ps = spawnSync("/bin/ps", ["-axo", "pid=,comm="], { encoding: "utf8" });
+              if (ps.status !== 0) return [];
+              const pids = [];
+              for (const line of (ps.stdout || "").split(/\r?\n/)) {
+                const m = line.match(/^\s*(\d+)\s+(.*)$/);
+                if (!m) continue;
+                const pid = Number(m[1]);
+                const cmd = m[2];
+                if (!Number.isInteger(pid) || pid <= 1 || pid === process.pid) continue;
+                if (cmd.startsWith(realTarget) || cmd.startsWith(rawTarget)) pids.push(pid);
+              }
+              return pids;
+            };
+            const first = listPids();
+            for (const pid of first) { try { process.kill(pid, "SIGTERM"); } catch {} }
+            if (first.length > 0) {
+              const end = Date.now() + 3000;
+              while (Date.now() < end && listPids().length > 0) {
+                Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+              }
+              const remaining = listPids();
+              for (const pid of remaining) { try { process.kill(pid, "SIGKILL"); } catch {} }
+              console.log(JSON.stringify({ code: "PRE_OLLAMA_BUILD_PROCS_STOPPED", found: first.length, killed: remaining.length }));
+            }
+          ' "$RUNNER_TEMP/my-code-build" 2>/dev/null || { echo '{"code":"E_PRE_OLLAMA_CLEANUP_FAILED"}' >&2; exit 1; }
           node .github/tmp-chat-local-model/run-test.ts \
             --vscode-dir "$RUNNER_TEMP/my-code-build" \
             --evidence-dir "$RUNNER_TEMP/evidence"
@@ -72,7 +172,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/my-code-build" "$RUNNER_TEMP/my-code-build-home"
 
       - name: Save allowlisted evidence
-        if: always()
+        if: ${{ always() && matrix.variant == 'patched' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: chat-local-model-${{ github.run_attempt }}
@@ -82,3 +182,75 @@ jobs:
             ${{ runner.temp }}/evidence/diagnostics.json
           retention-days: 3
           if-no-files-found: ignore
+
+      - name: Save offline results
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: routing-${{ matrix.variant }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/${{ matrix.variant }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  compare-routing:
+    needs: local-model-chat
+    if: >-
+      !cancelled() &&
+      needs.local-model-chat.result != 'skipped' &&
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/steve8708/tmp-agent-workbench-chat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-chat-local-model
+            .github/tmp-chat-standin
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: routing-*-${{ github.run_attempt }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/routing
+
+      - name: Compare stock vs patched routing and require upstream Mac jobs green
+        shell: bash
+        env:
+          UPSTREAM_RESULT: ${{ needs.local-model-chat.result }}
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          cfg=./.github/tmp-chat-local-model/config.json
+          read_cfg() {
+            local val
+            if ! val=$(node -e '
+              const fs = require("node:fs");
+              const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const val = process.argv[2].split(".").reduce((o, k) => (o && typeof o === "object" ? o[k] : undefined), cfg);
+              if (typeof val !== "string" || val.length === 0) process.exit(1);
+              process.stdout.write(val);
+            ' "$cfg" "$1" 2>/dev/null) || [ -z "$val" ]; then
+              echo '{"code":"E_CONFIG_READ_FAILED"}' >&2
+              exit 1
+            fi
+            printf '%s' "$val"
+          }
+          PATCH_SHA=$(read_cfg mod.patchSha256)
+          compare_status=0
+          node .github/tmp-chat-standin/run-test.mjs --compare \
+            --stock "$RUNNER_TEMP/routing/stock.json" \
+            --patched "$RUNNER_TEMP/routing/patched.json" \
+            --sha256 "$PATCH_SHA" || compare_status=$?
+          if [ "$UPSTREAM_RESULT" != "success" ]; then
+            echo '{"code":"UPSTREAM_MAC_JOB_FAILED","upstreamResult":"'"$UPSTREAM_RESULT"'"}'
+            exit 1
+          fi
+          exit "$compare_status"

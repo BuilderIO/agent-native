@@ -13,7 +13,7 @@ The command builds [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree
 ## What changes
 
 - **Editor.** The dark theme, smaller text, narrower toolbars and hidden activity bar and minimap make room for chat. Files open in permanent tabs and long lines wrap by default.
-- **Chat.** Press **Command+I** to open chat. Select code and press **Command+L** to attach it. Press **Command+K** in the editor to start an inline edit. The mod turns off automatic inclusion of the active editor as chat context by default.
+- **Chat.** Press **Command+I** to open chat. Select code and press **Command+L** to attach it. Press **Command+K** in the editor to start an inline edit. The file you have open appears as a small chip in the message box. In Agent mode, Codex and Claude receive it with your message, as in standard VS Code, unless you click the chip to leave it out.
 - **Agents.** Press **Command+E** to switch windows. The Agents window groups sessions and shows their status. Models that offer reasoning effort can show that choice next to the model name.
 
 The look stays dark even when macOS is light. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
