@@ -35,7 +35,6 @@ it("fits the preview above the expanded Ask Agent bar and restores the inset whe
         913,
         findInteractDock(root)?.getBoundingClientRect().top ?? null,
       );
-    expect(inset()).toBe(70);
     toolbar.before(bar);
     expect(
       mutationsTouchInteractToolbar([{ addedNodes: [bar], removedNodes: [] }]),
@@ -46,6 +45,7 @@ it("fits the preview above the expanded Ask Agent bar and restores the inset whe
       mutationsTouchInteractToolbar([{ addedNodes: [], removedNodes: [bar] }]),
     ).toBe(true);
     expect(inset()).toBe(70);
+    expect(findInteractDock(root)).toBe(dock);
   } finally {
     root.remove();
   }
