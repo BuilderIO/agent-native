@@ -130,7 +130,11 @@ async function invoke(args, first = false) {
     });
     appendFileSync(log, result.output);
     // Everything after this needs another build or counts as a pass, so a refusal ends the run here.
-    if (result.refused) current = "DOWNLOAD_REFUSED";
+    if (result.refused)
+      current =
+        result.cleanup === "gone"
+          ? "DOWNLOAD_REFUSED"
+          : "DOWNLOAD_REFUSED_CLEANUP_UNCERTAIN";
     assert(!result.refused);
     assert.equal(result.status, 0);
     return JSON.parse(result.output);

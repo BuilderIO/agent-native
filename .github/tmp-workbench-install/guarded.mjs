@@ -22,19 +22,41 @@ export function refused(text) {
   return refusals.some((refusal) => refusal.test(plain));
 }
 
-// A step that is just starting can miss the first signal, so repeat it until the group stays empty.
-async function stopGroup(pid) {
-  for (let empty = 0; empty < 5; await delay(50)) {
+// Ends the group that the command started and says whether it is certainly gone. A step that is just starting can miss
+// the first signal, so the signal is repeated while the group is there. Only ESRCH proves that it is gone, and after
+// that nothing is signaled again, because the number could belong to someone else by then.
+export async function stopGroup(pid, { kill = process.kill, ms = 5000 } = {}) {
+  if (!Number.isSafeInteger(pid) || pid <= 1) return "uncertain";
+  const send = (signal) => {
     try {
-      process.kill(-pid, "SIGKILL");
-      empty = 0;
-    } catch {
-      empty++;
+      kill(-pid, signal);
+      return "there";
+    } catch (error) {
+      return error?.code === "ESRCH" ? "gone" : "unknown";
     }
+  };
+  const deadline = Date.now() + ms;
+  let certain = true;
+  while (Date.now() < deadline) {
+    const state = send(0);
+    if (state === "gone") {
+      for (let i = 0; i < 5; i++) {
+        await delay(50);
+        if (send(0) !== "gone") return "uncertain";
+      }
+      return certain ? "gone" : "uncertain";
+    }
+    if (state === "unknown" || send("SIGKILL") === "unknown") certain = false;
+    await delay(50);
   }
+  return "uncertain";
 }
 
-export async function guarded(program, args, { cwd, buildLog, onError }) {
+export async function guarded(
+  program,
+  args,
+  { cwd, buildLog, onError, stop = stopGroup },
+) {
   const child = spawn(program, args, {
     cwd,
     detached: true, // Its own group, so that every build step stops with it.
@@ -42,11 +64,14 @@ export async function guarded(program, args, { cwd, buildLog, onError }) {
   });
   let output = "";
   let errors = "";
-  let stopped = false;
-  let stopping;
+  let cleanup;
+  let refusal;
+  const stopped = new Promise((resolve) => {
+    refusal = resolve;
+  });
   const inspect = () => {
     if (
-      stopped ||
+      cleanup ||
       !(
         refused(output) ||
         refused(errors) ||
@@ -54,8 +79,8 @@ export async function guarded(program, args, { cwd, buildLog, onError }) {
       )
     )
       return;
-    stopped = true;
-    stopping = stopGroup(child.pid);
+    cleanup = stop(child.pid);
+    cleanup.then(refusal);
   };
   child.stdout.on("data", (chunk) => {
     output += chunk;
@@ -68,11 +93,17 @@ export async function guarded(program, args, { cwd, buildLog, onError }) {
   });
   const timer = setInterval(inspect, 200);
   try {
-    const [status] = await once(child, "close");
+    // After a refusal this ends when the bounded stop does, even if the command never closes.
+    const [status] = await Promise.race([
+      once(child, "close"),
+      stopped.then(() => [null]),
+    ]);
     inspect();
-    await stopping;
-    return { status, output, refused: stopped };
+    return { status, output, refused: !!cleanup, cleanup: await cleanup };
   } finally {
     clearInterval(timer);
+    child.stdout.destroy();
+    child.stderr.destroy();
+    child.unref();
   }
 }
