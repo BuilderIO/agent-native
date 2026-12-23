@@ -37,7 +37,7 @@ export const hyperframes: AppGuide = {
   headline: "Can HyperFrames replace After Effects?",
   body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames has a timeline, and you can click a title and change its size or font in a panel. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
   result:
-    "The browser editor exported our one-minute film as a 1080p MP4. Two command-line exports of that film on the same Mac produced identical files.",
+    "The browser editor exported our one-minute film as a 1080p MP4. **In the edition from our Store, both exports we tried in the editor failed on our Mac.** HyperFrames’ command-line tool worked. Two command-line exports of that film on the same Mac produced identical files.",
   snag: "Check the type in a short export. Our title looked heavier in the browser preview than in the finished video. Bundling the font files made this title match.",
   comparison: "Features",
   tradeoff:
