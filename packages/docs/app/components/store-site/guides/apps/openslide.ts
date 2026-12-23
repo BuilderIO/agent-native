@@ -47,7 +47,7 @@ export const openslide: AppGuide = {
   takeaway:
     "**Choose the Store edition** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft. Keep PowerPoint if most of your work starts with a PPTX file.",
   feedback:
-    "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native Store edition. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Store edition. Our other information about that edition comes from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. We grade development after six full months. We count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
+    "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native Store edition. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Store edition. We also pinned a comment to our own sample slide in a local build of the Store edition. The other details about that edition come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. We grade development after six full months. We count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
       "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
@@ -68,17 +68,19 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "Can AI build the whole deck for you?",
-      body: "Yes, in the terminal version. Open Slide’s documentation says you describe a deck and your agent writes it page by page while you watch. After that, you select something and ask for a change, or pin notes to the slides and have the agent work through them all. **We haven’t judged how good its slides are**, and that depends a lot on the agent you connect. **Works well:** Open Slide’s documentation says it uses the Claude Code or Codex login you already have, so it adds no AI bill of its own. If you don’t have one, you’ll need to set it up first. **Falls short:** Your agent can only check how a slide looks if it has a browser tool. Without one, text can run off the page, so look through every slide before you present.",
+      body: "Yes, in the terminal version. Open Slide’s documentation says you describe a deck and your agent writes it page by page while you watch. After that, you select something and ask for a change, or pin notes to the slides and have the agent work through them all. **In the Store edition, we pinned “Add the meeting point” to the title of our sample slide.** The window says “Saved on this Mac”. This edition has no agent panel. We haven’t judged the quality of slides made by an agent. **Works well:** Open Slide’s documentation says it uses the Claude Code or Codex login you already have, so it adds no AI bill of its own. If you don’t have one, you’ll need to set it up first. **Falls short:** Your agent can only check how a slide looks if it has a browser tool. Without one, text can run off the page, so look through every slide before you present.",
       images: [
         {
-          label: "Open Slide",
+          label: "Open Slide · Terminal edition",
           src: "/store-preview/guides/openslide-review/agent-openslide.webp",
           alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
         },
         {
-          label: "Open Slide",
-          src: "/store-preview/guides/openslide-review/comment-openslide.webp",
-          alt: "Open Slide’s comment mode, with three red pins on a slide and a note that says Add the meeting room",
+          label: "Open Slide 2.6.0 · Store edition",
+          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
+          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+          width: 1440,
+          height: 900,
         },
       ],
       credit: [
@@ -93,9 +95,15 @@ export const openslide: AppGuide = {
         },
         " · ",
         {
-          text: "Agent pictures by Open Slide, from a slightly earlier version",
+          text: "Agent panel from an earlier version of Open Slide",
           href: "https://github.com/open-slide/open-slide#readme",
         },
+        ". We made the Coast walk slide and took the screenshot. Photo: ",
+        {
+          text: "Carol M. Highsmith Archive, Library of Congress",
+          href: "https://www.loc.gov/item/2013632217/",
+        },
+        ". Cropped and tinted blue on the slide. No known restrictions on publication.",
       ],
     },
   ],

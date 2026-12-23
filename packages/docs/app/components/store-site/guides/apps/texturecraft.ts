@@ -52,7 +52,7 @@ export const texturecraft: AppGuide = {
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
       caption:
-        "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. Picture by the ArtCraft team from an early version, MIT or Apache 2.0 license.",
+        "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. This early version is shown under the MIT license.",
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },

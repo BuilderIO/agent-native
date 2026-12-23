@@ -27,7 +27,7 @@ export const typora: OriginalGuide = {
       src: "/store-preview/guides/typora/official-typora.webp",
       alt: "Typora with matching files in the sidebar and the search word highlighted in the open document",
       caption:
-        "Typora, searching a folder of notes. This is the maker’s own picture.",
+        "Typora highlights the search term and lists the matching files.",
       source: "https://typora.io/presskit.zip",
     },
   ],

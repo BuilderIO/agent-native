@@ -1,8 +1,10 @@
 import { useState } from "react";
 
+import { pictureCredit } from "./guides/picture-credits";
 import type { Credit } from "./guides/types";
 import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
+import { PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 
 export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
@@ -25,6 +27,7 @@ export function InterfaceGallery({
   const [selected, setSelected] = useState(0);
   const slide = slides.at(selected) ?? slides.at(0);
   if (!slide) return null;
+  const attribution = pictureCredit(slide.src);
   return (
     <figure className="m-0 min-w-0">
       <a
@@ -42,7 +45,8 @@ export function InterfaceGallery({
           height={slide.height}
           className={
             "w-full rounded-xl object-contain " +
-            (slide.width ? "h-auto" : "aspect-[8/5]")
+            (slide.width ? "h-auto" : "aspect-[8/5]") +
+            (attribution?.lightBackground ? " bg-white" : "")
           }
         />
       </a>
@@ -62,7 +66,7 @@ export function InterfaceGallery({
                 alt=""
                 hero={false}
                 referrerPolicy="no-referrer"
-                className="aspect-[5/3] w-16 max-w-full rounded-md object-cover"
+                className="aspect-[5/3] w-16 max-w-full rounded-md object-contain"
               />
             </button>
           ))}
@@ -86,13 +90,20 @@ export function InterfaceGallery({
             <CreditLine {...slide.credit} />
           </span>
         )}
-        {slide.source && !slide.credit && (
-          <>
-            {" "}
-            <a className="underline! underline-offset-4" href={slide.source}>
-              {publisherScreenshot}
-            </a>
-          </>
+        {attribution && attribution.href !== slide.credit?.href ? (
+          <span className="mt-1 block">
+            <PictureCredit src={slide.src} />
+          </span>
+        ) : (
+          slide.source &&
+          !slide.credit && (
+            <>
+              {" "}
+              <a className="underline! underline-offset-4" href={slide.source}>
+                {publisherScreenshot}
+              </a>
+            </>
+          )
         )}
       </figcaption>
     </figure>

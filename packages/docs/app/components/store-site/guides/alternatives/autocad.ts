@@ -15,7 +15,7 @@ export const autocadAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
         alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
         caption:
-          "Autodesk’s picture of AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
+          "AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
         source:
           "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
         width: 1186,
@@ -95,14 +95,12 @@ export const autocadAlternatives: AlternativesGuide = {
       bad: "**The Store edition can’t open DWG.** Ask for a DXF and save a copy before closing the browser tab. CADCraft’s notes say the web app has no autosave.",
       slides: [
         {
-          src: "/store-preview/apps/cadcraft.webp",
-          alt: "An apartment floor plan in CADCraft, with a room schedule and the Properties panel on the right",
+          src: "/store-preview/guides/cadcraft/twin-vent.png",
+          width: 1440,
+          height: 900,
+          alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
           caption:
-            "The plan shows the rooms and their measurements. The table lists each room’s area.",
-          credit: {
-            text: "Image from CADCraft 0.21.0",
-            href: "https://raw.githubusercontent.com/storytold/cadcraft/v0.21.0/docs/images/ui-apartment.png",
-          },
+            "We drew this plate with two vents for CADCraft 0.21.0 on the web. Select a circle to see its center and radius in Properties.",
         },
       ],
       review: {

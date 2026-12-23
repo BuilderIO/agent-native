@@ -9,7 +9,7 @@ export const outlook: OriginalGuide = {
       src: "/store-preview/interfaces/notesui-outlook.webp",
       alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
       caption:
-        "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other. Picture by Microsoft.",
+        "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
       source:
         "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
       width: 1800,

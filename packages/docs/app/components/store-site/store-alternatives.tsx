@@ -511,7 +511,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   zen: "Two articles open side by side with a vertical tab list",
   audacity: "A stereo waveform below the playback and recording controls",
   soundcraft: "Audio clips arranged across color-coded tracks",
-  cadcraft: "A floor plan with room dimensions and drafting tools",
+  cadcraft: "A technical drawing with the Properties panel on the right",
   filmcraft: "A captioned launch video above a multitrack timeline",
   opencode: "A coding session showing the files changed to add task due dates",
   zed: "Source code beside a list of commits and a branch graph",
@@ -867,7 +867,6 @@ export function guideScreens(
     displayName,
     primary,
     highlight,
-    publisher,
     reference,
     decision,
   };
@@ -959,8 +958,7 @@ function AppSections({
   const t = useT();
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
-  const { captures, displayName, highlight, publisher, reference, decision } =
-    screens;
+  const { captures, displayName, highlight, reference, decision } = screens;
   const products = [
     ...originalSection(guide, page, screens),
     ...inPageOrder(guide.slug, [
@@ -1043,6 +1041,10 @@ function AppSections({
           </>
         );
         const own = id === "original" ? grades[0] : graded;
+        const interfaceLink =
+          english && id === "original"
+            ? originalGuide(guide.slug)?.interfaceLink
+            : undefined;
         const actions = (
           <>
             {app && <StoreActions type="app" id={app.id} />}
@@ -1080,12 +1082,6 @@ function AppSections({
               <a href={decision.reference.url} className={link}>
                 {decision.reference.label}
                 <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {english && publisher?.app === displayName(name) && (
-              <a href={publisher.source} className={link}>
-                {article.source}
-                <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
             {!listed && reference && (
@@ -1128,6 +1124,12 @@ function AppSections({
               <p className={body + " mt-3 mb-0"}>
                 <Highlights text={text.intro} />
               </p>
+            )}
+            {interfaceLink && (
+              <a href={interfaceLink.href} className={link}>
+                {interfaceLink.text}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
             )}
             {english && name === firstFeedback && (
               <span id="reports" className="block scroll-mt-32" />

@@ -46,7 +46,7 @@ export const lightroom: OriginalGuide = {
       src: "/store-preview/guides/lightroom/culling-lightroom.webp",
       alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
       caption:
-        "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**. Picture: Adobe.",
+        "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
       source:
         "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
     },
@@ -54,7 +54,7 @@ export const lightroom: OriginalGuide = {
       src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
       alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
       caption:
-        "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.** Picture: Adobe.",
+        "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
       source:
         "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       width: 2000,

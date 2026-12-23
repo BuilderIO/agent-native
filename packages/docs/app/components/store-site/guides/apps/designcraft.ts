@@ -17,10 +17,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft can open an old .indd layout without a subscription. It suits projects you can check page by page and deliver as a PDF.",
   window: {
-    src: "/store-preview/apps/designcraft.webp",
-    width: 1600,
-    height: 1000,
-    alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+    src: "/store-preview/guides/designcraft/coastal-light.png",
+    width: 1440,
+    height: 900,
+    alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
   },
   verdict: {
     intro:
@@ -38,16 +38,12 @@ export const designcraft: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/apps/designcraft.webp",
-      width: 1600,
-      height: 1000,
-      alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+      src: "/store-preview/guides/designcraft/coastal-light.png",
+      width: 1440,
+      height: 900,
+      alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
       caption:
-        "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
-      credit: {
-        text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
-        href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
-      },
+        "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
     },
   ],
   headline: "How does DesignCraft feel next to InDesign?",

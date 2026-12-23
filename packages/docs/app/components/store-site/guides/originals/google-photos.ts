@@ -16,7 +16,7 @@ export const googlePhotos: OriginalGuide = {
       src: "/store-preview/guides/google-photos/home-google-photos.webp",
       alt: "The Google Photos home screen on a phone, with memories above recent photos",
       caption:
-        "Google Photos puts **memories at the top and your newest photos below**. This is Google's own picture.",
+        "Google Photos puts **memories at the top and your newest photos below**.",
       source: "https://www.google.com/photos/about/",
       width: 1800,
       height: 993,
@@ -25,7 +25,7 @@ export const googlePhotos: OriginalGuide = {
       src: "/store-preview/guides/google-photos/documents-google-photos.webp",
       alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
       caption:
-        "Google Photos groups **screenshots, receipts and recipes** under Documents. This is Google's own picture.",
+        "Google Photos groups **screenshots, receipts and recipes** under Documents.",
       source: "https://www.google.com/photos/about/",
       width: 1168,
       height: 1000,
