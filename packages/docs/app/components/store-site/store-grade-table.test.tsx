@@ -544,12 +544,20 @@ it("judges a letter before rounding, and never shows a number above it", () => {
 });
 
 it("grades files from the results file alone", () => {
-  const typora = { label: "Files", total: 20, passed: { Zettlr: 7 } };
+  const typora = {
+    label: "Files",
+    total: 20,
+    passed: { Zettlr: 7, StackEdit: 0 },
+    notes: { Zettlr: "Ten more were close." },
+  };
   expect(fileGrade("typora", "Zettlr", { typora })).toEqual({
     passed: 7,
     total: 20,
     label: "Files",
+    note: "Ten more were close.",
   });
+  // None is a result too, not a missing one.
+  expect(fileGrade("typora", "StackEdit", { typora })?.passed).toBe(0);
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
   // A result only counts on the guide it was tested for.
   expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);

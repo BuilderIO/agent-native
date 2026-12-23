@@ -612,10 +612,11 @@ export function gradePanels({
               .replace("{{total}}", String(compatibility.total))
           : (files?.standard ??
             about(product.id ? copy.noFiles : copy.reference, product))}
-        {compatibility?.total && tested
-          ? " " + copy.tested.replace("{{format}}", tested)
-          : null}
-        {compatibility?.note && " " + compatibility.note}
+        {compatibility?.note
+          ? " " + compatibility.note
+          : compatibility?.total && tested
+            ? " " + copy.tested.replace("{{format}}", tested)
+            : null}
       </p>
     ),
     Performance: (

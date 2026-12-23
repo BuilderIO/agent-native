@@ -47,7 +47,13 @@ const results = new Map<string, FileResult>([
 type FileResults = Partial<
   Record<
     string,
-    { label: string; total: number; passed: Partial<Record<string, number>> }
+    {
+      label: string;
+      total: number;
+      passed: Partial<Record<string, number>>;
+      /** What the count leaves out for one app. */
+      notes?: Partial<Record<string, string>>;
+    }
   >
 >;
 /**
@@ -63,7 +69,7 @@ export function fileGrade(
   const test = tests[slug];
   const passed = test?.passed[app];
   return test && passed !== undefined
-    ? { passed, total: test.total, label: test.label }
+    ? { passed, total: test.total, label: test.label, note: test.notes?.[app] }
     : undefined;
 }
 
