@@ -209,7 +209,9 @@ export const excel: GuideData = {
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
       runs: speed.runs.map(({ app, tasks }) => ({
         app,
-        tasks: tasks.filter(({ task }) => task === opening),
+        tasks: tasks
+          .filter(({ task }) => task === opening)
+          .map((entry) => ({ ...entry, task: opening + " (not graded)" })),
       })),
       images: [],
     },
