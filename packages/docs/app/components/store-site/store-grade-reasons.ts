@@ -1,0 +1,46 @@
+import type { GradeValue, ProductGrades } from "./store-scoring";
+
+export type GradeReason = {
+  status:
+    | "Not tested"
+    | "Can't test yet"
+    | "Doesn't apply"
+    | "Too few reports"
+    | "New"
+    | "No dated releases"
+    | "No public record"
+    | "No longer available";
+  sentence?: string;
+};
+export type GradeReasons = Partial<
+  Record<
+    | "Overall"
+    | "Features"
+    | "Compatibility"
+    | "Performance"
+    | "User feedback"
+    | "Development",
+    GradeReason & { sentence: string }
+  >
+>;
+
+// A later grade supersedes the explanation without waiting for a copy edit.
+export function missingReason(
+  grade: keyof GradeReasons,
+  cell: GradeValue,
+  product: ProductGrades,
+  reasons: GradeReasons,
+): GradeReason | undefined {
+  if (cell.value != null) return;
+  if (grade === "User feedback" && cell.gap === "split") return;
+  if (reasons[grade]) return reasons[grade];
+  if (cell.gone) return { status: "No longer available" };
+  if (cell.applies === false) return { status: "Doesn't apply" };
+  if (grade === "Compatibility" && product.pending?.why?.Compatibility)
+    return { status: "Can't test yet" };
+  if (grade === "User feedback") {
+    if (cell.gap === "few" || cell.count) return { status: "Too few reports" };
+  }
+  if (grade === "Development") return { status: "No public record" };
+  return { status: "Not tested" };
+}

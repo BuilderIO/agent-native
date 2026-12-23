@@ -4,12 +4,18 @@ import type { FeedbackCount, FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import {
   borderline,
+  gradeStatusLabel,
   display,
   letterGrade,
   rangeText,
   setsTheStandard,
   type ScoreRange,
 } from "./store-grade";
+import {
+  missingReason,
+  type GradeReason,
+  type GradeReasons,
+} from "./store-grade-reasons";
 import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof guideScores>["rows"];
@@ -282,6 +288,7 @@ export const rankingFields = ({
   );
 
 export type OriginalScores = {
+  reasons?: GradeReasons | undefined;
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
   feedbackSource?: string | undefined;
@@ -298,6 +305,7 @@ export type OriginalScores = {
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  reason?: GradeReason | undefined;
   sourceNote?: string | undefined;
   value: number | null | undefined;
   applies?: boolean;
@@ -321,6 +329,7 @@ export type Pending = {
   hold?: Hold | undefined;
 };
 export type ProductGrades = {
+  overallReason?: GradeReason | undefined;
   name?: string | undefined;
   overall: number | null;
   /** Unset once every grade that counts is in. */
@@ -329,7 +338,7 @@ export type ProductGrades = {
   /** The app the others are compared with. */
   original?: boolean | undefined;
 };
-export const gradeColumns = [
+export const gradeColumns: (keyof GradeReasons)[] = [
   "Overall",
   "Features",
   "Compatibility",
@@ -337,6 +346,27 @@ export const gradeColumns = [
   "User feedback",
   "Development",
 ];
+
+function explain(
+  product: ProductGrades,
+  reasons: GradeReasons = {},
+): ProductGrades {
+  return {
+    ...product,
+    overallReason: missingReason(
+      "Overall",
+      overallValue(product),
+      product,
+      reasons,
+    ),
+    cells: product.cells.map((cell, i) => {
+      const grade = gradeColumns[i + 1];
+      return grade && cell.value == null
+        ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
+        : cell;
+    }),
+  };
+}
 
 const pendingFor = (
   { complete, waiting, hold }: ReturnType<typeof overallGrade>,
@@ -360,25 +390,28 @@ export function originalValues(
   const result = overallGrade(values, weights, {
     compares: scores?.compares ?? true,
   });
-  return {
-    name: scores?.name,
-    original: true,
-    overall: result.score,
-    // A product nobody can get any more isn’t waiting for grades.
-    pending: gone ? undefined : pendingFor(result),
-    cells: [
-      { value: values[0], gone },
-      { value: files, applies: scores?.compares ?? true, standard },
-      { value: scores?.performance, range: scores?.performanceRange, gone },
-      {
-        value: scores?.feedback,
-        gap: scores?.feedbackGap,
-        count: scores?.feedbackCount,
-        sourceNote: scores?.feedbackSource,
-      },
-      { value: values[3], gone },
-    ],
-  };
+  return explain(
+    {
+      name: scores?.name,
+      original: true,
+      overall: result.score,
+      // A product nobody can get any more isn’t waiting for grades.
+      pending: gone ? undefined : pendingFor(result),
+      cells: [
+        { value: values[0], gone },
+        { value: files, applies: scores?.compares ?? true, standard },
+        { value: scores?.performance, range: scores?.performanceRange, gone },
+        {
+          value: scores?.feedback,
+          gap: scores?.feedbackGap,
+          count: scores?.feedbackCount,
+          sourceNote: scores?.feedbackSource,
+        },
+        { value: values[3], gone },
+      ],
+    },
+    scores?.reasons,
+  );
 }
 
 /** An app outside the feature table has no result, but can have a release history. */
@@ -388,25 +421,28 @@ export function appValues(
 ): ProductGrades {
   const [features, files, speed, project = releases, feedback] =
     result?.values ?? [];
-  return {
-    name: result?.app,
-    overall: result?.score ?? null,
-    pending: result
-      ? pendingFor(result, result.whyMissing)
-      : { waiting: ["Features"], hold: "features" },
-    cells: [
-      { value: features },
-      { value: files, applies: result?.compares ?? true },
-      { value: speed, range: result?.performanceRange },
-      {
-        value: feedback,
-        gap: result?.feedbackGap,
-        count: result?.feedbackCount,
-        sourceNote: result?.feedbackSource,
-      },
-      { value: project },
-    ],
-  };
+  return explain(
+    {
+      name: result?.app,
+      overall: result?.score ?? null,
+      pending: result
+        ? pendingFor(result, result.whyMissing)
+        : { waiting: ["Features"], hold: "features" },
+      cells: [
+        { value: features },
+        { value: files, applies: result?.compares ?? true },
+        { value: speed, range: result?.performanceRange },
+        {
+          value: feedback,
+          gap: result?.feedbackGap,
+          count: result?.feedbackCount,
+          sourceNote: result?.feedbackSource,
+        },
+        { value: project },
+      ],
+    },
+    result?.reasons,
+  );
 }
 
 const listed = (names: readonly string[]) =>
@@ -522,12 +558,14 @@ export function pendingText({ waiting, why, hold }: Pending, name: string) {
 
 /** The Overall cell. The other cells come as they are. */
 export function overallValue({
+  overallReason,
   overall,
   pending,
   cells,
 }: ProductGrades): GradeValue {
   return {
     value: overall,
+    reason: overallReason,
     soFar: overall !== null && Boolean(pending),
     testing: pending?.hold === "testing",
     gone: cells.at(0)?.gone,
@@ -545,39 +583,46 @@ const hasResult = (cell?: {
   count?: GradeValue["count"];
 }) => cell?.value != null || cell?.count !== undefined;
 
-/**
- * Says why a page with one alternative leaves User feedback out when only the
- * original has that grade.
- */
-export function feedbackNote(products: ProductGrades[]) {
-  const feedback = ({ cells }: ProductGrades) =>
-    cells.at(gradeColumns.indexOf("User feedback") - 1);
-  const others = products.filter(({ original }) => !original);
-  const app = others.at(0);
-  const original = products.find((product) => product.original);
-  if (!app?.name || others.length > 1 || !original) return;
-  const own = feedback(app);
-  if (!own || hasResult(own) || !hasResult(feedback(original))) return;
-  if (own.gap === "few")
-    return `${app.name} doesn’t have enough user reports for a grade.`;
-  if (own.gap === "unsearched")
-    return `We’re still collecting user reports for ${app.name}.`;
+/** Group identical explanations within a grade, including hidden columns. */
+function gradeReasons(products: ProductGrades[]) {
+  return gradeColumns.flatMap((grade, i) => {
+    const groups = new Map<string, string[]>();
+    for (const product of products) {
+      const item = everyGrade(product)[i];
+      if (!item || item.value != null || !product.name) continue;
+      const sentence =
+        item.gap === "split" ? item.count?.reason : item.reason?.sentence;
+      if (!sentence) continue;
+      const names = groups.get(sentence) ?? [];
+      names.push(product.name);
+      groups.set(sentence, names);
+    }
+    return [...groups].map(([sentence, names]) => ({
+      label:
+        names.length === products.length
+          ? grade
+          : grade + " (" + listed(names) + ")",
+      sentence,
+    }));
+  });
+}
+
+export function gradeNotesMarkdown({
+  reasons,
+  note,
+}: ReturnType<typeof gradeCoverage>) {
+  return [
+    ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
+    note,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /** These columns stay while they’re empty. Every app is due both grades. */
 const alwaysShown = ["Features", "Development"];
 /** The original’s own grade is enough to show these. */
 const withOriginal = ["Overall", "User feedback"];
-
-/** Says why the apps without a score have none, one sentence per reason. */
-function heldBack(products: ProductGrades[]) {
-  return (["features", "testing", "own"] as const).flatMap((reason) => {
-    const names = products.flatMap(({ name, pending }) =>
-      name && pending?.hold === reason ? [name] : [],
-    );
-    return names.length ? [holdNotes[reason](names)] : [];
-  });
-}
 
 /**
  * Which grades a page shows. Overall comes with the first app that has a score,
@@ -608,39 +653,42 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       ungraded: i > 0 && applies && !graded && !(shown && some),
     };
   });
-  const reports = feedbackNote(products);
-  const missing = columns.filter(
-    ({ ungraded, label }) =>
-      ungraded && !(reports && label === "User feedback"),
-  );
-  const names = (leadOnly: boolean) =>
-    missing.flatMap((column) =>
-      column.leadOnly === leadOnly ? [column.label] : [],
-    );
-  const [nobody, alone] = [names(false), names(true)];
+  const alone = columns
+    .filter((column) => column.ungraded && column.leadOnly)
+    .map((column) => column.label);
   const shown = columns.map((column) => column.shown);
   const notes = [
-    nobody.length ? waitingFor(nobody) : undefined,
     alone.length
       ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
       : undefined,
-    reports,
     shown[0]
       ? notCountedText(
           columns.flatMap((column) => (column.shown ? [column.label] : [])),
           left,
         )
       : undefined,
+    ...(["features", "testing", "own"] as const).flatMap((hold) => {
+      const names = products.flatMap(({ name, pending, overallReason }) =>
+        name && pending?.hold === hold && !overallReason?.sentence
+          ? [name]
+          : [],
+      );
+      return names.length ? [holdNotes[hold](names)] : [];
+    }),
     products.some((product) => overallValue(product).soFar)
       ? soFarNote
       : undefined,
-    ...heldBack(products),
   ];
-  return { shown, note: notes.filter(Boolean).join(" ") || undefined };
+  return {
+    shown,
+    reasons: gradeReasons(products),
+    note: notes.filter(Boolean).join(" ") || undefined,
+  };
 }
 
 export const inTest = "File test in progress";
 export function gradeText({
+  reason,
   value,
   applies,
   gone,
@@ -650,6 +698,10 @@ export function gradeText({
   range,
   count,
 }: GradeValue) {
+  if (value == null && reason)
+    return [gradeStatusLabel(reason.status), count && countText(count)]
+      .filter(Boolean)
+      .join(" · ");
   if (value != null && soFar) return display(value) + "/100 so far";
   return value == null
     ? gone

@@ -14,6 +14,7 @@ import { PreviewGrades } from "./store-grade-preview";
 import { GradeTable, originalGrades } from "./store-grade-table";
 import {
   gradeCoverage,
+  gradeNotesMarkdown,
   gradesMarkdown,
   gradeText,
   originalValues,
@@ -57,13 +58,23 @@ const split: Counts[] = [
 ];
 const few = "A grade needs 40 reports.";
 
+// oracle-change: Ungraded feedback keeps the count beside the reason label.
 it.each([
-  { counts: [[12, 2, 5]], cell: "Not yet graded" },
-  { counts: [[12, 2, 6]], cell: "12 of 20 positive", reason: few },
-  { counts: [[20, 9, 10]], cell: "20 of 39 positive", reason: few },
+  { counts: [[12, 2, 5]], cell: "Too few reports" },
+  {
+    counts: [[12, 2, 6]],
+    cell: "Too few reports · 12 of 20 positive",
+    reason: few,
+  },
+  {
+    counts: [[20, 9, 10]],
+    cell: "Too few reports · 20 of 39 positive",
+    reason: few,
+  },
   { counts: [[20, 10, 10]], cell: "C · 62.5/100" },
   {
     counts: split,
+    // oracle-change: A checked disagreement shows the count alone and explains it below the table.
     cell: "46 of 74 positive",
     reason: "The sources disagree too much for a grade.",
   },
@@ -74,8 +85,15 @@ it.each([
     const values = originalValues(scores(item));
     expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
     expect(values.cells.at(3)?.count?.reason).toBe(reason);
-    const { shown } = gradeCoverage([values]);
-    expect(shown[4]).toBe(cell !== "Not yet graded");
+    const coverage = gradeCoverage([values]);
+    const { shown } = coverage;
+    if (counts === split) {
+      expect(values.cells.at(3)?.reason).toBeUndefined();
+      expect(gradeNotesMarkdown(coverage)).toContain(
+        "**User feedback:** The sources disagree too much for a grade.",
+      );
+    }
+    expect(shown[4]).toBe(cell !== "Too few reports");
     expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
       "- User feedback · " + cell,
     );
