@@ -11,11 +11,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       "Google Calendar is the shared calendar many families and offices already use, free with any Google account.",
     slides: [
       {
-        src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-        alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-        caption: "A month in Google Calendar, showing public holidays.",
-      },
-      {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
         caption:
@@ -96,16 +91,14 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Calendar is made to work with the Google Calendar you already have. You can add events, drag them to a new time and share a booking link. There’s an older, open-source Calendar app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with a packed work calendar.",
+          "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version.",
         good: [
-          "**Nothing has to move.** It works with the calendars in your Google account, so there’s nothing to export first.",
+          "**Keep your Google Calendar.** Our Store listing says Agent-Native Calendar syncs changes with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**The booking page hides times already taken on your main calendar.** You can also ask for a day’s notice, set an end date or make a link that works only once.",
+          "**Guests can pick a time.** Our Store listing says they can choose from your bookable hours.",
         ],
         bad: [
-          "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
-          "**Tell guests to keep their booking page open or save its link.** That’s where they cancel, and we got no email with it. They can’t change the time there. Deleting the event yourself doesn’t cancel the booking either.",
-          "**Its booking page is basic.** It asks guests only for a name and email, and we found no way to take payment. Google’s free booking page lets you add your own questions.",
+          "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
         ],
         questions: [
           {
