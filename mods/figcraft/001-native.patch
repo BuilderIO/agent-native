@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..a94df5a
 --- /dev/null
 +++ b/apps/figcraft-web/agent-native.js
-@@ -0,0 +1,442 @@
+@@ -0,0 +1,453 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -51,7 +51,8 @@ index 0000000..a94df5a
 +    if (key) lastSnapshot = key;
 +    canvas = key;
 +    target = key && inView && document.visibilityState === "visible" ? crypto.randomUUID() : null;
-+    connection?.postMessage({ type: "canvas", target, sameSnapshot });
++    const [, , documentId, page] = key.split(":");
++    connection?.postMessage({ type: "canvas", target, sameSnapshot, documentId, page });
 +  }
 +  function current(request) {
 +    return target && request.target === target && Number.isSafeInteger(request.expires) &&
@@ -192,7 +193,7 @@ index 0000000..a94df5a
 +        .map(([, text]) => text)
 +        .join("\n\n");
 +    },
-+    comment(name, doc, thread, prompt, page) {
++    comment(name, doc, thread, prompt, page, x, y) {
 +      const target = assistants().find((a) => a.name === name);
 +      if (!target) return;
 +      const source = pinKey(doc, page, thread);
@@ -211,11 +212,15 @@ index 0000000..a94df5a
 +      }
 +      deliveries.set(deliveryId, { key, doc, page, thread, name, posted, frame, generation: colorVariantsGeneration });
 +      replies.set(key, name + " · Sending…");
-+      void api.mention({ handle: target.handle, source, deliveryId, prompt }).then((ok) => {
++      // The post changes the snapshot. Publish this frame's canvas and selection first.
++      queueMicrotask(() => api.mention({
++        handle: target.handle, source, deliveryId, prompt,
++        pin: { documentId: doc, page, x, y },
++      }).then((ok) => {
 +        if (!deliveries.has(deliveryId)) return;
 +        replies.set(key, ok ? name + " · Thinking…" : "Couldn't reach " + name);
 +        if (!ok) deliveries.delete(deliveryId);
-+      });
++      }));
 +    },
 +    colorVariantsEnabled: () => !!connection && mods.colorVariants,
 +    photoCopyEnabled: () => !!connection && mods.photoCopy,
@@ -320,8 +325,8 @@ index 0000000..a94df5a
 +      if (data.type === "readElements") {
 +        const reply = (ok, body) => port.postMessage({ type: "editResult", id: data.id, ok, data: body });
 +        if (!current(data) || !window.figcraft?.request) return reply(false);
-+        // Every node on every page with its own size, so clipped and off-screen objects are exact.
-+        window.figcraft.request("document.inspect", { depth: 16, allPages: true, fields: ["name","type","absoluteBounds","x","y","width","height","clip"] }).then((doc) => {
++        // Keep pin reads on their original page. Ordinary side chats can inspect every page.
++        window.figcraft.request("document.inspect", { depth: 16, allPages: !data.pinned, fields: ["name","type","absoluteBounds","x","y","width","height","clip"] }).then((doc) => {
 +          if (!current(data) || !Array.isArray(doc?.pages)) return reply(false);
 +          let truncated = !!doc.truncated;
 +          const selected = new Set((doc.selection ?? []).map(String));
@@ -362,7 +367,13 @@ index 0000000..a94df5a
 +        // Only a live original post can receive a native reply. Loading or undoing never sends.
 +        return run("comment.list", { page }).then(async ({ comments }) => {
 +          const root = comments.find(c => String(c.id) === thread);
-+          if (!root || ![root, ...root.replies].some(m => m.text === posted)) return;
++          if (!root || ![root, ...root.replies].some(m => m.text === posted)) return replies.delete(key);
++          // Keep the design edit at the top of native Undo.
++          if (data.edited) {
++            replies.set(key, name + " · " + data.text);
++            wake?.();
++            return;
++          }
 +          await run("comment.reply", {
 +            id: Number(thread),
 +            author: name + " (assistant)",
@@ -370,7 +381,7 @@ index 0000000..a94df5a
 +          });
 +          const colors = mods.colorVariants && delivery.generation === colorVariantsGeneration && data.text.match(/#[0-9a-f]{6}\b/gi);
 +          if (frame && colors?.length === 1) suggestions.set(frame, colors[0]);
-+        }).then(() => replies.delete(key), () => replies.set(key, name + " · " + data.text));
++        }).then(() => { if (!data.edited) replies.delete(key); }, () => replies.set(key, name + " · " + data.text));
 +      }
 +      if (data.type === "result") {
 +        pending.get(data.id)?.(data.ok === true);
@@ -486,7 +497,7 @@ index b741a54..3329aa7 100644
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = names)]
 +    fn assistant_names_json() -> String;
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = comment)]
-+    fn notify_assistant(name: &str, doc: &str, thread: &str, text: &str, page: &str);
++    fn notify_assistant(name: &str, doc: &str, thread: &str, text: &str, page: &str, x: f64, y: f64);
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = selected)]
 +    fn report_selection(data: &str);
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = response)]
@@ -760,8 +771,8 @@ index b741a54..3329aa7 100644
      }
 +    fn assistant_response(&self, doc: u64, thread: u64, page: u64) -> String { response(&doc.to_string(), &thread.to_string(), &page.to_string()) }
 +    fn assistant_names(&self) -> Vec<String> { serde_json::from_str(&assistant_names_json()).unwrap_or_default() }
-+    fn mention_assistant(&self, name: &str, doc: u64, thread: u64, text: &str, page: u64) {
-+        notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string());
++    fn mention_assistant(&self, name: &str, doc: u64, thread: u64, text: &str, page: u64, at: (f64, f64)) {
++        notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string(), at.0, at.1);
 +    }
 +    fn color_variants_enabled(&self) -> bool { color_variants_enabled() }
 +    fn photo_copy_enabled(&self) -> bool { photo_copy_enabled() }
@@ -812,7 +823,7 @@ index 527de58..922214a 100644
 +    let ranges = mention_ranges(text, &refs);
 +    for name in names.iter().filter(|n| !people.iter().any(|p| p.eq_ignore_ascii_case(n))) {
 +        if ranges.iter().any(|r| text[r.clone()].trim_start_matches('@').eq_ignore_ascii_case(name)) {
-+            app.services.mention_assistant(name, ds.uid, id, text, pin.page.0);
++            app.services.mention_assistant(name, ds.uid, id, text, pin.page.0, pin.position(&ds.doc));
 +        }
 +    }
 +}
@@ -931,7 +942,7 @@ index f0defc5..4a53d0d 100644
      }
 +    fn assistant_response(&self, _doc: u64, _thread: u64, _page: u64) -> String { String::new() }
 +    fn assistant_names(&self) -> Vec<String> { Vec::new() }
-+    fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64) {}
++    fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64, _at: (f64, f64)) {}
 +    fn color_variants_enabled(&self) -> bool { false }
 +    fn photo_copy_enabled(&self) -> bool { false }
 +    fn preview_layout(&self, _doc: u64, _id: u64) {}
