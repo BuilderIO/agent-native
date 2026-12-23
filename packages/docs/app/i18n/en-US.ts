@@ -1366,8 +1366,7 @@ const enUS = {
   homepage: {
     hero: {
       title: "The framework for apps that adapt to every user",
-      bodyLine1:
-        "People can change your app with mods, so it fits the way they work.",
+      bodyLine1: "People can make any part of your app their own with mods.",
       bodyLine2: "Bring your own LLM. Deploy anywhere.",
       tryAnApp: "Try an app",
     },
@@ -1375,20 +1374,21 @@ const enUS = {
       copyCommand: "Copy install command",
     },
     mods: {
-      title: "Made for modding",
-      body: "Share your app’s code, and people can have their coding agent change their copy. Each change can be saved as a mod to add, undo or pass on.",
+      title: "Personalize anything with mods",
+      body: "With your code, people can make any part their own.",
       link: "How to make a mod",
-      ask: {
-        title: "Ask for a change",
-        body: "Describe it to your coding agent. Every new app comes with guides that show it how.",
+      versions: {
+        original: "The original calendar app",
+        family: "Made for a family",
+        freelancer: "Made for a freelancer",
+        day: "Made for one day at a time",
       },
-      separate: {
-        title: "Keep each change separate",
-        body: "A mod stays apart from your app’s original code. Stack a few, or remove one and keep the rest.",
-      },
-      once: {
-        title: "Change it in one place",
-        body: "Add one action, and a button, the agent and other tools can all use it.",
+      parts: {
+        title: "Four mods on one app",
+        panel: "Chores list",
+        layout: "Days as cards",
+        button: "Print button",
+        look: "Paper colors",
       },
     },
     actions: {
