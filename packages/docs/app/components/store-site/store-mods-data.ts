@@ -9,6 +9,12 @@ import {
 
 export function modVideo(mod: Mod): StoreClip | undefined {
   const clips: Record<string, StoreClip> = videos;
+  if (mod.id === "photocraft-darkroom")
+    return {
+      src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
+      width: 1280,
+      height: 720,
+    };
   return clips[mod.id];
 }
 
@@ -66,7 +72,7 @@ export const mods = [
   { id: "excalidraw-dark", app: "excalidraw", width: 2880, height: 1800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
-  { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
+  { id: "photocraft-darkroom", app: "photocraft", width: 1280, height: 720 },
   { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
   { id: "appflowy-assistant", app: "appflowy", width: 1680, height: 1268 },
   { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
@@ -824,6 +830,8 @@ export function modPicture(name: string) {
 }
 
 export function modImage(mod: Mod) {
+  if (mod.id === "photocraft-darkroom")
+    return "/store-preview/mods/photocraft-darkroom.webp?v=fed0b251c0";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";

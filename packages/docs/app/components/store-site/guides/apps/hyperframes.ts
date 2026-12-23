@@ -38,6 +38,9 @@ export const hyperframes: AppGuide = {
   studies: {},
   method: [
     [
+      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We checked HyperFrames features against its documentation and source code.",
     ],
   ],

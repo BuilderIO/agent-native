@@ -10,10 +10,4 @@ export const audacityHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=49549562",
   },
-  {
-    kind: "bad",
-    text: "I hope aup4 is smaller than aup3, because my number one headache with Audacity is file size bloat. Otherwise I love it!",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=49549764",
-  },
 ];

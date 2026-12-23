@@ -4923,7 +4923,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We left speed ungraded because Midjourney’s terms prohibit the automated input we use for timing.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We don't have a paid Midjourney plan, so we couldn't compare their speed.",
       source: "dev/README.md",
       runs: [],
       images: [
@@ -5900,11 +5900,11 @@ const reports: Partial<Record<string, Report>> = {
           name: "Develop camera RAW",
           id: "develop-camera-raw",
           values: ["verified", "verified", "partial", "verified"],
-          note: "PhotoCraft develops most camera RAW files, including DNG, CR2, NEF and ARW. Canon CR3 files open from their embedded preview only, so sensor detail is not available for those.",
+          note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/mac",
             "https://github.com/robbietilton/Compositor#readme",
-            "https://github.com/storytold/photocraft/blob/v0.24.6/docs/gaps.md",
+            "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
             "https://github.com/storytold/lightcraft#readme",
           ],
         },

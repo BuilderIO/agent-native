@@ -72,6 +72,12 @@ mailspring-smart-followups.webp
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
 
+photocraft-darkroom.mp4
+photocraft-darkroom.webp
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is the first frame of the saturation adjustment.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+  Unsplash License, https://unsplash.com/license
+
 photocraft-darkroom-before.webp
 photocraft-darkroom-after.webp
   The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.

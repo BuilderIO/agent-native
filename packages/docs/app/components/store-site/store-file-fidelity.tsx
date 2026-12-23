@@ -235,8 +235,11 @@ const gradePsds = (app: "photocraft" | "compositor") => ({
 export const psdGrade = gradePsds("photocraft");
 export const compositorPsdGrade = gradePsds("compositor");
 // i18n-ignore: English benchmark edition.
-export const compositorPsdNote =
+export const compositorPsdDetail =
   "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
+/** Shown wherever either app’s letter is. */
+// i18n-ignore: English benchmark edition.
+export const psdNote = `Graded on ${psdGrade.total} small sample files from an open-source test set. They show whether individual Photoshop features look right, not how large real projects open.`;
 
 function PixelBenchmark() {
   return (
@@ -469,10 +472,13 @@ const article = {
     "We also tried a layered photo of the Omega Nebula in both Mac apps. This example is separate from the 22 graded files.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
-    compositorPsdNote,
+    compositorPsdDetail +
+    " " +
+    psdNote,
   // i18n-ignore: English review only.
   soloGrade:
-    "Most of our sample files came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
+    psdNote +
+    " Most came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
   soloHandoff:
     "Going the other way works too. All 26 PSDs we saved in PhotoCraft’s Mac app opened in Photoshop with their layers. We only added an empty layer, so this doesn’t test changing a mask, text or a filter. If a brand color has to match exactly, proof it against the original before you send it.",
   handoff: "Results in both Mac apps",

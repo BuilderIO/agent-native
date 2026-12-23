@@ -57,7 +57,7 @@ export const compositor: AppGuide = {
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {
     heading: "Sharing files with Photoshop",
-    body: "**Check every PSD you bring in or send back.** More than half of the samples we scored looked wrong in Compositor or after we sent them back to Photoshop. Even a file that looked right could lose a color adjustment or turn a shape into pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nWe added only an empty layer to the samples, so check your own edits too. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
+    body: "**Check every PSD you bring in or send back.** More than half of the samples we scored looked wrong in Compositor or after we sent them back to Photoshop. Even a file that looked right could lose a color adjustment or turn a shape into pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nWe graded Compositor on 22 small sample files from an open-source test set. They show whether individual Photoshop features look right, not how large real projects open. We added only an empty layer to them, so check your own edits too. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -75,6 +75,9 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   method: [
+    [
+      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
     [
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project. The interface pictures also show 1.9.5. We kept the earlier pictures of the space photo and city name because 2.1.1 had the same problems.",
     ],

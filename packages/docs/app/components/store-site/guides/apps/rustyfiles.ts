@@ -281,7 +281,7 @@ export const rustyfiles: AppGuide = {
       miss: "**A search they can trust, and simple things kept simple.**",
       quotes: [
         {
-          text: "the best way to manage and explore files",
+          text: "Finder does have Miller columns, which to me is the best way to manage and explore files.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46040004",
         },
@@ -296,7 +296,7 @@ export const rustyfiles: AppGuide = {
           href: "https://news.ycombinator.com/item?id=48382281",
         },
         {
-          text: "can right-click on a folder and create a folder inside that folder",
+          text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45260959",
         },

@@ -37,10 +37,7 @@ function missingFiles(images: string[]) {
   return images.filter(
     (image) =>
       !existsSync(
-        resolve(
-          import.meta.dirname,
-          "../../../public" + image.replace(/\?v=.*/, ""),
-        ),
+        resolve(import.meta.dirname, "../../../public" + image.split("?")[0]),
       ),
   );
 }
@@ -95,6 +92,39 @@ it.each(mods.filter(hasModDetail))(
     );
   },
 );
+
+it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
+  const mod = findMod("photocraft-darkroom");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const detail = modDetail(mod);
+  assert(detail);
+  const videos = container.querySelectorAll("article video");
+  expect(videos).toHaveLength(1);
+  expect(
+    container.querySelectorAll(`img[src="${detail.screenshot}"]`),
+  ).toHaveLength(1);
+  const player = videos[0]?.parentElement;
+  expect(player?.querySelector("a")?.getAttribute("href")).toBe(
+    detail.screenshot,
+  );
+  expect(player?.querySelector("button")).toBeTruthy();
+  expect(player?.querySelector("a button")).toBeNull();
+  const poster = `img[src="${detail.screenshot}"]`;
+  expect(player?.querySelector(poster)?.getAttribute("loading")).toBe("eager");
+
+  const tile = render(
+    <MemoryRouter>
+      <ModPromoGrid list={[mod]} />
+    </MemoryRouter>,
+  );
+  expect(tile.container.querySelector(poster)?.getAttribute("loading")).toBe(
+    "lazy",
+  );
+});
 
 const galleries = mods.flatMap((mod) => {
   const detail = modDetail(mod);

@@ -116,6 +116,9 @@ export const kdenlive: AppGuide = {
   studies: {},
   method: [
     [
+      "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. In Kdenlive we’ve seen the color wheels and scopes, the captions track and finished timelines on a Mac. We haven’t tried its speech captions, Object Mask, multicam or backups ourselves.",
     ],
     [
