@@ -2151,6 +2151,7 @@ describe("createAgentKitProtocolAdapter", () => {
               approval: {
                 approvalKey: "send-large-data:approved",
                 askId,
+                label: "Review the exact shared change before saving.",
               },
             },
             {
@@ -2189,6 +2190,7 @@ describe("createAgentKitProtocolAdapter", () => {
               input: { payload: "large" },
               approvalKey: askId,
               approvalAskId: askId,
+              approvalLabel: "Review the exact shared change before saving.",
             },
           },
           {
@@ -2242,6 +2244,7 @@ describe("createAgentKitProtocolAdapter", () => {
               input: {},
               approval: {
                 approvalKey: rawKey,
+                label: "private approval preview sentinel",
                 ...(scenario.askId ? { askId: scenario.askId } : {}),
               },
               ...(scenario.privatePart
@@ -2274,7 +2277,11 @@ describe("createAgentKitProtocolAdapter", () => {
     );
     expect(callPart).not.toHaveProperty("data.approvalKey");
     expect(callPart).not.toHaveProperty("data.approvalAskId");
+    expect(callPart).not.toHaveProperty("data.approvalLabel");
     expect(JSON.stringify(callPart)).not.toContain(rawKey);
+    expect(JSON.stringify(callPart)).not.toContain(
+      "private approval preview sentinel",
+    );
   });
 
   it("keeps ask-ID approval history within the protocol event budget", async () => {
@@ -3706,6 +3713,71 @@ describe("createAgentKitProtocolAdapter", () => {
       id: "assistant-existing",
       parts: [{ type: "text", text: "Existing response" }],
     });
+  });
+
+  it("restores approval preview labels from persisted protocol history", async () => {
+    const label = "Review the exact shared change before saving.";
+    let resumedApprovalLabel: string | undefined;
+    async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+      yield { type: "done", reason: "complete" };
+    }
+    const runtime = createRuntime(events, {
+      async getSession() {
+        return {
+          id: "thread-approval-label",
+          runtimeId: "runtime-test",
+          async snapshot() {
+            return {
+              id: "thread-approval-label",
+              messages: [
+                {
+                  id: "assistant-shared-write",
+                  role: "assistant",
+                  content: [
+                    {
+                      type: "tool-call",
+                      toolCallId: "shared-write-call",
+                      toolName: "resources",
+                      input: { path: "LEARNINGS.md" },
+                      approval: {
+                        approvalKey: "resources:shared-write",
+                        label,
+                      },
+                    },
+                  ],
+                },
+              ],
+            };
+          },
+          async startTurn(input) {
+            const toolCall = input.messages.at(0)?.content.at(0);
+            if (toolCall?.type === "tool-call") {
+              resumedApprovalLabel = toolCall.approval?.label;
+            }
+            return {
+              id: "turn-approval-label",
+              sessionId: "thread-approval-label",
+              events: events(),
+            };
+          },
+        };
+      },
+    });
+    const transport = createAgentKitProtocolAdapter(runtime);
+    const snapshot = await transport.getThreadSnapshot?.({
+      threadId: "thread-approval-label",
+    });
+    expect(snapshot?.messages[0]?.parts[0]).toMatchObject({
+      type: "data",
+      mediaType: AGENT_TOOL_CALL_HISTORY_MEDIA_TYPE,
+      data: { approvalLabel: label },
+    });
+    await transport.startRun({
+      threadId: "thread-approval-label",
+      messages: [...(snapshot?.messages ?? []), userMessage("Continue")],
+    });
+
+    expect(resumedApprovalLabel).toBe(label);
   });
 
   it("omits absent runtime run ids from initial and replacement run metadata", async () => {

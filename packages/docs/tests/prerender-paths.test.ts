@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../app/components/docs-locale";
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
 import { storeApps } from "../app/components/store-site/store-content";
+import { isModIndexable } from "../app/components/store-site/store-mod-details";
+import { mods } from "../app/components/store-site/store-mods-data";
+import enUS from "../app/i18n/en-US";
 import {
   buildPrerenderPaths,
   isRequestRenderedAppPath,
@@ -60,6 +64,31 @@ describe("buildPrerenderPaths", () => {
     expect(paths.filter((page) => page !== page.toLowerCase())).toEqual([]);
   });
 
+  it("prerenders only verified mod details and keeps the hub on SSR", () => {
+    expect(
+      paths.filter((page) => page.startsWith("/apps/mods/")).sort(),
+    ).toEqual(
+      mods
+        .filter(isModIndexable)
+        .map((mod) => "/apps/mods/" + mod.id + "/")
+        .sort(),
+    );
+  });
+
+  it("prerenders translated workflows except the pending SVG-Edit comparison", () => {
+    const rendered = new Set(paths);
+    for (const locale of DOCS_LOCALES) {
+      expect(rendered.has(sitePathForLocale("/apps/mods/", locale))).toBe(
+        false,
+      );
+      for (const id of Object.keys(enUS.store.modGuides)) {
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        // oracle-change: Every locale must exclude the pending SVG-Edit comparison until Desktop verification.
+        expect(rendered.has(path)).toBe(id !== "svgedit-merge-shades");
+      }
+    }
+  });
+
   it("keeps query-sensitive Getting Started roots on the SSR path", () => {
     expect(paths.filter((page) => /\/docs\/$/.test(page))).toEqual([]);
   });
@@ -78,6 +107,11 @@ describe("isRequestRenderedAppPath", () => {
     expect(isRequestRenderedAppPath("/apps/community/nomad/")).toBe(true);
     expect(isRequestRenderedAppPath("/apps/")).toBe(true);
     expect(isRequestRenderedAppPath("/es-es/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/figcraft-classic-tools/")).toBe(
+      false,
+    );
     expect(isRequestRenderedAppPath("/es-es/apps/calendar/")).toBe(false);
   });
 });

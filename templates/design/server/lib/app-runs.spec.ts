@@ -126,10 +126,31 @@ describe("runFusionAgent", () => {
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("logs a completed run with the files its edit tools wrote", async () => {
+  it("logs a completed run with only the files its edit tools wrote successfully", async () => {
     sendWithSteps([
-      { type: "tool", name: "Edit" },
-      { type: "diff", filePath: "app/routes/index.tsx" },
+      {
+        type: "tool",
+        toolName: "Edit",
+        id: "t1",
+        content: JSON.stringify({ file_path: "app/routes/index.tsx" }),
+      },
+      {
+        type: "tool",
+        name: "Edit",
+        id: "t2",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result: { tool_use_id: "t2", is_error: true } },
+      {
+        type: "tool_result",
+        result: { tool_use_id: "t1", content: "ok", is_error: false },
+      },
+      {
+        type: "tool",
+        name: "Write",
+        content: JSON.stringify({ file_path: "app/new.tsx" }),
+      },
+      { type: "tool_result", result: { content: "ok" } },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
@@ -148,8 +169,39 @@ describe("runFusionAgent", () => {
     expect(mocks.update).toHaveBeenCalledWith(
       expect.objectContaining({
         outcome: "completed",
-        changedFiles: ["app/routes/index.tsx"],
+        changedFiles: ["app/routes/index.tsx", "app/new.tsx"],
       }),
+    );
+  });
+
+  it.each([
+    ["a non-boolean error flag", { is_error: "yes" }],
+    ["no result", null],
+    ["a result with no content", { tool_use_id: "x" }],
+  ])("marks the files unknown for an edit with %s", async (_, result) => {
+    sendWithSteps([
+      {
+        type: "tool",
+        name: "Edit",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result },
+    ]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
+    );
+  });
+
+  it("marks the files unknown when an edit tool's path can't be read", async () => {
+    sendWithSteps([{ type: "tool", name: "Edit", content: "{" }]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
     );
   });
 

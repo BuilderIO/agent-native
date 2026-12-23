@@ -77,7 +77,11 @@ export default defineEventHandler(async (event: H3Event) => {
     browserDiagnostics,
     bugReport,
   ] = await Promise.all([
-    loadAgentTranscript(recording.id, recording.durationMs),
+    loadAgentTranscript(
+      recording.id,
+      recording.durationMs,
+      recording.editsJson,
+    ),
     commentsReadable
       ? listRecordingComments(recording.id).then((rows) =>
           rows.filter((row) =>

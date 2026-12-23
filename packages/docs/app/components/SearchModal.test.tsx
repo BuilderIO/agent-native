@@ -201,6 +201,11 @@ describe("SearchModal", () => {
     expect(
       screen.getByRole("link", { name: /Simple Sidebar/ }).getAttribute("href"),
     ).toBe("/apps/?tab=mods&mod=simple-sidebar");
+
+    fireEvent.change(search, { target: { value: "Classic UI" } });
+    expect(
+      screen.getByRole("link", { name: /Classic UI/ }).getAttribute("href"),
+    ).toBe("/apps/mods/figcraft-classic-tools/");
   });
 
   it("uses the docs chat selection to allow a configured local model", async () => {

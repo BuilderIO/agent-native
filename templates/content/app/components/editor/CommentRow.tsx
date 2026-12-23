@@ -1,6 +1,7 @@
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { CommentBody } from "@agent-native/toolkit/app/review";
 import {
+  commentMentionKey,
   findCommentMentions,
   type CommentMention,
 } from "@shared/comment-mentions";
@@ -62,7 +63,12 @@ export function renderCommentBody(
         const mention =
           (at === undefined ? undefined : mentionAt.get(at)) ??
           (email ? { kind: "person" as const, email, name: label } : null);
-        return mention ? <CommentMentionPill mention={mention} /> : null;
+        return mention ? (
+          <CommentMentionPill
+            key={commentMentionKey(mention)}
+            mention={mention}
+          />
+        ) : null;
       }}
       renderLink={(href, children, className) =>
         href.startsWith("/page/") ? (

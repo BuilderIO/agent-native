@@ -25,7 +25,11 @@ import {
   reportAtExit,
   startDevReadyReport,
 } from "./activation-telemetry.js";
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+  settleBuildStep,
+} from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
@@ -472,79 +476,55 @@ function runBuildStep(
       shell: opts.shell ?? process.platform === "win32",
       env: opts.env ?? process.env,
     });
-    let pendingOutputWrites = 0;
-    let childClosed = false;
-    let failure:
-      | { exitCode: number; signal: NodeJS.Signals | null }
-      | undefined;
 
-    const reportFailureWhenDrained = () => {
-      if (!failure || !childClosed || pendingOutputWrites > 0) return;
-      const { exitCode, signal } = failure;
-      failure = undefined;
-      const template = inferFirstPartyTemplate(process.cwd());
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal,
-        ...(template !== undefined ? { template } : {}),
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
-    };
-
-    const relayOutput = (stream: NodeJS.WriteStream, chunk: Buffer) => {
-      pendingOutputWrites += 1;
-      stream.write(chunk, () => {
-        pendingOutputWrites -= 1;
-        reportFailureWhenDrained();
-      });
-    };
-
+    const output = { stdout: "", stderr: "" };
     child.stdout?.on("data", (chunk: Buffer) => {
-      if (!buildStdoutClosed) relayOutput(process.stdout, chunk);
+      output.stdout = appendOutputTail(output.stdout, chunk);
+      if (!buildStdoutClosed) process.stdout.write(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
-      relayOutput(process.stderr, chunk);
+      output.stderr = appendOutputTail(output.stderr, chunk);
+      process.stderr.write(chunk);
     });
 
-    child.on("error", (err) => {
-      const template = inferFirstPartyTemplate(process.cwd());
-      const tags = {
-        source: "build-step",
-        buildStep: opts.label,
-        ...(template ? { template } : {}),
-      };
-      captureCliException(err, {
-        handled: false,
-        tags,
-        extra: { stage: "spawn" },
-      });
-      reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
-    });
-
-    child.on("exit", (code, signal) => {
-      const exitCode = code ?? (signal ? 1 : 0);
-      if (exitCode === 0) {
-        resolve();
-        return;
-      }
-      failure = { exitCode, signal: signal ?? null };
-      reportFailureWhenDrained();
-    });
-
-    child.on("close", () => {
-      childClosed = true;
-      reportFailureWhenDrained();
+    settleBuildStep(child, {
+      onError: (err) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const tags = {
+          source: "build-step",
+          buildStep: opts.label,
+          ...(template ? { template } : {}),
+        };
+        captureCliException(err, {
+          handled: false,
+          tags,
+          extra: { stage: "spawn" },
+        });
+        reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
+      },
+      onSuccess: resolve,
+      onFailure: (exitCode, signal, outputDrainTimedOut) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const report = buildStepFailureReport({
+          label: opts.label,
+          exitCode,
+          signal,
+          outputDrainTimedOut,
+          ...(template ? { template } : {}),
+          output,
+        });
+        const err = report.error;
+        captureCliException(err, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+        reportToSentryAndExit(exitCode, err, {
+          fingerprint: report.fingerprint,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      },
     });
   });
 }

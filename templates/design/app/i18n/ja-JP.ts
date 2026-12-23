@@ -1759,6 +1759,7 @@ export default {
       copyOf: "{{route}} のコピー",
       made: "作成日時",
       differs: "ライブとの違い",
+      leftOut: "対象外: ソースの場所なし",
       frames_other: "{{count}} 個のフレーム",
     },
     buildChip: {
@@ -2491,10 +2492,13 @@ export default {
     copyAgentPrompt: "エージェント用プロンプトをコピー",
   },
   layersPanel: {
+    stressText: "テキストを伸ばす",
+    checkTapZones: "タップ領域を確認",
     title: "レイヤー",
     screens: "フレーム",
     pages: "ページ",
     components: "コンポーネント",
+    noComponents: "コンポーネントはありません",
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",

@@ -8,7 +8,11 @@ import {
 import { sitePathForLocale } from "../components/docs-locale";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
-import { pageMeta } from "../components/store-site/store-meta";
+import {
+  pageMeta,
+  markdownAlternate,
+  storeBreadcrumbs,
+} from "../components/store-site/store-meta";
 import { storeAppPage } from "../components/store-site/store-pages";
 import {
   STORE_SITE_ENABLED,
@@ -38,23 +42,25 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
-  const tags = pageMeta(title, app.name, description);
-  if (!listed || !STORE_SITE_ENABLED) {
+  const shot = appScreenshots(app).at(0);
+  const tags = pageMeta(
+    title,
+    app.name,
+    description,
+    shot && {
+      url: SITE_URL + shot.src,
+      width: shot.width,
+      height: shot.height,
+      alt: app.name,
+    },
+  );
+  if (!listed || !STORE_SITE_ENABLED || params.locale) {
     return [...tags, { name: "robots", content: "noindex" }];
   }
   const url = SITE_URL + sitePathForLocale(path, params.locale);
   return [
     ...tags,
-    ...(!params.locale
-      ? [
-          {
-            tagName: "link",
-            rel: "alternate",
-            type: "text/markdown",
-            href: SITE_URL + path.slice(0, -1) + ".md",
-          },
-        ]
-      : []),
+    markdownAlternate(path),
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -66,18 +72,10 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
             url,
             screenshot: appScreenshots(app).map(({ src }) => SITE_URL + src),
           },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: copy.all,
-                item: SITE_URL + sitePathForLocale("/apps", params.locale),
-              },
-              { "@type": "ListItem", position: 2, name: app.name, item: url },
-            ],
-          },
+          storeBreadcrumbs([
+            [copy.all, SITE_URL + sitePathForLocale("/apps", params.locale)],
+            [app.name, url],
+          ]),
         ],
       },
     },

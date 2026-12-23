@@ -1914,6 +1914,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "建立於",
       differs: "與即時版本的差異",
+      leftOut: "已排除：沒有原始碼位置",
       frames_other: "{{count}} 個畫框",
     },
     buildChip: {
@@ -2561,10 +2562,13 @@ export default {
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
+    stressText: "延長文字",
+    checkTapZones: "檢查點按區域",
     title: "圖層",
     screens: "畫框",
     pages: "頁面",
     components: "元件",
+    noComponents: "沒有元件",
     resizeScreens: "調整頁面區塊大小",
     thumbnail: "縮圖",
     addScreen: "新增頁面",

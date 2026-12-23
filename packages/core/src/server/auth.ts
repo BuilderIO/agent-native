@@ -136,6 +136,7 @@ function toWebRequest(event: H3Event): Request {
 type H3App = H3AppShim;
 import { getDbExec, describeDbError, type DbExec } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
+import { releaseOwnedSchemaRuntime } from "../db/migration-policy.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { resolveLocaleFromRequest } from "../localization/server.js";
@@ -157,6 +158,7 @@ import { putSetting } from "../settings/store.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
+  AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
   resolveNativeAuthCopy,
   signupDomainNotAllowedMessage,
 } from "../shared/auth-copy.js";
@@ -1745,10 +1747,12 @@ async function resolveActiveBetterAuthSessionToken(
 ): Promise<{ email: string; rolled: boolean } | null> {
   try {
     const client = getDbExec();
-    const { rows } = await client.execute({
-      sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
-      args: [token],
-    });
+    const { rows } = await retrySessionRead(() =>
+      client.execute({
+        sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
+        args: [token],
+      }),
+    );
     const email = normalizeAuthEmail(rows[0]?.email ?? rows[0]?.[0]);
     if (!email) return null;
     const expiresMs = parseTimestampMs(rows[0]?.expires_at ?? rows[0]?.[1]);
@@ -1995,7 +1999,7 @@ const EXPECTED_AUTH_FAILURE_PATTERNS: RegExp[] = [
   /already\s+(exists|registered|in\s+use)/i,
   /not\s+verified/i,
   /INVITE_ONLY|invite-only/i,
-  /SIGNUP_DOMAIN_NOT_ALLOWED/i,
+  /SIGNUP_DOMAIN_NOT_ALLOWED|SIGNUP_VERIFIED_EMAIL_REQUIRED/i,
   /sign[_ -]?up.*disabled|SIGNUP_DISABLED/i,
 ];
 
@@ -2113,6 +2117,7 @@ async function resumeIdentityRekeyForSession(email: string): Promise<void> {
 export function publicAuthError(
   error: unknown,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const authError = error as { code?: unknown; message?: unknown };
   const message =
@@ -2139,6 +2144,16 @@ export function publicAuthError(
       ),
       statusCode: 403,
       code: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+    };
+  }
+  if (details.includes(AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE)) {
+    const copy = event
+      ? requestAuthCopy(event)
+      : resolveNativeAuthCopy(undefined);
+    return {
+      message: copy.signupVerifiedEmailRequired,
+      statusCode: 403,
+      code: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     };
   }
   if (details.includes(AUTH_SIGNUP_INVITE_ONLY_CODE)) {
@@ -2202,6 +2217,7 @@ export function publicAuthError(
 function publicAuthErrorFromPayload(
   payload: Record<string, unknown>,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const payloadError =
     typeof payload.error === "string" ? payload.error : undefined;
@@ -2219,7 +2235,7 @@ function publicAuthErrorFromPayload(
       : payloadError && code !== payloadError
         ? payloadError
         : undefined;
-  return publicAuthError({ code, message }, fallback);
+  return publicAuthError({ code, message }, fallback, event);
 }
 
 function betterAuthErrorFallback(path: string): string {
@@ -2240,7 +2256,7 @@ function betterAuthErrorFallback(path: string): string {
 async function sanitizeBetterAuthErrorResponse(
   response: Response,
   fallback: string,
-  request: { path: string; method: string },
+  request: { path: string; method: string; event: H3Event },
 ): Promise<Response> {
   if (response.status < 400) return response;
   const payload = await response
@@ -2252,9 +2268,14 @@ async function sanitizeBetterAuthErrorResponse(
   }
   const rawPayload = payload as Record<string, unknown>;
 
-  const authError = publicAuthErrorFromPayload(rawPayload, fallback);
+  const authError = publicAuthErrorFromPayload(
+    rawPayload,
+    fallback,
+    request.event,
+  );
   if (
     authError.code !== AUTH_SIGNUP_INVITE_ONLY_CODE &&
+    authError.code !== AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE &&
     authError.code !== AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE
   ) {
     const code =
@@ -2557,13 +2578,21 @@ export async function logout(
 async function resolveLegacySessionEmail(
   token: string,
 ): Promise<{ email: string; rolled: boolean } | null> {
-  await ensureSessionTable();
+  // Only a release-owned server runtime reads the migration ledger here and
+  // issues no DDL; retrying anywhere else would wrap request-time migrations.
+  if (releaseOwnedSchemaRuntime() === "server") {
+    await retrySessionRead(ensureSessionTable);
+  } else {
+    await ensureSessionTable();
+  }
   const client = getDbExec();
   const { rows } = await retryIfSessionsMissing(() =>
-    client.execute({
-      sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
-      args: [token],
-    }),
+    retrySessionRead(() =>
+      client.execute({
+        sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
+        args: [token],
+      }),
+    ),
   );
   if (rows.length === 0) return null;
   const rawCreatedAt = rows[0].created_at;
@@ -2792,13 +2821,10 @@ export function sessionReadRetryDelayMs(error: unknown): number | null {
   return null;
 }
 
-/** Read the Better Auth session, retrying once when the database was briefly unreachable. */
-async function readBetterAuthSession(
-  ba: Pick<BetterAuthInstance, "api">,
-  headers: Headers,
-): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+/** Run a session read, retrying once when the database was briefly unreachable. */
+async function retrySessionRead<T>(read: () => Promise<T>): Promise<T> {
   try {
-    return await ba.api.getSession({ headers });
+    return await read();
   } catch (error) {
     const delay = sessionReadRetryDelayMs(error);
     if (delay === null) throw error;
@@ -2807,8 +2833,15 @@ async function readBetterAuthSession(
       error instanceof Error ? error.name : "unknown",
     );
     await new Promise((resolve) => setTimeout(resolve, delay));
-    return await ba.api.getSession({ headers });
+    return await read();
   }
+}
+
+function readBetterAuthSession(
+  ba: Pick<BetterAuthInstance, "api">,
+  headers: Headers,
+): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+  return retrySessionRead(() => ba.api.getSession({ headers }));
 }
 
 async function getLegacyCookieSessionSafely(
@@ -6672,7 +6705,7 @@ async function mountBetterAuthRoutes(
             flowId,
           });
         } catch (error: any) {
-          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK);
+          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK, event);
           const msg = authError.message;
           if (callbackFlowId) {
             setDesktopExchangeError(callbackFlowId, {
@@ -7854,7 +7887,7 @@ async function mountBetterAuthRoutes(
         response = await sanitizeBetterAuthErrorResponse(
           response as Response,
           betterAuthErrorFallback(reqPath),
-          { path: reqPath, method: getMethod(event) },
+          { path: reqPath, method: getMethod(event), event },
         );
         if (isMagicLinkVerification) {
           response = await inviteOnlyMagicLinkResponse(
@@ -8221,7 +8254,16 @@ async function mountBetterAuthRoutes(
           captureAuthError(e, { route: "magic-link", email });
         }
         const authError = publicAuthError(e, AUTH_MAGIC_LINK_FALLBACK);
-        setResponseStatus(event, authError.statusCode ?? 400);
+        const upstreamStatus = e?.statusCode;
+        setResponseStatus(
+          event,
+          authError.statusCode ??
+            (Number.isInteger(upstreamStatus) &&
+            upstreamStatus >= 400 &&
+            upstreamStatus <= 599
+              ? upstreamStatus
+              : 500),
+        );
         return {
           error: authError.message,
           ...(authError.code ? { code: authError.code } : {}),
@@ -8299,7 +8341,7 @@ async function mountBetterAuthRoutes(
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,
@@ -8550,7 +8592,7 @@ function mountAuthFallbackRoutes(app: H3App): void {
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,

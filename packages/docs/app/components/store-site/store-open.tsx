@@ -1,48 +1,148 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
-import type { AppGroupId } from "./store-content";
-import type { ModAppId } from "./store-mods-data";
+import { DesktopLinkDialog } from "./desktop-link";
+import { storeDestination, type StoreTarget } from "./store-destination";
+import { StoreSetup } from "./store-setup";
+import {
+  useDesktopDownloadPath,
+  useMobileDevice,
+  useStorePath,
+} from "./store-site-flag";
 
-type Destination =
-  | { type: "app" | "mod"; id: string }
-  | { type: "discover" }
-  | { type: "apps"; category: AppGroupId | undefined; query: string }
-  | { type: "mods"; app: ModAppId | undefined; query: string };
-
-// Keep the Desktop protocol navigation-only. Reconstruct from the resolved
-// catalog selection so unrelated website parameters never reach the OS.
-function storeLink(target: Destination) {
-  const root = "agentnative-app://store/";
-  if ("id" in target)
-    return root + target.type + "/" + encodeURIComponent(target.id);
-  if (target.type === "discover") return root;
-  const params = new URLSearchParams({ tab: target.type });
-  if (target.type === "apps" && target.category)
-    params.set("category", target.category);
-  if (target.type === "mods" && target.app) params.set("app", target.app);
-  const query = target.query.trim();
-  if (query && query.length <= 256 && !/\p{Cc}/u.test(query))
-    params.set("q", query);
-  // Desktop measures the full protocol URL after percent encoding.
-  const link = root + "?" + params;
-  if (link.length <= 2048) return link;
-  params.delete("q");
-  return root + "?" + params;
-}
-
-export function OpenInApp(target: Destination) {
+export function StoreActions({
+  align,
+  ...target
+}: StoreTarget & { align?: "start" | "end" }) {
   const t = useT();
-  const detail = target.type === "app";
-  return (
+  const mobile = useMobileDevice();
+  const destination = storeDestination(target);
+  const download = useDesktopDownloadPath(destination);
+  if (!destination) return null;
+  const { app, mod, directMod, search } = destination;
+  if (mobile)
+    return (
+      <DesktopLinkDialog
+        key={destination.hash}
+        hash={destination.hash}
+        label={
+          mod
+            ? t("store.modDetail.get")
+            : t("downloadPage.getApp", { app: app.name })
+        }
+      />
+    );
+  const secondary = mod && (
+    <a
+      href={destination.desktop}
+      className="text-sm font-medium underline-offset-4 hover:underline!"
+    >
+      {search
+        ? t("downloadPage.findApp", { app: app.name })
+        : !directMod
+          ? t("store.open", { app: app.name })
+          : t("store.openInAgentNative")}
+    </a>
+  );
+  const primary = mod ? (
     <Button
-      variant={detail ? "cta" : "secondary"}
-      href={storeLink(target)}
+      variant="cta"
+      href={download}
+      className="max-w-full whitespace-normal! text-center"
+    >
+      {t("store.modDetail.get")}
+    </Button>
+  ) : (
+    <StoreSetup
+      key={destination.hash}
+      app={app}
+      search={search}
+      desktop={destination.desktop}
+      download={download}
+    />
+  );
+  const end = align ? align === "end" : Boolean(mod);
+  return (
+    <div
       className={
-        detail ? "max-w-full whitespace-normal! text-center" : undefined
+        "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3" +
+        (end ? " sm:justify-end" : "")
       }
     >
-      {detail ? t("store.openInAgentNative") : t("store.openInApp")}
-    </Button>
+      {end ? secondary : primary}
+      {end ? primary : secondary}
+    </div>
+  );
+}
+
+// Desktop's Make a mod accepts source-editable editors and T3 Code.
+// Other catalog entries can install packaged mods but need the app picker.
+const modEditors = new Set([
+  "actual-budget",
+  "opendaw",
+  "figcraft",
+  "photocraft",
+  "pdfcraft",
+  "deckcraft",
+  "wordcraft",
+  "designcraft",
+  "cadcraft",
+  "filmcraft",
+  "soundcraft",
+  "materialcraft",
+  "effectcraft",
+  "gridcraft",
+  "notecraft",
+  "mailcraft",
+  "vectorcraft",
+  "lightcraft",
+  "solidcraft",
+  "texturecraft",
+  "excalidraw",
+  "squoosh",
+  "super-productivity",
+  "hyperframes",
+  "posthog",
+  "opencode",
+  "openpencil",
+  "opendesign",
+  "openslide",
+  "presenton",
+  "pireel",
+  "jspaint",
+  "univer",
+  "t3",
+]);
+
+export function MakeModAction({ appId }: { appId: string }) {
+  const t = useT();
+  const mobile = useMobileDevice();
+  const path = useStorePath();
+  const target = modEditors.has(appId)
+    ? storeDestination({ type: "app", id: appId })
+    : undefined;
+  const hash = target?.hash ?? "";
+  return (
+    <div className="flex justify-start">
+      {mobile ? (
+        <DesktopLinkDialog
+          key={appId}
+          hash={hash}
+          label={t("downloadPage.makeMod")}
+          makeMod
+        />
+      ) : (
+        <StoreSetup
+          key={appId}
+          makeMod
+          app={target?.app}
+          desktop={
+            "agentnative-app://store/?tab=mods" +
+            (target ? "&app=" + target.app.id : "")
+          }
+          download={path("/download") + hash}
+        />
+      )}
+    </div>
   );
 }

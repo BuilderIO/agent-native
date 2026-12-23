@@ -746,6 +746,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
 
   const track = useCallback(
     (tabId: string, trackOptions: TrackGenerationOptions = {}) => {
+      if (getHostChat() === "desktop") return;
       clearStatusResolutionTimeout();
       activeTabIdRef.current = tabId;
       setGenerating(true);
@@ -787,6 +788,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
 
   useEffect(() => {
     const handler = (e: Event) => {
+      if (getHostChat() === "desktop") return;
       const detail = (e as CustomEvent).detail;
       if (typeof detail?.isRunning === "boolean") {
         const eventTabId =
@@ -928,7 +930,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         submit: options?.submit ?? true,
         newTab: options?.newTab ?? true,
       });
-      if (getHostChat() !== "desktop") track(tabId);
+      track(tabId);
       return tabId;
     },
     [track],

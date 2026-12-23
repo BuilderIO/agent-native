@@ -1,0 +1,891 @@
+import type { AgentWebPage } from "../../../core/src/agent-web/index";
+import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
+import {
+  benchmarkHref,
+  benchmarkIndex,
+  benchmarkMethodology,
+} from "../components/store-site/benchmark-pages";
+import {
+  alternativesGuide,
+  inPageOrder,
+  originalGuide,
+  outsideApp,
+  productText,
+  reviews,
+} from "../components/store-site/guides";
+import {
+  guideData,
+  sharedEntry,
+} from "../components/store-site/guides/comparisons";
+import { studyMarkdown } from "../components/store-site/guides/markdown";
+import { additionalFeatures } from "../components/store-site/store-additional-features-data";
+import { alternatives } from "../components/store-site/store-alternatives-data";
+import {
+  communitySample,
+  feedbackMarkdown,
+  feedbackMeaning,
+  pilotIds,
+} from "../components/store-site/store-community-data";
+import {
+  modGuide,
+  comparisonPage,
+} from "../components/store-site/store-comparison";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
+import {
+  editorPrice,
+  options,
+  prices,
+  desktopSuites,
+} from "../components/store-site/store-comparison-sources";
+import { isLinuxOnly } from "../components/store-site/store-content";
+import { dataDate } from "../components/store-site/store-data-date";
+import { storeDownloadHash } from "../components/store-site/store-destination";
+import {
+  developmentMarkdown,
+  developmentTitle,
+} from "../components/store-site/store-development";
+import { sampleFindings } from "../components/store-site/store-editor-timing";
+import {
+  hasGuideTimings,
+  trialNames,
+  matchedTasks,
+  type Feedback,
+  type Trial,
+} from "../components/store-site/store-fieldwork";
+import { guideScore } from "../components/store-site/store-file-results";
+import {
+  publisherScreens,
+  webScreens,
+  interfaceReferences,
+} from "../components/store-site/store-interface-sources";
+import { isModIndexable } from "../components/store-site/store-mod-details";
+import { modName } from "../components/store-site/store-mods-copy";
+import { storeModPath } from "../components/store-site/store-pages";
+import {
+  medianMs,
+  formatMilliseconds,
+  validSeries,
+  desktopEditors,
+  editorLaunchNote,
+  textNavigation,
+  largeEditorTask,
+  extensionHeading,
+  missingTimings,
+} from "../components/store-site/store-performance-reading";
+import {
+  featureReportMarkdown,
+  featureReport,
+  evidenceUrl,
+  labels,
+} from "../components/store-site/store-photo-report-data";
+import { recommendationFor } from "../components/store-site/store-recommendations";
+import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  appValues,
+  gradeCoverage,
+  gradesMarkdown,
+  originalValues,
+} from "../components/store-site/store-scoring";
+import {
+  comparisonTrial,
+  drawings,
+  palettes,
+} from "../components/store-site/store-trial-data";
+import { storeMessages as messages } from "./store-messages.server";
+import { guideScores } from "./store-report.server";
+
+export { guideScore };
+
+const evidence = (folder: string) =>
+  evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
+const link = (label: string, href: string) => `[${label}](${href})`;
+
+const compatibility: Partial<Record<string, string>> = {
+  photoshop:
+    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
+  figma:
+    "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
+};
+
+function performance(slug: string, names: readonly string[], trial?: Trial) {
+  const lines: string[] = [];
+  const methods: string[] = [];
+  const singleApp = trial?.runs.length === 1;
+  const row = (task: string, app: string, ms: number) =>
+    `- ${task} · ${app} · ${formatMilliseconds(ms)}`;
+  if (trial && !hasGuideTimings(trial))
+    return [
+      trial.summary,
+      "",
+      trial.method + " " + link("Test details", trial.source),
+      "",
+    ];
+  if (trial) {
+    if (trial.scope) lines.push(trial.scope, "");
+    const matched = matchedTasks(names, trial);
+    for (const { task, values } of matched) {
+      names.forEach((name, i) => {
+        const ms = values.at(i);
+        if (ms !== undefined) lines.push(row(task, name, ms));
+      });
+    }
+    const separate = trial.runs.flatMap(({ app, tasks }) =>
+      tasks.flatMap((measurement) => {
+        const { task, ms, attempts } = measurement;
+        if (names.includes(app) && matched.some((r) => r.task === task))
+          return [];
+        if (!validSeries(measurement)) return [];
+        const count =
+          attempts === undefined
+            ? ms.length + " runs"
+            : ms.length + " of " + attempts + " attempts verified";
+        return [row(task, app, medianMs(ms)) + " · " + count];
+      }),
+    );
+    if (separate.length && !singleApp)
+      lines.push(
+        "",
+        "These tasks were timed separately. Their results can’t be compared across apps.",
+        "",
+      );
+    lines.push(...separate);
+    const missing = missingTimings(names, trial);
+    if (missing.length)
+      lines.push("", "No timing available for " + missing.join(", ") + ".");
+    methods.push(
+      ...(singleApp ? [] : [trial.summary]),
+      trial.method,
+      link("Methodology", trial.source),
+    );
+  } else if (slug === "miro" && !guideData(slug)) {
+    return [
+      sampleFindings.boards,
+      "",
+      link(
+        "Diagram navigation tests",
+        evidence("fieldwork/boards") + "#diagram-navigation",
+      ),
+      "",
+    ];
+  } else if (slug === "vs-code" && !guideData(slug)) {
+    lines.push(
+      "Desktop editors · We graded two separate M2 Pro tests. We timed the first readable text after launch and the first visible edit in an already open file of the same size.",
+      "",
+      editorLaunchNote,
+      "",
+    );
+    for (const { name, low, high, edit, save } of desktopEditors) {
+      lines.push(
+        `- Time to readable text · ${name} · ${Math.floor(low)}–${Math.ceil(high)} ms`,
+        row("First visible edit", name, edit),
+        row("Edit and save", name, save),
+      );
+    }
+    lines.push(
+      "",
+      "### " + textNavigation.title,
+      "",
+      textNavigation.summary,
+      "",
+    );
+    for (const { label, values } of textNavigation.rows) {
+      textNavigation.names.forEach((name, i) => {
+        const ms = values.at(i);
+        if (ms !== undefined) lines.push(row(label, name, ms));
+      });
+    }
+    methods.push(
+      link(
+        textNavigation.link,
+        evidenceUrl.replace("README.md", textNavigation.source),
+      ),
+    );
+    const large = largeEditorTask();
+    lines.push(
+      "",
+      "### " + extensionHeading,
+      "",
+      "These commands ran on a 50 MiB file. Timing ended when the command finished, before checking the screen.",
+      "",
+      row("Open a 50 MiB text file", "VS Code", large.openMs),
+      row("Insert a character in 50 MiB", "VS Code", large.insertMs),
+    );
+    methods.push(
+      link("Readable text", evidence("editors/readable")),
+      link("Methodology for visible edits", evidence("editors/m2")),
+      link("Methodology for saves", evidence("editors/save")),
+      link("Large-file trials", evidence("editors/edit")),
+    );
+  } else return [];
+  return [
+    ...(slug === "photoshop"
+      ? []
+      : ["## " + (trial?.metric ?? "Performance comparison")]),
+    "",
+    ...(singleApp ? [trial.summary, ""] : []),
+    ...(lines.some((line) => line.startsWith("- "))
+      ? [singleApp ? "Median time" : "Median time · Lower is faster", ""]
+      : []),
+    ...lines,
+    "",
+    methods.join(trial ? "\n\n" : " · "),
+    "",
+    dataDate("performance"),
+    "",
+  ];
+}
+
+function pilotFeedback(names: readonly string[]): Feedback[] {
+  return names.flatMap((name) => {
+    const id = pilotIds[name];
+    if (!id) return [];
+    const sample = communitySample(id);
+    return [
+      {
+        ...sample,
+        name,
+        period: "",
+      },
+    ];
+  });
+}
+
+export function buildAlternativesPages(
+  enabled: string | undefined,
+): AgentWebPage[] {
+  if (enabled === "false") return [];
+  return Object.entries(messages).flatMap(([key, { store }]) => {
+    const locale = key as DocsLocale;
+    const url = (path: string) =>
+      "https://www.agent-native.com" + sitePathForLocale(path, locale);
+    return [undefined, ...alternatives].map((guide) => {
+      const {
+        shot,
+        title,
+        description,
+        path,
+        items,
+        tasks,
+        choice,
+        decision,
+        reading,
+        reverse,
+      } = comparisonPage(locale, messages[locale], guide);
+      const report =
+        locale === "en-US" && guide ? guideScores(guide) : undefined;
+      const fieldwork = report?.fieldwork;
+      const results = (report?.rows ?? []).map((row) => ({
+        ...guideScore(row),
+        row,
+      }));
+      const coverage = gradeCoverage([
+        originalValues(report?.originalScores),
+        ...results.map(appValues),
+      ]);
+      const slug = locale === "en-US" ? guide?.slug : undefined;
+      const original = originalGuide(slug);
+      const words = slug ? alternativesGuide(slug) : undefined;
+      const trial = slug ? comparisonTrial(slug) : undefined;
+      const diagram = messages[locale].alternatives.diagram;
+      const sample = (label: string, file: string) =>
+        `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
+      const faq = slug ? questionsFor(slug) : undefined;
+      const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const names = grid?.apps ?? [];
+      const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const verdict =
+        reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
+      const web = sharedEntry(webScreens, slug);
+      const publisher = sharedEntry(publisherScreens, slug);
+      const reference = sharedEntry(interfaceReferences, slug);
+      const desktop = sharedEntry(desktopSuites, slug);
+      const tracker = sharedEntry(additionalFeatures, slug);
+      const comparison =
+        slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
+      const capture = (label: string, src: string) =>
+        link(label, new URL(src, url(path)).href);
+      const finding = slug && compatibility[slug];
+      const hosts = [...new Set(tasks.map((t) => t.host))];
+      return {
+        title,
+        path: sitePathForLocale(path, locale),
+        description,
+        markdown: [
+          "# " + title,
+          "",
+          description,
+          "",
+          ...(slug === "photoshop"
+            ? [
+                ...reviews.map(
+                  (review) =>
+                    link(review.name, url(review.path)) + " · " + review.reason,
+                ),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                "## Grades",
+                "",
+                ...(guide && report?.rows.length
+                  ? [
+                      "### " + guide.name,
+                      "",
+                      ...gradesMarkdown(
+                        originalValues(report.originalScores),
+                        coverage.shown,
+                      ),
+                      "",
+                    ]
+                  : []),
+                ...results.flatMap(({ row, ...result }) => {
+                  const { compatibility } = result;
+                  return [
+                    "### " +
+                      link(
+                        row.app,
+                        outsideApp(row.app)?.href ??
+                          url(
+                            slug === "photoshop"
+                              ? benchmarkHref(row)
+                              : "/apps/store/" + row.id + "/",
+                          ),
+                      ),
+                    "",
+                    ...gradesMarkdown(appValues(result), coverage.shown),
+                    "- Feature checks · " +
+                      row.supported +
+                      " supported, " +
+                      row.partial +
+                      " partial, " +
+                      row.missing +
+                      " missing, " +
+                      row.unknown +
+                      " unverified",
+                    ...(compatibility
+                      ? [
+                          "- " +
+                            compatibility.label +
+                            " · " +
+                            compatibility.passed +
+                            "/" +
+                            compatibility.total,
+                        ]
+                      : []),
+                    ...(row.reports
+                      ? ["- Scored reports · " + row.reports]
+                      : []),
+                    "",
+                  ];
+                }),
+                ...(coverage.note ? [coverage.note, ""] : []),
+                link(
+                  benchmarkMethodology.title,
+                  url(benchmarkMethodology.path),
+                ) +
+                  " · " +
+                  link(benchmarkIndex.title, url(benchmarkIndex.path)),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                items.length === 1 && items.at(0)
+                  ? "## " + items.at(0)?.name
+                  : "## Top alternatives",
+                "",
+              ]
+            : []),
+          ...(slug && words
+            ? [
+                { id: "original", name: guide?.name ?? "", href: undefined },
+                ...inPageOrder(slug, [
+                  ...(guide?.apps ?? []).map(({ id, name }) => ({
+                    id,
+                    name,
+                    href: url("/apps/store/" + id + "/"),
+                  })),
+                  ...(words.outside ?? []),
+                ]),
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
+            const app = guide?.apps.find((entry) => entry.name === item.name);
+            const option = app && reading?.options[app.id];
+            return [
+              slug && items.length === 1
+                ? link("Learn more about " + item.name, url(item.path))
+                : (app ? (slug ? "### " : "## ") : "- ") +
+                  link(item.name, url(item.path)),
+              item.description,
+              ...(option
+                ? [
+                    option.detail,
+                    ...(option.example
+                      ? ["", "```", option.example, "```"]
+                      : []),
+                  ]
+                : choice
+                  ? []
+                  : (item.features?.map((feature) => "- " + feature) ?? [])),
+              ...(app
+                ? [
+                    "[" +
+                      (isLinuxOnly(app.id)
+                        ? messages[locale].downloadPage.platforms.linux.primary
+                        : store.modDetail.get) +
+                      " · " +
+                      item.name +
+                      "](" +
+                      url("/download") +
+                      storeDownloadHash({ type: "app", id: app.id }) +
+                      ")",
+                  ]
+                : []),
+              ...(item.source
+                ? ["[" + store.source + "](" + item.source + ")"]
+                : []),
+              "",
+            ];
+          }),
+          ...(slug
+            ? [
+                "## Interface comparison",
+                "",
+                ...(decision
+                  ? [
+                      decision.overview,
+                      "",
+                      capture(
+                        decision.canvas,
+                        decision.galleryPair?.app.src ?? shot.src,
+                      ),
+                      "",
+                      capture(
+                        decision.originalCanvas,
+                        decision.galleryPair?.original.src ??
+                          decision.editor.src,
+                      ),
+                      "",
+                      link(decision.reference.name, decision.reference.url) +
+                        " · " +
+                        decision.reference.caption,
+                      "",
+                    ]
+                  : [
+                      ...(web ? [capture(web.caption, web.src), ""] : []),
+                      ...(publisher
+                        ? [
+                            capture(
+                              publisher.app + " · " + publisher.caption,
+                              publisher.src,
+                            ) +
+                              " · " +
+                              link("Source", publisher.source),
+                            "",
+                          ]
+                        : []),
+                      ...(reference
+                        ? [link(guide?.name + " interface", reference), ""]
+                        : []),
+                      ...(fieldwork?.trial?.images
+                        .filter(
+                          (image) => image.app && image.app !== "PDF output",
+                        )
+                        .flatMap((image) => [
+                          capture(image.app + " · " + image.caption, image.src),
+                          "",
+                        ]) ?? []),
+                      ...items
+                        .filter(
+                          (item) =>
+                            !item.image.includes("/icons/") &&
+                            !fieldwork?.trial?.images.some(
+                              (image) => image.src === item.image,
+                            ),
+                        )
+                        .flatMap((item) => [
+                          capture(item.name, item.image) +
+                            " · " +
+                            item.description,
+                          "",
+                        ]),
+                    ]),
+              ]
+            : []),
+          ...(feedback.length
+            ? [
+                "## User feedback",
+                "",
+                feedbackMeaning,
+                "",
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown(item),
+                  "",
+                ]),
+                dataDate("sentiment"),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                ...featureReportMarkdown(slug, grid),
+                ...(tracker && names.includes(tracker.app)
+                  ? [
+                      "### Additional features",
+                      "",
+                      ...tracker.rows.map(
+                        (r) =>
+                          "- " +
+                          link(r.feature, r.originalUrl) +
+                          " · " +
+                          link(tracker.app + " · " + labels[r.status], r.url) +
+                          " · " +
+                          r.note,
+                      ),
+                      "",
+                    ]
+                  : []),
+                ...(comparison
+                  ? [
+                      "### Where they differ",
+                      "",
+                      ...(decision ? [decision.summary, ""] : []),
+                      ...comparison.rows.flatMap(([key, ...cells]) => [
+                        "**" + key + "**",
+                        "",
+                        ...cells.map(
+                          (cell, i) =>
+                            "- " + comparison.columns[i] + " · " + cell,
+                        ),
+                        "",
+                      ]),
+                    ]
+                  : []),
+                ...(reading?.perspective
+                  ? [
+                      "### " + reading.perspective.heading,
+                      "",
+                      reading.perspective.text,
+                      "",
+                      ...(reading.perspective.source
+                        ? [
+                            link(
+                              reading.perspective.source.label,
+                              reading.perspective.source.url,
+                            ),
+                            "",
+                          ]
+                        : []),
+                    ]
+                  : []),
+                ...(reading?.notes.map(
+                  (note) => "- " + link(note.label, note.url),
+                ) ?? []),
+                "",
+                ...(trial && !finding && !guideData(slug)
+                  ? [
+                      "### Sample files",
+                      "",
+                      "**" + trial.heading + "**",
+                      "",
+                      trial.instructions,
+                      "",
+                      trial.check,
+                      "",
+                      ...(trial.caption ? [trial.caption, ""] : []),
+                      ...trial.samples.map(
+                        ([label, file]) => "- " + sample(label, file),
+                      ),
+                      "",
+                    ]
+                  : []),
+              ]
+            : []),
+          ...(guide?.slug === "tldraw" && !guideData(slug)
+            ? [
+                "## " + (slug ? "File compatibility" : diagram.test),
+                "",
+                diagram.steps,
+                "",
+                sample(diagram.original, drawings[0]),
+                sample(diagram.imported, drawings[1]),
+                "",
+                ...(!slug ? ["## " + diagram.colors, ""] : []),
+                diagram.fix,
+                palettes[0]
+                  .map((color, i) => color + " → " + palettes[1][i])
+                  .join(" · "),
+                "",
+                sample(drawings[2], drawings[2]),
+                sample(drawings[3], drawings[3]),
+                "",
+                ...(reverse ? [reverse, ""] : []),
+                ...(slug ? ["### Methodology", ""] : []),
+                diagram.method,
+                "",
+              ]
+            : []),
+          ...(original?.studies ?? []).flatMap((study) => [
+            studyMarkdown(study),
+            "",
+          ]),
+          ...(!finding && words?.compatibility
+            ? [
+                "## " + words.compatibility.heading,
+                "",
+                words.compatibility.body,
+                "",
+                link(
+                  words.compatibility.evidence.label,
+                  new URL(words.compatibility.evidence.href, url("/")).href,
+                ),
+                "",
+              ]
+            : []),
+          ...(finding
+            ? [
+                "## File compatibility",
+                "",
+                finding,
+                "",
+                ...(slug === "figma"
+                  ? [
+                      sampleFindings.figcraft,
+                      sampleFindings.pencil,
+                      sampleFindings.cli,
+                      "",
+                      link("Figma import results", evidence("fig-import")),
+                      link("Preview comparisons", evidence("fig-files")),
+                    ]
+                  : slug === "photoshop"
+                    ? [
+                        sampleFindings.poster,
+                        sample("PhotoCraft", "riviera-editor.webp"),
+                        sample("Photoshop", "riviera-photoshop.webp"),
+                        sample("Compositor", "riviera-compositor.webp"),
+                        link("Poster results", evidence("photocraft")),
+                        "",
+                        sampleFindings.photo,
+                        link(
+                          "Compare the PNG exports",
+                          evidence("psd-import/workflow"),
+                        ),
+                        "",
+                        "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
+                        link(
+                          "Per-file data (CSV)",
+                          url("/store-preview/samples/psd/results.csv"),
+                        ),
+                        link(
+                          "Reproduction instructions",
+                          evidence("psd-import"),
+                        ),
+                        link("PSD import results", evidence("psd-import")),
+                        link(
+                          "Reopening in Photoshop",
+                          evidence("psd-import/handoff"),
+                        ),
+                      ]
+                    : []),
+                "",
+              ]
+            : []),
+          ...(trial && finding
+            ? [
+                ...trial.samples.map(
+                  ([label, file]) => "- " + sample(label, file),
+                ),
+                "",
+              ]
+            : []),
+          ...(slug === "miro" && !guideData(slug)
+            ? [
+                "## AI generation comparison",
+                "",
+                "Mermaid and Excalidraw rendered the same GPT Astra response to a request for a returns flowchart. Both showed a rejection rule the prompt left unspecified. This compares two renderings of one response.",
+                "",
+                sample("Excalidraw", "returns-excalidraw.webp"),
+                sample("Mermaid", "returns-mermaid.webp"),
+                sample("Mermaid source", "returns-flow.mmd"),
+                link(
+                  "Prompt and methodology",
+                  evidenceUrl + "#one-prompt-two-diagrams",
+                ),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                ...(slug === "photoshop"
+                  ? [
+                      "## Performance",
+                      "",
+                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "",
+                    ]
+                  : []),
+                ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
+                ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+                  performance(
+                    slug,
+                    t.runs.map((r) => r.app),
+                    t,
+                  ),
+                ),
+              ]
+            : []),
+          ...(slug
+            ? [
+                "## Price",
+                "",
+                ...names.flatMap((name) => {
+                  const price =
+                    slug === "photoshop" ? editorPrice(name) : prices[name];
+                  return price
+                    ? [
+                        "- " +
+                          link(name + " · " + price.label, price.url) +
+                          " " +
+                          price.note,
+                      ]
+                    : [];
+                }),
+                "",
+                ...(desktop
+                  ? [
+                      "## Other desktop suites to consider",
+                      "",
+                      "Separate checks outside the grades. GenOffice used a command-line edit, LibreOffice saved unedited files and ONLYOFFICE is documented only.",
+                      "",
+                      ...desktop.map(
+                        (item) =>
+                          "- " +
+                          link(item.name, item.url) +
+                          " " +
+                          link(item.note, item.source),
+                      ),
+                      "",
+                    ]
+                  : []),
+                "## " + developmentTitle,
+                "",
+                ...developmentMarkdown(names),
+                "",
+                "## Customization",
+                "",
+                ...names.flatMap((name) => {
+                  const custom = options[name];
+                  return custom
+                    ? ["- " + name + " · " + link(custom.note, custom.url)]
+                    : [];
+                }),
+                "",
+              ]
+            : []),
+          ...hosts.flatMap((host, i) => [
+            ...(slug ? ["## Mods for " + host, ""] : []),
+            ...(slug && i === 0
+              ? [
+                  link(
+                    modGuide.name,
+                    url(modGuide.about.path) + modGuide.about.hash,
+                  ) +
+                    modGuide.intro +
+                    link(modGuide.action, url(modGuide.path) + modGuide.hash) +
+                    modGuide.end,
+                  "",
+                ]
+              : []),
+            ...(decision && host === choice?.columns[0]
+              ? [decision.example, ""]
+              : []),
+            ...tasks
+              .filter((t) => t.host === host)
+              .map(({ mod, summary }) => {
+                const name = modName(mod.id);
+                const label = isModIndexable(mod)
+                  ? link(name, url(storeModPath(mod)))
+                  : name;
+                return (
+                  "- " + (slug ? "" : host + " · ") + label + " · " + summary
+                );
+              }),
+            "",
+            ...(choice && host === choice.columns[0]
+              ? [modGuide.example, "", "> " + choice.prompt, ""]
+              : []),
+          ]),
+          ...(original?.choices.length && guide
+            ? [
+                "## " +
+                  store.otherAlternatives.replace("{{product}}", guide.name),
+                "",
+                reviewCopy.outside,
+                "",
+                ...original.choices.map(
+                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ),
+                "",
+              ]
+            : []),
+          ...(verdict ? ["## Would we switch?", "", verdict, ""] : []),
+          ...(faq?.length
+            ? [
+                "## Frequently asked questions",
+                "",
+                ...faq.flatMap(([question, answer, label, href]) => [
+                  "### " + question,
+                  "",
+                  answer,
+                  "",
+                  "[" + label + "](" + new URL(href, url(path)).href + ")",
+                  "",
+                ]),
+              ]
+            : []),
+          ...(choice
+            ? [
+                "## Further reading",
+                "",
+                ...choice.voices.flatMap((v) => [
+                  link(v.label, v.url),
+                  v.body,
+                  "",
+                ]),
+                ...choice.sources.map((s) => "- " + link(s.label, s.url)),
+              ]
+            : []),
+          ...(words?.credits
+            ? [
+                "## Credits",
+                "",
+                ...words.credits.map(
+                  ({ text, href, license }) =>
+                    "- " +
+                    (href ? link(text, href) : text) +
+                    (license ? " · " + link("License", license) : ""),
+                ),
+                "",
+              ]
+            : []),
+          "",
+        ].join("\n"),
+      };
+    });
+  });
+}

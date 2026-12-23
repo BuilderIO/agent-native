@@ -350,6 +350,10 @@ import { getSession, registerAuthPublicPaths } from "./auth.js";
 import { captureError } from "./capture-error.js";
 import { chatTitleRequestFromBody, generateChatTitle } from "./chat-title.js";
 import type { CliWrapperFlags } from "./cli-wrapper-flags.js";
+import {
+  CredentialStoreLookupError,
+  CredentialStoreUnavailableError,
+} from "./credential-provider.js";
 import { isWorkspaceRuntime } from "./derived-secret.js";
 import {
   discoveredActionMcpAnnotations,
@@ -1755,6 +1759,14 @@ export function createAgentChatPlugin(
           ...(toolNames ? { toolNames } : {}),
         });
       };
+      const prewarmMcpActions = (details: {
+        ownerEmail: string;
+        orgId: string | null;
+      }) =>
+        prewarmMcpManagerForPrincipal({
+          userEmail: details.ownerEmail,
+          orgId: details.orgId,
+        });
       // Every registry any surface can dispatch to a built-in implementation,
       // pushed as each one is assembled below. App-supplied request actions
       // may not reuse any of these names, even on a surface (lean chat, A2A,
@@ -1938,6 +1950,7 @@ export function createAgentChatPlugin(
       const frameworkContextTool = createFrameworkContextEntry();
       const leanPrompt = options?.leanPrompt === true;
       const lazyContext = options?.lazyContext !== false && !leanPrompt;
+      const delegatedLazyContext = options?.lazyContext !== false;
       const skipFilesContext =
         leanPrompt || (options?.skipFilesContext ?? lazyContext);
       const urlTools = createUrlTools();
@@ -3020,9 +3033,6 @@ export function createAgentChatPlugin(
 
           // Build the same system prompt the interactive agent uses
           const owner = userEmail;
-          const schemaBlock = lazyContext
-            ? ""
-            : await buildSchemaBlock(owner, "off");
           const extra = await resolveExtraContext(context.event, owner);
 
           const correlation = sanitizeA2ACorrelationMetadata(context.metadata);
@@ -3103,7 +3113,7 @@ export function createAgentChatPlugin(
                   ...templateScripts,
                   ...resourceScripts,
                   ...docsScripts,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3126,7 +3136,7 @@ export function createAgentChatPlugin(
                   ...docsScripts,
                   ...dbScripts,
                   ...refreshScreenTool,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3163,7 +3173,7 @@ export function createAgentChatPlugin(
 
           const resources = await loadResourcesForPrompt(
             owner,
-            lazyContext,
+            delegatedLazyContext,
             options?.appId,
             undefined,
             {
@@ -3186,7 +3196,6 @@ export function createAgentChatPlugin(
             delegatedBasePrompt +
             SYSTEM_PROMPT_CACHE_SPLIT +
             resources +
-            schemaBlock +
             extra +
             modelOverlay +
             selectedReceiverContext +
@@ -3746,7 +3755,7 @@ export function createAgentChatPlugin(
         generateActionsPrompt(
           filterDelegatedRegistry(templateScripts),
           "tool",
-          lazyContext ? effectiveInitialToolNames : undefined,
+          delegatedLazyContext ? effectiveInitialToolNames : undefined,
         );
       const getFrameworkPromptActions = (): Record<string, ActionEntry> =>
         Object.fromEntries(
@@ -3881,7 +3890,7 @@ export function createAgentChatPlugin(
                     ...templateScripts,
                     ...resourceScripts,
                     ...docsScripts,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3898,7 +3907,7 @@ export function createAgentChatPlugin(
                     ...docsScripts,
                     ...dbScripts,
                     ...refreshScreenTool,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3931,7 +3940,7 @@ export function createAgentChatPlugin(
 
             const resources = await loadResourcesForPrompt(
               SHARED_OWNER,
-              lazyContext,
+              delegatedLazyContext,
               options?.appId,
               undefined,
               {
@@ -3946,9 +3955,6 @@ export function createAgentChatPlugin(
                 runtimeToolHints: false,
               },
             );
-            const schemaBlock = lazyContext
-              ? ""
-              : await buildSchemaBlock(SHARED_OWNER, "off");
             // Stable-first ordering: runtime-context (which changes daily)
             // goes last so the cached prompt prefix survives as long as
             // possible — same pattern as the other prompt-assembly sites in
@@ -3959,7 +3965,6 @@ export function createAgentChatPlugin(
               delegatedBasePrompt +
               SYSTEM_PROMPT_CACHE_SPLIT +
               resources +
-              schemaBlock +
               buildRuntimeContextPrompt();
 
             const mcpEvents: AgentChatEvent[] = [];
@@ -4833,6 +4838,9 @@ export function createAgentChatPlugin(
                     actor,
                     ...(receiptMessage ? { message: receiptMessage } : {}),
                     ...(hashInput ? { hashInput } : {}),
+                    ...(details.queuedMessageId
+                      ? { messageIsQueueProjection: true }
+                      : {}),
                   });
                 },
               },
@@ -5790,6 +5798,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             { surface: "chat", ...details },
             prodHandlerActions,
           ),
+        prewarmAdditionalActions: prewarmMcpActions,
         // Resolve owner from session for usage attribution in hosted prod
         resolveOwnerEmail: isHostedProd ? getOwnerFromEvent : undefined,
       });
@@ -5988,6 +5997,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               { surface: "chat", ...details },
               devActions,
             ),
+          prewarmAdditionalActions: prewarmMcpActions,
           systemPrompt: async (event: any) => {
             const { owner, extra } = await prepareRun(event);
             const requestActionsPrompt = resolveRequestActionsPrompt(
@@ -6268,7 +6278,13 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     ownerEmail,
                     anthropicFallback: options?.apiKey,
                   });
-                } catch {
+                } catch (error) {
+                  if (
+                    error instanceof CredentialStoreUnavailableError ||
+                    error instanceof CredentialStoreLookupError
+                  ) {
+                    throw error;
+                  }
                   resolvedKey = { apiKey: undefined, apiKeyEnvVar: undefined };
                 }
                 // Use the same resolveEngine path as the A2A and MCP
@@ -11957,6 +11973,7 @@ export const defaultAgentChatPlugin: NitroPluginDef = createAgentChatPlugin();
 import {
   getMcpManagerForPrincipal,
   invalidateMcpManagersForScope,
+  prewarmMcpManagerForPrincipal,
   resolveBackgroundMcpToolSelection,
   setMcpToolAuthorizationResolver,
   stopAllMcpManagers,

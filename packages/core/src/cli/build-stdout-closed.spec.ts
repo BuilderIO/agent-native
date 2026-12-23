@@ -75,7 +75,11 @@ function runBuild(
       const marker = stdout.includes("Building...")
         ? "Building..."
         : "Building (React Router framework mode)...";
-      if (!outputHandled && stdout.includes(marker)) {
+      if (outputHandled) return;
+      const ready = opts.pauseOutputReadersMs
+        ? stdout.includes("PAYLOAD_START")
+        : stdout.includes(marker);
+      if (ready) {
         outputHandled = true;
         if (opts.pauseOutputReadersMs) {
           child.stdout.pause();
@@ -134,6 +138,7 @@ describe.skipIf(process.platform === "win32")("agent-native build", () => {
             if (!stream.write(value)) await once(stream, "drain");
           }
           const output = Buffer.alloc(8 * 1024 * 1024, "x");
+          await write(process.stdout, "PAYLOAD_START");
           await write(process.stdout, output);
           await write(process.stderr, output);
           await write(process.stderr, "FINAL_REACT_ROUTER_DIAGNOSTIC\\n");
@@ -146,7 +151,7 @@ describe.skipIf(process.platform === "win32")("agent-native build", () => {
 
     const result = await runBuild(cwd, {
       closeStdoutAfterBuildingMarker: false,
-      pauseOutputReadersMs: 1500,
+      pauseOutputReadersMs: 500,
     });
 
     expect(result.stderr).toContain("FINAL_REACT_ROUTER_DIAGNOSTIC");

@@ -36,7 +36,7 @@ export function applyDocsSsrCacheKeyHeaders(
   // regardless of which URL reaches a cold edge first.
   if (
     options.pathname &&
-    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|docs\/(?:desktop|mods)|apps\/store\/[^/]+)$/i.test(
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|apps\/(?:store|mods)\/[^/]+)$/i.test(
       normalizeDocsCachePathname(options.pathname),
     )
   ) {
@@ -51,7 +51,7 @@ export function applyDocsSsrCacheKeyHeaders(
   }
   if (
     options.pathname &&
-    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps$/i.test(
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps(?:\/mods)?$/i.test(
       normalizeDocsCachePathname(options.pathname),
     ) &&
     headers.get("netlify-vary")?.trim().toLowerCase() !== "query"
@@ -78,7 +78,10 @@ export function applyDocsSsrCacheKeyHeaders(
 
 export function isCloudGettingStartedPath(url: URL): boolean {
   const pathname = normalizeDocsCachePathname(url.pathname);
-  return pathname.endsWith("/docs") && url.searchParams.get("tab") === "cloud";
+  return (
+    /\/docs(?:\/getting-started)?$/.test(pathname) &&
+    url.searchParams.get("tab") === "cloud"
+  );
 }
 
 export function isMutableCommunityAppPath(pathname: string): boolean {
@@ -88,6 +91,7 @@ export function isMutableCommunityAppPath(pathname: string): boolean {
   return (
     appsPath[0] === "apps" &&
     (appsPath.length === 1 ||
+      (appsPath[1] === "mods" && appsPath.length === 2) ||
       (appsPath[1] === "community" && appsPath.length >= 3))
   );
 }

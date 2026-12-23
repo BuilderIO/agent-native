@@ -1,0 +1,66 @@
+---
+title: "استنساخ التطبيقات وتشغيلها"
+description: "تتيح واجهة سطر الأوامر تنزيل نسخة قابلة للتحرير من التطبيق والاحتفاظ بعدة نسخ في مجلدات مختلفة وإنشاء مشغّل لنظام macOS."
+---
+
+# استنساخ التطبيقات وتشغيلها {#clone-and-launch-apps}
+
+يمكنك إعداد نسخة قابلة للتحرير من التطبيق باستخدام [مهارة `an-install`](/docs/skills/) أو [واجهة سطر الأوامر](/docs/mod-cli/#setup). ويمكنك فحص شيفرتها قبل تشغيلها.
+
+## اختيار مصدر {#source}
+
+يحدّد معرّف الكتالوج إيداعًا بعينه في Git. استخدم `--no-setup` لتأجيل تثبيت التبعيات. إذا اتّبعت [دليل البدء السريع](/docs/mod-cli/#paste-table)، فتخطَّ الأمر الأول.
+
+```bash
+npx an-mod@latest install excalidraw --no-setup
+```
+
+ينشئ ذلك `~/.agent-native/apps/excalidraw`. لوضع نسخة ثانية في `~/Projects/apps/excalidraw`، أضف `--dir`. يمكنك أيضًا تحديد `owner/repo@ref` على GitHub بدلًا من معرّف الكتالوج. يختار الجزء الاختياري `@ref` فرعًا أو وسمًا أو إيداعًا.
+
+```bash
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
+```
+
+يحدّد `--dir` المجلد الذي **يحتوي على** التطبيق. كرّر الخيار في الأوامر اللاحقة أو اضبط `AGENT_NATIVE_APPS_DIR` على ذلك المجلد. لديك نسخة مستنسخة بالفعل؟ [استخدم `--repo` بدلًا منه](/docs/mod-cli-stack/#target).
+
+## التحقق من أمر التشغيل {#launch}
+
+تعرض نتيجة التثبيت المجلد (`root`) والإيداع (`base`) وأمر تثبيت التبعيات (`setup`) وأمر التشغيل (`launch`). راجع ملف README والبرامج النصية للمشروع قبل تشغيلها.
+
+افتراضيًا، لا يثبّت `install` التبعيات إلا لنسخة Excalidraw من الكتالوج. في المثالين أعلاه، يثبّت `open` التبعيات الناقصة. للتطبيقات الأخرى التي تعرض `prepared: false`، راجع متطلبات المشروع ونفّذ أمر `setup` الموضّح في المجلد `root` إن وُجد الأمر.
+
+يستخدم Excalidraw إصدارَي Node.js 22.x وYarn Classic 1.22.22. على macOS وLinux بمعمارية arm64 أو x64، تستطيع الواجهة جلبهما عبر npm. على الأنظمة الأخرى، أضف إلى مسار البحث Node.js من سلسلة 22.x بدءًا من 22.18 وYarn 1.22.22. اختر نسخة لفتحها.
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
+```
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
+```
+
+يعرض `--foreground` مخرجات التطبيق ويتيح إيقافه باستخدام **Ctrl+C**. بدونه يعمل التطبيق في الخلفية ويُرجع `open` معرّف العملية. لا توفّر الواجهة أمر `stop`، لذا استخدم `--foreground` لإيقاف التطبيق بسهولة. تأكد من تحميل التطبيق.
+
+بعد إضافة تعديل، يشغّل `open` النتيجة في مجلد منفصل من دون تغييراتك التي لم تودعها بعد. [لا تنشئ إيداعات في نسخة تحتوي على تعديلات](/docs/mod-cli-stack/#commits).
+
+## الاحتفاظ بمشغّل في Dock {#dock}
+
+على macOS، أضف `--dock` إلى `install` أو أنشئ مشغّلًا لنسخة موجودة.
+
+```bash
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
+```
+
+في Finder، افتح `~/Applications` واسحب **Excalidraw Custom.app** إلى Dock. للتراجع، اسحب الأيقونة خارج Dock ثم أزل المشغّل. تبقى نسخة العمل في مكانها.
+
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `command not found: yarn` قد يفترض الاقتراح في `next` بعد `--no-setup` أن Yarn مثبّت. استخدم [أمر `open` الخاص بـ Excalidraw](#launch) أعلاه لتختار الواجهة Yarn نيابةً عنك.
+- `Destination already exists` اختر مجلدًا آخر باستخدام `--dir`. لن تستبدل الواجهة المجلد الموجود.
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` تحقّق من إمكانية الوصول إلى npm أو وفّر الأدوات كما سبق. إذا كان `list --apps` يعرض النسخة بالفعل، فأعد محاولة `open`.
+- `No known launch command` اتّبع ملف README للمشروع. تبحث الواجهة في معظم التطبيقات عن برنامج نصي في الحزمة اسمه `start` أو `dev` أو `serve` بهذا الترتيب.

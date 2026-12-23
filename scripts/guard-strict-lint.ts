@@ -229,7 +229,8 @@ function main() {
   for (const { batch, tests } of batches) {
     let pnpm: PnpmCommand;
     try {
-      pnpm = pnpmCommand(oxlintArgs(batch, tests));
+      // Workspace engine warnings on Node 22 must stay out of oxlint JSON.
+      pnpm = pnpmCommand(["--silent", ...oxlintArgs(batch, tests)]);
     } catch (error) {
       couldNotRun((error as Error).message);
     }

@@ -1,0 +1,247 @@
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+index 9dcdc93..9356a0a 100644
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -4,7 +4,7 @@ import * as style from './style.css';
+ import 'add-css:./style.css';
+ import { cleanSet, cleanMerge } from '../../util/clean-modify';
+ 
+-import type { SourceImage, OutputType } from '..';
++import type { SourceImage, OutputType, SideSettings } from '..';
+ import {
+   EncoderOptions,
+   EncoderState,
+@@ -12,6 +12,7 @@ import {
+   ProcessorOptions,
+   encoderMap,
+ } from '../../feature-meta';
++import { recipes, matchesRecipe } from './recipes';
+ import Expander from './Expander';
+ import Toggle from './Toggle';
+ import Select from './Select';
+@@ -25,6 +26,7 @@ interface Props {
+   source?: SourceImage;
+   encoderState?: EncoderState;
+   processorState: ProcessorState;
++  onRecipeChange(index: 0 | 1, settings: SideSettings): void;
+   onEncoderTypeChange(index: 0 | 1, newType: OutputType): void;
+   onEncoderOptionsChange(index: 0 | 1, newOptions: EncoderOptions): void;
+   onProcessorOptionsChange(index: 0 | 1, newOptions: ProcessorState): void;
+@@ -98,6 +100,21 @@ export default class Options extends Component<Props, State> {
+     window.removeEventListener('removeSideSettings', this.setRightSideSettings);
+   }
+ 
++  private onRecipeChange = (event: Event) => {
++    const { value } = event.currentTarget as HTMLSelectElement;
++    const recipe = recipes.find(({ label }) => label === value);
++    if (!recipe) return;
++    const { index, processorState } = this.props;
++    this.props.onRecipeChange(index, {
++      encoderState: recipe.encoder,
++      processorState: cleanMerge(
++        processorState,
++        'quantize',
++        recipe.palette || { enabled: false },
++      ),
++    });
++  };
++
+   private onEncoderTypeChange = (event: Event) => {
+     const el = event.currentTarget as HTMLSelectElement;
+ 
+@@ -151,6 +168,12 @@ export default class Options extends Component<Props, State> {
+     { source, encoderState, processorState }: Props,
+     { supportedEncoderMap }: State,
+   ) {
++    const available = supportedEncoderMap
++      ? recipes.filter(({ encoder }) => encoder.type in supportedEncoderMap)
++      : [];
++    const active = available.find((recipe) =>
++      matchesRecipe(recipe, encoderState, processorState),
++    );
+     const encoder = encoderState && encoderMap[encoderState.type];
+     const EncoderOptionComponent =
+       encoder && 'Options' in encoder ? encoder.Options : undefined;
+@@ -248,7 +271,25 @@ export default class Options extends Component<Props, State> {
+           )}
+         </Expander>
+ 
+-        <h3 class={style.optionsTitle}>Compress</h3>
++        <h3 class={style.optionsTitle}>
++          <div class={style.titleAndButtons}>
++            Compress
++            {available.length > 0 && (
++              <div class={style.recipe}>
++                <Select
++                  aria-label="Compression recipe"
++                  value={active?.label || ''}
++                  onChange={this.onRecipeChange}
++                >
++                  <option value="" disabled>{encoderState ? 'Custom' : 'Recipe'}</option>
++                  {available.map(({ label }) => (
++                    <option value={label}>{label}</option>
++                  ))}
++                </Select>
++              </div>
++            )}
++          </div>
++        </h3>
+ 
+         <section class={`${style.optionOneCell} ${style.optionsSection}`}>
+           {supportedEncoderMap ? (
+diff --git a/src/client/lazy-app/Compress/Options/recipes.ts b/src/client/lazy-app/Compress/Options/recipes.ts
+new file mode 100644
+index 0000000..a468f3b
+--- /dev/null
++++ b/src/client/lazy-app/Compress/Options/recipes.ts
+@@ -0,0 +1,71 @@
++import {
++  EncoderState,
++  ProcessorState,
++  encoderMap,
++  defaultProcessorState,
++} from '../../feature-meta';
++
++interface Recipe {
++  label: string;
++  encoder: EncoderState;
++  palette?: ProcessorState['quantize'];
++}
++
++export const recipes: Recipe[] = [
++  {
++    label: 'Web hero',
++    encoder: {
++      type: 'avif',
++      options: { ...encoderMap.avif.meta.defaultOptions, quality: 48 },
++    },
++  },
++  {
++    label: 'Avatar',
++    encoder: {
++      type: 'webP',
++      options: { ...encoderMap.webP.meta.defaultOptions, quality: 80 },
++    },
++  },
++  {
++    label: 'Social JPG',
++    encoder: {
++      type: 'mozJPEG',
++      options: { ...encoderMap.mozJPEG.meta.defaultOptions, quality: 82 },
++    },
++  },
++  {
++    label: 'Tiny PNG',
++    encoder: { type: 'oxiPNG', options: encoderMap.oxiPNG.meta.defaultOptions },
++    palette: { ...defaultProcessorState.quantize, enabled: true },
++  },
++  {
++    label: 'Retina WebP',
++    encoder: {
++      type: 'webP',
++      options: { ...encoderMap.webP.meta.defaultOptions, quality: 90 },
++    },
++  },
++];
++
++export function matchesRecipe(
++  { encoder, palette }: Recipe,
++  current: EncoderState | undefined,
++  { quantize }: ProcessorState,
++) {
++  if (
++    !current ||
++    current.type !== encoder.type ||
++    quantize.enabled !== !!palette
++  )
++    return false;
++  if (
++    palette &&
++    Object.entries(palette).some(
++      ([key, value]) => Reflect.get(quantize, key) !== value,
++    )
++  )
++    return false;
++  return Object.entries(encoder.options).every(
++    ([key, value]) => Reflect.get(current.options, key) === value,
++  );
++}
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+index ff59916..080ccae 100644
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -156,3 +156,40 @@
+     opacity: 0.5;
+   }
+ }
++
++.recipe {
++  align-self: center;
++  font-size: 1.15rem;
++  font-weight: normal;
++  margin-block: -6px;
++
++  select {
++    background: transparent;
++    color: inherit;
++    cursor: pointer;
++    text-align: right;
++    padding-right: 26px;
++    padding-left: 0;
++
++    &:hover {
++      text-decoration: underline;
++    }
++
++    &:focus-visible {
++      outline: 2px solid currentColor;
++    }
++  }
++
++  option {
++    background: var(--off-black);
++    color: var(--white);
++
++    &:checked {
++      color: var(--blue);
++    }
++  }
++
++  svg {
++    fill: currentColor;
++  }
++}
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5..ad6ca68 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -42,7 +42,7 @@ export interface SourceImage {
+   vectorImage?: HTMLImageElement;
+ }
+ 
+-interface SideSettings {
++export interface SideSettings {
+   processorState: ProcessorState;
+   encoderState?: EncoderState;
+ }
+@@ -340,6 +340,12 @@ export default class Compress extends Component<Props, State> {
+     this.setState({ mobileView: this.widthQuery.matches });
+   };
+ 
++  private onRecipeChange = (index: 0 | 1, settings: SideSettings) => {
++    this.setState({
++      sides: cleanSet(this.state.sides, `${index}.latestSettings`, settings),
++    });
++  };
++
+   private onEncoderTypeChange = (index: 0 | 1, newType: OutputType): void => {
+     this.setState({
+       sides: cleanSet(
+@@ -932,6 +938,7 @@ export default class Compress extends Component<Props, State> {
+         mobileView={mobileView}
+         processorState={side.latestSettings.processorState}
+         encoderState={side.latestSettings.encoderState}
++        onRecipeChange={this.onRecipeChange}
+         onEncoderTypeChange={this.onEncoderTypeChange}
+         onEncoderOptionsChange={this.onEncoderOptionsChange}
+         onProcessorOptionsChange={this.onProcessorOptionsChange}

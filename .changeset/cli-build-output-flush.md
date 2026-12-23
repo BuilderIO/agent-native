@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Wait for failed build subprocess output to flush before the CLI exits.
+Give failed builds up to one second after exit to finish reading and forwarding their output.

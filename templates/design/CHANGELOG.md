@@ -3,6 +3,18 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-21
+
+### Fixed
+
+- Large PNG and PDF exports fit the image size limit even when dimensions round up.
+
+## 2026-12-18
+
+### Fixed
+
+- The review agent can now edit captured frames in app designs; live app frames still stay read-only.
+
 ## 2026-12-17
 
 ### Added
@@ -11,12 +23,19 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Clicking a bound color token opens its picker.
+- Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
 - Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
+
+### Fixed
+
+- The inspector aligns position and size values and keeps minimum and maximum dimensions readable in narrow panels.
 
 ## 2026-12-16
 
 ### Improved
 
+- When you hit a credit or app limit, Design now says so before starting the app, shows when credits come back in your local time, and offers a waitlist.
 - An idle open design sends far fewer background requests to the server.
 - Each route now has one live frame you copy to edit, and Build is a chip in the selection composer.
 
@@ -44,11 +63,21 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Refreshing a captured frame now offers keep my edits, replace with the new capture, or capture as a new frame, and edits that can't be carried over are reported to the agent.
 - Replacing a captured frame now asks before removing your edits.
 
+### Fixed
+
+- Design shows teammate-owned organization designs by default
+
 ## 2026-12-13
 
 ### Fixed
 
 - Opening a design shared with everyone in another organization you belong to now switches you to that organization so you can edit it.
+
+## 2026-12-12
+
+### Fixed
+
+- Fixed screen titles for routes with accented letters, such as "über-uns" showing as "üBer Uns"
 
 ## 2026-12-11
 
@@ -87,6 +116,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- The Continue with Google button now shows a loading spinner on the sign-in page instead of going blank.
 - The toolbar's Frame button now shows the shape you picked, so you can see which tool is active.
 - Adding auto layout no longer turns a layer's spare room into padding, so the alignment buttons move it. Text you drag out now grows with its font size, and the padding field shows both values (for example 0, 122) when the sides differ.
 
@@ -96,6 +126,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
 - The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
+
+### Fixed
+
+- Design canvases reflect completed agent edits sooner
 
 ### Changed
 
@@ -112,6 +146,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Design generations use raster models when a brief calls for imagery
+- Design uses raster imagery for photographic subjects instead of editable SVG generation
 - Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
 - The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.
@@ -2167,40 +2203,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A closed pen path now takes the same fill and no stroke a drawn rectangle takes, instead of a black outline you had to hide.
 - Edit with AI now opens a focused editing prompt for selected elements in multi-screen view and reliably returns generated options without misclassifying an active request as superseded.
 - A greeting or question as the first message in a new design no longer ends with a false "couldn't confirm that a Design artifact was saved" reply.
-
-## 2026-09-01
-
-### Fixed
-
-- Frame labels now move smoothly into place after canvas zoom changes.
-- The Share button stays inside the editor's right panel. At the panel's default width the action row was wider than the panel, so Share was clipped at the window edge; Add to Context now collapses to an icon with a tooltip when the panel is narrow, and the whole row fits.
-
-## 2026-08-28
-
-### Added
-
-- Screens can carry a configurable 8px layout grid: set its size in the inspector and elements drawn, dragged, or resized inside the screen snap to it. Ctrl+G (Ctrl+Shift+4 on Windows) shows or hides the grid; holding Cmd while dragging bypasses it, and the agent reads the grid when creating layouts.
-
-### Fixed
-
-- X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
-
-## 2026-08-27
-
-### Added
-
-- Outermost frames now show their name above them on the canvas, and clicking the name selects the frame.
-
-### Improved
-
-- Pasting a frame from Figma now preserves union-shape outlines and clips masked artwork to the selected shape.
-- Imported layouts retain their source positions, and large images remain available when the design is exported.
-- Grid auto layout places a frame's children in cells and draws the grid on canvas, with a track picker and separate column and row gap fields.
-- Pasting a frame from Figma uses the same conversion path as file import; union shapes keep their outlines, and masked artwork is clipped to the intended shape.
-- Figma import preserves source layout, and large images remain available when the design is exported back.
-
-### Fixed
-
-- Answered design questions now continue in the existing design instead of creating a duplicate.
 
 For the full list of updates, see the [changelog folder](./changelog/).

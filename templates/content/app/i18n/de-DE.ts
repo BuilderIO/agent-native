@@ -245,6 +245,8 @@ const database = {
   sourceMatchedOn: "Seiten werden über {{field}} zugeordnet.",
   sourceMatchedOnIgnoringCase:
     "Seiten werden über {{field}} zugeordnet, ohne Groß- und Kleinschreibung zu beachten.",
+  sourceAmbiguousMatch:
+    "Einige Zellen sind leer, weil mehrere Quellzeilen passen. Prüfe das Abgleichfeld auf Duplikate.",
   sourceMatchedOnCustom:
     "Seiten werden über {{field}} mit einer eigenen Regel zugeordnet.",
   sourceUnlinkKeepsPages:

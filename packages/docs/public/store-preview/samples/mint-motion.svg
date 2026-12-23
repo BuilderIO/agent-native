@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="264" viewBox="0 0 560 264" font-family="system-ui, sans-serif" font-size="19">
+  <title>Tracking a moving square</title>
+  <desc>Positions of the square at one, two and three seconds in the practice clip.</desc>
+  <rect width="560" height="264" rx="18" fill="#f2f7f6"/>
+  <g fill="#153d43">
+    <text x="21" y="40" font-weight="650" font-size="22">Tracking a moving square</text>
+    <text x="539" y="40" text-anchor="end">4 s · 24 fps</text>
+    <g transform="translate(21 65)"><rect width="166" height="93.375" fill="#152b36" rx="6"/><rect x="40.46" y="26.98" width="21.79" height="21.79" fill="#76edc0"/><text x="83" y="121" text-anchor="middle">1 s</text></g>
+    <g transform="translate(197 65)"><rect width="166" height="93.375" fill="#152b36" rx="6"/><rect x="70.55" y="26.98" width="21.79" height="21.79" fill="#76edc0"/><text x="83" y="121" text-anchor="middle">2 s</text></g>
+    <g transform="translate(373 65)"><rect width="166" height="93.375" fill="#152b36" rx="6"/><rect x="100.64" y="26.98" width="21.79" height="21.79" fill="#76edc0"/><text x="83" y="121" text-anchor="middle">3 s</text></g>
+  </g>
+  <g transform="translate(0 202)" fill="#98e8ce">
+    <rect x="21" width="518" height="44" rx="6" fill="#d9e9e8"/>
+    <g text-anchor="middle" font-size="19" fill="#153d43"><text x="104" y="28">Frame 24</text><text x="280" y="28">Frame 48</text><text x="456" y="28">Frame 72</text></g>
+  </g>
+</svg>

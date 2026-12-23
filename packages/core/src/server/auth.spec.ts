@@ -7183,7 +7183,16 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      vi.stubEnv("AUTH_ALLOWED_EMAIL_DOMAINS", "example.com");
       const signUpEmail = vi.fn(async ({ body }: any) => {
+        if (body.email === "new@example.com") {
+          const { enforceSignupAdmission } =
+            await import("../org/signup-admission.js");
+          return enforceSignupAdmission({
+            email: body.email,
+            emailVerified: false,
+          });
+        }
         if (body.email === "existing@example.com") {
           throw new Error("User already exists");
         }
@@ -7255,6 +7264,20 @@ describe("server/auth", () => {
       });
       expect(googleEvent.res.status).toBe(403);
       expect(signUpEmail).toHaveBeenCalledTimes(2);
+
+      const unverifiedEvent = createJsonPostEvent(
+        "/_agent-native/auth/register",
+        {
+          email: "new@example.com",
+          password: "test-password",
+        },
+      );
+      await expect(registerHandler(unverifiedEvent)).resolves.toEqual({
+        code: "SIGNUP_VERIFIED_EMAIL_REQUIRED",
+        error:
+          "This workspace requires a verified email address. Ask your administrator how to sign in.",
+      });
+      expect(unverifiedEvent.res.status).toBe(403);
     });
 
     it("returns 500 for unknown signup failures on the lazy fallback route", async () => {
@@ -7605,6 +7628,213 @@ describe("server/auth", () => {
       expect((result as { email?: string }).email).toBe(
         "cooldown@example.test",
       );
+    });
+
+    it("reads the legacy cookie session again after a transient Neon login failure instead of answering 503", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      delete process.env.AUTH_DISABLED;
+
+      const neonLoginFailure = new Error(
+        "server login has been failing, cached error: server conn crashed? (server_login_retry)",
+      );
+      let legacyReads = 0;
+      const betterAuth = { api: { getSession: vi.fn(async () => null) } };
+      vi.doMock("./better-auth-instance.js", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        getBetterAuth: vi.fn(async () => betterAuth),
+        getBetterAuthSync: () => betterAuth,
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({
+          execute: vi.fn(async (query: string | { sql?: string }) => {
+            const sql = typeof query === "string" ? query : query.sql;
+            if (sql?.includes("SELECT email, created_at FROM sessions")) {
+              legacyReads += 1;
+              if (legacyReads === 1) throw neonLoginFailure;
+              return {
+                rows: [
+                  { email: "legacy@example.test", created_at: Date.now() },
+                ],
+              };
+            }
+            return { rows: [] };
+          }),
+        }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+
+      const { autoMountAuth, isSessionResolutionUnavailable } =
+        await import("./auth.js");
+      const app = createMockApp();
+      await expect(autoMountAuth(app)).resolves.toBe(true);
+      const sessionHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/session",
+        headers: { cookie: "an_session=legacy-session-token" },
+      });
+      const result = await sessionHandler(event);
+
+      expect(legacyReads).toBe(2);
+      expect(event.res.status).not.toBe(503);
+      expect(isSessionResolutionUnavailable(event)).toBe(false);
+      expect((result as { email?: string }).email).toBe("legacy@example.test");
+    });
+
+    it("reads the active Better Auth session again after a transient Neon login failure when no legacy row exists", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      delete process.env.AUTH_DISABLED;
+
+      const neonLoginFailure = new Error(
+        "server login has been failing, cached error: server conn crashed? (server_login_retry)",
+      );
+      let activeReads = 0;
+      const betterAuth = { api: { getSession: vi.fn(async () => null) } };
+      vi.doMock("./better-auth-instance.js", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        getBetterAuth: vi.fn(async () => betterAuth),
+        getBetterAuthSync: () => betterAuth,
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({
+          execute: vi.fn(async (query: string | { sql?: string }) => {
+            const sql = typeof query === "string" ? query : query.sql;
+            if (sql?.includes("SELECT u.email, s.expires_at")) {
+              activeReads += 1;
+              if (activeReads === 1) throw neonLoginFailure;
+              const now = Date.now();
+              return {
+                rows: [
+                  {
+                    email: "active@example.test",
+                    expires_at: new Date(now + 60_000).toISOString(),
+                    created_at: new Date(now).toISOString(),
+                    updated_at: new Date(now).toISOString(),
+                  },
+                ],
+              };
+            }
+            return { rows: [] };
+          }),
+        }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+
+      const { autoMountAuth, isSessionResolutionUnavailable } =
+        await import("./auth.js");
+      const app = createMockApp();
+      await expect(autoMountAuth(app)).resolves.toBe(true);
+      const sessionHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/session",
+        headers: { cookie: "an_session=active-session-token" },
+      });
+      const result = await sessionHandler(event);
+
+      expect(activeReads).toBe(2);
+      expect(event.res.status).not.toBe(503);
+      expect(isSessionResolutionUnavailable(event)).toBe(false);
+      expect((result as { email?: string }).email).toBe("active@example.test");
+    });
+
+    it("reads the migration ledger again after a transient Neon login failure on a release-owned Node server", async () => {
+      // A long-running production server verifies the release's ledger before
+      // the first session read, so that read hits the same Neon login failure.
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+      vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+      for (const marker of [
+        "NETLIFY",
+        "NETLIFY_FUNCTION_NAME",
+        "NETLIFY_LOCAL",
+        "VERCEL",
+        "VERCEL_FUNCTION_ID",
+        "VERCEL_REGION",
+        "AWS_LAMBDA_FUNCTION_NAME",
+        "AWS_LAMBDA_FUNCTION_VERSION",
+        "AWS_EXECUTION_ENV",
+        "AWS_SAM_LOCAL",
+        "LAMBDA_TASK_ROOT",
+      ]) {
+        vi.stubEnv(marker, "");
+      }
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      delete process.env.AUTH_DISABLED;
+      resetAppConfigForTests();
+
+      const neonLoginFailure = new Error(
+        "server login has been failing, cached error: server conn crashed? (server_login_retry)",
+      );
+      let ledgerReads = 0;
+      const betterAuth = { api: { getSession: vi.fn(async () => null) } };
+      vi.doMock("./better-auth-instance.js", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        getBetterAuth: vi.fn(async () => betterAuth),
+        getBetterAuthSync: () => betterAuth,
+      }));
+      // One executor, like the real client: the ledger snapshot is memoized per executor.
+      const dbExec = {
+        execute: vi.fn(async (query: string | { sql?: string }) => {
+          const sql = typeof query === "string" ? query : query.sql;
+          if (
+            sql?.includes("SELECT store_id, name FROM _an_store_migrations")
+          ) {
+            ledgerReads += 1;
+            if (ledgerReads === 1) throw neonLoginFailure;
+            return {
+              rows: [
+                { store_id: "auth_sessions", name: "baseline" },
+                { store_id: "auth_sessions", name: "widen-bigint" },
+              ],
+            };
+          }
+          if (sql?.includes("SELECT email, created_at FROM sessions")) {
+            return {
+              rows: [{ email: "ledger@example.test", created_at: Date.now() }],
+            };
+          }
+          return { rows: [] };
+        }),
+      };
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => dbExec,
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+
+      const { autoMountAuth, isSessionResolutionUnavailable } =
+        await import("./auth.js");
+      const app = createMockApp();
+      await expect(autoMountAuth(app)).resolves.toBe(true);
+      const sessionHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/session",
+        headers: { cookie: "an_session=ledger-session-token" },
+      });
+      const result = await sessionHandler(event);
+
+      expect(ledgerReads).toBe(2);
+      expect(event.res.status).not.toBe(503);
+      expect(isSessionResolutionUnavailable(event)).toBe(false);
+      expect((result as { email?: string }).email).toBe("ledger@example.test");
     });
 
     it("does not wait on a database failure that a retry cannot fix", async () => {
@@ -9097,26 +9327,20 @@ describe("server/auth", () => {
       expect(JSON.stringify(body)).not.toContain('select "id"');
     });
 
-    it("logs the real Better Auth code/message and reports to Sentry before sanitizing an error body", async () => {
+    it("reports unexpected Better Auth errors and localizes expected signup refusals without reporting them", async () => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      const handler = vi.fn(async () =>
+        Response.json(
+          { code: "INVALID_ORIGIN", message: "Invalid origin" },
+          { status: 403 },
+        ),
+      );
       vi.doMock("./better-auth-instance.js", () => ({
         getBetterAuth: vi.fn(async () => ({
-          handler: vi.fn(
-            async () =>
-              new Response(
-                JSON.stringify({
-                  code: "INVALID_ORIGIN",
-                  message: "Invalid origin",
-                }),
-                {
-                  status: 403,
-                  headers: { "content-type": "application/json" },
-                },
-              ),
-          ),
+          handler,
           api: {
             getSession: vi.fn(async () => null),
             signInEmail: vi.fn(),
@@ -9184,6 +9408,30 @@ describe("server/auth", () => {
         expect.objectContaining({ route: "better-auth" }),
       );
 
+      handler.mockResolvedValueOnce(
+        Response.json(
+          { message: "SIGNUP_VERIFIED_EMAIL_REQUIRED" },
+          { status: 403 },
+        ),
+      );
+      consoleErrorSpy.mockClear();
+      const refused = await baHandler(
+        createJsonPostEvent(
+          "/_agent-native/auth/ba/sign-up/email",
+          { email: "new@example.com", password: "test-password" },
+          { "accept-language": "fr-FR" },
+        ),
+      );
+      const guidance =
+        "Cet espace de travail nécessite une adresse e-mail vérifiée. Demandez à votre administrateur comment vous connecter.";
+      expect(refused.status).toBe(403);
+      await expect(refused.json()).resolves.toEqual({
+        code: "SIGNUP_VERIFIED_EMAIL_REQUIRED",
+        error: guidance,
+        message: guidance,
+      });
+      expect(captureAuthError).toHaveBeenCalledTimes(1);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
       consoleErrorSpy.mockRestore();
     });
 

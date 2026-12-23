@@ -29,20 +29,18 @@ import {
   resolveRecordingKind,
 } from "../../../shared/recording-kind.js";
 import { parseStoredChapters } from "../../../shared/stored-chapters.js";
-import {
-  normalizeTranscriptSegments,
-  parseTranscriptSegments,
-  storedSegmentsUnreadable,
-} from "../../../shared/transcript-segments.js";
+import { storedSegmentsUnreadable } from "../../../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../../../shared/transcript-status.js";
 import { getDb, schema } from "../../db/index.js";
 import { countRecordingAgentViews } from "../../lib/agent-views.js";
 import { getCommentAccessTokenResourceId } from "../../lib/comment-access-token.js";
 import { isMediaVerificationPending } from "../../lib/media-verification-state.js";
 import {
+  canViewWhileRedacting,
   isHeldForRedaction,
   REDACTION_HOLD_MESSAGE,
 } from "../../lib/pending-redactions.js";
+import { playbackTranscript } from "../../lib/playback-transcript.js";
 import { resolvePlayerThumbnailUrl } from "../../lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../../lib/player-video-url.js";
 import { listRecordingComments } from "../../lib/recording-comments.js";
@@ -381,7 +379,11 @@ export default defineEventHandler(async (event) => {
 
   const comments =
     rec.enableComments || viewerIsOwner
-      ? await listRecordingComments(recordingId)
+      ? await listRecordingComments(recordingId, {
+          role: viewerAccess?.role ?? "viewer",
+          visibility: rec.visibility === "public" ? "public" : null,
+          userEmail: session?.email ?? null,
+        })
       : [];
   const hydratedComments = await hydrateCommentAuthorNames(comments);
 
@@ -399,13 +401,15 @@ export default defineEventHandler(async (event) => {
     .where(eq(schema.recordingCtas.recordingId, recordingId))
     .orderBy(asc(schema.recordingCtas.createdAt));
 
-  const chapters = parseStoredChapters(rec.chaptersJson);
-
-  const transcriptSegments = normalizeTranscriptSegments({
-    segments: parseTranscriptSegments(transcript?.segmentsJson),
-    fullText: transcript?.fullText,
-    durationMs: rec.durationMs,
-  });
+  const playback = playbackTranscript(
+    transcript,
+    rec.durationMs,
+    canViewWhileRedacting(viewerAccess?.role) ? null : rec.editsJson,
+  );
+  const chapters = parseStoredChapters(rec.chaptersJson).filter((chapter) =>
+    playback.visibleAt(chapter.startMs),
+  );
+  const transcriptSegments = playback.segments;
 
   // Normalize the player videoUrl:
   //   1. Rewrite the legacy `/api/uploads/:id/blob` shape to the current
@@ -548,7 +552,7 @@ export default defineEventHandler(async (event) => {
       expiresAt: rec.expiresAt,
       enableComments: Boolean(rec.enableComments),
       enableReactions: Boolean(rec.enableReactions),
-      enableDownloads: Boolean(rec.enableDownloads),
+      enableDownloads: !playback.trimmed && Boolean(rec.enableDownloads),
       defaultSpeed: rec.defaultSpeed,
       animatedThumbnailEnabled: Boolean(rec.animatedThumbnailEnabled),
       visibility: rec.visibility,
@@ -563,7 +567,7 @@ export default defineEventHandler(async (event) => {
       ? {
           status: transcriptPresentation.status,
           language: transcript.language,
-          fullText: transcript.fullText,
+          fullText: playback.fullText,
           failureReason: transcriptPresentation.failureReason,
           segments: transcriptSegments,
           ...(storedSegmentsUnreadable(transcript.segmentsJson)
@@ -579,6 +583,7 @@ export default defineEventHandler(async (event) => {
       authorEmail: c.authorEmail,
       authorName: c.authorName,
       content: c.content,
+      attachments: c.attachments,
       mentions: displayCommentMentions(c.mentions),
       videoTimestampMs: c.videoTimestampMs,
       emojiReactionsJson: c.emojiReactionsJson,

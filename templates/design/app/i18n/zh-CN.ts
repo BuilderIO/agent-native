@@ -1699,6 +1699,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "创建于",
       differs: "与实时版本的差异",
+      leftOut: "已排除：没有源码位置",
       frames_other: "{{count}} 个画框",
     },
     buildChip: {
@@ -2383,10 +2384,13 @@ export default {
     copyAgentPrompt: "复制智能体提示词",
   },
   layersPanel: {
+    stressText: "扩展文本",
+    checkTapZones: "检查点按区域",
     title: "图层",
     screens: "画框",
     pages: "页面",
     components: "组件",
+    noComponents: "没有组件",
     resizeScreens: "调整页面区域大小",
     thumbnail: "缩略图",
     addScreen: "添加页面",

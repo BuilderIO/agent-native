@@ -1,27 +1,50 @@
+import "./store-posters.css";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconChevronRight } from "@tabler/icons-react";
-import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { useId, type ComponentProps, type ReactNode } from "react";
+import { Link, useLocation } from "react-router";
 
-import { type App, appScreenshots } from "./store-content";
+import { type App, appScreenshots, homeCatalog } from "./store-content";
+import { listingText } from "./store-listing-copy";
+import type { TileTheme } from "./store-palettes";
+import { Rail } from "./store-rail";
+import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 
-// Pastel tile tints from the desktop Store. Cycled by position in a row.
-export const tints = [
-  "from-[#ece9ff] to-[#c9c2ff]",
-  "from-[#d9f6ee] to-[#a8dfe9]",
-  "from-[#ffeed8] to-[#fbc9ad]",
-  "from-[#ffe1ef] to-[#f2b4d2]",
-  "from-[#e3f1ff] to-[#b7d6f7]",
-  "from-[#eaf6d6] to-[#c5e39b]",
-];
-export const tint = (index: number) => tints.at(index % tints.length) ?? "";
-
 const asset = "/store-preview/icons/";
+export const storeTitle =
+  "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const pill =
   "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
 
-export function AppIcon({ app, size }: { app: App; size: number }) {
+export function StoreScreenshot({
+  hero,
+  ...props
+}: Omit<ComponentProps<"img">, "loading" | "decoding"> & {
+  alt: string;
+  hero: boolean;
+}) {
+  return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
+}
+
+const copyWidths = [640, 960, 1400];
+
+// Smaller copies sit next to the original as name-640.webp and so on. Only the
+// Featured and Mods header pictures have them.
+export function smallerCopies(src: string, width: number) {
+  const copies = copyWidths
+    .filter((size) => size < width)
+    .map((size) => src.replace(".webp", `-${size}.webp`) + ` ${size}w`);
+  if (width <= 1400) copies.push(`${src} ${width}w`);
+  return copies.join(", ");
+}
+
+export function AppIcon({
+  app,
+  size,
+}: {
+  app: Pick<App, "id" | "icon">;
+  size: number;
+}) {
   return (
     <img
       loading="lazy"
@@ -30,83 +53,165 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       width={size}
       height={size}
       alt=""
-      className="shrink-0 object-contain"
+      className={
+        app.id === "immich"
+          ? "shrink-0 rounded-[22%] object-contain"
+          : "shrink-0 object-contain"
+      }
       style={{ width: size, height: size }}
     />
   );
 }
 
-const tones: Record<string, string> = {
-  photocraft: "from-[#07303e] to-[#196e7d] text-white",
-  figcraft: "from-[#c8efeb] to-[#94d9ed] text-[#0e3c56]",
-  hyperframes: "from-[#ffdfb5] to-[#ffaf94] text-[#4c251f]",
-  calendar: "from-[#ffe5cb] to-[#ffae9b] text-[#581b21]",
-  mail: "from-[#dbefff] to-[#8fbcff] text-[#092858]",
-  t3: "from-[#43267a] to-[#9779f5] text-white",
-  opencode: "from-[#173672] to-[#3675b3] text-white",
-  dbeaver: "from-[#28224c] to-[#5255a9] text-white",
-  "super-productivity": "from-[#baf5df] to-[#6cd7c7] text-[#073c36]",
-  plannotator: "from-[#d4f5ff] to-[#7ac5fb] text-[#103354]",
-};
+/** An app’s icon over the bottom corner of a picture. The parent is `relative`. */
+export function CornerBadge({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute -bottom-3 -start-2 @max-[500px]:-bottom-8 @max-[500px]:start-0 @max-[500px]:origin-bottom-left @max-[500px]:scale-[0.67]">
+      {children}
+    </div>
+  );
+}
+
 export function FeatureCard({
   to,
-  art,
+  theme,
   name,
   summary,
   image,
+  dimensions,
+  srcSet,
+  eager = false,
+  carousel,
+  hero = false,
+  closeUp,
   badge,
   action,
 }: {
   to: string;
-  art: string;
+  theme: TileTheme;
   name: string;
   summary: string;
   image: string;
+  dimensions?: { width: number; height: number };
+  srcSet?: string | undefined;
+  eager?: boolean;
+  carousel?: boolean;
+  hero?: boolean;
+  closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
+  if (hero) {
+    return (
+      <Link
+        data-an-prefetch="viewport"
+        to={to}
+        data-art={theme.finish}
+        style={theme.style}
+        className="store-poster @container block h-full overflow-hidden rounded-[14px] no-underline hover:no-underline"
+      >
+        <div className="store-hero">
+          <h3>{name}</h3>
+          <p>{summary}</p>
+          <span className="store-hero-action">{action}</span>
+          <StoreScreenshot
+            hero={eager}
+            fetchPriority={eager ? "high" : undefined}
+            srcSet={srcSet}
+            sizes={
+              srcSet &&
+              "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw"
+            }
+            src={image}
+            width={dimensions?.width}
+            height={dimensions?.height}
+            alt=""
+          />
+        </div>
+      </Link>
+    );
+  }
   return (
     <Link
       data-an-prefetch="viewport"
       to={to}
-      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
+      data-art={theme.finish}
+      style={theme.style}
+      className="store-poster group @container block h-full overflow-hidden rounded-2xl no-underline hover:no-underline"
     >
-      <div className="flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]">
-        <div className="flex w-[44%] min-w-min flex-col items-start gap-3">
-          <h3 className="m-0 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
+      <div
+        className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
+      >
+        <div
+          className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+        >
+          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
+            {closeUp && badge}
             {name}
           </h3>
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
             {summary}
           </p>
-          <span className="mt-1 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black">
+          <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit">
             {action}
           </span>
         </div>
-        <div className="relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]">
-          <img
-            src={image}
-            loading="lazy"
-            decoding="async"
-            alt=""
-            className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
-          />
-          {badge && <div className="absolute -bottom-3 -start-2">{badge}</div>}
+        <div
+          className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
+        >
+          {closeUp ?? (
+            <StoreScreenshot
+              hero={eager}
+              srcSet={srcSet}
+              sizes={
+                srcSet &&
+                "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw"
+              }
+              src={image}
+              width={dimensions?.width}
+              height={dimensions?.height}
+              alt=""
+              className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
+            />
+          )}
+          {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
         </div>
       </div>
     </Link>
   );
 }
-export function PromoTile({ app }: { app: App }) {
+export function PromoTile({
+  app,
+  theme,
+  eager,
+  carousel,
+  hero,
+}: {
+  app: App;
+  theme: TileTheme;
+  eager?: boolean;
+  carousel?: boolean;
+  hero?: boolean;
+}) {
   const t = useT();
   const path = useStorePath();
+  const shot = appScreenshots(app).at(0);
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      art={app.id}
+      theme={theme}
       name={app.name}
-      summary={t(`store.summaries.${app.id}`)}
-      image={appScreenshots(app)[0]?.src ?? asset + app.icon}
+      summary={listingText(app.id, t).tagline}
+      image={shot?.src ?? asset + app.icon}
+      dimensions={shot}
+      srcSet={
+        shot && homeCatalog.includes(app)
+          ? smallerCopies(shot.src, shot.width)
+          : undefined
+      }
+      eager={eager}
+      carousel={carousel}
+      hero={hero}
       action={t("store.view")}
     />
   );
@@ -126,7 +231,7 @@ export function AppRow({ app }: { app: App }) {
           {app.name}
         </span>
         <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
-          {t(`store.summaries.${app.id}`)}
+          {listingText(app.id, t).tagline}
         </span>
       </span>
       <span
@@ -140,34 +245,28 @@ export function AppRow({ app }: { app: App }) {
 
 export function Shelf({
   title,
-  onSeeAll,
+  headingId,
+  action,
   children,
 }: {
   title: string;
-  onSeeAll?: (() => void) | undefined;
+  headingId?: string;
+  action?: ReactNode;
   children: ReactNode;
 }) {
-  const t = useT();
+  const id = useId();
+  const heading = headingId ?? id;
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-4" aria-labelledby={heading}>
       <div className="flex items-center justify-between gap-4">
-        <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
+        <h2
+          id={heading}
+          tabIndex={headingId ? -1 : undefined}
+          className="m-0 scroll-mt-20 [&#editor-mods]:scroll-mt-32 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+        >
           {title}
         </h2>
-        {onSeeAll && (
-          <button
-            type="button"
-            onClick={onSeeAll}
-            className="inline-flex cursor-pointer items-center gap-0.5 border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] hover:opacity-75"
-          >
-            {t("store.seeAll")}
-            <IconChevronRight
-              size={16}
-              className="rtl:rotate-180"
-              aria-hidden
-            />
-          </button>
-        )}
+        {action}
       </div>
       {children}
     </section>
@@ -175,3 +274,68 @@ export function Shelf({
 }
 
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
+
+export function FeaturedApps({ action }: { action?: ReactNode }) {
+  const { key } = useLocation();
+  const { tiles, rows } = useFeaturedShelf();
+  const t = useT();
+  const id = useId();
+  const cards = tiles.map(({ item: app, theme }, index) => (
+    <PromoTile
+      key={app.id}
+      app={app}
+      theme={theme}
+      carousel
+      hero={!!action}
+      eager={!!action && index === 0}
+    />
+  ));
+  // With an action this leads the Apps page: one app at a time, full width.
+  return action ? (
+    <section aria-labelledby={id}>
+      <Rail
+        restoreKey={key}
+        hero={(controls) => (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 id={id} className={storeTitle}>
+              {t("store.featured")}
+            </h2>
+            <div className="flex min-h-9 items-center gap-4">
+              {action}
+              {controls}
+            </div>
+          </div>
+        )}
+      >
+        {cards}
+      </Rail>
+    </section>
+  ) : (
+    <>
+      <Rail restoreKey={key}>{cards}</Rail>
+      <AppRows list={rows} scroll />
+    </>
+  );
+}
+
+export function AppRows({
+  list,
+  scroll = false,
+  stack = false,
+}: {
+  list: readonly App[];
+  scroll?: boolean;
+  stack?: boolean;
+}) {
+  const rows = list.map((app) => <AppRow key={app.id} app={app} />);
+  if (!rows.length) return null;
+  return scroll ? (
+    <Rail compact>{rows}</Rail>
+  ) : (
+    <div data-app-rows="" className={stack ? "grid gap-y-1" : rowGrid}>
+      {rows}
+    </div>
+  );
+}
+
+export const promoGrid = "grid gap-4 md:grid-cols-2";

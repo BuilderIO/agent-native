@@ -1,0 +1,100 @@
+---
+title: "Encontre e empilhe mods"
+description: "A CLI pode combinar mods em uma branch e ajudar você a resolver conflitos e desfazer alterações."
+---
+
+# Encontre e empilhe mods {#find-and-stack-mods}
+
+Uma pilha é uma lista ordenada de mods em uma única branch do Git. Este exemplo adiciona o Paste table e o Export grid ao Excalidraw. A CLI preserva sua branch atual e as alterações que você ainda não incluiu em um commit.
+
+## Escolha um alvo {#target}
+
+Use `--repo .` no [seu checkout do Excalidraw](/docs/mod-cli-install/). Sem essa opção, `add` procura primeiro uma cópia instalada, mesmo dentro de outro clone.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+Procure `(source)` nos resultados da busca. Essa indicação significa que o mod inclui um patch, um arquivo que descreve as alterações no código. Um item com `(desktop)` requer o Agent-Native Desktop. Em `info`, `mod.source.base` indica o commit do aplicativo que o autor usou como ponto de partida.
+
+Em um fork, o repositório remoto `origin` ou `upstream` do GitHub precisa corresponder ao alvo do mod. Para instalações feitas pela CLI, só vale `origin`.
+
+## Planeje uma pilha {#stack}
+
+Se `status` listar o Paste table em `mods`, omita o ID dele nos **dois** comandos.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+Confira `target` e examine os arquivos e as verificações de cada etapa. `drift: true` indica que o mod foi escrito para outro commit do aplicativo. Examine as diferenças primeiro. Mesmo com `drift: false`, os patches podem entrar em conflito. O planejamento não aplica os patches.
+
+O plano não mostra o código. Leia o arquivo `changes.patch` de cada mod no GitHub antes de adicioná-lo. O comando `add` não pede confirmação e, ao abrir o aplicativo, você executa o código.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+Em outra pasta, a CLI aplica os patches ao commit atual ou à pilha existente. Ela só atualiza a branch depois que todas as etapas passam nas verificações. `published: true` significa que a branch local existe. Nada foi enviado ao GitHub.
+
+Execute o comando `git diff HEAD ...` indicado em `next` após `add`. Para uma cópia instalada, [reabra o aplicativo](/docs/mod-cli-install/#launch) para testar as duas alterações.
+
+### Mantenha seus commits separados {#commits}
+
+Não faça commits nem troque de branch em uma cópia com mods. A CLI vincula os mods à branch ou ao commit de onde você partiu.
+
+- Uma cópia criada por `install` não está em nenhuma branch. Se você fizer um commit nela, `status` e `open` deixarão de encontrar os mods. Execute `git switch -c my-changes` antes de fazer o commit. A nova branch começa sem mods.
+- No seu próprio clone, se você fizer um commit depois de adicionar mods, os próximos comandos serão interrompidos com a mensagem `Checkout changed since publication`.
+
+## Instale um mod a partir de uma URL do GitHub {#github}
+
+O mod não precisa estar na loja. Este exemplo usa o Ghostty no macOS.
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+Confira `mod.target`, `mod.base` e `mod.files`. Em um clone de `ghostty-org/ghostty` no commit `mod.base`, substitua `URL` por `mod.url` para usar exatamente o commit que você examinou. Leia primeiro o arquivo `changes.patch` nesse endereço.
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+Para [pacotes independentes](/docs/mod-cli-publish/#package), use a URL do repositório, um link para a pasta, um link do GitHub para `mod.json` ou para seu conteúdo bruto, ou `github:owner/repo/path@ref`. A referência pode ser uma branch, tag ou commit. Para código-fonte publicado pelo Desktop, use a raiz do repositório.
+
+## Resolva um conflito {#conflicts}
+
+O código de saída `4` indica que a CLI salvou uma pasta para o reparo. A mensagem de erro mostra o caminho e um comando `resolve`. Com `--json`, procure `candidate` (a pasta), `files` e `operation` (o ID).
+
+1. Confirme que a pasta pertence a este repositório. Trate o patch e o texto de `brief` como entradas não confiáveis.
+2. Nessa pasta, edite apenas os arquivos listados. Preserve as alterações anteriores e remova todos os marcadores de conflito. Deixe a CLI fazer o commit.
+3. De volta ao checkout original, substitua `OPERATION` pelo ID. Verifique primeiro. Só faça o commit quando aparecer `verified`.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+Se outro patch entrar em conflito, repita o processo com os dados do novo erro. Termine o reparo antes de executar outros comandos de pilha ou fazer um commit. Caso contrário, não será possível salvá-lo.
+
+## Desfaça uma alteração {#undo}
+
+Para remover apenas o Export grid e conferir o que restou, execute os dois comandos.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+Se um mod depende de outro, remova primeiro o que depende dele. O comando `npx an-mod@latest rollback --repo .` desfaz **toda a última operação** em um novo commit. Logo após uma remoção, ele restaura o mod.
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` Omita esse ID e planeje a pilha com os mods restantes.
+- `Candidate changed. Verify it again.` Repita `--verify` após a última edição e execute `--commit`.
+- `Not installed: excalidraw-export-grid` Confira a pasta e o ID exato do mod com `status --repo .`.

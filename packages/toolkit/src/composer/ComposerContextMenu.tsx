@@ -499,12 +499,18 @@ export function ComposerContextMenu({
   const attachDisabled = disabled;
   const canAttach = Boolean(addAttachment || onAttachmentRequest);
   const reportError = useCallback(
-    (cause: unknown) => {
+    (cause: unknown, fileName?: string) => {
+      const fallback = t("agentChat.composer.contextActionFailed", {
+        defaultValue: "Could not add context.",
+      });
       const message = formatAttachmentError(
         cause,
-        t("agentChat.composer.contextActionFailed", {
-          defaultValue: "Could not add context.",
-        }),
+        fileName ? `${fileName}: ${fallback}` : fallback,
+        fileName
+          ? `${fileName}: ${t("agentChat.composer.unsupportedFileType", {
+              defaultValue: "This file type isn't supported.",
+            })}`
+          : fallback,
       );
       setError(message);
       onAttachmentError?.(message);
@@ -849,14 +855,28 @@ export function ComposerContextMenu({
         const files = Array.from(event.target.files ?? []);
         event.target.value = "";
         setError(null);
-        void Promise.all(
-          files.map((file) =>
-            Promise.resolve().then(() => addAttachment(file)),
-          ),
-        ).catch(reportError);
+        let reported = false;
+        for (const file of files) {
+          void Promise.resolve()
+            .then(() => addAttachment(file))
+            .catch((cause) => {
+              if (reported) return;
+              reported = true;
+              reportError(cause, file.name);
+            });
+        }
       }}
     />
   ) : null;
+
+  const errorNotice = error && (
+    <span
+      role="alert"
+      className="min-w-0 [overflow-wrap:anywhere] text-xs text-status-warning-fg"
+    >
+      {error}
+    </span>
+  );
 
   // Attach-only: the same input and the same `addAttachment` plumbing, with a
   // single paperclip control instead of a menu. The meeting-notes composer has
@@ -896,6 +916,7 @@ export function ComposerContextMenu({
             {attachBusy ? attachBusyName : attachName}
           </TooltipPopup>
         </Tooltip>
+        {errorNotice}
       </>
     );
   }
@@ -1151,11 +1172,7 @@ export function ComposerContextMenu({
           }}
         />
       )}
-      {error && (
-        <span role="alert" className="text-xs text-status-warning-fg">
-          {error}
-        </span>
-      )}
+      {errorNotice}
     </>
   );
 }

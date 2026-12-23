@@ -1,5 +1,6 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
+  IconDownload,
   IconBrandGithub,
   IconMenu2,
   IconLayoutSidebarRight,
@@ -16,15 +17,12 @@ import {
   appsDomainCutoverPreviewQuery,
   useAppsDomainCutover,
 } from "../apps-domain-cutover";
-import {
-  isDocsPath,
-  docsSlugFromPathname,
-  sitePathForLocale,
-} from "../docs-locale";
+import { isDocsPath, sitePathForLocale } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { MacDownload } from "../store-site/store-parts";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
 import {
   useStorePath,
+  useDesktopDownloadPath,
   useKeepStorePreview,
   useStoreSite,
 } from "../store-site/store-site-flag";
@@ -40,11 +38,9 @@ const SearchModal = lazy(() =>
   import("../SearchModal").then((m) => ({ default: m.SearchModal })),
 );
 
-const DISCORD_URL = "https://discord.gg/qm82StQ2NC";
-
 const GITHUB_REPO_URL = "https://github.com/BuilderIO/agent-native";
 
-const DESKTOP_NAV_QUERY = "(min-width: 1024px)";
+const DESKTOP_NAV_QUERY = "(min-width: 1152px)";
 
 function formatStarCount(count: number): string {
   if (count < 1000) return String(count);
@@ -150,22 +146,30 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   };
   const download = {
     label: t("header.download"),
-    href: storePath("/download", appsDomainCutoverPreviewQuery(searchParams)),
+    href: useDesktopDownloadPath(
+      undefined,
+      appsDomainCutoverPreviewQuery(searchParams),
+    ),
     analyticsEvent: "nav_download_click",
   };
   const downloadButton = (
-    <MacDownload
-      compact
-      to={download.href}
+    <Button
+      variant="cta"
+      icon={null}
+      href={download.href}
+      className="self-start font-[family-name:var(--b-font-sans)]! font-medium! tracking-[-0.01em]!"
       onClick={() => {
         sendAhrefsEvent(download.analyticsEvent);
         setMobileOpen(false);
       }}
-    />
+    >
+      <IconDownload size={16} aria-hidden="true" />
+      {t("header.download")}
+    </Button>
   );
   const docs = {
     label: t("header.docs"),
-    href: storePath(storeSite ? "/docs/desktop" : "/docs"),
+    href: localizedPath("/docs"),
     analyticsEvent: "nav_docs_click",
   };
   const navLinks: (typeof apps & {
@@ -177,9 +181,18 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           apps,
           {
             label: t("guides.mods"),
-            href: storePath("/apps", "?tab=mods"),
+            href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
+          ...(locale === "en-US"
+            ? [
+                {
+                  label: "Benchmarks", // i18n-ignore: English research pages only.
+                  href: storePath(benchmarkIndex.path),
+                  analyticsEvent: "nav_benchmarks_click",
+                },
+              ]
+            : []),
           {
             label: t("homepage.footer.framework"),
             href: storePath("/framework"),
@@ -188,19 +201,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           docs,
         ]
       : [docs, apps, ...(appsCutover ? [download] : [])]),
-    {
-      label: "Discord",
-      href: DISCORD_URL,
-      external: true,
-      showArrow: true,
-      analyticsEvent: "nav_discord_click",
-    },
   ];
-  const slug = docsSlugFromPathname(location.pathname);
-  const showFrameworkMenu =
-    isDocsPath(location.pathname) &&
-    !(storeSite && (slug === "desktop" || slug === "mods"));
-
   const searchLabel = t("search.dialogLabel");
 
   return (
@@ -219,7 +220,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
               </Link>
             </LogoContextMenu>
 
-            <nav className="hidden items-center gap-1 lg:flex">
+            <nav className="hidden items-center gap-1 min-[1152px]:flex">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.label}
@@ -244,7 +245,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             >
               <IconSearch size={18} stroke={1.5} aria-hidden="true" />
             </IconButton>
-            <div className="hidden items-stretch gap-3 lg:flex">
+            <div className="hidden items-stretch gap-3 min-[1152px]:flex">
               {storeSite ? (
                 downloadButton
               ) : (
@@ -255,7 +256,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
               )}
             </div>
 
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 min-[1152px]:hidden">
               <button
                 type="button"
                 onClick={() => setMobileOpen((open) => !open)}
@@ -270,7 +271,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
         </div>
 
         {mobileOpen && (
-          <div className="absolute top-full right-0 left-0 flex flex-col gap-[var(--spacing-3)] border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--spacing-10)] py-[var(--spacing-4)] lg:hidden">
+          <div className="absolute top-full right-0 left-0 flex flex-col gap-[var(--spacing-3)] border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--spacing-10)] py-[var(--spacing-4)] min-[1152px]:hidden">
             {navLinks.map((link) => (
               <NavLink
                 key={link.label}
@@ -306,7 +307,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           </Suspense>
         )}
       </header>
-      {showFrameworkMenu ? <MobileDocsNav /> : null}
+      {isDocsPath(location.pathname) ? <MobileDocsNav /> : null}
     </div>
   );
 }

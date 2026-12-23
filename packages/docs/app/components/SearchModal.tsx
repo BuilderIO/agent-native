@@ -28,10 +28,12 @@ import { Link, useNavigate } from "react-router";
 
 import { useAssistantReady } from "../shell-ready";
 import { buildSearchIndexAsync, type SearchEntry } from "./docs-content";
-import { docsPathForSlug } from "./docs-locale";
+import { DOCS_HOME_SLUG, docsPathForSlug } from "./docs-locale";
 import { storeApps } from "./store-site/store-content";
+import { listingText } from "./store-site/store-listing-copy";
 import { useModCopy } from "./store-site/store-mods-copy";
 import { mods } from "./store-site/store-mods-data";
+import { modHref } from "./store-site/store-pages";
 import { useStorePath, useStoreSite } from "./store-site/store-site-flag";
 import { useDocsTheme } from "./ThemeToggle";
 
@@ -180,7 +182,7 @@ export function SearchModal({
               path: storePath("/apps/store/" + app.id),
               section: app.name,
               sectionId: "",
-              text: t(`store.summaries.${app.id}`),
+              text: listingText(app.id, t).description,
               keywords: app.id + " " + app.category,
             }),
           ),
@@ -188,7 +190,7 @@ export function SearchModal({
             (mod): SearchResult => ({
               kind: "mod",
               page: t("guides.mods"),
-              path: storePath("/apps", "?tab=mods&mod=" + mod.id),
+              path: modHref(storePath, mod),
               section: modCopy.name(mod.id),
               sectionId: "",
               text: modCopy.summary(mod.id),
@@ -511,7 +513,7 @@ export function SearchModal({
             <div className="px-4 py-8 text-center text-sm text-[var(--fg-secondary)]">
               <p className="mb-3">{t("search.noResults", { query })}</p>
               <Link
-                to={docsPathForSlug("getting-started", locale)}
+                to={docsPathForSlug(DOCS_HOME_SLUG, locale)}
                 onClick={onClose}
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--docs-border)] px-3 py-1.5 text-xs text-[var(--fg)] no-underline transition hover:border-[var(--fg-secondary)]"
               >
