@@ -111,7 +111,7 @@ mailspring-check-recipients.webp
 
 photocraft-darkroom.mp4
 photocraft-darkroom.webp
-  PhotoCraft 0.24.6 with Darkroom Layout. The poster is the first frame of the saturation adjustment.
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is a frame of the same clip with every label in view.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
   Unsplash License, https://unsplash.com/license
 
