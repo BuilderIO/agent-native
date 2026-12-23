@@ -247,6 +247,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Brave: {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether Brave clears old tabs, previews links or opens links in a chosen space.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade enough of Brave’s features to give it an overall grade against Arc.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
