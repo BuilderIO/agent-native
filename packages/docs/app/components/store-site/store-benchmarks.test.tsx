@@ -133,14 +133,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: LibreCAD, QCAD Community, ArmorPaint, Material Maker and Zettlr now have scores.
-  expect(text()).toContain("Showing 12 of 65 ranked apps");
+  // oracle-change: OpenPencil and HyperFrames came off hold, so they have scores too.
+  expect(text()).toContain("Showing 12 of 67 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same five apps.
+  // oracle-change: The same two apps.
   expect(text()).toContain(
-    `${scored} of 65 apps have a score with these weights.`,
+    `${scored} of 67 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -172,8 +172,8 @@ it("shows only the grades that count for an app on hold", () => {
     rows.some(({ testing, feedback }) => testing && feedback !== null),
   ).toBe(true);
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The Zettlr file test is finished.
-  expect(testing.length).toBe(3);
+  // oracle-change: OpenPencil’s file test stopped and HyperFrames has none booked.
+  expect(testing.length).toBe(1);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });

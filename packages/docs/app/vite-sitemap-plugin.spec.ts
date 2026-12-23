@@ -125,15 +125,15 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
     expect(rows).toHaveLength(68);
-    // oracle-change: The Excel timings turn the field on, for every app except the three on hold.
+    // oracle-change: The Excel timings turn the field on, for every app except the one on hold.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-      // oracle-change: Zettlr’s file test is done, so it has a place and is no longer on hold.
-    ).toHaveLength(65);
+      // oracle-change: OpenPencil’s file test stopped and HyperFrames has none booked, so both have a place now.
+    ).toHaveLength(67);
     const held = rows?.filter((line) => line.includes("File test in progress"));
-    // oracle-change: Zettlr’s file test is done, so three apps are still on hold.
-    expect(held).toHaveLength(3);
+    // oracle-change: OpenPencil and HyperFrames came off hold, so only MuseScore Studio is left.
+    expect(held).toHaveLength(1);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );

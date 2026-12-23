@@ -294,7 +294,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t show a client how it works.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
-          "**Figma files from 2022 or earlier can show blank photos.** Some older files also had missing icons or the wrong button colors. In the web version, a food app showed blank spaces, though its photos were still in the file. Two big kits gave us trouble. A government design system wouldn’t open, and an 86 MB kit opened only after we gave it more memory. Try a few of your oldest files before you commit.",
+          "**Try your older Figma files before switching.** In the browser, OpenPencil left blank spaces where a 2022 food app’s photos should be, while FigCraft showed the photos. On the command line, FigCraft opened the U.S. Web Design System kit, but OpenPencil couldn’t. FigCraft couldn’t open the 86 MB Nuxt UI kit, and OpenPencil opened it only after we raised its memory limit.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [
@@ -361,7 +361,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our own free, open-source design app. **Its documentation says you describe a screen and an AI agent builds it as a working web page.** We haven’t tested the app for this guide.",
+        "Agent-Native Design is our own free, open-source design app. **According to its documentation, you describe a screen and an AI agent builds it as a working web page.** We haven’t tested its design tools.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -390,7 +390,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
-          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. Its documentation is out of date on whether changing the main one updates every copy, so don’t count on it.",
+          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. The documentation doesn’t say whether changing the original’s color updates its copies, and we haven’t tested that.",
           "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. You get a report of what changed.",
         ],
         questions: [
@@ -420,7 +420,7 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. Newer files can have small flaws too: in one, OpenPencil’s Mac app kept the photos but showed the word “March” as a white smudge. In another, it warned that some fonts were missing or had been replaced. OpenPencil can also show layout columns as stripes in the pictures you export. We tested 0.18.0, and its makers say the 0.19.0 beta fixes that. We haven’t checked the beta. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
+    body: "**Use OpenPencil and check the copy in Figma before sending it.** We saved files with each app’s command-line tool and checked the wallet design in Figma. The OpenPencil copy looked right on the screens we compared. The FigCraft copy lost text and buttons, so keep the original and save your work in FigCraft’s own format. Agent-Native Design can’t save a Figma file.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",

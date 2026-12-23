@@ -21,13 +21,13 @@ export const openpencil: AppGuide = {
     intro:
       "OpenPencil is a free design app for Mac, Windows, Linux and the browser that opens Figma files and saves in the same format. **It’s handy when people send you recent designs to check, tweak or export.** You’ll feel its limits when you present a flow to a client or build a design system from nothing.",
     good: [
-      "**You can edit a file and still have a Figma file.** Nearly all the public designs we tried opened. None of those had lost layers, text or component copies when we saved them and opened them in OpenPencil again. In Figma itself, we checked two screens of one design, and both looked right. Its makers warn that complex files can change, so keep the original.",
+      "**You can edit a file and still have a Figma file.** When we opened the saved wallet design in Figma, the screens we checked looked right. OpenPencil’s makers warn that complex files can change, so keep the original.",
       "**It’s easy to find your way around.** Layers and settings sit where a Figma user would look, and it works offline, according to its makers. Select a layer and you can copy its code.",
       "**The AI is there if you want it.** A chat sits beside the canvas, and its makers let you pick which model answers. You can connect a paid AI account of your own or, in the desktop app, your ChatGPT plan. You can also leave the chat alone.",
     ],
     bad: [
       "**Clients can’t click through your design.** There’s no way to link one screen to the next yet. Its makers say menus and switches can work in a preview, and that you can present slides, but neither walks someone through an app. FigCraft and Figma can both play a prototype.",
-      "**Check how a design looks before you rely on it.** Fewer than half of the designs we tried looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. That was version 0.18.0, and its makers say the 0.19.0 beta fixes the stripes. A food app showed blank spaces where its photos should be. The photos were still in the file. FigCraft showed them, so try your older files there.",
+      "**Check how a design looks before you rely on it.** In OpenPencil 0.18.0, a food app from 2022 showed blank spaces where its photos should be. The photos were still in the file. FigCraft showed them, so try your older files there.",
       "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. A government design system wouldn’t open. Another big kit opened only after we gave it more memory. If you work with shared Figma libraries, those don’t connect either.",
     ],
   },
@@ -72,7 +72,7 @@ export const openpencil: AppGuide = {
   headline: "How does OpenPencil feel next to Figma?",
   body: "Light and easy to follow. OpenPencil’s layout is close to Figma’s, with layers on one side and properties on the other. **It’s comfortable for editing a design and less so for building a whole system from nothing**, because there’s no find and replace and no panel for creating text and color styles.",
   result:
-    "We changed a line of text with its command-line tool in 18 designs. When we opened the saved copies there again, no layers, text or components were missing. In one more, it refused the change because the font wasn’t installed.",
+    "The wallet design we saved with OpenPencil kept its text, components and layout on the screens we checked in Figma. On the Mac, OpenPencil warned us about missing or substituted fonts.",
   snag: "Figma files from 2022 or earlier can show blank photos and the wrong button colors in OpenPencil, and some design kits won’t open.",
   comparison: "Features",
   tradeoff:
@@ -98,7 +98,7 @@ export const openpencil: AppGuide = {
     "open-figma":
       "Some kits don’t open in OpenPencil, and files from 2022 or earlier can show blank photos and the wrong button colors. It replaces a font you don’t have.",
     "save-figma":
-      "In our command-line tests, OpenPencil’s copies kept their layers, and the one we opened in Figma looked right on the two screens we compared. Its own guide warns that complex files can still change.",
+      "The wallet design we saved with OpenPencil’s command-line tool looked right on the screens we checked in Figma. OpenPencil’s guide warns that complex files can still change.",
     components:
       "Change the main button and every copy follows, in Figma and in OpenPencil.",
     "auto-layout": "Both can resize and space a design as its contents change.",
@@ -107,7 +107,7 @@ export const openpencil: AppGuide = {
   },
   compatibility: {
     heading: "Can a teammate pick up the file in Figma?",
-    body: "Probably, but check it first. In the designs we saved with OpenPencil’s command-line tool, **no layers, text or components were missing when we opened the copies there again.** That doesn’t prove every picture matches. The one we opened in Figma looked right on the two screens we compared. OpenPencil’s own guide warns that colors, text and parts of components can change in complex files, even if you didn’t edit them. OpenPencil’s makers suggest using Save As, keeping the original and checking the copy in Figma. Figma treats the file you send back as a new one, so comments and links to the old file won’t follow.",
+    body: "Probably, but **keep the original and check the copy in Figma before sending it.** Our wallet design looked right on the screens we checked. OpenPencil’s guide warns that colors, text and parts of components can change in complex files, even if you didn’t edit them. Figma treats the copy as a new file, so comments and links to the original won’t follow.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",
@@ -119,10 +119,10 @@ export const openpencil: AppGuide = {
     "People who like OpenPencil talk about bringing Figma work over intact. They miss clickable prototypes, and one found it laggy.",
   method: [
     [
-      "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The code panel close-up and the food app check come from its web version. The large window pictures and the auto layout close-up are its Mac app, which warned that some fonts in the wallet design were missing or had been replaced. We haven’t repeated the file checks there.",
+      "We used the command-line tool in OpenPencil 0.18.0 to open public Figma designs, try text edits, save copies and export pictures. We checked the code panel and food app in the browser. The Mac app warned us about missing or substituted fonts in the wallet design. We haven’t repeated the file checks there.",
     ],
     [
-      "In each of those 19 we tried to change one line of text, then saved a new Figma file and opened that copy in OpenPencil again. All 19 had the same number of layers, text layers and component copies as before. In 8, the part we compared also looked right. The most common problems were stripes over the design, and blank photo areas and missing colors in older files. OpenPencil’s makers say the 0.19.0 beta fixes the stripes, which we haven’t checked. Version 0.18.0 refused one text change because the font was missing. An 86 MB kit ran out of memory until we raised the limit. We opened one saved copy in Figma itself and compared two screens.",
+      "We compared layer, text and component counts after reopening the copies in OpenPencil and checked the wallet design in Figma. Compatibility is not yet graded because we couldn’t get all the fonts needed for a fair comparison.",
     ],
     [
       "The AI chat, live rooms, libraries and version history come from ",
