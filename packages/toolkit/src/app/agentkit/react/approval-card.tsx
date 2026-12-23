@@ -243,7 +243,7 @@ export function ApprovalCard({
             </span>
           </Badge>
         </div>
-        <p className="m-0 whitespace-pre-line text-sm font-medium wrap-anywhere">
+        <p className="m-0 whitespace-pre-wrap text-sm font-medium wrap-anywhere">
           {title}
         </p>
         {detail ? (

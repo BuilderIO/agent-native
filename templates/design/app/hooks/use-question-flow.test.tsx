@@ -15,7 +15,10 @@ const agentkitChatMocks = vi.hoisted(() => ({
 
 vi.mock(
   "@agent-native/toolkit/app/chat/agentkit-chat",
-  () => agentkitChatMocks,
+  async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    ...agentkitChatMocks,
+  }),
 );
 vi.mock("@agent-native/toolkit/composer", () => ({
   isLocalRuntimeEngine: vi.fn((engine?: string) =>
