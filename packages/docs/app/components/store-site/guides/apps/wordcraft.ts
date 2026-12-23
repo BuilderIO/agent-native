@@ -51,7 +51,7 @@ export const wordcraft: AppGuide = {
     "WordCraft covers what one person needs: tracked changes, comments, comparing two drafts, PDFs and working offline. **What’s missing is live editing with other people, and Word’s own macros.** In Word and Google Docs, several of you can type in one document at once. In WordCraft you pass copies around. Word macros stay in the file but don’t run, though WordCraft can record its own. It has no AI help, dictation or translation built in, and no add-ins, online storage or phone app. It doesn’t keep earlier versions of a file, so save a copy before a big edit.",
   compatibility: {
     heading: "Can you send WordCraft files back to someone using Word?",
-    body: "We can’t promise it, because **we haven’t tried opening WordCraft’s files in Word**. What we did was change and save 28 published Word files with WordCraft’s command-line tool, then look inside them. The text, comments, footnotes, tables and tracked changes were all still there as real, editable parts. The fonts are the catch. WordCraft swaps Word’s theme fonts for fixed ones, so if a colleague later changes the document’s theme in Word, the text may keep its old font. Two people did have trouble: one saw shapes displayed wrongly back in Word, and in October another’s first edited file was reported as corrupt. Send a colleague one real file and ask them to check it before you count on this. Coming from Google Docs? Download your documents as Word files first. Your sharing links and earlier versions stay behind.",
+    body: "**We haven’t opened WordCraft’s files in Word.** Ask a colleague to check a test copy before you rely on it. We looked inside the files after an edit and found the text, comments, footnotes, tables and tracked changes still editable. WordCraft replaces theme fonts with fixed ones, so changing the theme later may leave the old font in place. One person saw shapes display incorrectly in Word and another reported a corrupt file.\n\nComing from Google Docs? Download your documents as Word files first. Your sharing links and earlier versions stay behind.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -62,13 +62,21 @@ export const wordcraft: AppGuide = {
   feedback:
     "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
   original: "word",
+  method: [
+    [
+      "We changed and saved 28 published Word files with WordCraft’s command-line tool and inspected their contents. We didn’t open the copies in Word. The report of a corrupt file came in October and concerned the person’s first edited file.",
+    ],
+    [
+      "We compared page layouts using the command-line tool. Of 22 published Word files, 18 kept their page count. Two more, in Arabic and Chinese, each gained a page. A budget grew from 44 pages to 53 in WordCraft and stayed at 44 in ONLYOFFICE. In a separate comparison of 88 public tender files, 64 matched Word’s page count. A larger outside test ranked ONLYOFFICE above an older WordCraft.",
+    ],
+  ],
   studies: {},
   stories: [
     {
       kind: "images",
       id: "word-files",
       heading: "Can WordCraft open Word files without changing the layout?",
-      body: "Usually. An everyday Word file tends to keep its pages, though some lines can shift. This guide from a university library came through with every line in place. Of 22 published Word files, 18 kept the same number of pages with WordCraft’s command-line tool. Two more, in Arabic and Chinese, each gained a page. **Long, formal documents are where it slips.** One budget grew from 44 pages to 53. One person who compared 88 public tender files saw much the same: 64 matched Word’s page count. If a page number matters, send a PDF along with the file. ONLYOFFICE is worth trying too. It kept that budget at 44 pages and beat an older WordCraft in a larger outside test, though WordCraft usually put the words closer to where Word had them in the files we opened.",
+      body: "Usually, though some lines can shift. **Send a PDF too if page numbers matter.** This library guide kept every line in place, but long, formal documents can gain pages. WordCraft usually placed the words closer to where Word had them than ONLYOFFICE did in our files. Try ONLYOFFICE too for a long formal document. It kept a budget at its original length when WordCraft didn’t.",
       images: [
         {
           label: "The original, made with Word",

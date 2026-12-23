@@ -181,7 +181,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. We used code to put the data into Univer Sheets for the pictures on this page. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
+    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. The commercial version can open Excel files, but we haven’t tried it. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -193,7 +193,7 @@ export const univer: AppGuide = {
     "Univer Sheets doesn’t have a user feedback grade. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
   method: [
     [
-      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing.",
+      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing. The free version scored 0 of 20 because we couldn’t open the test workbooks. We used code to put the data into Univer Sheets for the pictures on this page.",
     ],
   ],
   original: "excel",

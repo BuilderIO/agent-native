@@ -12,12 +12,12 @@ export const onlyoffice: AppGuide = {
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free, tidy word processor for everyday Word files",
   reason:
-    "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. You can also edit live with other people, once you all use ONLYOFFICE’s cloud, another service or a server of your own.",
+    "ONLYOFFICE works in Word’s own format, and most files we checked kept their page count. You can also edit live with other people, once you all use ONLYOFFICE’s cloud, another service or a server of your own.",
   verdict: {
     intro:
       "ONLYOFFICE is a good free word processor to try if most of your documents arrive as Word files. The window is tidy and the tabs are easy to follow. It leaves out a few office jobs that Word does, and live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
     good: [
-      "**Word files usually keep their length.** We used ONLYOFFICE’s command-line tool to turn 22 published Word files into PDFs, and 18 had the same number of pages as the PDFs their publishers made in Word. Lines can still move within a page. ONLYOFFICE’s server version also beat WordCraft, LibreOffice and GenOffice Docs in a larger outside test.",
+      "**Word files usually keep their length.** Lines can still move within a page. ONLYOFFICE’s server version also beat WordCraft, LibreOffice and GenOffice Docs in a larger outside test.",
       "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
       "**You can write together without Microsoft or Google.** Of the four free desktop apps we compared (ONLYOFFICE, WordCraft, LibreOffice Writer and GenOffice Docs), it’s the only one that lets several people type in one document. That can run through ONLYOFFICE’s own cloud, a service such as Nextcloud, or your own server.",
     ],
@@ -52,7 +52,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE’s help covers the everyday work: styles, contents lists, footnotes, tracked changes and PDFs. **Many of the extras are plugins or need something connected.** Citations come from Zotero or Mendeley plugins, grammar checks are a plugin too, and AI help uses an account or a model you connect yourself. The dictation plugin doesn’t work in the desktop app. Earlier versions of a document are kept only when it’s stored online. That’s fine if you want a light app and add what you need. It’s a nuisance if you expect it all to be there on the first day.",
   compatibility: {
     heading: "Can you send ONLYOFFICE files back to someone using Word?",
-    body: "ONLYOFFICE saves Word files, but **we haven’t opened its files in Word**, so ask someone who has Word to check the first one. We changed and saved 28 published Word files in ONLYOFFICE’s own window, then looked inside them. The words, tables and footnotes were still in the files. In one illustrated article, though, ONLYOFFICE dropped spaces from the picture captions, so words ran together. In all four files with heavy editing, ONLYOFFICE split tracked changes into smaller pieces, so there may be more to accept or reject. In two others, a hidden comment is still in the file but no longer linked to the page, so Word may not show it. We then used its command-line tool to compare the saved files with the originals, and 26 of the 28 looked the same. One person edits a résumé in both apps and sees no difference. If a file carries comments you can’t lose, keep a copy of the original.",
+    body: "ONLYOFFICE saves Word files, but **we haven’t opened its files in Word**. Ask a Word user to check your first copy. We looked inside the saved documents and found the words, tables and footnotes intact. Check picture captions for words that run together and expect more changes to accept or reject in heavily edited files. **Keep the original if comments matter.** A comment can lose its link to the page and may no longer show up in Word.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -63,13 +63,24 @@ export const onlyoffice: AppGuide = {
   feedback:
     "ONLYOFFICE Document Editor’s user feedback isn’t graded yet. Its reports come from Hacker News, Bluesky and Linux app store reviews. Reviews of its phone and tablet app aren’t counted. Word’s questions on Super User are left out, because people go there when something is wrong. Speed and compatibility aren’t graded.",
   original: "word",
+  method: [
+    [
+      "We used the four apps’ command-line tools to compare layouts with PDFs made in Word. ONLYOFFICE and WordCraft kept the page count in 18 of 22 published files, LibreOffice in 15 and GenOffice Docs in 18 of the 21 it finished. The four changes in ONLYOFFICE were each one page, but in three at least half the words moved to another page. Nearly every word stayed within about 2 mm of its position in seven files in ONLYOFFICE and 13 in WordCraft. An outside test of 1,000 files ranked ONLYOFFICE’s server version above the other three.",
+    ],
+    [
+      "We changed and saved 28 published Word files in ONLYOFFICE’s window. Its command-line tool showed 26 of the 28 looking the same as the originals. In one article, spaces disappeared from picture captions. All four heavily edited files split tracked changes into smaller pieces. In two other files a hidden comment lost its link to the page. One person who edits a résumé in both apps reports no difference.",
+    ],
+    [
+      "A script in ONLYOFFICE’s window replaced a word throughout a 336-page book and refreshed its contents list. Its command-line tool kept a United Nations budget at 44 pages, though text moved within them.",
+    ],
+  ],
   studies: {},
   stories: [
     {
       kind: "images",
       id: "word-files",
       heading: "Can ONLYOFFICE open Word files without changing the layout?",
-      body: "Usually, as long as you care about pages more than lines. ONLYOFFICE’s command-line tool kept the page count in 18 of 22 published Word files, the same as WordCraft and three more than LibreOffice. GenOffice Docs kept it in 18 of the 21 files it finished. The four that changed in ONLYOFFICE were each off by a single page, but in three of them at least half the words landed on a different page. Check page references before you print. **Inside a page, text moves more often.** This library guide is one of the best results, with every line where Word put it. In seven of the 22 files, nearly every word stayed within about 2 mm of its place. WordCraft managed that in 13. An outside test of 1,000 files, using ONLYOFFICE’s server version, scored it above WordCraft, LibreOffice and GenOffice Docs.",
+      body: "Usually, but **check page references before you print.** We compared the layout with PDFs made in Word. This library guide kept every line in place, but even a change of one page can move much of the text onto different pages. WordCraft more often kept words close to their original positions.",
       images: [
         {
           label: "The original, made with Word",
@@ -151,7 +162,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can ONLYOFFICE handle a thesis or a long report?",
-      body: "A report, yes. A thesis, probably. We ran a script in ONLYOFFICE’s window that replaced a word throughout a 336-page book and refreshed its contents list, and **both came out right**. Its help says it numbers footnotes and sets equations, and that you can jump between sections in the Headings panel. ONLYOFFICE’s command-line tool also kept a United Nations budget at 44 pages, though text moved within them. For sources you add a Zotero or Mendeley plugin, so set that up before you start writing. If your styles need to go down to single words and phrases, test that first, because one person couldn’t get it to work. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it.",
+      body: "A report, yes. A thesis, probably. A script replaced a word throughout a book and refreshed its contents list correctly. Its help says it numbers footnotes and sets equations, and that you can jump between sections in the Headings panel. For sources you add a Zotero or Mendeley plugin, so set that up before you start writing. If your styles need to go down to single words and phrases, test that first, because one person couldn’t get it to work. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it.",
       images: [
         {
           label: "ONLYOFFICE: a paper",
@@ -201,7 +212,7 @@ export const onlyoffice: AppGuide = {
     ],
     [
       "Is ONLYOFFICE or LibreOffice better for Word files?",
-      "**ONLYOFFICE, if the layout matters.** With each app’s command-line tool, ONLYOFFICE kept the page count in 18 of 22 files and LibreOffice in 15. ONLYOFFICE’s server version also did better in a larger outside test. LibreOffice Writer is the better choice for mail merge on your computer, and for long documents that need a built-in source list.",
+      "**ONLYOFFICE, if the layout matters.** In our comparison, ONLYOFFICE kept the original page count more often than LibreOffice. ONLYOFFICE’s server version also did better in a larger outside test. LibreOffice Writer is the better choice for mail merge on your computer, and for long documents that need a built-in source list.",
       "The outside test",
       "https://github.com/jandira-tech/neurotic_docx_bench",
     ],
