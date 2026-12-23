@@ -104,6 +104,14 @@ export const svgedit: AppGuide = {
           height: 1375,
         },
       ],
+      credit: [
+        "Icon: ",
+        {
+          text: "U.S. National Park Service",
+          href: "https://github.com/nationalparkservice/symbol-library",
+        },
+        ". We changed the tent colors in SVG-Edit.",
+      ],
     },
   ],
   questions: [
