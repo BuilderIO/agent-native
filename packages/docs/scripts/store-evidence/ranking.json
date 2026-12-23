@@ -34,7 +34,10 @@
     "univer",
     "marktext",
     "zettlr",
-    "stackedit"
+    "stackedit",
+    "effectcraft",
+    "filmcraft",
+    "kdenlive"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
