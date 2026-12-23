@@ -138,6 +138,10 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
+    clipsLoopAlt:
+      "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
     cliTitle: "エージェントでアプリをカスタマイズ",
     cliBody:
       "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",
@@ -330,16 +334,13 @@ const jaJP = {
         task: "SVG のよく似た塗りの色をまとめる",
         workflow:
           "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
-        beforeAlt:
-          "プレビューで青い図形 4 個、緑の図形 2 個、赤い図形 3 個がそれぞれまとまっています。",
-        alt: "SVG-Edit に 9 個の図形を処理したと表示され、オレンジと紺の長方形は元の色のままです。",
+        alt: "SVG-Edit の Merge shades ダイアログで、似た青色がグループ化されています。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 200 KB の制限に圧縮する",
         workflow:
-          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。この写真では画質が 75 から 17 に、ファイルサイズが 862,478 バイトから 198,558 バイトになりました。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
-        beforeAlt: "画質 75 の JPEG は 200 KB を超えています。",
-        alt: "同じ写真が画質 17 で 200 KB 未満になりました。",
+          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+        alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
       },
       "univer-compare-sheets": {
         task: "スプレッドシートの2バージョンを比べる",
@@ -759,6 +760,7 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
+    builtWith: "Agent-Native で作られたアプリ",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",

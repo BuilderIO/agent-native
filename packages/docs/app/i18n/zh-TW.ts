@@ -107,6 +107,10 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
+    clipsLoopAlt:
+      "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
     cliTitle: "讓代理程式幫你改造應用程式",
     cliBody:
       "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",
@@ -291,15 +295,13 @@ const messages = {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        beforeAlt: "預覽將四個藍色圖形、兩個綠色圖形和三個紅色圖形分別歸組。",
-        alt: "SVG-Edit 顯示已處理九個圖形。橘色和深藍色矩形保留了原色。",
+        alt: "SVG-Edit 的 Merge shades 對話框將相近的藍色歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 200 KB 限制內",
         workflow:
-          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。這張照片的品質從 75 降到 17，檔案大小從 862,478 位元組降到 198,558 位元組。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
-        beforeAlt: "品質為 75 的 JPEG 超過 200 KB 限制。",
-        alt: "同一張照片在品質為 17 時小於 200 KB。",
+          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+        alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
       },
       "univer-compare-sheets": {
         task: "比較試算表的兩個版本",
@@ -693,6 +695,7 @@ const messages = {
     all: "所有應用程式",
     get: "下載 Agent-Native",
     source: "檢視原始碼",
+    builtWith: "以 Agent-Native 打造",
     explore: "探索更多",
     open: "開啟 {{app}}",
     desktop: "桌面預覽版",

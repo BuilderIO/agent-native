@@ -133,8 +133,20 @@ export const sibelius: GuideData = {
   feedback: [
     {
       name: "Sibelius",
-      love: "**People love how well Sibelius fits their hands** once they’ve learned it, and how quickly they can put notes in from the keyboard.",
-      miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Some people report crashes and lost work on iPhone and iPad. Those reviews don’t count toward user feedback.",
+      love: "**One musician found Sibelius easier to use** after years of working in Finale.",
+      miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
+      quotes: [
+        {
+          text: "I found Sibelius much easier to use",
+          source: "Hacker News, 2024, after years with Finale",
+          href: "https://news.ycombinator.com/item?id=41364103",
+        },
+        {
+          text: "Trying to read a score exported from Musescore as MusicXML in Sibelius or vice versa feels worse than switching between Microsoft Office and other ostensibly compatible formats.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=38460821",
+        },
+      ],
     },
     {
       name: "MuseScore Studio",

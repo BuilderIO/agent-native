@@ -138,6 +138,10 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
+    clipsLoopAlt:
+      "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
     cliTitle: "에이전트로 앱 맞춤 설정하기",
     cliBody:
       "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",
@@ -329,16 +333,13 @@ const koKR = {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        beforeAlt:
-          "미리 보기에 파란 도형 4개, 초록 도형 2개, 빨간 도형 3개가 색상별로 묶여 있습니다.",
-        alt: "SVG-Edit에 도형 9개를 처리했다는 메시지가 보입니다. 주황색과 남색 직사각형은 원래 색을 유지합니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "200 KB 제한에 맞게 JPEG 압축하기",
         workflow:
-          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 이 사진의 품질은 75에서 17로, 파일 크기는 862,478바이트에서 198,558바이트로 줄었습니다. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
-        beforeAlt: "품질 75의 JPEG가 200 KB를 초과합니다.",
-        alt: "같은 사진이 품질 17에서 200 KB 미만입니다.",
+          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
+        alt: "Squoosh의 레서판다 사진 위에 있는 구분선과 Limit size 입력란.",
       },
       "univer-compare-sheets": {
         task: "스프레드시트 두 버전 비교하기",
@@ -759,6 +760,7 @@ const koKR = {
     all: "모든 앱",
     get: "Agent-Native 다운로드",
     source: "소스 보기",
+    builtWith: "Agent-Native로 만든 앱",
     explore: "더 둘러보기",
     open: "{{app}} 열기",
     desktop: "데스크톱 미리보기",

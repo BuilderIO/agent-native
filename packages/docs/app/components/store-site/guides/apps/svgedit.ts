@@ -13,69 +13,21 @@ export const svgedit: AppGuide = {
   reason:
     "SVG-Edit is all you need to put a wrong color right. Open it in your browser, fix the icon and save. There's nothing to install and no account to make.",
   window: {
-    src: "/store-preview/guides/illustrator/denali-map-window-svgedit.webp",
-    width: 2200,
-    height: 1375,
-    alt: "A map of the Denali visitor area open in SVG-Edit, with a short column of tools on the left and colors along the bottom",
+    src: "/store-preview/apps/svgedit.webp",
+    alt: "A poster of a sailboat at sunset in SVG-Edit",
+    width: 2560,
+    height: 1600,
   },
   slides: [
     {
-      src: "/store-preview/guides/illustrator/icon-svgedit.webp",
-      alt: "A campground icon in SVG-Edit with its three tents in different greens",
-      caption: "Click a tent in SVG-Edit, then a color along the bottom.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Icon: U.S. National Park Service",
-        href: "https://github.com/nationalparkservice/symbol-library",
-      },
-    },
-    {
-      src: "/store-preview/guides/illustrator/code-svgedit.webp",
-      alt: "The code of the campground icon open in SVG-Edit",
+      src: "/store-preview/apps/svgedit.webp",
+      alt: "A poster of a sailboat at sunset in SVG-Edit",
       caption:
-        "SVG-Edit also shows the code behind the icon, and you can type changes into it.",
-      width: 2200,
-      height: 1375,
+        "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
+      width: 2560,
+      height: 1600,
       credit: {
-        text: "Icon: U.S. National Park Service",
-        href: "https://github.com/nationalparkservice/symbol-library",
-      },
-    },
-    {
-      src: "/store-preview/guides/illustrator/denali-map-window-svgedit.webp",
-      alt: "A map of the Denali visitor area open in SVG-Edit",
-      caption:
-        "A park map in SVG-Edit, with tools down the left and colors along the bottom.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Map: U.S. National Park Service",
-        href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-      },
-    },
-    {
-      src: "/store-preview/guides/illustrator/text-svgedit.webp",
-      alt: "The Denali Visitor Center label selected in SVG-Edit",
-      caption:
-        "Once a label is ungrouped in SVG-Edit, you can click it and change its size at the top or its color at the bottom.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Map: U.S. National Park Service",
-        href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-      },
-    },
-    {
-      src: "/store-preview/guides/illustrator/layers-svgedit.webp",
-      alt: "SVG-Edit's Layers panel open beside the Denali map",
-      caption:
-        "SVG-Edit's Layers panel opens on the right, beside your drawing.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Map: U.S. National Park Service",
-        href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
+        text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
       },
     },
   ],
@@ -83,22 +35,47 @@ export const svgedit: AppGuide = {
     intro:
       "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
     good: [
-      "**Recoloring an icon is two clicks.** We opened a National Park Service campground icon, clicked one of its tents and picked a different green from the strip along the bottom. Use Open for this. One person found that a drawing they brought in with Import couldn’t be recolored.",
-      "**You can correct a word where it sits.** If the lettering is still text, double-click it and type. On our park map the labels came in groups, so we had to choose Ungroup before we could get at one.",
+      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this.",
       "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
     ],
     bad: [
       "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft.",
-      "**Illustrator files need a detour, and big ones suffer.** You have to export an SVG first, because SVG-Edit can’t open .ai. When we opened a park map as an SVG made by VectorCraft, its 24 layers had become one. You couldn’t hide the trails or lock the rivers.",
+      "**Illustrator files need an extra step.** You have to export an SVG first, because SVG-Edit can’t open .ai.",
       "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business.",
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
   body: "Small, plain and quick to learn. SVG-Edit has one column of tools, a strip of colors and settings that change with whatever you click. **To recolor an icon, click a shape and pick a color from the strip.** Its look is dated, and a few buttons only make sense after you've tried them.",
   result:
-    "SVG-Edit opened a National Park Service icon and a detailed park map. Click any part of the icon and you can change it. The map's labels come in groups, so choose Ungroup first.",
-  snag: "Large drawings are harder. SVG-Edit showed all 24 layers of the map as one, and its lettering switched to another font.",
+    "We opened a National Park Service campground icon and changed the color of one tent.",
+  snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
   comparison: "Features",
+  notes: {
+    "open-ai-files": "SVG-Edit needs an SVG copy of an .ai drawing.",
+    "save-an-ai-file-someone-else-can-edit":
+      "SVG-Edit saves SVG and exports PNG or a flat PDF. It can’t save .ai.",
+    "combine-and-cut-shapes":
+      "You can group shapes, but you can’t cut one out of another.",
+    "gradient-mesh":
+      "SVG-Edit has linear and radial gradients. It can’t shade a surface with a mesh.",
+    "turn-a-picture-into-vector-shapes":
+      "SVG-Edit has no automatic tracing tool. Draw the outline with the Path tool instead.",
+    "text-styles-you-can-reuse":
+      "Format each piece of text separately in SVG-Edit.",
+    "see-each-ink-before-printing":
+      "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink.",
+    "pdf-x-files-for-printers":
+      "SVG-Edit puts a flat picture in a PDF and has no PDF/X option.",
+    "3d-shapes": "SVG-Edit has no tool for making 3D shapes.",
+    "draw-from-a-written-description":
+      "SVG-Edit has no built-in tool for drawing from a text prompt.",
+    "share-a-link-for-comments":
+      "Send a copy for comments. SVG-Edit has no built-in review links.",
+    "edit-svg-files":
+      "In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
+    "draw-and-reshape-curves": "In SVG-Edit the pen is called the Path tool.",
+    gradients: "SVG-Edit offers linear and radial gradients.",
+  },
   tradeoff:
     "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   compatibility: {
@@ -120,14 +97,14 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "recolor-icon",
       heading: "Can SVG-Edit recolor an icon?",
-      body: "Yes, and it's the best reason to use it. Click a part, then click a color along the bottom. **Use Open for your file, not Import.** One person found that imported drawings couldn't be recolored.",
+      body: "Yes, and it's the best reason to use it. Click a part, then click a color along the bottom. **Use Open for your file, not Import.**",
       images: [
         {
           label: "SVG-Edit",
           src: "/store-preview/guides/illustrator/icon-svgedit.webp",
-          alt: "A campground icon in SVG-Edit with one tent selected and the colors along the bottom",
-          width: 2200,
-          height: 1375,
+          alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
+          width: 1194,
+          height: 824,
         },
       ],
       credit: [
@@ -136,20 +113,21 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
+        ". We changed the tent colors in SVG-Edit.",
       ],
     },
     {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "Yes. Press the SVG button at the top, change the code and choose Apply Changes. **The drawing on the page changes to match**, so it's handy for an exact brand color or size.",
+      body: "Yes. We clicked SVG at the top and changed the green fill from #3f7f00 to #00775a. **Apply Changes turned the front tent teal.** The view went back to 100%, so we chose Fit to see the whole icon again.",
       images: [
         {
           label: "SVG-Edit",
           src: "/store-preview/guides/illustrator/code-svgedit.webp",
-          alt: "The code window in SVG-Edit with Apply Changes and Cancel buttons",
-          width: 2200,
-          height: 1375,
+          alt: "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel",
+          width: 1194,
+          height: 824,
         },
       ],
       credit: [
@@ -158,70 +136,26 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
-      ],
-    },
-    {
-      kind: "images",
-      id: "change-label",
-      heading: "Can SVG-Edit fix a typo?",
-      body: "Yes, if the words are still text. Double-click them and type. If a whole group gets selected instead, as on this map, choose Ungroup first. **Check the lettering afterwards.** If the original font isn't on your computer, SVG-Edit shows another one.",
-      images: [
-        {
-          label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/text-svgedit.webp",
-          alt: "The words Denali Visitor Center selected in SVG-Edit, with font and size controls above",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Map: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
-      ],
-    },
-    {
-      kind: "images",
-      id: "big-drawing",
-      heading: "Can SVG-Edit handle a big drawing?",
-      body: "It can open one, but it's awkward to work on. SVG-Edit only recognizes its own kind of layer, so this map arrived as one. You can't hide the trails or lock the rivers. **VectorCraft opened the Illustrator original with all 24 layers.** The SVG shown here was saved from VectorCraft.",
-      images: [
-        {
-          label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/layers-svgedit.webp",
-          alt: "SVG-Edit showing the Denali map as a single layer",
-          width: 2200,
-          height: 1375,
-        },
-        {
-          label: "VectorCraft",
-          src: "/store-preview/guides/illustrator/layers-vectorcraft.webp",
-          alt: "VectorCraft showing the same map with 24 named layers",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Map: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
+        ". We changed the tent colors in SVG-Edit.",
       ],
     },
   ],
   questions: [
     [
+      "How do I edit one label when SVG-Edit selects the whole drawing?",
+      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it. In an unsaved copy of a diagram, we changed “allocatable” to “available” this way.",
+      "SVG-Edit’s tool and menu names",
+      "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
+    ],
+    [
       "Will my text look the same in SVG-Edit?",
-      "It depends on the font. If it isn’t there, you’ll see another one, which is what happened to our map. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
+      "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
       "Adobe on outlining text",
       "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
     ],
     [
       "Can SVG-Edit make a PDF for a printer?",
-      "No, not one a printer will want. Its PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
+      "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
       "SVG-Edit’s PDF code",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
     ],

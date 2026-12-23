@@ -266,25 +266,25 @@ export const lightroom: GuideData = {
   feedback: [
     {
       name: "Adobe Lightroom",
-      love: "People love **how easy it is to get great-looking photos**. Many also like starting on one device and finishing on another.",
-      miss: "People who edit only occasionally question **the monthly price**. Others report slowdowns and missing features.",
+      love: "**Getting through a big shoot.** One person says the stars and reject flags make it easy to clear out blurry photos and mark the keepers.",
+      miss: "**A way to buy it once.** One person moved to Capture One after Lightroom became subscription-only.",
       quotes: [
         {
-          text: "Being able to combine Macbook and iPad in one workflow make me a lot more productive.",
-          source: "Mac App Store, 2024",
-          href: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
+          text: "The reject/star rating workflow makes it easy to get rid of out of focus/blurry/otherwise inadequate photos and flag keepers for developing.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=35550380",
         },
         {
-          text: "This software makes your life so much easier without the huge learning curve.",
-          source: "Mac App Store, 2026",
-          href: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
+          text: "I switched to Capture One a few years ago after the Lightroom subscription-only rug pull",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=37922349",
         },
       ],
     },
     {
       name: "LightCraft",
-      love: "Lightroom users say it **feels familiar right away**, and they like that their presets come with them.",
-      miss: "Others were let down by **rough masking and healing tools** and by RAW photos that didn't look as good.",
+      love: "**It feels familiar right away.** One person calls it “basically a Lightroom clone”.",
+      miss: "**Better masking.** One person thought LightCraft was cool until they tried it. Another says a lot is still missing or buggy.",
       quotes: [
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",

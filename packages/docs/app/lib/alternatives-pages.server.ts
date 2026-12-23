@@ -62,7 +62,6 @@ import { compositorPsdNote } from "../components/store-site/store-file-fidelity"
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
-  webScreens,
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -91,6 +90,7 @@ import {
   appValues,
   featuresText,
   gradeCoverage,
+  gradeNotesMarkdown,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -130,9 +130,19 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     ];
   if (trial) {
     if (trial.scope) lines.push(trial.scope, "");
-    const matched = matchedTasks(names, trial);
+    // A page can list apps we never timed. The ones we did time still compare.
+    const timed = names.filter((name) =>
+      trial.runs.some(({ app }) => app === name),
+    );
+    lines.push(
+      ...timed.flatMap((name) => {
+        const note = trial.gradeNotes?.[name];
+        return note ? [note, ""] : [];
+      }),
+    );
+    const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
-      names.forEach((name, i) => {
+      timed.forEach((name, i) => {
         const ms = values.at(i);
         if (ms !== undefined) lines.push(row(task, name, ms));
       });
@@ -318,9 +328,13 @@ export function buildAlternativesPages(
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const reviewQuotes = words
+        ? [words.original, ...Object.values(words.apps)].flatMap(
+            ({ review }) => review?.quotes ?? [],
+          )
+        : [];
       const verdict =
         reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
-      const web = sharedEntry(webScreens, slug);
       const publisher = sharedEntry(publisherScreens, slug);
       const reference = sharedEntry(interfaceReferences, slug);
       const desktop = sharedEntry(desktopSuites, slug);
@@ -414,7 +428,8 @@ export function buildAlternativesPages(
                     "",
                   ];
                 }),
-                ...(coverage.note ? [coverage.note, ""] : []),
+                gradeNotesMarkdown(coverage),
+                "",
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),
@@ -502,11 +517,15 @@ export function buildAlternativesPages(
                   ? [
                       decision.overview,
                       "",
-                      capture(
-                        decision.canvas,
-                        decision.galleryPair?.app.src ?? shot.src,
-                      ),
-                      "",
+                      ...(shot
+                        ? [
+                            capture(
+                              decision.canvas,
+                              decision.galleryPair?.app.src ?? shot.src,
+                            ),
+                            "",
+                          ]
+                        : []),
                       capture(
                         decision.originalCanvas,
                         decision.galleryPair?.original.src ??
@@ -519,7 +538,6 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : [
-                      ...(web ? [capture(web.caption, web.src), ""] : []),
                       ...(publisher
                         ? [
                             capture(
@@ -570,7 +588,15 @@ export function buildAlternativesPages(
                     (item.href ? link(item.name, item.href) : item.name) +
                     (item.period ? " · " + item.period : ""),
                   "",
-                  feedbackMarkdown(item),
+                  feedbackMarkdown({
+                    ...item,
+                    quotes: (item.quotes ?? []).filter(
+                      ({ href, text }) =>
+                        !reviewQuotes.some(
+                          (quote) => quote.url === href && quote.text === text,
+                        ),
+                    ),
+                  }),
                   "",
                 ]),
                 dataDate("sentiment"),
@@ -762,14 +788,6 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                ...(slug === "photoshop"
-                  ? [
-                      "## Performance",
-                      "",
-                      "We timed opening, PNG export, saving and blur, but we haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
-                      "",
-                    ]
-                  : []),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
@@ -900,6 +918,9 @@ export function buildAlternativesPages(
                 ]),
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
+            : []),
+          ...(slug && results.length && guideData(slug)?.method
+            ? ["## " + reviewCopy.methodology, "", guideData(slug)?.method, ""]
             : []),
           ...(words?.credits
             ? [

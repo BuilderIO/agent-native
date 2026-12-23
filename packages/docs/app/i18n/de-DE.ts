@@ -147,6 +147,10 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
+    clipsLoopAlt:
+      "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
     cliTitle: "Apps mit Ihrem Agenten anpassen",
     cliBody:
       "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
@@ -341,16 +345,13 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        beforeAlt:
-          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
-        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit zeigt ähnliche Blautöne.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Bei diesem Foto sank die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
-        beforeAlt: "Bei Qualität 75 überschreitet das JPEG 200 KB.",
-        alt: "Bei Qualität 17 bleibt dasselbe Foto unter 200 KB.",
+          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+        alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {
         task: "Zwei Fassungen einer Tabelle vergleichen",
@@ -777,6 +778,7 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
+    builtWith: "Mit Agent-Native gebaut",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",

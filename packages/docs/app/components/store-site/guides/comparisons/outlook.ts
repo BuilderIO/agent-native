@@ -170,20 +170,30 @@ export const outlook: GuideData = {
   feedback: [
     {
       name: "Microsoft Outlook",
-      love: "**Mail and calendar in one place.** People also like Outlook’s familiar layout and being able to keep work and personal accounts side by side.",
-      miss: "**Staying signed in, with mail that arrives.** Others want back the features new Outlook dropped, or are tired of being pushed toward Copilot.",
+      love: "**Mail and calendar in one place.** One person switched to Outlook on their phone for that reason and can’t imagine going back.",
+      miss: "**Mail and search you can count on.** One person couldn’t get new Outlook to sync with some of their accounts. Another says search doesn’t find messages even when they type the exact words.",
       quotes: [
         {
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
           source: "Hacker News, October 2025",
           href: "https://news.ycombinator.com/item?id=45678056",
         },
+        {
+          text: "I couldn’t even get new Outlook to sync with some email accounts.",
+          source: "Hacker News, June 2026",
+          href: "https://news.ycombinator.com/item?id=48587010",
+        },
+        {
+          text: "I have the pro Microsoft copilot subscription at work just so I can search Outlook and teams since the native search doesn’t turn up things when I search exact strings that are in the messages or use filters for other things like sender or recipient.",
+          source: "Hacker News, November 2026",
+          href: "https://news.ycombinator.com/item?id=50478256",
+        },
       ],
     },
     {
       name: "MailCraft",
-      love: "**A fast, clean window.** One person had MailCraft working on a morning when Outlook wouldn’t connect.",
-      miss: "**Setup that works the first time.** Most reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often.",
+      love: "**Connecting when Outlook couldn’t.** One person had MailCraft working on a morning when Outlook wouldn’t connect.",
+      miss: "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365. Most reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often.",
       quotes: [
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",
@@ -233,5 +243,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if you book meeting rooms, need to change a Google calendar, do your mail on an iPhone or can’t get MailCraft approved at work.",
   method:
-    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used MailCraft’s browser version with its sample mailbox. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We relied on documentation and user reports for sign-in, sending mail and arranging meetings.",
 };

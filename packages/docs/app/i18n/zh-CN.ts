@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
+    clipsLoopAlt:
+      "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
     cliTitle: "让智能体帮你改造应用",
     cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
     cliSetup: "阅读技能和 CLI 指南",
@@ -291,15 +295,13 @@ const zhCN = {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        beforeAlt: "预览将四个蓝色图形、两个绿色图形和三个红色图形分别归组。",
-        alt: "SVG-Edit 提示已处理九个图形。橙色和藏蓝色矩形保留了原色。",
+        alt: "SVG-Edit 的 Merge shades 对话框将相近的蓝色归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。这张照片的质量从 75 降至 17，文件大小从 862,478 字节降至 198,558 字节。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
-        beforeAlt: "质量为 75 的 JPEG 超出 200 KB 限制。",
-        alt: "同一张照片在质量为 17 时小于 200 KB。",
+          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+        alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
       },
       "univer-compare-sheets": {
         task: "比较电子表格的两个版本",
@@ -689,6 +691,7 @@ const zhCN = {
     all: "所有应用",
     get: "下载 Agent-Native",
     source: "查看源码",
+    builtWith: "用 Agent-Native 构建",
     explore: "探索更多",
     open: "打开 {{app}}",
     desktop: "桌面预览版",

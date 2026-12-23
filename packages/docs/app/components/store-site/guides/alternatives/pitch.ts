@@ -26,14 +26,13 @@ export const pitchAlternatives: AlternativesGuide = {
       intro:
         "Pitch opens on templates that already look designed, so you spend your time filling them in. A few controls sit around the page, and teammates can work in the same deck. When it’s ready, you send a link.",
       good: [
-        "**It’s hard to make an ugly slide.** People who aren’t designers like that the ready-made slides, charts and tables steer them away from bad choices.",
+        "**It’s hard to make an ugly slide.** One person likes that the ready-made slides, charts and tables steer them away from bad choices.",
         "**One person can set the look for everyone.** Fix the fonts and colors once, and the rest of the team can write without redesigning anything.",
         "**You learn what happened after you hit send.** The Team plan and above show visits and the time people spent on each slide, so you know which page to talk about when you follow up.",
       ],
       bad: [
         "**Paid plans jump as soon as there are two of you.** Plus covers one person. If two people need PowerPoint export or their own fonts, that’s Team, at $19 a month each in the US, paid yearly.",
-        "**Your phone is for reviewing, not making.** You can comment, change notes and play a deck, but you can’t create or edit slides. iPad users have been asking for a proper app for years.",
-        "**Some people struggled to cancel.** Four reviewers describe trouble with it. One kept being charged, and another saw an attempted charge. Get the cancellation in writing and check your next statement.",
+        "**Your phone is for reviewing, not making.** You can comment, change notes and play a deck, but you can’t create or edit slides.",
       ],
       quotes: [
         {
@@ -47,24 +46,6 @@ export const pitchAlternatives: AlternativesGuide = {
           text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",
           source: "Hacker News, 2020",
           url: "https://news.ycombinator.com/item?id=24840535",
-        },
-        {
-          kind: "good",
-          text: "my favourite part is just commenting on slides on the go, and assigning to myself to work on when I get back to my desk",
-          source: "App Store, 2021",
-          url: "https://apps.apple.com/us/app/id1551335606?see-all=reviews",
-        },
-        {
-          kind: "bad",
-          text: "There are zero mobile editing features, which makes the software effectively useless",
-          source: "App Store, 2026, on the phone app",
-          url: "https://apps.apple.com/us/app/id1551335606?see-all=reviews",
-        },
-        {
-          kind: "bad",
-          text: "Doesn’t work on iPad, it just signposts you to the browser",
-          source: "App Store, 2025",
-          url: "https://apps.apple.com/gb/app/id1551335606?see-all=reviews",
         },
       ],
       link: ["Visit Pitch", "https://pitch.com/"],
@@ -84,16 +65,12 @@ export const pitchAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can I edit a Pitch deck on my phone or iPad?",
-          a: "**No, not in the phone app.** It’s for comments, speaker notes and playing the deck. On an iPad, one reviewer says Pitch sends you to the browser.",
+          q: "Can I edit a Pitch deck on my phone?",
+          a: "**No, not in the phone app.** It’s for comments, speaker notes and playing the deck.",
           sources: [
             [
               "Pitch on its phone app",
               "https://help.pitch.com/en/articles/5695595-review-presentations-on-mobile",
-            ],
-            [
-              "Pitch’s App Store reviews",
-              "https://apps.apple.com/gb/app/id1551335606?see-all=reviews",
             ],
           ],
         },

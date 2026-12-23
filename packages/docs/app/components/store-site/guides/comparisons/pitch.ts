@@ -125,8 +125,8 @@ export const pitch: GuideData = {
   feedback: [
     {
       name: "Pitch",
-      love: "Teams like Pitch’s **good-looking templates, live editing and simple links**. People who aren’t designers say it keeps them from making ugly slides.",
-      miss: "Several reviewers had **trouble cancelling**, or were charged after they thought they had. Others want easier shape tools.",
+      love: "People like Pitch’s **good-looking templates, easy teamwork and simple links**.",
+      miss: "**Easier shape tools.** One person wants to join two shapes with an arrow straight from the canvas.",
       quotes: [
         {
           text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",

@@ -1,4 +1,5 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import { developmentRule, developmentLimits } from "./store-development";
 import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
@@ -55,7 +56,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(2),
         explanation:
-          "No app has a speed grade, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A speed grade takes at least three different tasks that match the other apps’, with at least three valid rounds of each. The rule divides an app’s middle time for each task by the fastest app’s, combines those ratios with a geometric mean, and scores 100 divided by that mean. Taking twice as long earns 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code 2.1.353 and OpenCode 1.19.6 the same two scripted tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran, so those times say nothing about the code either one writes.",
+          "Only a few apps have a speed grade so far, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A speed grade takes at least three different jobs that match the other apps’, with at least three valid rounds of each. An app that skipped one of its group’s jobs gets no speed grade, but the job still counts for the others. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. A wait under a second rarely breaks your train of thought, so those jobs say little about which app to pick. We also skip a job if leaving out one round would put every app under a second. When people repeat an action over and over, we can time eight in a row as one job. That job shows the total wait, and each of the eight actions gets its own tenth of a second. For each job, we divide an app’s middle time by the longest time that still earns full credit. A time within that limit counts as 1, so no job can lift a score above 100. We combine those ratios with a geometric mean, and the score is 100 divided by that mean. Taking twice as long as full credit allows earns 50. When a score is within two points of a letter’s cutoff, we work it out again without each round in turn, using the same jobs and finding the fastest app’s time again. A repeat of one round takes that round’s place, and a new round counts on its own. If the letter changes, we call the grade “borderline” and show the range of scores. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code 2.1.353 and OpenCode 1.19.6 the same two scripted tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran, so those times say nothing about the code either one writes.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -65,8 +66,7 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(3),
-        explanation:
-          "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12. Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes. The small charts show how often the public code changed. They don’t affect the grade.",
+        explanation: `${developmentRule} ${developmentLimits} The small charts show how often the public code changed. They don’t affect the grade.`,
         sources: [
           ["Release months", evidence + "activity/releases.json"],
           ["Method and project mapping", evidence + "activity/README.md"],
@@ -87,7 +87,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two readers judge each report independently. A third settles disagreements. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
+          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two AI models from different companies judge each report independently. Where they disagree, another AI model reads it too. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
         sources: [
           [
             "Source counts",
@@ -103,7 +103,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. If we take down an app’s file grade or count, it has no overall score or place until we can grade its files again. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],

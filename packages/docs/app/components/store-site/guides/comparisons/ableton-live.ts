@@ -167,8 +167,8 @@ export const abletonLive: GuideData = {
   feedback: [
     {
       name: "Ableton Live",
-      love: "**People love how fast ideas move in Ableton Live.** They praise its clean layout, its built-in effects and how it plays with the Push controller.",
-      miss: "**They miss stability and a Linux version.** Crashes come up often, though others find it very stable, along with a dated note editor and big sets that strain the computer.",
+      love: "**It keeps things simple.** One person says having so little to fiddle with is what makes it work for them.",
+      miss: "**Fewer crashes.** One person who loves it says it crashes “almost every session”.",
       quotes: [
         {
           text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
@@ -184,9 +184,14 @@ export const abletonLive: GuideData = {
     },
     {
       name: "openDAW",
-      love: "**People like that it runs in a browser at all.**",
+      love: "**Its instruments.** One person was particularly impressed by them.",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
+        {
+          text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+          source: "GitHub, 2026",
+          href: "https://github.com/andremichelle/openDAW/issues/589",
+        },
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
           source: "Hacker News, 2025",

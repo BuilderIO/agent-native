@@ -10,6 +10,10 @@ import {
   withoutWriteObservation,
 } from "../action-frame.js";
 import { getAppConfig } from "../app-config/index.js";
+import {
+  isPgliteUrl,
+  isUsableDatabaseUrl,
+} from "../shared/database-address.js";
 import { getAsyncLocalStorageCtor } from "../shared/optional-node-builtins.js";
 import { loadOptionalPeer } from "../shared/optional-peer.js";
 import { DEPLOY_SETTINGS_REQUIRED_CODE } from "../shared/runtime-config.js";
@@ -176,15 +180,9 @@ function envDatabaseValue(key: string): string | undefined {
   return value || undefined;
 }
 
-function isUsableRuntimeDatabaseUrl(value: string): boolean {
-  if (isPgliteUrl(value)) return true;
-  if (!/^postgres(?:ql)?:\/\//i.test(value)) return false;
-  return URL.canParse(value) && Boolean(new URL(value).hostname);
-}
-
 function usableRuntimeDatabaseValue(key: string): string | undefined {
   const value = envDatabaseValue(key);
-  return value && isUsableRuntimeDatabaseUrl(value) ? value : undefined;
+  return value && isUsableDatabaseUrl(value) ? value : undefined;
 }
 
 export function getIsolatedTestDatabaseUrl(): string | undefined {
@@ -232,7 +230,7 @@ export function getLocalDatabaseUrl(fallback = ""): string {
 
   const configuredUnpooledUrl = getConfiguredUnpooledDatabaseUrl();
   const unpooledUrl =
-    (configuredUnpooledUrl && isUsableRuntimeDatabaseUrl(configuredUnpooledUrl)
+    (configuredUnpooledUrl && isUsableDatabaseUrl(configuredUnpooledUrl)
       ? configuredUnpooledUrl
       : undefined) ||
     usableRuntimeDatabaseValue("NETLIFY_DATABASE_URL_UNPOOLED") ||
@@ -261,9 +259,7 @@ export function getMigrationDatabaseUrl(): string {
   return stripNeonPooler(url);
 }
 
-export function isPgliteUrl(url: string): boolean {
-  return url.toLowerCase().startsWith("pglite:");
-}
+export { isPgliteUrl };
 
 export function pgliteDataDirFromUrl(url: string): string {
   const raw = url.slice("pglite:".length);

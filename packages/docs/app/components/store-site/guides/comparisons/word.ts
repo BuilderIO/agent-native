@@ -336,11 +336,11 @@ export const word: GuideData = {
   feedback: [
     {
       name: "Microsoft Word",
-      love: "People value Word for **contracts with tracked edits**, for mail merge, and for seeing a co-editor’s changes as they happen.",
-      miss: "Recent Mac reviews are mostly about **getting in, not writing**: subscriptions that aren’t recognized and work accounts that collide. Others struggle to place pictures or find a command.",
+      love: "**Seeing a co-editor’s changes live.** One person likes that every change appears as it’s made.",
+      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
       quotes: [
         {
-          text: "You can see every change that your co-editors make as they make it.",
+          text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=34074135",
         },
@@ -375,8 +375,8 @@ export const word: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Long-time users praise LibreOffice Writer for **novels, dissertations and other long work**.",
-      miss: "Others report **styles and alignment changing on the way to Word**. On the Mac, some report slow or jerky scrolling, and a few had trouble with the paid App Store edition. The download on LibreOffice’s own site is free.",
+      love: "People praise LibreOffice Writer for **long work**, such as a novel or a dissertation.",
+      miss: "One person reports **lost alignment and mangled styles**. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -398,7 +398,7 @@ export const word: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
+      miss: "One person left after **losing several days of work** a few years ago.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
   takeaway:
     "**For documents of your own, start with LibreOffice Writer.** For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };
