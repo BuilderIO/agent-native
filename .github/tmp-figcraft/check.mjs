@@ -285,9 +285,15 @@ function preloadInterFonts(fontsDir) {
         installed.push(dest);
       }
     }
-    console.log("Preloaded Inter font files into isolated profile:", installed.length);
+    console.log(
+      "Preloaded Inter font files into isolated profile:",
+      installed.length,
+    );
   } catch (err) {
-    console.log("Inter font preload skipped (will dismiss dialog if shown):", err.message);
+    console.log(
+      "Inter font preload skipped (will dismiss dialog if shown):",
+      err.message,
+    );
   } finally {
     rmSync(repoDir, { recursive: true, force: true });
   }
@@ -339,7 +345,8 @@ async function checkExplodeLayers(bin) {
     let ui;
     for (let i = 0; i < 40; i++) {
       ui = await ctrl.call("ui.inspect", {});
-      if (ui.home === false && Array.isArray(ui.tabs) && ui.tabs.length > 0) break;
+      if (ui.home === false && Array.isArray(ui.tabs) && ui.tabs.length > 0)
+        break;
       await delay(250);
     }
     assert.equal(ui?.home, false, "App stayed on Home screen");
@@ -352,7 +359,10 @@ async function checkExplodeLayers(bin) {
       ui = await ctrl.call("ui.inspect", {});
       if (ui.missingFonts) {
         missingFontsObserved = true;
-        console.log("Dismissing Missing fonts dialog:", JSON.stringify(ui.missingFonts));
+        console.log(
+          "Dismissing Missing fonts dialog:",
+          JSON.stringify(ui.missingFonts),
+        );
         await ctrl.call("ui.input", { events: [{ key: "Escape" }] });
         await delay(400);
       } else {
@@ -360,7 +370,11 @@ async function checkExplodeLayers(bin) {
       }
     }
     ui = await ctrl.call("ui.inspect", {});
-    assert.equal(ui.missingFonts, null, "Missing fonts dialog still open before screenshots");
+    assert.equal(
+      ui.missingFonts,
+      null,
+      "Missing fonts dialog still open before screenshots",
+    );
 
     // Fit the frame cleanly in the canvas.
     await ctrl.call("engine.execute", { command: "view.zoomFit", params: {} });
@@ -369,18 +383,24 @@ async function checkExplodeLayers(bin) {
     const docBefore = await ctrl.call("document.inspect", { depth: 10 });
     assert.equal(docBefore.dirty, false, "Document started dirty");
     ui = await ctrl.call("ui.inspect", {});
-    assert.equal(ui.missingFonts, null, "Missing fonts dialog opened after fit");
+    assert.equal(
+      ui.missingFonts,
+      null,
+      "Missing fonts dialog opened after fit",
+    );
     const [x0, y0, x1, y1] = ui.canvas.rect;
     const cx = Math.round((x0 + x1) / 2);
     const cy = Math.round((y0 + y1) / 2);
     console.log("Canvas rect:", ui.canvas.rect, "center:", [cx, cy]);
 
     const captureStep = async (name) => {
-      // Wait for at least 3 presented frames before snapping the OS window.
-      await ctrl.call("ui.screenshot", {}, 60000);
-      await delay(150);
+      await delay(250);
       const state = await ctrl.call("ui.inspect", {});
-      assert.equal(state.missingFonts, null, `Missing fonts dialog present during ${name}`);
+      assert.equal(
+        state.missingFonts,
+        null,
+        `Missing fonts dialog present during ${name}`,
+      );
       const shot = join(out, name + ".png");
       run("screencapture", "-x", "-o", "-l", winId, shot);
       const buf = readFileSync(shot);
@@ -391,6 +411,8 @@ async function checkExplodeLayers(bin) {
         buf.length,
         "sha256:",
         sha256(buf).slice(0, 12),
+        "framesDrawn:",
+        state.framesDrawn,
         run("sips", "-g", "pixelWidth", "-g", "pixelHeight", shot),
       );
       return buf;
@@ -402,7 +424,11 @@ async function checkExplodeLayers(bin) {
     // 2. Turn on Explode Layers via Shift+3 and collect rough-floor frame times.
     await ctrl.call("ui.set", { resetFrameStats: true });
     const keyRes = await ctrl.call("ui.key", { key: "3", shift: true });
-    assert.equal(keyRes.command, modCommand, `Expected ${modCommand}, got ${JSON.stringify(keyRes)}`);
+    assert.equal(
+      keyRes.command,
+      modCommand,
+      `Expected ${modCommand}, got ${JSON.stringify(keyRes)}`,
+    );
     await delay(2200);
     const openInspect = await ctrl.call("ui.inspect", {});
     const openStats = {
@@ -426,7 +452,9 @@ async function checkExplodeLayers(bin) {
       await ctrl.call("ui.input", { events: [{ move: [nx, ny] }] });
       await delay(45);
     }
-    await ctrl.call("ui.input", { events: [{ up: [startX + 135, startY - 35] }] });
+    await ctrl.call("ui.input", {
+      events: [{ up: [startX + 135, startY - 35] }],
+    });
     await delay(1000);
     const rotateInspect = await ctrl.call("ui.inspect", {});
     const rotateStats = {
@@ -461,18 +489,46 @@ async function checkExplodeLayers(bin) {
     const closedBuf = await captureStep("explode-05-closed");
 
     // Verify screenshots changed across every transition.
-    assert.notEqual(Buffer.compare(flatBuf, openBuf), 0, "Flat and open screenshots are identical");
-    assert.notEqual(Buffer.compare(openBuf, rotatedBuf), 0, "Open and rotated screenshots are identical");
-    assert.notEqual(Buffer.compare(rotatedBuf, spreadBuf), 0, "Rotated and spread screenshots are identical");
-    assert.notEqual(Buffer.compare(spreadBuf, closedBuf), 0, "Spread and closed screenshots are identical");
+    assert.notEqual(
+      Buffer.compare(flatBuf, openBuf),
+      0,
+      "Flat and open screenshots are identical",
+    );
+    assert.notEqual(
+      Buffer.compare(openBuf, rotatedBuf),
+      0,
+      "Open and rotated screenshots are identical",
+    );
+    assert.notEqual(
+      Buffer.compare(rotatedBuf, spreadBuf),
+      0,
+      "Rotated and spread screenshots are identical",
+    );
+    assert.notEqual(
+      Buffer.compare(spreadBuf, closedBuf),
+      0,
+      "Spread and closed screenshots are identical",
+    );
 
     // Verify document state, undo history, and file bytes are completely unchanged.
     const docAfter = await ctrl.call("document.inspect", { depth: 10 });
     assert.equal(docAfter.dirty, false, "Explode layers marked document dirty");
-    assert.deepEqual(docAfter.pages, docBefore.pages, "Document layer tree changed");
-    assert.deepEqual(docAfter.history, docBefore.history, "Undo/redo history changed");
+    assert.deepEqual(
+      docAfter.pages,
+      docBefore.pages,
+      "Document layer tree changed",
+    );
+    assert.deepEqual(
+      docAfter.history,
+      docBefore.history,
+      "Undo/redo history changed",
+    );
     const designShaAfter = sha256(readFileSync(design));
-    assert.equal(designShaAfter, designShaBefore, "Design file on disk changed");
+    assert.equal(
+      designShaAfter,
+      designShaBefore,
+      "Design file on disk changed",
+    );
 
     const metrics = {
       note: "Rough floor only: GitHub macos-15 runner uses a virtual display without a normal GPU.",
@@ -486,7 +542,10 @@ async function checkExplodeLayers(bin) {
       rotate: rotateStats,
       spread: spreadStats,
     };
-    writeFileSync(join(out, "explode-metrics.json"), JSON.stringify(metrics, null, 2) + "\n");
+    writeFileSync(
+      join(out, "explode-metrics.json"),
+      JSON.stringify(metrics, null, 2) + "\n",
+    );
     console.log("Explode layers live check passed:", JSON.stringify(metrics));
 
     try {
