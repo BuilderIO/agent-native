@@ -59,7 +59,8 @@ function buildStep(
   optional = false,
 ) {
   console.error(title + "...");
-  const log = join(env.HOME!, "an-mod-build.log");
+  check(env.HOME, "Missing build home");
+  const log = join(env.HOME, "an-mod-build.log");
   const fd = openSync(log, "a", 0o600);
   try {
     const [program, ...rest] = args;
@@ -132,7 +133,9 @@ export function codeLaunch(
 ) {
   const test = env.AN_MOD_TEST_PROFILE === "1";
   if (test) {
-    console.error("My Code test profile is on. Using a private home and mock keychain.");
+    console.error(
+      "My Code test profile is on. Using a private home and mock keychain.",
+    );
     Object.assign(env, privateHome(join(profile, "home")));
   }
   Object.assign(env, {
@@ -164,7 +167,10 @@ export function nativeLaunch(
   common: string,
   env: NodeJS.ProcessEnv,
 ) {
-  check(id === "vscode" && process.platform === "darwin", "VS Code builds require macOS.");
+  check(
+    id === "vscode" && process.platform === "darwin",
+    "VS Code builds require macOS.",
+  );
   // Portable and app-data variables override even explicit CLI paths.
   for (const key of Object.keys(env))
     if (/^(VSCODE_|CURSOR_)/.test(key)) delete env[key];
@@ -172,7 +178,10 @@ export function nativeLaunch(
   for (const folder of ["home", "data", "extensions", "shared"]) {
     const path = join(profile, folder);
     mkdirSync(path, { recursive: true });
-    check(realpathSync(path) === path, "Refusing to use a redirected app profile.");
+    check(
+      realpathSync(path) === path,
+      "Refusing to use a redirected app profile.",
+    );
   }
   const name = codeIdentity.nameLong;
   const bundle = join(cwd, ".build/electron", name + ".app", "Contents");
@@ -188,10 +197,17 @@ export function nativeLaunch(
       rmSync(marker, { force: true });
       console.error("Building My Code. The first build takes several minutes.");
       buildCode(cwd, { ...env, ...privateHome(join(profile, "home")) });
-      check(ready(), "Build finished without the expected app at " + executable, 1);
+      check(
+        ready(),
+        "Build finished without the expected app at " + executable,
+        1,
+      );
     }
     checkCodeProduct(cwd);
-    check(realpathSync(executable) === executable, "Refusing to launch a redirected My Code binary.");
+    check(
+      realpathSync(executable) === executable,
+      "Refusing to launch a redirected My Code binary.",
+    );
     const info = JSON.parse(
       command(cwd, "/usr/bin/plutil", [
         "-convert",

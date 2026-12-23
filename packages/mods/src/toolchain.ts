@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
-import { delimiter, isAbsolute } from "node:path";
+import { existsSync, mkdirSync } from "node:fs";
+import { delimiter, isAbsolute, join } from "node:path";
+
 import { stateHome, command, Failure, check } from "./runtime.ts";
 
 export function toolEnvironment(
@@ -65,7 +66,13 @@ export function toolEnvironment(
     });
   }
   check(bin && isAbsolute(bin), retry, 1);
-  const env = { ...process.env, PATH: bin + delimiter + process.env.PATH };
+  const path = [bin, process.env.PATH];
+  // Without its install script, pnpm's launcher has no shebang, so macOS cannot
+  // spawn it directly. Prefer the native binary that npm installed beside it.
+  const native = join(bin, "..", "@pnpm", `exe.${platform}-${arch}`);
+  if (manager === "pnpm" && existsSync(join(native, "pnpm")))
+    path.unshift(native);
+  const env = { ...process.env, PATH: path.join(delimiter) };
   check(
     version("node", env) === "v" + pinned && version(manager, env) === release,
     retry,

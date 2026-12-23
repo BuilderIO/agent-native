@@ -6,10 +6,17 @@ exports.activate = async () => {
   const dir = __dirname;
   const commands = await vscode.commands.getCommands(true);
   const ids = ["editor.action.toggleLiveComponent"];
-  fs.writeFileSync(path.join(dir, "commands.json"), JSON.stringify(ids.filter(id => commands.includes(id))));
-  const terminal = vscode.window.createTerminal({name: "Check shell identity"});
+  fs.writeFileSync(
+    path.join(dir, "commands.json"),
+    JSON.stringify(ids.filter((id) => commands.includes(id))),
+  );
+  const terminal = vscode.window.createTerminal({
+    name: "Check shell identity",
+  });
   terminal.show();
   await terminal.processId;
   const file = path.join(dir, "shell.txt").replaceAll("'", "'\\''");
-  terminal.sendText(`{ echo "$HOME"; git config --global user.name; } > '${file}'`);
+  terminal.sendText(
+    `{ echo "$HOME"; git config --global user.name; } > '${file}'`,
+  );
 };

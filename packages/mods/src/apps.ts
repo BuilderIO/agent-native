@@ -17,6 +17,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type App, type Catalog, payload } from "./catalog.ts";
+import { nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
   type Installed,
@@ -41,7 +42,6 @@ import {
   command,
   rootOf,
 } from "./runtime.ts";
-import { nativeLaunch } from "./native.ts";
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
 
@@ -366,7 +366,10 @@ export async function openApp(
     detached: !foreground,
     stdio: foreground ? ["ignore", 2, 2] : "ignore",
   });
-  if (app.id === "vscode" && state.mods.some((m) => m.id === "vscode-live-component"))
+  if (
+    app.id === "vscode" &&
+    state.mods.some((m) => m.id === "vscode-live-component")
+  )
     console.error(
       "In your trusted Vite project, start Live Component with:\n" +
         liveComponentCommand(cwd),

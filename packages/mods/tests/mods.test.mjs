@@ -2062,12 +2062,21 @@ test("VS Code preserves caller settings unless the test profile is explicit", as
     assert.equal(args.includes("--password-store=basic"), testProfile);
     assert.equal(env.HOME, testProfile ? "/profile/home" : user.HOME);
     assert.equal(env.CFFIXED_USER_HOME, env.HOME);
-    assert.equal(env.XDG_CONFIG_HOME, testProfile ? "/profile/home/.config" : user.XDG_CONFIG_HOME);
-    assert.equal(env.GIT_CONFIG_GLOBAL, testProfile ? "/dev/null" : user.GIT_CONFIG_GLOBAL);
+    assert.equal(
+      env.XDG_CONFIG_HOME,
+      testProfile ? "/profile/home/.config" : user.XDG_CONFIG_HOME,
+    );
+    assert.equal(
+      env.GIT_CONFIG_GLOBAL,
+      testProfile ? "/dev/null" : user.GIT_CONFIG_GLOBAL,
+    );
     assert.deepEqual(args.slice(2, 8), [
-      "--user-data-dir", "/profile/data",
-      "--extensions-dir", "/profile/extensions",
-      "--shared-data-dir", "/profile/shared",
+      "--user-data-dir",
+      "/profile/data",
+      "--extensions-dir",
+      "/profile/extensions",
+      "--shared-data-dir",
+      "/profile/shared",
     ]);
   }
   const inherited = {};
@@ -2079,9 +2088,41 @@ test("Live Component prints a pasteable command even for shell metacharacters", 
   const cwd = "/build path/it's $(false)";
   const command = liveComponentCommand(cwd);
   assert.equal(
-    execFileSync("sh", ["-c", 'node() { printf "%s" "$1"; }; ' + command], { encoding: "utf8" }),
+    execFileSync("sh", ["-c", 'node() { printf "%s" "$1"; }; ' + command], {
+      encoding: "utf8",
+    }),
     join(cwd, "scripts/live-component.mjs"),
   );
+});
+
+test("a downloaded pnpm starts without a shell", (t) => {
+  if (process.platform === "win32") return t.skip("POSIX executables");
+  const { home, env } = setup(t);
+  const modules = join(home, "npx/node_modules");
+  const bin = join(modules, ".bin");
+  const native = join(modules, `@pnpm/exe.${process.platform}-${process.arch}`);
+  const tools = join(home, "tools");
+  for (const folder of [bin, native, tools])
+    mkdirSync(folder, { recursive: true });
+  const script = (path, text) => writeFileSync(path, text, { mode: 0o755 });
+  // pnpm 12's launcher has no shebang when npm skips its install script.
+  script(join(bin, "pnpm"), "exit 7\n");
+  script(join(native, "pnpm"), "#!/bin/sh\necho 12.26.0\n");
+  script(join(bin, "node"), "#!/bin/sh\necho v24.22.3\n");
+  script(join(tools, "pnpm"), "#!/bin/sh\necho 1.0.0\n");
+  script(join(tools, "npm"), `#!/bin/sh\necho "${bin}:$PATH"\n`);
+  const source = new URL("../src/toolchain.ts", import.meta.url).href;
+  const path = execFileSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { toolEnvironment } from ${JSON.stringify(source)};
+       console.log(toolEnvironment("24.22.3", "pnpm", "12.26.0", "retry").PATH);`,
+    ],
+    { env: { ...env, PATH: tools + ":/usr/bin:/bin" }, encoding: "utf8" },
+  );
+  assert.deepEqual(path.split(":").slice(0, 2), [native, bin]);
 });
 
 test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {
