@@ -32,6 +32,7 @@ import {
   WorkspaceAppSearch,
   WorkspaceAppSearchEmpty,
 } from "../../components/workspace-app-search";
+import { isPublicDispatchHost } from "../../lib/dispatch-host";
 import { cn } from "../../lib/utils";
 import {
   hasPinnedWorkspaceApp,
@@ -295,7 +296,7 @@ function AppsRoute() {
           </Collapsible>
         ) : null}
 
-        <CommunityAppsSection />
+        {isPublicDispatchHost() ? <CommunityAppsSection /> : null}
       </div>
     </DispatchShell>
   );

@@ -1,0 +1,606 @@
+{
+  "through": "2026-12-19",
+  "months": ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"],
+  "repositories": {
+    "BuilderIO/agent-native": {
+      "repo": "BuilderIO/agent-native",
+      "branch": "main",
+      "oid": "83a862ebc324ed0e93056025e9812b2d60f488e2",
+      "created": "2026-03-12",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [879, 1209, 1249, 1733, 1687, 1391]
+    },
+    "AppFlowy-IO/AppFlowy": {
+      "repo": "AppFlowy-IO/AppFlowy",
+      "branch": "main",
+      "oid": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+      "created": "2021-06-16",
+      "last": "2026-10-28",
+      "archived": false,
+      "mirror": false,
+      "commits": [1, 0, 0, 0, 1, 0]
+    },
+    "audacity/audacity": {
+      "repo": "audacity/audacity",
+      "branch": "master",
+      "oid": "be52ddb01954c54b57c7229a5267a245f053e8f0",
+      "created": "2015-03-26",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [268, 382, 245, 415, 262, 499]
+    },
+    "brave/brave-core": {
+      "repo": "brave/brave-core",
+      "branch": "master",
+      "oid": "732a95308cecf0b24b55916aaf244a28a9e23069",
+      "created": "2017-11-10",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [923, 1032, 926, 1227, 952, 1288]
+    },
+    "storytold/cadcraft": {
+      "repo": "storytold/cadcraft",
+      "branch": "main",
+      "oid": "3e728cbfd187db1a4a6886a88b9e05c578a16e15",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 1504, 1991]
+    },
+    "CodeEditApp/CodeEdit": {
+      "repo": "CodeEditApp/CodeEdit",
+      "branch": "main",
+      "oid": "fa2aebd86373211c78626074b53ab75010767575",
+      "created": "2022-03-10",
+      "last": "2026-08-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 1, 0, 0, 0]
+    },
+    "Comfy-Org/ComfyUI": {
+      "repo": "Comfy-Org/ComfyUI",
+      "branch": "master",
+      "oid": "aedb322f9891a5360c6bbca79790f03b40c0b40f",
+      "created": "2023-01-17",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [176, 151, 168, 212, 196, 190]
+    },
+    "robbietilton/Compositor": {
+      "repo": "robbietilton/Compositor",
+      "branch": "main",
+      "oid": "cabf6f4beb7b8f447ad19791139629da1f31a6fd",
+      "created": "2026-09-16",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 352, 266, 165]
+    },
+    "dbeaver/dbeaver": {
+      "repo": "dbeaver/dbeaver",
+      "branch": "devel",
+      "oid": "38bf9de7af777cd4959c6a92be4c983d4163e52b",
+      "created": "2015-10-21",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [133, 137, 195, 234, 248, 382]
+    },
+    "storytold/deckcraft": {
+      "repo": "storytold/deckcraft",
+      "branch": "main",
+      "oid": "68caaba785661d03c61310ded8dc46e45423c0ad",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 1848, 1081]
+    },
+    "storytold/designcraft": {
+      "repo": "storytold/designcraft",
+      "branch": "main",
+      "oid": "953341b8ef746978de1514a90c282b1c6ca1ecdf",
+      "created": "2026-10-01",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 4787, 1910]
+    },
+    "drawdb-io/drawdb": {
+      "repo": "drawdb-io/drawdb",
+      "branch": "main",
+      "oid": "a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef",
+      "created": "2023-07-16",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [17, 18, 19, 14, 19, 16]
+    },
+    "storytold/effectcraft": {
+      "repo": "storytold/effectcraft",
+      "branch": "main",
+      "oid": "867d80b8fc884e445c4fc9d52dcc50f1d01dc8e5",
+      "created": "2026-10-01",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 4090, 1669]
+    },
+    "excalidraw/excalidraw": {
+      "repo": "excalidraw/excalidraw",
+      "branch": "master",
+      "oid": "9743fa54f920249a594305c9306e8204b6dbeaf7",
+      "created": "2020-01-02",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [19, 38, 23, 38, 30, 29]
+    },
+    "storytold/figcraft": {
+      "repo": "storytold/figcraft",
+      "branch": "main",
+      "oid": "1ef20ce6e42e9be0d853135c8b345db0430150a1",
+      "created": "2026-10-09",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 2993, 2742]
+    },
+    "storytold/filmcraft": {
+      "repo": "storytold/filmcraft",
+      "branch": "main",
+      "oid": "c4e987c11c3b06e9f2d337421b6697ce7bb081d0",
+      "created": "2026-09-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 67, 3555, 2043]
+    },
+    "genspark-ai/genoffice": {
+      "repo": "genspark-ai/genoffice",
+      "branch": "main",
+      "oid": "0688a85052a5e9143e2f25c38c61b73fb4a9a026",
+      "created": "2026-07-31",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 64, 626, 427, 439]
+    },
+    "ghostty-org/ghostty": {
+      "repo": "ghostty-org/ghostty",
+      "branch": "main",
+      "oid": "ac799855da576e1b5eb8c1853085228f5d48c72e",
+      "created": "2022-03-29",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [111, 383, 900, 345, 510, 492]
+    },
+    "dreampuf/GraphvizOnline": {
+      "repo": "dreampuf/GraphvizOnline",
+      "branch": "master",
+      "oid": "ecaf161aade6111e60f49abf03a5442a6f6beec5",
+      "created": "2013-06-13",
+      "last": "2026-03-16",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 0, 0]
+    },
+    "storytold/gridcraft": {
+      "repo": "storytold/gridcraft",
+      "branch": "main",
+      "oid": "894b418bf24f4366c83e35a964567c876cfe6df1",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 3019, 1542]
+    },
+    "helio-fm/helio-sequencer": {
+      "repo": "helio-fm/helio-sequencer",
+      "branch": "develop",
+      "oid": "a458d9505bf4b020ded6c21407183bb2fee43fcd",
+      "created": "2017-04-20",
+      "last": "2026-11-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [6, 8, 9, 4, 4, 5]
+    },
+    "heygen-com/hyperframes": {
+      "repo": "heygen-com/hyperframes",
+      "branch": "main",
+      "oid": "de739366dabfc51f20c199a6acead8c29080d1b2",
+      "created": "2026-03-10",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [576, 1457, 561, 895, 1567, 1805]
+    },
+    "immich-app/immich": {
+      "repo": "immich-app/immich",
+      "branch": "main",
+      "oid": "57b42822b1d63d013e46cf47fe9d1dcaf47e54af",
+      "created": "2022-02-03",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [270, 262, 252, 217, 287, 364]
+    },
+    "lapce/lapce": {
+      "repo": "lapce/lapce",
+      "branch": "master",
+      "oid": "75de75601b6b309d1147cd9826921c61b4b6e401",
+      "created": "2018-02-06",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 17, 0, 7]
+    },
+    "LibreOffice/core": {
+      "repo": "LibreOffice/core",
+      "branch": "master",
+      "oid": "1ee5a79105abdcb32ae283f21395055500bb2abb",
+      "created": "2013-10-31",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [925, 923, 809, 733, 940, 907]
+    },
+    "storytold/lightcraft": {
+      "repo": "storytold/lightcraft",
+      "branch": "main",
+      "oid": "91315ff4c44edabd33f8788f02dcaf3137045533",
+      "created": "2026-09-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 20, 5282, 2180]
+    },
+    "UCSLabs/mailcraft": {
+      "repo": "UCSLabs/mailcraft",
+      "branch": "main",
+      "oid": "2c9a962e378da805e4b89835bf0bfbe93a134ddb",
+      "created": "2026-10-12",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 1077, 4408]
+    },
+    "storytold/materialcraft": {
+      "repo": "storytold/materialcraft",
+      "branch": "main",
+      "oid": "aef8826aace735b2b42ca6b804671af5e8c277fa",
+      "created": "2026-11-01",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 0, 1344]
+    },
+    "usememos/memos": {
+      "repo": "usememos/memos",
+      "branch": "main",
+      "oid": "3f0390d2f876fa0fb08e70809b42e5151d422dfd",
+      "created": "2021-12-08",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [51, 77, 77, 107, 88, 116]
+    },
+    "mermaid-js/mermaid-live-editor": {
+      "repo": "mermaid-js/mermaid-live-editor",
+      "branch": "develop",
+      "oid": "2353aa0322e1ad236aa287ac78e38d0f3c2b770d",
+      "created": "2019-11-21",
+      "last": "2026-12-17",
+      "archived": false,
+      "mirror": false,
+      "commits": [51, 12, 15, 45, 24, 91]
+    },
+    "musescore/MuseScore": {
+      "repo": "musescore/MuseScore",
+      "branch": "main",
+      "oid": "2de5a45a9277a1352bf3312845ebd47d57f8c07b",
+      "created": "2012-05-26",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [295, 468, 320, 278, 378, 692]
+    },
+    "AlienTechSoftware/notecraft": {
+      "repo": "AlienTechSoftware/notecraft",
+      "branch": "main",
+      "oid": "92a75dbc5c8283ce1d31bdf995754e5df79cf8b6",
+      "created": "2026-10-17",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 313, 1469]
+    },
+    "open-slide/open-slide": {
+      "repo": "open-slide/open-slide",
+      "branch": "main",
+      "oid": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+      "created": "2026-04-26",
+      "last": "2026-12-04",
+      "archived": false,
+      "mirror": false,
+      "commits": [53, 65, 22, 49, 36, 62]
+    },
+    "open-webui/open-webui": {
+      "repo": "open-webui/open-webui",
+      "branch": "main",
+      "oid": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4",
+      "created": "2023-10-06",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [439, 675, 552, 508, 1252, 1337]
+    },
+    "openclaw/openclaw": {
+      "repo": "openclaw/openclaw",
+      "branch": "main",
+      "oid": "f789ea38e0f0df23c36f021dadaf27e9322ec4f6",
+      "created": "2025-11-24",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [7081, 11845, 11047, 17217, 20546, 11606]
+    },
+    "anomalyco/opencode": {
+      "repo": "anomalyco/opencode",
+      "branch": "dev",
+      "oid": "19eb52e9234cbeeabeee993118f1b45f332361a3",
+      "created": "2025-04-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [1121, 1582, 1996, 1504, 2413, 4697]
+    },
+    "andremichelle/openDAW": {
+      "repo": "andremichelle/openDAW",
+      "branch": "main",
+      "oid": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+      "created": "2025-02-18",
+      "last": "2026-12-17",
+      "archived": false,
+      "mirror": false,
+      "commits": [272, 378, 311, 227, 470, 714]
+    },
+    "open-pencil/open-pencil": {
+      "repo": "open-pencil/open-pencil",
+      "branch": "master",
+      "oid": "992f6377d034dd68d9dabb17ecfaa9b7051ee1c1",
+      "created": "2026-02-27",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [131, 230, 351, 369, 559, 720]
+    },
+    "storytold/pdfcraft": {
+      "repo": "storytold/pdfcraft",
+      "branch": "main",
+      "oid": "cb2f9c45cb92943e2512a2f056aaf4b7e8e19182",
+      "created": "2026-09-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 4, 4718, 4126]
+    },
+    "storytold/photocraft": {
+      "repo": "storytold/photocraft",
+      "branch": "main",
+      "oid": "9ed3f279625bd712ea15892e1869cef1be79462c",
+      "created": "2026-09-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 6, 9225, 12046]
+    },
+    "PostHog/posthog": {
+      "repo": "PostHog/posthog",
+      "branch": "master",
+      "oid": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+      "created": "2020-01-23",
+      "last": "2026-12-09",
+      "archived": false,
+      "mirror": false,
+      "commits": [4562, 5097, 4814, 6111, 7466, 8487]
+    },
+    "gelenmedya/rustyfiles": {
+      "repo": "gelenmedya/rustyfiles",
+      "branch": "main",
+      "oid": "a7933a833edd160eec2dd4807b00a1f91aee1b03",
+      "created": "2026-11-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 0, 1221]
+    },
+    "tangency-labs/solidcraft": {
+      "repo": "tangency-labs/solidcraft",
+      "branch": "main",
+      "oid": "71b308355402bca9a48328887940391b618bfc03",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 6252, 17908]
+    },
+    "storytold/soundcraft": {
+      "repo": "storytold/soundcraft",
+      "branch": "main",
+      "oid": "bfbaa17148f46634be5050eab43f0d9aeb2b437c",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 1468, 473]
+    },
+    "GoogleChromeLabs/squoosh": {
+      "repo": "GoogleChromeLabs/squoosh",
+      "branch": "dev",
+      "oid": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+      "created": "2018-03-07",
+      "last": "2024-08-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 0, 0]
+    },
+    "benweet/stackedit": {
+      "repo": "benweet/stackedit",
+      "branch": "master",
+      "oid": "6dce2a5e36b755a0c244522b48a06c91a2df0f59",
+      "created": "2013-03-24",
+      "last": "2023-05-27",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 0, 0]
+    },
+    "super-productivity/super-productivity": {
+      "repo": "super-productivity/super-productivity",
+      "branch": "master",
+      "oid": "c0a1d6b4e64ebe754d2e3170507307736c7c0de3",
+      "created": "2017-01-06",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [528, 409, 287, 296, 556, 484]
+    },
+    "SVG-Edit/svgedit": {
+      "repo": "SVG-Edit/svgedit",
+      "branch": "master",
+      "oid": "e6088422840858c1d6d2c4f2e894a38facd2f570",
+      "created": "2014-07-08",
+      "last": "2026-12-07",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 31, 6, 5, 1, 0]
+    },
+    "syncthing/syncthing": {
+      "repo": "syncthing/syncthing",
+      "branch": "main",
+      "oid": "1a60455727c708bf50b36a4355044c8c6ce11884",
+      "created": "2013-11-26",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [24, 30, 17, 16, 20, 15]
+    },
+    "pingdotgg/t3code": {
+      "repo": "pingdotgg/t3code",
+      "branch": "main",
+      "oid": "27cb0e4e4b8074988d20da7c04f8007cd5ee1aa5",
+      "created": "2026-02-08",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [410, 364, 681, 1595, 4175, 6748]
+    },
+    "storytold/texturecraft": {
+      "repo": "storytold/texturecraft",
+      "branch": "main",
+      "oid": "41fffb1cc35708bdb984e9af67a6db0655e6f0c7",
+      "created": "2026-10-14",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 29, 2248]
+    },
+    "tldraw/tldraw": {
+      "repo": "tldraw/tldraw",
+      "branch": "main",
+      "oid": "4ef85f2787670b6eaaf5e4f94786dac1bac9bd93",
+      "created": "2021-05-09",
+      "last": "2026-12-11",
+      "archived": false,
+      "mirror": false,
+      "commits": [208, 117, 285, 318, 109, 227]
+    },
+    "dream-num/univer": {
+      "repo": "dream-num/univer",
+      "branch": "dev",
+      "oid": "88c77c2cc1138154bfd079661bee4c8cef6eacd2",
+      "created": "2022-09-29",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [132, 186, 187, 108, 127, 195]
+    },
+    "storytold/vectorcraft": {
+      "repo": "storytold/vectorcraft",
+      "branch": "main",
+      "oid": "bd9393284a71531b3890728b15bf27e1ce62b567",
+      "created": "2026-09-30",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 27, 7295, 17689]
+    },
+    "microsoft/vscode": {
+      "repo": "microsoft/vscode",
+      "branch": "main",
+      "oid": "efda38e70c05a91a89e6d8261990aa2463b935bd",
+      "created": "2015-09-03",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [1973, 1912, 2077, 2415, 3290, 2951]
+    },
+    "coder/code-server": {
+      "repo": "coder/code-server",
+      "branch": "main",
+      "oid": "751866207549b7ba49ae5a9145fb56ae07bf2ea7",
+      "created": "2019-02-27",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [40, 26, 32, 43, 37, 51]
+    },
+    "warpdotdev/warp": {
+      "repo": "warpdotdev/warp",
+      "branch": "master",
+      "oid": "ba9667492417de0636f11299876a61b4303bc3f3",
+      "created": "2021-07-08",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [466, 611, 349, 179, 152, 146]
+    },
+    "storytold/wordcraft": {
+      "repo": "storytold/wordcraft",
+      "branch": "main",
+      "oid": "7e1da8bae68c229c6bb07590607f3290e4400c5a",
+      "created": "2026-10-07",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 0, 0, 2808, 1945]
+    },
+    "zed-industries/zed": {
+      "repo": "zed-industries/zed",
+      "branch": "main",
+      "oid": "ea378e1a69fad0984c8507b5dfa1f3e126348d6c",
+      "created": "2021-02-20",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [636, 640, 397, 430, 460, 428]
+    },
+    "zen-browser/desktop": {
+      "repo": "zen-browser/desktop",
+      "branch": "dev",
+      "oid": "74e8945911ee5bbbda32d31e25c6ca128751d024",
+      "created": "2024-03-28",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [65, 57, 70, 100, 103, 100]
+    }
+  }
+}

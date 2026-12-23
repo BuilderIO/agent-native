@@ -117,4 +117,26 @@ describe("ComposerNotice", () => {
     expect(danger.dataset.color).toBe("danger");
     expect(danger.querySelector("button")).toBeNull();
   });
+
+  it("keeps the dismiss button in the callout's end column, beside the message", async () => {
+    const container = await render(
+      <ComposerNotice
+        noticeId="models"
+        onDismiss={() => {}}
+        dismissLabel="Dismiss"
+        actions={<button type="button">Retry</button>}
+      >
+        Couldn't load models.
+      </ComposerNotice>,
+    );
+    const notice = container.querySelector("[data-notice='models']");
+    const dismiss = notice?.querySelector('button[aria-label="Dismiss"]');
+    // callout.css puts every other direct child of the grid in the message
+    // column, so a bare button there drops onto a line of its own.
+    expect(dismiss?.parentElement?.classList.contains("callout-actions")).toBe(
+      true,
+    );
+    expect(notice).not.toBeNull();
+    expect(dismiss?.parentElement?.parentElement).toBe(notice);
+  });
 });

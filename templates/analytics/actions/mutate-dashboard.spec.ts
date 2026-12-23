@@ -297,6 +297,18 @@ describe("mutate-dashboard", () => {
     );
   });
 
+  it("rejects an empty mutation as a client input error", async () => {
+    await expect(
+      mutateDashboard.run({ dashboardId: "traffic" }),
+    ).rejects.toMatchObject({
+      errorCode: "action_failed",
+      statusCode: 400,
+      message: "provide `code` or `operations`.",
+    });
+    expect(mocks.getDashboard).not.toHaveBeenCalled();
+    expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+  });
+
   it("advertises the returnTypes help-only call without a dashboard id", () => {
     expect(
       (mutateDashboard.tool.parameters as any).required ?? [],

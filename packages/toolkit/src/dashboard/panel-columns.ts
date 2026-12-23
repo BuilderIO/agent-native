@@ -23,7 +23,10 @@ const OPTIONAL_COLUMN_FIELDS: Record<string, (value: unknown) => boolean> = {
   linkKey: (value) => typeof value === "string",
   hidden: (value) => typeof value === "boolean",
   width: (value) =>
-    typeof value === "number" && Number.isFinite(value) && value > 0,
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= 4000,
 };
 
 function isKeyedColumn(
@@ -70,6 +73,13 @@ export function readPanelColumns<T extends { key: string }>(
       if (column[field] !== undefined && valid(column[field])) {
         normalized[field] = column[field];
       }
+    }
+    if (
+      typeof column.width === "number" &&
+      column.width >= 1 &&
+      column.width <= 4000
+    ) {
+      normalized.width = Math.round(column.width);
     }
     if (normalized.hidden === undefined && column.hidden) {
       normalized.hidden = true;

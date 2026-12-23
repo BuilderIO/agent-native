@@ -619,6 +619,23 @@ describe("design connect CLI", () => {
     expect(resolveAppUrl()).toBe("https://design.example.com");
   });
 
+  it("titles routes with accented letters word by word", () => {
+    const root = tmpDir();
+    const routes = path.join(root, "app", "routes");
+    fs.mkdirSync(routes, { recursive: true });
+    fs.writeFileSync(path.join(routes, "über-uns.tsx"), "export default null;");
+    fs.writeFileSync(
+      path.join(routes, "e\u0301lan.tsx"),
+      "export default null;",
+    );
+
+    expect(
+      discoverDesignRoutes(root)
+        .map((route) => route.title)
+        .sort(),
+    ).toEqual(["E\u0301lan", "Über Uns"]);
+  });
+
   it("discovers React Router route files without AST parsing", () => {
     const root = tmpDir();
     const routes = path.join(root, "app", "routes");

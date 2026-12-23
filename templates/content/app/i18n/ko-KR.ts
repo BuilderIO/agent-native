@@ -48,7 +48,7 @@ const database = {
     "페이지를 바꾸려면 GitHub에서 해당 파일을 편집하세요.",
   githubModeReview: "되쓰기 전 검토",
   githubModeReviewHelp:
-    "페이지를 여기서 편집하고, 푸시할 때마다 그 편집과 병합됩니다.",
+    "페이지를 여기서 편집합니다. Content의 GitHub 봇이 그 편집을 풀 리퀘스트로 제안하고, 푸시할 때마다 그 편집과 병합됩니다.",
   githubModeBotNotInstalled:
     "여기서 편집하려면 이 저장소에 Content의 GitHub 봇이 필요합니다.",
   githubModeInstallBot: "GitHub에서 봇 설치",
@@ -211,7 +211,7 @@ const database = {
   sourceEditingGitHub:
     "이 페이지는 여기서 편집할 수 없습니다. GitHub에서 편집하세요.",
   sourceEditingGitHubReview:
-    "이 페이지는 여기서 편집할 수 있습니다. 편집 내용은 Content에 남고, GitHub에 푸시할 때마다 병합됩니다.",
+    "이 페이지는 여기서 편집할 수 있습니다. 이 저장소에 Content의 GitHub 봇이 설치되어 있으면 봇이 그 편집을 풀 리퀘스트로 제안합니다. GitHub에 푸시할 때마다 그 편집과 병합됩니다.",
   sourceEditingNotion:
     "Notion의 세부 정보는 여기서 편집할 수 없습니다. Notion에서 편집하세요.",
   sourceEditingBuilderDetails:
@@ -237,6 +237,8 @@ const database = {
   sourceMatchedOn: "페이지는 {{field}} 기준으로 연결됩니다.",
   sourceMatchedOnIgnoringCase:
     "페이지는 {{field}} 기준으로 연결되며, 대소문자는 무시합니다.",
+  sourceAmbiguousMatch:
+    "여러 원본 행이 일치하여 일부 셀이 비어 있습니다. 일치 기준 필드에 중복 값이 있는지 확인하세요.",
   sourceMatchedOnCustom:
     "페이지는 사용자 지정 규칙에 따라 {{field}} 기준으로 연결됩니다.",
   sourceUnlinkKeepsPages: "페이지는 여기에 남고 직접 편집할 수 있게 됩니다.",
@@ -839,7 +841,7 @@ const editor = {
     "보기 전용. 이 페이지는 GitHub의 파일을 따르며 푸시할 때마다 업데이트됩니다.",
   githubSourceOpenFile: "GitHub에서 열기",
   githubSourceReview:
-    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 Content에 남고, 푸시할 때마다 병합됩니다.",
+    "이 페이지는 GitHub의 파일을 따릅니다. 저장소에 Content의 GitHub 봇이 설치되어 있으면 봇이 여기서 한 편집을 풀 리퀘스트로 제안합니다. 푸시할 때마다 그 편집과 병합됩니다.",
   githubSourceConflict:
     "GitHub 푸시가 여기서도 편집된 부분을 바꿔서, 이 페이지는 편집 내용을 유지하고 해당 버전의 파일을 건너뛰었습니다.",
   githubSourceUseFile: "GitHub 버전 사용",
@@ -854,6 +856,16 @@ const editor = {
   githubSourceTryAgain: "다시 시도",
   githubSourceUseFileHeldAgain:
     "요청 후 페이지가 편집되어 그 편집을 유지했고 GitHub 버전은 사용하지 않았습니다.",
+  githubSourceReviewSends:
+    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 풀 리퀘스트로 보내지고, 푸시할 때마다 병합됩니다.",
+  githubWriteBackInPullRequest: "PR #{{number}}에 포함됨",
+  githubWriteBackWaiting: "새 편집 대기 중",
+  githubWriteBackWaitingReason:
+    "이 페이지의 새 편집이 GitHub로 보내지기를 기다리고 있습니다.",
+  githubWriteBackRefused: "새 편집 전송 안 됨",
+  githubWriteBackRefusedReason:
+    "이 페이지의 새 편집을 GitHub로 보낼 수 없습니다.",
+  githubWriteBackLine: "파일의 {{line}}번째 줄을 확인하세요.",
   syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
   syncedPageBuilderReadOnly:
     "여기서 편집한 내용은 Builder로 보내지지 않습니다.",
@@ -1060,6 +1072,8 @@ const editor = {
     imageAdded: "이미지가 추가됨",
     imagesAdded: "이미지가 추가됨",
     imageBroken: "이미지를 불러올 수 없습니다",
+    audioBroken: "오디오를 불러올 수 없습니다",
+    videoBroken: "동영상을 불러올 수 없습니다",
     imageCopied: "이미지가 복사되었습니다.",
     imageDownloadStarted: "이미지 다운로드가 시작되었습니다.",
     imageLinkHint: "웹의 모든 이미지와 함께 작동합니다.",
@@ -1582,10 +1596,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "채팅",
     freeAndOpenSource: "무료 오픈 소스(GitHub)",
+    openToRead: "이 페이지를 읽으려면 Content에서 여세요.",
     pagePath: "페이지 경로",
     privateDescription:
       "이 링크를 열기 전에 소유자에게 내 계정이나 워크스페이스와 공유해 달라고 요청하세요.",
     privateTitle: "이 문서는 비공개입니다",
+    restInContent: "페이지의 앞부분입니다. 나머지는 Content에 있습니다.",
     signIn: "로그인",
     signUp: "가입하기",
     signUpFree: "무료로 가입하기",

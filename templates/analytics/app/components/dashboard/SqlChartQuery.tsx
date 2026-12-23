@@ -195,7 +195,7 @@ function SqlChartLoadingSkeleton({ panel }: { panel: SqlPanel }) {
 interface SqlChartProps {
   panel: SqlPanel;
   onDatumClick?: DatumClickHandler;
-  resolvedSql?: string;
+  resolvedSql?: string | undefined;
   className?: string;
   loadData?: boolean;
   resultOverride?: SqlQueryResult;
@@ -206,7 +206,7 @@ interface SqlChartProps {
    * instead of the skeleton.
    */
   retainWhileOffscreen?: boolean;
-  timeRange?: number;
+  timeRange?: number | undefined;
   reportScreenshot?: boolean;
   refreshToken?: number;
   onRefreshRequested?: () => void;
@@ -229,7 +229,7 @@ interface SqlChartProps {
   /** Passing this makes a table's rows clickable; it gets the row and the rows in shown order. */
   onTableRowClick?: TableRowClickHandler;
   isTableRowActive?: (row: Record<string, unknown>) => boolean;
-  dashboardId?: string;
+  dashboardId?: string | undefined;
   extensionContext?: Record<string, unknown> | null;
 }
 
@@ -320,6 +320,17 @@ function SqlChartContent({
   );
 
   const result = resultOverride ?? queryResult;
+  const queryErrorMessage = (error: unknown) => {
+    if (
+      error &&
+      typeof error === "object" &&
+      "errorCode" in error &&
+      error.errorCode === "invalid_panel_sql"
+    ) {
+      return t("common.invalidPanelSql");
+    }
+    return formatSqlChartError(error);
+  };
   const isLoading = resultOverride ? false : queryIsLoading;
   const rawRows = result?.rows ?? [];
   // The last completed result, including a result with no rows, stays on
@@ -347,10 +358,10 @@ function SqlChartContent({
       ? queryError
       : undefined;
   const error = failedOnNewFilters
-    ? formatSqlChartError(failedOnNewFilters)
+    ? queryErrorMessage(failedOnNewFilters)
     : rawRows.length === 0
       ? (result?.error ??
-        (queryError ? formatSqlChartError(queryError) : undefined))
+        (queryError ? queryErrorMessage(queryError) : undefined))
       : undefined;
   const refreshError =
     shouldQuery &&
@@ -358,7 +369,7 @@ function SqlChartContent({
     queryError &&
     !isUpdating &&
     !isShowingPreviousFilters
-      ? formatSqlChartError(queryError)
+      ? queryErrorMessage(queryError)
       : undefined;
   const requestRefresh = () => {
     if (onRefreshRequested) onRefreshRequested();

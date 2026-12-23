@@ -136,7 +136,7 @@ export function createRunCodeEntry(
   const evaluator = opts.evaluator ?? "node";
 
   registerSandboxExecutionRunner({
-    execute: ({ code, timeoutMs, context, maxOutputChars }) =>
+    execute: ({ code, timeoutMs, context, maxOutputChars, credentialLedger }) =>
       executeSandboxCode({
         code,
         timeoutMs,
@@ -145,6 +145,7 @@ export function createRunCodeEntry(
         context,
         evaluator,
         maxStdoutChars: maxOutputChars,
+        ...(credentialLedger ? { credentialLedger } : {}),
       }),
   });
 

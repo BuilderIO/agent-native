@@ -17,19 +17,25 @@ on:
         required: false
         type: boolean
         default: false
+      sites:
+        description: Optional comma-separated beta site ids such as design,analytics; blank publishes every site
+        required: false
+        type: string
+        default: ""
 permissions:
   contents: read
   actions: read
 
 # Beta is a moving mirror of main. Keep one accepted automatic publisher running
-# and coalesce pending automatic and production-handoff runs. Manual runs use
-# isolated validation so an invalid input cannot evict a valid pending publish;
+# and coalesce pending automatic and production-handoff runs. Manual runs, and
+# any run naming sites, use isolated validation so an invalid input or a partial
+# publish cannot evict a valid pending full publish;
 # builds use per-run artifacts so the shared production-site queue only covers
 # the migration and publish critical section.
 concurrency:
   group: >-
     ${{ github.event_name == 'workflow_dispatch'
-        && !inputs.handoff
+        && (!inputs.handoff || inputs.sites != '')
         && format('deploy-agent-native-beta-manual-{0}', github.run_id)
         || 'deploy-agent-native-beta-sites-prebuilt' }}
   cancel-in-progress: false
@@ -49,8 +55,16 @@ jobs:
         id: source
         env:
           source_ref: ${{ inputs.source_ref }}
+          REQUESTED_SITES: ${{ inputs.sites }}
+          REQUESTED_HANDOFF: ${{ inputs.handoff }}
         with:
           script: |
+            // Untrimmed to match the concurrency group, which isolates any
+            // non-empty sites value from the shared handoff lane.
+            if (process.env.REQUESTED_HANDOFF === 'true' && process.env.REQUESTED_SITES !== '') {
+              core.setFailed('sites cannot be combined with handoff; a handoff republishes every site.');
+              return;
+            }
             const requested = process.env.source_ref.trim();
             if (requested && !/^[0-9a-f]{40}$/i.test(requested)) {
               core.setFailed('source_ref must be a full 40-character commit SHA.');
@@ -230,11 +244,17 @@ jobs:
         env:
           BASES_FILE: ${{ steps.bases.outputs.bases_file }}
           SOURCE_SHA: ${{ needs.resolve-source.outputs.source_sha }}
+          REQUESTED_SITES: ${{ inputs.sites }}
         run: |
           set -euo pipefail
           args=(--github-output "$GITHUB_OUTPUT")
           if [ -n "$BASES_FILE" ]; then
             args+=(--site-bases "$BASES_FILE" --source "$SOURCE_SHA")
+          fi
+          # Anything but whitespace goes to the script, which rejects an
+          # unknown or empty id list instead of publishing every site.
+          if [ -n "${REQUESTED_SITES//[[:space:]]/}" ]; then
+            args+=(--sites "$REQUESTED_SITES")
           fi
           node --experimental-strip-types scripts/netlify-beta-targets.ts "${args[@]}"
 

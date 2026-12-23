@@ -60,6 +60,7 @@ import {
 import { uploadVideoBlobThumbnail } from "@/lib/thumbnail-capture";
 import { uploadChunkRequest } from "@/lib/upload-request";
 
+import type { Corner } from "./camera-positioner";
 import { StreamingDeliveryRecovery } from "./streaming-delivery-recovery";
 
 export { pickMimeType, pickMimeTypeCandidates, canUseTimeslicedRecorderChunks };
@@ -475,6 +476,7 @@ export class RecorderEngine {
   private micStream: MediaStream | null = null;
   private combinedStream: MediaStream | null = null;
   private previewStream: MediaStream | null = null;
+  private cameraCorner: Corner = "bl";
   private cameraComposite: CameraCompositeHandle | null = null;
   private audioMixCtx: AudioContext | null = null;
   private audioMixSources: MediaStreamAudioSourceNode[] = [];
@@ -599,6 +601,10 @@ export class RecorderEngine {
       startUncertaintyMs: this.startUncertaintyMs,
       startClockSource: this.startClockSource,
     };
+  }
+
+  setCameraCorner(corner: Corner): void {
+    this.cameraCorner = corner;
   }
 
   getCameraStream(): MediaStream | null {
@@ -2067,6 +2073,7 @@ export class RecorderEngine {
       displayStream: this.displayStream!,
       cameraStream: this.cameraStream!,
       bubbleSizeRatio: this.cameraBubbleSizeRatio(),
+      getCorner: () => this.cameraCorner,
       frameRate: captureFrameRate(this.opts.captureQuality ?? "normal"),
     });
     const combined = new MediaStream();

@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppEventProperties } from "@shared/app-events";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -52,9 +52,7 @@ import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
 import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
-import type { EditorMode } from "./design-editor/types";
 import { useAppEvents } from "./design-editor/use-app-events";
-import { useBackgroundBuild } from "./design-editor/use-background-build";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 import { useLivePatches } from "./design-editor/use-live-patches";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
@@ -362,13 +360,6 @@ function DesignEditor() {
     return (surface) =>
       trackAppEventRelay("app_review_commented", { role, surface });
   }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
-  const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
-  useBackgroundBuild({
-    designId: editorCore.id ?? "",
-    enabled:
-      editorLiveEditsAndPresence.anStudioEnabled && Boolean(editorCore.id),
-    changes: pendingChanges.changes,
-  });
   const boot = useDesignEditorBoot({
     designLoading: editorGenerationAndAccess.designLoading,
     canvasImagesReady,
@@ -389,8 +380,6 @@ function DesignEditor() {
     bootLoading: boot.loading,
     pendingChanges,
     appFramePreview,
-    switchTarget,
-    setSwitchTarget,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

@@ -487,9 +487,52 @@ describe("update-dashboard verified writes", () => {
       pivotPanel({ chartType: "table", config: { columns } });
     const legacyColumns = [{ key: "name", width: "wide", hidden: true }];
 
+    it.each(["incoming", "stored"])(
+      "refuses duplicate %s IDs before exempting unchanged panels",
+      async (which) => {
+        const first = table([{ key: "name", width: 50 }]);
+        const other = table([{ key: "private", hidden: true }]);
+        const unique = dashboard([first]);
+        const duplicates = dashboard([first, other]);
+        mocks.getDashboard.mockResolvedValue({
+          kind: "sql",
+          config: structuredClone(which === "stored" ? duplicates : unique),
+        });
+        await expect(
+          updateDashboard.run(
+            {
+              dashboardId: "growth",
+              config: which === "stored" ? unique : duplicates,
+            },
+            frontend,
+          ),
+        ).rejects.toThrow(/duplicate panel ids/i);
+        expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+      },
+    );
+
+    it("saves a unique panel with integer widths", async () => {
+      await updateDashboard.run(
+        {
+          dashboardId: "growth",
+          config: dashboard([
+            table([
+              { key: "name", width: 1 },
+              { key: "private", width: 4000, hidden: true },
+            ]),
+          ]),
+        },
+        frontend,
+      );
+      expect(mocks.upsertDashboard).toHaveBeenCalledOnce();
+    });
+
     it.each([
       { columns: [{ key: "name" }, { key: "name" }] },
       { columns: [{ key: "name", width: "wide", hidden: true }] },
+      { columns: [{ key: "name", width: 0.5 }] },
+      { columns: [{ key: "name", width: 25.75 }] },
+      { columns: [{ key: "name", width: 4001 }] },
       { columns: [{ key: "name", width: 0, hidden: true }] },
       { columns: [{ key: "name", width: -10, hidden: true }] },
       { columns: { name: { hidden: true } } },

@@ -636,6 +636,30 @@ describe("Design final response guard", () => {
     ).not.toBeNull();
   });
 
+  it("accepts a completed frame Build as a change and rejects one that changed nothing", async () => {
+    const built = {
+      tool: "build-frame-changes",
+      verified: true as const,
+      summary: "Build: 2 changes sent.",
+      subject: "design-1",
+    };
+    const request = "Build the changes on this screen. Skip questions.";
+
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [toolResult("build-frame-changes", { sentCount: 2 })],
+          receipts: [{ ...built, changed: true }],
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, { receipts: [{ ...built, changed: false }] }),
+      ),
+    ).not.toBeNull();
+  });
+
   it("does not accept the empty project shell as a completed design", async () => {
     const result = await designFinalResponseGuard(
       guardContext("create a new design", {

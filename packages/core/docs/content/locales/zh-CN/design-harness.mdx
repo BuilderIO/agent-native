@@ -34,7 +34,7 @@ style.imagery; // image direction for the selected imagery role
 
 `designGuides` 将每个 `guideIdSchema` 值映射到针对该主题的简短指引，例如 `charts`、`mobile` 或 `interaction`。文本中不会出现任何产品工具的名称。如果宿主对某个条目有自己的工具，例如 Design 的 `edit` 和 `multi-screen` 指引，可以展开 `designGuides` 并替换这些条目。
 
-`experimentDirection(planningStep?)` 返回针对一次创建请求的 Diverge 指令。`planningStep` 是可选文本，用于指明宿主的规划调用，并插入到填写其 `direction` 和 `outline` 的句子之前。
+`experimentDirection(planningStep?)` 返回针对一次创建请求的 Diverge 指令。`planningStep` 是可选文本，用于指明宿主的规划调用，并插入到填写其 `direction` 和 `outline` 的句子之前。`plannedExperimentDirection()` 为规划调用自身的结果返回相同的文本，但不包含填写 `direction` 和 `outline` 的句子。
 
 ## 渲染检查
 

@@ -25,7 +25,6 @@ import {
 } from "../server/lib/document-body-revision.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
-import { analyticsSourceStatus } from "../shared/analytics-panel-source.js";
 import type {
   ContentDatabase,
   ContentDatabaseBodyHydration,
@@ -343,7 +342,12 @@ type ContentDatabaseSourceMetadataMutationPatch = Pick<
     >
   >;
 
+type SourceTransaction = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
 export async function mutateContentDatabaseSourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   now: string;
   buildPatch: (
@@ -353,7 +357,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
     | Promise<ContentDatabaseSourceMetadataMutationPatch>;
   failureMessage?: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [current] = await db
       .select({
@@ -537,6 +541,7 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
 export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
 export async function claimReadOnlySourceRefresh(args: {
+  requireDetails?: boolean;
   sourceId: string;
   now: string;
 }): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
@@ -553,6 +558,8 @@ export async function claimReadOnlySourceRefresh(args: {
         statusCode: 404,
       });
     }
+    if (args.requireDetails && sourceFederation(current)?.role !== "secondary")
+      return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
     const claimedAt = metadata.readOnlyRefreshClaimedAt
@@ -598,35 +605,11 @@ function withoutReadOnlyRefreshClaim(
   return metadata;
 }
 
-export async function recordAnalyticsDashboardAudience(args: {
-  sourceId: string;
-  dashboardAudience: unknown;
-  now: string;
-}) {
-  const audience =
-    args.dashboardAudience === "public" || args.dashboardAudience === "org"
-      ? args.dashboardAudience
-      : "private";
-  await mutateContentDatabaseSourceMetadata({
-    sourceId: args.sourceId,
-    now: args.now,
-    buildPatch: (current) => ({
-      metadataJson: JSON.stringify({
-        ...(parseObject<SourceMetadataRecord>(current.metadataJson) ?? {}),
-        dashboardAudience: audience,
-      }),
-    }),
-    failureMessage:
-      "Source metadata changed repeatedly while saving the dashboard's audience.",
-  });
-}
-
 export async function recordReadOnlySourceRefreshFailure(args: {
   sourceId: string;
   refreshClaimId: string;
   message: string;
   now: string;
-  metadataPatch?: Record<string, unknown> | undefined;
 }) {
   await mutateContentDatabaseSourceMetadata({
     sourceId: args.sourceId,
@@ -638,7 +621,7 @@ export async function recordReadOnlySourceRefreshFailure(args: {
       );
       if (!metadata) return { metadataJson: current.metadataJson };
       return {
-        metadataJson: JSON.stringify({ ...metadata, ...args.metadataPatch }),
+        metadataJson: JSON.stringify(metadata),
         syncState: "error",
         freshness: "stale",
         lastError: args.message,
@@ -683,7 +666,6 @@ function normalizeSourceType(
     value === "builder-cms" ||
     value === "local-table" ||
     value === "notion-database" ||
-    value === "analytics-panel" ||
     value === "local-folder" ||
     value === "github" ||
     value === "github-pull-requests"
@@ -779,7 +761,6 @@ function sourceMetadataLabel(
   if (sourceType === "builder-cms") return `builder.cms.${sourceTable}`;
   if (sourceType === "local-table") return `local.table.${sourceTable}`;
   if (sourceType === "notion-database") return `notion.database.${sourceTable}`;
-  if (sourceType === "analytics-panel") return `analytics.panel.${sourceTable}`;
   if (sourceType === "local-folder") return `local.folder.${sourceTable}`;
   if (sourceType === "github") return `github.folder.${sourceTable}`;
   if (sourceType === "github-pull-requests") {
@@ -5326,15 +5307,7 @@ export async function getContentDatabaseSourceSnapshot(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSource(database.id);
   if (!source) return null;
   return loadSourceSnapshot(source, database, {
     includeHeavyBuilderBodyValues: false,
@@ -5378,34 +5351,7 @@ export async function getContentDatabaseSourceSnapshotForWrite(
   documentIds?: string[],
   comparison: BuilderReviewBodyComparisonOptions = {},
 ): Promise<ContentDatabaseSource | null> {
-  const db = getDb();
-  if (sourceId) {
-    const [source] = await db
-      .select()
-      .from(schema.contentDatabaseSources)
-      .where(
-        and(
-          eq(schema.contentDatabaseSources.id, sourceId),
-          eq(schema.contentDatabaseSources.databaseId, database.id),
-        ),
-      );
-    return source
-      ? loadSourceSnapshot(source, database, {
-          includeHeavyBuilderBodyValues: true,
-          documentIds,
-          hydrateExecutionPayloads: documentIds !== undefined,
-          ...comparison,
-        })
-      : null;
-  }
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSourceForWrite(database.id, sourceId);
   return source
     ? loadSourceSnapshot(source, database, {
         includeHeavyBuilderBodyValues: true,
@@ -5513,25 +5459,10 @@ async function builderReviewSource(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
 ): Promise<ContentDatabaseSourceRowDb | undefined> {
-  const db = getDb();
-  const [source] = sourceId
-    ? await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(
-          and(
-            eq(schema.contentDatabaseSources.id, sourceId),
-            eq(schema.contentDatabaseSources.databaseId, database.id),
-          ),
-        )
-    : await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-        .orderBy(
-          asc(schema.contentDatabaseSources.createdAt),
-          asc(schema.contentDatabaseSources.id),
-        );
+  const source = await getExistingSourceForWrite(
+    database.id,
+    sourceId ?? undefined,
+  );
   return source;
 }
 
@@ -5689,15 +5620,7 @@ export async function getAllContentDatabaseSourceSnapshots(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const sources = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const sources = await orderedDatabaseSources(database.id);
   return Promise.all(
     sources.map((source) => {
       return loadSourceSnapshot(source, database, {
@@ -6259,22 +6182,10 @@ async function loadSourceSnapshot(
   let isPrimarySource = true;
   let taggedSourceByDocumentId = new Map<string, string>();
   if (isBuilderSource) {
-    const dbSources = await db
-      .select({
-        id: schema.contentDatabaseSources.id,
-        sourceName: schema.contentDatabaseSources.sourceName,
-      })
-      .from(schema.contentDatabaseSources)
-      .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-      // Same (createdAt, id) ordering as getExistingSource /
-      // getContentDatabaseSourceSnapshot, so "primary" here is definitionally
-      // the same source the write path treats as primary — never a different
-      // pick on a createdAt tie.
-      .orderBy(
-        asc(schema.contentDatabaseSources.createdAt),
-        asc(schema.contentDatabaseSources.id),
-      );
-    isPrimarySource = dbSources[0]?.id === source.id;
+    const dbSources = await orderedDatabaseSources(database.id);
+    isPrimarySource =
+      dbSources[0]?.id === source.id &&
+      sourceFederation(source)?.role !== "secondary";
     const otherSourceIds = dbSources
       .map((row) => row.id)
       .filter((id) => id !== source.id);
@@ -6614,9 +6525,6 @@ async function loadSourceSnapshot(
         sourceType === "github-pull-requests"
           ? githubPullRequestsSourceStatus(metadata)
           : undefined,
-      ...(sourceType === "analytics-panel"
-        ? { analytics: analyticsSourceStatus(metadata) }
-        : {}),
     },
     fields,
     rows,
@@ -6760,20 +6668,6 @@ export function serializeSourceMetadataRecord(args: {
         "Notion database sources are read-only in this pilot.",
       notes:
         "Notion values are refreshed through the current user's OAuth connection; write-back is disabled.",
-      label: sourceMetadataLabel(args.sourceType, args.sourceTable),
-    });
-  }
-  if (args.sourceType === "analytics-panel") {
-    return JSON.stringify({
-      primaryKey: "id",
-      titleField: "title",
-      naturalKeyField: null,
-      pushMode: "none",
-      pushModeLabel: "Read only",
-      pushModeDescription:
-        "Analytics panel sources are read-only: Content keeps a copy of the panel's rows.",
-      notes:
-        "Rows are read from the saved Analytics panel as the person who refreshes them; nothing is written back.",
       label: sourceMetadataLabel(args.sourceType, args.sourceTable),
     });
   }
@@ -6942,7 +6836,7 @@ export function sourceCapabilitiesForType(
       githubPullRequestsSourceCapabilities(),
     );
   }
-  if (sourceType === "notion-database" || sourceType === "analytics-panel") {
+  if (sourceType === "notion-database") {
     return serializeSourceCapabilitiesRecord({
       canRefresh: true,
       canCreateChangeSets: false,
@@ -8514,6 +8408,11 @@ export async function resyncMockSourceSnapshot(args: {
   source: ContentDatabaseSourceRowDb;
   now: string;
 }) {
+  if (
+    args.source.sourceTable === args.database.id &&
+    sourceFederation(args.source)?.role === "primary"
+  )
+    return;
   const { properties, response } = await sourceSetupPayload(args.database.id);
   const db = getDb();
 
@@ -9931,9 +9830,8 @@ export async function insertSecondarySource(args: {
   return sourceId;
 }
 
-const SOURCE_ROW_INSERT_CHUNK = 500;
-
 export async function storeSecondarySourceRows(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
@@ -9952,7 +9850,7 @@ export async function storeSecondarySourceRows(args: {
     sourceRowIds.length > 0
       ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
       : undefined;
-  await db.transaction(async (tx) => {
+  const write = async (tx: SourceTransaction) => {
     if (args.refreshClaimId) {
       const [claimed = null] = await tx
         .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
@@ -10003,45 +9901,40 @@ export async function storeSecondarySourceRows(args: {
           .filter((documentId): documentId is string => !!documentId),
       });
     }
-    const rowValues = args.entries.map((entry, index) => ({
-      id: crypto.randomUUID(),
-      ownerEmail: args.ownerEmail,
-      sourceId: args.sourceId,
-      databaseItemId: "",
-      documentId: "",
-      sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
-      sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
-        entry.id || index + 1
-      }`,
-      sourceDisplayKey:
-        entry.title.trim() || `${args.sourceTable}-${index + 1}`,
-      sourceValuesJson: JSON.stringify(entry.sourceValues),
-      provenance:
-        args.sourceType === "notion-database"
-          ? "Notion database read adapter"
-          : args.sourceType === "analytics-panel"
-            ? "Analytics panel read adapter"
+    if (args.entries.length === 0) return;
+    await tx.insert(schema.contentDatabaseSourceRows).values(
+      args.entries.map((entry, index) => ({
+        id: crypto.randomUUID(),
+        ownerEmail: args.ownerEmail,
+        sourceId: args.sourceId,
+        databaseItemId: "",
+        documentId: "",
+        sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
+        sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
+          entry.id || index + 1
+        }`,
+        sourceDisplayKey:
+          entry.title.trim() || `${args.sourceTable}-${index + 1}`,
+        sourceValuesJson: JSON.stringify(entry.sourceValues),
+        provenance:
+          args.sourceType === "notion-database"
+            ? "Notion database read adapter"
             : "secondary source row",
-      syncState: "linked" as const,
-      freshness: "fresh" as const,
-      lastSyncedAt: args.now,
-      lastSourceUpdatedAt: entry.updatedAt || args.now,
-      createdAt: args.now,
-      updatedAt: args.now,
-    }));
-    for (
-      let start = 0;
-      start < rowValues.length;
-      start += SOURCE_ROW_INSERT_CHUNK
-    ) {
-      await tx
-        .insert(schema.contentDatabaseSourceRows)
-        .values(rowValues.slice(start, start + SOURCE_ROW_INSERT_CHUNK));
-    }
-  });
+        syncState: "linked" as const,
+        freshness: "fresh" as const,
+        lastSyncedAt: args.now,
+        lastSourceUpdatedAt: entry.updatedAt || args.now,
+        createdAt: args.now,
+        updatedAt: args.now,
+      })),
+    );
+  };
+  if (args.tx) await write(args.tx);
+  else await db.transaction(write);
 }
 
 export async function seedSecondarySourceFields(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
@@ -10049,7 +9942,7 @@ export async function seedSecondarySourceFields(args: {
   sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -10057,6 +9950,9 @@ export async function seedSecondarySourceFields(args: {
   const existingBySourceFieldKey = new Map(
     existingFields.map((field) => [field.sourceFieldKey, field]),
   );
+  await db
+    .delete(schema.contentDatabaseSourceFields)
+    .where(eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId));
   const fieldTypeByKey = new Map(
     args.modelFields.map((field) => [
       field.name,
@@ -10077,53 +9973,47 @@ export async function seedSecondarySourceFields(args: {
       keys.add(field.name);
     }
   }
-  const fieldValues = [...keys].map((key) => {
-    const unprefixedKey = key.replace(/^data\./, "");
-    const existing =
-      existingBySourceFieldKey.get(key) ??
-      (key.startsWith("data.")
-        ? existingBySourceFieldKey.get(unprefixedKey)
-        : existingBySourceFieldKey.get(`data.${key}`));
-    const modelField =
-      modelFieldByName.get(key) ?? modelFieldByName.get(unprefixedKey);
-    return {
-      id: crypto.randomUUID(),
-      ownerEmail: args.ownerEmail,
-      sourceId: args.sourceId,
-      propertyId: existing?.propertyId ?? null,
-      localFieldKey: existing?.localFieldKey ?? key,
-      sourceFieldKey: key,
-      sourceFieldLabel:
-        modelField?.label ??
-        existing?.sourceFieldLabel ??
-        builderCmsModelFieldLabel(key),
-      sourceFieldType:
-        fieldTypeByKey.get(key) ??
-        fieldTypeByKey.get(unprefixedKey) ??
-        existing?.sourceFieldType ??
-        "text",
-      mappingType: "property" as const,
-      writeOwner: "source" as const,
-      readOnly: 1,
-      provenance:
-        args.sourceType === "notion-database"
-          ? "Notion database read adapter"
-          : args.sourceType === "analytics-panel"
-            ? "Analytics panel read adapter"
+  if (keys.size === 0) return;
+  await db.insert(schema.contentDatabaseSourceFields).values(
+    [...keys].map((key) => {
+      const unprefixedKey = key.replace(/^data\./, "");
+      const existing =
+        existingBySourceFieldKey.get(key) ??
+        (key.startsWith("data.")
+          ? existingBySourceFieldKey.get(unprefixedKey)
+          : existingBySourceFieldKey.get(`data.${key}`));
+      const modelField =
+        modelFieldByName.get(key) ?? modelFieldByName.get(unprefixedKey);
+      return {
+        id: crypto.randomUUID(),
+        ownerEmail: args.ownerEmail,
+        sourceId: args.sourceId,
+        propertyId: existing?.propertyId ?? null,
+        localFieldKey: existing?.localFieldKey ?? key,
+        sourceFieldKey: key,
+        sourceFieldLabel:
+          modelField?.label ??
+          existing?.sourceFieldLabel ??
+          builderCmsModelFieldLabel(key),
+        sourceFieldType:
+          fieldTypeByKey.get(key) ??
+          fieldTypeByKey.get(unprefixedKey) ??
+          existing?.sourceFieldType ??
+          "text",
+        mappingType: "property" as const,
+        writeOwner: "source" as const,
+        readOnly: 1,
+        provenance:
+          args.sourceType === "notion-database"
+            ? "Notion database read adapter"
             : "secondary source field",
-      freshness: "fresh" as const,
-      lastSyncedAt: args.now,
-      createdAt: existing?.createdAt ?? args.now,
-      updatedAt: args.now,
-    };
-  });
-  await db.transaction(async (tx) => {
-    await tx
-      .delete(schema.contentDatabaseSourceFields)
-      .where(eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId));
-    if (fieldValues.length === 0) return;
-    await tx.insert(schema.contentDatabaseSourceFields).values(fieldValues);
-  });
+        freshness: "fresh" as const,
+        lastSyncedAt: args.now,
+        createdAt: existing?.createdAt ?? args.now,
+        updatedAt: args.now,
+      };
+    }),
+  );
 }
 
 export async function writeSourceFederation(args: {
@@ -10259,6 +10149,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
 }
 
 export async function updateReadOnlySourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   sourceType: ContentDatabaseSourceType;
   sourceTable: string;
@@ -10270,6 +10161,7 @@ export async function updateReadOnlySourceMetadata(args: {
   refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
+    tx: args.tx,
     sourceId: args.sourceId,
     now: args.now,
     buildPatch: (current) => {
@@ -10300,21 +10192,64 @@ export async function updateReadOnlySourceMetadata(args: {
   });
 }
 
-export async function getExistingSource(databaseId: string) {
-  const db = getDb();
-  const [source] = await db
+export function sourceFederation(source: { metadataJson: string | null }) {
+  return normalizeSourceFederation(
+    parseObject<SourceMetadataRecord>(source.metadataJson)?.federation,
+  );
+}
+
+export function assertCompatibleLocalJoin(
+  source: {
+    sourceType: string;
+    sourceTable: string;
+    databaseId: string;
+    metadataJson: string | null;
+  },
+  side: { keyField: string; normalizationFormula: string },
+) {
+  if (
+    source.sourceType !== "mock-local" ||
+    source.sourceTable !== source.databaseId
+  )
+    return;
+  const current = sourceFederation(source);
+  if (
+    current?.role === "primary" &&
+    (current.keyField !== side.keyField ||
+      current.join.normalizationFormula !== side.normalizationFormula)
+  ) {
+    fail(
+      "Use the same match field and formula as the other sources in this collection.",
+      {
+        errorCode: "source_join_mismatch",
+        statusCode: 409,
+      },
+    );
+  }
+}
+
+async function orderedDatabaseSources(databaseId: string) {
+  const sources = await getDb()
     .select()
     .from(schema.contentDatabaseSources)
     .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
-    // Oldest-first so "the source" is deterministically the primary, matching
-    // getContentDatabaseSourceSnapshot. Without this, a multi-source database
-    // could resolve a non-primary source when a caller omits sourceId. The `id`
-    // tie-break keeps the choice stable when two sources share a createdAt
-    // timestamp (no uniqueness guarantee on created_at).
     .orderBy(
       asc(schema.contentDatabaseSources.createdAt),
       asc(schema.contentDatabaseSources.id),
     );
+  const local = sources.findIndex(
+    (source) =>
+      source.createdAt === sources[0]?.createdAt &&
+      source.sourceType === "mock-local" &&
+      source.sourceTable === databaseId &&
+      sourceFederation(source)?.role === "primary",
+  );
+  if (local > 0) sources.unshift(...sources.splice(local, 1));
+  return sources;
+}
+
+export async function getExistingSource(databaseId: string) {
+  const [source] = await orderedDatabaseSources(databaseId);
   return source ?? null;
 }
 

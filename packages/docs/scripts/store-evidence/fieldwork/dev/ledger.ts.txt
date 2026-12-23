@@ -1,0 +1,12 @@
+const orders = [
+  { id: 'A01', status: 'paid', cents: 1200 },
+  { id: 'A02', status: 'void', cents: 4900 },
+  { id: 'A03', status: 'paid', cents: 2250 },
+]
+const paid = orders.filter(order => order.status === 'paid')
+const total = paid.reduce((sum, order) => sum + order.cents, 0)
+console.log('December orders   /   local fixture')
+console.table(orders)
+console.log('Paid orders:', paid.length, '   Total cents:', total)
+if (total !== 3450 || paid.length !== 2) throw Error('Ledger mismatch')
+console.log('PASS   2 paid orders   ·   $34.50')

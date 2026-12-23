@@ -1,5 +1,95 @@
 # @agent-native/scheduling
 
+## 0.4.25
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [7940973]
+- Updated dependencies
+- Updated dependencies [e55c7e2]
+- Updated dependencies [46ccf5e]
+  - @agent-native/toolkit@0.246.0
+
+## 0.4.24
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [2f3314a]
+  - @agent-native/toolkit@0.245.5
+
+## 0.4.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [68571b1]
+- Updated dependencies [b6f0277]
+- Updated dependencies
+  - @agent-native/toolkit@0.245.4
+
+## 0.4.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.245.3
+
+## 0.4.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.245.2
+
+## 0.4.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [47608cd]
+- Updated dependencies
+- Updated dependencies [de183d8]
+  - @agent-native/toolkit@0.245.1
+
+## 0.4.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [0d06a35]
+  - @agent-native/toolkit@0.245.0
+
+## 0.4.18
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ceb29db]
+  - @agent-native/toolkit@0.244.0
+
+## 0.4.17
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [05e6b13]
+- Updated dependencies
+- Updated dependencies [6723853]
+- Updated dependencies [3838da5]
+- Updated dependencies [c58e609]
+- Updated dependencies [0c648b5]
+  - @agent-native/toolkit@0.243.0
+
 ## 0.4.16
 
 ### Patch Changes
@@ -1478,116 +1568,5 @@
 - Updated dependencies [116c315]
 - Updated dependencies
   - @agent-native/toolkit@0.20.3
-
-## 0.1.64
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [c9cb7de]
-  - @agent-native/toolkit@0.20.2
-
-## 0.1.63
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [9f08f5d]
-- Updated dependencies [cd40555]
-- Updated dependencies [1f43d89]
-- Updated dependencies [25dc407]
-- Updated dependencies [e32e1d5]
-- Updated dependencies
-- Updated dependencies [657bba1]
-- Updated dependencies [25dc407]
-- Updated dependencies [6ba23d3]
-  - @agent-native/toolkit@0.20.1
-
-## 0.1.62
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [210c7d0]
-- Updated dependencies [743039f]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [b83d472]
-- Updated dependencies [875f793]
-- Updated dependencies [97564cd]
-- Updated dependencies [64e6346]
-- Updated dependencies [64e6346]
-- Updated dependencies [a30a54d]
-- Updated dependencies [587297c]
-- Updated dependencies
-- Updated dependencies [210c7d0]
-- Updated dependencies [7a9238c]
-- Updated dependencies [ccad889]
-  - @agent-native/toolkit@0.20.0
-
-## 0.1.61
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- b7c56a1: Harden security across CLI action runners and scheduling actions: safely tokenize and quote CLI arguments in fallback action routes to prevent shell command injection, require viewer access on routing form responses, and enforce access checks on event type ID queries.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
-
-## 0.1.60
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 8f0c972: Keep the event-type authorization test fixture in step with the shared shares
-  table, which now records when a share notification was sent.
-- Updated dependencies [e8b291e]
-- Updated dependencies [4915b82]
-- Updated dependencies
-- Updated dependencies [3bde94f]
-  - @agent-native/toolkit@0.19.6
-
-## 0.1.59
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [58d9dc3]
-  - @agent-native/toolkit@0.19.5
-
-## 0.1.58
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
-- Updated dependencies [e29fee8]
-- Updated dependencies [cef8c06]
-- Updated dependencies
-- Updated dependencies [73c36ce]
-  - @agent-native/toolkit@0.19.4
-
-## 0.1.57
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/toolkit@0.19.3
-
-## 0.1.56
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/toolkit@0.19.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

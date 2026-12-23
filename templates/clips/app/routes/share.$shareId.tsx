@@ -6,6 +6,7 @@ import {
   appPath,
 } from "@agent-native/core/client/api-path";
 import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
@@ -578,7 +579,6 @@ export default function ShareRoute() {
   const [currentMs, setCurrentMs] = useState(startMs);
   const [commentOpen, setCommentOpen] = useState(false);
   const [commentAtMs, setCommentAtMs] = useState(0);
-  const [commentDraft, setCommentDraft] = useState("");
   const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
   const {
     session,
@@ -595,6 +595,7 @@ export default function ShareRoute() {
   const [refreshSessionAfterAuth, setRefreshSessionAfterAuth] = useState(false);
   const [processingTimeout, setProcessingTimeout] = useState(false);
   const [panel, setPanel] = useState<SharePanel>("comments");
+  const desktopChat = useHostChat() === "desktop";
   const { collapsed: sidePanelCollapsed, setCollapsed: setSidePanelCollapsed } =
     usePersistentSidebarCollapsed({
       storageKey: "clips:share-sidebar-collapsed",
@@ -1686,8 +1687,8 @@ export default function ShareRoute() {
                     }
                     recordingId={recording.id}
                     atMs={commentAtMs}
-                    draft={commentDraft}
-                    onDraftChange={setCommentDraft}
+                    currentUserEmail={session?.email}
+                    orgId={session?.orgId}
                     onClose={() => setCommentOpen(false)}
                     onAdded={() => {
                       void dataQ.refetch();
@@ -1878,9 +1879,11 @@ export default function ShareRoute() {
                     {t("sharePage.transcript")}
                   </ViewerTabsTrigger>
                 )}
-                <ViewerTabsTrigger value="agent">
-                  {t("sharePage.agent")}
-                </ViewerTabsTrigger>
+                {desktopChat ? null : (
+                  <ViewerTabsTrigger value="agent">
+                    {t("sharePage.agent")}
+                  </ViewerTabsTrigger>
+                )}
               </ViewerTabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -1954,6 +1957,7 @@ export default function ShareRoute() {
                       comments={comments}
                       currentMs={playbackMs}
                       getCurrentMs={resolvePlaybackMs}
+                      orgId={session?.orgId}
                       currentUserEmail={session?.email}
                       currentUserName={session?.name}
                       enableComments={recording.enableComments}
@@ -1983,41 +1987,43 @@ export default function ShareRoute() {
                 </section>
               </TabsContent>
             ) : null}
-            <TabsContent
-              value="agent"
-              className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
-            >
-              {sessionStatus === "loading" ||
-              sessionStatus === "signing-out" ? null : session ? (
-                <AgentPanel
-                  composerContextProvider={ClipsComposerContextProvider}
-                  emptyStateText={t("recordingPage.askAboutClip")}
-                  dynamicSuggestions={false}
-                  scope={
-                    recording
-                      ? { type: "recording" as const, id: recording.id }
-                      : null
-                  }
-                  missingApiKeySetupLayout="sidebar"
-                  suggestions={[
-                    t("recordingPage.summarizeClip"),
-                    t("recordingPage.findKeyMoments"),
-                    t("recordingPage.listFollowUpActions"),
-                    t("recordingPage.draftQuestions"),
-                  ]}
-                  browserTabId={getBrowserTabId()}
-                  showHeader={false}
-                  showTabBar={false}
-                />
-              ) : (
-                <PublicAgentEmptyState
-                  signupHref={signupHref}
-                  signInHref={signInHref}
-                  onCtaClick={fireShareCtaClick}
-                  onSignup={() => openCreateAccount("agent")}
-                />
-              )}
-            </TabsContent>
+            {desktopChat ? null : (
+              <TabsContent
+                value="agent"
+                className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
+              >
+                {sessionStatus === "loading" ||
+                sessionStatus === "signing-out" ? null : session ? (
+                  <AgentPanel
+                    composerContextProvider={ClipsComposerContextProvider}
+                    emptyStateText={t("recordingPage.askAboutClip")}
+                    dynamicSuggestions={false}
+                    scope={
+                      recording
+                        ? { type: "recording" as const, id: recording.id }
+                        : null
+                    }
+                    missingApiKeySetupLayout="sidebar"
+                    suggestions={[
+                      t("recordingPage.summarizeClip"),
+                      t("recordingPage.findKeyMoments"),
+                      t("recordingPage.listFollowUpActions"),
+                      t("recordingPage.draftQuestions"),
+                    ]}
+                    browserTabId={getBrowserTabId()}
+                    showHeader={false}
+                    showTabBar={false}
+                  />
+                ) : (
+                  <PublicAgentEmptyState
+                    signupHref={signupHref}
+                    signInHref={signInHref}
+                    onCtaClick={fireShareCtaClick}
+                    onSignup={() => openCreateAccount("agent")}
+                  />
+                )}
+              </TabsContent>
+            )}
             <TabsContent
               value="transcript"
               className="mt-0 min-h-0 flex-1 overflow-y-auto px-3 py-3"
@@ -2028,6 +2034,7 @@ export default function ShareRoute() {
                 accessToken={recording.mediaAccessToken ?? undefined}
               />
               <TranscriptPanel
+                playerRef={playerRef}
                 segments={transcriptSegments}
                 fullText={transcriptFullText}
                 durationMs={recording.durationMs}

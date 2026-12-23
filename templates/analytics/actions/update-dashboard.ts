@@ -9,6 +9,7 @@ import {
 import { track } from "@agent-native/core/tracking";
 import { normalizeDashboardConfig } from "@agent-native/toolkit/dashboard/dashboard-config-normalization";
 import {
+  duplicatePanelIds,
   panelLabel,
   stableStringify,
   unknownPanelConfigKeys,
@@ -454,8 +455,17 @@ function collectDashboardConfigIssues(
     options.baseline && options.baseline !== config
       ? normalizeDashboardConfig(options.baseline)
       : null;
+  const previousPanels = Array.isArray(baseline?.panels) ? baseline.panels : [];
+  if (
+    duplicatePanelIds(panels).size ||
+    duplicatePanelIds(previousPanels).size
+  ) {
+    return dashboardIssue(
+      "Cannot save a dashboard with duplicate panel ids. Every panel needs a unique id.",
+    );
+  }
   const baselinePanels = new Map<string, Record<string, unknown>>();
-  for (const panel of Array.isArray(baseline?.panels) ? baseline.panels : []) {
+  for (const panel of previousPanels) {
     if (panel && typeof panel.id === "string") {
       baselinePanels.set(panel.id, panel);
     }

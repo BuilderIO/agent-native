@@ -5,6 +5,7 @@ import { defineConfig } from "vite";
 
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
+import { prerenderWorkers } from "./scripts/vite-prerender-workers";
 
 const reactRouterPlugins = reactRouter as unknown as () => any[];
 const agentNativePlugins = agentNative as unknown as (
@@ -14,6 +15,7 @@ const agentNativePlugins = agentNative as unknown as (
 export default defineConfig({
   plugins: [
     tailwindcss(),
+    prerenderWorkers(),
     ...reactRouterPlugins(),
     sitemapPlugin(),
     betaNoindexHeadersPlugin(),
@@ -73,12 +75,7 @@ export default defineConfig({
           "@agent-native/toolkit > culori",
         ],
       },
-      routeWarmup: {
-        strategy: "off",
-        data: true,
-        modules: true,
-        maxConcurrent: 8,
-      },
+      routeWarmup: "intent",
     }),
   ],
 });

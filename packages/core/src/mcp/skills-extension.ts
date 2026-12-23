@@ -451,6 +451,26 @@ export function resolveConfiguredMcpSkills(options: {
   return [...byName.values()];
 }
 
+// Skills gated by org, lab or an authorize hook stay unnamed: naming them would
+// need those per-caller checks on every request, and a wrong name sends the
+// caller to a resource it cannot read.
+export function withMcpSkillsPointer(
+  instructions: string | undefined,
+  skills: readonly BuiltMcpSkill[],
+): string | undefined {
+  const uris = skills
+    .filter(
+      (skill) =>
+        skill.orgIds === undefined &&
+        skill.requiresLab === undefined &&
+        skill.authorize === undefined,
+    )
+    .map((skill) => `skill://${skill.name}/SKILL.md`);
+  if (uris.length === 0) return instructions;
+  const pointer = `Skills: ${uris.join(", ")} (read as a resource if your host does not load MCP skills).`;
+  return instructions ? `${instructions}\n\n${pointer}` : pointer;
+}
+
 export async function filterAuthorizedMcpSkills(
   skills: readonly BuiltMcpSkill[],
   authContext: McpSkillAuthContext,

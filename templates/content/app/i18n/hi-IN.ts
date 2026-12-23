@@ -48,7 +48,7 @@ const database = {
   githubModeViewOnlyHelp: "पेज बदलने के लिए GitHub पर उसकी फ़ाइल संपादित करें।",
   githubModeReview: "वापस लिखने से पहले समीक्षा",
   githubModeReviewHelp:
-    "पेज यहाँ संपादित होते हैं, और हर push उन बदलावों के साथ मर्ज होता है।",
+    "पेज यहाँ संपादित होते हैं। Content का GitHub बॉट इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है, और हर push उनके साथ मर्ज होता है।",
   githubModeBotNotInstalled:
     "यहाँ संपादन के लिए इस रिपॉज़िटरी पर Content का GitHub बॉट होना चाहिए।",
   githubModeInstallBot: "GitHub पर बॉट इंस्टॉल करें",
@@ -203,7 +203,7 @@ const database = {
   sourceEditingGitHub:
     "आप इन पेजों को यहाँ संपादित नहीं कर सकते। इन्हें GitHub पर संपादित करें।",
   sourceEditingGitHubReview:
-    "आप इन पेजों को यहाँ संपादित कर सकते हैं। बदलाव Content में रहते हैं, और GitHub पर हर push उनके साथ मर्ज होता है।",
+    "आप इन पेजों को यहाँ संपादित कर सकते हैं। अगर इस रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। GitHub पर हर push इन बदलावों के साथ मर्ज होता है।",
   sourceEditingNotion:
     "आप Notion के विवरण यहाँ संपादित नहीं कर सकते। इन्हें Notion में संपादित करें।",
   sourceEditingBuilderDetails:
@@ -229,6 +229,8 @@ const database = {
   sourceMatchedOn: "पेज {{field}} के आधार पर मिलाए जाते हैं।",
   sourceMatchedOnIgnoringCase:
     "पेज {{field}} के आधार पर मिलाए जाते हैं, बड़े-छोटे अक्षरों को अनदेखा करके।",
+  sourceAmbiguousMatch:
+    "एक से ज़्यादा स्रोत पंक्तियाँ मेल खाने के कारण कुछ सेल खाली हैं। मिलान फ़ील्ड में डुप्लिकेट मान देखें।",
   sourceMatchedOnCustom: "पेज {{field}} के आधार पर एक कस्टम नियम से मिलाए जाते हैं।",
   sourceUnlinkKeepsPages: "पेज यहीं रहेंगे और आप उन्हें संपादित कर सकेंगे।",
   sourceUnlinkKeepsDetailPages:
@@ -817,7 +819,7 @@ const editor = {
     "केवल देखने के लिए। यह पेज GitHub की एक फ़ाइल का अनुसरण करता है और हर push के बाद अपडेट होता है।",
   githubSourceOpenFile: "GitHub में खोलें",
   githubSourceReview:
-    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। यहाँ किए गए बदलाव Content में रहते हैं, और हर push उनके साथ मर्ज होता है।",
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। अगर रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह यहाँ किए गए बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। हर push इन बदलावों के साथ मर्ज होता है।",
   githubSourceConflict:
     "GitHub पर एक push ने कुछ ऐसा बदला जो यहाँ भी संपादित हुआ था, इसलिए इस पेज ने अपने बदलाव रखे और फ़ाइल का वह संस्करण छोड़ दिया।",
   githubSourceUseFile: "GitHub का संस्करण इस्तेमाल करें",
@@ -831,6 +833,15 @@ const editor = {
   githubSourceTryAgain: "फिर से कोशिश करें",
   githubSourceUseFileHeldAgain:
     "आपके अनुरोध के बाद पेज संपादित हुआ, इसलिए Content ने वे बदलाव रखे और GitHub का संस्करण इस्तेमाल नहीं किया।",
+  githubSourceReviewSends:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। यहाँ किए गए बदलाव एक पुल रिक्वेस्ट में जाते हैं, और हर push उनके साथ मर्ज होता है।",
+  githubWriteBackInPullRequest: "PR #{{number}} में",
+  githubWriteBackWaiting: "नए बदलाव प्रतीक्षा में",
+  githubWriteBackWaitingReason:
+    "इस पेज के नए बदलाव GitHub को भेजे जाने की प्रतीक्षा में हैं।",
+  githubWriteBackRefused: "नए बदलाव नहीं भेजे गए",
+  githubWriteBackRefusedReason: "इस पेज के नए बदलाव GitHub को नहीं भेजे जा सकते।",
+  githubWriteBackLine: "फ़ाइल की लाइन {{line}} देखें।",
   syncedPageBuilder: "यह पेज Builder में {{name}} मॉडल से आता है।",
   syncedPageBuilderReadOnly: "यहाँ किए गए बदलाव Builder को नहीं भेजे जाते।",
   syncedPageBuilderStageOnly:
@@ -1030,6 +1041,8 @@ const editor = {
     imageAdded: "छवि जोड़ी गई",
     imagesAdded: "छवियाँ जोड़ी गईं",
     imageBroken: "छवि लोड नहीं हो सकी",
+    audioBroken: "ऑडियो लोड नहीं हो सका",
+    videoBroken: "वीडियो लोड नहीं हो सका",
     imageCopied: "छवि कॉपी की गई.",
     imageDownloadStarted: "छवि डाउनलोड प्रारंभ हुआ.",
     imageLinkHint: "वेब से किसी भी छवि के साथ काम करता है",
@@ -1542,10 +1555,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "चैट",
     freeAndOpenSource: "GitHub पर मुफ़्त और ओपन सोर्स",
+    openToRead: "इस पेज को पढ़ने के लिए इसे Content में खोलें।",
     pagePath: "पेज पथ",
     privateDescription:
       "इस लिंक को खोलने से पहले मालिक से इसे आपके खाते या वर्कस्पेस के साथ साझा करने के लिए कहें।",
     privateTitle: "यह दस्तावेज़ निजी है",
+    restInContent: "यह पेज की शुरुआत है। बाकी हिस्सा Content में है।",
     signIn: "साइन इन",
     signUp: "साइन अप",
     signUpFree: "मुफ़्त में साइन अप करें",

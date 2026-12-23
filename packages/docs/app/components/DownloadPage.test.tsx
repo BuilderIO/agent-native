@@ -4,6 +4,7 @@ import {
   cleanup,
   fireEvent,
   render,
+  renderHook,
   screen,
   waitFor,
 } from "@testing-library/react";
@@ -19,45 +20,90 @@ const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
 
 vi.mock("@agent-native/core/client/api-path", () => ({
   appBasePath: appBasePathMock,
+  agentNativePath: (path: string) => appBasePathMock() + path,
   WorkspaceAppMountResolutionError,
 }));
 
-vi.mock("@agent-native/core/client/i18n", () => ({
-  useT: () => (key: string) => {
-    const messages: Record<string, string> = {
-      "downloadPage.title": "Download Agent-Native",
-      "downloadPage.body": "All your apps in one desktop shell.",
-      "downloadPage.downloadInstaller": "Download installer",
-      "downloadPage.downloadStarted": "Download started",
-      "downloadPage.installMac":
-        "Open the disk image and drag Agent-Native to Applications.",
-      "downloadPage.downloadAgain": "Didn't work? Try downloading again",
-      "downloadPage.checkingRelease": "Checking the latest desktop release...",
-      "downloadPage.loadError": "Could not load the latest desktop installer.",
-      "downloadPage.mountError":
-        "The desktop download page could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
-      "downloadPage.retry": "Retry",
-      "downloadPage.unavailable": "Installer unavailable for this platform",
-      "downloadPage.allPlatforms": "All platforms",
-      "downloadPage.stable": "Stable",
-      "downloadPage.nightly": "Nightly",
-      "downloadPage.runFromSource": "Or run from source",
-      "downloadPage.runFromSourceBody": "Run locally.",
-      "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
-      "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
-      "downloadPage.platforms.mac.gridAlternative": "Intel",
-      "downloadPage.comingSoon": "Coming soon",
-      "common.copyCommand": "Copy command",
-      "common.copied": "Copied",
-    };
-    return messages[key] ?? key;
-  },
+vi.mock("@agent-native/core/client/i18n", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => ({ locale: "en-US" }),
+  useT:
+    () =>
+    (
+      key: string,
+      options?: { defaultValue?: string; app?: string; version?: string },
+    ) => {
+      const messages: Partial<Record<string, string>> = {
+        "downloadPage.title": "Download Agent-Native",
+        "downloadPage.body": "All your apps in one desktop shell.",
+        "downloadPage.downloadInstaller": "Download installer",
+        "downloadPage.downloadStarted": "Download started",
+        "downloadPage.installMac":
+          "Open the disk image and drag Agent-Native to Applications.",
+        "downloadPage.downloadAgain": "Didn't work? Try downloading again",
+        "downloadPage.checkingRelease":
+          "Checking the latest desktop release...",
+        "downloadPage.loadError":
+          "Could not load the latest desktop installer.",
+        "downloadPage.mountError":
+          "The desktop download page could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
+        "downloadPage.retry": "Retry",
+        "downloadPage.unavailable": "Installer unavailable for this platform",
+        "downloadPage.allPlatforms": "All platforms",
+        "downloadPage.stable": "Stable",
+        "downloadPage.nightly": "Nightly",
+        "downloadPage.runFromSource": "Or run from source",
+        "downloadPage.runFromSourceBody": "Run locally.",
+        "downloadPage.bodyWithIntel":
+          "Available for Mac with Apple silicon or Intel.",
+        "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+        "downloadPage.installWindows": "Open the downloaded .exe file.",
+        "downloadPage.platforms.windows.primary": "Download for Windows (x64)",
+        "downloadPage.platforms.windows.primaryArm64":
+          "Download for Windows (arm64)",
+        "downloadPage.installLinux":
+          "Make the downloaded .AppImage file executable with chmod +x, then run it.",
+        "downloadPage.platforms.linux.primary": "Download for Linux (x64)",
+        "downloadPage.platforms.linux.primaryArm64":
+          "Download for Linux (arm64)",
+        "downloadPage.platforms.linux.gridPrimary": "x64",
+        "downloadPage.platforms.linux.gridAlternative": "arm64",
+        "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
+        "downloadPage.platforms.mac.primaryIntel": "Download for Intel",
+        "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
+        "downloadPage.platforms.mac.gridAlternative": "Intel",
+        "buildFromScratch.joinWaitlist": "Join waitlist",
+        "buildFromScratch.emailLabel": "Email",
+        "buildFromScratch.submitError": "Please try again",
+        "downloadPage.getNotified": "Get notified",
+        "downloadPage.joined": "You're on the waitlist.",
+        "downloadPage.comingSoon": "Coming soon",
+        "common.copyCommand": "Copy command",
+        "common.copied": "Copied",
+      };
+      if (key === "store.open") return "Open " + options?.app;
+      if (key === "downloadPage.cached")
+        return "Saved version " + options?.version;
+      return messages[key] ?? options?.defaultValue ?? key;
+    },
 }));
 
 const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock("./TemplateCard", () => ({ trackEvent }));
 
-import DownloadPage from "../routes/download";
+import { MemoryRouter } from "react-router";
+
+import Page from "../routes/download";
+import { useDesktopRelease } from "./desktop-download";
+import { DesktopLinkDialog } from "./store-site/desktop-link";
+
+function DownloadPage({ hash = "" }: { hash?: string }) {
+  return (
+    <MemoryRouter initialEntries={["/download/" + hash]}>
+      <Page />
+    </MemoryRouter>
+  );
+}
 
 const productionManifest = {
   version: "1.2.3",
@@ -69,6 +115,25 @@ const productionManifest = {
       url: "https://downloads.example.com/production.dmg",
       size: 123,
       kind: "mac-arm64",
+    },
+  ],
+};
+
+const linuxManifest = {
+  ...productionManifest,
+  assets: [
+    ...productionManifest.assets,
+    {
+      name: "Agent-Native-1.2.3-x64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-x64.AppImage",
+      size: 123,
+      kind: "linux-appimage-x64",
+    },
+    {
+      name: "Agent-Native-1.2.3-arm64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-arm64.AppImage",
+      size: 123,
+      kind: "linux-appimage-arm64",
     },
   ],
 };
@@ -115,7 +180,192 @@ describe("DownloadPage", () => {
     vi.clearAllMocks();
   });
 
-  it("resolves both stable Mac links at click time even with an older cached release", async () => {
+  it.each([
+    [
+      "mod/excalidraw-code-window",
+      "Open Code window",
+      "mod/excalidraw-code-window",
+      "/apps/?tab=mods&mod=excalidraw-code-window",
+    ],
+    [
+      "mod/ghostty-toggle-tabs",
+      "Open Ghostty",
+      "app/ghostty",
+      "/apps/mods/ghostty-toggle-tabs/",
+    ],
+    [
+      "app/excalidraw",
+      "Open Excalidraw",
+      "app/excalidraw",
+      "/apps/store/excalidraw/",
+    ],
+  ])(
+    "keeps %s through download and retry without starting a Get",
+    async (target, label, desktop, listing) => {
+      fetchMock.mockRejectedValueOnce(new Error("offline"));
+      const { container } = render(<DownloadPage hash={"#store=" + target} />);
+      const retry = await screen.findByRole("button", { name: "Retry" });
+      expect(
+        Array.from(container.querySelectorAll("a"), (a) =>
+          a.getAttribute("href"),
+        ),
+      ).toContain(listing);
+      expect(
+        screen.getByRole("link", { name: label }).getAttribute("href"),
+      ).toBe("agentnative-app://store/" + desktop);
+      fireEvent.click(retry);
+      fireEvent.click(
+        await screen.findByRole("link", { name: "Download for Apple Silicon" }),
+      );
+      expect(
+        screen.getByRole("link", { name: label }).getAttribute("href"),
+      ).toBe("agentnative-app://store/" + desktop);
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+        "/api/desktop-latest.json",
+        "/api/desktop-latest.json",
+      ]);
+      expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(target);
+      expect(JSON.stringify(localStorage)).not.toContain(target);
+    },
+  );
+
+  it.each([
+    "app/chat",
+    "app/unknown",
+    "mod/ghostty",
+    "app/../mail",
+    "app/mail?install=1",
+    "mod/excalidraw-code-window&get=true",
+    "https://example.com",
+    "app/mail#store=app/design",
+    "app/%6Dail",
+  ])("ignores invalid Store fragment %s", async (value) => {
+    const { container } = render(<DownloadPage hash={"#store=" + value} />);
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(container.querySelector('a[href^="agentnative"]')).toBeNull();
+    expect(container.textContent).not.toContain(value);
+  });
+
+  it.each(["iPhone", "Linux Android"])(
+    "requests a desktop email only after submission on %s",
+    async (ua) => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: ua,
+      });
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...productionManifest, desktopLinkEmail: true }),
+      );
+      const { container } = render(
+        <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
+      );
+      // oracle-change: Mobile now posts a selected destination to the transactional email route.
+      expect(
+        fetchMock.mock.calls.some(([url]) => url === "/api/desktop-link"),
+      ).toBe(false);
+      const field = await screen.findByRole("textbox", {
+        name: "downloadPage.emailAddress",
+      });
+      fetchMock.mockResolvedValueOnce(Response.json({ ok: true }));
+      fireEvent.change(field, { target: { value: "tester@example.org" } });
+      fireEvent.click(
+        screen.getByRole("button", { name: "downloadPage.emailSend" }),
+      );
+      expect((await screen.findByRole("status")).textContent).toContain(
+        "downloadPage.emailSent",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/desktop-link",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            email: "tester@example.org",
+            hash: "#store=mod/ghostty-toggle-tabs",
+            locale: "en-US",
+          }),
+        }),
+      );
+      expect(
+        container.querySelector(
+          'a[href^="agentnative"],a[href^="mailto:"],a[href$=".dmg"]',
+        ),
+      ).toBeNull();
+    },
+  );
+
+  it("identifies the mod and host before copying the exact mobile handoff link", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    try {
+      render(
+        <DesktopLinkDialog
+          hash="#store=mod/excalidraw-paste-table"
+          label="Get"
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Get" }));
+      expect(
+        await screen.findByRole("dialog", { name: /Paste table · Excalidraw/ }),
+      ).toBeTruthy();
+      const button = await screen.findByRole("button", {
+        name: "siteContent.copyLink",
+      });
+      expect(writeText).not.toHaveBeenCalled();
+      fireEvent.click(button);
+      await screen.findByText("siteContent.copied");
+      expect(writeText).toHaveBeenCalledWith(
+        "https://www.agent-native.com/download/#store=mod/excalidraw-paste-table",
+      );
+    } finally {
+      Reflect.deleteProperty(navigator, "clipboard");
+    }
+  });
+
+  it("offers the full selectable link if clipboard access is unavailable", async () => {
+    render(<DesktopLinkDialog hash="#store=app/photocraft" label="Get" />);
+    fireEvent.click(screen.getByRole("button", { name: "Get" }));
+    await screen.findByRole("dialog", { name: /PhotoCraft/ });
+    fireEvent.click(
+      await screen.findByRole("button", { name: "siteContent.copyLink" }),
+    );
+    expect(
+      await screen.findByDisplayValue(
+        "https://www.agent-native.com/download/#store=app/photocraft",
+      ),
+    ).toBeTruthy();
+  });
+
+  it("preserves the selected app in native sharing when no mailer is available", async () => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: "iPhone",
+    });
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: share,
+    });
+    try {
+      render(<DownloadPage hash="#store=app/openpencil" />);
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: "downloadPage.shareDesktop",
+        }),
+      );
+      expect(share).toHaveBeenCalledWith({
+        title: "Agent-Native",
+        url: "https://www.agent-native.com/download/#store=app/openpencil",
+      });
+      expect(screen.queryByRole("textbox")).toBeNull();
+    } finally {
+      Reflect.deleteProperty(navigator, "share");
+    }
+  });
+
+  it("keeps both stable Mac links on the cached release tagged URLs when the refresh fails", async () => {
     const releases =
       "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
     const base = releases + "/download/" + productionManifest.tag + "/";
@@ -136,7 +386,9 @@ describe("DownloadPage", () => {
     await waitFor(() =>
       expect(
         container.querySelectorAll(
-          'a[href="' + releases + '/latest/download/Agent-Native-arm64.dmg"]',
+          'a[href="' +
+            releases +
+            '/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg"]',
         ),
       ).toHaveLength(2),
     );
@@ -213,15 +465,81 @@ describe("DownloadPage", () => {
     });
     render(<DownloadPage />);
 
-    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: /^Apple Silicon/ })
+          .getAttribute("href"),
+      ).toBe(productionManifest.assets[0]?.url),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Windows · Get notified" }),
+    );
+    const email = await screen.findByRole("textbox", {
+      name: "Windows · Email",
+    });
+    await waitFor(() => expect(document.activeElement).toBe(email));
+    fireEvent.keyDown(email, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(
       screen
         .getAllByRole("link")
         .map((link) => link.getAttribute("href"))
         .filter(Boolean),
-    ).toEqual(Array(2).fill(productionManifest.assets[0]?.url));
-    expect(screen.getAllByText("Coming soon")).toHaveLength(3);
+    ).toEqual([productionManifest.assets[0]?.url]);
+    expect(screen.getAllByText("downloadPage.notAvailable")).toHaveLength(1);
   });
+
+  it.each(["Windows", "Linux"])(
+    "records the chosen platform for %s only after a confirmed response",
+    async (platform) => {
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: "Download for Apple Silicon" });
+      expect(screen.queryByRole("textbox")).toBeNull();
+      const trigger = screen.getByRole("button", {
+        name: "Get notified · " + platform,
+      });
+      fireEvent.click(trigger);
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      const input = screen.getByRole("textbox", {
+        name: platform + " · Email",
+      });
+      fireEvent.change(input, { target: { value: "reader@example.com" } });
+      const form = screen.getByRole("form", { name: platform });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: false }),
+      });
+      fireEvent.submit(form);
+      await screen.findByRole("alert");
+      expect(screen.queryByText("You're on the waitlist.")).toBeNull();
+      expect(input).toHaveProperty("value", "reader@example.com");
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: true }),
+      });
+      fireEvent.submit(form);
+      const lastCall = fetchMock.mock.calls.at(-1);
+      if (!lastCall) throw new Error("expected a waitlist fetch call");
+      const [path, options] = lastCall;
+      expect(path).toBe("/_agent-native/builder/branch-waitlist");
+      expect(options.method).toBe("POST");
+      const body = JSON.parse(options.body);
+      expect(body).toMatchObject({
+        email: "reader@example.com",
+        source: "desktop_" + platform.toLowerCase() + "_waitlist",
+      });
+      expect(body).not.toHaveProperty("template");
+      await screen.findByText("You're on the waitlist.");
+      expect(screen.queryByRole("textbox")).toBeNull();
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+      await screen.findByText("You're on the waitlist.");
+      expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(
+        "reader@example.com",
+      );
+    },
+  );
 
   it("shows a non-retryable error when workspace mount details are unavailable", async () => {
     appBasePathMock.mockImplementation(() => {
@@ -332,6 +650,407 @@ describe("DownloadPage", () => {
           .getByRole("link", { name: "Download for Apple Silicon" })
           .getAttribute("href"),
       ).toBe(productionManifest.assets[0].url);
+    });
+  });
+
+  const releases =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+  const bothMacManifest = {
+    version: "1.2.3",
+    tag: "v1.2.3",
+    pub_date: "2026-08-20T00:00:00Z",
+    assets: [
+      {
+        name: "Agent-Native-1.2.3-arm64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg",
+        size: 123,
+        kind: "mac-arm64",
+      },
+      {
+        name: "Agent-Native-arm64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-arm64.dmg",
+        size: 123,
+        kind: "mac-arm64",
+      },
+      {
+        name: "Agent-Native-1.2.3-x64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+        size: 123,
+        kind: "mac-x64",
+      },
+      {
+        name: "Agent-Native-x64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-x64.dmg",
+        size: 123,
+        kind: "mac-x64",
+      },
+    ],
+  };
+
+  it("shows an explicit Apple silicon and Intel choice when both Mac installers exist, even for Safari UAs that report Intel", async () => {
+    Object.defineProperty(window.navigator, "userAgent", {
+      configurable: true,
+      value:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+    });
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => bothMacManifest,
+    });
+    render(<DownloadPage />);
+
+    const apple = await screen.findByRole("link", {
+      name: "Download for Apple Silicon",
+    });
+    const intel = screen.getByRole("link", { name: "Download for Intel" });
+    expect(apple.getAttribute("href")).toBe(
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg",
+    );
+    expect(intel.getAttribute("href")).toBe(
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+    );
+    expect(
+      screen.getByText("Available for Mac with Apple silicon or Intel."),
+    ).toBeTruthy();
+    expect(screen.queryByText("Coming soon")).toBeNull();
+    expect(screen.queryByText("downloadPage.notAvailable")).toBeNull();
+    expect(
+      screen
+        .getAllByRole("link", { name: /Intel/ })
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+    ]);
+
+    fireEvent.click(intel);
+    expect(
+      screen
+        .getByRole("link", { name: "Download started" })
+        .getAttribute("href"),
+    ).toBe(releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg");
+  });
+
+  it("links Intel to the nightly installer without the stable latest alias", async () => {
+    const nightlyBothManifest = {
+      ...nightlyManifest,
+      assets: [
+        ...nightlyManifest.assets,
+        {
+          name: "Agent-Native Nightly-x64.dmg",
+          url: "https://downloads.example.com/nightly-intel.dmg",
+          size: 123,
+          kind: "mac-x64",
+        },
+      ],
+    };
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => productionManifest,
+    });
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => nightlyBothManifest,
+    });
+    render(<DownloadPage />);
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Intel" })
+          .getAttribute("href"),
+      ).toBe("https://downloads.example.com/nightly-intel.dmg"),
+    );
+  });
+
+  it("shows Intel as unavailable with no download link when the release has no Intel installer", async () => {
+    render(<DownloadPage />);
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
+    expect(screen.getAllByText("downloadPage.notAvailable")).toHaveLength(1);
+    expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  it("offers no Mac download link when the release has no Mac installer", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ...productionManifest, assets: [] }),
+    });
+    const { container } = render(<DownloadPage />);
+    await screen.findByRole("button", {
+      name: "Installer unavailable for this platform",
+    });
+    expect(container.querySelectorAll('a[href$=".dmg"]')).toHaveLength(0);
+    expect(screen.queryByRole("link", { name: /Download for/ })).toBeNull();
+  });
+
+  it.each([
+    "https://example.com/file.dmg",
+    releases + "/latest/download/Agent-Native-x64.dmg",
+  ])("rejects unpinned or external cached installers (%s)", async (url) => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify({
+        ...bothMacManifest,
+        assets: [{ ...bothMacManifest.assets[2], url }],
+      }),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage hash="#store=app/excalidraw" />);
+    await screen.findByRole("button", { name: "Retry" });
+    expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
+    expect(screen.getByRole("link", { name: "Open Excalidraw" })).toBeTruthy();
+  });
+
+  it("keeps the Intel link on the cached dual release tagged URL when the refresh fails", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(
+      <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
+    );
+    await screen.findByText("Saved version 1.2.3");
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Intel" })
+          .getAttribute("href"),
+      ).toBe(releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg"),
+    );
+    expect(
+      container.querySelectorAll('a[href*="/latest/download/"]'),
+    ).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull(),
+    );
+    expect(screen.queryByText("Saved version 1.2.3")).toBeNull();
+    expect(screen.getByRole("link", { name: "Open Ghostty" })).toBeTruthy();
+  });
+
+  it("drops the Intel choice when a cached dual manifest refreshes to an ARM-only release", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => productionManifest,
+    });
+    render(<DownloadPage />);
+    await waitFor(() =>
+      expect(screen.getAllByText("downloadPage.notAvailable")).toHaveLength(1),
+    );
+    expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
+    expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  describe("Windows installer availability", () => {
+    function installer(
+      arch: string,
+      name = "Agent-Native-1.2.3-" + arch + ".exe",
+    ) {
+      return {
+        name,
+        kind: "windows-" + arch,
+        size: 123,
+        url: releases + "/download/v1.2.3/" + name,
+      };
+    }
+    beforeEach(() => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+      });
+    });
+
+    it("waits for a current manifest before showing the Windows status on mobile", async () => {
+      const windows = { ...productionManifest, assets: [installer("arm64")] };
+      window.localStorage.setItem(
+        "agent-native-desktop-download-manifest-v2-production",
+        JSON.stringify(windows),
+      );
+      let respond!: (value: Response) => void;
+      fetchMock.mockReturnValueOnce(
+        new Promise<Response>((resolve) => {
+          respond = resolve;
+        }),
+      );
+      const { result, rerender, unmount } = renderHook(
+        (open) => useDesktopRelease(open).windowsAvailable,
+        { initialProps: false },
+      );
+      expect(result.current).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+      rerender(true);
+      expect(result.current).toBeNull();
+      respond(Response.json(productionManifest));
+      await waitFor(() => expect(result.current).toBe(false));
+      unmount();
+      fetchMock.mockResolvedValueOnce(Response.json(windows));
+      const reopened = renderHook(
+        () => useDesktopRelease(true).windowsAvailable,
+      );
+      await waitFor(() => expect(reopened.result.current).toBe(true));
+    });
+
+    it("offers the exact published Windows architectures, then switches to a nightly waitlist without losing the listing", async () => {
+      const x64 = installer("x64");
+      const arm = installer("arm64");
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...linuxManifest,
+          assets: [
+            ...linuxManifest.assets,
+            installer("x64", "Agent-Native-x64.exe"),
+            x64,
+            arm,
+          ],
+        }),
+      });
+      render(<DownloadPage hash="#store=app/excalidraw" />);
+      expect(
+        screen.queryByRole("button", { name: /Windows.*notified/ }),
+      ).toBeNull();
+      const primary = await screen.findByRole("link", {
+        name: "Download for Windows (x64)",
+      });
+      expect(primary.getAttribute("href")).toBe(x64.url);
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Windows (arm64)" })
+          .getAttribute("href"),
+      ).toBe(arm.url);
+      expect(
+        screen.getByRole("link", { name: /^arm64 exe/ }).getAttribute("href"),
+      ).toBe(arm.url);
+      expect(screen.queryByRole("button", { name: /notified/ })).toBeNull();
+      fireEvent.click(primary);
+      expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
+      expect(trackEvent).toHaveBeenCalledWith(
+        "desktop download",
+        expect.objectContaining({ platform: "windows", arch: "windows-x64" }),
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+      expect(
+        await screen.findByRole("button", { name: "Windows · Get notified" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /Windows|exe/ })).toBeNull();
+      expect(
+        screen
+          .getByRole("link", { name: "Open Excalidraw" })
+          .getAttribute("href"),
+      ).toBe("agentnative-app://store/app/excalidraw");
+    });
+
+    it("refuses untrusted paths, wrong architectures, empty files and links for a different release", async () => {
+      const file = installer("x64");
+      const assets = [
+        { ...file, url: "https://example.org/" + file.name },
+        { ...file, url: file.url.replace("v1.2.3", "v1.2.2") },
+        { ...file, size: 0 },
+        installer("arm64", file.name),
+        installer("x64", "Agent-Native-1.2.3-x64.exe.blockmap"),
+      ];
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ...productionManifest, assets }),
+      });
+      render(<DownloadPage />);
+      expect(
+        await screen.findByRole("button", { name: "Windows · Get notified" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /Windows|exe/ })).toBeNull();
+    });
+  });
+  describe("Linux AppImage", () => {
+    const linuxUserAgent = "Mozilla/5.0 (X11; Linux x86_64)";
+
+    function serve(manifest: typeof productionManifest) {
+      fetchMock.mockResolvedValue({ ok: true, json: async () => manifest });
+    }
+
+    it("lists live x64 and arm64 AppImage downloads and leaves only Windows on the waitlist", async () => {
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      const x64 = await screen.findByRole("link", { name: /^x64/ });
+      expect(x64.getAttribute("href")).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: /^arm64/ }).getAttribute("href"),
+      ).toBe(linuxManifest.assets[2]?.url);
+      expect(screen.getByText("Available for Mac and Linux.")).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Windows" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Get notified · Linux" }),
+      ).toBeNull();
+      // oracle-change: Missing Intel has no promised release date.
+      expect(screen.getAllByText("downloadPage.notAvailable")).toHaveLength(1);
+      fireEvent.click(x64);
+      expect(await screen.findByText(/chmod \+x, then run it\./)).toBeTruthy();
+      expect(trackEvent).toHaveBeenCalledWith(
+        "desktop download",
+        expect.objectContaining({
+          platform: "linux",
+          arch: "linux-appimage-x64",
+        }),
+      );
+    });
+
+    it("makes the AppImage the hero download for Linux visitors", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      expect(
+        (
+          await screen.findByRole("link", {
+            name: "Download for Linux (x64)",
+          })
+        ).getAttribute("href"),
+      ).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: "Download for Linux (arm64)" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("link", { name: "Download for Apple Silicon" }),
+      ).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Linux · Get notified" }),
+      ).toBeNull();
+    });
+
+    it("omits the arm64 row when the release only carries an x64 AppImage", async () => {
+      serve({
+        ...linuxManifest,
+        assets: linuxManifest.assets.slice(0, 2),
+      });
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: /^x64/ });
+      expect(screen.queryByRole("link", { name: /^arm64/ })).toBeNull();
+    });
+
+    it("falls back to the Linux waitlist when the release has no AppImage", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      render(<DownloadPage />);
+      expect(
+        await screen.findByRole("button", { name: "Linux · Get notified" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Linux" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /AppImage|x64/ })).toBeNull();
+      expect(screen.queryByText("Available for Mac and Linux.")).toBeNull();
     });
   });
 });

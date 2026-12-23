@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/core",
-  "version": "0.242.0",
+  "version": "0.246.0",
   "description": "The agentic application framework for building autonomous agents with intuitive UIs",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -290,6 +290,7 @@
     "./client/experience-profiles": "./dist/client/experience-profiles.js",
     "./experience-profiles": "./dist/experience-profiles/index.js",
     "./experience-profiles/server": "./dist/experience-profiles/server.js",
+    "./chat-threads/store": "./dist/chat-threads/store.js",
     "./settings": "./dist/settings/index.js",
     "./user-profile": "./dist/user-profile/index.js",
     "./user-profile/server": "./dist/user-profile/store.js",
@@ -637,6 +638,7 @@
     "./client/integrations/webhook-url": "./dist/client/integrations/webhook-url.js",
     "./client/labs/use-lab": "./dist/client/labs/use-lab.js",
     "./client/mcp-app-host": "./dist/client/mcp-app-host.js",
+    "./client/mcp-result-view": "./dist/client/mcp-result-view.js",
     "./client/host-chat": "./dist/client/host-chat.js",
     "./client/mcp-approval": "./dist/client/mcp-approval.js",
     "./client/motion-text": "./dist/client/motion-text.js",

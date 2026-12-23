@@ -9,7 +9,7 @@ describe("panel columns", () => {
     expect(
       isValidPanelColumns([
         { key: "rate", format: "percent", label: "Rate", width: 90 },
-        { key: "hidden_one", hidden: true, width: 0.5 },
+        { key: "hidden_one", hidden: true, width: 4000 },
       ]),
     ).toBe(true);
     expect(isValidPanelColumns([{ key: "rate", format: "pct" }])).toBe(false);
@@ -31,6 +31,23 @@ describe("panel columns", () => {
 });
 
 describe("panel columns strictness", () => {
+  it("rounds legacy pixel sizes and removes only invalid widths while retaining order and hiding", () => {
+    expect(
+      readPanelColumns([
+        { key: "a", width: 1.5 },
+        { key: "b", width: 3999.6, hidden: true },
+        { key: "c", width: 0.5, hidden: true },
+        { key: "d", width: 4001, label: "D" },
+      ]),
+    ).toEqual([
+      { key: "a", width: 2 },
+      { key: "b", width: 4000, hidden: true },
+      { key: "c", hidden: true },
+      { key: "d", label: "D" },
+    ]);
+    expect(isValidPanelColumns([{ key: "a", width: 1 }])).toBe(true);
+  });
+
   it("rejects duplicate keys", () => {
     expect(isValidPanelColumns([{ key: "a" }, { key: "a" }])).toBe(false);
   });
@@ -38,6 +55,9 @@ describe("panel columns strictness", () => {
   it.each([
     { columns: [{ key: "a" }, { key: "a" }] },
     { columns: [{ key: "a", width: "wide", hidden: true }] },
+    { columns: [{ key: "a", width: 0.5 }] },
+    { columns: [{ key: "a", width: 12.75 }] },
+    { columns: [{ key: "a", width: 4001 }] },
     { columns: [{ key: "a", width: 0, hidden: true }] },
     { columns: [{ key: "a", width: -10, hidden: true }] },
     { columns: [{ key: "rate", formatt: "percent" }] },

@@ -59,6 +59,7 @@ export interface DesktopDownloadManifest {
   tag: string;
   pub_date: string | null;
   notes?: string;
+  stale?: boolean;
   assets: {
     name: string;
     url: string;
@@ -206,6 +207,29 @@ async function findLatestDesktopRelease(
   return best;
 }
 
+// The updater endpoint serves only the legacy com.agentnative.desktop app.
+// Current Agent-Native builds (com.agentnative.app) read their GitHub feed directly. Their
+// bundle cannot satisfy a legacy client's code requirement, so a legacy client is told
+// there is no update instead of being redirected to a download that can never install.
+const LEGACY_NO_UPDATE_VERSION = "0.0.1";
+const EMPTY_SHA512 =
+  "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==";
+
+export function legacyNoUpdateManifest(): string {
+  const file = `Agent-Native-${LEGACY_NO_UPDATE_VERSION}-arm64.zip`;
+  return [
+    `version: ${LEGACY_NO_UPDATE_VERSION}`,
+    "files:",
+    `  - url: ${file}`,
+    `    sha512: ${EMPTY_SHA512}`,
+    "    size: 0",
+    `path: ${file}`,
+    `sha512: ${EMPTY_SHA512}`,
+    "releaseDate: '2020-01-01T00:00:00.000Z'",
+    "",
+  ].join("\n");
+}
+
 async function buildManifest(
   channel: DesktopReleaseChannel,
 ): Promise<DesktopDownloadManifest> {
@@ -267,6 +291,7 @@ export async function getDesktopDownloadManifest(
   if (cached) {
     if (now - cached.ts >= CACHE_FRESH_MS) {
       void refreshDesktopDownloadManifest(channel).catch(() => undefined);
+      return { ...cached.data, stale: true };
     }
     return cached.data;
   }

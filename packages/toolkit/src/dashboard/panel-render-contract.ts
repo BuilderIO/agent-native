@@ -7,7 +7,6 @@ import {
   resolveDashboardFunnelRows,
   type DashboardFunnelRows,
 } from "./dashboard-funnel.js";
-import { isValidPanelColumns, readPanelColumns } from "./panel-columns.js";
 import {
   buildExtendedChartData,
   describeSkippedRows,
@@ -15,6 +14,7 @@ import {
   toNumber,
   type ExtendedChartData,
 } from "./extended-charts.js";
+import { isValidPanelColumns, readPanelColumns } from "./panel-columns.js";
 import {
   isValidPanelDrilldown,
   panelDrilldownSqlProblem,
@@ -436,7 +436,7 @@ const CONFIG_VALUE_SHAPES: Record<string, ConfigValueShape> = {
   columns: {
     valid: isValidPanelColumns,
     expected:
-      'an array of { key: result column name, label?: string, format?: "number" | "currency" | "percent" | "date" | "link" | "text" | "delta" | "duration", linkKey?: string, hidden?: boolean, width?: number }, one entry per column (not an object keyed by column name)',
+      'an array of { key: result column name, label?: string, format?: "number" | "currency" | "percent" | "date" | "link" | "text" | "delta" | "duration", linkKey?: string, hidden?: boolean, width?: integer from 1 to 4000 }, one entry per column (not an object keyed by column name)',
   },
   breakdowns: {
     valid: isValidPanelBreakdowns,

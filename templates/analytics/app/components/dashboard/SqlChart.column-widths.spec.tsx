@@ -3,6 +3,7 @@
 import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -116,14 +117,16 @@ describe("SqlChart table column widths", () => {
     await act(async () => {
       root.render(
         <TooltipProvider>
-          <SqlChartCard
-            panel={panel}
-            dashboardId="d"
-            editable={editable}
-            eagerLoad
-            onRemove={() => {}}
-            onSaveColumns={onSaveColumns}
-          />
+          <MemoryRouter>
+            <SqlChartCard
+              panel={panel}
+              dashboardId="d"
+              editable={editable}
+              eagerLoad
+              onRemove={() => {}}
+              onSaveColumns={onSaveColumns}
+            />
+          </MemoryRouter>
         </TooltipProvider>,
       );
     });

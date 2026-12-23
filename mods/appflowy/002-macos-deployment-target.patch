@@ -1,0 +1,97 @@
+diff --git a/frontend/appflowy_flutter/macos/Podfile b/frontend/appflowy_flutter/macos/Podfile
+index 38ec205..dec28d0 100644
+--- a/frontend/appflowy_flutter/macos/Podfile
++++ b/frontend/appflowy_flutter/macos/Podfile
+@@ -1,4 +1,4 @@
+-MINIMUM_MACOSX_DEPLOYMENT_TARGET_SUPPORTED = '10.14'
++MINIMUM_MACOSX_DEPLOYMENT_TARGET_SUPPORTED = '12.0'
+ 
+ platform :osx, MINIMUM_MACOSX_DEPLOYMENT_TARGET_SUPPORTED
+ 
+diff --git a/frontend/appflowy_flutter/macos/Runner.xcodeproj/project.pbxproj b/frontend/appflowy_flutter/macos/Runner.xcodeproj/project.pbxproj
+index 88c451b..0323e32 100644
+--- a/frontend/appflowy_flutter/macos/Runner.xcodeproj/project.pbxproj
++++ b/frontend/appflowy_flutter/macos/Runner.xcodeproj/project.pbxproj
+@@ -416,7 +416,8 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
++				ARCHS = arm64;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				SDKROOT = macosx;
+ 				STRIP_STYLE = "non-global";
+@@ -429,7 +430,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 33E5194F232828860026EE4D /* AppInfo.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD)";
++				ARCHS = arm64;
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Runner/DebugProfile.entitlements;
+@@ -443,7 +444,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/../Frameworks",
+ 				);
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.appflowy.appflowy.flutter;
+ 				PRODUCT_NAME = AppFlowy;
+@@ -505,7 +506,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				SDKROOT = macosx;
+@@ -553,7 +554,8 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
++				ARCHS = arm64;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				SDKROOT = macosx;
+ 				STRIP_STYLE = "non-global";
+@@ -566,7 +568,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 33E5194F232828860026EE4D /* AppInfo.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD)";
++				ARCHS = arm64;
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Runner/DebugProfile.entitlements;
+@@ -580,7 +582,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/../Frameworks",
+ 				);
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.appflowy.appflowy.flutter;
+ 				PRODUCT_NAME = AppFlowy;
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
+@@ -594,7 +596,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 33E5194F232828860026EE4D /* AppInfo.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD)";
++				ARCHS = arm64;
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Runner/Release.entitlements;
+@@ -608,7 +610,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/../Frameworks",
+ 				);
+-				MACOSX_DEPLOYMENT_TARGET = 10.14;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.appflowy.appflowy.flutter;
+ 				PRODUCT_NAME = AppFlowy;

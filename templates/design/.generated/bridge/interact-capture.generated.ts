@@ -2142,6 +2142,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var MAX_CHAIN = 64;
     var INLINE_RESOURCE_BUDGET_BYTES = 5e6;
     var SOURCE_MAP_WAIT_MS = 3e3;
+    var PAGE_SETTLE_WAIT_MS = 8e3;
     var STATE_PARAM = "an-state";
     var selecting = false;
     var altPickOn = false;
@@ -2593,14 +2594,23 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var root = document.documentElement;
       var body = document.body;
       var rootVisible = window.getComputedStyle(root).overflowY === "visible";
-      if (clipsOverflow(root) || rootVisible && clipsOverflow(body)) {
-        return window.innerHeight;
-      }
-      return Math.max(
+      var documentClipped = clipsOverflow(root) || rootVisible && clipsOverflow(body);
+      var height = documentClipped ? window.innerHeight : Math.max(
         window.innerHeight,
         root.scrollHeight,
         rootVisible ? body.scrollHeight : 0
       );
+      if (height === window.innerHeight) {
+        var hidden = 0;
+        body.querySelectorAll("*").forEach(function(el) {
+          var overflowY = window.getComputedStyle(el).overflowY;
+          if (overflowY === "auto" || overflowY === "scroll") {
+            hidden = Math.max(hidden, el.scrollHeight - el.clientHeight);
+          }
+        });
+        height += hidden;
+      }
+      return height;
     }
     function boxOf(el) {
       return el ? rectOf(el) : void 0;
@@ -2950,6 +2960,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
         width: window.innerWidth
       };
     }
+    function pageIsLoading() {
+      return document.readyState !== "complete" || document.querySelector('[role="status"][aria-label*="loading" i]') !== null;
+    }
+    var pageSettled = false;
+    async function waitForPageToSettle() {
+      var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+      while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
+        await new Promise(function(resolve) {
+          setTimeout(resolve, 200);
+        });
+      }
+      if (!pageIsLoading()) pageSettled = true;
+    }
     async function capture(requestId, mode, inlineResources, withCodeLocations) {
       if (capturing) {
         captureFailure(requestId, "busy");
@@ -2962,6 +2985,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       capturing = true;
       try {
+        if (!part) await waitForPageToSettle();
         var snapshot;
         var partRect = null;
         var partNodeId = "";

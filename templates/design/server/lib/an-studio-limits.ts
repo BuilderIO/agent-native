@@ -1,9 +1,15 @@
 import { fail } from "@agent-native/core/action";
 import {
   defineAppConfigSection,
+  getAnStudioKey,
   getBuilderBranchStatus,
+  getBuilderCreditUsage,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+  runWithRequestContext,
+} from "@agent-native/core/server/request-context";
 import { and, count, eq, like, sql } from "drizzle-orm";
 import { z } from "zod";
 
@@ -18,10 +24,10 @@ export const anStudioLimitsConfigSchema = z.object({
   dailyCreditsPerOwner: z
     .number()
     .min(0)
-    .default(15)
+    .default(5000)
     .meta({
       env: ["DESIGN_AN_STUDIO_DAILY_CREDITS"],
-      doc: "Credits an app owner can spend on AN Studio runs per UTC day.",
+      doc: "Credits an app owner can spend on AN Studio runs per UTC day, unless their Builder plan allows more.",
     }),
   appsPerOwner: z
     .number()
@@ -64,32 +70,93 @@ function firstRow<T>(rows: T[]): T {
   return row;
 }
 
-function limitReached(
-  owner: LimitOwner,
-  kind: AnStudioLimitKind,
-  message: string,
-  extra: Record<string, string | number>,
-): never {
+export type AnStudioLimit =
+  | { kind: "daily" | "monthly"; resetsAt: string }
+  | { kind: "apps"; count: number };
+
+function trackLimitHit(owner: LimitOwner, kind: AnStudioLimitKind): void {
   trackDesign(
     "an_studio_limit_hit",
     { limit: kind },
     getRequestUserEmail() ? undefined : { userId: owner.email },
   );
-  fail(message, {
+}
+
+// The chat client recognises the credit limits by these exact messages.
+function limitMessage(limit: AnStudioLimit): string {
+  if (limit.kind === "apps") {
+    return `App limit reached: you can have ${limit.count} apps. Delete one to create another.`;
+  }
+  return limit.kind === "daily"
+    ? `Daily credit limit reached. It resets at ${limit.resetsAt}.`
+    : `This workspace's monthly credit limit is reached. It resets at ${limit.resetsAt}.`;
+}
+
+function limitReached(owner: LimitOwner, limit: AnStudioLimit): never {
+  trackLimitHit(owner, limit.kind);
+  const { kind, ...extra } = limit;
+  fail(limitMessage(limit), {
     errorCode: AN_STUDIO_LIMIT_CODE,
     statusCode: 429,
     details: { kind, ...extra },
   });
 }
 
-export async function assertWithinCreditLimits(
+// Chat runs carry the chatting user's login, not the owner's, so the owner's
+// Studio key is scoped in here to match app runs.
+async function planAllowsMore(
+  owner: LimitOwner,
+  spentToday: number,
+): Promise<boolean> {
+  try {
+    const context = getRequestContext();
+    const usage = context?.anStudio
+      ? await getBuilderCreditUsage()
+      : await runWithRequestContext(
+          { ...context, anStudio: { owner, ...(await getAnStudioKey(owner)) } },
+          getBuilderCreditUsage,
+        );
+    const quota = usage?.quota;
+    if (!quota) return false;
+    return quota.period === "daily"
+      ? spentToday < quota.limit
+      : quota.remaining > 0;
+  } catch {
+    // coercion-ok: a failed plan lookup falls back to the env cap by design
+    return false;
+  }
+}
+
+async function findCreditLimit(
   owner: LimitOwner,
   { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
-): Promise<void> {
+): Promise<AnStudioLimit | null> {
   const limits = anStudioLimitsConfig.read();
   const orgId = owner.orgId ?? "";
   const day = dayOf(now);
   const month = day.slice(0, 7);
+
+  // The monthly cap resets later, so when both are used up it is the one to report.
+  if (limits.monthlyCreditsPerOrg !== undefined && owner.orgId) {
+    const { spent } = firstRow(
+      await db
+        .select({
+          spent: sql<number>`coalesce(sum(${schema.designCreditUsage.credits}), 0)`,
+        })
+        .from(schema.designCreditUsage)
+        .where(
+          and(
+            eq(schema.designCreditUsage.orgId, orgId),
+            like(schema.designCreditUsage.day, `${month}-%`),
+          ),
+        ),
+    );
+    if (Number(spent) >= limits.monthlyCreditsPerOrg) {
+      const resetsAt = new Date(`${month}-01T00:00:00Z`);
+      resetsAt.setUTCMonth(resetsAt.getUTCMonth() + 1);
+      return { kind: "monthly", resetsAt: resetsAt.toISOString() };
+    }
+  }
 
   const { today } = firstRow(
     await db
@@ -104,41 +171,52 @@ export async function assertWithinCreditLimits(
         ),
       ),
   );
-  if (Number(today) >= limits.dailyCreditsPerOwner) {
+  if (
+    Number(today) >= limits.dailyCreditsPerOwner &&
+    !(await planAllowsMore(owner, Number(today)))
+  ) {
     const resetsAt = new Date(`${day}T00:00:00Z`);
     resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
-    limitReached(
-      owner,
-      "daily",
-      `Daily credit limit reached. It resets at ${resetsAt.toISOString()}.`,
-      { resetsAt: resetsAt.toISOString() },
-    );
+    return { kind: "daily", resetsAt: resetsAt.toISOString() };
   }
 
-  if (limits.monthlyCreditsPerOrg === undefined || !owner.orgId) return;
-  const { spent } = firstRow(
+  return null;
+}
+
+export async function assertWithinCreditLimits(
+  owner: LimitOwner,
+  options: { db?: Db; now?: Date } = {},
+): Promise<void> {
+  const limit = await findCreditLimit(owner, options);
+  if (limit) limitReached(owner, limit);
+}
+
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+async function findAppSlotLimit(
+  db: Db | Tx,
+  owner: LimitOwner,
+): Promise<AnStudioLimit | null> {
+  const { appsPerOwner } = anStudioLimitsConfig.read();
+  const { apps } = firstRow(
     await db
-      .select({
-        spent: sql<number>`coalesce(sum(${schema.designCreditUsage.credits}), 0)`,
-      })
-      .from(schema.designCreditUsage)
-      .where(
-        and(
-          eq(schema.designCreditUsage.orgId, orgId),
-          like(schema.designCreditUsage.day, `${month}-%`),
-        ),
-      ),
+      .select({ apps: count() })
+      .from(schema.anStudioApps)
+      .where(eq(schema.anStudioApps.ownerEmail, owner.email)),
   );
-  if (Number(spent) >= limits.monthlyCreditsPerOrg) {
-    const resetsAt = new Date(`${month}-01T00:00:00Z`);
-    resetsAt.setUTCMonth(resetsAt.getUTCMonth() + 1);
-    limitReached(
-      owner,
-      "monthly",
-      `This workspace's monthly credit limit is reached. It resets at ${resetsAt.toISOString()}.`,
-      { resetsAt: resetsAt.toISOString() },
-    );
-  }
+  return apps >= appsPerOwner ? { kind: "apps", count: appsPerOwner } : null;
+}
+
+/** The limit that would stop this owner starting a new app, without reserving one. */
+export async function findAppStartLimit(
+  owner: LimitOwner,
+  { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
+): Promise<AnStudioLimit | null> {
+  const limit =
+    (await findCreditLimit(owner, { db, now })) ??
+    (await findAppSlotLimit(db, owner));
+  if (limit) trackLimitHit(owner, limit.kind);
+  return limit;
 }
 
 export async function reserveAnStudioApp(
@@ -147,25 +225,12 @@ export async function reserveAnStudioApp(
   { db = getDb() }: { db?: Db } = {},
 ): Promise<void> {
   await assertWithinCreditLimits(owner, { db });
-  const { appsPerOwner } = anStudioLimitsConfig.read();
   await db.transaction(async (tx) => {
     await tx.execute(
       sql`SELECT pg_advisory_xact_lock(hashtextextended(${`an-studio-apps:${owner.email}`}, 0::bigint))`,
     );
-    const { apps } = firstRow(
-      await tx
-        .select({ apps: count() })
-        .from(schema.anStudioApps)
-        .where(eq(schema.anStudioApps.ownerEmail, owner.email)),
-    );
-    if (apps >= appsPerOwner) {
-      limitReached(
-        owner,
-        "apps",
-        `App limit reached: you can have ${appsPerOwner} apps. Delete one to create another.`,
-        { count: appsPerOwner },
-      );
-    }
+    const limit = await findAppSlotLimit(tx, owner);
+    if (limit) limitReached(owner, limit);
     await tx
       .insert(schema.anStudioApps)
       .values({ designId, ownerEmail: owner.email })
