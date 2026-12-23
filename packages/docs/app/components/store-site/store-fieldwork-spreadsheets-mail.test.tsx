@@ -41,7 +41,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
     expect(result).toMatchObject({ hold: "testing", score: null });
   for (const result of scores(["genoffice", "univer"]))
     expect(result.compatibility).toBeUndefined();
-  // oracle-change: GridCraft's own count moves Overall by only five points.
+  // oracle-change: GridCraft has no file count here now. Its score so far stays the same.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -64,19 +64,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
 });
 
 it("keeps the Excel file grades off the Google Sheets guide", () => {
-  // oracle-change: GridCraft shows its own Google Sheets count, without a grade.
-  const sheets = rowsFor("google-sheets");
-  const gridcraft = sheets.find((row) => row.id === "gridcraft");
-  if (!gridcraft) throw new Error("Missing GridCraft");
-  const counted = guideScore(gridcraft);
-  expect(counted.values[1]).toBeNull();
-  expect(counted.compatibility).toMatchObject({
-    total: 0,
-    note: expect.stringMatching(
-      /^13 of 20 .*We made the spreadsheets ourselves\.$/,
-    ),
-  });
-  for (const row of sheets.filter((item) => item.id !== "gridcraft")) {
+  // oracle-change: We removed GridCraft’s Google Sheets count, so no app has a file result here.
+  for (const row of rowsFor("google-sheets")) {
     const { compatibility, values } = guideScore(row);
     expect(values[1]).toBeNull();
     expect(compatibility).toBeUndefined();
