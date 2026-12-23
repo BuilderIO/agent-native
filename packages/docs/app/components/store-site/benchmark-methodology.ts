@@ -66,7 +66,7 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(3),
-        explanation: `${developmentRule} ${developmentLimits} The small charts show how often the public code changed. They don’t affect the grade.`,
+        explanation: `${developmentRule} ${developmentLimits} We now require a complete release record covering at least six full months, so some unchanged apps lost their Development grade. The small charts show how often the public code changed. They don’t affect the grade.`,
         sources: [
           ["Release months", evidence + "activity/releases.json"],
           ["Method and project mapping", evidence + "activity/README.md"],
@@ -76,7 +76,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(4),
         explanation:
-          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. People with strong opinions may be overrepresented.",
+          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. One source can now cost an app its feedback grade only if at least 20 reports remain without it. So a grade can change even when the app hasn't. People with strong opinions may be overrepresented.",
         sources: [
           [
             "Source counts",

@@ -120,6 +120,9 @@ export const univer: AppGuide = {
       "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
+      "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
+    ],
+    [
       "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. We took down its earlier file count, so it has no overall score until a new one is in.",
     ],
     [

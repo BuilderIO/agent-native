@@ -263,6 +263,9 @@ export const gridcraft: AppGuide = {
       "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
+      "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
+    ],
+    [
       "We removed GridCraft’s earlier file grade because only 18 of the 20 workbooks count now. We’ve also left out GridCraft’s file counts because we need to run its test again. GridCraft has no overall score until a new count is in. We also wait six full months before grading development, so GridCraft is still too new for that grade. In a separate test, someone else ran ",
       {
         text: "a collection of 663 workbooks",
