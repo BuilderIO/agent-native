@@ -27,19 +27,19 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: These apps have a file grade from 20 published workbooks.
   expect(
     Object.fromEntries(
-      scores(["gridcraft", "libreoffice"]).map((row) => [
+      scores(["gridcraft", "libreoffice", "genoffice"]).map((row) => [
         row.id,
         row.compatibility?.passed,
       ]),
     ),
-  ).toEqual({ gridcraft: 6, libreoffice: 7 });
-  for (const result of scores(["gridcraft", "libreoffice"])) {
+  ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
     expect(result.hold).toBeUndefined();
     expect(result.score).not.toBeNull();
   }
-  for (const result of scores(["genoffice", "univer"]))
+  for (const result of scores(["univer"]))
     expect(result).toMatchObject({ hold: "testing", score: null });
-  for (const result of scores(["genoffice", "univer"]))
+  for (const result of scores(["univer"]))
     expect(result.compatibility).toBeUndefined();
   // oracle-change: GridCraft's own count moves Overall by only five points.
   const sheets = rowsFor("google-sheets");

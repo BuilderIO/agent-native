@@ -725,20 +725,10 @@ export const gradeReasons: Partial<
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished our new Excel file test, so this app has no final count yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
