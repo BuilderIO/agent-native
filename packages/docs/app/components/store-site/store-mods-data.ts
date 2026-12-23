@@ -780,6 +780,8 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
+  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+    return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
 export const illustratedMods = [
