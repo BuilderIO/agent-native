@@ -12,7 +12,8 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     },
     Helio: {
       Compatibility: {
-        sentence: "We found no Helio download we could use for this test.",
+        sentence:
+          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
       Development: {
@@ -2677,7 +2678,8 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     },
     Helio: {
       Compatibility: {
-        sentence: "We found no Helio download we could use for this test.",
+        sentence:
+          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
       Development: {
