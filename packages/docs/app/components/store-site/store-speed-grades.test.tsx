@@ -114,6 +114,18 @@ it("keeps a quick job that takes another app more than a second", () => {
   expect(gradedTasks(names, three(job))).toHaveLength(3);
 });
 
+it("leaves out a job that one round alone keeps over a second", () => {
+  const steady = [pair(1, 1.3), pair(2, 2.5)];
+  const job = pair(0.5, [0.98, 1, 1.02]);
+  expect(withoutQuickTasks(trialOf([job]))).toBeUndefined();
+  expect(speedScores(names, trialOf([job, ...steady]))).toEqual([null, null]);
+  // Every app loses the same round, so another app can still keep the job.
+  const kept = pair([1.2, 1.01, 0.97], [0.97, 1.01, 1.2]);
+  expect(gradedTasks(names, trialOf([kept]))).toHaveLength(1);
+  // Two runs are too few to leave one out.
+  expect(withoutQuickTasks(trialOf([pair(0.5, [0.9, 1.2])]))).toBeDefined();
+});
+
 it("grades the timed apps on a page that lists others", () => {
   const trial = trialOf([pair(1, 2.2), pair(2, 4.2), pair(3, 6.2)]);
   expect(speedScores(["Fast", "Untimed", "Slow"], trial)).toEqual([
@@ -169,6 +181,11 @@ it("calls a grade borderline when leaving out one round changes its letter", () 
   // Close to the cutoff, but every check stays below it.
   expect(speedScores(names, three(pair(1, [1.23, 1.24, 1.25])))[1]).toEqual({
     score: expect.closeTo((100 * 1.1) / 1.24, 10),
+  });
+  // Exactly two points below the cutoff still counts as close.
+  expect(speedScores(names, three(pair(2.1, [2.34, 2.5, 2.66])))[1]).toEqual({
+    score: 88,
+    range: [expect.closeTo(85.27, 2), expect.closeTo(90.91, 2)],
   });
   // More than two points away, so we don’t check, even though a letter changes.
   expect(speedScores(names, three(pair(1, [1.1, 1.26, 1.26])))[1]).toEqual({
