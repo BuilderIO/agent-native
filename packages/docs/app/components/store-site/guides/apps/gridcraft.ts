@@ -407,7 +407,7 @@ export const gridcraft: AppGuide = {
     },
   ],
   performance:
-    "On one workbook with 120,000 rows, GridCraft took 6.4 seconds to start and open the file, against 4.9 in Excel, and 2.7 to sort it, against 9.6. Recalculating, filtering and refreshing a PivotTable took it **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook.",
+    "In a scripted test on one workbook with 120,000 rows, GridCraft took 6.4 seconds to start and open the file, against 4.9 in Excel, and 2.7 to sort it, against 9.6. In the scripted tests of recalculating, filtering and refreshing a PivotTable, GridCraft took **1.7 to 1.9 seconds per job**, while Excel’s middle time for each was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     body: "They can, but open every copy in Excel before you send it. **Excel opened all 20 XLSX workbooks we saved from GridCraft’s web version, without asking to repair any.** But nine of the 20 looked different there, and only six looked right in both apps. Someone else put about 400 real workbooks through GridCraft’s command-line tool and also saw no repair messages, though about a third of those files changed in some way. People do report trouble with pictures placed inside cells. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables lose fields or disappear when GridCraft saves. GridCraft also drops slicers and timelines when it saves. Keep your original.",

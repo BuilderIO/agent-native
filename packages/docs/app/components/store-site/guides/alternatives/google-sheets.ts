@@ -141,7 +141,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "They keep Google’s last result and stop updating. Rewrite Google-only formulas or paste the results as plain values so nobody mistakes them for live ones. **Check FILTER and SORT too.** In a test outside GridCraft’s main window, filtering on two conditions gave the wrong total and sorting from high to low gave an error. We checked QUERY that way too, but relied on GridCraft’s documentation for IMPORTRANGE.",
+            a: "They keep Google’s last result and stop updating. Rewrite Google-only formulas or paste the results as plain values so nobody mistakes them for live ones. **Check FILTER and SORT too.** In a test with GridCraft’s command-line tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error. We tested QUERY with GridCraft’s command-line tool too, but relied on GridCraft’s documentation for IMPORTRANGE.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",

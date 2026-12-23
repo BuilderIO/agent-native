@@ -429,7 +429,7 @@ export const excelAlternatives: AlternativesGuide = {
       caption:
         "Out of the same 20 workbooks. “Looks right in the app too” sets the grade.",
     },
-    body: "**Plain tables fared best. No designed template passed in any of the free apps.** We changed a cell in each workbook and checked the saved copy in Excel.\n\n**Keep Excel for templates and check every file before you send it.** GenOffice Sheets made the most faithful copies, but black areas could hide text in its own window. We haven’t tested saving from that window. Excel asked to repair some LibreOffice Calc files, and Calc turned a count of units into dollars. GridCraft’s copies opened without a repair message, but charts could change and state names disappeared from a table.\n\nThe free version of Univer Sheets can’t open Excel files. Its maker sells that feature as part of the paid version.",
+    body: "**Plain tables fared best. No designed template passed in any of the free apps.** We changed a cell in each workbook and checked the saved copy in Excel.\n\n**Keep Excel for templates and check every file before you send it.** GenOffice Sheets’ command-line tool made the most faithful copies, but black areas could hide text in the app’s window. We haven’t tested saving from that window. Excel asked to repair some files we saved with a script in LibreOffice Calc, and Calc turned a count of units into dollars. Copies saved from GridCraft’s web version opened without a repair message, but charts could change and state names disappeared from a table.\n\nThe free version of Univer Sheets can’t open Excel files. Its maker sells that feature as part of the paid version.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

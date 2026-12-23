@@ -2585,7 +2585,7 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
       summary:
-        "drawDB **imported the PostgreSQL file sooner in all six pairs**.",
+        "In the web versions, drawDB **imported the PostgreSQL file sooner in all six pairs**.",
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
       scope:

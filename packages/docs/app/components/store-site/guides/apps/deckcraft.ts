@@ -53,7 +53,7 @@ export const deckcraft: AppGuide = {
     "DeckCraft covers layouts, sections, tables, charts, transitions, animations and comments. SmartArt is limited, there’s no password protection, and files with macros (.pptm) aren’t supported. Saving over one can damage it, so keep your only copy out of DeckCraft.",
   compatibility: {
     heading: "Can I send a DeckCraft deck back to a PowerPoint user?",
-    body: "**Usually, yes, as PPTX, though keep the original.** Our saved copies kept nearly all their words, notes and links and opened in PowerPoint for Mac without a repair message, though we checked only a few slides closely. In one of the 27 decks we edited and saved again, PowerPoint removed content it couldn’t read, including the original behind a blurred photo.\n\n**Rehearse the animations and keep the chart data.** Animation details can change or disappear. Changing a number in a chart removes the Excel sheet behind it, so your colleague may no longer be able to edit its data in PowerPoint.",
+    body: "**Usually, yes, as PPTX, though keep the original.** Copies saved with DeckCraft’s command-line tool kept nearly all their words, notes and links and opened in PowerPoint for Mac without a repair message, though we checked only a few slides closely. In one of the 27 decks we edited and saved again, PowerPoint removed content it couldn’t read, including the original behind a blurred photo.\n\n**Rehearse the animations and keep the chart data.** Animation details can change or disappear. Changing a number in a chart removes the Excel sheet behind it, so your colleague may no longer be able to edit its data in PowerPoint.",
     evidence: {
       label: "DeckCraft’s tests for embedded workbooks",
       href: "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
@@ -66,10 +66,10 @@ export const deckcraft: AppGuide = {
   original: "powerpoint",
   method: [
     [
-      "We compared 26 decks drawn by DeckCraft’s command-line tool with Microsoft’s free web version of PowerPoint. All kept their slide counts. We also opened a chart deck saved by that tool in PowerPoint, where the patterns and bold labels were still there.",
+      "All 26 decks had the same slide count when drawn by DeckCraft’s command-line tool and by Microsoft’s free web version of PowerPoint. We also opened a chart deck saved by DeckCraft’s command-line tool in PowerPoint, where the patterns and bold labels were still there.",
     ],
     [
-      "All 30 decks saved with DeckCraft’s command-line tool opened in PowerPoint for Mac without a repair message. Three saved again from DeckCraft’s window matched exactly. We changed a word, saved and reopened 27 in PowerPoint. In 26 the edit stayed and no message appeared. In the other, PowerPoint removed content on saving. The original didn’t have that problem. We haven’t compared that deck visually and checked only a few slides in the others. Six of the 30 had changed or missing animation details, including color changes. We played one busy slide from one of those six and its 20 animations looked unchanged.",
+      "All 30 decks saved with DeckCraft’s command-line tool opened in PowerPoint for Mac without a repair message. Three saved again from DeckCraft’s window matched exactly. We changed a word, saved and reopened 27 in PowerPoint. In 26 the edit stayed and no message appeared. In the other, PowerPoint removed content on saving. The original didn’t have that problem. We haven’t compared that deck visually and checked only a few slides in the others. Six of the 30 decks saved with the command-line tool had changed or missing animation details, including color changes. We played one busy slide from one of those six and its 20 animations looked unchanged.",
     ],
   ],
   studies: {
@@ -77,7 +77,7 @@ export const deckcraft: AppGuide = {
       pairs: false,
       heading:
         "Can DeckCraft open my PowerPoint files and keep them looking right?",
-      body: "Mostly. Photo slides looked nearly identical when we compared them with PowerPoint’s web version. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Even with the font installed, a quote on one slide of a NASA deck wraps onto a third line and crowds the name below it in both DeckCraft’s window and its PDF. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck and reopened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",
+      body: "Mostly. Photo slides looked nearly identical in pictures made by DeckCraft’s command-line tool and PowerPoint’s web version. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Even with the font installed, a quote on one slide of a NASA deck wraps onto a third line and crowds the name below it in both DeckCraft’s window and its PDF. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck with DeckCraft’s command-line tool and opened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",
       images: [
         {
           label: "PowerPoint web viewer, text slide",

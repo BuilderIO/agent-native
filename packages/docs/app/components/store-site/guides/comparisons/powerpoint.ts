@@ -208,7 +208,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Will my animations and speaker notes survive?",
-      "**In DeckCraft, notes and transitions stay in the file.** So do animations, but DeckCraft doesn’t play every effect the way PowerPoint does. Some animations lost a detail when we saved the deck. Run through the show once.",
+      "**In DeckCraft, notes and transitions stay in the file.** So do animations, but DeckCraft doesn’t play every effect the way PowerPoint does. In our test with its command-line tool, some lost a detail when the deck was saved. Run through the show once.",
       "How DeckCraft plays animations",
       "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/animation-parity.md",
     ],

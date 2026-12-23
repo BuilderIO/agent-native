@@ -306,7 +306,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Likely, yes, but try a file from your camera first.** PhotoCraft developed every RAW sample we tried, including Canon CR3, though it lacked a color profile for one camera.",
+            a: "**Likely, yes, but try a file from your camera first.** PhotoCraft’s Mac command-line tool developed every RAW sample we tried, including Canon CR3, though it lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW photo test",
