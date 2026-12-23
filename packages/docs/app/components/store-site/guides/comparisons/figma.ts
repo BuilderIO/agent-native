@@ -102,7 +102,7 @@ export const figma: GuideData = {
         id: "own-ai",
         name: "Use your own AI account",
         values: ["unknown", "partial", "verified", "verified"],
-        note: "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app connects to an AI account you already pay for, but we found no way to do that in its web edition. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
+        note: "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app connects to an AI account you already pay for. In the web edition, Agent settings opened no assistant. We didn’t try connecting an account. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
         sources: [
           "",
           figcraft + "docs/harness.md",
