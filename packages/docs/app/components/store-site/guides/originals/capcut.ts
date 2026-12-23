@@ -5,7 +5,28 @@ export const capcut: OriginalGuide = {
   slug: "capcut",
   name: "CapCut",
   icon: "/store-preview/brands/capcut.png",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+      alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
+      caption:
+        "CapCut’s desktop editor, with clips on the left, settings on the right and the timeline below. This is CapCut’s own App Store picture.",
+      source:
+        "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+      width: 2200,
+      height: 1158,
+    },
+    {
+      src: "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
+      alt: "CapCut with a caption over a woman talking and the caption list enlarged on the right",
+      caption:
+        "Automatic captions in CapCut, with the words in a list you can edit. This is CapCut’s own App Store picture.",
+      source:
+        "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+      width: 2200,
+      height: 1158,
+    },
+  ],
   plans:
     "CapCut has a free plan. On December 22, 2026, we saw Pro listed at $17.99 a month or $149.99 a year on one visit and $19.99 a month or $179.99 a year on another. Sign in to check your price.",
   choices: [

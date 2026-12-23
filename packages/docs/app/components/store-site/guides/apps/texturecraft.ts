@@ -19,7 +19,7 @@ export const texturecraft: AppGuide = {
       "**Try TextureCraft on a new prop you can afford to redo.** Its masks can put convincing wear along a metal edge, and you can paint in a browser for free. If a teammate sends you an SPP file to revise, you’ll still need Painter.",
     good: [
       "**You'll find your way around.** Materials are on the left, your model is in the middle, and layers and settings are on the right, just as they are in Painter.",
-      "**Build a finish without a brush.** With TextureCraft’s command-line tool we combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
+      "**Build a finish without a brush.** We combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
       "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
     ],
     bad: [

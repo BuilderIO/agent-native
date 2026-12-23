@@ -29,7 +29,7 @@ export const designcraft: AppGuide = {
       "**Nobody can lock you out.** There's no subscription or license server, and the code is public. InDesign costs $22.99 a month on a yearly plan, even if you open it twice.",
     ],
     bad: [
-      "**Text can vanish when you open an InDesign file.** All four files we opened lost some, though three of them were missing their fonts. DesignCraft also drops endnotes without telling you, so compare against a PDF from InDesign.",
+      "**Text can vanish when you open an InDesign file.** Every file we opened lost some, though most of them were missing their fonts. DesignCraft also drops endnotes without telling you, so compare against a PDF from InDesign.",
       "**Sending work back is a gamble.** DesignCraft can't save .indd. It exports IDML for InDesign to open, but its makers say that trip isn't proven on real files.",
       "**Print files need care.** The newer PDF/X-4 failed DesignCraft's own check on our booklet because some artwork was still in RGB, or screen color. The older PDF/X-1a passed.",
     ],
@@ -75,7 +75,7 @@ export const designcraft: AppGuide = {
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
   feedback:
-    "DesignCraft has grades for features and development. Compatibility isn't graded yet, so there's no overall grade. Speed and user feedback aren't graded either.",
+    "DesignCraft has grades for features and development. Compatibility isn't graded yet, so there's no overall grade. Speed and user feedback aren't graded either. We opened four InDesign files with DesignCraft's command-line tool. All four lost some text, though three of them were missing their fonts.",
   original: "indesign",
   studies: {},
   stories: [

@@ -19,7 +19,7 @@ export const solidcraft: AppGuide = {
     good: [
       "**Change one size and the part follows.** In SolidCraft’s web version, we rounded three corners of a sample enclosure, then made it half as long again. The rounded corners, the lip and the snap clip all came along.",
       "**You get the drawing as well as the model.** SolidCraft’s web version laid out four views of a robotic hand on one sheet and listed every part with its quantity. A supplier can read that without opening the 3D file.",
-      "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft. We haven’t tried it.",
+      "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft.",
       "**It’s free, with no paid plan above it.** SolidCraft runs on Mac, Windows, Linux and in a browser, and the web version opens without an account. SOLIDWORKS is made for Windows, and its Standard plan is $2,820 a year.",
     ],
     bad: [

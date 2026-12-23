@@ -120,7 +120,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "EffectCraft is a new open-source compositor for Mac, Windows, Linux and the browser. **It’s the one that will feel like home**, because layers, keyframes and the Graph Editor work the way your hands expect.",
       unique:
         "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. We haven’t tried importing a client’s project.",
-      good: "EffectCraft has titles, track mattes, nested compositions, motion blur, tracking, keying and 3D cameras, with hundreds of built-in effects. We exported H.264 from the command line and used FFmpeg to check **a transparent ProRes 4444 title** over a different clip. EffectCraft also runs on Linux.",
+      good: "EffectCraft has titles, track mattes, nested compositions, motion blur, tracking, keying and 3D cameras, with hundreds of built-in effects. We exported H.264, and checked **a transparent ProRes 4444 title** over a different clip. EffectCraft also runs on Linux.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
       slides: [
         {
@@ -150,7 +150,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**One minute of video needed about 8 GB of memory.** That was at 1080p, exporting from the command line. Try a short piece before you plan a long one.",
+          "**One minute of video needed about 8 GB of memory.** That was at 1080p. Try a short piece before you plan a long one.",
           "**Repeated shapes mean repeated work.** Our chart had twelve bars, and each one was its own layer to fix.",
           "**A glow can turn an After Effects copy black.** We opened ours in After Effects 27 and linked the footage again. The clips, titles, chart and keyframes were there, but both titles with a glow turned the whole picture black. Switching the glow off fixed the one we tried.",
         ],
@@ -236,7 +236,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
         good: [
           "**One design can make a whole set.** We made a daylight chart for three cities by changing the name and twelve numbers. Nothing had to be drawn again.",
-          "**Exporting again can give you the very same file.** We exported one video twice from the command line, and the two files were identical.",
+          "**Exporting again can give you the very same file.** We exported one video twice, and the two files were identical.",
         ],
         bad: [
           "**Your letters may change on the way out.** One title came out thinner than it looked in the preview. Adding a font file for each weight, and having the page load them, made the two match.",

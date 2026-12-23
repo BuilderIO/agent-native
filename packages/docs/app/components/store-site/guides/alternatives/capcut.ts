@@ -3,12 +3,34 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "CapCut says you can try a Pro effect while editing and get asked to pay when you export. We compared **Concat**, **Kdenlive**, **Shotcut** and **FilmCraft** to see how you’d caption your next short for free and what you could keep from your last edit.",
+  lead: "CapCut gives you templates and automatic captions, but a single Pro effect can hold up a free export. If you switch to **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft**, what can you keep from your last edit, and how do you caption the next one for free?",
   overview:
-    "These four editors are free and open source. We saw no watermark on exports from Concat, Kdenlive or Shotcut, or on the first five seconds we exported with FilmCraft’s command-line tool. **For automatic captions**, Concat and Shotcut document a speech model you can download. Kdenlive also needs Python, and the FilmCraft release we checked needs typed or imported captions.",
+    "**Concat looks the most like CapCut.** Both put your clips on the left, the picture in the middle, settings on the right and the timeline along the bottom. Kdenlive lists your clips beside the picture, and Shotcut shows its filters there. FilmCraft shows more panels at once and looks closer to Premiere Pro. **For captions, CapCut and Concat list the words to the right of the picture.** Shotcut and FilmCraft put that list on the left.",
   original: {
     intro:
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
+    slides: [
+      {
+        src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+        alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
+        caption:
+          "CapCut’s desktop editor, with clips on the left, settings on the right and the timeline below. This is CapCut’s own App Store picture.",
+        source:
+          "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+        width: 2200,
+        height: 1158,
+      },
+      {
+        src: "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
+        alt: "CapCut with a caption over a woman talking and the caption list enlarged on the right",
+        caption:
+          "Automatic captions in CapCut, with the words in a list you can edit. This is CapCut’s own App Store picture.",
+        source:
+          "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+        width: 2200,
+        height: 1158,
+      },
+    ],
     review: {
       intro:
         "If you start videos on your phone and finish them on a computer, check which templates and caption tools CapCut offers on each.",
@@ -151,7 +173,7 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "For a captioned short, Concat’s guides show how to frame a wide shot for a phone and turn speech into styled titles on your device.",
+          "Try Concat for a captioned short. Its guides show how to frame a wide shot for a phone and turn speech into styled titles on your device.",
         good: [
           "**Choose a caption style before you transcribe.** Concat’s guide says each spoken phrase becomes a separate title, so you can fix a name without retyping the rest.",
           "**Keep the whole shot in a vertical frame.** The guide shows how to blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
@@ -264,10 +286,10 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "One Linux app store reviewer has made documentaries in Kdenlive for seven years. For interviews, you can check both the color of each shot and the timing of the subtitles in the same project.",
+          "Try Kdenlive for interviews, where you can check both the color of each shot and the timing of the subtitles in the same project. One Linux app store reviewer has made documentaries in it for seven years.",
         good: [
           "**Match color across shots.** We saw color wheels beside scopes. These graphs let you compare the brightness and color of two shots.",
-          "**Keep captions separate from the picture.** In our scripted project, each subtitle had its own place on the timeline. You can see where a line starts and ends against the audio.",
+          "**Keep captions separate from the picture.** In our project, each subtitle had its own place on the timeline. You can see where a line starts and ends against the audio.",
         ],
         bad: [
           "**A tutorial can help you get started.** Some Linux app store reviewers found Kdenlive hard to learn at first. One said the editor became easy to use after a few tutorials.",
@@ -470,14 +492,14 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "One editor who finished a group video said the controls felt familiar from Premiere Pro. FilmCraft’s makers call it an alpha, so try the handoff you need before starting a shared project.",
+          "FilmCraft looks closer to Premiere Pro than to CapCut. One editor who finished a group video said the controls felt familiar from there. Its makers call it an alpha, so try the handoff you need before starting a shared project.",
         good: [
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. We could burn the words into the video or save a separate subtitle file.",
           "**Send the cut to another editor.** FilmCraft lists XML, AAF and OpenTimelineIO among its exchange formats. Send a reference video too, so the next editor can check for changes.",
         ],
         bad: [
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
-          "**Check titles after moving a project.** When we used FilmCraft’s command-line tool to save and reopen our edit as XML and AAF, the title disappeared in both.",
+          "**Check titles after moving a project.** When we saved our edit from FilmCraft as XML and AAF and reopened it, the title disappeared in both.",
           "**Try your footage before committing to a long edit.** Users have reported frozen previews, slow exports and crashes.",
         ],
         quotes: [

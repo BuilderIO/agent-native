@@ -260,4 +260,5 @@ export const tinypng: GuideData = {
   ],
   takeaway:
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
+  method: "We tried nine see-through graphics in TinyPNG.",
 };

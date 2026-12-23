@@ -50,7 +50,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         "TinyPNG is a panda, a box and not much else. You drop your pictures on the box, watch the percentages appear and download smaller copies. **There’s no quality setting to puzzle over.**",
       good: [
         "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. Ours came back 69% smaller. For a page of product photos, that’s most of the job.",
-        "**PNGs shrink a lot.** The nine see-through graphics we tried came out 50% to 61% smaller.",
+        "**PNGs shrink a lot.** The see-through graphics we tried came out 50% to 61% smaller.",
         "**It can work while you don’t.** With the WordPress plug-in, each picture you add to your site is made smaller on its own.",
       ],
       bad: [

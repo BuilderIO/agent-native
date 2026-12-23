@@ -217,7 +217,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
         good: [
-          "**It opens real Illustrator files.** We gave its command-line tool nine park maps saved as .ai, and all nine opened. On one, about 1% of the picture looked different.",
+          "**It opens real Illustrator files.** The park maps we tried all opened. On one, about 1% of the picture looked different.",
           "**What comes in can still be changed.** That map kept its 24 named layers, and its labels were still text. Install the original font before you retype one.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],

@@ -237,7 +237,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**PSDs don’t travel well.** Nine of the 22 sample files we could score looked right in Compositor and again in Photoshop after saving. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
+          "**PSDs don’t travel well.** Fewer than half of the sample files we could score looked right in Compositor and again in Photoshop after saving. More than half of those came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
