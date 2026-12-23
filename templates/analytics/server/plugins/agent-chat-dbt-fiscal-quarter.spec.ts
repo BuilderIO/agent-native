@@ -50,16 +50,21 @@ vi.mock("../lib/production-serverless-runtime.js", () => ({
 
 import { realDataFinalGuard } from "./agent-chat";
 
-const FISCAL_DESCRIPTION =
-  "Deals that reached Stage 1. Fiscal quarters: Q1 = Feb-Apr, Q2 = May-Jul, Q3 = Aug-Oct, Q4 = Nov-Jan.";
+type QuarterRange = { startDate: string; endDate: string };
+type Period = { grain: string; which: "current" | "previous" };
 
+// With a period, the action read the range from dbt's time spine.
 function quarterContext(input: {
   question: string;
-  range: { startDate: string; endDate: string };
+  range: QuarterRange;
   runStartedAt: string;
-  description?: string;
+  period?: Period;
 }): AgentLoopFinalResponseGuardContext {
-  const querySpec = { groupBy: [], timeRange: input.range };
+  const querySpec = {
+    groupBy: [],
+    timeRange: input.range,
+    ...(input.period ? { period: input.period } : {}),
+  };
   return {
     text: `s1s_created was 26 from ${input.range.startDate} to ${input.range.endDate}.`,
     requestText: input.question,
@@ -71,7 +76,12 @@ function quarterContext(input: {
       {
         toolCallId: "call-1",
         name: "query-dbt-semantic-metric",
-        input: { metricName: "s1s_created", timeRange: input.range },
+        input: {
+          metricName: "s1s_created",
+          ...(input.period
+            ? { period: input.period }
+            : { timeRange: input.range }),
+        },
       },
     ],
     toolResults: [
@@ -85,16 +95,16 @@ function quarterContext(input: {
           metric: {
             name: "s1s_created",
             type: "SIMPLE",
-            description: input.description ?? "Deals that reached Stage 1.",
+            description: "Deals that reached Stage 1.",
             dimensionsCount: 1,
             dimensionsTruncated: false,
             dimensions: [
               {
                 name: "metric_time",
-                queryableGranularities: ["DAY", "QUARTER"],
+                queryableGranularities: ["DAY", "QUARTER", "fiscal_quarter"],
               },
             ],
-            queryableGranularities: ["DAY", "QUARTER"],
+            queryableGranularities: ["DAY", "QUARTER", "fiscal_quarter"],
           },
           querySpec,
           rows: [{ s1s_created: 26 }],
@@ -105,17 +115,19 @@ function quarterContext(input: {
   } as unknown as AgentLoopFinalResponseGuardContext;
 }
 
-type QuarterRange = { startDate: string; endDate: string };
-
 function comparisonContext(input: {
   question: string;
   ranges: [QuarterRange, QuarterRange];
   runStartedAt: string;
-  description?: string;
+  periods?: [Period, Period];
 }): AgentLoopFinalResponseGuardContext {
   const queries = input.ranges.map((range, index) => ({
     toolCallId: `call-${index + 1}`,
-    context: quarterContext({ ...input, range }),
+    context: quarterContext({
+      ...input,
+      range,
+      ...(input.periods ? { period: input.periods[index] } : {}),
+    }),
   }));
   return {
     ...quarterContext({ ...input, range: input.ranges[0] }),
@@ -135,28 +147,37 @@ const dateScopeRejection = {
   ),
 };
 
+const CURRENT_FISCAL_QUARTER: Period = {
+  grain: "fiscal_quarter",
+  which: "current",
+};
+const PREVIOUS_FISCAL_QUARTER: Period = {
+  grain: "fiscal_quarter",
+  which: "previous",
+};
+
 describe("dbt fiscal quarter date scope", () => {
-  it("accepts the fiscal quarter to date that the metric's owner defines", () => {
+  it("accepts the fiscal quarter to date that dbt supplied", () => {
     expect(
       realDataFinalGuard(
         quarterContext({
           question: "How many S1s were created this quarter?",
           range: { startDate: "2026-11-01", endDate: "2026-12-17" },
           runStartedAt: "2026-12-17T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
+          period: CURRENT_FISCAL_QUARTER,
         }),
       ),
     ).toBeNull();
   });
 
-  it("accepts the previous fiscal quarter for last quarter", () => {
+  it("accepts the previous fiscal quarter that dbt supplied for last quarter", () => {
     expect(
       realDataFinalGuard(
         quarterContext({
           question: "How many S1s were created last quarter?",
           range: { startDate: "2026-08-01", endDate: "2026-10-31" },
           runStartedAt: "2026-12-17T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
+          period: PREVIOUS_FISCAL_QUARTER,
         }),
       ),
     ).toBeNull();
@@ -169,7 +190,7 @@ describe("dbt fiscal quarter date scope", () => {
           question: "S1s QTD?",
           range: { startDate: "2026-11-01", endDate: "2027-01-10" },
           runStartedAt: "2027-01-10T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
+          period: CURRENT_FISCAL_QUARTER,
         }),
       ),
     ).toBeNull();
@@ -182,13 +203,12 @@ describe("dbt fiscal quarter date scope", () => {
           question: "How many S1s were created this quarter?",
           range: { startDate: "2026-10-01", endDate: "2026-12-17" },
           runStartedAt: "2026-12-17T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
         }),
       ),
     ).toBeNull();
   });
 
-  it("rejects a fiscal range when the metric defines no fiscal calendar", () => {
+  it("rejects fiscal dates the agent chose without asking dbt", () => {
     expect(
       realDataFinalGuard(
         quarterContext({
@@ -200,45 +220,58 @@ describe("dbt fiscal quarter date scope", () => {
     ).toMatchObject(dateScopeRejection);
   });
 
-  it("accepts fiscal quarters in a quarter-over-quarter comparison", () => {
+  it("rejects the current fiscal quarter for last quarter", () => {
     expect(
       realDataFinalGuard(
-        comparisonContext({
-          question: "Compare S1s this quarter vs last quarter.",
-          ranges: [
-            { startDate: "2026-11-01", endDate: "2026-12-17" },
-            { startDate: "2026-08-01", endDate: "2026-10-31" },
-          ],
+        quarterContext({
+          question: "How many S1s were created last quarter?",
+          range: { startDate: "2026-11-01", endDate: "2026-12-17" },
           runStartedAt: "2026-12-17T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
-        }),
-      ),
-    ).toBeNull();
-  });
-
-  it("rejects fiscal comparison ranges when the metric defines no fiscal calendar", () => {
-    expect(
-      realDataFinalGuard(
-        comparisonContext({
-          question: "Compare S1s this quarter vs last quarter.",
-          ranges: [
-            { startDate: "2026-11-01", endDate: "2026-12-17" },
-            { startDate: "2026-08-01", endDate: "2026-10-31" },
-          ],
-          runStartedAt: "2026-12-17T20:00:00Z",
+          period: CURRENT_FISCAL_QUARTER,
         }),
       ),
     ).toMatchObject(dateScopeRejection);
   });
 
-  it("rejects a range that starts off the fiscal quarter boundary", () => {
+  it("rejects a period whose grain is not a quarter", () => {
     expect(
       realDataFinalGuard(
         quarterContext({
           question: "How many S1s were created this quarter?",
           range: { startDate: "2026-12-01", endDate: "2026-12-17" },
           runStartedAt: "2026-12-17T20:00:00Z",
-          description: FISCAL_DESCRIPTION,
+          period: { grain: "fiscal_month", which: "current" },
+        }),
+      ),
+    ).toMatchObject(dateScopeRejection);
+  });
+
+  it("accepts dbt's fiscal quarters in a quarter-over-quarter comparison", () => {
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-11-01", endDate: "2026-12-17" },
+            { startDate: "2026-08-01", endDate: "2026-10-31" },
+          ],
+          runStartedAt: "2026-12-17T20:00:00Z",
+          periods: [CURRENT_FISCAL_QUARTER, PREVIOUS_FISCAL_QUARTER],
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("rejects fiscal comparison dates the agent chose without asking dbt", () => {
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-11-01", endDate: "2026-12-17" },
+            { startDate: "2026-08-01", endDate: "2026-10-31" },
+          ],
+          runStartedAt: "2026-12-17T20:00:00Z",
         }),
       ),
     ).toMatchObject(dateScopeRejection);

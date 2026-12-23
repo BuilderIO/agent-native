@@ -4091,12 +4091,9 @@ function addUtcMonths(date: Date, count: number): Date {
   );
 }
 
-// `quarterStartMonth` (0 = January) shifts only the relative-quarter phrases, so a
-// fiscal calendar can reuse the same parsing. Named quarters stay calendar.
 function requestedCalendarRange(
   userText: string,
   now = new Date(),
-  quarterStartMonth = 0,
 ): DbtMetricTimeRange | null {
   const explicitRange = requestedExplicitDateRange(userText, now);
   if (explicitRange) return explicitRange;
@@ -4206,9 +4203,7 @@ function requestedCalendarRange(
     return dateRange(currentMonthStart, today);
   }
 
-  const currentQuarterStartMonth =
-    today.getUTCMonth() -
-    ((((today.getUTCMonth() - quarterStartMonth) % 3) + 3) % 3);
+  const currentQuarterStartMonth = Math.floor(today.getUTCMonth() / 3) * 3;
   const currentQuarterStart = new Date(
     Date.UTC(today.getUTCFullYear(), currentQuarterStartMonth, 1),
   );
@@ -4347,7 +4342,6 @@ function requestedNamedPeriodRanges(
 function requestedComparisonCalendarRanges(
   userText: string,
   now: Date,
-  quarterStartMonth = 0,
 ): DbtMetricTimeRange[] | null {
   if (!/\b(?:compare|compared|versus|vs\.?|against)\b/i.test(userText)) {
     return null;
@@ -4378,7 +4372,7 @@ function requestedComparisonCalendarRanges(
       ),
   );
   const ranges = additionalCalendarPhrases.flatMap(({ phrase }) => {
-    const range = requestedCalendarRange(phrase, now, quarterStartMonth);
+    const range = requestedCalendarRange(phrase, now);
     return range ? [range] : [];
   });
   const uniqueRanges = [
@@ -4500,32 +4494,52 @@ function requestedComparisonCalendarRanges(
   return null;
 }
 
-const MONTH_PATTERN =
-  "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
-const FISCAL_YEAR_START_PATTERNS = [
-  new RegExp(
-    `\\bQ1\\s*(?:=|:|is|runs|covers)\\s*(?:from\\s+)?(${MONTH_PATTERN})\\b`,
-    "i",
-  ),
-  new RegExp(
-    `\\bfiscal\\s+year\\s+(?:starts|begins|runs\\s+from)\\s+(?:in\\s+|on\\s+)?(?:the\\s+first\\s+of\\s+)?(${MONTH_PATTERN})\\b`,
-    "i",
-  ),
-];
+type DbtPeriod = { grain: string; which: "current" | "previous" };
+type RelativePeriod = { unit: "quarter" | "year"; which: DbtPeriod["which"] };
 
-// The dbt API lists only standard grains, so a fiscal calendar is known only
-// from the owner's metric description. Null keeps calendar quarters.
-function fiscalYearStartMonth(description: unknown): number | null {
-  if (typeof description !== "string" || !/\bfiscal\b/i.test(description)) {
-    return null;
-  }
-  for (const pattern of FISCAL_YEAR_START_PATTERNS) {
-    const month = description.match(pattern)?.[1];
-    if (!month) continue;
-    const parsed = new Date(`${month.slice(0, 3)} 1, 2000 UTC`);
-    if (Number.isFinite(parsed.getTime())) return parsed.getUTCMonth();
-  }
-  return null;
+function requestedRelativePeriods(userText: string): RelativePeriod[] {
+  const periods = [
+    ...userText.matchAll(
+      /\b(?:(this|current|last|previous|prior)\s+(quarter|year)|(quarter|year)\s+to\s+date|(q|y)td)\b/gi,
+    ),
+  ].map((match): RelativePeriod => {
+    // An unmatched capture group is undefined at runtime despite its type.
+    const unit = (match[2] || match[3] || "").toLowerCase();
+    return {
+      unit:
+        unit === "quarter" || match[4]?.toLowerCase() === "q"
+          ? "quarter"
+          : "year",
+      which:
+        match[1] && /^(?:last|previous|prior)$/i.test(match[1])
+          ? "previous"
+          : "current",
+    };
+  });
+  return [
+    ...new Map(
+      periods.map((period) => [`${period.unit}:${period.which}`, period]),
+    ).values(),
+  ];
+}
+
+function dbtPeriod(value: unknown): DbtPeriod | null {
+  const parsed = actionSummaryRecord(value);
+  if (parsed.kind !== "record") return null;
+  const { grain, which } = parsed.record;
+  return typeof grain === "string" &&
+    grain &&
+    (which === "current" || which === "previous")
+    ? { grain: grain.toLowerCase(), which }
+    : null;
+}
+
+// The dbt action reads a period's dates from dbt's time spine, so a fiscal
+// quarter answers "this quarter" when its grain names that unit.
+function dbtPeriodAnswers(period: DbtPeriod, requested: RelativePeriod) {
+  return (
+    period.which === requested.which && period.grain.includes(requested.unit)
+  );
 }
 
 function isCumulativeDbtMetric(
@@ -4633,15 +4647,21 @@ function dbtMetricTimeScopeMismatch(
     const rightRange = metricTimeRange(right.timeRange);
     const leftGroupBy = normalizedGroupBy(left.groupBy);
     const rightGroupBy = normalizedGroupBy(right.groupBy);
+    const leftPeriod = dbtPeriod(left.period);
+    // A period request carries no dates until the action reads them from dbt.
+    const periodWithoutDates =
+      leftPeriod !== null && (leftRange === null || rightRange === null);
     return (
       (left.allTime === true) === (right.allTime === true) &&
       leftGroupBy !== null &&
       rightGroupBy !== null &&
       JSON.stringify(leftGroupBy) === JSON.stringify(rightGroupBy) &&
-      (leftRange === null) === (rightRange === null) &&
-      (!leftRange ||
-        (leftRange.startDate === rightRange?.startDate &&
-          leftRange.endDate === rightRange?.endDate))
+      JSON.stringify(leftPeriod) === JSON.stringify(dbtPeriod(right.period)) &&
+      (periodWithoutDates ||
+        (leftRange && rightRange
+          ? leftRange.startDate === rightRange.startDate &&
+            leftRange.endDate === rightRange.endDate
+          : leftRange === rightRange))
     );
   };
   const recoveredDbtProviderError = (
@@ -4864,6 +4884,7 @@ function dbtMetricTimeScopeMismatch(
           groupBy: querySpec.groupBy,
           ...(querySpec.timeRange ? { timeRange: querySpec.timeRange } : {}),
           ...(querySpec.allTime === true ? { allTime: true } : {}),
+          ...(querySpec.period ? { period: querySpec.period } : {}),
         };
       }
       const priorCompleteMetricDefinition = priorMetricDefinitions.find(
@@ -4890,10 +4911,17 @@ function dbtMetricTimeScopeMismatch(
       !inputGroupBy.some((group) => group.startsWith("metric_time:"))
         ? returnedGroupBy.filter((group) => !group.startsWith("metric_time:"))
         : returnedGroupBy;
+    const inputPeriod = dbtPeriod(effectiveInput.period);
+    const period = dbtPeriod(querySpec.period);
+    const scopeMatches = inputPeriod
+      ? outputRange !== null &&
+        JSON.stringify(period) === JSON.stringify(inputPeriod)
+      : period === null &&
+        inputRange?.startDate === outputRange?.startDate &&
+        inputRange?.endDate === outputRange?.endDate;
     if (
       (effectiveInput.allTime === true) !== (querySpec.allTime === true) ||
-      inputRange?.startDate !== outputRange?.startDate ||
-      inputRange?.endDate !== outputRange?.endDate ||
+      !scopeMatches ||
       inputGroupBy === null ||
       outputGroupBy === null ||
       JSON.stringify(inputGroupBy) !== JSON.stringify(outputGroupBy)
@@ -4912,64 +4940,49 @@ function dbtMetricTimeScopeMismatch(
       input: effectiveInput,
       metricName,
       metricDefinition,
+      period,
     };
   };
 
-  // A comparison takes the fiscal calendar's periods only when every queried
-  // metric shares one fiscal calendar and the turn queried exactly those periods.
-  if (expectedComparisonRanges) {
+  // Relative periods queried on one custom grain compare dbt's dates for them.
+  const requestedPeriods = requestedRelativePeriods(userText);
+  if (
+    expectedComparisonRanges &&
+    requestedPeriods.length === expectedComparisonRanges.length
+  ) {
     const evidence = successfulResultIndexes.map(resolveDbtResultEvidence);
-    const fiscalStartMonths = new Set(
-      evidence.map((entry) =>
-        fiscalYearStartMonth(entry?.metricDefinition?.description),
-      ),
-    );
-    const [fiscalStartMonth] = fiscalStartMonths;
-    if (fiscalStartMonths.size === 1 && typeof fiscalStartMonth === "number") {
-      const queriedRanges = new Set(
-        evidence.flatMap((entry) => {
-          const range = metricTimeRange(entry?.querySpec.timeRange);
-          return range ? [`${range.startDate}/${range.endDate}`] : [];
-        }),
+    const matches = requestedPeriods.flatMap((requested) => {
+      const entry = evidence.find(
+        (item) => item?.period && dbtPeriodAnswers(item.period, requested),
       );
-      const queried = (ranges: DbtMetricTimeRange[]) =>
-        ranges.every((range) =>
-          queriedRanges.has(`${range.startDate}/${range.endDate}`),
-        );
-      const fiscalRanges = requestedComparisonCalendarRanges(
-        userText,
-        now,
-        fiscalStartMonth,
-      );
-      if (
-        !queried(expectedComparisonRanges) &&
-        fiscalRanges?.length &&
-        queried(fiscalRanges)
-      ) {
-        expectedComparisonRanges = fiscalRanges;
-      }
+      const range = metricTimeRange(entry?.querySpec.timeRange);
+      return entry?.period && range
+        ? [{ grain: entry.period.grain, range }]
+        : [];
+    });
+    if (
+      matches.length === requestedPeriods.length &&
+      new Set(matches.map(({ grain }) => grain)).size === 1
+    ) {
+      expectedComparisonRanges = matches.map(({ range }) => range);
     }
   }
 
-  // A metric whose owner defines a fiscal calendar also answers relative
-  // quarters on that calendar.
   const rangeAnswersRequest = (
     range: DbtMetricTimeRange,
-    metricDefinition: Record<string, unknown> | null,
+    evidence: {
+      metricDefinition: Record<string, unknown> | null;
+      period: DbtPeriod | null;
+    },
   ) => {
     if (!expectedRange) return true;
-    const cumulative = isCumulativeDbtMetric(metricDefinition);
+    const cumulative = isCumulativeDbtMetric(evidence.metricDefinition);
     if (dbtRangeAnswersRequest(range, expectedRange, cumulative)) return true;
-    const fiscalStartMonth = fiscalYearStartMonth(
-      metricDefinition?.description,
-    );
-    const fiscalRange =
-      fiscalStartMonth === null
-        ? null
-        : requestedCalendarRange(userText, now, fiscalStartMonth);
+    const { period } = evidence;
     return (
-      fiscalRange !== null &&
-      dbtRangeAnswersRequest(range, fiscalRange, cumulative)
+      period !== null &&
+      requestedPeriods.length === 1 &&
+      requestedPeriods.some((requested) => dbtPeriodAnswers(period, requested))
     );
   };
 
@@ -5001,7 +5014,7 @@ function dbtMetricTimeScopeMismatch(
     if (
       expectedRange &&
       !expectedComparisonRanges &&
-      !rangeAnswersRequest(range, evidence.metricDefinition)
+      !rangeAnswersRequest(range, evidence)
     ) {
       return true;
     }
@@ -5094,7 +5107,7 @@ function dbtMetricTimeScopeMismatch(
   if (
     expectedRange &&
     !expectedComparisonRanges &&
-    !rangeAnswersRequest(resultRange, evidence.metricDefinition)
+    !rangeAnswersRequest(resultRange, evidence)
   ) {
     return true;
   }
