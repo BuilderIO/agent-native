@@ -47,6 +47,7 @@ export function settleBuildStep(
   handlers: {
     onError: (err: Error) => void;
     onSuccess: () => void;
+    waitForWrites?: (done: () => void) => void;
     onFailure: (
       exitCode: number,
       signal: string | null,
@@ -82,8 +83,16 @@ export function settleBuildStep(
         handlers.onFailure(exitCode, signal ?? null, outputDrainTimedOut);
       }
     };
-    child.once("close", () => finish(false));
-    timer = setTimeout(() => finish(true), drainMs);
+    // Both stages share one deadline. Only missing child output can make
+    // the captured diagnostic tail partial, even when the terminal is slow.
+    let childClosed = false;
+    child.once("close", () => {
+      if (settled) return;
+      childClosed = true;
+      if (handlers.waitForWrites) handlers.waitForWrites(() => finish(false));
+      else finish(false);
+    });
+    timer = setTimeout(() => finish(!childClosed), drainMs);
   });
 }
 

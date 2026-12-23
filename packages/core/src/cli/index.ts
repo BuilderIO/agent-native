@@ -478,16 +478,28 @@ function runBuildStep(
     });
 
     const output = { stdout: "", stderr: "" };
+    let pendingWrites = 0;
+    let writesFinished: (() => void) | undefined;
+    const relay = (stream: NodeJS.WriteStream, chunk: Buffer) => {
+      pendingWrites++;
+      stream.write(chunk, () => {
+        if (--pendingWrites === 0) writesFinished?.();
+      });
+    };
     child.stdout?.on("data", (chunk: Buffer) => {
       output.stdout = appendOutputTail(output.stdout, chunk);
-      if (!buildStdoutClosed) process.stdout.write(chunk);
+      if (!buildStdoutClosed) relay(process.stdout, chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
       output.stderr = appendOutputTail(output.stderr, chunk);
-      process.stderr.write(chunk);
+      relay(process.stderr, chunk);
     });
 
     settleBuildStep(child, {
+      waitForWrites(done) {
+        if (pendingWrites === 0) done();
+        else writesFinished = done;
+      },
       onError: (err) => {
         const template = inferFirstPartyTemplate(process.cwd());
         const tags = {
