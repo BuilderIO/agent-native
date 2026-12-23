@@ -122,12 +122,12 @@ export const loomAlternatives: AlternativesGuide = {
           "Clips does the same job as Loom: record your screen and camera, tidy it up and send a link. The difference is where the videos live. Clips’ guide says you need to set up storage before everything works, while Loom stores videos for you. In a test browser, we recorded a screen, trimmed the recording and covered part of the picture. The rest here comes from Clips’ own guides and from people’s bug reports.",
         good: [
           "**You can undo a cut.** Trim the start, or ask the assistant to cut silences and filler words. If you don’t like the result, you can undo it later.",
-          "**You can cover up a password you showed by mistake.** New recordings are public unless you or an admin choose otherwise, so set this one to private first. Draw a box over the password and check that it’s covered everywhere it appears. The box alone doesn’t remove it from the video. Burning it in does, but that deletes the original and can’t be undone. When you’re sure, choose Burn in, and check the result before you share.",
           "**You can bring videos over from Loom.** Paste the link of a public Loom video. Clips saves a copy if Loom makes the file available, along with any public transcript. If Loom doesn’t, the video still plays from there, so keep the original.",
         ],
         bad: [
           "**You need storage to get everything working.** You connect Builder.io, which has a free tier, or your own storage account such as Amazon S3. If those words mean nothing to you, Loom will be easier.",
-          "**People have hit problems with long videos.** One person’s GitHub reports describe a long recording that arrived unreadable, longer videos that wouldn’t join and an editor their team found hard to learn. Some are fixed. Try your own recordings first.",
+          "**You can cover up private details, but check the result.** Set the recording to private first. Draw a box over what you want hidden, then choose Burn in. Until you do, everything still shows. Burning in deletes the original and can’t be undone. It failed twice on one of our recordings. On another it worked, but a few letters still showed beside our box, so watch the whole video before you share it. If a password was on screen, change it too.",
+          "**One person reported problems with long videos.** Their GitHub reports describe a long recording that arrived unreadable, longer videos that wouldn’t join and an editor their team found hard to learn. Some are fixed. Try your own recordings first.",
         ],
         quotes: [
           {
