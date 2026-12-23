@@ -225,7 +225,6 @@ export default defineAction({
     // The queue refuses when no model can run or the check could not be made.
     // An automatic request keeps the local title and reports why nothing was
     // queued; a manual one fails loudly so the caller sees it.
-    let queueRefusal: ModelRefusal | null = null;
     const queueTitle = async (
       input: Parameters<typeof queueTitleRegenerationRequest>[0],
     ) => {
@@ -237,8 +236,7 @@ export default defineAction({
       } catch (error) {
         const code = modelRefusalCode(error);
         if (args.automatic && code) {
-          queueRefusal = code;
-          return null;
+          return code;
         }
         throw error;
       }
@@ -271,7 +269,7 @@ export default defineAction({
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
-    const transcript = transcripts.at(0);
+    const transcript = transcripts.length ? transcripts[0] : undefined;
     const transcriptRevision = transcriptContentRevision(transcript);
     if (
       args.automatic &&
@@ -315,8 +313,8 @@ export default defineAction({
         includeSummary: args.includeSummary,
         transcriptRevision,
       });
-      if (!queuedRequest)
-        return queueRefusedResult(args.recordingId, queueRefusal);
+      if (typeof queuedRequest === "string")
+        return queueRefusedResult(args.recordingId, queuedRequest);
       console.log(
         `Delegation queued: regenerate-title (full video) for ${args.recordingId}`,
       );
@@ -569,14 +567,14 @@ export default defineAction({
           includeSummary: args.includeSummary,
           transcriptRevision,
         });
-        if (!queuedRequest) {
+        if (typeof queuedRequest === "string") {
           return {
             updated: true,
             queued: false,
             recordingId: args.recordingId,
             title: fallbackTitle,
             provider: "local",
-            queueSkippedReason: queueRefusal,
+            queueSkippedReason: queuedRequest,
           };
         }
 
@@ -626,8 +624,8 @@ export default defineAction({
       includeSummary: args.includeSummary,
       transcriptRevision,
     });
-    if (!queuedRequest)
-      return queueRefusedResult(args.recordingId, queueRefusal);
+    if (typeof queuedRequest === "string")
+      return queueRefusedResult(args.recordingId, queuedRequest);
 
     console.log(`Delegation queued: regenerate-title for ${args.recordingId}`);
     return {
