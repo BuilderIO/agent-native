@@ -15,8 +15,8 @@ export const googleDocs: GuideData = {
       {
         id: "live-coauthoring",
         name: "Live coauthoring",
-        values: ["verified", "missing", "missing", "verified", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        values: ["verified", "missing", "missing", "partial", "missing"],
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -82,8 +82,8 @@ export const googleDocs: GuideData = {
       {
         id: "ai-writing-help",
         name: "AI writing help",
-        values: ["verified", "partial", "verified", "partial", "verified"],
-        note: "Gemini in Google Docs needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        values: ["partial", "partial", "verified", "partial", "verified"],
+        note: "Gemini in Google Docs needs a paid plan that includes it. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
           "https://support.google.com/docs/answer/13447609",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
@@ -162,11 +162,11 @@ export const googleDocs: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without suggesting changes.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",
-          "https://github.com/storytold/wordcraft#readme",
+          "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/redlining_doccompare.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/comparison",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",

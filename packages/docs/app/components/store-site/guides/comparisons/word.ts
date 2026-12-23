@@ -15,8 +15,8 @@ export const word: GuideData = {
       {
         id: "live-coauthoring",
         name: "Live coauthoring",
-        values: ["verified", "missing", "missing", "verified", "missing"],
-        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        values: ["verified", "missing", "missing", "partial", "missing"],
+        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -161,11 +161,11 @@ export const word: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without tracking changes.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "Useful when someone edits a copy without tracking changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
         sources: [
           "https://support.microsoft.com/en-us/word/compare-and-merge-two-versions-of-a-document",
-          "https://github.com/storytold/wordcraft#readme",
+          "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/redlining_doccompare.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/comparison",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
