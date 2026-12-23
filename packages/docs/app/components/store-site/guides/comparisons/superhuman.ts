@@ -191,7 +191,7 @@ export const superhuman: GuideData = {
     ],
     [
       "Will my Superhuman splits come with me?",
-      "**Don’t count on it.** We haven’t confirmed that they can come across, so plan to set them up again. Start with the two you use most. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
+      "**Don’t count on it.** We haven’t confirmed that your splits can come across. Check whether you can recreate the two you use most before you switch. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
       "Try Agent-Native Mail",
       "https://mail.agent-native.com",
     ],
