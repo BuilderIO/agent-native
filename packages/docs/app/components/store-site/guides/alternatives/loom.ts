@@ -126,8 +126,8 @@ export const loomAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You need storage to get everything working.** You connect Builder.io, which has a free tier, or your own storage account such as Amazon S3. If those words mean nothing to you, Loom will be easier.",
-          "**You can cover up private details, but check the result.** Set the recording to private first. Draw a box over what you want hidden, then choose Burn in. Until you do, everything still shows. Burning in deletes the original and can’t be undone. It failed twice on one of our recordings. On another it worked, but a few letters still showed beside our box, so watch the whole video before you share it. If a password was on screen, change it too.",
-          "**One person reported problems with long videos.** Their GitHub reports describe a long recording that arrived unreadable, longer videos that wouldn’t join and an editor their team found hard to learn. Some are fixed. Try your own recordings first.",
+          "**You can cover up private details, but check the result.** Set the recording to private first, then draw a box over what you want hidden. Everything still shows until you choose Burn in. That deletes the original and can’t be undone, so check the box first. Burning in failed twice on one of our recordings. On another it worked, but a few letters still showed beside our box. Watch the whole video before you share it, and if a password was on screen, change it too.",
+          "**One person reported several problems, mostly with long videos.** Their GitHub reports describe a long recording that arrived unreadable, longer videos that wouldn’t join and an editor their team found hard to learn. Some are fixed. Try your own recordings first.",
         ],
         quotes: [
           {
