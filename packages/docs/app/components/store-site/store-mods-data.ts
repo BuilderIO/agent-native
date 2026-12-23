@@ -7,15 +7,27 @@ import {
   groupForApp,
 } from "./store-content";
 
+const siteClips: Record<string, StoreClip> = {
+  "excalidraw-code-window": {
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
+    width: 1280,
+    height: 800,
+  },
+  "excalidraw-tidy-diagram": {
+    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=56ad8eb873",
+    width: 1280,
+    height: 800,
+  },
+  "photocraft-darkroom": {
+    src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
+    width: 1280,
+    height: 720,
+  },
+};
+
 export function modVideo(mod: Mod): StoreClip | undefined {
   const clips: Record<string, StoreClip> = videos;
-  if (mod.id === "photocraft-darkroom")
-    return {
-      src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
-      width: 1280,
-      height: 720,
-    };
-  return clips[mod.id];
+  return siteClips[mod.id] ?? clips[mod.id];
 }
 
 export const mods = [
