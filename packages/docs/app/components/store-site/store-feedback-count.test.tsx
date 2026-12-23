@@ -25,7 +25,7 @@ import {
 afterEach(cleanup);
 
 type Counts = [positive: number, mixed: number, negative: number];
-/** Every number here is made up, apart from the last test. */
+/** Every number here is made up. */
 const reports = (finalCheck: boolean, ...counts: Counts[]): Reports => ({
   name: "Example",
   sources: counts.map((item, i) => ({
@@ -136,16 +136,13 @@ it("leaves the overall grade alone", () => {
   expect(pending).toBeUndefined();
 });
 
-it("shows Arc’s count and gives the ranking a column for one", () => {
+// oracle-change: The published reports have no final check yet, so no app shows a count. This uses a made-up one until they're recounted.
+it("gives the ranking a column for a count", () => {
   const guide = alternatives.find(({ slug }) => slug === "arc");
   assert(guide);
-  const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.feedback).toBeNull();
-  expect(originalScores.feedbackCount).toMatchObject({
-    positive: 45,
-    total: 74,
-  });
-  const count = originalScores.feedbackCount;
+  const { rows } = guideScores(guide);
+  const { count } = benchmarkFeedback(reports(true, [12, 2, 6]).sources);
+  expect(count).toMatchObject({ positive: 12, total: 20 });
   const ranked = rankApps(
     rows.map((row) => ({ ...row, feedback: null, feedbackCount: count })),
   );
