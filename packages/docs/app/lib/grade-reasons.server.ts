@@ -1112,18 +1112,13 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
-        status: "Not tested",
+          "We’ve only tried small spreadsheets we made ourselves. A grade needs 20 real ones.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:

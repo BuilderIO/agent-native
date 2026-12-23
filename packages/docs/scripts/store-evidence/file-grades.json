@@ -79,5 +79,13 @@
     "instead": {
       "Material Maker": "Can’t open Substance 3D Designer projects"
     }
+  },
+  "google-sheets": {
+    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
+    }
   }
 }

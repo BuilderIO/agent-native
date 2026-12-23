@@ -94,7 +94,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.",
+          "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.\n\nWe made 20 small spreadsheets with invented data and moved them from Google Sheets to GridCraft and back. 13 came through with everything in place. In seven files, GridCraft showed the words “Axis Title” on the charts. It didn’t save them into the files, and the numbers didn’t change. These small examples don’t count toward a file grade.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
           "**Simple formulas can keep working.** In a workbook we made to match a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
