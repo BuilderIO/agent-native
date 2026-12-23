@@ -1,287 +1,113 @@
 ---
-title: "入门和 API 密钥"
-description: "首次运行配置的设置清单 - API 密钥、OAuth 和提供商连接"
+title: "入门与 API 密钥"
+description: "Chat 模板需要模型才能回复消息。你可以连接 Builder.io，也可以使用自己的提供商密钥，再用一句简短的提示词测试连接。"
 ---
 
-# 入职
+# 连接模型 {#onboarding}
 
-当您第一次打开基于代理本机框架构建的应用程序时，您会看到
-代理侧栏中的**设置**清单。它使首次运行配置保持关闭
-到代理聊天：连接人工智能引擎，可选择将应用程序指向共享
-基础设施，仅在需要时添加提供程序。
+应用无需模型也能运行，但智能体需要模型才能回复消息。使用独立的 Chat 模板时，你可以直接使用 Builder.io，无需复制密钥。
 
-<Diagram id="doc-block-2y4gqt" title={"设置清单"} summary={"只需要连接一个AI引擎。该面板会跟踪完成情况，并在完成所需的所有操作后自动隐藏。"}>
+1. 打开**首页**。如果先看到本地欢迎页，请选择**以本地开发身份继续**。
+2. 在**连接 AI**下选择**使用 Builder.io**，然后选择**连接 Builder.io**。
+3. 登录 Builder.io 或创建账号，然后返回应用。
 
-```html
-<div class="ob">
-  <div class="diagram-card">
-    <span class="diagram-pill warn">required</span><strong>连接 AI 引擎</strong
-    ><small class="diagram-muted"
-      >使用 Builder.io (one click) or paste an LLM key</small
-    >
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Database</strong
-    ><small class="diagram-muted">set <code>DATABASE_URL</code></small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Authentication</strong
-    ><small class="diagram-muted">OAuth / access token</small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>邮件投递</strong
-    ><small class="diagram-muted">Resend / SendGrid</small>
-  </div>
-  <div class="diagram-arrow diagram-accent" aria-hidden="true">&rarr;</div>
-  <div class="diagram-box ok">all required done &rarr; panel auto-hides</div>
-</div>
-```
+要检查连接，请发送“请只回复 ready 这个词。”收到回复就说明智能体可以访问模型。如果想使用自己的提供商，请按以下步骤操作。
 
-```css
-.ob {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.ob .diagram-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-}
-.ob .diagram-arrow {
-  font-size: 22px;
-}
-```
+## 使用自己的 API 密钥 {#for-end-users}
 
-</Diagram>
+### 找到模型设置 {#what-youll-see}
 
-## 对于最终用户
+1. 在**首页**的**连接 AI**下，选择**自定义密钥**。
+2. 在开发环境中，选择**在设置中添加密钥**。已部署的 Chat 应用会直接打开**模型**页面。
+3. 选择**添加提供商**即可看到**提供商**菜单。
 
-### 您将看到什么
+### 添加提供商 {#how-to-complete-each-step}
 
-- 代理聊天上方的 **设置** 面板，其中包含“连接 AI”等清单
-  引擎”、“电子邮件传送”等
-- 顶部的计数器（例如“1 of 4”）显示已准备好多少步。
-- 当前步骤已展开；完成的步骤显示绿色勾号并停留
-  打开它们即可读取。
-- 所需步骤显示一个红色的**所需**小药丸。面板保持可见
-  直到完成所有必需的步骤。
-- 完成所需的所有操作后，面板会自动隐藏。
-- 整个面板可以折叠，并带有右上角的 V 形图标，或者
-  通过底部的**隐藏设置**完全隐藏。
+1. 选择提供商。例如，选择 **OpenAI**，然后点击 [**platform.openai.com**](https://platform.openai.com/api-keys) 链接创建 API 密钥。提供商会向密钥所属的账号收取使用费。
+2. 将密钥粘贴到**API 密钥**字段中。不要把密钥放进聊天、浏览器端代码或 Git 中。
+3. 在**模型**下选择想在聊天中使用的模型。
+4. 如果看到**谁可以使用**，且只想自己使用该密钥，请选择**个人**。对于所有者，系统可能默认选中**组织**，这会与其他成员共享连接。
+5. 选择**添加提供商**，然后选择**返回 应用**。在聊天中选择模型，发送上面的测试消息。
 
-### 如何完成每个步骤
+### 其他设置选项 {#the-built-in-steps-youll-usually-see}
 
-步骤提供一种或多种**方法** - 满足相同要求的不同方法
-要求。首先显示主要路径；辅助路径保持紧凑
-当一个步骤有多个等效提供者时，在选择器或披露后面。
+如果只在本地进行文字聊天，可以跳过数据库、文件存储和电子邮件设置。如果要在整个部署环境中共享密钥，请先阅读[模型提供商环境变量](/docs/environment-variables#llm-provider-keys)。其他人的请求也可能产生费用，由共享密钥所属的账号支付。
 
-- **设置服务（一键）** — 例如，使用 _Builder.io_ 提供托管 AI 网关。直接在应用中创建或激活账户；已有账户时选择登录。无需复制密钥。
-- **粘贴 API 密钥或填写表格** - 例如选择 LLM 提供商、数据库，
-  OAuth 提供商或电子邮件提供商，粘贴值，然后单击 **保存**。
-  秘密字段使用密码输入，因此该值不会显示在屏幕上。已保存
-  值进入您的本地 `.env`（或工作区设置） - 请参阅
-  [Security](/docs/security) 表示他们居住的地方。
-- **打开链接** — 某些步骤指向登录页面或文档。点击
-  **继续**并在新选项卡中完成流程。
-- **询问代理** — 只需几个步骤即可提供“让代理进行设置”选项。
-  点击它，客服人员会在聊天中接听，引导您完成任何操作
-  外部设置（创建 OAuth 凭证等）。
+### 返回设置或排查连接问题 {#coming-back-to-the-checklist}
 
-### 您通常会看到的内置步骤
+即使**连接 AI**不再显示，你仍可在应用地址下打开 `/settings/model`。也可以从账号菜单打开**设置**，然后在**智能体**下选择**模型**。
 
-- **连接人工智能引擎**（必需）——唯一的强制步骤。连接
-  Builder 用于一键托管网关，或打开辅助提供商密钥
-  选择并粘贴您自己的 LLM 密钥。
-- **数据库**（可选）- 当您想使用特定时设置 `DATABASE_URL`
-  PostgreSQL 连接字符串。
-- **身份验证**（可选）- 内置电子邮件/密码帐户的工作方式
-  默认。仅当您需要这些路径时才添加 OAuth 或访问令牌登录。
-- **电子邮件传送**（可选）- 在部署之前用于密码重置很有用，
-  团队邀请和共享通知。使用您已经使用的提供商；
-  本地开发可以在没有它的情况下运行。
+- **看不到任何模型。** 请确认密钥由所选提供商签发，并且有权访问该模型。直接连接 OpenAI 时，请将**端点 URL**留空。
+- **无法使用个人密钥。** 所有者可以限制个人密钥的使用。添加其他密钥前，请先查看组织是否已配置提供商。
+- **提供商拒绝了已保存的密钥。** 请在提供商处检查账单和密钥状态。如果看到**替换密钥**，请使用该选项。
+- **想断开连接。** 在你管理的密钥旁，选择**管理** → **移除提供商**。如果密钥已泄露，还要在提供商处撤销它。
 
-模板可以在这些之上添加自己的步骤 - 例如CRM 模板可能
-添加“连接 Gmail”，文档模板可能会添加“选择默认工作区”。请参阅
-[Authentication](/docs/authentication) 用于登录设置详细信息。
+## 为应用添加设置清单 {#for-developers}
 
-### 回到清单
+Chat 在消息输入框旁显示模型设置。如果应用需要单独的清单，框架会提供相应步骤，由工具包负责显示。
 
-如果您点击**隐藏设置**，该浏览器会话的面板就会消失。
-尚未完成的所需步骤将在下次加载时再次出现。一次
-所需的一切都已完成，面板会自动隐藏 - 什么也没有
-剩下要做的事。
+### 在 React 中显示清单 {#client-usage}
 
-## 对于开发者
+在 Chat 中添加以下路由，在连接模型之前打开 `/setup`。
 
-如果您正在构建模板，则需要注册入门步骤，以便它们显示在
-用户的侧边栏清单。框架处理渲染、完成
-跟踪和解雇 - 您只需声明步骤是什么以及如何进行
-满意。
+```tsx filename="app/routes/setup.tsx"
+import { OnboardingPanel } from "@agent-native/toolkit/app/onboarding/OnboardingPanel";
 
-系统是**自动安装**的。模板不需要连接任何东西即可获取
-四个内置步骤（LLM、数据库、身份验证、电子邮件）。添加特定于应用程序的
-steps (Gmail, Slack, Notion, etc.), call `registerOnboardingStep()` from a
-服务器插件。
-
-### 自动安装路线
-
-所有路线均位于 `/_agent-native/onboarding/` 下：
-
-| 路线                                                | 目的                      |
-| --------------------------------------------------- | ------------------------- |
-| `GET /_agent-native/onboarding/steps`               | 列出步骤及完成状态        |
-| `POST /_agent-native/onboarding/steps/:id/complete` | 标记步骤完成（覆盖）      |
-| `POST /_agent-native/onboarding/dismiss`            | 关闭入门横幅              |
-| `POST /_agent-native/onboarding/reopen`             | 明确解雇（重新显示面板）  |
-| `GET /_agent-native/onboarding/dismissed`           | 读取解雇+ allComplete标志 |
-
-<Endpoint id="doc-block-1m8aifh" title={"列出入职步骤"} method="GET" path="/_agent-native/onboarding/steps" summary={"列出所有已注册的步骤及其完成状态"} responses={[
-  {
-    "status": "200",
-    "description": "Array of steps with completion status for the current user/app."
-  }
-]}>
-
-Drives the sidebar checklist — returns each step's id, title, methods, required flag, and whether `isComplete` currently passes.
-
-</Endpoint>
-
-### 从模板添加步骤
-
-<AnnotatedCode
-  id="doc-block-4c0v0e"
-  title={"注册自定义入门步骤"}
-  filename="server/plugins/my-onboarding.ts"
-  language="ts"
-  code={
-    'import { defineNitroPlugin } from "@agent-native/core/server";\nimport { registerOnboardingStep } from "@agent-native/core/onboarding";\nimport { listOAuthAccounts } from "@agent-native/core/oauth-tokens";\n\nexport default defineNitroPlugin(() => {\n  registerOnboardingStep({\n    id: "gmail",\n    order: 100,\n    title: "Connect Gmail",\n    description: "Grant read/send access so the agent can work with email.",\n    methods: [\n      {\n        id: "oauth",\n        kind: "link",\n        primary: true,\n        label: "Sign in with Google",\n        payload: { url: "/_agent-native/google/auth-url?scope=mail", external: false },\n      },\n      {\n        id: "delegate",\n        kind: "agent-task",\n        label: "Let the agent set it up",\n        badge: "beta",\n        payload: { prompt: "Walk me through connecting Gmail. Set env vars as needed." },\n      },\n    ],\n    isComplete: async () => {\n      const accounts = await listOAuthAccounts("google");\n      return accounts.length > 0;\n    },\n  });\n});'
-  }
-  annotations={[
-    {
-      lines: "5",
-      label: "自动安装",
-      note: "从 Nitro 插件注册 - 该框架处理渲染、完成跟踪和解除。",
-    },
-    {
-      lines: "7",
-      label: "稳定ID",
-      note: "默认加载后使用相同的 `id` 重新注册会覆盖内置步骤。",
-    },
-    {
-      lines: "12-19",
-      label: "主要方法",
-      note: '`primary: true` marks the big CTA. `kind: "link"` sends the user into the OAuth flow.',
-    },
-    {
-      lines: "20-26",
-      label: "委托路径",
-      note: '`kind: "agent-task"` 会把设置任务连同提示交给代理聊天。',
-    },
-    {
-      lines: "28-31",
-      label: "竣工检查",
-      note: "`isComplete` 在服务器端运行。 OAuth 令牌位于 `oauth_tokens` 存储中 - 检查它，而不是 `process.env.GMAIL_REFRESH_TOKEN`。",
-    },
-  ]}
-/>
-
-### 在入职检查中检查工作区连接
-
-构建与外部服务（例如 Slack、Google Workspace、GitHub 或 HubSpot）交互的模板时，您应该检查工作区是否已连接并授予该提供商与您的应用的连接。当存在中央托管连接时，这可以防止用户在本地环境变量中复制凭据（例如 API 密钥或刷新令牌）。
-
-您可以使用连接目录 APIs 在 `isComplete` 回调中检查连接准备情况：
-
-```ts
-import { listWorkspaceConnectionProviderCatalogForApp } from "@agent-native/core/workspace-connections";
-import {
-  getRequestOrgId,
-  getRequestUserEmail,
-} from "@agent-native/core/server";
-
-// Inside registerOnboardingStep:
-isComplete: async () => {
-  // Check if a managed workspace connection exists and is ready
-  const catalog = await listWorkspaceConnectionProviderCatalogForApp({
-    appId: "mail",
-    templateUse: "mail",
-    provider: "gmail",
-  });
-  const connection = catalog.providers[0];
-
-  if (
-    connection?.readiness.status === "ready" &&
-    connection.workspaceConnection.grantState === "granted"
-  ) {
-    return true;
-  }
-
-  // If there is no reusable connection, check the caller-scoped credential
-  // store - never a deployment environment variable.
-  const { resolveCredential } = await import("@agent-native/core/credentials");
-  return Boolean(
-    await resolveCredential("GMAIL_REFRESH_TOKEN", {
-      userEmail: getRequestUserEmail(),
-      orgId: getRequestOrgId(),
-    }),
-  );
-};
-```
-
-请参阅 [Workspace Connections](/docs/workspace-connections) 文档，了解连接提供程序目录方法的完整列表。
-
-### 方法种类
-
-| 种类               | 有效负载                                              | 用于                                   |
-| ------------------ | ----------------------------------------------------- | -------------------------------------- |
-| `link`             | `{ url, external? }`                                  | 将用户发送到 OAuth 流程或文档页面      |
-| `form`             | `{ fields, writeScope? }`                             | 收集环境变量（密钥、秘密、URL）        |
-| `builder-cli-auth` | `{ scope: "llm" \| "browser" \| "image-generation" }` | 使用 Builder.io (unlocks shared infra) |
-| `agent-task`       | `{ prompt }`                                          | 向客服聊天发送提示进行处理             |
-| `file-storage`     | -                                                     | 显示共享的 S3 兼容存储表单             |
-
-`primary: true` 标志将方法标记为其步骤的大 CTA。
-当设置路径应该可见时，使用 `badge: "soon"` 和 `disabled: true`
-在可用之前。
-
-### 内置步骤
-
-| ID         | 必填 | 描述                                         |
-| ---------- | ---- | -------------------------------------------- |
-| `llm`      | 是的 | Builder 连接或提供商 LLM 密钥                |
-| `database` | 没有 | 托管 PostgreSQL URL，或留空以使用本地 PGlite |
-| `auth`     | 没有 | 内置帐户，可选 OAuth 或访问令牌              |
-| `email`    | 不   | 重新发送或 SendGrid 用于交易电子邮件         |
-
-任何这些都可以通过在之后使用相同的 `id` 重新注册来覆盖
-默认加载。
-
-### 客户端使用
-
-面板已位于 `<AgentPanel>` 内部。要构建自定义布局：
-
-```tsx
-import {
-  OnboardingPanel,
-  OnboardingBanner,
-  useOnboarding,
-} from "@agent-native/core/client/onboarding";
-
-function MySidebar() {
-  const { allComplete, dismissed, currentStepId } = useOnboarding();
-  if (allComplete || dismissed) return <Chat />;
-  return (
-    <>
-      <OnboardingPanel />
-      <Chat />
-    </>
-  );
+export default function SetupPage() {
+  return <OnboardingPanel />;
 }
 ```
 
-有关步骤值存储位置以及如何处理机密的背景信息，
-参见 [Security](/docs/security)。对于最终用户消息传递接触点（邀请，
-密码重置）取决于**电子邮件传送**步骤，请参阅
-[Messaging](/docs/messaging).
+确认页面上有 **Setup** 和 **Connect an AI engine**。完成必需步骤后，面板会自动隐藏。选择 **Hide setup** 也会隐藏面板，刷新页面后仍保持隐藏。因此，在固定布局中，请把面板放在其他内容旁边。如果要自定义布局，可以通过 `@agent-native/core/client/onboarding` 中的 `useOnboarding()` 获取步骤和 `reopen()`。重新打开清单会取消隐藏，已完成的步骤会保留。
+
+### 内置步骤 {#built-in-steps}
+
+默认清单中只有 `llm` 是必需的。可用步骤取决于应用及其配置。
+
+| 步骤 ID             | 配置内容                                            |
+| ------------------- | --------------------------------------------------- |
+| `llm`               | 模型连接                                            |
+| `file-storage`      | [文件上传和存储](/docs/file-uploads)                |
+| `database`          | [PostgreSQL 连接](/docs/server-database#production) |
+| `auth`              | [登录选项](/docs/authentication)                    |
+| `email`             | [邮件发送](/docs/deployment#email-provider)         |
+| `github-repository` | GitHub 仓库访问权限                                 |
+
+### 通过模板添加步骤 {#adding-a-step-from-a-template}
+
+在 `server/plugins/` 下的服务端插件中，调用 `@agent-native/core/onboarding` 提供的 `registerOnboardingStep()`，传入一个对象。为它指定唯一的 `id`、`title`、`description`、数字类型的 `order` 和 `methods` 列表。用 `isComplete()` 检查当前用户能否使用该服务。只有用户必须完成这一步才能开始使用应用时，才设置 `required: true`。请参阅[设置与连接工具包](/docs/toolkit-setup-connections#api)。
+
+### 在初始设置时检查工作区连接 {#checking-workspace-connections-in-onboarding}
+
+工作区可能已与应用共享连接。请在[提供商目录](/docs/workspace-connections#provider-catalog)中查看对应的应用和提供商。只有同时满足 `readiness.status === "ready"` 和 `workspaceConnection.grantState === "granted"`，才能将连接视为可用。否则，请先检查当前用户的访问权限，再决定是否需要用户提供其他密钥。
+
+### 方法类型 {#method-kinds}
+
+每种方法都有 `id`、`label` 和 `kind`。用 `primary: true` 标记首选方法。大多数类型还接受 `payload`。
+
+| 类型               | 用户可以执行的操作            | 负载                                                  |
+| ------------------ | ----------------------------- | ----------------------------------------------------- |
+| `link`             | 打开设置页面或登录网址        | `{ url, external? }`                                  |
+| `form`             | 填写字段                      | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | 连接 Builder.io               | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | 向已连接的智能体发送提示词    | `{ prompt }`                                          |
+| `file-storage`     | 配置兼容 Amazon S3 的存储服务 | 无                                                    |
+
+要提前显示尚不可用的方法，请添加 `badge: "soon"` 和 `disabled: true`。
+
+### 自动挂载的路由 {#auto-mounted-routes}
+
+框架会在 `/_agent-native/onboarding` 下注册以下路由。从应用发送[同源 POST 请求](/docs/http-api#csrf-cors)时，请带上 `Content-Type: application/json` 或 `X-Agent-Native-CSRF: 1`。
+
+| 路由                       | 用途                               |
+| -------------------------- | ---------------------------------- |
+| `GET /steps`               | 读取各步骤及其完成状态             |
+| `GET /dismissed`           | 读取 `dismissed` 和 `allComplete`  |
+| `POST /dismiss`            | 隐藏清单                           |
+| `POST /reopen`             | 取消隐藏                           |
+| `POST /steps/:id/complete` | 无需连接服务即可将步骤标记为已完成 |
+
+## 下一步 {#whats-next}
+
+- [创建第一个 action](/docs/actions-overview#hello-action)，为智能体添加新工具。
+- [安全性](/docs/security)介绍了凭据和访问权限检查。
