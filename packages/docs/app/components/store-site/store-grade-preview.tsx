@@ -465,7 +465,8 @@ function FeedbackPanel({
   count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
-  if (!reports) return <p className={line}>{copy.fewReports}</p>;
+  const explanation = product.cells.at(3)?.reason?.sentence;
+  if (!reports) return <p className={line}>{explanation ?? copy.fewReports}</p>;
   const { counts, text, plus, phoneNote } = feedbackSummary(reports);
   const sources = reports.sources
     .map(({ label, counts }) => ({
@@ -514,7 +515,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{count?.reason ?? gapText[gap]}</p>
+          <p className={line}>{explanation ?? count?.reason ?? gapText[gap]}</p>
         )}
       </div>
     </>

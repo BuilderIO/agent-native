@@ -33,8 +33,7 @@ export function missingReason(
 ): GradeReason | undefined {
   if (cell.value != null) return;
   if (reasons[grade]) return reasons[grade];
-  if (cell.gone || product.cells[0]?.gone)
-    return { status: "No longer available" };
+  if (cell.gone) return { status: "No longer available" };
   if (cell.applies === false) return { status: "Doesn't apply" };
   if (grade === "Compatibility" && product.pending?.why?.Compatibility)
     return { status: "Can't test yet" };

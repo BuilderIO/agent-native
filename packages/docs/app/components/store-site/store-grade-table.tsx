@@ -267,7 +267,7 @@ function Row({
                 </p>
               ),
             });
-          const grade =
+          const mark =
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
@@ -278,6 +278,14 @@ function Row({
                 soFar={soFar}
               />
             );
+          const grade = item.sourceNote ? (
+            <span className="flex flex-col items-start gap-1">
+              {mark}
+              <span className={plain}>{item.sourceNote}</span>
+            </span>
+          ) : (
+            mark
+          );
           return (
             <td
               key={copy.columns[i]}
@@ -302,7 +310,9 @@ function Row({
                 <a
                   href={"#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text].join(" · ")}
+                  aria-label={[name, copy.columns[i], text, item.sourceNote]
+                    .filter(Boolean)
+                    .join(" · ")}
                 >
                   {grade}
                 </a>

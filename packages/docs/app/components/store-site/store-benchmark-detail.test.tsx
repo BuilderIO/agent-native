@@ -181,7 +181,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
   expect(code).not.toMatch(/aria-label="[^"]+ · Performance · /);
   // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
-  expect(code).toContain("Performance isn’t graded.");
+  // oracle-change: Approved reasons replace the blanket sentence.
+  expect(code).not.toContain("Performance isn’t graded.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',

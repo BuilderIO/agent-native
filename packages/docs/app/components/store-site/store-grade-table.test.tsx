@@ -46,7 +46,12 @@ const app = alternatives
 assert.isDefined(row);
 assert.isDefined(app);
 
-const full = { ...row, performance: 83, feedback: 51 };
+const full: RankingRows[number] = {
+  ...row,
+  reasons: undefined,
+  performance: 83,
+  feedback: 51,
+};
 const photoshop = (feedback: number | null) =>
   originalGrades(
     "Adobe Photoshop",
@@ -731,7 +736,9 @@ it("explains every missing guide and review grade and clears the reason when a g
       const { originalScores, rows } = guideScores(guide, review);
       for (const product of [
         originalValues(originalScores),
-        ...rows.map((row) => appValues(guideScore(row))),
+        ...rows
+          .filter((row) => !review || row.id === review.id)
+          .map((row) => appValues(guideScore(row))),
       ]) {
         for (const cell of [overallValue(product), ...product.cells]) {
           if (cell.value == null) {
@@ -754,6 +761,28 @@ it("explains every missing guide and review grade and clears the reason when a g
   const notes = gradeNotesMarkdown(gradeCoverage([first, second]));
   expect(notes.match(/We need comparable timings\./g)).toHaveLength(1);
   expect(notes).toContain("**Performance:**");
+  const products = [
+    appGrades(
+      app,
+      "PhotoCraft",
+      {
+        ...full,
+        performance: null,
+        reasons,
+        feedbackSource: "All 64 reports come from one source.",
+      },
+      undefined,
+      "reports",
+    ),
+  ];
+  const view = render(<GradeTable products={products} />);
+  expect(view.getByText("Performance:").parentElement?.textContent).toBe(
+    "Performance: We need comparable timings.",
+  );
+  expect(
+    view.getByText("All 64 reports come from one source.").closest("td")
+      ?.textContent,
+  ).toContain("51");
   const timed = graded({ performance: 0, reasons });
   expect(timed.cells[2]?.reason).toBeUndefined();
   expect(gradeNotesMarkdown(gradeCoverage([timed, second]))).toContain(
@@ -794,6 +823,7 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
+  expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
   expect(gradeCoverage([arc, zen]).note ?? "").not.toContain("Arc");

@@ -200,6 +200,23 @@ const noReleaseDates = new Map<string, string>(
   Object.entries(ranking.noReleaseDates),
 );
 
+function feedbackFields(
+  feedback: ReturnType<typeof benchmarkFeedback> & {
+    singleSource?: { label: string; total: number } | undefined;
+  },
+) {
+  const source = feedback.singleSource;
+  return {
+    feedback: feedback.score,
+    feedbackGap: feedback.gap,
+    feedbackCount: feedback.count,
+    feedbackSource:
+      feedback.score != null && source
+        ? `All ${source.total} reports come from ${source.label}.`
+        : undefined,
+  };
+}
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -247,9 +264,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         slug: guide.slug,
         original: guide.name,
         ...speed(index),
-        feedback: feedback.score,
-        feedbackGap: feedback.gap,
-        feedbackCount: feedback.count,
+        ...feedbackFields(feedback),
         reports: feedback.total,
         own: Object.hasOwn(firstPartyNames, id),
         testing: ranking.fileTestInProgress.includes(id),
@@ -270,9 +285,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     reasons: reasons?.[guide.name],
     features: originalFeatures,
     ...speed(original),
-    feedback: feedback.score,
-    feedbackGap: feedback.gap,
-    feedbackCount: feedback.count,
+    ...feedbackFields(feedback),
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     standard: standardFor(guide.slug, guide.name),

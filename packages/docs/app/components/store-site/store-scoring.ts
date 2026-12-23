@@ -291,6 +291,7 @@ export type OriginalScores = {
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
   feedbackCount?: FeedbackCount | undefined;
+  feedbackSource?: string | undefined;
   features: number | null;
   performance: number | null;
   /** Set when the speed grade is borderline. */
@@ -304,6 +305,7 @@ export type OriginalScores = {
 };
 export type GradeValue = {
   reason?: GradeReason | undefined;
+  sourceNote?: string | undefined;
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
@@ -402,6 +404,7 @@ export function originalValues(
           value: scores?.feedback,
           gap: scores?.feedbackGap,
           count: scores?.feedbackCount,
+          sourceNote: scores?.feedbackSource,
         },
         { value: values[3], gone },
       ],
@@ -432,6 +435,7 @@ export function appValues(
           value: feedback,
           gap: result?.feedbackGap,
           count: result?.feedbackCount,
+          sourceNote: result?.feedbackSource,
         },
         { value: project },
       ],
@@ -717,6 +721,7 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   const { pending, name = "" } = product;
   return everyGrade(product).flatMap((item, i) => {
     const reason =
+      item.sourceNote ??
       item.standard ??
       (item.soFar && pending ? pendingText(pending, name) : undefined);
     return shown[i]
