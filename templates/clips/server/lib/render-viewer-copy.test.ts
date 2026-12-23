@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -103,9 +103,9 @@ it("removes a white frame sequence and tone between black silent intervals", asy
       ]);
       const bytes = await readFile(decoded);
       expect(bytes.length).toBeGreaterThan(0);
-      if (file === saved.video) expect(bytes.length).toBe(20 * 16 * 16);
       expect(bytes.every((pixel) => pixel < 10)).toBe(true);
     }
+    expect((await stat(saved.video + ".pixels")).size).toBe(20 * 16 * 16);
     await runFfmpeg(["-i", saved.video, "-f", "s16le", sound + ".aac.raw"]);
     const decodedAudio = await readFile(sound + ".aac.raw");
     expect(decodedAudio.length).toBeGreaterThan(0);
