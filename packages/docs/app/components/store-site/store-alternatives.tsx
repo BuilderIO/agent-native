@@ -520,7 +520,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   rustyfiles: "A project folder with file sizes, types and modification dates",
   mail: "Split tabs, with the optional Priority Inbox mod listing important messages first",
   calendar:
-    "A week of appointments with the optional Pre-Meeting Briefs mod in the event details",
+    "A workweek with three suggested times for focused work along the bottom",
   brave: "A video with a summary and key points in the sidebar",
   wordcraft: "A handbook with a heading outline and a formatting ribbon",
   immich: "A photo library with landscape thumbnails grouped by day",

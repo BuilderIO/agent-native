@@ -670,7 +670,7 @@ export function ReviewMods({ appId }: { appId: string }) {
                 height={400}
                 src={modImage(mod) ?? modIcon(mod)}
                 alt=""
-                className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
+                className={`aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] ${modImage(mod) ? "object-cover object-left-top" : "object-contain p-[15%]"}`}
               />
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />
