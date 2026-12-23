@@ -10,156 +10,104 @@ export const materialcraft: AppGuide = {
   description:
     "MaterialCraft suits people who make their own materials and only need the finished images. Keep Substance 3D Designer if others adjust your materials.",
   edition:
-    "Tested December 2026 · MaterialCraft 0.5.0 in a browser and with its command-line tool on a Mac",
+    "Tested December 2026 · MaterialCraft 0.5.0 on Mac and with its command-line tool",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
-    "MaterialCraft is laid out like Designer and **can rebuild a real Designer project from its SBS file**. It’s also very new, and some detailed materials stop with an error.",
+    "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft. Keep Designer if your team needs adjustable SBSAR materials.",
   verdict: {
     intro:
-      "MaterialCraft is **the one to try when you have Designer projects and don’t want to keep paying Adobe**. Simple materials can come across almost unchanged. Detailed ones are a gamble, so keep Designer until yours have made the trip.",
+      "**Try MaterialCraft for a wall, a floor or a repeating fabric.** You can change the pattern and see it wrap around a model. Check the detail at the size you plan to use before you build a whole scene around it.",
     good: [
       "**You’ll know where everything is.** The blocks sit in the middle, the 3D and flat previews below them and the settings on the right, just as they do in Designer.",
-      "**Your old projects may still work.** A painted wood material made in Designer opened with its connections, its slider and its pattern intact.",
+      "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
       "**You can share a material without paying for the app.** Anyone can open your project on Windows, Mac, Linux or in a browser, with no account.",
     ],
     bad: [
       "**Detailed materials can stop with an error.** Some blocks give up when a pattern gets too fine, and one person who went through the code found no setting to raise the limit.",
-      "**Colors can come out pale.** A project from Designer may need one export setting changed before its colors match.",
       "**It can’t make an SBSAR.** If your team opens those in Painter or a game engine’s Substance plug-in, MaterialCraft can’t replace Designer.",
     ],
   },
   window: {
-    src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
-    width: 1600,
-    height: 1000,
-    alt: "A stone wall material in MaterialCraft, with connected blocks at the top, the stone on a rounded cylinder and as a flat image below, and three sliders on the right",
+    src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+    width: 2400,
+    height: 1500,
+    alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [
     {
-      src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
-      alt: "A stone wall material in MaterialCraft with its blocks grouped in colored frames",
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+      alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
       caption:
-        "A stone wall in MaterialCraft. Colored frames keep the stones, their shape and their color apart, and the sliders on the right change the wall.",
+        "Our glazed tile in MaterialCraft 0.5.0 on Mac. The blocks above the model control its pattern and finish.",
     },
     {
-      src: "/store-preview/guides/materialcraft/painted-wood-materialcraft.webp",
-      alt: "A painted wood project made in Designer, open in MaterialCraft with all its blocks connected",
+      src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
+      alt: "A green glazed tile on a rounded surface",
       caption:
-        "A painted wood project made in Designer, open in MaterialCraft.",
-      source:
-        "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
-    },
-    {
-      src: "/store-preview/guides/materialcraft/export-materialcraft.webp",
-      alt: "MaterialCraft’s Export window with Raw chosen for the first image",
-      caption:
-        "MaterialCraft’s Export window, where you choose a color space for each image.",
-      source:
-        "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
+        "The same tile rendered with MaterialCraft’s command-line tool on a Mac.",
     },
   ],
   headline: "How does it feel next to Designer?",
-  body: "Familiar, right down to the names. **Flood fill, Edge detect, Tile sampler and the rest go by the names you already know in MaterialCraft**, and you connect them from left to right. You can group blocks in colored frames and turn a setting into a slider. MaterialCraft shows only one material’s blocks at a time, so you can’t keep two open in tabs.",
+  body: "**Build the surface one block at a time.** Connect a pattern to a color, then adjust the edges and watch the result on a model. You can group blocks in frames and expose a setting as a slider.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "**The preview can fool you.** MaterialCraft starts with a small preview while you work, and fine detail can vanish from it. Our stone wall lost the gaps between its stones and looked like plain rock. Set the size above the flat preview to match your material before you judge it.",
+  snag: "Check the pattern at the size you need. With MaterialCraft’s command-line tool on Mac, Dirt 4 gave us an error at 1024 pixels. Try a smaller size or another pattern before building the rest of the material.",
   comparison: "Features",
   tradeoff:
-    "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts. If a project’s font is missing, MaterialCraft swaps in a plain one without telling you.",
+    "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
   compatibility: {
     heading: "Can it open my Designer projects?",
-    body: "Often, but test yours first. We opened eight finished materials that people had shared as SBS files. **Five came through, including rusted steel and a painted crate.** A bark material and a stone floor stopped with an error, and some aged wood planks hadn’t finished after seven minutes. Those three are samples from Allegorithmic, the company that created Designer.\n\nWe had Designer’s own images for three of the five, all by the same person, and MaterialCraft’s patterns lined up with them. The owner of about 4,100 purchased projects had less luck at first. After an update, they tried one again and wrote “Most of this is fixed now,” though it still failed at 1024 pixels, a normal size for that material.\n\nWe haven’t opened a MaterialCraft file in Designer, and its makers don’t promise the trip back works. Keep your original SBS files.",
+    body: "**Keep the original SBS project and its resources folder together.** MaterialCraft lists SBS import, but its makers don’t promise you can take every change back to Designer. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
     evidence: {
-      label: "Read that owner’s before and after",
-      href: "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
+      label: "MaterialCraft’s file formats",
+      href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
     },
   },
   stories: [
     {
       kind: "images",
-      id: "matching-colors",
-      heading: "Why do my colors look washed out?",
-      body: "MaterialCraft brightens the base color when it exports, and a project from Designer may not expect that. **In the Export window, change that image’s color space from Automatic to Raw.** With this painted wood, that one change made MaterialCraft’s image match Designer’s.\n\nLeave it on Automatic for materials you start in MaterialCraft. Our stone wall came out in the colors we picked. **It’s MaterialCraft’s flat preview that shows those too dark**, so judge the image you export.",
+      id: "ready-made-parts",
+      heading: "Can I start from something ready-made?",
+      body: "**Yes.** Start with a pattern or combine blocks to make your own. With the Mac command-line tool, 163 of 180 library items worked at 1024 pixels. The rest gave an error or were still running after a minute.\n\nFor this tile we used two FX-Maps to repeat shapes. We then added color and softened the edges with a blur.",
       images: [
         {
-          label: "Substance 3D Designer",
-          src: "/store-preview/guides/materialcraft/wood-colors-designer.webp",
-          alt: "Olive paint worn away to brown wood, exported from Substance 3D Designer",
-        },
-        {
-          label: "MaterialCraft, Automatic",
-          src: "/store-preview/guides/materialcraft/wood-colors-automatic-materialcraft.webp",
-          alt: "The same worn paint exported from MaterialCraft, much paler",
-        },
-        {
-          label: "MaterialCraft, Raw",
-          src: "/store-preview/guides/materialcraft/wood-colors-raw-materialcraft.webp",
-          alt: "The same worn paint exported from MaterialCraft with Raw chosen, matching Designer",
-        },
-      ],
-      credit: [
-        {
-          text: "Painted wood project and Designer pictures by Long Hao, from DCC-MCP",
-          href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
-        },
-        ", ",
-        {
-          text: "MIT license",
-          href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/blob/main/LICENSE",
-        },
-      ],
-    },
-    {
-      kind: "images",
-      id: "sliders",
-      heading: "Can I give someone sliders to adjust?",
-      body: "Yes, if they use MaterialCraft too. Right-click a setting, expose it, and it becomes a slider anyone can move. **These two walls are the same MaterialCraft project with two sliders changed.**\n\nTo pass those sliders to another app, MaterialCraft saves its own MCMAT file. According to its makers, that works in TextureCraft’s desktop app. Painter and other apps with Substance support need an SBSAR, and MaterialCraft can’t make one.",
-      images: [
-        {
-          label: "MaterialCraft, large stones",
-          src: "/store-preview/guides/materialcraft/large-stones-materialcraft.webp",
-          alt: "A stone cylinder with a few large stones, made in MaterialCraft",
-        },
-        {
-          label: "MaterialCraft, small stones",
-          src: "/store-preview/guides/materialcraft/small-stones-materialcraft.webp",
-          alt: "The same stone cylinder with many small stones, made in MaterialCraft",
+          label: "MaterialCraft, Mac command-line render",
+          src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
+          alt: "Green tiles with a glazed finish on a rounded surface",
         },
       ],
       credit: [],
-    },
-    {
-      kind: "images",
-      id: "ready-made-parts",
-      heading: "Can I start from something ready-made?",
-      body: "Yes. MaterialCraft comes with brick, tile and fiber patterns, dozens of noises, and finished materials such as concrete, metal and old painted planks. **Most of them work, but not all.** At 1024 pixels, Dirt 4, Paper 005 and a few others gave us an error instead. Some work at a smaller size, or until you make them very fine.\n\nYou’ll be choosing by name. In the browser, MaterialCraft’s library shows a simple icon for each kind of part, not a picture of what it makes.",
-      images: [
-        {
-          label: "MaterialCraft",
-          src: "/store-preview/guides/materialcraft/library-materialcraft.webp",
-          alt: "MaterialCraft’s library open at its finished materials, including bricks, concrete, fabric, metal and tiles",
-        },
-      ],
-      credit: [
-        {
-          text: "Painted wood project in the background by Long Hao, from DCC-MCP",
-          href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
-        },
-        ", ",
-        {
-          text: "MIT license",
-          href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/blob/main/LICENSE",
-        },
-      ],
     },
   ],
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. We tried 14 of them in MaterialCraft ourselves, in a browser or with its command-line tool on a Mac, but didn’t open its desktop app. The other four MaterialCraft rows come from its makers’ documentation and source code, and every Designer row comes from Adobe’s documentation. We didn’t run Designer. MaterialCraft’s user feedback isn’t graded yet, because we’re still collecting reports. Posts on its bug tracker never count. Designer’s user feedback comes from Hacker News. The quotes also include examples outside that sample. Compatibility isn’t graded, because eight shared projects are too few and we haven’t opened a MaterialCraft file in Designer. We haven’t measured either app’s speed. MaterialCraft is too new for a development grade.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. We used MaterialCraft on Mac and its command-line tool. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We didn’t run Designer. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
   original: "substance-3d-designer",
   studies: {},
-  notes: {},
+  notes: {
+    "publish-sbsar":
+      "MaterialCraft saves its own MCMAT file instead. Its makers list TextureCraft as the app that reads it.",
+    "outside-fonts":
+      "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
+    "sbs-projects":
+      "MaterialCraft lists SBS import. Keep the original project and work on a copy.",
+    "adjust-in-painter":
+      "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app. Its web edition only displays them.",
+    "ready-made-blocks":
+      "With MaterialCraft’s command-line tool on a Mac, 163 of 180 library items worked at 1024 pixels. The others gave an error or were still running after a minute.",
+    "svg-artwork":
+      "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
+    "image-export":
+      "Designer and MaterialCraft save PNG, TGA, EXR and more. In the Mac app, we exported a height map as a 16-bit PNG.",
+    "connected-blocks": "In both apps you connect blocks to build a material.",
+    "3d-preview": "Both apps show the material on a model as you work.",
+    "value-functions": "Calculate a single value and use it anywhere.",
+    "fx-maps": "Scatter and repeat shapes by rule.",
+    "frames-and-comments":
+      "Label parts of a large project. MaterialCraft’s guide describes frames and comments.",
+    "navigation-pins": "Jump between marked spots.",
+  },
   questions: [
     [
       "Is MaterialCraft really free?",
@@ -211,7 +159,6 @@ export const materialcraft: AppGuide = {
     },
     {
       name: "Substance 3D Designer",
-      love: "**The materials it makes, and the way you build them.**",
     },
   ],
 };

@@ -6,7 +6,6 @@ export const substance3dDesigner: GuideData = {
   feedback: [
     {
       name: "Substance 3D Designer",
-      love: "Building from connected blocks, and the materials that come out.",
       miss: "One artist says complex materials take a lot of effort to make.",
       quotes: [
         {
@@ -18,11 +17,14 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "MaterialCraft",
-      miss: "Fewer limits on fine detail. On its bug tracker, someone who retried a purchased Designer project on version 0.5.0 wrote that most of the problems were fixed, and it worked at 512 pixels. It still failed at 1024, a normal size for that material. Another found that some noises fail at higher scales.",
-    },
-    {
-      name: "Material Maker",
-      love: "One person who left Designer for it loves the field texture they made, and being a step further from Adobe.",
+      miss: "One person reported that some library noises fail at higher scales.",
+      quotes: [
+        {
+          text: "some library noises fail at higher scales",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/materialcraft/issues/548",
+        },
+      ],
     },
   ],
   grid: {
@@ -38,31 +40,29 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L5-L22",
         ],
-        tested: [1, 2],
+        tested: [2],
       },
       {
         id: "outside-fonts",
         name: "Your own fonts",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it uses a plain one and doesn’t warn you. Material Maker’s manual says it opens TTF and OTF fonts.",
+        note: "MaterialCraft uses a font saved with the project. If the font is missing, it substitutes another without warning. We found no command to add a font. Material Maker’s manual says it opens TTF and OTF fonts.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/resources/font-resource",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/crates/formats/tests/font_fallback.rs",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_text.rst#L23-L41",
         ],
-        tested: [1],
       },
       {
         id: "sbs-projects",
         name: "Opening SBS projects",
         values: ["verified", "partial", "missing"],
-        note: "Five of the eight shared projects we opened in MaterialCraft gave usable images. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
+        note: "MaterialCraft lists SBS import. Keep the original and try a copy. SBS isn’t one of the project types Material Maker lists.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
           "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/main_window.gd#L820-L835",
         ],
-        tested: [1],
       },
       {
         id: "adjust-in-painter",
@@ -80,7 +80,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool on a Mac at 1024 pixels. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
@@ -98,13 +98,13 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_image.rst#L21-L34",
         ],
-        tested: [1, 2],
+        tested: [2],
       },
       {
         id: "image-export",
         name: "Exporting finished images",
         values: ["verified", "verified", "verified"],
-        note: "Designer and MaterialCraft save PNG, TGA, EXR and more. In a browser, MaterialCraft downloads all the images in one ZIP. Material Maker’s Blender export gave us PNG and EXR images on Linux.",
+        note: "Designer and MaterialCraft save PNG, TGA, EXR and more. In the Mac app, we exported a height map as a 16-bit PNG. Material Maker’s Blender export gave us PNG and EXR images on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -158,7 +158,6 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_blur_directional.rst#L4-L32",
         ],
-        tested: [1],
       },
       {
         id: "sharpen",
@@ -170,7 +169,6 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_sharpen.rst#L4-L24",
         ],
-        tested: [1],
       },
       {
         id: "channel-shuffle",
@@ -182,7 +180,6 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_combine.rst#L4-L18",
         ],
-        tested: [1],
       },
       {
         id: "pixel-functions",
@@ -222,24 +219,24 @@ export const substance3dDesigner: GuideData = {
         id: "frames-and-comments",
         name: "Frames and comments",
         values: ["verified", "verified", "verified"],
-        note: "Label parts of a large project. We used the frames in MaterialCraft. Comments are from its documentation. Material Maker’s manual describes a comment box that frames the blocks you’ve selected.",
+        note: "Label parts of a large project. MaterialCraft’s guide describes frames and comments. Material Maker’s manual describes a comment box that frames the blocks you’ve selected.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_miscellaneous_comment.rst#L4-L14",
         ],
-        tested: [1],
       },
       {
         id: "navigation-pins",
         name: "Bookmarks in a large project",
-        values: ["verified", "verified", "unknown"],
-        note: "Jump between marked spots. We found no bookmarks in Material Maker on Linux, but we couldn’t rule them out.",
+        values: ["verified", "verified", "missing"],
+        note: "Jump between marked spots. We found no way to bookmark a spot in a Material Maker 1.8 graph on Mac.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
           "",
         ],
+        tested: [2],
       },
     ],
   },
@@ -252,7 +249,7 @@ export const substance3dDesigner: GuideData = {
     ],
     [
       "Which free app is closest to Designer?",
-      "MaterialCraft looks closest and opens SBS projects. Material Maker works on the same idea and has been around longer.",
+      "MaterialCraft looks closest and lists SBS import. Material Maker works on the same idea and has been around longer.",
       "MaterialCraft on GitHub",
       "https://github.com/storytold/materialcraft",
     ],
@@ -282,9 +279,9 @@ export const substance3dDesigner: GuideData = {
     ],
   ],
   gridIntro:
-    "**MaterialCraft has most of the everyday tools and a big library. Designer still wins on what happens afterward**, because its SBSAR files carry your sliders into other apps. Material Maker has most of the building tools too, but it can’t open SBS projects.",
+    "**MaterialCraft has most of the everyday tools and a big library. Designer still wins on what happens afterward**, because its SBSAR files carry your sliders into other apps. Material Maker has most of the building tools too, but SBS isn’t one of the project types it lists.",
   takeaway:
-    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
+    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you want to build materials from scratch in a layout like Designer’s and only need the finished images.",
   method:
-    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
+    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. Get installs MaterialCraft’s web edition. We used the Mac app and command-line tool for the tile and image exports. We also checked the makers’ documentation and source code. We didn’t test whether Designer could reopen our edits. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. On Linux we checked connected blocks, the library, the 3D preview, SVG artwork, exports, SBSAR publishing and adjustable materials. On the Mac we looked for graph bookmarks. Each row says what we tried, and the rest comes from its documentation and source code. We calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. Performance isn’t graded because we haven’t timed these apps on the same material.",
 };
