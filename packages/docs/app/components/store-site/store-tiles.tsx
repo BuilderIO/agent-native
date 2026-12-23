@@ -88,6 +88,7 @@ export function FeatureCard({
   carousel,
   hero = false,
   closeUp,
+  icon,
   badge,
   action,
 }: {
@@ -103,6 +104,8 @@ export function FeatureCard({
   carousel?: boolean;
   hero?: boolean;
   closeUp?: ReactNode;
+  /** Stands in for a picture we don’t have. It leaves the badge off, which can show the same icon. */
+  icon?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
@@ -184,7 +187,10 @@ export function FeatureCard({
             <StoreVideo clip={video} poster={image} alt="" tile />
           </div>
         ) : (
-          (closeUp ?? (
+          (closeUp ??
+          (icon ? (
+            <div className="flex justify-center">{icon}</div>
+          ) : (
             <StoreScreenshot
               hero={eager}
               srcSet={srcSet}
@@ -198,9 +204,9 @@ export function FeatureCard({
               alt=""
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
-          ))
+          )))
         )}
-        {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
+        {!closeUp && !icon && badge && <CornerBadge>{badge}</CornerBadge>}
       </div>
     </div>
   );

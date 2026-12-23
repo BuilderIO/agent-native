@@ -62,7 +62,10 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
+    // oracle-change: The card can show another app’s picture, or an icon when there’s none.
+    expect(guide.shot).toEqual(
+      [guide.cover, ...guide.apps].flatMap(appScreenshots).at(0),
+    );
   }
 });
 
