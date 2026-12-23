@@ -1043,11 +1043,6 @@ export const gradeReasons: Partial<
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "GridCraft needs a file grade from real spreadsheets before we can give it an overall score.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",

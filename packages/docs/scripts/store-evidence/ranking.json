@@ -23,6 +23,9 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
+  "fileHoldLifted": {
+    "google-sheets": ["gridcraft"]
+  },
   "fileTestInProgress": [
     "musescore",
     "gridcraft",
