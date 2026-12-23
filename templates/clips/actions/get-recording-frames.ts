@@ -411,16 +411,16 @@ export default defineAction({
         }
       }
     } catch (error) {
-      await cleanupAfterFrameFailure(media.cleanup);
+      await cleanupAfterFrameFailure(() => media.cleanup());
       throw error;
     }
 
     if (frames.length === 0) {
-      await cleanupAfterFrameFailure(media.cleanup);
+      await cleanupAfterFrameFailure(() => media.cleanup());
       return failAllFrames(failures);
     }
     try {
-      await cleanupAfterFrameSuccess(media.cleanup);
+      await cleanupAfterFrameSuccess(() => media.cleanup());
     } catch {
       return failWithNextStep(
         "frame_extraction_failed",

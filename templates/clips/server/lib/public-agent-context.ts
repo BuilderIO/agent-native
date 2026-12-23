@@ -435,16 +435,21 @@ async function readResponseBytesWithLimit(
   return new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
 }
 
+function temporaryStorageFailure(): never {
+  throw new RecordingMediaFetchError(
+    "Recording temporary storage is unavailable.",
+    503,
+  );
+}
+
 async function writeAllFrameMediaBytes(file: FileHandle, bytes: Uint8Array) {
   let offset = 0;
   while (offset < bytes.byteLength) {
-    const { bytesWritten } = await file.write(bytes.subarray(offset));
-    if (bytesWritten <= 0) {
-      throw new RecordingMediaFetchError(
-        "Recording temporary storage is unavailable.",
-        503,
-      );
-    }
+    // observed-write-ok: request-scoped frame file, removed by the media cleanup handler.
+    const { bytesWritten } = await file
+      .write(bytes.subarray(offset))
+      .catch(temporaryStorageFailure);
+    if (bytesWritten <= 0) temporaryStorageFailure();
     offset += bytesWritten;
   }
 }
@@ -465,9 +470,9 @@ async function writeResponseBodyToFileWithLimit(
   }
 
   // observed-write-ok: request-scoped temporary media, removed after use.
-  const file = await open(path, "wx").catch(async (error: unknown) => {
+  const file = await open(path, "wx").catch(async () => {
     await response.body?.cancel().catch(() => {});
-    throw error;
+    return temporaryStorageFailure();
   });
   let totalBytes = 0;
   try {
@@ -483,7 +488,9 @@ async function writeResponseBodyToFileWithLimit(
       }
       assertFrameMediaFileSize(bytes.byteLength, maxBytes, configuredMaxBytes);
       await writeAllFrameMediaBytes(file, bytes);
-      recordAllocation((await file.stat()).blocks);
+      recordAllocation(
+        (await file.stat().catch(temporaryStorageFailure)).blocks,
+      );
       return;
     }
 
@@ -507,7 +514,9 @@ async function writeResponseBodyToFileWithLimit(
         totalBytes += value.byteLength;
         assertFrameMediaFileSize(totalBytes, maxBytes, configuredMaxBytes);
         await writeAllFrameMediaBytes(file, value);
-        recordAllocation((await file.stat()).blocks);
+        recordAllocation(
+          (await file.stat().catch(temporaryStorageFailure)).blocks,
+        );
       }
     } catch (error) {
       await reader.cancel().catch(() => {});
@@ -516,7 +525,7 @@ async function writeResponseBodyToFileWithLimit(
       reader.releaseLock();
     }
   } finally {
-    await file.close();
+    await file.close().catch(temporaryStorageFailure);
   }
 }
 
@@ -1650,14 +1659,21 @@ export async function loadRecordingMediaFile(
         admission.maxBytes,
         maxFileBytes,
       );
-      const media = await loadRecordingMediaBytes(recording);
+      const media = await loadRecordingMediaBytes(recording).catch(
+        (error: unknown) => {
+          if (error instanceof RecordingMediaFetchError) throw error;
+          throw sanitizeRecordingMediaError(error);
+        },
+      );
       assertFrameMediaFileSize(
         media.bytes.byteLength,
         admission.maxBytes,
         maxFileBytes,
       );
-      await writeFile(path, media.bytes);
-      admission.recordAllocation((await stat(path)).blocks);
+      await writeFile(path, media.bytes).catch(temporaryStorageFailure);
+      admission.recordAllocation(
+        (await stat(path).catch(temporaryStorageFailure)).blocks,
+      );
       admission.finishDownload();
       return { path, mimeType: media.mimeType, cleanup };
     }
@@ -1682,16 +1698,7 @@ export async function loadRecordingMediaFile(
       ),
       cleanup,
     };
-  } catch (error) {
-    const failure =
-      error instanceof Error &&
-      "syscall" in error &&
-      typeof error.syscall === "string"
-        ? new RecordingMediaFetchError(
-            "Recording temporary storage is unavailable.",
-            503,
-          )
-        : error;
+  } catch (failure) {
     try {
       await cleanup();
     } catch (cleanupError) {

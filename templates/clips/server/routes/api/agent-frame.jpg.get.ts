@@ -233,10 +233,10 @@ export default defineEventHandler(async (event: H3Event) => {
           ),
       });
     } catch (error) {
-      await cleanupAfterFrameFailure(media.cleanup);
+      await cleanupAfterFrameFailure(() => media.cleanup());
       throw error;
     }
-    await cleanupAfterFrameSuccess(media.cleanup);
+    await cleanupAfterFrameSuccess(() => media.cleanup());
     if (loaded.moved) {
       return redirectToResolvedFrame(
         event,

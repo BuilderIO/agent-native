@@ -242,7 +242,7 @@ export default defineEventHandler(async (event: H3Event) => {
       const plan = planWithin(fps, durationMs);
       if (!plan.ok) {
         cleanupStarted = true;
-        await cleanupAfterFrameFailure(media.cleanup);
+        await cleanupAfterFrameFailure(() => media.cleanup());
         return requestFailure(event, plan);
       }
       const result = await extractSheetWithStaleDurationRecovery({
@@ -256,11 +256,12 @@ export default defineEventHandler(async (event: H3Event) => {
             : null,
       });
       cleanupStarted = true;
-      await cleanupAfterFrameSuccess(media.cleanup);
+      await cleanupAfterFrameSuccess(() => media.cleanup());
       applySheetHeaders(event, result.plan);
       return Buffer.from(result.sheet);
     } catch (error) {
-      if (!cleanupStarted) await cleanupAfterFrameFailure(media.cleanup);
+      if (!cleanupStarted)
+        await cleanupAfterFrameFailure(() => media.cleanup());
       throw error;
     }
   } catch (err) {
