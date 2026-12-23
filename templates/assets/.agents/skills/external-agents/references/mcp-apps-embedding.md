@@ -56,6 +56,14 @@ its own action whose `link` is that route, keep the URL deterministic, and set
 `display: "inline"` with the `height` the piece needs, so hosts keep it in the
 chat with an Open button for the rest instead of opening a side panel.
 
+When the person only needs to look at the piece, draw it from the tool's own
+answer: `embedApp({ source: "result", route, data, read })`. It starts no
+sign-in, so an old chat still shows it, and its one button opens the item in the
+browser. The route is public, holds no data of its own, and draws the answer
+with `McpResultView` from `@agent-native/core/client/mcp-result-view`. Use the
+signed-in `embedApp()` route when the person edits there or needs live data. See
+"Views that need no sign-in" in the MCP Apps docs.
+
 A read-only action may not open the whole app: `mcp-read-app-views.spec.ts`
 fails on one that does, and its baseline of older ones
 (`packages/core/src/mcp/mcp-read-app-views.json`) may only shrink. Every call

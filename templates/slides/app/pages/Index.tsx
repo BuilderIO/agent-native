@@ -207,6 +207,7 @@ async function uploadPromptFiles(
   try {
     return await module.uploadPromptFiles(files, storageUnavailableMessage);
   } catch (cause) {
+    if (module.isPromptStorageFailure(cause)) throw cause;
     if (module.isPromptUploadNetworkError(cause)) {
       const fileName =
         cause && typeof cause === "object" && "fileName" in cause
@@ -2528,6 +2529,10 @@ export default function Index({ active = true }: { active?: boolean }) {
         const retryable =
           !isStorageUnavailable &&
           uploadModule.isPromptUploadNetworkError(error);
+        const storageMessage = uploadModule.promptStorageFailureMessage(
+          error,
+          t,
+        );
         toast.error(t("editorToolbar.uploadFailed"), {
           ...(retryable
             ? {
@@ -2539,8 +2544,9 @@ export default function Index({ active = true }: { active?: boolean }) {
             : {}),
           description: uploadModule.formatPromptUploadFailure(
             error,
-            uploadModule.isPromptUploadAuthRequiredError(error)
-              ? t("home.importMenu.notStarted")
+            storageMessage ||
+              uploadModule.isPromptUploadAuthRequiredError(error)
+              ? (storageMessage ?? t("home.importMenu.notStarted"))
               : uploadModule.isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : uploadModule.isPromptUploadLimitError(error)
@@ -2552,6 +2558,7 @@ export default function Index({ active = true }: { active?: boolean }) {
                       : error instanceof Error
                         ? error.message
                         : t("editorToolbar.importFailedDescription"),
+            t("home.importMenu.unsupportedFileType"),
           ),
         });
         return null;

@@ -1,0 +1,48 @@
+.house-custom-view-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 0.125rem 0.5rem;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.house-custom-view-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.house-custom-view-chip button {
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+}
+
+.house-custom-view-chip button:hover {
+  background: hsl(var(--foreground) / 0.1);
+}
+
+[data-point] {
+  transition: opacity 160ms ease;
+}
+
+[data-point="dimmed"] {
+  opacity: 0.35;
+}
+
+[data-point="highlighted"] {
+  outline: var(--house-point-outline, 1px solid hsl(var(--ring)));
+  outline-offset: -2px;
+  background-color: var(--house-point-tint) !important;
+  box-shadow: var(--house-point-shadow) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-point] {
+    transition: none;
+  }
+}

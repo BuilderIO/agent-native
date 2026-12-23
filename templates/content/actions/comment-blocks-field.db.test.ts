@@ -120,11 +120,11 @@ async function seedCollection(suffix: string) {
 }
 
 async function storedComment(id: string) {
-  const [row] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, id));
-  return row;
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const comment = await fixture.storedComment(id);
+  if (!comment) throw new Error(`Comment ${id} isn't stored`);
+  return comment;
 }
 
 describe("document_comments migration", () => {
@@ -340,10 +340,9 @@ describe("add-comment with fieldId", () => {
     };
     const first = await add({ ...args, quotedText: "dolor" });
     // As a save from before the rule stored it.
-    await getDb()
-      .update(schema.documentComments)
-      .set({ quotedText: null })
-      .where(eq(schema.documentComments.id, first.id));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(first.id, { quotedText: null });
     await expect(add(args)).resolves.toMatchObject({
       id: first.id,
       replayed: true,
@@ -418,6 +417,9 @@ describe("listing comments by tab", () => {
         content: "Sit amet",
         authorEmail: OWNER,
       });
+    const { copyDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await copyDocumentComments(fixture.row);
 
     const listed = await as(() =>
       listComments.run({ documentId: fixture.row }),

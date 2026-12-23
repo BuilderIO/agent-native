@@ -19,6 +19,8 @@ import {
   OAUTH_STATE_MAX_AGE_SECONDS,
   oauthCallbackOwner,
   oauthCallbackResponse,
+  oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthOwner,
   workspaceOAuthFlowCookieName,
 } from "./google-oauth.js";
@@ -30,6 +32,67 @@ const sessionMock = vi.hoisted(() => ({
 vi.mock("./auth.js", () => sessionMock);
 
 const FALLBACK_URI = "https://app.example.com/_agent-native/google/callback";
+
+describe("oauthErrorPage", () => {
+  it("keeps the plain small back link by default", async () => {
+    const html = await oauthErrorPage("Nope.").text();
+    expect(html).toContain("Nope.");
+    expect(html).toContain("Back to login");
+    expect(html).not.toContain("history.replaceState");
+    expect(html).not.toContain("display:inline-block");
+  });
+
+  it.each([
+    { flowId: "desktop-flow", desktop: false, mobile: false },
+    { flowId: undefined, desktop: true, mobile: false },
+    { flowId: undefined, desktop: false, mobile: true },
+  ])(
+    "keeps native callbacks on the plain status page for %o",
+    async (flags) => {
+      const signInHref = vi.fn(() => "/slides/sign-in");
+      const response = googleCallbackErrorPage("Connection failed", 403, {
+        ...flags,
+        signInHref,
+      });
+      expect(response.status).toBe(403);
+      expect(signInHref).not.toHaveBeenCalled();
+      expect(await response.text()).toBe(
+        await oauthErrorPage("Connection failed", 403).text(),
+      );
+    },
+  );
+
+  it("lets a browser restart from the app and clears callback parameters", async () => {
+    const response = googleCallbackErrorPage(
+      "We couldn't start Google sign-in.",
+      403,
+      {
+        desktop: false,
+        mobile: false,
+        signInHref: () => "/slides/sign-in",
+      },
+    );
+    expect(response.status).toBe(403);
+    const html = await response.text();
+    expect(html).toContain("Sign-in needs to restart from this app.");
+    expect(html).toContain('href="/slides/sign-in"');
+    expect(html).toContain("Back to sign in");
+    expect(html).toContain("display:inline-block;padding:10px 22px");
+    expect(html).toContain(
+      'history.replaceState(null,"",window.location.pathname)',
+    );
+    expect(html).not.toContain("Back to login");
+  });
+
+  it("escapes the error and label", async () => {
+    const html = await oauthErrorPage("<script>alert(1)</script>", 400, {
+      backLabel: "<b>Back</b>",
+    }).text();
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toContain("<b>Back</b>");
+  });
+});
 
 it("allows zoom on the mobile OAuth completion page", async () => {
   const response = oauthCallbackResponse(

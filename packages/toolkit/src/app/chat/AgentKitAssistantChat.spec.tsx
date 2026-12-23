@@ -142,6 +142,7 @@ const chatMocks = vi.hoisted(() => ({
   guidedQuestions: [] as any[],
   runtimeOptions: null as any,
   inBuilder: false,
+  hostChat: null as "desktop" | null,
   useRealRoot: false,
   renderRealToolCalls: false,
   realComposerController: null as AgentKitClient | null,
@@ -748,6 +749,14 @@ vi.mock("@agent-native/core/client/host", async (importOriginal) => {
   return { ...actual, isInBuilderFrame: () => chatMocks.inBuilder };
 });
 
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/client/host-chat")
+    >();
+  return { ...actual, useHostChat: () => chatMocks.hostChat };
+});
+
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
   const actual =
     await importOriginal<
@@ -1063,6 +1072,19 @@ async function flush() {
 }
 
 describe("host composer input controls", () => {
+  it("does not attach composer instructions to an imperative send", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    await act(async () => {
+      await (ref.current as AssistantChatHandle).sendMessage(
+        "Sent by the host",
+      );
+    });
+    expect(chatMocks.control.sendMessage.mock.calls[0]?.[0].text).toBe(
+      "Sent by the host",
+    );
+  });
+
   it("disables attachment entry without disabling voice or the composer", async () => {
     await mount(baseProps({ composerAttachmentsEnabled: false }));
     expect(chatMocks.composerProps.attachmentsEnabled).toBe(false);
@@ -1263,6 +1285,7 @@ beforeEach(() => {
   chatMocks.runtimeOptions = null;
   chatMocks.transportOptions = null;
   chatMocks.inBuilder = false;
+  chatMocks.hostChat = null;
   chatMocks.useRealRoot = false;
   chatMocks.renderRealToolCalls = false;
   chatMocks.realComposerController = null;
@@ -1942,10 +1965,17 @@ describe("AgentKitAssistantChat host behavior", () => {
         occurredAt,
         ...body,
       }) as AgentEvent;
-    const tool: AgentToolCall = {
-      id: "host-work-tool",
+    const searchTool: AgentToolCall = {
+      id: "host-work-search",
       name: "search-docs",
       input: {},
+      status: "completed",
+      runId: "run-host-work",
+    };
+    const fileTool: AgentToolCall = {
+      id: "host-work-file",
+      name: "read-file",
+      input: { path: "src/results.md" },
       status: "completed",
       runId: "run-host-work",
     };
@@ -1956,8 +1986,13 @@ describe("AgentKitAssistantChat host behavior", () => {
       parts: [
         {
           type: "reasoning",
-          text: "**Searching the docs** Looking for the page.",
-          toolCallIds: ["host-work-tool"],
+          text: "**Searching the docs**\n\nLooking for the page.",
+          toolCallIds: [searchTool.id],
+        },
+        {
+          type: "reasoning",
+          text: "**Opening the page**\n\nReading the details.",
+          toolCallIds: [fileTool.id],
         },
         { type: "text", text: "Found it." },
       ],
@@ -1975,29 +2010,40 @@ describe("AgentKitAssistantChat host behavior", () => {
       },
       reply,
     ];
-    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.tools = {
+      [searchTool.id]: searchTool,
+      [fileTool.id]: fileTool,
+    };
     chatMocks.thread.runs = {
       "run-host-work": {
         id: "run-host-work",
         status: "completed",
-        lastSequence: 5,
+        lastSequence: 7,
       },
     };
     chatMocks.thread.events = [
       event(1, "2026-09-28T00:00:00.000Z", { type: "run.started" }),
       event(2, "2026-09-28T00:00:01.000Z", {
         type: "tool.started",
-        toolCall: { ...tool, status: "running" },
+        toolCall: { ...searchTool, status: "running" },
       }),
-      event(3, "2026-09-28T00:00:04.000Z", {
+      event(3, "2026-09-28T00:00:02.000Z", {
         type: "tool.updated",
-        toolCall: tool,
+        toolCall: searchTool,
       }),
-      event(4, "2026-09-28T00:00:05.000Z", {
+      event(4, "2026-09-28T00:00:03.000Z", {
+        type: "tool.started",
+        toolCall: { ...fileTool, status: "running" },
+      }),
+      event(5, "2026-09-28T00:00:04.000Z", {
+        type: "tool.updated",
+        toolCall: fileTool,
+      }),
+      event(6, "2026-09-28T00:00:05.000Z", {
         type: "message.completed",
         message: reply,
       }),
-      event(5, "2026-09-28T00:00:05.500Z", { type: "run.completed" }),
+      event(7, "2026-09-28T00:00:05.500Z", { type: "run.completed" }),
     ];
     chatMocks.callAction.mockImplementation(async (name: string) =>
       name === "get-usage-run"
@@ -2060,7 +2106,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       ),
     ).toEqual([
       ["agentChat.message.creditsUsed", "4.0"],
-      ["agentChat.message.toolCalls", "1"],
+      ["agentChat.message.toolCalls", "2"],
       ["agentChat.message.modelUsed", "model-host"],
     ]);
     // The details lead the expanded steps.
@@ -2068,22 +2114,40 @@ describe("AgentKitAssistantChat host behavior", () => {
       "agentkit-work-steps",
     );
     // The host's tool cell renders each call inside the shared step model.
-    const group = container.querySelector<HTMLElement>(
-      '.agentkit-work-steps .agentkit-work-group[data-verb="searched"]',
+    const workSteps = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        ".agentkit-work-steps .agentkit-work-step",
+      ),
     );
     expect(
-      group?.querySelector(".agentkit-work-group-label")?.textContent,
+      workSteps[0]?.querySelector(".agentkit-work-group-label")?.textContent,
     ).toBe("agentChat.workSteps.searchedOne");
     expect(
-      group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
-    ).toBeTruthy();
-    expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
+      container.querySelector(".agentkit-work-steps .agentkit-activity-item"),
+    ).toBeNull();
     expect(
-      container.querySelector(".agentkit-work-step-label")?.textContent,
-    ).toBe("Searching the docs");
+      workSteps.map((workStep) => [
+        workStep.querySelector(".agentkit-work-step-label")?.textContent,
+        workStep
+          .querySelector(".agentkit-work-group")
+          ?.getAttribute("data-verb"),
+      ]),
+    ).toEqual([
+      ["Searching the docs", "searched"],
+      ["Opening the page", "readFiles"],
+    ]);
+    expect(
+      workSteps.map((workStep) =>
+        Boolean(
+          workStep.querySelector(
+            ".agentkit-activity-cluster-items .group\\/tool",
+          ),
+        ),
+      ),
+    ).toEqual([true, true]);
     expect(chatMocks.reasoningProps).toMatchObject({
       inline: true,
-      text: "**Searching the docs**\n\nLooking for the page.",
+      text: "**Opening the page**\n\nReading the details.",
     });
   });
 
@@ -2173,13 +2237,12 @@ describe("AgentKitAssistantChat host behavior", () => {
       }),
     );
 
-    expect(chatMocks.readinessOptions).toMatchObject({
-      source: {
-        statusUrl:
-          "https://clips.example.test/_agent-native/agent-engine/status",
-        credentials: "include",
-      },
-    });
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include",
+    };
+    expect(chatMocks.readinessOptions).toMatchObject({ source });
+    expect(chatMocks.composerProps.agentEngineSource).toEqual(source);
   });
 
   it("asks for a title on the engine and model the first prompt was sent with", async () => {
@@ -3588,12 +3651,14 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(queueMessage).toHaveBeenCalledOnce();
       expect(queueMessage.mock.calls[0]?.[0]).toMatchObject({
         threadId: chatMocks.threadId,
-        text: "Next turn",
       });
+      expect(queueMessage.mock.calls[0][0].text).toBe("Next turn");
       expect(startRun).toHaveBeenCalledOnce();
-      expect(client.getThread(chatMocks.threadId).queuedMessages).toEqual([
-        expect.objectContaining({ text: "Next turn" }),
-      ]);
+      expect(
+        client
+          .getThread(chatMocks.threadId)
+          .queuedMessages.map(({ text }) => text),
+      ).toEqual(["Next turn"]);
     } finally {
       activeRunFinished.resolve();
       await flush();
@@ -3696,7 +3761,6 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(queueMessage).toHaveBeenCalledOnce();
       expect(queueMessage.mock.calls[0]?.[0]).toMatchObject({
         id: staged[0]?.id,
-        text: "Next turn",
         attachments: [
           {
             type: "file",
@@ -3705,6 +3769,7 @@ describe("AgentKitAssistantChat host behavior", () => {
           },
         ],
       });
+      expect(queueMessage.mock.calls[0][0].text).toBe("Next turn");
     } finally {
       readiness.resolve();
       upload.resolve([]);
@@ -4001,6 +4066,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(queuedRows()).toEqual([
         expect.stringContaining("Also greet Lee."),
       ]);
+      expect(queuedRows()[0]).not.toContain("Connection status is unknown");
       expect(startRun).toHaveBeenCalledOnce();
 
       const reservation = client.getThread(chatMocks.threadId)
@@ -4014,10 +4080,8 @@ describe("AgentKitAssistantChat host behavior", () => {
       await flush();
       await flush();
 
-      expect(queueMessage).toHaveBeenCalledWith(
-        expect.objectContaining({ text: "Also greet Lee." }),
-        expect.anything(),
-      );
+      expect(queueMessage).toHaveBeenCalledOnce();
+      expect(queueMessage.mock.calls[0][0].text).toBe("Also greet Lee.");
       expect(startRun).toHaveBeenCalledOnce();
       expect(queuedRows()).toEqual([
         expect.stringContaining("Also greet Lee."),
@@ -4114,13 +4178,13 @@ describe("AgentKitAssistantChat host behavior", () => {
       await flush();
 
       expect(startRun).toHaveBeenCalledOnce();
-      expect(startRun.mock.calls[0]![0].messages.at(-1)?.parts).toEqual([
-        { type: "text", text: "Greet everyone" },
-      ]);
-      expect(queueMessage).toHaveBeenCalledWith(
-        expect.objectContaining({ text: "Also greet Lee." }),
-        expect.anything(),
-      );
+      const parts = startRun.mock.calls[0][0].messages.at(-1)?.parts;
+      expect(parts).toHaveLength(1);
+      expect(parts?.[0]?.type).toBe("text");
+      if (parts?.[0]?.type !== "text") throw new Error("Expected text part");
+      expect(parts[0].text).toBe("Greet everyone");
+      expect(queueMessage).toHaveBeenCalledOnce();
+      expect(queueMessage.mock.calls[0][0].text).toBe("Also greet Lee.");
     } finally {
       firstReadiness.resolve();
       activeRunFinished.resolve();
@@ -5256,6 +5320,38 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(onRetryModelList).not.toHaveBeenCalled();
   });
 
+  it("leaves a failed readiness check to the composer's own notice", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
+  it("shows a failed readiness check itself when a host runs the composer", async () => {
+    const dispatch = vi.spyOn(window, "dispatchEvent");
+    chatMocks.hostChat = "desktop";
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toMatchObject({
+      modelListUnavailable: false,
+      providerStatus: "unavailable",
+    });
+    act(() => (chatMocks.providerGateProps?.onRetry as () => void)());
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
+    );
+    dispatch.mockRestore();
+  });
+
   it("offers a model catalog retry when AI is configured", async () => {
     const onRetryModelList = vi.fn();
     chatMocks.readiness = {
@@ -5682,10 +5778,16 @@ describe("AgentKitAssistantChat host behavior", () => {
         selectedEffort: "low",
         contextScope: initialScope,
         streamingUrl: "https://stream.example.test/agent-chat",
+        historyLimits: { maxToolCalls: 8, maxBytes: 4096, maxValueBytes: 512 },
       }),
     );
     const transport = chatMocks.rootProps.transport;
     const runtimeOptions = chatMocks.runtimeOptions;
+    expect(runtimeOptions.historyLimits).toEqual({
+      maxToolCalls: 8,
+      maxBytes: 4096,
+      maxValueBytes: 512,
+    });
 
     await act(async () => {
       root.render(
@@ -5696,6 +5798,11 @@ describe("AgentKitAssistantChat host behavior", () => {
             selectedEffort: "high",
             contextScope: { type: "document", id: "doc-2" },
             streamingUrl: "https://stream.example.test/agent-chat",
+            historyLimits: {
+              maxToolCalls: 8,
+              maxBytes: 4096,
+              maxValueBytes: 512,
+            },
           })}
         />,
       );
@@ -5703,6 +5810,11 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.rootProps.transport).toBe(transport);
     expect(chatMocks.createRuntime).toHaveBeenCalledOnce();
+    expect(runtimeOptions.historyLimits).toEqual({
+      maxToolCalls: 8,
+      maxBytes: 4096,
+      maxValueBytes: 512,
+    });
     expect(runtimeOptions.model).toBe("model-2");
     expect(runtimeOptions.engine).toBe("engine-2");
     expect(runtimeOptions.effort).toBe("high");
@@ -5712,6 +5824,12 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(runtimeOptions.streamingUrl).toBe(
       "https://stream.example.test/agent-chat",
     );
+  });
+
+  it("leaves history limits to Core defaults when the host passes none", async () => {
+    await mount(baseProps());
+
+    expect(chatMocks.runtimeOptions.historyLimits).toBeUndefined();
   });
 
   it("keeps the managed AgentKit transport alive across restore retries and thread changes", async () => {
@@ -5940,8 +6058,10 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.control.uploadFiles.mock.calls[0]?.[0]).toMatchObject([
       { name: image.name, mediaType: "image/png", size: image.size },
     ]);
+    expect(chatMocks.control.sendMessage.mock.calls[0][0].text).toBe(
+      "Describe this slide",
+    );
     expect(chatMocks.control.sendMessage.mock.calls[0]?.[0]).toMatchObject({
-      text: "Describe this slide",
       attachments: [
         {
           name: image.name,
@@ -5975,8 +6095,10 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
 
     expect(chatMocks.control.uploadFiles).toHaveBeenCalledOnce();
+    expect(chatMocks.control.sendMessage.mock.calls[1][0].text).toBe(
+      "Summarize this pasted text:\n\nFull pasted document text",
+    );
     expect(chatMocks.control.sendMessage.mock.calls[1]?.[0]).toMatchObject({
-      text: "Summarize this pasted text:\n\nFull pasted document text",
       attachments: [],
     });
   });
@@ -6619,6 +6741,113 @@ describe("AgentKitAssistantChat host behavior", () => {
     },
   );
 
+  it("shows the localized Builder reconnect error for a queued upload", async () => {
+    const serverMessage = "Untrusted storage provider details";
+    const originalFetch = globalThis.fetch;
+    const fetch = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation((input, init) =>
+        String(input).startsWith("data:")
+          ? originalFetch(input, init)
+          : Promise.resolve(
+              Response.json(
+                {
+                  errorCode: "builder_oauth_reauthorization_required",
+                  error: serverMessage,
+                },
+                { status: 503 },
+              ),
+            ),
+      );
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const chat = ref.current;
+    if (!chat) throw new Error("Chat did not mount");
+    chatMocks.control.uploadFiles.mockImplementationOnce(async (files) => {
+      await chatMocks.rootProps.clientOptions.upload(
+        await chatMocks.transportOptions.operations.createUpload({
+          threadId: "test-thread",
+          descriptor: {
+            name: files[0].name,
+            mediaType: files[0].mediaType,
+            size: files[0].size,
+            purpose: "message",
+          },
+        }),
+        files[0],
+      );
+      return [];
+    });
+
+    try {
+      await act(async () => {
+        await expect(
+          chat.queueMessage("Describe this later", [
+            "data:image/png;base64,SGVsbG8=",
+          ]),
+        ).rejects.toMatchObject({
+          message: "agentChat.composer.uploadBuilderReconnect",
+          code: "upload_builder_oauth_reauthorization_required",
+          status: 503,
+          retryable: false,
+        });
+      });
+      expect(container.textContent).toContain(
+        "agentChat.composer.uploadBuilderReconnect",
+      );
+      expect(container.textContent).not.toContain(serverMessage);
+      expect(chatMocks.control.queueMessage).not.toHaveBeenCalled();
+    } finally {
+      fetch.mockRestore();
+    }
+  });
+
+  it.each([
+    [503, '{"errorCode":"unknown","error":"untrusted"}', true],
+    [503, '{"errorCode":', true],
+    [503, "untrusted non-JSON response", true],
+    [400, '{"errorCode":"builder_oauth_reauthorization_required"}', false],
+  ])(
+    "preserves upload fallback for HTTP %s with body %s",
+    async (status, body, retryable) => {
+      const fetch = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response(body, { status }));
+      await mount(baseProps());
+      try {
+        await expect(
+          chatMocks.rootProps.clientOptions.upload(
+            await chatMocks.transportOptions.operations.createUpload({
+              threadId: "test-thread",
+              descriptor: {
+                name: "reference.png",
+                mediaType: "image/png",
+                size: 4,
+                purpose: "message",
+              },
+            }),
+            {
+              name: "reference.png",
+              mediaType: "image/png",
+              size: 4,
+              body: new Blob(["data"], { type: "image/png" }),
+            },
+          ),
+        ).rejects.toMatchObject({
+          message:
+            status === 503
+              ? "agentChat.composer.uploadUnavailable"
+              : "agentChat.composer.uploadFailed",
+          code: status === 503 ? "upload_unavailable" : "upload_http_400",
+          status,
+          retryable,
+        });
+      } finally {
+        fetch.mockRestore();
+      }
+    },
+  );
+
   it("localizes an upload that never reached the server", async () => {
     const fetch = vi
       .spyOn(globalThis, "fetch")
@@ -7138,9 +7367,9 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
 
     expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce();
-    expect(chatMocks.control.sendMessage.mock.calls[0]?.[0]).toMatchObject({
-      text: "Send without selection",
-    });
+    expect(chatMocks.control.sendMessage.mock.calls[0][0].text).toBe(
+      "Send without selection",
+    );
     expect(
       chatMocks.control.sendMessage.mock.calls[0]?.[0]?.options?.metadata,
     ).not.toHaveProperty("agentNativeSkipPendingSelectionContext");
@@ -7199,8 +7428,10 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
 
     expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce();
+    expect(chatMocks.control.sendMessage.mock.calls[0][0].text).toBe(
+      "Describe this slide",
+    );
     expect(chatMocks.control.sendMessage.mock.calls[0]?.[0]).toMatchObject({
-      text: "Describe this slide",
       options: {
         metadata: { agentNativeSkipPendingSelectionContext: true },
       },

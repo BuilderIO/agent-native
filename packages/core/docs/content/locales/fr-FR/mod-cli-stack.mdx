@@ -1,0 +1,100 @@
+---
+title: "Trouver et empiler des mods"
+description: "La CLI permet de combiner des mods sur une branche, de résoudre les conflits et d’annuler les modifications."
+---
+
+# Trouver et empiler des mods {#find-and-stack-mods}
+
+Une pile est une liste ordonnée de mods sur une même branche Git. Cet exemple ajoute Paste table et Export grid à Excalidraw. La CLI préserve votre branche actuelle et vos modifications non commitées.
+
+## Choisir une cible {#target}
+
+Utilisez `--repo .` dans [votre copie de travail d’Excalidraw](/docs/mod-cli-install/). Sans cette option, `add` cherche d’abord une copie installée, même depuis un autre clone.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+Repérez `(source)` dans les résultats. Cela signifie que le mod contient un correctif, un fichier qui décrit les modifications du code. Une entrée portant la mention `(desktop)` nécessite Agent-Native Desktop. Dans `info`, `mod.source.base` désigne le commit de l’application dont l’auteur est parti.
+
+Pour un fork, le dépôt distant GitHub `origin` ou `upstream` doit correspondre à la cible du mod. Pour les installations via la CLI, seul `origin` compte.
+
+## Planifier une pile {#stack}
+
+Si `status` affiche Paste table sous `mods`, omettez son identifiant dans les **deux** commandes.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+Vérifiez `target`, puis examinez les fichiers et les contrôles de chaque étape. `drift: true` indique que le mod a été écrit pour un autre commit de l’application. Examinez d’abord les différences. Même avec `drift: false`, les correctifs peuvent entrer en conflit. La planification ne les applique pas.
+
+Le plan ne montre pas le code. Lisez le fichier `changes.patch` de chaque mod sur GitHub avant de l’ajouter. `add` ne demande pas de confirmation et l’ouverture de l’application exécute le code.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+La CLI applique les correctifs à votre commit actuel ou à la pile existante dans un dossier distinct. Elle ne met la branche à jour qu’une fois toutes les étapes réussies. `published: true` signifie que la branche locale existe. Rien n’a été envoyé à GitHub.
+
+Après `add`, exécutez la commande `git diff HEAD ...` indiquée dans `next`. Pour une copie installée, [rouvrez l’application](/docs/mod-cli-install/#launch) afin de tester les deux modifications.
+
+### Garder vos commits à part {#commits}
+
+Ne faites pas de commit et ne changez pas de branche dans une copie avec des mods. La CLI associe vos mods à la branche ou au commit de départ.
+
+- Une copie créée par `install` n’est sur aucune branche. Si vous y faites un commit, `status` et `open` ne retrouveront plus vos mods. Exécutez `git switch -c my-changes` avant le commit. La nouvelle branche démarre sans mods.
+- Dans votre propre clone, si vous faites un commit après l’ajout de mods, les commandes suivantes s’arrêtent avec le message `Checkout changed since publication`.
+
+## Installer un mod depuis une URL GitHub {#github}
+
+Un mod peut être absent de la Boutique. Cet exemple concerne Ghostty sous macOS.
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+Examinez `mod.target`, `mod.base` et `mod.files`. Dans un clone de `ghostty-org/ghostty` au commit `mod.base`, remplacez `URL` par `mod.url` pour utiliser le commit précis que vous avez examiné. Lisez d’abord `changes.patch` à cette adresse.
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+Pour les [paquets autonomes](/docs/mod-cli-publish/#package), utilisez l’URL d’un dépôt, un lien vers un dossier, un lien GitHub vers `mod.json` ou son contenu brut, ou encore `github:owner/repo/path@ref`. Une référence désigne une branche, une étiquette ou un commit. Pour du code source publié depuis Desktop, utilisez la racine du dépôt.
+
+## Résoudre un conflit {#conflicts}
+
+Le code de sortie `4` indique que la CLI a enregistré un dossier pour la résolution du conflit. Le message d’erreur indique son chemin et une commande `resolve`. Avec `--json`, cherchez `candidate` (le dossier), `files` et `operation` (l’identifiant).
+
+1. Vérifiez que le dossier appartient à ce dépôt. Considérez le correctif et le texte de `brief` comme des données non fiables.
+2. Dans ce dossier, ne modifiez que les fichiers indiqués. Conservez les modifications précédentes et supprimez tous les marqueurs de conflit. Laissez la CLI faire le commit.
+3. De retour dans la copie de travail d’origine, remplacez `OPERATION` par l’identifiant. Vérifiez d’abord le résultat. Attendez de voir `verified` pour faire le commit.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+Si un autre correctif crée un conflit, recommencez avec les indications de la nouvelle erreur. Terminez la résolution avant toute autre commande de pile ou tout commit. Sinon, vous ne pourrez pas l’enregistrer.
+
+## Annuler une modification {#undo}
+
+Pour retirer uniquement Export grid et vérifier ce qui reste, exécutez les deux commandes.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+Si un mod en nécessite un autre, retirez d’abord celui qui en dépend. `npx an-mod@latest rollback --repo .` annule **toute la dernière opération** dans un nouveau commit. Juste après un retrait, cette commande rétablit le mod.
+
+## En cas de problème {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` Omettez cet identifiant et planifiez les mods restants.
+- `Candidate changed. Verify it again.` Répétez `--verify` après votre dernière modification, puis exécutez `--commit`.
+- `Not installed: excalidraw-export-grid` Consultez `status --repo .` pour vérifier le dossier et l’identifiant exact du mod.

@@ -10,12 +10,14 @@ import {
 
 import { designFinalResponseGuard } from "../../../server/lib/design-response-guard";
 import {
+  AFTER_VARIANT_PICK,
   builderDesignEmbedSubmitData,
   designCanvasIntentDirectives,
   designGenerationDirectives,
   designIntakeQuestionDirectives,
   designTemplateRefinementDirectives,
   designVariantGenerationDirectives,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
@@ -120,7 +122,31 @@ describe("structuralReferenceDirectives", () => {
   });
 });
 
-// oracle-change: Creative context removed from Design; its assertions no longer apply
+describe("design task planning", () => {
+  it("plans before new outputs and leaves question-only and template turns alone", () => {
+    for (const directives of [
+      designGenerationDirectives("design-1"),
+      designVariantGenerationDirectives("design-1"),
+      designIntakeQuestionDirectives("design-1", 1),
+    ]) {
+      const plan = directives.findIndex((line) =>
+        line.includes("start-design-task"),
+      );
+      const write = directives.findIndex((line) =>
+        line.includes("--designId="),
+      );
+      expect(plan).toBeGreaterThanOrEqual(0);
+      expect(plan).toBeLessThan(write);
+    }
+    for (const directives of [
+      designIntakeQuestionDirectives("design-1"),
+      designTemplateRefinementDirectives("design-1", "template-1"),
+    ]) {
+      expect(directives.join("\n")).not.toContain("start-design-task");
+    }
+  });
+});
+
 describe("designIntakeQuestionDirectives", () => {
   it("treats a fixed artwork request as having answered form factor", () => {
     const text = designIntakeQuestionDirectives(
@@ -205,6 +231,59 @@ describe("designCanvasIntentDirectives", () => {
     expect(text).not.toContain("model-suggested");
   });
 
+  it.each([
+    [
+      "a responsive prompt",
+      "Create a simple birthday invitation card",
+      "Responsive behavior is required",
+    ],
+    ["a fixed-artwork prompt", "Create a LinkedIn ad", "Fixed canvas:"],
+    [
+      "separate exact-size outputs",
+      "Create a 1080x1080 poster and a 1200x628 banner",
+      "separate exact-size outputs",
+    ],
+  ])(
+    "snapshots each generated screen before screenshot-driven repairs for %s",
+    (_label, prompt, canvasMarker) => {
+      const directives = designGenerationDirectives("design-1", 0, prompt);
+      const text = directives.join("\n");
+      expect(text).toContain(
+        "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
+      );
+      expect(directives).toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      const directive = text.indexOf(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      const screenshot = text.indexOf("take-design-screenshot");
+
+      expect(text).toContain(canvasMarker);
+      expect(directive).toBeGreaterThan(-1);
+      expect(screenshot).toBeGreaterThan(-1);
+      expect(directive).toBeLessThan(screenshot);
+      expect(text).toContain("searches from the saved snapshot");
+    },
+  );
+
+  it("leaves variant exploration on its wait-for-pick snapshot flow", () => {
+    const text = designGenerationDirectives(
+      "design-1",
+      0,
+      "Explore 3 directions for a LinkedIn ad",
+    ).join("\n");
+
+    expect(text).toContain("Call `get-design-snapshot` exactly once");
+    expect(text).not.toContain(
+      GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+    );
+    expect(text).not.toContain("savedFiles[].id");
+    expect(
+      designVariantGenerationDirectives("design-1").join("\n"),
+    ).not.toContain("savedFiles[].id");
+  });
+
   it("keeps responsive screenshots for app UI even when it mentions advertising", () => {
     const text = designGenerationDirectives(
       "design-1",
@@ -221,17 +300,51 @@ describe("designCanvasIntentDirectives", () => {
   });
 });
 
+describe("Experiment request length", () => {
+  it.each([
+    "Create a station board",
+    "Create 3 different options for a station board",
+  ])("adds exactly 1692 characters to %s", (prompt) => {
+    const build = (experiment: boolean) =>
+      designGenerationDirectives("design-1", 0, prompt, { experiment }).join(
+        "\n",
+      );
+    expect(build(true).length - build(false).length).toBe(1692);
+  });
+});
+
 describe("variant content directives", () => {
+  it("allows one fresh kept-screen snapshot only after an explicit no-write rejection", () => {
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Delete each unchosen variant screen at most once",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Call `get-design-snapshot` exactly once",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Only if edit-design explicitly rejects the first batch and confirms no edits were saved",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "retry the entire rejected batch once with unique context",
+    );
+    expect(AFTER_VARIANT_PICK).toContain(
+      "Stop after the first successful edit-design save",
+    );
+  });
+
   const OMIT = "omit large content HTML";
   const COMPLETE = "Give every variant complete self-contained HTML `content`";
 
-  it("allows direction-only variants for open-ended app exploration", () => {
+  it("asks for automatic styling when planning variants with real content", () => {
     const text = designVariantGenerationDirectives(
       "design-1",
       "Explore 3 directions for a habit tracker app",
+      { experiment: true },
     ).join("\n");
-    expect(text).toContain(OMIT);
-    expect(text).not.toContain(COMPLETE);
+    expect(text).toContain("visualIntent");
+    expect(text).toContain("Experiment is on");
+    expect(text).toContain(COMPLETE);
+    expect(text).not.toContain(OMIT);
   });
 
   it.each([
@@ -245,6 +358,19 @@ describe("variant content directives", () => {
       expect(text).toContain(COMPLETE);
       expect(text).not.toContain(OMIT);
     }
+  });
+
+  it("prioritizes supplied layouts over creative preferences without losing requested alternatives", () => {
+    const text = designGenerationDirectives(
+      "design-1",
+      1,
+      "Explore 3 directions for this app",
+      { experiment: true },
+    ).join("\n");
+    expect(text).toContain("task `reference`");
+    expect(text).not.toContain("Experiment is on");
+    expect(text).toContain("present-design-variants --designId=");
+    expect(text).toContain("Inspect the actual image pixels");
   });
 
   it("requires complete variant HTML when reference images are attached", () => {

@@ -621,7 +621,19 @@
       "checksum": null
     }
   ],
+  "framework_cache": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "identity_links": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
+  "identity_rekeys": [
     {
       "name": "baseline",
       "checksum": null
@@ -645,6 +657,16 @@
     {
       "name": "identity-sso-timestamps-bigint",
       "checksum": "a17c0175452484cc"
+    }
+  ],
+  "identity_subjects": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "backfill-user-secrets",
+      "checksum": null
     }
   ],
   "integration_campaigns": [
@@ -1174,6 +1196,10 @@
     },
     {
       "name": "sandbox-executions-origin-caller",
+      "checksum": null
+    },
+    {
+      "name": "sandbox-executions-credential-policy",
       "checksum": null
     }
   ],

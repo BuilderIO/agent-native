@@ -1,3 +1,4 @@
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   FONT_FAMILY_OPTIONS,
@@ -496,6 +497,7 @@ export function SlideContextToolbar({
             ? "image"
             : "shape";
   const showGroupControls = hasMultiObjectSelection || canGroup || canUngroup;
+  const desktopHostChat = useHostChat() === "desktop";
   const quickPicks: {
     pick: ContextToolbarQuickPick;
     label: string;
@@ -538,6 +540,10 @@ export function SlideContextToolbar({
             },
           ]
         : [];
+  // Without quick picks the button only opens the local panel, which Desktop replaces.
+  const showAgentControl =
+    Boolean(kind && onOpenAgent) &&
+    (!desktopHostChat || (quickPicks.length > 0 && Boolean(onAgentQuickPick)));
 
   const opacityControl = snapshot && (
     <OpacityScrub
@@ -1460,7 +1466,7 @@ export function SlideContextToolbar({
             <IconMessageCircle className="size-4" />
           </ToolbarButton>
         )}
-        {kind && onOpenAgent && (
+        {showAgentControl && onOpenAgent && (
           <>
             <Divider />
             {quickPicks.length > 0 && onAgentQuickPick ? (

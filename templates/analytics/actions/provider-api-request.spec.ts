@@ -61,6 +61,8 @@ describe("provider API escape hatch", () => {
       userEmail: "ada@example.com",
       orgId: "org-1",
     });
+    // provider-api-request is privileged: it runs only for a signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "ada@example.com");
     isBlockedExtensionUrlWithDns.mockResolvedValue(false);
     createSsrfSafeDispatcher.mockResolvedValue(null);
     resolveCredential.mockResolvedValue(null);

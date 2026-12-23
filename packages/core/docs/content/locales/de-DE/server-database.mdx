@@ -374,6 +374,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## Abbruch von Datenbankoperationen {#cancellation}
+
+Wird eine Action abgebrochen, verhindern `getDb()` und `getDbExec()` den Start neuer gewöhnlicher Statements, bevor der Treiber sie annimmt. Ein Statement, das der Treiber bereits angenommen hat, wird durch diese Schutzprüfung nicht unterbrochen und kann noch abgeschlossen werden.
+
+Drizzle-Statements, die in einer Transaktionswarteschlange warten, werden nach dem Erwerb der Warteschlange erneut geprüft. Wurde die Action während des Wartens abgebrochen, starten sie daher nicht. Transaktionen schlagen beim nächsten geschützten Statement oder vor dem Commit fehl. Der Treiber kann eine Transaktion zurückrollen, deren Callback fehlschlägt; ein Abbruch garantiert jedoch nicht, dass bereits bestätigte Arbeit rückgängig gemacht wird. Notwendige Bereinigung wie Rollback und Timeout-Wiederherstellung wird weiterhin ausgeführt.
+
+Diese Garantien gelten für Framework-Datenbank-Helper, die innerhalb einer Action aufgerufen werden. Direkter Treiberzugriff und Arbeit außerhalb des Action-Kontexts sind nicht abgedeckt. Verwenden Sie für benutzerdefinierte Seiteneffekte außerhalb der Datenbank `throwIfActionAborted(ctx)` aus `@agent-native/core/action`; siehe [Run-Kontext](/docs/actions-run-context#cancellation).
+
 ## Daten auf Benutzer beschränken {#scoping}
 
 Alle Lese- und Schreibvorgänge gegen benutzerorientierte Tabellen müssen auf den authentifizierten Benutzer eingegrenzt werden. Das Framework bietet zwei Muster, je nachdem, ob die Daten privat oder teilbar sind.

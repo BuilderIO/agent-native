@@ -16,16 +16,34 @@ import { itemAt } from "./item-at.js";
 export interface PendingChange {
   frameId: string;
   nodeId: string;
-  anchor: SourceAnchor;
+  // Absent when neither the element nor any ancestor has a source location: the edit is real but Build can't be pointed at it.
+  anchor?: SourceAnchor;
+  // The anchor belongs to an enclosing element, so it can point Build at the edit but must not be used to find or redo the edit itself.
+  inherited?: true;
   property: string;
   before: string;
   after: string;
   scope: "all-copies" | { copyIndex: number };
   placedAfter?: SourceAnchor;
   lookalikes?: number;
+  fromData?: boolean;
 }
 
+export type AnchoredChange = PendingChange & { anchor: SourceAnchor };
+
+export const isAnchored = (change: PendingChange): change is AnchoredChange =>
+  change.anchor !== undefined;
+
+export const MAX_CHANGES_PER_BUILD = 200;
+
+export const changeKey = (
+  change: Pick<PendingChange, "frameId" | "nodeId" | "property" | "after">,
+): string =>
+  `${change.frameId}|${change.nodeId}|${change.property}|${change.after}`;
+
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+// Mirrors app/components/design/bridge/data-bound-text.ts; shared code can't import the bridge module.
+const TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
 export const VARIANT_ATTRIBUTE = "data-variant";
 const NOT_CONTENT_TAGS = new Set([
   "script",
@@ -94,12 +112,15 @@ export function diffFrameAgainstCapture(
   const changes: PendingChange[] = [];
   const emit = (
     nodeId: string,
-    anchor: SourceAnchor,
+    anchor: SourceAnchor | undefined,
     property: string,
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
-    extra?: Pick<PendingChange, "placedAfter" | "lookalikes">,
+    extra?: Pick<
+      PendingChange,
+      "placedAfter" | "lookalikes" | "fromData" | "inherited"
+    >,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -112,24 +133,42 @@ export function diffFrameAgainstCapture(
       ...extra,
     });
 
-  const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
-    const anchor = elements.get(id)?.anchor;
-    if (!anchor) return;
-    const copies = nodeIdsAtAnchor(capture.elements, anchor);
+  const compare = (
+    base: Tree.Element,
+    current: Tree.Element,
+    id: string,
+    inherited: SourceAnchor | undefined,
+  ) => {
+    const own = elements.get(id)?.anchor;
+    // Shared components (Button, Badge, Input) carry no source anchor of their own; the nearest ancestor's location still tells Build where to look.
+    const anchor = own ?? inherited;
+    const copies = own ? nodeIdsAtAnchor(capture.elements, own) : [id];
     const copyIndex =
       attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true" &&
       copies.length > 1
         ? copies.indexOf(id)
         : -1;
     const scope = copyIndex === -1 ? "all-copies" : { copyIndex };
+    const borrowed = own ? undefined : ({ inherited: true } as const);
     const textBefore = ownText(base);
     const textAfter = ownText(current);
+    const fromData = attribute(base, TEXT_FROM_DATA_ATTRIBUTE) !== undefined;
     if (textBefore !== textAfter)
-      emit(id, anchor, "text", textBefore, textAfter, scope);
+      emit(
+        id,
+        anchor,
+        "text",
+        textBefore,
+        textAfter,
+        fromData && copies.length > 1
+          ? { copyIndex: copies.indexOf(id) }
+          : scope,
+        { ...(fromData ? { fromData: true as const } : {}), ...borrowed },
+      );
     const variantBefore = attribute(base, VARIANT_ATTRIBUTE) ?? "";
     const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
     if (variantBefore !== variantAfter) {
-      emit(id, anchor, "variant", variantBefore, variantAfter, scope);
+      emit(id, anchor, "variant", variantBefore, variantAfter, scope, borrowed);
     }
     const was = styleDeclarations(base);
     const now = styleDeclarations(current);
@@ -137,7 +176,15 @@ export function diffFrameAgainstCapture(
       const from = was.get(property);
       const to = now.get(property);
       if (from?.compared !== to?.compared) {
-        emit(id, anchor, property, from?.shown ?? "", to?.shown ?? "", scope);
+        emit(
+          id,
+          anchor,
+          property,
+          from?.shown ?? "",
+          to?.shown ?? "",
+          scope,
+          borrowed,
+        );
       }
     }
   };
@@ -162,7 +209,7 @@ export function diffFrameAgainstCapture(
       const twin = id ? baseById.get(id) : undefined;
       if (id && twin && !paired.has(twin)) {
         paired.add(twin);
-        compare(twin, kid, id);
+        compare(twin, kid, id, inherited);
         walk(twin, kid, elements.get(id)?.anchor ?? inherited);
       } else {
         unmatched.push(kid);
@@ -195,9 +242,18 @@ export function diffFrameAgainstCapture(
 
     for (const kid of baseKids) {
       const id = idOf(kid);
-      const anchor = id ? elements.get(id)?.anchor : undefined;
+      const own = id ? elements.get(id)?.anchor : undefined;
+      const anchor = own ?? inherited;
       if (id && anchor && !paired.has(kid)) {
-        emit(id, anchor, "remove", serializeOuter(kid), "");
+        emit(
+          id,
+          anchor,
+          "remove",
+          serializeOuter(kid),
+          "",
+          "all-copies",
+          own ? undefined : { inherited: true },
+        );
       }
     }
   };
@@ -359,12 +415,19 @@ function sameElement(a: Tree.Element, b: Tree.Element): boolean {
 }
 
 export function changeLanded(
-  change: Pick<PendingChange, "anchor" | "property" | "after" | "lookalikes">,
+  change: Pick<
+    PendingChange,
+    "anchor" | "inherited" | "property" | "after" | "lookalikes"
+  >,
   html: string,
   elements: Elements,
 ): boolean {
   const root = parseFragment(html);
-  const targets = nodeIdsAtAnchor(elements, change.anchor).flatMap((id) => {
+  const targets = (
+    change.anchor && !change.inherited
+      ? nodeIdsAtAnchor(elements, change.anchor)
+      : []
+  ).flatMap((id) => {
     const found = findById(root, id);
     return found ? [found] : [];
   });
@@ -402,6 +465,7 @@ function reinsertAdded(
   const root = parseFragment(html, { sourceCodeLocationInfo: true });
   const inserts: Array<[number, string]> = [];
   let parents = 0;
+  if (!change.anchor) return null;
   for (const [copy, id] of nodeIdsAtAnchor(elements, change.anchor).entries()) {
     const parent = findById(root, id);
     const location = parent?.sourceCodeLocation;
@@ -438,12 +502,17 @@ function reinsertAdded(
 
 export function reapplyChange(
   html: string,
-  change: Pick<PendingChange, "anchor" | "property" | "after" | "placedAfter">,
+  change: Pick<
+    PendingChange,
+    "anchor" | "inherited" | "property" | "after" | "placedAfter"
+  >,
   elements: Elements,
 ): string | null {
+  if (change.inherited) return null;
   if (change.property === "add") return reinsertAdded(html, change, elements);
   let content = html;
   let applied = false;
+  if (!change.anchor) return null;
   for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
     const target = { selector: selectorFor(id) };
     const intent: EditIntent =

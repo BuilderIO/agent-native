@@ -1,0 +1,102 @@
+---
+title: "コーディング エージェント用のスキル"
+description: "スキルを使うと、Claude Code や Codex などのコーディング エージェントが、自分用のアプリのコピーで Mod を試せます。"
+---
+
+# コーディング エージェント用のスキル {#skills-for-your-coding-agent}
+
+スキルとは、タスクの進め方をコーディング エージェントに伝える一連の指示です。
+
+`an-mod` スキルは自分用のアプリのコピーをダウンロードし、[Mod](/apps/mods/) を追加してアプリを開きます。Mod とは、新しい操作ボタンの追加など、アプリに加える変更のことです。Excalidraw で Paste table を試して、貼り付けたセルを編集可能な表に変えてみましょう。
+
+## スキルをインストールする {#skills}
+
+[Node.js](https://nodejs.org/) 22.18 以降と [Git](https://git-scm.com/) がインストールされ、Git に名前とメールアドレスが設定されているか、エージェントに確認を依頼します。
+
+エージェントとチャットするフォルダーを選びます。新しく作った空のフォルダーでもかまいません。そのフォルダーでターミナルを開き、次のいずれかのコマンドを実行するか、エージェントに実行を依頼します。`an-mod` のインストールを求められたら **Enter** を押します。
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+他のエージェントを使う場合は `npx an-mod@latest skills install` を実行します。**Space** でエージェントを選択し、**Enter** で確定します。**Project**、**Yes** の順に選びます。**find-skills** はスキップできます。
+
+これで `.claude/skills/`（Claude Code）または `.agents/skills/`（Codex）に 5 つのスキルが追加されます。名前がドットで始まるフォルダーは Finder に表示されないので、エージェントにスキルが入っているか確認してもらいます。アプリのダウンロードは後で行います。
+
+## Paste table を試す {#try-paste-table}
+
+同じフォルダーで新しいチャットを開始します。Claude Code では次のように入力します。
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+Codex など他のエージェントでは、次のように依頼してみてください。
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+エージェントが変更内容を確認します。Excalidraw をどこで実行するか聞かれたら、新しいコピーを選びます。既定のフォルダーは `~/.agent-native/apps/excalidraw` です。`~` はホームフォルダーを表します。
+
+エージェントが Mod を追加し、自分用のコピーを開きます。お使いのコンピューターでコードが実行されるので、信頼できるアプリと Mod を選んでください。
+
+次の 2 行をコピーしてキャンバスに貼り付け、**Table** を選びます。セルをダブルクリックしてから **Enter** を押すと編集できます。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+他の Mod を試すには、アプリ名を伝えてエージェントに Mod を探してもらいます。次に、上の例と同じように `/an-mod` の後にアプリ、Mod の順で指定します。
+
+## 自分用のコピーをもう一度開く {#open-your-copy-again}
+
+使い終わったら、エージェントに Excalidraw の停止を依頼します。次に使うときは、同じフォルダーでチャットを開始し、次のメッセージを送ります。
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+Mac では、[Dock にアイコンを追加する](/docs/mod-cli-install/#dock)よう依頼することもできます。
+
+## 変更を取り消す {#undo-the-change}
+
+`an-mod-add` スキルは Mod の追加だけでなく削除もできます。アプリは残ります。
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### すべて削除する {#remove-everything}
+
+1. エージェントに Excalidraw を停止して自分用のコピーを削除するよう依頼します。コードに加えた変更も削除されます。
+2. 上記のスキル用フォルダーから、`an-mod`、`an-install`、`an-mod-search`、`an-mod-add`、`an-mod-publish` の各フォルダーを削除します。
+
+## その他のスキル {#other-skills}
+
+スキル名を指定してエージェントに使用を依頼します。各リンク先にはスキルが実行するコマンドが載っています。自分で入力する必要はありません。
+
+- [`an-install`](/docs/mod-cli-install/) は編集可能なアプリのコピーを用意します。
+- [`an-mod-search`](/docs/mod-cli-stack/#target) はアプリに合う Mod を探します。
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) は既存のコピーに Mod を追加したり、そこから削除したりします。
+- [`an-mod-publish`](/docs/mod-cli-publish/) は編集内容を Mod としてパッケージ化し、GitHub 上の公開先を表示します。アップロードする前に必ず許可を求めるようエージェントに指示します。
+
+## うまくいかないときは {#if-something-goes-wrong}
+
+- `command not found: npx` npx が付属する [Node.js](https://nodejs.org/) をインストールし、ターミナルを開き直します。
+- `Multiple installs of excalidraw` コピーとそれぞれのフォルダーを一覧表示するようエージェントに依頼し、どのコピーを使うか伝えます。
+- エージェントがスキルを認識しない場合は、スキルをインストールしたフォルダーで新しいチャットを開始します。
+- アプリが起動しても表示されない場合は、エージェントにローカルアドレスを聞き、ブラウザーで開きます。
+- Mod を追加できない場合は、何が失敗したか、コピーに変更が加わったかをエージェントに聞きます。[自分でコマンドを実行する](/docs/mod-cli/)こともできます。

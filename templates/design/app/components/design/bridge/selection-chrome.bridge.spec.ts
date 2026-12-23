@@ -2,6 +2,7 @@ import { chromium, type Browser } from "@playwright/test";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+import { isElementInfoPayload } from "../design-canvas/element-payload";
 import { mixedElementFromSelection } from "../edit-panel/selection-helpers";
 import type { ElementInfo } from "../types";
 
@@ -191,6 +192,66 @@ describe("editor chrome selection overlays", () => {
     await browser.close();
   }, 60_000);
 
+  it("emits selectable and measurable styles without undefined entries", async () => {
+    const page = await browser.newPage();
+    try {
+      await page.setContent(FIXTURE);
+      await page.evaluate(() => {
+        const testWindow = window as GradientSelectionWindow;
+        testWindow.__gradientSelections = [];
+        testWindow.__gradientMeasurements = [];
+        window.addEventListener("message", (event) => {
+          if (event.data?.type === "element-select" && event.data.payload)
+            testWindow.__gradientSelections?.push(event.data);
+          if (
+            event.data?.type === "agent-native:selection-measured" &&
+            event.data.payload
+          )
+            testWindow.__gradientMeasurements?.push(event.data);
+        });
+      });
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await select(page, "#child");
+      await page.waitForFunction(
+        () => (window as GradientSelectionWindow).__gradientSelections?.length,
+      );
+      await page.evaluate(() =>
+        window.postMessage(
+          {
+            type: "agent-native:measure-selection",
+            screenId: "selection-chrome",
+            correlationId: "validation",
+            selector: "#child",
+          },
+          "*",
+        ),
+      );
+      await page.waitForFunction(
+        () =>
+          (window as GradientSelectionWindow).__gradientMeasurements?.length,
+      );
+      const payloads = await page.evaluate(() => {
+        const testWindow = window as GradientSelectionWindow;
+        const selection = testWindow.__gradientSelections?.[0];
+        const measurement = testWindow.__gradientMeasurements?.[0];
+        if (!selection || !measurement)
+          throw new Error("Missing bridge payload");
+        return [selection.payload, measurement.payload];
+      });
+      for (const payload of payloads) {
+        expect(payload.sourceId).toBe("child");
+        expect(payload.computedStyles.width).toBe("80px");
+        expect(isElementInfoPayload(payload)).toBe(true);
+        expect(
+          Object.values(payload.computedStyles).every(
+            (value) => typeof value === "string",
+          ),
+        ).toBe(true);
+      }
+    } finally {
+      await page.close();
+    }
+  });
   it.each([
     {
       name: "image Layer",
@@ -712,19 +773,14 @@ describe("editor chrome selection overlays", () => {
           .locator('[data-agent-native-edit-overlay="selection"]')
           .evaluate((element) => (element as HTMLElement).style.display),
       ).toBe("block");
+      // oracle-change: Corner handles are square 8px marks painted as shadows centred on the 1px stroke.
       expect(
         await page
-          .locator('[data-agent-native-edit-handle="nw"] > span')
-          .evaluate((element) => {
-            const rect = element.getBoundingClientRect();
-            const style = window.getComputedStyle(element);
-            return {
-              width: rect.width,
-              height: rect.height,
-              borderRadius: style.borderRadius,
-            };
-          }),
-      ).toEqual({ width: 7, height: 7, borderRadius: "2px" });
+          .locator('[data-agent-native-corner-mark="nw"]')
+          .evaluate((element) => window.getComputedStyle(element).boxShadow),
+      ).toMatch(
+        /^rgb\(255, 255, 255\) 0\.5px 0\.5px 0px 3px, rgb\([^)]*\) 0\.5px 0\.5px 0px 4px$/,
+      );
 
       await select(page, "#child");
       expect(

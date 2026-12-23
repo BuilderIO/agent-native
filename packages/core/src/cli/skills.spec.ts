@@ -1736,6 +1736,15 @@ describe("agent-native skills", () => {
     expect(result.id).toBe("design");
     expect(result.skillNames).toEqual(["design-exploration"]);
     const skillDir = path.join(root, ".agents", "skills", "design-exploration");
+    const guide = fs.readFileSync(path.join(skillDir, "SKILL.md"), "utf8");
+    for (const name of [
+      "start-design-task",
+      "get-design-style",
+      "take-design-screenshot",
+      "targetNodeIds",
+    ]) {
+      expect(guide).toContain(name);
+    }
     expect(result.written).toContain(skillDir);
     expect(fs.existsSync(path.join(skillDir, "SKILL.md"))).toBe(true);
     expect(result.mcpUrl).toBe("https://design.agent-native.com/mcp");

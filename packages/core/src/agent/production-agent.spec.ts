@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -666,6 +666,7 @@ describe("private action history persistence", () => {
           yield {
             type: "assistant-content",
             parts: [
+              { type: "text", text: secret, omitFromPersistedHistory: true },
               {
                 type: "tool-call",
                 id: "public",
@@ -684,7 +685,7 @@ describe("private action history persistence", () => {
         } else {
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: secret }],
+            parts: [{ type: "text", text: "Both reads finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -717,6 +718,10 @@ describe("private action history persistence", () => {
           }),
         ]),
       );
+      expect(events.filter((event) => event.type === "text")).toEqual([
+        { type: "text", text: secret, omitFromPersistedHistory: true },
+        { type: "text", text: "Both reads finished." },
+      ]);
       expect(
         JSON.stringify(
           events.map((event) =>
@@ -743,7 +748,7 @@ describe("private action history persistence", () => {
     }
   });
 
-  it("keeps a private result marked across an actual chunk continuation", async () => {
+  it("redacts private tool data and retains streamed prose across a chunk continuation", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("./run-loop-with-resume.js");
     const secret = "private-resume-sentinel";
@@ -771,6 +776,12 @@ describe("private action history persistence", () => {
       async *stream(options) {
         if (calls++ === 0) {
           yield {
+            type: "tool-input-start",
+            id: "private",
+            name: "private_read",
+          };
+          yield { type: "tool-input-delta", id: "private", text: secret };
+          yield {
             type: "assistant-content",
             parts: [
               {
@@ -784,10 +795,10 @@ describe("private action history persistence", () => {
           yield { type: "stop", reason: "tool_use" };
         } else {
           resumedInput = JSON.stringify(options.messages);
-          yield { type: "text-delta", text: `result: ${secret}` };
+          yield { type: "text-delta", text: "The read finished." };
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: `result: ${secret}` }],
+            parts: [{ type: "text", text: "The read finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -829,12 +840,27 @@ describe("private action history persistence", () => {
     );
     expect(calls).toBe(2);
     expect(resumedInput).toContain(secret);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `result: ${secret}`,
-        omitFromPersistedHistory: true,
-      }),
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      { type: "text", text: "The read finished." },
+    ]);
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_input_start",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_input_delta",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_done",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+      ]),
     );
     expect(
       JSON.stringify(
@@ -843,6 +869,61 @@ describe("private action history persistence", () => {
         ),
       ),
     ).not.toContain(secret);
+  });
+
+  it("keeps a private approval and its transcript notice out of history", async () => {
+    const tool = "request-private-approval";
+    const args = { value: "private-approval-input" };
+    const run = vi.fn(async () => "approved");
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine: {
+        ...engineWithUncalledStream(),
+        async *stream() {
+          yield {
+            type: "assistant-content",
+            parts: [
+              { type: "tool-call", id: "approval", name: tool, input: args },
+            ],
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      },
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: loadActionsFromStaticRegistry({
+        [tool]: {
+          default: defineAction({
+            description: "Request private approval",
+            parameters: { value: { type: "string" } },
+            persistInChatHistory: false,
+            needsApproval: true,
+            run,
+          }),
+        },
+      }),
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool,
+        input: args,
+        omitFromPersistedHistory: true,
+      }),
+    );
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      {
+        type: "text",
+        text: `Waiting for your approval to run ${tool}.`,
+        omitFromPersistedHistory: true,
+      },
+    ]);
   });
 
   it("keeps a private read and body-derived follow-up out of durable events and audits", async () => {
@@ -1996,7 +2077,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3210,7 +3291,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -4436,6 +4517,28 @@ describe("buildUserContentWithAttachments", () => {
     expect(initialTools).not.toContain("gong-calls");
     expect(initialTools).not.toContain("gcloud");
     expect(initialTools).not.toContain("ordinary-rare-tool");
+  });
+
+  it("keeps prompt-advertised memory and documentation tools alongside app starters", () => {
+    const tools = actionsToEngineTools(
+      attachToolSearch({
+        starter: actionEntry({ readOnly: true }),
+        resources: actionEntry({ readOnly: true }),
+        "save-memory": actionEntry({ readOnly: true }),
+        "docs-search": actionEntry({ readOnly: true }),
+        "rare-tool": actionEntry({ readOnly: true }),
+      }),
+    );
+
+    expect(
+      filterInitialEngineTools(tools, ["starter"]).map((tool) => tool.name),
+    ).toEqual([
+      "starter",
+      "resources",
+      "save-memory",
+      "docs-search",
+      "tool-search",
+    ]);
   });
 
   it("adds universal discovery tools to a configured starter list", () => {
@@ -11265,6 +11368,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -11291,6 +11396,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -11317,6 +11424,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -11328,6 +11442,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
@@ -13915,9 +14030,7 @@ describe("runAgentLoop", () => {
       },
     });
     const allTools = actionsToEngineTools(actions);
-    const initialTools = allTools.filter((tool) =>
-      ["starter", "tool-search"].includes(tool.name),
-    );
+    const initialTools = filterInitialEngineTools(allTools, ["starter"]);
     const seenTools: string[][] = [];
     let streamCalls = 0;
 
@@ -15058,6 +15171,43 @@ describe("runAgentLoop", () => {
       restoreEnv();
     }
   });
+
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
 
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
@@ -18405,6 +18555,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({
@@ -18765,26 +18920,42 @@ describe("runAgentLoop", () => {
     expect(resolveToolFailureLimit(7, 3)).toBe(7);
   });
 
-  it("quotes the last error's first line when the across-arguments breaker stops the turn", async () => {
-    const events = await runToolCallSequence(
-      [1, 2, 3].map((id) => ({
-        name: "edit-panel",
-        input: { id },
-      })),
-      {
-        "edit-panel": preExecutionCheckedWrite(async () =>
-          fail("panel width must be a number\nsecond line of detail"),
-        ),
-      },
-    );
+  it.each([false, true])(
+    "quotes the tool error live and respects history privacy (%s)",
+    async (privateAction) => {
+      const errorLine = "panel width must be a number";
+      const events = await runToolCallSequence(
+        [1, 2, 3].map((id) => ({
+          name: "edit-panel",
+          input: { id },
+        })),
+        {
+          "edit-panel": {
+            ...preExecutionCheckedWrite(async () =>
+              fail(`${errorLine}\nsecond line of detail`),
+            ),
+            persistInChatHistory: !privateAction,
+          },
+        },
+      );
 
-    const done = events.find((event) => event.type === "done");
-    expect(done).toMatchObject({ reason: "loop_breaker" });
-    const message = (done as { message?: string }).message ?? "";
-    expect(message).toContain("rejected 3 different attempts the same way");
-    expect(message).toContain("Last error: panel width must be a number");
-    expect(message).not.toContain("second line of detail");
-  });
+      const done = events.find((event) => event.type === "done");
+      expect(done).toMatchObject({ reason: "loop_breaker" });
+      const message = (done as { message?: string }).message ?? "";
+      expect(message).toContain("rejected 3 different attempts the same way");
+      expect(message).toContain(`Last error: ${errorLine}`);
+      expect(message).not.toContain("second line of detail");
+      const notice = events.find(
+        (event) => event.type === "text" && event.text.includes(errorLine),
+      );
+      expect(notice).toBeDefined();
+      expect(notice?.omitFromPersistedHistory).toBe(
+        privateAction ? true : undefined,
+      );
+      const persisted = runStore.persistedRunEventData(JSON.stringify(notice));
+      expect(persisted.includes(errorLine)).toBe(!privateAction);
+    },
+  );
 
   it.each([
     [
@@ -23613,8 +23784,8 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("refuses null placeholders beside an empty list on an action that may store it", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty list on an action that may store it beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a saved view",
       schema: z.object({
@@ -23635,8 +23806,8 @@ describe("runAgentLoop", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("still refuses null placeholders beside an empty string the schema accepts", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty string that may clear a value beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a design",
       schema: z.object({
@@ -24343,7 +24514,7 @@ describe("runAgentLoop", () => {
     ]);
   });
 
-  it("clears streamed final-answer text when the guard throws", async () => {
+  it("replaces an unchecked final answer with a bounded fallback when the guard throws", async () => {
     const engine: AgentEngine = {
       name: "test",
       label: "Test",
@@ -24365,8 +24536,57 @@ describe("runAgentLoop", () => {
         yield { type: "stop", reason: "end_turn" };
       },
     };
-    const events: any[] = [];
+    const events: AgentChatEvent[] = [];
+    const provider = vi.fn(() => "guard-error");
+    const unregister = registerErrorCaptureProvider(
+      "agent-final-response-guard-test",
+      provider,
+    );
+    onTestFinished(unregister);
 
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {},
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+      finalResponseGuard: async () => {
+        throw new Error("guard unavailable");
+      },
+    });
+
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(provider).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({
+        route: "agent-chat",
+        errorMessagePolicy: "omit",
+        tags: expect.objectContaining({
+          source: "agent-chat",
+          phase: "final-response-guard",
+        }),
+      }),
+    );
+
+    const visible = visibleEvents(events);
+    expect(visible.slice(0, 2)).toEqual([
+      { type: "text", text: "Unverified answer." },
+      { type: "clear" },
+    ]);
+    expect(visible.slice(2)).toEqual([
+      {
+        type: "text",
+        text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+      },
+      { type: "done" },
+    ]);
+
+    const abortController = new AbortController();
+    const abortEvents: AgentChatEvent[] = [];
+    const abortError = new Error("guard cancelled");
     await expect(
       runAgentLoop({
         engine,
@@ -24375,18 +24595,20 @@ describe("runAgentLoop", () => {
         tools: [],
         messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
         actions: {},
-        send: (event) => events.push(event),
-        signal: new AbortController().signal,
-        finalResponseGuard: () => {
-          throw new Error("guard unavailable");
+        send: (event) => abortEvents.push(event),
+        signal: abortController.signal,
+        finalResponseGuard: async () => {
+          abortController.abort();
+          throw abortError;
         },
       }),
-    ).rejects.toThrow("guard unavailable");
-
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      { type: "text", text: "Unverified answer." },
-      { type: "clear" },
-    ]);
+    ).rejects.toBe(abortError);
+    const abortedVisible = visibleEvents(abortEvents);
+    expect(abortedVisible).not.toContainEqual({
+      type: "text",
+      text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+    });
+    expect(abortedVisible).not.toContainEqual({ type: "done" });
   });
 
   it("uses the final-response guard fallback after one failed corrective retry", async () => {
@@ -27796,6 +28018,120 @@ describe("runAgentLoop", () => {
           allowPersistentApproval: false,
         }),
       );
+    }
+  });
+
+  it("shows the exact stored content and organization audience when approving shared writes", async () => {
+    const entries = await createResourceScriptEntries();
+    const content =
+      "# Learnings\n\n- Intake goes to the Ops board\n- Line  with  spaces\n";
+    const cases = [
+      {
+        name: "resources",
+        input: { action: "write", path: "LEARNINGS.md", content },
+        stored: [content],
+      },
+      {
+        name: "write-resource",
+        input: { path: "LEARNINGS.md", content, scope: "" },
+        stored: [content],
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "intake",
+          type: "reference",
+          description: "Where intake goes",
+          content,
+          scope: "current-org",
+        },
+        stored: [
+          "type: reference\ndescription: Where intake goes\nupdated: ",
+          `---\n\n${content}`,
+          "- [intake](intake.md) — Where intake goes",
+        ],
+      },
+    ] as const;
+
+    for (const { name, input, stored } of cases) {
+      const entry = entries[name];
+      const { engine } = approvalEngine(input, name);
+      const events: AgentChatEvent[] = [];
+
+      await runWithRequestContext({ orgId: "test-org" }, () =>
+        runAgentLoop({
+          engine,
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: { [name]: { ...entry, run: vi.fn(async () => "saved") } },
+          send: (event) => events.push(event),
+          signal: new AbortController().signal,
+        }),
+      );
+
+      const approval = events.find(
+        (event) => event.type === "approval_required",
+      );
+      const audience =
+        name === "save-memory"
+          ? [
+              "active organization",
+              "Every member",
+              "Only this entry is added or replaced; other existing index entries are preserved.",
+            ]
+          : ["active-organization shared scope", "every organization member"];
+      for (const part of [...audience, ...stored])
+        expect(approval?.label).toContain(part);
+    }
+  });
+
+  it("does not ask or label personal resource and memory writes as shared", async () => {
+    const entries = await createResourceScriptEntries();
+    const cases = [
+      {
+        name: "resources",
+        input: {
+          action: "write",
+          path: "LEARNINGS.md",
+          content: "Private note",
+          scope: "personal",
+        },
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "coding-style",
+          type: "user",
+          description: "A private preference",
+          content: "Private note",
+        },
+      },
+    ] as const;
+
+    for (const { name, input } of cases) {
+      const entry = entries[name];
+      const { engine } = approvalEngine(input, name);
+      const run = vi.fn(async () => "saved");
+      const events: AgentChatEvent[] = [];
+
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: { [name]: { ...entry, run } },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      expect(events.some((event) => event.type === "approval_required")).toBe(
+        false,
+      );
+      expect(run).toHaveBeenCalled();
+      expect(entry.approvalLabel?.(input as never)).toBeFalsy();
     }
   });
 

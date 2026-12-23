@@ -1982,6 +1982,59 @@ describe("processAgentTeamRun (durable serverless execution)", () => {
     expect(actionsToEngineToolsMock).toHaveBeenCalledWith({});
   }, 20_000);
 
+  it("requeues a transient credential lookup before starting any work", async () => {
+    const taskId = "owner-lookup-retry";
+    await seedTask(taskId);
+    const unavailable = Object.assign(new Error("temporarily unavailable"), {
+      errorCode: "credential_store_unavailable",
+      retryable: true,
+    });
+    await expect(
+      processAgentTeamRun({
+        taskId,
+        resolveConfig: async () => {
+          throw unavailable;
+        },
+      }),
+    ).rejects.toBe(unavailable);
+    expect(await queue.getAgentTeamRunDispatchState(taskId)).toMatchObject({
+      status: "queued",
+      attempts: 1,
+      continuationCount: 0,
+    });
+    expect(appState.get(`agent-task:${taskId}`).status).toBe("running");
+    expect(runAgentLoopMock).not.toHaveBeenCalled();
+
+    await processAgentTeamRun({
+      taskId,
+      resolveConfig: async () => resolveConfig(),
+    });
+    expect(runAgentLoopMock).toHaveBeenCalledOnce();
+  });
+
+  it("stops requeueing when the credential store stays unavailable", async () => {
+    const taskId = "owner-lookup-exhausted";
+    await seedTask(taskId);
+    const unavailable = Object.assign(new Error("temporarily unavailable"), {
+      errorCode: "credential_store_unavailable",
+      retryable: true,
+    });
+    const attempt = () =>
+      processAgentTeamRun({
+        taskId,
+        resolveConfig: async () => {
+          throw unavailable;
+        },
+      });
+    await expect(attempt()).rejects.toBe(unavailable);
+    await expect(attempt()).rejects.toBe(unavailable);
+    await expect(attempt()).resolves.toEqual({
+      ok: false,
+      skipped: "config-failed",
+    });
+    expect(runAgentLoopMock).not.toHaveBeenCalled();
+  });
+
   it("fails closed if a persisted sub-agent action no longer exists", async () => {
     await seedTask("missing-surface", undefined, ["removed"]);
 

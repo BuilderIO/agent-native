@@ -10,6 +10,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import en from "@/i18n/en-US";
+import { promptUploadHttpError } from "@/lib/prompt-file-uploads";
 
 const translate = (key: string) =>
   (key
@@ -296,6 +297,33 @@ describe("home deck import", () => {
       );
     },
   );
+  it("identifies a file rejected for its contents without retrying unchanged bytes", async () => {
+    const file = new File(["not a PDF"], "outline.pdf", {
+      type: "application/pdf",
+    });
+    const onImport = vi
+      .fn()
+      .mockRejectedValueOnce(promptUploadHttpError(415, file.name))
+      .mockResolvedValue(true);
+    render(<Harness onImport={onImport} />);
+    selectFile(file);
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      `outline.pdf: ${translate("home.importMenu.unsupportedFileType")}`,
+    );
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(importButton()));
+    fireEvent.click(importButton());
+    const replacement = new File(["%PDF-1.7"], "outline.pdf", {
+      type: "application/pdf",
+    });
+    selectFile(replacement);
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(onImport).toHaveBeenLastCalledWith({
+      kind: "pdf",
+      files: [replacement],
+    });
+  });
   it("uses generic storage guidance for storage HTTP failures", async () => {
     render(
       <Harness

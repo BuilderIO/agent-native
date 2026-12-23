@@ -36,6 +36,7 @@ import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
 import {
   createDesignAppProject,
   sendPendingFirstPrompt,
+  surfaceFirstPrompt,
 } from "./create-design-app-project.js";
 
 const app = {
@@ -84,5 +85,15 @@ describe("createDesignAppProject", () => {
       status: "not-configured",
       cta: { kind: "connect-builder" },
     });
+  });
+});
+
+describe("surfaceFirstPrompt", () => {
+  it("hands the first prompt over once", async () => {
+    mocks.data = writeFusionApp({}, app);
+    expect(await surfaceFirstPrompt("d1", "Build a todo app")).toBe(
+      "Build a todo app",
+    );
+    expect(await surfaceFirstPrompt("d1", "Build a todo app")).toBeNull();
   });
 });

@@ -5,10 +5,12 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import {
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
   isPromptUploadStorageStatusError,
+  isPromptUploadUnsupportedFileTypeError,
 } from "@/lib/prompt-file-uploads";
 
 import { MAX_REFERENCE_FILE_BYTES } from "../../../shared/upload-types";
@@ -102,9 +104,15 @@ export function usePromptImport({
         onSuccess?.();
         return true;
       } catch (cause) {
+        if (isPromptUploadUnsupportedFileTypeError(cause)) {
+          setRetrySelection(undefined);
+          return fail(t("home.importMenu.unsupportedFileType"), cause);
+        }
         if (isPromptUploadLimitError(cause)) {
           return fail(t("home.importMenu.uploadLimitExceeded"), cause);
         }
+        const storageMessage = promptStorageFailureMessage(cause, t);
+        if (storageMessage) return fail(storageMessage, cause);
         const actionMessage = actionErrorMessage(cause);
         if (actionMessage) return fail(actionMessage, cause);
         if (

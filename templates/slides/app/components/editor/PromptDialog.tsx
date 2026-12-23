@@ -29,11 +29,11 @@ import {
 import {
   deleteUploadedPromptFile,
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
   isPromptUploadStorageStatusError,
-  isPromptUploadUnsupportedFileTypeError,
   uploadPromptFiles,
   type UploadedFile,
 } from "@/lib/prompt-file-uploads";
@@ -323,25 +323,25 @@ export default function PromptPopover({
         )
           return;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
                   ? t("home.importMenu.notStarted")
                   : isPromptUploadLimitError(error)
                     ? t("home.importMenu.uploadLimitExceeded")
-                    : isPromptUploadUnsupportedFileTypeError(error)
-                      ? t("home.importMenu.unsupportedFileType")
-                      : isPromptUploadStorageStatusError(error)
-                        ? t("editorToolbar.importFailedDescription")
-                        : error instanceof Error
-                          ? error.message
-                          : t("raw.uploadAttachedFailed"),
+                    : isPromptUploadStorageStatusError(error)
+                      ? t("editorToolbar.importFailedDescription")
+                      : error instanceof Error
+                        ? error.message
+                        : t("raw.uploadAttachedFailed"),
+            t("home.importMenu.unsupportedFileType"),
           ),
         });
       });
@@ -461,25 +461,25 @@ export default function PromptPopover({
         setSubmitting(false);
         submittingRef.current = false;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
                   ? t("home.importMenu.notStarted")
                   : isPromptUploadLimitError(error)
                     ? t("home.importMenu.uploadLimitExceeded")
-                    : isPromptUploadUnsupportedFileTypeError(error)
-                      ? t("home.importMenu.unsupportedFileType")
-                      : isPromptUploadStorageStatusError(error)
-                        ? t("editorToolbar.importFailedDescription")
-                        : error instanceof Error
-                          ? error.message
-                          : t("raw.uploadAttachedFailed"),
+                    : isPromptUploadStorageStatusError(error)
+                      ? t("editorToolbar.importFailedDescription")
+                      : error instanceof Error
+                        ? error.message
+                        : t("raw.uploadAttachedFailed"),
+            t("home.importMenu.unsupportedFileType"),
           ),
         });
         throw error;

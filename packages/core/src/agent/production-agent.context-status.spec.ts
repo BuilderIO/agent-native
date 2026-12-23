@@ -82,6 +82,23 @@ vi.mock("../observability/experiments.js", async (importOriginal) => ({
   resolveActiveExperimentConfig: mockResolveActiveExperimentConfig,
 }));
 
+const contextPreloadCalls = vi.hoisted(() => [] as unknown[]);
+vi.mock("../server/agent-chat/prompt-resources.js", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("../server/agent-chat/prompt-resources.js")
+    >();
+  return {
+    ...original,
+    preloadJevContextWithStatus: (
+      options: Parameters<typeof original.preloadJevContextWithStatus>[0],
+    ) => {
+      contextPreloadCalls.push(options);
+      return original.preloadJevContextWithStatus(options);
+    },
+  };
+});
+
 const instrumented = vi.hoisted(
   () =>
     [] as Array<{
@@ -293,6 +310,79 @@ describe("reference prefetch status", () => {
     const { text } = await firstPrompt({ prepareRequest });
 
     expect(text).not.toContain("<context-note>");
+  });
+});
+
+describe("Jev context preload", () => {
+  it("ranks context for the request's owner and org, with workspace apps when call-agent exists", async () => {
+    contextPreloadCalls.length = 0;
+
+    await firstPrompt({
+      actions: {
+        "call-agent": {
+          tool: {
+            description: "Ask another app",
+            parameters: { type: "object" },
+          },
+          run: async () => "ok",
+        } as ActionEntry,
+      },
+    });
+
+    expect(contextPreloadCalls).toEqual([
+      expect.objectContaining({
+        owner: "owner@example.com",
+        orgId: null,
+        workspaceAppsEnabled: true,
+      }),
+    ]);
+  });
+
+  it.each([
+    ["failed", "failed"],
+    ["timed_out", "timed out"],
+  ] as const)(
+    "keeps an app-reported %s when automatic prefetch is off",
+    async (status, reason) => {
+      contextPreloadCalls.length = 0;
+      const { text, runContext } = await firstPrompt({
+        disableAutomaticContextPrefetch: true,
+        prepareRequest: () => ({ status }),
+      });
+      expect(contextPreloadCalls).toEqual([]);
+      expect(runContext?.contextStatus?.prefetch).toBe(status);
+      expect(text).toContain(
+        `Preloaded context was unavailable this turn (${reason})`,
+      );
+    },
+  );
+
+  it("skips automatic context collection and failure notes when disabled", async () => {
+    contextPreloadCalls.length = 0;
+    const prepareRequest = vi.fn(() => ({
+      jevPromptCandidates: [
+        {
+          id: "memory-1",
+          name: "Personal memory",
+          scope: "personal",
+          description: "Automatically collected memory.",
+          metadata: { kind: "personal-memory", scope: "personal" },
+          content: "",
+        },
+      ],
+      jevFallbackCandidateIds: ["memory-1"],
+    }));
+
+    const { text, runContext } = await firstPrompt({
+      disableAutomaticContextPrefetch: true,
+      prepareRequest,
+    });
+
+    expect(prepareRequest).toHaveBeenCalledOnce();
+    expect(contextPreloadCalls).toEqual([]);
+    expect(text).not.toContain("Preloaded context was unavailable");
+    expect(text).not.toContain("Automatically collected memory.");
+    expect(runContext?.contextStatus?.prefetch).toBeUndefined();
   });
 });
 

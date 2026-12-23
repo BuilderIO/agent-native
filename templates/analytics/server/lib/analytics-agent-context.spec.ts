@@ -1,22 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  availableEmbeddingFamilies: vi.fn(),
-  getActiveEmbeddingSet: vi.fn(),
   searchAnalyticsDictionaryCatalog: vi.fn(),
   searchAnalyticsQueryCatalog: vi.fn(),
-  embed: vi.fn(),
   loadDbtMetricCatalog: vi.fn(),
 }));
 
-vi.mock("@agent-native/core/embeddings", () => ({
-  availableEmbeddingFamilies: mocks.availableEmbeddingFamilies,
-  defaultEmbeddingFamily: (families: unknown[]) =>
-    families.length === 1 ? families[0] : null,
-}));
-vi.mock("@agent-native/creative-context/store", () => ({
-  getActiveEmbeddingSet: mocks.getActiveEmbeddingSet,
-}));
 // Only the catalog read is faked: tokenizing and ranking are the real ones, so
 // the relevance bar is tested on the terms and matches production produces.
 vi.mock("./analytics-query-catalog", async (importActual) => ({
@@ -91,15 +80,6 @@ const candidates: AnalyticsQueryCatalogCandidate[] = [
   },
 ];
 
-function vectorsFor(inputs: { text?: string }[]): number[][] {
-  return inputs.map(({ text }) =>
-    text?.includes("Monthly active users") ||
-    text?.includes("How many active users")
-      ? [1, 0]
-      : [0, 1],
-  );
-}
-
 describe("retrieveAnalyticsPromptReferences", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -115,27 +95,9 @@ describe("retrieveAnalyticsPromptReferences", () => {
       dictionarySearchStatus: "available",
       sourceIndexStatus: "available",
     });
-    mocks.availableEmbeddingFamilies.mockResolvedValue([
-      {
-        id: "builder",
-        model: "builder-multimodal-embedding",
-        version: "1",
-        dimensions: 2,
-        embed: mocks.embed,
-      },
-    ]);
-    mocks.getActiveEmbeddingSet.mockResolvedValue({
-      family: "builder",
-      model: "builder-multimodal-embedding",
-      version: "1",
-      dimensions: 2,
-    });
-    mocks.embed.mockImplementation(async (inputs: { text?: string }[]) =>
-      vectorsFor(inputs),
-    );
   });
 
-  it("uses configured embeddings to rank bounded references and keeps Jev metadata private", async () => {
+  it("hands Jev bounded references in catalog order and keeps Jev metadata private", async () => {
     const result = await retrieveAnalyticsPromptReferences({
       request: "How many active users were there last month?",
       email: "owner@example.com",
@@ -152,252 +114,35 @@ describe("retrieveAnalyticsPromptReferences", () => {
       }),
     );
     expect(mocks.searchAnalyticsQueryCatalog).not.toHaveBeenCalled();
-    expect(result.jevPromptCandidates[0]).toMatchObject({
-      id: "analytics-reference-1",
-      name: "Data dictionary: Monthly active users",
+    expect(result.jevPromptCandidates.map(({ name }) => name)).toEqual([
+      "Data dictionary: Activation by cohort",
+      "Data dictionary: Monthly active users",
+      "Data dictionary: Support ticket volume",
+    ]);
+    const monthlyActiveUsers = result.jevPromptCandidates.find(
+      ({ name }) => name === "Data dictionary: Monthly active users",
+    );
+    expect(monthlyActiveUsers).toMatchObject({
+      id: "analytics-reference-2",
       scope: "analytics-catalog",
       content: expect.stringContaining("COUNT(DISTINCT user_id)"),
     });
-    expect(result.jevPromptCandidates[0]?.description).toContain(
-      "Monthly active users",
-    );
-    expect(result.jevPromptCandidates[0]?.description).toContain(
+    expect(monthlyActiveUsers?.description).toContain(
       "Distinct users with an activity event during the month.",
     );
-    expect(result.jevPromptCandidates[0]?.description).not.toContain("SELECT");
-    expect(result.jevPromptCandidates[0]?.content).toContain(
+    expect(monthlyActiveUsers?.description).not.toContain("SELECT");
+    expect(monthlyActiveUsers?.content).toContain(
       "BigQuery GoogleSQL; use STRING, not TEXT, and avoid ILIKE.",
     );
-    expect(result.jevPromptCandidates[0]?.content).toContain(
-      "Query action: bigquery",
-    );
-    expect(
-      result.jevPromptCandidates.some((candidate) =>
-        candidate.description.includes("Activation by cohort"),
-      ),
-    ).toBe(true);
-    expect(result.jevPromptCandidates[0]?.metadata).not.toHaveProperty(
-      "private-dashboard-id",
-    );
+    expect(monthlyActiveUsers?.content).toContain("Query action: bigquery");
+    expect(monthlyActiveUsers?.metadata).toEqual({
+      kind: "analytics-reference",
+      referenceType: "data-dictionary",
+      retrievalRank: "2",
+    });
     expect(result.prefetchStatus).toBe("ok");
-    // Only the reference that clears the similarity bar may be injected unranked.
-    expect(result.jevFallbackCandidateIds).toEqual(["analytics-reference-1"]);
-    expect(mocks.embed).toHaveBeenCalledWith(
-      [{ text: "How many active users were there last month?" }],
-      "query",
-      { signal: expect.anything() },
-    );
-    const documentEmbedding = mocks.embed.mock.calls.find(
-      ([, purpose]) => purpose === "document",
-    );
-    expect(documentEmbedding?.[0]).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          text: expect.stringContaining("Monthly active users"),
-        }),
-      ]),
-    );
-    expect(JSON.stringify(documentEmbedding?.[0])).not.toContain("SELECT");
-  });
-
-  it("uses lexical relevance to break equal embedding scores", async () => {
-    const weaker = {
-      ...candidates[0]!,
-      id: "tie-weaker",
-      metric: "Tie weaker metric",
-      definition: "Unique weaker summary",
-      score: 10,
-    };
-    const stronger = {
-      ...candidates[1]!,
-      id: "tie-stronger",
-      metric: "Tie stronger metric",
-      definition: "Unique stronger summary",
-      score: 90,
-    };
-    mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-      candidates: [weaker, stronger],
-      searched: 2,
-      of: 2,
-      truncated: false,
-      nextPage: null,
-      searchedDictionaryEntryCount: 2,
-      dictionarySearchTruncated: false,
-      dictionarySearchStatus: "available",
-      sourceIndexStatus: "available",
-    });
-    mocks.embed.mockImplementation(async (inputs: { text?: string }[]) =>
-      inputs.map(() => [1, 0]),
-    );
-
-    const result = await retrieveAnalyticsPromptReferences({
-      request: "tie ranking request",
-      email: "owner@example.com",
-      orgId: null,
-    });
-
-    expect(result.jevPromptCandidates[0]?.name).toBe(
-      "Data dictionary: Tie stronger metric",
-    );
-  });
-
-  it("uses one transitive trust ordering across candidate kinds", async () => {
-    const approved: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "data-dictionary",
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      id: "approved-truth",
-      metric: "Approved truth",
-      definition: "Approved source of truth.",
-      score: 100,
-      semanticScope: "unknown",
-      approved: true,
-    };
-    const dbt: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "source-index",
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      id: "dbt-truth",
-      metric: "dbt truth",
-      definition: "Generated from a dbt model.",
-      approved: false,
-      aiGenerated: false,
-      sourceKind: "dbt",
-      score: 100,
-      semanticScope: "unknown",
-    };
-    const certifiedPanel = {
-      kind: "dashboard-panel",
-      origin: "saved-dashboard",
-      score: 100,
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      dashboardId: "dashboard-certified",
-      dashboardTitle: "Certified truth",
-      panelId: "panel-certified",
-      panelTitle: "Reference panel",
-      panelDescription: "Certified reference panel.",
-      query: "SELECT 1",
-      dashboardCertified: true,
-    } satisfies AnalyticsQueryCatalogCandidate;
-    const expectedNames = [
-      "Data dictionary: Approved truth",
-      "Certified truth: Reference panel",
-      "dbt repository index: dbt truth",
-    ];
-    const permutations = [
-      [approved, dbt, certifiedPanel],
-      [approved, certifiedPanel, dbt],
-      [dbt, approved, certifiedPanel],
-      [dbt, certifiedPanel, approved],
-      [certifiedPanel, approved, dbt],
-      [certifiedPanel, dbt, approved],
-    ];
-    mocks.embed.mockImplementation(
-      async (inputs: { text?: string }[], purpose: string) => {
-        if (purpose === "query") return inputs.map(() => [1, 0]);
-        return inputs.map(({ text }) => {
-          if (text?.includes("Approved truth")) return [0.2, Math.sqrt(0.96)];
-          if (text?.includes("dbt truth")) return [0.9, Math.sqrt(0.19)];
-          if (text?.includes("Certified truth")) return [0.5, Math.sqrt(0.75)];
-          return [0, 1];
-        });
-      },
-    );
-
-    for (const permutation of permutations) {
-      mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-        candidates: permutation,
-        searched: permutation.length,
-        of: permutation.length,
-        truncated: false,
-        nextPage: null,
-        searchedDictionaryEntryCount: permutation.length,
-        dictionarySearchTruncated: false,
-        dictionarySearchStatus: "available",
-        sourceIndexStatus: "available",
-      });
-
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "scope neutral",
-        email: "owner@example.com",
-        orgId: null,
-      });
-
-      expect(result.jevPromptCandidates.map(({ name }) => name)).toEqual(
-        expectedNames,
-      );
-    }
-  });
-
-  it("keeps generated dbt truth above an uncertified partial dashboard match", async () => {
-    const dbt: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "source-index",
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      id: "dbt-truth",
-      metric: "dbt truth",
-      definition: "Generated from a dbt model.",
-      approved: false,
-      aiGenerated: false,
-      sourceKind: "dbt",
-      score: 100,
-      semanticScope: "unknown",
-    };
-    const partialPanel = {
-      kind: "dashboard-panel",
-      origin: "saved-dashboard",
-      score: 100,
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope"],
-      dashboardId: "dashboard-unverified",
-      dashboardTitle: "Unverified dashboard",
-      panelId: "panel-partial",
-      panelTitle: "Partial reference panel",
-      panelDescription: "An unverified partial match.",
-      query: "SELECT 1",
-      dashboardCertified: false,
-    } satisfies AnalyticsQueryCatalogCandidate;
-    mocks.embed.mockImplementation(
-      async (inputs: { text?: string }[], purpose: string) => {
-        if (purpose === "query") return inputs.map(() => [1, 0]);
-        return inputs.map(({ text }) =>
-          text?.includes("dbt truth")
-            ? [0.4, Math.sqrt(0.84)]
-            : [0.99, Math.sqrt(0.0199)],
-        );
-      },
-    );
-
-    for (const permutation of [
-      [dbt, partialPanel],
-      [partialPanel, dbt],
-    ]) {
-      mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-        candidates: permutation,
-        searched: permutation.length,
-        of: permutation.length,
-        truncated: false,
-        nextPage: null,
-        searchedDictionaryEntryCount: permutation.length,
-        dictionarySearchTruncated: false,
-        dictionarySearchStatus: "available",
-        sourceIndexStatus: "available",
-      });
-
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "scope neutral",
-        email: "owner@example.com",
-        orgId: null,
-      });
-
-      expect(result.jevPromptCandidates[0]?.name).toBe(
-        "dbt repository index: dbt truth",
-      );
-    }
+    // oracle-change: the embedding rerank is gone; catalog ordering is asserted in analytics-query-catalog.spec.ts.
+    expect(result.jevFallbackCandidateIds).toEqual(["analytics-reference-2"]);
   });
 
   it("labels stale generated entries as discovery leads in the prompt", async () => {
@@ -434,9 +179,6 @@ describe("retrieveAnalyticsPromptReferences", () => {
       dictionarySearchStatus: "available",
       sourceIndexStatus: "available",
     });
-    mocks.embed.mockImplementation(async (inputs: { text?: string }[]) =>
-      inputs.map(() => [1, 0]),
-    );
 
     const result = await retrieveAnalyticsPromptReferences({
       request: "current workspace member roles",
@@ -456,137 +198,6 @@ describe("retrieveAnalyticsPromptReferences", () => {
     expect(result.jevPromptCandidates[0]?.content).toContain(
       "Unverified scope claim from stale source-index metadata",
     );
-  });
-
-  it("keeps a row-level dbt membership bridge above an approved monthly aggregate", async () => {
-    const dbtBridge: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "source-index",
-      matchedTerms: ["workspace", "membership"],
-      exactMatchedTerms: ["workspace", "membership"],
-      id: "workspace-membership-bridge",
-      metric: "Workspace membership bridge",
-      definition:
-        "One row per user-workspace membership, including the assigned role.",
-      table: "workspace_member_role_bridge",
-      columnsUsed: "user_id, workspace_id, role",
-      grain: "One row per user-workspace membership",
-      semanticScope: "membership",
-      approved: false,
-      aiGenerated: true,
-      sourceKind: "dbt",
-      score: 100,
-    };
-    const approvedMonthlyAggregate: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "data-dictionary",
-      matchedTerms: ["workspace", "membership"],
-      exactMatchedTerms: ["workspace", "membership"],
-      id: "approved-monthly-workspace-user-count",
-      metric: "Monthly workspace user count",
-      definition: "Month-end count of users by workspace.",
-      table: "workspace_user_monthly_rollup",
-      columnsUsed: "workspace_id, month, user_count",
-      grain: "One row per workspace per month",
-      semanticScope: "membership",
-      approved: true,
-      score: 100,
-    };
-    mocks.embed.mockImplementation(
-      async (inputs: { text?: string }[], purpose: string) => {
-        if (purpose === "query") return inputs.map(() => [1, 0]);
-        return inputs.map(({ text }) =>
-          text?.includes("Monthly workspace user count")
-            ? [0.99, Math.sqrt(0.0199)]
-            : [0.4, Math.sqrt(0.84)],
-        );
-      },
-    );
-
-    for (const permutation of [
-      [approvedMonthlyAggregate, dbtBridge],
-      [dbtBridge, approvedMonthlyAggregate],
-    ]) {
-      mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-        candidates: permutation,
-        searched: permutation.length,
-        of: permutation.length,
-        truncated: false,
-        nextPage: null,
-        searchedDictionaryEntryCount: permutation.length,
-        dictionarySearchTruncated: false,
-        dictionarySearchStatus: "available",
-        sourceIndexStatus: "available",
-      });
-
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "workspace membership",
-        email: "owner@example.com",
-        orgId: null,
-      });
-
-      expect(result.jevPromptCandidates[0]?.name).toBe(
-        "dbt repository index: Workspace membership bridge",
-      );
-    }
-  });
-
-  it("breaks equal-name candidate ties by stable source identity", async () => {
-    const alpha: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "data-dictionary",
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      id: "alpha-source",
-      metric: "Same-named reference",
-      definition: "Identity alpha.",
-      score: 100,
-      semanticScope: "unknown",
-    };
-    const zeta: AnalyticsQueryCatalogCandidate = {
-      kind: "data-dictionary",
-      origin: "data-dictionary",
-      matchedTerms: ["scope", "neutral"],
-      exactMatchedTerms: ["scope", "neutral"],
-      id: "zeta-source",
-      metric: "Same-named reference",
-      definition: "Identity zeta.",
-      score: 100,
-      semanticScope: "unknown",
-    };
-    mocks.embed.mockImplementation(async (inputs: { text?: string }[]) =>
-      inputs.map(() => [1, 0]),
-    );
-
-    for (const permutation of [
-      [zeta, alpha],
-      [alpha, zeta],
-    ] satisfies AnalyticsQueryCatalogCandidate[][]) {
-      mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-        candidates: permutation,
-        searched: permutation.length,
-        of: permutation.length,
-        truncated: false,
-        nextPage: null,
-        searchedDictionaryEntryCount: permutation.length,
-        dictionarySearchTruncated: false,
-        dictionarySearchStatus: "available",
-        sourceIndexStatus: "available",
-      });
-
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "scope neutral candidate order",
-        email: "owner@example.com",
-        orgId: null,
-      });
-
-      expect(result.jevPromptCandidates[0]?.content).toContain(
-        "Identity alpha.",
-      );
-      expect(result.jevPromptCandidates[1]?.content).toContain(
-        "Identity zeta.",
-      );
-    }
   });
 
   it("keeps initial prefetch dictionary-only and leaves saved query search on demand", async () => {
@@ -615,8 +226,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
     expect(mocks.searchAnalyticsQueryCatalog).not.toHaveBeenCalled();
   });
 
-  it("uses the lexical catalog order when no embedding family is connected", async () => {
-    mocks.availableEmbeddingFamilies.mockResolvedValue([]);
+  it("injects only the references that match the ask", async () => {
     mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
       candidates: [
         candidates[1],
@@ -643,16 +253,9 @@ describe("retrieveAnalyticsPromptReferences", () => {
     );
     // A reference that matched none of the request's terms is not injected.
     expect(result.jevFallbackCandidateIds).toEqual(["analytics-reference-2"]);
-    expect(mocks.embed).not.toHaveBeenCalled();
   });
 
   it("injects nothing unranked when no reference clears the relevance bar", async () => {
-    // Opposite to every document vector, whatever an earlier test cached.
-    mocks.embed.mockImplementation(
-      async (inputs: { text?: string }[], purpose: string) =>
-        inputs.map(() => (purpose === "query" ? [-1, -1] : [0, 1])),
-    );
-
     const result = await retrieveAnalyticsPromptReferences({
       request: "an unrelated request about nothing in the catalog",
       email: "owner@example.com",
@@ -663,7 +266,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
     expect(result.jevFallbackCandidateIds).toEqual([]);
   });
 
-  describe("without embeddings, over a catalog ranked by the real ranker", () => {
+  describe("over a catalog ranked by the real ranker", () => {
     const dictionaryEntries = [
       {
         id: "nrr",
@@ -706,7 +309,6 @@ describe("retrieveAnalyticsPromptReferences", () => {
       },
     ];
     async function injectedFor(request: string): Promise<string[]> {
-      mocks.availableEmbeddingFamilies.mockResolvedValue([]);
       mocks.searchAnalyticsDictionaryCatalog.mockImplementation(
         async ({ search, limit }: { search: string; limit: number }) => {
           const rankedCandidates = rankAnalyticsQueryCatalog({
@@ -947,161 +549,6 @@ describe("retrieveAnalyticsPromptReferences", () => {
     });
   });
 
-  it("returns catalog-order references when the query embedding hangs", async () => {
-    const querySignals: AbortSignal[] = [];
-    mocks.embed.mockImplementation(
-      (
-        inputs: { text?: string }[],
-        purpose: unknown,
-        options?: { signal?: AbortSignal },
-      ) => {
-        if (purpose !== "query") return Promise.resolve(vectorsFor(inputs));
-        if (options?.signal) querySignals.push(options.signal);
-        return new Promise(() => {});
-      },
-    );
-
-    const result = await retrieveAnalyticsPromptReferences({
-      request: "How many active users last month?",
-      email: "owner@example.com",
-      orgId: "org-analytics",
-      deadlineAt: Date.now() + 100,
-    });
-
-    expect(
-      result.jevPromptCandidates.map((candidate) => candidate.name),
-    ).toEqual([
-      "Data dictionary: Activation by cohort",
-      "Data dictionary: Monthly active users",
-      "Data dictionary: Support ticket volume",
-    ]);
-    expect(result.jevFallbackCandidateIds).toEqual(["analytics-reference-2"]);
-    expect(querySignals).toHaveLength(1);
-    expect(querySignals.every((signal) => signal.aborted)).toBe(true);
-  });
-
-  it("caches document vectors that arrive after the budget so the next run ranks with them", async () => {
-    const coldCandidates = [...candidates].reverse().map((candidate) => ({
-      ...candidate,
-      definition: `${"definition" in candidate ? candidate.definition : ""} (late-cache check)`,
-    }));
-    mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
-      candidates: coldCandidates,
-      searched: 3,
-      of: 3,
-      truncated: false,
-      nextPage: null,
-      searchedDictionaryEntryCount: 3,
-      dictionarySearchTruncated: false,
-      dictionarySearchStatus: "available",
-      sourceIndexStatus: "available",
-    });
-    let releaseDocuments = () => {};
-    const documentsReleased = new Promise<void>((resolve) => {
-      releaseDocuments = resolve;
-    });
-    const documentSignals: AbortSignal[] = [];
-    mocks.embed.mockImplementation(
-      async (
-        inputs: { text?: string }[],
-        purpose: unknown,
-        options?: { signal?: AbortSignal },
-      ) => {
-        if (purpose === "document") {
-          if (options?.signal) documentSignals.push(options.signal);
-          await documentsReleased;
-        }
-        return vectorsFor(inputs);
-      },
-    );
-    const request = {
-      request: "How many active users last month?",
-      email: "owner@example.com",
-      orgId: "org-analytics",
-    };
-    const firstName = (
-      result: Awaited<ReturnType<typeof retrieveAnalyticsPromptReferences>>,
-    ) => result.jevPromptCandidates.map((candidate) => candidate.name)[0];
-
-    const expired = await retrieveAnalyticsPromptReferences({
-      ...request,
-      deadlineAt: Date.now() + 50,
-    });
-    const whileEmbedding = await retrieveAnalyticsPromptReferences({
-      ...request,
-      deadlineAt: Date.now() + 50,
-    });
-    releaseDocuments();
-    const ranked = await retrieveAnalyticsPromptReferences(request);
-
-    expect(firstName(expired)).toBe("Data dictionary: Support ticket volume");
-    expect(firstName(whileEmbedding)).toBe(
-      "Data dictionary: Support ticket volume",
-    );
-    expect(firstName(ranked)).toBe("Data dictionary: Monthly active users");
-    expect(
-      mocks.embed.mock.calls.filter(([, purpose]) => purpose === "document"),
-    ).toHaveLength(1);
-    expect(documentSignals).toHaveLength(1);
-    expect(documentSignals.every((signal) => !signal.aborted)).toBe(true);
-  });
-
-  it("does not start embedding requests after catalog lookup exhausts the budget", async () => {
-    const now = vi
-      .spyOn(Date, "now")
-      .mockImplementationOnce(() => 1_000)
-      .mockImplementation(() => 2_000);
-
-    try {
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "How many active users last month?",
-        email: "owner@example.com",
-        orgId: null,
-        deadlineAt: 1_500,
-      });
-
-      expect(mocks.searchAnalyticsDictionaryCatalog).toHaveBeenCalledOnce();
-      expect(mocks.availableEmbeddingFamilies).not.toHaveBeenCalled();
-      expect(mocks.embed).not.toHaveBeenCalled();
-      expect(result.jevPromptCandidates[0]?.name).toBe(
-        "Data dictionary: Activation by cohort",
-      );
-    } finally {
-      now.mockRestore();
-    }
-  });
-
-  it("does not start embedding requests when family resolution exceeds the deadline", async () => {
-    const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
-    mocks.getActiveEmbeddingSet.mockImplementation(async () => {
-      now.mockReturnValue(2_000);
-      return {
-        family: "builder",
-        model: "builder-multimodal-embedding",
-        version: "1",
-        dimensions: 2,
-      };
-    });
-
-    try {
-      const result = await retrieveAnalyticsPromptReferences({
-        request: "How many active users last month?",
-        email: "owner@example.com",
-        orgId: null,
-        deadlineAt: 1_500,
-      });
-
-      expect(mocks.availableEmbeddingFamilies).toHaveBeenCalledOnce();
-      expect(mocks.getActiveEmbeddingSet).toHaveBeenCalledOnce();
-      expect(mocks.embed).not.toHaveBeenCalled();
-      expect(result.jevPromptCandidates[0]?.name).toBe(
-        "Data dictionary: Activation by cohort",
-      );
-    } finally {
-      now.mockRestore();
-    }
-  });
-
   it("fails open with a typed status when catalog retrieval fails", async () => {
     mocks.searchAnalyticsDictionaryCatalog.mockRejectedValue(
       new Error("catalog unavailable"),
@@ -1198,7 +645,6 @@ describe("live dbt Semantic Layer metrics in the prefetch", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.availableEmbeddingFamilies.mockResolvedValue([]);
     mocks.loadDbtMetricCatalog.mockResolvedValue(liveCatalog);
   });
 

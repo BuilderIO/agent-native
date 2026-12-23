@@ -394,6 +394,7 @@ export function createProviderApiRequestAction<
   registerProviderApiActionRuntime(runtime);
   const schema = options.schema ?? createProviderApiRequestSchema();
   return defineAction({
+    privileged: true,
     description:
       options.description ??
       "Make an arbitrary authenticated HTTP request to a shared workspace integration, configured provider API, or custom provider registered via provider-api-register. Use this flexible escape hatch when a provider endpoint, filter, pagination mode, payload, or API version is not covered by a first-class action. Requests stay constrained to allowed provider hosts and credentials are injected by the provider runtime.",

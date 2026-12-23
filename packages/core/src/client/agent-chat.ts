@@ -594,9 +594,7 @@ export function filterAgentChatContextItems(
   return items.filter(
     (item) =>
       (!item.targetThreadId || item.targetThreadId === threadId?.trim()) &&
-      (!namespace ||
-        !item.contextNamespace ||
-        item.contextNamespace.trim() === namespace),
+      (!item.contextNamespace || item.contextNamespace.trim() === namespace),
   );
 }
 
@@ -1293,6 +1291,7 @@ function parseSubmitChatAttachments(
         "referenceOnly",
         "storageRequired",
         "storageUploadFailed",
+        "storageReconnectRequired",
       ] as const) {
         if (typeof item[key] === "boolean") attachment[key] = item[key];
       }

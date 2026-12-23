@@ -174,7 +174,7 @@ export default defineAction({
       agentCallId: `fusion-${nanoid(10)}`,
     });
     const result = await runFusionAgent(
-      { designId, kind: "build", buildBatchId: batchId },
+      { designId, kind: "build", buildBatchId: batchId, ctx },
       {
         projectId: fusionApp.projectId,
         branchName: fusionApp.branchName,

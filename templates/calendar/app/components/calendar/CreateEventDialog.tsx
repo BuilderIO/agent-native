@@ -293,9 +293,8 @@ export function CreateEventPopover({
   const [location, setLocation] = useState("");
   const [allDay, setAllDay] = useState(false);
   const [eventType, setEventType] = useState<EventType>("default");
-  const [autoDeclineMode, setAutoDeclineMode] = useState<AutoDeclineMode>(
-    "declineAllConflictingInvitations",
-  );
+  const [autoDeclineMode, setAutoDeclineMode] =
+    useState<AutoDeclineMode>("declineNone");
   const [declineMessage, setDeclineMessage] = useState(
     "Declined because I am out of office",
   );
@@ -411,8 +410,7 @@ export function CreateEventPopover({
       setAllDay(draft.fullDay ?? draft.allDay ?? false);
       setEventType(draft.eventType ?? "default");
       setAutoDeclineMode(
-        draft.outOfOfficeProperties?.autoDeclineMode ??
-          "declineAllConflictingInvitations",
+        draft.outOfOfficeProperties?.autoDeclineMode ?? "declineNone",
       );
       setDeclineMessage(
         draft.outOfOfficeProperties?.declineMessage ??
@@ -460,7 +458,7 @@ export function CreateEventPopover({
     setLocation("");
     setAllDay(false);
     setEventType("default");
-    setAutoDeclineMode("declineAllConflictingInvitations");
+    setAutoDeclineMode("declineNone");
     setDeclineMessage("Declined because I am out of office");
     setAvailability("opaque");
     setVisibility("default");

@@ -1,0 +1,105 @@
+---
+title: "创建并发布模组"
+description: "CLI 可以将 Git 差异打包成模组，在本地检查模组，并预览将要分享到 GitHub 的内容。"
+---
+
+# 创建并发布模组 {#create-and-publish-mods}
+
+源码模组把代码改动打包，方便他人安装。你可以使用 [`an-mod-publish` 技能](/docs/skills/)，也可以在本地试试这个例子。
+
+<Callout tone="warning">
+  `an-mod publish` 会立即向 GitHub
+  推送新分支，无需确认。在公开仓库中，任何人都能看到该分支及其提交记录中的 Git
+  姓名和邮箱。请先加上 `--dry-run` 运行。
+</Callout>
+
+## 提取一项改动 {#capture}
+
+先确认[从目录安装的 Excalidraw 副本](/docs/mod-cli-install/#source)中没有未提交的改动。打开 `packages/excalidraw/locales/en.json`。将 `exportImage` 的值从 `Export image...` 改为 `Export drawing as image...` 并保存。先不要提交。
+
+```bash
+npx an-mod@latest diff --base HEAD
+```
+
+确认只改了一行。与当前提交（`HEAD`）相比，差异中包含已暂存和未暂存的改动，不包括未跟踪的文件和顶层的 `.agent-native` 文件夹。
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
+
+## 完善模组包 {#package}
+
+`.agent-native/mods/clear-menu-label/` 中只保留以下三个文件。
+
+- **mod.json** 标明目标应用。请检查 `app`（`excalidraw`）、`target.repo`（`excalidraw/excalidraw`）和 `target.subdir`（`.` 表示仓库根目录）。
+- **README.md** 应说明如何测试和撤销改动。
+- **changes.patch** 保存差异。只允许在目标文件夹内新增和修改文本，大小上限为 2 MiB。
+
+替换 `mod.json` 中的以下字段。请使用你公开署名时用的名字。保留其他自动生成的字段，包括值为 2 的 `schemaVersion` 和值为 1 的 `version`。
+
+```json
+{
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
+  "metadata": {
+    "intent": "Clarify the image export command",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export drawing as image..."
+      }
+    ]
+  }
+}
+```
+
+在工作副本的根目录中验证模组包。
+
+```bash
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
+```
+
+`validate` 检查格式。`add` 会检查是否存在与 `includes` 完全一致的文本。使用 `"checks": []` 可跳过文本检查。
+
+## 测试模组 {#test-the-mod}
+
+在同一文件夹中，用第二份副本试用模组。
+
+```bash
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+打开左上角的菜单，找到 **Export drawing as image...**。按 **Ctrl+C** 停止应用。移除模组并重新打开测试副本，确认菜单恢复为 **Export image...**。
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+继续前再按一次 **Ctrl+C**。
+
+## 分享指向特定提交的链接 {#share}
+
+把 `owner/repo` 换成你管理的 GitHub 仓库。
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+确认结果中有 `planned`，且 `digest`（文件指纹）与 `validate` 的结果一致。预览时不会连接 GitHub。请在 GitHub 上检查仓库的可见性和你的推送权限。检查三个文件中是否有私密数据。
+
+准备好分享后，去掉 `--dry-run` 再次运行命令。命令会立即推送新分支，无需确认。在公开仓库中，任何人都能看到该分支及其提交记录中的 Git 姓名和邮箱。分享返回的 `url`，让团队成员[查看并安装同一个提交](/docs/mod-cli-stack/#github)。发布到 GitHub 不会将模组提交到商店。
+
+要发布更新，请先将该分支合并到目标仓库的默认分支。保持 `id` 和 `app` 不变，调大整数 `version` 的值。
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- `Package already exists` 请打开现有的包。再次运行 `init` 不会更新补丁。
+- `Missing manifest text or intent` 请填写 `title`、`summary`、`description`、`author` 和 `metadata.intent`。
+- `Supply a stable owner/repo/path destination` 请在仓库名称后加上文件夹，省略 `@ref`。

@@ -27,6 +27,19 @@ export type SaveMemoryEntry = {
   content: string;
 };
 
+export function memoryFileContent(
+  entry: SaveMemoryEntry,
+  updated: string,
+): string {
+  return `---\ntype: ${entry.type}\ndescription: ${entry.description}\nupdated: ${updated}\n---\n\n${entry.content}`;
+}
+
+export function memoryIndexLine(
+  entry: Pick<SaveMemoryEntry, "name" | "description">,
+): string {
+  return `- [${entry.name}](${entry.name}.md) — ${entry.description}`;
+}
+
 export type SaveMemoryScriptOptions = ResourceSnapshotWriteOptions & {
   additionalEntries?: readonly SaveMemoryEntry[];
 };
@@ -90,10 +103,7 @@ export default async function saveMemoryScript(
   const indexPath = "memory/MEMORY.md";
   const now = new Date().toISOString().slice(0, 10);
 
-  const fileContents = entries.map(
-    (entry) =>
-      `---\ntype: ${entry.type}\ndescription: ${entry.description}\nupdated: ${now}\n---\n\n${entry.content}`,
-  );
+  const fileContents = entries.map((entry) => memoryFileContent(entry, now));
 
   let updatedIndex = "";
   let batchSaved = false;
@@ -106,10 +116,7 @@ export default async function saveMemoryScript(
     ]);
     const index = existingIndex?.content ?? EMPTY_INDEX;
     const entryLines = new Map(
-      entries.map((entry) => [
-        entry.name,
-        `- [${entry.name}](${entry.name}.md) — ${entry.description}`,
-      ]),
+      entries.map((entry) => [entry.name, memoryIndexLine(entry)]),
     );
     const found = new Set<string>();
     const updatedLines = index.split("\n").map((line) => {

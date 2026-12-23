@@ -1317,6 +1317,71 @@ describe("morph findings from the third review round", () => {
   );
 });
 
+describe("head style order", () => {
+  it(
+    "inserts a new head style after the existing ones so it wins the cascade",
+    { timeout: 30_000 },
+    async () => {
+      await withBridgedPage(BASE_BODY, async (page) => {
+        await replaceDocument(
+          page,
+          documentHtml(
+            BASE_BODY,
+            "<style>.card{color:red}</style><style>.card{color:green}</style>",
+          ),
+        );
+
+        expect(
+          await page.evaluate(() =>
+            Array.from(document.querySelectorAll("head style"))
+              .map((node) => node.textContent)
+              .filter((text) => text.includes(".card{color:")),
+          ),
+        ).toEqual([".card{color:red}", ".card{color:green}"]);
+      });
+    },
+  );
+});
+
+describe("head style order for an appended :root style", () => {
+  it(
+    "keeps a style appended at the end of the head last",
+    { timeout: 30_000 },
+    async () => {
+      await withBridgedPage(BASE_BODY, async (page) => {
+        await replaceDocument(
+          page,
+          documentHtml(BASE_BODY, "<style>:root{--c:red}</style>"),
+        );
+        // A live node the page rewrote no longer matches the saved source.
+        await page.evaluate(() => {
+          for (const node of Array.from(
+            document.head.querySelectorAll("style"),
+          )) {
+            node.setAttribute("data-x", "1");
+          }
+        });
+        await replaceDocument(
+          page,
+          documentHtml(
+            BASE_BODY,
+            "<style>:root{--c:red}</style><style>:root{--c:blue}</style>",
+          ),
+        );
+
+        expect(
+          await page.evaluate(() =>
+            Array.from(document.querySelectorAll("head style"))
+              .map((node) => node.textContent)
+              .filter((text) => text.startsWith(":root"))
+              .pop(),
+          ),
+        ).toBe(":root{--c:blue}");
+      });
+    },
+  );
+});
+
 describe("morph findings from the fourth review round", () => {
   it(
     "leaves an unchanged head script node in place across a head edit",

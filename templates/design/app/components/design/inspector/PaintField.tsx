@@ -6,6 +6,7 @@ import { InlinePaintField } from "./color-picker-fields";
 import {
   fillFieldEditText,
   parseFillFieldDraft,
+  readFillField,
   type FillFieldReading,
 } from "./fill-field-reading";
 
@@ -33,6 +34,7 @@ export interface PaintFieldProps {
   onOpacityEdit?: (
     edit: { phase: "preview" | "commit"; value: number } | { phase: "cancel" },
   ) => void;
+  onTokenChipClick?: () => void;
   trailing?: ReactNode;
 }
 
@@ -66,6 +68,7 @@ export function PaintField({
   fieldRef,
   onCommitText,
   onOpacityEdit,
+  onTokenChipClick,
   trailing,
 }: PaintFieldProps) {
   const text = fillFieldEditText(reading);
@@ -117,6 +120,10 @@ export function PaintField({
           uppercase={reading.kind === "hex"}
           {...(reading.kind === "hex" ? { className: "uppercase" } : {})}
           parse={(draft) => parseFillFieldDraft(draft, alpha)}
+          display={(css) =>
+            fillFieldEditText(readFillField({ paint: "solid", value: css })) ??
+            css
+          }
           onCommit={onCommitText}
         >
           <InputSlot>{trigger}</InputSlot>
@@ -138,7 +145,16 @@ export function PaintField({
       >
         <InputSlot>{trigger}</InputSlot>
         {reading.kind === "token" ? (
-          <InputSlot side="left" className="property-token-chip" aria-hidden>
+          <InputSlot
+            side="left"
+            className={
+              onTokenChipClick
+                ? "property-token-chip cursor-pointer"
+                : "property-token-chip"
+            }
+            aria-hidden
+            onClick={onTokenChipClick}
+          >
             <TokenChip>{reading.name}</TokenChip>
           </InputSlot>
         ) : null}

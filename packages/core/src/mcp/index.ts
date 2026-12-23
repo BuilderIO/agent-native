@@ -10,7 +10,12 @@ export {
   buildLinkArtifacts,
   getMcpDirectoryWidgetResourceUri,
 } from "./build-server.js";
-export type { MCPCallerIdentity, MCPRequestMeta } from "./build-server.js";
+export type {
+  MCPCallerIdentity,
+  MCPRequestMeta,
+  McpCallerContext,
+  VerifyAuthResult,
+} from "./build-server.js";
 export type { ExternalAgentPolicy } from "./external-agent-policy.js";
 export { handleMcpFetchRequest } from "./framework-fetch-handler.js";
 export type { MCPFetchHandlerOptions } from "./framework-fetch-handler.js";
@@ -45,6 +50,7 @@ export {
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
   type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./embed-app.js";
 export {
   embedRoute,
@@ -58,6 +64,7 @@ export {
   MCP_SKILLS_EXTENSION_ID,
   buildSkill,
   getBuiltinMcpSkill,
+  withMcpSkillsPointer,
   type BuiltMcpSkill,
   type McpBuiltinSkillId,
   type McpSkillAuthContext,

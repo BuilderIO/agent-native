@@ -17,6 +17,7 @@ export interface ActionChangeTarget {
    *  actor. Both fields travel together. */
   resourceType?: string;
   resourceId?: string;
+  resourceOrgId?: string;
 }
 
 export function actionChangeDedupeKey(
@@ -25,7 +26,7 @@ export function actionChangeDedupeKey(
 ): string {
   const resource =
     target.resourceType && target.resourceId
-      ? `|${target.resourceType}|${target.resourceId}`
+      ? `|${target.resourceType}|${target.resourceId}${target.resourceOrgId ? `|${target.resourceOrgId}` : ""}`
       : "";
   return `${markerIdentity}|${target.actionName ?? ""}|${target.owner ?? ""}|${target.orgId ?? ""}${resource}`;
 }
@@ -48,6 +49,7 @@ export function actionChangeMarkerSession(
       target.requestSource ?? "",
       target.resourceType,
       target.resourceId,
+      ...(target.resourceOrgId ? [target.resourceOrgId] : []),
     ]),
   );
   return `${actorSession}${ACTION_CHANGE_MARKER_RESOURCE_SCOPE_SUFFIX}${scope}`;
@@ -64,7 +66,13 @@ export function actionChangeMarkerValue(
     ...(target.requestSource ? { requestSource: target.requestSource } : {}),
     ...(target.nonce ? { nonce: target.nonce } : {}),
     ...(target.resourceType && target.resourceId
-      ? { resourceType: target.resourceType, resourceId: target.resourceId }
+      ? {
+          resourceType: target.resourceType,
+          resourceId: target.resourceId,
+          ...(target.resourceOrgId
+            ? { resourceOrgId: target.resourceOrgId }
+            : {}),
+        }
       : {}),
   };
 }
@@ -89,6 +97,7 @@ export function parseActionChangeMarker(
   let nonce: string | undefined;
   let resourceType: string | undefined;
   let resourceId: string | undefined;
+  let resourceOrgId: string | undefined;
 
   if (parsed && typeof parsed === "object") {
     const record = parsed as Record<string, unknown>;
@@ -107,6 +116,10 @@ export function parseActionChangeMarker(
     ) {
       resourceType = record.resourceType;
       resourceId = record.resourceId;
+      resourceOrgId =
+        typeof record.resourceOrgId === "string" && record.resourceOrgId.trim()
+          ? record.resourceOrgId
+          : undefined;
     }
   }
 
@@ -134,6 +147,12 @@ export function parseActionChangeMarker(
     orgId,
     requestSource,
     ...(nonce ? { nonce } : {}),
-    ...(resourceType && resourceId ? { resourceType, resourceId } : {}),
+    ...(resourceType && resourceId
+      ? {
+          resourceType,
+          resourceId,
+          ...(resourceOrgId ? { resourceOrgId } : {}),
+        }
+      : {}),
   };
 }

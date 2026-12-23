@@ -215,7 +215,7 @@ Use Agent-Native Analytics to generate a weekly conversion-rate bar chart and sh
 Use Agent-Native Mail to draft a short follow-up email to me, but do not send it.
 ```
 
-MCP 앱을 지원하는 호스트에서 Analytics는 실제 대시보드 및 분석 경로를 인라인으로 렌더링할 수 있고, Mail은 초안 검토를 위해 실제 작성 UI 인라인을 렌더링할 수 있습니다. MCP 앱을 렌더링하지 않는 호스트에서 동일한 도구 호출은 여전히 **메일에서 초안 열기 →** 또는 **분석에서 대시보드 열기 →**와 같은 딥 링크를 반환합니다.
+MCP 앱을 지원하는 호스트에서 Analytics는 실제 대시보드 및 분석 경로를 인라인으로 렌더링할 수 있고, Mail은 초안 검토를 위해 실제 작성 UI 인라인을 렌더링할 수 있습니다. MCP 앱을 렌더링하지 않는 호스트에서 동일한 도구 호출은 여전히 **메일에서 초안 열기 →** 또는 **분석에서 대시보드 열기 →** 와 같은 딥 링크를 반환합니다.
 
 ## 고급 설정: 현지 에이전트 {#connect}
 
@@ -430,7 +430,7 @@ MCP 서버는 호스팅된 커넥터(ChatGPT, Claude), 코드 클라이언트(Cl
 
 - **템플릿에서 선언된 앱 actions** — 안전한 앱 수준 허용 목록입니다. `create-visual-plan`, `get-visual-plan`, `share-resource`, `navigate`, `tool-search` 및 유사한 계획의 경우
 - **내장된 교차 앱 도구** — `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
-- **`tool-search`**는 검색을 위해 항상 제공됩니다. 검색된 action을 `tools/call`로 실행하려면 커넥터 카탈로그, 인증된 읽기 정책 또는 명시적인 전체 카탈로그 선택에서 허용되어야 합니다.
+- **`tool-search`** 는 검색을 위해 항상 제공됩니다. 검색된 action을 `tools/call`로 실행하려면 커넥터 카탈로그, 인증된 읽기 정책 또는 명시적인 전체 카탈로그 선택에서 허용되어야 합니다.
 
 목록 외부의 도구(예: `db-exec`, `seed-*`, 확장 제품군, 브라우저 세션 도구 및 context-xray 도구)는 광고되지 않으며 호출자가 전체 카탈로그를 선택하지 않는 한 "알 수 없는 도구"와 함께 해당 호출이 거부됩니다. 이렇게 하면 연결된 각 에이전트의 컨텍스트 창을 작게 유지하고 단일 테넌트 로컬 개발에만 안전한 위험한 도구를 제거합니다.
 

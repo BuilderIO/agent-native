@@ -40,27 +40,35 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
+/** The URL asking for what a client at `stateVector` lacks, or for the whole state. */
+export function collabStateUrl(
+  baseUrl: string,
+  docId: string,
+  stateVector: Uint8Array | null,
+): { url: string; withStateVector: boolean } {
+  const encoded = stateVector ? toBase64(stateVector) : null;
+  if (encoded === null || encoded.length > MAX_URL_STATE_VECTOR_CHARS) {
+    return { url: `${baseUrl}/${docId}/state`, withStateVector: false };
+  }
+  return {
+    url: `${baseUrl}/${docId}/state?stateVector=${encodeURIComponent(encoded)}`,
+    withStateVector: true,
+  };
+}
+
 /** Asks for what a client at `stateVector` lacks, or the whole state without one. */
 export function requestCollabState(
   baseUrl: string,
   docId: string,
   stateVector: Uint8Array | null,
 ): { response: Promise<Response>; withStateVector: boolean } {
-  const encoded = stateVector ? toBase64(stateVector) : null;
-  const vector =
-    encoded !== null && encoded.length <= MAX_URL_STATE_VECTOR_CHARS
-      ? encoded
-      : null;
-  const url =
-    vector !== null
-      ? `${baseUrl}/${docId}/state?stateVector=${encodeURIComponent(vector)}`
-      : `${baseUrl}/${docId}/state`;
+  const { url, withStateVector } = collabStateUrl(baseUrl, docId, stateVector);
   return {
     response: fetch(url, {
       cache: "no-store",
       headers: { "X-Agent-Native-Poll-Baseline": "1" },
     }),
-    withStateVector: vector !== null,
+    withStateVector,
   };
 }
 

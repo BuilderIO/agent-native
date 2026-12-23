@@ -95,6 +95,7 @@ import { identityBootstrapCallbackHref } from "@agent-native/core/client/auth/au
 import { signOut } from "@agent-native/core/client/hooks";
 import { callAction } from "@agent-native/core/client/hooks";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
@@ -1788,6 +1789,25 @@ export const AgentKitAssistantChat = forwardRef<
           cause && typeof cause === "object" && "status" in cause
             ? cause.status
             : undefined;
+        if (
+          status === 503 &&
+          "code" in (cause as object) &&
+          (cause as { code: unknown }).code ===
+            "upload_builder_oauth_reauthorization_required"
+        ) {
+          throw Object.assign(
+            new Error(
+              translatorRef.current(
+                "agentChat.composer.uploadBuilderReconnect",
+              ),
+            ),
+            {
+              code: "upload_builder_oauth_reauthorization_required",
+              status,
+              retryable: false,
+            },
+          );
+        }
         if (typeof status === "number")
           throw uploadHttpError(status, translatorRef.current);
         const code =
@@ -1840,6 +1860,8 @@ export const AgentKitAssistantChat = forwardRef<
   scopeRef.current = props.contextScope;
   isolateHistoryByScopeRef.current = props.isolateHistoryByScope;
   createTransportRef.current = props.createTransport;
+  const ownsBuiltInRuntime =
+    !props.createTransport && !injectedRuntimeRef.current;
   const autoContinueLabelRef = useRef("");
   autoContinueLabelRef.current = t("agentChat.status.resuming");
   const transport = useMemo(() => {
@@ -1949,6 +1971,7 @@ export const AgentKitAssistantChat = forwardRef<
       get scope() {
         return scopeRef.current;
       },
+      historyLimits: props.historyLimits,
     };
     const builtTransport = withSerializedThreadSnapshotPersistence(
       createAgentNativeAgentKitTransport({
@@ -2006,6 +2029,9 @@ export const AgentKitAssistantChat = forwardRef<
     props.createTransport,
     props.streamingUrl,
     props.tabId,
+    ownsBuiltInRuntime ? props.historyLimits?.maxToolCalls : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxBytes : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxValueBytes : undefined,
     props.createTransport ? threadId : undefined,
   ]);
   const agentKitLoad =
@@ -2149,15 +2175,7 @@ const AgentKitAssistantChatBody = forwardRef<
   const resumedAfterSetupRef = useRef(new Set<string>());
   const t = useT();
   const providerChecksEnabled = !isLocalRuntimeEngine(props.selectedEngine);
-  const readinessSource = useMemo(
-    () => ({
-      statusUrl: agentEngineStatusUrlForChatApi(
-        props.apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
-      ),
-      credentials: "include" as const,
-    }),
-    [props.apiUrl],
-  );
+  const readinessSource = useChatReadinessSource(props.apiUrl);
   const readiness = useAgentEngineConfigured(providerChecksEnabled, {
     tabId: props.tabId,
     threadId,
@@ -5891,6 +5909,18 @@ export function partitionComposerContextItemsForComposer(
   };
 }
 
+function useChatReadinessSource(apiUrl: string | undefined) {
+  return useMemo(
+    () => ({
+      statusUrl: agentEngineStatusUrlForChatApi(
+        apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
+      ),
+      credentials: "include" as const,
+    }),
+    [apiUrl],
+  );
+}
+
 function AgentKitComposerSurface({
   threadId,
   props,
@@ -5899,7 +5929,6 @@ function AgentKitComposerSurface({
   setupMissing,
   providerStatus,
   modelListUnavailable,
-  retryProviderStatus,
   retryModelList,
   fileStorageConfigured,
   fileStorageMissing,
@@ -5942,7 +5971,6 @@ function AgentKitComposerSurface({
   setupMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
-  retryProviderStatus: () => void;
   retryModelList?: () => void;
   fileStorageConfigured: boolean;
   fileStorageMissing: boolean;
@@ -5981,6 +6009,8 @@ function AgentKitComposerSurface({
   onImplementPlan: () => boolean;
 }) {
   const t = useT();
+  const readinessSource = useChatReadinessSource(props.apiUrl);
+  const composerShowsReadiness = useHostChat() === null;
   const [composerError, setComposerError] = useState<string | null>(null);
   useEffect(() => setComposerError(null), [threadId]);
   React.useLayoutEffect(() => {
@@ -6355,11 +6385,13 @@ function AgentKitComposerSurface({
         : null}
       {!setupMissing &&
       (modelListUnavailable ||
-        (!canChat && providerStatus !== "configured")) ? (
+        (!composerShowsReadiness &&
+          !canChat &&
+          providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
           modelListUnavailable={modelListUnavailable}
-          onRetry={modelListUnavailable ? retryModelList : retryProviderStatus}
+          onRetry={retryModelList}
         />
       ) : null}
       {selectionLength !== null && selectionLength > 0 ? (
@@ -6400,6 +6432,7 @@ function AgentKitComposerSurface({
           isReferenceTarget={props.isReferenceTarget !== false}
           autoFocus={props.composerAutoFocus !== false}
           requireAgentEngine
+          agentEngineSource={readinessSource}
           disabled={
             providerBlocksComposer || props.composerDisabled || isRestoring
           }
@@ -6544,7 +6577,12 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
-          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
+          {...(hasTurnGate
+            ? {
+                onBeforeSubmit: (_draft, signal) =>
+                  runBeforeAgentTurnGates(signal),
+              }
+            : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}
@@ -6591,11 +6629,9 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        <ConnectToYourAgentPill
-          variant={
-            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
-          }
-        />
+        {props.composerLayoutVariant === "hero" && !hasRenderedMessages ? (
+          <ConnectToYourAgentPill variant="hero" />
+        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
@@ -8233,6 +8269,7 @@ function queueSubmissionErrorMessage(
     t("agentChat.composer.uploadFailed"),
     t("agentChat.composer.uploadUnavailable"),
     t("agentChat.composer.uploadOffline"),
+    t("agentChat.composer.uploadBuilderReconnect"),
     t("onboarding.fileStorage.title"),
   ];
   return localizedUploadMessages.some(

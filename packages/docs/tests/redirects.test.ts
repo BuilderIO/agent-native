@@ -13,6 +13,7 @@ import { loader as localizedDocsLoader } from "../app/routes/docs.$locale.$slug"
 import { loader as docsSlugLoader } from "../app/routes/docs.$slug";
 import { loader as corePhilosophyLoader } from "../app/routes/docs.core-philosophy";
 import { loader as databaseAdaptersLoader } from "../app/routes/docs.database-adapters";
+import { loader as modsLoader } from "../app/routes/mods";
 import { loader as templatesLoader } from "../app/routes/templates";
 import { loader as useCaseLoader } from "../app/routes/use-cases.$slug";
 import { loadSiteContent } from "../lib/site-content.server";
@@ -103,6 +104,19 @@ describe("public docs redirects", () => {
     expectHtmlRedirect(templates, 301, "/apps/mail/?source=docs");
     expect(templates.headers.get(SSR_QUERY_CACHE_KEY_HEADER)).toBe("query");
   });
+});
+
+it.each([
+  ["/mods", "/apps/mods/"],
+  ["/mods/?app=figcraft", "/apps/mods/?app=figcraft"],
+  ["/fr-fr/mods/", "/fr-fr/apps/mods/"],
+])("sends %s to the Mods page", (from, to) => {
+  const response = returnedRedirect(
+    modsLoader({
+      request: new Request("https://www.agent-native.com" + from),
+    } as Parameters<typeof modsLoader>[0]),
+  );
+  expectHtmlRedirect(response, 301, to);
 });
 
 describe("moved use-case pages", () => {

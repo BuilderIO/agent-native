@@ -1289,4 +1289,54 @@ describe("remote integration plugin routes", () => {
     });
     expect(result.body).toEqual({ ok: true, inserted: 1 });
   });
+
+  it.each([
+    ["/_agent-native/integrations/remote/register", "POST", { label: "x" }],
+    [
+      "/_agent-native/integrations/remote/enqueue",
+      "POST",
+      { deviceId: "device-1", kind: "run", params: {} },
+    ],
+    [
+      "/_agent-native/integrations/remote/computer/commands",
+      "POST",
+      { deviceId: "device-1", envelope: {} },
+    ],
+    [
+      "/_agent-native/integrations/remote/computer/approvals/approval-1",
+      "POST",
+      { decision: "approve" },
+    ],
+    [
+      "/_agent-native/integrations/remote/devices/device-1",
+      "DELETE",
+      undefined,
+    ],
+    [
+      "/_agent-native/integrations/remote/push/register",
+      "POST",
+      { token: "push-token" },
+    ],
+    [
+      "/_agent-native/integrations/remote/push/unregister",
+      "POST",
+      { token: "push-token" },
+    ],
+  ] as const)(
+    "refuses %s %s from the AUTH_DISABLED identity off loopback",
+    async (path, method, body) => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+      getOrgContextMock.mockResolvedValue({ orgId: null });
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+      const result = await dispatch(nitroApp, path, method, body);
+
+      expect(result.status).toBe(403);
+      expect(result.body).toMatchObject({
+        errorCode: "privileged_operation_refused",
+      });
+      expect(createRemoteDeviceMock).not.toHaveBeenCalled();
+    },
+  );
 });

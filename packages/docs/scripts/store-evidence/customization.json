@@ -1,0 +1,657 @@
+{
+  "Ableton Live": {
+    "level": "extensions",
+    "note": "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.",
+    "url": "https://www.ableton.com/en/live/compare-editions"
+  },
+  "Adobe Acrobat": {
+    "level": "extensions",
+    "note": "Use JavaScript to give PDF form buttons custom actions or change how fields are highlighted.",
+    "url": "https://developer.adobe.com/acrobat-pdfl-sdk/guides/jsdevguide/js-dev-acrobatforms"
+  },
+  "Adobe After Effects": {
+    "level": "extensions",
+    "note": "Write scripts to reorder composition layers or replace text across multiple layers.",
+    "url": "https://helpx.adobe.com/after-effects/desktop/automate-in-after-effects/automate-animation/scripts.html"
+  },
+  "Adobe Audition": {
+    "level": "extensions",
+    "note": "Install VST or VST3 effects and choose which ones appear in the effects list.",
+    "url": "https://helpx.adobe.com/audition/desktop/applying-effects/adding-third-party-plug-ins.html"
+  },
+  "Adobe Illustrator": {
+    "level": "extensions",
+    "note": "Install JSX scripts in Illustrator’s Scripts menu to automate repeated editing steps.",
+    "url": "https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/install-and-run-scripts.html"
+  },
+  "Adobe InDesign": {
+    "level": "extensions",
+    "note": "Run the PlaceMultipagePDF script from the Scripts panel to import every page of a PDF.",
+    "url": "https://helpx.adobe.com/indesign/desktop/automation-and-scripting/document-automation/automate-workflows-with-scripts.html"
+  },
+  "Adobe Lightroom": {
+    "level": "extensions",
+    "note": "In Lightroom Classic, write Lua plug-ins to add custom controls to the Export dialog.",
+    "url": "https://developer.adobe.com/lightroom-classic/"
+  },
+  "Agent-Native Calendar": {
+    "level": "extensions",
+    "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
+  },
+  "Agent-Native Clips": {
+    "level": "source",
+    "note": "Modify the recorder’s source to change how recordings are titled, summarized and indexed for search.",
+    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
+  },
+  "Agent-Native Design": {
+    "level": "source",
+    "note": "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.",
+    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/design"
+  },
+  "Agent-Native Mail": {
+    "level": "extensions",
+    "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
+  },
+  "Amplitude": {
+    "level": "extensions",
+    "note": "Use the Dashboard REST API to pull chart data into your own reports as JSON.",
+    "url": "https://amplitude.com/docs/apis/analytics/dashboard-rest"
+  },
+  "AppFlowy": {
+    "level": "source",
+    "note": "Modify the desktop app’s source to change how documents and project databases appear in your workspace.",
+    "url": "https://github.com/AppFlowy-IO/AppFlowy"
+  },
+  "Apple Notes": {
+    "level": "settings",
+    "note": "On Mac, choose the default sort order and the paragraph style that starts each new note.",
+    "url": "https://support.apple.com/en-qa/guide/notes/apd97da26aed/mac"
+  },
+  "Arc": {
+    "level": "extensions",
+    "note": "On Mac, Arc let you write Boosts with CSS and JavaScript to change how individual websites looked and behaved.",
+    "url": "https://resources.arc.net/hc/en-us/articles/20498417809815-Arc-for-macOS-2022-Release-Notes"
+  },
+  "ArmorPaint": {
+    "level": "source",
+    "note": "ArmorPaint’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/armory3d/armory"
+  },
+  "Audacity": {
+    "level": "source",
+    "note": "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.",
+    "url": "https://github.com/audacity/audacity"
+  },
+  "AutoCAD": {
+    "level": "extensions",
+    "note": "Write custom AutoLISP commands and add buttons for them to the AutoCAD ribbon.",
+    "url": "https://www.autodesk.com/blogs/autocad/how-to-add-custom-autolisp-commands-into-the-autocad-ribbon/"
+  },
+  "Brave": {
+    "level": "source",
+    "note": "Build Brave from source to customize the browser toolbar or change how tabs appear.",
+    "url": "https://github.com/brave/brave-core"
+  },
+  "CADCraft": {
+    "level": "source",
+    "note": "Edit the Rust source to change drafting commands or how the Properties palette displays object attributes.",
+    "url": "https://github.com/storytold/cadcraft"
+  },
+  "CapCut": {
+    "level": "settings",
+    "note": "Adjust the editor layout, change the interface language or enable keyboard shortcuts.",
+    "url": "https://www.capcut.com/help/interface-and-settings"
+  },
+  "ChatGPT": {
+    "level": "settings",
+    "note": "Save custom instructions on the Free plan to specify the tone and format you prefer in replies.",
+    "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+  },
+  "Claude Code": {
+    "level": "extensions",
+    "note": "Configure hooks to run shell commands automatically when Claude Code reaches specific steps in a session.",
+    "url": "https://code.claude.com/docs/en/hooks-guide"
+  },
+  "CodeEdit": {
+    "level": "source",
+    "note": "Edit the macOS app’s source to customize the preferences interface or change how the editor handles snippets.",
+    "url": "https://github.com/CodeEditApp/CodeEdit"
+  },
+  "ComfyUI": {
+    "level": "source",
+    "note": "Edit the Python source to change built-in nodes or add custom nodes to your image workflows.",
+    "url": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  "Compositor": {
+    "level": "source",
+    "note": "Modify the Mac editor’s source to change cropping presets or how imported PDF pages become layers.",
+    "url": "https://github.com/robbietilton/Compositor"
+  },
+  "Conductor": {
+    "level": "extensions",
+    "note": "Define setup and archive scripts for each repository to automate workspace preparation and cleanup.",
+    "url": "https://www.conductor.build/docs/reference/scripts"
+  },
+  "Cursor": {
+    "level": "extensions",
+    "note": "Write hooks that audit Agent activity or block specific commands before they run.",
+    "url": "https://cursor.com/changelog/1-7"
+  },
+  "DBeaver": {
+    "level": "source",
+    "note": "Modify Community Edition’s source to customize database model plug-ins or the desktop interface.",
+    "url": "https://github.com/dbeaver/dbeaver"
+  },
+  "DataGrip": {
+    "level": "extensions",
+    "note": "Install plug-ins from JetBrains Marketplace or configure a custom repository for your team’s plug-ins.",
+    "url": "https://www.jetbrains.com/help/datagrip/managing-plugins.html"
+  },
+  "DeckCraft": {
+    "level": "source",
+    "note": "Edit the presentation editor’s source to change slide transitions or customize PDF handout exports.",
+    "url": "https://github.com/storytold/deckcraft"
+  },
+  "DesignCraft": {
+    "level": "source",
+    "note": "Edit the layout engine to change how text flows between linked frames.",
+    "url": "https://github.com/storytold/designcraft"
+  },
+  "Dropbox": {
+    "level": "extensions",
+    "note": "Use the Dropbox API to automate file sharing and create file requests.",
+    "url": "https://www.dropbox.com/developers/documentation/http/documentation"
+  },
+  "EffectCraft": {
+    "level": "source",
+    "note": "Modify the compositor to add a layer effect or change how keyframes animate it.",
+    "url": "https://github.com/storytold/effectcraft"
+  },
+  "Excalidraw": {
+    "level": "source",
+    "note": "Fork the whiteboard to change its drawing tools or the way it renders hand-drawn shapes.",
+    "url": "https://github.com/excalidraw/excalidraw"
+  },
+  "FigCraft": {
+    "level": "source",
+    "note": "Edit the design editor’s source to change how auto layout arranges components inside frames.",
+    "url": "https://github.com/storytold/figcraft"
+  },
+  "Figma": {
+    "level": "extensions",
+    "note": "Build a plugin that reads selected layers and updates their properties in bulk.",
+    "url": "https://developers.figma.com/docs/plugins/"
+  },
+  "FilmCraft": {
+    "level": "source",
+    "note": "Change the video editor’s source to tailor timeline controls or color grading tools.",
+    "url": "https://github.com/storytold/filmcraft"
+  },
+  "Final Cut Pro": {
+    "level": "extensions",
+    "note": "Build a workflow extension to exchange data with another app from inside Final Cut Pro.",
+    "url": "https://developer.apple.com/documentation/professional-video-applications/workflow-extensions"
+  },
+  "Finder": {
+    "level": "extensions",
+    "note": "Use a Finder Sync extension to add status badges and contextual menus to files in monitored folders.",
+    "url": "https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Finder.html"
+  },
+  "FreeCAD": {
+    "level": "source",
+    "note": "FreeCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/FreeCAD/FreeCAD"
+  },
+  "Ghostty": {
+    "level": "source",
+    "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
+    "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "Gmail": {
+    "level": "extensions",
+    "note": "Use Apps Script to find matching conversations, create labels and apply them automatically.",
+    "url": "https://developers.google.com/apps-script/reference/gmail/gmail-app"
+  },
+  "Google Calendar": {
+    "level": "extensions",
+    "note": "Write an Apps Script function to create recurring events and invite guests.",
+    "url": "https://developers.google.com/apps-script/reference/calendar/calendar-app"
+  },
+  "Google Chrome": {
+    "level": "extensions",
+    "note": "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.",
+    "url": "https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts"
+  },
+  "Google Docs": {
+    "level": "extensions",
+    "note": "Use Apps Script to add a custom menu that applies your preferred document formatting.",
+    "url": "https://developers.google.com/apps-script/guides/docs"
+  },
+  "Google Photos": {
+    "level": "extensions",
+    "note": "Use the Library API to upload photos and organize them into albums your app creates.",
+    "url": "https://developers.google.com/photos/library/guides/get-started-library"
+  },
+  "Google Sheets": {
+    "level": "extensions",
+    "note": "Write custom spreadsheet functions in Apps Script and call them from cells like built-in formulas.",
+    "url": "https://developers.google.com/apps-script/guides/sheets"
+  },
+  "Graphviz Online": {
+    "level": "source",
+    "note": "Edit the HTML and CSS to rearrange the DOT editor and diagram preview.",
+    "url": "https://github.com/dreampuf/GraphvizOnline"
+  },
+  "GridCraft": {
+    "level": "source",
+    "note": "GridCraft is open source. You can edit the code directly or use a mod to compare sheets.",
+    "url": "https://github.com/storytold/gridcraft"
+  },
+  "Helio": {
+    "level": "source",
+    "note": "Change the sequencer’s source to experiment with custom scales and microtonal tuning.",
+    "url": "https://github.com/helio-fm/helio-sequencer"
+  },
+  "HyperFrames": {
+    "level": "source",
+    "note": "Edit the video editor’s source or build animated captions and graphics with HTML, CSS and JavaScript.",
+    "url": "https://github.com/heygen-com/hyperframes"
+  },
+  "Immich": {
+    "level": "source",
+    "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
+    "url": "https://github.com/immich-app/immich"
+  },
+  "Kdenlive": {
+    "level": "source",
+    "note": "Kdenlive’s code is public, so you can change it and build your own copy.",
+    "url": "https://invent.kde.org/multimedia/kdenlive"
+  },
+  "Lapce": {
+    "level": "source",
+    "note": "Edit the Rust source to change how the code editor draws text or handles commands.",
+    "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "level": "source",
+    "note": "LibreCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/LibreCAD/LibreCAD"
+  },
+  "LightCraft": {
+    "level": "source",
+    "note": "Modify the raw processing code to change how exposure and shadow adjustments affect photos.",
+    "url": "https://github.com/storytold/lightcraft"
+  },
+  "Loom": {
+    "level": "extensions",
+    "note": "Connect Loom’s recording SDK to a button on your website so visitors can record without leaving the page.",
+    "url": "https://dev.loom.com/docs/record-sdk/sdk-standard"
+  },
+  "Lucidchart": {
+    "level": "extensions",
+    "note": "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.",
+    "url": "https://developer.lucid.co/reference/customdropdownmenu-sdk"
+  },
+  "MailCraft": {
+    "level": "source",
+    "note": "Edit the reading pane layout in the source and try it with the built-in sample mailbox.",
+    "url": "https://github.com/UCSLabs/mailcraft"
+  },
+  "Manus": {
+    "level": "extensions",
+    "note": "Use the Manus API to create and manage agent tasks from your own applications.",
+    "url": "https://open.manus.im/docs/v2/introduction"
+  },
+  "MaterialCraft": {
+    "level": "source",
+    "note": "Extend the material editor’s node graph with a new procedural texture generator.",
+    "url": "https://github.com/storytold/materialcraft"
+  },
+  "Material Maker": {
+    "level": "source",
+    "note": "Material Maker is open source under the MIT license, so you can change the code.",
+    "url": "https://github.com/RodZill4/material-maker"
+  },
+  "Memos": {
+    "level": "source",
+    "note": "Edit the self-hosted app’s source to change how the memo feed displays tags.",
+    "url": "https://github.com/usememos/memos"
+  },
+  "Mermaid Live Editor": {
+    "level": "source",
+    "note": "Modify the editor source to change the diagram preview or export controls.",
+    "url": "https://github.com/mermaid-js/mermaid-live-editor"
+  },
+  "Microsoft Excel": {
+    "level": "extensions",
+    "note": "Automate workbook tasks with VBA macros or build an add-in with custom functions and ribbon buttons.",
+    "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/excel/excel-add-ins-overview"
+  },
+  "Microsoft OneNote": {
+    "level": "extensions",
+    "note": "Use the OneNote JavaScript API to create pages and add content in OneNote for the web.",
+    "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/onenote/onenote-add-ins-programming-overview"
+  },
+  "Microsoft Outlook": {
+    "level": "extensions",
+    "note": "Add a ribbon button that opens a custom task pane while you compose an email.",
+    "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/outlook-add-ins-overview"
+  },
+  "Microsoft PowerPoint": {
+    "level": "extensions",
+    "note": "Build a PowerPoint add-in that inserts interactive content directly into slides.",
+    "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/powerpoint/powerpoint-add-ins"
+  },
+  "Microsoft Word": {
+    "level": "extensions",
+    "note": "Create a Word add-in that inserts formatted text from a custom task pane.",
+    "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/word/word-add-ins-programming-overview"
+  },
+  "Midjourney": {
+    "level": "settings",
+    "note": "Rank images to build a personalization profile, then apply its style to prompts with --p.",
+    "url": "https://docs.midjourney.com/hc/en-us/articles/32433330574221-Personalization"
+  },
+  "Miro": {
+    "level": "extensions",
+    "note": "Use Miro’s Web SDK to create sticky notes on a board from your own app.",
+    "url": "https://developers.miro.com/docs/task-1-create-your-first-board-item-with-the-web-sdk"
+  },
+  "MuseScore Studio": {
+    "level": "source",
+    "note": "Modify the desktop editor’s source to change how it lays out musical notation.",
+    "url": "https://github.com/musescore/MuseScore"
+  },
+  "NoteCraft": {
+    "level": "source",
+    "note": "Build NoteCraft from source with the voice feature enabled to add dictation.",
+    "url": "https://github.com/AlienTechSoftware/notecraft"
+  },
+  "Notion": {
+    "level": "extensions",
+    "note": "Use the Notion API to append blocks to a page from another app.",
+    "url": "https://developers.notion.com/reference/patch-block-children"
+  },
+  "OmniGraffle": {
+    "level": "extensions",
+    "note": "Write JavaScript to automate repetitive diagram edits in OmniGraffle Pro.",
+    "url": "https://www.omnigroup.com/omnigraffle/specs/"
+  },
+  "Open Slide": {
+    "level": "source",
+    "note": "Edit React components to design custom slide layouts or change the presentation runtime in the core package.",
+    "url": "https://github.com/open-slide/open-slide"
+  },
+  "Open WebUI": {
+    "level": "source",
+    "note": "Modify the self-hosted app’s source to change the chat interface or add a model provider.",
+    "url": "https://github.com/open-webui/open-webui"
+  },
+  "OpenClaw": {
+    "level": "source",
+    "note": "Edit the assistant’s source to change how it routes messages between chat channels.",
+    "url": "https://github.com/openclaw/openclaw"
+  },
+  "OpenCode": {
+    "level": "source",
+    "note": "Customize the terminal interface in the source or change the instructions for the built-in agents.",
+    "url": "https://github.com/anomalyco/opencode"
+  },
+  "OpenPencil": {
+    "level": "source",
+    "note": "Edit the design editor’s source to change canvas tools or how it imports Figma files.",
+    "url": "https://github.com/open-pencil/open-pencil"
+  },
+  "PdfCraft": {
+    "level": "source",
+    "note": "Modify the Rust source to change the PDF viewer’s tools panel or threaded comments.",
+    "url": "https://github.com/storytold/pdfcraft#readme"
+  },
+  "PhotoCraft": {
+    "level": "source",
+    "note": "Edit the Rust source to change how the image editor applies layer effects.",
+    "url": "https://github.com/storytold/photocraft#readme"
+  },
+  "Photoshop": {
+    "level": "extensions",
+    "note": "Build a UXP plugin with a custom panel for repetitive image edits.",
+    "url": "https://developer.adobe.com/photoshop/uxp/"
+  },
+  "Pitch": {
+    "level": "settings",
+    "note": "Create a reusable slide style with default fonts, colors and formatting for individual text blocks.",
+    "url": "https://help.pitch.com/en/articles/4059534-create-your-own-slide-style"
+  },
+  "Pixelmator Pro": {
+    "level": "extensions",
+    "note": "Use macOS Shortcuts to automate background removal with Pixelmator Pro.",
+    "url": "https://apps.apple.com/us/story/id1583073216"
+  },
+  "PostHog": {
+    "level": "extensions",
+    "note": "Use the PostHog API to migrate feature flags from another service.",
+    "url": "https://posthog.com/docs/feature-flags/creating-feature-flags"
+  },
+  "Premiere Pro": {
+    "level": "extensions",
+    "note": "Build a UXP plugin to automate edits on a Premiere timeline.",
+    "url": "https://developer.adobe.com/premiere-pro/uxp/"
+  },
+  "QCAD Community": {
+    "level": "source",
+    "note": "The Community edition’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/qcad/qcad"
+  },
+  "RustyFiles": {
+    "level": "source",
+    "note": "Edit the file manager’s source to customize folder navigation or file previews.",
+    "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Shotcut": {
+    "level": "source",
+    "note": "Shotcut’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/mltframework/shotcut"
+  },
+  "SVG-Edit": {
+    "level": "source",
+    "note": "Change the browser editor’s source to add drawing tools or rearrange its toolbar.",
+    "url": "https://github.com/SVG-Edit/svgedit"
+  },
+  "Sibelius": {
+    "level": "extensions",
+    "note": "Write ManuScript plug-ins for Sibelius Ultimate to automate repetitive score edits.",
+    "url": "https://resources.avid.com/SupportFiles/Sibelius/2025.10/ManuScript_Language_Guide.pdf"
+  },
+  "SolidCraft": {
+    "level": "source",
+    "note": "Edit the CAD source to change how parameter edits rebuild a model.",
+    "url": "https://github.com/tangency-labs/solidcraft"
+  },
+  "SOLIDWORKS": {
+    "level": "extensions",
+    "note": "Record a sequence of modeling commands as a macro and replay it on another part.",
+    "url": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_recording_playing_macros.htm"
+  },
+  "SoundCraft": {
+    "level": "source",
+    "note": "Modify the Rust mixer to change how tracks route audio to effects.",
+    "url": "https://github.com/storytold/soundcraft"
+  },
+  "Squoosh": {
+    "level": "source",
+    "note": "Edit the web app to change which compression settings appear for each image format.",
+    "url": "https://github.com/GoogleChromeLabs/squoosh"
+  },
+  "StackEdit": {
+    "level": "source",
+    "note": "Change the editor source to customize how Markdown appears in the live preview.",
+    "url": "https://github.com/benweet/stackedit"
+  },
+  "Substance 3D Designer": {
+    "level": "extensions",
+    "note": "Write and test Python scripts in Designer’s built-in editor and inspect the results in its console.",
+    "url": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/scripting/python-editor"
+  },
+  "Substance 3D Painter": {
+    "level": "extensions",
+    "note": "Write a Python plugin that exports texture channels using your preferred preset.",
+    "url": "https://adobedocs.github.io/painter-python-api/guides/creating-python-plugin/"
+  },
+  "Super Productivity": {
+    "level": "source",
+    "note": "Change the daily planner’s source to display tracked time alongside tasks in your preferred format.",
+    "url": "https://github.com/johannesjo/super-productivity"
+  },
+  "Superhuman": {
+    "level": "extensions",
+    "note": "Connect an AI assistant through the Mail MCP server to search your inbox and draft replies.",
+    "url": "https://help.superhuman.com/hc/en-us/articles/46005696690317-Superhuman-Mail-MCP-Server"
+  },
+  "Syncthing": {
+    "level": "source",
+    "note": "Edit the web interface to highlight folders that are still syncing.",
+    "url": "https://github.com/syncthing/syncthing"
+  },
+  "T3 Code": {
+    "level": "source",
+    "note": "Modify the client to change how agent conversations and code changes appear side by side.",
+    "url": "https://github.com/pingdotgg/t3code"
+  },
+  "TablePlus": {
+    "level": "extensions",
+    "note": "Install a plugin from the plugin list or write your own in JavaScript.",
+    "url": "https://tableplus.com/docs/utilities/plugin"
+  },
+  "TextureCraft": {
+    "level": "source",
+    "note": "Change the Rust export code to pack material maps into the channels your game engine expects.",
+    "url": "https://github.com/storytold/texturecraft"
+  },
+  "TinyPNG": {
+    "level": "extensions",
+    "note": "Use the API to resize and compress images automatically when users upload them.",
+    "url": "https://tinypng.com/developers"
+  },
+  "Todoist": {
+    "level": "extensions",
+    "note": "Use the API to create a task whenever a new request arrives in another app.",
+    "url": "https://developer.todoist.com/"
+  },
+  "Typora": {
+    "level": "settings",
+    "note": "Edit a theme’s CSS file to change fonts, heading sizes and spacing.",
+    "url": "https://support.typora.io/About-Themes/"
+  },
+  "Univer Sheets": {
+    "level": "source",
+    "note": "You can embed Univer’s open-source spreadsheet editor in your web app to build a pricing calculator.",
+    "url": "https://docs.univer.ai/guides/sheets/getting-started/integrations/react"
+  },
+  "VS Code": {
+    "level": "extensions",
+    "note": "Write an extension that adds a command to the Command Palette and assigns it a keyboard shortcut.",
+    "url": "https://code.visualstudio.com/api/extension-guides/command"
+  },
+  "VS Code (OSS)": {
+    "level": "source",
+    "note": "Edit the patches that code-server applies to Code OSS and rebuild the browser editor.",
+    "url": "https://github.com/coder/code-server/blob/main/docs/CONTRIBUTING.md"
+  },
+  "VectorCraft": {
+    "level": "source",
+    "note": "Modify the vector editor’s Rust code to change how path operations combine shapes.",
+    "url": "https://github.com/storytold/vectorcraft"
+  },
+  "Warp": {
+    "level": "source",
+    "note": "Build a custom terminal client from source to change how command output appears in blocks.",
+    "url": "https://github.com/warpdotdev/warp/blob/master/FAQ.md"
+  },
+  "WordCraft": {
+    "level": "source",
+    "note": "Edit the ribbon code to group your most-used document formatting tools together.",
+    "url": "https://github.com/storytold/wordcraft#readme"
+  },
+  "Zed": {
+    "level": "source",
+    "note": "Modify the editor source to change how the project panel displays files and folders.",
+    "url": "https://github.com/zed-industries/zed"
+  },
+  "Zen": {
+    "level": "source",
+    "note": "Build a custom browser from source to change the layout of vertical tabs.",
+    "url": "https://github.com/zen-browser/desktop"
+  },
+  "dbdiagram.io": {
+    "level": "extensions",
+    "note": "On a paid plan, use the API to update diagrams from schema changes and generate embed links.",
+    "url": "https://docs.dbdiagram.io/api/v1/"
+  },
+  "drawDB": {
+    "level": "source",
+    "note": "Modify the SQL generator to match your team’s conventions for exported database schemas.",
+    "url": "https://github.com/drawdb-io/drawdb"
+  },
+  "openDAW": {
+    "level": "source",
+    "note": "Edit the audio engine and rebuild it to change how the browser processes sound.",
+    "url": "https://github.com/andremichelle/openDAW"
+  },
+  "tldraw": {
+    "level": "source",
+    "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
+    "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
+  },
+  "LibreOffice Calc": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "GenOffice Sheets": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "level": "source",
+    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "url": "https://github.com/toeverything/AFFiNE"
+  },
+  "MarkText": {
+    "level": "source",
+    "note": "Pick a theme, or change the code. MarkText is open source.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "level": "source",
+    "note": "Write your own CSS and reusable snippets, or change the code. Zettlr is open source.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
+  "Vikunja": {
+    "level": "source",
+    "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
+    "url": "https://github.com/go-vikunja/vikunja"
+  },
+  "LibreOffice Writer": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "ONLYOFFICE Document Editor": {
+    "level": "source",
+    "note": "ONLYOFFICE is open source, so you can change the code.",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors"
+  },
+  "GenOffice Docs": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "level": "source",
+    "note": "Concat’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/jub0t/Concat"
+  }
+}

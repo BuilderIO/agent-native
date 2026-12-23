@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import {
@@ -278,6 +278,11 @@ describe("installing the observation", () => {
 });
 
 describe("provider-api-request", () => {
+  // provider-api-request sends with stored credentials, so it needs a caller.
+  beforeEach(() => {
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+    return () => vi.unstubAllEnvs();
+  });
   const request = (executeRequest: () => Promise<never>) =>
     createProviderApiRequestAction({ executeRequest });
 

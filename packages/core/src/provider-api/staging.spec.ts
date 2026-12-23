@@ -211,6 +211,8 @@ vi.mock("../server/request-context.js", () => ({
     userEmail: "ada@example.com",
     orgId: "org-1",
   }),
+  getRequestContext: () => undefined,
+  getRequestUserEmail: () => "ada@example.com",
 }));
 
 vi.mock("../extensions/url-safety.js", () => ({

@@ -71,6 +71,9 @@ it("persists distinct sources through reads, edits, and resolution without chang
         authorEmail: owner,
         content: "Historical comment",
       });
+      const { copyDocumentComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      await copyDocumentComments("attribution-doc");
       await updateComment.run(
         {
           id: agent.id,
