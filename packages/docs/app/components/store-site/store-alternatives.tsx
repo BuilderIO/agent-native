@@ -1184,7 +1184,9 @@ function AppSections({
                         hero={false}
                         className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
                       />
-                      <PictureCredit src={illustration.src} />
+                      {illustration.src && (
+                        <PictureCredit src={illustration.src} />
+                      )}
                     </div>
                   )
                 )}
