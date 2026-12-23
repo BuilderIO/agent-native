@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import "./__tests__/mock-selection-cleanup";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import {
   VISUAL_INDENT,
