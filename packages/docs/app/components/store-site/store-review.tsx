@@ -120,8 +120,9 @@ export function StoreReview({
           ),
     },
   ];
+  // One picture has no name under it, so the other app's never stands alone.
   const hero = editors.flatMap(({ name, icon, shot }) =>
-    shot ? [{ name, icon, shot, alt: shot.alt }] : [],
+    windows[0] && shot ? [{ name, icon, shot, alt: shot.alt }] : [],
   );
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
