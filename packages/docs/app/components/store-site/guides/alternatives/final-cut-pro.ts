@@ -297,7 +297,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s importer skips titles. We haven’t tried an export from Final Cut Pro. When we reopened FilmCraft’s own XML in FilmCraft, the title was gone. Keep a finished video for reference.",
+            a: "Plan to recreate it. FilmCraft’s importer skips titles. We haven’t tried opening a Final Cut Pro XML export in FilmCraft. When we reopened FilmCraft’s own XML in FilmCraft, the title was gone. Keep a finished video for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",

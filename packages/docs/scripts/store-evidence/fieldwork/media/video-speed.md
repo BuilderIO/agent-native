@@ -34,6 +34,8 @@ We made the same edit in all four apps, then timed three jobs. Every time below 
 
 Final Cut Pro isn’t in the last table. It switched to another project in a library that was already open, and the other three opened a file. The switch took 0.163, 0.171 and 0.154 seconds.
 
+Some jumps took longer than the medians suggest. In every round, the jump to 2:30 took 0.22 to 0.24 seconds in Kdenlive and in Shotcut.
+
 The raw file lists all six jumps in each round, to the nearest millisecond. A round’s median can differ by up to a millisecond from the one you’d work out from them.
 
 ## When the clock starts and stops
@@ -64,12 +66,12 @@ Each app used its own dissolve, title and color controls, so the pictures aren�
 
 ## Versions and export settings
 
-| App           | Version  | Copy we used                                                   | Export setting                                                                           | File size         | Measured video |
-| ------------- | -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------- | -------------- |
-| Final Cut Pro | 13.0.1   | App Store, Creator Studio edition                              | Computer, H.264 Single-pass, 1080p                                                       | 751,405,426 bytes | 19.90 Mb/s     |
-| Kdenlive      | 26.12.0  | Its makers’ download for Apple silicon                         | VideoToolbox H.264, average 20,000 kb/s                                                  | 752,546,038 bytes | 19.94 Mb/s     |
-| FilmCraft     | 0.21.1   | Signed by its makers. We didn’t record where it was downloaded | Match Source Adaptive High Bitrate, target 20, maximum 30, one pass, hardware encoder on | 718,122,281 bytes | 19.02 Mb/s     |
-| Shotcut       | 26.11.15 | Its makers’ download                                           | h264_videotoolbox, average 20 Mb/s, dual pass off                                        | 751,778,732 bytes | 19.92 Mb/s     |
+| App           | Version  | Copy we used                                                   | Export setting                                                                                     | File size         | Measured video |
+| ------------- | -------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------- | -------------- |
+| Final Cut Pro | 13.0.1   | App Store, Creator Studio edition                              | Computer, H.264 Single-pass, 1080p                                                                 | 751,405,426 bytes | 19.90 Mb/s     |
+| Kdenlive      | 26.12.0  | Its makers’ download for Apple silicon                         | VideoToolbox H.264, average 20,000 kb/s                                                            | 752,546,038 bytes | 19.94 Mb/s     |
+| FilmCraft     | 0.21.1   | Signed by its makers. We didn’t record where it was downloaded | Match Source Adaptive High Bitrate, target 20 Mb/s, maximum 30 Mb/s, one pass, hardware encoder on | 718,122,281 bytes | 19.02 Mb/s     |
+| Shotcut       | 26.11.15 | Its makers’ download                                           | h264_videotoolbox, average 20 Mb/s, dual pass off                                                  | 751,778,732 bytes | 19.92 Mb/s     |
 
 All four exported H.264 in one pass at 1920 × 1080 and 25 frames a second, with stereo AAC sound at 48 kHz and about 128 kb/s. Kdenlive, FilmCraft and Shotcut used the Mac’s hardware encoder. Final Cut Pro has no bit rate setting and doesn’t name its encoder. Before we saw any times, we decided that the measured video had to fall between 19 and 21 Mb/s.
 
@@ -96,6 +98,6 @@ We didn’t drop any single round from the sets we kept.
 ## What to keep in mind
 
 - This is one film on one Mac, with three rounds of each job.
-- The apps draw different amounts of the timeline when a project opens.
+- The apps draw different amounts of the timeline when a project opens. When Final Cut Pro switched projects, it showed all ten minutes, but its side panel was still empty and it later drew the preview once more with smoother edges.
 - After a jump, Final Cut Pro draws the same picture once more with smoother edges. We stop the clock at the first right picture with all its detail.
-- FilmCraft’s exported video has a bit rate about 4.4% lower than Final Cut Pro’s.
+- FilmCraft’s video bit rate and file size were both about 4.4% lower than Final Cut Pro’s. Final Cut Pro’s file also includes a cover picture.

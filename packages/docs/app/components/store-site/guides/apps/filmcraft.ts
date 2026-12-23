@@ -225,7 +225,7 @@ export const filmcraft: AppGuide = {
     ],
     [
       "Can I bring a Final Cut Pro timeline into FilmCraft?",
-      "FilmCraft lists FCPXML versions 1.9 through 1.11. We haven’t tried an export from Final Cut Pro. Expect to work with numbered tracks in FilmCraft.",
+      "FilmCraft lists FCPXML versions 1.9 through 1.11. We haven’t tried opening a Final Cut Pro XML export in FilmCraft. Expect to work with numbered tracks in FilmCraft.",
       "FilmCraft’s timeline formats",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
     ],
