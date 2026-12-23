@@ -95,6 +95,7 @@ describe("TranscriptPanel no-audio failures", () => {
           onSeek={vi.fn()}
           status="failed"
           failureReason="Audio-only transcription requires ffmpeg to extract the recording's audio track."
+          failureCode="FFMPEG_UNAVAILABLE"
           audience="creator"
           onRetry={vi.fn()}
         />,
@@ -136,11 +137,15 @@ describe("TranscriptPanel no-audio failures", () => {
   });
 
   it("keeps every viewer transcript failure neutral", () => {
-    for (const failureReason of [
-      "No transcription provider configured.",
-      "Builder credits exhausted.",
-      "The media decoder returned malformed input.",
-      "Audio-only transcription requires ffmpeg to extract the recording's audio track.",
+    for (const { failureReason, failureCode } of [
+      { failureReason: "No transcription provider configured." },
+      { failureReason: "Builder credits exhausted." },
+      { failureReason: "The media decoder returned malformed input." },
+      {
+        failureReason:
+          "Audio-only transcription requires ffmpeg to extract the recording's audio track.",
+        failureCode: "FFMPEG_UNAVAILABLE" as const,
+      },
     ]) {
       act(() => {
         root.render(
@@ -150,6 +155,7 @@ describe("TranscriptPanel no-audio failures", () => {
             onSeek={vi.fn()}
             status="failed"
             failureReason={failureReason}
+            failureCode={failureCode}
             audience="viewer"
             onRetry={vi.fn()}
           />,

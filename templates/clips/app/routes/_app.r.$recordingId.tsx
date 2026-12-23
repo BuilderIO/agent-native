@@ -1352,6 +1352,7 @@ export default function RecordingPage() {
   const transcriptFullText = playerDataQ.data?.transcript?.fullText ?? null;
   const transcriptStatus = playerDataQ.data?.transcript?.status;
   const transcriptFailureReason = playerDataQ.data?.transcript?.failureReason;
+  const transcriptFailureCode = playerDataQ.data?.transcript?.failureCode;
   const transcriptUnreadable =
     playerDataQ.data?.transcript?.segmentsUnreadable === true;
   useEffect(() => {
@@ -3303,6 +3304,7 @@ export default function RecordingPage() {
                   : transcriptStatus
               }
               failureReason={transcriptFailureReason}
+              failureCode={transcriptFailureCode}
               unreadable={transcriptUnreadable}
               recordingTitle={recording.title}
               onRetry={
