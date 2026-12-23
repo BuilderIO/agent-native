@@ -143,7 +143,7 @@ const frFR = {
       "Ouvrez le DMG, faites glisser Agent-Native dans Applications et lancez-le depuis ce dossier. Pour passer la configuration, choisissez Set up later puis Start without an agent.",
     open: "Ouvrir FigCraft",
     openBody:
-      "Ouvrez Apps et mods (appelé Boutique dans les anciennes versions), cherchez FigCraft et cliquez sur Get. Ouvrez-le depuis My Apps, créez un fichier et dessinez un rectangle.",
+      "Ouvrez Apps et mods (appelé Store dans les anciennes versions), cherchez FigCraft et cliquez sur Get. Ouvrez-le depuis My Apps, créez un fichier et dessinez un rectangle.",
     save: "Enregistrer et rouvrir",
     saveBody:
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",

@@ -103,7 +103,7 @@ const zhCN = {
       "打开下载的 DMG，将 Agent-Native 拖入“应用程序”并从那里启动。依次选择 Set up later 和 Start without an agent 可跳过设置。",
     open: "打开 FigCraft",
     openBody:
-      "打开“应用和模组”（旧版本中称为“商店”），找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
+      "打开“应用和模组”（旧版本中称为“Store”），找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
     save: "保存并重新打开",
     saveBody:
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",

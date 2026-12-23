@@ -101,7 +101,7 @@ const messages = {
       "打開下載的 DMG，將 Agent-Native 拖到「應用程式」並從那裡啟動。依序選擇 Set up later 和 Start without an agent 可略過設定。",
     open: "打開 FigCraft",
     openBody:
-      "開啟「應用程式與模組」（舊版稱為「商店」），找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
+      "開啟「應用程式與模組」（舊版稱為「Store」），找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
     save: "儲存並重新開啟",
     saveBody:
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",

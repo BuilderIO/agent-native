@@ -132,7 +132,7 @@ const koKR = {
       "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
     open: "FigCraft 열기",
     openBody:
-      "앱 및 모드(이전 버전에서는 스토어)를 열고 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+      "앱 및 모드(이전 버전에서는 Store)를 열고 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
