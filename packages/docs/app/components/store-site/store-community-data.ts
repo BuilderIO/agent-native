@@ -85,7 +85,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Some reported **slowdowns with AI features**.",
   ],
   "code-server": [
-    "code-server (browser editor)",
+    "VS Code (OSS)",
     "icons/code-server.svg",
     "People valued **using one server** from different devices.",
     "Some ran into **extension issues** in the browser.",

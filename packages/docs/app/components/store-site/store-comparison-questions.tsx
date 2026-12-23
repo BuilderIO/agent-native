@@ -416,7 +416,7 @@ const questions: Partial<Record<string, Question[]>> = {
   "vs-code": [
     [
       "Can I keep my VS Code extensions if I switch?",
-      "**Check the extensions you rely on individually.** The browser version here uses code-server, which gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
+      "**Check the extensions you rely on individually.** VS Code (OSS) gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
       "Compare extension support",
       "#matrix-extensions",
     ],
@@ -434,7 +434,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is the open-source version the same as the VS Code I download from Microsoft?",
-      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Store edition uses code-server, so the extension catalog and remote workflow differ.",
       "See what you can customize",
       "#matrix-customize-the-source",
     ],

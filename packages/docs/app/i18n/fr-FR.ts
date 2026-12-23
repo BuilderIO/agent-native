@@ -868,7 +868,7 @@ const frFR = {
         "Modifiez des feuilles de calcul fondées sur un moteur open source.",
       mailspring:
         "Lisez le courrier de plusieurs comptes dans une seule boîte de réception rapide.",
-      "code-server": "Exécutez VS Code dans un onglet de navigateur.",
+      "code-server": "VS Code open source, personnalisable sans limites.",
       zed: "Un éditeur de code open source très performant.",
       ghostty:
         "Un terminal rapide, accéléré par GPU, avec une interface native.",

@@ -99,7 +99,7 @@ export const cursorAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code, completely open source, and yours to change.** Cursor started from the same code, so you’ll know your way around. This version, a project called code-server, runs in a browser.",
+        "**VS Code, completely open source, and yours to change.** Cursor started from the same code, so you’ll know your way around. Use mods to change the layout or add vertical tabs.",
       slides: [
         {
           src: "/store-preview/guides/cursor/d-oss-main.webp",
@@ -125,7 +125,7 @@ export const cursorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This is VS Code in a browser tab, and Cursor grew out of VS Code, **so the layout will feel familiar**. You run it on a computer you control, open its address and sign in with a password. The AI is Copilot, in a panel beside your code.",
+          "Cursor grew out of VS Code, **so the layout will feel familiar**. The Store edition runs code-server on your computer and opens inside Agent-Native. You can also host code-server yourself to work from another device.",
         good: [
           "**You can reinstall most of your extensions.** It uses the same catalog as Cursor.",
           "**You can bring your own AI.** The documentation says you can use Copilot, add your own API key for free, or install the Claude Code or Codex extension and sign in with an account you already have.",

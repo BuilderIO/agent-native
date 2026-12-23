@@ -763,7 +763,7 @@ const zhCN = {
       brave: "屏蔽广告和跟踪器，浏览更快、更私密。",
       univer: "编辑基于开源引擎构建的电子表格。",
       mailspring: "在一个快速的收件箱中阅读多个账号的邮件。",
-      "code-server": "在浏览器标签页中运行 VS Code。",
+      "code-server": "开源的 VS Code，随心定制，不受限制。",
       zed: "一款高性能的开源代码编辑器。",
       ghostty: "一款快速、支持 GPU 加速的原生界面终端。",
       openclaw: "一款在你自己电脑上运行的开源 AI 助手。",

@@ -54,7 +54,7 @@ export const vsCode: GuideData = {
         id: "browser",
         name: "Works in a browser",
         values: ["verified", "verified", "missing"],
-        note: "VS Code (OSS) runs in a browser by design. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
         sources: [
           "https://code.visualstudio.com/docs/remote/tunnels",
           "https://github.com/coder/code-server",
@@ -120,7 +120,7 @@ export const vsCode: GuideData = {
         id: "shortcuts",
         name: "Custom keyboard shortcuts",
         values: ["verified", "partial", "verified"],
-        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. In a normal browser tab, the browser keeps many of them for itself. Installing VS Code (OSS) as an app from Chrome gets them back.",
+        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
         sources: [
           "https://code.visualstudio.com/docs/configure/keybindings",
           "https://coder.com/docs/code-server/FAQ",
@@ -400,7 +400,7 @@ export const vsCode: GuideData = {
   questions: [
     [
       "Isn’t VS Code already open source?",
-      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The version here is a project called code-server, which runs in a browser. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
+      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The Store edition uses code-server and opens inside Agent-Native. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
       "VSCodium",
       "https://vscodium.com/",
     ],

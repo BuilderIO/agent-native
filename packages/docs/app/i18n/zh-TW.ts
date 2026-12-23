@@ -767,7 +767,7 @@ const messages = {
       brave: "封鎖廣告與追蹤器，瀏覽更快、更私密。",
       univer: "編輯建立在開源引擎上的試算表。",
       mailspring: "在一個快速的收件匣中閱讀多個帳號的郵件。",
-      "code-server": "在瀏覽器分頁中執行 VS Code。",
+      "code-server": "開放原始碼的 VS Code，隨心自訂，沒有限制。",
       zed: "一款高效能的開源程式碼編輯器。",
       ghostty: "一款快速、支援 GPU 加速且具原生介面的終端機。",
       openclaw: "一款在你自己電腦上執行的開源 AI 助理。",

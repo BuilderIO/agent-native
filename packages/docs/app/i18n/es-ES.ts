@@ -859,7 +859,7 @@ const esES = {
         "Edita hojas de cálculo creadas sobre un motor de código abierto.",
       mailspring:
         "Lee el correo de varias cuentas en una bandeja de entrada rápida.",
-      "code-server": "Ejecuta VS Code en una pestaña del navegador.",
+      "code-server": "VS Code de código abierto, personalizable sin límites.",
       zed: "Un editor de código de código abierto y alto rendimiento.",
       ghostty: "Un terminal rápido con aceleración GPU y una interfaz nativa.",
       openclaw:

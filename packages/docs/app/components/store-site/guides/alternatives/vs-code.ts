@@ -107,7 +107,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code, completely open source, and yours to change.** This version, a project called code-server, is built on VS Code’s own code, runs in a browser, and takes mods that reshape the app itself.",
+        "**VS Code, completely open source, and yours to change.** The Store edition opens inside Agent-Native. Try a mod to move your tabs to the side or change the whole layout.",
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-oss-main.webp",
@@ -133,7 +133,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This is VS Code in a browser tab. You run it on a computer you control, open its address and type a password. **From there it’s the layout, menus and settings you already know.**",
+          "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
         good: [
           "**Your laptop can be the weak one.** The heavy work happens on the computer that hosts it, so people code from old laptops and small tablets.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
@@ -194,7 +194,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How is this different from VSCodium?",
-            a: "VSCodium is a desktop app and code-server runs in a browser. Both are built from VS Code’s open core. Pick VSCodium if you only work on one computer and don’t want to host anything.",
+            a: "VSCodium opens in its own window. The Store edition of VS Code (OSS) opens inside Agent-Native. Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
