@@ -10,7 +10,7 @@ export const gmail: OriginalGuide = {
       src: "/store-preview/guides/gmail-alternatives/gmail-inbox-by-google.webp",
       alt: "The Gmail inbox with sample messages, folders and labels on the left and other Google apps on the right",
       caption:
-        "The Gmail inbox on a computer, with sample messages. Picture by Google.",
+        "The Gmail inbox on a computer, with sample messages. Picture by Google, 2022.",
       source:
         "https://blog.google/products-and-platforms/products/gmail/gmail-design-update/",
       width: 2000,
