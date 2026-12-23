@@ -21,6 +21,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
+import { guarded } from "./guarded.mjs";
 import { rawHostBlocked } from "./raw-host.mjs";
 
 const mod = "vscode-agent-workbench";
@@ -112,14 +113,6 @@ function installProbe() {
 async function invoke(args, first = false) {
   for (const name of ["active", "state.json"])
     rmSync(join(extension, name), { force: true });
-  const child = spawn(process.execPath, [cli, ...args, "--json"], {
-    cwd: tmp,
-    stdio: ["ignore", "pipe", log],
-  });
-  let result = "";
-  child.stdout.on("data", (chunk) => {
-    result += chunk;
-  });
   // The real command creates the managed checkout. Add the probe as soon as its profile exists.
   const probe = first
     ? setInterval(() => {
@@ -130,10 +123,17 @@ async function invoke(args, first = false) {
       }, 200)
     : undefined;
   try {
-    const [status] = await once(child, "close");
-    appendFileSync(log, result);
-    assert.equal(status, 0);
-    return JSON.parse(result);
+    const result = await guarded(process.execPath, [cli, ...args, "--json"], {
+      cwd: tmp,
+      buildLog,
+      onError: (chunk) => appendFileSync(log, chunk),
+    });
+    appendFileSync(log, result.output);
+    // Everything after this needs another build or counts as a pass, so a refusal ends the run here.
+    if (result.refused) current = "DOWNLOAD_REFUSED";
+    assert(!result.refused);
+    assert.equal(result.status, 0);
+    return JSON.parse(result.output);
   } finally {
     clearInterval(probe);
   }

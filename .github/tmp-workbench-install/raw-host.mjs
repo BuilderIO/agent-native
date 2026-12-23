@@ -39,10 +39,10 @@ export async function rawHostBlocked(host = "raw.githubusercontent.com") {
   ].map((m) => m[1]);
   assert(cached.length > 0 && cached.every((a) => local.has(a)));
 
-  // Only after that: connect by name. It can only end at this Mac, which refuses.
-  for (const family of [4, 6]) {
+  // Nothing answers at the only addresses the name can lead to. The name itself is not used again here.
+  for (const address of local) {
     const error = await new Promise((resolve) => {
-      const socket = net.connect({ host, port: 443, family });
+      const socket = net.connect({ host: address, port: 443 });
       socket.once("connect", () => {
         socket.destroy();
         resolve();
@@ -50,7 +50,6 @@ export async function rawHostBlocked(host = "raw.githubusercontent.com") {
       socket.once("error", resolve);
     });
     assert.equal(error?.code, "ECONNREFUSED");
-    assert(local.has(error.address));
   }
 }
 

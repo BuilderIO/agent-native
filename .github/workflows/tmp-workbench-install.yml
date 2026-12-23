@@ -20,6 +20,20 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 60
     steps:
+      - name: Keep this runner away from raw.githubusercontent.com
+        shell: bash
+        run: |
+          # Before anything is downloaded. The name points at this Mac, where nothing answers, and no proxy may go around it.
+          # A step that needs the host fails instead of reaching it. raw-host.mjs checks the same again before the install.
+          set -euo pipefail
+          stop() { echo "{\"code\":\"$1\"}"; exit 1; }
+          if env | grep -iE '^((https?|all)_proxy|npm_config_(https_)?proxy|node_use_env_proxy)=.' >/dev/null; then stop PROXY_SET; fi
+          if scutil --proxy | grep -E '(Enable|Discovery[A-Za-z]*) : 1$' >/dev/null; then stop SYSTEM_PROXY_SET; fi
+          printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
+          sudo dscacheutil -flushcache
+          found=$(dscacheutil -q host -a name raw.githubusercontent.com | awk '/^ip(v6)?_address:/ { print $2 }' | LC_ALL=C sort -u | tr '\n' ' ')
+          [ "$found" = "127.0.0.1 ::1 " ] || stop RAW_HOST_NOT_BLOCKED
+          echo '{"code":"RAW_HOST_LOCAL"}'
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
@@ -33,12 +47,6 @@ jobs:
         with:
           node-version: "24.22.3"
           package-manager-cache: false
-      - name: Keep this runner away from raw.githubusercontent.com
-        run: |
-          # The name points at this Mac, where nothing answers. A step that needs the host fails instead of reaching it.
-          printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
-          sudo dscacheutil -flushcache
-          node .github/tmp-workbench-install/raw-host.mjs
       - name: Install, use, reopen and remove Agent Workbench
         env:
           # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.
@@ -46,6 +54,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           unset AN_MOD_TEST_PROFILE
+          node .github/tmp-workbench-install/raw-host.mjs
           node .github/tmp-workbench-install/check.mjs
       - name: Save pictures and measured steps
         if: always()
