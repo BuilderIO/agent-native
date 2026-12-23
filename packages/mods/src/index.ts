@@ -58,7 +58,9 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
   search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
   add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
-  init <id> | diff [--base <ref>] | validate [dir] | publish [dir] --to <owner/repo/path> [--dry-run]
+  init <id> | diff [--base <ref>] | validate [dir]
+  publish [dir] --to <owner/repo/path> [--dry-run] [--yes]
+    Review the files and Git identity first. --yes skips the question and is required to push with --json.
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
 All commands accept --json. For skills install --json, also pass --yes.
 Add finds the mod’s installed app. Use --repo <path> for a checkout or fork with a matching GitHub origin or upstream.
@@ -106,7 +108,7 @@ const allowed: Record<string, string[]> = {
   init: ["base", "repo", "dir"],
   diff: ["base", "repo", "dir"],
   validate: [],
-  publish: ["to", "dry-run"],
+  publish: ["to", "dry-run", "yes"],
   updates: ["daily", "weekly"],
   update: ["check", "catalog", "scheduled"],
 };
@@ -275,7 +277,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(0, 1);
     const to = value("to");
     check(to, "Supply --to owner/repo/path");
-    return publish(first || ".", to, !!v["dry-run"]);
+    return publish(first || ".", to, {
+      dry: !!v["dry-run"],
+      yes: !!v.yes,
+      json: !!v.json,
+    });
   }
   const inspect = action === "list" || action === "status";
   if (inspect) count(0);
