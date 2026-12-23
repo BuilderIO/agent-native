@@ -12,10 +12,54 @@ export const finalCutProAlternatives: AlternativesGuide = {
     slides: [
       {
         src: "/store-preview/guides/final-cut-pro/main-final-cut-pro.webp",
-        alt: "Final Cut Pro with a music film on its Magnetic Timeline, beside a vectorscope and color waveforms",
+        alt: "Final Cut Pro open with the Arctic Norway travel film",
         caption:
-          "Final Cut Pro. Connected clips and sound roles on the Magnetic Timeline. Picture by Apple.",
-        source: "https://www.apple.com/final-cut-pro/",
+          "Final Cut Pro. A travel film with titles, crossfades and music.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
+      },
+      {
+        src: "/store-preview/guides/final-cut-pro/color-final-cut-pro.webp",
+        alt: "Final Cut Pro with its color tools beside a frozen waterfall",
+        caption: "Final Cut Pro. Color controls and scopes beside the shot.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
+      },
+      {
+        src: "/store-preview/guides/final-cut-pro/captions-final-cut-pro.webp",
+        alt: "Final Cut Pro with captions on a scene from Tears of Steel",
+        caption:
+          "Final Cut Pro. The film’s original subtitles on the timeline.",
+        credit: {
+          text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+          href: "https://mango.blender.org/",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
+      },
+      {
+        src: "/store-preview/guides/final-cut-pro/audio-final-cut-pro.webp",
+        alt: "Final Cut Pro with the music track selected and its volume controls open",
+        caption:
+          "Final Cut Pro. Volume controls for the music, and its fades on the timeline.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
       },
       {
         src: "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
