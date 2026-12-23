@@ -43,7 +43,8 @@ export const powerpoint: OriginalGuide = {
         "PowerPoint’s Transitions tab shows each effect as a small picture. Our own screenshot.",
     },
   ],
-  plans: "We haven’t listed PowerPoint’s prices.",
+  plans:
+    "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026.",
   choices: [
     [
       "LibreOffice Impress",
