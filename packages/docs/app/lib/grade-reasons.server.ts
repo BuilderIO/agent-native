@@ -1883,7 +1883,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -2455,7 +2455,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2883,7 +2883,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -3744,7 +3744,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {
@@ -3918,7 +3918,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Overall: {
         sentence:
-          "PowerPoint has only one of the two grades needed for an overall grade.",
+          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Features: {
@@ -4445,7 +4445,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Word has only one of the two grades needed for an overall grade.",
+          "Word has no features grade, and an app needs one to get an Overall score.",
         status: "Can't test yet",
       },
       Performance: {

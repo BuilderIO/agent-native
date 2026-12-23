@@ -294,7 +294,7 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can drawDB open my dbdiagram.io diagram?",
-      "**Start with a copy of your DBML.** In drawDB, our table colors and notes on tables and columns came through. Check your groups and sticky notes separately. Ours didn’t carry over.",
+      "Sometimes. In our test, 4 of 12 files didn’t open in the drawDB edition Get installs, so keep your original DBML. In earlier examples in drawDB’s web editor, table colors and notes on tables and columns came through, but groups and sticky notes didn’t.",
       "How dbdiagram.io’s text works",
       "https://dbml.dbdiagram.io/docs/",
     ],

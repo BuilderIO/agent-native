@@ -120,6 +120,57 @@ export const claudeCode: GuideData = {
   },
   gridIntro:
     "**Both apps support project instructions, permissions, skills and helper agents.** Their guides describe limits on what each can undo. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off.",
+  trial: {
+    summary:
+      "In our scripted terminal test, Claude Code read and changed files faster. OpenCode searched a large project faster. Counting the half-second wait we added to each reply would raise OpenCode’s speed grade from D to B.",
+    method:
+      "December 23, 2026 · M2 Pro, 16 GB, macOS 26.5.2 · Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal. Three rounds, taking turns to go first. A stand-in for the AI model on the same Mac gave both the same scripted replies, and its half-second waits are taken out.",
+    source:
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
+    runs: [
+      {
+        app: "Claude Code",
+        tasks: [
+          {
+            task: "Read 40 files and change them",
+            ms: [4147.5, 3813.7, 3969],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Read 200 files",
+            ms: [10050.8, 10607.9, 10191.1],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Search a large project for 100 phrases",
+            ms: [7448.8, 7488.8, 7422.7],
+            rounds: [1, 2, 3],
+          },
+        ],
+      },
+      {
+        app: "OpenCode",
+        tasks: [
+          {
+            task: "Read 40 files and change them",
+            ms: [17857.7, 18016, 17994.5],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Read 200 files",
+            ms: [39687.7, 39746.3, 39776],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Search a large project for 100 phrases",
+            ms: [5743.4, 6017, 5713.1],
+            rounds: [1, 2, 3],
+          },
+        ],
+      },
+    ],
+    images: [],
+  },
   feedback: [
     {
       name: "Claude Code",
@@ -212,5 +263,5 @@ export const claudeCode: GuideData = {
   takeaway:
     "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
-    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and OpenCode’s public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nBoth apps had a dated, numbered release in each month from December 2025 through November 2026.\n\nThe screenshots come from the makers and show different projects. Some show earlier models.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
+    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and OpenCode’s public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nBoth apps had a dated, numbered release in each month from December 2025 through November 2026.\n\nThe screenshots come from the makers and show different projects. Some show earlier models.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

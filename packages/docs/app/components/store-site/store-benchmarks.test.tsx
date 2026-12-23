@@ -520,12 +520,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: The Excel timings and the VS Code and Zed timings meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: The Excel, VS Code and Zed, and Claude Code and OpenCode timings meet the published standard, so only the apps in them have a speed grade.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
+    ["OpenCode", "38.8"],
     ["Zed", "89.7"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
