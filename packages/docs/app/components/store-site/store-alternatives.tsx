@@ -490,6 +490,9 @@ const reading: Partial<Record<string, string[]>> = {
   capcut: ["premiere-pro", "final-cut-pro"],
   "substance-3d-designer": ["substance-3d-painter", "photoshop"],
   "substance-3d-painter": ["substance-3d-designer", "photoshop"],
+  autocad: ["solidworks"],
+  solidworks: ["autocad"],
+  omnigraffle: ["lucidchart", "miro"],
   word: ["google-docs", "acrobat"],
   acrobat: ["word"],
 };

@@ -161,7 +161,6 @@ export const appleNotes: GuideData = {
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://github.com/usememos/memos",
-          "https://affine.pro/pricing",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
         note: "AFFiNE’s editor is open source. Its server and some of the desktop app’s native code have separate licenses.",

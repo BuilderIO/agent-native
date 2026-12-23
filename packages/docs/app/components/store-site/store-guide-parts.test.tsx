@@ -25,13 +25,14 @@ it("links each credited work and its license", () => {
   ).toEqual(["/photo", "/by-4"]);
 });
 
-it("credits a picture’s author instead of calling it a publisher screenshot", () => {
+it("credits a picture’s author instead of calling it a publisher image", () => {
   const credit = { text: "Kees, CC BY-SA 4.0", href: "/photo", license: "/by" };
   const slide = { src: "/a.webp", alt: "A heath", caption: "A heath." };
   const view = render(
     <InterfaceGallery slides={[{ ...slide, source: "/photo", credit }]} />,
   );
-  expect(view.queryByText("Publisher screenshot")).toBeNull();
+  // oracle-change: The label now says "Publisher image", because some of these pictures are illustrations.
+  expect(view.queryByText("Publisher image")).toBeNull();
   expect(
     view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
   ).toBe("/photo");

@@ -148,7 +148,6 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/pricing",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://affine.pro/pricing",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
         note: "AppFlowy’s app and AFFiNE’s editor are open source. Their servers have separate licenses, and so does some native code in AFFiNE’s desktop app.",
