@@ -332,18 +332,18 @@ Every operation is a TypeScript file in `templates/content/actions/`, auto-mount
 
 ## Routes {#routes}
 
-| Route                                                                                                              | What it renders                                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `_app.tsx`                                                                                                         | Pathless layout — sidebar and agent panel stay mounted across navigation                                                                                     |
-| `_app._index.tsx`                                                                                                  | Landing view — the document tree                                                                                                                             |
-| `_app.page.tsx` / `_app.page._index.tsx` / `_app.page.$id.tsx`                                                     | The editor route family — `/page/:id` opens one document                                                                                                     |
-| `_app.favorites.tsx`                                                                                               | Redirects into the current space's Favorites Files-collection document                                                                                       |
-| `_app.local-files.tsx`                                                                                             | `/local-files` — connect, pull, check, and push local folders                                                                                                |
-| `_app.settings.tsx`                                                                                                | Settings                                                                                                                                                     |
-| `_app.team.tsx`                                                                                                    | `/team` redirects to `/settings/organization`                                                                                                                |
-| `_app.agent.tsx`                                                                                                   | `/agent` — the full agent chat tab page                                                                                                                      |
-| `p.$id.tsx`                                                                                                        | `/p/:id` — public, read-only document view with a read-only agent chat                                                                                       |
-| `$id.tsx`                                                                                                          | Legacy `/:id` redirect to `/page/:id`                                                                                                                        |
+| Route                                                          | What it renders                                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `_app.tsx`                                                     | Pathless layout — sidebar and agent panel stay mounted across navigation |
+| `_app._index.tsx`                                              | Landing view — the document tree                                         |
+| `_app.page.tsx` / `_app.page._index.tsx` / `_app.page.$id.tsx` | The editor route family — `/page/:id` opens one document                 |
+| `_app.favorites.tsx`                                           | Redirects into the current space's Favorites Files-collection document   |
+| `_app.local-files.tsx`                                         | `/local-files` — connect, pull, check, and push local folders            |
+| `_app.settings.tsx`                                            | Settings                                                                 |
+| `_app.team.tsx`                                                | `/team` redirects to `/settings/organization`                            |
+| `_app.agent.tsx`                                               | `/agent` — the full agent chat tab page                                  |
+| `p.$id.tsx`                                                    | `/p/:id` — public, read-only document view with a read-only agent chat   |
+| `$id.tsx`                                                      | Legacy `/:id` redirect to `/page/:id`                                    |
 
 ## Customizing it
 
