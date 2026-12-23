@@ -3695,7 +3695,7 @@ const arSA = {
     workspaceGovernance: "حوكمة مساحة العمل",
     recurringJobs: "وظائف متكررة",
     automations: "الأتمتة",
-    extensions: "ملحقات",
+    modYourApp: "تعديل تطبيقك الخاص",
     dataPrograms: "برامج البيانات",
     multiAppWorkspaces: "مساحات عمل متعددة التطبيقات",
     onboardingApiKeys: "Onboarding ومفاتيح API",

@@ -83,7 +83,6 @@ A data program is the middle ground: write the fetch/join/aggregate logic once a
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | A standard rollup already has a first-class action (a canned `hubspot-deals` filter, a built-in metric)                                                                 | The existing action — don't wrap it in a program                                        |
 | A one-time chat question you'll never look at again                                                                                                                     | Plain `run-code` or `provider-api-request` — answer it directly, don't persist anything |
-| An extension needs a small, per-user interactive widget with its own UI                                                                                                 | [Extensions](/docs/extensions) — a data program has no UI of its own                    |
 | A cohort needs an arbitrary property filter, an IN-search over custom values, or a join across two providers, **and** someone will want to see it again with fresh data | A data program                                                                          |
 | A dashboard panel should show that joined/aggregated result and refresh by cache policy                                                                                 | A data program bound to a `"program"` panel                                             |
 
@@ -253,10 +252,10 @@ Save a program with `scheduledRefresh: true` and the server reruns it with its `
 
 - **Server-side only.** A data program's code executes exclusively inside `executeSandboxCode` on the server. Neither the stored source nor any credential it touches is sent to the browser or to the model — only the emitted rows/schema and compact run metadata (row count, columns, sample rows) are.
 - **Credentials are always the calling viewer's, never the program's original author's.** See [Refresh, TTL, and caching semantics](#per-viewer-cache) above for why this also drives the cache key. A run [shared with the org](#org-shared-runs) is no exception: it read only org credentials, and it's served only to viewers whose own run would read the same ones.
-- **`allowPublic: false` is a hard invariant, not a default.** Data programs register with the sharing registry the same way [Extensions](/docs/extensions#security) do, with public sharing disabled. A public program would let any authenticated user run arbitrary stored code under their own token — sharing a program is scoped to your org, and only ever means "teammates can view its cached result and trigger reruns," never "the general internet can execute this."
-- **Mutating and executing actions are not tool-callable from the sandboxed extension/iframe bridge.** `save-data-program`, `preview-data-program`, `run-data-program`, and `delete-data-program` are `toolCallable: false` — only the agent or a server-side read path can invoke them, never an extension iframe under the opener's session. `list-data-programs` and `get-data-program` are read-only and access-scoped through the same sharing helpers as every other ownable resource.
+- **`allowPublic: false` is a hard invariant, not a default.** Data programs register with the [sharing registry](/docs/sharing#hardening-flags) with public sharing disabled. A public program would let any authenticated user run arbitrary stored code under their own token — sharing a program is scoped to your org, and only ever means "teammates can view its cached result and trigger reruns," never "the general internet can execute this."
+- **Mutating and executing actions are not tool-callable from sandboxed generated UI.** `save-data-program`, `preview-data-program`, `run-data-program`, and `delete-data-program` are `toolCallable: false` — only the agent or a server-side read path can invoke them, never generated UI under the opener's session. `list-data-programs` and `get-data-program` are read-only and access-scoped through the same sharing helpers as every other ownable resource.
 - **Programs are scoped to the app that created them.** Passing `appId` to a lookup means a program created in one app is not runnable from another app's agent chat in a shared-database deployment, even for a caller who otherwise has row-level (owner/org/share) access to it.
-- **Only bind to or view a program you trust.** Because execution always uses the viewer's own credentials, viewing a shared program's result is exactly like opening someone else's extension — trust the code, not just the access grant.
+- **Only bind to or view a program you trust.** Because execution always uses the viewer's own credentials, viewing a shared program's result is like running code someone else wrote — trust the code, not just the access grant.
 
 ## The Risk Meeting worked example {#risk-meeting-example}
 
@@ -360,7 +359,6 @@ Any app can implement the same adoption for its own dashboards/tables: call `run
 
 ## What's next {#whats-next}
 
-- [Extensions](/docs/extensions) — the sandboxed mini-app primitive data programs share a security posture and sharing model with, but with a UI of its own.
 - [`run-code`](/docs/actions-agent-tools#production-code-execution) — the `run-code` conventions and sandbox globals (`providerFetch`, `appAction`, etc.) data programs are built on.
 - [Sharing & Privacy](/docs/sharing) — the org-internal, never-public sharing model data programs use.
 - [Security](/docs/security) — the framework's credential-handling and access-scoping invariants.

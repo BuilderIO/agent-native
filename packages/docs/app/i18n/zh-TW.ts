@@ -3569,7 +3569,7 @@ const messages = {
     workspaceGovernance: "工作區治理",
     recurringJobs: "定期工作",
     automations: "自動化",
-    extensions: "擴充功能",
+    modYourApp: "為自己的應用程式製作模組",
     dataPrograms: "資料程式",
     multiAppWorkspaces: "多應用工作區",
     onboardingApiKeys: "入門與 API 金鑰",

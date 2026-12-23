@@ -80,7 +80,7 @@ Chat is the most common entry point. Apps typically grow inline UI as output get
 | ----------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | **[Rich chat](#rich-chat)**                     | Users talk to the agent, see tool calls, and keep a thread history.            | [Chat template](/docs/template-chat), `<AgentChatSurface>`            |
 | **[Native inline UI](#native-inline-ui)**       | Action results should render as tables, charts, cards, or approvals in chat.   | [Native Chat UI](/docs/native-chat-ui), `chatUI.renderer`             |
-| **[Generated inline UI](#generated-inline-ui)** | The agent should create temporary or reusable controls inside chat on the fly. | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
+| **[Generated inline UI](#generated-inline-ui)** | The agent should create temporary controls inside chat on the fly.             | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
 | **[Full application](#full-application)**       | Users need durable screens, shared data, navigation, and collaboration.        | Templates, actions, SQL state, context awareness                      |
 | **[Embedded sidecar](#embedded-sidecar)**       | You already have a SaaS app and want an agent beside it with page context.     | `createAgentNativeEmbeddedPlugin()`, `AgentNativeEmbedded`            |
 | **[Automation-first](#headless)**               | Jobs, scripts, or other agents call the work directly with no browser UI.      | `agent-native create --headless`, `defineAction`, HTTP, CLI, MCP, A2A |
@@ -289,9 +289,9 @@ See [Native Chat UI](/docs/native-chat-ui) for the full renderer API, widget lib
 
 Use this when the agent needs to create a control that doesn't exist yet as a pre-built widget — a custom form, a picker built around the current context, a one-off calculator. Unlike native widgets, generated UI is composed by the agent at runtime from Alpine.js and Tailwind, runs sandboxed in an iframe, and can send selected values back into the chat thread.
 
-Generated UI can be transient (rendered once and discarded) or saved as a reusable extension that persists for the user.
+Generated UI is temporary and belongs to one chat. When people need the same control again, add it to the app's code.
 
-See [Generative UI](/docs/generative-ui) for the full API, sandbox constraints, and extension persistence model.
+See [Generative UI](/docs/generative-ui) for the full API, and sandbox limits.
 
 ## Full application {#full-application}
 
@@ -322,9 +322,9 @@ Action results can open the right app view directly: a chart links to the dashbo
 
 Tables, charts, cards, approvals, and typed results render as first-party React components inline in chat.
 
-### Generative UI and extensions
+### Generative UI
 
-The agent can create inline controls on the fly, and save reusable mini-apps when a workflow needs to persist.
+The agent can create temporary controls in the chat on the fly.
 
 </Cards>
 
@@ -680,7 +680,7 @@ Render typed action results as tables, charts, and cards directly in chat.
 
 ### [Generative UI](/docs/generative-ui)
 
-Generate transient or persisted sandboxed UI inline in chat.
+Generate temporary sandboxed UI inline in chat.
 
 ### [Automation-First Apps](/docs/pure-agent-apps)
 

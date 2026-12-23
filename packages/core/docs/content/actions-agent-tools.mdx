@@ -16,20 +16,13 @@ nothing:
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` and `extensions` accept the values the old top-level flags did:
+`database` accepts the values the old top-level flag did:
 
 - `database: "read"`. Default. Registers only `db-schema` and `db-query`.
   Agents inspect data with SQL but must use typed app actions for writes.
@@ -38,10 +31,6 @@ export default createCoreRoutesPlugin({
   current user/org and schema changes are blocked.
 - `database: "off"` or `false`. Removes raw database tools from the
   agent surface so the app's actions are the only data access path.
-- `extensions: true`. Opts the app into framework extension-management
-  actions and prompt guidance (`create-extension`, `update-extension`, etc.).
-  Set `extensionTools: true` on the core-routes plugin as well to allow
-  authenticated REST creation. Extensions are disabled by default.
 
 The remaining groups are booleans, all on by default: `sharing`, `review`,
 `history`, `featureFlags`, `localization`, `audit`, `contextXray`,
@@ -66,11 +55,10 @@ through `tool-search`, or immediately if the app names them in
 `initialToolNames`.
 
 <Callout tone="warning">
-  The top-level `databaseTools` and `extensionTools` options are deprecated in
-  favor of `frameworkTools.database` and `frameworkTools.extensions`. They are
-  still honored, but setting a top-level flag and its `frameworkTools`
-  equivalent to conflicting values throws at plugin startup rather than booting
-  with a tool surface nobody chose.
+  The top-level `databaseTools` option is deprecated in favor of
+  `frameworkTools.database`. It is still honored, but setting both to
+  conflicting values throws at plugin startup rather than booting with a tool
+  surface nobody chose.
 </Callout>
 
 ## Production Code Execution {#production-code-execution}
