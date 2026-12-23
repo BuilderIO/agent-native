@@ -24,24 +24,43 @@ export function viewerGraph(
     .filter((r) => r.endMs > r.startMs);
   if (!ranges.length || ranges.length > 128)
     throw new Error("Unsupported number of kept intervals");
-  const filters: string[] = [];
-  const inputs: string[] = [];
+  // Shift by elapsed cut time, independent of when the next frame arrives.
+  // A single timeline also avoids concat guessing each sparse part's duration.
+  let duration = 0;
+  const keep: string[] = [];
+  const offsets: string[] = [];
   for (const [i, r] of ranges.entries()) {
-    const interval = `start=${r.startMs / 1000}:end=${r.endMs / 1000}`;
-    filters.push(`[0:v:0]trim=${interval},setpts=PTS-STARTPTS[v${i}]`);
-    inputs.push(`[v${i}]`);
-    if (audio) {
-      filters.push(`[0:a:0]atrim=${interval},asetpts=PTS-STARTPTS[a${i}]`);
-      inputs.push(`[a${i}]`);
-    }
+    keep.push(`gte(t,${r.startMs / 1000})*lt(t,${r.endMs / 1000})`);
+    const gap = r.startMs - (ranges[i - 1]?.endMs ?? 0);
+    if (gap) offsets.push(`${gap * 1000}*gte(PTS,${r.startMs * 1000})`);
+    duration += r.endMs - r.startMs;
   }
-  filters.push(
-    `${inputs.join("")}concat=n=${ranges.length}:v=1:a=${audio ? 1 : 0}[v]${audio ? "[a]" : ""}`,
-  );
-  return {
-    graph: filters.join(";"),
-    duration: ranges.reduce((n, r) => n + r.endMs - r.startMs, 0),
-  };
+  // Supply a neutral canvas until the first frame and hold the most recent
+  // frame across gaps. Only add a tail sample for a sparse ending.
+  const tail = Math.max(1, duration * 1000 - 1000);
+  const filters = [
+    `[0:v:0]select='${keep.join("+")}',settb=AVTB,setpts='PTS-(${offsets.join("+") || "0"})',split[real][hold]`,
+    `[0:v:0]trim=end_frame=1,drawbox=c=gray:t=fill,loop=loop=1:size=1:start=0,settb=AVTB,setpts=N*${tail}[blank]`,
+    `[real][blank]interleave=nb_inputs=2:duration=longest,select='isnan(prev_selected_t)+gt(t-prev_selected_t,if(eq(pts,${tail}),0.15,0))'[clock]`,
+    "[clock][hold]overlay=eof_action=repeat:repeatlast=1[v]",
+  ];
+  if (audio) {
+    // Fill missing samples with silence before cutting, including late starts.
+    const labels = ranges.map((_, i) => `[s${i}]`).join("");
+    filters.push(
+      `[0:a:0]aresample=async=1:first_pts=0:min_hard_comp=0.001,apad=whole_dur=${durationMs / 1000},asplit=${ranges.length}${labels}`,
+    );
+    for (const [i, r] of ranges.entries()) {
+      const start = r.startMs / 1000;
+      filters.push(
+        `[s${i}]atrim=start=${start}:end=${r.endMs / 1000},asetpts=PTS-${start}/TB[a${i}]`,
+      );
+    }
+    filters.push(
+      `${ranges.map((_, i) => `[a${i}]`).join("")}concat=n=${ranges.length}:v=0:a=1[a]`,
+    );
+  }
+  return { graph: filters.join(";"), duration };
 }
 
 export async function renderViewerCopy(
@@ -87,12 +106,16 @@ export async function renderViewerCopy(
               "-1",
               "-c:v",
               "libx264",
-              // A concat graph can lose its nominal rate. Keep the source
+              // A filter graph can lose its nominal rate. Keep the source
               // timestamps instead of filling the gaps with duplicate frames.
               "-fps_mode",
               "passthrough",
               "-enc_time_base:v",
               "1:90000",
+              // FFmpeg 6 can mux the last VFR packet with zero duration,
+              // which makes the MP4 decoder skip that frame.
+              "-bsf:v",
+              "setts=pts=PTS:dts=DTS:duration=max(DURATION\\,3000)",
               "-preset",
               "veryfast",
               "-threads",

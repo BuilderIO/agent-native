@@ -15,6 +15,16 @@ vi.mock("./public-agent-context.js", () => ({
 vi.mock("./upload-recording-media.js", () => ({
   uploadRecordingMedia: media.upload,
 }));
+function saveLocally(dir: string, src: string) {
+  media.load.mockResolvedValue({ path: src, cleanup: vi.fn() });
+  media.upload.mockImplementation(
+    async ({ data, mimeType }: { data: Buffer; mimeType: string }) => {
+      const url = join(dir, "saved." + mimeType.split("/")[1]);
+      await writeFile(url, data);
+      return { url };
+    },
+  );
+}
 const edits = JSON.stringify({
   trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
 });
@@ -70,14 +80,7 @@ it("removes a white frame sequence and tone between black silent intervals", asy
       "s16le",
       sound,
     ]);
-    media.load.mockResolvedValue({ path: src, cleanup: vi.fn() });
-    media.upload.mockImplementation(
-      async ({ data, mimeType }: { data: Buffer; mimeType: string }) => {
-        const url = join(dir, "saved." + mimeType.split("/")[1]);
-        await writeFile(url, data);
-        return { url };
-      },
-    );
+    saveLocally(dir, src);
     const saved = await renderViewerCopy(
       {
         id: "demo",
@@ -135,4 +138,122 @@ it.each([
     ),
   ).rejects.toThrow("exceeds viewer render limits");
   expect(media.load).not.toHaveBeenCalled();
+});
+
+it.each([
+  { first: "eq(n,0)+", sound: "atrim=start=3.9", name: "late sound" },
+  {
+    first: "",
+    sound: "aselect='lt(t,1)+gte(t,3.9)'",
+    name: "an empty first interval and a sound gap",
+  },
+])("keeps a sparse picture aligned with $name", async ({ first, sound }) => {
+  const dir = await mkdtemp(join(tmpdir(), "clips-sync-"));
+  try {
+    const input = join(dir, "sparse.mkv");
+    const video = join(dir, "sample.gray");
+    const audio = join(dir, "sample.pcm");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      `color=gray:s=16x16:r=10:d=8,drawbox=color=black:t=fill:enable='between(t,1,2.9)',drawbox=color=white:t=fill:enable='gte(t,3.9)'`,
+      "-f",
+      "lavfi",
+      "-i",
+      `aevalsrc=if(gte(t\\,3.9)\\,0.8\\,0):s=8000:d=8`,
+      "-vf",
+      `select='${first}eq(n,20)+eq(n,39)+gte(n,58)'`,
+      "-af",
+      `asetnsamples=n=800,${sound}`,
+      "-fps_mode",
+      "passthrough",
+      "-c:v",
+      "ffv1",
+      "-c:a",
+      "pcm_s16le",
+      input,
+    ]);
+    const { graph } = viewerGraph(
+      JSON.stringify({
+        trims: [{ startMs: 1000, endMs: 3000, excluded: true }],
+      }),
+      8000,
+      true,
+    );
+    await runFfmpeg([
+      "-i",
+      input,
+      "-filter_complex",
+      graph + ";[v]fps=10:round=near,scale=1:1[sampled]",
+      "-map",
+      "[sampled]",
+      "-pix_fmt",
+      "gray",
+      "-f",
+      "rawvideo",
+      video,
+      "-map",
+      "[a]",
+      "-f",
+      "s16le",
+      audio,
+    ]);
+    const frames = await readFile(video),
+      samples = await readFile(audio);
+    expect(frames.findIndex((v) => v > 230)).toBe(19);
+    expect(frames.subarray(0, 19).every((v) => v > 30 && v < 200)).toBe(true);
+    expect(samples.findIndex((v) => v !== 0) / 16000).toBeCloseTo(1.9, 3);
+    expect(samples.length).toBe(6 * 16000);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+it("holds the last picture through a final interval without frames", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "clips-tail-"));
+  try {
+    const input = join(dir, "still.mkv");
+    const pixels = join(dir, "still.gray");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=white:s=16x16:r=10:d=3,drawbox=color=black:t=fill:enable='gte(t,1)'",
+      "-vf",
+      "select='eq(n,0)+eq(n,15)'",
+      "-fps_mode",
+      "passthrough",
+      "-c:v",
+      "ffv1",
+      input,
+    ]);
+    saveLocally(dir, input);
+    const saved = await renderViewerCopy(
+      {
+        id: "still",
+        editsJson: edits,
+        durationMs: 3000,
+        hasAudio: false,
+        videoUrl: input,
+      } as Parameters<typeof renderViewerCopy>[0],
+      [],
+    );
+    await runFfmpeg([
+      "-i",
+      saved.video,
+      "-vf",
+      "fps=10,scale=1:1",
+      "-pix_fmt",
+      "gray",
+      "-f",
+      "rawvideo",
+      pixels,
+    ]);
+    const frames = await readFile(pixels);
+    expect(frames.length).toBeGreaterThanOrEqual(19);
+    expect(frames.every((v) => v > 230)).toBe(true);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
