@@ -2044,7 +2044,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We’re still checking its files. The result could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2082,7 +2082,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We’re still checking its files. The result could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -3051,7 +3051,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We’re still checking its files. The result could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -3707,7 +3707,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We’re still checking its files. The result could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -4032,7 +4032,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We’re still checking its files. The result could change its Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
