@@ -2720,6 +2720,17 @@ test("unreadable saved mods don't hide the sets that still work", (t) => {
   git(repo, "add", lock);
   personalCommit(repo);
   git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+  git(repo, "switch", "-q", "main");
+  for (const args of [["status"], ["add", mod("third")]]) {
+    const current = call(args, 3, repo);
+    assert.match(current.error, /^The mods in this copy can't be read\./);
+    assert.ok(current.error.includes("can't be read: " + broken.branch));
+    assert.deepEqual(
+      current.savedMods.map((s) => s.branch),
+      [healthy.branch],
+    );
+    assert.ok(!current.error.includes("keep working"));
+  }
   git(repo, "switch", "-qc", "named", "other");
   const named = call(["status"], 0, repo);
   assert.ok(named.note.includes(healthy.branch));

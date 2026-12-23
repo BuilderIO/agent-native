@@ -164,7 +164,10 @@ export function project(dir: string) {
       candidate = base + "-" + n;
     return candidate;
   }
-  function recovery({ sets, unreadable }: ReturnType<typeof savedStacks>) {
+  function recovery(
+    { sets, unreadable }: ReturnType<typeof savedStacks>,
+    damaged = false,
+  ) {
     const backupBranch = availableBranch("my-work-" + head.slice(0, 8));
     const command = "git -C " + shellQuote(root);
     const save = `${command} branch ${backupBranch} HEAD`;
@@ -181,9 +184,11 @@ export function project(dir: string) {
       };
     });
     const brief = [
-      name === "HEAD"
-        ? "This copy is on a different commit. Your saved mods are not active here."
-        : `Branch ${name} changed after you added mods. Your saved mods are not active here.`,
+      damaged
+        ? "The mods in this copy can't be read."
+        : name === "HEAD"
+          ? "This copy is on a different commit. Your saved mods are not active here."
+          : `Branch ${name} changed after you added mods. Your saved mods are not active here.`,
       ...(git(root, ["status", "--porcelain"])
         ? ["Commit or stash your uncommitted changes first."]
         : []),
@@ -197,7 +202,7 @@ export function project(dir: string) {
       ...savedMods.map(
         (s) => s.mods.join(", ") + " (" + s.branch + ")\n" + s.recover,
       ),
-      ...(name === "HEAD"
+      ...(name === "HEAD" && !damaged
         ? [
             "Or keep working without these mods on a new branch:",
             `${command} switch -c ${backupBranch}`,
@@ -214,7 +219,14 @@ export function project(dir: string) {
     const managed = existsSync(join(common, "agent-native", "operations"));
     check(!expected || managed, "Unrecognized result branch", 3);
     const base = expected || head;
-    const stack = readStack(base);
+    let stack: Stack | undefined;
+    try {
+      stack = readStack(base);
+    } catch (error) {
+      const saved = managed ? savedStacks() : { sets: [], unreadable: [] };
+      if (!saved.sets.length && !saved.unreadable.length) throw error;
+      stop(recovery(saved, true));
+    }
     if (!stack) {
       const saved =
         !expected && managed && (inspect || name === "HEAD")
