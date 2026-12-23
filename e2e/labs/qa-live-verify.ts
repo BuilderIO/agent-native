@@ -34,6 +34,7 @@ import {
 } from "./qa-mail-snippets-lab.ts";
 import {
   readOnlyQaVisibleSelector,
+  shouldCompleteContentFirstRun,
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
   resolveReadOnlyQaPath,
@@ -925,7 +926,14 @@ async function main() {
           firstRunSetup = setup;
           receipt.firstRunSetup = setup;
           await timed("content-2 first-run setup", async () => {
-            setup.required = await contentFirstRunRequired(page);
+            const firstRunRequired = await contentFirstRunRequired(page);
+            const setupDialogVisible = await page
+              .getByRole("dialog", { name: "Set up your workspace" })
+              .isVisible();
+            setup.required = shouldCompleteContentFirstRun(
+              firstRunRequired,
+              setupDialogVisible,
+            );
             if (!setup.required) return;
             setup.writesAllowed = true;
             onboardingWrites = true;

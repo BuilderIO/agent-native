@@ -732,6 +732,9 @@ await test("Content-2 first-run setup is the only read-only onboarding write win
 });
 
 await test("read-only Content-2 target waits for setup and verifies completion", async () => {
+  assert.equal(qaReadOnly.shouldCompleteContentFirstRun(true, false), true);
+  assert.equal(qaReadOnly.shouldCompleteContentFirstRun(false, true), true);
+  assert.equal(qaReadOnly.shouldCompleteContentFirstRun(false, false), false);
   let stillRequired = true;
   const order: string[] = [];
   const runTarget = () =>

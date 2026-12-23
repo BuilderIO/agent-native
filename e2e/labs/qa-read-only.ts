@@ -95,6 +95,13 @@ export function resolveReadOnlyQaPath(
     : resolved;
 }
 
+export function shouldCompleteContentFirstRun(
+  firstRunRequired: boolean,
+  setupDialogVisible: boolean,
+): boolean {
+  return firstRunRequired || setupDialogVisible;
+}
+
 export async function verifyQaFirstRunSetup(
   required: boolean,
   isStillRequired: () => Promise<boolean>,
