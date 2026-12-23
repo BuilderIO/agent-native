@@ -765,9 +765,14 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
-          "Finder has only one of the two grades needed for an overall grade.",
+          "Finder has no overall grade yet because we couldn't grade its features or development.",
         status: "Can't test yet",
       },
     },
@@ -3629,9 +3634,14 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
-          "Finder has only one of the two grades needed for an overall grade.",
+          "Finder has no overall grade yet because we couldn't grade its features or development.",
         status: "Can't test yet",
       },
     },
