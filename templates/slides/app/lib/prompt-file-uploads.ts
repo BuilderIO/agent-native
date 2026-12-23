@@ -299,6 +299,30 @@ function promptUploadNetworkError(cause: unknown, fileName?: string): Error {
   });
 }
 
+export function isPromptStorageFailure(
+  error: unknown,
+): error is Error & { details?: { whoCanFix?: unknown } } {
+  return (
+    error instanceof Error &&
+    "errorCode" in error &&
+    error.errorCode === ATTACHMENT_STORAGE_UNAVAILABLE
+  );
+}
+
+export function promptStorageFailureMessage(
+  error: unknown,
+  t: (
+    key:
+      | "home.referenceFileStorageUnavailable"
+      | "home.fileStorageStatusUnavailable",
+  ) => string,
+) {
+  if (!isPromptStorageFailure(error)) return undefined;
+  return error.details?.whoCanFix === "workspace_admin"
+    ? t("home.referenceFileStorageUnavailable")
+    : t("home.fileStorageStatusUnavailable");
+}
+
 export function promptUploadHttpError(
   status: number,
   fileName?: string,
@@ -306,11 +330,9 @@ export function promptUploadHttpError(
   typed: {
     errorCode?: string | undefined;
     details?: Record<string, unknown> | undefined;
-    message?: string | undefined;
   } = {},
 ): Error {
-  const storageUnavailable =
-    typed.errorCode === ATTACHMENT_STORAGE_UNAVAILABLE;
+  const storageUnavailable = typed.errorCode === ATTACHMENT_STORAGE_UNAVAILABLE;
   const selfResolving =
     storageUnavailable && typed.details?.whoCanFix === "self_resolving";
   const code = selfResolving
@@ -324,23 +346,14 @@ export function promptUploadHttpError(
           : status === 408 || status === 502 || status === 504
             ? UPLOAD_SERVICE_UNAVAILABLE_CODE
             : "reference_storage_http_failed";
-  return Object.assign(
-    new Error(
-      storageUnavailable && typed.message
-        ? typed.message
-        : "Reference file upload failed",
-    ),
-    {
-      code,
-      status,
-      ...(storageUnavailable ? { errorCode: typed.errorCode } : {}),
-      ...(storageUnavailable && typed.details
-        ? { details: typed.details }
-        : {}),
-      ...(fileName ? { fileName } : {}),
-      ...(failureReason ? { failureReason } : {}),
-    },
-  );
+  return Object.assign(new Error("Reference file upload failed"), {
+    code,
+    status,
+    ...(storageUnavailable ? { errorCode: typed.errorCode } : {}),
+    ...(storageUnavailable && typed.details ? { details: typed.details } : {}),
+    ...(fileName ? { fileName } : {}),
+    ...(failureReason ? { failureReason } : {}),
+  });
 }
 
 async function parsePromptUploadFailure(
@@ -372,10 +385,6 @@ async function parsePromptUploadFailure(
       ? "unsupported-file-type"
       : undefined;
 
-  const serverMessage =
-    typeof body?.error === "string"
-      ? body.error.replace(/^File ".*?": /, "")
-      : undefined;
   return promptUploadHttpError(response.status, fileName, failureReason, {
     errorCode: typeof body?.errorCode === "string" ? body.errorCode : undefined,
     details:
@@ -384,7 +393,6 @@ async function parsePromptUploadFailure(
       !Array.isArray(body.details)
         ? (body.details as Record<string, unknown>)
         : undefined,
-    message: serverMessage,
   });
 }
 
@@ -560,6 +568,7 @@ export async function uploadPromptFiles(
     const failure = largeResults[failedLargeIndex];
     const cause = failure?.status === "rejected" ? failure.reason : undefined;
     const fileName = files[largeIndices[failedLargeIndex]]?.name;
+    if (isPromptStorageFailure(cause)) throw cause;
     if (isPromptUploadNetworkError(cause)) {
       throw promptUploadNetworkError(cause, fileName);
     }

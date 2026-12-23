@@ -29,6 +29,7 @@ import {
 import {
   deleteUploadedPromptFile,
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
@@ -323,12 +324,13 @@ export default function PromptPopover({
         )
           return;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
@@ -461,12 +463,13 @@ export default function PromptPopover({
         setSubmitting(false);
         submittingRef.current = false;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
