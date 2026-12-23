@@ -1389,28 +1389,28 @@ const deDE = {
     hero: {
       title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
-        "Jede App hat einen eingebauten Agenten, den alle nach dem fragen können, was sie brauchen.",
+        "Alle können deine App mit Mods so ändern, dass sie zu ihrer Arbeitsweise passt.",
       bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
       tryAnApp: "App ausprobieren",
     },
     install: {
       copyCommand: "Installationsbefehl kopieren",
     },
-    adapts: {
-      title: "Jeder kann die App anpassen",
-      body: "Alle beginnen mit derselben App. Schalte Erweiterungen ein, dann kann jeder den Agenten um die Ansicht bitten, die er braucht.",
-      link: "So funktionieren Erweiterungen",
+    mods: {
+      title: "Für Mods gemacht",
+      body: "Teile den Code deiner App, dann kann jeder seine Kopie vom eigenen Coding-Agenten ändern lassen. Jede Änderung ist ein Mod, den man hinzufügen, rückgängig machen und weitergeben kann.",
+      link: "So erstellst du einen Mod",
       ask: {
-        title: "Eine Ansicht anfordern",
-        body: "Du brauchst ein Diagramm, eine Liste oder ein Formular? Der Agent baut es direkt in der App.",
+        title: "Eine Änderung anfordern",
+        body: "Beschreibe sie deinem Coding-Agenten. Jede neue App enthält Anleitungen, die ihm zeigen, wie es geht.",
       },
-      own: {
-        title: "Privat oder geteilt",
-        body: "Nur wer gefragt hat, sieht die Ansicht, bis er sie teilt.",
+      separate: {
+        title: "Jede Änderung bleibt getrennt",
+        body: "Ein Mod vermischt sich nicht mit deiner App. Kombiniere mehrere oder entferne einen und behalte den Rest.",
       },
-      code: {
-        title: "Jeden Teil ändern",
-        body: "Der Code gehört dir. Dein Coding-Agent kann also ändern, wie die ganze App funktioniert.",
+      once: {
+        title: "An einer Stelle ändern",
+        body: "Füge eine Action hinzu, und der Button, der Agent und andere Tools können sie nutzen.",
       },
     },
     actions: {

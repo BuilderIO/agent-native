@@ -1403,28 +1403,28 @@ const frFR = {
     hero: {
       title: "Le framework des apps qui s’adaptent à chaque utilisateur",
       bodyLine1:
-        "Chaque app est livrée avec un agent : chacun peut demander ce dont il a besoin.",
+        "Chacun peut modifier votre app avec des mods, pour l’adapter à sa façon de travailler.",
       bodyLine2: "Apportez votre propre LLM. Déployez où vous voulez.",
       tryAnApp: "Essayer une app",
     },
     install: {
       copyCommand: "Copier la commande d'installation",
     },
-    adapts: {
-      title: "Laissez chacun se l’approprier",
-      body: "Tout le monde part de la même app. Activez les extensions, et chacun peut demander à l’agent la vue dont il a besoin.",
-      link: "Fonctionnement des extensions",
+    mods: {
+      title: "Conçu pour les mods",
+      body: "Partagez le code de votre app, et chacun peut demander à son agent de code de modifier sa copie. Chaque changement est un mod à ajouter, annuler ou partager.",
+      link: "Créer un mod",
       ask: {
-        title: "Demander une vue",
-        body: "Besoin d’un graphique, d’une liste ou d’un formulaire ? L’agent le crée dans l’app.",
+        title: "Demander un changement",
+        body: "Décrivez-le à votre agent de code. Chaque nouvelle app contient des guides qui lui montrent comment faire.",
       },
-      own: {
-        title: "Privée ou partagée",
-        body: "Seule la personne qui l’a demandée la voit, jusqu’à ce qu’elle la partage.",
+      separate: {
+        title: "Garder chaque changement à part",
+        body: "Un mod ne se mélange pas à votre app. Ajoutez-en plusieurs, ou retirez-en un et gardez les autres.",
       },
-      code: {
-        title: "Tout modifier",
-        body: "Le code est à vous : votre agent de code peut changer le fonctionnement de toute l’app.",
+      once: {
+        title: "Modifier à un seul endroit",
+        body: "Ajoutez une action : le bouton, l’agent et d’autres outils peuvent tous l’utiliser.",
       },
     },
     actions: {

@@ -14,12 +14,10 @@ const block = {
 
 function AppSketch({
   accent,
-  outline,
   cursor: [x, y],
   children,
 }: {
   accent: string;
-  outline?: boolean;
   cursor: readonly [number, number];
   children: ReactNode;
 }) {
@@ -37,10 +35,8 @@ function AppSketch({
         height="212"
         rx="10"
         strokeWidth="1.5"
-        strokeDasharray={outline ? undefined : "6 5"}
-        className={
-          outline ? "stroke-current" : "stroke-[var(--b-border-title-row)]"
-        }
+        strokeDasharray="6 5"
+        className="stroke-[var(--b-border-title-row)]"
       />
       <circle cx="84" cy="48" r="4" className="fill-[var(--c-pink-400)]" />
       <circle cx="98" cy="48" r="4" className="fill-[var(--c-blue-500)]" />
@@ -116,65 +112,70 @@ const PARTS = [
     ),
   },
   {
-    id: "own",
+    id: "separate",
     art: (
-      <AppSketch accent="text-[var(--c-green-400)]" cursor={[304, 188]}>
+      <AppSketch accent="text-[var(--c-green-400)]" cursor={[304, 198]}>
         <List />
-        <Panel />
-        {[92, 122, 152, 182].map((y, i) => (
-          <g key={y}>
-            <circle
-              cx="226"
-              cy={y}
-              r="7"
-              strokeWidth="1.75"
-              className={
-                i < 2 ? "fill-current stroke-current" : "stroke-current"
-              }
-            />
-            {i < 2 && (
-              <path
-                d={`M222.5 ${y}l2.5 2.5 4.5-5`}
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="stroke-[var(--b-bg-page)]"
-              />
-            )}
-            <rect
-              x="242"
-              y={y - 5}
-              width={[72, 58, 66, 40][i]}
-              height="10"
-              {...block}
-            />
-          </g>
-        ))}
+        <rect
+          x="204"
+          y="70"
+          width="128"
+          height="66"
+          rx="8"
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+          className="stroke-current"
+        />
+        <rect x="204" y="146" width="128" height="66" {...block} />
+        <rect
+          x="236"
+          y="52"
+          width="128"
+          height="66"
+          rx="8"
+          strokeWidth="1.75"
+          className="fill-[var(--b-bg-raised)] stroke-current"
+        />
+        <rect
+          x="252"
+          y="70"
+          width="96"
+          height="10"
+          rx="5"
+          className="fill-current"
+        />
+        <rect x="252" y="90" width="64" height="10" {...block} />
       </AppSketch>
     ),
   },
   {
-    id: "code",
+    id: "once",
     art: (
-      <AppSketch accent="text-[var(--c-red-400)]" outline cursor={[304, 198]}>
-        <rect x="84" y="70" width="248" height="40" {...block} />
+      <AppSketch accent="text-[var(--c-red-400)]" cursor={[304, 198]}>
+        <rect
+          x="164"
+          y="70"
+          width="88"
+          height="36"
+          rx="8"
+          className="fill-current"
+        />
+        <path
+          d="M208 106v36M208 124H122v18M208 124h86v18"
+          strokeWidth="1.75"
+          strokeLinejoin="round"
+          className="stroke-current"
+        />
         {[84, 170, 256].map((x) => (
-          <rect key={x} x={x} y="122" width="76" height="98" {...block} />
-        ))}
-        {[
-          [64, 28],
-          [352, 28],
-          [64, 240],
-        ].map(([x, y]) => (
           <rect
-            key={`${x}-${y}`}
-            x={x - 4}
-            y={y - 4}
-            width="8"
-            height="8"
-            rx="1.5"
-            strokeWidth="1.5"
-            className="fill-[var(--b-bg-page)] stroke-current"
+            key={x}
+            x={x}
+            y="142"
+            width="76"
+            height="70"
+            rx="8"
+            strokeWidth="1.75"
+            className="fill-[var(--b-bg-raised)] stroke-current"
           />
         ))}
       </AppSketch>
@@ -182,19 +183,19 @@ const PARTS = [
   },
 ];
 
-export function Adapts() {
+export function Mods() {
   const t = useT();
   const { locale } = useLocale();
 
   return (
     <PageSection>
-      <SectionIntro title={t("homepage.adapts.title")}>
-        {t("homepage.adapts.body")}{" "}
+      <SectionIntro title={t("homepage.mods.title")}>
+        {t("homepage.mods.body")}{" "}
         <Link
-          to={sitePathForLocale("/docs/extensions", locale)}
+          to={sitePathForLocale("/docs/mod-cli-publish", locale)}
           className="whitespace-nowrap text-[var(--b-text-primary)] underline decoration-[var(--b-text-muted)] underline-offset-4 hover:decoration-[var(--b-text-primary)]"
         >
-          {t("homepage.adapts.link")}
+          {t("homepage.mods.link")}
         </Link>
       </SectionIntro>
       <GridInner>
@@ -203,8 +204,8 @@ export function Adapts() {
             <FeatureCell
               key={id}
               art={art}
-              title={t(`homepage.adapts.${id}.title`)}
-              body={t(`homepage.adapts.${id}.body`)}
+              title={t(`homepage.mods.${id}.title`)}
+              body={t(`homepage.mods.${id}.body`)}
             />
           ))}
         </FeatureGrid>

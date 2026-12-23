@@ -1390,28 +1390,28 @@ const esES = {
     hero: {
       title: "El framework para apps que se adaptan a cada usuario",
       bodyLine1:
-        "Cada app incluye un agente, así que cada persona puede pedir lo que necesita.",
+        "Cada persona puede cambiar tu app con mods para que encaje con su forma de trabajar.",
       bodyLine2: "Usa tu propio LLM. Despliega donde quieras.",
       tryAnApp: "Probar una app",
     },
     install: {
       copyCommand: "Copiar comando de instalación",
     },
-    adapts: {
-      title: "Deja que cada persona la haga suya",
-      body: "Todos empiezan con la misma app. Activa las extensiones y cada persona podrá pedirle al agente la vista que necesita.",
-      link: "Cómo funcionan las extensiones",
+    mods: {
+      title: "Hecho para los mods",
+      body: "Comparte el código de tu app y cada persona podrá pedirle a su agente de programación que cambie su copia. Cada cambio es un mod que se puede añadir, deshacer y compartir.",
+      link: "Cómo crear un mod",
       ask: {
-        title: "Pide una vista",
-        body: "¿Necesitas un gráfico, una lista o un formulario? El agente lo crea dentro de la app.",
+        title: "Pide un cambio",
+        body: "Descríbeselo a tu agente de programación. Cada app nueva incluye guías que le muestran cómo hacerlo.",
       },
-      own: {
-        title: "Privada o compartida",
-        body: "Solo la ve quien la pidió, hasta que decida compartirla.",
+      separate: {
+        title: "Mantén cada cambio separado",
+        body: "Un mod no se mezcla con tu app. Combina varios, o quita uno y conserva el resto.",
       },
-      code: {
-        title: "Cambia cualquier parte",
-        body: "El código es tuyo, así que tu agente de programación puede cambiar cómo funciona toda la app.",
+      once: {
+        title: "Cámbialo en un solo lugar",
+        body: "Añade una acción, y el botón, el agente y otras herramientas podrán usarla.",
       },
     },
     actions: {

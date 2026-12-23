@@ -30,7 +30,7 @@ describe("FrameworkHome", () => {
       </MemoryRouter>,
     );
 
-    const { hero, adapts, actions, builtIn, stack, bottomCta } = enUS.homepage;
+    const { hero, mods, actions, builtIn, stack, bottomCta } = enUS.homepage;
     expect(
       screen.getByRole("heading", { level: 1, name: hero.title }),
     ).toBeTruthy();
@@ -39,14 +39,14 @@ describe("FrameworkHome", () => {
         .getAllByRole("heading", { level: 2 })
         .map((heading) => heading.textContent),
     ).toEqual(
-      [adapts, actions, builtIn, stack, bottomCta].map(({ title }) => title),
+      [mods, actions, builtIn, stack, bottomCta].map(({ title }) => title),
     );
     for (const heading of screen.getAllByRole("heading")) {
       expect(heading.textContent).not.toMatch(/React|Next\.js|homepage\./);
     }
     expect(
-      screen.getByRole("link", { name: adapts.link }).getAttribute("href"),
-    ).toBe("/docs/extensions/");
+      screen.getByRole("link", { name: mods.link }).getAttribute("href"),
+    ).toBe("/docs/mod-cli-publish/");
     expect(
       screen
         .getByRole("link", { name: stack.integrations })

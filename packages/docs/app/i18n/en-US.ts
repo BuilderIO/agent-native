@@ -1367,28 +1367,28 @@ const enUS = {
     hero: {
       title: "The framework for apps that adapt to every user",
       bodyLine1:
-        "Every app comes with an agent, so people can ask for what they need.",
+        "People can change your app with mods, so it fits the way they work.",
       bodyLine2: "Bring your own LLM. Deploy anywhere.",
       tryAnApp: "Try an app",
     },
     install: {
       copyCommand: "Copy install command",
     },
-    adapts: {
-      title: "Let everyone make it their own",
-      body: "Everyone starts with the same app. Turn on extensions, and people can ask the agent for the view they need.",
-      link: "How extensions work",
+    mods: {
+      title: "Made for modding",
+      body: "Share your app’s code, and people can have their coding agent change their copy. Each change is a mod they can add, undo and pass on.",
+      link: "How to make a mod",
       ask: {
-        title: "Ask for a view",
-        body: "Need a chart, a list or a form? The agent builds it inside the app.",
+        title: "Ask for a change",
+        body: "Describe it to your coding agent. Every new app comes with guides that show it how.",
       },
-      own: {
-        title: "Keep it private or share it",
-        body: "Only the person who asked sees it, until they share it.",
+      separate: {
+        title: "Keep each change separate",
+        body: "A mod isn’t mixed into your app. Stack a few, or remove one and keep the rest.",
       },
-      code: {
-        title: "Change any part",
-        body: "The code is yours, so your coding agent can change how the whole app works.",
+      once: {
+        title: "Change it in one place",
+        body: "Add one action, and the button, the agent and other tools can all use it.",
       },
     },
     actions: {

@@ -1273,28 +1273,28 @@ const zhCN = {
   homepage: {
     hero: {
       title: "让应用适应每一位用户的框架",
-      bodyLine1: "每个应用都自带 agent，大家需要什么就可以直接提。",
+      bodyLine1: "大家可以用模组修改你的应用，让它适合自己的工作方式。",
       bodyLine2: "使用你自己的 LLM，随处部署。",
       tryAnApp: "试用应用",
     },
     install: {
       copyCommand: "复制安装命令",
     },
-    adapts: {
-      title: "让每个人用出自己的样子",
-      body: "所有人都从同一个应用开始。开启扩展后，每个人都可以让 agent 做出自己需要的视图。",
-      link: "扩展如何运作",
+    mods: {
+      title: "为模组而生",
+      body: "分享应用的代码，每个人都可以让自己的编程 agent 修改自己的副本。每次修改都是一个模组，可以添加、撤销和分享。",
+      link: "如何制作模组",
       ask: {
-        title: "请 agent 创建视图",
-        body: "需要图表、列表或表单？agent 会直接在应用里做好。",
+        title: "提出修改",
+        body: "把想法告诉你的编程 agent。每个新应用都附带指南，告诉它该怎么改。",
       },
-      own: {
-        title: "保持私密或分享出去",
-        body: "在分享之前，只有提出需求的人能看到。",
+      separate: {
+        title: "每次修改都独立",
+        body: "模组不会和你的应用混在一起。可以叠加多个，也可以只移除其中一个。",
       },
-      code: {
-        title: "任何部分都能改",
-        body: "代码归你所有，你的编程 agent 可以改变整个应用的运作方式。",
+      once: {
+        title: "只改一处",
+        body: "添加一个 Action，按钮、agent 和其他工具就都能使用它。",
       },
     },
     actions: {
