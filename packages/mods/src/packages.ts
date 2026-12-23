@@ -182,12 +182,16 @@ const appPath = new RegExp(
   String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|packages|pages|routes|src|templates)(?:/${segment})+`,
   "gm",
 );
+const separator = String.raw`(?:\\u00(?:2f|5c)|%(?:2f|5c)|[\\/])`;
+const privateText = new RegExp(
+  String.raw`-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|${separator}(?:Users|home)${separator}+[^\\/]|[A-Za-z]:\\Users\\`,
+  "i",
+);
 export function hasPrivateText(text: string) {
-  const checked = text.replace(appPath, (path) =>
-    path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
-  );
-  return /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(?:Users|home)\/[^/]|[A-Za-z]:\\Users\\)/i.test(
-    checked,
+  return privateText.test(
+    text.replace(appPath, (path) =>
+      path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
+    ),
   );
 }
 export function localMod(folder: string) {
