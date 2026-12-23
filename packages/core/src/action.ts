@@ -1,3 +1,11 @@
+import {
+  ActionError as PortableActionError,
+  ActionPostCommitError,
+  defineActionErrors as createBaseActionErrors,
+  isActionError,
+  isActionPostCommitError,
+  type ActionFailOptions,
+} from "@agent-native/actions/contract";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { isA2AForegroundCall } from "./a2a/foreground-call-scope.js";
@@ -6,6 +14,7 @@ import {
   snapshotActionArguments,
 } from "./action-arguments-identity.js";
 import {
+  actionCallIsAutomatic,
   actionCallIsRetrySafe,
   actionCallReadOnly,
   actionOutputEffect,
@@ -15,14 +24,23 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
   actionExecutionStorage,
+  currentActionApproval,
+  currentActionApprovalAskedAt,
+  currentActionAutomation,
   currentActionOriginCaller,
   endInvocationEvidence,
   holdInvocationEvidence,
   noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
+  throwIfCurrentActionAborted,
   withoutWriteObservation,
   type ActionExecutionFrame,
   type ActionExecutionRun,
@@ -54,6 +72,7 @@ import {
   buildAgentNavigationKeptResult,
   isAgentNavigationRefusedError,
 } from "./application-state/navigate-write-guard.js";
+import { isReversibleWriteInlineApprovalAction } from "./approval/reversible-write-policy.js";
 import { normalizeAuditConfig, resolveAuditAttach } from "./audit/config.js";
 import type { RecordActionAuditInput } from "./audit/record.js";
 import type { ActionAuditConfig } from "./audit/types.js";
@@ -83,8 +102,25 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { flattenUnionIssues } from "./schema-union-issues.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
+import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
+export { isOutsideAgentCall } from "./action-caller.js";
+
+export function throwIfActionAborted(
+  context?: Pick<ActionRunContext, "signal">,
+): void {
+  context?.signal?.throwIfAborted();
+  throwIfCurrentActionAborted();
+}
+
+export function runActionCleanup<T>(cleanup: () => T): Promise<Awaited<T>> {
+  return runOutsideActionInvocation(async (): Promise<Awaited<T>> => {
+    return await cleanup();
+  });
+}
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,
@@ -114,6 +150,9 @@ export type {
 } from "./action-receipt.js";
 export {
   ACTION_EXECUTION_KEY,
+  currentActionApproval,
+  currentActionApprovalAskedAt,
+  currentActionAutomation,
   currentActionOriginCaller,
   withoutWriteObservation,
 };
@@ -155,11 +194,16 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  const record =
-    key !== null && typeof key === "object"
-      ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
-      : undefined;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
   if (typeof record !== "function") {
     console.error(
       `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
@@ -246,6 +290,12 @@ export interface ActionRunContext {
   blockedA2ATargets?: Map<string, string>;
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
+  /**
+   * Where `signal` comes from. `http-request` marks a client disconnect, which
+   * does not cancel the action's own database work; only an agent run's
+   * cancellation does.
+   */
+  signalSource?: "http-request";
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;
@@ -300,6 +350,12 @@ export interface ActionRunContext {
   };
 }
 
+/** What an action's `approvalNotice` runs with. */
+export interface ActionApprovalNoticeContext extends ActionRunContext {
+  /** When the server asked, in epoch milliseconds; the grant records it. */
+  askedAt: number;
+}
+
 export type ActionAuthorize<TArgs> = (
   args: TArgs,
   ctx?: ActionRunContext,
@@ -311,24 +367,33 @@ export interface AgentActionStopOptions {
   toolResult?: string;
 }
 
+export { ActionPostCommitError, isActionError, isActionPostCommitError };
+
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
-export class ActionContractError extends Error {
-  readonly actionContractError = true;
-  readonly errorCode: string;
-  readonly details?: Record<string, unknown>;
-  readonly statusCode: number;
-
+export class ActionContractError extends PortableActionError {
   constructor(message: string, options: ActionContractErrorOptions) {
-    super(message);
+    super(message, {
+      errorCode: options.errorCode,
+      statusCode: options.statusCode ?? 409,
+      ...(options.details === undefined ? {} : { details: options.details }),
+    });
     this.name = "ActionContractError";
-    this.errorCode = options.errorCode;
-    this.details = options.details;
-    this.statusCode = options.statusCode ?? 409;
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -337,6 +402,7 @@ export function isActionContractError(
 ): error is ActionContractError {
   return (
     error instanceof ActionContractError ||
+    isActionError(error) ||
     (!!error &&
       typeof error === "object" &&
       (error as { actionContractError?: unknown }).actionContractError ===
@@ -345,17 +411,22 @@ export function isActionContractError(
   );
 }
 
-export interface FailOptions {
-  errorCode?: string;
-  statusCode?: number;
-  details?: Record<string, unknown>;
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
 }
+
+export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
   throw new ActionContractError(message, {
     errorCode: options.errorCode ?? "action_failed",
-    statusCode: options.statusCode ?? 400,
+    statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
 }
 
@@ -382,12 +453,17 @@ export interface ActionErrors<TCode extends string> {
 export function defineActionErrors<const TCode extends string>(
   ...codes: [TCode, ...TCode[]]
 ): ActionErrors<TCode> {
+  const base = createBaseActionErrors(...codes);
   const errors: ActionErrors<TCode> = {
-    codes: Object.freeze([...new Set(codes)]),
+    codes: base.codes,
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
     noWrite: (message, errorCode, options = {}) => {
-      throw new NoWriteError(message, { ...options, errorCode });
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
     },
   };
   return Object.freeze(errors);
@@ -406,11 +482,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -786,6 +865,13 @@ export interface AgentConnectionRequiredOptions {
   reason?: "connect" | "grant" | "reauthorize" | "admin_required";
   appId?: string;
   source?: { id: string; kind?: string; label?: string };
+  /**
+   * Optional app-origin OAuth or connection-setup URL (relative path such as
+   * `/_agent-native/google/auth-url?...` or an absolute URL on a trusted app
+   * origin). MCP hosts that advertise `elicitation.url` can surface this as a
+   * native connect button after validating its origin.
+   */
+  connectUrl?: string | undefined;
   toolResult?: string;
 }
 
@@ -795,6 +881,7 @@ export class AgentConnectionRequiredError extends AgentActionStopError {
   readonly reason: NonNullable<AgentConnectionRequiredOptions["reason"]>;
   readonly appId?: string;
   readonly source?: AgentConnectionRequiredOptions["source"];
+  readonly connectUrl?: string | undefined;
 
   constructor(message: string, options: AgentConnectionRequiredOptions) {
     super(message, {
@@ -806,6 +893,7 @@ export class AgentConnectionRequiredError extends AgentActionStopError {
     this.reason = options.reason ?? "connect";
     this.appId = options.appId;
     this.source = options.source;
+    this.connectUrl = options.connectUrl;
   }
 }
 
@@ -890,6 +978,7 @@ function withCommittedEffect(error: unknown): unknown {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
   }
   if (isActionOutputContractError(error)) {
@@ -920,6 +1009,17 @@ export interface PublicAgentActionConfig {
   title?: string;
   description?: string;
   allowRawQueryInput?: boolean;
+  /**
+   * Lets another app call this write action directly over A2A, as the verified
+   * signed-in user, without running this app's agent. Direct A2A calls are
+   * otherwise read-only. Requires `readOnly: false` and `requiresAuth: true`,
+   * and is refused for consequential actions and actions that need approval.
+   * The call must carry the user's own identity: an organization credential,
+   * including one that asserts a member, is refused.
+   * Keep it to one narrow, owner-scoped, non-destructive write that a sibling
+   * app makes on the user's behalf; the action is left off the agent card.
+   */
+  directWrite?: boolean;
 }
 
 export type ActionPlanModeEffect = "read" | "write" | "unknown";
@@ -985,9 +1085,51 @@ export type ActionMcpAppHtmlBuilder = (ctx: {
   actionName: string;
   appId?: string;
   requestOrigin?: string;
+  basePath?: string;
+  /** What the MCP server tells a result view. */
+  resultView?: {
+    /** The app's public open route, which a desktop link stands for. */
+    openPath: string;
+    /** Whether the caller is served the view's declared read tool. */
+    canRead: boolean;
+  };
   catalogMode?: "app" | "directory";
   startToolName?: string;
 }) => string;
+
+/** Where a result view's read tool finds one argument. */
+export type ActionMcpAppResultViewArgSource =
+  | `input.${string}`
+  | `result.${string}`
+  | `link.${string}`;
+
+export interface ActionMcpAppResultViewRead {
+  /** The name of a `readOnly: true` action served to the same caller. */
+  tool: string;
+  /**
+   * Each argument's sources, tried in order: a field of the tool's input, a
+   * field of its result, or a query parameter of its open link. The view calls
+   * the tool only when every argument has a value.
+   */
+  args: Record<string, readonly ActionMcpAppResultViewArgSource[]>;
+}
+
+export interface ActionMcpAppResultView {
+  /**
+   * Builds what the view draws from a successful call. It reaches the view in
+   * the result's `_meta` and never the model. `null` or `undefined` sends
+   * nothing.
+   */
+  data: (ctx: { args: Record<string, unknown>; result: unknown }) => unknown;
+  /**
+   * The read tool the view calls through the host when the host kept the
+   * result's `_meta` from it. Its structured result must be something the
+   * view's component can parse.
+   */
+  read?: ActionMcpAppResultViewRead;
+  /** The app view a directory listing serves in place of this one. */
+  directoryResource: ActionMcpAppResourceConfig;
+}
 
 export interface ActionMcpAppResourceConfig {
   uri?: string;
@@ -996,6 +1138,8 @@ export interface ActionMcpAppResourceConfig {
   description?: string;
   html: string | ActionMcpAppHtmlBuilder;
   requiresEmbedSession?: boolean;
+  /** Set by `embedApp({ source: "result" })`. */
+  resultView?: ActionMcpAppResultView;
   mimeType?: typeof MCP_APP_MIME_TYPE;
   _meta?: Record<string, unknown>;
   csp?: ActionMcpAppCsp | ActionMcpAppCspBuilder;
@@ -1153,6 +1297,102 @@ export interface McpScriptWriteContract<TArgs = unknown> {
   destructive: boolean;
 }
 
+/** One change a paused script call would make, as its approval shows it. */
+export interface McpScriptApprovalChange {
+  /** The row or item it changes, as a person names it. */
+  target: string;
+  field: string;
+  /** Its value now and after, as text. */
+  now: string;
+  after: string;
+}
+
+/**
+ * What a script's read noted about one thing it read. `revision` is what a
+ * recheck compares, or null when nothing can be rechecked, such as a search
+ * result or which rows a query matched.
+ */
+export interface McpScriptReadNote {
+  key: string;
+  label: string;
+  revision: string | null;
+}
+
+/**
+ * Lets an action that asks for approval into scripts. A paused call is shown
+ * by `preview`, built from its prepared arguments, and before an approved
+ * call runs, the reads it may rest on are rechecked by `freshness`.
+ */
+export interface McpScriptApprovalContract<TArgs = unknown> {
+  /** The changes this call would make, from its prepared arguments, read as
+   *  the caller. A throw refuses the call before it pauses. */
+  preview(
+    args: TArgs,
+    ctx: ActionRunContext,
+  ):
+    | readonly McpScriptApprovalChange[]
+    | Promise<readonly McpScriptApprovalChange[]>;
+  freshness: {
+    /** The read actions an approval may rest on, by action name, and what
+     *  each one's result names. */
+    reads: Readonly<
+      Record<
+        string,
+        (result: unknown, args: unknown) => readonly McpScriptReadNote[]
+      >
+    >;
+    /** The current revision of each noted key, read as the caller; null
+     *  when it can no longer be read. */
+    recheck(
+      notes: readonly McpScriptReadNote[],
+      ctx: ActionRunContext,
+    ): Promise<ReadonlyArray<{ key: string; revision: string | null }>>;
+    /** What a committed call of this action leaves, so a run's own write
+     *  updates what its later approvals expect. */
+    written?(args: TArgs, result: unknown): readonly McpScriptReadNote[];
+  };
+}
+
+export function isMcpScriptApprovalContract(
+  value: unknown,
+): value is McpScriptApprovalContract {
+  if (typeof value !== "object" || value === null) return false;
+  const contract = value as Record<string, unknown>;
+  const freshness: unknown = contract.freshness;
+  if (typeof freshness !== "object" || freshness === null) return false;
+  const { reads, recheck, written } = freshness as Record<string, unknown>;
+  return (
+    typeof contract.preview === "function" &&
+    typeof reads === "object" &&
+    reads !== null &&
+    Object.values(reads).every((read) => typeof read === "function") &&
+    typeof recheck === "function" &&
+    (written === undefined || typeof written === "function")
+  );
+}
+
+function frozenMcpScriptApprovalContract(
+  contract: McpScriptApprovalContract,
+): McpScriptApprovalContract {
+  const { preview, freshness } = contract;
+  const { recheck, written } = freshness;
+  return Object.freeze({
+    preview: (args: unknown, ctx: ActionRunContext) =>
+      preview.call(contract, args, ctx),
+    freshness: Object.freeze({
+      reads: Object.freeze({ ...freshness.reads }),
+      recheck: (notes: readonly McpScriptReadNote[], ctx: ActionRunContext) =>
+        recheck.call(freshness, notes, ctx),
+      ...(written
+        ? {
+            written: (args: unknown, result: unknown) =>
+              written.call(freshness, args, result),
+          }
+        : {}),
+    }),
+  });
+}
+
 export function isMcpScriptWriteContract(
   value: unknown,
 ): value is McpScriptWriteContract {
@@ -1219,6 +1459,20 @@ interface DefineActionWithSchema<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /**
+   * Marks a call that writes credentials or deployment configuration, or
+   * sends requests out with stored credentials. It runs only for an identity
+   * that is one person's, on every surface (the app UI, HTTP, MCP, A2A, agent
+   * tool calls): never for an anonymous public session, or for the
+   * AUTH_DISABLED dev identity outside the developer's own machine, which
+   * every visitor of a public no-login app shares. Pass a predicate when only
+   * some calls are privileged, such as a `set` beside a `get`; it sees the
+   * validated arguments, and a predicate that throws counts as privileged.
+   * `requiresSignedInBrowser: true` implies `privileged: true`.
+   */
+  privileged?:
+    | boolean
+    | ((input: StandardSchemaV1.InferOutput<TSchema>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1247,7 +1501,9 @@ interface DefineActionWithSchema<
    *  - `"search"` — served to external agents but left out of `tools/list`, so
    *    the list stays short. `tool-search` finds it and the `call-tool` tool
    *    runs it, with the same checks as a listed tool; it does not activate
-   *    the connector tier. The full catalog lists it like any other.
+   *    the connector tier. A catalog that lists it on its own terms still
+   *    does: the full catalog, an app's `mcp.connectorCatalog` naming it, or
+   *    `mcpApp.compactCatalog` in an app with no `connectorCatalog`.
    *  - `undefined` (default) — follows `agentTool`; the tier rules then decide
    *    whether it is advertised up front or found through `tool-search`.
    *
@@ -1263,13 +1519,21 @@ interface DefineActionWithSchema<
   /** Lets an MCP connection on the script catalog call this action from
    *  `run-script`. Nothing is scriptable by default. `defineAction` throws
    *  when `"read"` is set on an action that is not read-only by
-   *  `isMcpReadOnlyTool`, or either value on one that asks for approval, so
-   *  the declaration can never loosen what the action really does. `"write"`
+   *  `isMcpReadOnlyTool`, or either value on one that asks for approval
+   *  without `mcpScriptApproval`, so the declaration can never loosen what
+   *  the action really does. `"write"`
    *  needs `mcpScriptWrite`, and scripts reach it only where the app turns on
    *  `mcp.scriptWrites`. */
   mcpScript?: "read" | "write";
   /** Required with `mcpScript: "write"`, and refused without it. */
   mcpScriptWrite?: McpScriptWriteContract<
+    StandardSchemaV1.InferOutput<TSchema>
+  >;
+  /** Lets a script write that asks for approval (`needsApproval` or
+   *  `mcpNeedsApproval`) into scripts: its calls pause and are asked about
+   *  together. Without it, any approval rule keeps the action out of
+   *  scripts. Needs `mcpScript: "write"`. */
+  mcpScriptApproval?: McpScriptApprovalContract<
     StandardSchemaV1.InferOutput<TSchema>
   >;
   deferLoading?: boolean;
@@ -1289,6 +1553,8 @@ interface DefineActionWithSchema<
    *  list: there, `[]` beside a padded `null` might be a real clear or
    *  padding, so the call is refused rather than guessed at. */
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1319,7 +1585,8 @@ interface DefineActionWithSchema<
   persistInBrowser?: boolean;
   /** `false` keeps this action's arguments and result out of persisted chat
    *  history, execution journals, and traces. The live turn still receives the
-   *  full result. Following assistant content in that turn is omitted too. */
+   *  full result. Visible assistant prose remains in chat history and may
+   *  quote data from the action. */
   persistInChatHistory?: boolean;
   /** Names the shareable resource a mutating call changes so the `action`
    *  change event also reaches every collaborator who can read it, not only the
@@ -1347,6 +1614,25 @@ interface DefineActionWithSchema<
   retrySafe?:
     | boolean
     | ((input: StandardSchemaV1.InferInput<TSchema>) => boolean);
+  /**
+   * Marks a write the app makes on its own, with no user gesture behind it: on
+   * page load, on mount, on a timer, or experiment and usage bookkeeping. Its
+   * `action_started`, `action_completed`, and `action_failed` events carry
+   * `action_kind: "automatic"` instead of `"write"`, so product-use counts
+   * leave it out. Only a call the action route sees come from the app's own
+   * page can be automatic; a call from an agent, an MCP client, the CLI, or
+   * another app is a person asking and stays a write. Pass a predicate when
+   * only some UI calls are automatic, such as a background sync the poller calls without `force`;
+   * it sees the validated arguments and the call's context. It labels
+   * analytics only: a write stays a write everywhere else, so never set
+   * `readOnly` to quiet one.
+   */
+  automatic?:
+    | boolean
+    | ((
+        input: StandardSchemaV1.InferOutput<TSchema>,
+        ctx: ActionRunContext,
+      ) => boolean);
   /**
    * How the action reads an ISO date-time argument that names no zone, so an
    * approval summary can say so: `"calendar"` means in the calendar's own
@@ -1379,6 +1665,44 @@ interface DefineActionWithSchema<
     args: StandardSchemaV1.InferOutput<TSchema>,
     ctx?: ActionRunContext,
   ) => string;
+  /**
+   * Over MCP only, whether this call needs the person's approval before it
+   * runs, for a reason server state decides rather than what the action does,
+   * such as a spend allowance. It asks through the same grants, prompt and
+   * review page as `needsApproval`, but leaves the action's listing,
+   * annotations, A2A exposure and every other surface as they are, so the
+   * action must refuse on its own wherever no approval reached it (see
+   * `currentActionApproval`). A throw asks.
+   */
+  mcpNeedsApproval?: (
+    args: StandardSchemaV1.InferOutput<TSchema>,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  /**
+   * Facts the MCP approval prompt, review link and review page state that
+   * the call's arguments don't carry, such as a cost, a limit or an expiry.
+   * The server computes it when it asks, never from the call's words, and
+   * date any time-bound fact from `ctx.askedAt`: the grant records that
+   * time as when the person was asked. Returning nothing shows the
+   * arguments alone; a throw, or text over 2,000 characters, fails the call
+   * rather than ask without it.
+   */
+  approvalNotice?: (
+    args: StandardSchemaV1.InferOutput<TSchema>,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  /**
+   * `"review-page"`: over MCP, only the person's approval on the app's review
+   * page approves a call. A client's form answer never does, so the prompt
+   * opens the page or the call returns its link, and no-approvals mode does
+   * not skip the question. A reversible-write inline approval never links to
+   * the page, so `defineAction` refuses the two together.
+   */
+  approvalProof?: "review-page";
+  /**
+   * `false`: every call the `needsApproval` rule asks about asks again. The
+   * card offers no "Always allow", and no-approvals mode does not skip it.
+   */
   allowPersistentApproval?: boolean;
   /**
    * Authorization gate that runs before `run()` on **every** caller — agent
@@ -1441,6 +1765,8 @@ interface DefineActionWithParams<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the schema form above. */
+  privileged?: boolean | ((input: InferParams<TParams>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1453,11 +1779,14 @@ interface DefineActionWithParams<
   /** See `mcpScript` on the schema form above. */
   mcpScript?: "read" | "write";
   mcpScriptWrite?: McpScriptWriteContract<InferParams<TParams>>;
+  mcpScriptApproval?: McpScriptApprovalContract<InferParams<TParams>>;
   deferLoading?: boolean;
   /** See `searchHints` on the schema form above. */
   searchHints?: readonly string[];
   eagerInputStreaming?: boolean;
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1486,6 +1815,10 @@ interface DefineActionWithParams<
   parallelSafe?: boolean;
   /** See `ActionDefinition.retrySafe`. */
   retrySafe?: boolean | ((input: InferParams<TParams>) => boolean);
+  /** See `automatic` on the schema form above. */
+  automatic?:
+    | boolean
+    | ((input: InferParams<TParams>, ctx: ActionRunContext) => boolean);
   /** See `ActionDefinition.zonelessTimes`. */
   zonelessTimes?: "calendar";
   endsTurn?: boolean;
@@ -1514,6 +1847,18 @@ interface DefineActionWithParams<
     args: InferParams<TParams>,
     ctx?: ActionRunContext,
   ) => string;
+  /** See `DefineActionWithSchema.mcpNeedsApproval`. */
+  mcpNeedsApproval?: (
+    args: InferParams<TParams>,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  /** See `DefineActionWithSchema.approvalNotice`. */
+  approvalNotice?: (
+    args: InferParams<TParams>,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  /** See `DefineActionWithSchema.approvalProof`. */
+  approvalProof?: "review-page";
   allowPersistentApproval?: boolean;
   authorize?: ActionAuthorize<InferParams<TParams>>;
   access?: ActionAccessConfig;
@@ -1532,16 +1877,20 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly maxBodyBytes?: number;
   readonly uiOnly?: boolean;
   readonly requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the action options. */
+  readonly privileged?: boolean | ((input: TInput) => boolean);
   readonly opensAnotherAppEmbed?: boolean;
   readonly agentTool?: boolean;
   readonly mcpTool?: ActionMcpTool;
   readonly mcpAnnotations?: ActionMcpToolAnnotations;
   readonly mcpScript?: "read" | "write";
   readonly mcpScriptWrite?: McpScriptWriteContract;
+  readonly mcpScriptApproval?: McpScriptApprovalContract;
   readonly deferLoading?: boolean;
   readonly searchHints?: readonly string[];
   readonly eagerInputStreaming?: boolean;
   readonly emptyListsEraseNothing?: boolean;
+  readonly nullPaddingSafeEmptyFields?: readonly string[];
   readonly readOnly?: boolean;
   /** See `userTurn` on the action options. */
   readonly userTurn?: ActionUserTurn;
@@ -1558,6 +1907,10 @@ export interface ActionDefinition<TInput, TReturn> {
   ) => ActionChangeResource | null | undefined;
   readonly parallelSafe?: boolean;
   readonly retrySafe?: boolean | ((input: TInput) => boolean);
+  /** See `automatic` on the action options. */
+  readonly automatic?:
+    | boolean
+    | ((input: TInput, ctx: ActionRunContext) => boolean);
   readonly zonelessTimes?: "calendar";
   readonly endsTurn?: boolean;
   readonly dedupe?: boolean;
@@ -1581,6 +1934,15 @@ export interface ActionDefinition<TInput, TReturn> {
     | boolean
     | ((args: TInput, ctx?: ActionRunContext) => boolean | Promise<boolean>);
   readonly approvalLabel?: (args: TInput, ctx?: ActionRunContext) => string;
+  readonly mcpNeedsApproval?: (
+    args: TInput,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  readonly approvalNotice?: (
+    args: TInput,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  readonly approvalProof?: "review-page";
   readonly allowPersistentApproval?: boolean;
   readonly audit?: ActionAuditConfig;
   readonly access?: ActionAccessConfig;
@@ -1724,6 +2086,27 @@ export function defineAction(options: any) {
       'defineAction: userTurn: "approval" needs needsApproval (not false) or requiresUserTurn; otherwise a call without an admitted grant would run the write unattended.',
     );
   }
+  if (
+    options.approvalProof !== undefined &&
+    options.approvalProof !== "review-page"
+  ) {
+    throw new Error(
+      'defineAction: approvalProof is "review-page" or left out; any other value would weaken the proof it names.',
+    );
+  }
+  if (
+    options.approvalProof === "review-page" &&
+    isReversibleWriteInlineApprovalAction(options)
+  ) {
+    throw new Error(
+      'defineAction: approvalProof: "review-page" can\'t be combined with a reversible-write inline approval, which never links to the review page, so no call could be approved.',
+    );
+  }
+  for (const key of ["mcpNeedsApproval", "approvalNotice"] as const) {
+    if (options[key] !== undefined && typeof options[key] !== "function") {
+      throw new Error(`defineAction: ${key} must be a function.`);
+    }
+  }
 
   const tool: ActionTool = {
     ...(typeof options.title === "string" && options.title.trim()
@@ -1809,10 +2192,26 @@ export function defineAction(options: any) {
       () => options.run(args, ctx),
     );
   };
+  // An action that needs the owner's own signed-in browser needs the owner,
+  // which an identity every visitor shares is not.
+  const privileged =
+    options.privileged === true || typeof options.privileged === "function"
+      ? (options.privileged as boolean | ((input: unknown) => boolean))
+      : options.privileged === undefined &&
+          options.requiresSignedInBrowser === true
+        ? true
+        : undefined;
+  const privilegeCheckedRun = privileged
+    ? wrapRunWithPrivilegedCaller(handlerRun, privileged)
+    : handlerRun;
   const accessCheckedRun =
     typeof options.authorize === "function" || options.access
-      ? wrapRunWithAccess(handlerRun, options.access, options.authorize)
-      : handlerRun;
+      ? wrapRunWithAccess(
+          privilegeCheckedRun,
+          options.access,
+          options.authorize,
+        )
+      : privilegeCheckedRun;
   // Access checks query the database too, so they convert the same way.
   const guardedRun = async (
     args: any,
@@ -1867,6 +2266,10 @@ export function defineAction(options: any) {
         options.description,
       )
     : undefined;
+  const classificationEntry = {
+    ...(readOnly !== undefined ? { readOnly } : {}),
+    ...(options.planMode !== undefined ? { planMode: options.planMode } : {}),
+  };
   // Runs inside input validation, so a call is classified from the arguments
   // `run` receives, defaults applied, and inside audit and tracking, so an
   // invalid call is still recorded as a failed run.
@@ -1877,7 +2280,7 @@ export function defineAction(options: any) {
     const prepared = takePreparedClassification(ctx, args, executionKey);
     const callReadOnly = prepared
       ? prepared.readOnly
-      : actionCallReadOnly({ readOnly, planMode: options.planMode }, args);
+      : actionCallReadOnly(classificationEntry, args);
     const frame = ownFrame();
     if (frame) {
       frame.writes = callReadOnly !== true;
@@ -1984,10 +2387,73 @@ export function defineAction(options: any) {
   const finalRun = resolveAuditAttach(effectiveAuditConfig, readOnly)
     ? wrapRunWithAudit(run, effectiveAuditConfig, actionIsPrivate)
     : run;
+  const automatic =
+    typeof options.automatic === "boolean" ||
+    typeof options.automatic === "function"
+      ? options.automatic
+      : undefined;
+  const validatedCopy = async (args: unknown): Promise<unknown> => {
+    const copy = copyActionArguments(snapshotActionArguments(args).value);
+    if (!hasSchema) return copy;
+    const value = await validateActionArgs(
+      options.schema,
+      copy,
+      convertedParameters(),
+    );
+    if (typeof args === "object" && args !== null) {
+      labelValidatedArgs.set(args, { schema: options.schema, value });
+    }
+    return copyActionArguments(snapshotActionArguments(value).value);
+  };
+  const actionKind = async (
+    args: unknown,
+    ctx: ActionRunContext,
+    fromAppUi: boolean,
+  ): Promise<AgentNativeActionKind> => {
+    const prepared = preparedRunFor(ctx, args);
+    const intent = prepared?.key === executionKey ? prepared.intent : undefined;
+    let input: Promise<unknown> | undefined;
+    const callInput = () =>
+      (input ??= intent
+        ? Promise.resolve(preparedCallArguments(intent))
+        : validatedCopy(args));
+    try {
+      const callReadOnly = intent
+        ? intent.readOnly
+        : options.planMode !== undefined &&
+          actionCallReadOnly(classificationEntry, await callInput());
+      if (callReadOnly === true) return "read";
+      if (!fromAppUi) return "write";
+      return actionCallIsAutomatic(
+        { automatic },
+        typeof automatic === "function" ? await callInput() : args,
+        ctx,
+      )
+        ? "automatic"
+        : "write";
+    } catch {
+      // coercion-ok: invalid or uncopyable arguments stay counted as a write.
+      return "write";
+    }
+  };
+  const trackingOptions = {
+    includeOutputId: options.persistInChatHistory !== false,
+    actionKind,
+  };
   const trackedRun = wrapRunWithServicePrincipalGrant(
-    wrapRunWithActionTracking(finalRun, readOnly, {
-      includeOutputId: options.persistInChatHistory !== false,
-    }),
+    wrapRunWithActionTracking(
+      async (args: unknown, ctx?: ActionRunContext) => {
+        try {
+          return await finalRun(args, ctx);
+        } finally {
+          if (typeof args === "object" && args !== null) {
+            labelValidatedArgs.delete(args);
+          }
+        }
+      },
+      readOnly,
+      trackingOptions,
+    ),
   );
   const invalidCallRun = wrapRunWithActionTracking(
     resolveAuditAttach(effectiveAuditConfig, readOnly)
@@ -1998,7 +2464,7 @@ export function defineAction(options: any) {
         )
       : throwInvalidCallError,
     readOnly,
-    { includeOutputId: options.persistInChatHistory !== false },
+    trackingOptions,
   );
 
   const toolCallable: boolean | undefined =
@@ -2033,6 +2499,9 @@ export function defineAction(options: any) {
       if (options.mcpScriptWrite !== undefined) {
         throw new TypeError('mcpScriptWrite needs mcpScript: "write".');
       }
+      if (options.mcpScriptApproval !== undefined) {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
       return undefined;
     }
     const mode: unknown = options.mcpScript;
@@ -2061,10 +2530,41 @@ export function defineAction(options: any) {
         'mcpScript: "read" cannot be set on an action annotated destructiveHint: true.',
       );
     }
-    if (
+    if (options.publicAgent?.isConsequential === true) {
+      throw new TypeError(
+        `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
+      );
+    }
+    const asks =
       (options.needsApproval !== undefined &&
         options.needsApproval !== false) ||
-      options.publicAgent?.isConsequential === true
+      options.mcpNeedsApproval !== undefined;
+    if (options.mcpScriptApproval !== undefined) {
+      if (mode !== "write") {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
+      if (!asks) {
+        throw new TypeError(
+          "mcpScriptApproval is for an action that asks for approval: needsApproval or mcpNeedsApproval.",
+        );
+      }
+      if (
+        options.userTurn !== undefined ||
+        options.requiresUserTurn === true ||
+        options.approvalProof === "review-page"
+      ) {
+        throw new TypeError(
+          "mcpScriptApproval asks in the client's own form, so it cannot be set on an action that needs a user turn or the review page.",
+        );
+      }
+      if (!isMcpScriptApprovalContract(options.mcpScriptApproval)) {
+        throw new TypeError(
+          "mcpScriptApproval needs a preview function and freshness with reads, recheck and an optional written function.",
+        );
+      }
+    } else if (
+      options.needsApproval !== undefined &&
+      options.needsApproval !== false
     ) {
       throw new TypeError(
         `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
@@ -2174,6 +2674,7 @@ export function defineAction(options: any) {
     ...(options.requiresSignedInBrowser === true
       ? { requiresSignedInBrowser: true }
       : {}),
+    ...(privileged ? { privileged } : {}),
     ...(options.opensAnotherAppEmbed === true
       ? { opensAnotherAppEmbed: true }
       : {}),
@@ -2186,6 +2687,13 @@ export function defineAction(options: any) {
           mcpScriptWrite: frozenMcpScriptWriteContract(
             options.mcpScriptWrite as McpScriptWriteContract,
           ),
+          ...(options.mcpScriptApproval !== undefined
+            ? {
+                mcpScriptApproval: frozenMcpScriptApprovalContract(
+                  options.mcpScriptApproval as McpScriptApprovalContract,
+                ),
+              }
+            : {}),
         }
       : {}),
     ...(typeof deferLoading === "boolean" ? { deferLoading } : {}),
@@ -2195,6 +2703,9 @@ export function defineAction(options: any) {
       : {}),
     ...(typeof options.emptyListsEraseNothing === "boolean"
       ? { emptyListsEraseNothing: options.emptyListsEraseNothing }
+      : {}),
+    ...(options.nullPaddingSafeEmptyFields
+      ? { nullPaddingSafeEmptyFields: [...options.nullPaddingSafeEmptyFields] }
       : {}),
     ...(typeof readOnly === "boolean" ? { readOnly } : {}),
     ...(options.userTurn === "read" ||
@@ -2232,6 +2743,7 @@ export function defineAction(options: any) {
       : {}),
     ...(typeof parallelSafe === "boolean" ? { parallelSafe } : {}),
     ...(retrySafe !== undefined ? { retrySafe } : {}),
+    ...(automatic !== undefined ? { automatic } : {}),
     ...(zonelessTimes !== undefined ? { zonelessTimes } : {}),
     ...(typeof endsTurn === "boolean" ? { endsTurn } : {}),
     ...(typeof dedupe === "boolean" ? { dedupe } : {}),
@@ -2267,6 +2779,15 @@ export function defineAction(options: any) {
       : {}),
     ...(typeof options.approvalLabel === "function"
       ? { approvalLabel: options.approvalLabel }
+      : {}),
+    ...(typeof options.mcpNeedsApproval === "function"
+      ? { mcpNeedsApproval: options.mcpNeedsApproval }
+      : {}),
+    ...(typeof options.approvalNotice === "function"
+      ? { approvalNotice: options.approvalNotice }
+      : {}),
+    ...(options.approvalProof === "review-page"
+      ? { approvalProof: options.approvalProof }
       : {}),
     ...(typeof options.allowPersistentApproval === "boolean"
       ? { allowPersistentApproval: options.allowPersistentApproval }
@@ -2349,6 +2870,44 @@ function wrapRunWithAccess(
   };
 }
 
+function callIsPrivileged(
+  privileged: boolean | ((input: unknown) => boolean),
+  input: unknown,
+): boolean {
+  if (typeof privileged !== "function") return privileged;
+  try {
+    return privileged(input) !== false;
+  } catch {
+    return true;
+  }
+}
+
+function wrapRunWithPrivilegedCaller<TArgs, TResult>(
+  run: (
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs?: () => unknown,
+  ) => Promise<TResult>,
+  privileged: boolean | ((input: unknown) => boolean),
+): (
+  args: TArgs,
+  ctx?: ActionRunContext,
+  gateArgs?: () => unknown,
+) => Promise<TResult> {
+  return async function privilegeCheckedRun(
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs: () => unknown = () => args,
+  ) {
+    if (callIsPrivileged(privileged, gateArgs())) {
+      const { assertPrivilegedActionCaller } =
+        await import("./server/privileged-operation.js");
+      assertPrivilegedActionCaller(ctx);
+    }
+    return run(args, ctx, gateArgs);
+  };
+}
+
 /**
  * Runs outside action tracking, so a refused call is audited once as a denial
  * and never as a failed run of the action. Every route to running an action as
@@ -2426,7 +2985,7 @@ function wrapRunWithAudit(
             ...(!omitFromPersistedHistory ? { result } : {}),
           };
       if (ctx?.deferAudit) ctx.deferAudit(audit);
-      else await recordActionAudit(audit);
+      else await runOutsideActionInvocation(() => recordActionAudit(audit));
     } catch {
       // Recorder failed to load/run — never affect the action.
     }
@@ -2556,6 +3115,10 @@ export function stripUnsupportedSchemaKeywords<T>(
     const existing = Array.isArray(obj.anyOf) ? obj.anyOf : [];
     obj.anyOf = [...existing, ...obj.oneOf];
     delete obj.oneOf;
+  }
+  if (Array.isArray(obj.prefixItems)) {
+    if (obj.items === false) delete obj.items;
+    delete obj.maxItems;
   }
   // OpenAI rejects an array with no `items` ("array schema missing items"),
   // which is how `z.tuple` emits, with `prefixItems` alone. Beside
@@ -2711,7 +3274,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -2949,7 +3513,17 @@ function extractNavigationIntent(args: unknown): string | undefined {
   if (!args || typeof args !== "object" || Array.isArray(args)) {
     return undefined;
   }
-  const intent = (args as { intent?: unknown }).intent;
+  const { navigationMode, intent } = args as {
+    navigationMode?: unknown;
+    intent?: unknown;
+  };
+  if (
+    navigationMode === "open" ||
+    navigationMode === "reveal" ||
+    navigationMode === "keep"
+  ) {
+    return navigationMode;
+  }
   return typeof intent === "string" ? intent : undefined;
 }
 
@@ -2962,6 +3536,10 @@ interface PreparedRun {
 }
 
 const preparedRuns = new WeakMap<object, PreparedRun>();
+const labelValidatedArgs = new WeakMap<
+  object,
+  { readonly schema: StandardSchemaV1; readonly value: unknown }
+>();
 
 function preparedRunHolder(ctx: unknown, args: unknown): object | undefined {
   if (args !== null && typeof args === "object" && preparedRuns.has(args)) {
@@ -3030,6 +3608,7 @@ export interface ActionCallRecord {
  */
 export interface ActionExecutionOutcome {
   refused: boolean;
+  navigationKeys?: Set<string>;
   record?: ActionCallRecord;
   /** What the call, and every call nested in it, has done; absent untracked. */
   evidence?: ActionCallEvidence;
@@ -3151,22 +3730,28 @@ export async function runActionWithExecutionOutcome(
 ): Promise<any> {
   outcome.refused = false;
   delete outcome.record;
+  delete outcome.navigationKeys;
   delete outcome.evidence;
   delete outcome.keyed;
   const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
   const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
-  const keyed = entryKey !== null && typeof entryKey === "object";
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: keyed ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
@@ -3243,6 +3828,83 @@ export async function validateActionArgs(
   }
 }
 
+const MAX_NUL_BYTE_PATHS = 8;
+
+function findNulBytePaths(root: unknown): Array<readonly (string | number)[]> {
+  const paths: Array<readonly (string | number)[]> = [];
+  const seen = new Set<object>();
+  const stack: Array<{ value: unknown; path: readonly (string | number)[] }> = [
+    { value: root, path: [] },
+  ];
+  while (stack.length > 0 && paths.length < MAX_NUL_BYTE_PATHS) {
+    const current = stack.pop();
+    if (!current) break;
+    const { value, path } = current;
+    if (typeof value === "string") {
+      if (value.includes("\u0000")) {
+        paths.push(path);
+      }
+      continue;
+    }
+    if (
+      !value ||
+      typeof value !== "object" ||
+      value instanceof Date ||
+      value instanceof RegExp ||
+      ArrayBuffer.isView(value) ||
+      seen.has(value)
+    ) {
+      continue;
+    }
+    seen.add(value);
+    if (Array.isArray(value)) {
+      for (let i = value.length - 1; i >= 0; i -= 1) {
+        const desc = Object.getOwnPropertyDescriptor(value, i);
+        if (!desc || "get" in desc || "set" in desc) continue;
+        stack.push({ value: desc.value, path: [...path, i] });
+      }
+      continue;
+    }
+    for (const key of Object.keys(value).reverse()) {
+      const desc = Object.getOwnPropertyDescriptor(value, key);
+      if (!desc || "get" in desc || "set" in desc) continue;
+      const nextPath = [...path, key];
+      if (key.includes("\u0000")) {
+        paths.push(nextPath);
+        if (paths.length >= MAX_NUL_BYTE_PATHS) break;
+        continue;
+      }
+      stack.push({ value: desc.value, path: nextPath });
+    }
+  }
+  return paths;
+}
+
+export function assertNoNulByteActionArgs(
+  value: unknown,
+  schema?: StandardSchemaV1,
+): void {
+  const rawPaths = findNulBytePaths(value);
+  if (rawPaths.length === 0) return;
+  const declared = schema ? inputIssueSchema(schema) : undefined;
+  const paths: string[] = [];
+  const descriptions: string[] = [];
+  for (const segments of rawPaths) {
+    const masked =
+      segments.length > 0 ? maskedIssuePath(segments, declared).join(".") : "";
+    if (masked) paths.push(masked);
+    descriptions.push(
+      masked
+        ? `${masked}: String cannot contain NUL bytes`
+        : "String cannot contain NUL bytes",
+    );
+  }
+  throw new ActionInputValidationError(
+    `Invalid action parameters — ${[...new Set(descriptions)].join("; ")}.`,
+    paths,
+  );
+}
+
 async function validatedActionArgs(
   schema: StandardSchemaV1,
   args: unknown,
@@ -3256,7 +3918,7 @@ async function validatedActionArgs(
     const other: string[] = [];
     const paths: string[] = [];
     const declared = inputIssueSchema(schema);
-    for (const issue of result.issues) {
+    for (const issue of flattenUnionIssues(result.issues)) {
       const pathStr = issue.path
         ? issue.path.map((p) => (typeof p === "object" ? p.key : p)).join(".")
         : "";
@@ -3313,6 +3975,7 @@ async function validatedActionArgs(
     );
   }
   const value = (result as StandardSchemaV1.SuccessResult<any>).value;
+  assertNoNulByteActionArgs(value, schema);
   const navigationIntent = extractNavigationIntent(args);
   if (ctx) {
     preparedRuns.set(ctx, {
@@ -3378,12 +4041,13 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-      ? (entry.schema as StandardSchemaV1)
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
       : undefined;
   const rawNavigationIntent = extractNavigationIntent(input);
   let snapshot: ReturnType<typeof snapshotActionArguments>;
@@ -3418,10 +4082,10 @@ export async function actionCallIntent(
     argumentsHash: snapshot.hash,
     ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
   } as PreparedActionCall;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  const key = actionExecutionKey(entry);
   preparedIntents.set(intent, {
     schema,
-    ...(key !== null && typeof key === "object" ? { key } : {}),
+    ...(key ? { key } : {}),
     snapshot: snapshot.value,
     ...(rawNavigationIntent !== undefined
       ? { navigationIntent: rawNavigationIntent }
@@ -3440,8 +4104,8 @@ export function preparedCallIsFor(
 ): boolean {
   const prepared = preparedIntents.get(call);
   if (!prepared) return false;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  return key !== null && typeof key === "object" ? prepared.key === key : true;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
 }
 
 /**
@@ -3459,7 +4123,21 @@ export function preparedCallArguments(call: PreparedActionCall): unknown {
   return copyActionArguments(prepared.snapshot);
 }
 
-async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
+/**
+ * `noApprovalsMode: false` decides by the predicate alone, for an approval
+ * only a person's review may give (`approvalProof: "review-page"`).
+ */
+export interface ApprovalDecisionOptions {
+  noApprovalsMode?: false;
+}
+
+async function isNoApprovalsForCall(
+  entry: { allowPersistentApproval?: boolean },
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions,
+): Promise<boolean> {
+  if (options.noApprovalsMode === false) return false;
+  if (entry.allowPersistentApproval === false) return false;
   const { isNoApprovalsMode } = await import("./approval/no-approvals-mode.js");
   return isNoApprovalsMode(ctx.userEmail);
 }
@@ -3467,20 +4145,24 @@ async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
 /**
  * Whether `call` needs a person's approval before it runs, by the action's
  * `needsApproval`. Every surface that can run an action decides with this, so
- * a predicate means the same thing to the agent loop, MCP, and HTTP.
+ * a predicate means the same thing to the agent loop, MCP, and HTTP. Pass the
+ * whole entry: its `allowPersistentApproval` keeps no-approvals mode from
+ * skipping the question.
  */
 export async function preparedCallNeedsApproval(
   entry: {
     needsApproval?:
       | boolean
       | ((args: any, ctx?: ActionRunContext) => boolean | Promise<boolean>);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
+  options: ApprovalDecisionOptions = {},
 ): Promise<boolean> {
   const gate = entry.needsApproval;
   if (typeof gate !== "function" && gate !== true) return false;
-  if (await isNoApprovalsForCall(ctx)) return false;
+  if (await isNoApprovalsForCall(entry, ctx, options)) return false;
   if (typeof gate !== "function") return true;
   try {
     return Boolean(await gate(preparedCallArguments(call), ctx));
@@ -3492,20 +4174,23 @@ export async function preparedCallNeedsApproval(
 
 /**
  * Whether the action's `needsApproval` predicate clears `call` of review: only
- * an answer of exactly `false` (or no-approvals mode). Anything else, a throw
- * or a non-boolean included, leaves the call to review, so a direct write
- * never runs on a predicate that could not decide.
+ * an answer of exactly `false` (or no-approvals mode, for an action that
+ * allows it). Anything else, a throw or a non-boolean included, leaves the
+ * call to review, so a direct write never runs on a predicate that could not
+ * decide.
  */
 export async function preparedCallClearsReview(
   entry: {
     needsApproval?:
       | boolean
       | ((args: never, ctx?: ActionRunContext) => unknown);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
+  options: ApprovalDecisionOptions = {},
 ): Promise<boolean> {
-  if (await isNoApprovalsForCall(ctx)) return true;
+  if (await isNoApprovalsForCall(entry, ctx, options)) return true;
   const gate = entry.needsApproval;
   if (typeof gate !== "function") return false;
   try {
@@ -3542,7 +4227,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }
@@ -3603,6 +4289,14 @@ function wrapWithValidation(
 ): (args: any, ctx?: ActionRunContext) => any {
   return async (args: any, ctx?: ActionRunContext) => {
     if (preparedRunFor(ctx, args)?.schema === schema) return run(args, ctx);
+    const labelled =
+      typeof args === "object" && args !== null
+        ? labelValidatedArgs.get(args)
+        : undefined;
+    if (labelled?.schema === schema) {
+      labelValidatedArgs.delete(args);
+      return run(labelled.value, ctx);
+    }
     let validated: unknown;
     try {
       validated = await validateActionArgs(schema, args, toolParameters());
@@ -3706,3 +4400,5 @@ function outputValidator(
     return output;
   };
 }
+
+export { flattenUnionIssues } from "./schema-union-issues.js";

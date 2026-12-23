@@ -5,19 +5,31 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import {
   BrowserRouter,
+  createMemoryRouter,
   MemoryRouter,
   Route,
   Routes,
+  RouterProvider,
   useLocation,
   useNavigate,
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { flushClientAppStateBeforeAgentTurn } from "./application-state.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
 import {
   useAgentRouteState,
   useSemanticNavigationState,
 } from "./route-state.js";
+import {
+  currentSessionIdentity,
+  recordSessionIdentity,
+} from "./session-identity.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
+import { bumpChangeVersion } from "./use-change-version.js";
 import { AGENT_NATIVE_WORKSPACE_APP_ROUTE_MESSAGE_TYPE } from "./workspace-app-navigation.js";
 
 function jsonResponse(body: unknown): Response {
@@ -104,6 +116,16 @@ function makeAppStateFetch(initialState: Record<string, unknown>) {
         state[key] = body;
         writes.push({ key, body, init: init ?? {} });
         return jsonResponse(body);
+      }
+      if (method === "PATCH") {
+        const { expected, next } = JSON.parse(String(init?.body));
+        if (JSON.stringify(expected) !== JSON.stringify(state[key]))
+          return jsonResponse({ changed: false });
+        if (next === null) {
+          delete state[key];
+          deletes.push({ key, init: init ?? {} });
+        } else state[key] = next;
+        return jsonResponse({ changed: true });
       }
       if (method === "DELETE") {
         delete state[key];
@@ -258,6 +280,7 @@ describe("route-state client helpers", () => {
         browserTabId: moduleTabId,
         requestSource: moduleTabId,
         refetchInterval: false,
+        writeDebounceMs: 0,
         getNavigationState: ({ pathname }) => ({ pathname }),
         getCommandPath: () => null,
       });
@@ -294,6 +317,191 @@ describe("route-state client helpers", () => {
       "X-Request-Source": scopedNavigationKeys[1]?.slice("navigation:".length),
     });
   });
+
+  it("flushes debounced navigation before a turn instead of reading the previously selected object", async () => {
+    const { fetchMock, writes } = makeAppStateFetch({});
+    vi.stubGlobal("fetch", fetchMock);
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "inbox", threadId: "selected-now" },
+        navigationKeys: ["navigation:tab-1"],
+        commandKeys: ["navigate:tab-1"],
+        commandRefetchInterval: false,
+        writeDebounceMs: 60_000,
+        onCommand: vi.fn(),
+      });
+      return null;
+    }
+    const rendered = renderWithQueryClient(<Harness />);
+    roots.push(rendered.root);
+    containers.push(rendered.container);
+    await act(flush);
+    expect(writes).toEqual([]);
+    await act(() => flushClientAppStateBeforeAgentTurn());
+    expect(writes.map(({ key, body }) => ({ key, body }))).toEqual([
+      {
+        key: "navigation:tab-1",
+        body: { view: "inbox", threadId: "selected-now" },
+      },
+    ]);
+  });
+
+  it("retries a rejected navigation flush before the next turn", async () => {
+    const { fetchMock, writes } = makeAppStateFetch({});
+    let rejectWrite = true;
+    vi.stubGlobal("fetch", (url: RequestInfo | URL, init?: RequestInit) => {
+      if (String(init?.body).includes("selected-now") && rejectWrite) {
+        rejectWrite = false;
+        return Promise.reject(new Error("Transient navigation failure"));
+      }
+      return fetchMock(url, init);
+    });
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "inbox", threadId: "selected-now" },
+        navigationKeys: ["navigation:tab-1"],
+        commandKeys: ["navigate:tab-1"],
+        commandRefetchInterval: false,
+        writeDebounceMs: 60_000,
+        onCommand: vi.fn(),
+      });
+      return null;
+    }
+    const rendered = renderWithQueryClient(<Harness />);
+    roots.push(rendered.root);
+    containers.push(rendered.container);
+    await act(flush);
+    await expect(flushClientAppStateBeforeAgentTurn()).rejects.toThrow(
+      "Transient navigation failure",
+    );
+    await act(() => flushClientAppStateBeforeAgentTurn());
+    expect(writes.map(({ key, body }) => ({ key, body }))).toEqual([
+      {
+        key: "navigation:tab-1",
+        body: { view: "inbox", threadId: "selected-now" },
+      },
+    ]);
+  });
+
+  it("retries a rejected default immediate navigation write before the next turn", async () => {
+    const { fetchMock, writes } = makeAppStateFetch({});
+    let rejectWrite = true;
+    const errors: unknown[] = [];
+    vi.stubGlobal("fetch", (url: RequestInfo | URL, init?: RequestInit) => {
+      if (String(init?.body).includes("selected-now") && rejectWrite) {
+        rejectWrite = false;
+        return Promise.reject(new Error("Transient immediate write failure"));
+      }
+      return fetchMock(url, init);
+    });
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "inbox", threadId: "selected-now" },
+        navigationKeys: ["navigation:tab-1"],
+        commandKeys: ["navigate:tab-1"],
+        commandRefetchInterval: false,
+        onCommand: vi.fn(),
+        onError: (error) => {
+          errors.push(error);
+        },
+      });
+      return null;
+    }
+    const rendered = renderWithQueryClient(<Harness />);
+    roots.push(rendered.root);
+    containers.push(rendered.container);
+    await act(flush);
+    expect(errors).toHaveLength(1);
+    expect(writes).toEqual([]);
+    await act(() => flushClientAppStateBeforeAgentTurn());
+    expect(writes.map(({ key, body }) => ({ key, body }))).toEqual([
+      {
+        key: "navigation:tab-1",
+        body: { view: "inbox", threadId: "selected-now" },
+      },
+    ]);
+  });
+
+  it.each([false, true])(
+    "seeds the new session from the visible route instead of orphaning its flush (previousSaved=%s)",
+    async (previousSaved) => {
+      vi.useFakeTimers();
+      recordSessionIdentity("synthetic-old-user", "org-a");
+      const { fetchMock, writes } = makeAppStateFetch({});
+      const sessions: Array<string | null | undefined> = [];
+      vi.stubGlobal("fetch", (url: RequestInfo | URL, init?: RequestInit) => {
+        if (
+          init?.method === "PUT" &&
+          appStateKey(url).startsWith("navigation:")
+        )
+          sessions.push(currentSessionIdentity());
+        return fetchMock(url, init);
+      });
+      function Harness() {
+        useAgentRouteState({
+          refetchInterval: false,
+          writeDebounceMs: 60_000,
+          getNavigationState: (location) => ({
+            pathname: location.pathname,
+            ...(previousSaved
+              ? {}
+              : { visibleAccount: currentSessionIdentity() }),
+          }),
+          getCommandPath: () => null,
+        });
+        return null;
+      }
+      const rendered = renderWithQueryClient(
+        <MemoryRouter initialEntries={["/visible-object"]}>
+          <Harness />
+        </MemoryRouter>,
+      );
+      roots.push(rendered.root);
+      containers.push(rendered.container);
+      try {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(1);
+        });
+        await act(async () => {
+          if (previousSaved) {
+            const gate = flushClientAppStateBeforeAgentTurn();
+            await vi.advanceTimersByTimeAsync(1);
+            await gate;
+          }
+        });
+        await act(async () => {
+          recordSessionIdentity("synthetic-new-user", "org-b");
+          await Promise.resolve();
+        });
+        await act(async () => {
+          const gate = flushClientAppStateBeforeAgentTurn();
+          await vi.advanceTimersByTimeAsync(1);
+          await gate;
+        });
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(60_000);
+        });
+        const expectedCurrent = {
+          pathname: "/visible-object",
+          ...(previousSaved ? {} : { visibleAccount: "synthetic-new-user" }),
+        };
+        expect(writes.map(({ body }) => body)).toEqual(
+          previousSaved
+            ? [expectedCurrent, expectedCurrent]
+            : [expectedCurrent],
+        );
+        expect(sessions).toEqual(
+          previousSaved
+            ? ["synthetic-old-user", "synthetic-new-user"]
+            : ["synthetic-new-user"],
+        );
+      } finally {
+        act(() => rendered.root.unmount());
+        recordSessionIdentity(undefined);
+        vi.useRealTimers();
+      }
+    },
+  );
 
   it("writes semantic navigation state with request-source metadata", async () => {
     const { fetchMock, writes } = makeAppStateFetch({});
@@ -393,6 +601,7 @@ describe("route-state client helpers", () => {
       setView = updateView;
       useAgentRouteState({
         refetchInterval: false,
+        writeDebounceMs: 0,
         getNavigationState: () => ({ view }),
         getCommandPath: () => null,
       });
@@ -649,6 +858,116 @@ describe("route-state client helpers", () => {
     expect(state["navigate:other-tab"]).toEqual({ path: "/other" });
   });
 
+  it("stops polling for a navigation command while the sync stream is connected and follows its event", async () => {
+    vi.useFakeTimers();
+    const { fetchMock, state } = makeAppStateFetch({});
+    vi.stubGlobal("fetch", fetchMock);
+    const commandReads = () =>
+      fetchMock.mock.calls.filter(
+        ([url, init]) =>
+          (init?.method ?? "GET") === "GET" &&
+          (batchedKeys(url) ?? [appStateKey(url)]).includes(
+            "navigate:tab-stream",
+          ),
+      ).length;
+    const commands: unknown[] = [];
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "editor" },
+        browserTabId: "tab-stream",
+        commandRefetchInterval: 1_000,
+        onCommand: (command) => commands.push(command),
+      });
+      return null;
+    }
+    const stream = {};
+    const rendered = renderWithQueryClient(<Harness />);
+    try {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      const afterMount = commandReads();
+      await act(async () => {
+        reportStreamConnected(stream, true);
+        await vi.advanceTimersByTimeAsync(10_000);
+      });
+      expect(commandReads()).toBe(afterMount);
+
+      state["navigate:tab-stream"] = { path: "/settings" };
+      await act(async () => {
+        bumpChangeVersion("app-state:navigate:tab-stream", 1);
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      expect(commands).toEqual([{ path: "/settings" }]);
+
+      await act(async () => {
+        reportStreamConnected(stream, false);
+        await vi.advanceTimersByTimeAsync(3_000);
+      });
+      expect(commandReads()).toBeGreaterThan(afterMount + 1);
+    } finally {
+      act(() => rendered.root.unmount());
+      rendered.container.remove();
+      resetStreamConnectedForTests();
+      vi.useRealTimers();
+    }
+  });
+
+  it("reads a navigation command whose event lands while the first read is in flight", async () => {
+    vi.useFakeTimers();
+    const { fetchMock, state } = makeAppStateFetch({});
+    let releaseFirstRead: () => void = () => {};
+    let firstRead = true;
+    vi.stubGlobal(
+      "fetch",
+      async (url: RequestInfo | URL, init?: RequestInit) => {
+        const keys = batchedKeys(url) ?? [appStateKey(url)];
+        if (
+          firstRead &&
+          (init?.method ?? "GET") === "GET" &&
+          keys.includes("navigate:tab-race")
+        ) {
+          firstRead = false;
+          const response = await fetchMock(url, init);
+          await new Promise<void>((resolve) => (releaseFirstRead = resolve));
+          return response;
+        }
+        return fetchMock(url, init);
+      },
+    );
+    const commands: unknown[] = [];
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "editor" },
+        browserTabId: "tab-race",
+        onCommand: (command) => commands.push(command),
+      });
+      return null;
+    }
+    reportStreamConnected("race-stream", true);
+    const rendered = renderWithQueryClient(<Harness />);
+    try {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      state["navigate:tab-race"] = { path: "/settings" };
+      await act(async () => {
+        bumpChangeVersion("app-state:navigate:tab-race", 1);
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      await act(async () => {
+        releaseFirstRead();
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      expect(commands).toEqual([{ path: "/settings" }]);
+    } finally {
+      act(() => rendered.root.unmount());
+      rendered.container.remove();
+      resetStreamConnectedForTests();
+      vi.useRealTimers();
+    }
+  });
+
   it("reads the first available command key and deletes the consumed command", async () => {
     const { deletes, fetchMock } = makeAppStateFetch({
       "navigate:tab-1": { view: "thread", threadId: "thread-2", _writeId: "a" },
@@ -683,21 +1002,16 @@ describe("route-state client helpers", () => {
     expect(deletes).toEqual([
       {
         key: "navigate:tab-1",
-        init: {
-          method: "DELETE",
-          headers: {
-            "X-Agent-Native-CSRF": "1",
-            "X-Agent-Native-Browser-Tab": expect.any(String),
-            "X-Request-Source": "tab-1",
-            // Its place in this page's write order.
-            "X-Agent-Native-App-State-Writer": expect.stringMatching(/^page-/),
-            "X-Agent-Native-App-State-Seq": expect.stringMatching(/^[0-9]+$/),
-          },
-          keepalive: undefined,
-          signal: undefined,
-        },
+        init: expect.objectContaining({
+          method: "PATCH",
+          headers: expect.objectContaining({ "X-Request-Source": "tab-1" }),
+        }),
       },
     ]);
+    expect(JSON.parse(String(deletes[0]?.init.body))).toEqual({
+      expected: commands[0],
+      next: null,
+    });
     expect(
       fetchMock.mock.calls.some(([url]) => appStateKey(url) === "navigate"),
     ).toBe(false);
@@ -742,13 +1056,17 @@ describe("route-state client helpers", () => {
     expect(rendered.container.textContent).toBe("/detail");
   });
 
-  it("derives route state and applies navigate commands with React Router", async () => {
+  it("emits the targeted receipt after its route loader and DOM commit", async () => {
+    let finishLoading = () => {};
+    const loading = new Promise<void>((resolve) => {
+      finishLoading = resolve;
+    });
     const { fetchMock, writes } = makeAppStateFetch({
       "navigate:tab-1": { view: "detail", id: "123", _writeId: "cmd-1" },
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    function Harness() {
+    function Harness({ tabId }: { tabId: string }) {
       const location = useLocation();
       useAgentRouteState<
         {
@@ -761,9 +1079,10 @@ describe("route-state client helpers", () => {
           _writeId?: string;
         }
       >({
-        browserTabId: "tab-1",
-        requestSource: "tab-1",
+        browserTabId: tabId,
+        requestSource: tabId,
         refetchInterval: false,
+        writeDebounceMs: 0,
         getNavigationState: ({ pathname, searchParams }) => ({
           view: pathname === "/" ? "home" : pathname.slice(1),
           label: searchParams.get("label"),
@@ -776,30 +1095,70 @@ describe("route-state client helpers", () => {
       return <div>{`${location.pathname}${location.search}`}</div>;
     }
 
-    const rendered = renderWithQueryClient(
-      <MemoryRouter initialEntries={["/?label=important"]}>
-        <Routes>
-          <Route path="*" element={<Harness />} />
-        </Routes>
+    const router = createMemoryRouter(
+      [
+        { path: "/", element: <Harness tabId="tab-1" /> },
+        {
+          path: "/detail/:id",
+          loader: () => loading,
+          element: <Harness tabId="tab-1" />,
+        },
+      ],
+      { initialEntries: ["/?label=important"] },
+    );
+    const rendered = renderWithQueryClient(<RouterProvider router={router} />);
+    const other = renderWithQueryClient(
+      <MemoryRouter initialEntries={["/"]}>
+        <Harness tabId="tab-2" />
       </MemoryRouter>,
     );
-    roots.push(rendered.root);
-    containers.push(rendered.container);
-    await act(flush);
-    await act(flush);
+    roots.push(rendered.root, other.root);
+    containers.push(rendered.container, other.container);
+    const settled = vi.fn((_event: Event) => rendered.container.textContent);
+    window.addEventListener("agent-native:screen-settled", settled, {
+      once: true,
+    });
 
-    expect(rendered.container.textContent).toBe("/detail/123");
+    try {
+      await act(flush);
+      await act(flush);
+      expect(router.state.navigation.state).toBe("loading");
+      expect(settled).not.toHaveBeenCalled();
+      await act(async () => {
+        finishLoading();
+        await flush();
+      });
+
+      expect(other.container.textContent).toBe("/");
+      expect(settled).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          detail: expect.objectContaining({
+            type: "agent-native:screen-settled",
+            writeId: "cmd-1",
+            tabId: "tab-1",
+            url: "/detail/123",
+          }),
+        }),
+      );
+      expect(settled).toHaveReturnedWith("/detail/123");
+    } finally {
+      window.removeEventListener("agent-native:screen-settled", settled);
+      router.dispose();
+    }
     // The second state waits for the first write to land, then goes out.
     await act(flush);
-    expect(writes.map((write) => write.key)).toEqual([
+    const targetWrites = writes.filter(
+      (write) => write.key === "navigation:tab-1",
+    );
+    expect(targetWrites.map((write) => write.key)).toEqual([
       "navigation:tab-1",
       "navigation:tab-1",
     ]);
-    expect(writes[0].body).toEqual({
+    expect(targetWrites[0].body).toEqual({
       view: "home",
       label: "important",
     });
-    expect(writes[1].body).toEqual({
+    expect(targetWrites[1].body).toEqual({
       view: "detail/123",
       label: null,
     });
@@ -969,6 +1328,8 @@ describe("route-state client helpers", () => {
       ]),
     );
     vi.stubGlobal("window", {
+      dispatchEvent: vi.fn(),
+      parent: { postMessage: vi.fn() },
       addEventListener: window.addEventListener.bind(window),
       removeEventListener: window.removeEventListener.bind(window),
       location: {

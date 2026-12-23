@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// oracle-change: beta apps are unlabeled and the explicit status prop is gone.
 
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -10,16 +11,10 @@ afterEach(() => {
 });
 
 describe("AppStatusBadge", () => {
-  it("falls back to the shared status map for an app id", () => {
-    render(<AppStatusBadge appId="clips" />);
+  it.each(["clips", "design"])("renders nothing for beta app %s", (appId) => {
+    const { container } = render(<AppStatusBadge appId={appId} />);
 
-    expect(screen.getByText("beta")).toBeTruthy();
-  });
-
-  it("renders an explicit status without consulting the map", () => {
-    render(<AppStatusBadge status="beta" />);
-
-    expect(screen.getByText("beta")).toBeTruthy();
+    expect(container.innerHTML).toBe("");
   });
 
   it("renders the shadcn badge, inverted against the page surface", () => {

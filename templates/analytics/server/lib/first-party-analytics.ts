@@ -1,4 +1,5 @@
 import {
+  AgentSqlSyntaxError,
   lexAgentSql,
   readAgentSqlQuery,
   readAgentPostgresStatement,
@@ -17,7 +18,10 @@ import {
   runWithRequestContext,
   testIdentitySql,
 } from "@agent-native/core/server";
-import { testIdentityEmailSql } from "@agent-native/core/shared";
+import {
+  legacyStoredTestIdentityEmailSql,
+  testIdentityEmailSql,
+} from "@agent-native/core/shared";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, eq, getTableName, isNull, lt, or, sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -28,7 +32,10 @@ import type { TrafficEnvironment } from "../../shared/traffic-environment.js";
 import { getDb, schema } from "../db/index.js";
 import { scrubEventUrlFields } from "./analytics-url-scrub.js";
 import { OutsideAgentBigQueryRefusalError } from "./bigquery-agent-context.js";
-import type { BigQueryQueryTrace } from "./bigquery.js";
+import {
+  BigQueryJobNotClaimedError,
+  type BigQueryQueryTrace,
+} from "./bigquery.js";
 import {
   EXCEPTION_EVENT_NAME,
   ingestAnalyticsExceptionEvents,
@@ -155,6 +162,8 @@ export interface AnalyticsQueryOptions {
    * being cancelled. See RunQueryOptions.resumeAfter.
    */
   resumable?: { deadline?: AbortSignal };
+  claimJob?: () => Promise<boolean>;
+  onUncachedResult?: () => void;
   trace?: BigQueryQueryTrace;
 }
 
@@ -200,6 +209,7 @@ const FIRST_PARTY_QUERY_TABLE_NAMES = [
   "analytics_content_items",
   "analytics_content_metric_snapshots",
   "analytics_content_collection_runs",
+  "analytics_content_search_queries",
 ] as const;
 const FIRST_PARTY_QUERY_TABLES = new Set<string>(FIRST_PARTY_QUERY_TABLE_NAMES);
 const FIRST_PARTY_ROLLUP_TABLES = new Set([
@@ -213,6 +223,7 @@ const FIRST_PARTY_CONTENT_TABLES = new Set([
   "analytics_content_items",
   "analytics_content_metric_snapshots",
   "analytics_content_collection_runs",
+  "analytics_content_search_queries",
 ]);
 const FIRST_PARTY_SQL_STORE_ONLY_TABLES = new Set([
   "session_recordings",
@@ -1060,7 +1071,18 @@ export async function recordAnalyticsEvents(
 }
 
 function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
-  const tokens = lexAgentSql(sql, { dialect: "postgres" });
+  let tokens: ReturnType<typeof lexAgentSql>;
+  try {
+    tokens = lexAgentSql(sql, { dialect: "postgres" });
+    assertNoSessionRecordingFilterTables(sql);
+  } catch (error) {
+    if (error instanceof FirstPartyAnalyticsValidationError) throw error;
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error.message || "First-party Analytics query validation failed",
+    );
+  }
   if (
     tokens[0]?.kind !== "word" ||
     !["select", "with"].includes(tokens[0].value)
@@ -1121,8 +1143,16 @@ function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
       "First-party analytics queries cannot read session replay chunks",
     );
   }
-  assertNoSessionRecordingFilterTables(sql);
-  const query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  let query: AgentSqlQuery;
+  try {
+    query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  } catch (error) {
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error.message || "First-party Analytics query validation failed",
+    );
+  }
   for (const cte of query.ctes) {
     if (FIRST_PARTY_QUERY_TABLES.has(cte.name.toLowerCase())) {
       throw new FirstPartyAnalyticsValidationError(
@@ -1483,14 +1513,20 @@ function freshnessClause(tableName: string, parameter: number): string {
 function withConfiguredTestIdentities(sql: string): string {
   const marker = "an_test_identity_column";
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const [head, ...rest] = testIdentityEmailSql(marker).split(marker);
-  const builtIn = new RegExp(
-    `${escape(head!)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
-    "g",
-  );
-  return sql.replace(builtIn, (_match, column: string) =>
-    testIdentitySql(column),
-  );
+  for (const render of [
+    testIdentityEmailSql,
+    legacyStoredTestIdentityEmailSql,
+  ]) {
+    const [head = "", ...rest] = render(marker).split(marker);
+    const builtIn = new RegExp(
+      `${escape(head)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
+      "g",
+    );
+    sql = sql.replace(builtIn, (_match, column: string) =>
+      testIdentitySql(column),
+    );
+  }
+  return sql;
 }
 
 export function scopedAnalyticsSql(
@@ -2002,6 +2038,10 @@ export async function queryFirstPartyAnalyticsWithBackend(
             timeoutMs: remainingTime(),
             signal,
             ...(resumeAfter ? { resumeAfter } : {}),
+            ...(options.claimJob ? { claimJob: options.claimJob } : {}),
+            ...(options.onUncachedResult
+              ? { onUncachedResult: options.onUncachedResult }
+              : {}),
             ...(options.trace ? { trace: options.trace } : {}),
           }),
           signal,
@@ -2015,7 +2055,8 @@ export async function queryFirstPartyAnalyticsWithBackend(
         const failure = normalizeFailure(error);
         if (
           !options.signal?.aborted &&
-          !(failure instanceof OutsideAgentBigQueryRefusalError)
+          !(failure instanceof OutsideAgentBigQueryRefusalError) &&
+          !(failure instanceof BigQueryJobNotClaimedError)
         ) {
           await recordBigQueryPressure(queryOutcomeFromError(failure));
         }

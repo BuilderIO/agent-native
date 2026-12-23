@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { withExecutionFence, type ExecutionFence } from "./execution-fence.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -38,6 +38,7 @@ client.transaction = async (run: (tx: any) => Promise<unknown>) => {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => client,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -171,7 +172,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, "turn-unowned-repair");
@@ -225,7 +226,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);
@@ -326,7 +327,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);

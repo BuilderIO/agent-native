@@ -448,6 +448,8 @@ export default {
       "이 대시보드는 비어 있습니다. AI 어시스턴트에게 여기서 보고 싶은 차트와 데이터를 말하세요. 예를 들어 “지난 90일 동안 유입 경로별 가입을 보여줘”라고 하면 이 대시보드를 채워 줍니다.",
     editSqlQuery: "SQL 쿼리 편집",
     chartUnavailable: "차트를 사용할 수 없음",
+    invalidPanelSql:
+      "이 패널의 SQL은 선택한 데이터 소스에 유효하지 않습니다. 열 형식과 지원되는 함수를 확인하세요.",
     failedToDecodePanel: "패널을 디코딩하지 못했습니다",
     untitledAnalysis: "제목 없는 분석",
     untitledDashboard: "제목 없는 대시보드",
@@ -725,7 +727,7 @@ export default {
     uploadFile: "파일 업로드",
     googleSheetsExport: "Google Sheets 내보내기",
     googleSheetsExportDescription:
-      "공유 Google 연결을 통해 대시보드 보고서를 Google Sheets로 내보냅니다.",
+      "대시보드 보고서를 내 Google 드라이브의 Google Sheets로 내보냅니다.",
     connected: "연결됨",
     googleSheets: "Google Sheets",
     open: "열려 있는",
@@ -950,6 +952,13 @@ export default {
     chartTypeFunnel: "퍼널",
     chartTypeHeatmap: "히트맵",
     chartTypeCallout: "콜아웃",
+    chartTypeScatter: "분산형",
+    chartTypeRadar: "방사형",
+    chartTypeRadialBar: "원형 막대",
+    chartTypeTreemap: "트리맵",
+    chartTypeSunburst: "선버스트",
+    chartTypeSankey: "생키",
+    chartTypeWaterfall: "폭포",
     chartTypeSection: "섹션",
     chartTypeExtension: "사용자 지정 시각화",
     failedToSavePanel: "패널을 저장하지 못했습니다.",
@@ -1357,6 +1366,9 @@ export default {
     collapseDescription: "설명 접기",
     expandDescription: "설명 펼치기",
     drilldownChartPoints: "차트 데이터 포인트",
+    drilldownMetricAggregateOnly:
+      "이 타일에는 레코드 쿼리가 없으므로 타일 자체 쿼리의 결과를 표시합니다.",
+    chartCsvIncomplete: "불완전한 내보내기: 쿼리가 행의 일부만 반환했습니다.",
     drilldownPreviousPage: "차트 데이터 포인트 이전 페이지",
     drilldownNextPage: "차트 데이터 포인트 다음 페이지",
     drilldownPageRange: "총 {{total}}개 중 {{start}}–{{end}}개 표시",
@@ -1414,6 +1426,10 @@ export default {
     promoteCustomBlockMessage:
       '사용자 지정 블록 "{{title}}"을 재사용 가능한 네이티브 Analytics 앱 코드로 승격합니다.',
     fullScreen: "전체 화면",
+    viewData: "데이터 보기",
+    panelViewLabel: "패널 보기",
+    chartView: "차트",
+    dataView: "데이터",
     refresh: "새로고침",
     refreshing: "새로고침 중...",
     updating: "업데이트 중",
@@ -1445,6 +1461,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets로 내보내는 중...",
     googleSheetsExported: "Google Sheets로 내보냈습니다",
     openGoogleSheet: "시트 열기",
+    googleSheetsConnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 연결하세요.",
+    googleSheetsReconnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 다시 연결하세요.",
     googleSheetsExportFailed:
       "Google Sheets로 내보내지 못했습니다: {{message}}",
     viewSql: "SQL 보기",
@@ -2126,6 +2146,10 @@ export default {
     flagsUnavailable: "기능 플래그를 사용할 수 없습니다",
     flagsUnreachable:
       "작업 공간 디렉터리에 연결할 수 없습니다. 연결되면 다시 시도하세요.",
+    verifiedFlagChangeOrg:
+      "{{time}}에 확인됨: {{app}}의 {{flag}}이(가) 이 조직에서 {{availability}}(으)로 설정되었습니다.",
+    verifiedFlagChangeGlobal:
+      "{{time}}에 확인됨: {{app}}의 {{flag}}이(가) 모든 조직에서 {{availability}}(으)로 설정되었습니다.",
     flagsEmpty: "플래그를 보고한 작업 공간 앱이 없습니다",
     flagsEmptyDetail: "연결된 앱이 준비되면 등록된 플래그가 여기에 표시됩니다.",
     flagsNotReady:
@@ -2195,6 +2219,12 @@ export default {
   semanticLayer: {
     addDefinition: "정의 추가",
     adminOnlyNote: "조직 관리자만 정의를 변경할 수 있습니다.",
+    dbtEmpty: "아직 dbt 지표가 없습니다.",
+    dbtLoadFailed: "dbt 지표를 불러오지 못했습니다. 다시 시도하세요.",
+    dbtNotConnected:
+      "설정 › 통합에서 dbt Cloud를 연결하면 여기에 지표가 표시됩니다.",
+    dbtPartial: "일부 dbt 지표를 읽지 못했습니다.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "정의",
     edit: "편집",
     editNamed: "{{name}} 편집",
@@ -2244,12 +2274,7 @@ export default {
     scheduleFailed: "일정을 저장하지 못했습니다.",
     saving: "저장 중…",
     saveSchedule: "일정 저장",
-    dbtRepository: "dbt 저장소",
-    repository: "저장소",
-    repositoryReadFailed: "저장소를 불러오지 못했습니다.",
     notSet: "설정되지 않음",
-    saveRepository: "저장소 저장",
-    repositoryFailed: "저장소를 저장하지 못했습니다.",
     runRunning: "실행 중",
     runSucceeded: "성공",
     runFailed: "실패",
@@ -2261,6 +2286,15 @@ export default {
     noRuns: "아직 인덱스 빌드가 실행되지 않았습니다.",
     dictionary: "사전",
     dbtStatus: "상태",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "엔드포인트",
+    dbtMcpAvailable: "에이전트에서 사용 가능",
+    dbtMcpUnavailable: "사용할 수 없음",
+    dbtMcpNeedsConnection: "작동하는 Semantic Layer 연결이 필요합니다.",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL이 dbt Cloud 계정 호스트를 가리키지 않습니다.",
+    dbtMcpSeveralConnections:
+      "Analytics에 여러 dbt 연결이 허용되어 있어 에이전트가 어느 계정의 MCP를 사용할지 알 수 없습니다. 하나만 남겨 두세요.",
     dbtEnvironmentId: "환경 ID",
     dbtEnvironmentPlaceholder: "예: 123456",
     dbtSemanticLayerUrl: "Semantic Layer 기본 URL",
@@ -2270,11 +2304,20 @@ export default {
     dbtDisabled: "사용 안 함",
     dbtAdminOnly: "조직 관리자만 이 연결을 변경할 수 있습니다.",
     dbtReadFailed: "dbt 연결을 불러올 수 없습니다.",
+    dbtConnectionRestricted:
+      "Analytics에 다른 사용자로 제한된 dbt 연결이 있어 여기에서 보거나 변경할 수 없습니다. 관리자가 워크스페이스의 연결 설정에서 접근 권한을 변경할 수 있습니다.",
     dbtSeveralConnections:
       "Analytics에 여러 dbt 연결이 허용되어 있어 이 패널에서 하나를 편집할 수 없습니다. 설정 → 통합에서 추가 연결을 제거하고 하나만 남기세요.",
     dbtSave: "연결 저장",
     dbtChecking: "확인 중",
     dbtSaveFailed: "dbt 연결을 저장할 수 없습니다.",
+    dbtDisconnect: "연결 해제",
+    dbtDisconnectTitle: "dbt Cloud 연결을 해제할까요?",
+    dbtDisconnectDescription:
+      "Analytics가 이 dbt 계정 사용을 중단하며, 다른 앱의 dbt 연결이 아직 사용 중이 아니라면 조직의 dbt 토큰이 삭제됩니다. 다른 dbt 계정을 사용하려면 그 후에 다시 설정하세요.",
+    dbtDisconnectFailed: "dbt Cloud 연결을 해제할 수 없습니다.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 연결이 해제되었지만 저장된 토큰을 삭제할 수 없습니다. 다시 연결 해제하여 삭제하세요.",
   },
   dataNotes: {
     since: "{{date}}부터",
@@ -2286,6 +2329,15 @@ export default {
     addedBy: "추가한 사람: {{email}}",
     more: "+{{count}}개 더",
     flagLabel: "데이터 노트",
+  },
+  citedIn: {
+    menu: "인용된 곳",
+    menuTooltip: "이 대시보드의 차트가 있는 Content 페이지",
+    empty:
+      "이 대시보드의 차트가 있는, 열 수 있는 Content 페이지가 아직 없습니다",
+    unavailable: "Content에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
+    untitledPage: "제목 없음",
+    more: "Content는 최근에 편집한 페이지만 확인했으므로 더 있을 수 있습니다.",
   },
   annotations: {
     menu: "주석",

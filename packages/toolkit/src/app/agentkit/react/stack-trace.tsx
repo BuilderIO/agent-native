@@ -1,5 +1,6 @@
 import { IconAlertTriangle } from "@tabler/icons-react";
 
+import { Button } from "../../../ui/base-ui/button.js";
 import { CodeBlockCopyButton } from "./code-block.js";
 import { useAgentKitLabels } from "./context.js";
 import {
@@ -263,14 +264,17 @@ function StackTraceFrame({
         <span className="agentkit-stack-frame-name">{frame.name}</span>
       ) : null}
       {onFilePathClick && frame.file && !frame.internal ? (
-        <button
+        <Button
           type="button"
+          size="sm"
+          variant="ghost"
+          color="gray"
           className="agentkit-stack-frame-location"
           title={fullLocation}
           onClick={() => onFilePathClick(frame)}
         >
           {location}
-        </button>
+        </Button>
       ) : (
         <span className="agentkit-stack-frame-location" title={fullLocation}>
           {location}

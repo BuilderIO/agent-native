@@ -30,9 +30,9 @@ Pages, Blocks, Collections, Search, history, and recovery form one trustworthy m
 
 **Example workflow:** A teammate creates a project brief, turns its action items into Collection records with owners and due dates, closes the app, finds the work again through Search, restores an accidentally deleted Block, and asks an agent to continue from the same durable context.
 
-**What works today:** Content has SQL-backed Pages, rich Blocks, Collections, Search, document snapshots, and a broad agent Action surface. October's two-tab convergence work added a repeatable loss test, kept concurrent words, reduced false conflict warnings, hardened durable saves and recovery, and measured save outcomes (#6656, #6721, #6737, #6984, #7028, #7033, #7111). A reported beta two-tab check converged 18 edits with every save returning 200.
+**What works today:** Content has SQL-backed Pages, rich Blocks with links to one Block, Collections whose several Blocks fields show as tabs, Search by words and by meaning, page History, and a broad agent Action surface. Two tabs, or a tab and an agent, editing one page keep each other's words, unsent edits survive a refresh, a closed tab, or a lost connection, and one agent's change can be undone from History while later edits stay.
 
-**What remains:** Stable Block identity, actor-aware history, dependable recovery across every object type, and complete end-to-end action parity still need proof. F1 remains in validation: the R01–R08 gate and authenticated beta acceptance remain open; the two-tab result alone does not make it Available.
+**What remains:** Stable Block identity for every owner, actor-aware history, dependable recovery across every object type, and complete end-to-end Action parity still need proof. Some concurrent-edit losses are still marked as known on main, and the R01–R08 gate and authenticated beta acceptance remain open, so this Feature stays in validation.
 
 **What this Feature includes:**
 
@@ -56,9 +56,9 @@ Content makes arrival, navigation, and resumption feel dependable instead of ask
 
 **Example workflow:** A new teammate follows an invitation, lands in the correct organization and Workspace, pins the project they care about, and later returns directly to the exact Collection View they were using.
 
-**What works today:** Content has Personal and organization-backed spaces, Workspace navigation, invitations, sidebar structure, and saved location state in varying degrees of maturity.
+**What works today:** Each person has a Personal space, a space for each organization they belong to, and any private workspaces they create, each with its own Files collection. The sidebar shows one selected space at a time: a Files tree that follows its view's filters, sorts, and groups, personal Pinned pages, and Recent pages with the exact View last used. Pages and collections move between spaces. /home and space switches reopen the last page or View the person can still open, falling back to a Welcome page, and a link to a page they can't open says why.
 
-**What remains:** Global Home, clearer context switching, intentional pinning and dynamic sidebar sections, and reliable resumption into the exact focused View need to work as one arrival experience.
+**What remains:** There is still no Home across contexts, no Shared with me or other dynamic sections beyond Recent, no working set of open Pages and Views, and no Related work beside the open page. Restoring after a restart or a lost permission still lacks real-interface proof, so these pieces don't yet work as one arrival experience.
 
 **What this Feature includes:**
 
@@ -82,9 +82,9 @@ Reuse canonical Pages and Blocks without producing copies that quietly drift apa
 
 **Example workflow:** The Docs team maintains one canonical product-description Block that appears across several guides and blog posts, edits it from any occurrence, and sees every authorized location update without copy and paste.
 
-**What works today:** Content can reference Pages, embed ordinary Collection Views, and preserve multi-membership without copying canonical records. Existing reference Blocks and source-aware identities provide useful substrate.
+**What works today:** Content links and mentions Pages, copies a link to one Block that survives later edits and says when its Block is gone, and lists the pages that link to a page in its Info panel and for agents. A Collection can show on another page as a linked view with its own tabs, rows can link to rows through one-way relation Properties, and a Block can move to another page from its menu.
 
-**What remains:** Stable Block references, editable Synced Blocks, canonical Page embeds, a complete Connections surface, and typed relationship behavior still need to converge.
+**What remains:** Editable Synced Blocks, canonical Page embeds, one Reference value shared by Pages, Collections, and Blocks, a complete Connections surface with link health, and typed two-way relationships still need to converge.
 
 **What this Feature includes:**
 
@@ -107,9 +107,9 @@ Personal arrangements and private Views reshape shared work without changing it 
 
 **Example workflow:** A sales leader privately filters and groups the shared customer Collection around this quarter's accounts, saves that arrangement as an Only-me View, and never changes what the rest of the company sees.
 
-**What works today:** Saved Collection Views already support filtering, sorting, grouping, density, and several renderers, while the data model supports Pages belonging to multiple Collections.
+**What works today:** Saved Collection Views support filtering, sorting, grouping, density, and several renderers. A person's changes to a shared View stay theirs, marked Not saved, until they save them for everyone or reset, the Files sidebar follows its own View, and the data model lets a Page belong to several Collections.
 
-**What remains:** Automatic personal overrides, named Only-me Views, reusable typed Queries, and predictable pinning and sharing behavior need complete product surfaces.
+**What remains:** Named Only-me Views, reusable typed Queries, and predictable pinning and sharing of View arrangements still need complete product surfaces.
 
 **What this Feature includes:**
 
@@ -132,9 +132,9 @@ Move among compatible Collection and Query Views without changing the records un
 
 **Example workflow:** A marketing team edits its editorial Collection as a Table, plans work on a Board and Calendar, then gives executives a compact List of the same canonical articles.
 
-**What works today:** Table, List, Board, Gallery, Calendar, Timeline, and Form renderers already exist, along with shared filters, sorts, grouping, calculations, and visible-field controls.
+**What works today:** Table, List, Board, Gallery, Calendar, Timeline, and Form Views show the same Collection, with shared filters (including relative dates and groups with their own And/Or) and sorts in toolbar menus, one grouping property, column calculations, visible-field controls, customizable list rows, and table columns sized to what they hold. A person's view changes stay theirs until they save them for everyone, a row opens with its view's field order and hidden fields, a linked view block shows a Collection on another page with its own tabs, and tables read 100 rows at a time with search, filters, and sorts on the server.
 
-**What remains:** Every renderer needs the same proven permissions, Actions, agent context, accessibility, persistence, performance, keyboard behavior, and recovery. Incomplete Views should remain gated until they pass that contract.
+**What remains:** Renderers still lack one registry and a shared conformance suite for permissions, Actions, agent context, accessibility, keyboard behavior, persistence, and recovery. Large Collections still fail outside the plain table: filtered and sorted reads stop at 5,000 rows, other Views load up to 5,000 rows into the browser, nothing windows its rendering, and calculations cover only loaded rows. Incomplete Views should remain gated until they pass that contract.
 
 **What this Feature includes:**
 
@@ -162,9 +162,9 @@ Comments, Discussion, messages, notifications, and history stay anchored to the 
 
 **Example workflow:** A teammate comments on an unclear paragraph, discusses the larger issue in the Page's Discussion, links the conversation to Slack, and returns later to see the Comment, replies, and resulting changes together.
 
-**What works today:** Content supports anchored Comment threads, replies, resolution, mentions, notifications substrate, document history, and revision-aware Page collaboration. October's two-tab convergence stack keeps more concurrent edits durable, reduces false conflict warnings, improves recovery and agent-edit visibility, and measures save outcomes (#6656, #6721, #6737, #6984, #7028, #7033, #7111). A reported beta two-tab check converged 18 edits with every save returning 200. Collection tables show each row's open Comment count and mark cells with open threads, and a Comment can target one Property value while keeping the value it was written about.
+**What works today:** Content has anchored Comment threads with replies, resolution, mentions, reactions, screenshots, and email notifications, and every Page has a Discussion panel with page comments, filters, and sorts. A Comment can point at text, one Property value, or a moment in a video, Collection tables count each row's open threads and mark cells that have them, and Comment AI answers in its thread with retries and follow-up questions. Two tabs, or a tab and an agent, editing one page keep each other's words.
 
-**What remains:** Every Page and Collection still needs universal Discussion, rich Blocks-field messages, stable permalinks, access-safe Slack continuation, and clearly attributable message revisions. Collaboration durability still needs the R01–R08 gate and authenticated beta acceptance.
+**What remains:** Discussion still needs rich Blocks-field messages, permalinks that survive Versions, access-safe Slack continuation, and clearly attributable message revisions, and collaboration durability still needs the R01–R08 gate and authenticated beta acceptance.
 
 **What this Feature includes:**
 
@@ -207,9 +207,9 @@ Accept or reject proposed human and agent changes in the ordinary Content interf
 
 **Example workflow:** An agent revises a live article and its metadata; the editor reviews the rendered Page, accepts the stronger passages, rejects an incorrect Property change, and leaves the remaining suggestions pending for another pass.
 
-**What works today:** Suggestions ship in Content's document editor: people and agents can propose text changes, review them in place, and accept or reject them. Recent work preserves Suggesting-mode drafts, supports text inside tables and other nested blocks, groups rewritten phrases, refuses unplaceable accepts, and keeps comment AI suggestions in their thread (#6627, #6661, #6716, #6720, #6729, #7258, #7372).
+**What works today:** Suggestions ship in Content's editor and in every Blocks field tab: people and agents propose text and formatting changes, review them in place on cards that say each change as a sentence, and accept or reject them, including in table cells and nested blocks. Suggesting mode keeps its draft through other people's saves and page moves and says why it refused an edit, and agents' suggestions link to the comments they answer.
 
-**What remains:** The generic typed review contract still needs complete Property, Block, and filtered-record coverage, durable disposition and conflict semantics, and end-to-end human/agent parity across the ordinary renderers.
+**What remains:** The generic typed review contract still needs complete Property, Block, and filtered-record coverage, durable disposition and conflict semantics, and end-to-end human and agent parity across the ordinary renderers.
 
 **What this Feature includes:**
 
@@ -261,7 +261,7 @@ Choose governed native and provider Sources, preserve their identity, and compos
 
 **Example workflow:** A content lead connects Builder blog articles and resources, aligns their compatible fields in one Query, and works from a shared editorial View without losing which provider owns each record.
 
-**What works today:** Content already models source-backed Collections, source fields and rows, provenance, multi-source composition, and adapters for Builder, Notion, and local material.
+**What works today:** Content models source-backed Collections, source fields and rows, provenance, and multi-source composition, with adapters for Builder, Notion, GitHub folders and pull requests, and local folders. Collections synced from GitHub, Builder, or Notion share one status line, a Sources panel, a page banner, and Unlink.
 
 **What remains:** Sources need one governed catalog, Queries need to replace the confusing multi-source configuration surface, and field alignment, write routing, and access behavior need end-to-end proof.
 
@@ -286,7 +286,7 @@ Keep supported edits synchronized according to one plain-language policy without
 
 **Example workflow:** An editor updates a Builder article from Content; the supported changes synchronize, an unknown Builder component survives untouched, and changing Draft to Published remains a separate guarded action.
 
-**What works today:** Builder change sets, guarded writes, raw sidecars, local-folder synchronization, and source metadata already preserve several difficult round-trip and conflict boundaries. A new Collection can follow a GitHub folder as View only, bringing in pushes within about a minute.
+**What works today:** Builder change sets, guarded writes, raw sidecars, local-folder synchronization, and source metadata preserve several difficult round-trip and conflict boundaries. A Collection can follow a GitHub folder and bring in pushes within about a minute, new Builder articles save as drafts while people write them in Content, saves to a local file keep its own Markdown and change only the edited lines, and a deleted local file's page moves to Trash.
 
 **What remains:** Every adapter needs certification against one plain-language sync policy, seamless automatic synchronization where safe, faithful unknown-content preservation, explicit lifecycle changes, and dependable receipts.
 
@@ -312,7 +312,7 @@ Search and save Queries across Personal and organization contexts without wideni
 
 **Example workflow:** A person searches their current Workspace, deliberately expands to all accessible contexts, saves a Query spanning Personal and two organizations, and shares it with someone who sees only their own authorized intersection.
 
-**What works today:** Content has Personal and organization spaces, Workspace membership, scoped access checks, and the beginnings of cross-space navigation and search.
+**What works today:** Content has Personal, organization, and user-created spaces, Workspace membership, and scoped access checks. The sidebar selects one space at a time without changing the active organization, pages and collections move between spaces, and Search can cover every space a person can read.
 
 **What remains:** Active working context must separate cleanly from retrieval scope, while global Home, cross-context Queries, counts, aggregates, and viewer-specific evaluation need complete implementation.
 
@@ -337,7 +337,7 @@ Open a folder or repository through the same Source model while keeping device a
 
 **Example workflow:** A developer opens a local documentation folder in Content Desktop, edits the files through Content, sees external file changes synchronize back, and later reads the last synchronized representation from Safari without exposing the folder path.
 
-**What works today:** Local File Mode, connected-folder Sources, source-backed Pages, Desktop folder grants, watched reconciliation, revision-guarded writes, and named local working-copy identity establish the first end-to-end local Markdown path behind its release flag.
+**What works today:** Local File Mode, connected-folder Sources, source-backed Pages, Desktop folder grants, watched reconciliation, revision-guarded writes, and named local working-copy identity establish the first end-to-end local Markdown path. A connected folder becomes its own space whose subfolders show in Files, saves keep the file's own Markdown and change only the edited lines, a deleted file's page moves to Trash, and a browser without the folder shows the last synced version.
 
 **What remains:** The packaged Desktop story still needs independent H1-H10 acceptance before release; broader file families, queued remote writes, and provider-bound GitHub review remain later increments.
 
@@ -366,7 +366,7 @@ Use typed defaults, formulas, validation, and rendering so ordinary data stays c
 
 **Example workflow:** An operations lead creates a request Collection whose defaults fill the creator and timestamp, formulas calculate cost, validation rejects an impossible quantity, and a guarded budget change explains its consequences before committing.
 
-**What works today:** Content has a broad typed Property system, formulas and computed fields, editable values, form-required fields, audit fields, and several useful validation donors.
+**What works today:** Content has a broad typed Property system: fifteen editable types including relations, files, and Blocks, plus formulas, rollups, IDs, and created and edited audit fields, with form-required fields and several validation donors. Unsafe Property type changes and stale Property writes are refused, unused select options can be removed, and ⌘Z undoes Property changes.
 
 **What remains:** Defaults, formulas, validation, conditional rendering, guarded changes, typed errors, and time semantics need one expression language and one coherent configuration surface across every Property type.
 
@@ -383,6 +383,28 @@ Use typed defaults, formulas, validation, and rendering so ordinary data stays c
 **Required capability records:** [Typed Properties](capabilities/content.property.typed.md), [Property validation and defaults](capabilities/content.property.constraints.md), [Guarded property changes](capabilities/content.property.guarded-change.md), [Typed expression language](capabilities/content.expression.language.md), [Dates, times, and durations](capabilities/content.time.types.md)
 
 **Enhancing capability records:** [View-derived creation defaults](capabilities/content.view.dynamic-create.md), [Actor properties](capabilities/content.property.actor.md), [Cached expression results](capabilities/content.expression.cached-result.md)
+
+### Feature 34: Writing that keeps itself right
+
+Put checks on a page so its writing keeps pointing at what doesn't pass, without anything changing the text.
+
+**Status:** Partially implemented
+
+**Example workflow:** An editor adds "Under 120 words" to a post's intro, sees "183 words, 63 over" before saving the check, cuts the intro, and watches the dot beside it disappear a few seconds after they stop typing.
+
+**What works today:** Count and yes/no checks on the page, the intro, a section, each section or each paragraph, narrowed by heading with Only where, with dots beside the text, a Checks list in Info, a header count, Check now, a recheck after typing stops, Skip here and Comment. Yes/no parts name the model that answers them and offer How sure.
+
+**What remains:** Checks on Collection rows.
+
+**What this Feature includes:**
+
+- **Checks:** A sentence on a page, like "Under 120 words", that marks every place in its scope that doesn't pass.
+- **Answers:** Each place is fine, not fine, skipped, changed since the last check, or couldn't check with its reason, and no two look alike.
+- **Running:** Check now, and a recheck a few seconds after typing stops; opening or reading a page runs nothing.
+- **Acting:** Comment opens the ordinary comment box with the reason filled in; Skip here hides one place until its text changes.
+- **Access:** Editors add, change and run checks; commenters read them; viewers and public readers get nothing.
+
+**Required capability records:** [Checks](capabilities/content.check.page.md)
 
 ### Feature 14: Share how your organization works
 
@@ -467,9 +489,9 @@ React to committed Events with visible, governed Actions, retries, notifications
 
 **Example workflow:** When a qualified lead enters a Collection, a Rule assigns the owner, asks an agent for a bounded summary, sends the right notification, and leaves one receipt showing every action and retry.
 
-**What works today:** Shared Actions, audit history, a framework scheduler, notifications, Automations, provider effects, and active Event and Rule work already cover much of the execution substrate.
+**What works today:** Collection and page admins can register a signed webhook that fires when a property changes or a comment is created or resolved; each change writes its deliveries in the same transaction, sends them after commit, and retries failures for about a day with the same event ID. A collection can freeze a row's tab while its status has chosen values, for people and agents alike, and Fill with AI runs one owner-scoped agent per row to fill a column. Behind the Rules Lab, a Collection can run Rules that set one column, or fill an empty one with AI, when a row is added or a column changes, as the Rule's owner, with one receipt per run, retries, a daily limit on AI fills, and a runs list people and agents can read. Shared Actions, the framework's scheduled automations, notifications, and audit history cover much of the execution substrate.
 
-**What remains:** Content needs one durable Event spine and Rule model with atomic claims, retries, idempotency, agent effects, notification routing, receipts, and a humane inspection surface.
+**What remains:** Rules are still a Lab: their condition is a set of allowed values on one column rather than the shared expression language, their only Actions are setting one column and filling an empty one with AI, and there is no way to test one before saving it. Webhooks cover property changes and comments only, other mutation paths don't yet record one committed Event, and the only agent work a Rule can start is filling one cell.
 
 **What this Feature includes:**
 
@@ -493,9 +515,9 @@ Use an editable Task and Project system built from ordinary Content rather than 
 
 **Example workflow:** A product team installs the blessed project Template, captures tasks from the keyboard, assigns owners, links subtasks and dependencies, and uses My Tasks while every task remains an ordinary editable Page.
 
-**What works today:** Pages, Collections, status and person Properties, relations, Board and Calendar Views, Templates, Comments, and agent Actions already let teams assemble useful project systems.
+**What works today:** Pages, Collections, status, select, and person Properties, a person filter's Me that shows each reader their own rows from one saved View, one-way relations from a Collection to another in the same space (with a searchable picker that can create the linked row), Board, Calendar, and Timeline Views, Comments with mentions and email notifications, bulk edits across a Shift-clicked range of rows, a status-keyed tab freeze, sub-items behind a Lab (one Parent column per Collection, loops refused, rows nested in Table and List Views, and each row's sub-items listed on its page), Blocked by and Blocking columns behind a Dependencies Lab (either side editable, loops refused), and agent Actions already let teams assemble useful project systems.
 
-**What remains:** The blessed Template needs fast capture, polished defaults, task and subtask Views, My Tasks, activity, dependencies, permissions, and end-to-end Builder dogfooding without introducing a separate task engine.
+**What remains:** There is still no blessed project Template, keyboard-first capture, My Tasks across memberships, sub-items and dependencies out of Labs, a filter or planning View on Blocking, project status rollups, activity, or end-to-end Builder dogfooding, and each must stay ordinary Content rather than a separate task engine.
 
 **What this Feature includes:**
 
@@ -544,9 +566,9 @@ Create a one-off artifact, then promote it into a governed reusable Custom Block
 
 **Example workflow:** An agent creates a one-off interactive calculator inside a Page; its owner inspects the source and rendered result, then promotes it to an approved Custom Block that coworkers can insert from the slash menu.
 
-**What works today:** Sandboxed Extensions, local MDX components, HTML artifacts, executable-code foundations, and shared component toolkits already demonstrate several rendering and execution modes.
+**What works today:** Artifact Blocks run Page-owned HTML as `html interactive` code blocks in a sealed frame, with inspectable source, full screen, their own links, agent edits, and captioned fallbacks. Sandboxed Extensions, local MDX components, executable-code foundations, and shared component toolkits demonstrate other rendering and execution modes.
 
-**What remains:** These pieces need one Custom Block lifecycle with inspectable source, secure sandboxing, optional typed props, one-off artifacts, promotion, governed catalogs, source-backed origins, and slash-command discovery.
+**What remains:** These pieces need one Custom Block lifecycle with optional typed props, promotion of one-off artifacts, governed catalogs, source-backed origins, and slash-command discovery.
 
 **What this Feature includes:**
 
@@ -569,18 +591,21 @@ Build Forms over the same schema, validation, and submission Actions as the Coll
 
 **Example workflow:** A research team publishes an intake Form that validates required fields, lets an external participant submit without reading the Collection, creates exactly one record, and triggers the Collection's enrichment Rule.
 
-**What works today:** Content already has a Form View, ordered and required questions, schema-backed controls, and an atomic Action that creates and verifies an ordinary Collection record. Only people who can edit the Collection can submit.
+**What works today:** A Collection's Form View asks questions written on a form page, each saving to its own column, and one submission Action, shared by the Form View, Slack intake, and agents, validates every answer and writes the record and its receipt in one transaction. A collection editor can share a form by link: anyone the link lets in, even without a Content account, answers on a page that shows only the form, answers stay drafts until Submit, flood limits and one answer per person apply, and submitting grants the sender no access to the Collection.
 
-**What remains:** Content and Agent-Native Forms need one shared engine, with polished public submission, richer validation, conditional behavior, permissions, spam protection, receipts, and dependable downstream Rule handoff.
+**What remains:** Forms still need a dependable handoff to Rules, which don't exist yet, and the whole answering flow needs real-interface acceptance. Conditional questions and an email confirmed by code follow that first version.
 
 **What this Feature includes:**
 
-- **Form View:** Saves field selection, order, presentation, and submission behavior over one Collection.
-- **Shared schema:** Reuses the same Property types and validation as Agent-Native Forms and ordinary record editing.
-- **Conditional fields:** Shows or requires inputs through the typed expression language rather than custom form-only logic.
-- **Submission grants:** Allow a person to submit without silently granting broad access to the underlying Collection.
+- **Form page:** A Form belongs to one Collection and is written as one editor Page, with question Blocks placed anywhere among headings, text, and media. Any Page can show the Form inline.
+- **Questions are Properties:** Each question fills one Property. A new question creates its Property, named after the question's wording, and renaming the question renames the Property.
+- **Shared schema:** Reuses the same Property types and validation as ordinary record editing, so a Form can ask for more than the Collection requires, never less.
+- **Conditional fields:** After the first version, shows or requires inputs through the typed expression language rather than custom form-only logic.
+- **Submission grants:** Allow a person to submit without silently granting broad access to the underlying Collection. Each Form says who is answering: anonymous, signed in (optionally limited to the organization), or, later, an email confirmed by a one-time code without an account.
+- **Drafts:** Save answers as people type, apart from the Collection. A draft never becomes a record, so no record exists and no Rule runs until the person submits.
 - **Idempotent submission:** Prevents duplicate records when a request retries or returns ambiguously.
-- **Receipts:** Records the submitted values, actor, resulting Page, and downstream Actions the submitter may inspect.
+- **Receipts:** Records the submitted values, actor, resulting Page, and downstream Actions the submitter may inspect. Every record says how its sender was known.
+- **Agent form tools:** Any agent reads a Form from its link and submits through the same Action, with the same validation and receipt a person gets. One pair of tools serves every Form.
 
 **Required capability records:** [Shared Form engine](capabilities/content.form.shared-engine.md), [Property validation and defaults](capabilities/content.property.constraints.md), [Agent and UI parity](capabilities/content.agent.action-parity.md), [Committed Events](capabilities/content.event.committed.md)
 
@@ -594,7 +619,7 @@ Use Charts, Pivots, grouping, measures, and drill-down without creating a separa
 
 **Example workflow:** A marketing analyst groups campaigns by channel, compares spend and conversions in a Chart and Pivot, then drills into one surprising aggregate to inspect the canonical campaigns behind it.
 
-**What works today:** Collection calculations, grouping, rollup foundations, and chart tooling elsewhere in the Agent-Native framework provide useful implementation donors.
+**What works today:** Collection calculations over loaded rows, grouping by one property, rollup Properties, and chart tooling elsewhere in the Agent-Native framework provide useful implementation donors, and a page can keep an Analytics panel's chart with its numbers.
 
 **What remains:** Content needs typed aggregations, multi-dimensional grouping, Pivot, a shared Chart specification and renderer library, saved Chart Views, embeddable Chart Blocks, and drill-down to canonical records.
 
@@ -620,7 +645,7 @@ Compose responsive Views, Charts, expressions, controls, and prose into durable 
 
 **Example workflow:** A go-to-market lead assembles a responsive Page with pipeline Charts, filtered account Views, explanatory prose, and personal controls so people and agents can inspect the same operating picture and discuss it in context.
 
-**What works today:** Pages can already combine prose, Blocks, references, expressions, and embedded Collection Views, while saved Views provide reusable filtered presentations.
+**What works today:** Pages can already combine prose, Blocks, columns, references, and embedded Collection Views, including linked views with their own tabs, and can keep an Analytics chart or a picture of a Design screen, while saved Views provide reusable filtered presentations.
 
 **What remains:** Responsive Page columns, resizable View and Chart Blocks, dashboard controls, chart conformance, personal interaction state, presentation behavior, and export fidelity still need implementation.
 
@@ -649,7 +674,7 @@ Resolve or create one canonical Page in the chosen Collection, preserve provenan
 
 **Example workflow:** Someone shares a customer interview URL from their phone to the Research Collection; Content reuses the canonical Source Page, preserves the transcript and provenance, and lets the Collection's Rules extract companies and open questions.
 
-**What works today:** Content can import or create Pages from files, URLs, providers, local Sources, and Agent Actions, with provenance and Collection destinations in several paths. Markdown file import now previews conversion losses, records source provenance, and offers guarded Undo through the UI or Action (#6865, #6902).
+**What works today:** Content can import or create Pages from files, URLs, providers, local Sources, and Agent Actions, with provenance and Collection destinations in several paths. Markdown import previews conversion losses, records provenance, turns wiki links into page links, keeps embedded images private to their pages, and offers guarded Undo through the interface or an Action. Notion export zips import as nested pages, and outside agents can upload a video into a page as a Clip.
 
 **What remains:** Every entrance needs one Capture contract with remembered destination, canonical deduplication, idempotency, snapshot handling, Template application, receipts, and clean downstream enrichment.
 
@@ -675,7 +700,7 @@ Read comfortably, mark exact material, preserve revision context, and find those
 
 **Example workflow:** A researcher opens a PDF, adjusts the reading layout, highlights an exact passage, adds a durable Annotation, and later finds it from the Annotations rail even after the source receives a new revision.
 
-**What works today:** Content already renders rich documents and media Blocks, supports anchored Comments, stores source representations, and has ordinary reading and export foundations.
+**What works today:** Content already renders rich documents and media Blocks, plays Clips inside a page with their comment markers, supports anchored Comments, including on a whole image or audio clip and at a moment in a video, stores source representations, and has ordinary reading and export foundations.
 
 **What remains:** The dedicated Reader experience, durable Annotation object and rail, precise selectors across media, revision-aware anchoring, carry-forward, reading preferences, progress, dictation, and read-aloud are still planned.
 
@@ -727,7 +752,7 @@ Arrange canonical Content on a Canvas, sketch possible connections, and promote 
 
 **Example workflow:** A researcher arranges Sources, claims, and Annotations on a Canvas, draws tentative lines while thinking, and promotes only the strongest line into a typed Supports relationship that Queries and agents can use.
 
-**What works today:** Canonical Pages, Blocks, references, relation Properties, Queries, and embeddable Views provide the objects and edges a spatial surface can eventually arrange.
+**What works today:** Canonical Pages, Blocks with their own links, relation Properties, saved Views, and linked views provide the objects and edges a spatial surface can eventually arrange.
 
 **What remains:** Canvas, view-local connectors, promotion into typed Relationships, semantic Graph editing, mind maps, force-directed layouts, and graph traversal remain planned capabilities.
 
@@ -757,7 +782,7 @@ Publish one chosen revision faithfully while private collaborative work continue
 
 **Example workflow:** An editor publishes the current approved article revision, continues working privately on a new Version, previews exactly what public readers can see, and updates the stable URL only when the replacement is ready.
 
-**What works today:** Content already supports sharing, public Pages, stable links, several exports, access checks, and server-rendered public surfaces.
+**What works today:** Content supports sharing with general access that sets what the organization and anyone with the link can do, public Pages whose sub-pages go public with them, a reader view for people without an account, link previews with the page's description, stable links, several exports, and access checks. Public pages stay out of search engines, and edits and takedowns reach readers within a minute.
 
 **What remains:** Publication must bind to an exact revision or named Version, preview the real audience closure, render every Block faithfully, isolate private collaboration, preserve lifecycle history, and become polished enough for dependable CMS use.
 
@@ -783,7 +808,7 @@ Export the complete authorized vault into open, understandable formats and a los
 
 **Example workflow:** An organization exports every object the acting administrator can access into an open Markdown, CSV, assets, and manifest vault plus a lossless Content archive, then verifies the package without Content.
 
-**What works today:** Content exports Page bodies as Markdown, HTML, and PDF-shaped output and can export editable Markdown or MDX source, with local-file workflows already proving part of the portability model.
+**What works today:** Content exports Page bodies as Markdown, HTML, and PDF-shaped output, can export editable Markdown or MDX source, and renders a page as a PDF file on the server. Mail can attach a page as a PDF or Markdown file, or a Collection as a CSV file, and local-file workflows already prove part of the portability model.
 
 **What remains:** Whole-vault export needs CSV, assets, an open manifest, a lossless Content archive, Notion-compatible packaging, authorized dependency closure, resumable jobs, verification, and Desktop backup.
 
@@ -809,7 +834,7 @@ Import or migrate a foreign corpus with resumable progress, provenance, repair, 
 
 **Example workflow:** A team imports a large Notion workspace, closes the browser halfway through, resumes without duplicate Pages, and reviews a conversion report showing transformed Properties and unresolved assets.
 
-**What works today:** Markdown import now has a reader that reports preserved, converted, and lost content (#6865), plus preview, file provenance, an Import History entry, retry-safe application, and guarded Undo (#6902). Notion workflows, Builder pulls, local-folder synchronization, and provider identities support other bounded migration paths.
+**What works today:** Markdown import reports preserved, converted, and lost content, with a preview, file provenance, an Import History entry, retry-safe application, wiki links turned into page links, and guarded Undo. Notion export zips import as nested pages, and Notion workflows, Builder pulls, GitHub folders, local-folder synchronization, and provider identities support other bounded migration paths.
 
 **What remains:** Large migrations still need durable server-side orchestration, checkpoints, idempotent deduplication across a corpus, broader schema fidelity, asset repair, resumability, and explicit partial-failure recovery. The Markdown conversion report does not yet cover every adapter.
 
@@ -835,7 +860,7 @@ Mount and edit the same canonical Content object inside an authorized host witho
 
 **Example workflow:** A planner mounts the canonical project brief inside another Agent-Native app, edits it through the same Actions, and sees the change, history, and permissions remain identical when opening it later in Content.
 
-**What works today:** The ChatGPT Content widget opens an editable canonical document with the app's document layout, top bar, formatting toolbar, and Share controls. Artifact-scoped write grants and scoped read tickets support that editor, with load and access fixes across the widget path (#6856, #6909, #6913, #6918, #6923, #6945, #7149, #7257, #7317).
+**What works today:** The ChatGPT Content widget opens an editable canonical document with the app's document layout, top bar, formatting toolbar, and Share controls, through artifact-scoped write grants and scoped read tickets. App views also open in Claude's side panel with tools to read and navigate them, agents' suggestions can be reviewed inline in MCP App hosts, and embed sessions are scoped to their embed.
 
 **What remains:** The widget still needs real-host and full lifecycle proof. A general Page or View mount contract, host grants across applications, viewer-scoped authorization, shared history and concurrent-update parity, responsive navigation, and broader MCP App compatibility remain unproven.
 
@@ -886,7 +911,7 @@ Find Content in ChatGPT's app directory, connect your account, and search, open,
 
 **Example workflow:** A writer finds Content in ChatGPT's app directory, connects it with their Content sign-in, asks ChatGPT for last week's launch brief, opens the real page inline, and edits a paragraph. Opening the page in Content later shows the same edit, history, and permissions, whether the writer used ChatGPT on the web or on a phone.
 
-**What works today:** Content has a ChatGPT listing package with a curated, annotated tool set: search and read pages, create and revise documents, inspect databases, and add or update records, with no delete action. Production serves the directory connector behind sign-in and answers OpenAI's domain check. Inline widgets show the real document with Content's own layout, top bar, and formatting toolbar, and can edit it (#6529, #6542, #6856, #6985, #7149, #7257, #7317).
+**What works today:** Content has a ChatGPT listing package with a curated, annotated tool set: search and read pages, create and revise documents, inspect databases, and add or update records, with no delete action. Production serves the directory connector behind sign-in and answers OpenAI's domain check. Inline widgets show the real document with Content's own layout, top bar, and formatting toolbar, and can edit it; the app's pane stays open, and asks to show or draft something are steered to open the app.
 
 **What remains:** OpenAI still has to approve the Content listing and make it public. Today the widget opens only on a page or database ChatGPT has just created: opening an existing page it found returns the page's text, so opening a found page inline still has to be built. Sign-in and the search, open, and edit tools need end-to-end proof on production rather than beta, and the widgets need proof that they render and save reliably in ChatGPT on the web and on mobile. The general mount and host-grant contract stays with Feature 31.
 

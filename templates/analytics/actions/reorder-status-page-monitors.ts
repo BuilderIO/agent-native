@@ -16,6 +16,7 @@ export default defineAction({
       .array(z.string())
       .describe("All included monitor ids, in the desired order."),
   }),
+  mcpTool: false,
   run: async ({ id, monitorIds }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

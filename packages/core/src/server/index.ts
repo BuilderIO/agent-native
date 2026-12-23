@@ -115,6 +115,8 @@ export {
   recordBuilderSignupBinding,
   getSession,
   getBrowserCookieSession,
+  startGoogleVerification,
+  completeGoogleVerification,
   isSessionResolutionUnavailable,
   getMcpOAuthBearerSession,
   logout,
@@ -352,6 +354,7 @@ export {
   createContextXrayPlugin,
   defaultContextXrayPlugin,
 } from "../agent/context-xray/plugin.js";
+export { isContextLeftOut } from "../agent/context-xray/leave-out.js";
 export {
   createObservationalMemoryPlugin,
   defaultObservationalMemoryPlugin,
@@ -516,6 +519,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -566,7 +570,15 @@ export {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
   registerPackageActions,
+  deployShapedActionModule,
 } from "./action-discovery.js";
+export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+  preloadedActionModuleSource,
+} from "./lazy-actions.js";
 export {
   attachToolSearch,
   createToolSearchEntry,
@@ -617,8 +629,10 @@ export {
   getRequestRunContext,
   getCredentialContext,
   isIntegrationCallerRequest,
+  normalizeViewportMode,
   type RequestContext,
   type RequestRunContext,
+  type ViewportMode,
 } from "./request-context.js";
 export {
   loadFirstRunBuilderCreditsV2Assignment,
@@ -704,6 +718,8 @@ export {
   oauthCallbackResponse,
   oauthErrorPage,
   oauthDesktopExchangePage,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   type OAuthStatePayload,
   type OAuthStateDecodeFailureReason,
   type DecodeOAuthStateResult,
@@ -830,6 +846,7 @@ export {
   BUILDER_CONTENT_WRITE_SCOPE,
   BUILDER_OAUTH_RESOURCE,
   BUILDER_OAUTH_SCOPE,
+  hasOwnStoredBuilderOAuthGrantForUse,
   resolveBuilderOAuthRequestAccessState,
   type BuilderOAuthPermissionScope,
   type BuilderOAuthRequestAccessState,
@@ -930,12 +947,38 @@ export {
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
+  getBuilderCreditUsage,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
+  mintFusionToolSession,
+  type FusionToolSession,
 } from "./fusion-app.js";
+export {
+  openFusionToolSocket,
+  FusionToolSocketError,
+  type FusionToolSocket,
+} from "./fusion-tool-socket.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+} from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  linkAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,
@@ -993,7 +1036,10 @@ export {
   registerRecurringSweepHandler,
   runRecurringSweepHandlers,
   type RecurringSweepContext,
+  type RecurringSweepFailureDetail,
+  type RecurringSweepFailureSteps,
   type RecurringSweepHandler,
+  type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
 export {
   hasJobRunner,
@@ -1021,6 +1067,7 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,
@@ -1070,8 +1117,19 @@ export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
 }
 export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
 export {
+  PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
+export {
   PROVIDER_PAUSE_FORBIDDEN,
   assertProviderPauseOperator,
   isProviderPauseOperator,
   type ProviderPauseCaller,
 } from "./provider-pause-operator.js";
+export type {
+  AgentChatRunCompleteOutcome,
+  AgentChatRunNotStartedDetails,
+  AgentChatRunProjectionOutcome,
+} from "./agent-chat/plugin-options.js";

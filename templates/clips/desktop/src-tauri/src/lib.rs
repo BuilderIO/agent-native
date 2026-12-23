@@ -15,6 +15,8 @@ mod eventkit;
 mod logfile;
 mod meetings_watcher;
 mod mic_attribution;
+#[cfg(any(target_os = "macos", test))]
+mod mic_follow;
 mod model_download;
 mod native_screen;
 mod native_speech;
@@ -309,6 +311,7 @@ pub fn run() {
             native_screen::native_fullscreen_recording_stop_and_upload,
             native_screen::native_fullscreen_recording_stop_and_save,
             native_screen::native_fullscreen_recording_cancel,
+            native_screen::native_recording_display_id,
             native_screen::native_fullscreen_recording_pause,
             native_screen::native_fullscreen_recording_resume,
             native_screen::native_fullscreen_recording_rotate_segment,
@@ -359,7 +362,7 @@ pub fn run() {
             recording_indicator::recording_pill_show,
             recording_indicator::recording_pill_expand,
             recording_indicator::recording_pill_hide,
-            recording_indicator::recording_pill_save_position,
+            recording_indicator::recording_pill_start_drag,
             recording_indicator::recording_pill_save_expanded_size,
             recording_indicator::recording_pill_set_detached,
             notifications::take_pending_meeting_notification,
@@ -450,6 +453,8 @@ pub fn run() {
             if let Err(err) = rewind_clip::clear_preview_artifacts(app.handle()) {
                 eprintln!("[clips-tray] launch preview cleanup failed: {err}");
             }
+            #[cfg(target_os = "macos")]
+            native_screen::remove_leftover_rich_tracks(app.handle());
 
             #[cfg(target_os = "macos")]
             {
@@ -633,6 +638,8 @@ pub fn run() {
                 let models_freed = transcribe_engine::LOCAL_MODEL.shut_down(MODEL_QUIT_WAIT);
                 native_speech::shutdown();
                 let state = _app_handle.state::<native_screen::NativeFullscreenRecordingState>();
+                #[cfg(target_os = "macos")]
+                native_screen::stop_rich_recording_on_exit(&state);
                 native_screen::kill_active_screencapture_child(&state);
                 mic_attribution::shutdown();
                 // ggml's Metal device is a C++ static whose destructor asserts

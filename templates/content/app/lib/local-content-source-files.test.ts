@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
+
 import type { Document } from "@shared/api";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   localSourceAbsolutePath,
   readDocumentFromLinkedLocalSource,
+  rememberLinkedLocalSourceDirectories,
   rememberLinkedLocalSourceDirectory,
   revealLinkedLocalSourceFile,
   sourceFileContent,
@@ -58,7 +61,11 @@ unchanged_key: preserve-me
 
 Old body`;
 
-    const serialized = sourceFileContent(document, existingSource);
+    const serialized = sourceFileContent(
+      document,
+      "content/getting-started.mdx",
+      existingSource,
+    );
 
     expect(serialized).toContain('title: "Getting Started"');
     expect(serialized).not.toContain('title: "Old title"');
@@ -66,6 +73,81 @@ Old body`;
     expect(serialized).toContain("unchanged_key: preserve-me");
     expect(serialized).toContain("# source-owned comment");
     expect(serialized).toContain("Hello from the editor.");
+    expect(serialized).toBe(`---
+title: "Getting Started"
+tags: ["acceptance", "local"]
+unchanged_key: preserve-me
+# source-owned comment
+---
+
+Hello from the editor.`);
+  });
+
+  it("changes only the edited line of a file it saves", () => {
+    const existingSource = `---
+tags: [acceptance, local]
+---
+
+# Field notes
+
+* first
+* second
+
+| Name  | Count |
+| ----- | ----: |
+| Pears |     3 |
+
+Closing paragraph.
+`;
+    const saved = sourceFileContent(
+      {
+        ...document,
+        content: `# Field notes
+- first
+- second
+<table header-row="true">
+<tr>
+<td>Name</td>
+<td align="right">Count</td>
+</tr>
+<tr>
+<td>Pears</td>
+<td align="right">3</td>
+</tr>
+</table>
+Closing words.
+<empty-block/>`,
+      },
+      "content/getting-started.mdx",
+      existingSource,
+    );
+
+    expect(saved).toBe(
+      existingSource.replace("Closing paragraph.", "Closing words."),
+    );
+  });
+
+  it("leaves a description, icon and settings changed outside when the page didn't change them", () => {
+    const existingSource =
+      '---\ndescription: Outside\nicon: "🌿"\nposition: 9\nisFavorite: true\nvisibility: org\n---\n\nOriginal\n';
+    const page = { ...document, description: "Mine", icon: "🍂" };
+    const save = (changed?: { description?: string; icon?: string | null }) =>
+      sourceFileContent(
+        page,
+        "content/getting-started.mdx",
+        existingSource,
+        changed,
+      );
+    const body = existingSource.replace("Original", "Hello from the editor.");
+
+    expect(save()).toBe(body);
+    expect(save({ description: "Mine" })).toBe(body.replace("Outside", "Mine"));
+    expect(save({ icon: "🍂" })).toBe(body.replace("🌿", "🍂"));
+    expect(
+      sourceFileContent(page, "content/getting-started.mdx", "Original\n"),
+    ).toBe(
+      '---\ndescription: "Mine"\nicon: "🍂"\n---\n\nHello from the editor.\n',
+    );
   });
 
   it("writes an edited document through the desktop single-file bridge", async () => {
@@ -111,6 +193,9 @@ Old body`;
       ok: true,
       path: "content/getting-started.mdx",
       runtime: "desktop",
+      revision: createHash("sha256")
+        .update('---\ntags: "keep-me"\n---\n\nHello from the editor.')
+        .digest("hex"),
     });
     expect(writeFile).toHaveBeenCalledWith({
       folderId: "folder-repo",
@@ -118,8 +203,9 @@ Old body`;
       content: expect.stringContaining("Hello from the editor."),
       expectedRevision: "a".repeat(64),
     });
-    expect(writeFile.mock.calls[0]?.[0].content).toContain(
-      'title: "Getting Started"',
+    // oracle-change: a save adds no title to a file whose name already gives it
+    expect(writeFile.mock.calls[0]?.[0].content).toBe(
+      '---\ntags: "keep-me"\n---\n\nHello from the editor.',
     );
     expect(writeFile.mock.calls[0]?.[0].content).toContain('tags: "keep-me"');
     expect(writeFiles).not.toHaveBeenCalled();
@@ -135,6 +221,7 @@ Old body`;
       ok: true,
       folder: selectedFolder,
       files: ["notes/roundtrip.md"],
+      revisions: { "notes/roundtrip.md": "c".repeat(64) },
     });
     Object.defineProperty(globalThis, "window", {
       configurable: true,
@@ -176,7 +263,11 @@ Old body`;
 
     await expect(
       writeDocumentToLinkedLocalSource(selectedDocument),
-    ).resolves.toMatchObject({ ok: true, runtime: "desktop" });
+    ).resolves.toMatchObject({
+      ok: true,
+      runtime: "desktop",
+      revision: "c".repeat(64),
+    });
     expect(writeFile).toHaveBeenCalledWith(
       expect.objectContaining({
         folderId: "folder-selected",
@@ -616,6 +707,44 @@ Old body`;
     expect(readFiles).toHaveBeenCalledWith({ folderId: "folder-repo" });
   });
 
+  it("says a linked file is missing by the browser's error name, whatever its message", async () => {
+    const lookups = [
+      new DOMException(
+        "A requested file or directory could not be found at the time an operation was processed.",
+        "NotFoundError",
+      ),
+      new DOMException("The file could not be read.", "NotReadableError"),
+    ];
+    const root = {
+      kind: "directory" as const,
+      name: "content",
+      values: vi.fn(),
+      getDirectoryHandle: vi.fn(),
+      getFileHandle: vi.fn(async () => {
+        const failure = lookups.shift();
+        if (!failure) throw new Error("No more lookups were expected.");
+        throw failure;
+      }),
+      queryPermission: vi.fn(async () => "granted" as const),
+      requestPermission: vi.fn(async () => "granted" as const),
+    };
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+    rememberLinkedLocalSourceDirectory(root);
+
+    await expect(readDocumentFromLinkedLocalSource(document)).resolves.toEqual({
+      ok: false,
+      missing: true,
+      error: 'Local file "content/getting-started.mdx" was not found.',
+    });
+    await expect(readDocumentFromLinkedLocalSource(document)).resolves.toEqual({
+      ok: false,
+      error: "The file could not be read.",
+    });
+  });
+
   it("reveals a linked desktop source file through the desktop bridge", async () => {
     const folder = {
       id: "folder-repo",
@@ -654,6 +783,165 @@ Old body`;
     expect(revealFile).toHaveBeenCalledWith({
       folderId: "folder-repo",
       path: "content/getting-started.mdx",
+    });
+  });
+
+  describe("a page's own folder", () => {
+    type BrowserFolder = Parameters<
+      typeof rememberLinkedLocalSourceDirectory
+    >[0];
+
+    function browserFolder(files: Record<string, string>) {
+      const written: string[] = [];
+      const getFileHandle = vi.fn(async (name: string) => {
+        if (!(name in files))
+          throw new DOMException("No such file.", "NotFoundError");
+        return {
+          kind: "file" as const,
+          name,
+          getFile: async () =>
+            ({
+              text: async () => files[name],
+              lastModified: Date.parse("2026-11-01T00:00:00.000Z"),
+            }) as File,
+          createWritable: async () => ({
+            truncate: async () => undefined,
+            write: async (next: string) => {
+              files[name] = next;
+              written.push(name);
+            },
+            close: async () => undefined,
+            abort: async () => undefined,
+          }),
+        };
+      });
+      const handle: BrowserFolder = {
+        kind: "directory",
+        name: "folder",
+        values: vi.fn(),
+        getDirectoryHandle: vi.fn(),
+        getFileHandle,
+        queryPermission: async () => "granted",
+        requestPermission: async () => "granted",
+      };
+      return { handle, files, written, getFileHandle };
+    }
+
+    const pageIn = (rootPath: string): Document => ({
+      ...document,
+      source: { mode: "local-files", kind: "file", path: "notes.md", rootPath },
+    });
+
+    it("stays read-only when its folder isn't on this device, and leaves another folder's same-path file alone", async () => {
+      const other = { id: "folder-b", name: "Other notes" };
+      const readFiles = vi.fn().mockResolvedValue({
+        ok: true,
+        folder: other,
+        sources: { "notes.md": "Folder B's notes." },
+        revisions: { "notes.md": "b".repeat(64) },
+      });
+      const writeFile = vi.fn();
+      Object.defineProperty(globalThis, "window", {
+        configurable: true,
+        value: {
+          agentNativeDesktop: {
+            contentFiles: {
+              getFolder: vi.fn().mockResolvedValue({
+                ok: true,
+                folder: other,
+                folders: [other, { id: "folder-c", name: "More notes" }],
+              }),
+              chooseFolder: vi.fn(),
+              writeFiles: vi.fn(),
+              writeFile,
+              readFiles,
+              revealFile: vi.fn(),
+              clearFolder: vi.fn(),
+            },
+          },
+        },
+      });
+
+      await expect(
+        readDocumentFromLinkedLocalSource(pageIn("folder-a")),
+      ).resolves.toMatchObject({ ok: false, unavailable: true });
+      await expect(
+        writeDocumentToLinkedLocalSource(pageIn("folder-a"), undefined, {
+          expectedRevision: "b".repeat(64),
+        }),
+      ).resolves.toMatchObject({ ok: false, unavailable: true });
+      expect(readFiles).not.toHaveBeenCalled();
+      expect(writeFile).not.toHaveBeenCalled();
+
+      const chosen = browserFolder({ "notes.md": "Folder B's notes." });
+      Object.defineProperty(globalThis, "window", {
+        configurable: true,
+        value: {},
+      });
+      rememberLinkedLocalSourceDirectories([
+        {
+          id: "browser-b",
+          name: "Other notes",
+          sourcePrefix: "Other notes",
+          handle: chosen.handle,
+        },
+      ]);
+
+      await expect(
+        readDocumentFromLinkedLocalSource(pageIn("browser-a")),
+      ).resolves.toMatchObject({ ok: false, unavailable: true });
+      await expect(
+        writeDocumentToLinkedLocalSource(pageIn("browser-a"), undefined, {
+          expectedRevision: "sha256:any",
+        }),
+      ).resolves.toMatchObject({ ok: false, unavailable: true });
+      expect(chosen.getFileHandle).not.toHaveBeenCalled();
+      expect(chosen.files["notes.md"]).toBe("Folder B's notes.");
+    });
+
+    it("reads and writes each page through its own Chrome folder when two hold the same path", async () => {
+      const folderA = browserFolder({ "notes.md": "Folder A's notes." });
+      const folderB = browserFolder({ "notes.md": "Folder B's notes." });
+      Object.defineProperty(globalThis, "window", {
+        configurable: true,
+        value: {},
+      });
+      rememberLinkedLocalSourceDirectories([
+        {
+          id: "browser-a",
+          name: "Field notes",
+          sourcePrefix: "Field notes",
+          handle: folderA.handle,
+        },
+        {
+          id: "browser-b",
+          name: "Other notes",
+          sourcePrefix: "Other notes",
+          handle: folderB.handle,
+        },
+      ]);
+
+      const readA = await readDocumentFromLinkedLocalSource(
+        pageIn("browser-a"),
+      );
+      const readB = await readDocumentFromLinkedLocalSource(
+        pageIn("browser-b"),
+      );
+      if (!readA.ok || !readB.ok) throw new Error("A folder couldn't be read.");
+      expect(readA.document.content).toBe("Folder A's notes.");
+      expect(readB.document.content).toBe("Folder B's notes.");
+
+      await expect(
+        writeDocumentToLinkedLocalSource(
+          { ...pageIn("browser-a"), content: "Edited in A." },
+          undefined,
+          { expectedRevision: readA.revision },
+        ),
+      ).resolves.toMatchObject({ ok: true, runtime: "browser" });
+      expect(folderA.written).toEqual(["notes.md"]);
+      expect(folderA.files["notes.md"]).toContain("Edited in A.");
+      expect(folderB.written).toEqual([]);
+      expect(folderB.files["notes.md"]).toBe("Folder B's notes.");
     });
   });
 });

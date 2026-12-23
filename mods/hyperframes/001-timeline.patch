@@ -1,0 +1,98 @@
+diff --git a/packages/studio/src/hooks/refreshTimelineRowText.test.ts b/packages/studio/src/hooks/refreshTimelineRowText.test.ts
+index 5c7f59e..678f261 100644
+--- a/packages/studio/src/hooks/refreshTimelineRowText.test.ts
++++ b/packages/studio/src/hooks/refreshTimelineRowText.test.ts
+@@ -1,7 +1,7 @@
+ // @vitest-environment happy-dom
+ import { afterEach, describe, expect, it } from "vitest";
+ import { usePlayerStore, type TimelineElement } from "../player/store/playerStore";
+-import { refreshTimelineRowText } from "./refreshTimelineRowText";
++import { refreshTimelineRowText, refreshPreviewRowText } from "./refreshTimelineRowText";
+ 
+ afterEach(() => {
+   usePlayerStore.getState().reset();
+@@ -63,3 +63,36 @@ describe("refreshTimelineRowText", () => {
+     ]);
+   });
+ });
++
++describe("refreshPreviewRowText", () => {
++  const selection = {
++    handle: "element-1",
++    hfId: "layer",
++    sourceFile: "index.html",
++    isCompositionHost: false,
++    textContent: " New   words ",
++  };
++  it("updates only the preview's own text row and keeps its styling", () => {
++    const title = {
++      ...row("index.html#title", "#title"),
++      hfId: "layer",
++      text: { value: "Old", color: "white" },
++    };
++    const other = { ...row("other.html#title", "#title", "other.html"), hfId: "layer" };
++    usePlayerStore.getState().setElements([other, title]);
++    refreshPreviewRowText(selection);
++    expect(usePlayerStore.getState().elements.map((el) => el.text)).toEqual([
++      other.text,
++      { value: "New words", color: "white" },
++    ]);
++  });
++  it("allows clearing a row and caps its next value like the runtime", () => {
++    usePlayerStore
++      .getState()
++      .setElements([{ ...row("index.html#title", "#title"), hfId: "layer" }]);
++    refreshPreviewRowText({ ...selection, textContent: null });
++    expect(usePlayerStore.getState().elements[0]?.text?.value).toBe("");
++    refreshPreviewRowText({ ...selection, textContent: "x".repeat(250) });
++    expect(usePlayerStore.getState().elements[0]?.text?.value).toBe("x".repeat(200));
++  });
++});
+diff --git a/packages/studio/src/hooks/refreshTimelineRowText.ts b/packages/studio/src/hooks/refreshTimelineRowText.ts
+index afe3668..9766ec2 100644
+--- a/packages/studio/src/hooks/refreshTimelineRowText.ts
++++ b/packages/studio/src/hooks/refreshTimelineRowText.ts
+@@ -1,3 +1,5 @@
++import { MAX_TIMELINE_TEXT } from "@hyperframes/core/runtime/editing-port";
++import { findMatchingTimelineElementId, type ElementMatchSelection } from "../utils/studioHelpers";
+ import {
+   getTimelineElementIdentity,
+   getTimelineElementSelector,
+@@ -27,3 +29,20 @@ export function refreshTimelineRowText(el: HTMLElement): void {
+   );
+   if (row) updateElement(getTimelineElementIdentity(row), { text: readTimelineText(el) });
+ }
++
++/** A sealed preview sends the edited words, but its DOM and computed styles stay in the frame. */
++export function refreshPreviewRowText(
++  selection: ElementMatchSelection & { textContent: string | null },
++): void {
++  if (!selection.handle || selection.isCompositionHost) return;
++  const { elements, updateElement } = usePlayerStore.getState();
++  const id = findMatchingTimelineElementId(selection, elements);
++  if (!id) return;
++  const text = elements.find((row) => getTimelineElementIdentity(row) === id)?.text;
++  if (!text) return;
++  const value = (selection.textContent ?? "")
++    .replace(/\s+/g, " ")
++    .trim()
++    .slice(0, MAX_TIMELINE_TEXT);
++  if (text.value !== value) updateElement(id, { text: { ...text, value } });
++}
+diff --git a/packages/studio/src/hooks/useDomSelection.ts b/packages/studio/src/hooks/useDomSelection.ts
+index 6fc96b5..c09e89b 100644
+--- a/packages/studio/src/hooks/useDomSelection.ts
++++ b/packages/studio/src/hooks/useDomSelection.ts
+@@ -1,3 +1,4 @@
++import { refreshPreviewRowText } from "./refreshTimelineRowText";
+ import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+ import type { TimelineElement } from "../player";
+ import {
+@@ -394,6 +395,7 @@ export function useDomSelection({
+         iframe,
+       );
+       if (nextSelection && stillSelected()) {
++        refreshPreviewRowText(nextSelection);
+         applyDomSelection(nextSelection, {
+           revealPanel: false,
+           preserveGroup: true,

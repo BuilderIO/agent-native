@@ -76,6 +76,21 @@ describe("table column presentation", () => {
       columnWrapOverrides: {},
     });
   });
+  it("wraps a column its type wraps by default unless it is told not to", () => {
+    expect(databaseColumnWraps(view, "notes", true)).toBe(true);
+    expect(databaseColumnWraps(view, "link", false)).toBe(false);
+    expect(
+      databaseColumnWraps({ ...view, wrapCells: true }, "link", false),
+    ).toBe(true);
+
+    const unwrapped = withDatabaseColumnWrap(view, "notes", false, true);
+    expect(unwrapped.columnWrapOverrides).toEqual({ notes: false });
+    expect(databaseColumnWraps(unwrapped, "notes", true)).toBe(false);
+    expect(
+      withDatabaseColumnWrap(unwrapped, "notes", true, true)
+        .columnWrapOverrides,
+    ).toEqual({});
+  });
   it("defaults freeze to the first visible column and preserves hidden endpoints", () => {
     const visible = ["content", "name", "text"];
     expect(databaseFrozenColumnIds(view, visible)).toEqual(["content"]);

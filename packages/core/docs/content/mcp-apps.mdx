@@ -138,6 +138,77 @@ Keep the existing `link` builder even when adding `mcpApp`. CLI-only clients, ol
 
 Inside those `embedApp()` routes, `sendToAgentChat()` is embed-aware. Auto-submitted prompts relay to the MCP host as `ui/update-model-context` plus `ui/message`, so a button in the embedded app can intentionally continue the Claude/ChatGPT conversation from the selected app state. Hidden context is sent as model context; the visible user turn stays just the app's prompt, which avoids scary host consent around internal app-state file paths. `submit: false` remains local prefill/review behavior.
 
+### Views that need no sign-in {#result-views}
+
+A view from `embedApp()` signs the person in each time it opens. That fails when an old chat comes back in a host that can no longer call the tool. When the person only needs to look at one thing the tool made or read, use `embedApp({ source: "result" })`: the view draws the tool's own answer with your app's React component and never starts a sign-in.
+
+|                | `embedApp()`                   | `embedApp({ source: "result" })`            |
+| -------------- | ------------------------------ | ------------------------------------------- |
+| Shows          | The whole app route            | One piece of the app, at its own height     |
+| The person can | Work in the app                | Read it, and open the item in their browser |
+| Data           | Loaded by the signed-in route  | The tool's answer, kept with the chat       |
+| Sign-in        | An embed session for each view | None                                        |
+
+Declare it on the action, and keep the action's `link`: the view's one button opens it.
+
+```ts filename="actions/create-page.ts"
+import { defineAction, embedApp } from "@agent-native/core";
+
+import { pageViewSchema } from "../shared/page-view.js";
+
+export default defineAction({
+  // ...description, schema, run, link...
+  mcpApp: {
+    resource: embedApp({
+      source: "result",
+      title: "Page",
+      openLabel: "Open in Notes",
+      route: "/view/page",
+      height: 560,
+      data: ({ result }) => pageViewSchema.parse(result),
+      read: {
+        tool: "get-page",
+        args: { id: ["input.id", "result.id", "link.pageId"] },
+      },
+    }),
+  },
+});
+```
+
+Then add the public route, which draws the answer and loads no data of its own:
+
+```tsx filename="app/routes/view.page.tsx"
+import { McpResultView } from "@agent-native/core/client/mcp-result-view";
+import { pageViewSchema } from "@shared/page-view";
+
+const parsePage = (data: unknown) =>
+  pageViewSchema.safeParse(data).data ?? null;
+
+export default function PageView() {
+  return (
+    <McpResultView
+      parse={parsePage}
+      openButton={Button}
+      empty={<p>Open the page to read it.</p>}
+    >
+      {({ data, truncated }) => (
+        <>
+          <PageReader page={data} />
+          {truncated ? <p>The rest is in Notes.</p> : null}
+        </>
+      )}
+    </McpResultView>
+  );
+}
+```
+
+- **Make the route public.** Add `/view` to your auth plugin's `publicPaths`, and render the route without the app shell. Opened on its own, it shows `empty`. Its loader must not return an item's data, even when the query string or a cookie names one. Any site can frame a public page, so `parse` must return `null` for a shape it does not know. The route must not redirect to another origin: the view loads only the app's own pages.
+- **The model reads nothing more.** What `data` returns travels in the result's `_meta`, which hosts give to the view. The tool's text and structured content stay as they would be without the view. The host keeps the result with the chat, so send only what the view draws.
+- **Long answers are cut.** The view gets at most 100,000 characters of JSON. Past that, long text keeps its start, lists keep their first items, and `truncated` is `true`, so your component can say the rest is in the app.
+- **Some hosts drop `_meta`.** Claude Desktop gives a view only the result's text. `read` names a `readOnly: true` action the view can then call through the host; each argument lists the places to look for its value, in order. `parse` must accept that action's result too. With no `read`, or when the call fails, the view shows `empty` and the button. The read action must never write, on any call, and must be open to external agents; otherwise the app's MCP server answers every request with an error.
+- **List your image hosts.** Claude mounts the page in its own sandbox, so pass the hosts your pictures load from as `resourceDomains`.
+- **The ChatGPT app directory is different.** An action listed there keeps the `embedApp()` view.
+
 ## First-class MCP App bridge {#mcp-app-bridge}
 
 MCP App embeds are route embeds, not separate mini-products. `embedApp()` starts from the action's `link` target, creates a short-lived embed session, and launches that signed app route. Standard MCP Apps hosts can navigate the MCP App frame itself when the host can hydrate the route directly.
@@ -249,9 +320,9 @@ Claude and ChatGPT can cache tool and resource metadata for an existing custom c
 
 ## Who gets cards {#who-gets-cards}
 
-A connected chat app gets MCP App cards (the `_meta.ui` tool metadata and its `ui://` resources) only when the person it is signed in as has turned on the **App cards in chat apps** lab in Settings → Labs. The lab is off by default, and each person's choice applies only to their own connections. After changing it, reconnect the app in the chat app so it reloads the tool list. With the lab off, tools return plain results with `link` deep links. Connections that aren't signed in as a person get plain results too: a shared `ACCESS_TOKEN` without `AGENT_NATIVE_OWNER_EMAIL`, a service principal, or a standalone stdio server.
+A connected chat app gets MCP App cards (the `_meta.ui` tool metadata and its `ui://` resources) by default when it is signed in as a person through the app's own OAuth sign-in, as Claude and ChatGPT are, or a connect token, and its access includes writes (`mcp:write`). There is nothing to turn on. A chat app connected while cards were still a lab may keep its old tool list until you reconnect the app there. A card can open the whole app, so other connections get plain results with `link` deep links: a read-only connection, a shared `ACCESS_TOKEN` (even with `AGENT_NATIVE_OWNER_EMAIL` set), an A2A token, a standalone stdio server, or a service principal.
 
-The ChatGPT app-directory catalog (`/mcp/directory`) and Agent-Native's own first-party clients, which send the `x-agent-native-mcp-inline-apps` header, get cards with or without the lab. The `AGENT_NATIVE_MCP_APPS_INLINE` and `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` environment variables are no longer read; if either is set, the server logs one warning.
+The ChatGPT app-directory catalog (`/mcp/directory`) and Agent-Native's own first-party clients, which send the `x-agent-native-mcp-inline-apps` header, get cards too. The `AGENT_NATIVE_MCP_APPS_INLINE` and `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` environment variables are no longer read, so neither turns cards off; if either is set, the server logs one warning.
 
 ## Testing {#testing}
 

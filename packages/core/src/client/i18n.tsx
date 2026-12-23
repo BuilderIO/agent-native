@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react";
 import {
+  getI18n,
   I18nextProvider,
   initReactI18next,
   useTranslation,
@@ -40,6 +41,7 @@ import {
 } from "../localization/shared.js";
 import { injectedAgentNativeConfig } from "./app-config.js";
 import { setClientAppState } from "./application-state.js";
+import { browserLanguageCandidates, publishUiLocale } from "./ui-locale.js";
 import { callAction } from "./use-action.js";
 import { useSession } from "./use-session.js";
 
@@ -182,15 +184,6 @@ const LocaleContext =
   globalThis.__AGENT_NATIVE_LOCALE_CONTEXT__ ??
   (globalThis.__AGENT_NATIVE_LOCALE_CONTEXT__ =
     createContext<LocaleContextValue | null>(null));
-
-function browserLanguageCandidates(): string[] {
-  if (typeof navigator === "undefined") return [];
-  return navigator.languages?.length
-    ? [...navigator.languages]
-    : navigator.language
-      ? [navigator.language]
-      : [];
-}
 
 function readStoredPreference(
   supportedLocales?: readonly LocaleCode[],
@@ -472,7 +465,13 @@ function I18nRuntime({
   const [preference, setPreferenceState] = useState<LocalePreference>(
     initialState.preference,
   );
-  const [locale, setLocale] = useState<LocaleCode>(initialState.locale);
+  const [locale, setLocale] = useState<LocaleCode>(() => {
+    publishUiLocale(initialState.locale);
+    return initialState.locale;
+  });
+  useEffect(() => {
+    publishUiLocale(locale);
+  }, [locale]);
   const [loading, setLoading] = useState(false);
   const i18nRef = useRef<I18nInstance | null>(null);
   const appMessagesLoadedRef = useRef<Set<LocaleCode> | null>(null);
@@ -856,9 +855,26 @@ function preserveTranslatedUserValues(
     : translated;
 }
 
+const readGlobalI18n: () => I18nInstance | undefined = getI18n;
+let standaloneTranslationOptions: { i18n: I18nInstance } | undefined;
+
+function standaloneSourceTranslation() {
+  return (standaloneTranslationOptions ??= {
+    i18n: createI18nInstance({
+      namespace: "translation",
+      sourceLocale: DEFAULT_LOCALE,
+      messages: {},
+      initialLocale: DEFAULT_LOCALE,
+    }),
+  });
+}
+
 export function useT() {
-  const { i18n, t } = useTranslation();
   const context = useContext(LocaleContext);
+  const { i18n, t } = useTranslation(
+    undefined,
+    readGlobalI18n() ? undefined : standaloneSourceTranslation(),
+  );
   const sourceLocale = context?.sourceLocale ?? DEFAULT_LOCALE;
   return useCallback(
     (key: string, options?: Record<string, unknown>) => {
@@ -933,6 +949,22 @@ export function useFormatters() {
       },
       formatList(value: string[], options?: Intl.ListFormatOptions) {
         return new Intl.ListFormat(locale, options).format(value);
+      },
+      /** When a limit resets, in local time: "4:00 PM", "Thu 1:00 AM", or "December 31 at 4:00 PM". */
+      formatResetTime(value: Date | number | string, now = new Date()) {
+        const at = value instanceof Date ? value : new Date(value);
+        const options: Intl.DateTimeFormatOptions =
+          at.toDateString() === now.toDateString()
+            ? { timeStyle: "short" }
+            : at.getTime() - now.getTime() < 6 * 24 * 60 * 60 * 1000
+              ? { weekday: "short", hour: "numeric", minute: "2-digit" }
+              : {
+                  month: "long",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                };
+        return new Intl.DateTimeFormat(locale, options).format(at);
       },
     }),
     [locale],

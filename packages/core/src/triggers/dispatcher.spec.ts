@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getOwnerActiveApiKey } from "../agent/production-agent.js";
 import type { RunChunkControl } from "../agent/run-manager.js";
 import type { CurrentTurnRunEvent } from "../agent/run-store.js";
 import { startIntervalJob } from "../server/interval-job.js";
@@ -146,6 +147,7 @@ const triggerQueueMocks = vi.hoisted(() => {
       });
       return { id, inserted: true };
     }),
+    nextDueAt: vi.fn(async (_appId?: string | null) => null as number | null),
     ready: vi.fn(
       async (
         appId?: string | null,
@@ -374,6 +376,7 @@ vi.mock("./event-queue.js", () => ({
   hasPendingStaleAutomationTriggerEvents: triggerQueueMocks.hasPendingStale,
   getAutomationTriggerSweepCursor: triggerQueueMocks.getSweepCursor,
   listReadyAutomationTriggerIds: triggerQueueMocks.ready,
+  nextAutomationTriggerEventDueAt: triggerQueueMocks.nextDueAt,
   purgeExpiredAutomationTriggerEvents: triggerQueueMocks.purge,
   reserveAutomationTriggerEventPurge: triggerQueueMocks.reservePurge,
   retryAutomationTriggerEvent: triggerQueueMocks.retry,
@@ -1655,6 +1658,24 @@ Respond to the event.`,
 
     expect(triggerQueueMocks.ready).toHaveBeenCalledTimes(readyScans);
     expect(triggerQueueMocks.claim).toHaveBeenCalledOnce();
+  });
+
+  it("tells an idle Netlify app when its next queued trigger event is due", async () => {
+    triggerQueueMocks.nextDueAt.mockResolvedValueOnce(45_000);
+    await initTriggerDispatcher({
+      appId: "mail",
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+    });
+
+    const options = [...registerRecurringSweepHandlerMock.mock.calls]
+      .reverse()
+      .find(([id]) => id === "automation-trigger-queue")?.[2] as
+      | { nextDueAt?: () => Promise<number | null> }
+      | undefined;
+
+    await expect(options?.nextDueAt?.()).resolves.toBe(45_000);
+    expect(triggerQueueMocks.nextDueAt).toHaveBeenCalledWith("mail");
   });
 
   it("stops the event-queue recovery interval on shutdown", async () => {
@@ -3827,11 +3848,72 @@ Handle the event.`,
         automationId: "resource-gated",
         orgId: undefined,
         eventOwner: owner,
+        eventName: "event.gated",
+        payload: { ok: true },
       });
       expect(startRunMock).not.toHaveBeenCalled();
 
       gate.mockResolvedValue(true);
       await fire("event-gated-open");
+      expect(startRunMock).toHaveBeenCalledOnce();
+    } finally {
+      setAutomationEventGate(undefined);
+    }
+  });
+
+  it("lets the app's gate decide from the queued event's name and payload", async () => {
+    const owner = "alice+triggers@agent-native.test";
+    resourceListAllOwnersMock.mockResolvedValue([
+      {
+        id: "resource-gated-payload",
+        owner,
+        path: "jobs/gated-payload.md",
+        content: `---
+schedule: ""
+enabled: true
+triggerType: event
+event: event.gated.payload
+mode: agentic
+createdBy: ${owner}
+---
+
+Handle the event.`,
+      },
+    ]);
+    const gate = vi.fn(
+      async (input: { eventName: string; payload: unknown }) =>
+        input.eventName === "event.gated.payload" &&
+        (input.payload as { origin?: unknown }).origin !== "automation",
+    );
+    setAutomationEventGate(gate);
+    try {
+      await initTriggerDispatcher({
+        getActions: () => ({}),
+        getSystemPrompt: async () => "system",
+      });
+      const handler = busEventHandler("event.gated.payload");
+      const fire = async (eventId: string, payload: unknown) => {
+        await handler(payload, {
+          owner,
+          eventId,
+          emittedAt: "2026-04-30T00:00:00.000Z",
+        });
+        await waitForEvent(eventId);
+      };
+
+      await fire("event-gated-by-payload", { origin: "automation" });
+      expect(gate).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          eventName: "event.gated.payload",
+          payload: { origin: "automation" },
+        }),
+      );
+      expect(startRunMock).not.toHaveBeenCalled();
+
+      await fire("event-allowed-by-payload", { origin: "app" });
+      expect(gate).toHaveBeenLastCalledWith(
+        expect.objectContaining({ payload: { origin: "app" } }),
+      );
       expect(startRunMock).toHaveBeenCalledOnce();
     } finally {
       setAutomationEventGate(undefined);
@@ -4218,8 +4300,6 @@ Handle the event.`,
   });
 
   it("does not need a personal API key to run an unconditional event automation", async () => {
-    const { getOwnerActiveApiKey } =
-      await import("../agent/production-agent.js");
     vi.mocked(getOwnerActiveApiKey).mockResolvedValueOnce(undefined);
     resourceListAllOwnersMock.mockResolvedValue([
       {

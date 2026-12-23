@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 Icono de campana con distintivo no leído. Al hacer clic, se abre un menú desplegable de notificaciones recientes. Utiliza tokens semánticos shadcn y se adapta al tema claro/oscuro de la plantilla del host.
 
+Para un menú lateral, pasa `variant="sidebar"` para obtener una fila de ancho completo con el número de no leídas, y `collapsed` para la barra lateral contraída que solo muestra el icono. Descartar una notificación la archiva en lugar de eliminarla.
+
 Pase `browserNotifications` para activar también las ventanas emergentes `new Notification(...)` del sistema por cada elemento nuevo no leído, lo que resulta útil cuando la pestaña del usuario está en segundo plano. El menú desplegable muestra un mensaje "Habilitar" hasta que el usuario otorga permiso; Se evitan duplicados por ID a través del campo Notificación `tag`.
 
 ## Herramientas del agente {#agent-tools}
@@ -341,6 +343,8 @@ En cada plantilla se registra una única herramienta `manage-notifications`. El 
 | ------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `send` | `severity` (obligatorio), `title` (obligatorio), `body`, `metadataJson`, `channels` | Enviar una notificación a la bandeja de entrada del usuario y a los canales registrados |
 | `list` | `unreadOnly`, `limit` (máximo 200, predeterminado 20)                               | Enumerar notificaciones recientes para contextualizar                                   |
+
+Para archivar una notificación, llama a la acción `archive-notification` con un `id` de `list`. El menú de notificaciones usa la misma acción cuando alguien descarta una, y la notificación se conserva, no se elimina.
 
 Las automatizaciones (ver [Automations](/docs/automations)) pueden llamar a `manage-notifications` con `action=send` en su cuerpo; este es el patrón canónico para convertir un evento externo en una alerta visible para el usuario.
 

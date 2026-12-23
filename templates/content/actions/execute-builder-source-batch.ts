@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -360,6 +360,8 @@ export default defineAction({
         "Optional per-change-set publication transitions. Omit by default to preserve publication state.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: ExecuteBuilderSourceBatchRequest,
   ): Promise<ExecuteBuilderSourceBatchResponse> => {

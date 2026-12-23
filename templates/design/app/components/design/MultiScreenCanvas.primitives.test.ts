@@ -22,7 +22,6 @@ import {
 import {
   shouldBoardSurfaceCapturePointerEvents,
   shouldBeginCanvasPan,
-  shouldShowBreakpointMenuAffordance,
 } from "./multi-screen/canvas-tools";
 import {
   boardPointToScreenLocalPoint,
@@ -1858,63 +1857,7 @@ describe("shouldSuppressFrameSelectionBox (overview element selection)", () => {
     ).toBe(true);
   });
 });
-
-describe("shouldShowBreakpointMenuAffordance (item 8b)", () => {
-  it("false when the viewer cannot edit, even if active", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: false,
-        hasRemoveOrChangeWidth: true,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("false when neither Remove nor Change-width is wired", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: false,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("false for an idle (non-active, closed-menu) frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: false,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("true for the active breakpoint frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(true);
-  });
-
-  it("true while its own menu is open, even if not the active frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: false,
-        menuOpen: true,
-      }),
-    ).toBe(true);
-  });
-});
+// oracle-change: the canvas breakpoint options menu was removed, so its affordance predicate is gone
 
 describe("vector edit: local/canvas coordinate mapping", () => {
   it("maps a local point to canvas space by adding the origin", () => {

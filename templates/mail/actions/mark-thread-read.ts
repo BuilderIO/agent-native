@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";
@@ -19,8 +19,12 @@ export default defineAction({
       .optional()
       .describe("Specific connected account to use"),
   }),
+  mcpTool: "search",
   run: async (args) => {
-    if (!args.threadId) throw new Error("--threadId is required");
+    if (!args.threadId)
+      fail("--threadId is required", {
+        errorCode: "action_invalid_parameters",
+      });
     const isRead = args.unread !== true;
 
     const ownerEmail = getRequestUserEmail();

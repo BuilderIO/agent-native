@@ -23,6 +23,7 @@ export type WorkspaceConnectionTemplateUse =
 
 export type WorkspaceConnectionProviderId =
   | "slack"
+  | "zoom"
   | "github"
   | "figma"
   | "notion"
@@ -80,6 +81,24 @@ export interface WorkspaceConnectionProvider {
      */
     requiredScopes?: readonly string[];
   };
+  /** User consent for providers that also support legacy credential setup. */
+  personalOAuth?: WorkspaceConnectionProvider["oauth"];
+  /**
+   * The OAuth token acts as the person who granted it (files land in their
+   * Drive, jobs bill as them), so an OAuth connection resolves only for its
+   * owner, even one shared with the organization.
+   */
+  ownerBoundOAuth?: true;
+}
+
+export function isOwnerBoundOAuthProvider(id: string): boolean {
+  return getWorkspaceConnectionProvider(id)?.ownerBoundOAuth === true;
+}
+
+export function getWorkspaceConnectionOAuth(
+  provider: WorkspaceConnectionProvider | undefined,
+): WorkspaceConnectionProvider["oauth"] {
+  return provider?.personalOAuth ?? provider?.oauth;
 }
 
 export interface ListWorkspaceConnectionProvidersOptions {
@@ -121,6 +140,11 @@ function googleOAuth(scopes: readonly string[], provider = "google") {
   return { ...GOOGLE_OAUTH_BASE, provider, scopes };
 }
 
+export const SLACK_PUBLIC_HISTORY_OAUTH_SCOPES = [
+  "channels:read",
+  "channels:history",
+] as const;
+
 const GOOGLE_IDENTITY_SCOPES = ["openid", "email", "profile"] as const;
 
 export const WORKSPACE_CONNECTION_PROVIDERS = [
@@ -138,8 +162,39 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
         required: true,
       },
     ],
+    personalOAuth: {
+      provider: "slack",
+      authorizationUrl: "https://slack.com/oauth/v2/authorize",
+      tokenUrl: "https://slack.com/api/oauth.v2.access",
+      scopes: [...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES, "search:read.public"],
+      requiredScopes: [],
+    },
     capabilities: ["search", "import", "messages"],
     recommendedTemplateUses: ["brain", "dispatch", "analytics", "factory"],
+  }),
+  defineWorkspaceConnectionProvider({
+    id: "zoom",
+    label: "Zoom",
+    description: "Personal access to your hosted cloud recordings.",
+    credentialKeys: [],
+    oauth: {
+      provider: "zoom",
+      authorizationUrl: "https://zoom.us/oauth/authorize",
+      tokenUrl: "https://zoom.us/oauth/token",
+      scopes: [
+        "user:read:user",
+        "user:read:email",
+        "meeting:read:list_meetings",
+        "meeting:read:meeting",
+        "meeting:update:meeting",
+        "cloud_recording:read:list_user_recordings",
+        "cloud_recording:read:list_recording_files",
+        "cloud_recording:read:meeting_transcript",
+      ],
+      requiredScopes: [],
+    },
+    capabilities: ["meetings", "import"],
+    recommendedTemplateUses: ["brain"],
   }),
   defineWorkspaceConnectionProvider({
     id: "github",
@@ -246,7 +301,6 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
         ...GOOGLE_IDENTITY_SCOPES,
         "https://www.googleapis.com/auth/calendar.readonly",
         "https://www.googleapis.com/auth/calendar.events",
-        "https://www.googleapis.com/auth/calendar.calendarlist",
       ]),
       requiredScopes: [
         ...GOOGLE_IDENTITY_SCOPES,
@@ -263,10 +317,19 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
     credentialKeys: GOOGLE_CREDENTIAL_KEYS,
     capabilities: ["search"],
     recommendedTemplateUses: ["analytics"],
-    oauth: googleOAuth([
-      ...GOOGLE_IDENTITY_SCOPES,
-      "https://www.googleapis.com/auth/bigquery",
-    ]),
+    ownerBoundOAuth: true,
+    oauth: {
+      ...googleOAuth([
+        ...GOOGLE_IDENTITY_SCOPES,
+        "https://www.googleapis.com/auth/bigquery",
+        "https://www.googleapis.com/auth/bigquery.readonly",
+        "https://www.googleapis.com/auth/cloud-platform.read-only",
+      ]),
+      requiredScopes: [
+        ...GOOGLE_IDENTITY_SCOPES,
+        "https://www.googleapis.com/auth/bigquery",
+      ],
+    },
   }),
   defineWorkspaceConnectionProvider({
     id: "google_drive",
@@ -309,6 +372,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
     credentialKeys: GOOGLE_CREDENTIAL_KEYS,
     capabilities: ["search", "import", "docs"],
     recommendedTemplateUses: ["analytics", "brain", "content", "dispatch"],
+    ownerBoundOAuth: true,
     oauth: googleOAuth(
       [...GOOGLE_IDENTITY_SCOPES, "https://www.googleapis.com/auth/drive.file"],
       "google_sheets",

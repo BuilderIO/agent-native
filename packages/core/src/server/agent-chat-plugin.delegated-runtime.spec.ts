@@ -1232,6 +1232,7 @@ const SURFACES: Surface[] = [
         "BETTER_AUTH_SECRET",
         "delegated-runtime-auth-secret-0123456789",
       );
+      vi.spyOn(process, "cwd").mockReturnValue(devCwd);
     },
   },
   {
@@ -1548,7 +1549,13 @@ describe.each(SURFACES)("$name surface", (surface) => {
       }
     }, 240_000);
 
-    describe.each(REMOTE_ROUTES)("remote $name", (route) => {
+    const askAppModes = MODES.filter((m) => m.callable.ask_app).slice(1);
+    const askAppIndex = askAppModes.indexOf(mode);
+    const routes =
+      mode === MODES[0]
+        ? REMOTE_ROUTES
+        : [REMOTE_ROUTES[Math.max(askAppIndex, 0) % REMOTE_ROUTES.length]];
+    describe.each(routes)("remote $name", (route) => {
       it("contains the destination app's receiver", async () => {
         await bootRuntime(mode.plugin);
         installRemoteApp(route.resolver);

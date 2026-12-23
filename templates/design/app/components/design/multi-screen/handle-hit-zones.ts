@@ -25,13 +25,14 @@ export function getEdgeHandleHitGeometry(
   chromeScale: number,
   frameDimension: number,
   maxOutward = Number.POSITIVE_INFINITY,
+  maxInward = Number.POSITIVE_INFINITY,
 ): EdgeHandleHitGeometry {
   const outward = Math.min(
     EDGE_HANDLE_HIT_OUTWARD_PX * chromeScale,
     maxOutward,
   );
   const inward = clampHandleInwardReach(
-    EDGE_HANDLE_HIT_INWARD_PX * chromeScale,
+    Math.min(EDGE_HANDLE_HIT_INWARD_PX * chromeScale, maxInward),
     frameDimension,
   );
   return { thickness: outward + inward, outwardOffset: -outward };
@@ -81,6 +82,21 @@ export function getEdgeOutwardReachClearOf(
   return reach;
 }
 
+export function topReachClearOfLabel(
+  span: { left: number; right: number },
+  frameTop: number,
+  label: HitRect | null | undefined,
+  outward: number,
+): number {
+  if (!label) return outward;
+  const labelBottom = label.y + label.height;
+  const overlapsX = label.x < span.right && label.x + label.width > span.left;
+  if (!overlapsX || labelBottom <= frameTop - outward || label.y >= frameTop) {
+    return outward;
+  }
+  return Math.max(0, Math.min(outward, frameTop - labelBottom));
+}
+
 export interface CornerHandleGeometry {
   size: number;
   offsetX: number;
@@ -96,4 +112,61 @@ export function getCornerHandleGeometry(
   const inwardX = clampHandleInwardReach(size / 2, frameWidth);
   const inwardY = clampHandleInwardReach(size / 2, frameHeight);
   return { size, offsetX: inwardX - size, offsetY: inwardY - size };
+}
+
+export const CORNER_HIT_REACH_PX = 11;
+export const ROTATE_HANDLE_RADIUS = {
+  nw: "18% 0 0 0",
+  ne: "0 18% 0 0",
+  se: "0 0 18% 0",
+  sw: "0 0 0 18%",
+};
+export const ROTATE_HIT_REACH_PX = 34;
+
+export function getCornerHitGeometry(
+  scaleX: number,
+  scaleY: number,
+  width: number,
+  height: number,
+  maxOutwardY = Number.POSITIVE_INFINITY,
+) {
+  const outwardX = CORNER_HIT_REACH_PX * scaleX;
+  const nominalY = CORNER_HIT_REACH_PX * scaleY;
+  const outwardY = Math.max(0, Math.min(nominalY, maxOutwardY));
+  return {
+    width: outwardX + clampHandleInwardReach(outwardX, width),
+    height: outwardY + clampHandleInwardReach(nominalY, height),
+    outwardX,
+    outwardY,
+  };
+}
+
+export function watchOuterHandlePriority(
+  overlay: HTMLElement,
+  handleSelector: string,
+  isNeighbor: (stack: Element[], point: { x: number; y: number }) => boolean,
+) {
+  const doc = overlay.ownerDocument;
+  let yielding = false;
+  function update(event: PointerEvent) {
+    if (event.buttons || !(event.target instanceof Element)) return;
+    if (
+      !yielding &&
+      !(overlay.contains(event.target) && event.target.matches(handleSelector))
+    )
+      return;
+    const next = isNeighbor(
+      doc.elementsFromPoint(event.clientX, event.clientY),
+      { x: event.clientX, y: event.clientY },
+    );
+    if (next !== yielding) {
+      yielding = next;
+      overlay.toggleAttribute("data-yield-outer-handles", next);
+    }
+  }
+  doc.addEventListener("pointermove", update, true);
+  return () => {
+    doc.removeEventListener("pointermove", update, true);
+    overlay.removeAttribute("data-yield-outer-handles");
+  };
 }

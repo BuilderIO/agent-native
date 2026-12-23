@@ -238,8 +238,11 @@ async function assertAddFillKeepsUploadedImage(
   });
 
   const layers = page.getByRole("tree", { name: "Layers" });
-  await page.getByRole("heading", { name: "Layers", exact: true }).click();
-  await layers.getByRole("button", { name: "Original A", exact: true }).click();
+  // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+  await page.keyboard.press("Escape");
+  await layers
+    .getByRole("treeitem", { name: "Original A", exact: true })
+    .click();
   const fill = page
     .getByRole("heading", { name: "Fill", exact: true })
     .locator("xpath=ancestor::section")
@@ -271,7 +274,7 @@ async function assertAddFillKeepsUploadedImage(
     backgroundRepeat: "no-repeat, no-repeat",
   });
 
-  const paintRows = fill.locator('[data-inspector-layout="drag-paint-row"]');
+  const paintRows = fill.locator("[data-fill-layer-row]");
   await expect(paintRows).toHaveCount(2);
   const live = designFrame(page, screenId).locator(
     `[data-agent-native-node-id="${targetId}"]`,
@@ -309,7 +312,9 @@ async function assertAddFillKeepsUploadedImage(
   await expect(layers).toBeVisible();
   await enterDirectMode(page);
   await expandAllLayers(page);
-  await layers.getByRole("button", { name: "Original A", exact: true }).click();
+  await layers
+    .getByRole("treeitem", { name: "Original A", exact: true })
+    .click();
   const afterReload = await readSavedBackgroundStyles(
     page,
     designId,
@@ -431,18 +436,21 @@ async function uploadAfterPickerCloses(
       nextB: "",
     });
 
-    const imageUrlInput = page.getByRole("textbox", { name: "Image URL" });
-    const imagePicker = page.getByRole("dialog").filter({ has: imageUrlInput });
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
+    const imagePicker = page.getByRole("dialog").filter({
+      has: page.getByRole("button", { name: "Choose image…" }),
+    });
     await expect(imagePicker).toBeVisible();
     const layers = page.getByRole("tree", { name: "Layers" });
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const nextSelection = switchToOtherScreen
-      ? layers.getByRole("button", {
+      ? layers.getByRole("treeitem", {
           name: "Other Screen C",
           exact: true,
         })
-      : layers.getByRole("button", { name: "Next B", exact: true });
+      : layers.getByRole("treeitem", { name: "Next B", exact: true });
     await nextSelection.click();
     await expect(
       layers.locator('[role="treeitem"][aria-selected="true"]'),
@@ -557,14 +565,15 @@ async function uploadAfterPickerCloses(
 
 async function openImageFill(page: Page, layerName: string) {
   const layers = page.getByRole("tree", { name: "Layers" });
-  await layers.getByRole("button", { name: layerName, exact: true }).click();
+  await layers.getByRole("treeitem", { name: layerName, exact: true }).click();
   const fill = page
     .getByRole("heading", { name: "Fill", exact: true })
     .locator("xpath=ancestor::section")
     .first();
   await fill.getByRole("button", { name: "Open color picker" }).click();
-  await page.getByRole("button", { name: "Image", exact: true }).click();
-  await page.getByRole("button", { name: "Choose image…" }).click();
+  const picker = page.getByRole("dialog").last();
+  await picker.getByRole("button", { name: "Image", exact: true }).click();
+  await picker.getByRole("button", { name: "Choose image…" }).click();
   return page.locator('input[type="file"][accept="image/*"]');
 }
 

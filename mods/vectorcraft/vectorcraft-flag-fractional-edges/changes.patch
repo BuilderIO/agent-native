@@ -1,0 +1,475 @@
+diff --git a/crates/ui-egui/src/addons.rs b/crates/ui-egui/src/addons.rs
+index 0145edccfd..68fd2c43a9 100644
+--- a/crates/ui-egui/src/addons.rs
++++ b/crates/ui-egui/src/addons.rs
+@@ -9,6 +9,7 @@ pub mod cutting;
+ pub(crate) mod dialogs;
+ pub mod document;
+ pub mod enclosing_lasso;
++pub mod fractional_edges;
+ pub mod image;
+ pub mod packaging;
+ pub mod pathtools;
+@@ -38,6 +39,8 @@ pub(crate) struct Panels {
+     pub inspector: pathtools::Inspector,
+     /// The Unit Converter panel's values.
+     pub units: units::Converter,
++    /// The objects File › Export › Flag Fractional Edges marked, until Escape or an edit.
++    pub fractional_edges: Option<fractional_edges::Marks>,
+ }
+ 
+ /// The add-ons' submenus, then a separator: the head of Object › Plug-ins.
+diff --git a/crates/ui-egui/src/addons/fractional_edges.rs b/crates/ui-egui/src/addons/fractional_edges.rs
+new file mode 100644
+index 0000000000..1d8c38c459
+--- /dev/null
++++ b/crates/ui-egui/src/addons/fractional_edges.rs
+@@ -0,0 +1,368 @@
++//! File › Export › Flag Fractional Edges: a read-only check of where the art's edges fall in the exported
++//! pixels. At the document's export scale, an object edge whose position is not on a whole pixel is
++//! antialiased into a soft line. The check outlines each such object on the canvas, marks the edges, and
++//! says how far each is from the pixel grid. It never moves anything; Escape, another selection or an
++//! edit clears it.
++
++use serde_json::{Value, json};
++use vectorcraft_doc::{Document, Node, NodeId, NodeKind};
++use vectorcraft_geom::{BezPath, Point, Rect};
++use vectorcraft_tools::Overlay;
++
++use crate::VectorcraftApp;
++
++/// The command.
++pub const COMMAND: &str = "addon.export.flagFractionalEdges";
++
++/// An edge within this many output pixels of a whole pixel counts as on it.
++const EPSILON: f64 = 0.01;
++
++/// The most objects measured in a document with nothing selected.
++const MAX_OBJECTS: usize = 10_000;
++
++/// The most objects that get a text pill on the canvas.
++const MAX_LABELLED: usize = 12;
++
++/// The most objects outlined on the canvas; the status message and the result still count them all.
++const MAX_MARKED: usize = 500;
++
++/// The pill's size in screen points, about: the measure pill of the tool marks is not measured until painted.
++const PILL_HEIGHT: f64 = 18.0;
++const PILL_CHAR: f64 = 5.9;
++const PILL_PAD: f64 = 16.0;
++/// How far the tool marks paint a measure pill from its point, in screen points.
++const PILL_SHIFT: f64 = 14.0;
++/// Space between a pill and the object it names, and between stacked pills, in screen points.
++const PILL_MARGIN: f64 = 6.0;
++const PILL_STACK: f64 = 3.0;
++
++/// The outline and edge marks.
++const MARK: [u8; 3] = [0xe8, 0x6a, 0x10];
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Edge {
++    Left,
++    Top,
++    Right,
++    Bottom,
++}
++
++impl Edge {
++    fn label(self) -> &'static str {
++        match self {
++            Edge::Left => "left",
++            Edge::Top => "top",
++            Edge::Right => "right",
++            Edge::Bottom => "bottom",
++        }
++    }
++}
++
++/// An edge off the pixel grid, `off` output pixels from the nearest whole pixel.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(crate) struct Offset {
++    pub edge: Edge,
++    pub off: f64,
++}
++
++/// The edges of `bounds` that fall off the pixel grid when the art is exported at `scale` output pixels per
++/// document unit, from `origin`, the corner of the exported area (the artboard's).
++pub(crate) fn fractional_edges(bounds: Rect, origin: Point, scale: f64) -> Vec<Offset> {
++    [(Edge::Left, bounds.x0 - origin.x), (Edge::Top, bounds.y0 - origin.y), (Edge::Right, bounds.x1 - origin.x), (Edge::Bottom, bounds.y1 - origin.y)]
++        .into_iter()
++        .filter_map(|(edge, at)| {
++            let px = at * scale;
++            let off = (px - px.round()).abs();
++            (off > EPSILON && off.is_finite()).then_some(Offset { edge, off })
++        })
++        .collect()
++}
++
++/// The scale of the document's first saved export row, as `2x` or a number; 1 when it saves none.
++pub(crate) fn export_scale(doc: &Document) -> f64 {
++    let scale = doc.export_settings.get("formats").and_then(Value::as_array).into_iter().flatten().find_map(|row| match row.get("scale")? {
++        Value::String(s) => s.strip_suffix('x')?.trim().parse::<f64>().ok(),
++        v => v.as_f64(),
++    });
++    scale.filter(|s| s.is_finite() && *s > 0.0).unwrap_or(1.0)
++}
++
++/// An object with edges off the grid.
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct Flag {
++    pub name: String,
++    pub bounds: Rect,
++    pub edges: Vec<Offset>,
++}
++
++/// The objects of `nodes` (the selection, or the visible art) with fractional edges.
++fn flags(doc: &Document, nodes: &[&Node], scale: f64) -> Vec<Flag> {
++    nodes
++        .iter()
++        .filter_map(|n| {
++            let bounds = n.visual_bounds()?;
++            let centre = bounds.center();
++            let origin =
++                doc.artboard_holding(centre, true).and_then(|i| doc.artboards.get(i)).map_or(Point::ZERO, |a| Point::new(a.rect.x0, a.rect.y0));
++            let edges = fractional_edges(bounds, origin, scale);
++            (!edges.is_empty()).then(|| Flag { name: n.name.clone().unwrap_or_else(|| n.kind_label().to_string()), bounds, edges })
++        })
++        .collect()
++}
++
++/// The visible objects of the layers, not the guides, in the order of the layers. Groups count as one object.
++fn visible_art<'a>(nodes: &'a [std::sync::Arc<Node>], out: &mut Vec<&'a Node>) {
++    for n in nodes {
++        if out.len() >= MAX_OBJECTS || !n.visible {
++            continue;
++        }
++        match &n.kind {
++            NodeKind::Layer { children, .. } => visible_art(children, out),
++            _ if n.is_guide() => {}
++            _ => out.push(n),
++        }
++    }
++}
++
++/// `v` with at most two decimals, no trailing zeros.
++fn plain(v: f64) -> String {
++    let text = format!("{v:.2}");
++    text.trim_end_matches('0').trim_end_matches('.').to_string()
++}
++
++/// `1x`, `1.5x`.
++fn scale_label(scale: f64) -> String {
++    format!("{}x", plain(scale))
++}
++
++/// What the pill of `flag` says: its name and its fractional edges with their distance from the grid, the edges
++/// that are the same distance off together.
++fn describe(flag: &Flag) -> String {
++    let mut groups: Vec<(f64, Vec<String>)> = vec![];
++    for e in &flag.edges {
++        let label = crate::i18n::t(e.edge.label()).to_string();
++        match groups.iter_mut().find(|(off, _)| (off - e.off).abs() < 0.005) {
++            Some((_, labels)) => labels.push(label),
++            None => groups.push((e.off, vec![label])),
++        }
++    }
++    let parts: Vec<String> = groups.iter().map(|(off, labels)| format!("{} {} px", labels.join(", "), plain(*off))).collect();
++    format!("{}: {}", flag.name, parts.join("; "))
++}
++
++/// Where the pills go, as the point each is given to [`Overlay::Measure`] at `zoom`: below the object's bottom left
++/// corner, each pushed down past the pills placed before it that it would cover. `pills` are the corners and the
++/// text lengths.
++fn place(pills: &[(Point, usize)], zoom: f64) -> Vec<Point> {
++    let mut placed: Vec<[f64; 4]> = vec![];
++    pills
++        .iter()
++        .map(|(corner, chars)| {
++            let width = *chars as f64 * PILL_CHAR + PILL_PAD;
++            let (x, mut y) = (corner.x * zoom, corner.y * zoom + PILL_MARGIN);
++            while placed.iter().any(|[x0, y0, x1, y1]| x < *x1 && x + width > *x0 && y < *y1 && y + PILL_HEIGHT > *y0) {
++                y += PILL_HEIGHT + PILL_STACK;
++            }
++            placed.push([x, y, x + width, y + PILL_HEIGHT]);
++            Point::new((x - PILL_SHIFT) / zoom, (y - PILL_SHIFT) / zoom)
++        })
++        .collect()
++}
++
++/// The outline of each flagged object and a square on the middle of each fractional edge.
++fn overlays(flags: &[Flag]) -> Vec<Overlay> {
++    let mut out = vec![];
++    for flag in flags.iter().take(MAX_MARKED) {
++        let b = flag.bounds;
++        let mut outline = BezPath::new();
++        outline.move_to((b.x0, b.y0));
++        outline.line_to((b.x1, b.y0));
++        outline.line_to((b.x1, b.y1));
++        outline.line_to((b.x0, b.y1));
++        outline.close_path();
++        out.push(Overlay::Path { path: outline, color: MARK, width: 1.0, dashed: true });
++        let c = b.center();
++        for e in &flag.edges {
++            let p = match e.edge {
++                Edge::Left => Point::new(b.x0, c.y),
++                Edge::Right => Point::new(b.x1, c.y),
++                Edge::Top => Point::new(c.x, b.y0),
++                Edge::Bottom => Point::new(c.x, b.y1),
++            };
++            out.push(Overlay::Anchor { p, color: MARK, filled: true, size: 7.0 });
++        }
++    }
++    out
++}
++
++/// What one run marked, kept until Escape, another selection or an edit of the document.
++pub(crate) struct Marks {
++    uid: u64,
++    revision: u64,
++    selection: Vec<NodeId>,
++    /// The outlines and edge squares, in document space.
++    overlays: Vec<Overlay>,
++    /// Each labelled object's bottom left corner and what its pill says.
++    pills: Vec<(Point, String)>,
++}
++
++/// Flags the objects of the selection, or of the document with nothing selected, whose edges are fractional at
++/// the document's export scale.
++pub(crate) fn run(app: &mut VectorcraftApp) -> Result<Value, String> {
++    let st = app.session.active().ok_or_else(|| "no document".to_string())?;
++    let (uid, revision, selection) = (st.uid, st.revision, st.selection.objects.clone());
++    let scale = export_scale(&st.doc);
++    let mut nodes: Vec<&Node> = vec![];
++    if selection.is_empty() {
++        visible_art(&st.doc.layers, &mut nodes);
++    } else {
++        nodes.extend(selection.iter().filter_map(|id| st.doc.node(*id)).filter(|n| !n.is_guide()));
++    }
++    let found = flags(&st.doc, &nodes, scale);
++    let checked = nodes.len();
++    let label = scale_label(scale);
++    app.addon_panels.fractional_edges = None;
++    let list: Vec<Value> = found
++        .iter()
++        .map(|f| json!({"name": f.name, "edges": f.edges.iter().map(|e| json!({"edge": e.edge.label(), "off": e.off})).collect::<Vec<_>>()}))
++        .collect();
++    if found.is_empty() {
++        app.status(crate::i18n::fmt(&tl!("No fractional edges at {scale}"), &[("scale", &label)]));
++    } else {
++        let count = found.len() as u64;
++        let template = crate::i18n::trn(
++            crate::i18n::current(),
++            count,
++            "{n} object has fractional edges at {scale}",
++            "{n} objects have fractional edges at {scale}",
++        );
++        let status = crate::i18n::fmt(&template, &[("scale", &label)]);
++        // Hovering the status message lists the objects.
++        app.ui.status_notes = Some((status.clone(), found.iter().map(describe).collect()));
++        app.status(status);
++        app.addon_panels.fractional_edges = Some(Marks {
++            uid,
++            revision,
++            selection,
++            overlays: overlays(&found),
++            pills: found.iter().take(MAX_LABELLED).map(|f| (Point::new(f.bounds.x0, f.bounds.y1), describe(f))).collect(),
++        });
++    }
++    Ok(json!({"scale": scale, "checked": checked, "flagged": list}))
++}
++
++/// The marks to draw: none while off, and dropped once the document, its selection or its content is not the one
++/// they were measured on.
++pub(crate) fn marks(app: &mut VectorcraftApp, zoom: f64) -> Vec<Overlay> {
++    let Some(marks) = &app.addon_panels.fractional_edges else { return vec![] };
++    if app.session.active().is_some_and(|st| st.uid == marks.uid && st.revision == marks.revision && st.selection.objects == marks.selection) {
++        let mut shown = marks.overlays.clone();
++        if zoom.is_finite() && zoom > 0.0 {
++            let sizes: Vec<(Point, usize)> = marks.pills.iter().map(|(corner, text)| (*corner, text.chars().count())).collect();
++            let at = place(&sizes, zoom);
++            shown.extend(at.into_iter().zip(&marks.pills).map(|(p, (_, text))| Overlay::Measure { p, text: text.clone() }));
++        }
++        return shown;
++    }
++    app.addon_panels.fractional_edges = None;
++    vec![]
++}
++
++/// Escape: clears the marks; whether there were any.
++pub(crate) fn clear(app: &mut VectorcraftApp) -> bool {
++    app.addon_panels.fractional_edges.take().is_some()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn offs(r: Rect, scale: f64) -> Vec<(Edge, f64)> {
++        fractional_edges(r, Point::ZERO, scale).into_iter().map(|o| (o.edge, o.off)).collect()
++    }
++
++    #[test]
++    fn whole_pixel_edges_are_not_flagged() {
++        assert!(offs(Rect::new(10.0, 20.0, 30.0, 50.0), 1.0).is_empty());
++    }
++
++    #[test]
++    fn a_half_pixel_edge_is_half_a_pixel_off() {
++        let flagged = offs(Rect::new(10.5, 20.0, 30.0, 50.0), 1.0);
++        assert_eq!(flagged, vec![(Edge::Left, 0.5)]);
++    }
++
++    #[test]
++    fn the_scale_decides_which_edges_are_fractional() {
++        let r = Rect::new(10.5, 20.0, 30.5, 50.0);
++        assert_eq!(offs(r, 1.0).len(), 2);
++        assert!(offs(r, 2.0).is_empty());
++    }
++
++    #[test]
++    fn an_edge_just_off_a_whole_pixel_is_distance_to_the_nearest_one() {
++        let flagged = offs(Rect::new(0.0, 0.0, 9.75, 10.0), 1.0);
++        assert_eq!(flagged, vec![(Edge::Right, 0.25)]);
++    }
++
++    #[test]
++    fn rounding_noise_is_not_flagged() {
++        assert!(offs(Rect::new(0.1 + 0.2 - 0.3, 0.0, 10.000_000_1, 10.0), 1.0).is_empty());
++    }
++
++    #[test]
++    fn edges_are_measured_from_the_exported_area() {
++        let r = Rect::new(110.5, 20.0, 130.5, 50.0);
++        assert_eq!(fractional_edges(r, Point::new(100.5, 0.0), 1.0).len(), 0);
++        assert_eq!(fractional_edges(r, Point::ZERO, 1.0).len(), 2);
++    }
++
++    #[test]
++    fn the_scale_is_read_from_the_first_saved_row() {
++        let mut doc = Document::new(800.0, 600.0);
++        assert_eq!(export_scale(&doc), 1.0);
++        doc.export_settings.insert("formats".into(), json!([{"format": "png", "scale": "2x"}, {"format": "png", "scale": "3x"}]));
++        assert_eq!(export_scale(&doc), 2.0);
++        doc.export_settings.insert("formats".into(), json!([{"format": "svg"}, {"format": "png", "scale": "1.5x"}]));
++        assert_eq!(export_scale(&doc), 1.5);
++    }
++
++    #[test]
++    fn edges_the_same_distance_off_share_a_pill_entry() {
++        let edge = |edge| Offset { edge, off: 0.5 };
++        let flag = Flag {
++            name: "Card".into(),
++            bounds: Rect::new(0.0, 0.0, 1.0, 1.0),
++            edges: vec![edge(Edge::Left), edge(Edge::Top), Offset { edge: Edge::Right, off: 0.25 }],
++        };
++        assert_eq!(describe(&flag), "Card: left, top 0.5 px; right 0.25 px");
++    }
++
++    #[test]
++    fn pills_of_neighbours_do_not_cover_each_other() {
++        let pills = [(Point::new(0.0, 100.0), 60), (Point::new(20.0, 100.0), 40), (Point::new(40.0, 102.0), 40)];
++        for zoom in [0.5, 1.0, 3.0] {
++            let at = place(&pills, zoom);
++            let boxes: Vec<[f64; 4]> = at
++                .iter()
++                .zip(&pills)
++                .map(|(p, (_, chars))| {
++                    let (x, y) = (p.x * zoom + PILL_SHIFT, p.y * zoom + PILL_SHIFT);
++                    [x, y, x + *chars as f64 * PILL_CHAR + PILL_PAD, y + PILL_HEIGHT]
++                })
++                .collect();
++            for (i, a) in boxes.iter().enumerate() {
++                for b in &boxes[i + 1..] {
++                    assert!(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1], "zoom {zoom}: {a:?} {b:?}");
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn the_pill_names_the_object_and_its_edges() {
++        let flag = Flag { name: "Card".into(), bounds: Rect::new(0.0, 0.0, 1.0, 1.0), edges: vec![Offset { edge: Edge::Left, off: 0.5 }] };
++        let text = describe(&flag);
++        assert!(text.contains("Card") && text.contains("0.5 px"));
++    }
++}
+diff --git a/crates/ui-egui/src/canvas/tool_adapter.rs b/crates/ui-egui/src/canvas/tool_adapter.rs
+index 068679ff6c..cae18a18c0 100644
+--- a/crates/ui-egui/src/canvas/tool_adapter.rs
++++ b/crates/ui-egui/src/canvas/tool_adapter.rs
+@@ -830,6 +830,7 @@ fn show_overlays(app: &mut VectorcraftApp, ui: &mut Ui, pass: &ToolPass, view_in
+             extra.extend(super::marks::curvature_comb_overlays(app, space.view.zoom));
+         }
+     }
++    extra.extend(crate::addons::fractional_edges::marks(app, space.view.zoom));
+     super::overlays::show(app, ui, &space, &list, &extra);
+     // The loaded place cursor shows its current file and the files left beside the pointer, while the canvas has the
+     // pointer and no view tool is held. A press that began on the canvas keeps `hover_doc` while it is dragged off it,
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index 5a1d35f572..609a77610e 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -845,6 +845,7 @@ fn run_ui_part6(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result<
+         "ui.cropImage" if !selected_image(app, |_| true) => Err("select an image".into()),
+         "ui.cropImage" => app.try_select_tool(vectorcraft_tools::cropimage::ID).map(|()| json!({"tool": app.session.tool_id()})),
+         "ui.paramDialog" => param_dialog(app, p),
++        crate::addons::fractional_edges::COMMAND => crate::addons::fractional_edges::run(app),
+         "effect.applyLast" => match app.last_effect.clone() {
+             Some((e, params)) => app.run("effect.apply", json!({"effect": e, "params": params})),
+             None => Err("no effect applied yet".into()),
+diff --git a/crates/ui-egui/src/menus/state.rs b/crates/ui-egui/src/menus/state.rs
+index 193a8432a7..493c3d7f56 100644
+--- a/crates/ui-egui/src/menus/state.rs
++++ b/crates/ui-egui/src/menus/state.rs
+@@ -389,6 +389,7 @@ fn ui_enabled(app: &VectorcraftApp, id: &str) -> bool {
+         id if saved_selection_slot(id).is_some() => saved_selection_name(app, id).is_some(),
+         id if saved_view_slot(id).is_some() => saved_view(app, id).is_some(),
+         "effect.dialog" | "ui.recolorDialog" | "ui.effectGalleryDialog" => app.session.active().is_some_and(|d| !d.selection.is_empty()),
++        crate::addons::fractional_edges::COMMAND => app.session.active().is_some(),
+         "ui.cropImage" => selected_image(app, |_| true),
+         crate::panels::concept_vector::OPEN => crate::panels::concept_vector::eligible(app).is_ok(),
+         crate::panels::concept_vector::GENERATE => crate::panels::concept_vector::eligible(app).is_ok(),
+diff --git a/crates/ui-egui/src/menus/tree.rs b/crates/ui-egui/src/menus/tree.rs
+index b086d8407a..acad4155e8 100644
+--- a/crates/ui-egui/src/menus/tree.rs
++++ b/crates/ui-egui/src/menus/tree.rs
+@@ -96,6 +96,8 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
+                         c("Export As SVG…", "file.export.svg"),
+                         c("Export As PNG…", "file.export.png"),
+                         c("Save for Web (Legacy)…", "file.saveForWeb"),
++                        Sep,
++                        c("Flag Fractional Edges", crate::addons::fractional_edges::COMMAND),
+                     ],
+                 ),
+                 c("Export Selection…", "file.exportSelection"),
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index b23c8808c4..744c8166a3 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -18,6 +18,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
+         "",
+         "{} zoom and centre the active view so the selection's visual bounds fill the window, with a margin (as view.fitArtboard fits the artboard); off with nothing selected",
+     ),
++    (
++        crate::addons::fractional_edges::COMMAND,
++        "Flag Fractional Edges",
++        "",
++        "{} File › Export › Flag Fractional Edges: at the export scale saved in the document's Export for Screens rows (1x without one), mark the selected objects, or every visible object with nothing selected, whose visual bounds have an edge that is not on a whole output pixel (measured from the artboard's corner, more than 0.01 pixel off): each is outlined on the canvas with a square on the edge and a pill naming the edge and how many pixels off it is; changes nothing in the document and not the selection, and Escape, another selection or an edit clears the marks → {scale, checked, flagged: [{name, edges: [{edge: left|top|right|bottom, off (pixels)}]}]}",
++    ),
+     (
+         "app.language",
+         "Interface Language",
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index 997a738bbe..90c7cdb906 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -204,6 +204,9 @@ pub(crate) fn palette_window_keys(app: &mut VectorcraftApp, ctx: &egui::Context)
+ 
+ /// An Escape that nothing else took ends the first of these that is on.
+ fn escape_ends_one_thing(app: &mut VectorcraftApp, ctx: &egui::Context) {
++    if crate::addons::fractional_edges::clear(app) {
++        return;
++    }
+     if app.session.active().is_some_and(|d| d.doc.pattern_edit.is_some()) {
+         let _ = app.run("object.pattern.done", json!({}));
+     } else if app.session.active().is_some_and(|d| d.isolation.is_some()) {

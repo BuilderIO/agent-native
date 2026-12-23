@@ -1,32 +1,32 @@
 import { defineAction } from "@agent-native/core/action";
-import { eq, asc } from "drizzle-orm";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
 import { assertCommentAccess } from "../server/lib/comment-access.js";
+import { listRecordingComments } from "../server/lib/recording-comments.js";
 import { hydrateCommentAuthorNames } from "../server/lib/user-identities.js";
 import { displayCommentMentions } from "../shared/comment-mentions.js";
 
 export default defineAction({
   mcpApp: { compactCatalog: true },
   description:
-    "List threaded comments for a recording, sorted by videoTimestampMs then createdAt.",
+    "List a recording's threaded comments and attached images, sorted by videoTimestampMs then createdAt.",
   schema: z.object({
     recordingId: z.string().describe("Recording ID"),
   }),
   http: { method: "GET" },
   run: async (args, ctx) => {
-    await assertCommentAccess(args.recordingId, "read", ctx?.requestHeaders);
+    const access = await assertCommentAccess(
+      args.recordingId,
+      "read",
+      ctx?.requestHeaders,
+    );
 
-    const db = getDb();
-    const rows = await db
-      .select()
-      .from(schema.recordingComments)
-      .where(eq(schema.recordingComments.recordingId, args.recordingId))
-      .orderBy(
-        asc(schema.recordingComments.videoTimestampMs),
-        asc(schema.recordingComments.createdAt),
-      );
+    const rows = await listRecordingComments(args.recordingId, {
+      role: access.role,
+      visibility: access.resource.visibility,
+      userEmail: ctx?.userEmail ?? getRequestUserEmail() ?? null,
+    });
 
     const comments = await hydrateCommentAuthorNames(
       rows.map((c) => ({
@@ -37,10 +37,11 @@ export default defineAction({
         authorEmail: c.authorEmail,
         authorName: c.authorName,
         content: c.content,
-        mentions: displayCommentMentions(c.mentionsJson),
+        attachments: c.attachments,
+        mentions: displayCommentMentions(c.mentions),
         videoTimestampMs: c.videoTimestampMs,
         emojiReactionsJson: c.emojiReactionsJson,
-        resolved: Boolean(c.resolved),
+        resolved: c.resolved,
         createdAt: c.createdAt,
         updatedAt: c.updatedAt,
       })),

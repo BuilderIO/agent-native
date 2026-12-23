@@ -113,6 +113,11 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({
     formatNumber: (value: number) =>
       new Intl.NumberFormat(i18nMock.locale).format(value),
+    formatResetTime: (value: string) =>
+      new Intl.DateTimeFormat(i18nMock.locale, {
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date(value)),
   }),
   useT: () => (key: string, options?: Record<string, unknown>) => {
     const translations: Record<string, Record<string, string>> = {
@@ -127,7 +132,12 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.common.continue": "Continue",
         "agentChat.common.retry": "Retry",
         "agentChat.common.details": "Details",
+        "agentChat.toolCells.timedOut": englishMessages["toolCells.timedOut"],
         "agentChat.common.dismiss": "Dismiss",
+        "agentChat.errorMessages.outOfCreditsUntil":
+          englishMessages["errorMessages.outOfCreditsUntil"],
+        "agentChat.errorMessages.workspaceOutOfCreditsUntil":
+          englishMessages["errorMessages.workspaceOutOfCreditsUntil"],
         "agentChat.common.copied": "Copied",
         "agentChat.usage.inviteFriends": "Invite friends",
         "agentChat.usage.inviteCredits":
@@ -226,6 +236,7 @@ vi.mock("../../settings/useBuilderStatus.js", () => ({
   },
 }));
 
+import { formatChatErrorText } from "@agent-native/core/client/agent-chat";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 
 import englishMessages from "../../i18n/catalogs/en-US.js";
@@ -304,16 +315,14 @@ describe("run recovery surfaces", () => {
         });
       }
       const message = Array.from(
-        container.querySelectorAll(field === "message" ? "p" : "pre"),
+        container.querySelectorAll(field === "message" ? "p" : "div"),
       ).find((element) => element.textContent === info[field]);
-      expect(message?.hasAttribute("data-an-mask")).toBe(true);
+      expect(message?.closest("[data-an-mask]")).toBeTruthy();
       expect(container.firstElementChild?.hasAttribute("data-an-mask")).toBe(
         false,
       );
       expect(
-        container
-          .querySelector(".font-medium.text-foreground")
-          ?.closest("[data-an-mask]"),
+        container.querySelector('[role="status"]')?.closest("[data-an-mask]"),
       ).toBeNull();
       for (const button of container.querySelectorAll("button")) {
         expect(button.closest("[data-an-mask]")).toBeNull();
@@ -349,11 +358,14 @@ describe("run recovery surfaces", () => {
       "You've reached your AI credits limit.",
     );
     expect(container.textContent).not.toMatch(/error/i);
-    expect(container.firstElementChild?.className).toContain("bg-card");
-    expect(container.firstElementChild?.className).not.toContain("amber");
-    const creditsLayout = container.firstElementChild?.firstElementChild;
-    expect(creditsLayout?.className).toContain("flex-col");
-    expect(creditsLayout?.className).toContain("@md:flex-row");
+    expect(container.firstElementChild?.getAttribute("data-color")).toBe(
+      "gray",
+    );
+    expect(container.firstElementChild?.getAttribute("data-variant")).toBe(
+      "surface",
+    );
+    expect(upgradeLink?.getAttribute("data-variant")).toBe("solid");
+    expect(upgradeLink?.closest("[data-an-mask]")).toBeNull();
     expect(upgradeLink?.textContent).toContain("Add credits in Builder");
     expect(upgradeLink?.target).toBe("_blank");
     expect(new URL(upgradeLink!.href).searchParams.get("utm_content")).toBe(
@@ -362,8 +374,8 @@ describe("run recovery surfaces", () => {
     const dismissButton = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Dismiss"]',
     );
-    expect(dismissButton?.className).toContain("absolute");
-    expect(dismissButton?.className).toContain("top-2");
+    expect(dismissButton?.getAttribute("data-variant")).toBe("ghost");
+    expect(dismissButton?.closest("[data-an-mask]")).toBeNull();
 
     await act(async () => {
       root.render(
@@ -389,6 +401,87 @@ describe("run recovery surfaces", () => {
         'a[href^="https://builder.io/account/subscription"]',
       ),
     ).toBeNull();
+  });
+
+  // A 429 body without a code arrives as plain `rate_limited` or `http_429`.
+  it.each(["an_studio_limit_reached", "rate_limited", "http_429"])(
+    "shows a Studio credit limit coded %s as its local reset time, with nothing to retry or buy",
+    async (errorCode) => {
+      await act(async () => {
+        root.render(
+          <AgentNativeI18nProvider
+            initialLocale="en-US"
+            initialPreference="en-US"
+            persistPreference={false}
+          >
+            <RunErrorRecoveryCard
+              info={{
+                message: formatChatErrorText(
+                  "Daily credit limit reached. It resets at 2026-12-03T00:00:00.000Z.",
+                  undefined,
+                  errorCode,
+                ),
+                errorCode,
+                recoverable: true,
+              }}
+              onContinue={vi.fn()}
+              onRetry={vi.fn()}
+              onDismiss={vi.fn()}
+            />
+          </AgentNativeI18nProvider>,
+        );
+      });
+
+      const time = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date("2026-12-03T00:00:00.000Z"));
+      expect(container.textContent).toContain("You're out of credits until");
+      expect(container.textContent).toContain(time);
+      expect(container.textContent).not.toContain("2026-12-03T00:00:00");
+      const buttons = Array.from(container.querySelectorAll("button"));
+      expect(
+        buttons.map((button) => button.getAttribute("aria-label")),
+      ).toEqual(["Dismiss"]);
+      expect(container.querySelector("a")).toBeNull();
+    },
+  );
+
+  it("says a workspace's monthly Studio cap belongs to the workspace", async () => {
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <RunErrorRecoveryCard
+            info={{
+              message: formatChatErrorText(
+                "This workspace's monthly credit limit is reached. It resets at 2027-01-01T00:00:00.000Z.",
+                undefined,
+                "rate_limited",
+              ),
+              errorCode: "rate_limited",
+              recoverable: true,
+            }}
+            onContinue={vi.fn()}
+            onRetry={vi.fn()}
+            onDismiss={vi.fn()}
+          />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "Your workspace is out of credits until",
+    );
+    expect(container.textContent).not.toContain("2027-01-01T00:00:00");
+    expect(
+      Array.from(container.querySelectorAll("button")).map((button) =>
+        button.getAttribute("aria-label"),
+      ),
+    ).toEqual(["Dismiss"]);
   });
 
   it("offers only a retry for credit limits where commercial surfaces are hidden", async () => {
@@ -443,7 +536,10 @@ describe("run recovery surfaces", () => {
       );
     });
 
-    expect(container.querySelector("p")?.textContent).toBe(
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "The agent run failed before it finished.",
+    );
+    expect(container.querySelector("p[data-an-mask]")?.textContent).toBe(
       "AI features aren't available on this site right now.",
     );
     expect(container.textContent).not.toContain(
@@ -521,9 +617,9 @@ describe("run recovery surfaces", () => {
       "person@example.com",
       `${window.location.origin}/design/thread`,
     );
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
-      "Check your inbox and spam folder.",
-    );
+    expect(
+      container.querySelector('p[role="status"]:last-child')?.textContent,
+    ).toContain("Check your inbox and spam folder.");
     expect(resendButton?.disabled).toBe(true);
   });
 
@@ -687,12 +783,10 @@ describe("run recovery surfaces", () => {
       );
     });
 
-    await vi.waitFor(() => {
-      expect(container.textContent).toContain("Debug-Informationen kopieren");
-    });
-    const copyButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Debug-Informationen kopieren"),
+    const copyButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Debug-Informationen kopieren"]',
     );
+    expect(copyButton).toBeTruthy();
 
     await act(async () => {
       copyButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -731,8 +825,8 @@ describe("run recovery surfaces", () => {
         </AgentNativeI18nProvider>,
       );
     });
-    const copyButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Copy debug info"),
+    const copyButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Copy debug info"]',
     );
     await act(async () => {
       copyButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -743,7 +837,9 @@ describe("run recovery surfaces", () => {
     const lines = String(copied).split("\n");
     expect(lines).toContain("error: The provider rejected the credential.");
     expect(lines).toContain(`app: ${window.location.host}`);
-    expect(lines).toContain(`thread: ${window.location.origin}/?thread=thr_77`);
+    expect(lines).toContain(
+      `thread: ${window.location.origin}/?agentThread=thr_77`,
+    );
     expect(lines).toContain("run: run-123");
     expect(lines).toContain("code: credential_rejected");
     expect(lines).toContain(
@@ -832,10 +928,10 @@ describe("run recovery surfaces", () => {
     expect(retryButton).toBeTruthy();
     expect(newChatButton).toBeTruthy();
     expect(copyButton).toBeTruthy();
-    expect(retryButton?.title).toBe("Retry");
+    expect(retryButton?.getAttribute("data-variant")).toBe("outline");
     expect(newChatButton?.title).toBe("New chat");
     expect(copyButton?.title).toBe("Copy debug info");
-    expect(retryButton?.textContent).toBe("");
+    expect(retryButton?.textContent).toBe("Retry");
     expect(newChatButton?.textContent).toBe("");
   });
 
@@ -1011,7 +1107,7 @@ describe("run recovery surfaces", () => {
     expect(onContinue).not.toHaveBeenCalled();
   });
 
-  it("gives Continue vertical padding and leaves icon actions unframed", async () => {
+  it("makes Continue the primary action and keeps auxiliary actions quiet", async () => {
     await act(async () => {
       root.render(
         <AgentNativeI18nProvider
@@ -1037,17 +1133,105 @@ describe("run recovery surfaces", () => {
     const continueButton = Array.from(
       container.querySelectorAll("button"),
     ).find((button) => button.textContent?.trim() === "Continue");
-    const actionGroup = continueButton?.nextElementSibling;
-    const actionClasses = actionGroup?.className.split(/\s+/) ?? [];
+    const actionGroup = continueButton?.parentElement;
+    expect(continueButton?.getAttribute("data-variant")).toBe("solid");
+    expect(continueButton?.getAttribute("data-size")).toBe("md");
+    expect(actionGroup?.classList.contains("flex-wrap")).toBe(true);
+    expect(
+      actionGroup
+        ?.querySelector('button[aria-label="Retry"]')
+        ?.getAttribute("data-variant"),
+    ).toBe("outline");
+    expect(
+      actionGroup?.querySelectorAll('button[data-variant="ghost"]'),
+    ).toHaveLength(3);
+    expect(actionGroup?.querySelectorAll("button")).toHaveLength(5);
+  });
 
-    expect(continueButton?.className).toContain("py-2");
-    expect(actionClasses).toEqual(
-      expect.arrayContaining(["flex", "shrink-0", "items-center"]),
+  it("summarizes each timeout and keeps its own retry and masked details", async () => {
+    const onRetry = vi.fn();
+    const onDismiss = vi.fn();
+    const message =
+      "The run reached its time limit before completion was confirmed.";
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message,
+            errorCode: "run_timeout",
+            runId: "run-current",
+            recoverable: true,
+          }}
+          onRetry={onRetry}
+          onDismiss={onDismiss}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Timed out",
     );
-    expect(actionClasses).not.toContain("border");
-    expect(actionClasses).not.toContain("bg-background/60");
-    expect(actionClasses).not.toContain("p-0.5");
-    expect(actionGroup?.querySelectorAll("button")).toHaveLength(3);
+    expect(container.textContent).not.toContain(message);
+    const retry = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Retry"]',
+    );
+    expect(retry?.textContent).toBe("Retry");
+    expect(retry?.getAttribute("data-variant")).toBe("solid");
+    const disclosure = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Details",
+    );
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    await act(async () => disclosure?.click());
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const details = container.querySelector("[data-an-mask]");
+    expect(details?.textContent).toContain("run: run-current");
+    expect(details?.textContent).toContain("code: run_timeout");
+    expect(details?.textContent).toContain(message);
+    await act(async () => retry?.click());
+    expect(onRetry).toHaveBeenCalledOnce();
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')
+        ?.click();
+    });
+    expect(onDismiss).toHaveBeenCalledOnce();
+  });
+
+  it("keeps actions for an older timeout behind its compact row", async () => {
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          compact
+          info={{
+            message: "Example timeout",
+            errorCode: "run_timeout",
+            runId: "run-historic",
+            recoverable: true,
+          }}
+          onRetry={vi.fn()}
+          onFork={vi.fn()}
+          onDismiss={vi.fn()}
+        />,
+      );
+    });
+
+    const historic = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Timed out",
+    );
+    expect(historic?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector('button[aria-label="Retry"]')).toBeNull();
+    expect(
+      container.querySelector('button[aria-label="Fork this chat"]'),
+    ).toBeNull();
+    await act(async () => historic?.click());
+    expect(historic?.getAttribute("aria-expanded")).toBe("true");
+    expect(container.querySelector('button[aria-label="Retry"]')).toBeTruthy();
+    expect(
+      container.querySelector('button[aria-label="Fork this chat"]'),
+    ).toBeTruthy();
+    expect(
+      container.querySelector('button[aria-label="Copy debug info"]'),
+    ).toBeTruthy();
   });
 
   it("shows Connect AI instead of recovery warnings for desktop relay failures", async () => {
@@ -1168,8 +1352,8 @@ describe("run recovery surfaces", () => {
     const customKeysButton = Array.from(
       container.querySelectorAll("button"),
     ).find((button) => button.textContent === "Custom keys");
-    expect(customKeysButton?.className).toContain("justify-center");
-    expect(customKeysButton?.className).not.toContain("bg-background");
+    expect(customKeysButton?.getAttribute("data-variant")).toBe("outline");
+    expect(customKeysButton?.getAttribute("aria-expanded")).toBe("false");
 
     await act(async () => {
       customKeysButton?.click();
@@ -1183,16 +1367,23 @@ describe("run recovery surfaces", () => {
       link.textContent?.includes("Set an environment variable"),
     );
     expect(settingsOption?.getAttribute("href")).toBe("/settings/keys");
-    expect(settingsOption?.textContent).toContain(
+    expect(settingsOption?.parentElement?.textContent).toContain(
       "For your account or organization.",
     );
     expect(environmentOption?.getAttribute("href")).toBe(
       "https://www.agent-native.com/docs/environment-variables#llm-provider-keys",
     );
-    expect(environmentOption?.textContent).toContain(
+    expect(environmentOption?.parentElement?.textContent).toContain(
       "One provider key for everyone in this app.",
     );
 
+    environmentOption?.addEventListener(
+      "click",
+      (event) => event.preventDefault(),
+      {
+        once: true,
+      },
+    );
     await act(async () => {
       environmentOption?.click();
     });
@@ -1722,7 +1913,9 @@ describe("run recovery surfaces", () => {
       ).toBeNull();
       const choices = actions?.querySelectorAll("a, button");
       expect(choices).toHaveLength(2);
-      choices?.forEach((choice) => expect(choice.className).toContain("h-6"));
+      choices?.forEach((choice) =>
+        expect(choice.getAttribute("data-size")).toBe("sm"),
+      );
     },
   );
 

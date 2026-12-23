@@ -1,18 +1,16 @@
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
+import { isOutsideAgentCall } from "../action-caller.js";
+import type { ActionRunContext } from "../action.js";
 import {
   createMCPServerForRequest,
   type MCPCallerIdentity,
   type MCPConfig,
 } from "./build-server.js";
 import { frameworkMcpTool } from "./framework-tools.js";
-
-vi.mock("../labs/store.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../labs/store.js")>()),
-  getUserLabEnabled: vi.fn(async () => false),
-}));
 
 vi.mock("../audit/record.js", () => ({
   recordActionAudit: vi.fn(async () => {}),
@@ -46,6 +44,11 @@ vi.mock("../server/better-auth-instance.js", async (importOriginal) => ({
     typeof import("../server/better-auth-instance.js")
   >()),
   findBetterAuthUserIdForEmail: vi.fn(async () => undefined),
+}));
+
+vi.mock("../org/context.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../org/context.js")>()),
+  resolveOrgIdForEmail: vi.fn(async () => null),
 }));
 
 const alice: MCPCallerIdentity = {
@@ -330,6 +333,59 @@ describe('tools/list with mcpTool: "search" actions', () => {
     expect(tools.has("call-tool")).toBe(false);
   });
 
+  it("lists a tool the app's connectorCatalog names, and leaves the others unlisted", async () => {
+    const client = await clientFor(
+      config({ connectorCatalog: ["get-plan", "archive-plan"] }),
+    );
+    const tools = await listed(client);
+    expect(tools.has("archive-plan")).toBe(true);
+    expect(tools.has("plan-history")).toBe(false);
+    expect(tools.has("call-tool")).toBe(true);
+
+    const found = await searched(client, ["archive-plan", "plan-history"]);
+    expect(found.get("archive-plan")?.callWith).toBeUndefined();
+    expect(found.get("plan-history")?.callWith).toBe("call-tool");
+
+    const out = await viaCallTool(client, { name: "archive-plan" });
+    expect(out.isError).toBe(true);
+    const direct = asToolResult(
+      await client.callTool({
+        name: "archive-plan",
+        arguments: { id: "plan-9" },
+      }),
+    );
+    expect(direct.isError).toBeFalsy();
+    expect(runs).toEqual([{ name: "archive-plan", args: { id: "plan-9" } }]);
+  });
+
+  it("keeps a compact-catalog tool listed until the app names its own list", async () => {
+    const all = {
+      ...actions(),
+      "share-plan": action("share-plan", {
+        mcpTool: "search",
+        mcpApp: { compactCatalog: true },
+      }),
+    };
+    const compact = await listed(
+      await clientFor(
+        config({
+          actions: all,
+          productionActions: all,
+          connectorCatalog: undefined,
+        }),
+      ),
+    );
+    expect(compact.has("share-plan")).toBe(true);
+    expect(compact.has("archive-plan")).toBe(false);
+
+    const curatedClient = await clientFor(
+      config({ actions: all, productionActions: all }),
+    );
+    expect((await listed(curatedClient)).has("share-plan")).toBe(false);
+    const found = await searched(curatedClient, ["share-plan"]);
+    expect(found.get("share-plan")?.callWith).toBe("call-tool");
+  });
+
   it("lists the unlisted tools on the full catalog, which has no call-tool", async () => {
     const client = await clientFor(config(), true);
     const tools = await listed(client);
@@ -356,9 +412,13 @@ describe("tool hints outside the directory catalog", () => {
       openWorldHint: true,
     };
     const all = {
-      "read-plan": action("read-plan", { readOnly: true }),
+      "read-plan": action("read-plan", {
+        readOnly: true,
+        link: () => ({ url: "/plans", label: "Open plans" }),
+      }),
       "edit-plan": action("edit-plan"),
       "send-plan": action("send-plan", { needsApproval: true }),
+      "save-plan": action("save-plan", { needsApproval: false }),
       "publish-plan": action("publish-plan", {
         publicAgent: { isConsequential: true },
       }),
@@ -370,30 +430,59 @@ describe("tool hints outside the directory catalog", () => {
         mcpAnnotationDefaults: defaults,
       }),
     };
-    const tools = await listed(
-      await clientFor(
-        config({ actions: all, productionActions: all }) as MCPConfig,
-        true,
-      ),
+    const client = await clientFor(
+      config({ actions: all, productionActions: all }),
+      true,
+    );
+    const { tools } = await client.request(
+      { method: "tools/list", params: {} },
+      z.object({
+        tools: z.array(
+          z.object({
+            name: z.string(),
+            annotations: z.record(z.string(), z.unknown()),
+          }),
+        ),
+      }),
     );
     const hints = (name: string) => {
-      const { title: _, ...rest } = { ...tools.get(name)?.annotations };
+      const { title: _, ...rest } = {
+        ...tools.find((tool) => tool.name === name)?.annotations,
+      };
       return rest;
     };
     expect(hints("read-plan")).toEqual({
       readOnlyHint: true,
       destructiveHint: false,
       openWorldHint: false,
+      "agent-native/declaresApproval": false,
+      "agent-native/producesOpenLink": true,
     });
     expect(hints("edit-plan")).toEqual({
       readOnlyHint: false,
       destructiveHint: false,
       openWorldHint: false,
+      "agent-native/declaresApproval": false,
     });
-    expect(hints("send-plan")).toMatchObject({ destructiveHint: true });
-    expect(hints("publish-plan")).toMatchObject({ destructiveHint: true });
-    expect(hints("own-hints")).toEqual(own);
-    expect(hints("default-hints")).toEqual(defaults);
+    expect(hints("send-plan")).toMatchObject({
+      destructiveHint: true,
+      "agent-native/declaresApproval": true,
+    });
+    expect(hints("save-plan")).toMatchObject({
+      "agent-native/declaresApproval": true,
+    });
+    expect(hints("publish-plan")).toMatchObject({
+      destructiveHint: true,
+      "agent-native/declaresApproval": false,
+    });
+    expect(hints("own-hints")).toEqual({
+      ...own,
+      "agent-native/declaresApproval": false,
+    });
+    expect(hints("default-hints")).toEqual({
+      ...defaults,
+      "agent-native/declaresApproval": false,
+    });
   });
 });
 
@@ -523,6 +612,24 @@ describe("tools/call through call-tool", () => {
     });
     expect(out.isError).toBeFalsy();
     expect(runs.map((run) => run.name)).toEqual(["plan-history"]);
+  });
+
+  it("holds an unlisted tool that asks outside agents for approval", async () => {
+    const all = {
+      ...actions(),
+      "decide-plan": action("decide-plan", {
+        mcpTool: "search",
+        needsApproval: (_args: unknown, ctx?: ActionRunContext) =>
+          isOutsideAgentCall(ctx),
+      }),
+    };
+    const out = await viaCallTool(
+      await clientFor(config({ actions: all, productionActions: all })),
+      { name: "decide-plan", arguments: { id: "plan-3" } },
+    );
+    expect(out.isError).toBe(true);
+    expect(textOf(out)).toContain("decide-plan needs the user's approval");
+    expect(runs).toEqual([]);
   });
 
   it("also runs an unlisted tool called by name", async () => {

@@ -15,6 +15,7 @@ const requestContextState = vi.hoisted(() => ({
 
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: readAppSecretMock,
+  prefetchAppSecrets: async () => {},
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({

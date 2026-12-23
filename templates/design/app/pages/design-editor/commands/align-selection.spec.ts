@@ -1,5 +1,4 @@
 import { buildCodeLayerProjection } from "@shared/code-layer";
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -11,6 +10,8 @@ import {
   runAlignSelection,
   runSharedLayoutMove,
 } from "@/pages/design-editor/commands/align-selection";
+import { runDistributeSelection } from "@/pages/design-editor/commands/distribute-selection";
+import { runTidyUp } from "@/pages/design-editor/commands/tidy-up";
 import {
   computeDistributedPositions,
   computeTidyPositions,
@@ -23,8 +24,14 @@ import type {
   SharedRect,
   StylePatch,
 } from "@/pages/design-editor/layout-operations";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const HTML = `<!doctype html>
 <html>
@@ -111,6 +118,7 @@ function autoLayoutNode(
   id: string,
   parent: Partial<AutoLayoutParent> = {},
   fillsCrossAxis = false,
+  selfAlignment?: { alignSelf?: string; justifySelf?: string },
 ): MeasuredAlignNode {
   return flowNode(
     id,
@@ -121,6 +129,7 @@ function autoLayoutNode(
         kind: "auto-layout-child",
         parent: { ...ROW_PARENT, ...parent },
         fillsCrossAxis,
+        ...selfAlignment,
       },
     },
   );
@@ -320,6 +329,20 @@ describe("alignSelectionAvailability", () => {
         availabilityArgs([], UNMEASURABLE, { canEditDesign: false }),
       ),
     ).toEqual({ canAlign: false, blocker: "read-only" });
+  });
+
+  it("refuses layers picked across screens instead of aligning one of them", () => {
+    const fixture = nodes();
+    expect(
+      alignSelectionAvailability(
+        availabilityArgs(
+          [fixture.a.id, "layer-on-another-screen"],
+          measuring([
+            flowNode(fixture.a.id, { x: 90, y: 60, width: 100, height: 40 }),
+          ]),
+        ),
+      ),
+    ).toEqual({ canAlign: false, blocker: "unmeasurable" });
   });
 
   it("needs two screens in overview, where the selection is screens not layers", () => {
@@ -592,6 +615,43 @@ describe("planAlignSelection", () => {
       });
     });
 
+    it.each([
+      {
+        name: "logical start in a reversed row",
+        parent: { flexDirection: "row-reverse", justifyContent: "start" },
+        edge: "right",
+        patch: [["justify-content", "flex-start"]],
+      },
+      {
+        name: "physical left in a right-to-left row",
+        parent: { direction: "rtl", justifyContent: "left" },
+        edge: "right",
+        patch: [["justify-content", "flex-start"]],
+      },
+      {
+        name: "logical start on a reversed cross axis",
+        parent: { flexWrap: "wrap-reverse", alignItems: "start" },
+        edge: "bottom",
+        patch: [["align-items", "flex-start"]],
+      },
+      {
+        name: "physical right on the vertical axis",
+        parent: { flexDirection: "column", justifyContent: "right" },
+        edge: "bottom",
+        patch: [["justify-content", "flex-end"]],
+      },
+    ] as const)(
+      "aligns to the requested edge with $name",
+      ({ parent, edge, patch }) => {
+        expect(
+          planAlignSelection([autoLayoutNode("item", parent)], edge),
+        ).toEqual({
+          kind: "parent-alignment",
+          patch,
+        });
+      },
+    );
+
     it("is a no-op when the frame already aligns that way", () => {
       expect(planAlignSelection([autoLayoutNode("item")], "left")).toEqual({
         kind: "parent-alignment",
@@ -672,6 +732,38 @@ describe("runAlignSelection", () => {
     runAlignSelection(args, "center-h");
     expect(commitNodePositions.mock.calls[0]![1]).toEqual(
       new Map([[fixture.row.id, [["justify-content", "center"]]]]),
+    );
+  });
+
+  it.each([
+    {
+      parent: { display: "flex" },
+      selfAlignment: { alignSelf: "flex-end" },
+      edge: "center-v",
+      property: "align-self",
+    },
+    {
+      parent: { display: "grid" },
+      selfAlignment: { justifySelf: "end" },
+      edge: "center-h",
+      property: "justify-self",
+    },
+  ] as const)("aligns the child that overrides $property", (testCase) => {
+    const fixture = nodes();
+    const { args, commitNodePositions } = runArgs(
+      [fixture.item.id],
+      measuring([
+        autoLayoutNode(
+          fixture.item.id,
+          testCase.parent,
+          false,
+          testCase.selfAlignment,
+        ),
+      ]),
+    );
+    runAlignSelection(args, testCase.edge);
+    expect(commitNodePositions.mock.calls[0]?.[1]).toEqual(
+      new Map([[fixture.item.id, [[testCase.property, "center"]]]]),
     );
   });
 
@@ -778,5 +870,115 @@ describe("runSharedLayoutMove", () => {
       "designEditor.toasts.layoutUnmeasurable",
       expect.anything(),
     );
+  });
+});
+
+describe("runTidyUp on overview screens", () => {
+  it("moves a rotated screen by its footprint's offset, once", () => {
+    const frames = {
+      first: { x: 0, y: 0, width: 400, height: 800 },
+      turned: { x: 1000, y: 0, width: 400, height: 800, rotation: 90 },
+    };
+    let saved: Record<string, unknown> = frames;
+    for (let press = 0; press < 2; press += 1) {
+      runTidyUp({
+        ...runArgs([], UNMEASURABLE).args,
+        designDataJsonRef: { current: { canvasFrames: saved } },
+        getScreenGroupFootprint: (_id, geometry) => {
+          const frame = geometry as Required<typeof geometry>;
+          return frame.rotation
+            ? { x: frame.x - 200, y: frame.y + 200, width: 800, height: 400 }
+            : frame;
+        },
+        handleGeometryCommit: (_before, after) => {
+          saved = after;
+        },
+        overviewScreens: [{ id: "first" }, { id: "turned" }] as never,
+        overviewSelectedScreenIds: ["first", "turned"],
+        viewModeRef: { current: "overview" },
+      });
+    }
+    expect(saved).toMatchObject({
+      first: { x: 0, y: 0 },
+      turned: { x: 1000, y: -200, rotation: 90 },
+    });
+  });
+});
+
+describe("overview layout of rotated screens", () => {
+  const frames = {
+    first: { x: 0, y: 0, width: 400, height: 800 },
+    turned: { x: 1000, y: 0, width: 400, height: 800, rotation: 90 },
+    middle: { x: 0, y: 1000, width: 400, height: 800 },
+    last: { x: 0, y: 2400, width: 400, height: 800 },
+  };
+  const overviewArgs = (selected: string[]) => {
+    const run = runArgs([], UNMEASURABLE);
+    return {
+      handleGeometryCommit: run.handleGeometryCommit,
+      args: {
+        ...run.args,
+        designDataJsonRef: { current: { canvasFrames: frames } },
+        overviewScreenGeometryById: {},
+        overviewScreens: selected.map((id) => ({ id })) as never,
+        overviewSelectedScreenIds: selected,
+        viewModeRef: { current: "overview" as const },
+      },
+    };
+  };
+
+  it("aligns the edge the screen paints, not its unrotated box", () => {
+    const { args, handleGeometryCommit } = overviewArgs(["first", "turned"]);
+    runAlignSelection(args, "left");
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
+      first: { x: 0, y: 0 },
+      turned: { x: 200, y: 0 },
+    });
+  });
+
+  it("spaces screens evenly by their painted height", () => {
+    const { args, handleGeometryCommit } = overviewArgs([
+      "turned",
+      "middle",
+      "last",
+    ]);
+    runDistributeSelection(args, "vertical");
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
+      middle: { x: 0, y: 1100 },
+    });
+  });
+
+  it("aligns to the visible bottom of a content-sized screen", () => {
+    const { args, handleGeometryCommit } = overviewArgs(["first", "middle"]);
+    runAlignSelection(
+      {
+        ...args,
+        overviewScreenGeometryById: { first: { width: 400, height: 2500 } },
+      },
+      "bottom",
+    );
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toEqual({
+      ...frames,
+      middle: { ...frames.middle, y: 1700 },
+    });
+  });
+
+  it("distributes using the visible height without saving it as authored height", () => {
+    const { args, handleGeometryCommit } = overviewArgs([
+      "first",
+      "middle",
+      "last",
+    ]);
+    runDistributeSelection(
+      {
+        ...args,
+        overviewScreenGeometryById: { first: { width: 400, height: 1200 } },
+      },
+      "vertical",
+    );
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toEqual({
+      ...frames,
+      middle: { ...frames.middle, y: 1400 },
+    });
   });
 });

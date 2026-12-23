@@ -192,6 +192,48 @@ describe("splitDocSegments", () => {
     });
   });
 
+  it("keeps the indentation of code written in MDX block attributes", () => {
+    const code = [
+      "const result = await generateText({",
+      '  model: openai("gpt-5"),',
+      "  tools: toAiSdkTools(actions, {",
+      '    only: ["list-todos"],',
+      "  }),",
+      "});",
+    ].join("\n");
+    const md = [
+      "<TabsBlock",
+      '  id="sdk-tabs"',
+      "  tabs={[",
+      "    {",
+      '      id: "vercel-ai",',
+      '      label: "Vercel AI SDK",',
+      "      blocks: [",
+      "        {",
+      '          type: "code",',
+      '          id: "sdk-code",',
+      "          data: {",
+      '            language: "ts",',
+      `            code: \`${code}\`,`,
+      "          },",
+      "        },",
+      "      ],",
+      "    },",
+      "  ]}",
+      "/>",
+    ].join("\n");
+
+    const segments = splitDocSegments(md);
+    expect(segments).toHaveLength(1);
+    const block = segments.find((segment) => segment.kind === "block");
+    if (block?.kind !== "block" || block.source !== "mdx") {
+      throw new Error("expected MDX block");
+    }
+    expect(block.data).toMatchObject({
+      tabs: [{ blocks: [{ data: { code } }] }],
+    });
+  });
+
   it("does not hijack unknown JSX examples", () => {
     const md = [
       "<ExampleThing>",

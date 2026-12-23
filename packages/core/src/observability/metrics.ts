@@ -8,6 +8,7 @@
  */
 
 import type { EngineCredentialOwner } from "../agent/engine/credential-owner.js";
+import { isBuilderCreditLimitErrorCode } from "../agent/engine/error-detail.js";
 import { CORE_ACTION_GROUPS } from "../framework-tools.js";
 import { agentTroubleCauseForCode } from "../shared/analytics-events.js";
 import {
@@ -85,6 +86,7 @@ interface Instruments {
   flushFailures: MetricCounter;
   traceWriteFailures: MetricCounter;
   actionChangeMarkerFailures: MetricCounter;
+  unreadableSyncEvents: MetricCounter;
   mcpScriptWriteEffects: MetricCounter;
   mcpScriptBudgetRefusals: MetricCounter;
   mcpScriptPolicyDenials: MetricCounter;
@@ -159,6 +161,13 @@ function instruments(): Instruments | undefined {
       {
         description:
           "Action writes whose durable change marker did not persist; polling clients were not told about them.",
+      },
+    ),
+    unreadableSyncEvents: meter.createCounter(
+      "agent_native.sync.unreadable_events",
+      {
+        description:
+          "Sync events a poll skipped because their access check failed or timed out, or their row could not be read.",
       },
     ),
     mcpScriptWriteEffects: meter.createCounter(
@@ -309,6 +318,7 @@ export interface GenAiChatMetric {
 // closed trouble-cause set reach the label; everything else stays `_OTHER`.
 function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
+  if (isBuilderCreditLimitErrorCode(normalized)) return "quota_exhausted";
   if (normalized && /^http_[45]\d\d$/.test(normalized)) return normalized;
   return agentTroubleCauseForCode(normalized) ?? "_OTHER";
 }
@@ -416,6 +426,11 @@ export function recordActionChangeMarkerFailure(error: unknown): void {
   instruments()?.actionChangeMarkerFailures.add(1, {
     "error.type": flushErrorType(error),
   });
+}
+
+/** Counted once per sync event a poll skipped as unreadable, by cause. */
+export function recordUnreadableSyncEvent(cause: string): void {
+  instruments()?.unreadableSyncEvents.add(1, { cause });
 }
 
 function flushErrorType(error: unknown): string {

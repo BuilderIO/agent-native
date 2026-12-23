@@ -6,6 +6,7 @@ import {
 } from "../agent/durable-background.js";
 import { VERIFIED_TURN_GRANT_CONTEXT_KEY } from "../agent/durable-turn-grant.js";
 import { getAppConfig } from "../app-config/index.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import {
   runWithProviderInteractiveScope,
   type ProviderTurnGrant,
@@ -19,12 +20,17 @@ import {
   SYNTHETIC_TRAFFIC_HEADER,
   isSyntheticTrafficValue,
 } from "../shared/test-traffic.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import { ForbiddenError } from "../sharing/errors.js";
 import {
   CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE,
   isCredentialMembershipUnavailable,
 } from "./credential-membership-unavailable.js";
-import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
+import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getRequestContext,
   getRequestIdentityAuthenticatedAtMs,
@@ -143,6 +149,11 @@ export function readAgentRunTimezone(event: H3Event): string | undefined {
   return normalizeAgentRunTimezone(Array.isArray(raw) ? raw[0] : raw);
 }
 
+export function readAgentRunLocale(event: H3Event): string | undefined {
+  const raw = readHeaderValue(event, "x-user-locale");
+  return parseRequestLocale(Array.isArray(raw) ? raw[0] : raw);
+}
+
 function normalizeAgentRunTimezone(value: unknown): string | undefined {
   return typeof value === "string" &&
     value.trim().length > 0 &&
@@ -184,12 +195,22 @@ function readDurableBrowserSessionId(event: H3Event): string | undefined {
 
 const SAFE_BROWSER_TAB_ID_RE = /^[A-Za-z0-9_-]{1,96}$/;
 
+export const VIEWPORT_MODE_HEADER = "x-agent-native-viewport-mode";
+
 export function readBrowserTabIdHeader(event: H3Event): string | undefined {
   const raw = readHeaderValue(event, "x-agent-native-browser-tab");
   const value = Array.isArray(raw) ? raw[0] : raw;
   if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
   return SAFE_BROWSER_TAB_ID_RE.test(trimmed) ? trimmed : undefined;
+}
+
+export function readViewportModeHeader(
+  event: H3Event,
+): ViewportMode | undefined {
+  const raw = readHeaderValue(event, VIEWPORT_MODE_HEADER);
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return normalizeViewportMode(value);
 }
 
 export function readAnalyticsClientPlatformHeader(
@@ -475,6 +496,7 @@ export async function resolveAgentRunRequestContext(options: {
 }): Promise<RequestContext> {
   const { orgId, orgScope } = await resolveAgentRunOrgScope(options);
   const timezone = readAgentRunTimezone(options.event);
+  const locale = readAgentRunLocale(options.event);
   const browserSessionId = options.isBackgroundWorker
     ? readDurableBrowserSessionId(options.event)
     : readBrowserSessionIdHeader(options.event);
@@ -510,6 +532,9 @@ export async function resolveAgentRunRequestContext(options: {
           (durableRequestContext as Record<string, unknown>).timezone,
         )
       : undefined;
+  const durableLocale = parseRequestLocale(
+    (durableRequestContext as { locale?: unknown } | null | undefined)?.locale,
+  );
   const run = {
     ...(options.isBackgroundWorker ? { isBackgroundWorker: true } : {}),
     ...(waitUntil ? { waitUntil } : {}),
@@ -534,6 +559,7 @@ export async function resolveAgentRunRequestContext(options: {
     userName: options.ownerContext.name,
     orgId,
     timezone: timezone ?? durableTimezone,
+    ...((locale ?? durableLocale) ? { locale: locale ?? durableLocale } : {}),
     ...(browserSessionId ? { browserSessionId } : {}),
     ...(clientPlatform ? { clientPlatform } : {}),
     ...(isSyntheticTraffic ? { isSyntheticTraffic: true } : {}),
@@ -542,7 +568,7 @@ export async function resolveAgentRunRequestContext(options: {
       : getForwardedRequestOrigin(options.event),
     isLoopbackRequest: options.isBackgroundWorker
       ? false
-      : isLoopbackRequest(options.event),
+      : isLocalDevLoopbackRequest(options.event),
     isDirectLoopbackRequest: options.isBackgroundWorker
       ? false
       : isDirectLoopbackRequest(options.event),

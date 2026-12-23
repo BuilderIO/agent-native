@@ -1,5 +1,11 @@
+import { createHash } from "node:crypto";
+
 import { withoutWriteObservation } from "../action-frame.js";
 import { readBoundedResponseBytes } from "../ingestion/index.js";
+import type {
+  ProviderBudgetPolicy,
+  ProviderConnectionScope,
+} from "../provider-api/provider-budget.js";
 import {
   getBuilderEmbeddingsBaseUrl,
   prefetchSecrets,
@@ -46,6 +52,18 @@ export interface EmbeddingFamily {
    * before it, so callers that keep progress send at most this many a call.
    */
   inputsPerRequest?: number;
+  /**
+   * How many `document` calls these credentials may make, shared by every
+   * server, and the account the provider counts them against. Indexing waits
+   * when it's spent, so searches keep the rest of the provider's rate limit,
+   * and a search the provider refuses for its rate limit holds indexing back
+   * for a while. Each `embed` call counts as one. Unset, indexing is paced
+   * only by the provider's refusals.
+   */
+  documentBudget?: {
+    scope: ProviderConnectionScope;
+    policy: ProviderBudgetPolicy;
+  };
   embed(
     inputs: readonly MultimodalEmbeddingInput[],
     purpose: EmbeddingInputPurpose,
@@ -61,7 +79,39 @@ export const DEFAULT_EMBEDDING_DIMENSIONS = 1024;
  * off-topic question scored above 0.250.
  */
 const VOYAGE_MULTIMODAL_MIN_SIMILARITY = 0.3;
-const BUILDER_EMBEDDING_MODEL = "builder-multimodal-embedding";
+const OPENAI_TEXT_SMALL_MIN_SIMILARITY = 0.22;
+const BUILDER_IMAGE_MIME_TYPES = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+] as const;
+
+interface BuilderEmbeddingModel {
+  model: string;
+  version: string;
+  minSimilarity: number;
+  supportedImageMimeTypes?: readonly EmbeddingImageInput["mimeType"][];
+  budgetProviderId: string;
+  documentBudget: ProviderBudgetPolicy;
+}
+
+const BUILDER_MULTIMODAL_MODEL: BuilderEmbeddingModel = {
+  model: "builder-multimodal-embedding",
+  version: "3.5",
+  minSimilarity: VOYAGE_MULTIMODAL_MIN_SIMILARITY,
+  supportedImageMimeTypes: BUILDER_IMAGE_MIME_TYPES,
+  budgetProviderId: "builder-embeddings",
+  documentBudget: { capacity: 2, windowMs: 60_000 },
+};
+
+const BUILDER_TEXT_MODEL: BuilderEmbeddingModel = {
+  model: "builder-text-embedding",
+  version: "3-small",
+  minSimilarity: OPENAI_TEXT_SMALL_MIN_SIMILARITY,
+  budgetProviderId: "builder-text-embeddings",
+  documentBudget: { capacity: 20, windowMs: 60_000 },
+};
 const BUILDER_EMBEDDING_BATCH_LIMIT = 32;
 const BUILDER_EMBEDDING_INPUT_TEXT_LIMIT = 32_000;
 const BUILDER_EMBEDDING_INPUT_IMAGE_LIMIT = 6;
@@ -148,6 +198,7 @@ export class EmbeddingProviderError extends Error {
     readonly status: number,
     /** How long the provider's Retry-After asked callers to wait. */
     readonly retryAfterMs?: number,
+    readonly code?: string,
   ) {
     super(message);
     this.name = "EmbeddingProviderError";
@@ -161,6 +212,32 @@ function retryAfterMs(header: string | null): number | undefined {
   if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
   const at = Date.parse(header);
   return Number.isNaN(at) ? undefined : Math.max(0, at - Date.now());
+}
+
+async function providerErrorCode(
+  response: Response,
+): Promise<string | undefined> {
+  let body: unknown;
+  try {
+    const bytes = await readBoundedResponseBytes(response, 16_000);
+    body = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    if (response.body && !response.body.locked)
+      void response.body.cancel().catch(() => undefined);
+    // coercion-ok: an unreadable reply only loses its code; the status still throws
+    return undefined;
+  }
+  const nested =
+    body && typeof body === "object"
+      ? (body as { error?: unknown }).error
+      : undefined;
+  const source = nested && typeof nested === "object" ? nested : body;
+  if (!source || typeof source !== "object") return undefined;
+  const { code, type } = source as { code?: unknown; type?: unknown };
+  return [code, type].find(
+    (value): value is string =>
+      typeof value === "string" && /^[\w.-]{1,80}$/.test(value),
+  );
 }
 
 async function postJson(
@@ -186,18 +263,21 @@ async function postJson(
         signal,
       }),
     );
-    if (!response.ok)
+    if (!response.ok) {
       throw new EmbeddingProviderError(
         `Embedding provider ${providerModel} failed with status ${response.status}.`,
         response.status,
         retryAfterMs(response.headers.get("retry-after")),
+        await providerErrorCode(response),
       );
+    }
     const bytes = await readBoundedResponseBytes(response, 1_000_000);
     return JSON.parse(new TextDecoder().decode(bytes)) as Record<
       string,
       unknown
     >;
   } catch (error) {
+    if (error instanceof EmbeddingProviderError) throw error;
     if (options?.signal?.aborted) throw options.signal.reason ?? error;
     if (controller.signal.aborted)
       throw new Error(`Embedding provider ${providerModel} timed out.`);
@@ -399,23 +479,39 @@ function builderEmbeddingVectors(
   return vectors as number[][];
 }
 
-export function createBuilderEmbeddingFamily(
+function builderEmbeddingFamily(
   auth: BuilderGatewayAuth,
+  spec: BuilderEmbeddingModel,
 ): EmbeddingFamily {
+  const { model } = spec;
   return {
-    id: `builder:${BUILDER_EMBEDDING_MODEL}:${DEFAULT_EMBEDDING_DIMENSIONS}`,
+    id: `builder:${model}:${DEFAULT_EMBEDDING_DIMENSIONS}`,
     provider: "builder",
-    model: BUILDER_EMBEDDING_MODEL,
-    version: "3.5",
+    model,
+    version: spec.version,
     dimensions: DEFAULT_EMBEDDING_DIMENSIONS,
-    minSimilarity: VOYAGE_MULTIMODAL_MIN_SIMILARITY,
-    supportedImageMimeTypes: [
-      "image/png",
-      "image/jpeg",
-      "image/webp",
-      "image/gif",
-    ],
+    minSimilarity: spec.minSimilarity,
+    ...(spec.supportedImageMimeTypes
+      ? { supportedImageMimeTypes: [...spec.supportedImageMimeTypes] }
+      : {}),
+    documentBudget: {
+      scope: {
+        providerId: spec.budgetProviderId,
+        tenantId: auth.spaceId ?? "builder",
+        connectionId: createHash("sha256")
+          .update(auth.authorization)
+          .digest("hex")
+          .slice(0, 24),
+      },
+      policy: spec.documentBudget,
+    },
     async embed(inputs, purpose, options) {
+      if (
+        !spec.supportedImageMimeTypes &&
+        inputs.some((input) => input.images?.length)
+      ) {
+        throw new Error(`Builder's ${model} model embeds text only.`);
+      }
       const vectors: number[][] = [];
       const baseUrl = getBuilderEmbeddingsBaseUrl().replace(/\/$/, "");
       for (const batch of builderEmbeddingBatches(inputs)) {
@@ -428,7 +524,7 @@ export function createBuilderEmbeddingFamily(
             ...(auth.userId ? { "x-builder-user-id": auth.userId } : {}),
           },
           {
-            model: BUILDER_EMBEDDING_MODEL,
+            model,
             inputType: purpose,
             inputs: batch.map((input) => {
               return {
@@ -440,7 +536,7 @@ export function createBuilderEmbeddingFamily(
               };
             }),
           },
-          `builder/${BUILDER_EMBEDDING_MODEL}`,
+          `builder/${model}`,
           options,
         );
         vectors.push(...builderEmbeddingVectors(result.data, batch.length));
@@ -448,6 +544,24 @@ export function createBuilderEmbeddingFamily(
       return vectors;
     },
   };
+}
+
+/** Builder's multimodal model (voyage-multimodal-3.5), for text, images or both. */
+export function createBuilderEmbeddingFamily(
+  auth: BuilderGatewayAuth,
+): EmbeddingFamily {
+  return builderEmbeddingFamily(auth, BUILDER_MULTIMODAL_MODEL);
+}
+
+/**
+ * Builder's text model (OpenAI text-embedding-3-small at 1024 dimensions),
+ * for callers that embed text only. Its vectors don't match the multimodal
+ * model's, so an index uses one or the other.
+ */
+export function createBuilderTextEmbeddingFamily(
+  auth: BuilderGatewayAuth,
+): EmbeddingFamily {
+  return builderEmbeddingFamily(auth, BUILDER_TEXT_MODEL);
 }
 const EMBEDDING_CREDENTIALS = [
   {
@@ -479,7 +593,17 @@ export interface EmbeddingFamilyAvailability {
   preferredProvider: ServiceProviderId<"embeddings"> | null;
 }
 
-export async function readEmbeddingFamilyAvailability(): Promise<EmbeddingFamilyAvailability> {
+export interface EmbeddingFamilyOptions {
+  /**
+   * The caller embeds text only, so Builder.io's family is its text model
+   * rather than the multimodal one. Other providers' families don't change.
+   */
+  textOnly?: boolean;
+}
+
+export async function readEmbeddingFamilyAvailability(
+  options: EmbeddingFamilyOptions = {},
+): Promise<EmbeddingFamilyAvailability> {
   await prefetchSecrets(
     EMBEDDING_CREDENTIALS.flatMap(({ key }) => secretKeyNames(key)),
   ).catch(() => undefined);
@@ -508,7 +632,11 @@ export async function readEmbeddingFamilyAvailability(): Promise<EmbeddingFamily
   let builderFamily: EmbeddingFamily | null = null;
   try {
     const builderAuth = await resolveBuilderGatewayAuth();
-    if (builderAuth) builderFamily = createBuilderEmbeddingFamily(builderAuth);
+    if (builderAuth) {
+      builderFamily = options.textOnly
+        ? createBuilderTextEmbeddingFamily(builderAuth)
+        : createBuilderEmbeddingFamily(builderAuth);
+    }
   } catch {
     unavailableProviders.push("builder");
   }
@@ -526,8 +654,10 @@ export async function readEmbeddingFamilyAvailability(): Promise<EmbeddingFamily
   };
 }
 
-export async function availableEmbeddingFamilies(): Promise<EmbeddingFamily[]> {
-  const availability = await readEmbeddingFamilyAvailability();
+export async function availableEmbeddingFamilies(
+  options: EmbeddingFamilyOptions = {},
+): Promise<EmbeddingFamily[]> {
+  const availability = await readEmbeddingFamilyAvailability(options);
   if (availability.unavailableProviders.length) {
     throw new Error(
       `Embedding credential lookup is temporarily unavailable for: ${availability.unavailableProviders.join(", ")}.`,
@@ -567,8 +697,10 @@ export function defaultEmbeddingFamily(
  * organization. Throws when a credential or the organization's choice could
  * not be read, like {@link availableEmbeddingFamilies}.
  */
-export async function resolveDefaultEmbeddingFamily(): Promise<EmbeddingFamily | null> {
-  const availability = await readEmbeddingFamilyAvailability();
+export async function resolveDefaultEmbeddingFamily(
+  options: EmbeddingFamilyOptions = {},
+): Promise<EmbeddingFamily | null> {
+  const availability = await readEmbeddingFamilyAvailability(options);
   if (availability.unavailableProviders.length) {
     throw new Error(
       `Embedding credential lookup is temporarily unavailable for: ${availability.unavailableProviders.join(", ")}.`,

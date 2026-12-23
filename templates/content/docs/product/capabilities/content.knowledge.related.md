@@ -28,7 +28,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-11-08"
+last_reviewed: "2026-12-01"
 ---
 
 # Related work
@@ -73,7 +73,7 @@ Given three nearly identical copies of a research note and several other related
 
 ## Current evidence
 
-No Content surface computes related work today. Backlinks, typed Relationships, Collection membership, and the lexical search index are partial substrate; the semantic lane and recorded opens it would draw on are planned in Search but not built. This Capability remains `exploring`.
+No Content surface computes related work today. Its substrate has grown: Content search now finds pages by meaning as well as by words, merging both rankings, with an organization setting that turns meaning search off and deletes its stored vectors. Backlinks, typed relations, and Collection membership are the other partial inputs. Nothing yet suggests a few related Pages beside the open one or records the opens it would learn from. This Capability remains `exploring`.
 
 ## Proof plan
 

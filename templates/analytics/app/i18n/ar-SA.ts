@@ -448,6 +448,8 @@ export default {
       'لوحة المعلومات هذه فارغة. أخبر مساعد الذكاء الاصطناعي بالمخططات والبيانات التي تريد رؤيتها هنا، مثل: "اعرض التسجيلات حسب مصدر الإسناد خلال آخر 90 يومًا"، وسيملأ لوحة المعلومات لك.',
     editSqlQuery: "تحرير استعلام SQL",
     chartUnavailable: "المخطط غير متاح",
+    invalidPanelSql:
+      "استعلام SQL في هذه اللوحة غير صالح لمصدر البيانات المحدد. تحقق من أنواع الأعمدة والدوال المدعومة.",
     failedToDecodePanel: "تعذر فك ترميز اللوحة",
     untitledAnalysis: "تحليل بلا عنوان",
     untitledDashboard: "لوحة معلومات بلا عنوان",
@@ -723,7 +725,7 @@ export default {
     uploadFile: "تحميل الملف",
     googleSheetsExport: "تصدير Google Sheets",
     googleSheetsExportDescription:
-      "صدّر تقارير لوحة المعلومات إلى Google Sheets من خلال اتصال Google مشترك.",
+      "صدّر تقارير لوحة المعلومات إلى Google Sheets في Google Drive الخاص بك.",
     connected: "متصل",
     googleSheets: "Google Sheets",
     open: "يفتح",
@@ -946,6 +948,13 @@ export default {
     chartTypeFunnel: "مسار تحويل",
     chartTypeHeatmap: "خريطة حرارية",
     chartTypeCallout: "تنبيه",
+    chartTypeScatter: "مخطط مبعثر",
+    chartTypeRadar: "مخطط راداري",
+    chartTypeRadialBar: "أشرطة دائرية",
+    chartTypeTreemap: "خريطة شجرية",
+    chartTypeSunburst: "مخطط شمسي",
+    chartTypeSankey: "مخطط سانكي",
+    chartTypeWaterfall: "مخطط شلالي",
     chartTypeSection: "قسم",
     chartTypeExtension: "عرض مرئي مخصص",
     failedToSavePanel: "فشل حفظ اللوحة",
@@ -1355,6 +1364,9 @@ export default {
     collapseDescription: "طي الوصف",
     expandDescription: "توسيع الوصف",
     drilldownChartPoints: "نقاط المخطط",
+    drilldownMetricAggregateOnly:
+      "لا يحتوي هذا المربع على استعلام سجلات، لذا يُعرض هنا ناتج استعلام المربع نفسه.",
+    chartCsvIncomplete: "تصدير غير مكتمل: أعاد الاستعلام جزءًا فقط من صفوفه.",
     drilldownPreviousPage: "الصفحة السابقة لنقاط المخطط",
     drilldownNextPage: "الصفحة التالية لنقاط المخطط",
     drilldownPageRange: "عرض {{start}}–{{end}} من إجمالي {{total}}",
@@ -1411,6 +1423,10 @@ export default {
     promoteCustomBlockMessage:
       'رقّ الكتلة المخصصة "{{title}}" إلى كود Analytics أصلي قابل لإعادة الاستخدام.',
     fullScreen: "شاشة كاملة",
+    viewData: "عرض البيانات",
+    panelViewLabel: "عرض اللوحة",
+    chartView: "مخطط",
+    dataView: "بيانات",
     refresh: "تحديث",
     refreshing: "جارٍ التحديث...",
     updating: "جارٍ التحديث",
@@ -1441,6 +1457,8 @@ export default {
     exportingToGoogleSheets: "جارٍ التصدير إلى Google Sheets...",
     googleSheetsExported: "تم التصدير إلى Google Sheets",
     openGoogleSheet: "فتح الورقة",
+    googleSheetsConnectRequired: "اربط Google Sheets لتصدير هذه اللوحة.",
+    googleSheetsReconnectRequired: "أعد ربط Google Sheets لتصدير هذه اللوحة.",
     googleSheetsExportFailed: "تعذر التصدير إلى Google Sheets: {{message}}",
     viewSql: "عرض SQL",
     dragToReorder: "اسحب لإعادة الترتيب",
@@ -2119,6 +2137,10 @@ export default {
     flagsUnavailable: "علامات الميزات غير متاحة",
     flagsUnreachable:
       "تعذر الوصول إلى دليل مساحة العمل. أعد المحاولة عند توفر الاتصال.",
+    verifiedFlagChangeOrg:
+      "تم التحقق في {{time}}: {{flag}} في {{app}} مضبوط على {{availability}} لهذه المؤسسة.",
+    verifiedFlagChangeGlobal:
+      "تم التحقق في {{time}}: {{flag}} في {{app}} مضبوط على {{availability}} لكل المؤسسات.",
     flagsEmpty: "لم يبلغ أي تطبيق في مساحة العمل عن علامات",
     flagsEmptyDetail:
       "ستظهر العلامات المسجلة هنا عندما تصبح التطبيقات المتصلة جاهزة.",
@@ -2188,6 +2210,12 @@ export default {
   semanticLayer: {
     addDefinition: "إضافة تعريف",
     adminOnlyNote: "يمكن لمسؤولي المؤسسة فقط تغيير التعريفات.",
+    dbtEmpty: "لا توجد مقاييس dbt بعد.",
+    dbtLoadFailed: "تعذّر تحميل مقاييس dbt. حاول مرة أخرى.",
+    dbtNotConnected:
+      "اربط dbt Cloud من الإعدادات › عمليات التكامل لعرض مقاييسه هنا.",
+    dbtPartial: "تعذّرت قراءة بعض مقاييس dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "التعريفات",
     edit: "تعديل",
     editNamed: "تعديل {{name}}",
@@ -2237,12 +2265,7 @@ export default {
     scheduleFailed: "تعذّر حفظ الجدولة.",
     saving: "جارٍ الحفظ…",
     saveSchedule: "حفظ الجدولة",
-    dbtRepository: "مستودع dbt",
-    repository: "المستودع",
-    repositoryReadFailed: "تعذّر تحميل المستودع.",
     notSet: "غير محدَّد",
-    saveRepository: "حفظ المستودع",
-    repositoryFailed: "تعذّر حفظ المستودع.",
     runRunning: "قيد التشغيل",
     runSucceeded: "نجح",
     runFailed: "فشل",
@@ -2254,6 +2277,15 @@ export default {
     noRuns: "لم يتم تشغيل أي عمليات بناء للفهرس بعد.",
     dictionary: "القاموس",
     dbtStatus: "الحالة",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "نقطة النهاية",
+    dbtMcpAvailable: "متاح للوكيل",
+    dbtMcpUnavailable: "غير متاح",
+    dbtMcpNeedsConnection: "يتطلب اتصالًا عاملًا بـ Semantic Layer.",
+    dbtMcpUnsupportedHost:
+      "لا يحدد عنوان URL الخاص بـ Semantic Layer مضيف حساب dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "تم منح Analytics عدة اتصالات dbt، لذا لا يستطيع الوكيل تحديد MCP أي حساب يستخدم. أبقِ اتصالًا واحدًا.",
     dbtEnvironmentId: "معرّف البيئة",
     dbtEnvironmentPlaceholder: "مثال: 123456",
     dbtSemanticLayerUrl: "عنوان URL الأساسي لـ Semantic Layer",
@@ -2263,11 +2295,20 @@ export default {
     dbtDisabled: "معطّل",
     dbtAdminOnly: "يمكن لمسؤولي المؤسسة فقط تغيير هذا الاتصال.",
     dbtReadFailed: "تعذّر تحميل اتصال dbt.",
+    dbtConnectionRestricted:
+      "لدى Analytics اتصال dbt مقصور على أشخاص آخرين، لذلك لا يمكنك رؤيته أو تغييره هنا. يمكن للمسؤول تغيير صلاحية الوصول إليه في إعدادات الاتصالات لمساحة العمل.",
     dbtSeveralConnections:
       "تم منح Analytics عدة اتصالات dbt، لذلك لا يمكن لهذه اللوحة تحرير أي منها. أزل الاتصالات الإضافية من الإعدادات ← التكاملات للاحتفاظ باتصال واحد.",
     dbtSave: "حفظ الاتصال",
     dbtChecking: "جارٍ التحقق",
     dbtSaveFailed: "تعذّر حفظ اتصال dbt.",
+    dbtDisconnect: "قطع الاتصال",
+    dbtDisconnectTitle: "هل تريد قطع الاتصال بـ dbt Cloud؟",
+    dbtDisconnectDescription:
+      "يتوقف Analytics عن استخدام حساب dbt هذا، ويُزال رمز dbt الخاص بالمؤسسة ما لم يكن اتصال dbt لتطبيق آخر لا يزال يستخدمه. لاستخدام حساب dbt مختلف، أعد إعداده بعد ذلك.",
+    dbtDisconnectFailed: "تعذّر قطع الاتصال بـ dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "تم قطع الاتصال بـ dbt Cloud، لكن تعذّرت إزالة الرمز المحفوظ. اقطع الاتصال مرة أخرى لإزالته.",
   },
   dataNotes: {
     since: "منذ {{date}}",
@@ -2279,6 +2320,15 @@ export default {
     addedBy: "أضافها {{email}}",
     more: "+{{count}} أخرى",
     flagLabel: "ملاحظات البيانات",
+  },
+  citedIn: {
+    menu: "مُستشهد به في",
+    menuTooltip: "صفحات Content التي تحتوي على مخططات من لوحة المعلومات هذه",
+    empty:
+      "لا توجد بعد صفحات Content يمكنك فتحها تحتوي على مخططات من لوحة المعلومات هذه",
+    unavailable: "تعذّر الوصول إلى Content. حاول مرة أخرى بعد دقيقة.",
+    untitledPage: "بلا عنوان",
+    more: "تحقّق Content من أحدث الصفحات المعدّلة فقط، لذا قد توجد صفحات أخرى.",
   },
   annotations: {
     menu: "التعليقات التوضيحية",

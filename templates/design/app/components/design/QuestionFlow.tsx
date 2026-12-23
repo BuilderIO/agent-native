@@ -10,14 +10,48 @@ import {
   type GuidedQuestionOption,
 } from "@agent-native/toolkit/app/chat/agentkit-chat";
 import { GuidedQuestionProviderGate } from "@agent-native/toolkit/app/chat/agentkit-chat";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import {
+  CheckboxCards,
+  CheckboxCardsItem,
+} from "@agent-native/toolkit/ui/base-ui/checkbox-cards";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
+import { Field } from "@agent-native/toolkit/ui/base-ui/field";
+import {
+  Fieldset,
+  FieldsetLegend,
+} from "@agent-native/toolkit/ui/base-ui/fieldset";
+import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
+import {
+  RadioCards,
+  RadioCardsItem,
+} from "@agent-native/toolkit/ui/base-ui/radio-cards";
+import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
+import { VisuallyHidden } from "@agent-native/toolkit/ui/base-ui/visually-hidden";
+import { CheckIcon, Cross2Icon, UploadIcon } from "@radix-ui/react-icons";
 import type { QuestionFlowQuestion } from "@shared/api";
-import { IconCheck, IconPalette, IconUpload, IconX } from "@tabler/icons-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 interface QuestionFlowProps {
   questions: QuestionFlowQuestion[];
@@ -79,7 +113,7 @@ export function QuestionFlow({
 
   if (isSubmissionBlocked) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background px-5 py-8 sm:px-8 lg:px-10">
+      <div className="flex h-full w-full items-center justify-center bg-surface-app px-5 py-8 sm:px-8 lg:px-10">
         <div className="w-full max-w-xl">
           <GuidedQuestionProviderGate
             providerStatus={providerStatus}
@@ -91,34 +125,35 @@ export function QuestionFlow({
   }
 
   return (
-    <div className="flex h-full w-full items-start justify-center overflow-y-auto bg-transparent px-5 py-8 text-[13px] text-foreground sm:px-8 lg:px-10">
-      <main className="w-full min-w-0 max-w-[820px] pb-16">
-        <div className="mb-6 border-b border-[var(--design-editor-panel-divider-color)] pb-5">
-          <h2 className="text-[22px] font-semibold leading-7 tracking-normal text-foreground sm:text-2xl sm:leading-8">
+    <div className="flex h-full w-full items-start justify-center overflow-y-auto px-5 py-8 sm:px-8 lg:px-10">
+      <main className="flex w-full min-w-0 max-w-205 flex-col gap-5 pb-16">
+        <div className="flex flex-col gap-2">
+          <Heading as="h2" textStyle="title">
             {title ?? t("questionFlow.defaultTitle")}
-          </h2>
+          </Heading>
           {description ? (
-            <p className="mt-2 max-w-2xl text-[13px] leading-5 text-muted-foreground">
+            <Text as="p" color="gray" className="max-w-2xl">
               {description}
-            </p>
+            </Text>
           ) : null}
         </div>
+        <Separator />
 
-        <div className="divide-y divide-[var(--design-editor-panel-divider-color)]">
-          {guidedQuestions.map((question) => (
+        {guidedQuestions.map((question) => (
+          <div key={question.id} className="flex flex-col gap-5">
             <QuestionCard
-              key={question.id}
               question={question}
               value={answers[question.id]}
               onChange={(value) => setAnswer(question.id, value)}
             />
-          ))}
-        </div>
+            <Separator />
+          </div>
+        ))}
 
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-4">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
-            size="sm"
+            size="md"
             onClick={() => {
               if (respondedRef.current) return;
               respondedRef.current = true;
@@ -126,14 +161,14 @@ export function QuestionFlow({
               onSubmit(normalizeGuidedAnswers(answers));
             }}
             disabled={responded || !allRequiredAnswered}
-            className="cursor-pointer rounded-md bg-[var(--design-editor-accent-color)] text-[12px] text-[var(--design-editor-accent-contrast-color)] shadow-none hover:bg-[var(--design-editor-accent-hover-color)] hover:text-[var(--design-editor-accent-contrast-color)] focus-visible:ring-[var(--design-editor-accent-color)]"
           >
             {submitLabel ?? t("questionFlow.continue")}
           </Button>
           <Button
             type="button"
             variant="ghost"
-            size="sm"
+            color="gray"
+            size="md"
             onClick={() => {
               if (respondedRef.current) return;
               respondedRef.current = true;
@@ -141,7 +176,6 @@ export function QuestionFlow({
               onSkip();
             }}
             disabled={responded}
-            className="cursor-pointer rounded-md text-[12px] text-muted-foreground hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
           >
             {skipLabel ?? t("questionFlow.skip")}
           </Button>
@@ -163,15 +197,13 @@ function QuestionCard({
   const t = useT();
 
   return (
-    <section className="min-w-0 py-5 first:pt-0 last:pb-0">
-      <div className="mb-3">
-        <h3 className="text-[13px] font-semibold leading-5 text-foreground">
-          {question.question}
-        </h3>
+    <Fieldset className="flex min-w-0 flex-col gap-3">
+      <div className="flex flex-col gap-1">
+        <FieldsetLegend>{question.question}</FieldsetLegend>
         {question.description && (
-          <p className="mt-1 max-w-2xl text-[12px] leading-5 text-muted-foreground">
+          <Text as="p" textStyle="caption" color="gray" className="max-w-2xl">
             {question.description}
-          </p>
+          </Text>
         )}
       </div>
 
@@ -188,30 +220,49 @@ function QuestionCard({
         <FileDropZone value={value} onChange={onChange} />
       )}
       {question.type === "freeform" && (
-        <Textarea
-          value={typeof value === "string" ? value : ""}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder={
-            question.placeholder ?? t("questionFlow.textPlaceholder")
-          }
-          className="min-h-[88px] resize-none rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-[12px] shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-        />
+        <Field>
+          <TextArea
+            aria-label={question.question}
+            value={typeof value === "string" ? value : ""}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder={
+              question.placeholder ?? t("questionFlow.textPlaceholder")
+            }
+            rows={4}
+            resize="none"
+          />
+        </Field>
       )}
-    </section>
+    </Fieldset>
   );
 }
 
-function TextOptions({
+const OTHER_CHOICE = "__other__";
+
+interface Choice {
+  value: string;
+  label: string;
+  content: ReactNode;
+  description?: string | undefined;
+}
+
+function ChoiceCards({
   question,
   value,
   onChange,
+  choices,
+  columnWidth,
+  selectedCountLabel,
 }: {
   question: GuidedQuestion;
   value: unknown;
   onChange: (value: unknown) => void;
+  choices: Choice[];
+  columnWidth: string;
+  selectedCountLabel?: boolean;
 }) {
   const t = useT();
-  const options = useMemo(() => withDefaultOptions(question, t), [question, t]);
+  const id = useId();
   const multiSelect = question.multiSelect === true;
   const selectedValues = Array.isArray(value) ? value : [];
   const otherSelected = multiSelect
@@ -226,37 +277,21 @@ function TextOptions({
     : hasGuidedAnswer(value)
       ? 1
       : 0;
-  const compact = options.every(
-    (option) =>
-      // i18n-ignore scanner false positive
-      !option.preview && option.label.length <= 32, // i18n-ignore scanner false positive
-  );
-
-  const isSelected = (optionValue: string) =>
-    multiSelect ? selectedValues.includes(optionValue) : value === optionValue;
-
-  const toggleOption = (optionValue: string) => {
-    if (!multiSelect) {
-      onChange(optionValue);
-      return;
-    }
-    const next = selectedValues.includes(optionValue)
-      ? selectedValues.filter((item) => item !== optionValue)
-      : [...selectedValues, optionValue];
-    onChange(next);
-  };
-
-  const toggleOther = () => {
-    if (!multiSelect) {
-      onChange(otherSelected ? "" : makeOtherGuidedAnswer());
-      return;
-    }
-    if (otherSelected) {
-      onChange(selectedValues.filter((item) => !isOtherGuidedAnswer(item)));
-      return;
-    }
-    onChange([...selectedValues, makeOtherGuidedAnswer()]);
-  };
+  const cards = allowOther
+    ? [
+        ...choices,
+        {
+          value: OTHER_CHOICE,
+          label: t("questionFlow.other"),
+          content: t("questionFlow.other"),
+          description: t("questionFlow.otherDescription"),
+        },
+      ]
+    : choices;
+  const columns = {
+    "--radio-cards-columns": `repeat(auto-fill, minmax(${columnWidth}, 1fr))`,
+    "--checkbox-cards-columns": `repeat(auto-fill, minmax(${columnWidth}, 1fr))`,
+  } as CSSProperties;
 
   const setOtherText = (text: string) => {
     const nextOther = makeOtherGuidedAnswer(text);
@@ -270,122 +305,150 @@ function TextOptions({
     ]);
   };
 
+  const renderCard = (
+    choice: Choice,
+    CardItem: typeof RadioCardsItem | typeof CheckboxCardsItem,
+  ) => (
+    <CardItem
+      key={`${choice.value}:${choice.label}`}
+      value={choice.value}
+      aria-labelledby={`${id}-${choice.value}-name`}
+      aria-describedby={
+        choice.description ? `${id}-${choice.value}-detail` : undefined
+      }
+    >
+      <span id={`${id}-${choice.value}-name`}>{choice.content}</span>
+      {choice.description ? (
+        <VisuallyHidden id={`${id}-${choice.value}-detail`}>
+          {choice.description}
+        </VisuallyHidden>
+      ) : null}
+    </CardItem>
+  );
+
   return (
-    <div className="space-y-3">
-      {multiSelect && (
-        <p className="sr-only">
+    <div className="flex flex-col gap-3">
+      {multiSelect && selectedCountLabel && (
+        <VisuallyHidden render={<p />}>
           {selectedCount > 0
             ? t("questionFlow.selectedCount", { count: selectedCount })
             : t("questionFlow.selectUseful")}
-        </p>
+        </VisuallyHidden>
       )}
-      <div
-        className={cn(
-          "flex flex-wrap gap-2",
-          compact ? "max-w-3xl" : "max-w-4xl",
-        )}
-      >
-        {options.map((option) => (
-          <OptionButton
-            key={`${option.value}:${option.label}`}
-            option={option}
-            selected={isSelected(option.value)}
-            compact={compact}
-            multiSelect={multiSelect}
-            onClick={() => toggleOption(option.value)}
-          />
-        ))}
-        {allowOther && (
-          <OptionButton
-            option={{
-              label: t("questionFlow.other"),
-              value: "__other__",
-              description: compact
-                ? undefined
-                : t("questionFlow.otherDescription"),
-            }}
-            selected={otherSelected}
-            compact={compact}
-            multiSelect={multiSelect}
-            onClick={toggleOther}
-          />
-        )}
-      </div>
-      {allowOther && otherSelected && (
-        <Textarea
-          autoFocus
-          value={otherText}
-          onChange={(event) => setOtherText(event.target.value)}
-          placeholder={
-            question.placeholder ?? t("questionFlow.customPlaceholder")
+      {multiSelect ? (
+        <CheckboxCards
+          aria-label={question.question}
+          style={columns}
+          value={[
+            ...selectedValues.filter(
+              (item): item is string =>
+                typeof item === "string" && !isOtherGuidedAnswer(item),
+            ),
+            ...(otherSelected ? [OTHER_CHOICE] : []),
+          ]}
+          onValueChange={(next) => {
+            const picked = next.filter((item) => item !== OTHER_CHOICE);
+            const existingOther = selectedValues.find(isOtherGuidedAnswer);
+            onChange(
+              next.includes(OTHER_CHOICE)
+                ? [...picked, existingOther ?? makeOtherGuidedAnswer()]
+                : picked,
+            );
+          }}
+        >
+          {cards.map((choice) => renderCard(choice, CheckboxCardsItem))}
+        </CheckboxCards>
+      ) : (
+        <RadioCards
+          aria-label={question.question}
+          style={columns}
+          value={
+            otherSelected
+              ? OTHER_CHOICE
+              : typeof value === "string" && value
+                ? value
+                : null
           }
-          className="min-h-[72px] max-w-xl resize-none rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-[12px] shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-        />
+          onValueChange={(next) => {
+            if (next === OTHER_CHOICE) {
+              if (!otherSelected) onChange(makeOtherGuidedAnswer());
+              return;
+            }
+            onChange(next);
+          }}
+        >
+          {cards.map((choice) => renderCard(choice, RadioCardsItem))}
+        </RadioCards>
+      )}
+      {allowOther && otherSelected && (
+        <Field>
+          <TextArea
+            autoFocus
+            aria-label={t("questionFlow.other")}
+            value={otherText}
+            onChange={(event) => setOtherText(event.target.value)}
+            placeholder={
+              question.placeholder ?? t("questionFlow.customPlaceholder")
+            }
+            className="max-w-xl"
+            rows={3}
+            resize="none"
+          />
+        </Field>
       )}
     </div>
   );
 }
 
-function OptionButton({
-  option,
-  selected,
-  compact,
-  multiSelect,
-  onClick,
+function TextOptions({
+  question,
+  value,
+  onChange,
 }: {
-  option: GuidedQuestionOption;
-  selected: boolean;
-  compact: boolean;
-  multiSelect?: boolean;
-  onClick: () => void;
+  question: GuidedQuestion;
+  value: unknown;
+  onChange: (value: unknown) => void;
 }) {
   const t = useT();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={cn(
-        "group inline-flex min-h-8 min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-md border text-start transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] focus-visible:ring-offset-0",
-        compact ? "px-2.5 py-1.5" : "px-3 py-2",
-        selected
-          ? "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-selection-color)] text-foreground"
-          : "border-[var(--design-editor-control-border)] bg-[var(--design-editor-question-option-bg)] text-foreground hover:bg-[var(--design-editor-control-bg)]",
-      )}
-    >
-      <span
-        className={cn(
-          "flex size-3.5 shrink-0 items-center justify-center border",
-          multiSelect ? "rounded-[3px]" : "rounded-full",
-          selected
-            ? "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)] text-[var(--design-editor-accent-contrast-color)]"
-            : "border-muted-foreground/40 bg-[var(--design-editor-panel-bg)]",
-        )}
-        aria-hidden
-      >
-        {selected && <IconCheck className="size-3" />}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-[12px] font-semibold leading-4">
-          <span className="min-w-0 break-words whitespace-normal">
-            {option.label}
-          </span>
+  const options = useMemo(() => withDefaultOptions(question, t), [question, t]);
+  const compact = options.every(
+    (option) => !option.preview && option.label.length <= 32,
+  );
+  const choices: Choice[] = options.map((option) => ({
+    value: option.value,
+    label: option.label,
+    description: option.description,
+    content: (
+      <span className="flex min-w-0 flex-col gap-2">
+        <span className="flex min-w-0 flex-wrap items-center gap-2">
+          <Text weight="medium">{option.label}</Text>
           {option.recommended && (
-            <span className="rounded bg-[var(--design-editor-panel-raised-bg)] px-1.5 py-0.5 text-[9px] font-semibold uppercase leading-none text-muted-foreground">
-              {t("questionFlow.recommended")}
-            </span>
+            <Badge color="gray">{t("questionFlow.recommended")}</Badge>
           )}
         </span>
-        {option.description && (
-          <span className="sr-only">{option.description}</span>
-        )}
         {option.preview && (
-          <span className="mt-2 block max-h-36 overflow-auto whitespace-pre-wrap rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)] px-2 py-1.5 font-mono !text-[11px] leading-4 text-muted-foreground">
+          <Text
+            as="div"
+            textStyle="code"
+            color="gray"
+            className="max-h-36 overflow-auto whitespace-pre-wrap"
+          >
             {option.preview}
-          </span>
+          </Text>
         )}
       </span>
-    </button>
+    ),
+  }));
+
+  return (
+    <ChoiceCards
+      question={question}
+      value={value}
+      onChange={onChange}
+      choices={choices}
+      columnWidth={compact ? "10rem" : "16rem"}
+      selectedCountLabel
+    />
   );
 }
 
@@ -398,115 +461,26 @@ function ColorOptions({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
-  const t = useT();
   const options = recommendedFirst(question.options ?? question.choices ?? []);
-  const multiSelect = question.multiSelect === true;
-  const selectedValues = Array.isArray(value) ? value : [];
-  const otherSelected = multiSelect
-    ? selectedValues.some(isOtherGuidedAnswer)
-    : isOtherGuidedAnswer(value);
-  const otherText = multiSelect
-    ? getOtherGuidedAnswerText(selectedValues.find(isOtherGuidedAnswer))
-    : getOtherGuidedAnswerText(value);
-  const allowOther = question.allowOther !== false;
-  const isSelected = (optionValue: string) =>
-    multiSelect ? selectedValues.includes(optionValue) : value === optionValue;
-
-  const toggleOption = (optionValue: string) => {
-    if (!multiSelect) {
-      onChange(optionValue);
-      return;
-    }
-    onChange(
-      selectedValues.includes(optionValue)
-        ? selectedValues.filter((item) => item !== optionValue)
-        : [...selectedValues, optionValue],
-    );
-  };
-
-  const toggleOther = () => {
-    if (!multiSelect) {
-      onChange(otherSelected ? "" : makeOtherGuidedAnswer());
-      return;
-    }
-    if (otherSelected) {
-      onChange(selectedValues.filter((item) => !isOtherGuidedAnswer(item)));
-      return;
-    }
-    onChange([...selectedValues, makeOtherGuidedAnswer()]);
-  };
-
-  const setOtherText = (text: string) => {
-    const nextOther = makeOtherGuidedAnswer(text);
-    if (!multiSelect) {
-      onChange(nextOther);
-      return;
-    }
-    onChange([
-      ...selectedValues.filter((item) => !isOtherGuidedAnswer(item)),
-      nextOther,
-    ]);
-  };
+  const choices: Choice[] = options.map((option) => ({
+    value: option.value,
+    label: option.label,
+    content: (
+      <span className="flex min-w-0 items-center gap-2">
+        <ColorSwatch value={option.color || option.value} />
+        <Text weight="medium">{option.label}</Text>
+      </span>
+    ),
+  }));
 
   return (
-    <div className="space-y-3">
-      <div className="flex max-w-4xl flex-wrap gap-2">
-        {options.map((option) => {
-          const selected = isSelected(option.value);
-          return (
-            <button
-              type="button"
-              key={`${option.value}:${option.label}`}
-              onClick={() => toggleOption(option.value)}
-              aria-pressed={selected}
-              className={cn(
-                "group inline-flex min-h-8 min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] focus-visible:ring-offset-0",
-                selected
-                  ? "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-selection-color)] text-foreground"
-                  : "border-[var(--design-editor-control-border)] bg-[var(--design-editor-question-option-bg)] text-foreground hover:bg-[var(--design-editor-control-bg)]",
-              )}
-            >
-              <span
-                className={cn(
-                  "size-5 shrink-0 rounded-full border border-[var(--design-editor-control-border)]",
-                  selected &&
-                    "ring-1 ring-[var(--design-editor-accent-color)] ring-offset-1 ring-offset-[var(--design-editor-control-bg)]",
-                )}
-                style={{ backgroundColor: option.color || option.value }}
-              />
-              <span className="min-w-0 flex-1 break-words whitespace-normal text-[12px] font-semibold leading-4">
-                {option.label}
-              </span>
-              {selected && <IconPalette className="size-3.5 shrink-0" />}
-            </button>
-          );
-        })}
-        {allowOther && (
-          <OptionButton
-            option={{
-              label: t("questionFlow.other"),
-              value: "__other__",
-              description: t("questionFlow.otherDescription"),
-            }}
-            selected={otherSelected}
-            compact
-            multiSelect={multiSelect}
-            onClick={toggleOther}
-          />
-        )}
-      </div>
-      {allowOther && otherSelected && (
-        <Textarea
-          autoFocus
-          value={otherText}
-          onChange={(event) => setOtherText(event.target.value)}
-          placeholder={
-            question.placeholder ?? t("questionFlow.customPlaceholder")
-          }
-          className="min-h-[72px] max-w-xl resize-none rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-[12px] shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-        />
-      )}
-    </div>
+    <ChoiceCards
+      question={question}
+      value={value}
+      onChange={onChange}
+      choices={choices}
+      columnWidth="10rem"
+    />
   );
 }
 
@@ -526,22 +500,27 @@ function SliderQuestion({
     typeof value === "number" ? value : Math.round((min + max) / 2);
 
   return (
-    <div className="max-w-xl rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-3 py-3">
-      <div className="mb-3 flex items-center justify-between text-[11px] text-muted-foreground">
-        <span>{min}</span>
-        <span className="font-medium tabular-nums text-foreground">
+    <Card className="flex max-w-xl flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <Text textStyle="caption" color="gray">
+          {min}
+        </Text>
+        <Text textStyle="caption" weight="medium" className="tabular-nums">
           {current}
-        </span>
-        <span>{max}</span>
+        </Text>
+        <Text textStyle="caption" color="gray">
+          {max}
+        </Text>
       </div>
       <Slider
         min={min}
         max={max}
         step={step}
-        value={[current]}
-        onValueChange={(next) => onChange(next[0] ?? current)}
+        value={current}
+        thumbLabel={question.question}
+        onValueChange={(next) => onChange(next)}
       />
-    </div>
+    </Card>
   );
 }
 
@@ -554,6 +533,7 @@ function FileDropZone({
 }) {
   const t = useT();
   const [dragOver, setDragOver] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const files: File[] = Array.isArray(value) ? (value as File[]) : [];
 
   const addFiles = (incoming: File[]) => onChange([...files, ...incoming]);
@@ -561,8 +541,8 @@ function FileDropZone({
     onChange(files.filter((_, fileIndex) => fileIndex !== index));
 
   return (
-    <div>
-      <div
+    <div className="flex max-w-xl flex-col gap-2">
+      <Card
         onDragOver={(event) => {
           event.preventDefault();
           setDragOver(true);
@@ -573,53 +553,55 @@ function FileDropZone({
           setDragOver(false);
           addFiles(Array.from(event.dataTransfer.files));
         }}
-        className={cn(
-          "flex max-w-xl cursor-pointer flex-col items-center justify-center rounded-md border border-dashed p-5 transition-colors",
-          dragOver
-            ? "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-selection-color)]"
-            : "border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] hover:bg-[var(--design-editor-panel-raised-bg)]",
-        )}
+        className={`flex flex-col items-center justify-center gap-2${dragOver ? " bg-fill-brand-subtle" : ""}`}
       >
-        <IconUpload className="mb-2 size-5 text-muted-foreground" />
-        <p className="text-[12px] text-muted-foreground">
+        <UploadIcon className="text-fg-muted" />
+        <Text as="p" textStyle="caption" color="gray">
           {t("questionFlow.dragFiles")}{" "}
-          <label className="cursor-pointer text-[var(--design-editor-accent-color)] hover:underline">
+          <Button
+            type="button"
+            variant="ghost"
+            color="accent"
+            size="sm"
+            onClick={() => inputRef.current?.click()}
+          >
             {t("questionFlow.browse")}
-            <input
-              type="file"
-              multiple
-              onChange={(event) => {
-                if (event.target.files)
-                  addFiles(Array.from(event.target.files));
-                event.currentTarget.value = "";
-              }}
-              className="hidden"
-            />
-          </label>
-        </p>
-      </div>
+          </Button>
+        </Text>
+        <input
+          ref={inputRef}
+          type="file"
+          multiple
+          onChange={(event) => {
+            if (event.target.files) addFiles(Array.from(event.target.files));
+            event.currentTarget.value = "";
+          }}
+          className="hidden"
+        />
+      </Card>
 
-      {files.length > 0 && (
-        <div className="mt-2 space-y-1">
-          {files.map((file, index) => (
-            <div
-              key={`${file.name}:${index}`}
-              className="flex items-center gap-2 rounded-md bg-[var(--design-editor-control-bg)] px-2 py-1 text-[11px] text-muted-foreground"
+      {files.map((file, index) => (
+        <Item key={`${file.name}:${index}`} variant="soft">
+          <ItemMedia>
+            <CheckIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle className="truncate">{file.name}</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <IconButton
+              type="button"
+              variant="ghost"
+              color="gray"
+              size="sm"
+              onClick={() => removeFile(index)}
+              aria-label={t("questionFlow.removeFile", { name: file.name })}
             >
-              <IconCheck className="size-3 text-[var(--design-editor-accent-color)]" />
-              <span className="min-w-0 flex-1 truncate">{file.name}</span>
-              <button
-                type="button"
-                onClick={() => removeFile(index)}
-                className="cursor-pointer text-muted-foreground/70 hover:text-foreground"
-                aria-label={t("questionFlow.removeFile", { name: file.name })}
-              >
-                <IconX className="size-3" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
+              <Cross2Icon />
+            </IconButton>
+          </ItemActions>
+        </Item>
+      ))}
     </div>
   );
 }

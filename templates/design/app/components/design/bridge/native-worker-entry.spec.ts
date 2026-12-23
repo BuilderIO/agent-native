@@ -6,6 +6,8 @@ import {
   NativeWorkerRuntime,
   sceneCompositionSignature,
 } from "./native-worker-entry";
+import { NativeWorkerGpu } from "./native-worker-gpu";
+import { NATIVE_WORKER_PROTOCOL_VERSION } from "./native-worker-protocol";
 
 vi.mock("./native-worker-compositor", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -33,6 +35,55 @@ function runtimeWithState(state: PreviewState) {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+
+describe("native worker shared device", () => {
+  it("retains the device while a replacement scene is initializing", async () => {
+    const device = {
+      addEventListener: vi.fn(),
+      lost: new Promise<GPUDeviceLostInfo>(() => {}),
+      destroy: vi.fn(),
+    };
+    const requestDevice = vi.fn(async () => device);
+    vi.stubGlobal("navigator", {
+      gpu: { requestAdapter: async () => ({ requestDevice }) },
+    });
+    const post = vi.fn();
+    const runtime = new NativeWorkerRuntime(post);
+    const create = vi.spyOn(NativeWorkerGpu, "create").mockImplementation(
+      async () =>
+        ({
+          dispose: vi.fn(),
+          resourceBytes: () => 0,
+          setSharedBudget: vi.fn(),
+        }) as unknown as NativeWorkerGpu,
+    );
+    const init = (sceneId: string) =>
+      runtime.handle({
+        type: "init",
+        sceneId,
+        protocol: NATIVE_WORKER_PROTOCOL_VERSION,
+        canvas: {} as OffscreenCanvas,
+      });
+    try {
+      await init("original");
+      await runtime.handle({ type: "dispose", sceneId: "original" });
+      await init("replacement");
+      expect(post).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: "ready",
+          sceneId: "replacement",
+        }),
+      );
+      expect(device.destroy).not.toHaveBeenCalled();
+      expect(requestDevice).toHaveBeenCalledOnce();
+
+      await runtime.handle({ type: "dispose", sceneId: "replacement" });
+      await vi.waitFor(() => expect(device.destroy).toHaveBeenCalledOnce());
+    } finally {
+      create.mockRestore();
+    }
+  });
+});
 
 describe("native worker preview visibility", () => {
   it("stops hidden preview frames and resumes with the retained scene and clock anchor", async () => {

@@ -260,6 +260,7 @@ describe("Calendar direct MCP writes", () => {
       "ask_app",
       "ask_app_status",
       "create-event",
+      "delete-event",
       "list-events",
       "list_apps",
       "manage-event-draft",
@@ -267,7 +268,12 @@ describe("Calendar direct MCP writes", () => {
       "respond-to-event",
       "update-event",
     ]);
-    for (const name of ["create-event", "update-event", "respond-to-event"]) {
+    for (const name of [
+      "create-event",
+      "update-event",
+      "respond-to-event",
+      "delete-event",
+    ]) {
       expect(
         tools.find((tool) => tool.name === name)?.annotations,
       ).toMatchObject({
@@ -543,7 +549,6 @@ describe("Calendar direct MCP writes", () => {
     { attendees: [{ email: "guest@example.com", optional: true }] },
     { sendUpdates: "all", attendees: "guest@example.com" },
     { sendUpdates: "externalOnly", attendees: "guest@example.com" },
-    { eventType: "outOfOffice" },
     {
       eventType: "outOfOffice",
       autoDeclineMode: "declineOnlyNewConflictingInvitations",
@@ -602,6 +607,7 @@ describe("Calendar direct MCP writes", () => {
     { attendees: "guest@example.com", sendUpdates: "none" },
     { sendUpdates: "all" },
     { attendees: [], sendUpdates: "externalOnly" },
+    { eventType: "outOfOffice" },
     { eventType: "outOfOffice", autoDeclineMode: "declineNone" },
   ])("allows create-event when nobody will be notified: %j", async (patch) => {
     const client = await clientFor();

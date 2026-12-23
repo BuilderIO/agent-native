@@ -1,10 +1,5 @@
-import { getUserSetting } from "../settings/user-settings.js";
-import {
-  DEFAULT_LOCALE,
-  LOCALIZATION_SETTING_KEY,
-  normalizeLocalizationPreference,
-  type BuiltinLocaleCode,
-} from "./shared.js";
+import { type BuiltinLocaleCode } from "./shared.js";
+import { resolveUserLocale } from "./user-locale.js";
 
 interface DefaultModelMessages {
   configurationOverride: string;
@@ -151,13 +146,5 @@ export const DEFAULT_MODEL_MESSAGES: Record<
 export async function defaultModelMessagesForUser(
   userEmail?: string | null,
 ): Promise<DefaultModelMessages> {
-  const preference = userEmail
-    ? normalizeLocalizationPreference(
-        await getUserSetting(userEmail, LOCALIZATION_SETTING_KEY),
-      )
-    : { locale: DEFAULT_LOCALE };
-  return (
-    DEFAULT_MODEL_MESSAGES[preference.locale as BuiltinLocaleCode] ??
-    DEFAULT_MODEL_MESSAGES[DEFAULT_LOCALE]
-  );
+  return DEFAULT_MODEL_MESSAGES[await resolveUserLocale(userEmail)];
 }

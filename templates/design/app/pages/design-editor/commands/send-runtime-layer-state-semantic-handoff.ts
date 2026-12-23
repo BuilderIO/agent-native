@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
@@ -78,11 +78,12 @@ export function runSendRuntimeLayerStateSemanticHandoff(
     reason: `Runtime Layers-panel ${state} state for layer ${layerId} in screen ${owner.fileId}.`,
   });
   if (!subjectAnchor) {
-    toast.error(
-      reactSourceAnchorUnavailableReason([info])
+    toast.add({
+      type: "error",
+      title: reactSourceAnchorUnavailableReason([info])
         ? t("designEditor.toasts.reactSourceAnchorsUnavailable")
         : t("designEditor.toasts.reactSourceAnchorsLoading"),
-    );
+    });
     return false;
   }
 
@@ -93,7 +94,7 @@ export function runSendRuntimeLayerStateSemanticHandoff(
     enabled,
   });
   if (!handoff.ok) {
-    toast.error(handoff.rejection.reason);
+    toast.add({ type: "error", title: handoff.rejection.reason });
     return false;
   }
 

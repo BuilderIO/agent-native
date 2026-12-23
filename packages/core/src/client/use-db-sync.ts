@@ -12,12 +12,19 @@ import {
 } from "../realtime-protocol.js";
 
 export { REALTIME_CAP_POLL_LIVE } from "../realtime-protocol.js";
+export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "./sync-stream-state.js";
 import {
   addSurfaceVisibilityListener,
   isHostSurfaceHidden,
   isSurfaceHidden,
 } from "../shared/surface-visibility.js";
-import { actionQueryAffectedByResources } from "./action-query-scope.js";
+import {
+  actionQueryAffectedByResources,
+  type ActionScopedQuery,
+} from "./action-query-scope.js";
 import { agentNativePath, apiBaseUrl, isApiBaseUrl } from "./api-path.js";
 import { getBrowserTabId, resolveBrowserTabIdAlias } from "./browser-tab-id.js";
 import { isTerminalAuthFailure } from "./create-query-client.js";
@@ -25,6 +32,10 @@ import {
   ensureEmbedAuthFetchInterceptor,
   isEmbedAuthActive,
 } from "./embed-auth.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
 import { registerDbSyncQueryClient } from "./tool-done-refresh.js";
 import {
   bumpChangeVersion,
@@ -32,8 +43,7 @@ import {
   bumpLocalChangeVersion,
 } from "./use-change-version.js";
 
-interface Query {
-  queryKey: readonly unknown[];
+interface Query extends ActionScopedQuery {
   state?: { error?: unknown };
 }
 
@@ -276,7 +286,7 @@ export type SyncEvent = {
 
 type PollResponse = {
   version: number;
-  events: SyncEvent[];
+  events?: SyncEvent[];
   cursor?: string;
   // The server stopped at its row limit: more changes wait past `cursor`.
   cursorLimited?: boolean;
@@ -1231,7 +1241,12 @@ class SyncTransport {
       if (this.mode === "hosted") {
         this.consecutiveFailures = 0;
       }
-      this.schedulePoll();
+      // The local stream replays nothing written before it opened, and a read
+      // already in flight may predate the open; the hosted gateway resumes
+      // from its cursor.
+      if (this.mode === "hosted") this.schedulePoll();
+      else if (this.inFlight) this.refreshRequested = true;
+      else this.pollNow();
     };
     source.onerror = () => {
       if (this.eventSource !== source) return;
@@ -1601,6 +1616,7 @@ export function _resetSyncTransportRegistryForTests(): void {
     transport["teardown"]();
   }
   transportRegistry.clear();
+  resetStreamConnectedForTests();
   collabBoostLeases = 0;
   collabBoostActivityAt = 0;
   collabActivityUntilByResource.clear();
@@ -1654,7 +1670,8 @@ export function useDbSync(
   options: {
     queryClient?: QueryClient;
     queryKeys?: string[];
-    realtime?: { reason: string };
+    realtime?: false | { reason: string };
+    resourceType?: string;
     pollUrl?: string;
     sseUrl?: string | false;
     /** @deprecated Use pollUrl instead */
@@ -1671,13 +1688,19 @@ export function useDbSync(
     suppressActionInvalidationFor?: string[];
   } = {},
 ): void {
+  const realtimeOption = options.realtime || undefined;
   const realtimeReason =
-    typeof options.realtime?.reason === "string"
-      ? options.realtime.reason.trim()
+    typeof realtimeOption?.reason === "string"
+      ? realtimeOption.reason.trim()
       : "";
-  if (options.realtime && !realtimeReason) {
+  if (realtimeOption && !realtimeReason) {
     throw new Error("useDbSync realtime opt-in requires a short reason.");
   }
+  const resourceType = options.resourceType;
+  const queryKeysRef = useRef(options.queryKeys);
+  useEffect(() => {
+    queryKeysRef.current = options.queryKeys;
+  }, [options.queryKeys]);
   const {
     queryClient,
     pollUrl = agentNativePath(options.eventsUrl ?? "/_agent-native/poll"),
@@ -1733,11 +1756,12 @@ export function useDbSync(
     }
 
     function queueInvalidateBatch(events: SyncEvent[]) {
-      pendingInvalidateEvents.push(...events);
-      if (events.some(isInteractionCriticalSyncEvent)) {
-        flushInvalidateBatch();
-        return;
-      }
+      const immediate = events.filter(isInteractionCriticalSyncEvent);
+      if (immediate.length) invalidateForEvents(immediate);
+      pendingInvalidateEvents.push(
+        ...events.filter((event) => !isInteractionCriticalSyncEvent(event)),
+      );
+      if (!pendingInvalidateEvents.length) return;
       if (invalidateTimer) return;
       invalidateTimer = setTimeout(
         flushInvalidateBatch,
@@ -1781,6 +1805,13 @@ export function useDbSync(
       const ownBrowserSource = getBrowserTabId();
       const relevant = events.filter(
         (event) =>
+          (!resourceType ||
+            event.source === "app-state" ||
+            event.version === 0 ||
+            event.resourceType === resourceType ||
+            (event.source === "action" &&
+              (typeof event.resourceType !== "string" ||
+                !event.resourceType))) &&
           !(
             event.source === "action" &&
             event.requestSource === ownBrowserSource
@@ -2064,17 +2095,22 @@ export function useDbSync(
       completedSideEffect: boolean,
       failed: boolean,
       browserTabId?: string,
+      navigationKeys?: unknown,
     ) => {
       const events: SyncEvent[] = [];
       if (completedSideEffect) {
         events.push({ source: "action", key: tool, version: 0 });
       }
-      if (tool === "navigate" && completedSideEffect) {
-        events.push({
-          source: "app-state",
-          key: browserTabId ? `navigate:${browserTabId}` : "navigate",
-          version: 0,
-        });
+      const targetKey = browserTabId ? `navigate:${browserTabId}` : "navigate";
+      const keys = Array.isArray(navigationKeys)
+        ? navigationKeys.filter(
+            (key) => key === "navigate" || key === targetKey,
+          )
+        : tool === "navigate" && completedSideEffect
+          ? [targetKey]
+          : [];
+      for (const key of new Set(keys)) {
+        events.push({ source: "app-state", key, version: 0 });
       }
       if (["__set_url__", "set-url", "set-search-params"].includes(tool)) {
         events.push({ source: "app-state", key: "__set_url__", version: 0 });
@@ -2149,6 +2185,7 @@ export function useDbSync(
         event as CustomEvent<{
           tool?: unknown;
           completedSideEffect?: unknown;
+          navigationKeys?: unknown;
           isError?: unknown;
           tabId?: unknown;
           browserTabId?: unknown;
@@ -2191,6 +2228,7 @@ export function useDbSync(
         completedSideEffect,
         detail.isError === true,
         browserTabId,
+        detail.navigationKeys,
       );
       if (events.length === 0) return;
       if (completedSideEffect) {
@@ -2311,8 +2349,25 @@ export function useDbSync(
       transport.add(id, {
         onEvents,
         onResync: () => {
-          queryClient?.invalidateQueries();
+          queryClient?.invalidateQueries({
+            predicate: (query) => {
+              if (query.queryKey[0] === "action") {
+                return (
+                  !resourceType ||
+                  actionQueryAffectedByResources(query, new Set([resourceType]))
+                );
+              }
+              return [
+                ...(queryKeysRef.current ?? []),
+                "app-state",
+                "navigate-command",
+                "__set_url__",
+                "show-questions",
+              ].includes(String(query.queryKey[0]));
+            },
+          });
         },
+        onSseStateChange: (connected) => reportStreamConnected(id, connected),
         pauseWhenHidden,
         interval,
         idleInterval,
@@ -2335,6 +2390,7 @@ export function useDbSync(
       }
       pendingTrailingRefreshes.length = 0;
       if (transport) {
+        reportStreamConnected(id, false);
         transport.remove(id);
         if (!transport["subscribers"].size) {
           releaseTransport(pollUrl, sseUrl);
@@ -2350,6 +2406,7 @@ export function useDbSync(
     fallbackInterval,
     pauseWhenHidden,
     realtimeReason,
+    resourceType,
   ]);
 }
 

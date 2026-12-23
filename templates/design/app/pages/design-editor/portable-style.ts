@@ -26,7 +26,8 @@ export function elementAtPortableStylePath(
 }
 
 const EDITOR_INTERNAL_CSS_VAR_PREFIXES = [
-  "--design-editor-",
+  "--canvas-",
+  "--surface-app",
   "--agent-native-editor-chrome-",
   "--agent-native-",
 ];

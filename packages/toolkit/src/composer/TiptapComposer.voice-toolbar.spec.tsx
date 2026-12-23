@@ -5,7 +5,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { createRealtimeVoiceAudioLevelStore } from "./realtime-voice-audio-level.js";
 import {
   ComposerRuntimeAdaptersProvider,
@@ -218,7 +218,7 @@ describe("TiptapComposer dictation", () => {
 
     const alert = container.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("Microphone access is blocked.");
-    expect(alert?.className).toContain("--agent-kit-warning");
+    expect(alert?.getAttribute("data-color")).toBe("warning");
     expect(alert?.querySelector("svg.tabler-icon-alert-triangle")).not.toBe(
       null,
     );
@@ -343,6 +343,87 @@ describe("TiptapComposer dictation", () => {
     expect(slot("editor")?.textContent).toContain("make the header blue");
   });
 
+  it("keeps an agent response out of the composer after correcting live dictation", async () => {
+    const focusRef =
+      React.createRef<import("./TiptapComposer.js").TiptapComposerHandle>();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness focusRef={focusRef} />));
+
+    await act(async () =>
+      voice.options?.onLiveUpdate("Please fix comment", ""),
+    );
+    await act(async () => {
+      focusRef.current?.setSelection(12, 19);
+      focusRef.current?.insertTextAtCursor("selection");
+    });
+    await act(async () =>
+      voice.options?.onLiveUpdate(
+        "Please fix comment. The agent updated the selected comment.",
+        "",
+      ),
+    );
+
+    expect(slot("editor")?.textContent).toBe("Please fix selection");
+
+    await act(async () => {
+      voice.options?.onTranscript(
+        "Please fix comment. The agent updated the selected comment.",
+      );
+      voice.state = "idle";
+      root.render(<Harness focusRef={focusRef} />);
+    });
+
+    expect(slot("editor")?.textContent).toBe("Please fix selection");
+  });
+
+  it("keeps an edit before the live preview and inserts the final transcript once", async () => {
+    const focusRef =
+      React.createRef<import("./TiptapComposer.js").TiptapComposerHandle>();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness focusRef={focusRef} />));
+
+    await act(async () => voice.options?.onLiveUpdate("dictated phrase", ""));
+    await act(async () => {
+      focusRef.current?.setSelection(1);
+      focusRef.current?.insertTextAtCursor("Manual edit ");
+    });
+    await act(async () =>
+      voice.options?.onLiveUpdate("dictated phrase", " updated"),
+    );
+    await act(async () => {
+      voice.options?.onTranscript("dictated phrase updated");
+      voice.state = "idle";
+      root.render(<Harness focusRef={focusRef} />);
+    });
+
+    expect(slot("editor")?.textContent).toBe(
+      "Manual edit dictated phrase updated. ",
+    );
+  });
+
+  it("settles a live preview into one sentence that submits once", async () => {
+    const onSubmit = vi.fn();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness onSubmit={onSubmit} />));
+
+    await act(async () => {
+      voice.options?.onLiveUpdate?.("make the header", " blue");
+    });
+    expect(slot("editor")?.textContent).toBe("make the header blue");
+
+    voice.state = "idle";
+    await act(async () => {
+      voice.options?.onTranscript("make the header blue");
+      root.render(<Harness onSubmit={onSubmit} />);
+    });
+    expect(slot("editor")?.textContent).toBe("make the header blue. ");
+
+    await act(async () => slot<HTMLButtonElement>("send-button")?.click());
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0]).toBe("make the header blue.");
+  });
+
   it("cancels dictation on Escape without inserting anything", async () => {
     voice.state = "recording";
     await act(async () => root.render(<Harness />));
@@ -401,7 +482,7 @@ describe("TiptapComposer primary slot", () => {
     expect(trailing()).toEqual(["voice-button", "send-button"]);
     expect(send()?.dataset.composerPrimary).toBe("send");
     expect(send()?.disabled).toBe(true);
-    expect(send()?.className).toContain("disabled:opacity-30");
+    expect(send()?.hasAttribute("data-disabled")).toBe(true);
   });
 
   it("puts Stop in the primary slot while a run is active and the draft is empty", async () => {

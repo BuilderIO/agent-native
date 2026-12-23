@@ -1,5 +1,15 @@
 import { decodeHtmlEntities } from "./html-fragment";
 
+const IMAGE_MEDIA_TYPES = new Map([
+  ["png", "image/png"],
+  ["jpg", "image/jpeg"],
+  ["jpeg", "image/jpeg"],
+  ["gif", "image/gif"],
+  ["webp", "image/webp"],
+  ["avif", "image/avif"],
+  ["svg", "image/svg+xml"],
+]);
+
 const SCHEME_RE = /^([a-z][a-z0-9+.-]*):/i;
 const SAFE_LINK_SCHEMES = new Set(["http", "https", "mailto", "tel"]);
 const MARKDOWN_FILE_RE = /\.(md|markdown|mdx)$/i;
@@ -120,6 +130,23 @@ export function splitReferenceSuffix(reference: string): {
 
 export function isMarkdownFilePath(path: string): boolean {
   return MARKDOWN_FILE_RE.test(path);
+}
+
+export function withoutMarkdownExtension(path: string): string {
+  return path.replace(MARKDOWN_FILE_RE, "");
+}
+
+export function importFileFormat(path: string): string | null {
+  return /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? null;
+}
+
+export function importImageMediaType(path: string): string | null {
+  const format = importFileFormat(path);
+  return format ? (IMAGE_MEDIA_TYPES.get(format) ?? null) : null;
+}
+
+export function isImportImageMediaType(mediaType: string): boolean {
+  return [...IMAGE_MEDIA_TYPES.values()].includes(mediaType.toLowerCase());
 }
 
 /** Follows `path` down from `start`, or null when it climbs above the root. */

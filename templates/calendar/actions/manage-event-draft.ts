@@ -210,7 +210,10 @@ export default defineAction({
     }
 
     if (action === "delete") {
-      if (!args.id) throw new Error("--id is required for delete");
+      if (!args.id)
+        fail("--id is required for delete", {
+          errorCode: "action_invalid_parameters",
+        });
       const safeId = sanitizeDraftId(args.id);
       if (!safeId) throw new Error(`Invalid draft ID "${args.id}"`);
       const deleted = await deleteAppState(draftKey(safeId));
@@ -278,14 +281,14 @@ export default defineAction({
       draft.allDay = false;
     }
     if (draft.eventType === "outOfOffice") {
+      const autoDeclineMode =
+        args.autoDeclineMode ??
+        draft.outOfOfficeProperties?.autoDeclineMode ??
+        "declineNone";
       draft.outOfOfficeProperties = {
-        autoDeclineMode:
-          args.autoDeclineMode ??
-          draft.outOfOfficeProperties?.autoDeclineMode ??
-          "declineAllConflictingInvitations",
+        autoDeclineMode,
         declineMessage:
-          (args.autoDeclineMode ??
-            draft.outOfOfficeProperties?.autoDeclineMode) === "declineNone"
+          autoDeclineMode === "declineNone"
             ? undefined
             : (args.declineMessage ??
               draft.outOfOfficeProperties?.declineMessage ??

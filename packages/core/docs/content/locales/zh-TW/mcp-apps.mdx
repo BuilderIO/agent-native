@@ -153,6 +153,77 @@ MCP 伺服器通告擴充功能 `io.modelcontextprotocol/ui`，將 `_meta.ui.res
 
 在這些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自動提交的提示會以 `ui/update-model-context` 加 `ui/message` 的形式中繼到 MCP 主機，因此嵌入式應用程式中的按鈕可以有意從所選應用程式狀態繼續 Claude/ChatGPT 對話。隱藏脈絡作為模型脈絡傳送；可見的使用者轉向僅保留應用程式的提示，這避免了圍繞內部應用程式狀態檔案路徑的可怕的主機同意。 `submit: false` 保留本機預填充/審核行為。
 
+### 無需登入的檢視 {#result-views}
+
+`embedApp()` 的檢視每次開啟都會讓使用者登入。如果舊聊天在一個已無法呼叫該工具的主機中重新開啟，登入就會失敗。當使用者只需要查看工具建立或讀取的一項內容時，請使用 `embedApp({ source: "result" })`：檢視會用您應用程式的 React 元件繪製工具自己的回答，從不發起登入。
+
+|            | `embedApp()`             | `embedApp({ source: "result" })`   |
+| ---------- | ------------------------ | ---------------------------------- |
+| 顯示       | 整個應用程式路由         | 應用程式的一個部分，高度隨內容而定 |
+| 使用者可以 | 在應用程式中工作         | 閱讀，並在瀏覽器中開啟該項目       |
+| 資料       | 由已登入的路由載入       | 工具的回答，隨聊天一起儲存         |
+| 登入       | 每個檢視一個嵌入工作階段 | 無                                 |
+
+在動作上宣告它，並保留動作的 `link`：檢視唯一的按鈕會開啟該連結。
+
+```ts filename="actions/create-page.ts"
+import { defineAction, embedApp } from "@agent-native/core";
+
+import { pageViewSchema } from "../shared/page-view.js";
+
+export default defineAction({
+  // ...description, schema, run, link...
+  mcpApp: {
+    resource: embedApp({
+      source: "result",
+      title: "Page",
+      openLabel: "Open in Notes",
+      route: "/view/page",
+      height: 560,
+      data: ({ result }) => pageViewSchema.parse(result),
+      read: {
+        tool: "get-page",
+        args: { id: ["input.id", "result.id", "link.pageId"] },
+      },
+    }),
+  },
+});
+```
+
+接著加入公開路由，它會繪製回答，本身不載入任何資料：
+
+```tsx filename="app/routes/view.page.tsx"
+import { McpResultView } from "@agent-native/core/client/mcp-result-view";
+import { pageViewSchema } from "@shared/page-view";
+
+const parsePage = (data: unknown) =>
+  pageViewSchema.safeParse(data).data ?? null;
+
+export default function PageView() {
+  return (
+    <McpResultView
+      parse={parsePage}
+      openButton={Button}
+      empty={<p>Open the page to read it.</p>}
+    >
+      {({ data, truncated }) => (
+        <>
+          <PageReader page={data} />
+          {truncated ? <p>The rest is in Notes.</p> : null}
+        </>
+      )}
+    </McpResultView>
+  );
+}
+```
+
+- **將路由設為公開。** 把 `/view` 加入驗證外掛的 `publicPaths`，並在不帶應用程式外殼的情況下轉譯該路由。單獨開啟時，它會顯示 `empty`。即使查詢字串或 Cookie 指明了某個項目，它的 loader 也不得傳回該項目的資料。任何網站都可以用框架嵌入公開頁面，因此對於不認識的資料形狀，`parse` 必須傳回 `null`。該路由不得重新導向到其他來源：檢視只載入應用程式自己的頁面。
+- **模型不會讀到更多內容。** `data` 的傳回值放在結果的 `_meta` 中，由主機交給檢視。工具的文字和結構化內容與沒有檢視時相同。主機會隨聊天儲存結果，因此只傳送檢視要繪製的內容。
+- **過長的回答會被截斷。** 檢視最多接收 100,000 個字元的 JSON。超出時，長文字保留開頭，清單保留前面的項目，而且 `truncated` 為 `true`，您的元件可以據此說明其餘內容在應用程式中。
+- **有些主機會捨棄 `_meta`。** Claude Desktop 只把結果的文字交給檢視。`read` 指定一個 `readOnly: true` 的動作，檢視此時可以透過主機呼叫它；每個引數依序列出尋找其值的位置。`parse` 也必須接受該動作的結果。沒有 `read` 或呼叫失敗時，檢視會顯示 `empty` 和按鈕。讀取動作在任何呼叫中都不得寫入，而且必須對外部代理開放；否則應用程式的 MCP 伺服器會對每個要求傳回錯誤。
+- **列出圖片主機。** Claude 在自己的沙箱中載入頁面，因此請透過 `resourceDomains` 傳入圖片的來源主機。
+- **ChatGPT 應用程式目錄有所不同。** 在那裡列出的動作會保留 `embedApp()` 檢視。
+
 ## 一流的 MCP 應用橋 {#mcp-app-bridge}
 
 MCP 應用嵌入是路由嵌入，而不是單獨的迷你產品。 `embedApp()` 從操作的 `link` 目標開始，建立一個短暫的嵌入工作階段，並啟動該簽名的應用程式路由。當主機可以直接水合路由時，標準 MCP 應用程式主機可以自行導覽 MCP 應用程式框架。
@@ -266,9 +337,9 @@ Claude 和 ChatGPT 可以快取現有自訂連線器的工具和資源中繼資�
 
 ## 誰會收到卡片 {#who-gets-cards}
 
-只有當已連接聊天應用程式所登入的使用者在 設定 → 實驗室 中開啟了 **聊天應用程式中的應用程式卡片** 實驗功能時，該聊天應用程式才會收到 MCP App 卡片（`_meta.ui` 工具中繼資料及其 `ui://` 資源）。此實驗功能預設為關閉，每個人的選擇只會套用到自己的連線。變更後，請在聊天應用程式中重新連接此應用程式，以重新載入工具清單。實驗功能關閉時，工具會傳回帶有 `link` 深層連結的一般結果。未以個人身分登入的連線同樣只會收到一般結果，例如沒有 `AGENT_NATIVE_OWNER_EMAIL` 的共用 `ACCESS_TOKEN`、服務主體，或獨立執行的 stdio 伺服器。
+已連接的聊天應用程式如果像 Claude 和 ChatGPT 那樣，透過應用程式自身的 OAuth 登入或連線權杖以個人身分登入，且其存取權限包含寫入（`mcp:write`），就會預設收到 MCP App 卡片（`_meta.ui` 工具中繼資料及其 `ui://` 資源），不需要開啟任何設定。在卡片仍是實驗功能時連接的聊天應用程式，可能會繼續使用舊的工具清單，直到你在其中重新連接此應用程式。卡片可以開啟整個應用程式，因此其他連線只會收到帶有 `link` 深層連結的一般結果，例如唯讀連線、共用的 `ACCESS_TOKEN`（即使設定了 `AGENT_NATIVE_OWNER_EMAIL`）、A2A 權杖、獨立執行的 stdio 伺服器，或服務主體。
 
-ChatGPT 應用程式目錄的目錄（`/mcp/directory`）以及傳送 `x-agent-native-mcp-inline-apps` 標頭的 Agent-Native 自有第一方用戶端，無論是否開啟實驗功能都會收到卡片。系統不再讀取 `AGENT_NATIVE_MCP_APPS_INLINE` 和 `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` 環境變數；如果設定了其中任何一個，伺服器會記錄一次警告。
+ChatGPT 應用程式目錄的目錄（`/mcp/directory`）以及傳送 `x-agent-native-mcp-inline-apps` 標頭的 Agent-Native 自有第一方用戶端也會收到卡片。系統不再讀取 `AGENT_NATIVE_MCP_APPS_INLINE` 和 `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` 環境變數，因此它們都無法關閉卡片；如果設定了其中任何一個，伺服器會記錄一次警告。
 
 ## 測試 {#testing}
 

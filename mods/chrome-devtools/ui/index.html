@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Chrome DevTools</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body data-mode="connect">
+    <header class="toolbar" id="toolbar" hidden>
+      <div class="toolbar-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="toolbar-title">Chrome DevTools</span>
+        <code class="toolbar-url" id="toolbar-url"></code>
+      </div>
+      <div class="toolbar-actions">
+        <div
+          class="viewport-group"
+          id="viewport-group"
+          role="group"
+          aria-label="Viewport preset"
+          hidden
+        >
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="mobile"
+            aria-pressed="false"
+          >
+            390px
+          </button>
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="tablet"
+            aria-pressed="false"
+          >
+            768px
+          </button>
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="desktop"
+            aria-pressed="true"
+          >
+            Full
+          </button>
+          <button
+            type="button"
+            class="vp-btn vp-check"
+            id="viewport-check-btn"
+            title="Check for sideways overflow at 390px, 768px and full width"
+          >
+            Check fit
+          </button>
+        </div>
+        <button type="button" class="btn btn-subtle" id="bar-dock-btn">
+          Dock bottom
+        </button>
+        <button type="button" class="btn btn-subtle" id="bar-reload-btn">
+          Reload
+        </button>
+        <button type="button" class="btn btn-danger" id="bar-disconnect-btn">
+          Disconnect
+        </button>
+      </div>
+    </header>
+
+    <main class="shell" id="connect-shell">
+      <section class="card">
+        <div class="card-head">
+          <h1>Chrome DevTools</h1>
+          <p class="subtitle">
+            Inspect a local development page in an isolated session using
+            Chromium DevTools.
+          </p>
+        </div>
+
+        <div class="active-banner" id="window-banner" hidden>
+          <div class="active-banner-info">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <div class="active-label">Inspecting in isolated window</div>
+              <code class="active-url" id="window-url"></code>
+            </div>
+          </div>
+          <div class="active-banner-actions">
+            <button type="button" class="btn btn-subtle" id="window-reload-btn">
+              Reload
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              id="window-disconnect-btn"
+            >
+              Close window
+            </button>
+          </div>
+        </div>
+
+        <form class="form" id="connect-form" novalidate>
+          <label class="field">
+            <span class="field-label">Local page URL</span>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="http://localhost:3000"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </label>
+
+          <div class="preset-row" id="quick-ports-row" hidden>
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:5173"
+            >
+              Vite :5173
+            </button>
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:3000"
+            >
+              Next :3000
+            </button>
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:4321"
+            >
+              Astro :4321
+            </button>
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:6006"
+            >
+              Storybook :6006
+            </button>
+          </div>
+
+          <div class="option-grid">
+            <fieldset class="option-group">
+              <legend>DevTools dock</legend>
+              <div
+                class="segmented"
+                role="radiogroup"
+                aria-label="DevTools dock position"
+              >
+                <label class="seg-item">
+                  <input type="radio" name="dockMode" value="right" checked />
+                  <span>Right</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="dockMode" value="bottom" />
+                  <span>Bottom</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend>Display</legend>
+              <div
+                class="segmented"
+                role="radiogroup"
+                aria-label="Display mode"
+              >
+                <label class="seg-item">
+                  <input type="radio" name="presentation" value="tab" checked />
+                  <span>In tab</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="presentation" value="window" />
+                  <span>Separate window</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="connect-btn">
+              Open DevTools
+            </button>
+          </div>
+        </form>
+
+        <p class="footnote">
+          Connects only to the localhost URL you enter. Uses a fresh isolated
+          browser session with no remote debugging port and no access to
+          personal profiles or other apps.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

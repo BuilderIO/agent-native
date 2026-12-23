@@ -113,7 +113,7 @@ describe("fenced writes inside an Agent Teams attempt transaction", () => {
       "parent-run",
     );
     await getDbExec().execute({
-      sql: "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond' WHERE thread_id = ? AND turn_id = ?",
+      sql: "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
       args: [parent.threadId, parent.turnId],
     });
     await claimTaskExecutionLease(

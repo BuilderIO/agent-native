@@ -18,7 +18,6 @@ import {
   type EvalProductionIdentity,
   type Scorer,
 } from "@agent-native/core/eval";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const syntheticData = vi.hoisted(() => {
@@ -1340,7 +1339,6 @@ describe("Analytics synthetic production-path retrieval harness", () => {
         await assertCandidateSourceIntegrity(gitRevision);
       }
     }
-    generateActionRegistryForProject(ANALYTICS_PROJECT_ROOT);
   }, 120_000);
 
   beforeEach(() => {
@@ -1662,7 +1660,7 @@ describe("Analytics synthetic production-path retrieval harness", () => {
       `u:${IDENTITY.ownerEmail}:data-dict-`,
       expect.any(Object),
     );
-    expect(storage.availableEmbeddingFamilies).toHaveBeenCalled();
+    // oracle-change: Analytics no longer embeds references, so nothing in this path asks for an embedding family.
     if (phase === "after") {
       expect(getToolResult(output)?.sourceIndexScanCoverage).toEqual({
         unsafeEntriesOmitted: 1,

@@ -13,7 +13,7 @@ import {
   execGuardCommand,
   GUARD_EXIT_COULD_NOT_RUN,
 } from "./lib/changed-lines.mjs";
-
+import { isLegacyModReadme } from "./lib/legacy-mod-readme.js";
 const AGENT_NATIVE_HOST = "agent-native.com";
 const IGNORED_PATH_RE = /(?:^|\/)(?:node_modules|fixtures?|__snapshots__)\//u;
 // Each holds inline content; an HTML anchor opened in one can't span into the next.
@@ -136,13 +136,15 @@ function agentNativeUrl(raw: string): URL | undefined {
 export function findUntaggedLinks(
   files: readonly ReadmeFile[],
 ): UntaggedLink[] {
-  return files.flatMap((file) =>
-    findReadmeLinks(file.text).flatMap((link) => {
-      const url = agentNativeUrl(link.url);
-      if (!url || url.searchParams.get("utm_source")?.trim()) return [];
-      return [{ path: file.path, line: link.line, url: link.url }];
-    }),
-  );
+  return files
+    .filter((file) => !isLegacyModReadme(file))
+    .flatMap((file) =>
+      findReadmeLinks(file.text).flatMap((link) => {
+        const url = agentNativeUrl(link.url);
+        if (!url || url.searchParams.get("utm_source")?.trim()) return [];
+        return [{ path: file.path, line: link.line, url: link.url }];
+      }),
+    );
 }
 
 function readTrackedReadmes(): ReadmeFile[] {

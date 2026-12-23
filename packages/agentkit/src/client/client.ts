@@ -5338,12 +5338,7 @@ export class AgentKitClient implements AgentKitController {
                 "must match the subscribed thread",
               );
             }
-            if (event.runId !== runId) {
-              throw new AgentProtocolValidationError(
-                "event.runId",
-                "must match the subscribed run",
-              );
-            }
+            if (event.runId !== runId) continue;
             this.applyEvent(event);
             if (
               event.type === "approval.requested" ||
@@ -6220,7 +6215,16 @@ export class AgentKitClient implements AgentKitController {
     const approvalRunIds =
       snapshot.approvals === undefined
         ? hydrated.approvalRunIds
-        : snapshotApprovalRunIds;
+        : Object.fromEntries(
+            Object.keys(snapshotApprovals).flatMap((approvalId) => {
+              if (Object.hasOwn(snapshotApprovalRunIds, approvalId)) {
+                return [[approvalId, snapshotApprovalRunIds[approvalId]]];
+              }
+              if (!Object.hasOwn(hydrated.approvalRunIds, approvalId))
+                return [];
+              return [[approvalId, hydrated.approvalRunIds[approvalId]]];
+            }),
+          );
     const mergedRuns = this.mergeRuns(hydrated.runs, runs);
     for (const runId of eventProjectionRunIds) {
       const eventRun = hydrated.runs[runId];

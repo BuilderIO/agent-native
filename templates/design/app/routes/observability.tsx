@@ -8,7 +8,7 @@ export function meta() {
 
 export default function ObservabilityPage() {
   return (
-    <div className="min-h-screen bg-background p-6">
+    <div className="min-h-screen bg-surface-app p-6">
       <ObservabilityDashboard />
     </div>
   );

@@ -6,7 +6,7 @@ name: "Links and backlinks"
 user_promise: "Stable links, outline, backlinks, forward links, external-link health, and link-aware navigation through the Page Info rail"
 primary_user_job: "Follow and maintain references that survive renames and reveal whether a target is still usable."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.object.reference"]
@@ -19,9 +19,13 @@ proof_requirements:
     "Cross-surface UI, Action, agent-context, reload, and failure-state coverage",
     "Real-interface keyboard and assistive-technology workflow coverage",
   ]
-evidence: []
+evidence:
+  [
+    "../../../actions/page-links.db.test.ts",
+    "../../../app/hooks/content-action-refresh.backlinks.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Links and backlinks
@@ -54,7 +58,9 @@ Given an inaccessible backlink source, when a viewer opens Info, then it contrib
 
 ## Current evidence
 
-No complete link taxonomy, health, embedded rendering, and recovery proof is recorded. This Capability remains `approved_shape`.
+A page's Info panel lists the pages a reader can open that link to or mention it, newest edit first, and agents read the same list through a shared Action: at most 200, with a count that becomes a lower bound when too many pages link there to check. A link counts once its page is saved, and pages in Trash are left out until restored. Links to one Block find it again after edits, and wiki links in imported Markdown become page links.
+
+Missing: a link taxonomy that tells links, mentions, embeds, and relations apart, link health, embedded rendering, and recovery proof. This Capability is `in_progress`.
 
 ## Proof plan
 

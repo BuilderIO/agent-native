@@ -17,6 +17,7 @@ import {
   corsAllowHeadersFor,
   EMBED_TRANSPLANT_HEADER,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
@@ -93,7 +94,8 @@ export function createServer(
           .map((header) => header.trim());
         const embedCorsRequest =
           isMcpEmbedCorsOrigin(requestOrigin) &&
-          (requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
+          (requestedHeaders.includes("authorization") ||
+            requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
             requestedHeaders.includes(EMBED_TRANSPLANT_HEADER) ||
             Boolean(getRequestHeader(event, EMBED_TARGET_HEADER)) ||
             Boolean(getRequestHeader(event, EMBED_TRANSPLANT_HEADER)) ||
@@ -115,6 +117,11 @@ export function createServer(
             allowedOrigin,
           );
           setResponseHeader(event, "Vary", "Origin");
+          setResponseHeader(
+            event,
+            "Access-Control-Expose-Headers",
+            AGENT_NATIVE_CORS_EXPOSE_HEADERS,
+          );
           if (shouldAllowMcpEmbedCredentials(allowedOrigin)) {
             setResponseHeader(
               event,
@@ -181,6 +188,7 @@ export function createServer(
             phase: "runtime",
             appName: getAppConfig().app.name,
             missingDeploySettings: getMissingDeploySettings(),
+            includeSecretStrength: false,
           }),
         };
       }),

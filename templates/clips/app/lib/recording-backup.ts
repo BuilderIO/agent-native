@@ -1,3 +1,5 @@
+import type { RecordingCaptureMetadata } from "@shared/recording-capture";
+
 const DB_NAME = "clips-web-recording-backups";
 const DB_VERSION = 1;
 const META_STORE = "recordings";
@@ -73,6 +75,7 @@ export interface RecordingBackupMeta {
   ownerEmail?: string | null;
   /** Absent on copies saved before the recorder stored it. */
   recordingPlatform?: LocalRecorderPlatform | null;
+  captureMetadata?: RecordingCaptureMetadata | null;
   title?: string | null;
   createdAt?: string;
   transcript?: string | null;
@@ -85,6 +88,7 @@ export interface RecordingBackupMeta {
    * the whole recording, so the copy is kept until the user decides.
    */
   keptAfterUpload?: "partial" | "unverified" | "mismatch" | null;
+  keptAfterUploadAt?: string | null;
   /** When the server accepted the upload and began processing it. */
   uploadedAt?: string | null;
   /** The user asked not to be reminded about this copy before then. */

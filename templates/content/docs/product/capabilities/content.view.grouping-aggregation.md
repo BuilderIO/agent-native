@@ -26,7 +26,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Grouping and aggregation
@@ -68,9 +68,7 @@ authorized contributing records rather than an inferred or copied collection.
 
 ## Current evidence
 
-Existing filters and renderer utilities are donor substrate. The repository does not
-yet prove multi-dimensional measure semantics or disclosure closure, so this remains
-`approved_shape`.
+A View groups rows by one property, and table columns offer calculations such as counts, unique values, percent filled, and numeric measures. Grouping runs in the browser over at most 5,000 loaded rows, and calculations over the rows loaded so far, so a partly loaded Collection reports only those rows. There are no multi-dimensional groups, declared measures over the full Query result, or explicit partial and stale states, so this remains `approved_shape`.
 
 ## Proof plan
 

@@ -1,6 +1,6 @@
 import type { McpScriptReceiptLocator } from "../action.js";
 import { redactArgsToJson } from "../audit/redact.js";
-import { getDbExec } from "../db/client.js";
+import { type DbExec, getDbExec } from "../db/client.js";
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { redactEmbedCredentials } from "./execute-action-call.js";
@@ -178,14 +178,18 @@ export interface PendingScriptWrite {
   recoverAfter: number;
 }
 
-/** Throws when the row cannot be written, and then the write must not run. */
+/**
+ * Throws when the row cannot be written, and then the write must not run.
+ * `exec` is the transaction it joins.
+ */
 export async function insertPendingScriptWrite(
   owner: ScriptRunOwner,
   write: PendingScriptWrite,
   now = Date.now(),
+  exec?: DbExec,
 ): Promise<void> {
-  await ensureScriptLedgerTables();
-  await getDbExec().execute({
+  if (exec === undefined) await ensureScriptLedgerTables();
+  await (exec ?? getDbExec()).execute({
     sql: `INSERT INTO mcp_script_calls (run_id, seq, app_id, owner_email, org_id, function_name, action_name, kind, call_arguments, receipt_scope, idempotency_key, payload_digest, row_bound, reserved_rows, effect_status, response_status, recover_after, created_at, retain_until)
       VALUES (?, ?, ?, ?, ?, ?, ?, 'write', ?, ?, ?, ?, ?, ?, 'pending', 'unfinished', ?, ?, ?)`,
     args: [

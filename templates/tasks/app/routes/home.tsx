@@ -18,6 +18,10 @@ export function loader() {
   return withSsrHtmlContentType(redirect("/tasks"));
 }
 
+export function clientLoader() {
+  return withSsrHtmlContentType(redirect("/tasks"));
+}
+
 export default function IndexRedirect() {
   return null;
 }
