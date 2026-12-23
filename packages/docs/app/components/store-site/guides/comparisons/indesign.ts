@@ -118,18 +118,16 @@ export const indesign: GuideData = {
           "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-and-manage-parent-pages/about-parent-pages.html",
           "https://github.com/storytold/designcraft#readme",
         ],
-        tested: [1],
       },
       {
         id: "paragraph-and-character-styles",
         name: "Paragraph and character styles",
         values: ["verified", "verified"],
-        note: "Both can also style text by pattern, such as every price or every phone number.",
+        note: "We changed a paragraph style with DesignCraft’s command-line tool. Both apps document character styles and styling text by pattern, such as every price.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html",
           "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
         ],
-        tested: [1],
       },
       {
         id: "personalized-copies-from-a-spreadsheet",
@@ -176,7 +174,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "The daily tools match up well. **The gaps are in long books, big tables and working with other people.**",
+    "The daily tools match up well. **The gaps are in long books, big tables and working with other people.** We tried opening .indd files, PDF/X, linked frames, paragraph styles, data merge and EPUB with DesignCraft’s command-line tool, not in its window.",
   feedback: [
     {
       name: "Adobe InDesign",
@@ -193,7 +191,7 @@ export const indesign: GuideData = {
     {
       name: "DesignCraft",
       love: "**Simple layouts and fillable PDF forms.**",
-      miss: "**Reliable pasting, saving and fonts.** These problems come from its public bug list, where people go when something breaks.",
+      miss: "**Reliable saving and fonts.** These problems come from its public bug list, where people go when something breaks.",
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
@@ -238,5 +236,5 @@ export const indesign: GuideData = {
   takeaway:
     "**Stay with InDesign if layout is your job.** Magazines, textbooks, catalogs and shared agency files need the parts DesignCraft hasn't finished.\n\n**Choose DesignCraft for your own simple layouts.** A flyer, a zine, a menu or a small booklet is a fair first project, as long as nobody needs the .indd file back.\n\n**Use DesignCraft to rescue old work.** If you've stopped paying Adobe and need the text and pictures from an old layout, **it may open the file you thought was locked away.**\n\nBefore you cancel, export every layout you care about as both PDF and IDML. You'll have something that prints and something other apps can open.",
   method:
-    "We opened four InDesign documents, from one page to 28, with DesignCraft 0.23.0’s command-line tool. All four opened. For the 28-page booklet we had the original fonts and pictures, and compared all of them with the PDF that InDesign made. The biggest difference was 6.8% of the pixels on one page. On a typical page it was between 2% and 3%. The other three files were opened without their original fonts, and all four lost some text. The converter DesignCraft uses was developed with files from the same public collection, so your own files may do worse. There's no compatibility grade until we've tried more. We haven’t tried saving PowerPoint slides or ebooks from DesignCraft.\n\nUntil compatibility is graded, DesignCraft's overall score says “so far”. Speed isn't graded either.\n\nThe development grade is the share of full months, over the last year, with a dated public release. DesignCraft first came out in October 2026 and has had a release in its only full month since. InDesign had them in 10 of the last 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. InDesign scores 16 of 16 and DesignCraft 10.\n\nFor user feedback, we read firsthand reports from public forums and social posts. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.",
+    "We used DesignCraft 0.23.0 on the web and at the command line. Get installs the 0.22.0 web edition.\n\nWe opened four InDesign documents, from one page to 28, with DesignCraft 0.23.0’s command-line tool. All four opened. For the 28-page booklet we had the original fonts and pictures, and compared all of them with the PDF that InDesign made. The biggest difference was 6.8% of the pixels on one page. On a typical page it was between 2% and 3%. The other three files were opened without their original fonts, and all four lost some text. The converter DesignCraft uses was developed with files from the same public collection, so your own files may do worse. We exported an EPUB with DesignCraft’s command-line tool. We haven’t tried exporting PowerPoint slides.\n\nWe count months with a dated release over the last year. We only grade apps with at least six full months of release history.\n\nFor features, a full yes counts as one, partly as half and no as nothing.\n\nFor user feedback, we read firsthand reports on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.",
 };
