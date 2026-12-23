@@ -10,7 +10,7 @@ import {
 export { ATTACHMENT_ONLY_MESSAGE };
 
 function isImageFile(file: VisualImageAttachment): boolean {
-  return file.type?.startsWith("image/") || isVisualImageAttachment(file);
+  return isVisualImageAttachment(file);
 }
 
 export function isAttachmentOnlyGeneration(
