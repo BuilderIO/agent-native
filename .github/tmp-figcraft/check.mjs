@@ -99,7 +99,13 @@ function inventory(name) {
 async function invoke(stage, args) {
   const proc = spawn(process.execPath, [cli, ...args, "--json"], {
     cwd: tmp,
-    stdio: ["ignore", "pipe", "inherit"],
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let diagnostics = "";
+  proc.stderr.setEncoding("utf8");
+  proc.stderr.on("data", (chunk) => {
+    process.stderr.write(chunk);
+    if (stage === "reopen") diagnostics += chunk;
   });
   let result = "";
   proc.stdout.on("data", (chunk) => {
@@ -108,6 +114,11 @@ async function invoke(stage, args) {
   const [status] = await once(proc, "close");
   writeFileSync(join(out, stage + ".json"), result);
   assert.equal(status, 0, result);
+  if (stage === "reopen") {
+    writeFileSync(join(out, "reopen.log"), diagnostics);
+    assert.match(diagnostics, /^\s*Finished\b/m, "Missing Cargo build output");
+    assert.doesNotMatch(diagnostics, /^\s*Compiling\b/m);
+  }
   return JSON.parse(result);
 }
 async function inspect(stage, app) {
@@ -191,7 +202,6 @@ try {
   const first = active;
   const binary = join(first.cwd, "target/release/figcraft");
   const stamp = statSync(binary).mtimeMs;
-  const originalInode = statSync(binary).ino;
   assert.equal(
     JSON.parse(read(join(root, ".git/agent-native/base.json"))).base,
     "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
@@ -214,7 +224,6 @@ try {
   active = await step("reopen", () => invoke("reopen", ["open", "figcraft"]));
   assert.equal(active.cwd, first.cwd);
   assert.equal(statSync(binary).mtimeMs, stamp);
-  assert.equal(statSync(binary).ino, originalInode);
   console.log("Cargo reused the original release binary.");
   assert(
     existsSync(join(profile, "state.json")),
