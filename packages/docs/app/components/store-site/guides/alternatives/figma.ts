@@ -3,20 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const img = "/store-preview/guides/figma-alternatives/";
 const wallet = "https://github.com/italia/design-it-wallet-ux-resources";
-const flick = "https://github.com/olivierluethy/FlickClean-Docu";
-const food = "https://github.com/tutsplus/free-ui-kit-social-food-app";
 const figcraftReadme =
   "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/README.md";
 const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "Years of work can sit in one Figma account: the button library, the checkout flow, the screens a client signed off last spring. FigCraft and OpenPencil open Figma files for free, and Agent-Native Design turns them into web pages. Could you move that work across and carry on, and would the people you share it with notice?",
+  lead: "Your team has a button library, a checkout flow and a client who wants to click through it all. How much of that work can you do for free in **FigCraft**, **OpenPencil** or **Agent-Native Design**, the app we make?",
   overview:
-    "Figma, FigCraft and OpenPencil put layers on the left and settings on the right. FigCraft keeps files on your computer, and OpenPencil can save a design in Figma’s own format. **In Agent-Native Design, which we make, our documentation shows how to describe a screen and have an AI agent build it as a web page.**",
+    "**FigCraft lets you link screens into a prototype.** OpenPencil edits Figma files directly, but you can’t link screens together. Agent-Native Design builds web pages from a description. Figma has the advantage if your team shares a library across projects.",
   original: {
     intro:
-      "Figma is the design app most teams already use, built around **one live file that everyone can open at once**.",
+      "Figma lets a team draw, comment and try out a prototype in **one shared file**.",
     slides: [
       {
         src: img + "it-wallet-figma.webp",
@@ -63,7 +61,7 @@ export const figmaAlternatives: AlternativesGuide = {
         "Figma is one endless page where a whole team can draw at once. Every screen of your app sits side by side, with colored cursors moving between them. **Sending someone your work means sending a link.**",
       good: [
         "**Everyone looks at the same design.** People comment on the exact button they mean, and nobody asks which version is the latest.",
-        "**Change a button once and it changes everywhere.** Every copy in the file follows the original, and paid plans can share them across files. That’s what keeps a big product looking like one product.",
+        "**Change a button once and it changes everywhere.** Every copy in the file follows the original, and paid plans can share them across files. That keeps a big product looking consistent.",
         "**Your client can try it on a phone.** Link the screens together and send the prototype. They tap through it with nothing to install.",
       ],
       bad: [
@@ -114,84 +112,18 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
-      slides: [
-        {
-          src: img + "social-food-app-figcraft.webp",
-          width: 1920,
-          height: 1200,
-          alt: "Three food app screens open in FigCraft, with layers on the left and styles on the right",
-          caption:
-            "A food app in FigCraft’s web version, with layers on the left and styles on the right.",
-          credit: {
-            text: "Social Food App by Daniyal Ahmadi for Tuts+",
-            href: food,
-            license: "https://spdx.org/licenses/BSD-2-Clause.html",
-          },
-        },
-        {
-          src: img + "prototype-link-figcraft.webp",
-          width: 1920,
-          height: 1200,
-          alt: "An arrow joining a recipe screen to a comments screen in FigCraft, with the interaction settings open",
-          caption:
-            "In FigCraft’s web version, drag from one screen to the next and choose what a click does.",
-          credit: {
-            text: "Social Food App by Daniyal Ahmadi for Tuts+",
-            href: food,
-            license: "https://spdx.org/licenses/BSD-2-Clause.html",
-          },
-        },
-        {
-          src: img + "prototype-play-figcraft.webp",
-          width: 1920,
-          height: 1200,
-          alt: "A recipe screen playing as a prototype in FigCraft",
-          caption:
-            "Press play and FigCraft’s web version shows the screens the way a client would see them.",
-          credit: {
-            text: "Social Food App by Daniyal Ahmadi for Tuts+",
-            href: food,
-            license: "https://spdx.org/licenses/BSD-2-Clause.html",
-          },
-        },
-        {
-          src: img + "developer-view-figcraft.webp",
-          width: 1920,
-          height: 1200,
-          alt: "A heading selected in FigCraft’s developer view, with its size, font, color and CSS",
-          caption:
-            "The developer view in FigCraft’s web version gives measurements, fonts, colors and code. The pink bands are the design’s own column guides.",
-          credit: {
-            text: "IT-Wallet by Designers Italia",
-            href: wallet,
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
-        },
-        {
-          src: img + "flickclean-figcraft.webp",
-          width: 1920,
-          height: 1200,
-          alt: "Ten app store panels for a photo cleaner open in FigCraft",
-          caption:
-            "FigCraft’s web version with a set of app store graphics full of photos.",
-          credit: {
-            text: "FlickClean by Olivier Lüthy",
-            href: flick,
-            license: "https://spdx.org/licenses/MIT.html",
-          },
-        },
-      ],
+      slides: [],
       review: {
         intro:
-          "FigCraft puts everything where Figma does, so your hands work before you’ve read a thing. The big difference is that it’s an app with files on your own computer. **There’s no account, no cloud and nobody else’s cursor, unless you invite them.**",
+          "One reviewer found familiar tools where Figma puts them. **You can start drawing without an account** and keep your designs on your computer.",
         good: [
-          "**You can go from sketch to handoff in one free app.** Draw the screens, link them into a prototype and show a developer the sizes, colors and code.",
-          "**Old Figma files come in well.** A food app from 2022 opened in FigCraft’s web version with every photo and color in place. OpenPencil’s web version showed blanks where the photos should be.",
-          "**It tells you what it couldn’t bring in.** You get a list after an import. It may not catch everything, so compare a page or two with the original.",
+          "**You can go from sketch to handoff in one free app.** FigCraft’s documentation describes linking screens into a prototype and giving developers the sizes, colors and code.",
+          "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
+          "**Reuse the same button across screens.** Change the main button and its copies follow.",
         ],
         bad: [
-          "**Saving back to Figma’s format can wreck a design.** A copy we saved from FigCraft arrived in Figma without its header, its text and most of its buttons. Save in FigCraft’s own format and keep the original.",
-          "**It’s about halfway there.** That’s the makers’ own estimate. An 86 MB kit wouldn’t open for us, and one Mac user called the lag in an October version a major problem. The makers have released a speed-up since.",
+          "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
+          "**Get installs the web edition.** If you want the Agent tab for editing with AI, you’ll need FigCraft’s desktop app.",
           "**Your Figma plugins won’t run.** If your week depends on two or three of them, check what you’d do without them before you move.",
         ],
         quotes: [
@@ -205,7 +137,7 @@ export const figmaAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is it safe to share a private design from FigCraft?",
-            a: "No, not online. Sharing puts the file on the project’s public server. It isn’t end-to-end encrypted, and it can stay there after you stop. Remove it when you’re done. For private work, share over your own network or run your own server. You can work offline without sharing anything. If you connect an online AI service, the assistant sends it details of your design.",
+            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Store blocks connections to that server.",
             sources: [["FigCraft’s project page", figcraftReadme]],
           },
           {
@@ -220,11 +152,15 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the FigCraft in your Store do everything the full app does?",
-            a: "No. The Store edition leaves out live sessions and shared libraries. Get the full app if you need to work with other people.",
+            a: "No. Get installs the web edition. It shows sharing and library controls, but the Store blocks connections to outside servers. Only the desktop app has the Agent tab.",
             sources: [
               [
-                "What the Store editions leave out",
+                "What the Store editions can connect to",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/figcraft/editing/README.md#store-editions",
+              ],
+              [
+                "FigCraft’s notes on the Agent tab",
+                "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/docs/harness.md",
               ],
             ],
           },
@@ -234,45 +170,18 @@ export const figmaAlternatives: AlternativesGuide = {
     openpencil: {
       intro:
         "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
-      slides: [
-        {
-          src: img + "flickclean-openpencil.webp",
-          width: 2880,
-          height: 1800,
-          alt: "Ten app store panels for a photo cleaner open in OpenPencil, with pages and layers on the left",
-          caption:
-            "App store panels for a photo cleaner in OpenPencil’s Mac app, with pages and layers on the left.",
-          credit: {
-            text: "FlickClean by Olivier Lüthy",
-            href: flick,
-            license: "https://spdx.org/licenses/MIT.html",
-          },
-        },
-        {
-          src: img + "component-openpencil.webp",
-          width: 2880,
-          height: 1800,
-          alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
-          caption:
-            "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides.",
-          credit: {
-            text: "IT-Wallet by Designers Italia",
-            href: wallet,
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
-        },
-      ],
+      slides: [],
       review: {
         intro:
-          "OpenPencil is a lighter, quieter take on Figma, with layers on one side, settings on the other and an AI chat beside the canvas. You open a Figma file, change it and save it, and it’s still a Figma file. **It suits fixing and reviewing better than starting something big.**",
+          "**OpenPencil suits small edits to a Figma design.** You can change a heading and save a separate copy in the same format. If a client needs to click through a whole checkout flow, you’ll need another tool.",
         good: [
-          "**Your file can go home to Figma.** A copy we saved from OpenPencil looked right in Figma on the two screens we compared, with its text and components in place. Complex files can still change, so check first.",
-          "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go. Figma’s built-in AI only offers its own list.",
+          "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
+          "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go.",
           "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
         ],
         bad: [
-          "**You can’t show a client how it works.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
-          "**Figma files from 2022 or earlier can show blank photos.** Some older files also had missing icons or the wrong button colors. In the web version, a food app showed blank spaces, though its photos were still in the file. Two big kits gave us trouble. A government design system wouldn’t open, and an 86 MB kit opened only after we gave it more memory. Try a few of your oldest files before you commit.",
+          "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
+          "**Check complex designs before handing them back.** OpenPencil’s guide says colors, text and parts of components can change.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [
@@ -281,12 +190,6 @@ export const figmaAlternatives: AlternativesGuide = {
             text: "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=49926018",
-          },
-          {
-            kind: "good",
-            text: "Here, I brought over an old practice design from Figma, and it kept everything intact down to the pixel.",
-            source: "XDA Developers, 2026",
-            url: "https://www.xda-developers.com/ditched-figma-for-open-source-tool-ai-does-what-figma-cant/",
           },
           {
             kind: "bad",
@@ -303,20 +206,6 @@ export const figmaAlternatives: AlternativesGuide = {
               [
                 "A developer on the two OpenPencils",
                 "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/",
-              ],
-            ],
-          },
-          {
-            q: "Can I get rid of the stripes in my OpenPencil export?",
-            a: "Yes. They’re the layout columns, which Figma leaves out of a saved picture. Switch off the layout guide on each frame, then export again. We tested 0.18.0. OpenPencil’s makers say the 0.19.0 beta fixes this, which we haven’t checked.",
-            sources: [
-              [
-                "The report about stripes",
-                "https://github.com/open-pencil/open-pencil/issues/2855",
-              ],
-              [
-                "What’s new in the OpenPencil 0.19.0 beta",
-                "https://github.com/open-pencil/open-pencil/releases/tag/v0.19.0-beta.1",
               ],
             ],
           },
@@ -368,7 +257,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
-          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. Its documentation is out of date on whether changing the main one updates every copy, so don’t count on it.",
+          "**There’s no shared library of buttons and styles.** Change a button and its copies follow only when you keep the design inside the app. That link doesn’t work when the design connects to your own code.",
           "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. You get a report of what changed.",
         ],
         questions: [
@@ -398,7 +287,7 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. Newer files can have small flaws too: in one, OpenPencil’s Mac app kept the photos but showed the word “March” as a white smudge. In another, it warned that some fonts were missing or had been replaced. OpenPencil can also show layout columns as stripes in the pictures you export. We tested 0.18.0, and its makers say the 0.19.0 beta fixes that. We haven’t checked the beta. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
+    body: "**Keep the original and send a separate copy.** OpenPencil recommends Save As and checking the copy in Figma, especially for complex designs. FigCraft’s documentation says its Figma export leaves out pattern fills and developer notes. Agent-Native Design can export images, but it can’t save a Figma file.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",
@@ -409,16 +298,6 @@ export const figmaAlternatives: AlternativesGuide = {
       text: "IT-Wallet by Designers Italia",
       href: wallet,
       license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Social Food App by Daniyal Ahmadi for Tuts+, with photos from Unsplash",
-      href: food,
-      license: "https://spdx.org/licenses/BSD-2-Clause.html",
-    },
-    {
-      text: "FlickClean by Olivier Lüthy",
-      href: flick,
-      license: "https://spdx.org/licenses/MIT.html",
     },
   ],
 };
