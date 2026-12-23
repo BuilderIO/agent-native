@@ -762,6 +762,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/google-calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -789,6 +794,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
@@ -2157,6 +2167,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -2184,6 +2199,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
