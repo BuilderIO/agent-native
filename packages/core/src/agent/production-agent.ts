@@ -2484,6 +2484,8 @@ export interface ProductionAgentOptions {
   finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
+  /** Skip automatic Jev collection and plan tool promotion. Explicit request preparation still reports its own status. */
+  disableAutomaticContextPrefetch?: boolean;
   /**
    * Optional starter tool catalog. When set, the first model request includes
    * only these tool schemas plus `tool-search`; the full action registry remains
@@ -17847,12 +17849,19 @@ export function createProductionAgentHandler(
         integrationMessage,
         9000,
       ),
-      presendCap(
-        "jevContextCredentials",
-        () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
-        { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
-        9000,
-      ),
+      options.disableAutomaticContextPrefetch
+        ? Promise.resolve({
+            apiKey: undefined,
+            personalApiKey: undefined,
+            directApiKey: undefined,
+            builderAuth: null,
+          })
+        : presendCap(
+            "jevContextCredentials",
+            () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
+            { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
+            9000,
+          ),
       presendCap(
         "priorConnection",
         // The foreground of a dispatched run never prompts the model; the
@@ -17952,7 +17961,7 @@ export function createProductionAgentHandler(
         )
       : availableRequestTools;
     const requestTools =
-      requestMode === "plan"
+      requestMode === "plan" && !options.disableAutomaticContextPrefetch
         ? preloadPlanModeEngineTools({
             request: requestMessage,
             registry: requestActions,
@@ -17969,26 +17978,28 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const jevPreload = await preloadJevContextWithStatus({
-      request: jevRequestContext,
-      appRequest: workspaceAppRequest,
-      appId: options.appId,
-      selfAppId: options.appId,
-      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-      owner: ownerEmail ?? undefined,
-      orgId: getRequestOrgId() ?? null,
-      apiKey: jevContextCredentials.apiKey,
-      personalApiKey: jevContextCredentials.personalApiKey,
-      directApiKey: jevContextCredentials.directApiKey,
-      builderAuth: jevContextCredentials.builderAuth,
-      compact: options.jevContextCompact,
-      maxChars: jevContextMaxChars,
-      contextPrefetchDeadlineAt,
-      dispatchToBackground: effectiveDispatchToBackground,
-      internalContinuation: Boolean(internalContinuation),
-      candidates: jevPromptCandidates,
-      fallbackCandidateIds: jevFallbackCandidateIds,
-    });
+    const jevPreload = options.disableAutomaticContextPrefetch
+      ? { context: "", status: "empty" as const }
+      : await preloadJevContextWithStatus({
+          request: jevRequestContext,
+          appRequest: workspaceAppRequest,
+          appId: options.appId,
+          selfAppId: options.appId,
+          workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+          owner: ownerEmail ?? undefined,
+          orgId: getRequestOrgId() ?? null,
+          apiKey: jevContextCredentials.apiKey,
+          personalApiKey: jevContextCredentials.personalApiKey,
+          directApiKey: jevContextCredentials.directApiKey,
+          builderAuth: jevContextCredentials.builderAuth,
+          compact: options.jevContextCompact,
+          maxChars: jevContextMaxChars,
+          contextPrefetchDeadlineAt,
+          dispatchToBackground: effectiveDispatchToBackground,
+          internalContinuation: Boolean(internalContinuation),
+          candidates: jevPromptCandidates,
+          fallbackCandidateIds: jevFallbackCandidateIds,
+        });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {
@@ -17997,13 +18008,12 @@ export function createProductionAgentHandler(
     if (runContext && jevPreload.appSelection) {
       runContext.appDiscoverySelection = jevPreload.appSelection;
     }
-    const prefetchStatus = worstContextStatus(
-      jevPreload.status,
-      preparedReferenceStatus,
-    );
+    const prefetchStatus = options.disableAutomaticContextPrefetch
+      ? preparedReferenceStatus
+      : worstContextStatus(jevPreload.status, preparedReferenceStatus);
     if (runContext) {
       runContext.contextStatus = {
-        prefetch: prefetchStatus,
+        ...(prefetchStatus ? { prefetch: prefetchStatus } : {}),
         screen: screenStatus,
       };
     }
