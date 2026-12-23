@@ -25,6 +25,7 @@ export interface ModManifest {
   defaultOn: boolean;
   icon: string;
   promoTile: string;
+  video?: string;
   screenshots: string[];
   author: string;
   kind: (typeof kinds)[number];
@@ -46,6 +47,14 @@ const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
+export const maxVideoBytes = 2 * 1024 * 1024;
+export function isModVideoPath(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    /^assets\/[a-zA-Z0-9][a-zA-Z0-9_.-]*\.mp4$/.test(value)
+  );
+}
+
 function checkManifest(
   m: unknown,
   app: string,
@@ -92,6 +101,8 @@ function checkManifest(
       m.screenshots.length <= 16,
     "screenshots",
   );
+  if (m.video !== undefined)
+    requireValid(isModVideoPath(m.video), "video path");
   for (const asset of [m.icon, m.promoTile, ...m.screenshots]) {
     requireValid(
       typeof asset === "string" &&
@@ -190,6 +201,86 @@ function checkImage(path: string, data: Buffer) {
     requireValid(data[0] === 255 && data[1] === 216 && data[2] === 255, "JPEG");
 }
 
+// Accept ordinary, unfragmented fast-start MP4s. The package reader also runs
+// in the installed app, where no system codecs or ffprobe are guaranteed.
+function checkVideo(data: Buffer) {
+  function boxes(parent: Buffer, offset = 0) {
+    const entries: { type: string; body: Buffer }[] = [];
+    while (offset < parent.length) {
+      requireValid(offset + 8 <= parent.length, "MP4 box");
+      const end = offset + parent.readUInt32BE(offset);
+      requireValid(end >= offset + 8 && end <= parent.length, "MP4 size");
+      entries.push({
+        type: parent.toString("latin1", offset + 4, offset + 8),
+        body: parent.subarray(offset + 8, end),
+      });
+      offset = end;
+    }
+    return entries;
+  }
+  function one(entries: ReturnType<typeof boxes>, type: string) {
+    const matches = entries.filter((entry) => entry.type === type);
+    requireValid(matches.length === 1, "MP4 " + type);
+    return matches[0]!.body;
+  }
+  const top = boxes(data);
+  const movie = one(top, "moov");
+  requireValid(
+    top[0]?.type === "ftyp" &&
+      movie.byteOffset < one(top, "mdat").byteOffset &&
+      !top.some((box) => box.type === "moof"),
+    "fast-start MP4",
+  );
+  const track = one(boxes(movie), "trak");
+  const media = boxes(one(boxes(track), "mdia"));
+  requireValid(
+    one(media, "hdlr").toString("latin1", 8, 12) === "vide",
+    "video track",
+  );
+  const header = one(media, "mdhd");
+  const timescale = header.readUInt32BE(header[0] === 1 ? 20 : 12);
+  const table = boxes(one(boxes(one(media, "minf")), "stbl"));
+  const times = one(table, "stts");
+  const runs = times.readUInt32BE(4);
+  requireValid(
+    timescale && runs > 0 && times.length === 8 + runs * 8,
+    "video timing",
+  );
+  let duration = 0;
+  for (let i = 8; i < times.length; i += 8) {
+    const count = times.readUInt32BE(i);
+    const delta = times.readUInt32BE(i + 4);
+    requireValid(count && delta * 30 >= timescale, "video frame rate");
+    duration += count * delta;
+  }
+  requireValid(
+    duration >= 4 * timescale && duration <= 8 * timescale,
+    "video duration",
+  );
+  const descriptions = boxes(one(table, "stsd"), 8);
+  requireValid(descriptions.length === 1, "video codec");
+  const avc = one(descriptions, "avc1");
+  const width = avc.readUInt16BE(24);
+  const height = avc.readUInt16BE(26);
+  requireValid(
+    width &&
+      height &&
+      width <= 1280 &&
+      height <= 800 &&
+      !(width % 2 || height % 2),
+    "video dimensions",
+  );
+  const config = one(boxes(avc, 78), "avcC");
+  // Baseline, Main and High constrain AVC to 8-bit 4:2:0. Higher
+  // profiles can also encode 10-bit, 4:2:2 or 4:4:4.
+  requireValid(
+    config[0] === 1 &&
+      [66, 77, 100].includes(config.readUInt8(1)) &&
+      config.length > 7,
+    "H.264 yuv420p",
+  );
+}
+
 export function readModPackage(directory: string): ModPackage {
   const root = NodePath.resolve(directory);
   for (const dir of [
@@ -285,14 +376,16 @@ export function readModPackage(directory: string): ModPackage {
     }
   }
   requireValid(
-    NodeFS.readdirSync(NodePath.join(root, "assets")).every((name) =>
-      assets.has("assets/" + name),
+    NodeFS.readdirSync(NodePath.join(root, "assets")).every(
+      (name) =>
+        assets.has("assets/" + name) || manifest.video === "assets/" + name,
     ),
     "unlisted asset",
   );
   for (const asset of assets) {
     checkImage(asset, file(asset, 8 * 1024 * 1024));
   }
+  if (manifest.video) checkVideo(file(manifest.video, maxVideoBytes));
   return { manifest, readme, patch, digest: hash.digest("hex") };
 }
 export function readModPackages(root: string): ModPackage[] {

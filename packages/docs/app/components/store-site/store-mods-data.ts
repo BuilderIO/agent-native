@@ -4,6 +4,12 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import videos from "./store-mod-videos.json";
+
+export function modVideo(mod: Mod): string | undefined {
+  const clips: Record<string, string> = videos;
+  return clips[mod.id];
+}
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },

@@ -30,6 +30,7 @@ import {
   featuredMods,
   illustratedMods,
   modImage,
+  modVideo,
   modIcon,
   mods,
   modsForApp,
@@ -50,6 +51,7 @@ import {
   rowGrid,
   Shelf,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -91,6 +93,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
       image={image}
+      video={modVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
       closeUp={detail && <ModCloseUp detail={detail} />}
       badge={<AppBadge app={mod.app} size={36} />}
@@ -396,6 +399,7 @@ export function ModsBrowser({
   const settled = useShellSettled();
   const art = selected && modArtwork(selected);
   const preview = selected && modImage(selected);
+  const video = selected && modVideo(selected);
   const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
@@ -426,7 +430,15 @@ export function ModsBrowser({
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
-          {art && frame ? (
+          {video && preview ? (
+            <div className="min-w-0 self-center rounded-xl">
+              <StoreVideo
+                src={video}
+                poster={preview}
+                alt={copy.name(selected.id)}
+              />
+            </div>
+          ) : art && frame ? (
             <a
               href={frame.screenshot}
               className="grid min-w-0 cursor-zoom-in content-center gap-3 rounded-xl"
