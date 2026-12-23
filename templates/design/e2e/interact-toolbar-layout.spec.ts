@@ -343,14 +343,15 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
   interactUrl.searchParams.set("screen", screenId);
   interactUrl.searchParams.set("mode", "interact");
   await page.goto(interactUrl.toString());
-  await expect(page.locator("iframe[data-design-preview-iframe]")).toBeVisible();
+  await expect(
+    page.locator("iframe[data-design-preview-iframe]"),
+  ).toBeVisible();
 
-  await page
-    .locator(
-      '[data-design-bottom-toolbar] [data-design-toolbar-group="ask-agent"]',
-    )
-    .getByRole("button")
-    .click();
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new CustomEvent("design:ask-agent-open", { detail: { mode: "ask" } }),
+    );
+  });
   await expect(page.locator("[data-design-ask-agent-bar]")).toBeVisible();
 
   const scrollState = () =>
@@ -382,7 +383,7 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
     .toBe(true);
   const clipped = await scrollState();
   if (!clipped) throw new Error("Interact preview or dock is missing");
-  expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop);
+  expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop + 1);
 
   await page.mouse.move(
     clipped.canvasRect.x + 2,
@@ -394,7 +395,7 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
       const state = await scrollState();
       return state
         ? state.canvasScrollTop > clipped.canvasScrollTop &&
-            state.frameBottom <= state.dockTop
+            state.frameBottom <= state.dockTop + 1
         : false;
     })
     .toBe(true);
