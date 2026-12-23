@@ -40,6 +40,10 @@ PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the buil
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
+### Tag your agent in Ghostty on macOS
+
+Run `npx an-mod ghostty ghostty-tag-agent` on Apple silicon with Zig 0.17.0 and full Xcode 26 or later. The CLI builds **Ghostty Tag** in a detached checkout with separate settings. In an empty shell-integrated prompt, type `@claude fix this` or `@codex fix this` using a signed-in CLI. [Review what gets shared](../../mods/ghostty/ghostty-tag-agent/README.md) before sending. Reopen with `npx an-mod open ghostty`.
+
 ### Install Canvas or Live Component for VS Code on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.

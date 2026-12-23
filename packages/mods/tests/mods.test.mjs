@@ -677,7 +677,8 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
   );
-  assert.equal(data.mods.find((m) => m.app === "ghostty").status, "desktop");
+  assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
+  assert.equal(listing(data, "ghostty-tag-agent").status, "source");
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -2440,12 +2441,13 @@ esac
   assert.match(call(args, 2).error, /different name or bundle ID/);
 });
 
-test("desktop VS Code keeps native catalog targets separate from host-only mods", (t) => {
+test("native catalog targets stay separate from host-only mods", (t) => {
   const { call, home } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   for (const [id, repo, base] of [
+    ["ghostty", "ghostty-org/ghostty", "83fb95624b0439ee660c2679b43b38c8b63769cd"],
     ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
   ]) {
     const app = data.apps.find((a) => a.id === id);
@@ -2453,6 +2455,7 @@ test("desktop VS Code keeps native catalog targets separate from host-only mods"
     assert.equal(app.base, base);
   }
   for (const [app, id] of [
+    ["ghostty", "ghostty-fix-this-error"],
     ["code-server", "code-server-route-comments"],
     ["vscode", "code-server-route-comments"],
   ]) {
@@ -2498,7 +2501,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   const data = JSON.parse(
     readFileSync("../docs/public/mods/index.json", "utf8"),
   );
-  for (const id of ["vscode"]) {
+  for (const id of ["vscode", "ghostty"]) {
     const app = data.apps.find((a) => a.id === id);
     assert.ok(app.base);
     const text = JSON.stringify({
@@ -2543,7 +2546,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+test("bundled native mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2551,6 +2554,7 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],

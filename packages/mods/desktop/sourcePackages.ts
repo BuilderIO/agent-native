@@ -110,6 +110,7 @@ import univerSplitRows from "../../../mods/univer/univer-split-rows/mod.json" wi
 import univerUnpivotColumns from "../../../mods/univer/univer-unpivot-columns/mod.json" with { type: "json" };
 import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compare-gaps/mod.json" with { type: "json" };
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
+import ghosttyTagAgent from "../../../mods/ghostty/ghostty-tag-agent/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
@@ -117,6 +118,10 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "ghostty-tag-agent": {
+    manifest: ghosttyTagAgent,
+    patchId: "52d11aa86c0422e90e033647a8009120d3988fb1c472888223b4d92b15cec8c1",
+  },
   "vscode-canvas": {
     manifest: vscodeCanvas,
     patchId: "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
