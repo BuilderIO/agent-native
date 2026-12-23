@@ -69,7 +69,7 @@ export const capcut: GuideData = {
           "https://www.capcut.com/tools/video-background-remover",
           "https://concatapp.com/guides/remove-a-background",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
-          "https://www.shotcut.org/roadmap/",
+          "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231",
         ],
       },

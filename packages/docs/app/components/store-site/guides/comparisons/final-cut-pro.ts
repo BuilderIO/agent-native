@@ -265,9 +265,9 @@ export const finalCutPro: GuideData = {
     ],
     [
       "Can Shotcut open a Final Cut Pro project?",
-      "**No.** Its maker answered “No” to that question on Shotcut’s forum in March 2021. The FCPXML file we tried in version 26.11.15 didn’t open either. Finish open projects in Final Cut Pro first.",
-      "Shotcut’s maker answering in March 2021",
-      "https://forum.shotcut.org/t/import-final-cut-pro-x-project/26250",
+      "**No.** The FCPXML file we tried in version 26.11.15 didn’t open, and Shotcut’s code has no importer for Final Cut Pro projects. Finish open projects in Final Cut Pro first.",
+      "The file types Shotcut’s video engine recognizes",
+      "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
     ],
     [
       "Can I open a Final Cut Pro library on Windows?",
