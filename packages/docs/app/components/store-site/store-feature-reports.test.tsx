@@ -235,12 +235,14 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     score: null,
     gap: "few",
   });
-  // oracle-change: An unstable letter still waits, but a small remainder
-  // doesn't establish that two substantial sources disagree.
+  // oracle-change: A two-letter swing matters only with at least 20 reports left.
   expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
     total: 100,
-    score: null,
-    gap: "thin",
+    score: 95,
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
+    majoritySource: "Source 0",
   });
   expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
     total: 110,
@@ -248,7 +250,9 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     gap: "split",
   });
   // One letter apart is close enough, and a single source has nothing to leave out.
-  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  const stable = grade(true, [80, 0, 20], [6, 0, 4]);
+  expect(stable.score).toBeCloseTo(78.2, 1);
+  expect(stable.majoritySource).toBeUndefined();
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
   expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
     total: 40,

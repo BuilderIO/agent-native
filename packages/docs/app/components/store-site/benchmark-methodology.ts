@@ -76,7 +76,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(4),
         explanation:
-          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If the letter moves by more than one grade, we show no letter. When all reports come from one source, we name it beside the grade. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. People with strong opinions may be overrepresented.",
+          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. People with strong opinions may be overrepresented.",
         sources: [
           [
             "Source counts",

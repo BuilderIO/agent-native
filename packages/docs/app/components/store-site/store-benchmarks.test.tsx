@@ -386,10 +386,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
   for (const { feedback, reports } of rows)
     expect(feedback === null || reports >= 40).toBe(true);
-  // oracle-change: DBeaver changes two letters without Hacker News.
+  // oracle-change: Only one DBeaver report remains without Hacker News.
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
-    feedback: null,
-    feedbackGap: "thin",
+    feedback: 61.25,
+    feedbackSource: "Most of these reports come from Hacker News.",
     reports: 80,
   });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(

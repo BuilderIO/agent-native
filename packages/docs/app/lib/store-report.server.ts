@@ -202,12 +202,13 @@ const noReleaseDates = new Map<string, string>(
 function feedbackSource({
   score,
   singleSource,
-}: {
-  score: number | null;
-  singleSource?: { label: string; total: number } | undefined;
-}) {
-  return score != null && singleSource
-    ? `All ${singleSource.total} reports come from ${singleSource.label}.`
+  majoritySource,
+}: ReturnType<typeof benchmarkFeedback>) {
+  if (score == null) return undefined;
+  if (singleSource)
+    return `All ${singleSource.total} reports come from ${singleSource.label}.`;
+  return majoritySource
+    ? `Most of these reports come from ${majoritySource}.`
     : undefined;
 }
 

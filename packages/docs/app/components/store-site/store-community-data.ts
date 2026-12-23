@@ -300,7 +300,7 @@ type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
  * Why there’s no letter: too few reports in a full search, no full search yet,
  * a recheck underway, or sources that disagree.
  */
-export type FeedbackGap = "few" | "unsearched" | "checking" | "thin" | "split";
+export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
 
 const reportsNeeded = 40;
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
@@ -315,27 +315,17 @@ function pool(sources: readonly Counted[]) {
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
-function sourceGap(sources: readonly Counted[], score: number) {
-  let thin = false;
-  for (const left of sources) {
-    const rest = pool(sources.filter((source) => source !== left));
-    if (Math.abs(letterRank(rest.score) - letterRank(score)) <= 1) continue;
-    if (rest.total >= minimumVisibleReports) return "split";
-    thin = true;
-  }
-  return thin ? "thin" : undefined;
-}
-
 /**
  * The User feedback grade. A rechecked app needs 40 reports across its sources,
- * and no single source may move its letter by more than one. Until an app is
- * rechecked it keeps the letter it had, which needed 40 from one source.
+ * and we test its letter without each source if 20 reports remain. Before
+ * rechecking, an app needed 40 reports from one source.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
   singleSource?: { label: string; total: number };
+  majoritySource?: string;
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
@@ -347,8 +337,17 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
     const only = contributing.at(0);
     if (only && contributing.length === 1)
       return { ...all, singleSource: { label: only.label, total: all.total } };
-    const gap = sourceGap(contributing, all.score);
-    return gap ? { total: all.total, score: null, gap } : all;
+    let majoritySource: string | undefined;
+    for (const left of contributing) {
+      const rest = pool(contributing.filter((source) => source !== left));
+      if (Math.abs(letterRank(rest.score) - letterRank(all.score)) <= 1)
+        continue;
+      if (rest.total >= minimumVisibleReports)
+        return { total: all.total, score: null, gap: "split" };
+      // Only disclose a majority when the smaller sample would have changed the decision.
+      majoritySource = left.label;
+    }
+    return majoritySource ? { ...all, majoritySource } : all;
   }
   const counted = lettersNeedRecheck
     ? []
