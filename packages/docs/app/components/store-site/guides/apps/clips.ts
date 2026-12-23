@@ -6,7 +6,7 @@ export const clips: AppGuide = {
   path: "/apps/reviews/clips/",
   title: "Agent-Native Clips review 2027: Can it replace Loom?",
   description:
-    "Agent-Native Clips records your screen and trims the video for free. See what happened when we cut a recording, hid private details and opened it for sharing.",
+    "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom.",
   edition:
     "Reviewed December 2026 · Beta · Tried in a browser with an invented recording",
   choice: "A free, open-source screen recorder with share links",
@@ -14,23 +14,23 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Agent-Native Clips records your screen, lets you tidy the result and gives you a link to send. **It’s worth a look if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them.** It’s still in beta, and you have to set up storage. We recorded a screen in a browser, trimmed it, hid part of the picture and opened the sharing options. We also tried downloading the edited recording. For features we didn’t test, we relied on Clips’ public documentation and code. We make Clips, so weigh our opinion with that in mind.",
+      "If you only pay Loom to trim a few seconds off a walkthrough, **Agent-Native Clips lets you do that for free.** We make Clips, and it’s still in beta. In our browser we could undo a cut, but the edited video was still preparing for download when we stopped waiting.",
     good: [
       "**A bad cut isn’t permanent.** We cut both ends off a recording, then brought one back.",
-      "**It warns you about a half-hidden secret.** Cover something private, and a line under the video says everything still shows until you make the cover permanent.",
-      "**Your company can run its own copy.** The code is open source, and the videos can sit in storage you control. There are apps for Mac, Windows and Linux, a web version and a Chrome extension.",
+      "**You get a warning before you make a blur permanent.** The editor told us the box we drew was still a preview.",
+      "**You can choose where to keep your recordings.** Clips’ developer guide lists Builder.io, which has a free tier, and services such as Amazon S3.",
     ],
     bad: [
-      "**New recordings start out public, unless you or an admin choose otherwise.** Anyone with the link can watch until you change that, and the web recorder tries to copy the link for you when you finish. Check who can see a video before you paste it anywhere.",
-      "**Hiding details took us several tries.** Making the cover permanent failed twice on one recording and worked on another. Leave yourself time, and watch the finished video before you send it.",
-      "**Test downloading before you switch.** Our own short edited video was still being prepared for download when we stopped waiting, though that may have been our test browser.",
+      "**Check who can watch before you send anything.** Our recording started out open to anyone with the link. We saw options for limiting access in the Share panel.",
+      "**A blur can miss part of an email address.** Burn in failed twice on one recording. On another, a few letters still showed beside our box. Watch the finished video before you send it.",
+      "**Try a full walkthrough before switching.** We didn’t get a transcript for our recording, and we haven’t tried a long video.",
     ],
   },
   window: {
     src: "/store-preview/guides/loom-alternatives/clips-cut.webp",
     width: 2880,
     height: 1800,
-    alt: "A recording of an invented order list open in the Agent-Native Clips editor, with the start and end cut off",
+    alt: "An invented order list in the Agent-Native Clips editor, with gray sections at each end of the timeline",
   },
   slides: [
     {
@@ -49,43 +49,45 @@ export const clips: AppGuide = {
   originalLead:
     "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "The idea is the same: record, stop, send a link. Your videos sit in a library, and each has a page with room for comments and reactions. **The editor is the part to look for, because it starts switched off.** Turn it on in Settings, under Labs, and you can edit your recordings on a timeline.",
+  body: "Each recording has its own page. Clips’ guide describes comments and reactions, much like Loom’s. **The editor took some finding.** In our browser, we had to switch it on in Settings under Labs before we could edit on the timeline.",
   result:
-    "Agent-Native Clips is free, and trimming, passwords and longer recordings don’t cost extra. **What you may pay for is storage and AI.** You can connect Builder.io, which has a free tier, or storage you already rent.",
-  snag: "We couldn’t find a Clips phone app to install. Its website can use your phone’s camera, but can’t record the phone’s screen, so stay with Loom if that’s where you record. **The Linux app also does less than the Mac one.** Rewind, which keeps a private recording of your recent screen, doesn’t work there yet.",
+    "We trimmed a recording for free in the browser. According to Clips’ guide, storage and AI can cost extra.",
+  snag: "We couldn’t find a Clips phone app to install. Its release notes describe camera recording on the mobile website. If you need to record your phone’s screen, stay with Loom.",
   comparison: "Features",
   tradeoff:
-    "Loom covers more when you’re away from your desk, and it stores everything for you. **Clips gives away several things Loom charges for**, including trimming, passwords and browser logs for bug reports. Automatic summaries have a catch in both: Loom wants its plan at $24 per person a month, and Clips uses AI credits. Loom also writes transcripts on every plan. We didn’t get one for our own recording in Clips.",
+    "Loom stores the videos for you. **Clips lets you trim for free**, and its guide lists passwords and a Chrome extension that can attach browser logs to a bug report. Loom charges for those features. Loom lists transcripts on every plan. Clips tries to transcribe on your device first, according to its guide.",
   compatibility: {
     heading: "Can I move my Loom videos to Agent-Native Clips?",
-    body: "Yes, but it takes patience. **You paste public Loom links one at a time.** Clips copies the video if Loom makes the file available, and brings the transcript if Loom shows one publicly. If Loom doesn’t offer the file, Clips plays Loom’s copy instead. You can’t edit that one in Clips, and it would stop working if you deleted it from Loom. Check each one before you cancel your Loom plan. We haven’t tried this ourselves.",
+    body: "**Check whether you have a copy or just a player.** We read Clips’ import guide but didn’t try an import ourselves. Paste a public Loom video address into Clips. If Loom offers the video file, Clips copies it into your storage. Otherwise Clips plays it from Loom, and you can’t edit it in Clips. Keep the original in Loom in that case. Clips can also import a public transcript.",
     evidence: {
       label: "Importing from Loom",
       href: "https://www.agent-native.com/docs/template-clips-features#create-a-clip",
     },
   },
   takeaway:
-    "**Switch to Agent-Native Clips if you’ve hit Loom’s 25-video limit, only pay to trim, or want your videos in storage you control.** Record one short walkthrough first, and send it to someone you trust.\n\n**Stay with Loom if you record on your phone, already pay for it and make long videos, or don’t want to think about storage.** Stay, too, if your team relies on Loom’s summaries every day.",
+    "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
     "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. For the features we didn’t try, we used the public documentation and code. We did try downloading an edited video, but it was still being prepared when we stopped waiting. Our test browser may have been the reason. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. We make Agent-Native Clips.",
-  method: [
-    [
-      "We haven’t graded compatibility because we didn’t download and test Loom videos. ",
-      {
-        text: "Loom’s free Starter plan doesn’t include downloads",
-        href: "https://support.atlassian.com/loom/docs/download-your-loom-video/",
-      },
-      ".",
-    ],
-  ],
   original: "loom",
+  notes: {
+    length:
+      "Loom’s free plan allows 25 videos of up to five minutes each. Clips’ release notes describe longer recordings. We found no 25-video cap in the documentation for connected storage. We didn’t try a long recording.",
+    record:
+      "We recorded our screen in Clips in a browser. Clips’ guide also lists camera recording, which we didn’t try.",
+    comments:
+      "Loom and Clips both describe comments tied to a moment in the video. We didn’t try commenting.",
+    viewers:
+      "Clips’ guide says it counts views by AI apps separately from views by people.",
+    linux:
+      "Loom offers a Chrome extension but no Linux desktop app. Clips’ desktop guide says its Linux app records your microphone but can’t capture the computer’s own sound.",
+  },
   studies: {},
   stories: [
     {
       kind: "images",
       id: "fix-a-mistake",
       heading: "Can it trim a recording?",
-      body: "Yes. We dragged across the first few seconds and the last few, and cut both. **The gray parts stay on the timeline with a button to bring them back**, and undo works too. Loom has trimming as well, and can also undo it, but not on its free plan. Clips can also cut silences and filler words, though an AI assistant does that part and we haven’t tried it.",
+      body: "Yes. In our browser we cut a few seconds from each end. **The gray sections on the timeline have a button to bring them back.** We restored one end. Loom’s help says you can also revert to the original there, but trimming requires a paid plan. Clips’ guide describes an AI assistant that cuts silences and filler words. We didn’t try it.",
       images: [
         {
           label: "Agent-Native Clips",
@@ -98,8 +100,8 @@ export const clips: AppGuide = {
     {
       kind: "images",
       id: "hide-private-details",
-      heading: "Can it hide a customer’s email address?",
-      body: "Yes, but check the result. You draw a box over the part you want hidden, and it blurs. **Nothing is really hidden until you press Burn in**, which makes a new video and deletes the original for good. That failed twice on one recording. On another it worked, but the first few letters of each address still showed beside our box, as you can see below. We don’t know why, so play the whole video before you send it. Read the transcript too, in case someone says the address aloud. Loom can blur some websites before or while you record, with its Chrome extension and a paid plan.",
+      heading: "Can it blur an email address?",
+      body: "**A few letters were still legible.** We drew a box over a column of invented email addresses. The editor warned that the blur was only a preview. Clips’ guide says Burn in permanently replaces the original, so check the box carefully first.\n\nBurn in failed twice on one recording. On another it worked, but you can still see the first letters beside the box below. We don’t know why. Check the whole video and read the transcript before sending it. Loom’s help says its Chrome extension can blur parts of some websites while you record on a paid plan.",
       images: [
         {
           label: "Agent-Native Clips",
@@ -118,7 +120,7 @@ export const clips: AppGuide = {
       kind: "images",
       id: "who-can-watch",
       heading: "Can I choose who watches?",
-      body: "Yes, and you should do it before you send anything. **Ours was open to anyone with the link from the start.** The Share button lets you invite people by email, limit the video to your team or add a password. You can also change what new recordings start as in Settings, unless your team has locked it.",
+      body: "**Open Share before you send the video.** Our recording was set to anyone with the link. We saw options to limit access to the team and add a password. We didn’t test a password. Clips’ release notes say you can choose a default for new recordings unless your team has locked that setting.",
       images: [
         {
           label: "Agent-Native Clips",
@@ -146,26 +148,26 @@ export const clips: AppGuide = {
     ],
     [
       "Does Agent-Native Clips work on Windows and Linux?",
-      "**Yes, there’s an app for each.** The Linux one does less than the Mac app. For example, it can’t record the computer’s own sound yet. You can also record in a browser.",
+      "**Clips lists both desktop apps.** Its desktop guide says the Linux app can’t capture the computer’s own sound. We tried the browser version only.",
       "What the Linux app can’t do yet",
       "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/desktop/README.md",
     ],
     [
       "Can people watch without an account?",
-      "**Yes, if the video is open to anyone with the link**, which is how new ones start. If you add a password, they’ll need that instead.",
+      "**Check the Share panel first.** Clips’ guide says a video set to anyone with the link can be watched without an account. We opened the panel but didn’t try watching signed out.",
       "Sharing in Clips",
       "https://www.agent-native.com/docs/template-clips-features#share",
     ],
     [
       "Is there a limit on how long I can record?",
-      "**We found no time limit when you connect your own storage.** Free trial recordings hosted by Clips can have one. We haven’t tried a long recording. The storage you connect may have its own limits. If your videos are long, try a full-length one before you rely on it, including the download.",
+      "**We haven’t tried a long recording.** Clips’ release notes describe recordings longer than five minutes. Check the limits of your storage plan and try a full-length download before you rely on it.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],
     [
       "Can I change how Agent-Native Clips works?",
-      "**Yes.** Small add-ons called mods can add to it, and the code is open if you want to go further.",
-      "See mods for Clips",
+      "**Yes.** For example, the Copy chapters mod puts chapter times and names on your clipboard.",
+      "Copy chapters for Clips",
       "https://www.agent-native.com/apps/?tab=mods&mod=clips-copy-chapters",
     ],
   ],

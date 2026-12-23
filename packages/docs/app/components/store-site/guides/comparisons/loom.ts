@@ -50,7 +50,7 @@ export const loom: GuideData = {
         id: "join",
         name: "Join videos together",
         values: ["partial", "unknown"],
-        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. A user reported that joining longer recordings fails, and a fix is in progress.",
+        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. We couldn’t confirm that it works with longer recordings.",
         sources: ["https://www.loom.com/pricing", ""],
       },
       {
@@ -228,5 +228,5 @@ export const loom: GuideData = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay Loom to trim.** Stay with Loom if you record on your phone or don’t want to set up storage.",
   method:
-    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We also used a copy of Clips in a test browser to record a screen, trim it, undo a cut, hide part of the picture, open the sharing options and start a download. We haven’t used a Loom account, so everything about Loom comes from its own pages and from people’s reports. We make Agent-Native Clips.",
+    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We also used a copy of Clips in a test browser. We recorded a screen, trimmed it and undid a cut. Separately, we covered part of the picture. We also opened the sharing options and started a download. We haven’t used a Loom account, so everything about Loom comes from its own pages and from people’s reports. We make Agent-Native Clips.",
 };
