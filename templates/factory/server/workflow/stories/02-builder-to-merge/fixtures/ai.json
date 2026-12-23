@@ -74,7 +74,7 @@
       "perItem": {
         "*": {
           "fail": "credentials",
-          "reason": "No usable model credential for the \"builder\" engine for triage-owner@example.test. Connect a provider in Settings > Agent > AI providers, or ask a workspace admin to."
+          "reason": "No usable model credential for the \"builder\" engine for triage-owner@example.test. Connect a provider in Settings > Agent > Model, or ask a workspace admin to."
         }
       }
     },

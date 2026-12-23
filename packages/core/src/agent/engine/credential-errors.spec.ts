@@ -103,7 +103,7 @@ describe("provider copy and the run's own reason", () => {
       /free tier|free plan|upgrade/i,
     );
     expect(LLM_MISSING_CREDENTIALS_MESSAGE).toContain(
-      "Settings > Agent > AI providers",
+      "Settings > Agent > Model",
     );
   });
 
@@ -132,7 +132,7 @@ describe("provider copy and the run's own reason", () => {
         connectUrl: "https://mail.example.test/",
       });
       expect(message).toContain("https://mail.example.test/settings/model#llm");
-      expect(message).toContain("Settings > Agent > AI providers");
+      expect(message).toContain("Settings > Agent > Model");
       expect(message).toContain("Mail app");
     });
   });

@@ -732,7 +732,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "模型提供商无法读取此附件。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "errorMessages.noProviderConnected":
-    "尚未连接 LLM 提供商。打开设置 > 智能体 > AI 提供商，然后连接 Builder.io 或添加提供商密钥。",
+    "尚未连接 LLM 提供商。打开设置 > 智能体 > 模型，然后连接 Builder.io 或添加提供商密钥。",
   "errorMessages.openBuilderSpaceSettings": "打开 Builder 空间设置",
   "errorMessages.providerAuthentication":
     "模型提供商拒绝了已保存的 API 密钥。请在设置 → 集成 → API 密钥中更新密钥，然后重试。",
