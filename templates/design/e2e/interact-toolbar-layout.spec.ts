@@ -336,7 +336,10 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
   await enterInteractOnceSettled(page);
 
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Ask agent"]')
+    .locator(
+      '[data-design-bottom-toolbar] [data-design-toolbar-group="ask-agent"]',
+    )
+    .getByRole("button")
     .click();
   await expect(page.locator("[data-design-ask-agent-bar]")).toBeVisible();
 
@@ -370,10 +373,10 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
     })
     .toBe(true);
   const clipped = await scrollState();
-  expect(clipped).not.toBeNull();
-  expect(clipped!.frameBottom).toBeGreaterThan(clipped!.dockTop);
+  if (!clipped) throw new Error("Interact preview or dock is missing");
+  expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop);
 
-  const clippedState = clipped!;
+  const clippedState = clipped;
   await page.mouse.move(
     clippedState.canvasRect.x + 2,
     clippedState.canvasRect.y + clippedState.canvasRect.height / 2,
