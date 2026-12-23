@@ -119,6 +119,11 @@ export interface SocialCard {
 }
 
 export function* socialCards(publicDir: string): Generator<SocialCard> {
+  for (const id of benchmarkApps) {
+    if (textOnlyKeys.has("apps/" + id)) {
+      throw new Error(`Benchmark cards cannot use text-only app: ${id}`);
+    }
+  }
   for (const app of storeApps) {
     const product = listingCopy(app.id)?.alternative;
     yield {
