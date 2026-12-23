@@ -89,6 +89,14 @@ export const shotcut: AppGuide = {
       "The pictures of the color wheels and the Audio Mixing Assistant come from Shotcut’s makers. The color wheels are from an older version. We took the other Shotcut pictures ourselves.",
     ],
     [
+      "The export times come from Shotcut 26.11.15 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. ",
+      {
+        text: "See how we timed them",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/video-speed.md",
+      },
+      ".",
+    ],
+    [
       "The crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
     ],
     [
@@ -319,7 +327,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
+      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. Exports take longer in Shotcut: on our Mac, a five-minute film took 186 seconds, against 43 in Final Cut Pro. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],

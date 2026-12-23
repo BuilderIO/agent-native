@@ -1,0 +1,130 @@
+{
+  "shared": [
+    {
+      "app": "Final Cut Pro",
+      "tasks": [
+        {
+          "task": "Jump to another point",
+          "ms": [120, 117, 112]
+        },
+        {
+          "task": "Export a five-minute film",
+          "ms": [42800, 44100, 40400]
+        }
+      ]
+    },
+    {
+      "app": "Kdenlive",
+      "tasks": [
+        {
+          "task": "Jump to another point",
+          "ms": [172, 169, 174]
+        },
+        {
+          "task": "Export a five-minute film",
+          "ms": [98300, 98700, 98700]
+        }
+      ]
+    },
+    {
+      "app": "FilmCraft",
+      "tasks": [
+        {
+          "task": "Jump to another point",
+          "ms": [139, 131, 137]
+        },
+        {
+          "task": "Export a five-minute film",
+          "ms": [98800, 99800, 99900]
+        }
+      ]
+    },
+    {
+      "app": "Shotcut",
+      "tasks": [
+        {
+          "task": "Jump to another point",
+          "ms": [142, 144, 142]
+        },
+        {
+          "task": "Export a five-minute film",
+          "ms": [186600, 186000, 186100]
+        }
+      ]
+    }
+  ],
+  "opening": [
+    {
+      "app": "Kdenlive",
+      "tasks": [
+        {
+          "task": "Open a ten-minute project",
+          "ms": [1167, 1152, 1226]
+        }
+      ]
+    },
+    {
+      "app": "FilmCraft",
+      "tasks": [
+        {
+          "task": "Open a ten-minute project",
+          "ms": [793, 791, 777]
+        }
+      ]
+    },
+    {
+      "app": "Shotcut",
+      "tasks": [
+        {
+          "task": "Open a ten-minute project",
+          "ms": [1054, 1126, 1084]
+        }
+      ]
+    }
+  ],
+  "eachJumpMs": {
+    "Final Cut Pro": [
+      [122, 128, 124, 119, 95, 110],
+      [117, 129, 119, 118, 112, 112],
+      [116, 121, 108, 113, 111, 110]
+    ],
+    "Kdenlive": [
+      [174, 237, 190, 121, 171, 146],
+      [179, 228, 186, 137, 160, 145],
+      [172, 228, 185, 139, 175, 154]
+    ],
+    "FilmCraft": [
+      [90, 133, 173, 90, 145, 145],
+      [84, 133, 178, 79, 129, 145],
+      [90, 128, 163, 86, 146, 154]
+    ],
+    "Shotcut": [
+      [127, 231, 170, 147, 121, 137],
+      [142, 226, 169, 146, 129, 122],
+      [127, 224, 162, 147, 137, 137]
+    ]
+  },
+  "finalCutProProjectSwitchMs": [163, 171, 154],
+  "exports": [
+    {
+      "app": "Final Cut Pro",
+      "bytes": 751405426,
+      "videoMbps": 19.9
+    },
+    {
+      "app": "Kdenlive",
+      "bytes": 752546038,
+      "videoMbps": 19.94
+    },
+    {
+      "app": "FilmCraft",
+      "bytes": 718122281,
+      "videoMbps": 19.02
+    },
+    {
+      "app": "Shotcut",
+      "bytes": 751778732,
+      "videoMbps": 19.92
+    }
+  ]
+}
