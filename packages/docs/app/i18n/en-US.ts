@@ -1375,20 +1375,13 @@ const enUS = {
     },
     mods: {
       title: "Personalize anything with mods",
-      body: "With your code, people can make any part their own.",
+      body: "Share your app’s code, and people can change how it looks, rearrange it and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. A mod changes the app’s own code, so no part is off limits.",
       link: "How to make a mod",
+      original: "The original calendar app",
       versions: {
-        original: "The original calendar app",
         family: "Made for a family",
         freelancer: "Made for a freelancer",
         day: "Made for one day at a time",
-      },
-      parts: {
-        title: "Four mods on one app",
-        panel: "Chores list",
-        layout: "Days as cards",
-        button: "Print button",
-        look: "Paper colors",
       },
     },
     actions: {

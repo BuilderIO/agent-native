@@ -1,0 +1,61 @@
+@keyframes framework-mods-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes framework-mods-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.framework-mods-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.framework-mods-shot[data-layer] {
+  opacity: 1;
+}
+
+.framework-mods-shot[data-layer="next"] {
+  z-index: 1;
+  animation: framework-mods-fade 0.8s ease;
+}
+
+.framework-mods-fill {
+  transform-origin: left;
+  animation: framework-mods-fill 5s linear;
+}
+
+[dir="rtl"] .framework-mods-fill {
+  transform-origin: right;
+}
+
+.framework-mods[data-waiting] .framework-mods-fill,
+.framework-mods:has([data-hold]:focus-visible) .framework-mods-fill {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .framework-mods:has([data-hold]:hover) .framework-mods-fill {
+    animation-play-state: paused;
+  }
+}
+
+.framework-mods[data-paused] .framework-mods-fill {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .framework-mods .framework-mods-shot,
+  .framework-mods .framework-mods-fill {
+    animation: none;
+  }
+
+  .framework-mods-toggle {
+    display: none;
+  }
+}
