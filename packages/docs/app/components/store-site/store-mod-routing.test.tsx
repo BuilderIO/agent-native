@@ -62,7 +62,9 @@ it.each(published)(
       // oracle-change: Keep all siblings discoverable and cap full-size artwork at four.
       expect(cards).toHaveLength(siblings.length);
       expect(
-        document.querySelectorAll('#mods div[id^="mod-"]').length,
+        // oracle-change: Count full-size cards by their poster; a row that plays a clip is a div too.
+        document.querySelectorAll('#mods [id^="mod-"]:has(.store-poster)')
+          .length,
       ).toBeLessThanOrEqual(4);
       expect(
         cards.every((card) =>

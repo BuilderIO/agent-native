@@ -89,10 +89,12 @@ export function StoreVideo({
       ) : (
         image
       )}
+      {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
       <video
         ref={video}
         aria-hidden="true"
         muted
+        suppressHydrationWarning
         playsInline
         loop
         preload="none"

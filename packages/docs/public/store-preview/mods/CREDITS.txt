@@ -102,6 +102,10 @@ photocraft-darkroom-after.webp
   The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 
+excalidraw-tidy-diagram.mp4
+excalidraw-code-window.mp4
+  Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
+
 Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp
