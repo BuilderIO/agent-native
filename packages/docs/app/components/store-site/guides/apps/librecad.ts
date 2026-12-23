@@ -235,7 +235,6 @@ export const librecad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      href: "https://news.ycombinator.com/item?id=38884667",
       love: "One AutoCAD user especially likes **drafting from the keyboard**.",
       miss: "Another felt overwhelmed after two days of tutorials.",
       quotes: [
@@ -253,7 +252,6 @@ export const librecad: AppGuide = {
     },
     {
       name: "LibreCAD",
-      href: "https://news.ycombinator.com/item?id=48769098",
       love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
       miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
       quotes: [

@@ -149,7 +149,7 @@ export const qcad: AppGuide = {
   takeaway:
     "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
   feedback:
-    "We built the free edition from source and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and Autodesk’s documentation.\n\nWe changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice. The drawings and edits differed from those used for other apps, so the results aren’t comparable.\n\nToo many features are unconfirmed for a grade. We haven’t timed matching jobs or opened the saved copies in AutoCAD. The comments concern QCAD generally. Last updated December 2026.",
+    "We built the free edition from source and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and Autodesk’s documentation.\n\nWe changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice. The drawings and edits differed from those used for other apps, so the results aren’t comparable.\n\nToo many features are unconfirmed for a grade. We haven’t timed matching jobs or opened the saved copies in AutoCAD. The comments concern QCAD generally. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -228,7 +228,6 @@ export const qcad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      href: "https://news.ycombinator.com/item?id=38884667",
       love: "One AutoCAD user especially likes **drafting from the keyboard**.",
       miss: "Another felt overwhelmed after two days of tutorials.",
       quotes: [
@@ -246,7 +245,6 @@ export const qcad: AppGuide = {
     },
     {
       name: "QCAD Community",
-      href: "https://news.ycombinator.com/item?id=39638608",
       love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
       miss: "The same user who liked the price missed **3D modeling**.",
       quotes: [

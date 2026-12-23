@@ -244,7 +244,7 @@ export const concat: AppGuide = {
       "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. We didn’t compare speed because the Linux machine drew the interface in software and we had no matching CapCut run. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
     ],
     [
-      "In Transit uses trimmed and color-adjusted footage from ",
+      "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from ",
       {
         text: "Intel IoT DevKit",
         href: "https://github.com/intel-iot-devkit/sample-videos/tree/57978890822836f2b4743852f04f62fc511757e4",
