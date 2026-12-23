@@ -6,10 +6,13 @@ import { substance3dDesignerAlternatives } from "../alternatives/substance-3d-de
 import { substance3dPainterAlternatives } from "../alternatives/substance-3d-painter";
 import { audacity } from "../apps/audacity";
 import { cadcraft } from "../apps/cadcraft";
+import { freecad } from "../apps/freecad";
 import { helio } from "../apps/helio";
 import { kdenlive } from "../apps/kdenlive";
+import { librecad } from "../apps/librecad";
 import { materialcraft } from "../apps/materialcraft";
 import { opendaw } from "../apps/opendaw";
+import { qcad } from "../apps/qcad";
 import { shotcut } from "../apps/shotcut";
 import { solidcraft } from "../apps/solidcraft";
 import { soundcraft } from "../apps/soundcraft";
@@ -50,6 +53,9 @@ export const cadAudioVideo: GuideGroup = {
     cadcraft,
     solidcraft,
     texturecraft,
+    freecad,
+    qcad,
+    librecad,
   ],
   alternatives: [
     abletonLiveAlternatives,
