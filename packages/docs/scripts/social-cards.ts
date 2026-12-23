@@ -70,6 +70,7 @@ export const textOnlyKeys = new Set([
   "apps/univer",
   "apps/wordcraft",
   "apps/zed",
+  "apps/zen",
   "mods/appflowy-export-markdown",
   "mods/code-server-vertical-tabs",
   "mods/dbeaver-copy-mermaid",
