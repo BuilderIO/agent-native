@@ -36,7 +36,7 @@ export const comfyui: AppGuide = {
   body: "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style.",
   result:
     "Save the recipe inside a ComfyUI PNG and you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit.",
-  snag: "The Store’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
+  snag: "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
   comparison: "Features",
   tradeoff:
     "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",

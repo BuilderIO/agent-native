@@ -996,7 +996,7 @@ const frFR = {
     terms: "Conditions",
   },
   feedback: {
-    label: "Retour",
+    label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
   },
   demoVideo: {
@@ -3759,7 +3759,7 @@ const frFR = {
     workspaceGovernance: "Gouvernance du workspace",
     recurringJobs: "Tâches récurrentes",
     automations: "Automatisations",
-    extensions: "Rallonges",
+    modYourApp: "Modder votre propre application",
     dataPrograms: "Programmes de données",
     multiAppWorkspaces: "Workspaces multi-apps",
     onboardingApiKeys: "Onboarding et clés API",

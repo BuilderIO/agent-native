@@ -2674,6 +2674,7 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);

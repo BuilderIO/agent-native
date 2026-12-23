@@ -149,14 +149,9 @@ _在选中一个活动的情况下，“这个”和“这个会议”会自动�
 
 内置的 actions（`list-events`、`search-events`、`find-a-time` 等）覆盖了日常的日程安排需求。有些请求需要一个 actions 没有暴露出来的确切 Google Calendar 接口、筛选条件或分页方式，比如为一份报告扫描六个月内的每一个活动，或是一个不常见的日历列表查询。对于这类请求，代理可以直接调用真实的 Google Calendar API，而不是勉强通过一个范围更窄的 action 来给出答案。对于大规模扫描，它会将结果存入一个临时数据集，并基于一份简洁的摘要来处理，而不是把成千上万个活动直接倾倒进对话中。对于超出普通日程问题范围的请求，您通常会看到类似“让我直接从 Google Calendar 中获取这些数据”这样的提示。
 
-## 扩展
-
-日历支持扩展：您或代理可以构建的小型沙盒化组件，并将其放入应用中。活动详情面板底部提供了一个插槽，供扩展渲染，该插槽已经可以获取活动的 id、标题、时间、时区、地点、与会者和账户信息。有关如何构建扩展，请参阅 [扩展](/docs/extensions)。
-
 ## 接下来
 
 - [**日历**](/docs/template-calendar) — 概览及入门步骤
 - [**功能**](/docs/template-calendar-features) — 视图、可用性、查找时段和预订链接，以及每一项的设置步骤
 - [**多应用工作区中的日历**](/docs/template-calendar-integrations) — 集成策略以及与 Dispatch 的连接
 - [**开发者指南**](/docs/template-calendar-developers) — 每一个 action、数据模型，以及如何扩展该应用
-- [**扩展**](/docs/extensions) — 为活动详情插槽构建组件

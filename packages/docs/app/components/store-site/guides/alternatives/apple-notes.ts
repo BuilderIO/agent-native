@@ -11,25 +11,20 @@ export const appleNotesAlternatives: AlternativesGuide = {
       "Apple Notes is the notes app that comes with every Mac, iPhone and iPad.",
     slides: [
       {
-        src: "/store-preview/guides/apple-notes/official-apple-notes.webp",
-        alt: "Apple Notes on an iPad with a camping trip plan, its checklist and a photo, next to a list of notes, folders and tags",
+        src: "/store-preview/guides/apple-notes/notes-checklist-photo.png",
+        width: 2032,
+        height: 1072,
+        alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
         caption:
-          "Apple Notes on an iPad, a shared trip plan beside its folders and tags. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
+          "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
-        src: "/store-preview/guides/apple-notes/handwriting-apple-notes.webp",
-        alt: "Apple Notes on an iPad with a handwritten page about cinnamon rolls, a drawing and a row of pens and colors",
+        src: "/store-preview/guides/apple-notes/notes-tags-photo.png",
+        width: 2032,
+        height: 1072,
+        alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
         caption:
-          "Apple Notes on an iPad, a handwritten page with its drawing tools. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
-      },
-      {
-        src: "/store-preview/guides/apple-notes/tags-apple-notes.webp",
-        alt: "Apple Notes on an iPad with nine notes that match the tags food and travel, and one about Tokyo open",
-        caption:
-          "Apple Notes on an iPad, notes narrowed down by two tags. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
+          "Choosing both #coast and #packing narrows our four notes to the two that have both tags.",
       },
     ],
     review: {
@@ -156,7 +151,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
         good: [
           "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
           "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-          "**Bring in several notes at once.** The desktop app lets you select several Markdown files together.",
         ],
         bad: [
           "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
@@ -165,7 +159,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, save a few notes as Markdown, one at a time. Open them in AFFiNE and compare the text and pictures with the originals before moving more.",
+            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
             sources: [
               [
                 "Apple’s guide",

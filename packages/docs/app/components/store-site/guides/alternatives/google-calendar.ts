@@ -13,8 +13,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
-        caption:
-          "Setting bookable hours in Google Calendar. This is Google’s own illustration.",
+        caption: "Setting bookable hours in Google Calendar.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
@@ -22,7 +21,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
         alt: "Google’s illustration of choosing which calendars block a booking in Google Calendar",
         caption:
-          "Choosing which calendars block a booking in Google Calendar, on a paid plan. This is Google’s own illustration.",
+          "Choosing which calendars block a booking in Google Calendar, on a paid plan.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },

@@ -103,6 +103,7 @@ describe("WorkspaceAppChatRail", () => {
 
   afterEach(() => {
     act(() => root.unmount());
+    vi.useRealTimers();
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -114,6 +115,12 @@ describe("WorkspaceAppChatRail", () => {
       await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
+    });
+  }
+
+  async function waitOutProbeRetry() {
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
     });
   }
 
@@ -130,7 +137,7 @@ describe("WorkspaceAppChatRail", () => {
 
     expect(railState.fetchImpl).toHaveBeenCalledWith(
       "/_agent-native/workspace-app-chat/mail/mode",
-      { credentials: "include" },
+      { credentials: "include", signal: expect.any(AbortSignal) },
     );
     const sidebar = container.querySelector("[data-agent-sidebar]");
     expect(sidebar?.getAttribute("data-api-url")).toBe(
@@ -140,6 +147,7 @@ describe("WorkspaceAppChatRail", () => {
   });
 
   it("shows an error instead of quietly answering from Dispatch's own agent", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     railState.fetchImpl.mockResolvedValue(
       jsonResponse(502, { error: "mail chat is unavailable: no app session" }),
     );
@@ -149,6 +157,7 @@ describe("WorkspaceAppChatRail", () => {
         <div data-app-surface />
       </WorkspaceAppChatRail>,
     );
+    await waitOutProbeRetry();
 
     expect(
       container.querySelector("[data-dispatch-app-chat-unavailable]"),
@@ -159,7 +168,7 @@ describe("WorkspaceAppChatRail", () => {
 
   it("answers the app's chat toggle by focusing retry while unavailable", async () => {
     railState.fetchImpl.mockResolvedValue(
-      jsonResponse(502, { error: "mail chat is unavailable: no app session" }),
+      jsonResponse(403, { error: "mail chat is unavailable: no app grant" }),
     );
 
     await render(
@@ -176,9 +185,35 @@ describe("WorkspaceAppChatRail", () => {
     );
   });
 
+  it("rides out one transient gateway error after a deploy without flashing the error", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    railState.fetchImpl.mockResolvedValueOnce(
+      jsonResponse(502, { error: "mail chat did not respond" }),
+    );
+    railState.fetchImpl.mockResolvedValue(
+      jsonResponse(200, { devMode: false }),
+    );
+
+    await render(
+      <WorkspaceAppChatRail appId="mail" appName="Mail">
+        <div data-app-surface />
+      </WorkspaceAppChatRail>,
+    );
+    expect(
+      container.querySelector("[data-dispatch-app-chat-unavailable]"),
+    ).toBeNull();
+    await waitOutProbeRetry();
+
+    expect(railState.fetchImpl).toHaveBeenCalledTimes(2);
+    expect(
+      container.querySelector("[data-dispatch-app-chat-unavailable]"),
+    ).toBeNull();
+    expect(container.querySelector("[data-agent-sidebar]")).not.toBeNull();
+  });
+
   it("re-probes the proxy when the error state is retried", async () => {
     railState.fetchImpl.mockResolvedValueOnce(
-      jsonResponse(502, { error: "temporarily unavailable" }),
+      jsonResponse(500, { error: "mail chat failed" }),
     );
     railState.fetchImpl.mockResolvedValue(
       jsonResponse(200, { devMode: false }),

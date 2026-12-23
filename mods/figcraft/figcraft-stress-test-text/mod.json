@@ -6,7 +6,7 @@
   "description": "Stretch labels by 35% to see which buttons break when the design gets translated.",
   "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
   "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-  "version": 1,
+  "version": 2,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.webp",

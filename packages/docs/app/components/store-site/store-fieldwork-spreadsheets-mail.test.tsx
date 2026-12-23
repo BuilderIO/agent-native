@@ -31,18 +31,43 @@ it("leaves the Excel file grade out of Overall on guides and reviews", () => {
     // An app whose file count we took down has no Overall until a new one is in.
     expect(result).toMatchObject({ hold: "testing", score: null });
   }
-  for (const row of rowsFor("google-sheets"))
+  // oracle-change: GridCraft's own count moves Overall by only five points.
+  const sheets = rowsFor("google-sheets");
+  const gridcraft = sheets.find((row) => row.id === "gridcraft");
+  if (!gridcraft) throw new Error("Missing GridCraft");
+  const counted = guideScore(gridcraft);
+  expect(counted.hold).toBeUndefined();
+  expect(counted.complete).toBe(false);
+  expect(counted.score).toBeCloseTo(50, 5);
+  for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject({ hold: "testing", score: null });
   for (const id of ["gridcraft", "univer"]) {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);
-    expect(guideScore(reviewReport(review).score).values[1]).toBeNull();
+    const result = guideScore(reviewReport(review).score);
+    expect(result.values[1]).toBeNull();
+    expect(result).toMatchObject({ hold: "testing", score: null });
   }
 });
 
 it("keeps the Excel file grades off the Google Sheets guide", () => {
-  for (const row of rowsFor("google-sheets"))
-    expect(guideScore(row).compatibility).toBeUndefined();
+  // oracle-change: GridCraft shows its own Google Sheets count, without a grade.
+  const sheets = rowsFor("google-sheets");
+  const gridcraft = sheets.find((row) => row.id === "gridcraft");
+  if (!gridcraft) throw new Error("Missing GridCraft");
+  const counted = guideScore(gridcraft);
+  expect(counted.values[1]).toBeNull();
+  expect(counted.compatibility).toMatchObject({
+    total: 0,
+    note: expect.stringMatching(
+      /^13 of 20 .*We made the spreadsheets ourselves\.$/,
+    ),
+  });
+  for (const row of sheets.filter((item) => item.id !== "gridcraft")) {
+    const { compatibility, values } = guideScore(row);
+    expect(values[1]).toBeNull();
+    expect(compatibility).toBeUndefined();
+  }
 });
 
 const siteUrl = "https://www.agent-native.com";

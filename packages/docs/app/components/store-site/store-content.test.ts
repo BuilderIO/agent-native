@@ -121,6 +121,7 @@ describe("Store categories", () => {
       "musescore",
       ...Object.keys(firstPartyNames),
       "storybook",
+      "jspaint",
     ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
       expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(

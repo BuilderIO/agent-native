@@ -3648,7 +3648,7 @@ const koKR = {
     workspaceGovernance: "Workspace 거버넌스",
     recurringJobs: "반복 작업",
     automations: "자동화",
-    extensions: "확장",
+    modYourApp: "내 앱에 모드 만들기",
     dataPrograms: "데이터 프로그램",
     multiAppWorkspaces: "멀티 앱 Workspaces",
     onboardingApiKeys: "온보딩 및 API 키",

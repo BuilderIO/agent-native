@@ -16,6 +16,7 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/quick-add-magic/",
         ],
         note: "Super Productivity understands “every friday” or “next tuesday 10am” only with an @ in front.",
+        tested: [2],
       },
       {
         id: "time-tracking",
@@ -159,6 +160,7 @@ export const todoist: GuideData = {
           "https://vikunja.io/docs/installing/",
         ],
         note: "Todoist keeps your tasks in its own cloud.",
+        tested: [2],
       },
       {
         id: "repeating",
@@ -169,7 +171,8 @@ export const todoist: GuideData = {
           "https://super-productivity.com/docs/explanation/repeating-tasks/",
           "https://vikunja.io/help/dates-and-reminders/",
         ],
-        note: "Vikunja can repeat every two weeks or on the same day each month, but not on the third Friday.",
+        note: "Vikunja can repeat every two weeks or on the same day each month, but not on the third Friday. When we typed “every 2 weeks” in Vikunja, it set the repeat and also set today as the due date.",
+        tested: [2],
       },
       {
         id: "subtasks",
@@ -190,6 +193,7 @@ export const todoist: GuideData = {
           "https://super-productivity.com/docs/explanation/board-view/",
           "https://vikunja.io/help/views",
         ],
+        tested: [2],
       },
       {
         id: "saved-filters",
@@ -298,5 +302,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "Our descriptions of Super Productivity and Vikunja come from their guides. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.",
+    "Our description of Super Productivity comes from its guides. We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with made-up tasks. What we say about its sharing, paid hosting, email reminders and phone apps comes from its maker’s pages. What we say about importing a CSV file comes from two rows we made in Todoist’s layout, not a file saved by Todoist. The exhibition in our Vikunja pictures is a sample plan. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.",
 };

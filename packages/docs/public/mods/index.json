@@ -1138,11 +1138,11 @@
       "status": "source",
       "source": {
         "id": "figcraft-stress-test-text",
-        "version": 1,
+        "version": 2,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "9a7d2c57186e12b90fea50dde2c8feb64233179251bc66b41460d67536dd09d2",
-        "patch": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
-        "identity": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1"
+        "manifest": "5508f216d0f3101879e6d2286c78b8e30ef143cd96f4ab5e8afd79706424e43e",
+        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
       }
     },
     {
@@ -3055,6 +3055,22 @@
         "manifest": "f497f7823987650967591a0646ce73fa75053970091687e6aaeb2cb656dc2f5b",
         "patch": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
         "identity": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0"
+      }
+    },
+    {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Pull the current frame's layers apart in 3D on the canvas.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/figcraft/figcraft-explode-layers",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "c754d15adcfe15ad07652783d26f41256f6f5de40ddd814901a63f9d9aa29c62",
+        "patch": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
+        "identity": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b"
       }
     },
     {

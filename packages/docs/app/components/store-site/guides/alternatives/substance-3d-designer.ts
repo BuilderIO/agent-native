@@ -16,7 +16,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/substance-3d-designer/stone-designer.webp",
         alt: "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image",
         caption:
-          "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image. Adobe’s own picture.",
+          "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image.",
         source:
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
       },
@@ -213,7 +213,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**Keep the original SBS project and its resources folder together.** MaterialCraft lists SBS import. Try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together, and try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

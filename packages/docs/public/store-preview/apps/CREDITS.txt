@@ -3,9 +3,7 @@ App Store screenshot credits
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
 
-AppFlowy: the project's welcome document, from its desktop listing on Flathub.
-https://flathub.org/apps/io.appflowy.AppFlowy
-https://github.com/AppFlowy-IO/AppFlowy/blob/main/doc/imgs/welcome.png
+AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
@@ -117,8 +115,7 @@ Readest (AGPL-3.0), Meditations by Marcus Aurelius, public-domain work
 https://web.readest.com/
 https://github.com/readest/readest/blob/29ef99a38f244b461dc8e11a14b14b5e37572e8c/apps/readest-app/src-tauri/icons/icon.png
 
-drawDB (AGPL-3.0), upstream example schema
-https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/drawdb.png
+drawDB (AGPL-3.0)
 https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/src/assets/icon-dark.png
 
 Sculta (GPL-3.0-or-later), original flange example in the hosted workbench at https://sculta.org/
@@ -134,7 +131,11 @@ The logo identifies the listed software. No endorsement or trademark license is 
 Agent-Native runs the OpenCode 2.5.1 release, source pinned at
 https://github.com/anomalyco/opencode/tree/d98c6c183c72d0f9aa66108721b2a27c04936df2
 
-Code OSS powered by coder/code-server (MIT). The code brackets icon is original Agent-Native artwork.
+Code OSS powered by coder/code-server (MIT).
+The VS Code (OSS) icon is Microsoft's Visual Studio Code logo, recolored white on black by Agent-Native.
+Source: BuilderIO/agent-native-desktop, apps/web/src/components/launcher/icons/hosted/code-server.svg at 6053c30aea22.
+Microsoft retains the rights to the logo. The MIT license for the source code does not cover the logo.
+https://code.visualstudio.com/brand
 Unofficial local edition; not affiliated with Microsoft Corporation or Coder Technologies, Inc.
 Agent-Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
 
@@ -144,7 +145,7 @@ T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
 OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
-Mermaid Live, Graphviz Online, StackEdit and SVG-Edit show editor examples.
+Mermaid Live and the first Graphviz Online picture show examples we made ourselves (our own test pictures, Dec 23, 2026). The second Graphviz Online picture is also our own test picture. Its airports and routes come from Postgres Professional's Airlines demo database (MIT License), https://github.com/postgrespro/demodb. drawDB shows an example schema we made ourselves (our own test picture, Dec 23, 2026). StackEdit and SVG-Edit show editor examples.
 ArtCraft shows a torus in an empty hosted project. FontCraft shows local type samples.
 JS Paint includes an original poster. JSON Crack includes a fruit diagram.
 T3 https://github.com/pingdotgg/t3code
@@ -2245,6 +2246,18 @@ https://raw.githubusercontent.com/marktext/marktext/develop/LICENSE
   /store-preview/guides/typora/table-marktext.webp
   Source file: https://raw.githubusercontent.com/marktext/marktext/develop/docs/assets/marktext.png
 
+VectorCraft
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors
+MIT License
+https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/LICENSE-MIT
+https://github.com/storytold/vectorcraft/blob/v0.25.3/ASSETS.md
+  /store-preview/apps/vectorcraft.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-1-neon.png
+  Artwork: examples/neon-drive.vectorcraft
+  /store-preview/apps/vectorcraft-2.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-2-ribbons.png
+  Artwork: examples/ribbons.vectorcraft
+
 TextureCraft
 Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
 Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors (adapted Linux pen and display probing code)
@@ -2271,14 +2284,47 @@ https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
   /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
 
+CADCraft
+  /store-preview/guides/cadcraft/twin-vent.png
+  Our screenshot of our own sample drawing in CADCraft 0.21.0 for the web.
+
+DesignCraft
+  /store-preview/guides/designcraft/coastal-light.png
+  Our screenshot of our own sample spread in DesignCraft 0.22.0 for the web.
+  Photo: Point Montara Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+  No known restrictions on publication. Cropped to fit the left page.
+
+Apple Notes
+  /store-preview/guides/apple-notes/notes-checklist-photo.png
+  /store-preview/guides/apple-notes/notes-tags-photo.png
+  Our screenshots of our own example notes in Apple Notes 4.13 for Mac.
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication.
+
+Pixelmator Pro
+  /store-preview/guides/pixelmator/butterfly-pixelmator.png
+  Our screenshot of Pixelmator Pro 5.0, Apple Creator Studio edition.
+  Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/
+
 Open Slide
 Copyright (c) 2026 Yiwei Ho
 MIT License
 https://raw.githubusercontent.com/open-slide/open-slide/main/LICENSE
   /store-preview/guides/openslide-review/agent-openslide.webp
   Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/agent-panel.webp
-  /store-preview/guides/openslide-review/comment-openslide.webp
-  Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/comment-mode.webp
+  /store-preview/guides/openslide-review/coast-walk-comment.png
+  Our screenshot of an original slide in the Store edition of Open Slide 2.6.0.
+  Open Slide source: https://github.com/open-slide/open-slide/commit/94bd950352398dff9066ef6962dc7b26428fdf9b
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication. Cropped and tinted blue on the slide.
 
 T3 Code
 Copyright (c) 2026 T3 Tools Inc.
@@ -2286,7 +2332,7 @@ MIT License
 https://raw.githubusercontent.com/pingdotgg/t3code/main/LICENSE
   /store-preview/guides/conductor/t3-phone.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
-  /store-preview/guides/t3-review/t3-finish.webp
+  /store-preview/guides/t3-review/t3-commit.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
   Cropped to show the completed task.
 

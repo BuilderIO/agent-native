@@ -310,6 +310,8 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  /** The original’s own file count, when it earns no letter. */
+  fileNote?: string | undefined;
   /** Why the original gets an A for files in its own format. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
@@ -359,6 +361,12 @@ export const gradeColumns: (keyof GradeReasons)[] = [
   "Development",
 ];
 
+/** Which edition the Features grade is for, when an app is sold in more than one. */
+const editionNotes: Partial<Record<string, string>> = {
+  "Pixelmator Pro":
+    "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
+};
+
 function explain(
   product: ProductGrades,
   reasons: GradeReasons = {},
@@ -380,6 +388,13 @@ function explain(
         releaseGradeNotes[product.name]
       )
         return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+      if (
+        grade === "Features" &&
+        cell.value != null &&
+        product.name &&
+        editionNotes[product.name]
+      )
+        return { ...cell, note: editionNotes[product.name] };
       return grade && cell.value == null
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
@@ -418,7 +433,12 @@ export function originalValues(
       pending: gone ? undefined : pendingFor(result),
       cells: [
         { value: values[0], gone },
-        { value: files, applies: scores?.compares ?? true, standard },
+        {
+          value: files,
+          applies: scores?.compares ?? true,
+          standard,
+          note: scores?.fileNote,
+        },
         {
           value: scores?.performance,
           range: scores?.performanceRange,
@@ -647,13 +667,26 @@ function gradeReasons(products: ProductGrades[]) {
   }));
 }
 
-/** What the files behind these letters are. Apps with the same note share a line. */
+/**
+ * What the files behind these letters are, or an app’s count without a letter.
+ * Apps with the same note share a line. The original’s own count shows only when
+ * no alternative has a note, because their counts already name it.
+ */
 export function fileNotes(products: ProductGrades[]) {
   const apps = products.filter(({ original }) => !original);
+  const lead = products.find(({ original }) => original);
+  const own = lead?.cells.at(1);
+  if (
+    lead?.name &&
+    own?.value == null &&
+    own?.note &&
+    !apps.some(({ cells }) => cells.at(1)?.note)
+  )
+    return [lead.name + ": " + own.note];
   const notes = new Map<string, string[]>();
   for (const { name, cells } of apps) {
-    const { value, note } = cells.at(1) ?? {};
-    if (value == null || !note || !name) continue;
+    const { note } = cells.at(1) ?? {};
+    if (!note || !name) continue;
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>

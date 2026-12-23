@@ -2540,66 +2540,6 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
-      summary:
-        "In the web versions, drawDB **imported the PostgreSQL file sooner in all six pairs**.",
-      method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
-      scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. We checked the diagram every 10 milliseconds. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed fewer.",
-      source: "db/README.md#matched-schema-workflows",
-      runs: [
-        {
-          app: "dbdiagram.io",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [1319.47, 1653.3, 1393.42, 1300.93, 1354.28, 1301.71],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [557.56, 554.8, 555.47, 554.55, 555.7, 550.24],
-            },
-            {
-              task: "Paste a DBML schema",
-              ms: [528, 530, 525],
-            },
-          ],
-        },
-        {
-          app: "drawDB",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [139.95, 137.79, 139.46, 137.67, 136.71, 131.21],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [551.91, 568.91, 549.94, 566.44, 558.76, 552.42],
-            },
-            {
-              task: "Import a PostgreSQL schema",
-              ms: [114, 138, 135],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "dbdiagram.io",
-          src: "/store-preview/workflows/db-dbdiagram.webp",
-          caption:
-            "In dbdiagram.io, the last line of DBML connects each book to its author.",
-        },
-        {
-          app: "drawDB",
-          src: "/store-preview/workflows/db-drawdb.webp",
-          caption:
-            "The diagram shows VARCHAR(100) and VARCHAR(200). Both became plain VARCHAR in all four SQLite exports.",
-        },
-      ],
-    },
     feedback: [
       {
         name: "dbdiagram.io",
@@ -3618,12 +3558,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Both can produce a PDF for readers who only need the finished report.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.google.com/a/users/answer/9299931?hl=en",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },
@@ -8097,12 +8038,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Either editor can produce a fixed copy once the wording is final.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },

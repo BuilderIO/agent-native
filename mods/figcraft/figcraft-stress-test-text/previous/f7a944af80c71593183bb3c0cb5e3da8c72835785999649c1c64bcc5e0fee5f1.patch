@@ -1,0 +1,367 @@
+diff --git a/crates/engine/src/canvas/tools.rs b/crates/engine/src/canvas/tools.rs
+index 3adcdd4..a36eaa3 100644
+--- a/crates/engine/src/canvas/tools.rs
++++ b/crates/engine/src/canvas/tools.rs
+@@ -681,4 +681,5 @@ pub struct ToolState {
+     /// hover on one as on its frame.
+     pub labels: Vec<(NodeId, [Point; 4])>,
++    pub stress_test: Option<crate::cmd::text::stress::StressTest>,
+     /// The brush the Pencil draws with (`tool.pencilBrush`; `None`: a plain stroke).
+     pub pencil_brush: Option<figcraft_doc::Brush>,
+diff --git a/crates/engine/src/canvas/tools/keys.rs b/crates/engine/src/canvas/tools/keys.rs
+index f64c601..d77fb5c 100644
+--- a/crates/engine/src/canvas/tools/keys.rs
++++ b/crates/engine/src/canvas/tools/keys.rs
+@@ -123,4 +123,7 @@ impl Session {
+             return Ok(());
+         }
++        if self.dismiss_stress_test() {
++            return Ok(());
++        }
+         if self.tool.pen.is_some() {
+             return self.pen_end();
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a2100..028539d 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -238,4 +238,5 @@ pub static MENU: &[MenuItem] = &[
+     // FigCraft's own (in `OWN`): math typed into text layers becomes its result.
+     m!("Text", "Replace math with result", "text.calculate"),
++    m!("Text", "Stress test text", "text.stressTest"),
+     m!("Text", "Missing fonts…", "text.missingFonts"),
+     // Arrange
+diff --git a/crates/engine/src/cmd/text.rs b/crates/engine/src/cmd/text.rs
+index 23cb6a9..ac88812 100644
+--- a/crates/engine/src/cmd/text.rs
++++ b/crates/engine/src/cmd/text.rs
+@@ -1,4 +1,6 @@
+ //! Text menu and text editing commands.
+ 
++pub mod stress;
++
+ use figcraft_doc::proto::Expr;
+ use figcraft_doc::{
+@@ -672,4 +674,5 @@ pub fn specs() -> Vec<CommandSpec> {
+             ok()
+         }),
++        spec!("text.stressTest", "Stress test text", "{on?}", false, stress::toggle),
+         spec!(
+             "text.calculate",
+diff --git a/crates/engine/src/cmd/text/stress.rs b/crates/engine/src/cmd/text/stress.rs
+new file mode 100644
+index 0000000..3b1364c
+--- /dev/null
++++ b/crates/engine/src/cmd/text/stress.rs
+@@ -0,0 +1,140 @@
++use std::sync::{Arc, Weak};
++
++use figcraft_doc::{Document, NodeId, NodeKind};
++use figcraft_geom::Affine;
++use serde_json::{Value, json};
++
++use crate::{EngineError, Result, Session, ViewState};
++
++#[cfg(test)]
++const COMMAND: &str = "text.stressTest";
++
++#[derive(Clone, Debug)]
++pub struct StressTest {
++    source: Weak<Document>,
++    uid: u64,
++    page: NodeId,
++    frame: NodeId,
++    pub doc: Arc<Document>,
++    pub copy: NodeId,
++    original: ViewState,
++    fitted: ViewState,
++}
++
++impl Session {
++    pub fn stress_document(&mut self) -> Option<Arc<Document>> {
++        let test = self.tool.stress_test.as_ref()?;
++        if let Ok(ds) = self.ds()
++            && ds.selection == [test.frame]
++            && ds.page == test.page
++            && test.source.ptr_eq(&Arc::downgrade(&ds.doc))
++            && ds.text_edit.is_none()
++        {
++            return Some(test.doc.clone());
++        }
++        self.dismiss_stress_test();
++        None
++    }
++
++    pub(crate) fn dismiss_stress_test(&mut self) -> bool {
++        let Some(test) = self.tool.stress_test.take() else { return false };
++        if let Ok(ds) = self.ds_mut()
++            && ds.uid == test.uid
++            && ds.page == test.page
++            && ds.view == test.fitted
++        {
++            ds.view = test.original;
++        }
++        true
++    }
++}
++
++pub(super) fn toggle(s: &mut Session, p: &Value) -> Result<Value> {
++    let active = s.stress_document().is_some();
++    if !crate::params::boolean(p, "on").unwrap_or(!active) {
++        s.dismiss_stress_test();
++        return Ok(json!({"on": false}));
++    }
++    if active {
++        return Ok(json!({"on": true}));
++    }
++    let ds = s.ds_mut()?;
++    let invalid = || EngineError::Other("Select one frame containing text.".into());
++    let &[frame] = ds.selection.as_slice() else { return Err(invalid()) };
++    let node = ds.doc.get(frame)?;
++    if !node.visible || !matches!(node.kind, NodeKind::Frame) || ds.focused().is_some() {
++        return Err(invalid());
++    }
++    let bounds = ds.doc.world_bounds(frame).ok_or_else(invalid)?;
++    let mut doc = (*ds.doc).clone();
++    let copy = doc.duplicate_into(frame, ds.page, None)?;
++    doc.set_world_transform(copy, Affine::translate((bounds.width() + 40.0, 0.0)) * ds.doc.world_transform(frame))?;
++    doc.get_mut(copy)?.name = format!("{}  +35%", node.name);
++
++    // Work on the rendered subtree only. Resolving bindings or syncing instances would
++    // replace the expanded labels with their source values.
++    let mut changed = false;
++    for id in doc.subtree(copy).into_iter().rev() {
++        let n = doc.get_mut(id)?;
++        if let NodeKind::Text(text) = &mut n.kind
++            && figcraft_text::expand_label(text)
++        {
++            changed = true;
++            if let Some((w, h)) = figcraft_text::auto_size(n) {
++                figcraft_layout::set_size(&mut doc, id, w, h);
++            }
++        } else if n.layout.is_some() {
++            figcraft_layout::layout_frame(&mut doc, id, &crate::measure::TextMeasure);
++        } else if n.kind.bounds_follow_children() && !n.children.is_empty() {
++            doc.fit_to_children(id)?;
++        }
++    }
++    if !changed {
++        return Err(invalid());
++    }
++    let both = bounds.union(doc.world_bounds(copy).ok_or_else(invalid)?);
++    let v = &mut ds.view;
++    let original = v.clone();
++    let (x, y) = v.page_to_screen(both.x1, both.y1);
++    let (left, top) = v.page_to_screen(both.x0, both.y0);
++    if left < 0.0 || top < 20.0 || x > v.vw || y > v.vh - v.bottom_inset {
++        v.fit_selection(both, v.zoom);
++    }
++    s.tool.stress_test = Some(StressTest {
++        source: Arc::downgrade(&ds.doc),
++        uid: ds.uid,
++        page: ds.page,
++        frame,
++        doc: Arc::new(doc),
++        copy,
++        original,
++        fitted: v.clone(),
++    });
++    Ok(json!({"on": true}))
++}
++
++#[test]
++fn mod_figcraft_only_the_rendered_copy_reflows() {
++    let mut s = Session::new();
++    s.execute(
++        "node.create",
++        &json!({"type":"frame","width":250,"height":60,"children":[
++            {"type":"text","text":"Upgrade workspace","props":{"fontSize":16}}
++        ]}),
++    )
++    .unwrap();
++    let before = s.ds().unwrap().doc.clone();
++    let undo = s.undo_depth();
++    let selection = s.selection();
++    s.execute(COMMAND, &json!({})).unwrap();
++    let test = s.tool.stress_test.as_ref().unwrap();
++    let label = |doc: &Document, id| doc.get(doc.get(id).unwrap().children[0]).unwrap().width;
++    assert!(label(&test.doc, test.copy) > label(&before, selection[0]));
++    assert_eq!(test.doc.get(test.page).unwrap().children.len(), 2);
++    assert!(Arc::ptr_eq(&before, &s.ds().unwrap().doc));
++    s.escape().unwrap();
++    assert!(s.stress_document().is_none());
++    assert_eq!(s.selection(), selection);
++    assert_eq!(s.undo_depth(), undo);
++    assert!(Arc::ptr_eq(&before, &s.ds().unwrap().doc));
++}
+diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
+index 762494c..099286d 100644
+--- a/crates/engine/src/cmd/view.rs
++++ b/crates/engine/src/cmd/view.rs
+@@ -75,4 +75,7 @@ pub fn checked(s: &Session, id: &str) -> Option<bool> {
+     }
+     let mut v = s.ds().ok()?.view.clone();
++    if id == "text.stressTest" {
++        return Some(s.tool.stress_test.is_some());
++    }
+     if id == "view.pixelPreview" {
+         return Some(v.pixel_preview);
+diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
+index 4028cac..246f96e 100644
+--- a/crates/engine/src/keymap.rs
++++ b/crates/engine/src/keymap.rs
+@@ -257,4 +257,5 @@ pub static KEYS: &[Binding] = &[
+     k(Zoom, "view.nextFrame", &["N", "End"]),
+     // Text (on selected text layers, and on the selected characters while editing)
++    k(Text, "text.stressTest", &["Alt+Shift+T"]),
+     k(Text, "text.bold", &["Cmd+B"]).both(),
+     k(Text, "text.italic", &["Cmd+I"]).both(),
+diff --git a/crates/engine/src/session/access.rs b/crates/engine/src/session/access.rs
+index 7466caa..d34db0c 100644
+--- a/crates/engine/src/session/access.rs
++++ b/crates/engine/src/session/access.rs
+@@ -74,4 +74,7 @@ impl Session {
+ 
+     pub fn set_selection(&mut self, ids: Vec<NodeId>) {
++        if self.tool.stress_test.is_some() && self.ds().is_ok_and(|ds| ds.selection != ids) {
++            self.dismiss_stress_test();
++        }
+         let Ok(ds) = self.ds_mut() else { return };
+         let moved = ds.selection != ids;
+diff --git a/crates/text/src/expand.rs b/crates/text/src/expand.rs
+new file mode 100644
+index 0000000..ecde6c2
+--- /dev/null
++++ b/crates/text/src/expand.rs
+@@ -0,0 +1,72 @@
++use figcraft_doc::TextData;
++use unicode_segmentation::UnicodeSegmentation;
++
++/// Repeat whole graphemes and move style boundaries in FigCraft's character coordinates.
++pub fn expand_label(text: &mut TextData) -> bool {
++    let parts = || text.characters.graphemes(true);
++    let letter = |g: &str| g.chars().any(char::is_alphabetic);
++    let letters = parts().filter(|g| letter(g)).count();
++    if letters == 0 {
++        return false;
++    }
++    let extra = ((parts().count() as f64 * 0.35).round() as usize).max(1);
++    let mut expanded = String::new();
++    let mut offsets = vec![0];
++    let mut seen = 0;
++    let mut added = 0;
++    let mut length = 0;
++    for part in parts() {
++        let glyph = match part {
++            "a" => "á",
++            "e" => "é",
++            "i" => "í",
++            "o" => "ó",
++            "u" => "ú",
++            "A" => "Á",
++            "E" => "É",
++            "I" => "Í",
++            "O" => "Ó",
++            "U" => "Ú",
++            _ => part,
++        };
++        let n = glyph.chars().count();
++        offsets.extend(length + 1..length + n);
++        expanded.push_str(glyph);
++        length += n;
++        if letter(part) {
++            seen += 1;
++            let target = (seen as f64 * extra as f64 / letters as f64).round() as usize;
++            for _ in added..target {
++                expanded.push_str(glyph);
++                length += n;
++            }
++            added = target;
++        }
++        offsets.push(length);
++    }
++    for run in &mut text.runs {
++        run.start = offsets.get(run.start).copied().unwrap_or(length);
++        run.end = offsets.get(run.end).copied().unwrap_or(length);
++    }
++    text.characters = expanded;
++    text.saved_size = None;
++    text.saved_breaks = None;
++    true
++}
++
++#[test]
++fn mod_figcraft_expands_graphemes_and_preserves_rich_text() {
++    let mut text = TextData::new("Go now\n$24");
++    text.restyle(3, 6, |style| style.font_size = 27.0);
++    assert!(expand_label(&mut text));
++    assert_eq!(text.char_count(), 14);
++    assert!(text.characters.ends_with("\n$24"));
++    let start = text.characters.find('n').unwrap();
++    let chars = text.characters[..start].chars().count();
++    assert_eq!(text.style_at(chars).font_size, 27.0);
++    assert_ne!(text.style_at(chars - 1).font_size, 27.0);
++    let mut combining = TextData::new("e\u{301}");
++    assert!(expand_label(&mut combining));
++    assert_eq!(combining.characters, "e\u{301}e\u{301}");
++    assert!(!expand_label(&mut TextData::new("$24")));
++}
+diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
+index 68cddbd..9cfc812 100644
+--- a/crates/text/src/lib.rs
++++ b/crates/text/src/lib.rs
+@@ -12,4 +12,5 @@ pub mod display;
+ #[cfg(target_arch = "wasm32")]
+ mod embedded;
++mod expand;
+ pub mod fontdb;
+ mod layout;
+@@ -18,4 +19,5 @@ mod onpath;
+ pub use breaks::{backspace_step, grapheme_step, keep_all_matches_css};
+ pub use color::{ColorBitmap, ColorInk, ColorLayer};
++pub use expand::expand_label;
+ pub use fontdb::{
+     Axis, CRAFT_FONTS, Coords, EMOJI_FAMILIES, Face, FaceIdentity, FontDb, LocalFont, NamedInstance, Rescan, add_local_fonts, axis_label, db,
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index d012aa6..41ae503 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -529,5 +529,5 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+     // Motion previews the page at the playhead for the renderer alone: what the canvas hit-tests,
+     // edits and records in undo is the real document.
+-    let preview = app.preview_document();
++    let preview = app.session.stress_document().or_else(|| app.preview_document());
+     request_render(app, worker, &ctx, ppp, max_texture_side, dots, preview);
+     drag_sprite::drop_orphan(&mut app.canvas);
+diff --git a/crates/ui-egui/src/canvas/overlays.rs b/crates/ui-egui/src/canvas/overlays.rs
+index cbf9146..723c6d5 100644
+--- a/crates/ui-egui/src/canvas/overlays.rs
++++ b/crates/ui-egui/src/canvas/overlays.rs
+@@ -45,4 +45,7 @@ pub(super) fn overlays(app: &FigApp, painter: &egui::Painter, t: &Tokens) -> Vec
+         }
+     }
++    if let Some(test) = &app.session.tool.stress_test {
++        crate::frame_labels::draw(app, painter, t, &test.doc, test.copy, false, false);
++    }
+     // Prototype connections.
+     crate::proto_canvas::draw(app, painter);
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index d4a9950..89f19fb 100644
+--- a/crates/ui-egui/src/i18n.rs
++++ b/crates/ui-egui/src/i18n.rs
+@@ -347,4 +347,16 @@ fn label<'a>(menu: bool, id: &str, english: &'a str) -> Cow<'a, str> {
+         Some(Text::Plain(s) | Text::Plural(Forms { other: s, .. })) if english.ends_with('…') && !s.ends_with('…') => Cow::Owned(format!("{s}…")),
+         Some(Text::Plain(s) | Text::Plural(Forms { other: s, .. })) => Cow::Borrowed(s),
++        None if id == "text.stressTest" => Cow::Borrowed(match current().and_then(|lang| lang.code.split('-').next()) {
++            Some("de") => "Textlänge testen",
++            Some("es") => "Probar texto ampliado",
++            Some("fr") => "Tester l’allongement du texte",
++            Some("ja") => "テキストの伸長をテスト",
++            Some("ko") => "텍스트 길이 테스트",
++            Some("pt") => "Testar texto expandido",
++            Some("ru") => "Проверить удлинение текста",
++            Some("sv") => "Testa längre text",
++            Some("zh") => "测试文本扩展",
++            _ => english,
++        }),
+         None => Cow::Borrowed(english),
+     }

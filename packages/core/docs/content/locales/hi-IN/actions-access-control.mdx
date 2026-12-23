@@ -5,23 +5,23 @@ description: "कौन किसी action को कॉल कर सकता
 
 # Access और Authorization
 
-सात सेटिंग्स तय करती हैं कि किसी action को कौन कॉल कर सकता है: एजेंट, फ्रंटएंड, कोई extension, कोई बाहरी API कॉलर, या पहले किसी मानव के अनुमोदन के बिना कोई नहीं। अधिकतर actions को इनमें से किसी को छूने की कभी ज़रूरत नहीं पड़ती, क्योंकि defaults पहले से सामान्य UI-और-एजेंट उपयोग के अनुकूल हैं।
+सात सेटिंग्स तय करती हैं कि किसी action को कौन कॉल कर सकता है: एजेंट, फ्रंटएंड, जनरेट किया गया UI, कोई बाहरी API कॉलर, या पहले किसी मानव के अनुमोदन के बिना कोई नहीं। अधिकतर actions को इनमें से किसी को छूने की कभी ज़रूरत नहीं पड़ती, क्योंकि defaults पहले से सामान्य UI-और-एजेंट उपयोग के अनुकूल हैं।
 
 ### Exposure flags {#exposure-flags}
 
 सभी सात flags डिफ़ॉल्ट रूप से permissive वैल्यू पर होते हैं — `mcpTool` `agentTool` से विरासत में लेकर — इसलिए आप किसी एक को तभी सेट करते हैं जब आपको किसी विशिष्ट सतह को टाइट करने की आवश्यकता हो। नीचे दी गई तालिका एक त्वरित सारांश है। इसके बाद के सेक्शन हर flag की एक ज़रूरी जानकारी जोड़ते हैं।
 
-| Flag            | डिफ़ॉल्ट      | प्रतिबंधात्मक वैल्यू → कौन अभी भी कॉल कर सकता है                                     | सामान्य उपयोग                                                             |
-| --------------- | ------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `agentTool`     | `true`        | `false` → केवल UI, HTTP, और CLI (मॉडल, MCP, और A2A से छिपा हुआ)                      | UI-only या प्रोग्रामेटिक actions जिन्हें टूल स्लॉट नहीं लेना चाहिए        |
-| `mcpTool`       | `agentTool`   | `false` → केवल आपकी अपनी app का एजेंट (MCP और A2A से छिपा हुआ)                       | ऐसे actions जिन्हें दूसरी ओर app की स्क्रीन या सेशन चाहिए                 |
-| `toolCallable`  | `true`        | `false` → sandboxed extension iframe ब्रिज **को छोड़कर** सब कुछ (403)                | संवेदनशील account या org बदलाव (account delete करना, membership बदलना)    |
-| `publicAgent`   | off (private) | `{ expose: true }` → action को **public** MCP/A2A/OpenAPI सतहों में जोड़ता है        | सुरक्षित read या ingest टूल जिन्हें authentication की आवश्यकता नहीं       |
-| `needsApproval` | `false`       | `true` → एजेंट **रुक जाता है**, और किसी मानव को उस विशिष्ट कॉल को अनुमोदित करना होगा | परिणामी side effects (email भेजना, कार्ड चार्ज करना, delete करना)         |
-| `access`        | none          | एक घोषित policy → **हर** सतह पर केवल वे कॉलर्स जिनके पास उसमें बताई गई भूमिका है     | किसी एक साझा resource को पढ़ने या बदलने वाले actions (फॉर्म को edit करना) |
-| `authorize`     | none          | एक गार्ड फ़ंक्शन → **हर** सतह पर केवल वे कॉलर्स जिन्हें यह स्वीकार करता है           | किसी भूमिका तक प्रतिबंधित ऑपरेशंस (per-app RBAC, admin-only ऑप्स)         |
+| Flag            | डिफ़ॉल्ट      | प्रतिबंधात्मक वैल्यू → कौन अभी भी कॉल कर सकता है                                               | सामान्य उपयोग                                                             |
+| --------------- | ------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `agentTool`     | `true`        | `false` → केवल UI, HTTP, और CLI (मॉडल, MCP, और A2A से छिपा हुआ)                                | UI-only या प्रोग्रामेटिक actions जिन्हें टूल स्लॉट नहीं लेना चाहिए        |
+| `mcpTool`       | `agentTool`   | `false` → केवल आपकी अपनी app का एजेंट (MCP और A2A से छिपा हुआ)                                 | ऐसे actions जिन्हें दूसरी ओर app की स्क्रीन या सेशन चाहिए                 |
+| `toolCallable`  | `true`        | `false` → केवल सैंडबॉक्स में [जनरेट किए गए UI](/docs/generative-ui) की कॉल रोकी जाती हैं (403) | संवेदनशील account या org बदलाव (account delete करना, membership बदलना)    |
+| `publicAgent`   | off (private) | `{ expose: true }` → action को **public** MCP/A2A/OpenAPI सतहों में जोड़ता है                  | सुरक्षित read या ingest टूल जिन्हें authentication की आवश्यकता नहीं       |
+| `needsApproval` | `false`       | `true` → एजेंट **रुक जाता है**, और किसी मानव को उस विशिष्ट कॉल को अनुमोदित करना होगा           | परिणामी side effects (email भेजना, कार्ड चार्ज करना, delete करना)         |
+| `access`        | none          | एक घोषित policy → **हर** सतह पर केवल वे कॉलर्स जिनके पास उसमें बताई गई भूमिका है               | किसी एक साझा resource को पढ़ने या बदलने वाले actions (फॉर्म को edit करना) |
+| `authorize`     | none          | एक गार्ड फ़ंक्शन → **हर** सतह पर केवल वे कॉलर्स जिन्हें यह स्वीकार करता है                     | किसी भूमिका तक प्रतिबंधित ऑपरेशंस (per-app RBAC, admin-only ऑप्स)         |
 
-ये flags स्वतंत्र हैं, एक अपवाद के साथ: बिना घोषित किया गया `mcpTool` `agentTool` से विरासत में लेता है। `agentTool` नियंत्रित करता है कि मॉडल क्या देखता है, नीचे [मॉडल से छिपाएं](#agent-tool) देखें। `mcpTool` इसे केवल बाहरी एजेंट्स तक सीमित करता है, नीचे [बाहरी एजेंट्स से छिपाएं](#mcp-tool) देखें। `toolCallable` केवल extension iframe को नियंत्रित करता है, नीचे [Extension iframes को ब्लॉक करें](#tool-callable) देखें। `publicAgent` एक opt-in public सतह जोड़ता है, और कोई public web route कभी public tool exposure का संकेत नहीं देता, नीचे [Public एजेंट्स के लिए एक्सपोज़ करें](#public-agent) देखें। `needsApproval` कॉल पहले से किए जाने के बाद execution को गेट करता है, नीचे [मानव अनुमोदन की आवश्यकता](#needs-approval) देखें। `access` घोषित करता है कि कॉलर के पास किसी resource पर कौन-सी भूमिका होनी चाहिए, जिसे `run()` में प्रवेश करने से पहले हर dispatch पथ पर जांचा जाता है, नीचे [किसी resource तक access की आवश्यकता](#access) देखें। `authorize` तय करता है कि क्या यह कॉलर बिल्कुल भी action चला सकता है, हर dispatch पथ पर, `run()` में प्रवेश करने से पहले, नीचे [भूमिका के अनुसार कॉलर्स को प्रतिबंधित करें](#authorize) देखें।
+ये flags स्वतंत्र हैं, एक अपवाद के साथ: बिना घोषित किया गया `mcpTool` `agentTool` से विरासत में लेता है। `agentTool` नियंत्रित करता है कि मॉडल क्या देखता है, नीचे [मॉडल से छिपाएं](#agent-tool) देखें। `mcpTool` इसे केवल बाहरी एजेंट्स तक सीमित करता है, नीचे [बाहरी एजेंट्स से छिपाएं](#mcp-tool) देखें। `toolCallable` केवल जनरेट किए गए UI से होने वाली कॉल नियंत्रित करता है। नीचे [जनरेट किए गए UI से कॉल रोकें](#tool-callable) देखें। `publicAgent` एक opt-in public सतह जोड़ता है, और कोई public web route कभी public tool exposure का संकेत नहीं देता, नीचे [Public एजेंट्स के लिए एक्सपोज़ करें](#public-agent) देखें। `needsApproval` कॉल पहले से किए जाने के बाद execution को गेट करता है, नीचे [मानव अनुमोदन की आवश्यकता](#needs-approval) देखें। `access` घोषित करता है कि कॉलर के पास किसी resource पर कौन-सी भूमिका होनी चाहिए, जिसे `run()` में प्रवेश करने से पहले हर dispatch पथ पर जांचा जाता है, नीचे [किसी resource तक access की आवश्यकता](#access) देखें। `authorize` तय करता है कि क्या यह कॉलर बिल्कुल भी action चला सकता है, हर dispatch पथ पर, `run()` में प्रवेश करने से पहले, नीचे [भूमिका के अनुसार कॉलर्स को प्रतिबंधित करें](#authorize) देखें।
 
 ## मॉडल से छिपाएं {#agent-tool}
 
@@ -79,14 +79,14 @@ export default defineAction({
 
 सूची में होना अनुमति नहीं है। बाहरी कॉलर को अब भी OAuth scope जाँच और `externalAgents` नीति से गुज़रना होता है, और मॉडल-रहित सीधे A2A पथ के लिए नीचे दिए गए `publicAgent` opt-in से भी।
 
-## Extension iframes को ब्लॉक करें {#tool-callable}
+## जनरेट किए गए UI से कॉल रोकें {#tool-callable}
 
-Extensions ([sandboxed iframes में Alpine.js mini-apps](/docs/extensions)) `appAction(name, params)` के माध्यम से actions को कॉल करते हैं, viewer की अपनी permissions, secrets, और SQL scope के साथ चलते हुए। संवेदनशील ऑपरेशंस के लिए, डिफ़ॉल्ट रूप से यह बहुत अधिक trust है। extension ब्रिज को 403 लौटाने के लिए `toolCallable: false` सेट करें, जबकि action को UI, एजेंट, CLI, MCP, और A2A से कॉल करने योग्य बनाए रखते हुए:
+[जनरेट किया गया UI](/docs/generative-ui) सैंडबॉक्स वाले iframe में चलता है और दर्शक की अनुमतियों, सीक्रेट और SQL दायरे के साथ `appAction(name, params)` से ऐक्शन कॉल करता है। संवेदनशील कामों के लिए ये अनुमतियाँ ज़्यादा हैं। `toolCallable: false` सेट करने पर iframe को 403 मिलता है। UI, एजेंट, CLI, MCP और A2A से ऐक्शन अब भी कॉल किया जा सकता है।
 
 ```ts
 export default defineAction({
   description: "Delete the current user's account.",
-  toolCallable: false, // never callable from an extension iframe
+  toolCallable: false, // never callable from generated UI
   schema: z.object({ confirm: z.literal("yes") }),
   run: async () => {
     /* ... */
@@ -448,5 +448,5 @@ export default defineAction({
 - [**Run Context**](/docs/actions-run-context) — `ctx` argument जिसे ये जांचें पढ़ती हैं
 - [**Mail template**](/docs/template-mail) — `needsApproval` के लिए संदर्भ उदाहरण `send-email` है
 - [**Audit Log**](/docs/audit-log) — अपने आप बनने वाला who-changed-what trail
-- [**Security**](/docs/security) — `accessFilter`/`assertAccess` और extension iframe trust boundary
+- [**Security**](/docs/security) — `accessFilter`/`assertAccess` और डेटा का दायरा
 - [**Sharing**](/docs/sharing) — फ्रेमवर्क sharing सिस्टम जो इन हेल्पर्स को समर्थन देता है

@@ -47,19 +47,19 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
-        alt: "The template browser in Pixelmator Pro with posters and social media posts",
+        src: "/store-preview/guides/pixelmator/butterfly-pixelmator.png",
+        alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
         caption:
-          "Pixelmator Pro's template browser includes posters and social posts.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "In Pixelmator Pro 5.0 from Apple Creator Studio, you can adjust hue, saturation and vibrance beside the photo. All three sliders are at zero here.",
+        width: 2880,
+        height: 1800,
       },
     ],
     review: {
       intro:
         "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. That leaves the rest of the window for your work.",
       good: [
-        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup.",
+        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
         "**You can start with a template.** The browser includes designs for posters and social posts.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
       ],
@@ -135,8 +135,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/samples/compositor-portrait.webp",
           alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
-          caption:
-            "Levels and Curves sit above the portrait in Compositor. Image from Compositor.",
+          caption: "Levels and Curves sit above the portrait in Compositor.",
           source: "https://github.com/robbietilton/Compositor#readme",
           width: 2000,
           height: 1191,

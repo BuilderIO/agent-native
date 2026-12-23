@@ -24,7 +24,7 @@ export const capcutAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
         alt: "CapCut with a caption over a woman talking and the caption list enlarged on the right",
         caption:
-          "Automatic captions in CapCut, with the words in a list you can edit. This is CapCut’s own App Store picture.",
+          "Automatic captions in CapCut, with the words in a list you can edit.",
         source:
           "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
         width: 2200,
@@ -320,7 +320,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with the cuts and media links intact. Three transitions became crossfades, the titles were empty and Kdenlive had left out the color adjustments. Send a reference video too. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared.",
+            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with the cuts and media links intact. Three transitions became crossfades, the titles were empty and Kdenlive had left out the color adjustments. Send a reference video too. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -492,7 +492,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. We could burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Don’t count on a rough cut from another editor.** In the web edition, which Get installs, our test timeline kept its cut, but neither clip appeared. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
+          "**Don’t count on a rough cut from another editor.** None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We used FilmCraft’s command-line tool to save an edit as XML and AAF. When we reopened both files with that tool, the title was missing from both.",
         ],
@@ -547,7 +547,7 @@ export const capcutAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you bring your CapCut projects with you?",
-    body: "**Concat can import some editable work.** Choose Open project and select the project folder itself. On Linux, a resized title stayed editable after we saved and reopened an unencrypted project in Concat. We made that project outside CapCut and never opened it there.\n\n**Keep your original project.** We found no way to send an editable timeline back to CapCut. Concat’s import notes say effects, filters, transitions, stickers, keyframes and masks are left out. We didn’t try encrypted projects.\n\nWe found no documented way to open CapCut projects directly in Kdenlive, Shotcut or FilmCraft. Keep your original clips and export a reference video before rebuilding the edit. Check the license before reusing music from CapCut.\n\n**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out. All four alternatives support SRT.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with the cuts and media links intact. The titles were empty and the color adjustments were missing. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared. Keep a reference video.",
+    body: "**Concat can import some editable work.** Choose Open project and select the project folder itself. On Linux, a resized title stayed editable after we saved and reopened an unencrypted project in Concat. We made that project outside CapCut and never opened it there.\n\n**Keep your original project.** We found no way to send an editable timeline back to CapCut. Concat’s import notes say effects, filters, transitions, stickers, keyframes and masks are left out. We didn’t try encrypted projects.\n\nWe found no documented way to open CapCut projects directly in Kdenlive, Shotcut or FilmCraft. Keep your original clips and export a reference video before rebuilding the edit. Check the license before reusing music from CapCut.\n\n**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out. All four alternatives support SRT.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with the cuts and media links intact. The titles were empty and the color adjustments were missing. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Keep a reference video.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

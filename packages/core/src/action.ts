@@ -291,6 +291,13 @@ export interface ActionRunContext {
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
   /**
+   * Epoch ms by which an agent tool call must return before the agent loop
+   * cuts it off, at its own timeout or at the end of the run's time slice.
+   * Work that can outlast it, like waiting on a remote task, should return a
+   * resumable result first. Absent outside the agent loop.
+   */
+  deadlineAt?: number;
+  /**
    * Where `signal` comes from. `http-request` marks a client disconnect, which
    * does not cancel the action's own database work; only an agent run's
    * cancellation does.

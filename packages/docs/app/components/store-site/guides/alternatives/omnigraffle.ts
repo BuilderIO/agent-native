@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "OmniGraffle has made Mac diagrams look good for decades. The Mac app costs $149.99 to buy, or $129.99 a year with Pro included, and it only runs on Apple devices. How much of it do you use?",
+  lead: "Do you use OmniGraffle to place every shape yourself or to arrange a tangle of connections? **Excalidraw** and **Graphviz Online** each take on one of those jobs in a browser.",
   overview:
-    "OmniGraffle does two jobs: you can draw by hand with great control, and it can untangle a messy diagram for you. Excalidraw covers quick drawing by hand. Graphviz Online covers the untangling. **Neither one draws to scale**, so floor plans and precise templates still need something like OmniGraffle.",
+    "**Excalidraw lets you place each box by hand.** Graphviz Online draws a network from a list of connections. OmniGraffle’s Mac app combines automatic layout with precise adjustments, and it’s the one to keep if a drawing needs a scale.",
   original: {
     intro:
       "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad.",
@@ -13,37 +13,36 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
         alt: "A large, color-coded process diagram in OmniGraffle, with rulers along the edges",
-        caption:
-          "A large process diagram in OmniGraffle, lined up in columns. Maker’s own illustration, courtesy of the Omni Group.",
+        caption: "A large process diagram in OmniGraffle, lined up in columns.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
       {
         src: "/store-preview/guides/omnigraffle-alternatives/wireframe-omnigraffle.webp",
         alt: "Three phone screens drawn in OmniGraffle, with a list of canvases and layers on the left",
         caption:
-          "One OmniGraffle file can hold several canvases, each with its own layers. Maker’s own illustration, courtesy of the Omni Group.",
+          "One OmniGraffle file can hold several canvases, each with its own layers.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
       {
         src: "/store-preview/guides/omnigraffle-alternatives/inspector-omnigraffle.webp",
         alt: "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo",
         caption:
-          "OmniGraffle’s side panel sets the units, the scale and the automatic layout. Maker’s own illustration, courtesy of the Omni Group.",
+          "OmniGraffle’s side panel sets the units, the scale and the automatic layout.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
     ],
     review: {
       intro:
-        "OmniGraffle **feels like a proper Mac drawing program**. Your pages and layers are listed on the left, the drawing sits in the middle with rulers along its edges, and a panel on the right holds exact sizes and distances. You can start with a few boxes and arrows and never open half of it.",
+        "In the Omni Group’s examples, the canvases and layers sit on the left, rulers frame the drawing and a panel on the right holds exact sizes. **You can keep several versions of a plan in one file.**",
       good: [
-        "**You can draw something real, to size.** Set the page so that one inch stands for one foot, and you can check that the sofa fits before you move it.",
-        "**It does the untangling, then lets you finish.** Ask it to arrange a messy diagram, then drag the two boxes it got wrong. Excalidraw and Graphviz Online each give you only half of that.",
-        "**It behaves like the rest of your Mac.** One customer who has paid since about 2004 says they’d never use it otherwise.",
+        "**You can draw to scale.** OmniGraffle’s inspector lets you set what an inch on the page represents. You can check whether a sofa fits before you move it.",
+        "**You can adjust an automatic layout.** The Omni Group describes using the Graphviz engine to arrange a diagram. You can then drag individual boxes to make a crowded junction easier to read.",
+        "**You can separate parts of a drawing.** The Omni Group shows multiple layers on each canvas. Put labels on a layer of their own if you need the same plan with and without them.",
       ],
       bad: [
-        "**Your colleagues can’t change your file.** They’d need a Mac, an iPhone or an iPad, and a license of their own. Most people will get a picture or a PDF. Pro can also save a Visio file, in an older format.",
-        "**The cheaper version leaves out things you may need.** SVG export, Visio files, tables and presenting all need Pro, which costs $100 more on the Mac.",
-        "**Mac and iPad are sold separately.** If you buy once, Pro is $249.99 for the Mac and another $119.99 for iPhone and iPad. Only the yearly subscription covers all three.",
+        "**Editing requires an Apple device.** OmniGraffle runs on Mac, iPhone and iPad. For colleagues on Windows, the Omni Group lists PDF export for sharing a finished page and the older Visio format in Pro.",
+        "**SVG export requires Pro.** The Omni Group also reserves Visio support, tables and presentation mode for Pro. The one-time Mac purchase costs $100 more than Standard.",
+        "**A Mac purchase leaves out the iPad.** The Omni Group sells the iPhone and iPad app separately. Its yearly subscription covers all three devices.",
       ],
       quotes: [
         {
@@ -114,44 +113,20 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free whiteboard that makes every drawing look sketched by hand.",
-      slides: [
-        {
-          src: "/store-preview/guides/omnigraffle-alternatives/board-excalidraw.webp",
-          alt: "A late flight plan in Excalidraw, with colored rows for operations, crew and passengers",
-          caption: "Excalidraw is comfortable for everyday flowcharts.",
-        },
-        {
-          src: "/store-preview/guides/omnigraffle-alternatives/together-excalidraw.webp",
-          alt: "The same plan in Excalidraw with a colleague’s named cursor beside a new sticky note",
-          caption:
-            "Two people on one Excalidraw drawing, with no account and no Mac needed.",
-        },
-        {
-          src: "/store-preview/guides/omnigraffle-alternatives/style-excalidraw.webp",
-          alt: "Excalidraw with one box selected and its color, line and font choices open on the left",
-          caption:
-            "Excalidraw shows its style choices when you select something.",
-        },
-        {
-          src: "/store-preview/guides/omnigraffle-alternatives/export-excalidraw.webp",
-          alt: "Excalidraw’s export window with PNG and SVG choices",
-          caption:
-            "Excalidraw saves SVG for free. OmniGraffle needs Pro for that.",
-        },
-      ],
+        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers.",
+      slides: [],
       review: {
         intro:
-          "Excalidraw is a blank page in your browser with one short row of tools across the top. Whatever you draw comes out wobbly, as if you’d used a marker on a whiteboard. After OmniGraffle’s panels and rulers, **there’s very little to look at**.",
+          "Excalidraw opens with one short row of tools across the top. **Most of the window belongs to the drawing.** Select a box and the choices for its lines, fill and lettering appear beside it.",
         good: [
-          "**Anyone can fix your drawing, on any computer.** Send a link and a colleague with a Windows laptop can move your boxes. They don’t need an account.",
-          "**There’s no manual to read.** You drag shapes and join them with arrows, much as you do now. The arrows follow when you move a box.",
-          "**You get a clean SVG for free.** It stays sharp at any size. In OmniGraffle, that takes the Pro version.",
+          "**You can start without an account.** Excalidraw also lists live collaboration in the free editor.",
+          "**Arrows follow the boxes.** Move a step to another row and the attached lines move with it.",
+          "**The free editor offers SVG.** The same menu offers PNG. OmniGraffle lists SVG export under Pro.",
         ],
         bad: [
-          "**You can’t draw to size.** There are no rulers, no units and no layers, so a floor plan is out.",
-          "**The wobble never quite goes away.** You can straighten lines and pick a plain font, but it won’t have OmniGraffle’s polish.",
-          "**It keeps only one drawing at a time.** The free version holds a single page in your browser, and clearing the browser can erase it. Ten canvases would become ten frames on one big page, or ten files.",
+          "**There’s no drawing scale.** Excalidraw has no rulers or measurement units for checking whether a floor plan will fit.",
+          "**Keep your OmniGraffle files.** We haven’t verified that you can edit their layers and shapes in Excalidraw.",
+          "**Free Excalidraw keeps one drawing in the browser.** Use a frame for each topic or save separate files. Clearing browser data can erase the current drawing.",
         ],
         quotes: [
           {
@@ -182,7 +157,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I save my own shapes to use again in Excalidraw?",
-            a: "Yes. Add any group of shapes to your library and drop it into a later drawing. The free version keeps that library in your browser. There are also free sets made by other people, as there are for OmniGraffle.",
+            a: "Yes. Excalidraw’s documentation describes saving a group of shapes to your library and reusing it in another drawing. The free editor keeps the library in your browser.",
             sources: [
               ["Excalidraw’s plans", "https://plus.excalidraw.com/pricing"],
               [
@@ -193,7 +168,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I make Excalidraw’s lines straight?",
-            a: "Yes. Select a shape and choose the neatest line style, then pick the plain font for its text. That’s enough for most flowcharts, and the align and distribute buttons even out the spacing.",
+            a: "Yes. Select a shape and choose the neatest line style, then pick the plain font for its text.",
             sources: [
               [
                 "Excalidraw’s project page",
@@ -202,8 +177,8 @@ export const omnigraffleAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I use Excalidraw for confidential diagrams?",
-            a: "Yes, with care. A drawing you make alone stays in your browser, and live sessions are encrypted so Excalidraw’s server can’t read them. Anyone who has the live link can join, so send it privately.",
+            q: "How can I share an Excalidraw drawing for viewing?",
+            a: "Excalidraw says its live sessions are encrypted end to end. It also lists read-only links for people who only need to see the result.",
             sources: [
               [
                 "Excalidraw’s project page",
@@ -223,16 +198,16 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
           caption:
-            "Graphviz Online in a circle, which makes each city’s routes easier to follow. The routes come from Postgres Professional’s Airlines demo.",
+            "Graphviz Online arranges 18 airports in a circle. Routes from Postgres Professional’s Airlines demo.",
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
-          alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
+          alt: "The same airports in Graphviz Online as a loose network, with linked airports close together",
           caption: "The same list in Graphviz Online as a network.",
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/spread-graphviz.webp",
-          alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
+          alt: "The same airports in Graphviz Online, spaced out so that no two circles touch",
           caption:
             "Graphviz Online can also space things out so labels are easy to read.",
         },
@@ -245,16 +220,16 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Graphviz Online is a plain page with a dark text box on the left and a drawing on the right. You write that London connects to Rome, line by line, and a map of all those links builds itself. **It’s a tool for untangling, not for decorating.**",
+          "Graphviz Online puts your list on the left and the drawing on the right. You describe the connections in a text format called DOT. **Keep the DOT file alongside the picture** so you can add a route or change the layout later.",
         good: [
-          "**It arranges what you’d never do by hand.** We gave it the routes between 18 cities and it laid them out in a circle, then as a loose network, from the same list.",
+          "**You can try different layouts without redrawing.** The same list of airline routes gives you a circle of airports or a network that groups connected airports together.",
           "**Other programs can write the list for you.** One researcher had their statistics software write out the links, then pasted them in to get a figure.",
-          "**You get OmniGraffle’s automatic layout for free.** Both use the same engine to arrange a diagram. Here there’s no license and no account, and any computer will do.",
+          "**You can use the same layout engine for free.** The Omni Group says Graphviz powers its automatic layouts. Graphviz Online lets you try them in a browser without an account.",
         ],
         bad: [
-          "**You can’t reach in and fix it.** If one label lands badly, you change the text and hope. In OmniGraffle, you’d just drag it.",
+          "**You can’t drag a label out of the way.** You have to change the DOT text or try another layout. OmniGraffle lets you make that last adjustment by hand.",
           "**Everything is typed.** Colors, shapes and fonts are all words in a small language called DOT, and there are no buttons to help you learn them.",
-          "**A very big map may not appear at all.** People have hit memory errors with large lists. Installing Graphviz on your own computer might not help either, so try part of your list first.",
+          "**A large map can fail to draw.** One person reported in 2022 that a large diagram failed in the web editor. Try a section of your network before moving the whole map.",
         ],
         quotes: [
           {
@@ -268,18 +243,6 @@ export const omnigraffleAlternatives: AlternativesGuide = {
             text: "Also I use this tool to sketch out graphs quickly",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=31240755",
-          },
-          {
-            kind: "bad",
-            text: "I really wish Graphviz had some smarter automatic layout algorithms.",
-            source: "Hacker News, 2021",
-            url: "https://news.ycombinator.com/item?id=28197158",
-          },
-          {
-            kind: "bad",
-            text: "I have been using graphviz/dot but it's just so damn frustrating.",
-            source: "Hacker News, 2024",
-            url: "https://news.ycombinator.com/item?id=41447112",
           },
         ],
         questions: [
@@ -301,8 +264,8 @@ export const omnigraffleAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Is it safe to put a private diagram in Graphviz Online?",
-            a: "Yes, if you leave the Share button alone. That button sends your whole diagram through two outside services to make a short link. The page’s address holds your whole map too, so be careful where you paste it. To pass on something private, send a saved picture.",
+            q: "What does Graphviz Online share?",
+            a: "The page address can contain the whole diagram. Graphviz Online’s code shows that Share sends the text through two outside services to shorten the link. For a private map, keep the address and the DOT file within your team.",
             sources: [
               [
                 "Graphviz Online’s code",

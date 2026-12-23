@@ -9,15 +9,13 @@ export const googleCalendar: OriginalGuide = {
     {
       src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
       alt: "Google’s illustration of setting bookable hours in Google Calendar",
-      caption:
-        "Setting bookable hours in Google Calendar. This is Google’s own illustration.",
+      caption: "Setting bookable hours in Google Calendar.",
       source: "https://workspace.google.com/resources/appointment-scheduling/",
     },
     {
       src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-schedule-by-google.webp",
       alt: "Google’s illustration of sharing a Google Calendar booking page",
-      caption:
-        "Sharing a Google Calendar booking page. This is Google’s own illustration.",
+      caption: "Sharing a Google Calendar booking page.",
       source: "https://workspace.google.com/resources/appointment-scheduling/",
     },
   ],

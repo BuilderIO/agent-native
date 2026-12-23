@@ -37,7 +37,7 @@ export const deckcraft: AppGuide = {
       "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
     ],
     bad: [
-      "**Check which fonts you need.** The web edition can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed.",
+      "**Check which fonts you need.** Get installs the web edition, which can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed.",
       "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft’s documentation rules out WMV video and lists 64 animation effects.",
       "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go.",
     ],
@@ -228,8 +228,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One reader likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "Presenters want to keep their notes off the shared screen. The report below comes from DeckCraft’s issue tracker.",
+      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
+      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

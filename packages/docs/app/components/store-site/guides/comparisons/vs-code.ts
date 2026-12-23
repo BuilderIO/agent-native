@@ -397,6 +397,56 @@ export const vsCode: GuideData = {
       ],
     },
   ],
+  trial: {
+    summary:
+      "In our test with a file of 520,000 lines, Zed sorted the lines almost eight times as fast as VS Code and changed 10,000 matches at once in about two thirds of the time. VS Code replaced 260,000 matches faster.",
+    method:
+      "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB, macOS 26.6.2. VS Code 1.151.1 and Zed 1.33.0, signed out, with no extensions. Three rounds, taking turns to go first. Each time runs from the first key press to the saved file.",
+    source: "/oss-benchmarks/methodology/",
+    runs: [
+      {
+        app: "VS Code",
+        tasks: [
+          {
+            task: "Replace 260,000 matches and save",
+            ms: [756.5, 737.4, 701.1],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Sort 520,000 lines and save",
+            ms: [1864.7, 1887.6, 1844.3],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Change 10,000 matches at once and save",
+            ms: [1534.2, 1521.6, 1514.8],
+            rounds: [1, 2, 3],
+          },
+        ],
+      },
+      {
+        app: "Zed",
+        tasks: [
+          {
+            task: "Replace 260,000 matches and save",
+            ms: [1159.5, 1163.3, 1162.1],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Sort 520,000 lines and save",
+            ms: [257.3, 241.3, 233.6],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Change 10,000 matches at once and save",
+            ms: [1055.3, 1021.9, 959.7],
+            rounds: [1, 2, 3],
+          },
+        ],
+      },
+    ],
+    images: [],
+  },
   questions: [
     [
       "Isn’t VS Code already open source?",

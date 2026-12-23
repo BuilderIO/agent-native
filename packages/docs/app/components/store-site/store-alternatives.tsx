@@ -482,6 +482,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
 const reading: Partial<Record<string, string[]>> = {
   photoshop: ["lightroom", "pixelmator"],
   lightroom: ["photoshop"],
+  pixelmator: ["photoshop", "lightroom"],
   figma: ["illustrator", "tldraw"],
   illustrator: ["figma", "photoshop"],
   tldraw: ["miro", "lucidchart"],
@@ -510,7 +511,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   zen: "Two articles open side by side with a vertical tab list",
   audacity: "A stereo waveform below the playback and recording controls",
   soundcraft: "Audio clips arranged across color-coded tracks",
-  cadcraft: "A floor plan with room dimensions and drafting tools",
+  cadcraft: "A technical drawing with the Properties panel on the right",
   filmcraft: "A captioned launch video above a multitrack timeline",
   opencode: "A coding session showing the files changed to add task due dates",
   zed: "Source code beside a list of commits and a branch graph",
@@ -534,7 +535,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   openclaw: "A conversation about choosing a cover photo for a trail guide",
   comfyui: "Connected image processing nodes and a preview of a purple bottle",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
-  appflowy: "A workspace with a welcome page and a checklist",
+  appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
   notecraft: "A notebook page with headings, lists and an equation",
   openslide: "An operating plan slide with the deck outline and slide settings",
@@ -649,15 +650,6 @@ function heroImage(
         height: 1674,
       },
       alt: "DBeaver showing a SQL query and the order count and total sales for each region",
-    };
-  if (app.id === "drawdb" && slug === "dbdiagram-io")
-    return {
-      shot: {
-        src: "/store-preview/workflows/db-drawdb.webp",
-        width: 1440,
-        height: 900,
-      },
-      alt: "drawDB linking each book to its author through the author ID column",
     };
   if (app.id === "mailcraft")
     return {
@@ -875,7 +867,6 @@ export function guideScreens(
     displayName,
     primary,
     highlight,
-    publisher,
     reference,
     decision,
   };
@@ -967,8 +958,7 @@ function AppSections({
   const t = useT();
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
-  const { captures, displayName, highlight, publisher, reference, decision } =
-    screens;
+  const { captures, displayName, highlight, reference, decision } = screens;
   const products = [
     ...originalSection(guide, page, screens),
     ...inPageOrder(guide.slug, [
@@ -1051,6 +1041,10 @@ function AppSections({
           </>
         );
         const own = id === "original" ? grades[0] : graded;
+        const interfaceLink =
+          english && id === "original"
+            ? originalGuide(guide.slug)?.interfaceLink
+            : undefined;
         const actions = (
           <>
             {app && <StoreActions type="app" id={app.id} />}
@@ -1088,12 +1082,6 @@ function AppSections({
               <a href={decision.reference.url} className={link}>
                 {decision.reference.label}
                 <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {english && publisher?.app === displayName(name) && (
-              <a href={publisher.source} className={link}>
-                {article.source}
-                <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
             {!listed && reference && (
@@ -1136,6 +1124,12 @@ function AppSections({
               <p className={body + " mt-3 mb-0"}>
                 <Highlights text={text.intro} />
               </p>
+            )}
+            {interfaceLink && (
+              <a href={interfaceLink.href} className={link}>
+                {interfaceLink.text}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
             )}
             {english && name === firstFeedback && (
               <span id="reports" className="block scroll-mt-32" />

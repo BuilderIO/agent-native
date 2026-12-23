@@ -127,7 +127,9 @@ export const openWebui: AppGuide = {
     [
       "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
     ],
-    ["OpenAI supplied the ChatGPT pictures on its App Store page."],
+    [
+      "The ChatGPT pictures are OpenAI’s own, from its App Store page. We cropped both.",
+    ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. OpenAI makes GPT and ChatGPT, while Anthropic, Google and Meta make competing assistants.",
     ],

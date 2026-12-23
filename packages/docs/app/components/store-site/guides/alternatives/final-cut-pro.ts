@@ -64,8 +64,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
         alt: "Final Cut Pro finding clips that match the words climbing stairs",
-        caption:
-          "Final Cut Pro. Searching footage by what’s in the shot. Picture by Apple.",
+        caption: "Final Cut Pro. Searching footage by what’s in the shot.",
         source: "https://www.apple.com/final-cut-pro/",
       },
     ],
@@ -380,7 +379,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots.",
+        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. It gets a D overall because we found no way to open Final Cut Pro projects in it.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",

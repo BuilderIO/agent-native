@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
-  lead: "Google Docs made writing together feel effortless. So why leave? Usually because you want your files on your own computer, or because a thesis or contract needs more exact formatting.",
+  lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
   overview:
-    "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs are free and work without a Google Account. In return, most of them give up the thing Google Docs does best, which is letting several people type at once.",
+    "**ONLYOFFICE** offers live editing through a shared online service. For solo work, **LibreOffice Writer** can organize a thesis, **WordCraft** has familiar Word tabs and **GenOffice Docs** offers an AI assistant. All four work without a Google Account.",
   original: {
     intro:
       "Google Docs is a free word processor in the browser, made for several people working on the same page.",
@@ -14,50 +14,48 @@ export const googleDocsAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/google-docs/editor-google-docs.webp",
         alt: "A Google Docs page beside the choice between Pages and Pageless",
         caption:
-          "Google Docs keeps a single toolbar above the page and can drop page breaks altogether. Illustration by Google.",
+          "Google Docs keeps a single toolbar above the page and can drop page breaks altogether.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
         alt: "Two named cursors in one Google Docs document during a video call",
         caption:
-          "Google Docs shows each person’s cursor in the text, and some paid plans add video calls beside it. Illustration by Google.",
+          "Google Docs shows each person’s cursor in the text, and some paid plans add video calls beside it.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
         alt: "A comment in Google Docs assigned to a teammate",
-        caption:
-          "In Google Docs, a comment can become a task for someone. Illustration by Google.",
+        caption: "In Google Docs, a comment can become a task for someone.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/version-history-google-docs.webp",
         alt: "Earlier versions of a Google Docs document listed by author",
         caption:
-          "Google Docs lists earlier versions by author and lets you restore one. Illustration by Google.",
+          "Google Docs lists earlier versions by author and lets you restore one.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/sharing-google-docs.webp",
         alt: "The sharing window in Google Docs with viewer, commenter and editor roles",
-        caption:
-          "Google Docs lets you decide who can view, comment or edit. Illustration by Google.",
+        caption: "Google Docs lets you decide who can view, comment or edit.",
         source: "https://workspace.google.com/products/docs/",
       },
     ],
     review: {
       intro:
-        "Google Docs is a blank page in a browser tab. You share a link, and your co-author’s cursor appears in the text beside yours. There’s nothing to save and nothing to send. The people who use it praise how simple that is, and mostly grumble when a document gets long or formal.",
+        "Google Docs puts a blank page in a browser tab. Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
       good: [
-        "**Nobody asks which copy is the latest.** There’s one, and everyone is in it. One person took a writer’s 600-page book through editing and proofreading that way.",
-        "**You can undo a whole afternoon.** Docs keeps earlier versions by itself, so if someone deletes a section on Tuesday you can bring Monday’s back.",
+        "**Everyone edits the same copy.** One person described how a writer and editor reviewed a book in Google Docs before it was exported for layout.",
+        "**You can undo a whole afternoon.** Google’s version history lets you bring back Monday’s draft if someone deletes a section on Tuesday.",
         "**Your work isn’t tied to one computer.** Sign in on a borrowed laptop or your phone and the document is there, as you left it.",
       ],
       bad: [
         "**Strict layouts can push you out.** One person drafted most of a dissertation in Docs, then moved to Word for the department’s formatting rules. That was in 2015. In 2020, another said they regularly export to a desktop suite to format documents.",
-        "**You need Google for all of it.** Without a Google Account you can’t create a document. Your files sit on Google’s servers, and share 15 GB of free storage with Gmail and Photos.",
-        "**No connection means planning ahead.** Offline work needs Chrome or Edge, and you have to turn it on while you’re still online.",
+        "**Your drafts live in Google Drive.** You need a Google Account to create a document. Download a copy before you move to another editor.",
+        "**Offline work takes planning.** Google’s instructions say to turn on offline access in Chrome or Edge while you’re still online.",
       ],
       quotes: [
         {
@@ -151,23 +149,23 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft is a desktop app that looks like Word, with a ribbon of tabs, a gallery of styles and a ruler across the top. After Google Docs it’s a lot of buttons. Your document is a file on your computer, not a tab in your browser.",
+          "WordCraft puts styles and a ruler above the page. After Google Docs, the rows of buttons take some getting used to. We checked files with WordCraft’s command-line tool on a Mac, while Get installs the web edition.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
-          "**It’s good with Word files people send you.** In our tests, it kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
-          "**A lot of Word’s tools, for free.** Citations, footnotes, envelopes and a table of contents are all there. You don’t need an account, and spelling works offline.",
+          "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
+          "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
         ],
         bad: [
-          "**It isn’t finished.** Its makers call it an alpha and reckon it’s about 60% ready for real work. On a Mac, one person found that quitting with ⌘Q closed it without asking to save. Save first, and keep the original of anything that matters.",
-          "**Long tables can add pages.** A 44-page United Nations budget grew to 53 when we opened it. Check the page count before you send a big report.",
+          "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
+          "**Long tables can add pages.** WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check page breaks before you print a big report.",
           "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "Just get a nice document going -> print -> pdf. Very easy.",
+            text: "hasn't crashed on me and has 90% of the features already there.",
             source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50052553",
+            url: "https://news.ycombinator.com/item?id=50046901",
           },
           {
             kind: "bad",
@@ -185,7 +183,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "It depends on when it last kept a copy. The desktop app keeps a copy of unsaved work every so often. Choose File, then Recover to find it. Files with a password aren’t covered, so save those often.",
+            a: "WordCraft’s documentation says the desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition. Keep a separate backup of important drafts.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -195,7 +193,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           },
           {
             q: "Can WordCraft open my Google Docs?",
-            a: "Yes, once you’ve downloaded them. In Docs, choose File, Download, then Microsoft Word. WordCraft can’t reach into your Google Drive, so changes you make won’t appear in the original.",
+            a: "In Google Docs, choose File, then Download, then Microsoft Word. Open that copy in WordCraft. Changes to the copy won’t appear in the original Google Doc.",
             sources: [
               [
                 "Google’s help page",
@@ -249,13 +247,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "Writer is a traditional desktop word processor: menus, two rows of small buttons and a page. A sidebar keeps styles and spacing within reach. It’s busier than Google Docs and far more thorough.",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**It can send the letters too.** Mail merge fills in names and addresses, then prints or emails the results. In Google Docs, that takes a script.",
-          "**Nobody asks you to sign in.** There’s no account, no cloud prompt and no AI button, which is just what some people switch for.",
+          "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list in our Linux test. Check the address order before printing a whole batch.",
+          "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
-          "**You’re back to emailing files.** Only one person can write at a time. When a file goes to someone with Word and back, lines and pages can shift.",
+          "**You’ll need to exchange copies.** Writer’s desktop app doesn’t let two people type in the same document at once. Decide who will combine the edits.",
           "**It looks crowded after Docs.** The buttons are small and there are many. Expect to hunt at first.",
-          "**The Mac App Store copy costs money.** It’s $8.99 there. The same app is free from LibreOffice’s own site.",
+          "**You’ll need to check the proofreading settings.** In our Linux test, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
         quotes: [
           {
@@ -271,10 +269,16 @@ export const googleDocsAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=48342551",
           },
           {
+            kind: "good",
+            text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50047499",
+          },
+          {
             kind: "bad",
-            text: "…works in general, but loses some alignment, magles styles etc.",
-            source: "Hacker News, 2021",
-            url: "https://news.ycombinator.com/item?id=29268403",
+            text: "…when existing documents showed up visually misaligned, they had to switch back.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43493180",
           },
           {
             kind: "bad",
@@ -346,13 +350,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**It’s good with other people’s Word files.** An outside test of 1,000 files, by someone who makes a competing tool, ranked it first of these four. One person edits their résumé in both apps and sees no difference.",
+          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate test of 1,000 files by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",
-          "**Formal pages can move.** In our tests, documents with a special first page or tight spacing sometimes reflowed. Check the page numbers in a contract.",
-          "**One person lost days of work.** They moved off it after bugs in how it tracked changes to a file. That was some years ago, but keep backups.",
+          "**Check captions and comments.** In files saved from ONLYOFFICE’s desktop window, words ran together in some picture captions and some hidden comments lost their links to the page.",
+          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
         ],
         quotes: [
           {
@@ -438,19 +442,19 @@ export const googleDocsAlternatives: AlternativesGuide = {
         good: [
           "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",
-          "**It leaves the rest of your file alone.** Saving keeps most of what you didn’t touch as it was. Your documents stay on your computer unless you ask an online assistant for help.",
+          "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
         ],
         bad: [
-          "**Letterheads can go missing.** In our tests, several United Nations files lost their letterhead or special first page. Don’t send company letters without looking.",
-          "**Long tables can run away.** One 44-page budget came out at 98 pages. LibreOffice and ONLYOFFICE both kept it at 44.",
+          "**Check the first page.** Several United Nations documents lost their letterhead or special first page in PDFs made with GenOffice’s command-line tool.",
+          "**Check new edits before you share.** In a document with tracking on, GenOffice’s command-line tool saved our new edit as ordinary text. A reviewer could miss it.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
           {
             kind: "bad",
-            text: "After updating GenOffice, the application itself is deleted.",
+            text: "MathType equations appear blank when I open Word documents in GenOffice, although they display correctly in Microsoft Word.",
             source: "GitHub, 2026",
-            url: "https://github.com/genspark-ai/genoffice/issues/3324",
+            url: "https://github.com/genspark-ai/genoffice/issues/2316",
           },
         ],
         questions: [

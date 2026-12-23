@@ -31,7 +31,20 @@ export const openpencil: AppGuide = {
     "A free, open-source design app for Mac, Windows, Linux and the browser",
   reason:
     "OpenPencil edits Figma files directly, so there’s nothing to convert. Use Save As to protect the original. Its guide also explains how to choose a model for the AI chat.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp",
+      width: 2880,
+      height: 1800,
+      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+      caption:
+        "OpenPencil in the browser with three designs open. This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+      credit: {
+        text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
+    },
+  ],
   headline: "What changes when you switch from Figma?",
   body: "**Editing an existing design is easier than building a design system from scratch.** OpenPencil’s guide says you can use styles already in a file, but you can’t create new text or color styles. You can use variables for colors and sizes.",
   result:
@@ -85,7 +98,7 @@ export const openpencil: AppGuide = {
       "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We checked files with OpenPencil’s command-line tool. We haven’t tested enough designs to grade compatibility.",
+      "We checked files with OpenPencil’s command-line tool. We couldn’t sign in to Figma with our test account, so we haven’t graded compatibility.",
     ],
     [
       "We based the feature ratings on ",

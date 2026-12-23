@@ -35,17 +35,6 @@ export const concat: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/concat-review/aisle-concat.webp",
-      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
-      caption:
-        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
-    },
-    {
       src: "/store-preview/guides/concat-review/transit-concat.webp",
       alt: "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects",
       caption:
@@ -53,6 +42,17 @@ export const concat: AppGuide = {
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0. Helicopter by senorstudy and rain by cognito perceptu via Karol J. Piczak, CC BY 3.0",
         href: "https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+    {
+      src: "/store-preview/guides/concat-review/aisle-concat.webp",
+      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
+      caption:
+        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
+      credit: {
+        text: "Footage by Intel IoT DevKit, CC BY 4.0",
+        href: "https://github.com/intel-iot-devkit/sample-videos",
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
     },
@@ -241,7 +241,7 @@ export const concat: AppGuide = {
       "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save. We also imported one unencrypted CapCut-format project made by a script with pycapcut. We never opened it in CapCut. The one-way import counts partly toward Features. We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
     ],
     [
-      "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. We didn’t compare speed because the Linux machine drew the interface in software and we had no matching CapCut run. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
+      "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
     ],
     [
       "The CapCut pictures are CapCut’s own, from its Mac App Store page. We cropped out the headlines and haven’t checked them against the current version.",

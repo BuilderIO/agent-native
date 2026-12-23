@@ -774,6 +774,41 @@ describe("DownloadPage", () => {
     expect(screen.getByText("Intel")).toBeTruthy();
   });
 
+  it("names the version of an older Intel installer and keeps it when offline", async () => {
+    const olderIntel = releases + "/download/v1.2.2/Agent-Native-1.2.2-x64.dmg";
+    const manifest = {
+      ...bothMacManifest,
+      assets: [
+        bothMacManifest.assets[0],
+        {
+          name: "Agent-Native-1.2.2-x64.dmg",
+          url: olderIntel,
+          size: 123,
+          kind: "mac-x64",
+          version: "1.2.2",
+        },
+      ],
+    };
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => manifest });
+    render(<DownloadPage />);
+    const intel = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(intel.getAttribute("href")).toBe(olderIntel);
+    expect(screen.getByText("Intel (1.2.2)")).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Download for Apple Silicon" }),
+    ).toBeTruthy();
+
+    cleanup();
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const saved = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(saved.getAttribute("href")).toBe(olderIntel);
+  });
+
   it("offers no Mac download link when the release has no Mac installer", async () => {
     fetchMock.mockResolvedValueOnce({
       ok: true,
