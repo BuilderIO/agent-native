@@ -66,7 +66,7 @@ export const substance3dDesigner: GuideData = {
         id: "sbs-projects",
         name: "Opening SBS projects",
         values: ["verified", "partial", "missing"],
-        note: "More than half of the shared projects we opened in MaterialCraft gave usable images, while others failed or stalled. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
+        note: "Five of the eight shared projects we opened in MaterialCraft gave usable images. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
           "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
@@ -90,7 +90,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Most of the patterns, noises and finished materials worked in our check, but some gave an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
@@ -296,5 +296,5 @@ export const substance3dDesigner: GuideData = {
   takeaway:
     "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
   method:
-    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac. The other four rows come from its makers’ documentation and source code. We also opened eight shared Designer projects in MaterialCraft: five gave usable images, two stopped with an error and one didn’t finish. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
+    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
 };
