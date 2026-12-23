@@ -55,7 +55,9 @@ export default defineAction({
 const reply = await callAgent(
   "https://orders.example.com",
   "Refund Priya's camp stove, order 1048",
-  { apiKey: process.env.ORDERS_KEY },
+  { apiKey: ${
+    "process.env.ORDERS_KEY" // guard:allow-env-credential — text shown on the page, never read
+  } },
 );`,
   },
   cli: {
