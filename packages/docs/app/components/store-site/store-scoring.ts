@@ -264,6 +264,7 @@ export const rankingFields = ({
 export type OriginalScores = {
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
+  feedbackSource?: string | undefined;
   features: number | null;
   performance: number | null;
   feedback: number | null;
@@ -274,6 +275,7 @@ export type OriginalScores = {
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  sourceNote?: string | undefined;
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
@@ -341,7 +343,11 @@ export function originalValues(
       { value: values[0], gone },
       { value: files, applies: scores?.compares ?? true, standard },
       { value: scores?.performance, gone },
-      { value: scores?.feedback, gap: scores?.feedbackGap },
+      {
+        value: scores?.feedback,
+        gap: scores?.feedbackGap,
+        sourceNote: scores?.feedbackSource,
+      },
       { value: values[3], gone },
     ],
   };
@@ -364,7 +370,11 @@ export function appValues(
       { value: features },
       { value: files, applies: result?.compares ?? true },
       { value: speed },
-      { value: feedback, gap: result?.feedbackGap },
+      {
+        value: feedback,
+        gap: result?.feedbackGap,
+        sourceNote: result?.feedbackSource,
+      },
       { value: project },
     ],
   };
@@ -621,6 +631,7 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   const { pending, name = "" } = product;
   return everyGrade(product).flatMap((item, i) => {
     const reason =
+      item.sourceNote ??
       item.standard ??
       (item.soFar && pending ? pendingText(pending, name) : undefined);
     return shown[i]

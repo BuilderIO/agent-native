@@ -846,3 +846,24 @@ it("scales up icon files that leave space around the picture", () => {
   );
   expect(scales).toEqual(["1.25", ""]);
 });
+
+it("keeps the sole source beside the feedback grade and in Markdown", () => {
+  const feedbackSource = "All 64 reports come from Hacker News.";
+  const product = appGrades(
+    app,
+    "PhotoCraft",
+    { ...full, feedbackSource },
+    undefined,
+    "reports",
+  );
+  const view = render(<GradeTable products={[product]} />);
+  expect(view.getByText(feedbackSource).closest("td")?.textContent).toContain(
+    "51",
+  );
+  expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
+    "- User feedback · C · 51/100. " + feedbackSource,
+  );
+  expect(
+    gradesMarkdown(appValues(guideScore(full)), Array(6).fill(true)).join(" "),
+  ).not.toContain(feedbackSource);
+});
