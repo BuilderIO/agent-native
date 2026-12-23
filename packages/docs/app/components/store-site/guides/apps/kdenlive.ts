@@ -69,7 +69,7 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Some people still lose work.** Crashes come up often in what people write, including about versions from this year. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
-      "**It’s a poor fit for shared projects.** Kdenlive can’t open Premiere Pro projects. We moved one short film out of it and opened that with another editor’s command-line tool. The color changes and the title words didn’t come along.",
+      "**It’s a poor fit for shared projects.** Kdenlive can’t open Premiere Pro projects. Move a project from Kdenlive to FilmCraft, another free editor, and you may lose the color changes and the title words.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac.",
     ],
   },
@@ -84,7 +84,7 @@ export const kdenlive: AppGuide = {
   compatibility: {
     heading:
       "Can I bring my Premiere Pro or Final Cut Pro projects to Kdenlive?",
-    body: "**No, so finish open jobs where they are.** There’s one door between them. Adobe’s pages for plug-in makers say Premiere Pro can save a timeline as OpenTimelineIO, and Kdenlive’s manual says it can open that kind of file. We haven’t tried the two together, so test a short project before you count on it. Kdenlive doesn’t list Final Cut Pro’s XML at all, and we found no way to get a project out of CapCut.\n\n**Going the other way, expect the cuts and not the finish.** We saved a short film from Kdenlive as OpenTimelineIO and opened it with the command-line tool of FilmCraft, another free editor. The clips and music landed in the right places, and the transitions arrived as plain crossfades. The titles came through empty, and Kdenlive had left out the color. For a client, send the finished video as well.",
+    body: "**No, so finish open jobs where they are.** There’s one door between them. Adobe’s pages for plug-in makers say Premiere Pro can save a timeline as OpenTimelineIO, and Kdenlive’s manual says it can open that kind of file. We haven’t tried the two together, so test a short project before you count on it. Kdenlive doesn’t list Final Cut Pro’s XML at all, and we found no way to get a project out of CapCut.\n\n**Going the other way, expect the cuts and not the finish.** We moved one short film from Kdenlive to FilmCraft, another free editor, as OpenTimelineIO. The clips and music landed in the right places, and the transitions arrived as plain crossfades. The titles came through empty, and Kdenlive had left out the color. For a client, send the finished video as well.",
     evidence: {
       label: "How Kdenlive opens and saves timelines",
       href: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",

@@ -22,7 +22,7 @@ export const premierePro: GuideData = {
         id: "exchange",
         name: "Timelines to and from other editors",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Premiere opened a script-made XML file and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft’s command-line tool imported a Kdenlive OpenTimelineIO export. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
+        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft opened one Kdenlive OpenTimelineIO export, but the titles and color were missing. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
         sources: [
           "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
