@@ -317,6 +317,14 @@ async function showControls(p){
     await p.keyboard.press('Escape');
   },20000);
 }
+// Yes or no only: are the session controls open, is the agent picker visible, is a notice up.
+function controls(p){
+  return p.evaluate(panel=>{
+    const part=document.querySelector(panel),seen=q=>[...part?.querySelectorAll(q)??[]].some(el=>el.getClientRects().length>0);
+    return {open:!!part?.querySelector('.chat-viewpane-container.show-session-controls'),picker:seen('.chat-session-target-picker-item'),
+      notice:!!part?.querySelector('.chat-secondary-toolbar :is(.warning,.info,.chat-input-status-container .action-item)')};
+  },editorPanel);
+}
 async function choose(p,s,agents) {
   stage='OPEN_CHAT';
   if(!agents){
@@ -348,8 +356,12 @@ async function choose(p,s,agents) {
   }
   stage='TARGET';
   const picker=p.locator(agents?'.sessions-chat-session-type-picker:visible':editorPanel+' .chat-session-target-picker-item:visible').first();
-  if(!agents&&!await picker.isVisible())await picker.waitFor({timeout:3000}).catch(()=>{});
-  if(!agents&&!await picker.isVisible()&&await p.locator('.monaco-workbench.skin').count())await showControls(p);
+  // Our look also shows the picker while a start-up notice is up and hides it again afterwards, so always open the
+  // controls first. Seeing the picker is not enough.
+  if(!agents&&await p.locator('.monaco-workbench.skin').count()){
+    log('CONTROLS_BEFORE',await controls(p));
+    await showControls(p);
+  }
   await picker.waitFor({timeout:20000});
   const chosen=()=>picker.evaluate(el=>/\bcodex\b/i.test([el.innerText,el.ariaLabel,...[...el.querySelectorAll('[aria-label]')].map(n=>n.ariaLabel)].join(' ')));
   const initialCodex=await chosen();
@@ -791,6 +803,10 @@ async function runWindow(dir,binary,look,window,primary,out){
   } catch {
     record.failed=stage;
     log('CASE_FAILED',{look,window,primary,stage});
+    if(!agents)for(const w of app?.windows()??[]){
+      const seen=await Promise.race([controls(w).catch(()=>{}),wait(3000)]);
+      if(seen)log('CONTROLS_AFTER',seen);
+    }
     // Numbers only.
     try{
       const events=active.events(),count=kind=>events.filter(e=>e.kind===kind).length;

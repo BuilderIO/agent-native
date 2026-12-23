@@ -10250,10 +10250,10 @@ index 0000000000000000000000000000000000000000..f6f205bbeba319ea8765fe0d23f9f956
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/editor.css b/src/vs/workbench/contrib/skin/browser/media/editor.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..a7cab4572e7c1bfc628c645794e49ad76b4548a5
+index 0000000000000000000000000000000000000000..54c67133464450b37ed4cff69f044de36d6456f4
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/editor.css
-@@ -0,0 +1,564 @@
+@@ -0,0 +1,572 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -10337,6 +10337,14 @@ index 0000000000000000000000000000000000000000..a7cab4572e7c1bfc628c645794e49ad7
 +			max-width: calc(100% - 450px);
 +			justify-content: center;
 +			.window-title { font-size: 12px; font-weight: 500; color: var(--skin-icon); }
++		}
++		/* Sign In usually starts where the centered title is. Keep it next to the buttons on the right. */
++		&:has(.center-adjacent-toolbar-container:not(.has-no-actions, .overflowing)) {
++			.titlebar-center { max-width: calc(100% - 620px); }
++			.titlebar-right {
++				> .center-adjacent-toolbar-container { margin: 0 8px 0 auto; }
++				> :is(.update-toolbar-container, .action-toolbar-container) { margin-left: 0; }
++			}
 +		}
 +	}
 +
