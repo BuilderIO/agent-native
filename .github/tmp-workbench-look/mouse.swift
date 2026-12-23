@@ -36,7 +36,8 @@ func doubt(_ screen: Screen, _ r: Request, _ point: CGPoint, _ frame: CGRect) ->
 
 func gesture(_ screen: Screen, _ r: Request) -> [String: Any] {
     let start = r.window.frame
-    var point = CGPoint(x: start.minX + r.x, y: start.minY + r.y)
+    let from = CGPoint(x: start.minX + CGFloat(r.x), y: start.minY + CGFloat(r.y))
+    var point = from
     if let code = doubt(screen, r, point, start) { return ["code": code] }
     guard screen.post(.mouseMoved, point) else { return ["code": "NOT_POSTED"] }
     screen.pause(0.2)
@@ -51,10 +52,15 @@ func gesture(_ screen: Screen, _ r: Request) -> [String: Any] {
             // The window follows the pointer or stays. It must be the same one, still in front, on its way to the goal.
             guard let now = screen.window(r.window.id), now.pid == r.window.pid, now.frame.size == start.size,
                   screen.front.pid == r.window.pid, screen.front.window == r.window.id,
-                  screen.prompts == 0, !screen.stopAsked, screen.hit(point) == r.window.id,
-                  onTheWay(now.frame.minX - start.minX, by.width), onTheWay(now.frame.minY - start.minY, by.height)
+                  screen.prompts == 0, !screen.stopAsked, screen.hit(point) == r.window.id
             else { lost = "LOST_DURING_DRAG"; break }
-            point = CGPoint(x: start.minX + r.x + by.width * Double(step) / 12, y: start.minY + r.y + by.height * Double(step) / 12)
+            let movedX: CGFloat = now.frame.minX - start.minX
+            let movedY: CGFloat = now.frame.minY - start.minY
+            guard onTheWay(movedX, by.width), onTheWay(movedY, by.height) else { lost = "LOST_DURING_DRAG"; break }
+            let part: CGFloat = CGFloat(step) / 12
+            let dx: CGFloat = by.width * part
+            let dy: CGFloat = by.height * part
+            point = CGPoint(x: from.x + dx, y: from.y + dy)
             guard screen.post(.leftMouseDragged, point) else { lost = "NOT_POSTED"; break }
             screen.pause(0.06)
         }
@@ -70,7 +76,7 @@ func gesture(_ screen: Screen, _ r: Request) -> [String: Any] {
     guard screen.front.pid == r.window.pid, screen.front.window == r.window.id else { return ["code": "NOT_IN_FRONT_AFTER"] }
     return ["code": "OK", "movedX": Int(end.frame.minX - start.minX), "movedY": Int(end.frame.minY - start.minY)]
 }
-func onTheWay(_ moved: Double, _ goal: Double) -> Bool { moved * goal >= 0 && abs(moved) <= abs(goal) + 1 }
+func onTheWay(_ moved: CGFloat, _ goal: CGFloat) -> Bool { moved * goal >= 0 && abs(moved) <= abs(goal) + 1 }
 
 var signalled: sig_atomic_t = 0
 
@@ -157,13 +163,20 @@ func selftest() -> Bool {
         set(s)
         let r = gesture(s, Request(window: Window(id: 5, pid: 7, frame: home), x: 100, y: 20, by: drag ? CGSize(width: 60, height: 40) : nil))
         let downs = s.posted.filter { $0 == .leftMouseDown }.count, ups = s.posted.filter { $0 == .leftMouseUp }.count
-        let good = r["code"] as? String == code && s.posted.count == events && downs == ups && downs <= 1
-            && (downs == 0 || s.posted.last == .leftMouseUp)
-            && (moved == nil || moved == [r["movedX"] as? Int ?? -1, r["movedY"] as? Int ?? -1])
+        let got = r["code"] as? String ?? ""
+        let x = r["movedX"] as? Int ?? -1, y = r["movedY"] as? Int ?? -1
+        var good = got == code
+        if s.posted.count != events || downs != ups || downs > 1 { good = false }
+        if downs > 0, s.posted.last != CGEventType.leftMouseUp { good = false }
+        if let moved, moved != [x, y] { good = false }
         if !good { ok = false }
         print("{\"code\":\"MOUSE_SELFTEST\",\"name\":\"\(name)\",\"ok\":\(good)}")
     }
-    let later: (Int, @escaping (StandIn) -> Void) -> (StandIn) -> Void = { n, f in { s in s.change = { if $0.pauses == n { f($0) } } } }
+    func later(_ n: Int, _ f: @escaping (StandIn) -> Void) -> (StandIn) -> Void {
+        return { (s: StandIn) -> Void in
+            s.change = { (now: StandIn) -> Void in if now.pauses == n { f(now) } }
+        }
+    }
     expect("click", "OK", 3, moved: [0, 0]) { _ in }
     expect("click_moves_window", "OK", 3, moved: [3, 0], later(2) { $0.shown?.frame.origin.x = 3 })
     expect("drag", "OK", drag: true, 15, moved: [60, 40]) { $0.follows = true }

@@ -55,6 +55,15 @@ jobs:
         timeout-minutes: 3
         run: node --test --test-reporter=dot "$LOOK/mocks.test.mjs"
 
+      - name: Compile the small helpers and test the mouse with stand-ins
+        timeout-minutes: 5
+        run: |
+          swiftc -O -parse-as-library "$LOOK/record.swift" -o "$RUNNER_TEMP/look-record"
+          swiftc -parse-as-library "$LOOK/inspect.swift" -o "$RUNNER_TEMP/look-inspect"
+          swiftc "$LOOK/screen.swift" -o "$RUNNER_TEMP/screen"
+          swiftc "$LOOK/mouse.swift" -o "$RUNNER_TEMP/look-mouse"
+          "$RUNNER_TEMP/look-mouse" selftest
+
       - name: Build My Code with the mod
         timeout-minutes: 40
         env:
@@ -64,12 +73,7 @@ jobs:
           # Nothing in these two folders is uploaded.
           mkdir -m 700 "$RUNNER_TEMP/local" "$RUNNER_TEMP/local/window" "$RUNNER_TEMP/asks"
           mkdir "$RUNNER_TEMP/publish"
-          swiftc -O -parse-as-library "$LOOK/record.swift" -o "$RUNNER_TEMP/look-record"
-          swiftc -parse-as-library "$LOOK/inspect.swift" -o "$RUNNER_TEMP/look-inspect"
-          swiftc "$LOOK/mouse.swift" -o "$RUNNER_TEMP/look-mouse"
-          swiftc "$LOOK/screen.swift" -o "$RUNNER_TEMP/screen"
           "$RUNNER_TEMP/screen"
-          "$RUNNER_TEMP/look-mouse" selftest
           "$RUNNER_TEMP/look-mouse" allowed
           node "$LOOK/build.mjs" "$RUNNER_TEMP/code" "$PATCH"
 
