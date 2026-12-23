@@ -68,6 +68,7 @@ import {
   benchmarkFields,
   gradesMarkdown,
   gradeText,
+  inTest,
   notCountedText,
   overallValue,
   rankApps,
@@ -837,13 +838,14 @@ function benchmarkPages() {
   const waiting = result.testing.map((row) => ({ ...row, rank: null }));
   const ranking = [...result.ranked, ...waiting].map((row) => {
     const grades = appValues(row);
+    const testing = row.hold === "testing";
     // A row on hold lists only the grades it has.
     const others = gradesMarkdown(
       grades,
       gradeColumns.map(
         (label, i) =>
           i > 0 &&
-          (row.rank === null && result.testing.some(({ id }) => id === row.id)
+          (testing
             ? grades.cells[i - 1]?.value != null
             : fields.includes(label)),
       ),
@@ -854,7 +856,7 @@ function benchmarkPages() {
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + gradeText(overallValue(grades)),
+      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");

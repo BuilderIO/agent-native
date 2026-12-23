@@ -9,8 +9,11 @@ import {
 } from "../../app/lib/timestamp-mapping.js";
 import { readEditsRecord } from "./pending-redactions.js";
 
-export function viewerCopiesEnabled(ownerEmail?: string | null) {
-  const enabled = process.env.CLIPS_VIEWER_COPIES?.trim().toLowerCase();
+function matchesOwner(
+  scope: string | undefined,
+  ownerEmail: string | null | undefined,
+) {
+  const enabled = scope?.trim().toLowerCase();
   return (
     enabled === "1" ||
     Boolean(
@@ -19,13 +22,28 @@ export function viewerCopiesEnabled(ownerEmail?: string | null) {
   );
 }
 
+function viewerScope(ownerEmail: string | null | undefined) {
+  const active = process.env.CLIPS_VIEWER_COPIES;
+  const hold = process.env.CLIPS_VIEWER_COPY_HOLD;
+  if (!ownerEmail?.trim() && (active?.includes("@") || hold?.includes("@")))
+    return "missing";
+  if (matchesOwner(hold, ownerEmail)) return "hold";
+  return matchesOwner(active, ownerEmail) ? "active" : "off";
+}
+
+export function viewerCopiesEnabled(ownerEmail: string | null | undefined) {
+  return viewerScope(ownerEmail) === "active";
+}
+
 export function saveViewerCuts(
   previous: string | null | undefined,
   next: EditsJson,
   ownerEmail: string | null | undefined,
 ) {
-  if (!viewerCopiesEnabled(ownerEmail)) return serializeEdits(next);
-  if (viewerCuts(previous, ownerEmail) === "invalid")
+  const scope = viewerScope(ownerEmail);
+  if (scope === "missing") throw new Error("Recording owner is required.");
+  if (scope === "off") return serializeEdits(next);
+  if (storedCuts(previous, scope === "hold") === "invalid")
     throw new Error("Saved trims could not be read.");
   const before = JSON.stringify(cutRangesOf(parseEdits(previous)));
   const cuts = cutRangesOf(next);
@@ -38,26 +56,20 @@ export function saveViewerCuts(
 
 export function viewerCuts(
   raw: string | null | undefined,
-  ownerEmail?: string | null,
+  ownerEmail: string | null | undefined,
 ) {
-  const rollout = process.env.CLIPS_VIEWER_COPIES?.trim();
-  if (
-    rollout !== "1" &&
-    !(
-      rollout?.includes("@") &&
-      (ownerEmail === undefined || viewerCopiesEnabled(ownerEmail))
-    )
-  )
-    return "original";
+  const scope = viewerScope(ownerEmail);
+  if (scope === "off") return "original";
+  const policy = storedCuts(raw, scope !== "active");
+  return scope !== "active" && policy === "copy" ? "invalid" : policy;
+}
+
+function storedCuts(raw: string | null | undefined, includeAll: boolean) {
+  const checkExisting =
+    includeAll || process.env.CLIPS_RENDER_EXISTING_TRIMS === "1";
   const record = readEditsRecord(raw);
-  if (!record) return "original";
-  if (
-    record.viewerCopyId === undefined &&
-    (process.env.CLIPS_RENDER_EXISTING_TRIMS !== "1" ||
-      !viewerCopiesEnabled(ownerEmail) ||
-      !cutRangesOf(parseEdits(raw)).length)
-  )
-    return "original";
+  if (!record) return checkExisting ? "invalid" : "original";
+  if (!checkExisting && record.viewerCopyId === undefined) return "original";
   if (
     (record.version !== undefined && record.version !== 1) ||
     (record.trims !== undefined &&
@@ -73,7 +85,8 @@ export function viewerCuts(
         )))
   )
     return "invalid";
-  if (record.viewerCopyId === undefined) return "copy";
+  if (record.viewerCopyId === undefined)
+    return cutRangesOf(parseEdits(raw)).length ? "copy" : "original";
   return typeof record.viewerCopyId === "string" &&
     record.viewerCopyId.length > 0 &&
     cutRangesOf(parseEdits(raw)).length
@@ -87,7 +100,8 @@ export async function syncViewerCopy(
   next: string,
   ownerEmail: string | null | undefined,
 ) {
-  if (!viewerCopiesEnabled(ownerEmail)) return;
+  const scope = viewerScope(ownerEmail);
+  if (scope === "off" || scope === "missing") return;
   if (
     readEditsRecord(previous)?.viewerCopyId ===
     readEditsRecord(next)?.viewerCopyId
@@ -95,7 +109,7 @@ export async function syncViewerCopy(
     return;
   if (viewerCuts(next, ownerEmail) === "copy")
     await viewerCopyFor(id, next, ownerEmail);
-  if (viewerCuts(previous, ownerEmail) === "copy") {
+  if (storedCuts(previous, scope === "hold") === "copy") {
     const { discardCopies } = await import("./viewer-copy.js");
     await discardCopies(id, previous);
   }

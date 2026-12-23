@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { expect, it } from "vitest";
 
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
+import { DEFAULT_SOCIAL_IMAGE } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import {
   benchmarkIndex,
@@ -12,13 +13,25 @@ import {
 import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
+// oracle-change: These guides lost their card with its picture, and share the site’s default.
+const withoutCard = [
+  "after-effects",
+  "amplitude",
+  "chatgpt",
+  "gmail",
+  "google-calendar",
+  "google-photos",
+  "loom",
+  "solidworks",
+  "superhuman",
+  "vs-code",
+];
+
+const cardFile = (image: string) =>
+  new URL("../../../public" + new URL(image).pathname, import.meta.url);
 
 function expectSocialCard(image: string) {
-  const path = new URL(image).pathname;
-  const bytes = readFileSync(
-    new URL("../../../public" + path, import.meta.url),
-  );
-  expect(bytes.readUInt16BE(0)).toBe(0xffd8);
+  expect(readFileSync(cardFile(image)).readUInt16BE(0)).toBe(0xffd8);
 }
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
@@ -27,6 +40,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     { slug: undefined, locale: undefined },
     ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
     { slug: "miro", locale: "fr-fr" },
+    ...withoutCard.map((slug) => ({ slug, locale: "fr-fr" })),
   ]) {
     const pathname =
       (locale ? "/" + locale : "") +
@@ -54,9 +68,13 @@ it("shares the right large card without duplicating the root canonical or Open G
     titles.set(pathname, String(documentTitle.title));
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
-    const image =
+    const own =
       site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
-    expectSocialCard(image);
+    const shared = withoutCard.includes(slug ?? "");
+    const image = shared ? DEFAULT_SOCIAL_IMAGE : own;
+    expect(existsSync(cardFile(own))).toBe(!shared);
+    if (!shared) expectSocialCard(own);
+    expect(existsSync(cardFile(image))).toBe(true);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({
@@ -91,11 +109,13 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": "image/jpeg",
+      "og:image:type": shared ? "image/png" : "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
       // oracle-change: The new cards lead with the guide title, including the alternatives index.
-      "og:image:alt": page.title,
+      "og:image:alt": shared
+        ? "Open-source apps you can make your own."
+        : page.title,
       "twitter:card": "summary_large_image",
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),

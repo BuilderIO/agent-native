@@ -3,17 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
-  lead: "ChatGPT is ready the moment you open it, and every word you type goes to OpenAI. Open WebUI gives you much the same chat window, except you choose the model and can keep the whole conversation on your own computer. The question is how much setup that freedom is worth to you.",
+  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** lets you choose which model answers, including one that runs on your own computer.",
   overview:
-    "The chat window will feel familiar. **Open WebUI gets interesting when you ask two models the same question.** Their answers appear side by side, and you can carry on with the one you prefer.",
+    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting those up and shows how to **compare two models’ answers** side by side.",
   original: {
     intro:
-      "ChatGPT is OpenAI’s own assistant, and the only one here where a strong model, web search, voice and image making all work with no setup.",
+      "ChatGPT is OpenAI’s hosted assistant. You can start with a question, a photo or a voice message.",
     slides: [
       {
         src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
         alt: "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English",
-        caption: "ChatGPT reads a photo of a menu and translates it.",
+        caption: "ChatGPT translates a photo of a Spanish menu into English.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1125,
@@ -21,7 +21,8 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-images.webp",
         alt: "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request",
-        caption: "ChatGPT makes a picture from a short request, then another.",
+        caption:
+          "ChatGPT generates an alien landscape, then a beach when asked to return to Earth.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1463,
@@ -29,14 +30,14 @@ export const chatgptAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "ChatGPT is a text box that takes almost anything: a question, a photo, a spreadsheet, or just your voice. You don’t choose a server or install a model. That ease is why people stay, even as coding and agent tools crowd the same window.",
+        "OpenAI supplies the model and runs it for you. Its examples show how a photo of a menu can turn into a translation, or a few words into a picture.",
       good: [
-        "**There’s nothing to set up.** Open it and ask. You can even search the web before you’ve signed in.",
-        "**It can do the sums, not only talk about them.** Upload a spreadsheet and it writes and runs Python code, then gives you a chart you can point at to read each value.",
+        "**You can search before you sign in.** OpenAI says you can ask ChatGPT to look something up on the web without an account.",
+        "**You can explore a spreadsheet.** OpenAI’s guide shows how ChatGPT runs Python on your data. On the web, you can point to a spot on an interactive chart to see the value.",
         "**It’s a patient teacher.** One person uploads research papers a little beyond them, asks questions until it makes sense, then has ChatGPT set a quiz.",
       ],
       bad: [
-        "**Your chats teach it unless you object.** On personal plans that’s on from the start. Turn off “Improve the model for everyone” and you still keep your history.",
+        "**OpenAI can use your chats for training.** OpenAI says this setting starts out on for personal plans. Turn off “Improve the model for everyone” to opt out and keep your history.",
         "**Finding an old chat can be work.** One person calls the sidebar a jungle, with ordinary chats, work and code all kept in different places.",
         "**The web version can be glitchy.** One person describes the page jumping to the top when they tap the message box, and letters that appear a second or more after they’re typed.",
       ],
@@ -104,43 +105,20 @@ export const chatgptAlternatives: AlternativesGuide = {
   apps: {
     "open-webui": {
       intro:
-        "Open WebUI is a chat app you run yourself. It connects to almost any model, including ones that never leave your computer.",
-      slides: [
-        {
-          src: "/store-preview/guides/chatgpt/open-webui-picture.webp",
-          alt: "Open WebUI with a written label about the Carina Nebula and a table of three things to look for",
-          caption: "Open WebUI writes a label and a table about a photo.",
-        },
-        {
-          src: "/store-preview/guides/chatgpt/open-webui-rewrite.webp",
-          alt: "Open WebUI with a short museum label about the Webb telescope and an open menu offering Try Again, Add Details and More Concise",
-          caption:
-            "Open WebUI can redo a reply with more detail, fewer words or your own instruction.",
-        },
-        {
-          src: "/store-preview/guides/chatgpt/open-webui-versions.webp",
-          alt: "Open WebUI showing the second of two versions of a museum label, with arrows beside the count",
-          caption:
-            "Open WebUI keeps every version of a reply, and the arrows move between them.",
-        },
-        {
-          src: "/store-preview/guides/chatgpt/open-webui-import.webp",
-          alt: "Open WebUI’s Data Controls page with the message Successfully imported 3 chats",
-          caption: "Open WebUI can bring in chats you export from ChatGPT.",
-        },
-      ],
+        "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
+      slides: [],
       review: {
         intro:
-          "Open WebUI looks so much like ChatGPT that you may forget which one you’re in. Then you open the model list and find whatever you put there: a small model on your laptop, Claude, Gemini, or several answering the same question. You’re also the one who keeps it running.",
+          "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",
         good: [
-          "**You can ask two models at once.** Their answers appear side by side, and you carry on from the one you prefer.",
+          "**You can get a second opinion.** Open WebUI’s guide shows two models answering the same question side by side.",
           "**The family can share it.** One parent runs it on a home server, and their teenager has a separate account that stays on the home network.",
-          "**An old chat can feed a new one.** Attach last week’s conversation and the model reads all of it, so you don’t explain everything twice.",
+          "**You can pick up an old conversation.** The chat guide shows how to attach last week’s chat to a new one so you don’t have to explain everything twice.",
         ],
         bad: [
-          "**It can’t answer anything until you add a model.** Download one, or paste in a key from an AI company. The model in our pictures was a 7.6 GB download.",
+          "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one.",
           "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
-          "**You’re the help desk.** When something’s missing, you go looking through the settings. If the web search switch isn’t there, for example, it can have three different causes.",
+          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native Store edition leaves that out.",
         ],
         quotes: [
           {
@@ -171,7 +149,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can whoever runs Open WebUI read your chats?",
-            a: "Yes. An admin can open other people’s chats unless that’s switched off for everyone. Even then, someone who can get into the database can still read them. If you’re setting it up for family or colleagues, tell them first.",
+            a: "Yes. Open WebUI’s documentation says an admin can open other people’s chats unless that option is turned off for everyone. Someone with database access can still read them. Tell people before they start using a shared copy.",
             sources: [
               [
                 "Open WebUI’s roles",
@@ -181,7 +159,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you talk to Open WebUI from your phone?",
-            a: "It depends on the address. Browsers only allow the microphone on an https address or on the computer running Open WebUI itself. Set up a secure address and it should ask for permission.",
+            a: "Yes, if your phone can reach the computer running Open WebUI. Use an HTTPS address so the browser can ask for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",

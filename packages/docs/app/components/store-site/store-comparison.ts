@@ -1,6 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, withoutPictures } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
@@ -14,7 +14,8 @@ import {
 import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
-import { listingCopy, listingText } from "./store-listing-copy";
+import { notPlainlyOpenSource } from "./store-license";
+import { listingCopy, listingText, screenshotAlt } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { featuredMods, modsForApp } from "./store-mods-data";
@@ -32,8 +33,7 @@ export const modGuide = {
   example: "For example, try",
 };
 
-// Their source isn't public, so translated titles can't call them open source.
-export const withoutPublicSource = new Set(["mail", "calendar"]);
+export { notPlainlyOpenSource };
 
 export function guideTitle(
   guide: Comparison,
@@ -76,10 +76,13 @@ export function comparisonPage(
         guide,
         primary && listed.length === 1
           ? locale === "en-US"
-            ? primary.name + ", a free, open-source alternative to {{product}}"
+            ? primary.name +
+              (notPlainlyOpenSource.has(primary.id)
+                ? ", a free alternative to {{product}}"
+                : ", a free, open-source alternative to {{product}}")
             : primary.name +
               " · " +
-              (withoutPublicSource.has(primary.id)
+              (notPlainlyOpenSource.has(primary.id)
                 ? "{{product}}"
                 : store.freeAlternative)
           : copy.title,
@@ -134,7 +137,8 @@ export function comparisonPage(
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:
-          appScreenshots(app)[0]?.src ?? "/store-preview/icons/" + app.icon,
+          (withoutPictures(app.id) ? undefined : appScreenshots(app)[0]?.src) ??
+          "/store-preview/icons/" + app.icon,
         source: app.source,
       }))
     : alternatives.map((entry) => ({
@@ -150,6 +154,11 @@ export function comparisonPage(
         source: "",
       }));
   const description = introduction.replaceAll("**", "");
+  const shot = withoutPictures((primary ?? cover.cover).id)
+    ? undefined
+    : (choice?.artwork ??
+      appScreenshots(primary ?? cover.cover).at(0) ??
+      cover.shot);
   return {
     title,
     description,
@@ -170,11 +179,12 @@ export function comparisonPage(
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
     primaryId: primary?.id,
-    shot:
-      choice?.artwork ??
-      appScreenshots(primary ?? cover.cover).at(0) ??
-      cover.shot,
-    imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
+    /** Unset when the first app has no picture we may show. */
+    shot,
+    imageAlt:
+      decision?.alt ??
+      (shot && screenshotAlt(shot.src, store)) ??
+      (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,
   };
