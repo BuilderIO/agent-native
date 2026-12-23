@@ -1177,7 +1177,19 @@ export default defineAction({
       },
     });
     guard.requireKey();
-    if (args.ops !== undefined && !guard.expectedUpdatedAt) {
+    // An authorized receipt answers an already committed write, even when
+    // the original indexed edit predates the revision requirement.
+    const unfencedOps = args.ops !== undefined && !guard.expectedUpdatedAt;
+    if (!unfencedOps) guard.requireFence();
+    // Rechecked before a replay after a failed write, so it reads fresh: a
+    // dashboard the caller can no longer see is not a create.
+    const replayed = await guard.preflight(async () => {
+      if (external || unfencedOps || (await isDashboardIdTaken(dashboardId))) {
+        await requireDashboardAccess(dashboardId, ctx, "editor");
+      }
+    });
+    if (replayed) return { id: dashboardId, dashboardId, ...replayed };
+    if (unfencedOps) {
       fail(
         "`ops` edit panels by array index, which shifts when the dashboard changes, so every `ops` call requires expectedUpdatedAt and this call was refused before saving. " +
           "Use `mutate-dashboard` for existing dashboard edits: its typed operations and `code` address panels by stable id. " +
@@ -1185,15 +1197,6 @@ export default defineAction({
         { errorCode: "expected_updated_at_required", statusCode: 400 },
       );
     }
-    guard.requireFence();
-    // Rechecked before a replay after a failed write, so it reads fresh: a
-    // dashboard the caller can no longer see is not a create.
-    const replayed = await guard.preflight(async () => {
-      if (external || (await isDashboardIdTaken(dashboardId))) {
-        await requireDashboardAccess(dashboardId, ctx, "editor");
-      }
-    });
-    if (replayed) return { id: dashboardId, dashboardId, ...replayed };
     const replayedResult = (replay: WriteReplay) => ({
       id: dashboardId,
       dashboardId,
