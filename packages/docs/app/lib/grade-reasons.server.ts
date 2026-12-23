@@ -97,6 +97,11 @@ export const gradeReasons: Partial<
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
@@ -383,6 +388,11 @@ export const gradeReasons: Partial<
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -395,6 +405,11 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -741,15 +756,37 @@ export const gradeReasons: Partial<
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
         status: "Too few reports",
+      },
+    },
+    Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
   },
@@ -1783,10 +1820,22 @@ export const gradeReasons: Partial<
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
         status: "Too few reports",
+      },
+    },
+    Kdenlive: {
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Premiere Pro": {
@@ -2746,6 +2795,11 @@ export const gradeReasons: Partial<
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
@@ -2826,6 +2880,11 @@ export const gradeReasons: Partial<
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3038,6 +3097,13 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
+    Kdenlive: {
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+    },
     "Premiere Pro": {
       Development: {
         sentence:
