@@ -82,7 +82,7 @@ export const typora: GuideData = {
           "https://github.com/Zettlr/Zettlr/blob/v4.11.1/forge.config.js",
         ],
         note: "A Mac’s own command-line check passed Typora and Zettlr and rejected MarkText. MarkText’s maker tells you to run a Terminal command before you open it.",
-        tested: [0, 2],
+        tested: [0, 1, 2],
       },
       {
         id: "format-in-place",
