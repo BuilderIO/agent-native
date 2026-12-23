@@ -49,7 +49,7 @@ assert.isDefined(app);
 
 const full: RankingRows[number] = {
   ...row,
-  reasons: undefined,
+  reasons: {},
   performance: 83,
   feedback: 51,
 };
@@ -744,14 +744,15 @@ it("explains every missing guide and review grade and clears the reason when a g
           .map((row) => appValues(guideScore(row))),
       ]) {
         for (const cell of [overallValue(product), ...product.cells]) {
-          if (cell.gap === "split" && cell.count) {
-            expect(cell.reason).toBeUndefined();
-            expect(gradeText(cell)).toBe(countText(cell.count));
-          } else if (cell.value == null) {
-            expect(cell.reason?.status).toBeTruthy();
-            if (cell.reason?.sentence)
-              expect(cell.reason.sentence).toMatch(/\.$/);
-          } else expect(cell.reason).toBeUndefined();
+          const split = cell.gap === "split" && cell.count;
+          const needsReason = cell.value == null && !split;
+          expect(cell.reason !== undefined).toBe(needsReason);
+          expect(Boolean(cell.reason?.status)).toBe(needsReason);
+          expect(
+            cell.reason?.sentence === undefined ||
+              cell.reason.sentence.endsWith("."),
+          ).toBe(true);
+          expect(!split || gradeText(cell) === countText(split)).toBe(true);
         }
       }
     }
