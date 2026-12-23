@@ -43,13 +43,13 @@ export const photoshop: OriginalGuide = {
   guideLink: "Compare free Photoshop alternatives",
   performance: {
     summary:
-      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor needed just over a second.",
+      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor 1.9.5 needed just over a second.",
     scope:
-      "Graded on opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
+      "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
     method:
-      "The grade covers opening, PNG export, saving a PSD and blur. Every editor needs all four, so Compositor isn’t graded until we time it on saving and blur. For each task we divide the editor’s median time by the fastest median. We combine those ratios with a geometric mean, and the score is 100 divided by that. Launch and layer shortcuts carry no weight. Each small chart compares speed within one task.",
+      "We haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We’ll grade it once we’ve timed the same four tasks in Photoshop, PhotoCraft and Compositor, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
+      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
     evidence: "Test files and measurements",
     extraEvidence: "Layer shortcut tests",
     shortLabels: {
@@ -116,7 +116,7 @@ export const photoshop: OriginalGuide = {
       result:
         "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon on this poster, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO.",
       advice:
-        "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor turned it into an image, missing letter and all.",
+        "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all.",
       original: {
         src: "/store-preview/samples/psd/riviera-nice.webp",
         alt: "Riviera travel poster with NICE above the date, below the hills and setting sun",

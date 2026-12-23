@@ -62,6 +62,7 @@ describe("buildStepFailureReport", () => {
       "build-step",
       "deploy-build",
       "signal",
+      "SIGKILL",
     ]);
     expect(failed.fingerprint).toEqual([
       "build-step",

@@ -282,7 +282,7 @@ export const tldraw: GuideData = {
     {
       name: "tldraw",
       love: "**People like how quickly they can start drawing in tldraw**, and how well it works with a pen. Some recent fans draw alongside coding agents.",
-      miss: "**Finding and keeping old work is a sore spot.** Some people lost boards, including one who had just made an account. Many of the complaints date from tldraw’s launch.",
+      miss: "**Finding and keeping old work is a sore spot.** Some people lost boards, including one who had just made an account.",
       quotes: [
         {
           text: "It has a nice nearly-hand-drawn feel that's casual and approachable for these kinds of sketches.",

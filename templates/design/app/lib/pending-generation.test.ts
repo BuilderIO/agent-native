@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 
 import {
+  clearPendingGeneration,
   failPendingGenerationForMissingImagePayload,
   generationOutputFiles,
   hasPendingGenerationOutput,
@@ -19,6 +20,32 @@ import {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("a request too large for session storage", () => {
+  it("stays available to the editor until it is cleared", () => {
+    vi.stubGlobal("window", {
+      sessionStorage: {
+        getItem: () => null,
+        setItem: () => {
+          throw new DOMException("full", "QuotaExceededError");
+        },
+        removeItem: () => {},
+      },
+    });
+
+    writePendingGeneration("design-large", {
+      prompt: "Use the attached context.",
+      templateId: "template-1",
+    });
+    expect(readPendingGeneration("design-large")).toMatchObject({
+      prompt: "Use the attached context.",
+      templateId: "template-1",
+    });
+
+    clearPendingGeneration("design-large");
+    expect(readPendingGeneration("design-large")).toBeNull();
+  });
 });
 
 describe("missing image payload cleanup", () => {

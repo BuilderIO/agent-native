@@ -10,7 +10,7 @@ These observations describe the tasks we checked. See the [shared grading rules]
 
 - **Interface.** We could locate layers, blend modes and Curves in both editors. The screenshots show how the controls differ. We did not measure how quickly new users could learn them.
 - **Features.** Layer masks, Curves and a Gaussian Blur worked in our examples. Unsupported action steps and missing Photoshop panels can rule out a switch for an automated workflow.
-- **PSD fidelity.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
+- **PSD fidelity.** In the Mac app, 17 of the 22 files we could compare looked right and still looked right in Photoshop after saving. Twelve of them matched exactly. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/mac-apps/README.md).
 - **Large-file edit.** Both editors inverted the top layer of the [same 11-layer PSD](psd-import/workflow/README.md) and saved a full-resolution PNG. The two exports differed by at most two levels per color channel. We excluded the timings because we ran Photoshop on the Mac desktop and PhotoCraft in Chromium.
 
 [Community sentiment](community/december/README.md#reading-the-pooled-counts) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.

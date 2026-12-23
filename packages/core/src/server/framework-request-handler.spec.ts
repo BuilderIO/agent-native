@@ -348,7 +348,7 @@ describe("framework request handler", () => {
       throw createError({
         statusCode: 403,
         statusMessage: "Use Builder.io or a provider API key before chatting.",
-        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
       });
     });
 
@@ -364,6 +364,7 @@ describe("framework request handler", () => {
     expect(result).toEqual({
       error: "Use Builder.io or a provider API key before chatting.",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+      state: "missing",
     });
     expect(event.res.status).toBe(403);
   });
@@ -1447,7 +1448,7 @@ describe("framework request handler", () => {
     await expect(pending).resolves.toEqual({ ok: true });
   });
 
-  it("keeps any request open until pending plugin init settles", async () => {
+  it("keeps the request open without awaiting A2A plugin initialization", async () => {
     const requestHooks: Array<(event: any) => unknown> = [];
     const nitroApp = {
       ...createNitroApp(),
@@ -1462,7 +1463,7 @@ describe("framework request handler", () => {
       release = resolve;
     });
     trackPluginInit(nitroApp, ready, {
-      paths: ["/_agent-native/agent-chat"],
+      paths: ["/_agent-native/a2a"],
     });
 
     const requestFor = (pathname: string) => {
@@ -1479,18 +1480,29 @@ describe("framework request handler", () => {
       for (const hook of requestHooks) await hook(event);
     };
 
-    const pageLoad = requestFor("/");
-    await runRequestHooks(pageLoad);
-    expect(pageLoad.req.waitUntil).toHaveBeenCalledTimes(1);
-    let held = true;
-    void pageLoad.req.waitUntil.mock.calls[0]![0].then(() => {
-      held = false;
+    vi.useFakeTimers();
+    const pageLoad = requestFor("/_agent-native/a2a");
+    let hookSettled = false;
+    const requestHook = runRequestHooks(pageLoad).then(() => {
+      hookSettled = true;
     });
-    await Promise.resolve();
-    expect(held).toBe(true);
-
-    release();
-    await vi.waitFor(() => expect(held).toBe(false));
+    try {
+      await vi.advanceTimersByTimeAsync(0);
+      expect(hookSettled).toBe(true);
+      expect(pageLoad.req.waitUntil).toHaveBeenCalledTimes(1);
+      let held = true;
+      const pending = pageLoad.req.waitUntil.mock.calls.at(0);
+      if (!pending) throw new Error("Missing plugin initialization promise");
+      void pending[0].then(() => {
+        held = false;
+      });
+      await Promise.resolve();
+      expect(held).toBe(true);
+    } finally {
+      release();
+      await requestHook;
+      vi.useRealTimers();
+    }
 
     const later = requestFor("/");
     await runRequestHooks(later);

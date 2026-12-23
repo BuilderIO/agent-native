@@ -8,12 +8,13 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { oauthRedirectUri } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
 import { actionErrorMessage } from "@agent-native/core/client/use-action";
 import { surfaceMutationError } from "@agent-native/core/client/write-failure";
-import { docsUrl } from "@agent-native/core/shared";
+import { ATTACHMENT_ONLY_MESSAGE, docsUrl } from "@agent-native/core/shared";
 import { preparePromptComposerAgentHandoff } from "@agent-native/toolkit/app/chat";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
 import {
@@ -1286,6 +1287,7 @@ function DataSourceDetail({
   onSaved: () => void;
 }) {
   const t = useT();
+  const desktopHostChat = useHostChat() === "desktop";
   const [currentStep, setCurrentStep] = useState(0);
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
   const [showLocalCredentials, setShowLocalCredentials] = useState(false);
@@ -1345,7 +1347,7 @@ function DataSourceDetail({
 
   return (
     <div className="space-y-4">
-      {focused && ready && showAskContinuation && (
+      {focused && ready && showAskContinuation && !desktopHostChat && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-emerald-500/10 p-3">
           <span className="flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <IconCheck className="h-3.5 w-3.5" />
@@ -1603,7 +1605,9 @@ function AddDataSourceCTA() {
     options: PromptComposerSubmitOptions,
   ) {
     const trimmed = text.trim();
-    if (!trimmed || isGenerating) return;
+    const message =
+      trimmed || (files.length > 0 ? ATTACHMENT_ONLY_MESSAGE : "");
+    if (!message || isGenerating) return;
     const handoff = await preparePromptComposerAgentHandoff(
       files,
       options,
@@ -1615,7 +1619,7 @@ function AddDataSourceCTA() {
       model: options.model,
       engine: options.engine,
       effort: options.effort,
-      message: trimmed,
+      message,
       context:
         "The user wants to add a new data source integration to the analytics app. " +
         "Help them add the integration by: creating a new entry in app/lib/data-sources.ts with the source metadata, " +
@@ -1657,6 +1661,7 @@ function AddDataSourceCTA() {
         </p>
         <PromptComposer
           contextMenuItems={contextMenuItems}
+          inlineTextAttachments={false}
           autoFocus
           requireAgentEngine
           disabled={isGenerating}

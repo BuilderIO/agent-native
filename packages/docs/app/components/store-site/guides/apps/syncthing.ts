@@ -99,12 +99,15 @@ export const syncthing: AppGuide = {
   takeaway:
     "Switch if you have two or more computers of your own, one can stay on, and you’d rather not pay to store files you already own. **For that job it’s excellent.**\n\nStay with Dropbox if you send links to clients, open files on borrowed computers, or want rescue from mistakes without setting anything up.\n\nBefore you rely on it, turn on file versioning for every folder and set up a separate backup. Syncthing’s own makers say it isn’t a backup.",
   feedback:
-    "Syncthing’s grades cover features, user reports and development. We couldn’t compare its speed with Dropbox, so there’s no overall grade.",
+    "Syncthing’s grades cover features, user reports and development. We couldn’t compare its speed with Dropbox.",
   original: "dropbox",
   studies: {},
   method: [
     [
       "Last updated December 2026. We used Syncthing 2.2 as three separate devices on one Mac, and stopped one of them to stand in for a sleeping laptop. We haven’t used Dropbox, and we didn’t try phones or relays. Those answers come from each maker’s documentation.",
+    ],
+    [
+      "Compatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
     ],
   ],
   stories: [

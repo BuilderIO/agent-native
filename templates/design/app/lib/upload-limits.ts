@@ -7,4 +7,8 @@ export const MAX_TOTAL_IMAGE_ATTACHMENT_BYTES = 100 * 1024 * 1024;
 export const MAX_TOTAL_IMAGE_ATTACHMENT_MB =
   MAX_TOTAL_IMAGE_ATTACHMENT_BYTES / 1024 / 1024;
 
-export { MAX_UPLOAD_FILES_PER_REQUEST } from "../../shared/upload-limits";
+export {
+  capExtractedUploadText,
+  MAX_TOTAL_EXTRACTED_TEXT_CHARS,
+  MAX_UPLOAD_FILES_PER_REQUEST,
+} from "../../shared/upload-limits";

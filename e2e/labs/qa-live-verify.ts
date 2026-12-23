@@ -30,7 +30,6 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
 import {
   runStep,
   signInThroughUi,
@@ -43,12 +42,12 @@ import {
   planSnippetsLab,
 } from "./qa-mail-snippets-lab.ts";
 import {
+  assertContentQaReady,
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
-  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
-import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import { qaAppUrl, validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
@@ -632,6 +631,7 @@ async function main() {
   let failure: string | undefined;
   let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
+  let contentReady = !(readOnlyMode && target.app === "content-2");
   const cleanups: (() => Promise<void>)[] = [];
   try {
     const signIn = emailLinkMode ? signInWithQaEmailLink : await legacySignIn();
@@ -732,18 +732,32 @@ async function main() {
       });
     }
     await timed("open app", async () => {
-      const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
-      await page.goto(
-        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, route) : route}`,
-        {
-          waitUntil: "domcontentloaded",
-          timeout: 60_000,
-        },
-      );
+      await page.goto(qaAppUrl(appBase, target, target.path), {
+        waitUntil: "domcontentloaded",
+        timeout: 60_000,
+      });
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
+    if (!contentReady) {
+      await timed("check Content-2 workspace readiness", async () => {
+        const status = await inPage<{ firstRun?: unknown }>(
+          page,
+          "GET",
+          appBase + "/_agent-native/onboarding/first-run/status",
+        );
+        const setupDialogVisible = await page
+          .getByRole("dialog", { name: "Set up your workspace" })
+          .isVisible();
+        assertContentQaReady(
+          status.status,
+          status.json?.firstRun,
+          setupDialogVisible,
+        );
+      });
+      contentReady = true;
+    }
     if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
       await timed("prepare Calendar-2 QA calendar", async () => {
         const settings = await callAction<{
@@ -856,7 +870,7 @@ async function main() {
           ? formatQaSetupFailure(setupStage, err)
           : detail;
     const page = activePage;
-    if (page && (!emailLinkMode || identityVerified))
+    if (page && contentReady && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
       });

@@ -104,6 +104,11 @@ Copyright 2025-2026 OpenCut
 https://github.com/OpenCut-app/opencut-classic/blob/cf5e79e919144200294fb9fed22a222592a0aeea/apps/web/public/icons/android-icon-192x192.png
 https://opencut.app/projects with an original title card on the timeline
 
+marktext.png
+Copyright (c) 2017-present Luo Ran
+Copyright (c) 2018-present MarkText Contributors
+https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/build/icons/256x256/marktext.png
+
 MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -126,3 +131,9 @@ SOFTWARE.
 
 For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
 marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see “Store screenshots and app icons” for sources and license terms. The Syncthing icon is original Agent-Native artwork.
+
+zettlr.png is not covered by the MIT license above. Zettlr is a registered
+trademark and its icon is all rights reserved. The unmodified icon identifies
+Zettlr in our comparison, which its usage terms allow:
+https://www.zettlr.com/press#usage-rights
+https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png

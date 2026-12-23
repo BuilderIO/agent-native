@@ -2,7 +2,9 @@
 
 We tested Photoshop 2027 28.1.0, [Compositor 1.9.5 build 91](https://github.com/robbietilton/Compositor/releases/tag/v1.9.5) and [PhotoCraft 0.24.6](https://github.com/storytold/photocraft/releases/tag/v0.24.6) on December 22, 2026. All three ran natively on the same M4 Max with 48 GB of memory and macOS 27.2.
 
-The test measures how long an open editor takes to display a selected file. We ran PhotoCraft first, then Photoshop, then Compositor. The file cache was warm. PhotoCraft and Photoshop reported low scratch space. Each fit the picture to its own workspace, at 33.3% in PhotoCraft, 50% in Photoshop and 56.9% in Compositor. These conditions limit what the results tell us about other projects. The file speed grade covers only opening this PSD and writing its PNG. For each task we divide each editor’s median time by the fastest editor’s median time. We divide 100 by the median of those two ratios. Launch includes the Photoshop alert, so it carries no weight. The other tasks compare only two editors and appear separately.
+The test measures how long an open editor takes to display a selected file. We ran PhotoCraft first, then Photoshop, then Compositor. The file cache was warm. PhotoCraft and Photoshop reported low scratch space. Each fit the picture to its own workspace, at 33.3% in PhotoCraft, 50% in Photoshop and 56.9% in Compositor. These conditions limit what the results tell us about other projects.
+
+We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. We’ll replace them with rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
 
 | App        | Warm opens in milliseconds         | Median in milliseconds |
 | ---------- | ---------------------------------- | ---------------------: |

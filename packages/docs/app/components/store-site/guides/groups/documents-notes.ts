@@ -7,14 +7,17 @@ import { onenoteAlternatives } from "../alternatives/onenote";
 import { pitchAlternatives } from "../alternatives/pitch";
 import { powerpointAlternatives } from "../alternatives/powerpoint";
 import { todoistAlternatives } from "../alternatives/todoist";
+import { typoraAlternatives } from "../alternatives/typora";
 import { wordAlternatives } from "../alternatives/word";
 import { appflowy } from "../apps/appflowy";
 import { deckcraft } from "../apps/deckcraft";
 import { memos } from "../apps/memos";
 import { notecraft } from "../apps/notecraft";
+import { onlyoffice } from "../apps/onlyoffice";
 import { openslide } from "../apps/openslide";
 import { pdfcraft } from "../apps/pdfcraft";
 import { posthog } from "../apps/posthog";
+import { stackedit } from "../apps/stackedit";
 import { superProductivity } from "../apps/super-productivity";
 import { wordcraft } from "../apps/wordcraft";
 import { acrobat as acrobatData } from "../comparisons/acrobat";
@@ -26,6 +29,7 @@ import { onenote as onenoteData } from "../comparisons/onenote";
 import { pitch as pitchData } from "../comparisons/pitch";
 import { powerpoint as powerpointData } from "../comparisons/powerpoint";
 import { todoist as todoistData } from "../comparisons/todoist";
+import { typora as typoraData } from "../comparisons/typora";
 import { word as wordData } from "../comparisons/word";
 import { acrobat } from "../originals/acrobat";
 import { amplitude } from "../originals/amplitude";
@@ -36,6 +40,7 @@ import { onenote } from "../originals/onenote";
 import { pitch } from "../originals/pitch";
 import { powerpoint } from "../originals/powerpoint";
 import { todoist } from "../originals/todoist";
+import { typora } from "../originals/typora";
 import { word } from "../originals/word";
 import type { GuideGroup } from "../types";
 
@@ -50,6 +55,7 @@ export const documentsNotes: GuideGroup = {
     pitch,
     powerpoint,
     todoist,
+    typora,
     word,
   ],
   reviews: [
@@ -57,7 +63,9 @@ export const documentsNotes: GuideGroup = {
     memos,
     notecraft,
     superProductivity,
+    stackedit,
     deckcraft,
+    onlyoffice,
     openslide,
     pdfcraft,
     posthog,
@@ -73,6 +81,7 @@ export const documentsNotes: GuideGroup = {
     pitchAlternatives,
     powerpointAlternatives,
     todoistAlternatives,
+    typoraAlternatives,
     wordAlternatives,
   ],
   comparisons: [
@@ -85,6 +94,7 @@ export const documentsNotes: GuideGroup = {
     pitchData,
     powerpointData,
     todoistData,
+    typoraData,
     wordData,
   ],
 };

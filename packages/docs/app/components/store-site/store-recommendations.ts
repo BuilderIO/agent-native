@@ -31,7 +31,7 @@ const recommendations: Record<string, string> = {
   sibelius:
     "MuseScore Studio kept **every transposed note** when we reopened our short score as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
   audition:
-    "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In our test, each channel was 3 dB below the original mono track.",
+    "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In three exports from SoundCraft 0.21.0’s web version, each channel was 3 dB below the original mono track.",
   "after-effects":
     "For MP4 delivery, test a short export first. The **HyperFrames command-line tool** rendered our animated title, but both attempts in the Store editor failed on our Mac. If a client needs to revise keyframes in an AEP file, keep the project in After Effects.",
   "final-cut-pro":
@@ -43,9 +43,9 @@ const recommendations: Record<string, string> = {
   autocad:
     "Use CADCraft when the shop accepts **standalone DXF drawings**. Keep AutoCAD for DWG delivery or for editing a linked electrical plan in place while viewing the floor plan.",
   solidworks:
-    "SolidCraft saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SolidWorks so you can edit their mates. SolidCraft can’t open SLDASM files.",
+    "SolidCraft’s web version saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
-    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. Our brushstroke showed up in base color while metallic and height stayed uniform.",
+    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, our brushstroke showed up in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
     "Use Designer for **SBSAR delivery**. For a fixed surface, try MaterialCraft for Mac. It saved a 16-bit height map in our test. Check every map you need before handing the files to another artist.",
   tldraw:

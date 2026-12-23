@@ -25,7 +25,7 @@ export const appflowyHighlights: ReviewQuote[] = [
   {
     kind: "bad",
     text: "The app really needs to be updated to work on the iPad. Currently it just emulates an iPhone version of the app.",
-    source: "App Store (iPhone and iPad), 2026",
+    source: "App Store (iPhone and iPad), 2025",
     url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
   },
   {

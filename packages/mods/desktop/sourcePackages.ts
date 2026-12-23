@@ -111,11 +111,16 @@ import univerSplitRows from "../../../mods/univer/univer-split-rows/mod.json" wi
 import univerUnpivotColumns from "../../../mods/univer/univer-unpivot-columns/mod.json" with { type: "json" };
 import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compare-gaps/mod.json" with { type: "json" };
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
+import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "vscode-live-component": {
+    manifest: vscodeLiveComponent,
+    patchId: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+  },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,
     patchId: "d25021c5621aaff22dc0de286b1698bb341f28e8896ebe39facbdf298eb93ab8",

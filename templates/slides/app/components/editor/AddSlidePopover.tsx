@@ -32,6 +32,7 @@ import {
 import {
   deleteUploadedPromptFile,
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
@@ -206,12 +207,13 @@ export function AddSlidePopover({
             uploaded = await uploadFiles(files);
           } catch (error) {
             const storageSetupRequired = isStorageSetupRequiredError(error);
+            const storageMessage = promptStorageFailureMessage(error, t);
             if (storageSetupRequired) void storageQuery.refetch();
             toast.error(t("editorSidebar.uploadFailed"), {
               description: formatPromptUploadFailure(
                 error,
-                storageSetupRequired
-                  ? t("home.fileStorageSetupRequired")
+                storageMessage || storageSetupRequired
+                  ? (storageMessage ?? t("home.fileStorageSetupRequired"))
                   : isPromptUploadNetworkError(error)
                     ? t("home.importMenu.networkFailed")
                     : isPromptUploadAuthRequiredError(error)
@@ -329,12 +331,13 @@ export function AddSlidePopover({
       syncFiles(files);
       void uploadFiles(files).catch((error) => {
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("editorSidebar.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)

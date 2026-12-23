@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import decoder from "./compositor/results.json" with { type: "json" };
 import renders from "./handoff/rerender.json" with { type: "json" };
 import saves from "./handoff/results.json" with { type: "json" };
+import macApps from "./mac-apps/results.json" with { type: "json" };
 import metrics from "./metrics.json" with { type: "json" };
 
 const opened = readFileSync("adobe-open.tsv", "utf8").split("\n");
@@ -57,7 +58,8 @@ const rows = metrics.map((sample) => {
   const decoded = decoder.results.find((row) => row.file === file);
   const saved = saves.results.find((row) => row.id === id);
   const rendered = renders.find((row) => row.id === id);
-  assert(decoded && saved && rendered, id);
+  const mac = macApps.find((row) => row.id === id);
+  assert(decoded && saved && rendered && mac, id);
   const excluded =
     depth === 32 ? "32-bit" : id === "artboard" ? "crop mismatch" : "";
   const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = sample;
@@ -90,11 +92,16 @@ const rows = metrics.map((sample) => {
     ...counts,
     saved.opened && saved.marker ? "yes" : "no",
     depth === 32 ? "excluded" : rendered.changedPixels === 0 ? "yes" : "no",
+    ...[mac.photocraft, mac.compositor].flatMap((app) => [
+      app.opened ? "yes" : "no",
+      app.maxDelta ?? "",
+      app.returned ? (app.returned.maxDelta ?? "opened") : "",
+    ]),
     sample.source,
   ].join(",");
 });
 
 console.log(
-  "PSD,Bits per channel,Photoshop opened,PhotoCraft exported,Compositor decoder,Cross-editor pixel test,Total pixels,Any channel difference,Over 8,Over 8 percent,Over 64,Peak difference,Photoshop reopened after blank layer,Photoshop rerender exact,Source",
+  "PSD,Bits per channel,Photoshop opened,PhotoCraft exported,Compositor decoder,Cross-editor pixel test,Total pixels,Any channel difference,Over 8,Over 8 percent,Over 64,Peak difference,Photoshop reopened after blank layer,Photoshop rerender exact,PhotoCraft Mac opened,PhotoCraft Mac peak difference,PhotoCraft Mac returned peak difference,Compositor Mac opened,Compositor Mac peak difference,Compositor Mac returned peak difference,Source",
 );
 console.log(rows.join("\n"));

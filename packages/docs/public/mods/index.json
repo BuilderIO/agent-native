@@ -559,6 +559,14 @@
       "repo": "OpenCut-app/OpenCut"
     },
     {
+      "id": "vscode",
+      "name": "VS Code",
+      "aliases": ["VS Code", "Visual Studio Code"],
+      "repo": "microsoft/vscode",
+      "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+      "recipe": []
+    },
+    {
       "id": "actual-budget",
       "name": "Actual Budget",
       "repo": "actualbudget/actual",
@@ -3127,6 +3135,22 @@
         "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
         "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
         "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
+      }
+    },
+    {
+      "id": "vscode-live-component",
+      "app": "vscode",
+      "title": "Live Component",
+      "summary": "Drag numbers in React code and watch the component change between the lines.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-live-component",
+      "status": "source",
+      "source": {
+        "id": "vscode-live-component",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "da46c270f0fd169707f5d73ef379c7c86680dd803180f39e76e69cb34f17f3bb",
+        "patch": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+        "identity": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa"
       }
     }
   ]

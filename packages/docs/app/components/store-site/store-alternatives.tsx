@@ -20,6 +20,8 @@ import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
   alternativesPath,
+  guideAppNames,
+  guideApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
@@ -29,7 +31,7 @@ import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { desktopSuites } from "./store-comparison-sources";
+import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
   appGroups,
@@ -50,6 +52,7 @@ import {
   DesignSamples,
 } from "./store-editor-timing";
 import { EditorWindows } from "./store-editor-windows";
+import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
@@ -58,7 +61,7 @@ import {
   WorkflowTrial,
   MeasurementsDownload,
 } from "./store-fieldwork";
-import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
+import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { PreviewGrades } from "./store-grade-preview";
@@ -105,13 +108,7 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import {
-  AppIcon,
-  FeatureCard,
-  Shelf,
-  StoreScreenshot,
-  rowGrid,
-} from "./store-tiles";
+import { FeatureCard, Shelf, StoreScreenshot, rowGrid } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -158,7 +155,6 @@ function GuideIcon({ guide }: { guide: Comparison }) {
           "amplitude",
           "superhuman",
         ].includes(guide.slug)));
-  const size = paired ? 29 : 40;
   return (
     <span
       className="relative flex size-11 shrink-0 items-center justify-center"
@@ -166,23 +162,18 @@ function GuideIcon({ guide }: { guide: Comparison }) {
     >
       {paired && (
         <span className="absolute start-0 top-0">
-          <AppIcon app={guide.apps[0]} size={31} />
+          <EvenIcon src={appIcon(guide.cover)} size={31} />
         </span>
       )}
-      <img
-        alt=""
-        loading="lazy"
-        decoding="async"
-        src={`/store-preview/brands/${guide.slug}.png`}
-        width={size}
-        height={size}
+      <span
         className={
-          "rounded-[22%] object-contain " +
-          (paired
-            ? "absolute end-0 bottom-0 shadow-sm ring-2 ring-[var(--b-bg-page)]"
-            : "size-10")
+          paired
+            ? "absolute end-0 bottom-0 rounded-[22%] shadow-sm ring-2 ring-[var(--b-bg-page)]"
+            : undefined
         }
-      />
+      >
+        <EvenIcon src={brandIcon(guide.slug)} size={paired ? 29 : 40} />
+      </span>
     </span>
   );
 }
@@ -192,6 +183,7 @@ const resourceRow =
 export function GuideLinks({ list }: { list: Comparison[] }) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
+  const { locale } = useLocale();
   return (
     <div className={rowGrid}>
       {list.map((guide) => (
@@ -202,7 +194,7 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
               {titleFor(guide)}
             </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
-              {guide.apps.map((app) => app.name).join(", ")}
+              {guideAppNames(guide, locale)}
             </span>
           </span>
           <IconArrowRight
@@ -226,7 +218,7 @@ function GuideCards({
   const path = useStorePath();
   const t = useT();
   const titleFor = useGuideTitle();
-  const promos = list.map((guide) => ({ id: guide.apps[0].id, ...guide }));
+  const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
       {themedTiles(promos).map(({ item, theme }) => (
@@ -247,12 +239,14 @@ function GuideCards({
   );
 }
 
+// A card shows its first Store app, so a guide without one stays in the rows.
+const canFeature = ({ apps, cover }: Comparison) =>
+  apps.length > 0 && canPromote(cover.id);
+
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
   const t = useT();
-  const featured = alternatives
-    .filter((guide) => canPromote(guide.apps[0].id))
-    .slice(0, 2);
+  const featured = alternatives.filter(canFeature).slice(0, 2);
 
   return (
     <>
@@ -269,16 +263,15 @@ function Hub({ page }: { page: Page }) {
       {appGroups.map((group) => {
         const list = alternatives.filter(
           (guide) =>
-            !featured.includes(guide) &&
-            groupForApp(guide.apps[0]) === group.id,
+            !featured.includes(guide) && groupForApp(guide.cover) === group.id,
         );
         // Keep short shelves compact and avoid featuring the same editor twice.
         const cards: Comparison[] = [];
         if (list.length >= 4) {
           for (const entry of list) {
             if (
-              canPromote(entry.apps[0].id) &&
-              !cards.some((card) => card.apps[0] === entry.apps[0])
+              canFeature(entry) &&
+              !cards.some((card) => card.cover === entry.cover)
             )
               cards.push(entry);
             if (cards.length === 2) break;
@@ -318,27 +311,19 @@ function Differences({
             className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
             href={"#option-" + app.id}
           >
-            <AppIcon app={app} size={24} />
+            <EvenIcon src={appIcon(app)} size={24} />
             {name}
             <IconArrowRight size={15} aria-hidden />
           </a>
-        ) : guide?.apps[0]?.name === name ? (
+        ) : guide?.cover.name === name ? (
           <span className="inline-flex items-center gap-2">
-            <AppIcon app={guide.apps[0]} size={24} />
+            <EvenIcon src={appIcon(guide.cover)} size={24} />
             {name}
           </span>
         ) : guide &&
           (guide.name === name || (summary && name === columns[1])) ? (
           <span className="inline-flex items-center gap-2">
-            <img
-              loading="lazy"
-              decoding="async"
-              src={`/store-preview/brands/${guide.slug}.png`}
-              alt=""
-              width={24}
-              height={24}
-              className="rounded-[22%]"
-            />
+            <EvenIcon src={brandIcon(guide.slug)} size={24} />
             {name}
           </span>
         ) : (
@@ -503,6 +488,11 @@ const reading: Partial<Record<string, string[]>> = {
   lucidchart: ["miro", "tldraw"],
   "google-photos": ["lightroom", "photoshop"],
   capcut: ["premiere-pro", "final-cut-pro"],
+  "substance-3d-designer": ["substance-3d-painter", "photoshop"],
+  "substance-3d-painter": ["substance-3d-designer", "photoshop"],
+  autocad: ["solidworks"],
+  solidworks: ["autocad"],
+  omnigraffle: ["lucidchart", "miro"],
   word: ["google-docs", "acrobat"],
   acrobat: ["word"],
 };
@@ -719,12 +709,12 @@ function ComparisonHero({
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
-        icon: "/store-preview/icons/" + app.icon,
+        icon: appIcon(app),
         slide: reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0],
       })),
       {
         name: originalName,
-        icon: "/store-preview/brands/" + slug + ".png",
+        icon: brandIcon(slug),
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
@@ -753,7 +743,7 @@ function ComparisonHero({
         ? [
             {
               name: app.name,
-              icon: "/store-preview/icons/" + app.icon,
+              icon: appIcon(app),
               ...image,
             },
           ]
@@ -763,7 +753,7 @@ function ComparisonHero({
   if (decision) {
     windows.push({
       name: decision.reference.name,
-      icon: "/store-preview/brands/" + slug + ".png",
+      icon: brandIcon(slug),
       shot: decision.editor,
       alt: decision.editor.alt,
     });
@@ -773,7 +763,7 @@ function ComparisonHero({
   if (!decision && reference && reference.width && reference.height) {
     windows.push({
       name: reference.app,
-      icon: "/store-preview/brands/" + slug + ".png",
+      icon: brandIcon(slug),
       shot: {
         src: reference.src,
         width: reference.width,
@@ -795,7 +785,7 @@ export function guideScreens(
     { src: string; alt: string; caption: string }[]
   >();
   const { decision } = page;
-  const primary = apps[0];
+  const primary = apps.at(0);
   const highlight = page.tasks.find(({ mod }) => mod.id === decision?.mod)?.mod;
   const roster =
     page.fieldwork?.grid?.apps ??
@@ -811,7 +801,7 @@ export function guideScreens(
         name === "Microsoft " + product ||
         name === product.replace(/^Microsoft /, "") + " for the web",
     ) ?? name;
-  if (decision) {
+  if (decision && primary) {
     const image =
       highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
     const posterFirst = guide.slug === "photoshop";
@@ -1037,8 +1027,9 @@ function AppSections({
         const item = app && page.items.at(i);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(app?.id) : undefined;
+        const found = english ? reviewFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
+        const about = review?.path ?? (item && path(item.path));
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
@@ -1054,17 +1045,9 @@ function AppSections({
         const label = (
           <>
             {listed ? (
-              <AppIcon app={listed} size={36} />
+              <EvenIcon src={appIcon(listed)} size={36} />
             ) : (
-              <img
-                loading="lazy"
-                decoding="async"
-                width={36}
-                height={36}
-                src={"/store-preview/brands/" + guide.slug + ".png"}
-                alt=""
-                className="size-9 object-contain"
-              />
+              <EvenIcon src={brandIcon(guide.slug)} size={36} />
             )}
             {name}
           </>
@@ -1133,9 +1116,9 @@ function AppSections({
             className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
           >
             <h3 className="m-0 text-2xl font-medium tracking-tight">
-              {item ? (
+              {about ? (
                 <Link
-                  to={review?.path ?? path(item.path)}
+                  to={about}
                   className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
                 >
                   {label}
@@ -1269,12 +1252,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const t = useT();
   const { decision } = page;
 
+  const listed = guideApps(guide, page.locale);
   const primary =
-    guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
-  const apps: Comparison["apps"] = [
-    primary,
-    ...guide.apps.filter((app) => app !== primary),
-  ];
+    listed.find((app) => app.id === page.primaryId) ?? listed.at(0);
+  const apps = primary
+    ? [primary, ...listed.filter((app) => app !== primary)]
+    : [];
   const screens = guideScreens(guide, apps, page);
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
@@ -1283,8 +1266,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
   const extras = hasPrimary ? additional : additional.slice(1);
-  const first = page.items[0];
-  if (!first) throw new Error("Missing comparison items for " + guide.slug);
+  const first = page.items.at(0);
+  if (primary && !first)
+    throw new Error("Missing comparison items for " + guide.slug);
   const verdict =
     page.reading?.takeaway ??
     (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
@@ -1292,9 +1276,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
-  const sharing = decision || desktopEditors ? undefined : words?.compatibility;
+  const psds = decision && guide.slug === "photoshop";
+  const sharing = psds || desktopEditors ? undefined : words?.compatibility;
   const files =
-    decision || sharing
+    psds || sharing
       ? "file-compatibility"
       : desktopEditors
         ? "extension-catalog"
@@ -1303,7 +1288,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     originalGrades(
       guide.name,
       screens.displayName(guide.name),
-      `/store-preview/brands/${guide.slug}.png`,
+      brandIcon(guide.slug),
       page.originalScores,
       "reports-original",
       originalSection(guide, page, screens).length > 0
@@ -1324,12 +1309,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ),
     ),
   ];
+  const { shown } = gradeCoverage(products);
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
   const scoreGrid =
     page.locale === "en-US"
       ? (page.fieldwork?.grid ?? featureReport(guide.slug))
       : undefined;
+  // An app outside the feature table can still have a price, releases and options.
+  const named = [
+    ...(scoreGrid?.apps ?? []),
+    ...products.flatMap(({ id, name }) =>
+      id &&
+      !scores.some((row) => row.id === id) &&
+      !scoreGrid?.apps.includes(name)
+        ? [name]
+        : [],
+    ),
+  ];
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
   const modApps = apps.filter((app) =>
@@ -1344,7 +1341,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         entry !== guide &&
         (neighbors
           ? neighbors.includes(entry.slug)
-          : groupForApp(entry.apps[0]) === groupForApp(primary)) &&
+          : groupForApp(entry.cover) === groupForApp(guide.cover)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
     .slice(0, 3);
@@ -1352,15 +1349,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     <>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
-          <img
-            loading="lazy"
-            decoding="async"
-            src={`/store-preview/brands/${guide.slug}.png`}
-            width={52}
-            height={52}
-            className="size-13 object-contain"
-            alt=""
-          />
+          <EvenIcon src={brandIcon(guide.slug)} size={52} />
           <h1 className={title}>{page.title}</h1>
           <p className={intro}>
             <Highlights
@@ -1374,7 +1363,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               }
             />
           </p>
-          {single && (
+          {single && primary && (
             <div className="flex flex-wrap items-center gap-5 self-start">
               <StoreActions type="app" id={primary.id} />
               {page.locale === "en-US" && primary.source && (
@@ -1399,14 +1388,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {page.locale === "en-US" && (
         <SectionNav
-          apps={products}
+          apps={
+            // The menu shows Overall beside each app, like the table.
+            shown[0]
+              ? products
+              : products.map((product) => ({ ...product, overall: null }))
+          }
           sections={{
             interface: true,
             matrix: true,
             [files ?? "file-compatibility"]: Boolean(files),
             performance: desktopEditors || hasPrimary || Boolean(extra),
             prices: true,
-            development: scoreGrid?.apps.some(development) ?? false,
+            development: Boolean(scoreGrid) && named.some(development),
             customization: true,
             "editor-mods": modApps.length > 0,
           }}
@@ -1451,9 +1445,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {desktopEditors && <ExtensionCatalog />}
 
       {decision && guide.slug === "figma" && <DesignSamples />}
-      {group && guide.slug === "miro" && !guideData(guide.slug) && (
-        <BoardSamples />
-      )}
+      {page.locale === "en-US" && guide.slug === "miro" && <BoardSamples />}
       {page.locale === "en-US" &&
         !decision &&
         !guideData(guide.slug) &&
@@ -1474,8 +1466,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         !(page.locale === "en-US" && guideData(guide.slug)) && (
           <DiagramTrial reverse={page.reverse} />
         )}
-      {decision && guide.slug === "photoshop" && <PsdFidelity />}
-      {decision && guide.slug === "figma" && <DesignFidelity />}
+      {psds && <PsdFidelity />}
       {sharing && <FileCompatibility {...sharing} />}
       {desktopEditors && <EditorTiming />}
       {original?.performance &&
@@ -1551,7 +1542,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   href={"#option-" + app.id}
                   className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
                 >
-                  <AppIcon app={app} size={36} />
+                  <EvenIcon src={appIcon(app)} size={36} />
                   <span className="min-w-0">
                     <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
                       {app.name} ↓
@@ -1565,7 +1556,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </div>
           </section>
         )}
-      {scoreGrid && <Prices names={scoreGrid.apps} plans={original?.plans} />}
+      {scoreGrid && (
+        <Prices
+          names={named.filter(
+            (name) => scoreGrid.apps.includes(name) || prices[name],
+          )}
+          plans={original?.plans}
+        />
+      )}
       {desktop && scoreGrid && (
         <section className="border-t border-[var(--b-border-subtle)] pt-8">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
@@ -1594,10 +1592,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && <Development names={scoreGrid.apps} />}
+      {scoreGrid && <Development names={named} />}
       {scoreGrid && (
         <Customization
-          names={scoreGrid.apps}
+          names={named}
           modLinks={
             new Map(
               modApps.map((app) => [
@@ -1652,7 +1650,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     onClick={() => setModHost(app.id)}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
                   >
-                    <AppIcon app={app} size={22} />
+                    <EvenIcon src={appIcon(app)} size={22} />
                     {app.name}
                   </button>
                 ))}
@@ -1705,7 +1703,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                         alt=""
                       />
                       <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
-                        <AppIcon app={app} size={28} />
+                        <EvenIcon src={appIcon(app)} size={28} />
                       </span>
                     </span>
                     <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
@@ -1770,10 +1768,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {verdict && <Recommendation heading={article.verdict} text={verdict} />}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
-      {!decision && page.choice && (
+      {!decision && page.choice && primary && first && (
         <>
           <Link className={link + " self-start"} to={path(first.path)}>
-            <AppIcon app={primary} size={32} />
+            <EvenIcon src={appIcon(primary)} size={32} />
             {t("store.modDetail.about", { app: primary.name })}
             <IconArrowRight size={15} aria-hidden />
           </Link>
@@ -1787,7 +1785,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             name: titleFor(entry),
             path: entry.path,
             icon: <GuideIcon guide={entry} />,
-            detail: entry.apps.map((app) => app.name).join(", "),
+            detail: guideAppNames(entry, page.locale),
           }))}
         />
       )}

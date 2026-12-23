@@ -116,6 +116,11 @@ export { setActiveOrgId } from "./active-org.js";
 export { invalidateMemberOrgCaches } from "./request-org-cache.js";
 export { isMissingOrganizationTableError } from "./membership.js";
 export {
+  isWorkspaceAccessRecordFailure,
+  workspaceAppAccessFailure,
+  workspaceAccessFailureDiagnostic,
+} from "./workspace-app-access-outcome.js";
+export {
   offboardMember,
   registerOffboardPrepareHook,
 } from "../identity/offboard.js";
@@ -143,6 +148,7 @@ export async function assertIdentityColumnsRegistered(
 export {
   checkWorkspaceAppAccess,
   checkWorkspaceAppAccessFromRows,
+  checkWorkspaceAppAccessFromRowsOutcome,
   claimWorkspaceAppForOrganization,
   isStandaloneDispatchRuntime,
   isWorkspaceAppAccessAllowed,

@@ -20,10 +20,10 @@ export const warp: GuideData = {
         id: "edit-commands",
         name: "Edit a command like text",
         values: ["verified", "partial"],
-        note: "In Ghostty, Option-click moves the cursor within the command.",
+        note: "In Ghostty, a plain click moves the cursor by itself in Fish 4.1 or later and Nushell 0.111 or later. In other shells it depends on Ghostty’s shell integration.",
         sources: [
           "https://docs.warp.dev/terminal/editor/",
-          "https://ghostty.org/docs/features/shell-integration",
+          "https://ghostty.org/docs/install/release-notes/1-3-0",
         ],
       },
       {

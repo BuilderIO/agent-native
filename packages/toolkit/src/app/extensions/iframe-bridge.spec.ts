@@ -100,6 +100,7 @@ describe("extension iframe bridge", () => {
           Cookie: "an_session=secret",
           Host: "internal",
           "X-Forwarded-For": "127.0.0.1",
+          "X-AGENT-Native-FrontEnd": "1",
         },
         body: { ok: true },
       }),

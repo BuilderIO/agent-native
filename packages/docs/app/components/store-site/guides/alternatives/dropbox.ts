@@ -13,11 +13,14 @@ export const dropboxAlternatives: AlternativesGuide = {
     bad: "**You keep paying to keep your space.** The free plan stops at 2 GB and three devices, so a photo library soon needs a subscription. Your files also sit on Dropbox’s servers.",
     slides: [
       {
-        src: "/store-preview/guides/dropbox/dropbox-folder.webp",
-        alt: "Dropbox, its folder in a file window",
+        src: "/store-preview/guides/dropbox/dropbox-files.webp",
+        alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
         caption:
-          "Dropbox, its folder in a file window. Illustration by Dropbox",
-        source: "https://www.dropbox.com/desktop",
+          "Dropbox on the web shows a preview of each file. Picture by Dropbox, with profile photos covered",
+        source:
+          "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
+        width: 1920,
+        height: 1080,
       },
       {
         src: "/store-preview/guides/dropbox/dropbox-online-only.webp",

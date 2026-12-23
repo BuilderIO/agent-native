@@ -14,6 +14,7 @@ import {
   planSnippetsLab,
 } from "./qa-mail-snippets-lab.ts";
 import * as qaReadOnly from "./qa-read-only.ts";
+import { qaAppUrl } from "./qa-shared-target.ts";
 
 const { assertReadOnlyQaTarget, allowsReadOnlyQaRequest } = qaReadOnly;
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
@@ -408,6 +409,36 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
   }
 });
 
+const appBase = "https://labs.agent-native.com/content-2";
+const appUrl = (route: string) =>
+  qaAppUrl(appBase, { app: "content-2" }, route);
+
+await test("QA app URLs do not duplicate an app-prefixed route", () => {
+  const mail = { app: "mail-2", write: "none" };
+  assert.equal(qaAppUrl("/mail-2", mail, "/mail-2/"), "/mail-2/home?sample=1");
+  assert.equal(
+    qaAppUrl("/mail-2", mail, "/mail-2/settings/mail-settings-writing"),
+    "/mail-2/settings/app/drafting",
+  );
+  assert.equal(appUrl("/content-2"), `${appBase}/`);
+  assert.equal(appUrl("/content-2/"), `${appBase}/`);
+  assert.equal(appUrl("/content-2/docs/a?x=1"), `${appBase}/docs/a?x=1`);
+  assert.equal(appUrl("/content-2?screen=a"), `${appBase}/?screen=a`);
+  assert.equal(appUrl("/content-2#top"), `${appBase}/#top`);
+});
+
+await test("QA app URLs leave ordinary app-relative routes unchanged", () => {
+  assert.equal(appUrl("/"), `${appBase}/`);
+  assert.equal(appUrl("/docs"), `${appBase}/docs`);
+  assert.equal(appUrl("docs"), `${appBase}/docs`);
+  assert.equal(appUrl("?screen=a"), `${appBase}/?screen=a`);
+});
+
+await test("QA app URLs do not strip similarly named prefixes", () => {
+  assert.equal(appUrl("/content-20/x"), `${appBase}/content-20/x`);
+  assert.equal(appUrl("/content-2x"), `${appBase}/content-2x`);
+});
+
 const mailOrigin = "https://labs.agent-native.com";
 const mailActionPath = "/mail-2/_agent-native/actions/";
 
@@ -692,4 +723,75 @@ await test("Calendar-2 fixtures prepare every writable QA target", () => {
   assert.equal(shouldPrepareCalendarQaFixture("calendar-2", false), true);
   assert.equal(shouldPrepareCalendarQaFixture("calendar-2", true), false);
   assert.equal(shouldPrepareCalendarQaFixture("forms-2", false), false);
+});
+
+await test("read-only Content needs both a ready status and a hidden setup dialog", () => {
+  const { assertContentQaReady } = qaReadOnly;
+  assert.doesNotThrow(() => assertContentQaReady(200, false, false));
+  assert.throws(
+    () => assertContentQaReady(200, true, false),
+    /workspace setup already complete/,
+  );
+  assert.throws(
+    () => assertContentQaReady(200, false, true),
+    /workspace setup already complete/,
+  );
+  assert.throws(
+    () => assertContentQaReady(200, true, true),
+    /workspace setup already complete/,
+  );
+  assert.throws(
+    () => assertContentQaReady(200, undefined, false),
+    /unreadable/,
+  );
+  assert.throws(() => assertContentQaReady(200, "false", false), /unreadable/);
+  assert.throws(() => assertContentQaReady(503, false, false), /unreadable/);
+});
+
+await test("read-only Content blocks setup and batch POSTs even during sign-in", () => {
+  const origin = "https://qa.example";
+  for (const mount of ["", "/content-2"]) {
+    const base = origin + mount + "/_agent-native/";
+    for (const signingIn of [true, false]) {
+      const allows = (method: string, path: string) =>
+        allowsReadOnlyQaRequest(
+          method,
+          base + path,
+          false,
+          origin,
+          "content-2",
+          signingIn,
+        );
+      for (const path of [
+        "actions/save-content-welcome-profile",
+        "actions/set-content-workspace-purpose",
+        "onboarding/first-run/complete",
+        "actions/get-actions-batch",
+        "actions/create-content-page",
+      ]) {
+        assert.equal(allows("POST", path), false, path);
+      }
+      assert.equal(allows("POST", "auth/login"), signingIn);
+      assert.equal(allows("POST", "auth/ba/sign-in/magic-link"), signingIn);
+      assert.equal(allows("GET", "onboarding/first-run/status"), true);
+      assert.equal(allows("GET", "actions/search-documents"), true);
+      assert.equal(allows("HEAD", "auth/session"), true);
+      assert.equal(allows("OPTIONS", "auth/session"), true);
+    }
+  }
+});
+
+await test("Ask AI is an exact button on Content home only", () => {
+  const base = "https://qa.example/content-2";
+  const selector = 'text="Ask AI"';
+  const resolve = (url: string, app = "content-2", input = selector) =>
+    qaReadOnly.readOnlyQaVisibleSelector(app, url, base, input);
+  assert.equal(resolve(base + "/home?view=1"), 'role=button[name="Ask AI"s]');
+  assert.equal(resolve(base + "/editor"), selector);
+  assert.equal(resolve(base + "/home", "mail-2"), selector);
+  assert.equal(resolve("https://elsewhere.example/content-2/home"), selector);
+  assert.equal(
+    resolve(base + "/home", "content-2", "text=Another"),
+    "text=Another",
+  );
 });
