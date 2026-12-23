@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
@@ -55,8 +56,8 @@ function configure(listen = vi.fn()) {
 }
 
 it("refuses a second server before listening and keeps the first server's address", async () => {
-  const client = new URL("../db/client.ts", import.meta.url);
-  const bridge = new URL("../server/dev-action-bridge.ts", import.meta.url);
+  const source = (file: string) =>
+    pathToFileURL(join(import.meta.dirname, "..", file)).href;
   const child = spawn(
     process.execPath,
     [
@@ -65,8 +66,8 @@ it("refuses a second server before listening and keeps the first server's addres
       "--input-type=module",
       "-e",
       `
-      import { getPgliteClient } from ${JSON.stringify(client.href)};
-      import { writeDevActionDiscoveryFile, hashDatabaseKey } from ${JSON.stringify(bridge.href)};
+      import { getPgliteClient } from ${JSON.stringify(source("db/client.ts"))};
+      import { writeDevActionDiscoveryFile, hashDatabaseKey } from ${JSON.stringify(source("server/dev-action-bridge.ts"))};
       const url = process.env.DATABASE_URL;
       await getPgliteClient(url);
       writeDevActionDiscoveryFile(process.cwd(), "http://localhost:5187", hashDatabaseKey(url));
