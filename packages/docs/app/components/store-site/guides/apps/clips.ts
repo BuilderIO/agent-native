@@ -40,7 +40,7 @@ export const clips: AppGuide = {
   originalLead:
     "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "The idea is the same: record, stop, send a link. Your videos sit in a library, and each has a page with room for comments and reactions.",
+  body: "**The idea is the same: record, stop, send a link.** Your videos sit in a library, and each has a page with room for comments and reactions.",
   result:
     "Agent-Native Clips is free, and trimming, passwords and longer recordings don’t cost extra. **What you may pay for is storage and AI.** You can connect Builder.io, which has a free tier, or storage you already rent.",
   snag: "We couldn’t find a Clips phone app to install. Its website can use your phone’s camera, but can’t record the phone’s screen, so stay with Loom if that’s where you record. **The Linux app also does less than the Mac one.** Rewind, which keeps a private recording of your recent screen, doesn’t work there yet.",
