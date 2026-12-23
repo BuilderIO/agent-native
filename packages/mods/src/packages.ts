@@ -39,7 +39,11 @@ export interface Manifest {
   version: number;
   base: string;
   target?: { repo: string; subdir: string };
-  metadata: { intent: string; checks?: { file: string; includes: string }[] };
+  metadata: {
+    intent: string;
+    requiresDesktopBase?: boolean;
+    checks?: { file: string; includes: string }[];
+  };
 }
 export interface Mod {
   url?: string;

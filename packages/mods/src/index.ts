@@ -523,17 +523,23 @@ async function launchMod(
     mod.identity
       ? m.identity === mod.identity
       : m.digest === summary(mod).digest;
-  const receipt =
-    current &&
-    project(current.root)
-      .status()
-      .mods.find((m) => m.id === mod.manifest.id);
+  const existing = current && project(current.root).status();
+  const receipt = existing?.mods.find((m) => m.id === mod.manifest.id);
   check(
     !receipt || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
+  const desktopBase =
+    !!row && mod.manifest.metadata.requiresDesktopBase === true;
+  if (desktopBase && existing && !receipt) {
+    check(
+      existing.stock === mod.proof?.stock,
+      "This mod needs the pinned base patches. Use --dir <new parent> for a separate install.",
+    );
+  }
   if (plan)
     return {
+      ...(desktopBase && !current ? { recipe: target.recipe } : {}),
       state: "planned",
       app: id,
       repo: target.repo,
@@ -547,7 +553,8 @@ async function launchMod(
       "Installing " + native.name + ". The first build takes several minutes.",
     );
   const app =
-    current ?? (await install(id, data, appHome(dir), false, false, false));
+    current ??
+    (await install(id, data, appHome(dir), false, desktopBase, false));
   check(
     app.launch.length,
     "No known launch command. Inspect the app instructions in " + app.root,

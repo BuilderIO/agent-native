@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-darkroom",
+  "app": "photocraft",
+  "title": "Darkroom Layout",
+  "description": "Fill the window with your photo and keep layers, adjustments and tools floating over the canvas.",
+  "summary": "Edit edge to edge in PhotoCraft.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "requiresDesktopBase": true,
+    "intent": "Add Darkroom to Window > Workspace. Float Layers, color adjustments and a tool rail over the canvas. Switching back to Essentials must preserve the document, selection and undo history."
+  }
+}

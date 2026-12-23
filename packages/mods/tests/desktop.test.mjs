@@ -1,13 +1,35 @@
 import assert from "node:assert/strict";
+import { hash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { createSourceModReader } from "../desktop/SourceModPackage.ts";
+import { packageForPatch } from "../desktop/sourcePackages.ts";
 import { createStoreCatalog } from "../desktop/store/catalog.ts";
 import { createRuntimeMods } from "../desktop/store/runtimeMods.ts";
 import {
   localWebModListings,
   hasLocalWebListings,
 } from "../desktop/store/storeModListings.ts";
+
+test("Desktop resolves existing Darkroom installs and retains the prior patch", () => {
+  const root = "../../mods/photocraft";
+  const current =
+    "0f623def90cec591777470524e8c3c1876a0da2f9cb6178bac42efe303e54729";
+  const prior =
+    "ba3550b99850438fc8c00ebf0ae41ba035b07a67be2d74eff78221f603653e7b";
+  const pkg = packageForPatch("photocraft", current);
+  assert.equal(pkg.id, "photocraft-darkroom");
+  assert.ok(pkg.previousPatchIds.includes(prior));
+  for (const [digest, path] of [
+    [current, "changes.patch"],
+    [prior, `previous/${prior}.patch`],
+  ]) {
+    const patch = readFileSync(`${root}/${pkg.id}/${path}`);
+    assert.equal(hash("sha256", patch), digest);
+    assert.deepEqual(patch, readFileSync(`${root}/reviewed/${digest}.patch`));
+  }
+});
 
 test("the host's path policy applies to every file in a source mod", () => {
   const reader = createSourceModReader({

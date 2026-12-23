@@ -33,6 +33,11 @@ const comparisons: Record<
   string,
   { stock: string; payload: string; recipe: string }
 > = {
+  "0f623def90cec591777470524e8c3c1876a0da2f9cb6178bac42efe303e54729": {
+    recipe: "desktop",
+    stock: "b38d1dd05385ce74188ff96e4e1df1b159658a86",
+    payload: "f2d15fbfbeb9fab4b4ef617ef8dea1fc4c68eb08",
+  },
   "3f4c1876c7ebe6f63b0a53672246f381f2d4c816f47dbef983870aed6e998889": {
     recipe: "desktop",
     stock: "0ba393614836934528b473a2da57bf610c54d2ab",
@@ -56,12 +61,8 @@ const packages = new Map();
 const targets = new Map(nativeApps.map(({ id, base }) => [id, base]));
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   const manifest = read(path + "/mod.json");
-  const {
-    manifest: metadata,
-    patch,
-    videoSize,
-  } = readModPackage(join(root, path));
-  const { app, id, base, version, kind, video } = metadata;
+  const { manifest: info, patch, videoSize } = readModPackage(join(root, path));
+  const { app, id, base, version, kind, video, metadata } = info;
   const slug = slugs[id] ?? id;
   if (
     kind !== "source" ||
@@ -82,7 +83,7 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
     };
   }
   if (!mods.some((m) => m.id === slug)) {
-    const { title, summary } = metadata;
+    const { title, summary } = info;
     extra.push({
       id: slug,
       app,
@@ -94,13 +95,16 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   if (targets.has(app) && targets.get(app) !== base)
     throw Error("Mixed pins for " + app);
   targets.set(app, base);
+  const proof = comparisons[hash(patch)];
+  if (metadata?.requiresDesktopBase && proof?.recipe !== "desktop")
+    throw Error("Missing base recipe comparison for " + path);
   packages.set(slug, {
     id,
     version,
     base,
     manifest: hash(manifest),
     patch: hash(patch),
-    proof: comparisons[hash(patch)],
+    proof,
     identity: hash((app === "t3" ? base : "") + patch),
   });
 }

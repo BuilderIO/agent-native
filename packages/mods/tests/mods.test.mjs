@@ -2108,6 +2108,26 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
   assert.match(run("other", [], 2).error, /Mod targets/);
   assert.equal(run("fixture", ["--plan"]).installed, false);
   assert.equal(existsSync(join(home, ".agent-native/apps/fixture")), false);
+  const recipe =
+    "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-baseline\n+prepared\n";
+  const required = JSON.parse(manifest);
+  required.metadata.requiresDesktopBase = true;
+  const text = JSON.stringify(required);
+  for (const payload of [text, recipe])
+    writeFileSync(join(objects, hash(payload)), payload);
+  const index = join(catalog, "index.json");
+  const original = readFileSync(index);
+  const prepared = JSON.parse(original);
+  prepared.apps[0].recipe = [{ file: "001-base.patch", digest: hash(recipe) }];
+  prepared.mods[0].source.manifest = hash(text);
+  writeFileSync(index, JSON.stringify(prepared));
+  const fresh = run("fixture", ["--dir", join(home, "prepared")]);
+  assert.equal(
+    readFileSync(join(fresh.cwd, "README.md"), "utf8"),
+    "prepared\n",
+  );
+  writeFileSync(index, original);
+
   const first = run("fixture");
   assert.equal(first.state, "closed");
   assert.equal(readFileSync(join(home, "ran"), "utf8"), first.cwd);
@@ -2543,7 +2563,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+test("bundled VS Code, PhotoCraft and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2551,6 +2571,7 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["photocraft", "photocraft-darkroom", "storytold/photocraft"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
@@ -2569,7 +2590,14 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
     assert.equal(plan.repo, repo);
-    assert.equal(plan.recipe, undefined);
+    if (id === "photocraft-darkroom")
+      assert.deepEqual(plan.recipe, [
+        {
+          file: "001-native.patch",
+          digest: hash(readFileSync("../../mods/photocraft/001-native.patch")),
+        },
+      ]);
+    else assert.equal(plan.recipe, undefined);
   }
   assert.equal(existsSync(join(home, ".agent-native/apps")), false);
 });

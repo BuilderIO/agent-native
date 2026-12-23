@@ -1,0 +1,98 @@
+name: Temporary PhotoCraft Darkroom check
+on:
+  push:
+    branches: [steve8708/darkroom-cli-2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darkroom-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/steve8708/darkroom-cli-2'
+    runs-on: macos-15
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-darkroom
+            packages/mods
+            packages/an-mod
+            packages/docs/public/mods
+            mods
+            skills
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Build the CLI snapshot and test packages
+        id: tests
+        working-directory: packages/mods
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          npm install --prefix "$tools" --ignore-scripts --no-fund --no-audit @typescript/typescript6@6.0.2 @types/node@25.9.3 gt-i18n@2.0.0-samsara.15
+          ln -s "$tools/node_modules" node_modules
+          node_modules/.bin/tsc6
+          node scripts/snapshot.ts
+          mkdir -p "$RUNNER_TEMP/evidence"
+          node --test --test-reporter=tap --test-concurrency=1 tests/*.test.mjs > "$RUNNER_TEMP/tests.tap"
+          count=$(awk '/^# pass [0-9]+$/ {print $3}' "$RUNNER_TEMP/tests.tap")
+          [[ "$count" =~ ^[1-9][0-9]*$ ]]
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "Tests passed: $count" > "$RUNNER_TEMP/evidence/tests.txt"
+      - name: Prepare native tools and the credited photograph
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(df -k . | tail -1 | awk '{print $4}')" -ge 10485760
+          rustup toolchain install 1.100.0 --profile minimal
+          if ! command -v ffmpeg >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg; fi
+          mkdir -p "$RUNNER_TEMP/scene" "$RUNNER_TEMP/evidence"
+          curl --fail --retry 3 --max-time 60 'https://images.unsplash.com/photo-1636884285351-0f14627ada21?w=3200&q=93&fm=jpg' -o "$RUNNER_TEMP/scene/Moraine Lake.jpg"
+          echo 'Moraine Lake by Andrew Svk https://unsplash.com/photos/00VPCxkLBbo (Unsplash License https://unsplash.com/license)' > "$RUNNER_TEMP/evidence/CREDITS.txt"
+      - name: Launch through the CLI, capture the window and verify removal
+        id: capture
+        timeout-minutes: 72
+        env:
+          RUSTUP_TOOLCHAIN: "1.100.0"
+          CARGO_BUILD_JOBS: "3"
+          GIT_AUTHOR_NAME: Local Fixture
+          GIT_AUTHOR_EMAIL: fixture@example.invalid
+          GIT_COMMITTER_NAME: Local Fixture
+          GIT_COMMITTER_EMAIL: fixture@example.invalid
+        run: node .github/tmp-darkroom/capture.ts
+      - name: Save window captures and source checks
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: photocraft-darkroom-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Report verified outcomes
+        if: always()
+        env:
+          TESTS: ${{ steps.tests.outcome }}
+          COUNT: ${{ steps.tests.outputs.count }}
+          CAPTURE: ${{ steps.capture.outcome }}
+          UPLOAD: ${{ steps.upload.outcome }}
+        run: |
+          if [[ "$TESTS" == success && "$CAPTURE" == success && "$UPLOAD" == success && "$COUNT" =~ ^[1-9][0-9]*$ ]]; then
+            result="tests passed $COUNT, Cargo build and native launch passed, Color Balance verified, 2 removals passed, 3 stills and 1 clip uploaded"
+          else
+            result="tests $TESTS, native check $CAPTURE, evidence $UPLOAD"
+          fi
+          echo "::notice::Darkroom $GITHUB_SHA — $result"
+          [[ "$TESTS" == success && "$CAPTURE" == success && "$UPLOAD" == success && "$COUNT" =~ ^[1-9][0-9]*$ ]]

@@ -890,7 +890,20 @@
       "title": "Darkroom Layout",
       "summary": "Edit edge to edge in PhotoCraft.",
       "url": "https://www.agent-native.com/apps/mods/photocraft-darkroom/",
-      "status": "desktop"
+      "status": "source",
+      "source": {
+        "id": "photocraft-darkroom",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "3848b1ca6ba095d68d12798b8f63ae5c5271f8026ce6b77f29cf3dd4d0fdafbe",
+        "patch": "0f623def90cec591777470524e8c3c1876a0da2f9cb6178bac42efe303e54729",
+        "proof": {
+          "recipe": "desktop",
+          "stock": "b38d1dd05385ce74188ff96e4e1df1b159658a86",
+          "payload": "f2d15fbfbeb9fab4b4ef617ef8dea1fc4c68eb08"
+        },
+        "identity": "0f623def90cec591777470524e8c3c1876a0da2f9cb6178bac42efe303e54729"
+      }
     },
     {
       "id": "figcraft-original-tabs",

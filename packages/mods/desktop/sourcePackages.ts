@@ -72,6 +72,7 @@ import pdfcraftInterleaveScans from "../../../mods/pdfcraft/pdfcraft-interleave-
 import pdfcraftOcr from "../../../mods/pdfcraft/pdfcraft-ocr/mod.json" with { type: "json" };
 import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/mod.json" with { type: "json" };
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
+import photocraftDarkroom from "../../../mods/photocraft/photocraft-darkroom/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
@@ -350,6 +351,13 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "photocraft-darkroom": {
+    manifest: photocraftDarkroom,
+    patchId: "0f623def90cec591777470524e8c3c1876a0da2f9cb6178bac42efe303e54729",
+    previousPatchIds: [
+      "ba3550b99850438fc8c00ebf0ae41ba035b07a67be2d74eff78221f603653e7b",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,
