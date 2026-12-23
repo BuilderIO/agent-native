@@ -1,12 +1,8 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const dbMock = vi.hoisted(() => ({
   execute: vi.fn(),
-}));
-
-vi.mock("@agent-native/core/application-state", () => ({
-  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
-    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
 }));
 
 vi.mock("@agent-native/core/db", () => ({
@@ -139,7 +135,7 @@ describe("recording upload state helpers", () => {
     expect(query.sql).toContain("SELECT key FROM application_state");
     expect(query.sql).not.toContain("value");
     expect(query.args).toEqual([
-      "scope:org-a:owner@example.com",
+      appStateSessionIdForUser("owner@example.com", "org-a"),
       "recording-chunks-rec!_1-%",
       "recording-chunks-rec_1-".length + 6,
       "recording-chunks-rec_1-000000",
@@ -179,7 +175,7 @@ describe("recording upload state helpers", () => {
     expect(dbMock.execute).toHaveBeenCalledWith({
       sql: expect.stringContaining("DELETE FROM application_state"),
       args: [
-        "scope:org-a:owner@example.com",
+        appStateSessionIdForUser("owner@example.com", "org-a"),
         "recording-chunks-rec!_1-%",
         "recording-chunks-rec_1-".length + 6,
         "recording-chunks-rec_1-000000",
@@ -255,9 +251,9 @@ describe("recording upload state helpers", () => {
     );
 
     expect(dbMock.execute.mock.calls.map(([query]) => query.args[0])).toEqual([
-      "scope:org-a:owner@example.com",
-      "scope:org-b:owner@example.com",
-      "scope:personal:owner@example.com",
+      appStateSessionIdForUser("owner@example.com", "org-a"),
+      appStateSessionIdForUser("owner@example.com", "org-b"),
+      appStateSessionIdForUser("owner@example.com", null),
     ]);
     for (const [query] of dbMock.execute.mock.calls) {
       expect(query.sql).toContain("session_id = $1");

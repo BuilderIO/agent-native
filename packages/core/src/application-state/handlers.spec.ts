@@ -29,7 +29,9 @@ vi.mock("../server/auth.js", () => ({
 }));
 
 const mockGetOrgContext = vi.fn(
-  async (_event?: unknown): Promise<{ orgId: string | null }> => ({
+  async (
+    _event?: unknown,
+  ): Promise<{ orgId: string | null; email?: string }> => ({
     orgId: null,
   }),
 );
@@ -80,6 +82,7 @@ import { getSession } from "../server/auth.js";
 import {
   APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY,
   getState,
+  resolveAppStateOrgId,
   getStateMany,
   MAX_APP_STATE_BATCH_KEYS,
   MAX_APP_STATE_BATCH_WRITES,
@@ -106,6 +109,29 @@ describe("application-state handlers", () => {
     vi.mocked(getSession).mockResolvedValue({
       email: "user@example.com",
     } as any);
+  });
+
+  it("requires the same authenticated actor when taking scope into a nested request", async () => {
+    const event = {} as Parameters<typeof resolveAppStateOrgId>[0];
+    mockGetOrgContext.mockResolvedValueOnce({ email: "", orgId: null });
+    await expect(
+      resolveAppStateOrgId(event, "owner@example.test"),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    mockGetOrgContext.mockResolvedValueOnce({
+      email: "other@example.test",
+      orgId: "team",
+    });
+    await expect(
+      resolveAppStateOrgId(event, "owner@example.test"),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    mockGetOrgContext.mockResolvedValueOnce({
+      email: "Owner@example.test",
+      orgId: null,
+    });
+    await expect(
+      resolveAppStateOrgId(event, "owner@example.test"),
+    ).resolves.toBeNull();
+    expect(mockAppStateGet).not.toHaveBeenCalled();
   });
 
   describe("safeKey", () => {
@@ -236,6 +262,14 @@ describe("application-state handlers", () => {
       await expect(getState(event)).rejects.toMatchObject({
         statusCode: 401,
       });
+      expect(mockAppStateGet).not.toHaveBeenCalled();
+    });
+
+    it("refuses unavailable storage scope before accessing a personal session", async () => {
+      mockHasOrgScopeResolutionUnavailable.mockReturnValue(true);
+      await expect(
+        getState({ _params: { key: "navigation" }, _headers: {} }),
+      ).rejects.toMatchObject({ statusCode: 503 });
       expect(mockAppStateGet).not.toHaveBeenCalled();
     });
 

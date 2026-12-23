@@ -49,7 +49,7 @@ interface RecordingUploadTickets extends Record<string, unknown> {
 export interface RecordingUploadTicketOwner {
   recordingId: string;
   ownerEmail: string;
-  orgId?: string;
+  orgId?: string | null;
   authUserId?: string;
 }
 
@@ -378,7 +378,7 @@ export async function requireUploadTicketOwnerForToken(
   return {
     recordingId,
     ownerEmail: verified.ownerEmail,
-    orgId: recording.orgId ?? undefined,
+    orgId: recording.orgId,
     ...(typeof verified.ticket.authUserId === "string"
       ? { authUserId: verified.ticket.authUserId }
       : {}),

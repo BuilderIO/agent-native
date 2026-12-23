@@ -27,6 +27,7 @@ import { loadRecordingMediaBytes } from "../server/lib/public-agent-context.js";
 import { deleteStoredMediaUrl } from "../server/lib/recording-media-cleanup.js";
 import { stopRichRecording } from "../server/lib/recording-policy.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { recordingRequestScope } from "../server/lib/recording-request-scope.js";
 import { deleteStoredRecordingTracks } from "../server/lib/recording-tracks.js";
 import { getCurrentOwnerEmail } from "../server/lib/recordings.js";
 import {
@@ -557,7 +558,7 @@ export default defineAction({
     void runWithRequestContext(
       {
         userEmail: ownerEmail,
-        ...(existing.orgId === null ? {} : { orgId: existing.orgId }),
+        ...recordingRequestScope(existing.orgId),
       },
       async () => {
         try {

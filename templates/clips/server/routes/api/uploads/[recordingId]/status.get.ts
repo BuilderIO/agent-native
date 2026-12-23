@@ -13,6 +13,7 @@ import {
 import { getDb, schema } from "../../../../db/index.js";
 import { resolvePlayerVideoUrl } from "../../../../lib/player-video-url.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   getEventOwnerContext,
@@ -33,18 +34,19 @@ export default defineEventHandler(async (event: H3Event) => {
     throw createError({ statusCode: 400, message: "Missing recordingId" });
   }
 
-  let ownerEmail: string;
-  let orgId: string | undefined;
-  try {
-    const context = await getEventOwnerContext(event);
-    ownerEmail = context.userEmail;
-    orgId = context.orgId;
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
-  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
+  const { userEmail: ownerEmail, orgId: requestOrgId } =
+    await getEventOwnerContext(event);
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
 
-  return runWithRequestContext({ userEmail: ownerEmail, orgId }, async () => {
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+  };
+  return runWithRequestContext(requestContext, async () => {
     const [recording] = await getDb()
       .select()
       .from(schema.recordings)

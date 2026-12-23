@@ -26,6 +26,7 @@ import {
   resolveMediaWorkerConfig,
   type MediaWorkerConfig,
 } from "./media-worker.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 import { ownerEmailMatches } from "./recordings.js";
 
 const DEFAULT_TRIGGER_TIMEOUT_MS = 45_000;
@@ -731,7 +732,7 @@ export async function runBuilderMediaCompressionForRecording(args: {
   orgId?: string | null;
 }): Promise<BuilderMediaCompressionState | null> {
   return runWithRequestContext(
-    { userEmail: args.ownerEmail, orgId: args.orgId ?? undefined },
+    { userEmail: args.ownerEmail, ...recordingRequestScope(args.orgId) },
     async () => {
       const raw = await readAppState(
         builderMediaCompressionStateKey(args.recordingId),
@@ -870,7 +871,7 @@ export async function queueBuilderMediaCompression(args: {
     ...target,
     recordingId: args.recordingId,
     ownerEmail: args.ownerEmail,
-    orgId: recording.orgId ?? null,
+    orgId: recording.orgId,
     providerId: args.providerId ?? null,
     assetDbId: args.assetDbId ?? null,
     mimeType: args.mimeType ?? null,
@@ -885,7 +886,7 @@ export async function queueBuilderMediaCompression(args: {
   return runWithRequestContext(
     {
       userEmail: args.ownerEmail,
-      ...(recording.orgId === null ? {} : { orgId: recording.orgId }),
+      ...recordingRequestScope(recording.orgId),
     },
     async () => {
       const mediaWorkerConfig = await resolveMediaWorkerConfig();
@@ -950,7 +951,7 @@ export async function queueBuilderMediaCompression(args: {
       void runBuilderMediaCompressionForRecording({
         recordingId: args.recordingId,
         ownerEmail: args.ownerEmail,
-        ...(state.orgId === null ? {} : { orgId: state.orgId }),
+        orgId: recording.orgId,
       }).catch((err) => {
         console.warn("[builder-media-compression] background run failed", {
           recordingId: args.recordingId,
@@ -996,7 +997,7 @@ export async function applyMediaWorkerCallback(
   return runWithRequestContext(
     {
       userEmail: recording.ownerEmail,
-      orgId: recording.orgId ?? undefined,
+      ...recordingRequestScope(recording.orgId),
     },
     async () => {
       const raw = await readAppState(
@@ -1159,7 +1160,7 @@ export async function runBuilderMediaCompressionSweepOnce(): Promise<void> {
       await runWithRequestContext(
         {
           userEmail: recording.ownerEmail,
-          orgId: recording.orgId ?? undefined,
+          ...recordingRequestScope(recording.orgId),
         },
         async () => {
           await processCompressionState(trustedState);

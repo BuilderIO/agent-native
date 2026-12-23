@@ -120,6 +120,21 @@ describe("builder-media-compression", () => {
     delete process.env.APP_URL;
   });
 
+  it("enters verified personal scope when reading a personal compression job", async () => {
+    mockReadAppState.mockResolvedValueOnce(null);
+    await expect(
+      runBuilderMediaCompressionForRecording({
+        recordingId: "rec-personal",
+        ownerEmail: "owner@example.com",
+        orgId: null,
+      }),
+    ).resolves.toBeNull();
+    expect(mockRunWithRequestContext).toHaveBeenCalledWith(
+      { userEmail: "owner@example.com", orgScope: "personal" },
+      expect.any(Function),
+    );
+  });
+
   it("derives the deterministic compressed URL for Builder object URLs", () => {
     const target = extractBuilderMediaTarget(
       "https://cdn.builder.io/o/assets%2Forg-probe%2Fasset-ready?apiKey=org-probe&token=asset-ready&alt=media",

@@ -21,6 +21,7 @@ import { getDb, schema } from "../db/index.js";
 import type { RecordingLease } from "./recording-leases.js";
 import { deleteStoredMediaUrl } from "./recording-media-cleanup.js";
 import { withRecordingMediaProduction } from "./recording-media-lifecycle.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 import { ownerEmailMatches } from "./recordings.js";
 import type { StoredResumableSession } from "./resumable-session.js";
 import { abortResumableUploadSession } from "./resumable-upload-cleanup.js";
@@ -353,7 +354,7 @@ export async function discardTrackUploads(
     runWithRequestContext(
       {
         userEmail: recording.ownerEmail.trim().toLowerCase(),
-        ...(recording.orgId === null ? {} : { orgId: recording.orgId }),
+        ...recordingRequestScope(recording.orgId),
       },
       run,
     );

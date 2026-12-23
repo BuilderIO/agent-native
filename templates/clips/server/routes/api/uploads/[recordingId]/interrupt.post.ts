@@ -34,6 +34,7 @@ import {
   trackRecordingFailure,
 } from "../../../../lib/recording-failures.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   getEventOwnerContext,
@@ -117,7 +118,11 @@ export default defineEventHandler(async (event: H3Event) => {
       ? body.uploadGenerationId
       : null;
 
-  const requestContext = { userEmail: ownerEmail, orgId, authUserId };
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+    authUserId,
+  };
   return runWithRequestContext(requestContext, async () => {
     const db = getDb();
     const [existing] = await db

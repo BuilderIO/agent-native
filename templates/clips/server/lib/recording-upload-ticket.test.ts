@@ -30,7 +30,7 @@ const execute = vi.hoisted(() =>
 const recordingRows = vi.hoisted(() => ({
   rows: [] as Array<{
     status: string;
-    orgId?: string;
+    orgId?: string | null;
     organizationId?: string;
   }>,
   statusById: {} as Record<string, string>,
@@ -95,6 +95,8 @@ function ticketEvent(token: string) {
   return { headers: { authorization: `Bearer ${token}` } } as any;
 }
 
+const tickets = await import("./recording-upload-ticket.js");
+
 describe("recording upload tickets", () => {
   beforeEach(() => {
     settings.clear();
@@ -150,6 +152,17 @@ describe("recording upload tickets", () => {
     expect(selectRecording).toHaveBeenCalledWith({
       and: [{ eq: ["recordings.id", "rec-1"] }, { owner: "owner@example.com" }],
     });
+  });
+
+  it("hands a verified personal recording to the chunk route with explicit null", async () => {
+    const { token } = await tickets.createRecordingUploadTicket(
+      "owner@example.com",
+      "rec-1",
+    );
+    recordingRows.rows = [{ status: "uploading", orgId: null }];
+    await expect(
+      tickets.requireRecordingUploadTicketOwner(ticketEvent(token), "rec-1"),
+    ).resolves.toMatchObject({ ownerEmail: "owner@example.com", orgId: null });
   });
 
   it("hands the chunk upload the auth user id the ticket was created under", async () => {

@@ -34,6 +34,7 @@ import { isRetryableUploadInterruption } from "../../../../../shared/upload-inte
 import { getDb, schema } from "../../../../db/index.js";
 import { withoutFinalChunkOutcome } from "../../../../lib/final-chunk-claim.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   listRecordingChunkKeys,
@@ -94,24 +95,25 @@ export default defineEventHandler(async (event: H3Event) => {
     });
   }
 
-  let ownerEmail: string;
-  let orgId: string | undefined;
-  try {
-    const context = await getEventOwnerContext(event);
-    ownerEmail = context.userEmail;
-    orgId = context.orgId;
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
-  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
+  const { userEmail: ownerEmail, orgId: requestOrgId } =
+    await getEventOwnerContext(event);
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
 
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+  };
   const recoveryEnabled = await getUploadRecoveryPolicy(
     ownerEmail,
     orgId,
     recordingId,
   );
   if (!recoveryEnabled) {
-    return runWithRequestContext({ userEmail: ownerEmail, orgId }, async () => {
+    return runWithRequestContext(requestContext, async () => {
       const [recording] = await getDb()
         .select({
           status: schema.recordings.status,
@@ -163,7 +165,7 @@ export default defineEventHandler(async (event: H3Event) => {
     });
   }
 
-  return runWithRequestContext({ userEmail: ownerEmail, orgId }, async () => {
+  return runWithRequestContext(requestContext, async () => {
     const [recording] = await getDb()
       .select({
         id: schema.recordings.id,

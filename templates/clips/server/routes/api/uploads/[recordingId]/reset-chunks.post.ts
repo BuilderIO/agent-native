@@ -22,6 +22,7 @@ import { isMediaVerificationPending } from "../../../../lib/media-verification-s
 import { reconcileMeetingOnRecordingFailed } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import { trackRecordingFailure } from "../../../../lib/recording-failures.js";
 import { snapshotUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
 import {
@@ -143,7 +144,7 @@ export async function handleResetRecordingChunks(
   override?: {
     recordingId?: string;
     ownerEmail?: string;
-    orgId?: string;
+    orgId?: string | null;
   },
 ) {
   const recordingId =
@@ -201,7 +202,11 @@ export async function handleResetRecordingChunks(
       }
     : null;
 
-  const requestContext = { userEmail: ownerEmail, orgId, authUserId };
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+    authUserId,
+  };
   return runWithRequestContext(requestContext, async () => {
     const db = getDb();
 

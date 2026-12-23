@@ -7,8 +7,20 @@ import { ownerEmailMatches } from "./recordings.js";
 export async function recordingStateOrgId(
   recordingId: string,
   ownerEmail: string,
-  requestOrgId: string | undefined,
-): Promise<string | undefined> {
+  requestOrgId: string | null | undefined,
+): Promise<string | null> {
+  if (
+    requestOrgId !== null &&
+    (!requestOrgId ||
+      requestOrgId.trim() !== requestOrgId ||
+      requestOrgId === "__legacy__" ||
+      requestOrgId === "__personal__")
+  ) {
+    throw createError({
+      statusCode: 503,
+      message: "Recording scope is unavailable.",
+    });
+  }
   const rows = await getDb()
     .select({ orgId: schema.recordings.orgId })
     .from(schema.recordings)
@@ -19,8 +31,10 @@ export async function recordingStateOrgId(
       ),
     );
   const row = rows.length > 0 ? rows[0] : undefined;
-  if (!row) return requestOrgId;
-  const orgId = row.orgId ?? undefined;
+  if (!row && requestOrgId !== null) return requestOrgId;
+  if (!row)
+    throw createError({ statusCode: 404, message: "Recording not found" });
+  const orgId = row.orgId;
   if (orgId !== requestOrgId) {
     throw createError({ statusCode: 404, message: "Recording not found" });
   }

@@ -56,6 +56,14 @@ async function getSessionId(event: H3Event): Promise<string> {
       statusMessage: "Unauthenticated",
     });
   }
+  return appStateSessionIdForUser(identity, await resolveAppStateOrgId(event));
+}
+
+/** Resolve the authenticated request's storage scope before entering a nested context. */
+export async function resolveAppStateOrgId(
+  event: H3Event,
+  expectedEmail?: string,
+): Promise<string | null> {
   const {
     getOrgContext,
     getOrgScopeResolutionError,
@@ -78,7 +86,18 @@ async function getSessionId(event: H3Event): Promise<string> {
       })
     );
   }
-  return appStateSessionIdForUser(identity, orgContext.orgId ?? null);
+  if (
+    expectedEmail !== undefined &&
+    (!orgContext.email ||
+      orgContext.email.trim().toLowerCase() !==
+        expectedEmail.trim().toLowerCase())
+  ) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Storage identity mismatch",
+    });
+  }
+  return orgContext.orgId;
 }
 
 function safeKey(key: string): string {

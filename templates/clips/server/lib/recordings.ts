@@ -1,4 +1,7 @@
-import { readAppState } from "@agent-native/core/application-state";
+import {
+  readAppState,
+  resolveAppStateOrgId,
+} from "@agent-native/core/application-state";
 import { implicitServiceOrgRole, organizations } from "@agent-native/core/org";
 import { getSession, readOrgMemberRole } from "@agent-native/core/server";
 import {
@@ -38,35 +41,40 @@ export function sameOwnerEmail(
   return normalizeOwnerEmail(a) === normalizeOwnerEmail(b);
 }
 
-export async function getEventOwnerContext(event: H3Event): Promise<{
-  userEmail: string;
-  orgId?: string;
-  authUserId?: string;
-}> {
+async function requireOwnerSession(event: H3Event) {
   const session = await getSession(event);
   if (!session?.email) {
     const { createError } = await import("h3");
     throw createError({ statusCode: 401, statusMessage: "Unauthenticated" });
   }
-  let orgId = session.orgId ?? null;
-  if (!orgId) {
-    try {
-      const { getOrgContext } = await import("@agent-native/core/org");
-      const ctx = await getOrgContext(event);
-      orgId = ctx?.orgId ?? null;
-    } catch {
-      // Keep the auth context usable even if org resolution is unavailable.
-    }
+  return session;
+}
+
+export async function getEventOwnerContext(event: H3Event): Promise<{
+  userEmail: string;
+  orgId: string | null;
+  authUserId?: string;
+}> {
+  const session = await requireOwnerSession(event);
+  if (session.orgScope === "personal" && session.orgId !== undefined) {
+    throw new HTTPError({
+      statusCode: 403,
+      statusMessage: "Conflicting recording scope",
+    });
   }
+  const orgId =
+    session.orgScope === "personal"
+      ? null
+      : (session.orgId ?? (await resolveAppStateOrgId(event, session.email)));
   return {
     userEmail: session.email,
-    orgId: orgId ?? undefined,
+    orgId,
     ...(session.authUserId ? { authUserId: session.authUserId } : {}),
   };
 }
 
 export async function getEventOwnerEmail(event: H3Event): Promise<string> {
-  return (await getEventOwnerContext(event)).userEmail;
+  return (await requireOwnerSession(event)).email;
 }
 
 export type OrganizationAccessRole = "owner" | "admin" | "member";

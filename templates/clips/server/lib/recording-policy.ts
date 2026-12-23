@@ -15,11 +15,15 @@ import {
 } from "../../shared/labs.js";
 import { recordingPolicyFromLab } from "../../shared/recording-policy.js";
 import type { CleanupTransaction } from "./recording-media-lifecycle.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 
-async function getRecordingLabPolicy(userEmail: string, orgId?: string) {
+async function getRecordingLabPolicy(
+  userEmail: string,
+  orgId: string | null | undefined,
+) {
   const state = await getUserLabState(userEmail, CLIPS_RESILIENT_RECORDING, {
     userEmail,
-    orgId,
+    ...recordingRequestScope(orgId),
   });
   return { source: state.source, policy: recordingPolicyFromLab(state) };
 }
@@ -40,10 +44,11 @@ function parseUploadRecoveryPolicy(
 
 export async function getUploadRecoveryPolicy(
   userEmail: string,
-  orgId: string | undefined,
+  orgId: string | null | undefined,
   recordingId: string,
 ): Promise<boolean> {
-  return runWithRequestContext({ userEmail, orgId }, async () => {
+  const scope = { userEmail, ...recordingRequestScope(orgId) };
+  return runWithRequestContext(scope, async () => {
     const saved = parseUploadRecoveryPolicy(
       await readAppState(uploadPolicyKey(recordingId)),
     );
@@ -57,11 +62,12 @@ export async function getUploadRecoveryPolicy(
 
 export async function snapshotUploadRecoveryPolicy(
   userEmail: string,
-  orgId: string | undefined,
+  orgId: string | null | undefined,
   recordingId: string,
   preserveExistingWork = false,
 ): Promise<boolean> {
-  return runWithRequestContext({ userEmail, orgId }, async () => {
+  const scope = { userEmail, ...recordingRequestScope(orgId) };
+  return runWithRequestContext(scope, async () => {
     const key = uploadPolicyKey(recordingId);
     const saved = parseUploadRecoveryPolicy(await readAppState(key));
     if (saved !== null) return saved;
@@ -103,10 +109,10 @@ function parseRichRecordingPolicy(
  */
 export async function snapshotRichRecordingPolicy(
   userEmail: string,
-  orgId: string | undefined,
+  orgId: string | null | undefined,
   recordingId: string,
 ): Promise<boolean> {
-  const scope = orgId === undefined ? { userEmail } : { userEmail, orgId };
+  const scope = { userEmail, ...recordingRequestScope(orgId) };
   return runWithRequestContext(scope, async () => {
     const key = richPolicyKey(recordingId);
     const saved = parseRichRecordingPolicy(await readAppState(key));

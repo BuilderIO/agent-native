@@ -47,6 +47,7 @@ import {
   richRecordingStopped,
   snapshotRichRecordingPolicy,
 } from "../../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   compareAndSetTrackSession,
@@ -218,12 +219,7 @@ export async function handleFinalizeTracks(event: H3Event) {
       })),
     };
   }
-  let context: Awaited<ReturnType<typeof getEventOwnerContext>>;
-  try {
-    context = await getEventOwnerContext(event);
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
+  const context = await getEventOwnerContext(event);
   return finalizeRecordingTracks({
     recordingId,
     input: parsed.data,
@@ -238,7 +234,7 @@ export async function finalizeRecordingTracks(params: {
   recordingId: string;
   input: FinalizeRichRecordingInput;
   ownerEmail: string;
-  orgId?: string | undefined;
+  orgId?: string | null | undefined;
   authUserId?: string | undefined;
   setStatus: (status: number) => void;
 }) {
@@ -251,7 +247,7 @@ export async function finalizeRecordingTracks(params: {
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
-      ...(orgId === undefined ? {} : { orgId }),
+      ...recordingRequestScope(orgId),
       ...(authUserId === undefined ? {} : { authUserId }),
     },
     async () => {
@@ -371,7 +367,7 @@ export async function finalizeRecordingTracks(params: {
       if (
         !(await snapshotRichRecordingPolicy(
           ownerEmail,
-          existing.orgId ?? undefined,
+          existing.orgId,
           recordingId,
         ))
       ) {

@@ -221,11 +221,12 @@ describe("rich recording policy snapshot", () => {
     ).toBe(false);
   });
 
-  it("leaves the org out of the lab read when there is none", async () => {
-    await snapshotRichRecordingPolicy("owner@example.com", undefined, "rec-4");
+  it("retains explicit personal scope when reading a rich recording policy", async () => {
+    await snapshotRichRecordingPolicy("owner@example.com", null, "rec-4");
 
     expect(state.contexts[state.contexts.length - 1]).toEqual({
       userEmail: "owner@example.com",
+      orgScope: "personal",
     });
   });
 

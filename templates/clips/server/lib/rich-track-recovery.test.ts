@@ -213,6 +213,37 @@ describe("recoverIdleTrackUploads", () => {
     expect(mocks.discard).not.toHaveBeenCalled();
   });
 
+  it("recovers only the verified personal draft and preserves its scope at finalize", async () => {
+    await recording({ id: "rec-1", generation: "gen-1" });
+    await client.query("UPDATE recordings SET org_id = NULL WHERE id = $1", [
+      "rec-1",
+    ]);
+    await state(draftKey("rec-1"), IDLE);
+    mocks.drafts.set("rec-1", draft("gen-1"));
+    expect(await recoverIdleTrackUploads({ now: NOW })).toMatchObject({
+      recovered: 0,
+    });
+    expect(mocks.finalize).not.toHaveBeenCalled();
+    await state(
+      draftKey("rec-1"),
+      IDLE,
+      appStateSessionIdForUser("owner@example.com", null),
+    );
+    expect(await recoverIdleTrackUploads({ now: NOW })).toEqual({
+      recovered: 1,
+      discarded: 0,
+      failed: 0,
+    });
+    expect(mocks.contexts).toEqual([
+      { userEmail: "owner@example.com", orgScope: "personal" },
+    ]);
+    expect(mocks.finalize).toHaveBeenCalledOnce();
+    expect(mocks.finalize).toHaveBeenCalledWith(
+      expect.objectContaining({ ownerEmail: "owner@example.com", orgId: null }),
+    );
+    expect(mocks.deleteDraft).toHaveBeenCalledWith("rec-1");
+  });
+
   it("waits while any of the recording's track uploads or its draft moved within the hour", async () => {
     await recording({ id: "rec-1" });
     await state(trackKey("rec-1", "screen"), IDLE);

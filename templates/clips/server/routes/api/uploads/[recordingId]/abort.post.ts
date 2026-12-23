@@ -24,6 +24,7 @@ import {
   trackRecordingFailure,
 } from "../../../../lib/recording-failures.js";
 import { deleteStoredMediaUrl } from "../../../../lib/recording-media-cleanup.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { discardTrackUploads } from "../../../../lib/recording-tracks.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
@@ -80,7 +81,7 @@ export async function handleAbortRecordingUpload(
   override?: {
     recordingId?: string;
     ownerEmail?: string;
-    orgId?: string;
+    orgId?: string | null;
     authUserId?: string;
     /** The abort request, from a caller that reads its own body. */
     body?: Record<string, unknown>;
@@ -202,7 +203,11 @@ export async function handleAbortRecordingUpload(
       ? body.uploadGenerationId
       : null;
 
-  const requestContext = { userEmail: ownerEmail, orgId, authUserId };
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+    authUserId,
+  };
   return runWithRequestContext(requestContext, async () => {
     const db = getDb();
 
