@@ -4209,16 +4209,6 @@ export const gradeReasons: Partial<
   },
   "reviews/stackedit": {
     StackEdit: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
