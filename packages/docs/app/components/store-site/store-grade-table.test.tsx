@@ -483,7 +483,7 @@ it("ranks every app on the grades it has, and our own only when they’re comple
   expect(result.ranked.at(0)).toMatchObject({
     average: 92,
     score: null,
-    missing: ["Compatibility"],
+    waiting: ["Compatibility"],
   });
   expect(result.ranked.at(1)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
   expect(result.ungraded).toHaveLength(1);
@@ -614,7 +614,7 @@ it("gives no overall score without a features grade", () => {
   expect(fitScore(measured, defaults).score).not.toBeNull();
   expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
     score: null,
-    missing: ["Features"],
+    waiting: ["Features"],
   });
 });
 

@@ -100,7 +100,7 @@ export const effectcraft: AppGuide = {
           alt: "EffectCraft’s Graph Editor with the curve for one bar of a daylight chart",
         },
         {
-          label: "After Effects",
+          label: "Adobe After Effects",
           src: "/store-preview/guides/after-effects/after-effects-graph.webp",
           alt: "After Effects’ Graph Editor with the curve for the same bar",
         },
