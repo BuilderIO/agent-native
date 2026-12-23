@@ -51,6 +51,7 @@ function trialOf(jobs: readonly Job[]): Trial {
 }
 const pair = (fast: number | Rounds, slow: number | Rounds, actions?: 1 | 8) =>
   ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
+type Tasks = Trial["runs"][number]["tasks"];
 const names = ["Fast", "Slow"];
 const three = (job: Job) => trialOf([job, job, job]);
 
@@ -121,7 +122,10 @@ it("leaves out a job that one round alone keeps over a second", () => {
   const steady = [pair(1, 1.3), pair(2, 2.5)];
   const job = pair(0.5, [0.98, 1, 1.02]);
   expect(withoutQuickTasks(trialOf([job]))).toBeUndefined();
-  expect(speedScores(names, trialOf([job, ...steady]))).toEqual([null, null]);
+  // oracle-change: A grade needs the job’s planned harder version, so it never just disappears.
+  expect(() => speedScores(names, trialOf([job, ...steady]))).toThrow(
+    "Too close to a second, so time the harder version: Job 0",
+  );
   // Every app loses the same round, so another app can still keep the job.
   const kept = pair([1.2, 1.01, 0.97], [0.97, 1.01, 1.2]);
   expect(gradedTasks(names, trialOf([kept]))).toHaveLength(1);
@@ -146,8 +150,13 @@ it("grades the timed apps on a page that lists others", () => {
     ],
   };
   const all = ["Fast", "Slow", "Third"];
-  expect(gradedTasks(all, third)).toHaveLength(1);
-  expect(speedScores(all, third)).toEqual([null, null, null]);
+  // oracle-change: The skipped jobs stay for the two apps that ran them, so those keep their grades.
+  expect(gradedTasks(all, third)).toHaveLength(3);
+  expect(speedScores(all, third)).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(50, 10) },
+    null,
+  ]);
 });
 
 it("allows a tenth of a second for each repeated action", () => {
@@ -172,6 +181,7 @@ it("allows a tenth of a second for each repeated action", () => {
     })),
   };
   expect(matchedTasks(names, uneven)).toEqual([]);
+  expect(() => speedScores(names, uneven)).toThrow("different number of times");
 });
 
 it("calls a grade borderline when leaving out one round changes its letter", () => {
@@ -258,6 +268,50 @@ it("fails instead of guessing which round a time is from", () => {
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
 });
 
+it.each([
+  { rounds: [1, 2, 3, 3], problem: "Missing round numbers" },
+  { rounds: [1, 2, 3, 3.5], problem: "Missing round numbers" },
+  { rounds: [0, 1, 2, 3], problem: "Missing round numbers" },
+  { rounds: [1, 2, 3, null], problem: "Missing round numbers" },
+  { rounds: [1, 2, 3, "4"], problem: "Missing round numbers" },
+  { rounds: [1, 2], problem: "Needs three to five rounds" },
+  { rounds: [1, 2, 3, 4, 5, 6], problem: "Needs three to five rounds" },
+])("stops at rounds $rounds, even in a quick job", ({ rounds, problem }) => {
+  const trial = trialOf([pair(1, 1), pair(1, 1), pair(1, 1), pair(0.3, 0.3)]);
+  const broken = JSON.parse(JSON.stringify(trial)) as Trial;
+  for (const { tasks } of broken.runs)
+    Object.assign(tasks.at(-1) ?? {}, { rounds, ms: rounds.map(() => 300) });
+  expect(speedScores(names, trial)).toEqual([{ score: 100 }, { score: 100 }]);
+  expect(() => speedScores(names, broken)).toThrow(problem + ": Job 3");
+});
+
+it("stops when one app is missing a round or lists a job twice", () => {
+  const change = (tasks: (all: Tasks) => Tasks) => () => {
+    const trial = three(pair(1, 2));
+    return speedScores(names, {
+      ...trial,
+      runs: trial.runs.map((run) =>
+        run.app === "Slow" ? { ...run, tasks: tasks(run.tasks) } : run,
+      ),
+    });
+  };
+  const short = { ms: [2000, 2000], rounds: [1, 2] };
+  expect(
+    change((all) => all.map((task, i) => (i ? task : { ...task, ...short }))),
+  ).toThrow("Apps ran different rounds: Job 0");
+  expect(change((all) => [...all, ...all.slice(0, 1)])).toThrow(
+    "Unclear task name: Job 0",
+  );
+});
+
+it("accepts four rounds, and averages the middle two times", () => {
+  const four = pair([1, 1, 1, 1], [1.1, 1.2, 1.25, 1.4]);
+  expect(speedScores(names, trialOf([four, four, four]))[1]).toEqual({
+    score: expect.closeTo(89.8, 2),
+    range: [expect.closeTo(88, 2), expect.closeTo(91.67, 2)],
+  });
+});
+
 it("gives an app that skipped a graded job no grade, and keeps the job", () => {
   const all = [...names, "Third"];
   const job = { times: { Fast: 1, Slow: 2.2, Third: 1 } };
@@ -271,6 +325,20 @@ it("gives an app that skipped a graded job no grade, and keeps the job", () => {
     })),
   };
   expect(gradedTasks(all, trial, [last])).toHaveLength(4);
+  // The same job gives the same scores inside the main trial.
+  const inside = {
+    ...trial,
+    runs: trial.runs.map((run) => ({
+      ...run,
+      tasks: [
+        ...run.tasks,
+        ...last.runs.flatMap(({ app, tasks }) =>
+          app === run.app ? tasks : [],
+        ),
+      ],
+    })),
+  };
+  expect(speedScores(all, inside)).toEqual(speedScores(all, trial, [last]));
   expect(speedScores(all, trial, [last])).toEqual([
     { score: 100 },
     { score: expect.closeTo(100 / (2 ** 3 * 4) ** (1 / 4), 5) },
