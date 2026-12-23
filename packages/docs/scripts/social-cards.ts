@@ -33,19 +33,71 @@ import { byApp } from "../app/components/store-site/store-palettes";
 import en from "../app/i18n/en-US";
 
 // Remove a key when its replacement screenshots are published.
-const textOnlyKeys = new Set([
-  "apps/posthog",
-  "apps/plannotator",
+export const textOnlyKeys = new Set([
+  "apps/appflowy",
+  "apps/brave",
+  "apps/cadcraft",
   "apps/calendar",
-  "mods/posthog-pin-baseline",
-  "mods/posthog-rotate-dashboards",
-  "mods/calendar-meeting-briefs",
+  "apps/clips",
+  "apps/code-server",
+  "apps/comfyui",
+  "apps/deckcraft",
+  "apps/designcraft",
+  "apps/drawdb",
+  "apps/effectcraft",
+  "apps/ghostty",
+  "apps/hyperframes",
+  "apps/immich",
+  "apps/jsoncrack",
+  "apps/lapce",
+  "apps/lightcraft",
+  "apps/mail",
+  "apps/materialcraft",
+  "apps/memos",
+  "apps/notecraft",
+  "apps/open-webui",
+  "apps/opendesign",
+  "apps/openslide",
+  "apps/plannotator",
+  "apps/posthog",
+  "apps/presenton",
+  "apps/rustyfiles",
+  "apps/solidcraft",
+  "apps/soundcraft",
+  "apps/syncthing",
+  "apps/univer",
+  "apps/wordcraft",
+  "apps/zed",
   "mods/appflowy-export-markdown",
+  "mods/code-server-vertical-tabs",
+  "mods/dbeaver-copy-mermaid",
+  "mods/excalidraw-export-grid",
+  "mods/excalidraw-highlight-words",
+  "mods/excalidraw-paste-table",
   "mods/excalidraw-tidy-diagram",
-  "mods/excalidraw-select-branch",
-  "mods/mailspring-split-inbox",
+  "mods/figcraft-classic-tools",
+  "mods/figcraft-compare-gaps",
+  "mods/figcraft-simulate-colorblindness",
+  "mods/figcraft-stress-test-text",
+  "mods/ghostty-toggle-tabs",
+  "mods/openpencil-merge-shades",
+  "mods/openpencil-remap-fonts",
+  "mods/openpencil-simulate-colorblindness",
+  "mods/openpencil-stress-test-text",
+  "mods/openslide-print-handouts",
+  "mods/zen-snooze-tabs",
+  "reviews/concat",
+  "reviews/freecad",
+  "reviews/kdenlive",
+  "reviews/librecad",
+  "reviews/marktext",
+  "reviews/onlyoffice",
+  "reviews/qcad",
+  "reviews/shotcut",
+  "reviews/vikunja",
+  "reviews/zettlr",
 ]);
-const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "lightcraft"];
+const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "gridcraft"];
 const frameworkPicture = "/store-preview/framework/chat-dark.webp";
 const picture = (id: string) => "/store-preview/apps/" + id + ".webp";
 
@@ -104,9 +156,11 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       title,
       subtitle,
       icon: appIcon(app),
-      pictures: textOnlyKeys.has("apps/" + review.id)
-        ? null
-        : [listed ? picture(listed.id) : review.window.src],
+      pictures:
+        textOnlyKeys.has("apps/" + review.id) ||
+        textOnlyKeys.has("reviews/" + review.id)
+          ? null
+          : [listed ? picture(listed.id) : review.window.src],
       glow: byApp[review.id]?.style["--night-c"],
     };
   }

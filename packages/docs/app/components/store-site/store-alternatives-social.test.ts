@@ -42,6 +42,9 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
   const titles = new Map<string, string>();
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
   for (const { slug, locale } of [
     { slug: undefined, locale: undefined },
     ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
@@ -73,10 +76,11 @@ it("shares the right large card without duplicating the root canonical or Open G
     titles.set(pathname, String(documentTitle.title));
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
-    const image =
-      slug === "amplitude" || slug === "google-calendar"
-        ? agentNativeSocialImageUrl(page.title.replace(/ in 20\d\d$/, ""))
-        : site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=test";
+    const card = cards.get(slug ?? "index");
+    if (!card) throw new Error("Missing card for " + pathname);
+    const image = card.pictures
+      ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
+      : agentNativeSocialImageUrl(card.title);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({

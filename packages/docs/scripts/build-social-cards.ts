@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { agentNativeSocialImageUrl } from "../app/seo";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
-import { socialCardPaths, socialCards } from "./social-cards";
+import { socialCardPaths, socialCards, textOnlyKeys } from "./social-cards";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
@@ -25,7 +25,12 @@ const start = performance.now();
 let bytes = 0;
 let count = 0;
 const retiredComparisons: string[] = [];
-for (const card of socialCards(publicDir)) {
+const cards = Array.from(socialCards(publicDir));
+const keys = new Set(cards.map((card) => card.key));
+for (const key of textOnlyKeys) {
+  if (!keys.has(key)) throw new Error("Unknown text-only social card: " + key);
+}
+for (const card of cards) {
   try {
     if (card.pictures === null) {
       manifest[card.path] = agentNativeSocialImageUrl(card.title);
