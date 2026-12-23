@@ -5084,12 +5084,12 @@ function databasesForOtherNames(
     return url !== undefined && !isPgliteUrl(url);
   };
   const shared = ["DATABASE_URL", "NETLIFY_DATABASE_URL"];
-  const sharedKey = shared.find(usable) ?? "DATABASE_URL";
+  const usedKey = shared.find(usable);
+  const sharedKey = usedKey ?? "DATABASE_URL";
   if (isHosted(sharedKey) !== hosted) {
-    const unset = env[sharedKey]?.trim() ? "" : ", which isn't set,";
     warnings.set(
       sharedKey,
-      `The server uses ${sharedKey}${unset} if defineAppConfig() gives the app another name.`,
+      `The server ${usedKey ? "uses" : "needs"} ${sharedKey} if defineAppConfig() gives the app another name.`,
     );
   }
   const known = databaseEnvKeys(env);

@@ -408,11 +408,13 @@ describe("production build settings", () => {
       expect(console.warn).toHaveBeenLastCalledWith(
         `[agent-native] Warning. The server uses DATABASE_URL ${uncertain} ${docs}`,
       );
-      vi.stubEnv("DATABASE_URL", undefined);
-      await buildApp();
-      expect(console.warn).toHaveBeenLastCalledWith(
-        `[agent-native] Warning. The server uses DATABASE_URL, which isn't set, ${uncertain} ${docs}`,
-      );
+      for (const unusable of ["file:example-path", undefined]) {
+        vi.stubEnv("DATABASE_URL", unusable);
+        await buildApp();
+        expect(console.warn).toHaveBeenLastCalledWith(
+          `[agent-native] Warning. The server needs DATABASE_URL ${uncertain} ${docs}`,
+        );
+      }
       expect(getRuntimeDatabaseSource()).toBe("MAIL_DATABASE_URL");
       defineAppConfig({ app: { name: "My Mail" } });
       expect(getRuntimeDatabaseSource()).toBe("default");
