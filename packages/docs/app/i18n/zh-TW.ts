@@ -1919,10 +1919,6 @@ const messages = {
         "在桌面應用程式中按住 Fn 鍵,即可向其他應用程式口述輸入。在歷史記錄中可以回顧逐字稿與整理後的文字。",
       teammatesLine: "你的團隊成員可以在播放器中觀看同一段錄製內容。",
       teammatesLinkLabel: "閱讀代理分享指南",
-      seeInActionHeading: "看看 Clips 的實際運用",
-      seeInActionBody:
-        "看看 Clips 的實際使用情境,從錄製瀏覽器操作流程,到向 AI 代理示範如何完成一項工作。",
-      watchClipLabel: "觀看這段 Clip",
       finalCtaHeading: "讓你的下一段 Clip 發揮作用",
       finalCtaBody: "錄製一段說明,或把一段分享的 Clip 交給你的 AI 代理。",
       finalCtaButton: "錄製一段 Clip",

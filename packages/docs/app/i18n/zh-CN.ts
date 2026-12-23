@@ -1914,10 +1914,6 @@ const zhCN = {
         "在桌面应用中按住 Fn 键,即可向其他应用口述输入。在历史记录中可以回看文字记录和整理后的文本。",
       teammatesLine: "你的团队成员可以在播放器中观看同一段录制内容。",
       teammatesLinkLabel: "阅读智能体分享指南",
-      seeInActionHeading: "看看 Clips 的实际效果",
-      seeInActionBody:
-        "看看 Clips 的实际使用场景,从录制浏览器操作流程到向 AI 智能体演示如何完成一项任务。",
-      watchClipLabel: "观看这段 Clip",
       finalCtaHeading: "让你的下一段 Clip 发挥作用",
       finalCtaBody: "录制一段说明,或把一段分享的 Clip 交给你的 AI 智能体。",
       finalCtaButton: "录制一段 Clip",
