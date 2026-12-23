@@ -98,7 +98,7 @@ export const openpencil: AppGuide = {
       "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We checked files with OpenPencil’s command-line tool. We haven’t tested enough designs to grade compatibility.",
+      "We checked files with OpenPencil’s command-line tool. We couldn’t sign in to Figma with our test account, so we haven’t graded compatibility.",
     ],
     [
       "We based the feature ratings on ",
