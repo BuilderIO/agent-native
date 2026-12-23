@@ -59,7 +59,7 @@ export const marktext: AppGuide = {
   snag: "MarkText went more than four years without a finished release, from March 2022 to May 2026. Updates now come quickly, and some have brought new problems with them.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. You give up a Mac app that Apple has checked. MarkText also sometimes changes text or spacing outside the part you edited. We haven’t run that test on Typora.",
+    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. You give up a Mac app that Apple has checked. MarkText also sometimes changes text or spacing outside the part you edited. We edited the same 20 files differently in Typora, and none of them lost text.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     body: "Yes. Both apps save ordinary Markdown files in your own folders, so there’s nothing to convert. **Try it on a copy first, because MarkText can change more of a file than you did.** 7 of 20 test files looked right while you write, and 14 of 20 saved copies looked right in Typora. Two long files lost text in their tables, so keep a copy of the original. Some extras are off until you turn them on in MarkText’s Markdown preferences, including footnotes, highlights, superscript and GitHub-style callouts. Keep pictures in the same place beside your files, so the links still work. New ones you paste go to MarkText’s own folder unless you choose one beside your notes in the settings. Your Typora theme stays behind.",
@@ -69,7 +69,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText if you want Typora’s page for free, or want an app whose code anyone can check.** Start with copies of your files. Think twice if you share files through Git, keep complicated tables or write very long documents. We haven’t checked whether Typora does better with those. Stay with Typora if you’d rather not clear a security warning on your Mac.",
+    "**Try MarkText if you want Typora’s page for free, or want an app whose code anyone can check.** Start with copies of your files. Think twice if you share files through Git, keep complicated tables or write very long documents. Typora can lose table text too: when we typed in tables whose rows had more cells than their headings, the extra cells were gone after saving. Stay with Typora if you’d rather not clear a security warning on your Mac.",
   original: "typora",
   studies: {},
   stories: [
@@ -182,7 +182,7 @@ export const marktext: AppGuide = {
       "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. Then we compared pictures of the 20 files in MarkText and Typora, and opened the saved copies in Typora. A file passed only if it looked right in MarkText, its saved copy opened in Typora with our edit, and that copy looked right there. Where Typora itself drew a file wrong, we didn’t count it against MarkText. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t edit and save the 20 files in Typora, so we can’t say what it changes.",
+      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We also saved the 20 files from Typora, but with different edits: two words at the end of 15 files and in the title of the other five. No text was lost, though the indentation of three lines changed in one file. Because the edits differ, this isn’t a direct comparison with MarkText.",
     ],
     [
       "The report about the coast is made up, and so is its picture. The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
