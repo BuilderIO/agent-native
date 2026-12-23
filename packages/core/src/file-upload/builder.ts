@@ -326,7 +326,7 @@ async function assetAuthorization(
   if (!privateKey || !publicKey) {
     throw Object.assign(
       new Error(
-        "Builder personal access token connection is missing its space id. Sign in to Builder.io again to continue.",
+        "The configured Builder upload connection is missing its space id.",
       ),
       { errorCode: "builder_storage_configuration" },
     );
@@ -335,7 +335,7 @@ async function assetAuthorization(
   if (privateKey !== authorized) {
     throw Object.assign(
       new Error(
-        "Builder credential scope mismatch: the connection holding the upload space is not the one authorized for this request. Sign in to Builder.io again to continue.",
+        "Builder credential scope mismatch: the connection holding the upload space is not the one authorized for this request.",
       ),
       { errorCode: "builder_storage_configuration" },
     );

@@ -104,6 +104,7 @@ export type StorageUnavailableReason =
   | "not_configured"
   | "misconfigured"
   | "encryption_key_unavailable"
+  | "storage_credentials_invalid"
   | "builder_reconnect_required"
   | "provider_unavailable";
 
@@ -166,15 +167,19 @@ export function isAttachmentRef(value: unknown): value is AttachmentRef {
   );
 }
 
-/** Reconnecting is a prerequisite, not a retry of the same request. */
+/** Rejected credentials require a reconnect or operator repair before retrying. */
 export function isRetryableAttachmentFailure(
   failure: AttachmentFailure,
 ): failure is StorageUnavailable & {
-  reason: Exclude<StorageUnavailableReason, "builder_reconnect_required">;
+  reason: Exclude<
+    StorageUnavailableReason,
+    "builder_reconnect_required" | "storage_credentials_invalid"
+  >;
 } {
   return (
     failure.status === "storageUnavailable" &&
-    failure.reason !== "builder_reconnect_required"
+    failure.reason !== "builder_reconnect_required" &&
+    failure.reason !== "storage_credentials_invalid"
   );
 }
 
@@ -242,7 +247,7 @@ function classifyStorageError(
   }
   const recovery = builderStorageRecovery(error);
   if (recovery === "operator")
-    return storageUnavailable("misconfigured", filename);
+    return storageUnavailable("storage_credentials_invalid", filename);
   if (recovery === "reconnect") {
     return storageUnavailable("builder_reconnect_required", filename);
   }

@@ -462,6 +462,29 @@ describe("builderFileUploadProvider", () => {
     ).toBe("space-agent-native");
   });
 
+  it.each([
+    { privateKey: "btk-user", publicKey: "" },
+    { privateKey: "btk-org", publicKey: "space-org" },
+  ])(
+    "types invalid upload configuration before contacting storage (%#)",
+    async (credentials) => {
+      resolveBuilderApiAuthorizationMock.mockResolvedValue({
+        authorization: "Bearer btk-user",
+        source: "legacy",
+      });
+      resolveBuilderCredentialsDetailedMock.mockResolvedValue(credentials);
+
+      await expect(
+        builderFileUploadProvider.upload({
+          data: new Uint8Array([1]),
+          filename: "clip.webm",
+          mimeType: "video/webm",
+        }),
+      ).rejects.toMatchObject({ errorCode: "builder_storage_configuration" });
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
   it("rejects a credential scope mismatch instead of substituting another PAT", async () => {
     resolveBuilderApiAuthorizationMock.mockResolvedValue({
       authorization: "Bearer btk-user",

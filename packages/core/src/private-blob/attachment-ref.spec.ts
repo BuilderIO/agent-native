@@ -451,7 +451,7 @@ describe("typed failures", () => {
       },
       expected: {
         status: "storageUnavailable",
-        reason: "misconfigured",
+        reason: "storage_credentials_invalid",
         whoCanFix: "operator",
       },
     },
@@ -502,6 +502,22 @@ describe("typed failures", () => {
 
   it.each(CASES)("$name", async ({ run, expected }) => {
     expect(await run()).toMatchObject(expected);
+  });
+
+  it.each([
+    { errorCode: "builder_storage_configuration" },
+    { errorCode: "builder_credentials_rejected", credentialSource: "legacy" },
+    { errorCode: "app_secret_unreadable" },
+  ])("requires operator repair before retrying $errorCode", async (cause) => {
+    const ref = await mint();
+    provider.readError = new Error("storage failure", { cause });
+    const failure = await resolveAttachment(ref, scope);
+    if (failure.status === "ok") throw new Error("unexpected attachment");
+    expect(attachmentFailureDetails(failure)).toMatchObject({
+      reason: "storage_credentials_invalid",
+      whoCanFix: "operator",
+      retryable: false,
+    });
   });
 
   it("gives org drift, decrypt failure, a missing blob and unconfigured storage four different statuses", () => {

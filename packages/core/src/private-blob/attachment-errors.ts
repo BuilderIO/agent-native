@@ -84,6 +84,8 @@ function describeStorageUnavailable(
         return "File storage is unavailable because this deployment has no encryption key configured.";
       case "misconfigured":
         return "File storage is configured incorrectly on this deployment.";
+      case "storage_credentials_invalid":
+        return "Ask the operator of this deployment to check its file storage credentials.";
       case "builder_reconnect_required":
         return "Your Builder.io connection needs to be reconnected. Reconnect Builder in Settings → Integrations → Builder, then try again.";
       case "provider_unavailable":
