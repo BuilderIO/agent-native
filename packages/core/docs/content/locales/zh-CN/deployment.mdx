@@ -46,7 +46,7 @@ Nitro 负责构建服务端。每个平台都有对应的预设，用来指定 N
 
 为 `BETTER_AUTH_SECRET` 设置一个固定值，用于给会话签名。用 `openssl rand -hex 32` 生成一次，然后保存到平台的密钥设置中。部署在托管平台上的工作区还需要 `A2A_SECRET`，以便为应用间的请求签名并将任务交给后台进程。请参阅[环境变量参考](/docs/deployment-environment-variables)。
 
-新应用缺少必填设置时，生产构建会失败。未指定 `diagnostics.failOnBuild` 的旧应用只会收到一条警告。缺少可选设置也只会触发警告。如果托管平台在应用启动时才提供设置，请在应用的 `agent-native.json` 中将 `diagnostics.failOnBuild` 设为 `false`。如果只想对本次构建生效，请运行 `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build`。
+新应用的 `agent-native.json` 中，`diagnostics.failOnBuild` 默认为 `"hosted"`。在 Netlify、Vercel、Render 和 Koyeb 上，如果缺少必填设置或使用了本地数据库，生产构建就会停止。在本地或其他平台上构建时，只会显示警告。设为 `false` 可在所有环境中仅显示警告，设为 `true` 则会在发现任何问题时停止构建。
 
 ### 运行迁移 {#run-migrations}
 

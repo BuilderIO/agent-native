@@ -209,16 +209,13 @@ create the first account.
 
 ## Deploy updates
 
-The host already has the settings, so the build can skip them, but the
-migration still needs `DATABASE_URL`.
-
 To ship a new version, run the migrate, build, and deploy commands again from
 the app's folder:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -303,7 +300,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 ```
 
 Then deploy as usual.

@@ -212,15 +212,13 @@ Command पूरा होने पर यह ऐप का production address
 
 ## Updates deploy करें {#deploy-updates}
 
-सेटिंग होस्ट पर सेव हैं, इसलिए लोकल बिल्ड उनके बिना चल सकता है, लेकिन माइग्रेशन के लिए अब भी `DATABASE_URL` ज़रूरी है।
-
 नया version ship करने के लिए, ऐप के folder से migrate, build, और deploy commands
 फिर से चलाएं:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -297,7 +295,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 ```
 
 फिर हमेशा की तरह deploy करें।

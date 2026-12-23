@@ -280,9 +280,9 @@ application state updates.
 
 Run `pnpm typecheck` and `pnpm agent-native:doctor` (plain `pnpm doctor` is
 pnpm's own command), then stop the dev server, remove `AUTH_DISABLED` from
-`.env`, and run `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build`
-for local verification. Report missing settings before deployment. Fix a
-non-zero exit or a doctor finding. Deploy only when asked or
+`.env`, and run `pnpm build`. Fix a non-zero exit or a doctor finding.
+Report any missing settings listed in the build warning as pending before
+deployment (run and deploy guide). Deploy only when asked or
 when the provider is already configured. Then hand the app over as that guide
 says: an interactive run on the person's machine restarts it with `--open`, a
 headless run stops it.

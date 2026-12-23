@@ -189,15 +189,13 @@ Cuando el comando termina, muestra la dirección de la aplicación, que termina 
 
 ## Implementa actualizaciones {#deploy-updates}
 
-Como los ajustes ya están guardados en el servidor, la compilación local puede prescindir de ellos, aunque la migración sigue necesitando `DATABASE_URL`.
-
 Para publicar una nueva versión, vuelve a ejecutar los comandos de migración, compilación e implementación desde
 la carpeta de la aplicación:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
+NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

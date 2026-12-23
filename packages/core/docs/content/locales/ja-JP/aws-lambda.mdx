@@ -113,7 +113,7 @@ pnpm migrate:production
 アプリを Lambda 向けにビルドします。
 
 ```bash
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
 ```
 
 `NITRO_PRESET=aws-lambda` は、アプリを Lambda 関数としてビルドします。ビルドは出力を 2 つのフォルダーに分けます。
@@ -267,7 +267,7 @@ CloudFront のアドレスを開き、最初のアカウントを作成します
 ```bash
 pnpm migrate:production
 
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
 
 rm -f function.zip && (cd .output/server && zip -qr ../../function.zip .)
 

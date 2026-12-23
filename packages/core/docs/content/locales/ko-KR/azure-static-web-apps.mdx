@@ -161,14 +161,12 @@ npx @azure/static-web-apps-cli deploy .output/public --api-location .output/serv
 
 ## 업데이트 배포하기 {#deploy-updates}
 
-설정이 호스팅 서비스에 이미 저장되어 있어 로컬 빌드에는 필요하지 않지만 마이그레이션에는 여전히 `DATABASE_URL`이 필요합니다.
-
 새 버전을 배포하려면 마이그레이션을 실행하고, 다시 빌드한 다음, 업로드하세요.
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
+NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

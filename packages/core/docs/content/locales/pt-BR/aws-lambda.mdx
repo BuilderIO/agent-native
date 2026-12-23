@@ -146,7 +146,7 @@ app e antes de implantar a nova versão.
 Faça o build do app para o Lambda:
 
 ```bash
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
 ```
 
 `NITRO_PRESET=aws-lambda` faz o build do app como uma função do Lambda. O build divide
@@ -338,7 +338,7 @@ código da função e os arquivos estáticos, e limpe o cache do CloudFront:
 ```bash
 pnpm migrate:production
 
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
 
 rm -f function.zip && (cd .output/server && zip -qr ../../function.zip .)
 

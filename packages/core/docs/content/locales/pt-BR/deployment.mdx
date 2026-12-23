@@ -46,7 +46,7 @@ Salve a URL de conexão do banco como `DATABASE_URL` no host. O arquivo `.env` l
 
 Defina um valor fixo para `BETTER_AUTH_SECRET` para assinar as sessões. Gere o valor uma única vez com `openssl rand -hex 32` e salve-o nas configurações de segredos do host. Workspaces hospedados também precisam de `A2A_SECRET` para assinar requisições entre apps e repassar tarefas a processos em segundo plano. Consulte a [referência de variáveis de ambiente](/docs/deployment-environment-variables).
 
-Em apps novos, o build de produção falha se faltarem configurações obrigatórias. Apps antigos sem `diagnostics.failOnBuild` recebem um único aviso. A falta de configurações opcionais gera apenas um aviso. Se o provedor fornecer as configurações na inicialização, defina `diagnostics.failOnBuild` como `false` no arquivo `agent-native.json` do app ou execute `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build` para um único build.
+Em apps novos, `diagnostics.failOnBuild` vem definido como `"hosted"` em `agent-native.json`. Na Netlify, na Vercel, no Render e na Koyeb, o build de produção para se faltar uma configuração obrigatória ou se o banco de dados for local. Em builds locais e em outros provedores, aparece apenas um aviso. Use `false` para exibir apenas avisos em todos os ambientes ou `true` para interromper o build em caso de qualquer problema.
 
 ### Execute as migrações {#run-migrations}
 

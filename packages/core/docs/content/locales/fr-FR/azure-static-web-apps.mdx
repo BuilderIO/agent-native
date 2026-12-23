@@ -233,15 +233,13 @@ termine par `azurestaticapps.net`. Ouvrez-la et créez le premier compte.
 
 ## Déployer les mises à jour {#deploy-updates}
 
-Les paramètres étant déjà enregistrés chez l’hébergeur, le build local peut s’en passer, mais la migration nécessite toujours `DATABASE_URL`.
-
 Pour publier une nouvelle version, exécutez les migrations, construisez de
 nouveau l'application et envoyez le build :
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
+NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

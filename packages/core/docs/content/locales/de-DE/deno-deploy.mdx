@@ -211,15 +211,13 @@ Konto.
 
 ## Updates bereitstellen {#deploy-updates}
 
-Da der Hoster die Einstellungen gespeichert hat, kommt der lokale Build ohne sie aus, für die Migration brauchen Sie aber weiterhin `DATABASE_URL`.
-
 Um eine neue Version auszuliefern, führen Sie die Migrationen aus, bauen Sie
 erneut und deployen Sie aus dem Ordner `.output`:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
+NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

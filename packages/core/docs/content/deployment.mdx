@@ -188,11 +188,10 @@ Set a stable `BETTER_AUTH_SECRET` to sign sessions. Generate it once with
 also need `A2A_SECRET` to sign requests between apps and hand work to
 background processes. See the [environment reference](/docs/deployment-environment-variables).
 
-New apps fail production builds when required settings are missing. Older apps
-that omit `diagnostics.failOnBuild` get one warning. Optional settings only
-trigger a warning. If your host supplies settings at startup, set
-`diagnostics.failOnBuild` to `false` in the app's `agent-native.json` or run
-`AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build` for one build.
+New apps set `diagnostics.failOnBuild` to `"hosted"` in `agent-native.json`.
+On Netlify, Vercel, Render and Koyeb, missing required settings or a local
+database stop the production build. Local builds and other hosts only warn.
+Set the option to `false` to always warn or `true` to fail on any issue.
 
 ### Run migrations
 

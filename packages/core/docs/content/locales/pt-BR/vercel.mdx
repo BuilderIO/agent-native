@@ -184,15 +184,13 @@ crie a primeira conta.
 
 ## Implante atualizações {#deploy-updates}
 
-Como o provedor já salvou as configurações, o build local pode dispensá-las, mas a migração ainda precisa de `DATABASE_URL`.
-
 Para publicar uma nova versão, execute novamente os comandos de migração, build e implantação a partir
 da pasta do app:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
+NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```

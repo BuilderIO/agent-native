@@ -110,7 +110,7 @@ config restart.
 ```bash
 pnpm typecheck
 pnpm agent-native:doctor
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build
+pnpm build
 ```
 
 `pnpm typecheck` regenerates the action types itself; run it after adding or
@@ -119,7 +119,7 @@ plain `pnpm doctor` is a built-in pnpm command and checks nothing here.
 `pnpm build` also runs the doctor before building. Stop the dev server and
 remove `AUTH_DISABLED` from `.env` before the final build.
 
-The override lets this local build warn about missing deployment settings.
+A new app lists missing settings in one local build warning.
 Report them as pending. Never create a secret, database, or placeholder to
 silence a warning. Fix non-zero exits and doctor findings. Run the deployment
 build with the required settings or follow the host's runtime setup guide.

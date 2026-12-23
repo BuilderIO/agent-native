@@ -172,14 +172,12 @@ npx wrangler deploy --config .output/server/wrangler.json
 
 ## 部署更新 {#deploy-updates}
 
-设置已保存在托管平台上，本地构建时无需再次提供，但迁移数据库仍需 `DATABASE_URL`。
-
 要发布新版本，请在应用的文件夹中再次运行迁移、构建和部署命令：
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
+NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

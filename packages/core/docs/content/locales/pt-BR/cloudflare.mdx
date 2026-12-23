@@ -189,15 +189,13 @@ Quando o comando termina, ele mostra o endereço do app, que termina em
 
 ## Implante atualizações {#deploy-updates}
 
-Como o provedor já salvou as configurações, o build local pode dispensá-las, mas a migração ainda precisa de `DATABASE_URL`.
-
 Para publicar uma nova versão, execute novamente os comandos de migração, build e implantação a partir
 da pasta do app:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
+NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

@@ -181,14 +181,12 @@ deno deploy --prod
 
 ## 部署更新 {#deploy-updates}
 
-設定已儲存在代管平台上，本機建置時無須再次提供，但移轉資料庫仍需要 `DATABASE_URL`。
-
 若要發布新版本，請執行遷移，再次建置，然後在 `.output` 資料夾中部署：
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
+NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

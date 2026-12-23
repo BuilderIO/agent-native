@@ -117,7 +117,7 @@ Para cambiar la app, pídeselo al agente que la construyó, en la misma carpeta.
 
 Para usar tu propio proveedor de modelos en local, pon una clave como `ANTHROPIC_API_KEY` en ese mismo `.env`. De lo contrario, la app se abre igualmente con sus datos de ejemplo, y la barra lateral del agente ofrece la configuración compartida de Use Builder.io o Custom keys cuando usas el agente.
 
-La skill solo despliega cuando lo pides o el proveedor ya está configurado. Para verificar la app en local, la skill ejecuta la compilación en modo de aviso y enumera los ajustes que faltan sin inventar valores. Consulta [Implementar una aplicación](/docs/deploy-an-app) e [Implementar un workspace](/docs/workspace-deployment).
+La skill solo despliega cuando lo pides o el proveedor ya está configurado. Al compilar una app nueva en local, los ajustes que faltan aparecen en un solo aviso. La skill los enumera sin inventar valores. Consulta [Implementar una aplicación](/docs/deploy-an-app) e [Implementar un workspace](/docs/workspace-deployment).
 
 El informe final empieza por tu app: "Your app is open at …" cuando la skill abrió una compilación local (si no, dónde está la app y cómo abrirla). En una app alojada es el enlace de Builder cuando Dispatch inició una compilación, o el propio mensaje de Dispatch cuando no lo hizo. Después dice cómo cambiar la app, qué hace cada control y qué incluye ya la app, como integraciones, automatizaciones y un servidor MCP. Los detalles van después bajo su propio encabezado, con las evidencias etiquetadas por separado: en ejecución local, verificado localmente, listo para compilar, desplegado y verificado en vivo son estados distintos, y el informe nunca deja que uno sustituya a otro.
 

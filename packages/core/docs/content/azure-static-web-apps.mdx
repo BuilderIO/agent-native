@@ -219,15 +219,12 @@ When the command finishes, it prints the app's address, which ends in
 
 ## Deploy updates
 
-The host already has the settings, so the build can skip them, but the
-migration still needs `DATABASE_URL`.
-
 To ship a new version, run the migrations, build again, and upload:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
+NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

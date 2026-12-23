@@ -191,15 +191,13 @@ deno deploy --prod
 
 ## نشر التحديثات {#deploy-updates}
 
-الإعدادات محفوظة لدى موفّر الاستضافة، لذا يمكن بناء التطبيق محليًا من دونها، لكن ترحيل قاعدة البيانات ما زال يتطلب `DATABASE_URL`.
-
 لإصدار نسخة جديدة، شغّل عمليات الترحيل، وابنِ التطبيق مرة أخرى، ثم انشر من المجلد
 `.output`:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
+NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

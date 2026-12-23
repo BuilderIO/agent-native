@@ -160,14 +160,12 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 
 ## 更新をデプロイする {#deploy-updates}
 
-設定はホスティングサービスに保存済みなので、ローカルでのビルドには不要ですが、マイグレーションには引き続き `DATABASE_URL` が必要です。
-
 新しいバージョンをリリースするには、アプリのフォルダーからマイグレーション、ビルド、デプロイのコマンドをもう一度実行します。
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -213,7 +211,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 ```
 
 その後、通常どおりデプロイします。

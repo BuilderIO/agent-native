@@ -169,14 +169,12 @@ npx vercel deploy --prebuilt --prod
 
 ## 部署更新 {#deploy-updates}
 
-設定已儲存在代管平台上，本機建置時無須再次提供，但移轉資料庫仍需要 `DATABASE_URL`。
-
 若要發布新版本，請在應用程式的資料夾中再次執行遷移、建置和部署指令：
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
+NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```

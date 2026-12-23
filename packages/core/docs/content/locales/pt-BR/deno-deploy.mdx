@@ -198,15 +198,13 @@ Quando o comando termina, ele mostra o endereço do app, que se parece com
 
 ## Implante atualizações {#deploy-updates}
 
-Como o provedor já salvou as configurações, o build local pode dispensá-las, mas a migração ainda precisa de `DATABASE_URL`.
-
 Para publicar uma nova versão, execute as migrações, faça o build novamente e implante a partir da
 pasta `.output`:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
+NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

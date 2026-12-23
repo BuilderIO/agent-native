@@ -265,7 +265,7 @@ ARG APP_BASE_PATH
 ENV APP_BASE_PATH=$APP_BASE_PATH
 ENV VITE_APP_BASE_PATH=$APP_BASE_PATH
 RUN pnpm install --frozen-lockfile
-RUN AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm --dir apps/$APP_NAME build
+RUN pnpm --dir apps/$APP_NAME build
 
 FROM node:24-slim
 WORKDIR /app

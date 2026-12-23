@@ -208,15 +208,13 @@ crie a primeira conta.
 
 ## Implante atualizações {#deploy-updates}
 
-Como o provedor já salvou as configurações, o build local pode dispensá-las, mas a migração ainda precisa de `DATABASE_URL`.
-
 Para publicar uma nova versão, execute novamente os comandos de migração, build e implantação a partir
 da pasta do app:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -296,7 +294,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
+NITRO_PRESET=netlify pnpm build
 ```
 
 Depois, implante normalmente.

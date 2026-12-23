@@ -42,8 +42,8 @@ For new apps, create `agent-native.config.ts`:
 ```ts filename="agent-native.config.ts"
 import { defineAgentNativeConfig } from "@agent-native/core/config";
 
-export default defineAgentNativeConfig(({ command, mode, isBuild }) => {
-  const hosted = mode === "production";
+export default defineAgentNativeConfig(({ command, mode }) => {
+  const production = mode === "production";
 
   return {
     version: 1,
@@ -51,19 +51,19 @@ export default defineAgentNativeConfig(({ command, mode, isBuild }) => {
       firstRun:
         command === "serve"
           ? "connect"
-          : hosted
+          : production
             ? "connect-and-integrations"
             : "connect",
     },
     runtime: {
       auth: { enabled: true },
-      database: { required: hosted },
+      database: { required: production },
       environment: {
         required: ["PUBLIC_API_ORIGIN"],
       },
     },
     diagnostics: {
-      failOnBuild: isBuild && hosted,
+      failOnBuild: "hosted",
     },
   };
 });
@@ -106,7 +106,7 @@ configuration portion of `agent-native.json`:
 | `deployment.environment`             | `"local"`, `"beta"`, `"production"`, or `"preview"`               | Records the release lane that produced the current client bundle.                                                                                                                                                                                                 |
 | `deployment.workspace.appsDirectory` | `string`                                                          | Relative directory containing app packages for a workspace deploy. Defaults to `apps/`; set `"."` for a workspace whose apps live at its root.                                                                                                                    |
 | `deployment.workspace.authMode`      | `"shared"` or `"isolated"`                                        | Controls whether apps mounted by a workspace deploy share auth. Defaults to `"shared"`; `"isolated"` keeps one login per app.                                                                                                                                     |
-| `diagnostics.failOnBuild`            | `boolean`                                                         | When `true`, a production build fails if required settings are missing. Other issues only trigger a warning.                                                                                                                                                      |
+| `diagnostics.failOnBuild`            | `boolean` or `"hosted"`                                           | `true` fails any production build on any reported issue, including a weak secret. `"hosted"` checks required settings on supported hosts. `false` or omitted only warns.                                                                                          |
 | `instructions.runtime`               | `string`                                                          | Optional relative Markdown path for the in-app runtime agent. Defaults to `AGENTS.md`.                                                                                                                                                                            |
 | `instructions.development`           | `string`                                                          | Optional relative Markdown path for development/coding agents. Defaults to `AGENTS.md`.                                                                                                                                                                           |
 | `translations.locales`               | `string[]`                                                        | Lists the locales the app intentionally ships. `en-US` remains the source locale.                                                                                                                                                                                 |
@@ -310,9 +310,13 @@ is absent, the framework uses these defaults:
 | `runtime.auth.enabled`         | `true`  | Checks that authentication is usable. `AUTH_DISABLED` is treated as false when unset. A standalone deployment needs `BETTER_AUTH_SECRET`; a workspace runtime can derive it from its existing `A2A_SECRET`. |
 | `runtime.database.required`    | `true`  | Requires a persistent remote PostgreSQL URL. Local PGlite is reported as unsuitable for production.                                                                                                         |
 | `runtime.environment.required` | `[]`    | No app-specific environment names are checked unless the app declares them.                                                                                                                                 |
-| `diagnostics.failOnBuild`      | `false` | New apps set this to `true` in `agent-native.json`. Apps that omit it keep building with one warning.                                                                                                       |
+| `diagnostics.failOnBuild`      | `false` | Apps that omit this option get one warning. New apps set it to `"hosted"` in `agent-native.json`.                                                                                                           |
 
-If your host supplies settings at startup, set `diagnostics.failOnBuild` to
+With `"hosted"`, production builds on Netlify, Vercel, Render and Koyeb fail
+if a required setting is missing or the database is local. Other issues only
+trigger a warning. Local builds, Docker builds and other hosts only warn.
+
+If your host supplies settings only at startup, set `diagnostics.failOnBuild` to
 `false` in the app's `agent-native.json`. For one build, run
 `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build`.
 The app still needs the [deployment settings](/docs/deployment) at startup.
@@ -343,7 +347,7 @@ export default defineAgentNativeConfig({
     database: { required: true },
     environment: { required: ["PUBLIC_API_ORIGIN"] },
   },
-  diagnostics: { failOnBuild: true },
+  diagnostics: { failOnBuild: "hosted" },
 });
 ```
 
@@ -407,7 +411,7 @@ auth setting, adds the database setting, and checks both environment names.
 Safe committed values are public product defaults:
 
 - `version`, onboarding modes, and mode names;
-- `true`/`false` readiness and diagnostics decisions;
+- readiness settings and the build diagnostics policy;
 - environment variable names in `runtime.environment.required`;
 - deterministic logic based on the Vite context.
 
@@ -448,7 +452,7 @@ default that never depends on the Vite command or mode:
     "environment": { "required": ["PUBLIC_API_ORIGIN"] }
   },
   "diagnostics": {
-    "failOnBuild": true
+    "failOnBuild": "hosted"
   }
 }
 ```

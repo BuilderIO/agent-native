@@ -192,16 +192,13 @@ When the command finishes, it prints the app's address, which ends in
 
 ## Deploy updates
 
-The host already has the settings, so the build can skip them, but the
-migration still needs `DATABASE_URL`.
-
 To ship a new version, run the migrate, build, and deploy commands again from
 the app's folder:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
+NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

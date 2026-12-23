@@ -46,7 +46,7 @@ Guarda la URL de conexión a la base de datos en el host como `DATABASE_URL`. Un
 
 Define un valor estable de `BETTER_AUTH_SECRET` para firmar las sesiones. Genéralo una sola vez con `openssl rand -hex 32` y guárdalo en la configuración de secretos del host. Los espacios de trabajo alojados también necesitan `A2A_SECRET` para firmar las solicitudes entre aplicaciones y pasar tareas a procesos en segundo plano. Consulta la [referencia de variables de entorno](/docs/deployment-environment-variables).
 
-En las apps nuevas, la compilación de producción falla si faltan ajustes obligatorios. Las apps anteriores que omiten `diagnostics.failOnBuild` reciben un solo aviso. Si faltan ajustes opcionales, solo se muestra un aviso. Si el proveedor facilita los ajustes al arrancar la app, asigna `false` a `diagnostics.failOnBuild` en el archivo `agent-native.json` de la app o ejecuta `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build` para una sola compilación.
+En las apps nuevas, `diagnostics.failOnBuild` tiene el valor `"hosted"` en `agent-native.json`. En Netlify, Vercel, Render y Koyeb, la compilación de producción se detiene si falta un ajuste obligatorio o si la base de datos es local. En tu equipo y en otras plataformas solo aparece un aviso. Usa `false` para mostrar solo avisos en todos los casos o `true` para detener la compilación ante cualquier problema.
 
 ### Ejecuta las migraciones {#run-migrations}
 

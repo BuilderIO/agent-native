@@ -186,15 +186,13 @@ Command पूरा होने पर यह ऐप का production address
 
 ## Updates deploy करें {#deploy-updates}
 
-सेटिंग होस्ट पर सेव हैं, इसलिए लोकल बिल्ड उनके बिना चल सकता है, लेकिन माइग्रेशन के लिए अब भी `DATABASE_URL` ज़रूरी है।
-
 नया version ship करने के लिए, ऐप के folder से migrate, build, और deploy commands
 फिर से चलाएं:
 
 ```bash
 pnpm migrate:production
 
-AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
+NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```
