@@ -205,18 +205,6 @@ const comparisons: Partial<
     height: 1800,
     verifiedInApp: true,
   },
-  "squoosh-limit-size": {
-    step: "after",
-    width: 2880,
-    height: 1800,
-    verifiedInApp: true,
-  },
-  // The menu and live preview still need verification in a released Desktop build.
-  "svgedit-merge-shades": {
-    step: "after",
-    width: 2560,
-    height: 1600,
-  },
   "figcraft-simulate-colorblindness": {
     step: "before",
     width: 1728,
@@ -265,20 +253,10 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
 
 // Keep full guest captures separate from the cropped catalog artwork.
 const guideFrames: Partial<Record<GuideId, ModFrame>> = {
-  "squoosh-limit-size": {
-    screenshot: "/store-preview/mods/squoosh-limit-size-before.webp",
-    width: 2880,
-    height: 1800,
-  },
   "excalidraw-tidy-diagram": {
     screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
     width: 2880,
     height: 1800,
-  },
-  "svgedit-merge-shades": {
-    screenshot: "/store-preview/mods/svgedit-merge-shades-dialog.webp",
-    width: 2560,
-    height: 1600,
   },
 };
 
@@ -348,6 +326,8 @@ export function hasPublicModPage(mod: Mod) {
 }
 
 export function isModIndexable(mod: Mod) {
+  // The menu and live preview still need verification in a released Desktop build.
+  if (mod.id === "svgedit-merge-shades") return false;
   if (!storeApps.some((app) => app.id === mod.app)) return false;
   const detail = modDetail(mod);
   if (

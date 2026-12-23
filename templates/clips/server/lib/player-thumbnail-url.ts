@@ -60,17 +60,22 @@ export function resolvePlayerThumbnailUrl(
  * redaction hold, never as the raw storage URL.
  */
 export function listingThumbnailUrl(
-  recording: PlayerThumbnailRecording & { kind?: string | null },
+  recording: PlayerThumbnailRecording & {
+    ownerEmail: string;
+    kind?: string | null;
+  },
 ): string | null {
   return isImageRecording(recording) ||
-    viewerCuts(recording.editsJson) !== "original"
+    viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
     ? resolvePlayerThumbnailUrl(recording)
     : (recording.thumbnailUrl ?? null);
 }
 
 /** Keep embed metadata independent of the viewer's session. */
-export function embedThumbnails(recording: PlayerThumbnailRecording) {
-  if (viewerCuts(recording.editsJson) === "original")
+export function embedThumbnails(
+  recording: PlayerThumbnailRecording & { ownerEmail: string },
+) {
+  if (viewerCuts(recording.editsJson, recording.ownerEmail) === "original")
     return {
       thumbnailUrl: recording.thumbnailUrl ?? null,
       animatedThumbnailUrl: recording.animatedThumbnailUrl ?? null,

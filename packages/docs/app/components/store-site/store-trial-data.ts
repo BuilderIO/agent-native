@@ -220,13 +220,7 @@ const trials = [
   {
     slug: "illustrator",
     heading: "Will the next designer be able to edit the logo?", // i18n-ignore: English editorial exercise
-    samples: [
-      ["Download the sailboat (SVG, under 1 KB)", "regatta.svg"],
-      [
-        "Download the 12-shape drawing and both exports (ZIP)",
-        "svg-comparison.zip",
-      ],
-    ],
+    samples: [["Download the sailboat (SVG, under 1 KB)", "regatta.svg"]],
     image: "/store-preview/samples/regatta.svg",
     width: 560,
     height: 420,
@@ -234,7 +228,7 @@ const trials = [
     instructions:
       "In the sailboat SVG, the sails form a group, the hull is separate and the club name is editable text. That makes it easy to move the sails together or rename the club.",
     check:
-      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices. In the ZIP, select a blue rectangle in each file and see whether you can still change its corner radius.",
+      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices.",
   },
   {
     slug: "substance-3d-painter",
@@ -283,25 +277,6 @@ const trials = [
       ["Original PDF", "fieldwork-original.pdf"],
       ["Client PDF", "fieldwork-ordered.pdf"],
       ["FigCraft file", "fieldwork.figcraft"],
-    ] as const,
-  },
-  {
-    slug: "lightroom",
-    heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/lightcraft-compare.png",
-    width: 1440,
-    height: 960,
-    alt: "LightCraft shows the upright bootprint on the left and the angled shot on the right. The angled shot has five stars and a pick flag.",
-    instructions:
-      "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
-    check:
-      "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
-    // i18n-ignore: English editorial exercise
-    caption: // i18n-ignore: English editorial edition only.
-      "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
-    samples: [
-      ["Upright shot (JPEG)", "AS11-40-5877.jpg"],
-      ["Angled shot (JPEG)", "AS11-40-5878.jpg"],
     ] as const,
   },
   {

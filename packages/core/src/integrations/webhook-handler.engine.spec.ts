@@ -1067,7 +1067,7 @@ describe("integration webhook handler engine resolution", () => {
       expect(resolveEngineMock).toHaveBeenCalledOnce();
       expect(sendResponse).toHaveBeenCalledOnce();
       expect(sendResponse.mock.calls[0]?.[0].text).toContain(
-        "Settings > Agent > AI providers",
+        "Settings > Agent > Model",
       );
     },
   );
@@ -1175,7 +1175,7 @@ describe("integration webhook handler engine resolution", () => {
         idempotencyKey: "integration-response:task-qa",
       });
       expect(sendResponse.mock.calls[0]?.[0].text).toContain(
-        "Settings > Agent > AI providers",
+        "Settings > Agent > Model",
       );
       expect(sendResponse.mock.calls[0]?.[0].text).not.toContain(
         "same-rejected-test-key",
@@ -1962,7 +1962,7 @@ describe("integration webhook handler engine resolution", () => {
     });
 
     const sentText = vi.mocked(sendResponse).mock.calls[0]?.[0].text ?? "";
-    expect(sentText).toContain("Settings > Agent > AI providers");
+    expect(sentText).toContain("Settings > Agent > Model");
     expect(sentText).not.toContain("ANTHROPIC_API_KEY");
   });
 

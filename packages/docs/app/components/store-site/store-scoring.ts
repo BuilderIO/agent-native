@@ -370,7 +370,7 @@ function explain(
       reasons,
     ),
     cells: product.cells.map((cell, i) => {
-      const grade = gradeColumns[i + 1];
+      const grade = gradeColumns.at(i + 1);
       if (
         grade === "Development" &&
         cell.value != null &&
@@ -615,7 +615,7 @@ function gradeReasons(products: ProductGrades[]) {
   gradeColumns.forEach((grade, i) => {
     const groups = new Map<string, string[]>();
     for (const product of products) {
-      const item = everyGrade(product)[i];
+      const item = everyGrade(product).at(i);
       if (!item || item.value != null || !product.name) continue;
       const sentence = (
         item.gap === "split" ? item.count?.reason : item.reason?.sentence
@@ -723,7 +723,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   };
 }
 
-export const inTest = "File test in progress";
+export const inTest = "Waiting for a file grade";
 export function gradeText({
   reason,
   value,

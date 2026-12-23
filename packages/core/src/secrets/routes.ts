@@ -51,6 +51,16 @@ async function canMutateWorkspaceScope(
 }
 
 /**
+ * Whether the caller may see and manage workspace- and org-scoped rows. A
+ * solo caller owns its own `solo:` workspace; in an org only owners and admins
+ * do, matching `listApiKeys`.
+ */
+async function callerManagesSharedSecrets(event: H3Event): Promise<boolean> {
+  const ctx = await getSecretOrgContext(event);
+  return !ctx.orgId || ctx.role === "owner" || ctx.role === "admin";
+}
+
+/**
  * Org-scoped secrets (`scope: "org"`) live alongside `workspace` scope but
  * are stricter: they always require an active org and an owner/admin role.
  * No solo fallback — if the caller has no org, an org-scoped write makes no
@@ -269,6 +279,9 @@ export function createListSecretsHandler() {
       rejections = null;
     }
     const payload: SecretStatusPayload[] = [];
+    let sharedScopeAccess: Promise<boolean> | undefined;
+    const canManageSharedScope = () =>
+      (sharedScopeAccess ??= callerManagesSharedSecrets(event));
 
     for (const secret of secrets) {
       const base: SecretStatusPayload = {
@@ -339,9 +352,16 @@ export function createListSecretsHandler() {
       };
       base.effectiveScope = hit.scope;
       const meta = await readAppSecretMeta(hit);
+      base.source = secretSource(hit.scope, meta);
+      // Members see that a shared key is set, never its fingerprint, and
+      // cannot rotate or delete it.
+      if (hit.scope !== "user" && !(await canManageSharedScope())) {
+        base.managedHere = false;
+        payload.push(base);
+        continue;
+      }
       base.last4 = meta?.last4 || last4(effective.value);
       base.updatedAt = meta?.updatedAt;
-      base.source = secretSource(hit.scope, meta);
       base.managedHere = hit.scope === secret.scope && hit.scopeId === scopeId;
       if (base.managedHere && secret.scope === "user") {
         const shared = await asRequestUser(
@@ -766,11 +786,18 @@ async function handleAdHocList(event: H3Event) {
     listRequiredSecrets().map((s) => [s.key, s.scope] as const),
   );
   const userRows = await listAppSecretsForScope("user", scopeId);
-  const workspaceContext = await resolveScopeId(event, "workspace");
+  // Members never see shared rows here: Vault keys live at org scope, and
+  // their fingerprint, description and allowlist are admin-only.
+  const managesShared = await callerManagesSharedSecrets(event);
+  const workspaceContext = managesShared
+    ? await resolveScopeId(event, "workspace")
+    : { scopeId: null };
   const workspaceRows = workspaceContext.scopeId
     ? await listAppSecretsForScope("workspace", workspaceContext.scopeId)
     : [];
-  const orgContext = await resolveScopeId(event, "org");
+  const orgContext = managesShared
+    ? await resolveScopeId(event, "org")
+    : { scopeId: null };
   const orgRows = orgContext.scopeId
     ? await listAppSecretsForScope("org", orgContext.scopeId)
     : [];

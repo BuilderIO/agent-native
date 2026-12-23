@@ -9,19 +9,19 @@ export const ghostty: AppGuide = {
   description:
     "Ghostty suits people who want a quiet terminal on a Mac, with no account. Keep Warp if you use Windows, its text box or sharing with teammates.",
   intro:
-    "Ghostty gives you a prompt and stays out of the way. Warp wraps yours in a text box, tidy blocks of output and an AI agent. So what would you miss if you went back to a plain window?",
+    "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
   verdict: {
     intro:
       "Ghostty is a native terminal for Mac and Linux that gives you a prompt and very little else. **It suits people who already know their commands** and want tabs, panes and search without an AI agent beside them. Warp’s terminal is free too and its account is optional, so the choice is about how much help you want on screen.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
-      "**It copes with long output.** Search lights up every match in a pane, and version 1.4 keeps five times as much old output as before. Hold Command on a Mac, or Ctrl on Linux, and triple-click to select everything one command printed.",
+      "**You can find an error in a long log.** On the Mac, Ghostty highlighted every visible match and picked out the current one in a different color. Its release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11. Warp can do this too.",
     ],
     bad: [
       "**You’re on your own with commands.** Ghostty doesn’t suggest the rest as you type, though some shells, such as fish, do. It can’t write a command from a description without a Mac mod that takes some work to install. Warp does both, and lets you edit a long command like a paragraph.",
       "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
-      "**It’s rougher on Linux, and there’s no Windows version.** Crashes and slow starts come up again and again in Linux users’ reports. Ghostty can reopen your tabs and panes on a Mac, but not on Linux.",
+      "**You can’t restore your layout on Linux.** Ghostty’s settings let you reopen tabs and panes on a Mac. On Linux you’ll have to arrange them again, and there’s no Windows version.",
     ],
   },
   edition: "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux",
@@ -61,7 +61,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs about 100 panes found leaving iTerm2 “much easier than I expected”.",
+            "Yes. Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
           ],
         },
         {
@@ -82,14 +82,14 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**The catch:** Warp reopens your tabs, panes and recent output by default. Ghostty can bring back tabs and panes on a Mac if you ask it to in the settings, and not at all on Linux.",
+            "**The catch:** Warp’s guide says it reopens tabs, panes and recent output by default. On a Mac, set window-save-state to always in Ghostty to restore your tabs and panes when you reopen it. That setting has no effect on Linux.",
           ],
         },
       ],
       credit: [
         "Sources: ",
         {
-          text: "A person with about 100 panes",
+          text: "A person with up to 100 panes",
           href: "https://news.ycombinator.com/item?id=50271299",
         },
         ", ",
@@ -112,7 +112,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Press Command-F on a Mac, or Ctrl-Shift-F on Linux, and every match lights up. **Search only arrived in March 2026**, so older reviews that call it missing are out of date.",
+            "Yes. Press Command-F on a Mac or Ctrl-Shift-F on Linux. **Search arrived in March 2026**, so older reviews that call it missing are out of date.",
           ],
         },
         {
@@ -128,7 +128,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** All the matches are marked at once, with the current one in a different color. Version 1.4 also keeps five times as much old output, so there’s more to find.",
+            "**On the plus side:** On the Mac you can press Command-G to jump to the next match. In the picture, the search box shows which of the four matches you’re on.",
           ],
         },
         {
@@ -163,7 +163,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "You can copy it. Hold Command on a Mac, or Ctrl on Linux, and triple-click. If you use the version of Bash that comes with a Mac, you have to add a line to its settings first. **There’s no link to send, though.** Warp can put one command and its result on a web page for a colleague, and anyone with the link can open it.",
+            "With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output, then copy it. Ghostty’s guide explains how to enable integration by hand for the Bash that comes with macOS. **Ghostty doesn’t make a link you can send.**",
           ],
         },
         {
@@ -184,7 +184,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**The catch:** If you pass results to other people all day, that link is a reason to stay with Warp.",
+            "**The catch:** Warp can put a single command and its result on a web page. Anyone with the link can read it, so check what’s in the output first.",
           ],
         },
       ],
@@ -210,34 +210,31 @@ export const ghostty: AppGuide = {
   ],
   compatibility: {
     heading: "Will your shell and servers work in Ghostty?",
-    body: "Your shell will. Aliases, scripts and your own prompt belong to the shell, not to Warp, so they work in Ghostty too. Commands saved in Warp Drive stay in Warp, so copy out the ones you need. **Remote servers may need one more step.** Some don’t recognize Ghostty, and programs such as Vim can refuse to open there. Type ghostty +ssh -- and then the server’s address, and Ghostty sorts this out for you. Two settings do the same when you type ssh yourself, though not inside scripts.",
+    body: "Keep using the same shell and your usual aliases, scripts and prompt should feel familiar. Copy out any commands you keep in Warp Drive before switching. **Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address. Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type.",
     evidence: {
       label: "How Ghostty works with SSH",
       href: "https://ghostty.org/docs/features/ssh",
     },
   },
   takeaway:
-    "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window. On Linux, live with it for a week before you decide.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
+    "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window. If you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
   activity:
-    "**Ghostty’s code changes far more often than its releases suggest.** It changed between about 110 and 900 times a month from June to November 2026. Yet in the 12 months to November, finished versions came out only in March and October. That’s why its development grade is low. The count includes automated changes. Fixes reach a test version first, if you’re willing to run one.",
+    "**Ghostty shipped stable releases in March and October 2026.** Those were the only two release months in the year through November, which explains the low Development grade. Its public code changed every month from June through November, but those changes don’t count until they ship.",
   method: [
     [
-      "We compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable 0.2026.12.16, in December 2026. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp come from each maker’s documentation and from people who use them.",
+      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp come from each maker’s documentation and from people who use them.",
     ],
     [
-      "Speed isn’t graded. People often say Ghostty feels quick, but nobody has timed it against Warp for this review. Compatibility doesn’t apply, because terminals have no documents of their own to exchange.",
+      "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve. Ghostty’s test builds don’t count.",
     ],
     [
-      "Development is the share of the last 12 full months with a finished release. Ghostty had one in 2 of them, and Warp in all 12. Ghostty’s daily test version doesn’t count.",
-    ],
-    [
-      "The pictures of Ghostty are ours, and show the source code of Git. The pictures of Warp are its maker’s own.",
+      "The pictures of Ghostty are ours and show the history and status of Git’s own project. The pictures of Warp are its maker’s own.",
     ],
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",
     ],
     [
-      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with the one in Warp.",
+      "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
     ],
   ],
   original: "warp",
@@ -245,7 +242,7 @@ export const ghostty: AppGuide = {
   questions: [
     [
       "Is Ghostty really free?",
-      "**Yes, with no paid version.** It’s open source under the MIT license and runs on donations. Warp’s terminal is free too, and you can skip its account. Its Build plan costs $20 a month and includes AI use.",
+      "**Yes, with no paid version.** Its code is available under the MIT license. Warp’s terminal is free too, and you can skip its account. Its Build plan costs $20 a month and includes AI use.",
       "Ghostty’s license",
       "https://github.com/ghostty-org/ghostty/blob/main/LICENSE",
     ],
@@ -257,13 +254,13 @@ export const ghostty: AppGuide = {
     ],
     [
       "Can Ghostty drop down over other apps on Linux?",
-      "**It depends on your desktop.** It works on KDE with Wayland, but not on GNOME, which Ubuntu uses, or on X11. On a Mac it works once you pick a shortcut in the settings file.",
+      "**It depends on your desktop.** Ghostty’s guide lists support for some Wayland desktops, including KDE. The shortcut won’t bring up a terminal on GNOME or X11. On a Mac it works once you pick a shortcut in the settings file.",
       "Ghostty’s quick terminal",
       "https://ghostty.org/docs/config/keybind/reference#toggle_quick_terminal",
     ],
     [
       "Should I update an older copy of Ghostty?",
-      "**Yes.** Version 1.4 fixes security holes, including one where text shown in the window could crash Ghostty and close everything you had open.",
+      "**Yes, especially if you’re using 1.3.0 or 1.3.1.** Ghostty’s release notes say 1.4 fixes a bug that let malicious terminal output crash the app and close every window.",
       "What’s new in Ghostty 1.4",
       "https://ghostty.org/docs/install/release-notes/1-4-0",
     ],

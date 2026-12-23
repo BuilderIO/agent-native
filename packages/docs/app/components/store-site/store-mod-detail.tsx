@@ -153,39 +153,41 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {"id" in detail ? (
         <>
-          <ModGallery
-            key={mod.id}
-            name={name}
-            compare={!!detail.before}
-            thumbnails={frames}
-          >
-            {(before) => {
-              const frame = before
-                ? (detail.before ?? secondary ?? detail)
-                : detail;
-              return (
-                <a
-                  href={frame.screenshot}
-                  className="block min-w-0 cursor-zoom-in rounded-xl"
-                >
-                  <StoreScreenshot
-                    hero
-                    src={frame.screenshot}
-                    width={frame.width}
-                    height={frame.height}
-                    alt={
-                      frames?.[before ? 1 : 0].alt ??
-                      t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )
-                    }
-                    className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                  />
-                </a>
-              );
-            }}
-          </ModGallery>
+          {detail.id !== "svgedit-merge-shades" && (
+            <ModGallery
+              key={mod.id}
+              name={name}
+              compare={!!detail.before}
+              thumbnails={frames}
+            >
+              {(before) => {
+                const frame = before
+                  ? (detail.before ?? secondary ?? detail)
+                  : detail;
+                return (
+                  <a
+                    href={frame.screenshot}
+                    className="block min-w-0 cursor-zoom-in rounded-xl"
+                  >
+                    <StoreScreenshot
+                      hero
+                      src={frame.screenshot}
+                      width={frame.width}
+                      height={frame.height}
+                      alt={
+                        frames?.[before ? 1 : 0].alt ??
+                        t(
+                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                          { defaultValue: frame.alt },
+                        )
+                      }
+                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                    />
+                  </a>
+                );
+              }}
+            </ModGallery>
+          )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
             <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
               {t(`store.modGuides.${detail.id}.task`, {

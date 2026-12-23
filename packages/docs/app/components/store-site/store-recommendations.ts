@@ -60,15 +60,15 @@ const recommendations: Record<string, string> = {
     "Try Immich to browse an archive on **Linux x64** and run your own server for phone uploads. Keep Google Photos if you want automatic backup without maintaining a server.",
   miro: "Use Excalidraw to sketch a flow together or Mermaid to keep its source alongside your code. Keep Miro if your workshop ends with a **timed vote and automatic tally**.",
   illustrator:
-    "Use VectorCraft for web logos when the SVG is the finished product. Keep Illustrator for **editable corner radii**, since VectorCraft turned rounded rectangles into paths on export.",
+    "Use VectorCraft for web logos when the SVG is the finished product.",
   lightroom:
     "For a local collection in LightCraft, **mark your picks with stars**. Our resized JPEG kept the rating. The Pick flag stayed in the catalog. Choose Lightroom to sync edits between phone and computer.",
   indesign:
-    "DesignCraft exported our four-page magazine as a **PDF with selectable text**. Use it for a new digital issue. Keep InDesign if the next designer needs an editable INDD file with the same page breaks.",
+    "Use DesignCraft for a new digital issue. Keep InDesign if the next designer needs an **editable INDD file** with the same page breaks.",
   midjourney:
     "Choose ComfyUI if you want to swap models and **reuse the same editing steps** across images. Stick with Midjourney if you’d rather explore variations by changing a prompt than configuring a workflow.",
   tinypng:
-    "Choose Squoosh for a photo that **must stay on your device**. Its Limit size mod got ours under 200 KB, but JPEG quality dropped from 75 to 17. TinyPNG accepts a batch in one upload.",
+    "Choose Squoosh for a photo that **must stay on your device**. TinyPNG accepts a batch in one upload.",
   word: "Keep a contract in Word if a reviewer may need to **reject a deleted table row**. One reviewer reported losing revisions inside tables. WordCraft works for comparing separate DOCX drafts offline.",
   excel:
     "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel. The Store edition of GridCraft downloads an XLSX copy without the VBA code.",

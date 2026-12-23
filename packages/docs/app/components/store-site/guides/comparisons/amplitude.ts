@@ -40,7 +40,7 @@ export const amplitude: GuideData = {
         id: "source-code",
         name: "Read the source code",
         values: ["missing", "verified"],
-        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed.",
+        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed, while its enterprise features have a separate paid license.",
         sources: [
           "https://amplitude.com/terms",
           "https://github.com/PostHog/posthog/blob/master/LICENSE",

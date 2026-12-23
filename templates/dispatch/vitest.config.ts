@@ -6,7 +6,11 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: "node",
-      include: ["server/**/*.spec.ts", "app/**/*.spec.tsx"],
+      include: [
+        "actions/**/*.spec.ts",
+        "server/**/*.spec.ts",
+        "app/**/*.spec.tsx",
+      ],
     },
   }),
 );

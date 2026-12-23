@@ -9,6 +9,7 @@ import {
 import { getOrgSetting, putOrgSetting } from "@agent-native/core/settings";
 
 import { getDb, schema } from "../../db/index.js";
+import { isDispatchAdmin } from "./app-roles.js";
 
 export const SHARED_DISPATCH_OWNER = "dispatch@shared";
 const APPROVAL_POLICY_KEY = "dispatch-approval-policy";
@@ -969,7 +970,8 @@ export async function listOverview() {
       listApprovalRequests(),
       listIdentityState(),
       listAuditEvents(12),
-      getApprovalPolicy(),
+      // The policy names the approvers; members never receive it.
+      isDispatchAdmin().then((admin) => (admin ? getApprovalPolicy() : null)),
     ]);
 
   return {
@@ -985,6 +987,6 @@ export async function listOverview() {
     recentDestinations: destinations.slice(0, 5),
     recentApprovals: approvals.slice(0, 5),
     recentAudit: audit.slice(0, 8),
-    settings,
+    ...(settings ? { settings } : {}),
   };
 }

@@ -114,7 +114,7 @@ export const manusAlternatives: AlternativesGuide = {
         bad: [
           "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first.",
           "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder.",
-          "**Big jobs can fall apart.** One person gave up because it couldn’t handle real work. Another says it got muddled about its own scheduled tasks.",
+          "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering. Another says it got muddled about its own scheduled tasks.",
         ],
         quotes: [
           {
