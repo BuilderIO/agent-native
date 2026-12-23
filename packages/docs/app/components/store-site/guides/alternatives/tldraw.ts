@@ -99,7 +99,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard that opens without an account.",
+        "Excalidraw is a free browser whiteboard that opens without an account. It gets a D overall because it can’t open tldraw files.",
       slides: [],
       review: {
         intro:
