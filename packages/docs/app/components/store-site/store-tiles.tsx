@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
+import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
 import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
@@ -56,9 +57,9 @@ export function AppIcon({
       height={size}
       alt=""
       className={
-        app.id === "immich"
-          ? "shrink-0 rounded-[22%] object-contain"
-          : "shrink-0 object-contain"
+        "shrink-0 object-contain " +
+        (app.id === "immich" ? "rounded-[22%] " : "") +
+        iconEdge
       }
       style={{ width: size, height: size }}
     />

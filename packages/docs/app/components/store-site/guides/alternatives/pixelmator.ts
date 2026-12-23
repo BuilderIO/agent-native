@@ -82,6 +82,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35993214",
         },
       ],
+      link: ["Visit Pixelmator Pro", "https://www.apple.com/pixelmator-pro/"],
       questions: [
         {
           q: "Is the $49.99 Pixelmator Pro still getting updates?",
@@ -305,7 +306,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**It developed all ten we tried, including Canon CR3.** We used its command-line tool. It had no color profile for one of the cameras, so try one of your own files first.",
+            a: "**Likely, yes, but try a file from your camera first.** PhotoCraft developed every RAW sample we tried, including Canon CR3, though it lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW photo test",

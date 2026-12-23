@@ -193,7 +193,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
         good: [
           "**One design can make a whole set.** We made a daylight chart for three cities by changing the name and twelve numbers. Nothing had to be drawn again.",
-          "**Exporting again can give you the very same file.** We exported one video twice, and the two files were identical.",
+          "**Exporting again can give you the very same file.** We exported one video twice from the command line, and the two files were identical.",
         ],
         bad: [
           "**Your letters may change on the way out.** One title came out thinner than it looked in the preview. Adding a font file for each weight, and having the page load them, made the two match.",

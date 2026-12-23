@@ -25,6 +25,7 @@ import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
+import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -71,7 +72,7 @@ export function reviewReport(review: AppGuide) {
   };
   const shared = fieldwork?.trial;
   // Without performance text the page has no timing section, so Markdown skips it too.
-  const trials = review.performance
+  const everyTrial = review.performance
     ? [
         ...(shared
           ? [
@@ -87,7 +88,7 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               trial.runs.some((run) => run.app === review.name) &&
-              (trial.runs.length <= 2 || review.launch),
+              (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
             trial.runs.length > 2
@@ -100,6 +101,19 @@ export function reviewReport(review: AppGuide) {
           ),
       ]
     : [];
+  // A grade comes from the whole group, so its review shows every task that counts.
+  // Without one, a task that’s quick in both of these apps stays out.
+  const speedGrade = score.performance ?? originalScores.performance;
+  // The page needs both texts to show the times behind this app’s grade.
+  if (
+    score.performance !== null &&
+    !(review.performance?.trim() && reviewOriginal(review).performance)
+  )
+    throw new Error("Missing performance text: " + review.id);
+  const trials =
+    speedGrade === null
+      ? everyTrial.flatMap((trial) => withoutQuickTasks(trial) ?? [])
+      : everyTrial;
   const guideOutside = alternativesGuide(guide.slug)?.outside ?? [];
   const related = [
     {

@@ -264,6 +264,7 @@ function Row({
               <Grade
                 value={value}
                 standard={Boolean(item.standard)}
+                range={item.range}
                 soFar={soFar}
               />
             );
