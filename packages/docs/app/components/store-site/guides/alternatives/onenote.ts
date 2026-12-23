@@ -13,7 +13,8 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram. Picture by Microsoft.",
+        caption:
+          "OneNote, handwriting over a diagram. Used with permission from Microsoft.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },

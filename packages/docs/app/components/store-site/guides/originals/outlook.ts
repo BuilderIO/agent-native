@@ -9,7 +9,7 @@ export const outlook: OriginalGuide = {
       src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
       alt: "Outlook’s settings window with the Focused Inbox option switched on",
       caption:
-        "Turning on Focused Inbox in Outlook’s settings. Picture by Microsoft.",
+        "Turning on Focused Inbox in Outlook’s settings. Used with permission from Microsoft.",
       source:
         "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
       width: 1800,
