@@ -6,9 +6,9 @@ import type { ReviewQuote } from "../types";
 export const wordcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Maybe it won't do everything Word does, but it did this task well.",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50260647",
+    text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
+    source: "LinkedIn, 2026",
+    url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
   },
   {
     kind: "good",
