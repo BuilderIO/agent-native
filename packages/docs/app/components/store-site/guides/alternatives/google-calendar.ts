@@ -13,8 +13,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
         alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-        caption:
-          "A month in Google Calendar. This is a public holiday calendar, opened without an account, so some buttons are missing.",
+        caption: "A month in Google Calendar, showing public holidays.",
       },
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",

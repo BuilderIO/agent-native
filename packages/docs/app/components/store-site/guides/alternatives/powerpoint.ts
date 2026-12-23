@@ -135,7 +135,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
           alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
           caption:
-            "DeckCraft opens the same PowerPoint file, with its slides and speaker notes in place.",
+            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
         },
         {
           src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
@@ -159,7 +159,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/powerpoint/transitions-deckcraft.webp",
           alt: "The Transitions tab in DeckCraft above a NASA slide.",
           caption:
-            "DeckCraft keeps the transitions already in the file and lets you change them.",
+            "The Transitions tab in DeckCraft sets how one slide gives way to the next.",
         },
       ],
       review: {

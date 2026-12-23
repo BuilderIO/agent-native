@@ -51,12 +51,6 @@ export const librecad: AppGuide = {
       caption:
         "On our own River House plan we can switch off the furniture without redrawing any walls. Drawing by us, CC0.",
     },
-    {
-      src: "/store-preview/guides/librecad-review/import.webp",
-      alt: "LibreCAD’s DWG import error over an empty drawing area",
-      caption:
-        "LibreCAD warned us that DWG support was incomplete, then stopped here. This happened with older and newer drawings.",
-    },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "Can I keep drawing from the keyboard?",

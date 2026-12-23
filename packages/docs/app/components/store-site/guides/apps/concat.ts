@@ -38,7 +38,7 @@ export const concat: AppGuide = {
       src: "/store-preview/guides/concat-review/aisle-concat.webp",
       alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
       caption:
-        "Concat on Linux. Hide the controls on the right for a larger view of the captions. We wrote and imported these lines for In Transit.",
+        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0",
         href: "https://github.com/intel-iot-devkit/sample-videos",
@@ -71,18 +71,7 @@ export const concat: AppGuide = {
       src: "/store-preview/guides/concat-review/tracking-concat.webp",
       alt: "A red pepper has rolled left of a white ring in Concat. Diamonds beside Position X and Y let you set keyframes for the ring.",
       caption:
-        "Concat on Linux. We put a ring around the pepper. As the pepper rolled left, the ring stayed put.",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
-    },
-    {
-      src: "/store-preview/guides/concat-review/exchange-concat.webp",
-      alt: "The IN TRANSIT title selected in Concat after reopening, with its size set to 15% and five shots on the timeline",
-      caption:
-        "Concat on Linux kept our larger title after we reopened the import. A script made this CapCut-format project. We never opened it in CapCut.",
+        "Concat on Linux. The diamonds beside Position X and Y let you set keyframes for the white ring.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0",
         href: "https://github.com/intel-iot-devkit/sample-videos",
@@ -93,7 +82,7 @@ export const concat: AppGuide = {
       src: "/store-preview/guides/concat-review/mac-color-concat.webp",
       alt: "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels",
       caption:
-        "On a Mac, we opened a travel film built by script. The Adjust panel puts the color wheels below the sliders.",
+        "Concat on a Mac. The Adjust panel puts the color wheels below the sliders.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
