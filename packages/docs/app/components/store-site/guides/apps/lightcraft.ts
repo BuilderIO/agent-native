@@ -147,7 +147,7 @@ export const lightcraft: AppGuide = {
           height: 1350,
         },
         {
-          label: "Lightroom",
+          label: "Adobe Lightroom",
           src: "/store-preview/guides/lightroom/mask-lightroom.webp",
           alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
           width: 2160,

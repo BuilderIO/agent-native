@@ -61,7 +61,7 @@ export const indesign: OriginalGuide = {
       body: "Most of the text came through in DesignCraft. **The labels inside the text pushed the lines apart, so the last line fell off the page.** The rule under the heading is missing too. We made the DesignCraft copy with its command-line tool.",
       images: [
         {
-          label: "InDesign",
+          label: "Adobe InDesign",
           src: "/store-preview/guides/indesign/component-page-original.webp",
           alt: "A component list from the Connected Interaction Kit booklet in InDesign's own PDF",
           width: 1250,
