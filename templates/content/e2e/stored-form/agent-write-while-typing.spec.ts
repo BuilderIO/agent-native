@@ -162,6 +162,7 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       await typeAtParagraphEnd(b, CHARLIE, ` ${before}`);
       await saved(before);
       await expect(a.locator(ACTIVE_EDITOR)).toContainText(before);
+      // fixed-sleep-ok: lets A's save timers finish so none is pending when the agent writes
       await a.waitForTimeout(SETTLE_MS);
 
       const agent = markers.next("Agent");
@@ -215,12 +216,15 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       note("release");
       adoption.release();
       await expect(a.locator(ACTIVE_EDITOR)).toContainText(agent);
+      // fixed-sleep-ok: the wait between taking the text in and freeing A's writes is the delay under test
       await a.waitForTimeout(typing === "slow" ? SETTLE_MS : 500);
       releaseSaves();
       if (typing === "after") {
+        // fixed-sleep-ok: gives A's timed follow-up save time to run before the person types again
         await a.waitForTimeout(SETTLE_MS);
         await typeAtParagraphEnd(a, ALPHA, ` ${markers.next("A")}`);
       }
+      // fixed-sleep-ok: A's follow-up save is timed and sends no signal when there is nothing to send
       await a.waitForTimeout(SETTLE_MS);
       await tabs.settled();
 
