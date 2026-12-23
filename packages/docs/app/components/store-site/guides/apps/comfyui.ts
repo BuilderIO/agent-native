@@ -54,6 +54,9 @@ export const comfyui: AppGuide = {
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
     [
+      "We couldn’t confirm five of the Midjourney rows, so it has no features grade.",
+    ],
+    [
       "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
     ],
     [
