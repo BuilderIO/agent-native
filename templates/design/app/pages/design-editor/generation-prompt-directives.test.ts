@@ -3,6 +3,11 @@ import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { describe, expect, it } from "vitest";
 
 import {
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
+  resolveAttachmentOnlyGenerationPrompt,
+} from "@/lib/attachment-only-generation";
+import {
   agentChatContentFromImages,
   imageAttachmentsFromUploadedFiles,
   MissingVisualImagePayloadError,
@@ -21,6 +26,20 @@ import {
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
+
+describe("isAttachmentOnlyGeneration", () => {
+  it("treats SVG-only uploads as attached file context", () => {
+    expect(
+      isAttachmentOnlyGeneration(ATTACHMENT_ONLY_MESSAGE, [
+        {
+          type: "image/svg+xml",
+          originalName: "logo.svg",
+          filename: "logo.svg",
+        },
+      ]),
+    ).toBe(true);
+  });
+});
 
 describe("imageAttachmentsFromUploadedFiles", () => {
   it("requires a visual payload for every attached image", () => {
@@ -64,6 +83,36 @@ describe("agentChatContentFromImages", () => {
   });
 });
 
+describe("attachment-only generation prompt", () => {
+  it("keeps the sentinel out of Design directives while retaining files", () => {
+    expect(
+      resolveAttachmentOnlyGenerationPrompt("Use the attached context.", [
+        {
+          type: "application/pdf",
+          originalName: "brief.pdf",
+          filename: "brief.pdf",
+        },
+      ]),
+    ).toEqual({
+      attachmentOnly: true,
+      message: "Use the attached context.",
+      directivePrompt: "",
+    });
+  });
+
+  it("recognizes image extensions when MIME type is generic", () => {
+    expect(
+      resolveAttachmentOnlyGenerationPrompt("", [
+        {
+          type: "application/octet-stream",
+          originalName: "reference.png",
+          filename: "reference.png",
+        },
+      ]),
+    ).toEqual({ attachmentOnly: false, message: "", directivePrompt: "" });
+  });
+});
+
 describe("builderDesignEmbedSubmitData", () => {
   it("includes reference pixels in the host submit envelope", () => {
     const image = "data:IMAGE/JPG;charset=binary;base64,AQID";
@@ -86,6 +135,20 @@ describe("builderDesignEmbedSubmitData", () => {
     expect(builderDesignEmbedSubmitData("Build a calendar", [])).toEqual({
       message: "Build a calendar",
       submit: true,
+    });
+  });
+
+  it("forwards extracted uploaded-file context to embed hosts", () => {
+    expect(
+      builderDesignEmbedSubmitData(
+        "Use the attached context.",
+        [],
+        "Extracted text:\nBuild a pricing page",
+      ),
+    ).toEqual({
+      message: "Use the attached context.",
+      submit: true,
+      context: "Extracted text:\nBuild a pricing page",
     });
   });
 });

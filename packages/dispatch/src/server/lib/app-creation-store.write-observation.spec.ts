@@ -20,12 +20,21 @@ const mocks = vi.hoisted(() => ({
   getOrgSetting: vi.fn(
     async (_orgId: string, _key: string): Promise<unknown> => null,
   ),
-  execute: vi.fn(async () => ({ rows: [] as unknown[], rowsAffected: 0 })),
+  recordAudit: vi.fn(async () => {}),
+  execute: vi.fn(async (_query: { sql: string }) => ({
+    rows: [] as unknown[],
+    rowsAffected: 0,
+  })),
 }));
 
 vi.mock("@agent-native/core/action", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/action")>()),
   noteExternalWrite: mocks.noteExternalWrite,
+}));
+
+vi.mock("@agent-native/core/org", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/org")>()),
+  ...(await import("../../../../core/src/org/workspace-app-access-outcome.js")),
 }));
 
 vi.mock("node:child_process", async (importOriginal) => ({
@@ -36,6 +45,11 @@ vi.mock("node:child_process", async (importOriginal) => ({
 vi.mock("@agent-native/core/db", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/db")>()),
   getDbExec: () => ({ execute: mocks.execute }),
+}));
+
+vi.mock("./dispatch-store.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./dispatch-store.js")>()),
+  recordAudit: mocks.recordAudit,
 }));
 
 vi.mock("@agent-native/core/settings", () => ({
@@ -157,6 +171,119 @@ describe("scaffoldWorkspaceAppFromTemplate write observation", () => {
     );
     expect(rmSync).not.toHaveBeenCalled();
   });
+
+  it("reports a committed scaffold requiring audit reconciliation without repeating or deleting it", async () => {
+    const root = workspace();
+    const appDir = path.join(root, "apps", "mail");
+    const removals = observeRemovals();
+    fakeCli({
+      code: 0,
+      beforeExit: () => {
+        fs.mkdirSync(appDir, { recursive: true });
+      },
+    });
+    const diagnostic = vi.spyOn(console, "error").mockImplementation(() => {});
+    spies.push(diagnostic);
+    mocks.recordAudit.mockRejectedValueOnce(new Error("private audit detail"));
+    mocks.execute.mockImplementation(async ({ sql }) => ({
+      rows: [],
+      rowsAffected: sql.includes("INSERT INTO workspace_apps") ? 1 : 0,
+    }));
+    const result = await scaffold();
+    expect(result).toMatchObject({
+      appId: "mail",
+      template: "mail",
+      auditStatus: "reconciliation-required",
+    });
+    expect(result).not.toHaveProperty("retryable");
+    expect(mocks.spawn).toHaveBeenCalledOnce();
+    expect(mocks.putSetting).toHaveBeenCalledOnce();
+    expect(mocks.recordAudit).toHaveBeenCalledOnce();
+    expect(
+      mocks.execute.mock.calls.filter(([query]) =>
+        query.sql.includes("INSERT INTO workspace_apps"),
+      ),
+    ).toHaveLength(1);
+    expect(removals).not.toHaveBeenCalled();
+    expect(fs.existsSync(appDir)).toBe(true);
+    expect(diagnostic).toHaveBeenCalledWith(
+      expect.stringContaining("audit reconciliation required"),
+      expect.objectContaining({ appId: "mail" }),
+    );
+    expect(JSON.stringify([result, diagnostic.mock.calls])).not.toContain(
+      "private audit detail",
+    );
+  });
+
+  it.each([
+    [
+      "08006",
+      undefined,
+      "[dispatch] workspace app access record lookup failed",
+    ],
+    [
+      "42501",
+      "operator-action-required",
+      "[dispatch] workspace app access record lookup failed (operator action required)",
+    ],
+    [
+      "23505",
+      "operator-action-required",
+      "[dispatch] workspace app access record lookup failed (operator action required)",
+    ],
+  ] as const)(
+    "returns the committed scaffold once when its access record insert fails with %s",
+    async (code, expected, log) => {
+      const root = workspace();
+      const appDir = path.join(root, "apps", "mail");
+      fakeCli({
+        code: 0,
+        beforeExit: () => {
+          fs.mkdirSync(appDir, { recursive: true });
+        },
+      });
+      const diagnostic = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      spies.push(diagnostic);
+      mocks.execute.mockImplementation(async ({ sql }) => {
+        if (sql.includes("INSERT INTO workspace_apps"))
+          throw Object.assign(new Error("private fixture message"), { code });
+        return { rows: [], rowsAffected: 0 };
+      });
+
+      const result = await scaffold();
+      expect(result.accessRegistration).toBe(expected);
+      expect(result).toMatchObject({
+        appId: "mail",
+        template: "mail",
+      });
+      expect(fs.existsSync(appDir)).toBe(true);
+      expect(mocks.spawn).toHaveBeenCalledOnce();
+      expect(mocks.putSetting).toHaveBeenCalledOnce();
+      expect(mocks.recordAudit).toHaveBeenCalledOnce();
+      expect(mocks.recordAudit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: "workspace-app.scaffolded",
+          targetId: "mail",
+        }),
+      );
+      expect(
+        mocks.execute.mock.calls.filter(([query]) =>
+          query.sql.includes("INSERT INTO workspace_apps"),
+        ),
+      ).toHaveLength(1);
+      expect(diagnostic).toHaveBeenCalledOnce();
+      expect(diagnostic).toHaveBeenCalledWith(log, {
+        kind: "Error",
+        databaseCode: code,
+      });
+      expect(result).not.toHaveProperty("retryable");
+      expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
+        "private fixture message",
+      );
+    },
+  );
 
   it("notes the local-disk write before removing a half-made app when the CLI fails", async () => {
     const root = workspace();

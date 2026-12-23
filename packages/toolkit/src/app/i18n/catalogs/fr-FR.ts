@@ -984,6 +984,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Configuration de Builder.io",
   "recovery.copyDebug": "Copier les informations de débogage",
   "recovery.copyFailed": "Échec de la copie",
+  "recovery.leaseLost":
+    "L’exécution de l’agent s’est arrêtée car le serveur ne pouvait plus la suivre. Des résultats non enregistrés peuvent manquer.",
+  "recovery.leaseAttachmentUnavailable":
+    "Un fichier du message d’origine est indisponible. Joignez-le à un nouveau message pour continuer.",
   "recovery.continueUnavailable":
     "Cette exécution ne peut plus être poursuivie. Envoyez un message pour continuer.",
   "errorMessages.invalidAttachmentNamed":

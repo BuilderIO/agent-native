@@ -141,3 +141,30 @@ export class TextAttachmentAdapter extends SimpleTextAttachmentAdapter {
     return super.send(attachment);
   }
 }
+
+const RASTER_IMAGE_TYPES_BY_EXTENSION: Readonly<Record<string, string>> = {
+  avif: "image/avif",
+  bmp: "image/bmp",
+  gif: "image/gif",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  png: "image/png",
+  tif: "image/tiff",
+  tiff: "image/tiff",
+  webp: "image/webp",
+};
+
+/**
+ * The image type of a raster image file, or null for any other file. Falls
+ * back to the file name when the browser gives no image type, and leaves SVG
+ * out because a model reads it as text.
+ */
+export function rasterImageContentType(file: File): string | null {
+  const type = file.type.split(";", 1)[0]?.trim().toLowerCase() ?? "";
+  if (type.startsWith("image/svg")) return null;
+  if (type.startsWith("image/")) return type;
+  const extension = /\.([a-z]+)$/i.exec(file.name)?.[1]?.toLowerCase();
+  return extension
+    ? (RASTER_IMAGE_TYPES_BY_EXTENSION[extension] ?? null)
+    : null;
+}

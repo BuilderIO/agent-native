@@ -33,6 +33,9 @@ export {
 // i18n-ignore: English research edition.
 const text = {
   heading: "Rankings",
+  untested: "Not tested",
+  blocked: "Can't test yet",
+  started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
@@ -112,7 +115,15 @@ export function Ranking({
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
   const result = rankApps(rows, weights);
-  const note = rankingNote(result);
+  const compared = result.ranked.filter((row) => row.compares);
+  const missing = compared.filter((row) => row.values[1] == null).length;
+  const subject =
+    compared.length === 1
+      ? "The only ranked app that needs a file test"
+      : `${missing} of the ${compared.length} ranked apps that need a file test`;
+  const note = missing
+    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score says" : "Their scores say"} “so far” and could change.`
+    : rankingNote(result);
   const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
     const icon =
@@ -439,6 +450,14 @@ function Row({
                   </span>
                 )}
               </>
+            ) : i === 1 && r.compares ? (
+              <span className={fine}>
+                {testing
+                  ? text.started
+                  : r.whyMissing?.Compatibility
+                    ? text.blocked
+                    : text.untested}
+              </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
             ) : field === "User feedback" && r.feedbackCount ? (

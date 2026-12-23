@@ -1,6 +1,28 @@
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../../lib/viewer-copy.js", () => ({
+  resolveViewerCopy: viewerCopy,
+}));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
 import { captureRouteError } from "@agent-native/core/server";
 import { AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE } from "@agent-native/core/shared";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetCookie = vi.hoisted(() => vi.fn());
 const mockGetQuery = vi.hoisted(() => vi.fn());
@@ -258,6 +280,30 @@ describe("/api/thumbnail/:recordingId route", () => {
       );
       expect(result).toBeInstanceOf(Response);
       expect(await (result as Response).text()).toBe("thumbnail");
+    },
+  );
+
+  it.each([false, true])(
+    "reads only the kept preview (animated=%s)",
+    async (animated) => {
+      viewerCopy.mockResolvedValue(prepared);
+      const recording = makeRow({ editsJson: cutEdits });
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: recording,
+      });
+      mockGetDb.mockReturnValue(createDbWithSelectSequence([]));
+      mockGetQuery.mockReturnValue({ animated: animated ? "1" : "0" });
+      vi.mocked(fetch).mockResolvedValue(
+        new Response("kept", {
+          headers: { "content-type": animated ? "image/gif" : "image/jpeg" },
+        }),
+      );
+      await handler(makeEvent() as unknown as Parameters<typeof handler>[0]);
+      const url = vi.mocked(fetch).mock.calls[0]?.[0];
+      expect(url instanceof Request ? url.url : String(url)).toBe(
+        animated ? prepared.animation : prepared.poster,
+      );
     },
   );
 

@@ -11,6 +11,13 @@ export const SERVER_OWNED_ABORT_REASONS = new Set([
  */
 export const EXECUTION_LEASE_LOST_ABORT_REASON = "execution_lease_lost";
 
+export const EXECUTION_LEASE_LOST_ERROR = {
+  code: `aborted_${EXECUTION_LEASE_LOST_ABORT_REASON}`,
+  message:
+    "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+  retryable: false,
+} as const;
+
 /** A person (or a newer run they started) asked this run to stop. */
 export function isRequestedStopAbortReason(reason: string): boolean {
   return (
@@ -25,5 +32,11 @@ export function clientAbortReason(raw: unknown): string {
   if (typeof raw !== "string") return "user";
   const reason = raw.trim();
   if (!/^[a-z0-9_-]{1,64}$/i.test(reason)) return "user";
-  return SERVER_OWNED_ABORT_REASONS.has(reason.toLowerCase()) ? "user" : reason;
+  // Lease loss belongs to the worker. Keep the existing cancellation outcome
+  // for external run loops while rejecting client claims to this reason.
+  const normalized = reason.toLowerCase();
+  return normalized === EXECUTION_LEASE_LOST_ABORT_REASON ||
+    SERVER_OWNED_ABORT_REASONS.has(normalized)
+    ? "user"
+    : reason;
 }

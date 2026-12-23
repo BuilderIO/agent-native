@@ -8,6 +8,7 @@ import type {
 } from "@modelcontextprotocol/server";
 
 import "../authorization/check-action.js";
+import { ProtocolError, ProtocolErrorCode } from "@modelcontextprotocol/server";
 import type { JWTPayload } from "jose";
 import { z } from "zod";
 
@@ -26,6 +27,7 @@ import {
 } from "../action.js";
 import type { ActionMcpToolAnnotations, ActionRunContext } from "../action.js";
 import {
+  isActionContractError,
   isActionExposedToExternalAgents,
   isActionHiddenFromEveryAgentSurface,
   isReversibleWriteInlineApprovalAction,
@@ -58,6 +60,7 @@ import {
 } from "../org/service-principal-guard.js";
 import { isActionGranted } from "../org/service-principal-policy.js";
 import { isDeploymentEmailDomainAllowed } from "../org/signup-admission.js";
+import { workspaceAppAccessFailure } from "../org/workspace-app-access-outcome.js";
 import { canonicalResourcePath } from "../resources/path-form.js";
 import { getConfiguredAppBasePath } from "../server/app-base-path.js";
 import type { BearerCredentialRefusal } from "../server/bearer-credential-refusal.js";
@@ -3013,6 +3016,7 @@ export async function resolveMcpAppResourceSafely(
   actionName: string,
   entry: ActionEntry,
   requestMeta?: MCPRequestMeta,
+  purpose: "resource" | "tool-metadata" = "resource",
 ): Promise<ResolvedMcpAppResource | null> {
   const declaredResource = entry.mcpApp?.resource;
   if (!declaredResource) return null;
@@ -3086,6 +3090,28 @@ export async function resolveMcpAppResourceSafely(
       ...(resourceMeta ? { _meta: resourceMeta } : {}),
     };
   } catch (error) {
+    if (isActionContractError(error)) {
+      const failure = workspaceAppAccessFailure(
+        error.statusCode === 500
+          ? "access-record-failed"
+          : "local-access-lookup-failed",
+      );
+      if (
+        error.statusCode === failure.statusCode &&
+        error.errorCode === failure.errorCode
+      ) {
+        if (purpose === "tool-metadata") return null;
+        throw new ProtocolError(
+          ProtocolErrorCode.InternalError,
+          failure.message,
+          {
+            statusCode: failure.statusCode,
+            errorCode: failure.errorCode,
+            retryable: failure.statusCode === 503,
+          },
+        );
+      }
+    }
     console.warn(
       `[mcp] Skipping MCP App resource for action "${actionName}" because its metadata could not be resolved: ${describeThrownForLog(error)}`,
     );
@@ -4632,6 +4658,7 @@ export async function createMCPServerForRequest(
                     name,
                     entry,
                     requestMeta,
+                    "tool-metadata",
                   )
                 : null;
             const rawToolMeta =

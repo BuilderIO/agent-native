@@ -622,6 +622,8 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
               name,
               entry,
               requestMeta,
+              // The action has committed. An unavailable widget can be omitted.
+              "tool-metadata",
             ).catch((error: unknown) => {
               if (directoryCatalog) throw error;
               // The action already ran: report that its app cannot open

@@ -86,7 +86,7 @@ export const vectorcraft: AppGuide = {
     good: [
       "**Your old .ai files don’t need Adobe to open.** VectorCraft opened our National Park Service maps, even two saved without the PDF copy that Illustrator can tuck inside a file. On the Denali map, the roads, rivers and icons all landed where they should.",
       "**You can get back into a drawing, not just look at it.** Hide the trails on that map and work on the rivers alone, because its layers came across. Click a riverbank and its points appear, ready to move, smooth or cut.",
-      "**It goes well past basic shapes.** We turned a photo of a bird into flat shapes with Image Trace, and looked at one printing ink at a time. The makers also list gradient mesh and several artboards in one file.",
+      "**It goes well past basic shapes.** We looked at a map one printing ink at a time. Its Image Trace tool turns a picture into shapes. The makers also list gradient mesh and several artboards in one file.",
     ],
     bad: [
       "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
@@ -113,7 +113,7 @@ export const vectorcraft: AppGuide = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.",
   feedback:
-    "The feedback count includes Hacker News, Bluesky and Linux app store reviews. Reports about drawing tablets on the public bug list are separate.",
+    "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
   method: [
     [
       "We opened the nine maps with VectorCraft’s command-line tool. We haven’t tested gradient mesh or several artboards in one file.",
@@ -229,36 +229,6 @@ export const vectorcraft: AppGuide = {
           href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
         },
       ],
-    },
-    {
-      kind: "images",
-      id: "trace",
-      heading: "Can VectorCraft turn a photo into shapes?",
-      body: "Yes, with Image Trace. Pick a ready-made setting for photos, logos or line art, and **the picture becomes shapes you can recolor and enlarge.** A photo turns into many small pieces and loses fine detail, like this bird's dark beak. For a clean logo, start with a sharp, simple image.",
-      images: [
-        {
-          label: "Photo",
-          src: "/store-preview/guides/illustrator/trace-photo-vectorcraft.webp",
-          alt: "A photo of a snowy egret open in VectorCraft",
-          width: 2200,
-          height: 1375,
-        },
-        {
-          label: "Traced",
-          src: "/store-preview/guides/illustrator/trace-vectorcraft.webp",
-          alt: "The same egret in VectorCraft, redrawn as flat shapes in 16 colors",
-          width: 2200,
-          height: 1375,
-        },
-        {
-          label: "Shapes",
-          src: "/store-preview/guides/illustrator/trace-shapes-vectorcraft.webp",
-          alt: "The outlines of the traced shapes and the Image Trace settings in VectorCraft",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: ["Photo: NASA/Kennedy Space Center"],
     },
   ],
   questions: [

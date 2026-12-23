@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` liefert nur Namen: Jeder Schlüssel muss in der bereitgestellten Action-Registry des Sub-Agents vorhanden sein, und der Worker löst die Handler aus dieser Registry auf, anstatt die übergebenen Funktionen zu serialisieren.
+
 Der meiste App-Code ruft dies nicht direkt auf – das Framework erledigt dies unter der Haube für `@mentions` und für das `agent-teams`-Tool. Greifen Sie nach `spawnTask()` nur, wenn Sie einen neuen Einstiegspunkt verknüpfen (z. B. eine Schaltfläche, die einen Hintergrundjob startet, der als Subagent ausgeführt wird).
 
 ## Aufgabenlebenszyklus {#lifecycle}

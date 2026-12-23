@@ -72,7 +72,6 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
-        tested: [1],
       },
       {
         id: "text-styles-you-can-reuse",
@@ -204,8 +203,8 @@ export const illustrator: GuideData = {
     },
     {
       name: "VectorCraft",
-      love: "**Illustrator skills carry over.** One beginner could follow an Illustrator tutorial in VectorCraft. Another user made a set of badges for a game.",
-      miss: "**One user found VectorCraft just as hard to understand as Illustrator.**",
+      love: "**It feels close to Illustrator**, so old habits carry over.",
+      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and tablets that don't respond.",
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
@@ -213,14 +212,14 @@ export const illustrator: GuideData = {
           href: "https://news.ycombinator.com/item?id=50570957",
         },
         {
-          text: "I managed to make my game's multiplayer badges. No crashes, no jankiness.",
+          text: "managed to make my game's multiplayer badges. No crashes, no jankiness.",
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
         },
         {
-          text: "I tried out VectorCraft, and it is as inscrutable as Illustrator.",
+          text: "Even tried that VectorCraft thing (not great).",
           source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/padcrafting.com/post/3mycsoxq2nu2x",
+          href: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
         },
       ],
     },

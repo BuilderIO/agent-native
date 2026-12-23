@@ -86,30 +86,6 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can I use PowerPoint without paying?",
-          a: "**Yes, in a browser with a free Microsoft account.** It’s fine for writing and giving a simple talk. Check it before you rely on it for video or master slides.",
-          sources: [
-            [
-              "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-            [
-              "A user on PowerPoint",
-              "https://news.ycombinator.com/item?id=42713908",
-            ],
-          ],
-        },
-        {
-          q: "Can I buy PowerPoint once instead of subscribing?",
-          a: "**Yes.** Office Home 2024 includes PowerPoint for one computer and costs $179.99 in the US. That’s less than two years of Microsoft 365 Personal at the yearly price.",
-          sources: [
-            [
-              "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-          ],
-        },
-        {
           q: "Can I turn off the design suggestions in PowerPoint?",
           a: "**Yes, in PowerPoint’s settings.** Look for the option to show design ideas automatically and clear it. If you bought Office once instead of subscribing, the desktop app doesn’t show them at all.",
           sources: [
