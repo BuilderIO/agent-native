@@ -87,6 +87,12 @@ export async function renderViewerCopy(
               "-1",
               "-c:v",
               "libx264",
+              // A concat graph can lose its nominal rate. Keep the source
+              // timestamps instead of filling the gaps with duplicate frames.
+              "-fps_mode",
+              "passthrough",
+              "-enc_time_base:v",
+              "1:90000",
               "-preset",
               "veryfast",
               "-threads",

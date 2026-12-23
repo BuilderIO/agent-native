@@ -57,6 +57,8 @@ it("removes a white frame sequence and tone between black silent intervals", asy
       graph,
       "-map",
       "[v]",
+      "-fps_mode",
+      "passthrough",
       "-pix_fmt",
       "gray",
       "-f",
@@ -91,6 +93,8 @@ it("removes a white frame sequence and tone between black silent intervals", asy
       await runFfmpeg([
         "-i",
         file,
+        "-fps_mode",
+        "passthrough",
         "-pix_fmt",
         "gray",
         "-f",
@@ -99,6 +103,7 @@ it("removes a white frame sequence and tone between black silent intervals", asy
       ]);
       const bytes = await readFile(decoded);
       expect(bytes.length).toBeGreaterThan(0);
+      if (file === saved.video) expect(bytes.length).toBe(20 * 16 * 16);
       expect(bytes.every((pixel) => pixel < 10)).toBe(true);
     }
     await runFfmpeg(["-i", saved.video, "-f", "s16le", sound + ".aac.raw"]);
