@@ -16,7 +16,7 @@ export const photocraft: AppGuide = {
     good: [
       "**You can share PSDs with people who use Photoshop.** Every sample file we saved opened in Photoshop with its layers, and text we changed could still be edited there. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
-      "**A large, simple PSD opens about as fast as in Photoshop.** Both took about four tenths of a second to open a 340 MB file on a fast Mac. That was one file, so try one of your own.",
+      "**A large, simple PSD opens about as fast as in Photoshop.** You wouldn’t notice a difference with the 340 MB file we tried on a fast Mac. That was one file, so try one of your own.",
     ],
     bad: [
       "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory. That fixed it for one person.",
@@ -26,8 +26,6 @@ export const photocraft: AppGuide = {
   },
   edition:
     "Tested December 2026 · PhotoCraft 0.24.6 for Mac and web · Early alpha",
-  speed:
-    "Both editors took about four tenths of a second to show the image. All six PNG exports matched the original pixels.",
   choice: "A free, open-source alternative to Photoshop",
   reason:
     "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception.",
@@ -107,7 +105,11 @@ export const photocraft: AppGuide = {
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
-      "We timed opening one 340 MB PSD in the Mac apps on one M4 Max and take the median of at least three runs. The apps ran one after another, not in alternating rounds, and some times varied by more than 15%. We leave out jobs that took every app we timed less than a second, such as writing a PNG. So we haven’t graded performance.",
+      "We haven’t graded performance, and we leave out jobs that both apps finish in less than a second, such as opening the 340 MB PSD. ",
+      {
+        text: "How we timed it",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/large-psd.md",
+      },
     ],
     [
       "PSD compatibility counts 22 of our 26 small sample files. We opened and saved all 26 in the Mac app. The 22 we count scored the same as in our earlier web test. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
@@ -120,7 +122,7 @@ export const photocraft: AppGuide = {
       "The mountain landscape and most of our own checks in the feature table ran in PhotoCraft’s web version. The camera RAW check used its command-line tool. The other features in the table come mostly from PhotoCraft’s documentation.",
     ],
     [
-      "The timings and the editing examples ran in the Mac app, including the cutouts, object removal and Smart Object swaps. We kept PhotoCraft’s default settings for those three. ",
+      "The large PSD and the editing examples ran in the Mac app, including the cutouts, object removal and Smart Object swaps. We kept PhotoCraft’s default settings for those three. ",
       {
         text: "Steps and results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
@@ -158,16 +160,6 @@ export const photocraft: AppGuide = {
   activity:
     "**PhotoCraft is changing quickly.** Nearly all of this work landed in October and November. The count includes automated changes, so it doesn’t tell you how many new features shipped.",
   original: "photoshop",
-  performance:
-    "**A large, simple PSD opens about as fast in both.** The 340 MB file took about four tenths of a second in either editor. It has no effects or editable text, so a more complex design may behave differently.",
-  performanceText: {
-    scope: "Opening a 340 MB PSD in the Mac apps on one M4 Max",
-    method:
-      "We haven’t graded speed, because the apps ran in a fixed order and some times varied by more than 15% from run to run. The times here are medians of at least three runs, and each small chart compares speed within one task. We leave out jobs that took every app we timed less than a second, such as writing a PNG.",
-    limits:
-      "We tested on one M4 Max with warm caches. The fixed order, different zoom levels and low scratch space may have affected the results. The download has every run behind these charts.",
-    evidence: "How we timed the 340 MB PSD",
-  },
   stories: [
     {
       kind: "story",
