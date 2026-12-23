@@ -446,15 +446,16 @@ index 8443fc5..4e206dd 100644
          "edit.presets.presetManager" => Some(Ok(json!({"dialog": super::presets::open_manager(app).value().to_string()}))),
 diff --git a/crates/ui-egui/src/selection_fill.rs b/crates/ui-egui/src/selection_fill.rs
 new file mode 100644
-index 0000000..1cfef36
+index 0000000..52cbc8e
 --- /dev/null
 +++ b/crates/ui-egui/src/selection_fill.rs
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,175 @@
 +//! The existing fill command and image task bar share one pending operation.
 +//! Only the embedding host can supply a ready, previously disclosed provider.
 +use crate::PhotocraftApp;
++use craft::theme::Variant;
 +use craft::ui::buttons::Button;
-+use craft::ui::contract::{Bind, Show as _};
++use craft::ui::contract::{Bind, Props as _, Show as _};
 +use craft::ui::text::TextField;
 +use photocraft_engine::selection_fill::{Crop, Pending};
 +use serde_json::{Value, json};
@@ -466,6 +467,7 @@ index 0000000..1cfef36
 +    provider: Option<&'static str>,
 +    available: bool,
 +    prompt: String,
++    prompt_focused: bool,
 +    owner: Option<(u64, u64)>,
 +    pending: Option<Pending>,
 +    crop: Option<Crop>,
@@ -523,22 +525,38 @@ index 0000000..1cfef36
 +    let state = &mut app.jobs.fill;
 +    if state.owner != Some(target) {
 +        state.owner = Some(target);
++        state.prompt_focused = false;
 +        state.prompt.clear();
 +    }
 +    if state.pending.is_some() {
 +        ui.spinner();
 +        // A bare egui label takes the entire available height of a task bar.
-+        ui.vertical(|ui| ui.label(tl!("Filling selection…")));
++        ui.vertical(|ui| ui.add_sized([106.0, 24.0], egui::Label::new(tl!("Filling selection…"))));
 +        if Button::new(tl!("Cancel")).show(ui).clicked() {
 +            state.stop();
 +        }
 +        return true;
 +    }
-+    let submitted = state.provider.is_some() && TextField::new(tl!("Describe a replacement"), Bind::bound(&mut state.prompt))
-+        .placeholder(tl!("Leave blank to remove")).width_chars(24).limit(1000usize).submits().show(ui).submitted;
-+    let fill = Button::new(tl!("Fill")).show(ui).clicked() || submitted;
-+    let label = state.provider.unwrap_or_else(|| tl!("Connect AI"));
-+    if Button::new(label).show(ui).clicked() {
++    let submitted = if state.provider.is_some() {
++        let edit = TextField::new(tl!("Describe a change"), Bind::bound(&mut state.prompt))
++            .placeholder(tl!("Describe a change, or leave empty to remove"))
++            .width_chars(37).limit(1000usize).submits().show(ui);
++        let enter = edit.submitted && state.prompt_focused;
++        state.prompt_focused = edit.response.has_focus() && !edit.text_lost_focus && !edit.escaped;
++        enter
++    } else {
++        state.prompt_focused = false;
++        false
++    };
++    // A toolbar control can retain keyboard focus as the selection changes.
++    // A space in fast typing must never activate Fill or change the provider.
++    let button = Button::new(tl!("Fill")).variant(Variant::PRIMARY).show(ui);
++    let fill = (button.clicked() && button.hover.clicked) || submitted;
++    let provider = match state.provider {
++        Some(label) => Button::new(label).variant(Variant::GHOST).show(ui),
++        None => Button::new(tl!("Connect AI")).show(ui),
++    };
++    if provider.clicked() && provider.hover.clicked {
 +        state.configure = true;
 +    }
 +    if fill && let Err(e) = crate::menus::invoke(app, ui.ctx(), COMMAND, json!({})) {
