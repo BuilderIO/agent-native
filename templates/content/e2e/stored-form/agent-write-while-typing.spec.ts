@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
+import { GATE_ARM } from "../gate-arm";
 import {
   ACTIVE_EDITOR,
   AgentClient,
@@ -19,6 +20,10 @@ import {
 // cancels that step, and the tab's follow-up saves must still carry the edit.
 
 test.describe.configure({ retries: 0, timeout: 180_000 });
+test.skip(
+  GATE_ARM === "on",
+  "This is the save path of a page that does not write through its live copy.",
+);
 
 const [ALPHA, , CHARLIE, DELTA] = PAGE_PARAGRAPHS;
 const SAVED_WITHIN_MS = 30_000;
