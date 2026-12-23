@@ -139,7 +139,7 @@ export const comfyui: AppGuide = {
       "**There’s a lot to learn first.** Even a ready-made template may call for a model you don’t have. The download can take several gigabytes.",
       "**Your computer sets the limits.** One user ran out of graphics memory just loading a video. Try a short clip before you plan a whole project around it.",
       "**Cloud computing costs extra.** If your computer can’t handle a job, you can pay to run it on Comfy Cloud. Compare that bill with your Midjourney subscription.",
-      "**An update can interrupt a job.** A Windows user ran into software conflicts after updating. If you have a deadline tomorrow, save the update for next week.",
+      "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If you have a deadline tomorrow, save the update for next week.",
     ],
   },
 };

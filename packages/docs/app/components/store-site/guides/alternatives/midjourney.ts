@@ -61,7 +61,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "**You can fix part of a picture.** If the castle looks right but the tower looks wrong, erase just the tower in the editor and try again.",
       ],
       bad: [
-        "**It doesn’t always listen.** Ask for three red chairs by a window and you may love the light but still be a chair short. One regular user found other models followed the details of a prompt more closely.",
+        "**It doesn’t always listen.** Ask for three red chairs by a window and you may love the light but still be a chair short. One user found other models followed the details of a prompt more closely.",
         "**A seed won’t save the whole recipe.** Keep the prompt, model version and settings too if you plan to come back to a picture.",
         "**The subscription adds up.** Midjourney Basic costs $10 a month, or $96 if you pay for a year.",
       ],
@@ -159,7 +159,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         bad: [
           "**The first canvas can be baffling.** Start with a template. It lists the model files you’ll need to make the picture.",
           "**Your computer sets the pace.** Before you promise a client a whole set of illustrations, try making one at the size you’ll deliver.",
-          "**An update can interrupt a job.** A Windows user ran into software conflicts after updating. If a deadline is close, finish the job first.",
+          "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If a deadline is close, finish the job first.",
         ],
         quotes: [
           {
