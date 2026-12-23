@@ -348,44 +348,46 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
       const frame = document.querySelector<HTMLElement>(
         '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]',
       );
-      const canvas = document.querySelector<HTMLElement>(
-        '[data-hotkeys-scope="canvas"]',
-      );
+      let canvas: HTMLElement | null = frame;
+      while (canvas) {
+        const overflowY = getComputedStyle(canvas).overflowY;
+        if (
+          (overflowY === "auto" || overflowY === "scroll") &&
+          canvas.scrollHeight > canvas.clientHeight
+        ) {
+          break;
+        }
+        canvas = canvas.parentElement;
+      }
       const dock = document.querySelector<HTMLElement>(
         "[data-design-bottom-toolbar-dock]",
       );
       if (!frame || !canvas || !dock) return null;
       return {
         frameBottom: frame.getBoundingClientRect().bottom,
-        canvasClientHeight: canvas.clientHeight,
-        canvasScrollHeight: canvas.scrollHeight,
         canvasRect: canvas.getBoundingClientRect().toJSON(),
+        canvasScrollTop: canvas.scrollTop,
         dockTop: dock.getBoundingClientRect().top,
       };
     });
 
-  await expect
-    .poll(async () => {
-      const state = await scrollState();
-      return state
-        ? state.canvasScrollHeight > state.canvasClientHeight
-        : false;
-    })
-    .toBe(true);
+  await expect.poll(scrollState).not.toBeNull();
   const clipped = await scrollState();
   if (!clipped) throw new Error("Interact preview or dock is missing");
   expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop);
 
-  const clippedState = clipped;
   await page.mouse.move(
-    clippedState.canvasRect.x + 2,
-    clippedState.canvasRect.y + clippedState.canvasRect.height / 2,
+    clipped.canvasRect.x + 2,
+    clipped.canvasRect.y + clipped.canvasRect.height / 2,
   );
   await page.mouse.wheel(0, 1200);
   await expect
     .poll(async () => {
       const state = await scrollState();
-      return state ? state.frameBottom <= state.dockTop : false;
+      return state
+        ? state.canvasScrollTop > clipped.canvasScrollTop &&
+            state.frameBottom <= state.dockTop
+        : false;
     })
     .toBe(true);
 });
