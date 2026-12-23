@@ -1379,9 +1379,9 @@ const enUS = {
       link: "How to make a mod",
       original: "The original calendar app",
       versions: {
-        family: "Made for a family",
-        freelancer: "Made for a freelancer",
-        day: "Made for one day at a time",
+        family: "Calendar for a family",
+        freelancer: "Calendar for a freelancer",
+        day: "Calendar for one day at a time",
       },
     },
     actions: {

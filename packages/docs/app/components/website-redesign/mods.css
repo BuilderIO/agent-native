@@ -22,7 +22,7 @@
 
 .framework-mods-shot[data-layer="next"] {
   z-index: 1;
-  animation: framework-mods-fade 0.8s ease;
+  animation: framework-mods-fade 0.6s ease;
 }
 
 .framework-mods-fill {

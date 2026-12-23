@@ -30,7 +30,8 @@ function Example() {
 
   useEffect(() => {
     if (!root.current) return;
-    return joinPlayback(root.current, setInView).leave;
+    const playback = joinPlayback(root.current, setInView);
+    return () => playback.leave();
   }, []);
 
   async function show(version: Version) {
@@ -111,7 +112,7 @@ function Example() {
               }}
               className={`min-w-0 flex-1 cursor-pointer rounded-sm border-0 bg-transparent p-0 pb-1 text-start font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] font-medium leading-[1.35] outline-offset-4 transition-colors hover:text-[var(--b-text-primary)] ${on ? "text-[var(--b-text-primary)]" : "text-[var(--b-text-secondary)]"}`}
             >
-              <span className="mb-[var(--spacing-3)] block h-[2px] overflow-hidden rounded-full bg-[var(--b-border-default)]">
+              <span className="mb-[var(--spacing-3)] block h-[2px] overflow-hidden rounded-full bg-[var(--b-border-title-row)]">
                 {on && (
                   <span
                     onAnimationEnd={() =>

@@ -45,7 +45,9 @@ async function finishTurn(container: HTMLElement) {
   const fill = container.querySelector(".framework-mods-fill");
   if (!fill) throw new Error("No version is taking its turn");
   await act(async () => {
-    fireEvent.animationEnd(fill);
+    for (const type of ["animationend", "webkitAnimationEnd"]) {
+      fireEvent(fill, new Event(type, { bubbles: true }));
+    }
   });
 }
 
