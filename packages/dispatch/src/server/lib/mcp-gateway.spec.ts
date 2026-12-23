@@ -1008,6 +1008,22 @@ describe("Dispatch MCP gateway app discovery", () => {
         usingCache: false,
       },
     ]);
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new Error("private settings read failure"),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: "Workspace app access is temporarily unavailable.",
+    });
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new Error("Membership lookup denied", { cause: { statusCode: 401 } }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).resolves.not.toContain(url);
     mocks.listWorkspaceApps.mockRejectedValue({ status: 403 });
     const origins = await runWithRequestContext(
       request,

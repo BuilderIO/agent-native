@@ -21,10 +21,14 @@ describe("first workspace app status", () => {
   registerDispatchOnboardingSteps();
   const step = mocks.steps.get("dispatch:create-first-app");
   if (!step) throw new Error("Missing first app step");
-  it("propagates an access outage and checks again on recovery", async () => {
+  it.each([
+    "workspace_app_access_unavailable",
+    "workspace_gateway_timeout",
+    "workspace_gateway_unavailable",
+  ])("propagates %s and checks again on recovery", async (errorCode) => {
     const outage = new ActionContractError(
       "Workspace app access is temporarily unavailable.",
-      { statusCode: 503, errorCode: "workspace_app_access_unavailable" },
+      { statusCode: 503, errorCode },
     );
     mocks.list
       .mockRejectedValueOnce(outage)

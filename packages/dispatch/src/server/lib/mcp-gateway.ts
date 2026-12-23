@@ -1254,9 +1254,7 @@ export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
   if (
     degradedSources.some(
       (source) =>
-        source.source === "workspace-mounts" &&
-        source.status === "unavailable" &&
-        source.httpStatus === 503,
+        source.source === "workspace-mounts" && source.status === "unavailable",
     )
   ) {
     fail("Workspace app access is temporarily unavailable.", {
