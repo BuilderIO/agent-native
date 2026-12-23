@@ -68,6 +68,16 @@ export const clips: AppGuide = {
     "**Switch to Agent-Native Clips if you’ve hit Loom’s 25-video limit, only pay to trim, or want your videos in storage you control.** Record one short walkthrough first, and send it to someone you trust.\n\n**Stay with Loom if you record on your phone, already pay for it and make long videos, or don’t want to think about storage.** Stay, too, if your team relies on Loom’s summaries every day.",
   feedback:
     "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. Saving an edited copy hadn’t finished when we stopped waiting, and it may have been our test browser. Those parts come from the public documentation and code. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. We make Agent-Native Clips.",
+  method: [
+    [
+      "Compatibility isn’t graded, because ",
+      {
+        text: "Loom only lets you download videos on a paid plan",
+        href: "https://support.atlassian.com/loom/docs/download-your-loom-video/",
+      },
+      " and we don’t have one.",
+    ],
+  ],
   original: "loom",
   studies: {},
   stories: [

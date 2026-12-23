@@ -76,6 +76,11 @@ export const mailcraft: AppGuide = {
     "**Switch to MailCraft if you miss classic Outlook, want a real mail app on Linux or need to read an old .pst.** Start with one account and send yourself a message. With Microsoft 365, answer an invitation too. If it all goes through, give it a few weeks with Outlook still installed.\n\n**Stay with Outlook if your company manages your computer, you book rooms, or you do most of your mail on an iPhone.** Stay, too, if one missed email could cost you a client. MailCraft may suit you in a year, and it won’t cost anything to look again.",
   feedback:
     "We used the browser version of MailCraft 0.18.0 with its sample mailbox, where every person and message is invented. We haven’t connected it to a real account. Features we couldn’t try there come from its documentation, release notes and list of known gaps. Outlook’s come from Microsoft’s help pages. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it.",
+  method: [
+    [
+      "Compatibility isn’t graded, because we haven’t tested MailCraft with a real Outlook mailbox.",
+    ],
+  ],
   original: "outlook",
   questions: [
     [
