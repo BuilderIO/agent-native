@@ -90,6 +90,14 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   expect(view.getByText(/changes in November 2026/).textContent).toMatch(
     /^[\d,]+ changes in November 2026$/,
   );
+  expect(view.queryByText(/per month|same scale/)).toBeNull();
+  view.rerender(<Development names={["MaterialCraft", "GridCraft"]} />);
+  expect(view.getAllByRole("img")).toHaveLength(1);
+  expect(view.getByText("Monthly changes to public code.")).toBeTruthy();
+  view.rerender(
+    <Development names={["MaterialCraft", "GridCraft", "Univer Sheets"]} />,
+  );
+  expect(view.getByText(/All line charts use the same scale/)).toBeTruthy();
 });
 
 it("draws public projects on one scale and leaves out private code", () => {

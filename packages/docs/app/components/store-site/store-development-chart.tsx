@@ -18,9 +18,12 @@ const text = {
   scale: "Changes to each project’s public code per month, ",
   shared: ", all on the same scale.",
   one: "Changes to its public code per month, ",
+  month: "Changes to its public code, including automated changes.",
+  mixed: "Monthly changes to public code.",
+  lines: " All line charts use the same scale.",
   method: "How we grade development",
   charts:
-    "The charts count changes on each project’s main branch, automated ones included. They don’t affect the grade.",
+    "We count changes on each project’s main branch, including automated changes. These counts don’t affect the grade.",
   source: "Data and method",
 };
 const muted = "text-[var(--b-text-secondary)]";
@@ -33,13 +36,22 @@ type Charted = ProductDevelopment & {
 export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
+/** One month is a number, not a line. */
+export const hasLine = ({ changes }: Charted) => changes.commits.length > 1;
+
 export function chartPeak(items: readonly Charted[]) {
   return Math.max(
     1,
-    ...items.flatMap(({ changes }) =>
-      changes.commits.length > 1 ? changes.commits : [],
-    ),
+    ...items.filter(hasLine).flatMap(({ changes }) => changes.commits),
   );
+}
+
+function chartNote(charts: readonly Charted[]) {
+  const lines = charts.filter(hasLine).length;
+  if (charts.length === 1)
+    return lines ? text.one + activityPeriod + "." : text.month;
+  if (lines === charts.length) return text.scale + activityPeriod + text.shared;
+  return text.mixed + (lines > 1 ? text.lines : "");
 }
 
 /** `alone` fills the width. Charts side by side keep one time axis instead. */
@@ -54,7 +66,7 @@ export function ChangesLine({
 }) {
   const { commits, start, period } = item.changes;
   const [only = 0] = commits;
-  if (commits.length === 1)
+  if (!hasLine(item))
     return (
       <p className="m-0 flex min-h-12 flex-wrap content-end items-baseline gap-x-1.5 text-sm">
         <span className="text-xl font-medium tabular-nums">
@@ -159,11 +171,7 @@ export function Development({
               </li>
             ))}
           </ul>
-          <p className={"mt-4 mb-0 text-sm " + muted}>
-            {charts.length > 1
-              ? text.scale + activityPeriod + text.shared
-              : text.one + activityPeriod + "."}
-          </p>
+          <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
         </>
       )}
       <details

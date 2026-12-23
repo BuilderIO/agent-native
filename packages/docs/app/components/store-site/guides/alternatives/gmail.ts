@@ -12,7 +12,7 @@ export const gmailAlternatives: AlternativesGuide = {
     slides: [
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-inbox-by-google.webp",
-        alt: "The Gmail inbox with sample messages, folders and labels on the left and other Google apps on the right",
+        alt: "The Gmail inbox with sample messages in the middle, labels on the left and Google app icons on the right",
         caption:
           "The Gmail inbox on a computer, with sample messages. Picture by Google, 2022.",
         source:

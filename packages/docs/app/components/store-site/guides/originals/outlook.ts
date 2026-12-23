@@ -6,16 +6,6 @@ export const outlook: OriginalGuide = {
   icon: "/store-preview/brands/outlook.png",
   slides: [
     {
-      src: "/store-preview/guides/outlook-alternatives/outlook-inbox-by-microsoft.webp",
-      alt: "The Outlook inbox with folders on the left, messages in the middle and an open message on the right",
-      caption:
-        "The new Outlook for Windows, with sample messages. The summary above the open message comes from Copilot, Microsoft’s AI helper. Picture by Microsoft.",
-      source:
-        "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-microsoft-365-copilot--april-2025/4370396",
-      width: 1204,
-      height: 720,
-    },
-    {
       src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
       alt: "Outlook’s settings window with the Focused Inbox option switched on",
       caption:

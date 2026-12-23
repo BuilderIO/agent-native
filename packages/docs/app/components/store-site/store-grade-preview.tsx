@@ -12,7 +12,12 @@ import {
   releaseSummary,
   type ProductDevelopment,
 } from "./store-development";
-import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
+import {
+  ChangesLine,
+  chartPeak,
+  hasChanges,
+  hasLine,
+} from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
@@ -45,6 +50,7 @@ const copy = {
   scale: "The line uses one scale for every app here. ",
   line: "It doesn’t affect the grade.",
   oneLine: "The line doesn’t affect the grade.",
+  month: "This count includes automated changes to public code. ",
   half: "Partial support or a mod counts as half.",
   share:
     "The score is the share that are positive, with mixed reports counting as half.",
@@ -319,7 +325,7 @@ function DevelopmentPanel({
           <div className="mt-3">
             <ChangesLine item={charted} peak={chartPeak(charts)} alone />
           </div>
-          {charted.changes.commits.length > 1 && (
+          {hasLine(charted) && (
             <ol
               aria-hidden
               className={
@@ -338,11 +344,13 @@ function DevelopmentPanel({
             </ol>
           )}
           <p className={line + " mt-2"}>
-            {copy.changes.replace("{{period}}", charted.changes.period)}
+            {hasLine(charted)
+              ? copy.changes.replace("{{period}}", charted.changes.period)
+              : copy.month}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {charted.changes.commits.length === 1
+            {!hasLine(charted)
               ? copy.line
-              : charts.length > 1
+              : charts.filter(hasLine).length > 1
                 ? copy.scale + copy.line
                 : copy.oneLine}
           </p>

@@ -8,7 +8,7 @@ export const amplitude: OriginalGuide = {
   slides: [
     {
       src: "/store-preview/guides/amplitude/home-amplitude.webp",
-      alt: "Amplitude’s home screen, with menus along the top, tools down the left side and a row of user numbers below",
+      alt: "Amplitude’s home screen with a large question box, shortcuts for creating charts and a dashboard showing active and new users",
       caption:
         "The dashboard version of Amplitude’s home screen, with sample numbers. Picture by Amplitude.",
       source: "https://amplitude.com/blog/ai-chat-box-tests",
