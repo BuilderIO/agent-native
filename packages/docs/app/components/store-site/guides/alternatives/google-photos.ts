@@ -8,7 +8,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     "The Store edition is a private library on this computer. It needs Docker and Linux on an Intel or AMD computer. It leaves out phone backup, face and object search, map backgrounds and sharing links. Get the full version from immich.app for those.",
   original: {
     intro:
-      "The photo library that's already on your phone, with search that can find a picture from a half-remembered detail.",
+      "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
     slides: [
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
@@ -31,7 +31,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Photos is one long scroll of your life, newest at the top. You take a picture, forget about it, and find it years later by typing “beach” or “red car”. **Most of the time you don’t manage it at all, and that’s the appeal.**",
+        "Google Photos is one long scroll of your life, newest at the top. Once backup is on, you can take a picture, forget about it, and find it years later by typing “beach” or “red car”. **Most of the time you don’t manage it at all, and that’s the appeal.**",
       good: [
         "**You can find a photo you barely remember.** Type a thing or a place, and you don’t need to have sorted anything first. In most places, you can also put a name to a face once and search for that.",
         "**Old holidays come back on their own.** Open the app and it may show you what you were doing this same week years ago.",
@@ -169,16 +169,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Immich looks so much like Google Photos that you may tap the wrong one. There’s the same endless timeline, the same row of faces and the same memories from years ago. **The difference is a computer in your home that has to stay switched on.**",
+          "Immich looks so much like Google Photos that you may tap the wrong one. There’s the same endless timeline, the same row of faces and the same memories from years ago. **The difference is that you run the server it lives on.**",
         good: [
           "**It covers most of what you’d miss.** Phone backup, faces, a map and search all work on your own computer. One recent convert says they only open Google’s app to edit.",
           "**Your storage is a drive you bought once.** Need more room? Add a bigger drive. There’s no monthly bill and no email to clog up.",
-          "**Friends can add their photos without joining.** Send an album link after a party and people can upload and download from it. They don’t need an account, but your server has to be reachable from outside your home.",
+          "**Friends can add their photos without joining.** Send an album link after a party and people can upload and download from it. They don’t need an account, but they need a way to reach your server. Turn on guest uploads if you want them to add photos.",
         ],
         bad: [
           "**Setting it up is a project.** You’ll install server software, usually on Linux, and learn a little about networks. If those words worry you, find a patient friend first.",
           "**Nobody rescues you if a drive fails.** Back up the photos and Immich’s database, and keep one copy away from home.",
-          "**Sharing outside your home takes work.** You either open your server to the internet or set up a private connection for each person. Get advice on doing that safely.",
+          "**Sharing can take extra setup.** Friends need a secure way to reach your server, either through a web address or a private connection. Get advice on doing that safely.",
         ],
         quotes: [
           {
@@ -220,7 +220,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I need an expensive computer for Immich?",
-            a: "No. The makers ask for at least 6 GB of memory and suggest 8. One person with about 200,000 photos and videos says a used mini PC will do just fine.",
+            a: "No. The makers recommend 8 GB of memory. They ask for at least 6 GB, though 4 GB can work with some features turned off. One person with about 200,000 photos and videos says a used mini PC will do just fine.",
             sources: [
               [
                 "Immich’s requirements",
@@ -234,7 +234,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Immich in your Store back up my phone?",
-            a: "No. The Store edition keeps a photo library on one computer, without phone backup, search or face groups. To replace Google Photos, install the full version on a computer that stays on.",
+            a: "No. The Store edition is for browsing a photo library on one computer. For phone backup, run the full version on your own server. In Immich’s phone app, choose the albums you want to back up and turn on backup.",
             sources: [
               [
                 "Immich in our Store",
