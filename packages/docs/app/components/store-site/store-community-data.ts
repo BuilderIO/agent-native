@@ -203,11 +203,18 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
+  if (total < minimumVisibleReports)
+    return {
+      counts: undefined,
+      text: "Still collecting reports",
+      plus: undefined,
+      phoneNote: undefined,
+    };
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
     ?.counts.reduce((sum, n) => sum + n, 0);
   const phoneNote =
-    total >= minimumVisibleReports && mobile && mobile * 5 >= total
+    mobile && mobile * 5 >= total
       ? `${mobile} of these ${total} reports are about its iPhone and iPad app.`
       : undefined;
   const left = Object.entries(bugReports ?? {})
@@ -231,11 +238,8 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
         ", which we don’t score"
       : undefined;
   return {
-    counts: total >= minimumVisibleReports ? counts : undefined,
-    text:
-      total >= minimumVisibleReports
-        ? total + " reports"
-        : "Still collecting reports",
+    counts,
+    text: total + " reports",
     plus,
     phoneNote,
   };
@@ -254,7 +258,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { text, plus, phoneNote } = feedbackSummary(reports);
+  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
   const { score } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
@@ -263,7 +267,7 @@ export function feedbackMarkdown({
         ? notGraded
         : letterGrade(score) + " (" + display(score) + ")",
       text + (plus ? ", " + plus : ""),
-      ...(names ? ["Sources: " + names] : []),
+      ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),

@@ -341,7 +341,9 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
     gap: "unsearched",
   });
-  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
+  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackSummary(none).plus).toBeUndefined();
 });
 
 it("links the feedback method once, below the last product", async () => {
