@@ -2096,10 +2096,6 @@ const jaJP = {
       teammatesLine:
         "チームメンバーもプレーヤーで同じ録画を見ることができます。",
       teammatesLinkLabel: "エージェント共有ガイドを読む",
-      seeInActionHeading: "Clipsの活用例を見る",
-      seeInActionBody:
-        "ブラウザのワークフローを録画する様子から、AIエージェントにタスクの手順を示す様子まで、Clipsの使用例をご覧ください。",
-      watchClipLabel: "クリップを見る",
       finalCtaHeading: "次のクリップを役立てましょう",
       finalCtaBody:
         "説明を録画するか、共有されたクリップをAIエージェントに渡しましょう。",

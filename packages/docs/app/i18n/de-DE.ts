@@ -2202,10 +2202,6 @@ const deDE = {
       teammatesLine:
         "Deine Teammitglieder können sich dieselbe Aufnahme im Player ansehen.",
       teammatesLinkLabel: "Leitfaden zum Teilen mit Agenten lesen",
-      seeInActionHeading: "Clips in Aktion sehen",
-      seeInActionBody:
-        "Sieh dir Clips im Einsatz an – von der Aufnahme eines Browser-Workflows bis dazu, einem KI-Agenten eine Aufgabe zu zeigen.",
-      watchClipLabel: "Clip ansehen",
       finalCtaHeading: "Setze deinen nächsten Clip ein",
       finalCtaBody:
         "Nimm eine Erklärung auf oder bring einen geteilten Clip zu deinem KI-Agenten.",

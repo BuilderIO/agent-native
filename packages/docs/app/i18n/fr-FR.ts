@@ -2217,10 +2217,6 @@ const frFR = {
       teammatesLine:
         "Vos coéquipiers peuvent regarder le même enregistrement dans le lecteur.",
       teammatesLinkLabel: "Lire le guide de partage avec les agents",
-      seeInActionHeading: "Voir Clips en action",
-      seeInActionBody:
-        "Regardez Clips en action, de l'enregistrement d'un workflow dans le navigateur à la démonstration d'une tâche à un agent IA.",
-      watchClipLabel: "Regarder le clip",
       finalCtaHeading: "Mettez votre prochain clip au travail",
       finalCtaBody:
         "Enregistrez une explication ou apportez un clip partagé à votre agent IA.",
