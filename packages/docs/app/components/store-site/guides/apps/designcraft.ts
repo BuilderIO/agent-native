@@ -66,7 +66,7 @@ export const designcraft: AppGuide = {
     "DesignCraft covers columns, linked text, styles, tables, data merge and print PDFs. **It can't save an .indd file, build one index for a whole book or collect comments through a link.** InDesign does all three.",
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
-    body: "Perhaps, so don't promise it. DesignCraft can't save .indd, but it can export IDML, which InDesign is meant to open. **Its makers say that trip isn't proven on real files, and we haven't tested it.** Try one file with the other person first, keep the original, and send a PDF so they can see how each page should look.",
+    body: "Perhaps, so don't promise it. DesignCraft can't save .indd, but it can export IDML, which InDesign is meant to open. **Its makers say that trip isn't proven on real files, and we haven't finished testing it.** Try one file with the other person first, keep the original, and send a PDF so they can see how each page should look.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",

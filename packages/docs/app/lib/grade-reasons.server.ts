@@ -763,6 +763,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/google-calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t tried opening calendar files in Agent-Native Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -775,7 +780,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+          "We need more grades, including features and file compatibility, before we can give Agent-Native Calendar an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2158,6 +2163,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t tried opening calendar files in Agent-Native Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -2170,7 +2180,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+          "We need more grades, including features and file compatibility, before we can give Agent-Native Calendar an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
