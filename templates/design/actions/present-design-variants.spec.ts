@@ -469,6 +469,18 @@ describe("present-design-variants", () => {
         }),
       ]),
     });
+    for (const instructions of [
+      result.nextRequiredAction,
+      result.fallbackInstructions,
+    ]) {
+      expect(instructions).toContain("Use the inline picker if it is visible");
+      expect(instructions).toContain(
+        "share the overview link and screen names in your reply and ask the user to choose one by name",
+      );
+      expect(instructions).toContain(
+        "End this turn without editing or deleting any screens. Only after an explicit choice, delete",
+      );
+    }
     expect(result.nextRequiredAction).toContain("get-design-snapshot");
     expect(result.nextRequiredAction).toContain(
       "delete each unchosen variant screen with delete-file at most once",
