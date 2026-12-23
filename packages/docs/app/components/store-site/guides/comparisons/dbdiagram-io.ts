@@ -91,13 +91,13 @@ export const dbdiagramIo: GuideData = {
       {
         id: "auto-arrange",
         name: "Arrange tables for you",
-        values: ["unknown", "verified"],
-        note: "In drawDB, we used a layered layout to arrange linked tables. We couldn’t verify automatic layout in dbdiagram.io.",
+        values: ["verified", "verified"],
+        note: "In drawDB, we used a layered layout to arrange linked tables. In dbdiagram.io, automatic arrangement worked in our signed-out test on December 22, 2026.",
         sources: [
           "",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/autoArrange.js",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "groups",
@@ -326,5 +326,5 @@ export const dbdiagramIo: GuideData = {
   takeaway:
     "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
   method:
-    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
+    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We also tried its automatic table layout without signing in on December 22, 2026, and it worked. We couldn’t verify whether you can run dbdiagram.io on your own server. Either answer would leave its Features letter the same.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
 };
