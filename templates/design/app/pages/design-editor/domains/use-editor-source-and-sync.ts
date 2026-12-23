@@ -78,6 +78,7 @@ import {
 import type { LocalhostWriteConsentRequestOutcome } from "../localhost-consent-request";
 import {
   clearPendingEditSessionMarker,
+  updatePendingEditSessionMarkerState,
   writePendingEditSessionMarker,
 } from "../pending-edit-session-marker";
 import {
@@ -86,6 +87,7 @@ import {
   shouldBlockPendingVisualStyleNavigation,
   shouldPublishVisualEditHandoff,
   updateReloadedVisualEditHandoff,
+  confirmedVisualEditHandoffServerRevision,
   updateVisualEditHandoffPublication,
 } from "../pending-edits";
 import { usePendingLiveEditUnloadGuard } from "../pending-live-edit-unload-guard";
@@ -975,9 +977,11 @@ export function useEditorSourceAndSync({
       pendingEditSessionDesignIdRef.current = id;
       const result = writePendingEditSessionMarker(id, pendingApplyEditCount);
       setPendingEditSessionMarker(
-        result.status === "stored"
-          ? { status: "absent" }
-          : { status: "unavailable", reason: result.reason },
+        updatePendingEditSessionMarkerState(
+          result.status === "stored"
+            ? { status: "absent" }
+            : { status: "unavailable", reason: result.reason },
+        ),
       );
       return;
     }
@@ -1060,7 +1064,6 @@ export function useEditorSourceAndSync({
             pendingVisualEditHandoffPublicationRef.current,
             { status: "queued", designId: id, publicationRevision: revision },
           );
-        setPendingVisualEditHandoffServerRevision(null);
       }
       await runPublishVisualEditPending({
         activeScreenBridgeUrl,
@@ -1227,13 +1230,11 @@ export function useEditorSourceAndSync({
       editorExportAndHandoff.pendingApplyEditCount -
       pendingVisualEditCount;
     const handoffPublication = pendingVisualEditHandoffPublicationRef.current;
-    const serverRevision =
-      handoffPublication?.designId === id &&
-      pendingVisualEditHandoffServerRevision?.designId === id &&
-      pendingVisualEditHandoffServerRevision.publicationRevision ===
-        handoffPublication.publicationRevision
-        ? pendingVisualEditHandoffServerRevision.serverRevision
-        : null;
+    const serverRevision = confirmedVisualEditHandoffServerRevision(
+      id,
+      handoffPublication,
+      pendingVisualEditHandoffServerRevision,
+    );
     const handoff = pendingVisualEditHandoffQuery.data;
     if (!handoff) return;
     const closure = classifyVisualEditHandoffClosure({
