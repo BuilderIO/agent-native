@@ -292,7 +292,7 @@ export const autocad: GuideData = {
         id: "grid-and-circle-copies",
         name: "Copies in a grid or circle",
         values: ["verified", "verified", "partial", "partial"],
-        note: "AutoCAD and CADCraft let you change the count and spacing of copies in a grid or circle. LibreCAD and QCAD Community let you do that for a block repeated in rows and columns. On Linux both made circular patterns too, but those copies are separate objects, so you can’t change the spacing of the whole circle afterward.",
+        note: "LibreCAD and QCAD Community can make both, but can’t change a circular pattern’s count and spacing afterward, because its copies are separate objects. They can change a block repeated in rows and columns. AutoCAD and CADCraft let you change the count and spacing of either pattern.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-07CB282A-2C71-46FE-937F-BC3DFB2C068B.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",

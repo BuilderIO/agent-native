@@ -221,7 +221,7 @@ export const qcad: AppGuide = {
     "dxf-files":
       "Our free build opened some newer DXFs, including DXF 2018. Save As offered only DXF 2000 (R15).",
     "grid-and-circle-copies":
-      "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
+      "QCAD Community can make both, but it can’t change a circular pattern’s count and spacing afterward, because the copies are separate objects. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
       "QCAD Community can merge drawings from the command line. We found no tool that highlights the differences.",
   },

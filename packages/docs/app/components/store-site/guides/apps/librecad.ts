@@ -228,7 +228,7 @@ export const librecad: AppGuide = {
     "dxf-files":
       "LibreCAD saved our edits as DXF 2007, but two named sheets disappeared from a saved drawing.",
     "grid-and-circle-copies":
-      "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
+      "LibreCAD can make both, but it can’t change a circular pattern’s count and spacing afterward, because the copies are separate objects. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
       "LibreCAD has no tool to highlight changes between two drawings.",
   },
