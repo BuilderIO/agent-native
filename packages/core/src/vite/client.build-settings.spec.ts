@@ -353,7 +353,7 @@ describe("production build settings", () => {
     });
 
     it("rejects a local app database even when a shared hosted database is set", async () => {
-      vi.stubEnv("APP_NAME", "my-app");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
       vi.stubEnv("MY_APP_DATABASE_URL", "pglite:example-path");
       vi.stubEnv("DATABASE_URL", database);
       vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
@@ -388,14 +388,75 @@ describe("production build settings", () => {
       vi.stubEnv("DATABASE_URL", database);
       vi.stubEnv(key, "pglite:example-path");
       expect(getRuntimeDatabaseSource()).toBe(key);
+      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "true");
       await expect(buildApp()).rejects.toThrow(
         `Point ${key} to a hosted PostgreSQL database.`,
       );
       vi.stubEnv(key, database);
-      vi.stubEnv("DATABASE_URL", undefined);
       expect(getRuntimeDatabaseSource()).toBe(key);
       await buildApp();
       expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("warns when a name in server code would skip the APP_NAME database", async () => {
+      const uncertain = "if defineAppConfig() gives the app another name.";
+      vi.stubEnv("APP_NAME", "mail");
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("MAIL_DATABASE_URL", database);
+      vi.stubEnv("DATABASE_URL", "pglite:example-path");
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. The server uses DATABASE_URL ${uncertain} ${docs}`,
+      );
+      vi.stubEnv("DATABASE_URL", undefined);
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. The server uses DATABASE_URL, which isn't set, ${uncertain} ${docs}`,
+      );
+      expect(getRuntimeDatabaseSource()).toBe("MAIL_DATABASE_URL");
+      defineAppConfig({ app: { name: "My Mail" } });
+      expect(getRuntimeDatabaseSource()).toBe("default");
+
+      vi.stubEnv("MAIL_DATABASE_URL", "pglite:example-path");
+      vi.stubEnv("DATABASE_URL", database);
+      expect(getRuntimeDatabaseSource()).toBe("DATABASE_URL");
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. Point MAIL_DATABASE_URL to a hosted PostgreSQL database. The server uses DATABASE_URL ${uncertain} ${docs}`,
+      );
+      vi.stubEnv("DATABASE_URL", undefined);
+      await expect(buildApp()).rejects.toThrow(
+        "Point MAIL_DATABASE_URL to a hosted PostgreSQL database.",
+      );
+    });
+
+    it.each(["notes_DATABASE_URL", "MY-NOTES_DATABASE_URL", "_DATABASE_URL"])(
+      "ignores %s, which no app name selects",
+      async (key) => {
+        vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+        vi.stubEnv(key, database);
+        await expect(buildApp()).rejects.toThrow("Set DATABASE_URL");
+        vi.stubEnv(key, "pglite:example-path");
+        vi.stubEnv("DATABASE_URL", database);
+        await buildApp();
+        expect(console.warn).not.toHaveBeenCalled();
+      },
+    );
+
+    it("ignores the app's name when a workspace ID selects the database", async () => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "mail");
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("MAIL_DATABASE_URL", database);
+      vi.stubEnv("NOTES_DATABASE_URL", "pglite:example-path");
+      defineAppConfig({ app: { name: "Notes" } });
+      expect(getRuntimeDatabaseSource()).toBe("MAIL_DATABASE_URL");
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+      vi.stubEnv("MAIL_DATABASE_URL", "pglite:example-path");
+      vi.stubEnv("NOTES_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow(
+        "Point MAIL_DATABASE_URL to a hosted PostgreSQL database.",
+      );
     });
 
     it("warns when only the server knows the app's name", async () => {
@@ -448,6 +509,9 @@ describe("production build settings", () => {
       vi.stubEnv("NOTES_DATABASE_URL", "pglite:example-path");
       await buildApp();
       expect(console.warn).toHaveBeenCalledOnce();
+      vi.stubEnv("DATABASE_URL", undefined);
+      vi.stubEnv("NOTES_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow("Set DATABASE_URL");
     });
 
     it("reports only names for local databases, weak secrets and invalid auth URLs", async () => {
