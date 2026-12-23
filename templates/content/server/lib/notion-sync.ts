@@ -2,7 +2,7 @@
 // in pnpm's node_modules. Logic is correct; types just don't unify across instances.
 import crypto from "node:crypto";
 
-import { ActionContractError } from "@agent-native/core";
+import { ActionContractError, runActionCleanup } from "@agent-native/core";
 import {
   parseIconValue,
   serializeIconValue,
@@ -41,10 +41,11 @@ import {
   lockLegacyBodyWrites,
 } from "./document-body-revision.js";
 import {
-  deleteMirroredDocumentComments,
-  mirrorDocumentComments,
-  prepareDocumentCommentMirror,
-} from "./document-comment-mirror.js";
+  deleteDocumentComments,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "./document-comment-store.js";
 import { nextDocumentUpdatedAt } from "./document-updated-at.js";
 import { getCurrentOwnerEmail } from "./documents.js";
 import {
@@ -432,15 +433,17 @@ async function tryClaimSyncLink(
 async function releaseSyncLink(documentId: string, owner: string) {
   const db = getDb();
   try {
-    await db
-      .update(schema.documentSyncLinks)
-      .set({ syncClaimedAt: null })
-      .where(
-        and(
-          eq(schema.documentSyncLinks.documentId, documentId),
-          eq(schema.documentSyncLinks.ownerEmail, owner),
-        ),
-      );
+    await runActionCleanup(async () => {
+      await db
+        .update(schema.documentSyncLinks)
+        .set({ syncClaimedAt: null })
+        .where(
+          and(
+            eq(schema.documentSyncLinks.documentId, documentId),
+            eq(schema.documentSyncLinks.ownerEmail, owner),
+          ),
+        );
+    });
   } catch {
     // Best-effort — an unreleased stale claim self-heals after
     // SYNC_CLAIM_STALE_MS.
@@ -852,38 +855,29 @@ export async function unlinkDocumentFromNotion(
       ),
     );
 
-  await prepareDocumentCommentMirror();
+  await prepareDocumentComments(documentId);
   await db.transaction(async (tx) => {
-    const deleted = await tx
-      .delete(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.ownerEmail, owner),
-          eq(schema.documentComments.authorEmail, "notion@sync"),
-        ),
-      )
-      .returning({ id: schema.documentComments.id });
-    await deleteMirroredDocumentComments(
+    const pulled = (
+      await readDocumentCommentRows(tx, { documentId, pageOwner: owner })
+    ).filter(({ authorEmail }) => authorEmail === "notion@sync");
+    await deleteDocumentComments(
+      tx,
       documentId,
-      deleted.map(({ id }) => id),
+      pulled.map(({ id }) => id),
     );
   });
   await db.transaction(async (tx) => {
-    const unlinked = await tx
-      .update(schema.documentComments)
-      .set({ notionCommentId: null })
-      .where(
-        and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.ownerEmail, owner),
-        ),
+    const linked = (
+      await readDocumentCommentRows(
+        tx,
+        { documentId, pageOwner: owner },
+        "wait",
       )
-      .returning({ id: schema.documentComments.id });
-    await mirrorDocumentComments(
+    ).filter(({ notionCommentId }) => notionCommentId !== null);
+    await saveDocumentComments(
       tx,
       documentId,
-      unlinked.map(({ id }) => id),
+      linked.map((comment) => ({ ...comment, notionCommentId: null })),
     );
   });
 }

@@ -34,12 +34,25 @@ const database = {
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
-    "文件夹中的文档会以只读页面显示在这里，GitHub 上的文件有改动时会自动更新。",
+    "文件夹中的文档会以页面显示在这里，GitHub 上的文件有改动时会自动更新。",
   githubNewCollectionDescription:
-    "Content 会新建一个以文件夹命名的集合。文件夹中的文档会以只读页面显示在那里，GitHub 上的文件有改动时会自动更新。",
+    "Content 会新建一个以文件夹命名的集合。文件夹中的文档会以页面显示在那里，GitHub 上的文件有改动时会自动更新。",
   githubLinkUrlLabel: "GitHub 文件夹链接",
   githubLinkUrlHelp: "在 GitHub 上打开该文件夹，然后复制浏览器中的地址。",
   githubLinkCheck: "检查文件夹",
+  githubModeHeading: "编辑",
+  githubModeViewOnly: "仅查看",
+  githubModeViewOnlyHelp: "要修改页面，请在 GitHub 上编辑对应文件。",
+  githubModeReview: "写回前审阅",
+  githubModeReviewHelp:
+    "页面在这里编辑。Content 的 GitHub 机器人会在拉取请求中提议这些编辑，每次推送都会与它们合并。",
+  githubModeBotNotInstalled:
+    "要在这里编辑，此仓库需要安装 Content 的 GitHub 机器人。",
+  githubModeInstallBot: "在 GitHub 上安装机器人",
+  githubModeCheckAgain: "重新检查",
+  githubModeBotSuspended:
+    "Content 的 GitHub 机器人在此仓库中已被暂停。管理此仓库的人可以在 GitHub 设置中重新启用它。",
+  githubModeBotUnreachable: "无法检查此仓库中 Content 的 GitHub 机器人。",
   githubLinkReading: "正在读取 GitHub 上的文件夹…",
   githubConnectChecking: "正在检查你的 GitHub 连接…",
   githubConnectPrompt: "连接你的 GitHub 账户，Content 才能读取你的文件夹。",
@@ -180,6 +193,8 @@ const database = {
   sourceNoDetailsChosen: "尚未选择详细信息。",
   sourceLoadingPageContent: "正在加载页面内容：{{done}}/{{total}}",
   sourceEditingGitHub: "无法在这里编辑这些页面。请在 GitHub 中编辑。",
+  sourceEditingGitHubReview:
+    "可以在这里编辑这些页面。如果此仓库安装了 Content 的 GitHub 机器人，它会在拉取请求中提议这些编辑。每次推送到 GitHub 都会与这些编辑合并。",
   sourceEditingNotion: "无法在这里编辑 Notion 的详细信息。请在 Notion 中编辑。",
   sourceEditingBuilderDetails:
     "无法在这里编辑 Builder 的详细信息。请在 Builder 中编辑。",
@@ -201,6 +216,8 @@ const database = {
   sourceBuilderPublishConfirmBody: "审阅后从这里发送的编辑会立即更改线上网站。",
   sourceMatchedOn: "页面按 {{field}} 匹配。",
   sourceMatchedOnIgnoringCase: "页面按 {{field}} 匹配，忽略大小写。",
+  sourceAmbiguousMatch:
+    "由于多行源数据匹配，部分单元格为空。请检查匹配字段中是否有重复值。",
   sourceMatchedOnCustom: "页面按自定义规则以 {{field}} 匹配。",
   sourceUnlinkKeepsPages: "这些页面会保留在这里，并变为你可以编辑的页面。",
   sourceUnlinkKeepsDetailPages: "这些页面会保留在这里，你仍然可以编辑。",
@@ -771,6 +788,29 @@ const editor = {
   githubSourceReadOnly:
     "仅查看。此页面跟随 GitHub 中的文件，每次推送后都会更新。",
   githubSourceOpenFile: "在 GitHub 中打开",
+  githubSourceReview:
+    "此页面跟随 GitHub 中的一个文件。如果仓库安装了 Content 的 GitHub 机器人，它会在拉取请求中提议在这里所做的编辑。每次推送都会与这些编辑合并。",
+  githubSourceConflict:
+    "一次推送到 GitHub 的更改与这里的编辑冲突，所以此页面保留了自己的编辑，跳过了该版本的文件。",
+  githubSourceUseFile: "使用 GitHub 版本",
+  githubSourceUseFileConfirmTitle: "为此页面使用 GitHub 版本？",
+  githubSourceUseFileConfirmBody:
+    "页面的文本、标题和列会变成文件中的内容。之前的文本和标题会保留在历史记录中，之前的列值不会。",
+  githubSourceTakingFile: "正在使用 GitHub 版本…",
+  githubSourceUseFileFailed: "无法使用 GitHub 版本。请重试。",
+  githubSourceUseFileQueued:
+    "下次同步时将使用 GitHub 版本，除非在此之前有人编辑了页面。",
+  githubSourceTryAgain: "重试",
+  githubSourceUseFileHeldAgain:
+    "你提出请求后页面又被编辑过，因此保留了这些编辑，没有使用 GitHub 版本。",
+  githubSourceReviewSends:
+    "此页面跟随 GitHub 中的一个文件。在这里的编辑会进入拉取请求，每次推送都会与它们合并。",
+  githubWriteBackInPullRequest: "在 PR #{{number}} 中",
+  githubWriteBackWaiting: "新编辑等待中",
+  githubWriteBackWaitingReason: "此页面的新编辑正在等待发送到 GitHub。",
+  githubWriteBackRefused: "新编辑未发送",
+  githubWriteBackRefusedReason: "此页面的新编辑无法发送到 GitHub。",
+  githubWriteBackLine: "请查看文件的第 {{line}} 行。",
   syncedPageBuilder: "此页面来自 Builder 中的 {{name}} 模型。",
   syncedPageBuilderReadOnly: "在这里所做的编辑不会发送到 Builder。",
   syncedPageBuilderStageOnly:
@@ -961,6 +1001,8 @@ const editor = {
     imageAdded: "图片已添加",
     imagesAdded: "图片已添加",
     imageBroken: "图片无法加载",
+    audioBroken: "音频无法加载",
+    videoBroken: "视频无法加载",
     imageCopied: "图像已复制。",
     imageDownloadStarted: "图像下载开始。",
     imageLinkHint: "适用于网络上的任何图像",
@@ -1586,9 +1628,11 @@ const rawLiterals = {
   publicDocument: {
     chat: "聊天",
     freeAndOpenSource: "在 GitHub 上免费开源",
+    openToRead: "在 Content 中打开此页面即可阅读。",
     pagePath: "页面路径",
     privateDescription: "打开此链接前，请让所有者将其共享给你的账户或工作区。",
     privateTitle: "此文档为私密文档",
+    restInContent: "这是页面的开头部分，其余内容在 Content 中。",
     signIn: "登录",
     signUp: "注册",
     signUpFree: "免费注册",
@@ -1759,6 +1803,7 @@ const exactEnglish = {
       "接受后其文字已被编辑，因此仍保持已接受。请自行改回文字。",
     suggestionUndoAcceptDecidedAgain:
       "此后它已被重新打开或再次接受，因此保持现状。",
+    suggestionRedoAcceptChanged: "撤销接受后它已被更改，因此保持现状。",
     suggestionDecisionReverted: "它已恢复为待处理。之后输入的内容都已保留。",
     proposalDecisionReverted: "它们已恢复为待处理。之后输入的内容都已保留。",
     suggestionAmendmentFailed: "无法保存建议",
@@ -2107,6 +2152,9 @@ const overrides = {
     labDependencies: "依赖关系",
     labDependenciesDescription:
       "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
+    labSaveCheck: "页面保存检查",
+    labSaveCheckDescription:
+      "比较您输入时 Content 保存的内容与新保存方式会保存的内容。页面照常保存，结果中绝不包含您写的内容。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",

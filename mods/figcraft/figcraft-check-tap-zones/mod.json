@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-check-tap-zones",
+  "app": "figcraft",
+  "title": "Check tap zones",
+  "description": "Highlight undersized prototype hotspots and overlapping hit areas in Dev Mode.",
+  "summary": "Audit tap target sizes and hit-area overlaps in Dev Mode.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Open Dev Mode, go to Inspect > Measurements, and choose Check tap zones. Audit prototype hotspots against 44x44 or 48x48 minimum target sizes, highlight only undersized targets and overlapping enlarged hit areas, jump to each pair through canvas selection, and press Escape to clear temporary outlines."
+  }
+}

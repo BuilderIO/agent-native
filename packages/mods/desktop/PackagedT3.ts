@@ -1,0 +1,50 @@
+import agentInboxPatch from "../../../mods/t3/agent-inbox/changes.patch?raw";
+import agentInboxGuide from "../../../mods/t3/agent-inbox/README.md?raw";
+import browserElementPickerPatch from "../../../mods/t3/browser-element-picker/changes.patch?raw";
+import browserElementPickerGuide from "../../../mods/t3/browser-element-picker/README.md?raw";
+import lastProjectPatch from "../../../mods/t3/last-project/changes.patch?raw";
+import lastProjectGuide from "../../../mods/t3/last-project/README.md?raw";
+import simpleSidebarPatch from "../../../mods/t3/simple-sidebar/changes.patch?raw";
+import simpleSidebarGuide from "../../../mods/t3/simple-sidebar/README.md?raw";
+import { sourcePackages } from "./sourcePackages.ts";
+
+function payload(
+  id:
+    | "simple-sidebar"
+    | "browser-element-picker"
+    | "agent-inbox"
+    | "last-project",
+  patch: string,
+  context: string,
+) {
+  const { manifest } = sourcePackages[id];
+  return {
+    version: 1,
+    app: "t3",
+    base: manifest.base,
+    name: manifest.title,
+    instructions: manifest.metadata.intent,
+    patch,
+    context,
+  } as const;
+}
+export const simpleSidebar = payload(
+  "simple-sidebar",
+  simpleSidebarPatch,
+  simpleSidebarGuide,
+);
+export const browserElementPicker = payload(
+  "browser-element-picker",
+  browserElementPickerPatch,
+  browserElementPickerGuide,
+);
+export const agentInbox = payload(
+  "agent-inbox",
+  agentInboxPatch,
+  agentInboxGuide,
+);
+export const lastProject = payload(
+  "last-project",
+  lastProjectPatch,
+  lastProjectGuide,
+);

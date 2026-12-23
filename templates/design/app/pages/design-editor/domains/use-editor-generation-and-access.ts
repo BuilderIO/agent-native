@@ -312,6 +312,7 @@ export function useEditorGenerationAndAccess({
         effort: pending.effort,
         references: pending.references,
         contextItems: pending.contextItems,
+        designOptions: pending.designOptions,
         attempt: pending.attempt ?? 1,
         autoRetry,
         source: pending.source,
@@ -682,6 +683,7 @@ export function useEditorGenerationAndAccess({
       prompt: pending.prompt,
       images,
       contextItems: pending.contextItems,
+      designOptions: pending.designOptions,
       uploadedFileContext: formatUploadedFileContext(files),
     };
   }, [id, t]);

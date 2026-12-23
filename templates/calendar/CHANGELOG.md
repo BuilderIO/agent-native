@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Calendar are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-14
+
+### Fixed
+
+- Out of office events no longer auto-decline conflicting invitations unless you explicitly confirm it.
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-30
 
 ### Improved

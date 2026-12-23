@@ -46,6 +46,7 @@ import {
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 
 import { useShortcutLabel } from "@/hooks/use-shortcut-label";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import { cn } from "@/lib/utils";
 
 import { reviewNodeReference } from "../../../shared/review-node-reference";
@@ -98,7 +99,10 @@ export function ReviewCommentsPanel({
   const t = useT();
   const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
-  const [showResolved, setShowResolved] = useState(false);
+  const viewSettings = useViewSettings({ enabled: Boolean(currentUserEmail) });
+  const showResolved = viewSettings.settings.showResolvedComments;
+  const setShowResolved = (next: boolean) =>
+    viewSettings.update({ showResolvedComments: next });
   const [onlyMine, setOnlyMine] = useState(false);
   const [onlyCurrentPage, setOnlyCurrentPage] = useState(false);
   const [onlySelectedLayer, setOnlySelectedLayer] = useState(false);

@@ -11,6 +11,25 @@ export type DataSourceType =
   | "program"
   | "postgres";
 
+/** Chart types drawn by `ExtendedChartRenderer`; each reads its own columns. */
+export const EXTENDED_CHART_TYPES = [
+  "scatter",
+  "radar",
+  "radial-bar",
+  "treemap",
+  "sunburst",
+  "sankey",
+  "waterfall",
+] as const;
+
+export type ExtendedChartType = (typeof EXTENDED_CHART_TYPES)[number];
+
+export function isExtendedChartType(
+  chartType: string,
+): chartType is ExtendedChartType {
+  return (EXTENDED_CHART_TYPES as readonly string[]).includes(chartType);
+}
+
 export const PANEL_CHART_TYPES = [
   "line",
   "area",
@@ -24,7 +43,12 @@ export const PANEL_CHART_TYPES = [
   "heatmap",
   "callout",
   "extension",
+  ...EXTENDED_CHART_TYPES,
 ] as const;
+
+export const BAR_ORIENTATIONS = ["vertical", "horizontal"] as const;
+export const STACK_MODES = ["normal", "percent"] as const;
+export const LINE_CURVES = ["smooth", "linear", "step"] as const;
 
 export type ChartType = (typeof PANEL_CHART_TYPES)[number];
 
@@ -90,6 +114,31 @@ export const CHART_VALUE_FORMATTERS = [
 
 export type ChartValueFormatter = (typeof CHART_VALUE_FORMATTERS)[number];
 
+/** How a matched or scaled table cell is tinted. */
+export type ConditionalTone = "positive" | "negative" | "warning";
+
+export interface ConditionalFormatRule {
+  /**
+   * Comparisons read the cell as the query returned it ("$1,200" and
+   * durations included), not as the column format displays it: a percent
+   * column holding 0.12 compares as 0.12. "=" and "!=" also match text.
+   */
+  op: ">" | ">=" | "<" | "<=" | "=" | "!=";
+  value: number | string;
+  tone: ConditionalTone;
+}
+
+/** Table only: tint a column's cells by their value. */
+export interface ColumnConditionalFormat {
+  /** Checked in order; the first rule that matches tints the cell. */
+  rules?: ConditionalFormatRule[];
+  /**
+   * Tints every number from the column's lowest to its highest value. Rules
+   * win over the scale for the cells they match.
+   */
+  scale?: "higher-is-better" | "lower-is-better";
+}
+
 export interface TableColumnConfig {
   key: string;
   label?: string;
@@ -97,6 +146,7 @@ export interface TableColumnConfig {
   linkKey?: string;
   hidden?: boolean;
   width?: number;
+  conditionalFormat?: ColumnConditionalFormat | undefined;
 }
 
 export interface PivotConfig {
@@ -173,12 +223,43 @@ export interface SqlPanelConfig {
   valueLabels?: Record<string, string>;
   comparison?: MetricComparisonConfig;
   sortable?: boolean;
+  /**
+   * Table only: a column holding each row's rollup level, such as
+   * `GROUPING(region) + GROUPING(product)` from a `GROUP BY ROLLUP` query.
+   * Rows above 0 draw as subtotals in query order, the highest as the grand
+   * total; the column itself is hidden and header sorting is off.
+   */
+  subtotalKey?: string;
   columns?: TableColumnConfig[];
   /** Table only: columns a clicked row can be split by in the side panel. */
   breakdowns?: PanelBreakdown[];
-  /** Record query for a clicked chart point; uses drillX, drillXIsNull and drillSeries variables. */
+  /** Record query for a clicked chart point or metric tile; uses drillX, drillXIsNull and drillSeries variables. */
   drilldown?: PanelDrilldown | null;
   limit?: number;
+  /** Bar only: "horizontal" draws a bar per category from the left axis. */
+  orientation?: (typeof BAR_ORIENTATIONS)[number];
+  /** Bar and area: "percent" stacks every series to 100%; implies stacked. */
+  stackMode?: (typeof STACK_MODES)[number];
+  /** Line and area: how a series joins its points. Default "smooth". */
+  curve?: (typeof LINE_CURVES)[number];
+  /** Pie only: draws a ring instead of a disc. */
+  donut?: boolean;
+  /** Line, area and bar: a range slider under the chart to zoom into the x axis. */
+  brush?: boolean;
+  /** Line and bar: a series' column of ± error, drawn as error bars, keyed by its yKeys entry. */
+  errorKeys?: Record<string, string>;
+  /** Scatter only: a number column that sizes each point, making a bubble chart. */
+  sizeKey?: string;
+  /** Scatter only: a column whose values split points into colored series. */
+  seriesKey?: string;
+  /** Treemap and sunburst: columns naming each level, outermost first. */
+  pathKeys?: string[];
+  /** Sankey only: the column naming where each flow starts. */
+  sourceKey?: string;
+  /** Sankey only: the column naming where each flow ends. */
+  targetKey?: string;
+  /** Radial bar only: the value a full ring stands for; the largest value by default. */
+  maxValue?: number;
   extensionId?: string;
   extensionSlotId?: string;
   customBlock?: {

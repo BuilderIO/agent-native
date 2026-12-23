@@ -117,6 +117,24 @@ export interface SettingsAppArea {
   searchEntries?: SettingsSearchEntry[];
 }
 
+/**
+ * A connection the app owns instead of an MCP server, such as a provider
+ * credential the app's own actions read. Its tile sits on Settings ›
+ * Integrations and opens `/settings/integrations/<id>`, which renders `content`.
+ */
+export interface SettingsAppIntegration {
+  /** Route segment, lowercase and hyphenated. Must not collide with a catalog id. */
+  id: string;
+  name: string;
+  /** Already translated. */
+  description?: string;
+  logoUrl?: string;
+  /** `true` lists it under Connected; `false` or unknown (`null`) under Recommended. */
+  connected: boolean | null;
+  keywords?: string;
+  content: ReactNode;
+}
+
 export interface SettingsTabsPageProps {
   /**
    * Today's General tab. The redesigned app General page shows
@@ -131,6 +149,8 @@ export interface SettingsTabsPageProps {
   generalGroups?: ReactNode;
   /** The app's own areas, as tabs on its General page (see `SettingsAppArea`). */
   appAreas?: readonly SettingsAppArea[];
+  /** The app's own connections on Settings › Integrations (see `SettingsAppIntegration`). Ignored by today's tabs. */
+  appIntegrations?: readonly SettingsAppIntegration[];
   /** The app's notification settings. The Notifications page shows only when passed. */
   notifications?: ReactNode;
   /** Today's Notifications tab label. */
@@ -1039,6 +1059,7 @@ function RedesignedSettingsTabsPage(props: SettingsTabsPageProps) {
         general={props.general}
         generalGroups={props.generalGroups}
         appAreas={props.appAreas}
+        appIntegrations={props.appIntegrations}
         notifications={props.notifications}
         notificationsLabel={props.notificationsLabel}
         notificationsSearchEntries={props.notificationsSearchEntries}

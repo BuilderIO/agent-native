@@ -68,6 +68,7 @@ import {
   BuilderModelNotSelectableError,
   ensureBuilderModelKnown,
 } from "../agent/builder-gateway-models.js";
+import { createChatRunHandler } from "../agent/chat-run-handler.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -106,7 +107,6 @@ import {
 } from "../agent/execution-fence.js";
 import { hostedHarnessSystemPrompt } from "../agent/harness/hosted.js";
 import {
-  createProductionAgentHandler,
   endsAtContinuationBoundary,
   actionsToEngineTools,
   executeAgentToolCall,
@@ -138,6 +138,10 @@ import {
   resolveProviderModelSelectionAtScope,
   type EffectiveProviderModelSelection,
 } from "../agent/provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "../agent/run-context.js";
 import { isRunFailureRetryable } from "../agent/run-failure-retry.js";
 import { startRun, type ActiveRun } from "../agent/run-manager.js";
 import {
@@ -209,6 +213,7 @@ import {
   retryQueuedSubmissionReceipt,
   renewQueuedSubmissionClaim,
   resolveRunThreadScope,
+  hasThreadAccess,
   resolveThreadAccess,
   resolveThreadAppAccessScope,
   listThreads,
@@ -250,6 +255,7 @@ import {
 } from "../file-upload/thread-image-history.js";
 import {
   filterFrameworkToolGroups,
+  frameworkGroupEnabled,
   resolveFrameworkTools,
   type FrameworkToolGroup,
 } from "../framework-tools.js";
@@ -340,11 +346,7 @@ import {
   reconcileStaleAgentTeamRuns,
   reconcileAgentTeamRunsForOwner,
 } from "./agent-teams.js";
-import {
-  getSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getSession, registerAuthPublicPaths } from "./auth.js";
 import { captureError } from "./capture-error.js";
 import { chatTitleRequestFromBody, generateChatTitle } from "./chat-title.js";
 import type { CliWrapperFlags } from "./cli-wrapper-flags.js";
@@ -367,6 +369,7 @@ import { getOrigin } from "./google-oauth.js";
 import { readBody } from "./h3-helpers.js";
 import { loadHostedHarnessConfig } from "./hosted-harness-policy.js";
 import { startIntervalJob } from "./interval-job.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
 import {
   isDirectLoopbackRequest,
   isLoopbackTrustedEnvironment,
@@ -657,6 +660,7 @@ import {
   parseSkillFrontmatter,
 } from "./agent-chat/skill-frontmatter.js";
 import { authorizeSweepTrigger } from "./agent-chat/sweep-trigger-auth.js";
+import { privilegedSessionRefusal } from "./privileged-operation.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 
 export { loadResourcesForPrompt };
@@ -1755,6 +1759,14 @@ export function createAgentChatPlugin(
           ...(toolNames ? { toolNames } : {}),
         });
       };
+      const prewarmMcpActions = (details: {
+        ownerEmail: string;
+        orgId: string | null;
+      }) =>
+        prewarmMcpManagerForPrincipal({
+          userEmail: details.ownerEmail,
+          orgId: details.orgId,
+        });
       // Every registry any surface can dispatch to a built-in implementation,
       // pushed as each one is assembled below. App-supplied request actions
       // may not reuse any of these names, even on a surface (lean chat, A2A,
@@ -1938,6 +1950,7 @@ export function createAgentChatPlugin(
       const frameworkContextTool = createFrameworkContextEntry();
       const leanPrompt = options?.leanPrompt === true;
       const lazyContext = options?.lazyContext !== false && !leanPrompt;
+      const delegatedLazyContext = options?.lazyContext !== false;
       const skipFilesContext =
         leanPrompt || (options?.skipFilesContext ?? lazyContext);
       const urlTools = createUrlTools();
@@ -3020,9 +3033,6 @@ export function createAgentChatPlugin(
 
           // Build the same system prompt the interactive agent uses
           const owner = userEmail;
-          const schemaBlock = lazyContext
-            ? ""
-            : await buildSchemaBlock(owner, "off");
           const extra = await resolveExtraContext(context.event, owner);
 
           const correlation = sanitizeA2ACorrelationMetadata(context.metadata);
@@ -3103,7 +3113,7 @@ export function createAgentChatPlugin(
                   ...templateScripts,
                   ...resourceScripts,
                   ...docsScripts,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3126,7 +3136,7 @@ export function createAgentChatPlugin(
                   ...docsScripts,
                   ...dbScripts,
                   ...refreshScreenTool,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3163,7 +3173,7 @@ export function createAgentChatPlugin(
 
           const resources = await loadResourcesForPrompt(
             owner,
-            lazyContext,
+            delegatedLazyContext,
             options?.appId,
             undefined,
             {
@@ -3186,7 +3196,6 @@ export function createAgentChatPlugin(
             delegatedBasePrompt +
             SYSTEM_PROMPT_CACHE_SPLIT +
             resources +
-            schemaBlock +
             extra +
             modelOverlay +
             selectedReceiverContext +
@@ -3746,7 +3755,7 @@ export function createAgentChatPlugin(
         generateActionsPrompt(
           filterDelegatedRegistry(templateScripts),
           "tool",
-          lazyContext ? effectiveInitialToolNames : undefined,
+          delegatedLazyContext ? effectiveInitialToolNames : undefined,
         );
       const getFrameworkPromptActions = (): Record<string, ActionEntry> =>
         Object.fromEntries(
@@ -3881,7 +3890,7 @@ export function createAgentChatPlugin(
                     ...templateScripts,
                     ...resourceScripts,
                     ...docsScripts,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3898,7 +3907,7 @@ export function createAgentChatPlugin(
                     ...docsScripts,
                     ...dbScripts,
                     ...refreshScreenTool,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3931,7 +3940,7 @@ export function createAgentChatPlugin(
 
             const resources = await loadResourcesForPrompt(
               SHARED_OWNER,
-              lazyContext,
+              delegatedLazyContext,
               options?.appId,
               undefined,
               {
@@ -3946,9 +3955,6 @@ export function createAgentChatPlugin(
                 runtimeToolHints: false,
               },
             );
-            const schemaBlock = lazyContext
-              ? ""
-              : await buildSchemaBlock(SHARED_OWNER, "off");
             // Stable-first ordering: runtime-context (which changes daily)
             // goes last so the cached prompt prefix survives as long as
             // possible — same pattern as the other prompt-assembly sites in
@@ -3959,7 +3965,6 @@ export function createAgentChatPlugin(
               delegatedBasePrompt +
               SYSTEM_PROMPT_CACHE_SPLIT +
               resources +
-              schemaBlock +
               buildRuntimeContextPrompt();
 
             const mcpEvents: AgentChatEvent[] = [];
@@ -4695,12 +4700,12 @@ export function createAgentChatPlugin(
               });
             }
             const sourceAppId = pluginSourceAppId(options, getAppConfig());
-            if (sourceAppId) {
+            if (sourceAppId && !thread.source?.appId) {
               await setThreadSourceIfMissing(threadId, ownerEmail, {
                 appId: sourceAppId,
               });
             }
-            const access = await resolveThreadAccess(
+            const access = await hasThreadAccess(
               ownerEmail,
               threadId,
               "editor",
@@ -4833,6 +4838,9 @@ export function createAgentChatPlugin(
                     actor,
                     ...(receiptMessage ? { message: receiptMessage } : {}),
                     ...(hashInput ? { hashInput } : {}),
+                    ...(details.queuedMessageId
+                      ? { messageIsQueueProjection: true }
+                      : {}),
                   });
                 },
               },
@@ -4947,7 +4955,7 @@ export function createAgentChatPlugin(
           });
         }
 
-        const existingThread = await getThread(details.threadId);
+        const existingThread = await readThreadAtTurnStart(details.threadId);
         if (!existingThread) return undefined;
         if (
           threadScopeMismatch(
@@ -4962,11 +4970,10 @@ export function createAgentChatPlugin(
         }
 
         const orgId = await getOrgIdFromEvent(details.event);
-        const thread = await resolveThreadAccess(
+        const thread = await resolveEditableThreadAtTurnStart(
           details.ownerEmail,
           details.threadId,
-          "editor",
-          { orgId },
+          orgId,
         );
         if (!thread)
           throw createError({
@@ -5565,7 +5572,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
 
       const prodHandlerActions = leanPrompt ? leanActions : prodActions;
       approvalListActions = prodHandlerActions;
-      const prodHandler = createProductionAgentHandler({
+      const prodHandler = createChatRunHandler({
         assertAiSetupReady: requireAgentChatAiSetup,
         actions: prodHandlerActions,
         systemPrompt: async (event: any) => {
@@ -5685,6 +5692,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         },
         model: resolveConfiguredAgentModel(options),
         appId: options?.appId,
+        workspaceAppDiscovery: frameworkGroupEnabled(
+          disabledFrameworkGroups,
+          "workspaceApps",
+        ),
         hostedHarnessConfig,
         apiKey: options?.apiKey,
         ...resolveInteractiveAgentRunOptions(options),
@@ -5787,13 +5798,14 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             { surface: "chat", ...details },
             prodHandlerActions,
           ),
+        prewarmAdditionalActions: prewarmMcpActions,
         // Resolve owner from session for usage attribution in hosted prod
         resolveOwnerEmail: isHostedProd ? getOwnerFromEvent : undefined,
       });
 
       const anonymousHandler =
         options?.anonymousOwner && options.anonymousReadOnly !== false
-          ? createProductionAgentHandler({
+          ? createChatRunHandler({
               assertAiSetupReady: requireAgentChatAiSetup,
               actions: anonymousReadOnlyActions,
               systemPrompt: async (event: any) => {
@@ -5870,8 +5882,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : null;
 
       // Build the dev handler (with filesystem/bash/db tools) if environment allows toggling
-      let devHandler: ReturnType<typeof createProductionAgentHandler> | null =
-        null;
+      let devHandler: ReturnType<typeof createChatRunHandler> | null = null;
       if (canToggle) {
         const { createDevScriptRegistry } =
           await import("../scripts/dev/index.js");
@@ -5978,7 +5989,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         // call back into the fully-assembled devActions registry.
         devRunCodeToolActions = devActions;
         reservedActionRegistries.push(devActions);
-        devHandler = createProductionAgentHandler({
+        devHandler = createChatRunHandler({
           assertAiSetupReady: requireAgentChatAiSetup,
           actions: devActions,
           resolveAdditionalActions: (details) =>
@@ -5986,6 +5997,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               { surface: "chat", ...details },
               devActions,
             ),
+          prewarmAdditionalActions: prewarmMcpActions,
           systemPrompt: async (event: any) => {
             const { owner, extra } = await prepareRun(event);
             const requestActionsPrompt = resolveRequestActionsPrompt(
@@ -6069,6 +6081,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           model: resolveConfiguredAgentModel(options),
           appId: options?.appId,
+          workspaceAppDiscovery: frameworkGroupEnabled(
+            disabledFrameworkGroups,
+            "workspaceApps",
+          ),
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
@@ -6446,7 +6462,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               ? { orgScope: "personal" as const }
               : {}),
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -6543,6 +6559,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const ctx = await resolveModelDefaultsContext(event);
           if (ctx.ok === false) {
@@ -6621,7 +6639,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   ? { orgScope: "personal" as const }
                   : {}),
                 requestOrigin: getForwardedRequestOrigin(event),
-                isLoopbackRequest: isLoopbackRequest(event),
+                isLoopbackRequest: isLocalDevLoopbackRequest(event),
                 isDirectLoopbackRequest: isDirectLoopbackRequest(event),
               },
               () => listChatGPTSubscriptionModels(ctx.userEmail),
@@ -6672,6 +6690,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const body = await readBody(event);
           const { key, provider: rawProvider } = body as {
@@ -7502,7 +7522,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               : {}),
             ...orgScope,
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           };
           await runWithRequestContext(titleRequestContext, () =>
@@ -9077,7 +9097,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     userEmail: owner,
                     ...orgScope,
                     requestOrigin: getForwardedRequestOrigin(event),
-                    isLoopbackRequest: isLoopbackRequest(event),
+                    isLoopbackRequest: isLocalDevLoopbackRequest(event),
                     isDirectLoopbackRequest: isDirectLoopbackRequest(event),
                   },
                   () => requireAgentChatAiSetup(),
@@ -11321,23 +11341,6 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               return null;
             });
             const triggerAvailability = scheduledTriggerAvailability();
-            if (unclaimedBackgroundRuns === null) {
-              setResponseStatus(event, 500);
-              return {
-                ok: false,
-                staleRunsReaped,
-                expiredAgentHarnessFollowUps,
-                expiredAgentHarnessApprovals,
-                staleAgentTeamRuns,
-                queuedSubmissionDrain,
-                chatHealth,
-                automationFailureAlerts,
-                unclaimedBackgroundRuns,
-                appSweepHandlers,
-                jobsSkipped: true,
-                jobsSkippedReason: "unclaimed-background-sweep-failed",
-              };
-            }
             const incompleteSteps = [
               staleRunReapIncomplete && "staleRunsReaped",
               agentHarnessFollowUpRecoveryIncomplete &&
@@ -11351,6 +11354,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 "queuedSubmissionDrain",
               (staleAgentTeamRuns === null || staleAgentTeamRuns.failed > 0) &&
                 "staleAgentTeamRuns",
+              (unclaimedBackgroundRuns === null ||
+                unclaimedBackgroundRuns.failed > 0) &&
+                "unclaimedBackgroundRuns",
             ].filter((step): step is string => typeof step === "string");
             if (incompleteSteps.length > 0) {
               console.error("[recurring-jobs] Sweep incomplete:", {
@@ -11363,6 +11369,24 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 appSweepHandlers,
               });
+            }
+            if (unclaimedBackgroundRuns === null) {
+              setResponseStatus(event, 500);
+              return {
+                ok: false,
+                staleRunsReaped,
+                expiredAgentHarnessFollowUps,
+                expiredAgentHarnessApprovals,
+                staleAgentTeamRuns,
+                queuedSubmissionDrain,
+                chatHealth,
+                automationFailureAlerts,
+                unclaimedBackgroundRuns,
+                appSweepHandlers,
+                incompleteSteps,
+                jobsSkipped: true,
+                jobsSkippedReason: "unclaimed-background-sweep-failed",
+              };
             }
             if (!triggerAvailability.available) {
               if (incompleteSteps.length > 0) {
@@ -11388,6 +11412,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 unclaimedBackgroundRuns,
                 appSweepHandlers,
+                incompleteSteps,
                 jobsSkipped: true,
                 jobsSkippedReason: triggerAvailability.reason,
               };
@@ -11407,6 +11432,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   automationFailureAlerts,
                   unclaimedBackgroundRuns,
                   appSweepHandlers,
+                  incompleteSteps,
                 };
               }
               await recordNetlifyIdleSweep({
@@ -11433,8 +11459,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               console.error("[recurring-jobs] Sweep route failed:", error);
               setResponseStatus(event, 500);
               return {
+                ok: false,
                 error: "Recurring-job sweep failed",
                 staleRunsReaped,
+                expiredAgentHarnessFollowUps,
                 expiredAgentHarnessApprovals,
                 staleAgentTeamRuns,
                 queuedSubmissionDrain,
@@ -11442,6 +11470,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 unclaimedBackgroundRuns,
                 appSweepHandlers,
+                incompleteSteps: [...incompleteSteps, "processRecurringJobs"],
               };
             }
           }),
@@ -11944,6 +11973,7 @@ export const defaultAgentChatPlugin: NitroPluginDef = createAgentChatPlugin();
 import {
   getMcpManagerForPrincipal,
   invalidateMcpManagersForScope,
+  prewarmMcpManagerForPrincipal,
   resolveBackgroundMcpToolSelection,
   setMcpToolAuthorizationResolver,
   stopAllMcpManagers,

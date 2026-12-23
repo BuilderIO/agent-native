@@ -96,6 +96,7 @@ function responseWithVaryAccept(response: Response, requestUrl: URL): Response {
   appendVary(headers, ["Accept", "Accept-Encoding"]);
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   applyDocsSsrCacheKeyHeaders(headers, {
+    pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),
     varyByLegacyRecovery: isLegacyRecovery,
   });
@@ -184,7 +185,7 @@ function markdownRelativePathForRequest(
   } else if (pathname === "/") {
     relativePath = "index.md";
   } else if (pathname === "/docs") {
-    relativePath = "docs/getting-started.md";
+    relativePath = "docs/index.md";
   } else {
     relativePath = `${pathname.replace(/^\//, "")}.md`;
   }
@@ -200,7 +201,7 @@ function pagePathForMarkdownRequest(
 ): string {
   if (!pathname.endsWith(".md")) return pathname;
   if (relativePath === "index.md") return "/";
-  if (relativePath === "docs/getting-started.md") return "/docs";
+  if (relativePath === "docs/index.md") return "/docs";
   return `/${relativePath.replace(/\.md$/, "")}`;
 }
 

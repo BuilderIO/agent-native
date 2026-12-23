@@ -4,6 +4,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 
 import { applyBacktrack } from "./backtrack";
+import { isMediaConstraintFailure } from "./media-capture-constraints";
 import {
   configureVocabularyClient,
   currentVocabulary,
@@ -16,6 +17,7 @@ import {
   onFinalTranscript,
   onPartialTranscript,
   onSpeechError,
+  isUnavailableSelectedMicrophoneError,
 } from "./transcription-engine";
 import {
   createVoiceDictationLifecycle,
@@ -617,6 +619,9 @@ export function installDesktopVoiceDictation(
   let instructions = options.instructions ?? "";
   let startInFlight = false;
   let startInFlightRunId: number | null = null;
+  // A speech error for the run whose start hasn't answered yet, such as a
+  // Whisper model that failed to load; the start ends the run on its answer.
+  let startSpeechError: { runId: number; error: string } | null = null;
   let stopRequestedBeforeReady = false;
   let pendingHandsFreeTapAt: number | null = null;
   let handsFreeActive = false;
@@ -633,6 +638,11 @@ export function installDesktopVoiceDictation(
   // Whisper's stop answers once its last pass is done, but finals sent just
   // before can land after the answer.
   const WHISPER_STOP_SETTLE_MS = 250;
+  // Whisper's stop gives up on its own: when the dictation began before its
+  // model was ready, after up to 20 s for the load, then 4 s plus as long as
+  // the recording runs to catch up (`whisper_speech.rs`). This only ends a
+  // stop that never answers, so it allows that and a little more.
+  const WHISPER_STOP_TIMEOUT_BASE_MS = 26_000;
   const unlistens: Array<() => void> = [];
   const registerListener = (listener: Promise<() => void>) => {
     listener
@@ -917,6 +927,22 @@ export function installDesktopVoiceDictation(
     }
   };
 
+  // Ends a dictation whose engine failed before it heard any words.
+  const failSpeechErrorWithoutText = (
+    target: VoiceSession,
+    runId: number,
+    error: string,
+  ) => {
+    setHandsFreeActive(false);
+    // A Whisper dictation whose model failed to load has closed its own
+    // mic; this ends whatever else of it is left.
+    if (target.kind === "whisper") {
+      discardEngineRecording(target, "speech error");
+    }
+    failRun(runId, speechFailure(error));
+    cleanup(target);
+  };
+
   // True when the release tail was still running, so the engine still
   // records and has to be told to drop it.
   const clearReleaseTail = (target: VoiceSession): boolean => {
@@ -994,6 +1020,7 @@ export function installDesktopVoiceDictation(
 
     startInFlight = true;
     startInFlightRunId = runId;
+    startSpeechError = null;
     stopRequestedBeforeReady = false;
     if (mode === "push-to-talk" && !handsFreeActive) {
       beginQuietRun(runId);
@@ -1146,7 +1173,11 @@ export function installDesktopVoiceDictation(
             "complete_voice_dictation",
             { text },
           );
-          if (insertionResult !== "inserted" && insertionResult !== "copied") {
+          if (
+            insertionResult !== "inserted" &&
+            insertionResult !== "inserted-and-copied" &&
+            insertionResult !== "copied"
+          ) {
             throw new Error("The insertion action returned an unknown result.");
           }
           try {
@@ -1252,7 +1283,9 @@ export function installDesktopVoiceDictation(
           backtrackFailed: result.backtrackFailed,
           engineFallback: target.engineFallback,
         },
-        result.insertion === "copied" || target.engineFallback ? 1_800 : 1_200,
+        result.insertion !== "inserted" || target.engineFallback
+          ? 1_800
+          : 1_200,
       );
       return result;
     })();
@@ -1280,10 +1313,67 @@ export function installDesktopVoiceDictation(
       : { audio: true, video: false };
   };
 
-  const nativeSpeechArgs = (runId: number) => ({
+  const hasSelectedMic = (): boolean =>
+    Boolean(concreteMediaDeviceId(micDeviceId));
+
+  const withSelectedMicFallback = async <T>(
+    label: string,
+    isLive: () => boolean,
+    start: (useSelectedMic: boolean) => Promise<T>,
+    prepareRetry?: () => Promise<unknown>,
+  ): Promise<T> => {
+    try {
+      return await start(true);
+    } catch (err) {
+      if (
+        !hasSelectedMic() ||
+        !isUnavailableSelectedMicrophoneError(err) ||
+        !isLive()
+      ) {
+        throw err;
+      }
+      console.warn(
+        `[voice-dictation] ${label}: selected microphone is unavailable; retrying with the macOS default input:`,
+        err,
+      );
+      await prepareRetry?.();
+      if (!isLive()) throw err;
+      return start(false);
+    }
+  };
+
+  const getUserMediaWithFallback = async (
+    runId: number,
+  ): Promise<MediaStream> => {
+    const isLive = () => !disposed && lifecycle.isActive(runId);
+    try {
+      return await navigator.mediaDevices.getUserMedia(
+        await preferredMicConstraints(),
+      );
+    } catch (err) {
+      if (!hasSelectedMic() || !isMediaConstraintFailure(err) || !isLive()) {
+        throw err;
+      }
+      console.warn(
+        "[voice-dictation] getUserMedia: selected microphone is unavailable; retrying with the default input:",
+        err,
+      );
+      const builtInId = await pickBuiltInMicId();
+      if (!isLive()) throw err;
+      return navigator.mediaDevices.getUserMedia(
+        builtInId
+          ? { audio: { deviceId: { exact: builtInId } }, video: false }
+          : { audio: true, video: false },
+      );
+    }
+  };
+
+  const nativeSpeechArgs = (runId: number, useSelectedMic = true) => ({
     locale: navigator.language || "en-US",
-    micDeviceId: concreteMediaDeviceId(micDeviceId) || null,
-    micDeviceLabel: micDeviceLabel || null,
+    micDeviceId: useSelectedMic
+      ? concreteMediaDeviceId(micDeviceId) || null
+      : null,
+    micDeviceLabel: useSelectedMic ? micDeviceLabel || null : null,
     owner: "dictation",
     runId,
   });
@@ -1350,9 +1440,7 @@ export function installDesktopVoiceDictation(
         abortPendingStart(runId);
         return;
       }
-      stream = await navigator.mediaDevices.getUserMedia(
-        await preferredMicConstraints(),
-      );
+      stream = await getUserMediaWithFallback(runId);
       if (disposed || stopRequestedBeforeReady || !lifecycle.isActive(runId)) {
         stream.getTracks().forEach((track) => track.stop());
         abortPendingStart(runId);
@@ -1470,7 +1558,7 @@ export function installDesktopVoiceDictation(
       stream?.getTracks().forEach((track) => track.stop());
       releaseStart(runId);
       if (session?.runId === runId) session = null;
-      if (!lifecycle.isActive(runId)) return;
+      if (disposed || !lifecycle.isActive(runId)) return;
       setHandsFreeActive(false);
       failRun(runId, microphoneFailure(err));
     }
@@ -1529,7 +1617,19 @@ export function installDesktopVoiceDictation(
           cleanup(next);
           return;
         }
-        await invoke("native_speech_start", nativeSpeechArgs(runId));
+        await withSelectedMicFallback(
+          "native speech",
+          () => isRunActive(next),
+          (useSelectedMic) =>
+            invoke(
+              "native_speech_start",
+              nativeSpeechArgs(runId, useSelectedMic),
+            ),
+          () =>
+            invoke("native_speech_set_vocabulary", {
+              strings: contextualStrings,
+            }).catch(() => {}),
+        );
         if (!isRunActive(next)) {
           await invoke("native_speech_cancel", {
             owner: "dictation",
@@ -1600,16 +1700,23 @@ export function installDesktopVoiceDictation(
     );
     try {
       try {
-        await invoke("audio_transcription_start", {
-          meetingId: null,
-          locale: navigator.language || "en-US",
-          micDeviceId: concreteMediaDeviceId(micDeviceId) || null,
-          micDeviceLabel: micDeviceLabel || null,
-          captureSystem: false,
-          owner: "dictation",
-          runId,
-          engine,
-        });
+        await withSelectedMicFallback(
+          `${engine} capture`,
+          () => !disposed && lifecycle.isActive(runId),
+          (useSelectedMic) =>
+            invoke("audio_transcription_start", {
+              meetingId: null,
+              locale: navigator.language || "en-US",
+              micDeviceId: useSelectedMic
+                ? concreteMediaDeviceId(micDeviceId) || null
+                : null,
+              micDeviceLabel: useSelectedMic ? micDeviceLabel || null : null,
+              captureSystem: false,
+              owner: "dictation",
+              runId,
+              engine,
+            }),
+        );
       } catch (err) {
         // Parakeet can't take this dictation (downloading, loading, busy or
         // failed); Apple Speech covers it while Parakeet recovers.
@@ -1665,6 +1772,12 @@ export function installDesktopVoiceDictation(
       };
       session = next;
       releaseStart(runId);
+      if (engine === "whisper" && startSpeechError?.runId === runId) {
+        const { error } = startSpeechError;
+        startSpeechError = null;
+        failSpeechErrorWithoutText(next, runId, error);
+        return;
+      }
       if (!enterRecordingState(runId)) {
         invoke("audio_transcription_stop", {
           owner: "dictation",
@@ -1987,19 +2100,11 @@ export function installDesktopVoiceDictation(
       } else {
         discardEngineRecording(current, "cancel");
       }
-    } else if (current.kind === "parakeet") {
-      // A released Parakeet run is still transcribing on the model; without
-      // this it would keep the model busy for the next dictation.
-      invoke("audio_transcription_stop", {
-        owner: "dictation",
-        runId: current.runId,
-        discard: true,
-      }).catch((err) => {
-        console.warn(
-          "[voice-dictation] audio_transcription_stop (cancel) failed:",
-          err,
-        );
-      });
+    } else if (current.kind === "parakeet" || current.kind === "whisper") {
+      // A released Parakeet run is still transcribing on the model, and a
+      // released Whisper run may still be waiting for its model; without this
+      // they would keep at it for a run that has ended.
+      discardEngineRecording(current, "cancel");
     }
     cleanup(current);
     emit("voice:partial-transcript", { text: "", runId: current.runId }).catch(
@@ -2178,11 +2283,10 @@ export function installDesktopVoiceDictation(
       endFinalization();
     };
     const heldSeconds = (stopAtMs - lingering.startedAt) / 1000;
-    const timeoutBaseMs = lingering.kind === "whisper" ? 4500 : 3000;
-    const finalizeTimeoutMs = Math.min(
-      8000,
-      Math.max(timeoutBaseMs, timeoutBaseMs + 100 * heldSeconds),
-    );
+    const finalizeTimeoutMs =
+      lingering.kind === "whisper"
+        ? WHISPER_STOP_TIMEOUT_BASE_MS + 1000 * heldSeconds
+        : Math.min(8000, Math.max(3000, 3000 + 100 * heldSeconds));
     const finalizeTimeout = window.setTimeout(() => {
       if (lingering.kind === "whisper") {
         console.warn(
@@ -2559,6 +2663,10 @@ export function installDesktopVoiceDictation(
         (candidate) => candidate?.runId === runId,
       );
       console.error("[voice-dictation] native speech error:", error);
+      if (!current && runId === startInFlightRunId) {
+        startSpeechError = { runId, error };
+        return;
+      }
       if (
         !current ||
         (current.kind !== "native" && current.kind !== "whisper") ||
@@ -2570,8 +2678,7 @@ export function installDesktopVoiceDictation(
       }
       const text = current.browserTranscript.trim();
       if (!text) {
-        failRun(runId, speechFailure(error));
-        cleanup(current);
+        failSpeechErrorWithoutText(current, runId, error);
         return;
       }
       if (current.nativeFinalizeTimer !== undefined) {
@@ -2659,7 +2766,7 @@ export function installDesktopVoiceDictation(
             });
             dismissRunAfter(
               target.runId,
-              target.insertionOutcome === "copied" ? 1_800 : 1_200,
+              target.insertionOutcome === "inserted" ? 1_200 : 1_800,
             );
             return;
           }

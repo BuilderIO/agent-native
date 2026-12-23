@@ -6,17 +6,6 @@ import { isBetaDocsDeployment } from "./deployment-links";
 const ENV_OVERRIDE =
   import.meta.env.VITE_APPS_DOMAIN_CUTOVER?.trim().toLowerCase();
 
-const APP_ROUTES = new Map([
-  ["analytics", "analytics-2"],
-  ["calendar", "calendar-2"],
-  ["content", "content-2"],
-  ["dispatch", "dispatch"],
-  ["forms", "forms-2"],
-  ["mail", "mail-2"],
-  ["slides", "decks-2"],
-  ["team-chat", "chat"],
-]);
-
 export const LAUNCH_APP_SLUGS = [
   "mail",
   "calendar",
@@ -68,13 +57,4 @@ export function appsDomainCutoverPreviewQuery(searchParams: URLSearchParams) {
     searchParams.get("appsCutover") === "1"
     ? "?appsCutover=1"
     : "";
-}
-
-export function appsDomainUrl(slug: string) {
-  const route = APP_ROUTES.get(slug);
-  return route ? `https://apps.agent-native.com/${route}` : legacyAppUrl(slug);
-}
-
-export function legacyAppUrl(slug: string) {
-  return `https://${slug}.agent-native.com`;
 }

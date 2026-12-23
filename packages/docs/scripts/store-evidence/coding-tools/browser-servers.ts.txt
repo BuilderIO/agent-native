@@ -1,0 +1,27 @@
+import {createServer,request} from 'node:http'
+import {connect} from 'node:net'
+import {spawn} from 'node:child_process'
+import {mkdirSync,existsSync,writeFileSync} from 'node:fs'
+const procs=[]
+function cleanup(){for(const b of procs)try{process.kill(-b.pid,'SIGKILL')}catch{};process.exit()}
+setTimeout(cleanup,135000)
+process.on('SIGTERM',cleanup)
+process.on('SIGINT',cleanup)
+setInterval(()=>{if(existsSync('.tmp/finish'))cleanup()},300)
+for(const [app,port] of [['oc',49328],['tc',49330]]){
+ const home=process.cwd()+'/.tmp/runs/shot-'+app
+ mkdirSync(home+'/demo-repo',{recursive:true});mkdirSync(home+'/tmp',{recursive:true})
+ writeFileSync(home+'/demo-repo/sum.js','export const sum = (a,b) => a + b\n')
+ const b=spawn('/bin/zsh',['launch.sh',app,String(port),'shot-'+app,'serve',app==='oc'?'--hostname':'--host','127.0.0.1','--port',String(port)],{stdio:'ignore',detached:true,env:{PATH:'/usr/bin:/bin',HOME:home,TMPDIR:home+'/tmp'}}); procs.push(b)
+ const proxy=createServer((req,res)=>{
+ const r=request({hostname:'127.0.0.1',port,method:req.method,path:req.url,headers:req.headers},s=>{
+ const h={...s.headers,'content-security-policy':"default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' ws://127.0.0.1:"+(port+1)+"; form-action 'self'; object-src 'none'; base-uri 'self'",'x-dns-prefetch-control':'off'}
+ if(h.location&&new URL(h.location,'http://127.0.0.1:'+(port+1)).origin!=='http://127.0.0.1:'+(port+1)){res.writeHead(403).end();return}
+ res.writeHead(s.statusCode,h);s.pipe(res)
+ });r.on('error',()=>res.writeHead(502).end());req.pipe(r);res.on('close',()=>r.destroy())
+ })
+ proxy.on('upgrade',(req,socket,head)=>{
+ const target=connect(port,'127.0.0.1',()=>{target.write(req.method+' '+req.url+' HTTP/1.1\r\n'+Object.entries(req.headers).map(([k,v])=>k+': '+v).join('\r\n')+'\r\n\r\n');target.write(head);target.pipe(socket);socket.pipe(target)})
+ target.on('error',()=>socket.destroy());socket.on('error',()=>target.destroy())})
+ proxy.listen(port+1,'127.0.0.1')
+}

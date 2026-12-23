@@ -11,8 +11,17 @@ import {
   mergeWorkspaceConnectionProviders,
   workspaceConnectionProviderSupports,
 } from "./catalog.js";
+import { isOwnerBoundOAuthProvider } from "./index.js";
 
 describe("workspace connection provider catalog", () => {
+  it("binds OAuth to its owner only where the token acts as that person", () => {
+    expect(isOwnerBoundOAuthProvider("google_sheets")).toBe(true);
+    expect(isOwnerBoundOAuthProvider("bigquery")).toBe(true);
+    expect(isOwnerBoundOAuthProvider("google_drive")).toBe(false);
+    expect(isOwnerBoundOAuthProvider("hubspot")).toBe(false);
+    expect(isOwnerBoundOAuthProvider("not-a-provider")).toBe(false);
+  });
+
   it("includes the initial reusable provider set", () => {
     expect(
       WORKSPACE_CONNECTION_PROVIDERS.map((provider) => provider.id),

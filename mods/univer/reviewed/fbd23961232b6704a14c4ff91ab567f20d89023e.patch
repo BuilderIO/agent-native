@@ -1,0 +1,505 @@
+diff --git a/examples/src/mods/ask-selection.ts b/examples/src/mods/ask-selection.ts
+new file mode 100644
+index 0000000..80a04da
+--- /dev/null
++++ b/examples/src/mods/ask-selection.ts
+@@ -0,0 +1,13 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { installAsk } from './ask-selection/ask';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI } = window as typeof window & { univerAPI?: FUniver };
++        if (univerAPI) {
++            installAsk(univerAPI);
++        }
++    },
++    { once: true }
++);
+diff --git a/examples/src/mods/ask-selection/__tests__/bridge.spec.ts b/examples/src/mods/ask-selection/__tests__/bridge.spec.ts
+new file mode 100644
+index 0000000..232bf8f
+--- /dev/null
++++ b/examples/src/mods/ask-selection/__tests__/bridge.spec.ts
+@@ -0,0 +1,26 @@
++import { describe, expect, it } from 'vitest';
++import { acceptsHandshake } from '../bridge';
++
++const parent = {};
++const port = {} as MessagePort;
++const handshake = (overrides: Partial<Parameters<typeof acceptsHandshake>[0]> = {}) => ({
++    source: parent as never,
++    origin: 'app://shell',
++    data: { channel: 'agent-native:editor' },
++    ports: [port],
++    ...overrides,
++});
++
++describe('acceptsHandshake', () => {
++    it('accepts the embedding page', () => {
++        expect(acceptsHandshake(handshake(), parent, 'app://shell')).toBe(true);
++        expect(acceptsHandshake(handshake(), parent, undefined)).toBe(true);
++    });
++
++    it('refuses another sender, channel, missing port or a different known origin', () => {
++        expect(acceptsHandshake(handshake({ source: {} as never }), parent, undefined)).toBe(false);
++        expect(acceptsHandshake(handshake({ data: { channel: 'other' } }), parent, undefined)).toBe(false);
++        expect(acceptsHandshake(handshake({ ports: [] }), parent, undefined)).toBe(false);
++        expect(acceptsHandshake(handshake({ origin: 'app://other' }), parent, 'app://shell')).toBe(false);
++    });
++});
+diff --git a/examples/src/mods/ask-selection/__tests__/selection.spec.ts b/examples/src/mods/ask-selection/__tests__/selection.spec.ts
+new file mode 100644
+index 0000000..9e13f7c
+--- /dev/null
++++ b/examples/src/mods/ask-selection/__tests__/selection.spec.ts
+@@ -0,0 +1,37 @@
++import { describe, expect, it } from 'vitest';
++import { escapeCell, MAX_CELLS, MAX_CHARS, serializeCells } from '../selection';
++
++describe('escapeCell', () => {
++    it('leaves plain text alone', () => {
++        expect(escapeCell('Total 12')).toBe('Total 12');
++    });
++
++    it('quotes tabs, line breaks and quotes so one cell never looks like two', () => {
++        expect(escapeCell('a\tb')).toBe('"a\tb"');
++        expect(escapeCell('a\nb')).toBe('"a\nb"');
++        expect(escapeCell('say "hi"')).toBe('"say ""hi"""');
++    });
++});
++
++describe('serializeCells', () => {
++    it('shares a small selection completely', () => {
++        expect(serializeCells([['a', 'b'], ['c', 'd']], 4)).toEqual({ text: 'a\tb\nc\td', shared: 4, trimmed: false });
++    });
++
++    it('marks a selection larger than what was read as trimmed', () => {
++        expect(serializeCells([['a', 'b']], 1000).trimmed).toBe(true);
++    });
++
++    it('stops inside a very wide row instead of sharing nothing', () => {
++        const row = Array.from({ length: MAX_CELLS + 50 }, () => 'x');
++        const result = serializeCells([row], row.length);
++        expect(result.shared).toBe(MAX_CELLS);
++        expect(result.trimmed).toBe(true);
++    });
++
++    it('never goes past the text limit', () => {
++        const result = serializeCells([['x'.repeat(MAX_CHARS - 10)], ['y'.repeat(50)]], 2);
++        expect(result.text.length).toBeLessThanOrEqual(MAX_CHARS);
++        expect(result.trimmed).toBe(true);
++    });
++});
+diff --git a/examples/src/mods/ask-selection/ask.css b/examples/src/mods/ask-selection/ask.css
+new file mode 100644
+index 0000000..21e58c9
+--- /dev/null
++++ b/examples/src/mods/ask-selection/ask.css
+@@ -0,0 +1,89 @@
++.ask-dialog {
++    width: min(560px, calc(100vw - 32px));
++    padding: 16px;
++    border: 1px solid #cbd5e1;
++    border-radius: 10px;
++    color: #1e293b;
++    background: #fff;
++    font: 13px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
++}
++
++.ask-dialog::backdrop {
++    background: rgb(15 23 42 / 40%);
++}
++
++.ask-title {
++    margin: 0 0 4px;
++    font-size: 15px;
++}
++
++.ask-note {
++    margin: 0 0 8px;
++    color: #64748b;
++}
++
++.ask-shared {
++    overflow: auto;
++    max-height: 160px;
++    margin: 0 0 8px;
++    padding: 8px;
++    border-radius: 6px;
++    background: #f1f5f9;
++    font-size: 12px;
++    white-space: pre;
++}
++
++.ask-question {
++    box-sizing: border-box;
++    width: 100%;
++    padding: 6px 8px;
++    border: 1px solid #cbd5e1;
++    border-radius: 6px;
++    color: inherit;
++    background: transparent;
++    font: inherit;
++    resize: vertical;
++}
++
++.ask-actions {
++    display: flex;
++    justify-content: flex-end;
++    gap: 6px;
++    margin-top: 8px;
++}
++
++.ask-answer {
++    margin: 8px 0 0;
++    white-space: pre-wrap;
++}
++
++.ask-error {
++    margin: 8px 0 0;
++    color: #991b1b;
++}
++
++.ask-send {
++    font-weight: 600;
++}
++
++html.univer-dark .ask-dialog {
++    border-color: #334155;
++    color: #e2e8f0;
++    background: #1e293b;
++}
++
++html.univer-dark .ask-note {
++    color: #94a3b8;
++}
++
++html.univer-dark .ask-shared {
++    background: #0f172a;
++}
++
++html.univer-dark .ask-question {
++    border-color: #334155;
++}
++
++html.univer-dark .ask-error {
++    color: #fecaca;
++}
+diff --git a/examples/src/mods/ask-selection/ask.ts b/examples/src/mods/ask-selection/ask.ts
+new file mode 100644
+index 0000000..c1ec97c
+--- /dev/null
++++ b/examples/src/mods/ask-selection/ask.ts
+@@ -0,0 +1,121 @@
++import type { FUniver } from '@univerjs/core/facade';
++import type { AgentAddress } from './bridge';
++import { agentsSnapshot, mentionAgent, subscribeAgents } from './bridge';
++import { MAX_CELLS, MAX_CHARS, readSelectedCells } from './selection';
++import './ask.css';
++
++function element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) {
++    const node = document.createElement(tag);
++    if (className) {
++        node.className = className;
++    }
++    if (text !== undefined) {
++        node.textContent = text;
++    }
++    return node;
++}
++
++function open(univerAPI: FUniver, agents: AgentAddress[]): void {
++    const selected = readSelectedCells(univerAPI);
++    if (!selected) {
++        return;
++    }
++    const dialog = element('dialog', 'ask-dialog');
++    const title = element('h2', 'ask-title', `Ask about ${selected.sheet}!${selected.range}`);
++    const note = element(
++        'p',
++        'ask-note',
++        selected.trimmed
++            ? `You selected ${selected.selected.toLocaleString()} cells, which is more than can be shared at once (${MAX_CELLS} cells or ${MAX_CHARS.toLocaleString()} characters). Only the first ${selected.shared.toLocaleString()} are shared, exactly as shown below. The rest and everything else in this sheet stay here.`
++            : 'Only these cells are shared, exactly as shown below. Nothing else in this sheet is shared.'
++    );
++    const shared = element('pre', 'ask-shared', selected.text);
++    shared.tabIndex = 0;
++    const question = element('textarea', 'ask-question');
++    question.placeholder = 'What would you like to know about these cells?';
++    question.rows = 3;
++    const answer = element('p', 'ask-answer');
++    const error = element('p', 'ask-error');
++    const actions = element('div', 'ask-actions');
++    const select = element('select');
++    for (const agent of agents) {
++        const option = element('option', undefined, `@${agent.name}`);
++        option.value = agent.handle;
++        select.append(option);
++    }
++    select.hidden = agents.length < 2;
++    const cancel = element('button', undefined, 'Close');
++    cancel.type = 'button';
++    const send = element('button', 'ask-send', 'Ask');
++    send.type = 'button';
++    send.disabled = true;
++    const empty = selected.text.replace(/[\t\n]/g, '') === '';
++    if (empty) {
++        note.textContent = 'The cells you selected are empty, so there is nothing to ask about. Close this and select cells with something in them.';
++    }
++    let pending: { stop: () => void } | undefined;
++    const refresh = () => {
++        send.disabled = empty || pending !== undefined || !question.value.trim();
++    };
++    question.addEventListener('input', refresh);
++    refresh();
++    cancel.addEventListener('click', () => dialog.close());
++    dialog.addEventListener('close', () => {
++        pending?.stop();
++        pending = undefined;
++        dialog.remove();
++    });
++    send.addEventListener('click', async () => {
++        const text = question.value.trim();
++        if (!text || pending || empty) {
++            return;
++        }
++        error.textContent = '';
++        answer.textContent = '';
++        const prompt = `${text}\n\nSelected cells in ${selected.sheet}, ${selected.range} (tab separated, a cell with a tab, line break or quote is in quotes):\n${selected.text}`;
++        const source = `univer:${selected.sheet.replace(/[^\w.-]/g, '-').slice(0, 60)}`;
++        const request = mentionAgent(select.value || agents[0].handle, source, prompt, (reply) => {
++            answer.textContent = reply;
++        });
++        pending = request;
++        send.textContent = 'Asking…';
++        refresh();
++        const sent = await request.result;
++        if (pending !== request) {
++            return;
++        }
++        pending = undefined;
++        send.textContent = 'Ask';
++        if (sent) {
++            question.value = '';
++            answer.textContent = 'Sent. The answer will show here.';
++        } else {
++            error.textContent = 'The agent did not take this question. Try again, or check that the agent is available.';
++        }
++        refresh();
++    });
++    actions.append(select, cancel, send);
++    dialog.append(title, note, shared, question, actions, answer, error);
++    document.body.append(dialog);
++    dialog.showModal();
++    question.focus();
++}
++
++export function installAsk(univerAPI: FUniver): void {
++    const tools = document.querySelector<HTMLElement>('#local-tools');
++    if (!tools) {
++        return;
++    }
++    const button = element('button', 'ask-open');
++    button.type = 'button';
++    button.hidden = true;
++    tools.append(button);
++    const refresh = () => {
++        const agents = agentsSnapshot();
++        button.hidden = agents.length === 0;
++        button.textContent = agents[0] ? `Ask @${agents[0].name} about selection` : '';
++    };
++    subscribeAgents(refresh);
++    refresh();
++    button.addEventListener('click', () => open(univerAPI, agentsSnapshot()));
++}
+diff --git a/examples/src/mods/ask-selection/bridge.ts b/examples/src/mods/ask-selection/bridge.ts
+new file mode 100644
+index 0000000..971db31
+--- /dev/null
++++ b/examples/src/mods/ask-selection/bridge.ts
+@@ -0,0 +1,112 @@
++// Talks to the Agent-Native Desktop shell over the MessagePort it hands the page. The shell owns
++// the agents. This page only passes along a question the person wrote and has seen in full.
++
++export interface AgentAddress {
++    handle: string;
++    name: string;
++}
++
++export interface Mention {
++    // Resolves true when the shell took the question. Never rejects, and gives up after RESULT_TIMEOUT_MS.
++    result: Promise<boolean>;
++    // Forgets the question: no reply or result is waited for any more.
++    stop: () => void;
++}
++
++export const RESULT_TIMEOUT_MS = 15_000;
++export const REPLY_TIMEOUT_MS = 10 * 60_000;
++
++let port: MessagePort | null = null;
++let assistants: AgentAddress[] = [];
++const listeners = new Set<() => void>();
++const results = new Map<number, (ok: boolean) => void>();
++const replies = new Map<string, (text: string) => void>();
++let nextId = 1;
++
++function notify(): void {
++    listeners.forEach((listener) => listener());
++}
++
++// The shell page that embeds this one, when the browser says what it is.
++export function trustedParentOrigin(): string | undefined {
++    const origins = (window.location as Location & { ancestorOrigins?: DOMStringList }).ancestorOrigins;
++    const origin = origins?.[0];
++    return origin && origin !== 'null' ? origin : undefined;
++}
++
++export function acceptsHandshake(event: Pick<MessageEvent, 'source' | 'origin' | 'data' | 'ports'>, parent: unknown, parentOrigin: string | undefined): boolean {
++    if (event.source !== parent || event.data?.channel !== 'agent-native:editor' || !event.ports[0]) {
++        return false;
++    }
++    return parentOrigin === undefined || event.origin === parentOrigin;
++}
++
++if (typeof window !== 'undefined' && window.parent !== window) {
++    window.addEventListener('message', (event: MessageEvent) => {
++        if (!acceptsHandshake(event, window.parent, trustedParentOrigin())) {
++            return;
++        }
++        port?.close();
++        port = event.ports[0];
++        port.onmessage = ({ data }) => {
++            if (data?.type === 'assistants' && Array.isArray(data.assistants)) {
++                assistants = data.assistants.filter(
++                    (a: AgentAddress) => typeof a?.handle === 'string' && typeof a?.name === 'string'
++                );
++                notify();
++            } else if (data?.type === 'result' && typeof data.id === 'number') {
++                results.get(data.id)?.(data.ok === true);
++            } else if (data?.type === 'reply' && typeof data.deliveryId === 'string') {
++                replies.get(data.deliveryId)?.(String(data.text ?? ''));
++            }
++        };
++        notify();
++    });
++}
++
++export function subscribeAgents(listener: () => void): () => void {
++    listeners.add(listener);
++    return () => listeners.delete(listener);
++}
++
++export function agentsSnapshot(): AgentAddress[] {
++    return assistants;
++}
++
++export function mentionAgent(
++    handle: string,
++    source: string,
++    prompt: string,
++    onReply: (text: string) => void
++): Mention {
++    const activePort = port;
++    if (!activePort) {
++        return { result: Promise.resolve(false), stop: () => undefined };
++    }
++    const id = nextId++;
++    const deliveryId = crypto.randomUUID();
++    let resultTimer: ReturnType<typeof setTimeout> | undefined;
++    let replyTimer: ReturnType<typeof setTimeout> | undefined;
++    const stop = () => {
++        clearTimeout(resultTimer);
++        clearTimeout(replyTimer);
++        results.delete(id);
++        replies.delete(deliveryId);
++    };
++    const result = new Promise<boolean>((resolve) => {
++        const finish = (ok: boolean) => {
++            clearTimeout(resultTimer);
++            results.delete(id);
++            if (!ok) {
++                stop();
++            }
++            resolve(ok);
++        };
++        results.set(id, finish);
++        resultTimer = setTimeout(() => finish(false), RESULT_TIMEOUT_MS);
++        replies.set(deliveryId, onReply);
++        replyTimer = setTimeout(stop, REPLY_TIMEOUT_MS);
++        activePort.postMessage({ type: 'mention', id, mention: { handle, source, deliveryId, prompt } });
++    });
++    return { result, stop };
++}
+diff --git a/examples/src/mods/ask-selection/selection.ts b/examples/src/mods/ask-selection/selection.ts
+new file mode 100644
+index 0000000..b2968a0
+--- /dev/null
++++ b/examples/src/mods/ask-selection/selection.ts
+@@ -0,0 +1,65 @@
++import type { FUniver } from '@univerjs/core/facade';
++
++export const MAX_CELLS = 400;
++export const MAX_CHARS = 6000;
++
++export interface SelectedCells {
++    sheet: string;
++    range: string;
++    text: string;
++    // How many cells are shared, how many are selected, and whether the rest is left out.
++    shared: number;
++    selected: number;
++    trimmed: boolean;
++}
++
++// A cell that holds a tab, a line break or a quote is wrapped in quotes, so no cell can look like two.
++export function escapeCell(value: string): string {
++    return /[\t\r\n"]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
++}
++
++export function serializeCells(rows: string[][], totalCells: number): { text: string; shared: number; trimmed: boolean } {
++    const lines: string[] = [];
++    let shared = 0;
++    let chars = 0;
++    let trimmed = totalCells > rows.reduce((sum, row) => sum + row.length, 0);
++    for (const row of rows) {
++        const cells: string[] = [];
++        for (const value of row) {
++            const cell = escapeCell(value);
++            if (shared >= MAX_CELLS || chars + cell.length + 1 > MAX_CHARS) {
++                trimmed = true;
++                break;
++            }
++            cells.push(cell);
++            shared += 1;
++            chars += cell.length + 1;
++        }
++        if (cells.length > 0) {
++            lines.push(cells.join('\t'));
++        }
++        if (cells.length < row.length) {
++            break;
++        }
++    }
++    return { text: lines.join('\n'), shared, trimmed };
++}
++
++// What the agent can ever see: the displayed text of the selected cells, tab separated. Only as many cells as can be
++// shared are read, so a selection of a whole column or row stays quick.
++export function readSelectedCells(univerAPI: FUniver): SelectedCells | null {
++    const sheet = univerAPI.getActiveWorkbook()?.getActiveSheet();
++    const range = sheet?.getSelection()?.getActiveRange();
++    if (!sheet || !range) {
++        return null;
++    }
++    const { startRow, startColumn, endRow, endColumn } = range.getRange();
++    const columns = endColumn - startColumn + 1;
++    const rowCount = endRow - startRow + 1;
++    const columnsRead = Math.min(columns, MAX_CELLS);
++    const rowsRead = Math.max(1, Math.min(rowCount, Math.floor(MAX_CELLS / columnsRead)));
++    const selected = rowCount * columns;
++    const rows = sheet.getRange(startRow, startColumn, rowsRead, columnsRead).getDisplayValues().map((row) => row.map(String));
++    const { text, shared, trimmed } = serializeCells(rows, selected);
++    return { sheet: range.getSheetName(), range: range.getA1Notation(), text, shared, selected, trimmed };
++}

@@ -42,6 +42,7 @@ import {
 } from "./outbox-keys.js";
 import {
   collabSessionGuard,
+  collabStateUrl,
   dropCollabStatePrefetches,
   requestCollabState,
   takeCollabStatePrefetch,
@@ -2369,11 +2370,15 @@ class CollabDocConnection {
       STATE_VECTOR_FETCH_TIMEOUT_MS,
     );
     try {
-      const stateVector = uint8ArrayToBase64(Y.encodeStateVector(this.ydoc));
-      const stateRes = await fetch(
-        `${this.baseUrl}/${this.docId}/state?stateVector=${encodeURIComponent(stateVector)}`,
-        { cache: "no-store", signal: controller.signal },
+      const { url } = collabStateUrl(
+        this.baseUrl,
+        this.docId,
+        Y.encodeStateVector(this.ydoc),
       );
+      const stateRes = await fetch(url, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
       if (!stateRes.ok) {
         return {
           status: "failed",

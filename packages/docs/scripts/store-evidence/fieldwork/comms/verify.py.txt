@@ -1,0 +1,25 @@
+import hashlib
+import json
+from pathlib import Path
+
+records = json.loads(Path("results.json").read_text())
+assert len(records) == 40
+digest = hashlib.sha256(Path("atlas.srt").read_bytes()).hexdigest()
+for batch in ["evidence", "repeat"]:
+    for task in ["mail", "calendar", "clips", "mailcraft"]:
+        rows = [r for r in records if r["batch"] == batch and r["task"] == task]
+        assert [r["i"] for r in rows] == [1, 2, 3, 4, 5]
+        assert len({r["build"] for r in rows}) == 1
+        for row in rows:
+            assert "ms" not in row
+            value = row["output"]
+            if task == "mail":
+                assert value == "Both synthetic addresses matched"
+            elif task == "calendar":
+                assert "Fixture design review" in value["result"]
+                assert "q=design" in value["path"]
+            elif task == "clips":
+                assert value == digest
+            else:
+                assert value["delta"] <= 200
+        print(batch, task, len(rows), "verified outcomes")

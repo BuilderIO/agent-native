@@ -2618,6 +2618,88 @@ describe("DatabaseView UI regressions", () => {
     await vi.waitFor(() => expect(markedRow()).toBeNull());
   });
 
+  it("steps through expanded table groups from the occurrence that opened the preview", async () => {
+    const channel: DocumentProperty = {
+      definition: {
+        id: "channel",
+        databaseId: "database-1",
+        name: "Channel",
+        type: "multi_select",
+        visibility: "always_show",
+        options: {
+          options: ["Blog", "Archive", "Docs"].map((name) => ({
+            id: name,
+            name,
+            color: "blue",
+          })),
+        },
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView("Articles", "table", {
+      groupByPropertyId: "channel",
+      collapsedGroupIds: ["channel:Archive"],
+    });
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    const article = (title: string, ...value: string[]) => ({
+      ...commentableRow(title, title, true),
+      properties: [{ ...channel, value }],
+    });
+    databaseResponse.properties = [channel];
+    databaseResponse.items = [
+      article("Overview", "Blog", "Docs"),
+      article("Retired", "Archive"),
+      article("Update", "Blog"),
+      article("FAQ", "Docs"),
+    ];
+    await renderDatabaseView();
+    const rows = container.querySelectorAll<HTMLElement>(
+      "[data-database-row-id]",
+    );
+    const openers = container.querySelectorAll<HTMLElement>(
+      '[aria-label="Open Overview preview"]',
+    );
+    expect(openers).toHaveLength(2);
+    await act(async () => openers.item(1).click());
+    const check = async (index: number) => {
+      await vi.waitFor(() => {
+        expect(
+          [...rows].filter((row) =>
+            row.hasAttribute("data-database-row-preview-open"),
+          ),
+        ).toEqual([rows[index]]);
+        expect(
+          document.querySelector("[data-database-preview-controls]")
+            ?.textContent,
+        ).toContain(`${index + 1} of 4`);
+      });
+    };
+    const step = async (direction: "Next" | "Previous") => {
+      const button = document.querySelector<HTMLElement>(
+        `[aria-label="${direction} collection page"]`,
+      );
+      if (!button) throw new Error(`Missing ${direction} button`);
+      await act(async () => button.click());
+    };
+    await check(2);
+    await step("Previous");
+    await check(1);
+    await step("Next");
+    await check(2);
+    await step("Next");
+    await check(3);
+  });
+
   it("offers a comment from a board card's menu", async () => {
     const done: DocumentProperty = {
       definition: {

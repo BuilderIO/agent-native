@@ -113,13 +113,18 @@ const tools = await document.modelContext.getTools();
 const tool = tools.find(({ name }) => name === "create-deck");
 if (!tool) throw new Error("create-deck is unavailable in this tab");
 const input = { title: "Customer onboarding", slides: [] };
-const usesCodexPageAdapter =
-  typeof document.modelContext.codexExecuteTool === "function" ||
-  typeof document.modelContext.codexGetTools === "function";
-const result = await document.modelContext.executeTool(
-  tool,
-  usesCodexPageAdapter ? input : JSON.stringify(input),
-);
+const ctx = document.modelContext;
+const legacyChrome =
+  ctx.executeTool ===
+    document.defaultView?.ModelContext?.prototype?.executeTool &&
+  ctx.executeTool.length === 2 &&
+  typeof ctx.codexExecuteTool !== "function" &&
+  typeof ctx.codexGetTools !== "function";
+const args =
+  ctx.__isWebMCPPolyfill === true || legacyChrome
+    ? JSON.stringify(input)
+    : input;
+const result = await ctx.executeTool(tool, args);
 return typeof result === "string" ? JSON.parse(result) : result;
 ```
 
@@ -128,9 +133,15 @@ actions, that callback uses the shared action dispatcher with the current
 browser session. Agents should list tools immediately before each mutation and
 pass the descriptor returned by that listing. They should not call an internal
 action `run()` function, hand-build an authenticated HTTP request, or use the
-visible developer console as the transport. Native WebMCP and the polyfill
-accept JSON-stringified input, while the Codex page adapter (identified by
-`codexExecuteTool`/`codexGetTools`) accepts the schema-shaped object directly.
+visible developer console as the transport.
+
+Chrome 149–154 requires JSON text. Chrome 155 made the input argument
+optional when it switched to objects. Check the number of required
+arguments only on the document's native method. Adapters can have the same
+signature. The Codex adapter and unknown hosts receive objects. MCP-B's
+marked context still takes JSON text even when Codex helpers are present,
+because the call goes through MCP-B's `executeTool`. Never repeat a call
+to try another format. The action may already have run.
 
 For agents that use the MCP-B local relay, the page also needs the relay's
 browser embed script and the local MCP server must be configured in the agent

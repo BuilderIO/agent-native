@@ -30,6 +30,7 @@ export default createToolkitAuthPlugin({
     "/api/pages/public",
     "/p",
     "/form",
+    "/view",
     "/_agent-native/agent-chat",
     "/_agent-native/agent-engine/status",
     "/_agent-native/builder/callback",

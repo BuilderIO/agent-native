@@ -135,6 +135,20 @@ describe("resolveRasterExportScale (high-fidelity bounded raster export)", () =>
     ).toBe(4);
   });
 
+  it("keeps both rounded dimensions within the renderer's pixel budget", () => {
+    const width = 5000;
+    const height = 4999;
+    const scale = resolveRasterExportScale({
+      width,
+      height,
+      requestedScale: 2,
+    });
+    const pixelsWide = Math.ceil(width * scale);
+    const pixelsHigh = Math.ceil(height * scale);
+    expect(pixelsWide * pixelsHigh).toBeLessThanOrEqual(64 * 1024 * 1024);
+    expect([pixelsWide, pixelsHigh]).toEqual([8193, 8191]);
+  });
+
   it("bounds extreme artboards by both canvas side and pixel-area limits", () => {
     const scale = resolveRasterExportScale({
       width: 40_000,

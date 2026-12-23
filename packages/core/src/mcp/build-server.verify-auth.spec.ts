@@ -50,6 +50,10 @@ vi.mock("./oauth-store.js", async (importActual) => ({
 const isLoopbackRequestMock = vi.fn(
   (event: H3Event) => (event as { loopback?: boolean }).loopback === true,
 );
+vi.mock("../server/request-origin.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/request-origin.js")>()),
+  isSameOriginRequest: () => true,
+}));
 vi.mock("../server/loopback.js", async (importActual) => ({
   ...(await importActual<typeof import("../server/loopback.js")>()),
   isLoopbackRequest: (event: H3Event) => isLoopbackRequestMock(event),

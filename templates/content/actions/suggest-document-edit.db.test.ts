@@ -926,18 +926,16 @@ describe("suggest-document-edit", () => {
           { documentId: id, content: "In another tab." },
           ctx,
         )) as { id: string };
-        await getDb()
-          .update(schema.documentComments)
-          .set({ fieldId: "field-notes" })
-          .where(eq(schema.documentComments.id, inTab.id));
+        const { changeDocumentComment } =
+          await import("../server/lib/document-comment-mirror.test-fixture.js");
+        await changeDocumentComment(inTab.id, { fieldId: "field-notes" });
         const onProperty = (await addComment.run(
           { documentId: id, content: "On the Status Property." },
           ctx,
         )) as { id: string; threadId: string };
-        await getDb()
-          .update(schema.documentComments)
-          .set({ propertyId: "prop-status" })
-          .where(eq(schema.documentComments.id, onProperty.id));
+        await changeDocumentComment(onProperty.id, {
+          propertyId: "prop-status",
+        });
         const propertyReply = (await addComment.run(
           {
             documentId: id,
@@ -960,10 +958,7 @@ describe("suggest-document-edit", () => {
           },
           ctx,
         )) as { id: string };
-        await getDb()
-          .update(schema.documentComments)
-          .set({ resolved: 1 })
-          .where(eq(schema.documentComments.id, closed.id));
+        await changeDocumentComment(closed.id, { resolved: 1 });
         const suggest = (commentId: string) =>
           suggestDocumentEdit.run(
             {
@@ -1218,7 +1213,7 @@ describe("suggest-document-edit", () => {
             item.operations[0]!.before.changedText,
             item.operations[0]!.after.changedText,
           ]),
-        ).toEqual([["Shared across orgs body", "Edited body"]]);
+        ).toEqual([["Shared across orgs ", "Edited "]]);
         // A suggestion proposes; it must not have rewritten the document.
         const unchanged = (await getDocument.run({ id }, ctx)) as {
           content: string;

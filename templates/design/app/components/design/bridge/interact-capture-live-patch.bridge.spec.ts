@@ -201,4 +201,132 @@ describe("interact capture live patches", () => {
     expect(String(result?.html)).not.toContain("data-an-patch");
     await page.close();
   });
+
+  it("re-checks the source location on every apply instead of remembering it", async () => {
+    const page = await browser.newPage();
+    const frame = await openRunningApp(page);
+    await waitForCount(page, INTERACT_READY, 1);
+
+    await post(page, { type: LIVE_PATCH_SET, patches: [patch()] });
+    await waitForCount(page, LIVE_PATCH_RESULT, 1);
+    await frame.evaluate(() => {
+      const card = document.querySelector("#card") as HTMLElement;
+      card.setAttribute("data-source-line", "99");
+      document.body.appendChild(document.createElement("span"));
+    });
+    await waitForCount(page, LIVE_PATCH_RESULT, 2);
+    expect(itemAt(await messages(page, LIVE_PATCH_RESULT), 1)?.results).toEqual(
+      [{ id: "p1:card:color", matched: 0 }],
+    );
+    expect(await cardColor(frame)).toBe("rgb(1, 2, 3)");
+    await page.close();
+  });
+
+  it("keeps an element's identity when a bridge overlay is inserted beside it", async () => {
+    const page = await browser.newPage();
+    const frame = await openRunningApp(page);
+    await waitForCount(page, INTERACT_READY, 1);
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<section id="wrap"><div id="first">a</div><div id="target">b</div></section>',
+      );
+    });
+
+    const nodeIdOf = async (requestId: number): Promise<string | null> => {
+      await post(page, { type: INTERACT_CAPTURE, requestId, mode: "page" });
+      await waitForCount(page, INTERACT_CAPTURE_RESULT, requestId);
+      const result = itemAt(
+        await messages(page, INTERACT_CAPTURE_RESULT),
+        requestId - 1,
+      );
+      return page.evaluate(
+        (html) =>
+          new DOMParser()
+            .parseFromString(html, "text/html")
+            .querySelector("#target")
+            ?.getAttribute("data-agent-native-node-id") ?? null,
+        String(result?.html),
+      );
+    };
+    const before = await nodeIdOf(1);
+
+    await frame.evaluate(() => {
+      const overlay = document.createElement("div");
+      overlay.setAttribute("data-agent-native-interact-capture-overlay", "");
+      const wrap = document.querySelector("#wrap") as HTMLElement;
+      wrap.insertBefore(overlay, wrap.firstChild);
+    });
+    expect(before).toBeTruthy();
+    expect(await nodeIdOf(2)).toBe(before);
+    await page.close();
+  });
+
+  it("does not read a patch value as a design token", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page);
+    await waitForCount(page, INTERACT_READY, 1);
+
+    await post(page, {
+      type: LIVE_PATCH_SET,
+      patches: [patch({ value: "var(--ghost-token)" })],
+    });
+    await waitForCount(page, LIVE_PATCH_RESULT, 1);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 3,
+      mode: "page",
+      codeLocations: true,
+    });
+    await waitForCount(page, INTERACT_CAPTURE_RESULT, 1);
+    const result = itemAt(await messages(page, INTERACT_CAPTURE_RESULT), 0);
+    expect(result).toMatchObject({ requestId: 3, ok: true });
+    expect(JSON.stringify(result)).not.toContain("ghost-token");
+    await page.close();
+  });
+
+  it("matches a patch on an element opened after the marker layer is drawn", async () => {
+    const page = await browser.newPage();
+    const frame = await openRunningApp(page);
+    await waitForCount(page, INTERACT_READY, 1);
+
+    await post(page, { type: LIVE_PATCH_SET, patches: [patch()] });
+    await waitForCount(page, LIVE_PATCH_RESULT, 1);
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div id="modal" data-source-file="src/Modal.tsx" data-source-line="3" data-source-column="1">Modal</div>',
+      );
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 1, mode: "page" });
+    await waitForCount(page, INTERACT_CAPTURE_RESULT, 1);
+    const html = String(
+      itemAt(await messages(page, INTERACT_CAPTURE_RESULT), 0)?.html,
+    );
+    const modalId = await page.evaluate(
+      (source) =>
+        new DOMParser()
+          .parseFromString(source, "text/html")
+          .querySelector("#modal")
+          ?.getAttribute("data-agent-native-node-id") ?? null,
+      html,
+    );
+    expect(modalId).toBeTruthy();
+
+    await post(page, {
+      type: LIVE_PATCH_SET,
+      patches: [
+        patch({
+          id: "p2:modal:color",
+          nodeIds: [String(modalId)],
+          anchor: { file: "src/Modal.tsx", line: 3, column: 1 },
+        }),
+      ],
+    });
+    await waitForCount(page, LIVE_PATCH_RESULT, 2);
+    expect(itemAt(await messages(page, LIVE_PATCH_RESULT), 1)?.results).toEqual(
+      [{ id: "p2:modal:color", matched: 1 }],
+    );
+    await page.close();
+  });
 });
