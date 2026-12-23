@@ -56,6 +56,50 @@ Use the generator’s flat RGB image at full resolution. With no selection, appl
 
 Each editor reproduced its own blurred reference. The three-millisecond gap is smaller than a single display frame at 60 Hz. We did not establish whether the two filters produce identical pixels.
 
+These repeats stay on record, but they aren’t on the guide pages and never count in a grade. On the evening of December 22 we also timed an action that takes the editor almost no work, removing one small layer, 20 times per app. Its median was 82 ms in Photoshop, 39 ms in PhotoCraft and 50 ms in Compositor. That evening’s blur medians were 77, 92 and 109 ms. The method’s own delay was more than half of Photoshop’s blur time, so by our rule the task doesn’t count.
+
+## The three-editor rounds on the evening of December 22
+
+We timed Photoshop, PhotoCraft and Compositor again in rotating rounds: open the PSD, write a PNG, save a PSD. **We don’t grade speed from these rounds, and the pages don’t show them.** Rounds 5, 9, 13, 14 and 16 were valid.
+
+| App        | Task | Times in milliseconds                            |   Median | Slowest over fastest |
+| ---------- | ---- | ------------------------------------------------ | -------: | -------------------: |
+| Photoshop  | Open | 910.55, 907.71, 922.24, 890.36, 880.36           |   907.71 |                 4.8% |
+| Photoshop  | PNG  | 213.93, 204.61, 247.00, 209.32, 214.97           |   213.93 |                20.7% |
+| Photoshop  | PSD  | 1,119.08, 1,196.28, 1,177.16, 1,255.27, 1,281.00 | 1,196.28 |                14.5% |
+| PhotoCraft | Open | 458.74, 441.40, 429.64, 488.34, 464.98           |   458.74 |                13.7% |
+| PhotoCraft | PNG  | 393.15, 386.29, 385.21, 389.12, 387.47           |   387.47 |                 2.1% |
+| PhotoCraft | PSD  | 1,391.54, 1,160.85, 1,289.35, 1,393.27, 1,226.06 | 1,289.35 |                20.0% |
+| Compositor | Open | 1,099.45, 1,102.58, 1,121.00, 1,134.10, 1,100.37 | 1,102.58 |                 3.2% |
+| Compositor | PNG  | 430.35, 442.40, 425.25, 424.27, 425.41           |   425.41 |                 4.3% |
+| Compositor | PSD  | 1,986.60, 1,907.11, 1,908.76, 2,059.20, 2,087.79 | 1,986.60 |                 9.5% |
+
+**Where the PSD clock started.** The three times above don’t cover the same waits.
+
+- **Photoshop:** from Return in the Maximize Compatibility box. Its wait for the save panel (190 to 211 ms) and for that box (564 to 584 ms) isn’t included.
+- **PhotoCraft:** from Return in the save panel. Its wait for that panel (467 to 483 ms) isn’t included.
+- **Compositor:** the time to build the file before its save panel (827 to 870 ms) plus the time to write it (1,038 to 1,253 ms). Its wait for the panel itself wasn’t recorded.
+
+**Rounds that were dropped.** Every reason was a limit set before the runs, except round 12.
+
+- **1, 6, 7 and 10:** the Mac was 68%, 53%, 66% and 69% idle. The limit is 70%.
+- **2:** other processes reached 709 of 1,600 during a PNG save, because of a type check from another project. The limit is 640.
+- **3, 4, 8, 11 and 15:** other processes differed by more than 160 of 1,600 between the apps.
+- **12:** we stopped the script by mistake while adding a check for another job on the Mac.
+
+The script stopped after nine tries, a limit built into it. We raised that limit and carried on with rounds 5 and 9. We changed no noise limit, and nobody had looked at a time. From round 13 on, a round started only when that other job was idle and the Mac’s load was under 10.
+
+**Why these rounds don’t give a grade.** Photoshop opened the file in 366 ms in round 2, straight after its own previous turn. In the other twelve rounds it took 877 to 944 ms, and in all but the first another photo editor had been in front before it. That morning Photoshop took 350 to 448 ms. Its compatibility box also took 101 ms in round 2 and 564 to 602 ms in the others. We don’t know the cause. PSD saves were slower than that morning too, in Photoshop and in PhotoCraft.
+
+## Rules for the next timing, written down before it ran
+
+We chose these rules late on December 22, after we had worked out the grades that the rounds above would give: B for Photoshop, B for PhotoCraft and C for Compositor.
+
+1. Opening counts for someone already working in the app. Each timed opening comes straight after an untimed opening of a different file in the same app. We also time the first opening after another photo editor has been in front for a minute. That never counts in the grade.
+2. Every group of apps with an opening task follows the same rule.
+3. Saving a PSD counts all of the app’s own waiting: the save panel, Photoshop’s compatibility box, Compositor’s work before the panel, and writing the file.
+4. The new rounds replace all of the rounds above, whatever they show. The end rule and the noise limits stay the same. Up to five valid rounds count. With fewer than three, there’s no speed grade.
+
 ## Launching the editor
 
 Quit between runs and verify that the editor process has exited. Exclude first-time setup. With the system cache warm, start a monotonic timer just before asking macOS LaunchServices to open the app without a document. Wait for the active editor window, press Command-O and stop when the Open panel appears in the same process. Confirm it is still there 280 ms later.

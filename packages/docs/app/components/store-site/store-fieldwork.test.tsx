@@ -545,16 +545,12 @@ it("uses the same PSD import and PNG write observations for all three native edi
   // oracle-change: The editors ran in a fixed order with too much spread, so the
   // times stay on the page without a grade.
   expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
-  // Graded, saving and blur count for the two editors that ran them, and a
-  // geometric mean combines the tasks. Compositor skipped two, so it has none.
+  // Graded, saving a PSD counts for the two editors that ran it, and a geometric
+  // mean combines the three tasks. Compositor skipped one, so it has none.
   const valid = { ...trial, unranked: false };
   expect(speedRatios(apps, valid, extras)).toEqual([
-    expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
-    expect.closeTo(
-      ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **
-        (1 / 4),
-      4,
-    ),
+    expect.closeTo((820.844 / 755.542) ** (1 / 3), 4),
+    expect.closeTo(((418.804 / 378.908) * (400.59 / 215.449)) ** (1 / 3), 4),
     null,
   ]);
 });
@@ -576,8 +572,5 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
   expect(save.runs[0]?.tasks[0]?.attempts).toBe(5);
   expect(
     matchedTasks(["Photoshop", "PhotoCraft"], save).map((r) => r.values),
-  ).toEqual([
-    [820.844, 755.542],
-    [129.212, 132.261],
-  ]);
+  ).toEqual([[820.844, 755.542]]);
 });
