@@ -70,6 +70,7 @@ describe("docs agent web generation", () => {
   // oracle-change: Each comparison has one canonical page for the article and its benchmark results.
   it("publishes one guide per comparison and links every score from the benchmark index", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.has("/framework/")).toBe(true);
     const index = byPath.get("/oss-benchmarks/")?.markdown;
     expect(
       pages

@@ -17,6 +17,7 @@ import { slugifyHeading } from "./heading-slug";
 export interface DocEntry {
   slug: string;
   title: string;
+  englishTitle?: string;
   description: string;
   search: string;
   draft?: boolean;
@@ -227,7 +228,11 @@ export async function loadDocRespectingDraftVisibility(
   const visibleDoc =
     isDraft === Boolean(doc.draft) ? doc : { ...doc, draft: isDraft };
 
-  return preloadDocBlocksForDoc(visibleDoc);
+  return preloadDocBlocksForDoc(
+    canonical && canonical !== doc
+      ? { ...visibleDoc, englishTitle: canonical.title }
+      : visibleDoc,
+  );
 }
 
 export async function preloadDocBlocksForDoc(doc: DocEntry): Promise<DocEntry> {

@@ -13,6 +13,15 @@ const SOCIAL_IMAGE_ALT = "Open-source apps you can make your own.";
 
 export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png";
 
+// The text renderer lacks CJK and Devanagari glyphs.
+export function socialImageTitle(title: string, english: string) {
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Devanagari}]/u.test(
+    title,
+  )
+    ? english
+    : title;
+}
+
 export function agentNativeSocialImageUrl(
   title: string,
   accentText?: string,

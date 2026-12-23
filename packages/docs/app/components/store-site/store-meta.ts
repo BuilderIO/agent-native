@@ -4,6 +4,7 @@ import {
   DEFAULT_SOCIAL_IMAGE,
   SITE_URL,
   agentNativeSocialImageUrl,
+  socialImageTitle,
   withDefaultSocialImage,
 } from "../../seo";
 import { DOCS_LOCALES, sitePathForLocale } from "../docs-locale";
@@ -75,11 +76,15 @@ export function storeHubMeta(
   const hub = modsHubPage(messages);
   const params = new URLSearchParams(search);
   const tags = isMods
-    ? pageMeta(hub.title, messages.guides.mods, hub.description)
+    ? pageMeta(
+        hub.title,
+        socialImageTitle(messages.guides.mods, enUS.guides.mods),
+        hub.description,
+      )
     : locale
       ? pageMeta(
           messages.store.apps + " · Agent-Native",
-          messages.store.apps,
+          socialImageTitle(messages.store.apps, apps),
           messages.store.intro,
         )
       : storeAppsMeta(search);
