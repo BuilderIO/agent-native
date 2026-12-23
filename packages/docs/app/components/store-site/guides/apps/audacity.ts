@@ -8,7 +8,8 @@ export const audacity: AppGuide = {
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
-  edition: "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
+  edition:
+    "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
     "Audacity’s manual covers the whole job, from recording a voice to exporting an MP3. Keep a copy of your project before moving to version 4.",
@@ -85,7 +86,8 @@ export const audacity: AppGuide = {
     recording:
       "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Store edition.",
     "volume-automation": "",
-    "wav-mix": "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
+    "wav-mix":
+      "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
     mp3: "",
     omf: "Audacity can export each track as its own audio file instead, but your cuts and fades won’t stay editable.",
     macros:

@@ -133,7 +133,10 @@ export const auditionAlternatives: AlternativesGuide = {
             q: "Which Audacity should I use to record a voice?",
             a: "**Use the download from Audacity’s site.** Its manual explains how to choose a microphone. We haven’t checked microphone recording in the Store edition.",
             sources: [
-              ["Recording in Audacity", "https://www.audacityteam.org/manual/menu-bar/record/"],
+              [
+                "Recording in Audacity",
+                "https://www.audacityteam.org/manual/menu-bar/record/",
+              ],
             ],
           },
         ],
