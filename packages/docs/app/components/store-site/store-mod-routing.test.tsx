@@ -50,6 +50,12 @@ it.each(published)(
       ).toBe(modName(mod.id));
       const host = screen.getByRole("link", { name: "store.modDetail.about" });
       expect(host.getAttribute("href")).toBe("/apps/store/" + mod.app + "/");
+      // Mail and Calendar don't publish their source.
+      const closedSource = ["mail", "calendar"].includes(mod.app);
+      expect(
+        closedSource &&
+          document.body.textContent.includes("store.modDetail.alternativeInfo"),
+      ).toBe(false);
       const siblings = modsForApp(mod.app).filter((item) => item.id !== mod.id);
       const cards = [...document.querySelectorAll('#mods [id^="mod-"]')];
       expect(cards.length > 0).toBe(siblings.length > 0);

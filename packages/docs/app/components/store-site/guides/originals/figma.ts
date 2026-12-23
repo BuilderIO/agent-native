@@ -4,7 +4,10 @@ import type { OriginalGuide } from "../types";
 const img = "/store-preview/guides/figma-alternatives/";
 const walletUrl = "https://github.com/italia/design-it-wallet-ux-resources";
 const wallet = { text: "IT-Wallet by Designers Italia", href: walletUrl };
-const walletCredit = { ...wallet, license: "CC BY 4.0" };
+const walletCredit = {
+  ...wallet,
+  license: "https://creativecommons.org/licenses/by/4.0/",
+};
 
 export const figma: OriginalGuide = {
   slug: "figma",

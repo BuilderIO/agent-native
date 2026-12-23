@@ -19,7 +19,13 @@ import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
-import { defaults, gradeColumns, type RankingRows } from "./store-scoring";
+import {
+  defaults,
+  gradeColumns,
+  gradeCoverage,
+  notCountedText,
+  type RankingRows,
+} from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
 const copy = {
@@ -68,7 +74,7 @@ const go: Partial<Record<string, string>> = {
 // By guide. Any other result shows its own label.
 const fileTests: Partial<Record<string, string>> = {
   photoshop:
-    "{{passed}} of {{total}} sample PSDs looked the same or very close.",
+    "{{passed}} of {{total}} sample PSDs looked right in the app and again in Photoshop after saving.",
   figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
@@ -598,18 +604,23 @@ export function gradePanels({
     ),
     Compatibility: (
       <p className={line}>
-        {compatibility?.total
-          ? (
-              fileTests[row?.slug ?? ""] ??
-              compatibility.label + ": {{passed}} of {{total}}."
-            )
-              .replace("{{passed}}", String(compatibility.passed))
-              .replace("{{total}}", String(compatibility.total))
-          : (files?.standard ??
-            about(product.id ? copy.noFiles : copy.reference, product))}
-        {compatibility?.total && tested
-          ? " " + copy.tested.replace("{{format}}", tested)
-          : null}
+        {compatibility?.instead
+          ? compatibility.instead + "."
+          : compatibility?.total
+            ? [
+                (
+                  fileTests[row?.slug ?? ""] ??
+                  compatibility.label + ": {{passed}} of {{total}}."
+                )
+                  .replace("{{passed}}", String(compatibility.passed))
+                  .replace("{{total}}", String(compatibility.total)),
+                tested && copy.tested.replace("{{format}}", tested),
+                compatibility.note,
+              ]
+                .filter(Boolean)
+                .join(" ")
+            : (files?.standard ??
+              about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),
     Performance: (
@@ -643,23 +654,30 @@ export function gradePanels({
         value === null &&
         (label === "Compatibility" || label === "Performance");
       const target = untested ? "scoring" : href;
+      const apart = notCountedText([label]);
       return {
         label,
         value,
         standard,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
-        panel:
-          label === "User feedback" ? (
-            <FeedbackPanel
-              product={product}
-              graded={value !== null}
-              gap={feedback?.gap}
-              reports={reports}
-            />
-          ) : (
-            panels[label]
-          ),
+        panel: (
+          <>
+            {label === "User feedback" ? (
+              <FeedbackPanel
+                product={product}
+                graded={value !== null}
+                gap={feedback?.gap}
+                reports={reports}
+              />
+            ) : (
+              panels[label]
+            )}
+            {value !== null && apart && (
+              <p className={line + " mt-1.5"}>{apart}</p>
+            )}
+          </>
+        ),
       };
     }),
   ];
@@ -671,7 +689,10 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     development(props.product.name) ?? development(props.product.listed);
   const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
-  const graded = gradePanels(props).filter(({ value }) => value !== null);
+  const { shown } = gradeCoverage(props.products);
+  const graded = gradePanels(props).filter(
+    ({ label, value }) => value !== null && shown[gradeColumns.indexOf(label)],
+  );
   if (!graded.length && !since) return null;
   return (
     <div>

@@ -6,6 +6,8 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   lead: "Every birthday, every trip and every blurry dinner is probably sitting in one Google account. Immich can hold all of it on a computer you own, and it looks so familiar you may forget which app you opened. The difference is who looks after it. **With Google, someone else keeps the lights on. With Immich, that someone is you.**",
   heroNote:
     "The Store edition is a private library on this computer. It needs Docker and Linux on an Intel or AMD computer. It leaves out phone backup, face and object search, map backgrounds and sharing links. Get the full version from immich.app for those.",
+  overview:
+    "Google Photos and Immich both put your newest pictures first and bring back memories from past years. Google Photos shows those memories above your photos on the phone. **In Immich’s browser window, the years down the right let you jump straight back.**",
   original: {
     intro:
       "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",

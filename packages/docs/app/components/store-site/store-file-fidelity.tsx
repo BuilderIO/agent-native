@@ -1,7 +1,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
-import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
+import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import { DataDate } from "./store-data-date";
@@ -241,27 +241,29 @@ const omegaNebula: FileView = {
   ],
 };
 export const psdExamples = [summit, omegaNebula];
-const comparedPsds = psds
-  .flatMap((file) => {
-    if (file.depth === 32 || file.id === "artboard") return [];
-    const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
-    if (
-      !pixelCount ||
-      ![changedPixels, over8, over8Percent, maxDelta].every(Number.isFinite)
-    ) {
-      throw new Error(`Incomplete PSD comparison: ${file.id}`);
-    }
-    return [
-      { ...file, pixelCount, changedPixels, over8, over8Percent, maxDelta },
-    ];
-  })
-  .sort((a, b) => a.maxDelta - b.maxDelta);
 
 const psdTolerance = 8;
-export const psdGrade = {
-  passed: comparedPsds.filter((row) => row.maxDelta <= psdTolerance).length,
-  total: comparedPsds.length,
-};
+type MacResult = { maxDelta?: number; returned?: { maxDelta?: number } };
+/** The larger of two differences: in the app, and in Photoshop after saving. */
+const peakDifference = ({ maxDelta, returned }: MacResult) =>
+  maxDelta === undefined
+    ? undefined
+    : Math.max(maxDelta, returned?.maxDelta ?? 0);
+// Compositor’s copies weren’t saved when the file already looked wrong.
+const passesPsd = ({ maxDelta, returned }: MacResult) =>
+  maxDelta !== undefined &&
+  returned?.maxDelta !== undefined &&
+  Math.max(maxDelta, returned.maxDelta) <= psdTolerance;
+const countedPsds = macApps.filter(({ counted }) => counted);
+const gradePsds = (app: "photocraft" | "compositor") => ({
+  passed: countedPsds.filter((row) => passesPsd(row[app])).length,
+  total: countedPsds.length,
+});
+export const psdGrade = gradePsds("photocraft");
+export const compositorPsdGrade = gradePsds("compositor");
+// i18n-ignore: English benchmark edition.
+export const compositorPsdNote =
+  "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
 
 function PixelBenchmark() {
   return (
@@ -309,14 +311,14 @@ function PixelBenchmark() {
     </figure>
   );
 }
-const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
+const exactCount = countedPsds.filter(
+  ({ photocraft }) => passesPsd(photocraft) && peakDifference(photocraft) === 0,
+).length;
 const psdsByDifference = psds
   .map((row) => {
-    const reader = decoder.results.find(
-      (item) => item.file === row.id + ".psd",
-    );
-    if (!reader) throw new Error("Missing PSD decoder result: " + row.id);
-    return { ...row, reader };
+    const mac = macApps.find(({ id }) => id === row.id);
+    if (!mac) throw new Error("Missing Mac app result: " + row.id);
+    return { ...row, mac };
   })
   .sort((a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1));
 
@@ -335,6 +337,27 @@ function GradingLinks({ folder }: { folder: "psd-import" }) {
       >
         {article.compareCode}
       </a>
+    </>
+  );
+}
+
+function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
+  const difference = peakDifference(result);
+  if (difference === undefined)
+    return opened ? article.unscored : article.rejected;
+  const passed = passesPsd(result);
+  return (
+    <>
+      <span
+        className={
+          passed
+            ? "text-emerald-300 light:text-emerald-800"
+            : "text-rose-300 light:text-rose-800"
+        }
+      >
+        {passed ? article.pass : article.fail}
+      </span>
+      <span className="block text-xs">{difference}</span>
     </>
   );
 }
@@ -378,7 +401,7 @@ export function PsdFidelity({
         <a
           href={evidenceUrl.replace(
             "/README.md",
-            "/psd-import/handoff/README.md",
+            "/psd-import/mac-apps/README.md",
           )}
         >
           {article.handoff}
@@ -391,7 +414,10 @@ export function PsdFidelity({
         </a>
       </div>
       <FileDetails summary={psds.length + " " + article.resultFiles}>
-        <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
+        <p className="my-4 lg:max-w-[75%]">
+          {article.psdMethod}
+          {!solo && " " + article.compositorCopies}
+        </p>
         <GradingLinks folder="psd-import" />
 
         <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
@@ -408,7 +434,7 @@ export function PsdFidelity({
               </th>
               {!solo && (
                 <th scope="col" className="w-[24%] ps-2 text-right font-medium">
-                  {article.readerStatus}
+                  {article.compositorPsdGrade}
                 </th>
               )}
             </tr>
@@ -451,30 +477,11 @@ export function PsdFidelity({
                       : row.over8Percent.toFixed(2) + "%"}
                 </td>
                 <td className="ps-2 text-right tabular-nums">
-                  {row.maxDelta === undefined ? (
-                    article.unscored
-                  ) : (
-                    <>
-                      <span
-                        className={
-                          row.maxDelta <= psdTolerance
-                            ? "text-emerald-300 light:text-emerald-800"
-                            : "text-rose-300 light:text-rose-800"
-                        }
-                      >
-                        {row.maxDelta <= psdTolerance
-                          ? article.pass
-                          : article.fail}
-                      </span>
-                      <span className="block text-xs">{row.maxDelta}</span>
-                    </>
-                  )}
+                  <PsdResult {...row.mac.photocraft} />
                 </td>
                 {!solo && (
                   <td className="ps-2 text-right tabular-nums">
-                    {row.reader.outcome === "ok"
-                      ? article.decoded
-                      : article.rejected}
+                    <PsdResult {...row.mac.compositor} />
                   </td>
                 )}
               </tr>
@@ -494,16 +501,17 @@ const article = {
   exampleScope:
     "These larger projects show what the differences look like in real artwork. We tested them separately from the graded files.",
   gradeLabel:
-    "The grade covers 22 comparable exports. Twelve matched exactly and five more were close.",
+    "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
+    compositorPsdNote,
   // i18n-ignore: English review only.
   soloGrade:
     "Most of our sample files came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
   soloExample: "Here’s a layered landscape you’d struggle to tell apart.",
   soloHandoff:
-    "Going the other way works too. PSDs saved in PhotoCraft open in Photoshop. If a brand color has to match exactly, proof it against the original before you send it.",
-  handoff: "Photoshop reopen results",
+    "Going the other way works too. All 26 PSDs we saved in PhotoCraft’s Mac app opened in Photoshop with their layers. We only added an empty layer, so this doesn’t test changing a mask, text or a filter. If a brand color has to match exactly, proof it against the original before you send it.",
+  handoff: "Results in both Mac apps",
   existing:
-    "All 26 sample files reopened in Photoshop. The biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
+    "All 26 files we saved in PhotoCraft reopened in Photoshop. Our edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. PhotoCraft’s biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted:
@@ -512,7 +520,7 @@ const article = {
   accepted: "Small differences",
   outside: "Larger differences",
   psdGrade: "PhotoCraft · Max difference",
-  readerStatus: "Compositor · PSD reader",
+  compositorPsdGrade: "Compositor · Max difference",
   pass: "Pass",
   fail: "Fail",
   unscored: "Unscored",
@@ -521,14 +529,15 @@ const article = {
   compareCode: "Pixel comparison code",
   csv: "Download all 26 results (CSV)",
   comparison:
-    "PhotoCraft’s web version opened all 26 files in our small PSD test set. Each isolates a feature such as a blend mode or a color adjustment. Three 32-bit files needed a different color conversion and one artboard came out at the wrong size.",
-  decoded: "Decoded",
+    "We tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
   compositor:
-    "Compositor’s PSD reader handled 23 of the same 26 files. It rejected the three 32-bit images. That tells us which files it could read, but the yellow nebula shows why we also look at what appears on the canvas.",
+    "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
-    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of the picture exceeded that limit. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
+  compositorCopies:
+    "We didn’t save copies of files that already looked wrong in Compositor.",
   psdFile: "Source PSD",
-  threshold: "Area outside tolerance",
+  threshold: "PhotoCraft · Area outside tolerance",
   evidence: "Test files, code and results",
   sample: "Choose a sample file",
 };

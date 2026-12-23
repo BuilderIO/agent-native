@@ -76,8 +76,10 @@ export const drawdb: AppGuide = {
   takeaway:
     "**Switch to drawDB if you design databases on your own.** It’s free, it needs no account, and your dbdiagram.io diagrams come with you. **Stay with dbdiagram.io to edit with colleagues**, to share a link safely or to keep files in VS Code. Either way, keep a saved file, because free drawDB stores your work only in the browser you used.",
   feedback:
-    "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are. Some other grades are missing too, so there’s no overall grade.",
+    "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are. Speed isn’t graded yet either, because we’ve only timed two jobs.",
   original: "dbdiagram-io",
+  performance:
+    "**drawDB imported our small PostgreSQL file faster.** In our scripted browser test, drawDB took about 0.14 seconds and dbdiagram.io took 1.34. Adding three tables took both about 0.56 seconds.",
   stories: [
     {
       kind: "story",

@@ -57,6 +57,7 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
+import { compositorPsdNote } from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
@@ -108,7 +109,9 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
-    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
+    "Of the 22 sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
+    compositorPsdNote +
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. On two PhotoCraft designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -161,7 +164,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       trial.method,
       link("Methodology", trial.source),
     );
-  } else if (slug === "miro" && !guideData(slug)) {
+  } else if (slug === "miro") {
     return [
       sampleFindings.boards,
       "",
@@ -395,9 +398,13 @@ export function buildAlternativesPages(
                           "- " +
                             compatibility.label +
                             " · " +
-                            compatibility.passed +
-                            "/" +
-                            compatibility.total,
+                            (compatibility.instead ??
+                              compatibility.passed +
+                                "/" +
+                                compatibility.total) +
+                            (compatibility.note
+                              ? ". " + compatibility.note
+                              : ""),
                         ]
                       : []),
                     ...(row.reports
@@ -716,6 +723,10 @@ export function buildAlternativesPages(
                       link("Reproduction instructions", evidence("psd-import")),
                       link("PSD import results", evidence("psd-import")),
                       link(
+                        "Results in both Mac apps",
+                        evidence("psd-import/mac-apps"),
+                      ),
+                      link(
                         "Reopening in Photoshop",
                         evidence("psd-import/handoff"),
                       ),
@@ -754,7 +765,7 @@ export function buildAlternativesPages(
                   ? [
                       "## Performance",
                       "",
-                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "We timed opening, PNG export, saving and blur, but we haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
                       "",
                     ]
                   : []),

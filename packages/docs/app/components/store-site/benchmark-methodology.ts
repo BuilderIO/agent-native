@@ -1,10 +1,6 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { lettersNeedRecheck } from "./store-community-data";
-import {
-  benchmarkFields,
-  defaults,
-  feedbackCountsTowardOverall,
-} from "./store-scoring";
+import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/";
@@ -14,7 +10,7 @@ const components = docs + "app/components/store-site/";
 const topic = (i: number) =>
   [
     benchmarkFields[i],
-    ...(defaults[i] ? [Math.round(defaults[i]) + "%"] : []),
+    defaults[i] ? Math.round(defaults[i]) + "%" : "Not counted yet",
   ].join(" · ");
 
 type MethodSection = {
@@ -48,7 +44,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD files we check visual differences. We don’t grade .fig files yet. A decoder check alone earns no compatibility score. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. A PSD has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right. We don’t grade .fig files yet. Being able to read a file earns nothing by itself. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
@@ -58,7 +54,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(2),
         explanation:
-          "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. For Photoshop and its alternatives we combine the ratios with a geometric mean instead, and grade only the editors that ran every task. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
+          "We don’t show speed grades yet, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. When we grade speed, an app will need at least three tasks that match the other apps’, with at least three valid rounds of each. We’ll take its middle time for each task and divide it by the fastest app’s middle time. We’ll combine those ratios with a geometric mean, and the score will be 100 divided by that mean. Taking twice as long will earn 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -100,13 +96,22 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `An app gets an overall grade and a place in the ranking once it has a grade in every category that applies to it${feedbackCountsTowardOverall ? "" : ", apart from user feedback"}. Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no files or extensions to compare, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features, 96 for performance, 100 for development and 65 for user feedback scores ${feedbackCountsTowardOverall ? "(100 × 40 + 96 × 20 + 100 × 10 + 65 × 10) ÷ 80 = 94.6" : "(100 × 40 + 96 × 20 + 100 × 10) ÷ 70 = 98.9, because user feedback doesn’t count toward it"}. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no files or extensions to compare, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
+      },
+      {
+        topic: "Places in the ranking",
+        explanation:
+          "Every app with a features grade has a place. When a grade is missing, the score averages the others and says “so far”, and there’s no letter until every grade that applies is in. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. At the same score, a complete grade comes before one “so far”. We make some of these apps, so we rank ours only once every grade is in.",
+        sources: [
+          ["Ranked apps", docs + "app/lib/store-report.server.ts"],
+          ["Ranking rule", components + "store-scoring.ts"],
+        ],
       },
       {
         topic: "Changing the weights",
         explanation:
-          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t rank an app that’s still missing that grade.",
+          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t finish the score of an app that’s still missing that grade.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
@@ -130,10 +135,10 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compare the pixels",
         explanation:
-          "We scripted Photoshop and drove PhotoCraft in a browser. Both opened 26 PSDs. Three needed tone mapping and one exported at different dimensions. Of 22 comparable pairs, 12 matched exactly on black and white backgrounds. With a tolerance of eight levels per color channel, 17 passed. A small patch can change the design even when most pixels match.",
+          "We tried 26 PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps and compared each exported PNG with Photoshop’s, over black and white backgrounds. Then we added an empty layer, saved a copy and opened it in Photoshop. That doesn’t test changing a mask, text or a filter. We didn’t save copies of files that already looked wrong in Compositor. Three 32-bit files, which Compositor turned down, and one with an artboard aren’t counted. With a tolerance of eight levels per color channel, 17 of the other 22 passed in PhotoCraft and nine in Compositor. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. A small patch can change the design even when most pixels match.",
         sources: [
           ["Photoshop study", "/apps/alternatives/photoshop/"],
-          ["PSD protocol", evidence + "psd-import/README.md"],
+          ["PSD protocol", evidence + "psd-import/mac-apps/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
         ],
       },
@@ -154,7 +159,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Coverage depends on the job",
         explanation:
-          "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
+          "The ranking covers the apps in our guides and reviews that have open source code. Some of them also have paid or closed parts. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
           ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],

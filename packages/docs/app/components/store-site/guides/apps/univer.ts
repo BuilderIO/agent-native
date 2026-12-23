@@ -40,10 +40,13 @@ export const univer: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/excel/dash-univer.webp",
-      alt: "Microsoft’s Project Planner rebuilt in Univer Sheets",
-      caption:
-        "We rebuilt this planner in **Univer Sheets** with code, because the free version can’t open the original file. The colored bars are only cell colors, so they won’t move if you change a date.",
+      src: "/store-preview/guides/google-sheets/class-data-univer.webp",
+      alt: "Google’s sample class list in Univer Sheets",
+      caption: "Google’s sample class list in **Univer Sheets**.",
+      credit: {
+        text: "Google’s sample sheet",
+        href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
+      },
       width: 1600,
       height: 1000,
     },
@@ -178,7 +181,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
+    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. We used code to put the data into Univer Sheets for the pictures on this page. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -187,7 +190,7 @@ export const univer: AppGuide = {
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** With the free version, you couldn’t open the workbook a colleague emails you. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback:
-    "User feedback isn’t graded yet. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
+    "Univer Sheets doesn’t have a user feedback grade. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
   method: [
     [
       "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing.",

@@ -262,11 +262,9 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
-    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
+    // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
-        photo ? undefined : "No overall grade yet. Compositor needs",
-      );
+      expect(output).not.toContain("No overall grade");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
@@ -276,22 +274,17 @@ it.each(reviews)(
     expect(html.includes("Save a layered PSD")).toBe(photo);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: Compositor ran two of the four graded tasks, so it has no
-    // performance grade and therefore no overall grade.
-    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
-      photo ? ["78.8", "83.0"] : [undefined, undefined],
+    // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
+    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
+    // oracle-change: The timings stay, but no page shows a speed grade for now.
+    expect(values[2]).toBeNull();
+    // The names run in the trial’s order, not the review’s.
+    const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
+    expect(legend).toMatch(
+      photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/,
     );
-    // The bars run in the trial’s order, not the review’s.
-    const bars = html
-      .split('id="performance"')[1]
-      ?.split("<details")[0]
-      ?.replace(/<[^>]+>/g, "");
-    expect(bars).toMatch(
-      photo
-        ? /PhotoshopA97\.9PhotoCraftB83/
-        : /PhotoshopA97\.9CompositorNot yet graded/,
-    );
+    expect(speed).not.toMatch(/Not yet graded|97\.9/);
+    expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);
     const trial = report.trials[0];
     assert(trial);
@@ -345,6 +338,7 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       const guide =
         {
           dbeaver: "tableplus",
+          filmcraft: "final-cut-pro",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",

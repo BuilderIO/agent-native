@@ -24,7 +24,6 @@ export const audacity: AppGuide = {
       alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
       caption:
         "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      source: "https://incompetech.com/music/royalty-free/faq.html",
     },
   ],
   verdict: {

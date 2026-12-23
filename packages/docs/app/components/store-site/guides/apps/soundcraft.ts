@@ -28,12 +28,6 @@ export const soundcraft: AppGuide = {
       caption:
         "The episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show.",
     },
-    {
-      src: "/store-preview/guides/audition/soundcraft-long-recording-cut.webp",
-      alt: "A long recording that stops at 93 minutes, well before a marker showing where it should end",
-      caption:
-        "A recording of 1 hour 55 minutes after SoundCraft imported it. The last 22 minutes are missing.",
-    },
   ],
   headline: "Can SoundCraft replace Audition?",
   body: "**For mixing a podcast with music, yes, if you check your work.** SoundCraft is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
@@ -146,6 +140,7 @@ export const soundcraft: AppGuide = {
     ],
     bad: [
       "**Check that long recordings are all there.** In version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. It happens when a long file’s sample rate doesn’t match the session’s. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
+      "**A mono voice comes out in stereo, with each side 3 dB lower.** On Linux, Bounce Mix in version 0.21.0 did this to all 20 of our mono field recordings, so check the level before you send a file on. To keep a recording mono at its original level, select the clips you want, press Cmd+Shift+K on Mac or Ctrl+Shift+K on Windows and Linux, and choose a folder. You’ll get a separate WAV for each clip, without anything you did in the mixer. If you need the mixer, raise the voice’s track by 3 dB. The file will still be stereo.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
     ],

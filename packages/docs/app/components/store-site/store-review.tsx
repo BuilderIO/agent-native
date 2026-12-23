@@ -58,7 +58,6 @@ export function StoreReview({
   grid,
   trials,
   feedback,
-  speeds,
   highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
@@ -125,7 +124,16 @@ export function StoreReview({
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
-    appGrades(app, review.name, score, fieldwork, "reports-" + app.id),
+    appGrades(
+      app,
+      review.name,
+      score,
+      fieldwork,
+      // An app nobody has reviewed yet has no reports to jump to.
+      reports.some(({ id }) => id === "reports-" + app.id)
+        ? "reports-" + app.id
+        : "scoring",
+    ),
     originalGrades(
       original.name,
       original.name,
@@ -261,12 +269,7 @@ export function StoreReview({
             <FileCompatibility {...compatibility} />
           )}
           {timings && (
-            <EditorPerformance
-              {...timings}
-              extras={extras}
-              slug={review.id}
-              speeds={speeds}
-            />
+            <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (

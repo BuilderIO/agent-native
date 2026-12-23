@@ -20,9 +20,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   audition:
     "Audacity suits recording and cleaning up speech. SoundCraft suits mixing narration with music. Keep Audition if you rely on your usual plug-ins.",
   autocad:
-    "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which the CADCraft version in our store can’t open or save.",
+    "Use DXF for LibreCAD and QCAD Community. Try CADCraft for personal 2D plans and PDFs. Keep AutoCAD if clients need editable DWGs.",
   capcut:
-    "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
+    "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
     "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
   "claude-code":
@@ -42,7 +42,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   figma:
     "FigCraft suits one person designing screens and clickable prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team edits together.",
   "final-cut-pro":
-    "FilmCraft suits videos you edit and finish yourself. Keep Final Cut Pro if another editor needs your project or you want automatic captions.",
+    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
@@ -63,7 +63,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "DesignCraft suits new layouts you finish yourself and send as a PDF. Keep InDesign if the next designer needs an editable INDD file.",
   lightroom:
     "LightCraft suits sorting and editing RAW photos on one computer. Keep Lightroom if you also edit on your phone or rely on a Classic catalog.",
-  loom: "Agent-Native Clips suits people who want recordings, meetings and voice notes in one place. Keep Loom if you’d rather not connect storage to share a link.",
+  loom: "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay to trim. Keep Loom if you record on your phone or don’t want to set up storage.",
   lucidchart:
     "Excalidraw suits quick sketches, Mermaid suits diagrams in your docs and drawDB suits databases. Keep Lucidchart for shared, formal diagrams or Visio files.",
   manus:
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft keeps notes as files on your computer and opens OneNote notebooks. AFFiNE suits a fresh start. Keep OneNote for handwriting or notes on your phone.",
   outlook:
-    "The MailCraft version in our store is a demo with sample mail, so you can look around before you decide. Keep Outlook to send and receive real mail.",
+    "MailCraft suits people who miss classic Outlook or have an old .pst file to open. Keep Outlook if you book meeting rooms or do your mail on an iPhone.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -92,7 +92,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   sibelius:
     "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
   solidworks:
-    "SolidCraft suits designing your own parts and sharing them as STEP or STL. Keep SolidWorks for existing assemblies, which SolidCraft can’t open.",
+    "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
     "MaterialCraft suits a surface with a fixed look, made on a Mac. Keep Substance Designer if other artists need SBSAR files with controls they can adjust.",
   "substance-3d-painter":

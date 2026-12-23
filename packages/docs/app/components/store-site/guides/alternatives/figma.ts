@@ -12,6 +12,8 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   lead: "Years of work can sit in one Figma account: the button library, the checkout flow, the screens a client signed off last spring. FigCraft and OpenPencil open Figma files for free, and Agent-Native Design turns them into web pages. Could you move that work across and carry on, and would the people you share it with notice?",
+  overview:
+    "Figma, FigCraft and OpenPencil put layers on the left and settings on the right. FigCraft keeps files on your computer, and OpenPencil can save a design in Figma’s own format. **In Agent-Native Design, which we make, our documentation shows how to describe a screen and have an AI agent build it as a web page.**",
   original: {
     intro:
       "Figma is the design app most teams already use, built around **one live file that everyone can open at once**.",
@@ -26,7 +28,7 @@ export const figmaAlternatives: AlternativesGuide = {
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
-          license: "CC BY 4.0",
+          license: "https://creativecommons.org/licenses/by/4.0/",
         },
       },
       {
@@ -39,7 +41,7 @@ export const figmaAlternatives: AlternativesGuide = {
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
-          license: "CC BY 4.0",
+          license: "https://creativecommons.org/licenses/by/4.0/",
         },
       },
       {
@@ -52,7 +54,7 @@ export const figmaAlternatives: AlternativesGuide = {
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
-          license: "CC BY 4.0",
+          license: "https://creativecommons.org/licenses/by/4.0/",
         },
       },
     ],
@@ -125,11 +127,11 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1200,
           alt: "Three food app screens open in FigCraft, with layers on the left and styles on the right",
           caption:
-            "FigCraft’s web version opened this food app with its photos and layers in place.",
+            "A food app in FigCraft’s web version, with layers on the left and styles on the right.",
           credit: {
             text: "Social Food App by Daniyal Ahmadi for Tuts+",
             href: food,
-            license: "BSD 2-Clause",
+            license: "https://spdx.org/licenses/BSD-2-Clause.html",
           },
         },
         {
@@ -142,7 +144,7 @@ export const figmaAlternatives: AlternativesGuide = {
           credit: {
             text: "Social Food App by Daniyal Ahmadi for Tuts+",
             href: food,
-            license: "BSD 2-Clause",
+            license: "https://spdx.org/licenses/BSD-2-Clause.html",
           },
         },
         {
@@ -155,7 +157,7 @@ export const figmaAlternatives: AlternativesGuide = {
           credit: {
             text: "Social Food App by Daniyal Ahmadi for Tuts+",
             href: food,
-            license: "BSD 2-Clause",
+            license: "https://spdx.org/licenses/BSD-2-Clause.html",
           },
         },
         {
@@ -168,7 +170,7 @@ export const figmaAlternatives: AlternativesGuide = {
           credit: {
             text: "IT-Wallet by Designers Italia",
             href: wallet,
-            license: "CC BY 4.0",
+            license: "https://creativecommons.org/licenses/by/4.0/",
           },
         },
         {
@@ -181,7 +183,7 @@ export const figmaAlternatives: AlternativesGuide = {
           credit: {
             text: "FlickClean by Olivier Lüthy",
             href: flick,
-            license: "MIT",
+            license: "https://spdx.org/licenses/MIT.html",
           },
         },
       ],
@@ -261,11 +263,11 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1800,
           alt: "Ten app store panels for a photo cleaner open in OpenPencil, with pages and layers on the left",
           caption:
-            "OpenPencil’s Mac app opened this recent Figma file with its photos in place. Look closely, though: “March” on the fourth iPhone screen came out as a white smudge.",
+            "App store panels for a photo cleaner in OpenPencil’s Mac app, with pages and layers on the left.",
           credit: {
             text: "FlickClean by Olivier Lüthy",
             href: flick,
-            license: "MIT",
+            license: "https://spdx.org/licenses/MIT.html",
           },
         },
         {
@@ -274,11 +276,11 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1800,
           alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
           caption:
-            "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides. The yellow bar says five font faces are missing or were swapped for others.",
+            "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides.",
           credit: {
             text: "IT-Wallet by Designers Italia",
             href: wallet,
-            license: "CC BY 4.0",
+            license: "https://creativecommons.org/licenses/by/4.0/",
           },
         },
       ],
@@ -418,7 +420,7 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. OpenPencil can also show layout columns as stripes in the pictures you export. We tested 0.18.0, and its makers say the 0.19.0 beta fixes that. We haven’t checked the beta. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
+    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. Newer files can have small flaws too: in one, OpenPencil’s Mac app kept the photos but showed the word “March” as a white smudge. In another, it warned that some fonts were missing or had been replaced. OpenPencil can also show layout columns as stripes in the pictures you export. We tested 0.18.0, and its makers say the 0.19.0 beta fixes that. We haven’t checked the beta. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",
@@ -428,13 +430,17 @@ export const figmaAlternatives: AlternativesGuide = {
     {
       text: "IT-Wallet by Designers Italia",
       href: wallet,
-      license: "CC BY 4.0",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
     {
       text: "Social Food App by Daniyal Ahmadi for Tuts+, with photos from Unsplash",
       href: food,
-      license: "BSD 2-Clause",
+      license: "https://spdx.org/licenses/BSD-2-Clause.html",
     },
-    { text: "FlickClean by Olivier Lüthy", href: flick, license: "MIT" },
+    {
+      text: "FlickClean by Olivier Lüthy",
+      href: flick,
+      license: "https://spdx.org/licenses/MIT.html",
+    },
   ],
 };

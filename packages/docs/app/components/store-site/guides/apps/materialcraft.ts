@@ -55,7 +55,7 @@ export const materialcraft: AppGuide = {
       src: "/store-preview/guides/materialcraft/painted-wood-materialcraft.webp",
       alt: "A painted wood project made in Designer, open in MaterialCraft with all its blocks connected",
       caption:
-        "A painted wood project made in Designer, open in MaterialCraft. Every block and connection came across. The 3D preview is paler than Designer’s.",
+        "A painted wood project made in Designer, open in MaterialCraft.",
       source:
         "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
     },
@@ -73,7 +73,7 @@ export const materialcraft: AppGuide = {
       src: "/store-preview/guides/materialcraft/export-materialcraft.webp",
       alt: "MaterialCraft’s Export window with Raw chosen for the first image",
       caption:
-        "MaterialCraft’s Export window. Choosing Raw for the base color is what brings this Designer project’s colors back.",
+        "MaterialCraft’s Export window, where you choose a color space for each image.",
       source:
         "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
     },
