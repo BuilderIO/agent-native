@@ -204,6 +204,10 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
     "agentChat.errorMessages.credentialStoreLookupFailed",
   ],
   [
+    LLM_MISSING_CREDENTIALS_MESSAGE,
+    "agentChat.errorMessages.noProviderConnected",
+  ],
+  [
     "No LLM provider is connected. Open this app's Manage agent > LLM, then use Builder.io or add a provider key.",
     "agentChat.errorMessages.noProviderConnected",
   ],

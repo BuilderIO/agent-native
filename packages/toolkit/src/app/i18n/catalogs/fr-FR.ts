@@ -1540,7 +1540,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "Le fournisseur du modèle n’a pas pu lire cette pièce jointe. Pour les images, utilisez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent. S’il s’agit d’une URL, vérifiez qu’elle est accessible publiquement et qu’elle n’a pas expiré, puis joignez-la à nouveau.",
   "errorMessages.noProviderConnected":
-    "Aucun fournisseur LLM n’est connecté. Ouvrez Paramètres > Agent > Fournisseurs IA, puis connectez Builder.io ou ajoutez une clé de fournisseur.",
+    "Aucun fournisseur LLM n’est connecté. Ouvrez Paramètres > Agent > Modèle, puis connectez Builder.io ou ajoutez une clé de fournisseur.",
   "errorMessages.openBuilderSpaceSettings":
     "Ouvrir les paramètres de l’espace Builder",
   "errorMessages.providerAuthentication":

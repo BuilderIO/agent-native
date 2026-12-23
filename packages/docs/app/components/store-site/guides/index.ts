@@ -47,6 +47,12 @@ export function reviewFor(id: string | undefined) {
   return reviews.find((review) => review.id === id);
 }
 
+/** A review without a window has no picture we may show, from the Store either. */
+export function withoutPictures(id: string) {
+  const review = reviewFor(id);
+  return review !== undefined && !review.window;
+}
+
 export function originalGuide(slug: string | undefined) {
   return originals.find((original) => original.slug === slug);
 }

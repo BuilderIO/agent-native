@@ -142,8 +142,9 @@ async function fetchTranscript(
   recordingId: string,
   editsJson: string | null,
   durationMs: number,
+  ownerEmail: string,
 ) {
-  if (viewerCuts(editsJson) === "invalid") return null;
+  if (viewerCuts(editsJson, ownerEmail) === "invalid") return null;
   const db = getDb();
   const [t] = await db
     .select()
@@ -581,6 +582,7 @@ async function addRecordingContext(
               ? null
               : row.editsJson,
             row.durationMs,
+            row.ownerEmail,
           ),
       passwordProtected
         ? null

@@ -291,12 +291,6 @@ const questions: Partial<Record<string, Question[]>> = {
       "#template-test",
     ],
     [
-      "Is PhotoCraft faster than Photoshop?",
-      "**Not overall.** The two feel much the same when you open or save a large PSD, or blur a 4K image. Exporting a PNG takes about 1.9 times as long in PhotoCraft.",
-      "Compare the timings",
-      "#performance",
-    ],
-    [
       "Can I keep using my Photoshop plug-ins?",
       "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching.",
       "Compare the tools",

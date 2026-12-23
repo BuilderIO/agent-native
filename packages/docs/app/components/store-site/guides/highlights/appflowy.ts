@@ -6,14 +6,14 @@ import type { ReviewQuote } from "../types";
 export const appflowyHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "The app is good in the sense that it has lots of notion-like features and can work offline.",
+    text: "Good for making plans, todo lists, orginize project and so on.",
     source: "Linux app store, 2024",
-    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#621694",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#616803",
   },
   {
     kind: "bad",
-    text: "One particular issue I have is the sync function. It is just very unreliable when you add and edit notes from different devices.",
-    source: "Linux app store, 2024",
-    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#629858",
+    text: "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem.",
+    source: "Linux app store, 2026",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#675981",
   },
 ];
