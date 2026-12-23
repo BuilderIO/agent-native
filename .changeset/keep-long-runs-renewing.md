@@ -1,4 +1,5 @@
 ---
+"@agent-native/agentkit": patch
 "@agent-native/core": patch
 "@agent-native/toolkit": patch
 ---

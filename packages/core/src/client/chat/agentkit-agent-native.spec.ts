@@ -5020,6 +5020,53 @@ describe("createAgentNativeAgentKitTransport", () => {
       await transport.dispose();
     });
 
+    it("retains only the lease-loss start message across terminal history compaction", async () => {
+      const threadId = "thread-lease-successor";
+      const transport = threadServer({}, threadId);
+      const at = "2026-10-01T00:00:00.000Z";
+      const source = "x-agent-native.startMessageId";
+      const events: AgentEvent[] = [
+        "source",
+        "data:image/png;base64,unsafe",
+        "other",
+      ].map((id, index) => ({
+        id: "event-" + index,
+        threadId,
+        runId: "run-" + index,
+        sequence: 1,
+        occurredAt: at,
+        type: "run.failed",
+        error: {
+          code: index === 2 ? "run_failed" : "aborted_execution_lease_lost",
+          message: "Run interrupted.",
+          retryable: false,
+        },
+        metadata: { [source]: id, extra: "private-pixels" },
+      }));
+      try {
+        await transport.persistThreadSnapshot?.({
+          threadId,
+          snapshot: {
+            id: threadId,
+            createdAt: at,
+            updatedAt: at,
+            messages: [],
+            events,
+          },
+        });
+        const reloaded = await transport.getThreadSnapshot?.({ threadId });
+        expect(reloaded?.events?.map((event) => event.metadata)).toEqual([
+          { [source]: "source" },
+          undefined,
+          undefined,
+        ]);
+        expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+        expect(JSON.stringify(reloaded)).not.toContain("base64,unsafe");
+      } finally {
+        await transport.dispose();
+      }
+    });
+
     it("retains the submitted run and missing-image marker across reload without inline data", async () => {
       const threadId = "thread-lease-missing";
       const transport = threadServer({}, threadId);

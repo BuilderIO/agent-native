@@ -314,17 +314,55 @@ export function leaseLossContinuationFiles(
   )
     return undefined;
 
+  // A successor shares the original message, whose submittedRunId remains
+  // the first run. Only the adapter's terminal association can link it to a
+  // later run. Never select the most recent user message by position.
+  const failures = thread.events.filter(
+    (event) =>
+      event.threadId === thread.id &&
+      event.runId === runId &&
+      event.type === "run.failed" &&
+      event.error.code === "aborted_execution_lease_lost",
+  );
+  if (failures.length > 1) return undefined;
+  const source = failures.at(0)?.metadata?.["x-agent-native.startMessageId"];
+  if (source != null && (typeof source !== "string" || !source.trim()))
+    return undefined;
   const prompts = thread.messages.filter((message) => {
+    if (message.role !== "user") return false;
     const custom = metadataRecord(message.metadata?.custom);
     return (
-      message.role === "user" &&
-      custom?.agentNativeRunNotStarted !== true &&
-      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId
+      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId ||
+      (typeof source === "string" &&
+        (message.id === source || custom?.agentKitMessageId === source))
     );
   });
   const prompt = prompts.at(0);
   if (!prompt || prompts.length !== 1) return undefined;
   const custom = metadataRecord(prompt.metadata?.custom);
+  if (custom?.agentNativeRunNotStarted === true) return undefined;
+  if (
+    typeof source === "string" &&
+    prompt.id !== source &&
+    custom?.agentKitMessageId !== source
+  )
+    return undefined;
+  const submitted = custom?.submittedRunId ?? custom?.submittedTurnId;
+  if (submitted !== runId) {
+    if (
+      typeof submitted !== "string" ||
+      !runs.some((run) => run.id === submitted) ||
+      thread.messages
+        .slice(thread.messages.indexOf(prompt) + 1)
+        .some(
+          (message) =>
+            message.role === "user" &&
+            metadataRecord(message.metadata?.custom)
+              ?.agentNativeRunNotStarted !== true,
+        )
+    )
+      return undefined;
+  }
   if (custom?.agentNativeRetryAttachmentsUnavailable === true) return undefined;
 
   const files: FilePart[] = [];

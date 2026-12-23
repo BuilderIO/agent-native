@@ -7735,6 +7735,49 @@ describe("createAgentKitProtocolAdapter", () => {
       expect(events.map((event) => event.type)).toContain("run.completed");
     });
 
+    it("binds a successor lease loss to the server's original prompt", async () => {
+      const { runtime, continueTurn } = stoppedRunRuntime({
+        status: "aborted",
+        runId: "run-original",
+        turnId: "turn-1",
+        startMessageId: "source",
+        terminalReason: "aborted:execution_lease_lost",
+      });
+      continueTurn.mockImplementationOnce(async () => ({
+        id: "turn-1",
+        runId: "run-successor",
+        sessionId: "thread-1",
+        events: (async function* (): AsyncIterable<AgentChatRuntimeEvent> {
+          yield {
+            type: "error",
+            code: "aborted_execution_lease_lost",
+            error: "Stopped.",
+            recoverable: false,
+          };
+        })(),
+      }));
+      const transport = createAgentKitProtocolAdapter(runtime);
+      try {
+        const { runId } = await transport.continueRun!({
+          threadId: "thread-1",
+          runId: "run-original",
+        });
+        const events = await drain(
+          transport.subscribeToRun({ threadId: "thread-1", runId }),
+        );
+        expect(
+          events.find((event) => event.type === "run.failed"),
+        ).toMatchObject({
+          runId: "run-successor",
+          metadata: { "x-agent-native.startMessageId": "source" },
+          error: { code: "aborted_execution_lease_lost", retryable: false },
+        });
+        expect(continueTurn).toHaveBeenCalledOnce();
+      } finally {
+        await transport.dispose();
+      }
+    });
+
     it("closes a continued turn when protocol run indexing rejects it", async () => {
       let releaseInitialStream!: () => void;
       const initialStreamGate = new Promise<void>((resolve) => {

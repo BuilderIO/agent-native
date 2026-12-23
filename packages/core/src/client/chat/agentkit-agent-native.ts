@@ -2353,6 +2353,19 @@ function restoredHistoryEvent(value: unknown, path: string): unknown {
 const MAX_PERSISTED_EVENT_OMISSION_RANGE = 256;
 const MAX_PERSISTED_EVENT_PREFIX_RANGES = 4_096;
 
+function selectionValue(candidate: unknown): string | undefined {
+  if (
+    typeof candidate !== "string" ||
+    candidate.length === 0 ||
+    candidate.length > 256 ||
+    /[\u0000-\u001f]/.test(candidate) ||
+    /^data:/i.test(candidate.trim())
+  ) {
+    return undefined;
+  }
+  return candidate;
+}
+
 function persistedHistoryEvents(events: AgentEvent[] = []): AgentEvent[] {
   const persisted: AgentEvent[] = [];
   const seenRuns = new Set<string>();
@@ -2425,7 +2438,16 @@ function persistedHistoryEvents(events: AgentEvent[] = []): AgentEvent[] {
       continue;
     }
     if (event.type === "run.failed") {
+      // A successor still answers the initiating message. Retain only the
+      // adapter's bounded message ID, never arbitrary terminal metadata.
+      const source =
+        event.error.code === EXECUTION_LEASE_LOST_ERROR.code
+          ? selectionValue(event.metadata?.["x-agent-native.startMessageId"])
+          : undefined;
       persisted.push({
+        ...(source
+          ? { metadata: { "x-agent-native.startMessageId": source } }
+          : {}),
         ...base(),
         type: event.type,
         error: persistedError(event.error),
@@ -2771,18 +2793,6 @@ function persistedMessageMetadata(
   const retryRequestAttachments = persistedRetryRequestAttachments(
     custom?.agentNativeRetryRequestAttachments,
   );
-  const selectionValue = (candidate: unknown): string | undefined => {
-    if (
-      typeof candidate !== "string" ||
-      candidate.length === 0 ||
-      candidate.length > 256 ||
-      /[\u0000-\u001f]/.test(candidate) ||
-      /^data:/i.test(candidate.trim())
-    ) {
-      return undefined;
-    }
-    return candidate;
-  };
   const submittedRunId = selectionValue(custom?.submittedRunId);
   const submittedTurnId = selectionValue(custom?.submittedTurnId);
   const requestImages = custom?.agentNativeRetryRequestAttachments;
