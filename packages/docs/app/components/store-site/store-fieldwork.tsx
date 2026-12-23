@@ -24,6 +24,11 @@ export type Trial = {
       task: string;
       ms: number[];
       attempts?: number;
+      /**
+       * The round each time is from. A repeat takes the number of the round it
+       * replaced. A speed grade needs this for every task.
+       */
+      rounds?: number[];
       /** How many repeated actions each time adds up. One unless it says eight. */
       actions?: 1 | 8;
     }[];
@@ -73,29 +78,31 @@ type Measurement = Trial["runs"][number]["tasks"][number];
 /** A wait shorter than this, in every app, is too quick to show or grade. */
 const quickMs = 1000;
 
-/** How many rounds the longest series has, so each can be left out in turn. */
-const roundCount = (series: readonly number[][]) =>
-  Math.max(0, ...series.map((ms) => ms.length));
-/** The same series without one round. A median needs two, so shorter ones stay. */
-const withoutRound = (series: readonly number[][], left: number) =>
-  series.map((ms) =>
-    ms.length < 3 ? ms : ms.filter((_, round) => round !== left),
-  );
+type Series = Pick<Measurement, "ms" | "rounds">;
+/** Without numbers, the times are in the order of their rounds. */
+const roundsOf = ({ ms, rounds }: Series) => rounds ?? ms.map((_, i) => i + 1);
+const everyRound = (series: readonly Series[]) => [
+  ...new Set(series.flatMap(roundsOf)),
+];
+/** Each app’s median without one round. It needs two times, so shorter ones stay. */
+const mediansWithout = (series: readonly Series[], left?: number) =>
+  series.map((item) => {
+    const rounds = roundsOf(item);
+    return medianMs(
+      left === undefined || item.ms.length < 3
+        ? item.ms
+        : item.ms.filter((_, i) => rounds.at(i) !== left),
+    );
+  });
 
 /** The extra wait an app gets full credit for, for each action. */
 const allowanceMs = 100;
 
 /** Whether a task takes at least one app a second, whichever round we leave out. */
-function slowEnough(series: readonly number[][]) {
-  const reaches = (rounds: readonly number[][]) =>
-    rounds.some((ms) => medianMs(ms) >= quickMs);
-  return (
-    reaches(series) &&
-    Array.from({ length: roundCount(series) }).every((_, left) =>
-      reaches(withoutRound(series, left)),
-    )
+const slowEnough = (series: readonly Series[]) =>
+  [undefined, ...everyRound(series)].every((left) =>
+    mediansWithout(series, left).some((ms) => ms >= quickMs),
   );
-}
 
 /**
  * Leaves out the tasks that take every app less than a second, or that would if
@@ -107,11 +114,7 @@ export function withoutQuickTasks(trial: Trial): Trial | undefined {
   const all = trial.runs.flatMap(({ tasks }) => tasks.filter(validSeries));
   const runs = trial.runs.flatMap((run) => {
     const tasks = run.tasks.filter(({ task }) =>
-      slowEnough(
-        all
-          .filter((entry) => entry.task.trim() === task.trim())
-          .map(({ ms }) => ms),
-      ),
+      slowEnough(all.filter((entry) => entry.task.trim() === task.trim())),
     );
     return tasks.length ? [{ ...run, tasks }] : [];
   });
@@ -119,7 +122,7 @@ export function withoutQuickTasks(trial: Trial): Trial | undefined {
 }
 
 /** The valid rounds of every task that all the named apps ran. */
-function matchedRounds(names: readonly string[], trial: Trial) {
+function matchedSeries(names: readonly string[], trial: Trial) {
   if (names.length < 2 || new Set(names).size !== names.length) return [];
   const tasks = names.map((name) => {
     const runs = trial.runs.filter((run) => run.app === name);
@@ -127,7 +130,7 @@ function matchedRounds(names: readonly string[], trial: Trial) {
   });
   return (tasks[0] ?? []).flatMap(({ task, actions = 1 }) => {
     if (!task.trim()) return [];
-    const rounds = tasks.flatMap((list) => {
+    const series = tasks.flatMap((list) => {
       const matches = list?.filter(
         (entry) => entry.task.trim() === task.trim(),
       );
@@ -136,17 +139,17 @@ function matchedRounds(names: readonly string[], trial: Trial) {
         entry.ms.length >= 3 &&
         validSeries(entry) &&
         (entry.actions ?? 1) === actions
-        ? [entry.ms]
+        ? [entry]
         : [];
     });
-    return rounds.length === names.length ? [{ task, actions, rounds }] : [];
+    return series.length === names.length ? [{ task, actions, series }] : [];
   });
 }
 
 export function matchedTasks(names: readonly string[], trial: Trial) {
-  return matchedRounds(names, trial).map(({ task, rounds }) => ({
+  return matchedSeries(names, trial).map(({ task, series }) => ({
     task,
-    values: rounds.map(medianMs),
+    values: mediansWithout(series),
   }));
 }
 
@@ -164,10 +167,10 @@ export function gradedTasks(
       );
       const slow = withoutQuickTasks(item);
       return slow
-        ? matchedRounds(apps, slow).map((row) => ({
+        ? matchedSeries(apps, slow).map((row) => ({
             ...row,
             names: apps,
-            values: row.rounds.map(medianMs),
+            values: mediansWithout(row.series),
           }))
         : [];
     },
@@ -217,6 +220,22 @@ export function speedRatios(
 // Drops the last few digits, so a score of exactly 88 isn’t 87.99999999999999.
 const scoreFor = (ratio: number) => Number((100 / ratio).toFixed(11));
 
+/**
+ * Leaving out a round means the same round for every app, so a graded task has
+ * to say which round each time is from. We never guess.
+ */
+function checkRounds(rows: ReturnType<typeof gradedTasks>) {
+  for (const { task, series } of rows) {
+    const [first, ...others] = series.map(({ ms, rounds = [] }) => {
+      if (rounds.length !== ms.length || new Set(rounds).size !== ms.length)
+        throw new Error("Missing round numbers: " + task);
+      return rounds.toSorted((a, b) => a - b).join();
+    });
+    if (others.some((rounds) => rounds !== first))
+      throw new Error("Apps ran different rounds: " + task);
+  }
+}
+
 /** Points either side of a letter’s cutoff where we check every round’s effect. */
 const closeCall = 2;
 
@@ -229,6 +248,7 @@ export type SpeedScore = {
 /**
  * Each app’s speed score. Near a cutoff, we work it out again without each round
  * in turn, for every app and task at once. The tasks themselves stay the same.
+ * An app that skipped a graded task gets no score, and the others keep the task.
  */
 export function speedScores(
   names: readonly string[],
@@ -237,16 +257,15 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   const rows = gradedTasks(names, trial, extras);
-  const checks = Array.from(
-    { length: roundCount(rows.flatMap(({ rounds }) => rounds)) },
-    (_, left) =>
-      ratiosFor(
-        names,
-        rows.map((row) => ({
-          ...row,
-          values: withoutRound(row.rounds, left).map(medianMs),
-        })),
-      ),
+  checkRounds(rows);
+  const checks = everyRound(rows.flatMap(({ series }) => series)).map((left) =>
+    ratiosFor(
+      names,
+      rows.map((row) => ({
+        ...row,
+        values: mediansWithout(row.series, left),
+      })),
+    ),
   );
   return ratiosFor(names, rows).map((ratio, i) => {
     if (ratio === null) return null;

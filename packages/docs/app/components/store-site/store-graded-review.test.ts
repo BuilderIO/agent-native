@@ -25,6 +25,7 @@ const trial: Trial = {
     tasks: ["Open", "Sort", "Save"].map((task) => ({
       task,
       ms: [ms, ms, ms],
+      rounds: [1, 2, 3],
     })),
   })),
 };

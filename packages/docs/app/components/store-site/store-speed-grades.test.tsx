@@ -14,6 +14,8 @@ import { gradeText } from "./store-scoring";
 
 type Rounds = readonly number[];
 type Job = {
+  /** Which rounds the times are from. In order from the first, if it’s not here. */
+  rounds?: number[];
   /** Seconds. One number stands for three steady rounds. */
   times: Partial<Record<string, number | Rounds>>;
   actions?: 1 | 8;
@@ -31,7 +33,7 @@ function trialOf(jobs: readonly Job[]): Trial {
     images: [],
     runs: apps.map((app) => ({
       app,
-      tasks: jobs.flatMap(({ times, actions }, i) => {
+      tasks: jobs.flatMap(({ times, actions, rounds: from }, i) => {
         const time = times[app];
         return time === undefined
           ? []
@@ -39,6 +41,7 @@ function trialOf(jobs: readonly Job[]): Trial {
               {
                 task: "Job " + i,
                 ms: rounds(time),
+                rounds: from ?? rounds(time).map((_, n) => n + 1),
                 ...(actions && { actions }),
               },
             ];
@@ -202,6 +205,66 @@ it("calls a grade borderline when leaving out one round changes its letter", () 
     ((1.23 / 1.1) ** 2 * (1.3 / 1.1)) ** (1 / 4),
     10,
   );
+});
+
+it("leaves out the round a repeat replaced, for every app and job", () => {
+  const steady = pair(1, 1.23);
+  const jobs = (from: number[]) =>
+    trialOf([
+      pair(1, [1.2, 1.23, 1.25]),
+      { ...pair(1, [1.25, 1.2, 1.23]), rounds: from },
+      steady,
+    ]);
+  // The second job’s times came in as rounds 3, 1 and 2, so they match the first job’s.
+  const slow = (score: number) => ({ score: expect.closeTo(score, 2) });
+  const matched = speedScores(names, jobs([3, 1, 2]))[1];
+  const unmatched = speedScores(names, jobs([1, 2, 3]))[1];
+  expect(matched).toMatchObject(slow(89.43));
+  expect(matched?.range).toEqual([
+    expect.closeTo(100 / ((1.24 / 1.1) ** 2 * (1.23 / 1.1)) ** (1 / 3), 2),
+    expect.closeTo(100 / ((1.215 / 1.1) ** 2 * (1.23 / 1.1)) ** (1 / 3), 2),
+  ]);
+  expect(unmatched?.range).not.toEqual(matched?.range);
+});
+
+it("fails instead of guessing which round a time is from", () => {
+  const job = pair(1, 2);
+  const score = (rounds: number[]) => () =>
+    speedScores(names, trialOf([job, job, { ...job, rounds }]));
+  expect(score([1, 2, 5])).not.toThrow();
+  for (const unclear of [[], [1, 2], [1, 2, 2]])
+    expect(score(unclear)).toThrow("Missing round numbers: Job 2");
+  const trial = three(job);
+  const mixed = {
+    ...trial,
+    runs: trial.runs.map((run) => ({
+      ...run,
+      tasks: run.tasks.map((task) =>
+        run.app === "Slow" ? { ...task, rounds: [1, 2, 4] } : task,
+      ),
+    })),
+  };
+  expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
+});
+
+it("gives an app that skipped a graded job no grade, and keeps the job", () => {
+  const all = [...names, "Third"];
+  const job = { times: { Fast: 1, Slow: 2.2, Third: 1 } };
+  const extra = { ...trialOf([pair(1, 4.4)]), graded: true };
+  const trial = three(job);
+  const last = {
+    ...extra,
+    runs: extra.runs.map((run) => ({
+      ...run,
+      tasks: run.tasks.map((task) => ({ ...task, task: "Extra" })),
+    })),
+  };
+  expect(gradedTasks(all, trial, [last])).toHaveLength(4);
+  expect(speedScores(all, trial, [last])).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(100 / (2 ** 3 * 4) ** (1 / 4), 5) },
+    null,
+  ]);
 });
 
 it("shows a borderline grade with its range", () => {

@@ -209,9 +209,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
-  const speeds = speedScores(grid.apps, trial, fieldwork?.additionalTrials);
+  const speeds = speedGraded.has(guide.slug)
+    ? speedScores(grid.apps, trial, fieldwork?.additionalTrials)
+    : [];
   const speed = (index: number) => {
-    const result = speedGraded.has(guide.slug) ? speeds[index] : null;
+    const result = speeds.at(index);
     return {
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),
