@@ -153,12 +153,15 @@ export function resetFfmpegInstance(): void {
 // sample arrives later. Fill audio gaps so concat preserves that silence.
 function intervalFilters(range: KeptRange | null) {
   const sync = "aresample=async=1:first_pts=0:min_hard_comp=0.05";
-  if (!range) return { video: "", audio: sync };
-  const start = range.startMs / 1000;
+  const start = (range?.startMs ?? 0) / 1000;
+  // Show this piece's own opening picture immediately. Preserve the source
+  // timing of every later frame, including when a whole track starts late.
+  const clock = `settb=AVTB,setpts='if(eq(N,0),0,PTS-${start}/TB)'`;
+  if (!range) return { video: clock, audio: sync };
   const end = range.endMs / 1000;
   const bounds = `start=${start}:end=${end}`;
   return {
-    video: `trim=${bounds},settb=AVTB,setpts=PTS-${start}/TB`,
+    video: `trim=${bounds},${clock}`,
     audio: `${sync},apad=whole_dur=${end},atrim=${bounds},asetpts=PTS-${start}/TB`,
   };
 }
@@ -519,7 +522,7 @@ export async function exportConcat(
         const piece = concatInputs.length;
         const { video, audio } = intervalFilters(range);
         filterParts.push(
-          `[${i}:v]${video ? video + "," : ""}scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1[v${piece}]`,
+          `[${i}:v]${video},scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1[v${piece}]`,
         );
         if (includesAudio) {
           filterParts.push(`[${i}:a]${audio}[a${piece}]`);

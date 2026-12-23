@@ -51,85 +51,113 @@ it("joins two trimmed recordings using each source's own video and audio clock",
   expect(graph).toContain("[v0][a0][v1][a1]concat=n=2:v=1:a=1");
 });
 
-it.each(["export", "join", "join late audio", "join late picture"])(
-  "keeps picture and sound on the same clock during %s",
-  async (mode) => {
-    vi.stubGlobal("window", {});
-    const dir = await mkdtemp(join(tmpdir(), "clips-export-sync-"));
-    try {
-      const input = join(dir, "source.mkv");
-      const picture = join(dir, "pixels.gray"),
-        sound = join(dir, "audio.raw");
-      const late = mode.includes("late");
-      const start =
-        mode === "join late picture" ? "eq(n,20)+" : "eq(n,0)+eq(n,20)+";
-      await runFfmpeg([
-        "-f",
-        "lavfi",
-        "-i",
-        "color=gray:s=16x16:r=10:d=8,drawbox=color=white:t=fill:enable='gte(t,3.9)'",
-        "-f",
-        "lavfi",
-        "-i",
-        "aevalsrc=if(gte(t\\,3.9)\\,0.8\\,0):s=8000:d=8",
-        "-vf",
-        `select='${start}eq(n,39)+gte(n,58)'`,
-        ...(mode === "join late audio" ? ["-af", "atrim=start=3.9"] : []),
-        "-fps_mode",
-        "passthrough",
-        "-c:v",
-        "ffv1",
-        "-c:a",
-        "pcm_s16le",
-        input,
-      ]);
-      const cuts = [{ startMs: 1000, endMs: 3000, excluded: true }];
-      const src = { durationMs: 8000, width: 16, height: 16, url: "/src.webm" };
-      if (mode === "export")
-        await exportMp4(
-          { ...src, id: "demo", videoUrl: src.url },
-          JSON.stringify({ trims: cuts }),
-        );
-      else await exportConcat([{ ...src, cuts: late ? [] : cuts }, src]);
-      const call = execute.mock.calls[execute.mock.calls.length - 1];
-      assert.isDefined(call);
-      const [args] = call;
-      const output = join(dir, "encoded.mp4");
-      await runFfmpeg(
-        args.map((arg) =>
-          arg.endsWith(".webm") ? input : arg.endsWith(".mp4") ? output : arg,
-        ),
+it.each([
+  "export",
+  "join",
+  "export opening",
+  "join opening",
+  "join late audio",
+  "join late picture",
+])("keeps picture and sound on the same clock during %s", async (mode) => {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-export-sync-"));
+  try {
+    const input = join(dir, "source.mkv");
+    const picture = join(dir, "pixels.gray"),
+      sound = join(dir, "audio.raw");
+    const opening = mode.includes("opening");
+    const late = mode.includes("late");
+    const start =
+      mode === "join late picture" ? "eq(n,20)+" : "eq(n,0)+eq(n,20)+";
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=gray:s=16x16:r=10:d=8,drawbox=color=black:t=fill:enable='lt(t,3)',drawbox=color=white:t=fill:enable='gte(t,5.8)'",
+      "-f",
+      "lavfi",
+      "-i",
+      "aevalsrc=if(gte(t\\,5.8)\\,0.8\\,0):s=8000:d=8",
+      "-vf",
+      `select='${start}eq(n,39)+gte(n,58)'`,
+      ...(mode === "join late audio" ? ["-af", "atrim=start=3.9"] : []),
+      "-fps_mode",
+      "passthrough",
+      "-c:v",
+      "ffv1",
+      "-c:a",
+      "pcm_s16le",
+      input,
+    ]);
+    const cuts = [{ startMs: opening ? 0 : 1000, endMs: 3000, excluded: true }];
+    const src = { durationMs: 8000, width: 16, height: 16, url: "/src.webm" };
+    if (mode.startsWith("export"))
+      await exportMp4(
+        { ...src, id: "demo", videoUrl: src.url },
+        JSON.stringify({ trims: cuts }),
       );
-      await runFfmpeg([
-        "-i",
-        output,
-        "-vf",
-        "fps=10:start_time=0,scale=1:1",
-        "-pix_fmt",
-        "gray",
-        "-f",
-        "rawvideo",
-        picture,
-        "-f",
-        "s16le",
-        sound,
-      ]);
-      const frames = await readFile(picture),
-        samples = await readFile(sound);
-      const expected = late ? 3.9 : 1.9;
-      const onset = {
-        picture: frames.findIndex((v) => v > 230) / 10,
-        sound:
-          new Int16Array(
-            samples.buffer,
-            samples.byteOffset,
-            samples.length / 2,
-          ).findIndex((v) => Math.abs(v) > 8000) / 8000,
-      };
-      expect(onset.picture).toBe(expected);
-      expect(onset.sound).toBeCloseTo(expected, 2);
-    } finally {
-      await rm(dir, { recursive: true, force: true });
+    else await exportConcat([{ ...src, cuts: late ? [] : cuts }, src]);
+    const call = execute.mock.calls[execute.mock.calls.length - 1];
+    assert.isDefined(call);
+    const [args] = call;
+    const output = join(dir, "encoded.mp4");
+    await runFfmpeg(
+      args.map((arg) =>
+        arg.endsWith(".webm") ? input : arg.endsWith(".mp4") ? output : arg,
+      ),
+    );
+    // Check actual presentation timestamps before sampling. The fps filter
+    // alone could fill a missing opening frame and mask a late start.
+    const first = join(dir, "first.gray");
+    await runFfmpeg([
+      "-copyts",
+      "-i",
+      output,
+      "-vf",
+      "select='eq(n,0)*eq(pts,0)',scale=1:1",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "gray",
+      "-f",
+      "rawvideo",
+      first,
+
+      "-vf",
+      "fps=10:start_time=0,scale=1:1",
+      "-pix_fmt",
+      "gray",
+      "-f",
+      "rawvideo",
+      picture,
+      "-f",
+      "s16le",
+      sound,
+    ]);
+    const frames = await readFile(picture),
+      samples = await readFile(sound);
+    const firstFrame = await readFile(first);
+    expect(firstFrame.length).toBe(1);
+    if (!late) {
+      // The gray picture arrives 900 ms into this piece. Only that first
+      // picture moves forward, leaving the later change on the audio clock.
+      const boundary = opening ? 0 : 10;
+      expect(frames[boundary]).toBeGreaterThan(90);
+      expect(frames[boundary]).toBeLessThan(170);
     }
-  },
-);
+    const expected = late ? 5.8 : opening ? 2.8 : 3.8;
+    const onset = {
+      picture: frames.findIndex((v) => v > 230) / 10,
+      sound:
+        new Int16Array(
+          samples.buffer,
+          samples.byteOffset,
+          samples.length / 2,
+        ).findIndex((v) => Math.abs(v) > 8000) / 8000,
+    };
+    expect(onset.picture).toBe(expected);
+    expect(onset.sound).toBeCloseTo(expected, 2);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
