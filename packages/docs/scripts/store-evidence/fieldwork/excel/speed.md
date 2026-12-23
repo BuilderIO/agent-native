@@ -49,7 +49,7 @@ The delay of each app's commands is already taken off.
 | GridCraft        | Refresh a PivotTable | 1.892    | 1.966    | 1.919    | 1.919  |
 | LibreOffice Calc | Refresh a PivotTable | 0.433    | 0.421    | 0.444    | 0.433  |
 
-Rounds 11 to 14 ran in the afternoon, between 14:10 and 14:31. Round 15 and the rounds for starting up and the PivotTable ran in the evening, between 20:56 and 22:12.
+Rounds 11 to 14 ran in the afternoon, between 14:10 and 14:31. Round 15 and the rounds for starting up and the PivotTable ran in the evening, between 20:56 and 22:12. Every round keeps its real number. When we check a grade by leaving out a round, we leave out that number for every job and app that used it.
 
 ## The time taken off
 
@@ -76,8 +76,8 @@ We changed the rate five times by typing it and five times by script, in turn. A
 ## What we left out
 
 - **Rounds 1 to 10** don't count. Most were too noisy or unfinished. In rounds 9 and 10, a macOS permission message stopped GridCraft from saving, and we dropped both before reading any times.
-- **Starting and opening, and the PivotTable, in rounds 11 to 15** were timed again for all three apps. The old end point also counted Excel's fading scrollbar and macOS notifications.
-- **Starting and opening in round 21, and the PivotTable in rounds 22 and 24,** were left out for all three apps, because background work differed too much between them. We decided that before reading the times.
+- **Starting and opening, and the PivotTable, in rounds 11 to 14** were timed again for all three apps, as a new set numbered 21 to 24. The old end point also counted Excel's fading scrollbar and macOS notifications. Round 15 ran after that new set, and it counts only for the other four jobs.
+- **Starting and opening in round 21, and the PivotTable in rounds 22 and 24,** were left out for all three apps, because background work differed too much between them. We decided that before reading the times. That left only two PivotTable rounds, so we added round 25, which counts for both jobs. Our log doesn't say which round it stands for.
 - **One round of the cell-selection check** was repeated for all three apps, because the screen recorder didn't start for GridCraft.
 
 We planned at least three rounds, and up to five if any app's slowest run was more than 15% above its fastest. That's why round 15 was added.
