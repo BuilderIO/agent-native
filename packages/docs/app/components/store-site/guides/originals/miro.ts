@@ -48,7 +48,7 @@ export const miro: OriginalGuide = {
     },
   ],
   plans:
-    "Miro is free for three editable boards. Starter costs $8 a month per person paid yearly and adds unlimited boards, voting, a timer and guests who can edit without an account. Business costs $20 and adds the largest shape sets. Checked December 2026.",
+    "Miro’s free plan lets you edit three boards. Miro lists voting and a timer on its paid Starter plan.",
   choices: [
     [
       "draw.io",

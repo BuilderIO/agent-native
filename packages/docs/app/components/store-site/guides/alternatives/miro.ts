@@ -57,7 +57,7 @@ export const miroAlternatives: AlternativesGuide = {
       bad: [
         "**An invitation can add to your bill.** On a paid plan, each person who joins your team takes a paid seat, and some people only noticed when the bill came. Ask who’s allowed to invite others before you share a board widely.",
         "**Big boards turn into a maze.** When a dozen people have added notes in every direction, there’s no top or bottom to scan. You zoom out, squint and zoom back in.",
-        "**A bad connection stops you.** Miro says it has no plans to work offline, so don’t count on it for a train ride or a venue with weak Wi-Fi.",
+        "**Visitors can only look on Free.** Miro lists visitor editing from Starter up. Check your plan before inviting clients to add ideas to a board.",
       ],
       quotes: [
         {
@@ -94,21 +94,10 @@ export const miroAlternatives: AlternativesGuide = {
       link: ["Visit Miro", "https://miro.com/"],
       questions: [
         {
-          q: "Will I lose my Miro boards if I stop paying?",
-          a: "No, but most of them will lock. On the free plan you can only edit your team’s three newest boards, and the rest are there to look at. Private boards lock too. Save sharp copies before your plan ends, because free exports are low resolution.",
+          q: "How many Miro boards can I edit for free?",
+          a: "The free plan lets you edit three boards. Save copies of anything you need before changing plans.",
           sources: [
-            [
-              "Miro on leaving a paid plan",
-              "https://help.miro.com/hc/en-us/articles/26543985153298-Downgrade-your-plan-reference",
-            ],
-            [
-              "Miro on locked boards",
-              "https://help.miro.com/hc/en-us/articles/360017731453-The-board-is-locked",
-            ],
-            [
-              "Miro on exporting",
-              "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
-            ],
+            ["Miro’s free plan", "https://miro.com/pricing/?country=US"],
           ],
         },
         {
@@ -311,14 +300,13 @@ export const miroAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I use a Mermaid diagram in Miro?",
-            a: "Yes. Paste the text into Miro and it draws the diagram, even on the free plan. Miro keeps its own layout until you switch the diagram to free-form. Then you can move a flowchart’s shapes, but editing the text no longer updates them.",
+            q: "How can I share a Mermaid diagram as a picture?",
+            a: "Save a PNG or SVG from Mermaid Live Editor. Keep the text too, so you can change the diagram later.",
             sources: [
               [
-                "Miro on Mermaid",
-                "https://help.miro.com/hc/en-us/articles/37794558249234-Create-Mermaid-diagrams",
+                "Mermaid Live Editor’s project page",
+                "https://github.com/mermaid-js/mermaid-live-editor",
               ],
-              ["Miro’s Mermaid page", "https://miro.com/mermaid-diagram/"],
             ],
           },
           {

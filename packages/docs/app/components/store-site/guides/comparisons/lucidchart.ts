@@ -407,8 +407,8 @@ export const lucidchart: GuideData = {
   questions: [
     [
       "Is Lucidchart free?",
-      "**Yes, for three diagrams you can edit, with up to 75 shapes in each.** Paid plans start at $9 a month, billed yearly, and remove both limits.",
-      "Lucidchart’s prices",
+      "Yes, you can edit three diagrams on the free plan.",
+      "Lucidchart’s free plan",
       "https://lucid.co/pricing/lucidchart",
     ],
     [
@@ -443,13 +443,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files. At $9 a month, it may cost less than your time redrawing everything.",
+      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases and want the SQL.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files. The cheapest plan is $9 a month, paid yearly, which may beat an afternoon of redrawing.",
+    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases and want the SQL.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
     "We drew the same flight plan in Excalidraw and Mermaid Live Editor, and the same airline database in drawDB and Mermaid. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. The flight plan is our own. The database is the Airlines demo by Postgres Professional, simplified. Quotes link to the original posts.",
 };

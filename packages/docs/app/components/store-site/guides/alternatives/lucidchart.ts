@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "Lucidchart makes almost any diagram look ready for the boardroom. Then you start your fourth one and the free plan stops you. Before you pay, ask what you draw most, because a free app may already do that one job better.",
+  lead: "Lucidchart makes almost any diagram look ready for the boardroom. Before you pay, ask what you draw most, because a free app may already do that one job better.",
   overview:
     "Excalidraw is for sketching with other people. Mermaid Live Editor turns typing into flowcharts. drawDB designs databases. **None of them does all three**, so pick by the kind of diagram you draw most.",
   original: {
@@ -65,9 +65,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         "**Two people can work on one diagram.** You see each other’s changes live and leave comments beside a shape, so the diagram doesn’t go around by email.",
       ],
       bad: [
-        "**The free plan ends sooner than you’d think.** You get three diagrams with 75 shapes in each. A single detailed process can use up its 75 before you’ve started a second one.",
-        "**The $9 plan leaves out things you’d expect.** Going back to an earlier version, working inside Confluence and using the iPhone or iPad app all start with Team, at $10 a month per person. On cheaper plans, iPhone and iPad users have to use the browser. Both prices are for paying yearly. Check the smallest team size it’ll sell you before you buy.",
-        "**A forgotten trial turns into a bill.** The paid plan starts when the seven days run out, and Lucid’s policy is not to give refunds. Put the end date in your calendar.",
+        "**Lucidchart’s free plan lets you edit three diagrams.**",
+        "**Version history costs extra.** Lucid’s plan table lists it from Team up.",
+        "**Offline work takes planning.** Lucid says to open the diagram before you disconnect and keep its tab open. You can’t open another diagram while offline.",
       ],
       quotes: [
         {
@@ -104,16 +104,12 @@ export const lucidchartAlternatives: AlternativesGuide = {
       link: ["Visit Lucidchart", "https://www.lucidchart.com/"],
       questions: [
         {
-          q: "Do I need a credit card to try Lucidchart?",
-          a: "It depends what you want to try. The free plan doesn’t need one. The seven-day trial of the paid features asks for a card, so cancel before the week is over if you don’t want to pay.",
+          q: "Can I send a Visio file back to a colleague?",
+          a: "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan.",
           sources: [
             [
-              "Lucidchart’s sign-up page",
-              "https://www.lucidchart.com/users/registerLevel",
-            ],
-            [
-              "Lucid on charges",
-              "https://help.lucid.co/hc/en-us/articles/360049387092-Lucid-charges",
+              "Lucid’s plan comparison",
+              "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
             ],
           ],
         },

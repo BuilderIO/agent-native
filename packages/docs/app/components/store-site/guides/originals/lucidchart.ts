@@ -58,8 +58,7 @@ export const lucidchart: OriginalGuide = {
       height: 1020,
     },
   ],
-  plans:
-    "Lucidchart is free for three editable diagrams with 75 shapes in each. Individual costs $9 a month paid yearly and adds unlimited diagrams, premium shapes and Visio export. Team costs $10 a month per person paid yearly and adds version history. Checked December 2026.",
+  plans: "Lucidchart’s free plan lets you edit three diagrams.",
   choices: [
     [
       "draw.io",
