@@ -8,7 +8,7 @@ export const solidworks: GuideData = {
     rows: [
       {
         id: "solidworks-files",
-        name: "SOLIDWORKS parts (.SLDPRT)",
+        name: "Part files (.SLDPRT)",
         values: ["verified", "missing", "missing"],
         note: "SolidCraft’s documentation rules out native SOLIDWORKS files. FreeCAD on Linux rejected our SLDPRT part. We didn’t try SLDASM in FreeCAD. Ask for STEP.",
         sources: [
