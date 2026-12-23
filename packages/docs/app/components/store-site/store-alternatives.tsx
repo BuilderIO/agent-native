@@ -482,6 +482,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
 const reading: Partial<Record<string, string[]>> = {
   photoshop: ["lightroom", "pixelmator"],
   lightroom: ["photoshop"],
+  pixelmator: ["photoshop", "lightroom"],
   figma: ["illustrator", "tldraw"],
   illustrator: ["figma", "photoshop"],
   tldraw: ["miro", "lucidchart"],

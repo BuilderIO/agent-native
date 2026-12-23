@@ -51,7 +51,7 @@ export const drawdb: AppGuide = {
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.",
   method: [
     [
-      "dbdiagram.io sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
     [
       "We used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",

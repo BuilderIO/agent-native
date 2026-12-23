@@ -22,9 +22,9 @@ export const openslide: AppGuide = {
       "**Your audience doesn’t need Open Slide.** The export guide explains how to put a talk on your own website or share a PDF.",
     ],
     bad: [
-      "**Keep PowerPoint for updates to old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide makes widescreen slides only.",
+      "**Keep PowerPoint for updates to old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That’s why Open Slide gets a D overall. Open Slide makes widescreen slides only.",
       "**In the terminal version of Open Slide 2.6.0, you can’t put something new on a slide by hand.** Your agent has to add any new text box, shape or blank page. You can duplicate a page and change what’s on it.",
-      "**Check the copy you send.** Open Slide’s release notes describe editable PowerPoint exports, but one user reports losing animations and transitions.",
+      "**Check the copy you send.** Open Slide’s release notes describe editable PowerPoint exports, but two users report losing animations.",
       "**The version with the agent needs a terminal.** That’s where you install and start Open Slide, and the terminal window has to stay open whenever you work on a deck. The Store edition’s build notes describe a local editor without the agent panel.",
     ],
   },
@@ -109,7 +109,7 @@ export const openslide: AppGuide = {
     ],
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, according to Open Slide’s release notes.** Check tables and animations before you send the deck. One person reports losing animations and transitions, and another says tables are hard to edit.",
+      "**Yes, according to Open Slide’s release notes.** Check tables and animations before you send the deck. Two users report losing animations, and another says tables are hard to edit.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],

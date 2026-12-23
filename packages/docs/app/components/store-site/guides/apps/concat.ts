@@ -35,17 +35,6 @@ export const concat: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/concat-review/aisle-concat.webp",
-      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
-      caption:
-        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
-    },
-    {
       src: "/store-preview/guides/concat-review/transit-concat.webp",
       alt: "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects",
       caption:
@@ -53,6 +42,17 @@ export const concat: AppGuide = {
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0. Helicopter by senorstudy and rain by cognito perceptu via Karol J. Piczak, CC BY 3.0",
         href: "https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+    {
+      src: "/store-preview/guides/concat-review/aisle-concat.webp",
+      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
+      caption:
+        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
+      credit: {
+        text: "Footage by Intel IoT DevKit, CC BY 4.0",
+        href: "https://github.com/intel-iot-devkit/sample-videos",
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
     },

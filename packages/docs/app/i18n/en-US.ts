@@ -3160,7 +3160,7 @@ const enUS = {
     emailLimit: "Too many requests. Please try again later.",
     emailAddress: "Email address",
     afterInstall: "After installation",
-    findApp: "Find {{app}} in the Store",
+    findApp: "Find {{app}} in Apps & Mods",
     notAvailable: "Unavailable",
     cached: "Showing saved version {{version}}.",
     getNotified: "Get notified",
