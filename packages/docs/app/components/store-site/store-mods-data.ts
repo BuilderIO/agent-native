@@ -798,6 +798,31 @@ export const mods = [
 export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
+// Replaced pictures keep their paths. The start of the file hash refreshes caches.
+export const pictureRevisions: Record<string, string> = {
+  "audacity-detect-plosives": "9ee3e362ff",
+  "excalidraw-dark": "2a0914e976",
+  "excalidraw-export-grid": "10dedf9868",
+  "excalidraw-highlight-words": "82b83dbe9c",
+  "excalidraw-paste-table": "5ec2bb5eeb",
+  "excalidraw-select-branch": "03fccef039",
+  "excalidraw-slides": "12e18accae",
+  "excalidraw-tidy-diagram": "a6ab39d893",
+  "excalidraw-tidy-diagram-before": "b835285028",
+  "jspaint-tile-preview": "8847d6c6ca",
+  "opendaw-strip-silence": "409be65642",
+  "pdfcraft-find-blanks": "9b53f249a6",
+  "pireel-import-captions": "d456ab5dc8",
+  "soundcraft-select-alternates": "b63d1911f2",
+  "wordcraft-check-acronyms": "15656729a3",
+  "wordcraft-find-repeats": "ea407ac482",
+};
+
+export function modPicture(name: string) {
+  const revision = pictureRevisions[name];
+  return `/store-preview/mods/${name}.webp${revision ? "?v=" + revision : ""}`;
+}
+
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
@@ -811,7 +836,7 @@ export function modImage(mod: Mod) {
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
     return "/store-preview/mods/" + mod.id + "-2.webp";
-  return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
+  return "width" in mod ? modPicture(mod.id) : undefined;
 }
 export const illustratedMods = [
   "photocraft-darkroom",

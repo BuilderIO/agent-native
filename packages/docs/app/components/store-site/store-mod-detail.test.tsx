@@ -36,7 +36,12 @@ function findMod(id: string) {
 function missingFiles(images: string[]) {
   return images.filter(
     (image) =>
-      !existsSync(resolve(import.meta.dirname, "../../../public" + image)),
+      !existsSync(
+        resolve(
+          import.meta.dirname,
+          "../../../public" + image.replace(/\?v=.*/, ""),
+        ),
+      ),
   );
 }
 

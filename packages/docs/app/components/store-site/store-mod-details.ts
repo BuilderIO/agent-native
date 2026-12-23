@@ -1,6 +1,6 @@
 import enUS from "../../i18n/en-US";
 import { storeApps } from "./store-content";
-import { modImage, mods, type Mod } from "./store-mods-data";
+import { modImage, modPicture, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
   screenshot: string;
@@ -261,7 +261,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const comparison = comparisons[id];
   const original = { screenshot, width: mod.width, height: mod.height };
   const extra = comparison && {
-    screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
+    screenshot: modPicture(`${id}-${comparison.step}`),
     width: comparison.width,
     height: comparison.height,
   };
@@ -281,7 +281,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
     secondary:
       size && "detailAlt" in guide
         ? {
-            screenshot: `/store-preview/mods/${id}-detail.webp`,
+            screenshot: modPicture(`${id}-detail`),
             width: size[0],
             height: size[1],
             alt: guide.detailAlt,
