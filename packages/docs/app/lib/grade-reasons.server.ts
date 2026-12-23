@@ -323,11 +323,6 @@ export const gradeReasons: Partial<
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2770,11 +2765,6 @@ export const gradeReasons: Partial<
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -4482,11 +4472,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
         status: "Not tested",
       },
       Development: {

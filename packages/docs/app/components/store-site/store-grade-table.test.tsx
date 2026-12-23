@@ -1068,6 +1068,13 @@ it("grades files from the results file alone", () => {
     detail:
       "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
   });
+  expect(fileGrade("audition", "Adobe Audition")).toMatchObject({
+    passed: 20,
+    total: 20,
+    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    detail:
+      "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed.",
+  });
   // A result only counts on the guide it was tested for.
   // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s Audition result above shows this.
   expect(fileGrade("excel", "SoundCraft")).toBeUndefined();
@@ -1189,6 +1196,51 @@ it("shows a count as openly as a letter, without grading it", () => {
   );
 });
 
+it("grades an original from at least 20 results and shows its evidence once", () => {
+  const guide = alternatives.find(({ slug }) => slug === "audition");
+  assert.isDefined(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const result = originalScores.compatibility;
+  assert.isDefined(result);
+  const product = originalGrades(
+    guide.name,
+    guide.name,
+    "",
+    originalScores,
+    "reports",
+  );
+  expect(product.cells.at(1)?.standard).toBeUndefined();
+  expect(gradesMarkdown(product, [true, false, true])).toEqual([
+    "- Overall · A · 100/100",
+    "- Compatibility · A · 100/100",
+  ]);
+  const panel = gradePanels({
+    product,
+    products: [product],
+    results: rows,
+  }).find(({ label }) => label === "Compatibility")?.panel;
+  const text = render(<>{panel}</>).container.textContent;
+  expect(text).toContain("20 of 20");
+  expect(text).toContain(
+    "Audition added very faint noise inside the part we edited",
+  );
+  expect(text.match(/Graded on 20/g)).toHaveLength(1);
+
+  const score = (passed: number, total: number) =>
+    originalValues({
+      ...originalScores,
+      compatibility: { ...result, passed, total },
+    }).cells.at(1)?.value;
+  expect(score(19, 19)).toBeNull();
+  expect(score(15, 20)).toBe(75);
+  expect(score(0, 20)).toBe(0);
+  const typora = alternatives.find(({ slug }) => slug === "typora");
+  assert.isDefined(typora);
+  const count = originalValues(guideScores(typora).originalScores).cells.at(1);
+  expect(count?.value).toBeNull();
+  expect(count?.note).toContain("7 of 18");
+});
+
 it("shows the original’s count in the open when no alternative has one", () => {
   const fileNote = "7 of 18 files displayed correctly.";
   const original = originalValues({
@@ -1198,7 +1250,7 @@ it("shows the original’s count in the open when no alternative has one", () =>
     feedback: null,
     development: null,
     compares: true,
-    fileNote,
+    compatibility: { passed: 0, total: 0, label: "Files", note: fileNote },
   });
   const app = { ...appValues(fitScore(full, defaults)), name: "One" };
   const [, cell] = app.cells;

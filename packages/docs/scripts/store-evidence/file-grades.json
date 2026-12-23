@@ -29,12 +29,14 @@
     "total": 20,
     "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     "passed": {
+      "Adobe Audition": 20,
       "Audacity": 20,
       "SoundCraft": 20
     },
     "notes": {
       "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
-      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+      "Adobe Audition": "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed."
     }
   },
   "typora": {
