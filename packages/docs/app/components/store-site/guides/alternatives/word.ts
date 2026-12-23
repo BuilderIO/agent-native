@@ -142,7 +142,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "WordCraft is the one your hands already know. The tabs have Word’s names in nearly Word’s order, with a gallery of styles and a ruler across the top. It’s also the newest app here, and now and then it shows.",
         good: [
-          "**Pages usually stay close to Word’s.** In the 22 files we compared, WordCraft kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
+          "**Pages usually stay close to Word’s.** In our tests, WordCraft kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
           "**Small edits usually stay small.** In our tests, the text and layout nearly always held after one change and a save. One person who saved with its command-line tool found sharp vector figures swapped for lower-resolution copies, so compare the copy with your original.",
           "**A lot of Word’s tools, for free.** Citations, footnotes, envelopes and a table of contents are all there. You don’t need an account, and spelling works offline.",
         ],
@@ -350,7 +350,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
         good: [
-          "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document. We haven’t tried that.",
+          "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**It’s good with other people’s Word files.** An outside test of 1,000 files, by someone who makes a competing tool, ranked it first of these four. In our own tests, it kept the layout after a save as often as WordCraft did. One person edits their résumé in both apps and sees no difference.",
           "**It feels familiar after Word.** One person who recommends it for “a more Microsoft experience” finds it a lot more pleasant to use than LibreOffice.",
         ],
@@ -441,7 +441,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or you can close the panel and type as you would in Word. The tabs along the top will look familiar.",
         good: [
-          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest. We haven’t tried the assistant.",
+          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. With Word, it’s Copilot.",
           "**It leaves the rest of your file alone.** Saving keeps most of what you didn’t touch as it was. Your documents stay on your computer unless you ask an online assistant for help.",
         ],

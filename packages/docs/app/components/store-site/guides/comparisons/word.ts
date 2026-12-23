@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "WordCraft, LibreOffice and GenOffice ran from their command-line tools. We edited and saved with ONLYOFFICE in its own window.",
+    "WordCraft, LibreOffice and GenOffice ran from their command-line tools. We edited and saved with ONLYOFFICE in its own window. We compared line and page breaks in 22 Word files. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.",
   takeaway:
     "**For Word files, try WordCraft and ONLYOFFICE side by side.** For long documents of your own, choose LibreOffice Writer. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };

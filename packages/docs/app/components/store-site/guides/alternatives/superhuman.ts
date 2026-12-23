@@ -115,14 +115,14 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say whether it’s as quick as Superhuman.",
+          "Agent-Native Mail is a free inbox for people who use Gmail. Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say whether it’s as quick as Superhuman.",
         good: [
           "**You can try it beside Superhuman.** Both are made for Gmail accounts, so you don’t have to choose on day one. Archive one message in Agent-Native Mail first, and check that it leaves your inbox in Superhuman too.",
           "**You can disconnect it.** Remove its access in your Google Account and it can’t read your mail any more.",
         ],
         bad: [
-          "**We can’t tell you what you’d give up.** We haven’t checked it for shortcuts, reminders, scheduled sending, read receipts or a phone app. Look for the ones you use every day before you cancel anything.",
-          "**We haven’t checked whether it works with Outlook mail.** The privacy policy describes Gmail. Superhuman says it works with Gmail and Outlook, so keep it if your work mail is on Outlook.",
+          "**It may not have everything you use in Superhuman.** Shortcuts, reminders, scheduled sending, read receipts and a phone app are all unconfirmed. Look for the ones you use every day before you cancel anything.",
+          "**Don’t count on it for Outlook mail.** The privacy policy describes Gmail. Superhuman says it works with Gmail and Outlook, so keep it if your work mail is on Outlook.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [

@@ -22,7 +22,7 @@ export const stackedit: AppGuide = {
     bad: [
       "**It cut a novel short and didn’t tell us.** StackEdit keeps the first 250,000 characters of a document, roughly 44,000 words. Use another app for a thesis or a book.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
-      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
+      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. Try it first with a page you don’t need.",
     ],
   },
   edition: "Tested December 2026 · StackEdit 5.15.4 · In a browser, on a Mac",

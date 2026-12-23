@@ -229,7 +229,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**It does more than notes.** A list can become a table or a task board on the same page, which OneNote was never built for.",
         ],
         bad: [
-          "**Moving old notebooks in is a gamble.** AFFiNE itself labels its OneNote importer experimental, and it’s only in the desktop app. We haven’t tried it. Test one notebook before you count on it.",
+          "**Moving old notebooks in is a gamble.** AFFiNE itself labels its OneNote importer experimental, and it’s only in the desktop app. Test one notebook before you count on it.",
           "**Your notebook tabs don’t have a match.** There are no notebooks split into colored sections. You’d rebuild that order with folders, tags and links.",
           "**Notes made in a browser can disappear.** They stay in that browser until you turn on sync, and AFFiNE warns they may be cleared when space runs low.",
         ],

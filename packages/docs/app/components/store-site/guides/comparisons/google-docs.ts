@@ -499,6 +499,8 @@ export const googleDocs: GuideData = {
       "https://workspace.google.com/products/docs/",
     ],
   ],
+  method:
+    "We tested ONLYOFFICE in its own window, and WordCraft, LibreOffice Writer and GenOffice Docs with their command-line tools. We compared line and page breaks in 22 Word files. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };
