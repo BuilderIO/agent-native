@@ -24,18 +24,17 @@ export const calendar: AppGuide = {
       "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
     ],
   },
-  slides: [
-    {
-      src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-      alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-      caption:
-        "Agent-Native Calendar with the Focus Blocks mod, which suggests free stretches for your own work.",
-    },
-  ],
+  window: {
+    src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
+    width: 1860,
+    height: 1149,
+    alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
+  },
+  slides: [],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
   headline: "What does Agent-Native Calendar look like?",
-  body: "A lot like Google Calendar: colored blocks on a weekly grid. **If you’ve used a week view before, the layout should look familiar.**",
+  body: "A lot like Google Calendar: colored blocks on a weekly grid. **If you’ve used a week view before, the layout should look familiar.** The suggested times along the bottom come from Focus Blocks, one of the mods you can add.",
   result:
     "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
   snag: "Agent-Native Calendar is still an alpha, and we haven’t confirmed that it has a phone app. Keep Google Calendar on your phone for alerts.",
@@ -156,9 +155,6 @@ export const calendar: AppGuide = {
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
-    ],
-    [
-      "Our picture of a month in Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",

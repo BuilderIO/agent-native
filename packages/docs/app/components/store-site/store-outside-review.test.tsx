@@ -98,7 +98,16 @@ it("gives the only app with pictures the full width", () => {
   const alone = section({ ...app, slides: [] });
   expect(alone?.match(/<figure/g)).toHaveLength(1);
   expect(alone).not.toContain("md:grid-cols-2");
-  const both = section(app);
+  const both = section({
+    ...app,
+    slides: [
+      {
+        src: "/made-up.webp",
+        alt: "A made-up window",
+        caption: "A made-up caption.",
+      },
+    ],
+  });
   expect(both?.match(/<figure/g)).toHaveLength(2);
   expect(both).toContain("md:grid-cols-2");
 });

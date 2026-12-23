@@ -8,13 +8,8 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     "Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
     intro:
-      "Google Calendar is the shared calendar many families and offices already use, free with any Google account.",
+      "People use Google Calendar to share schedules at home and at work, and there’s a free version.",
     slides: [
-      {
-        src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-        alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-        caption: "A month in Google Calendar, showing public holidays.",
-      },
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",

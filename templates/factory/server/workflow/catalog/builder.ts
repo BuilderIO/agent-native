@@ -114,6 +114,8 @@ export const builderOperations: OperationDefinitionInput[] = [
         type: "string",
         target: true,
         label: "Requested by",
+        description:
+          "Deprecated and not sent: Builder attributes every task to the account whose Builder connection Factory uses. Kept so saved workflows still load.",
       },
       ...dispatchGate,
     ],

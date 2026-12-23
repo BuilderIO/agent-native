@@ -293,7 +293,7 @@ it.each([
         : 'href="/download/#store=app/' + app + '"',
     );
     // oracle-change: Use the editor showing the same file readers can download.
-    expect(html).toContain('src="' + page.shot.src);
+    expect(html).toContain('src="' + page.shot?.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
@@ -651,20 +651,16 @@ it.each(["capcut", "google-photos"])(
     // oracle-change: The opening picture is the first picture of the guide's first app.
     const id = slug === "capcut" ? "concat" : "immich";
     const heroSrc = alternativesGuide(slug)?.apps[id]?.slides?.at(0)?.src;
-    let hero = firstAction;
     // oracle-change: An app whose review has no pictures shows none above the grades.
-    if (withoutPictures(id)) {
-      const listing = storeApps.find((entry) => entry.id === id);
-      assert.isDefined(listing);
-      const above = html.split("<table")[0];
-      for (const { src } of appScreenshots(listing))
-        expect(above).not.toContain(src);
-      if (heroSrc) expect(above).not.toContain(heroSrc);
-    } else {
-      assert.isDefined(heroSrc);
-      hero = html.indexOf('src="' + heroSrc);
-      expect(firstAction).toBeLessThan(hero);
-    }
+    const bare = withoutPictures(id);
+    const listing = storeApps.find((entry) => entry.id === id);
+    assert.isDefined(bare ? listing : heroSrc);
+    const listed = listing ? appScreenshots(listing).map(({ src }) => src) : [];
+    const hidden = bare ? [...listed, ...(heroSrc ? [heroSrc] : [])] : [];
+    const above = html.split("<table")[0];
+    for (const src of hidden) expect(above).not.toContain(src);
+    const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
+    expect(bare || firstAction < hero).toBe(true);
     expect(hero).toBeLessThan(table);
     expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section too, like every other app.
@@ -860,15 +856,18 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       (match) => match[0],
     );
     // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
-    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
+    const count = { tinypng: 0, lucidchart: 3, miro: 2, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
       expect(page.items.map((item) => item.name)).not.toContain(alt);
     }
-    const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
-    expect(html).toContain('href="' + src + '"');
+    for (const screenshot of screenshots.slice(0, 1)) {
+      const src = screenshot.match(/src="([^"]+)"/)?.[1];
+      expect(html).toContain('href="' + src + '"');
+    }
     // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
     expect(html).not.toContain("199 kB");
     // oracle-change: The checked Outlook guide says this in its answer about the Store version.

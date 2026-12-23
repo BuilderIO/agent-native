@@ -52,7 +52,7 @@ export default defineAction({
 
     const screen: Record<string, unknown> = {
       counts: { ...(overview.counts ?? {}), ...(overview.vault ?? {}) },
-      approvalPolicy: overview.settings,
+      ...(overview.settings ? { approvalPolicy: overview.settings } : {}),
     };
     if (navigation) screen.navigation = navigation;
     if (navigation?.view === "chat") {

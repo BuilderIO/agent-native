@@ -3226,7 +3226,7 @@ export async function ensureDreamJob(input: {
     (owner === SHARED_OWNER || organizationIdFromResourceOwner(owner)) &&
     (await pseudoOwnerHasNoLlmCredential(owner, orgId))
   ) {
-    const message = `The Dispatch dream job was not scheduled: it would run as ${owner}, which has no LLM provider connected. An admin of that organization or workspace must connect one in Settings > Agent > AI providers first.`;
+    const message = `The Dispatch dream job was not scheduled: it would run as ${owner}, which has no LLM provider connected. An admin of that organization or workspace must connect one in Settings > Agent > Model first.`;
     await recordAudit({
       action: "dream.job.skipped",
       targetType: "job",
