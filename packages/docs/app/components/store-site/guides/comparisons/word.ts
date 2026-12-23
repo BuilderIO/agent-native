@@ -461,9 +461,9 @@ export const word: GuideData = {
     ],
     [
       "Can I use Microsoft Word for free?",
-      "**Yes, in a browser.** Word for the web is free with a Microsoft account. The desktop app, macros and some advanced features need a subscription or a one-time purchase. The four apps here are free on your computer.",
-      "Free Microsoft 365 for the web",
-      "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
+      "**Yes, in a browser.** Word for the web is free with a Microsoft account. The four apps here are free on your computer.",
+      "Microsoft 365 Personal",
+      "https://www.microsoft.com/en-us/microsoft-365/p/office-365-personal/cfq7ttc0k5bf",
     ],
     [
       "Who should stay with Microsoft Word?",

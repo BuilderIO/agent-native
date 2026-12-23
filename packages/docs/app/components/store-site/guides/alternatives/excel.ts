@@ -104,26 +104,12 @@ export const excelAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can you still buy Excel once instead of subscribing?",
-          a: "Yes. Office Home 2024 costs $179.99 once, for one PC or Mac. It gets security updates, but no new features and no upgrade to the next version.",
-          sources: [
-            [
-              "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-            [
-              "Microsoft 365 or Office 2024",
-              "https://support.microsoft.com/en-us/office/what-s-the-difference-between-microsoft-365-and-office-2024-ed447ebf-6060-46f9-9e90-a239bd27eb96",
-            ],
-          ],
-        },
-        {
           q: "Is free Excel on the web enough?",
-          a: "For everyday sheets, it may be. You get Excel in the browser and 5 GB of storage with a free Microsoft account. It keeps the macros in a workbook but can’t run them, and some features work differently from the desktop app.",
+          a: "For everyday sheets, it may be. Excel is free in your browser. If your workbook uses macros, the web version keeps them in the file but can’t run them.",
           sources: [
             [
               "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
+              "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
             ],
             [
               "Microsoft on Excel in the browser",

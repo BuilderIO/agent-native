@@ -177,7 +177,7 @@ export const onlyoffice: AppGuide = {
   questions: [
     [
       "Is ONLYOFFICE really free?",
-      "**Yes, on your own computer.** The desktop app is free and open source for Windows, Mac and Linux. If you reuse its code, you also have to keep ONLYOFFICE’s legal notices, and some of its artwork has separate terms. The company sells paid cloud and server plans. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal, or $179.99 once with Office Home 2024. A simpler version is free in a browser.",
+      "**Yes, on your own computer.** The desktop app is free and open source for Windows, Mac and Linux. If you reuse its code, you also have to keep ONLYOFFICE’s legal notices, and some of its artwork has separate terms. The company sells paid cloud and server plans. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal. Word for the web is free with a Microsoft account.",
       "Download ONLYOFFICE",
       "https://www.onlyoffice.com/desktop.aspx",
     ],

@@ -44,7 +44,7 @@ export const wordAlternatives: AlternativesGuide = {
         "**The dull jobs are built in.** Merge a list of names into 300 letters, number the footnotes or build the bibliography, all without an add-on.",
       ],
       bad: [
-        "**You keep paying for the desktop app, unless you buy Office once.** It’s $99.99 a year, or $9.99 a month, for one person. That buys Excel, PowerPoint and storage too, which is poor value if you only write letters.",
+        "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you only write the occasional letter, try Word for the web first.",
         "**Signing in can lock you out.** Recent Mac reviews are full of people whose subscription wasn’t recognized, or whose work and personal accounts got tangled.",
         "**Pictures have a mind of their own.** Nudge a photo and the text around it can jump. One person has used Word nearly all their life and still can’t say what the rules are.",
       ],
@@ -77,25 +77,15 @@ export const wordAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I still open my Word files if I cancel Microsoft 365?",
-          a: "Yes. They’re ordinary files, and Word for the web opens them for free, as do all four apps here. What goes is the desktop app, which turns most of its features off without a plan.",
+          a: "Yes. Word for the web is free with a Microsoft account, and all four free editors here can open Word files. Keep a copy of your documents on your computer before you cancel.",
           sources: [
             [
               "Microsoft’s help page",
               "https://support.microsoft.com/en-us/office/unlicensed-product-and-activation-errors-in-office-0d23d3c0-c19c-4b2f-9845-5344fedc4380",
             ],
             [
-              "Microsoft’s plans page",
-              "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
-            ],
-          ],
-        },
-        {
-          q: "Can I buy Word once instead of subscribing?",
-          a: "Yes. Office Home 2024 costs $179.99 once, for one PC or Mac, and includes Word. You won’t get new features later. If you like Word and only dislike the yearly bill, look at that before you switch.",
-          sources: [
-            [
-              "Microsoft’s plans page",
-              "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+              "Microsoft 365 Personal",
+              "https://www.microsoft.com/en-us/microsoft-365/p/office-365-personal/cfq7ttc0k5bf",
             ],
           ],
         },
