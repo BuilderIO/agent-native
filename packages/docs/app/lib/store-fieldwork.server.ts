@@ -2582,11 +2582,11 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
       summary:
-        "drawDB **imported the PostgreSQL file sooner in all six pairs**. Both editors took about 0.56 seconds to expand the diagram from two tables to five.",
+        "drawDB **imported the PostgreSQL file sooner in all six pairs**.",
       method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed two.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. We checked the diagram every 10 milliseconds. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed fewer.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
