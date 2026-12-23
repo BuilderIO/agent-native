@@ -60,7 +60,7 @@ export const librecad: AppGuide = {
   snag: "Check which snap is active before placing a dimension. On the same section we got 111 by eye and 110 when we snapped to the endpoints.",
   comparison: "Features",
   tradeoff:
-    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and we couldn’t confirm a way to create the scaled viewports that AutoCAD documents.",
+    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can someone using AutoCAD pick up my drawing?",
     body: "**Ask for a DXF and send a reference PDF with your edits.** LibreCAD warned us about incomplete DWG support. Each of our five DWGs failed twice, including files from versions its reader lists. We saved our drawings as DXF 2007 and reopened them in LibreCAD. We haven’t opened the results in AutoCAD.\n\nOn the three-bedroom house above, our kitchen clearance note survived. So did the room labels and door swings. On other drawings the problem was outside the drawing itself. Named sheets disappeared, even though we’d only added a note.\n\nBefore committing a project, ask the recipient to check one returned copy against the PDF, including the sheet names, dimensions and text.",
@@ -154,9 +154,9 @@ export const librecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy.",
+    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy.",
   feedback:
-    "We tested the desktop app’s window. A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies. AutoCAD features and remaining product details come from documentation.\n\nIn the first 20 files we checked a new layer, then separately added a note to fresh copies. All 18 readable DXFs kept the note. Four had lettering or layout problems. Six additional files included the three-bedroom house. All five DWG files we tried failed to open. We tried each twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts. We used different drawings and edits for other apps, so these results aren’t comparable.\n\nFor the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.\n\nToo many features are unconfirmed for a grade. We haven’t timed matching jobs or checked the saved copies in AutoCAD. The comments describe individual experiences. Last updated December 2026.",
+    "We tested the desktop app’s window. A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies. AutoCAD features and remaining product details come from documentation.\n\nIn the first 20 files we checked a new layer, then separately added a note to fresh copies. All 18 readable DXFs kept the note. Four had lettering or layout problems. Six additional files included the three-bedroom house. All five DWG files we tried failed to open. We tried each twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts. We used different drawings and edits for other apps, so these results aren’t comparable.\n\nFor the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.\n\nThe Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing. We haven’t timed matching jobs or checked the saved copies in AutoCAD. The comments describe individual experiences. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -197,40 +197,40 @@ export const librecad: AppGuide = {
     hatches:
       "We filled rings and kept the holes clear. We didn’t test automatic fill of complex boundaries.",
     "formatted-notes":
-      "We added multiline notes. We haven’t confirmed tabs, indents or columns.",
+      "We added multiline notes. You can change fonts and line spacing, but the editor has no controls for tabs, indents or columns.",
     "linked-tables":
-      "We couldn’t confirm whether LibreCAD can keep a table linked to a spreadsheet.",
+      "LibreCAD can import points from a text file, but it can’t keep a table linked to a spreadsheet.",
     "plot-styles":
-      "We exported a monochrome PDF. We haven’t confirmed support for AutoCAD plot style files.",
+      "We exported a monochrome PDF. LibreCAD has no command to load AutoCAD’s CTB or STB plot styles.",
     "path-arrays":
-      "We couldn’t confirm copies that follow a path as it changes.",
+      "LibreCAD can repeat a block in rows and columns, but it can’t spread copies along a path.",
     "reusable-blocks":
-      "Editing one block updated three copies. We couldn’t confirm whether LibreCAD can create dynamic blocks.",
+      "Editing one block updated three copies. LibreCAD can’t create dynamic blocks.",
     "object-snaps":
       "We snapped to endpoints in 2D. LibreCAD’s manual flags a limit on intersections with polylines.",
     "sheet-set-manager":
-      "We couldn’t confirm a way to manage sheets across several drawings in LibreCAD.",
+      "LibreCAD has no tool for organizing sheets across several drawings.",
     "trace-overlays":
-      "We couldn’t confirm a way to exchange AutoCAD Trace markups in LibreCAD.",
+      "LibreCAD has no separate overlay for review marks. Marking up on a new layer still changes the drawing.",
     "drawing-packages":
-      "We couldn’t confirm a tool for collecting a drawing and all its linked files in one package.",
+      "LibreCAD has no command to gather a drawing and its linked files into one package.",
     "3d-modeling": "LibreCAD is a 2D drafting app.",
     "layer-controls":
-      "We hid and locked layers and kept one out of the print preview. We couldn’t confirm a command to isolate a layer.",
+      "We hid and locked layers and kept one out of the print preview. LibreCAD also has Show Active Layer Only for isolating one layer.",
     "dimension-styles":
-      "We changed scale and precision. We couldn’t confirm saving a named dimension style.",
+      "We changed scale and precision for the drawing. LibreCAD can’t save named dimension styles and switch between them.",
     "geometric-constraints":
-      "We couldn’t confirm a constraint that keeps lines parallel as you move them.",
+      "LibreCAD can draw a parallel line, but it doesn’t keep the lines parallel when you edit one.",
     "sheet-layouts":
-      "Our saved copies lost named paper layouts. We didn’t establish whether LibreCAD can create scaled views on a sheet.",
+      "Our saved copies lost named paper layouts. LibreCAD can scale a printout but has no tool for placing scaled views on a sheet.",
     "linked-drawings":
-      "We couldn’t confirm attaching and reloading an external drawing in LibreCAD.",
+      "Importing a drawing as a block copies it into your file. LibreCAD can’t attach an external drawing and reload it.",
     "dxf-files":
       "LibreCAD saved our edits as DXF 2007. Its FAQ lists limits on DXF versions.",
     "grid-and-circle-copies":
-      "We made circular copies. We didn’t confirm an editable grid or changing the spacing afterward.",
+      "We made circular copies. LibreCAD can also repeat a block in rows and columns. We didn’t confirm changing a circular pattern’s spacing afterward.",
     "drawing-comparison":
-      "We couldn’t confirm a tool to highlight changes between two drawings.",
+      "LibreCAD has no tool to highlight changes between two drawings.",
   },
   reports: [
     {
