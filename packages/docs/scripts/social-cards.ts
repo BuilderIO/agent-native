@@ -172,17 +172,18 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     const listed = storeApps.find((app) => app.id === review.id);
     const app = listed ?? outsideApp(review.name);
     if (!app) throw new Error("Missing app for " + review.path);
-    const [title, subtitle] = review.title
+    const [title, question] = review.title
       .replace(/ (?:in )?20\d\d\b/g, "")
       .split(/: (.+)/);
+    const subtitle =
+      listed && question?.length > maxTextSubtitle
+        ? appSubtitle(listed.id)
+        : question;
     yield {
       path: review.path,
       key: "reviews/" + review.id,
       title,
-      subtitle:
-        listed && subtitle?.length > maxTextSubtitle
-          ? appSubtitle(listed.id)
-          : subtitle,
+      subtitle: subtitle?.replace(/^\p{Ll}/u, (letter) => letter.toUpperCase()),
       icon: appIcon(app),
       pictures:
         textOnlyKeys.has("apps/" + review.id) ||

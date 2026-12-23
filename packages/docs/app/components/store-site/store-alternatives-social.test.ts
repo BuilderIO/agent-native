@@ -41,6 +41,13 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
   expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
 });
 
+it("capitalizes card subtitles while preserving product names", () => {
+  for (const { path, subtitle } of socialCards("public")) {
+    if (!subtitle || /^(openDAW|drawDB)\b/.test(subtitle)) continue;
+    expect(subtitle, path).not.toMatch(/^\p{Ll}/u);
+  }
+});
+
 it("avoids blanket open source claims on cards for restricted or mixed licenses", () => {
   const restricted = new Set(["mail", "calendar", "open-webui", "posthog"]);
   const keys = new Set([
