@@ -1,3 +1,4 @@
+import { formatUploadedTextFile } from "@agent-native/toolkit/composer";
 import type { TweakDefinition } from "@shared/api";
 import {
   requestedCanvasDeviceVariants,
@@ -48,14 +49,16 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
     const text = extracted.slice(0, remainingChars);
     remainingChars -= text.length;
     const truncated = file.textTruncated || text.length < extracted.length;
-    if (text || (!extracted && file.textTruncated)) {
-      lines.push(`Extracted text${truncated ? " (truncated)" : ""}:\n${text}`);
+    if (text) {
+      lines.push(
+        `Extracted text${truncated ? " (truncated)" : ""}:\n${formatUploadedTextFile(file.originalName, text)}`,
+      );
       if (truncated) {
         lines.push(
           `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
-    } else if (extracted) {
+    } else if (extracted || file.textTruncated) {
       lines.push(
         "Extracted text: omitted (the other files used up the space for attached text); say so rather than guessing at its contents.",
       );

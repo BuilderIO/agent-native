@@ -1468,7 +1468,7 @@ describe("home funnel tracking", () => {
 });
 
 describe("a full app started from attachments alone", () => {
-  it("hands the attached images to the agent with the document", async () => {
+  it("hands the agent the images, chosen model and context beside the document", async () => {
     mocks.anStudio = true;
     await act(async () => root.render(<Index />));
     const image = "data:image/png;base64,aGVsbG8=";
@@ -1490,14 +1490,29 @@ describe("a full app started from attachments alone", () => {
           }),
           upload("screen.png", "image/png", { dataUrl: image }),
         ],
-        {},
+        {
+          model: "chosen-model",
+          engine: "chosen-engine",
+          effort: "high",
+          contextItems: [
+            { key: "site", title: "Site", context: "Match example.test" },
+          ],
+        },
       );
     });
 
     expect(sendToDesignAgentChat).toHaveBeenCalledWith(
       expect.objectContaining({
         images: [image],
+        model: "chosen-model",
+        engine: "chosen-engine",
+        effort: "high",
         context: expect.stringContaining("1 visual reference image(s)"),
+      }),
+    );
+    expect(sendToDesignAgentChat).toHaveBeenCalledWith(
+      expect.objectContaining({
+        context: expect.stringContaining("Match example.test"),
       }),
     );
     expect(mocks.createDesign).not.toHaveBeenCalled();

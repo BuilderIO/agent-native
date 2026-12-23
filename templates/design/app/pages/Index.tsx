@@ -123,6 +123,7 @@ import {
   ATTACHMENT_ONLY_DIRECTIVE,
   resolveAttachmentOnlyGenerationPrompt,
 } from "@/lib/attachment-only-generation";
+import { formatComposerContext } from "@/lib/composer-context";
 import { pickForToday } from "@/lib/daily-pick";
 import { openDesignPath } from "@/lib/design-editor-route";
 import {
@@ -1049,15 +1050,24 @@ export default function Index() {
         sendToDesignAgentChat({
           message,
           images,
+          model: options.model,
+          engine: options.engine,
+          effort: options.effort,
+          references: options.references,
           context: [
             "The user chose to build a full app from the attached document.",
+            formatComposerContext(options.contextItems),
             fileContext,
             ...referenceImageContextDirectives(images.length),
             ATTACHMENT_ONLY_DIRECTIVE,
             "If the attachment is a task asking for a full app, create a design and call create-builder-app with its instructions. If it is reference material or unclear, summarize it and ask what the user wants before creating anything.",
-          ].join("\n\n"),
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
           submit: true,
         });
+        if (options.contextItems)
+          acceptHomeContext.current(options.contextItems);
         homeSuggestionPromptSourceRef.current = false;
         homeSuggestionPromptTextRef.current = null;
         return;

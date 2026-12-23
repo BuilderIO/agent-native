@@ -55,7 +55,7 @@ import type { ComposerContextSnapshot } from "./context-items.js";
 import { isPastedTextAttachmentName } from "./pasted-text.js";
 import { PastedTextChip } from "./PastedTextChip.js";
 import {
-  escapePromptAttachmentAttribute,
+  formatUploadedTextFile,
   getUnshrinkableImageError,
   probeAgentPromptAttachment,
   type AgentPromptAttachmentReadError,
@@ -487,18 +487,13 @@ function isInlineableTextFile(file: File): boolean {
 }
 
 function formatInlineTextFile(name: string, text: string): string {
-  const truncated = text.length > MAX_INLINE_TEXT_FILE_CHARS;
-  const body = truncated ? text.slice(0, MAX_INLINE_TEXT_FILE_CHARS) : text;
-  return [
-    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
-    body.replace(/<(?=\s*\/?\s*uploaded-text-file)/gi, "&lt;"),
-    truncated
-      ? `[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`
-      : "",
-    "</uploaded-text-file>",
-  ]
-    .filter(Boolean)
-    .join("\n");
+  if (text.length <= MAX_INLINE_TEXT_FILE_CHARS) {
+    return formatUploadedTextFile(name, text);
+  }
+  return formatUploadedTextFile(
+    name,
+    `${text.slice(0, MAX_INLINE_TEXT_FILE_CHARS)}\n[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`,
+  );
 }
 
 /** Only a confirmed missing provider disables the composer. */

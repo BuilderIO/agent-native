@@ -144,6 +144,7 @@ export {
   AGENT_PROMPT_MAX_INLINE_TEXT_CHARS,
   AGENT_PROMPT_MAX_TEXT_FILE_BYTES,
   escapePromptAttachmentAttribute,
+  formatUploadedTextFile,
   formatPromptWithAttachments,
   isInlineableAgentPromptFile,
   probeAgentPromptAttachment,
