@@ -21,8 +21,44 @@ const CHILD_REF = "child-ref";
 // Parsed HTML can never land in this namespace, so authored tags cannot collide.
 const REF_NAMESPACE = "urn:agent-native";
 
-function nodesById(html: string) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
+const parseHtml = (html: string) =>
+  new DOMParser().parseFromString(html, "text/html");
+
+// Maps the markup of each element without an id to its position, if unique.
+function untaggedElements(html: string) {
+  const positions = new Map<string, number>();
+  const repeated = new Set<string>();
+  parseHtml(html)
+    .querySelectorAll("*")
+    .forEach((el, position) => {
+      if (el.hasAttribute(NODE_ID_ATTRIBUTE)) return;
+      if (positions.has(el.outerHTML)) repeated.add(el.outerHTML);
+      else positions.set(el.outerHTML, position);
+    });
+  for (const markup of repeated) positions.delete(markup);
+  return positions;
+}
+
+// Generated ids depend on source offsets, so an earlier change in the newer HTML
+// would otherwise rename elements nobody touched.
+function keepBaseIds(
+  newerDoc: Document,
+  newer: string,
+  baseDoc: Document,
+  base: string,
+) {
+  const newerElements = newerDoc.querySelectorAll("*");
+  const baseElements = baseDoc.querySelectorAll("*");
+  const basePositions = untaggedElements(base);
+  for (const [markup, position] of untaggedElements(newer)) {
+    const basePosition = basePositions.get(markup);
+    if (basePosition === undefined) continue;
+    const id = baseElements[basePosition]?.getAttribute(NODE_ID_ATTRIBUTE);
+    if (id) newerElements[position]?.setAttribute(NODE_ID_ATTRIBUTE, id);
+  }
+}
+
+function nodesById(doc: Document) {
   const elements = [...doc.querySelectorAll(NODE_SELECTOR)];
   const nodes = new Map<string, Element>();
   for (const el of elements) {
@@ -82,8 +118,8 @@ export function mergeLocalEditOverNewerFrame({
   const localIsCanonical = !stamp(local).changed;
   const prepare = (html: string) =>
     localIsCanonical ? stamp(html).content : html;
-  const baseParsed = nodesById(prepare(base));
-  const localParsed = nodesById(local);
+  const baseParsed = nodesById(parseHtml(prepare(base)));
+  const localParsed = nodesById(parseHtml(local));
   // Added and removed nodes cannot be placed onto the newer frame by id.
   if ([...baseParsed.nodes.keys()].some((id) => !localParsed.nodes.has(id))) {
     return { blocked: "local-delete" };
@@ -94,7 +130,9 @@ export function mergeLocalEditOverNewerFrame({
   ) {
     return { blocked: "local-duplicate" };
   }
-  const newerParsed = nodesById(prepare(newer));
+  const newerDoc = parseHtml(prepare(newer));
+  if (localIsCanonical) keepBaseIds(newerDoc, newer, baseParsed.doc, base);
+  const newerParsed = nodesById(newerDoc);
   // Page-wide edits (styles, untagged markup) have no id to merge them by.
   const basePage = ownContent(baseParsed.doc.documentElement).outerHTML;
   const localPage = ownContent(localParsed.doc.documentElement);

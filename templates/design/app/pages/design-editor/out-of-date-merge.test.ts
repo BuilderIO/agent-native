@@ -101,19 +101,20 @@ describe("mergeLocalEditOverNewerFrame", () => {
     ).toEqual({ content: frame(div("x", `two${authored}`)), replaced: [] });
   });
 
-  it("does not read canonical ids added to legacy HTML as local additions", () => {
-    const legacy =
-      "<!DOCTYPE html><html><head></head><body><p>one</p></body></html>";
-    const local = ensureCodeLayerNodeIdsInHtml(legacy, {
+  it("matches legacy HTML by the local ids even after a remote insertion", () => {
+    const legacy = (before: string, text: string) =>
+      `<!DOCTYPE html><html><head></head><body>${before}<p>${text}</p></body></html>`;
+    const base = legacy("", "one");
+    const local = ensureCodeLayerNodeIdsInHtml(base, {
       source: { kind: "design-file", fileId: "f" },
     }).content.replace("one", "mine");
-    expect(
-      mergeLocalEditOverNewerFrame({
-        fileId: "f",
-        base: legacy,
-        local,
-        newer: legacy,
-      }),
-    ).toMatchObject({ content: expect.stringContaining("mine"), replaced: [] });
+    const merged = mergeLocalEditOverNewerFrame({
+      fileId: "f",
+      base,
+      local,
+      newer: legacy("<h1>agent</h1>", "one"),
+    });
+    expect(merged).toMatchObject({ replaced: [] });
+    expect("content" in merged && merged.content).toMatch(/agent.*mine/);
   });
 });
