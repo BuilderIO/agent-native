@@ -3,7 +3,7 @@ import { appendFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs"
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { clickWord, fixture, note, out, run, sleep, start, step, themes, tmp } from "./lib.mjs";
+import { allowance, clickWord, fixture, note, out, run, sleep, start, step, themes, tmp } from "./lib.mjs";
 
 const open = "Pull Request Map: Open Comparison";
 const parts = (page) => {
@@ -150,7 +150,7 @@ export async function mapLocal(app) {
   await step("map: binary change says so", async () => {
     await p.count.click();
     await s.input.fill("icon");
-    await s.rows.first().click();
+    await s.rows.filter({ hasText: "icon" }).first().click();
     return s.message("Binary or submodule change");
   });
   await step("map: a deleted and a renamed file open", async () => {
@@ -291,6 +291,7 @@ export function offline(on) {
   run(tmp, "sudo", "-n", "cp", copy, "/etc/hosts");
 }
 export async function mapPublic(app) {
+  await step("GitHub has requests left", () => allowance(10));
   const s = await start({ ...app, name: "map-public" });
   const { page } = s;
   const p = parts(page);
@@ -320,7 +321,7 @@ export async function mapPublic(app) {
   await step("map: a public file opens read-only", async () => {
     await p.count.click();
     await s.input.fill("request/common/fetch.ts");
-    await s.rows.first().click();
+    await s.rows.filter({ hasText: "fetch.ts" }).first().click();
     await page.locator(".has-review-bar .monaco-diff-editor .view-line").filter({ hasText: "throwIfCanceled" }).first().waitFor({ timeout: 30000 });
     await s.shot("map-public-file");
   });
@@ -341,7 +342,7 @@ export async function mapPublic(app) {
       await sleep(6000);
       await f.count.click();
       await file.input.fill("cancellation.ts");
-      await file.rows.first().click();
+      await file.rows.filter({ hasText: "cancellation.ts" }).first().click();
       return file.message("Couldn't reach GitHub", "map-offline-file");
     });
     await file.close();
@@ -381,7 +382,7 @@ export async function mapSmoke(app, name, canvas) {
       for (const file of ["parser.ts", "format.ts"]) {
         await page.keyboard.press("Meta+p");
         await s.input.fill(file);
-        await s.rows.first().click();
+        await s.rows.filter({ hasText: file }).first().click();
         await page.locator(".tab.active").filter({ hasText: file }).waitFor();
         await page.keyboard.press("Meta+k");
         await page.keyboard.press("Enter");

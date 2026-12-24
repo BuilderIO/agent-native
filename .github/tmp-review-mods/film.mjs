@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { out, run, sleep as wait, start, tmp, windowTool } from "./lib.mjs";
+import { allowance, out, run, sleep as wait, start, tmp, windowTool } from "./lib.mjs";
 import { tileOf } from "./map.mjs";
 
 // The runner draws too few pictures a second. The takes are played and filmed eight times
@@ -19,9 +19,10 @@ const pulls = {
 
 export async function film(mod, app) {
   const [pull, title] = pulls[mod];
+  await allowance(5);
   const s = await start({
     ...app,
-    name: "film",
+    name: "film-" + mod,
     settings: {
       "window.title": title,
       "window.zoomLevel": 1,
@@ -46,7 +47,7 @@ export async function film(mod, app) {
   }
   const pid = s.app.process().pid;
   const id = run(tmp, windowTool, "window", String(pid));
-  const still = (name) => run(tmp, "screencapture", "-x", "-o", "-l", id, join(out, name + ".png"));
+  const still = (name) => run(tmp, "screencapture", "-x", "-o", "-l", id, join(out, mod + "-" + name + ".png"));
 
   // The drawn pointer follows the pointer that the page gets, at the same places.
   const inner = await page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio]);
@@ -103,8 +104,8 @@ export async function film(mod, app) {
     window.requestAnimationFrame = (work) => frame((t) => work(slower(t)));
   }, slow);
   for (const take of [1, 2]) {
-    const ready = join(tmp, "ready-" + take);
-    const child = spawn(join(tmp, "record"), [id, join(out, `take-${take}.mp4`), ready, "90", String(pid)], { stdio: "inherit" });
+    const ready = join(tmp, "ready-" + mod + take);
+    const child = spawn(join(tmp, "record"), [id, join(out, `${mod}-take-${take}.mp4`), ready, "90", String(pid)], { stdio: "inherit" });
     const done = once(child, "close");
     for (let i = 0; i < 400 && !existsSync(ready) && child.exitCode === null; i++) await wait(50);
     assert(existsSync(ready), "The recorder did not start");

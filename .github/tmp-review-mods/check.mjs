@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
 import { film } from "./film.mjs";
-import { failed, out, run, sleep, step, tmp, windowTool } from "./lib.mjs";
+import { allowance, failed, out, run, sleep, step, tmp, windowTool } from "./lib.mjs";
 import { mapLocal, mapPublic, mapSmoke } from "./map.mjs";
 import { peelLocal, peelPublic, peelSmoke } from "./peel.mjs";
 
@@ -121,42 +121,38 @@ if (lane === "all") {
     assert.deepEqual(changed("HEAD"), []);
   });
 } else {
+  await step("GitHub has requests left", () => allowance(20));
   await need("get VS Code", () => cli("install", "vscode"));
-  const order = lane === "map" ? both : [...both].reverse();
-  await step("add " + order.join(", then "), () => {
-    for (const mod of order) {
-      console.log(new Date().toISOString(), "adding", mod);
-      cli("add", mod, "--repo", "vscode");
-    }
+  await step("add " + both.join(", then "), () => {
+    for (const mod of both) cli("add", mod, "--repo", "vscode");
   });
   const app = await need("build both", () => open("open", "vscode"));
   await step("exactly the two mods", () => holds(app.commit, ...both));
-  const [local, open_, first, last, smoke] =
-    lane === "map"
-      ? [mapLocal, mapPublic, both[0], both[1], peelSmoke]
-      : [peelLocal, peelPublic, both[1], both[0], mapSmoke];
-  await local(app);
-  await open_(app);
-  await step("film", () => film(first, app));
-  if (lane === "peel") await tests(app.cwd);
-  await step("remove " + first, () => {
-    cli("remove", first, "--repo", "vscode");
+  await mapLocal(app);
+  await peelLocal(app);
+  await mapPublic(app);
+  await peelPublic(app);
+  for (const mod of both) await step("film " + mod, () => film(mod, app));
+  await tests(app.cwd);
+  const [map, stack] = both;
+  await step("remove " + map, () => {
+    cli("remove", map, "--repo", "vscode");
     drop(app);
   });
-  const kept = await need("build with only " + last, () => open("open", "vscode"));
-  await step("exactly the mod that stays", () => holds(kept.commit, last));
-  await smoke(kept, "kept");
-  await step("remove " + last, () => {
-    cli("remove", last, "--repo", "vscode");
+  await step("GitHub has requests left", () => allowance(20));
+  const kept = await need("build with only " + stack, () => open("open", "vscode"));
+  await step("exactly the mod that stays", () => holds(kept.commit, stack));
+  await peelSmoke(kept, "kept");
+  await step("remove " + stack, () => {
+    cli("remove", stack, "--repo", "vscode");
     drop(kept);
   });
   await step("source is Microsoft's again", () => {
     assert.deepEqual(changed("HEAD"), []);
   });
-  if (lane === "map") {
-    const app = await need("the command from the README, map alone", () => open("vscode", first));
-    await step("only this mod", () => holds(app.commit, first));
-  }
+  await step("GitHub has requests left", () => allowance(20));
+  const alone = await need("the command from the README, map alone", () => open("vscode", map));
+  await step("only this mod", () => holds(alone.commit, map));
 }
 await step("no system prompt appeared", () => assert.equal(run(tmp, windowTool, "prompts"), "0"));
 console.log(failed(), "failed");

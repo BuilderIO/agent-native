@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { clickWord, fixture, note, sleep, start, step, themes, tmp, visibleLines } from "./lib.mjs";
+import { allowance, clickWord, fixture, note, sleep, start, step, themes, tmp, visibleLines } from "./lib.mjs";
 import { offline } from "./map.mjs";
 
 const open = "Git: Peel the Stack";
@@ -194,6 +194,9 @@ export async function peelLocal(app) {
     await p.rail.focus();
     await page.keyboard.press("Enter");
     await p.combined.waitFor();
+    // VS Code opens its Comments panel when a file has notes.
+    await sleep(1500);
+    if (await page.locator(".part.panel:visible").count()) await page.keyboard.press("Meta+j");
     await shows(page, "// saved");
     const unsaved = (await code(page)).includes("// unsaved");
     await s.clear();
@@ -261,6 +264,7 @@ export async function peelLocal(app) {
 
 const pull = "https://github.com/pytorch/pytorch/pull/210511";
 export async function peelPublic(app) {
+  await step("GitHub has requests left", () => allowance(30));
   const s = await start({ ...app, name: "peel-public" });
   const { page } = s;
   const p = parts(page);

@@ -43,11 +43,27 @@ export async function step(name, work) {
       await shown
         .screenshot({ path: join(out, "failed-" + failures + ".png") })
         .catch(() => {});
+    const messages = await shown?.evaluate(() => globalThis.seenMessages).catch(() => []);
+    if (messages?.length) note += " Messages so far: " + [...new Set(messages)].slice(-4).join(" | ").slice(0, 600);
     if (shown) for (let i = 0; i < 3; i++) await shown.keyboard.press("Escape").catch(() => {});
   }
   const text = `${line} ${name} (${((Date.now() - start) / 1000).toFixed(1)} s) ${note}`;
   console.log(text);
   appendFileSync(join(out, "checks.txt"), text + "\n");
+}
+
+/** Waits for GitHub's hourly reset when this Mac's shared address has few signed-out requests left. */
+export async function allowance(wanted) {
+  for (let i = 0; i < 4; i++) {
+    const response = await fetch("https://api.github.com/rate_limit");
+    if (!response.ok) throw Error(`GitHub answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    const { remaining, limit, reset } = (await response.json()).resources.core;
+    const text = `${remaining} of ${limit} requests left, reset ${new Date(reset * 1000).toISOString()}`;
+    console.log("GitHub:", text);
+    if (remaining >= wanted) return text;
+    await sleep(Math.max(0, reset * 1000 - Date.now()) + 15000);
+  }
+  throw Error("Too few signed-out GitHub requests left");
 }
 
 export const themes = {
@@ -129,6 +145,13 @@ export async function start({ cwd, binary, name, folder, settings = {}, size }) 
   shown = page;
   page.setDefaultTimeout(15000);
   await page.locator(".monaco-workbench .part.editor").waitFor({ timeout: 90000 });
+  await page.evaluate(() => {
+    globalThis.seenMessages = [];
+    new MutationObserver(() => {
+      for (const e of document.querySelectorAll(".notification-toast .notification-list-item-message"))
+        if (e.innerText && globalThis.seenMessages.at(-1) !== e.innerText) globalThis.seenMessages.push(e.innerText);
+    }).observe(document.body, { childList: true, subtree: true });
+  });
   const win = await app.browserWindow(page);
   await win.evaluate((w, s) => {
     w.setBounds({ x: 10, y: 32, ...s });
