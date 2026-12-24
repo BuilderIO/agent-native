@@ -26,7 +26,7 @@ export function ExpandRows({
     >
       {expanded
         ? "Show first " + limit + " " + noun
-        : "Show all " + count + " " + noun + " · " + (count - limit) + " more"}
+        : "Show all " + count + " " + noun}
       <IconChevronDown
         aria-hidden
         size={16}

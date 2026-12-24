@@ -687,6 +687,23 @@ export function resolveServerFiles(
   return design?.files ?? EMPTY_DESIGN_FILES;
 }
 
+export function serverMovedPastPendingEdit(
+  pending: PendingLocalFileContent | undefined,
+  file: { content?: string | null; updatedAt?: string | null } | undefined,
+): boolean {
+  if (pending?.baseContent === undefined || file?.content == null) return false;
+  if (
+    pending.identityMigrationSourceContent !== undefined ||
+    pending.deferCollabReconcile
+  )
+    return false;
+  return (
+    file.updatedAt !== pending.baseUpdatedAt &&
+    file.content !== pending.baseContent &&
+    file.content !== pending.content
+  );
+}
+
 export function shouldRetirePendingLocalFileContent(
   pending: { content: string; baseUpdatedAt?: string | null } | undefined,
   file: { content?: string | null; updatedAt?: string | null },

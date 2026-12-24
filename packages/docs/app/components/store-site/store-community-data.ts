@@ -3,7 +3,7 @@ import recounts from "../../../scripts/store-evidence/community/december/feedbac
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
-import { countText, notGraded } from "./store-scoring";
+import { notGraded } from "./store-scoring";
 
 type Id = keyof typeof counts;
 export const pilotIds: Partial<Record<string, Id>> = {
@@ -265,13 +265,11 @@ export function feedbackMarkdown({
     [
       score !== null
         ? letterGrade(score) + " (" + display(score) + ")"
-        : count
-          ? countText(count)
-          : notGraded,
-      text + (plus ? ", " + plus : ""),
+        : notGraded,
+      ...(counts || !count ? [text + (plus ? ", " + plus : "")] : []),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
-    ...(count ? [count.reason] : []),
+    ...(count ? [countedReports(count)] : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -313,9 +311,10 @@ type Counted = Pick<
 export type FeedbackGap = "few" | "unsearched" | "checking";
 
 const reportsNeeded = 40;
-/** What a page shows for enough checked reports that didn’t earn a letter. */
-export type FeedbackCount = { positive: number; total: number; reason: string };
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
+/** The details behind a missing grade, once we’ve counted anyone. */
+export const countedReports = (n: number) =>
+  `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
 export const lettersNeedRecheck: boolean = false;
 
@@ -324,7 +323,7 @@ function pool(sources: readonly Counted[]) {
     sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
   ) as [number, number, number];
   const total = positive + mixed + negative;
-  return { positive, total, score: (100 * (positive + mixed / 2)) / total };
+  return { total, score: (100 * (positive + mixed / 2)) / total };
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
@@ -337,22 +336,21 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
-  count?: FeedbackCount;
+  /** How many checked reports there are when they’re too few for a grade. */
+  count?: number;
   singleSource?: { label: string; total: number };
   swayingSource?: string;
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
-    const { total, positive, score } = all;
+    const { total, score } = all;
     if (total < reportsNeeded)
       return {
         total,
         score: null,
         gap: "few",
-        ...(total >= minimumVisibleReports &&
-          sources.every(({ finalCheck }) => finalCheck) && {
-            count: { positive, total, reason: fewReports },
-          }),
+        ...(total > 0 &&
+          sources.every(({ finalCheck }) => finalCheck) && { count: total }),
       };
     const contributing = sources.filter(({ counts }) =>
       counts.some((n) => n > 0),
