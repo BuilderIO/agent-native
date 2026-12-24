@@ -361,7 +361,7 @@ const koKR = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Apple Silicon Mac 전용입니다. Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상과 로그인된 Claude Code 또는 Codex가 필요합니다.",
+          "Apple Silicon Mac 전용입니다. Metal 툴체인이 포함된 Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상, 3GB의 여유 공간과 로그인된 Claude Code 또는 Codex가 필요합니다.",
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",

@@ -327,7 +327,7 @@ const zhCN = {
       },
       "ghostty-tag-agent": {
         requires:
-          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26、Zig 0.17.0、gettext、Node.js 22.18 或更高版本，以及已登录的 Claude Code 或 Codex。",
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26（含 Metal 工具链）、Zig 0.17.0、gettext、Node.js 22.18 或更高版本、3 GB 可用空间，以及已登录的 Claude Code 或 Codex。",
         task: "修改建议的命令",
         workflow:
           "在空白命令行中输入 @claude 或 @codex，询问报错原因。智能体会解释错误，并在提示符后填入一条命令。按 Command-R 可要求修改。在你按下回车键之前，不会执行任何命令。",

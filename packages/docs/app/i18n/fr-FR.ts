@@ -375,7 +375,7 @@ const frFR = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, et Claude Code ou Codex avec une session ouverte.",
+          "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26 avec la chaîne d’outils Metal, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, 3 Go d’espace libre, et Claude Code ou Codex avec une session ouverte.",
         task: "Modifier une commande proposée",
         workflow:
           "Sur une ligne de commande vide, tapez @claude ou @codex et posez une question sur l’erreur. L’agent l’explique et saisit une commande à l’invite. Appuyez sur Commande-R pour demander une modification. Rien ne s’exécute tant que vous n’appuyez pas sur Entrée.",
