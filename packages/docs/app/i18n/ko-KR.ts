@@ -416,7 +416,7 @@ const koKR = {
         intro:
           "코드 옆에 채팅을 두고 에이전트 세션은 별도 창에서 살펴보세요. 이 디자인은 어두운 테마용입니다. 밝은 테마와 고대비 테마에서는 VS Code의 기본 디자인이 표시됩니다.",
         requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다.",
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다. 알려진 문제: Agents 창에서 진행 중인 채팅의 권한 및 에이전트 모드 버튼은 Agent Workbench 디자인을 꺼야만 표시됩니다. Start Over를 사용하거나 이전 메시지를 편집하기 전에 작업 내용을 커밋하세요. VS Code가 에이전트의 파일 변경 사항을 되돌리면서 그 후 같은 파일에서 직접 변경한 내용까지 없앨 수 있습니다.",
         task: "읽고 있는 코드에 관해 질문하기",
         workflow:
           "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
@@ -612,6 +612,8 @@ const koKR = {
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "actual-budget-check-balances": "잔액 확인",
+      "actual-budget-find-repeats": "중복 의심 거래 찾기",
       "stackedit-paste-table": "표 붙여넣기",
       "stackedit-check-anchors": "앵커 확인",
       "mermaid-rename-node": "이름 변경 미리 보기",
@@ -695,6 +697,10 @@ const koKR = {
       "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "actual-budget-check-balances":
+        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+      "actual-budget-find-repeats":
+        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -1220,6 +1226,7 @@ const koKR = {
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
       jsoncrack: "대화형 그래프로 JSON 탐색.",
+      "actual-budget": "내 컴퓨터에만 저장되는 월 예산 관리.",
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",

@@ -1936,7 +1936,10 @@ export function DesignCanvas({
   // computed with scale=1 and chrome scaled with content on every zoom.
   const effectiveEditorChromeScaleX = (zoom / 100) * editorChromeScaleX;
   const effectiveEditorChromeScaleY = (zoom / 100) * editorChromeScaleY;
-  const previousContentKeyRef = useRef(contentKey);
+  // A reload remounts the iframe, so it must take the current content: the
+  // mounted document only saw same-screen edits as in-place patches.
+  const documentKey = `${contentKey ?? ""}#${previewReloadNonce}`;
+  const previousDocumentKeyRef = useRef(documentKey);
   const runtimeReplacementContentRef = useRef(runtimeReplacementContent);
   const runtimeReplacementSourceRef = useRef(
     authoredSourceContent ?? runtimeReplacementContent,
@@ -3713,8 +3716,8 @@ export function DesignCanvas({
   }, []);
 
   useEffect(() => {
-    if (previousContentKeyRef.current !== contentKey) {
-      previousContentKeyRef.current = contentKey;
+    if (previousDocumentKeyRef.current !== documentKey) {
+      previousDocumentKeyRef.current = documentKey;
       lastRuntimeReplacementKeyRef.current = runtimeReplacementKey;
       lastRuntimeReplacementContentRef.current = runtimeReplacementContent;
       if (!externalPreviewUrl) {
@@ -3735,7 +3738,7 @@ export function DesignCanvas({
     // iframe document here; the bridge replays inspector state after that load.
   }, [
     content,
-    contentKey,
+    documentKey,
     externalPreviewUrl,
     runtimeReplacementContent,
     runtimeReplacementKey,

@@ -426,7 +426,7 @@ const ptBR = {
         intro:
           "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login. Problema conhecido: um chat em andamento na janela Agents só mostra os botões de permissões e de modo do agente com o visual do mod desativado. Antes de usar Start Over ou editar uma mensagem anterior, faça commit do seu trabalho: o VS Code pode desfazer as alterações do agente nos arquivos, junto com tudo o que você mudou neles depois.",
         task: "Perguntar sobre o código que você está lendo",
         workflow:
           "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O projeto mostrado é fictício.",
@@ -623,6 +623,8 @@ const ptBR = {
       "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
+      "actual-budget-check-balances": "Conferir saldos",
+      "actual-budget-find-repeats": "Encontrar possíveis duplicatas",
       "stackedit-paste-table": "Colar tabela",
       "stackedit-check-anchors": "Verificar âncoras",
       "mermaid-rename-node": "Prévia da alteração",
@@ -706,6 +708,10 @@ const ptBR = {
       "drawdb-copy-join": "Copie o JOIN SQL mais curto entre duas tabelas.",
       "drawdb-find-unindexed-keys":
         "Encontre chaves estrangeiras sem um índice correspondente.",
+      "actual-budget-check-balances":
+        "Compare os saldos de um arquivo do YNAB com as transações antes de importar.",
+      "actual-budget-find-repeats":
+        "Veja transações com a mesma conta, favorecido, data e valor.",
       "stackedit-paste-table":
         "Cole um intervalo de células no editor para criar uma tabela Markdown.",
       "stackedit-check-anchors":
@@ -1245,6 +1251,7 @@ const ptBR = {
       mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
       squoosh: "Comprima imagens e compare a qualidade.",
       jsoncrack: "Explore JSON como um grafo interativo.",
+      "actual-budget": "Planeje seu orçamento mensal no seu computador.",
       stackedit: "Escreva Markdown com prévia ao vivo.",
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",

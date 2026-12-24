@@ -428,7 +428,7 @@ const enUS = {
         intro:
           "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Chat needs your own agent, and most need you to sign in.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Known problem: a running chat in the Agents window shows its permission and agent mode buttons only with the mod’s look off. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
         task: "Ask about the code you’re reading",
         workflow:
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
@@ -625,6 +625,8 @@ const enUS = {
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
+      "actual-budget-check-balances": "Check balances",
+      "actual-budget-find-repeats": "Find possible duplicates",
       "stackedit-paste-table": "Paste table",
       "stackedit-check-anchors": "Check anchors",
       "mermaid-rename-node": "Preview rename",
@@ -708,6 +710,10 @@ const enUS = {
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
+      "actual-budget-check-balances":
+        "Compare the balances in a YNAB file with its transactions before you import it.",
+      "actual-budget-find-repeats":
+        "List transactions with the same account, payee, date and amount.",
       "stackedit-paste-table":
         "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
       "stackedit-check-anchors":
@@ -1227,6 +1233,7 @@ const enUS = {
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
       jsoncrack: "Explore JSON as an interactive graph.",
+      "actual-budget": "Plan a monthly budget that stays on your computer.",
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
