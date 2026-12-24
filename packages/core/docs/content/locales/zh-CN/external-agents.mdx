@@ -468,7 +468,7 @@ Core `db-schema` 和 `db-query` 不会自动作为外部读取公开。它们仍
 - **每个代币** — 使用 `--full-catalog` 铸造，在 JWT 中嵌入 `catalog_scope: "full"` 声明。后续请求绕过该令牌的紧凑过滤器：
 
   ```bash
-  npx @agent-native/core@latest 连接 https://plan.agent-native.com --client codex --full-catalog
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **每个部署** — 设置 `AGENT_NATIVE_MCP_FULL_CATALOG=1`（服务器进程环境）以向所有调用者提供完整的表面。将其用于需要完整表面而无需按令牌选择的单租户托管实例。

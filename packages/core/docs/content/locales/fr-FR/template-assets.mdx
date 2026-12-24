@@ -143,7 +143,7 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
 1. **Installer une fois.** Cela ajoute les instructions de compétence et enregistre le connecteur MCP hébergé ensemble :
 
    ```bash
-   npx @agent-native/core@latest skills ajouter des actifs # alias : génération d'images
+   npx @agent-native/core@latest skills add assets # alias : image-generation
    ```
 
    Le client par défaut est `codex` ; ajoutez `--client claude-code` ou `--client all` pour les autres.
@@ -151,7 +151,7 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
    Skills CLI, utilisez :
 
    ```bash
-   npx skills@dernier ajout d'actifs BuilderIO/agent-native --skill
+   npx skills@latest add BuilderIO/agent-native --skill assets
    ```
 
    Le Vercel/open Skills CLI installe uniquement le fichier d'instructions ; ce n'est pas le cas
@@ -161,7 +161,7 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
 2. **Demandez des images.** Dans le chat de votre agent : "Générez trois options de héros de blog à partir des photos du produit Acme." L'agent ouvre le sélecteur avec des images candidates que vous pouvez régénérer, réajuster (invite, aspect, nombre) et parmi lesquelles choisir.
 3. **Pick.** Dans les hôtes en ligne (ChatGPT, Claude.ai, discussion principale du bureau Claude), le sélecteur s'affiche directement dans le chat : cliquez sur un candidat et le choix revient automatiquement. Sur les hôtes CLI/lien uniquement (Codex, Code Claude, onglet "Code" du bureau Claude), vous obtenez un lien **"Ouvrir dans les actifs →"** ; ouvrez-le, sélectionnez-le dans le navigateur, puis collez le résumé du transfert copié dans votre chat — ou dites simplement « utiliser l'image A ».
 
-   ```texte
+   ```text
    Recollez cette sélection dans votre chat afin que l'agent puisse l'utiliser.
 
    Image des éléments sélectionnés pour l'étape suivante : <label>
