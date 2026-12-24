@@ -21,6 +21,9 @@ const booted = vi.hoisted(() => ({
   a2aConfig: undefined as Record<string, any> | undefined,
   mcpConfig: undefined as Record<string, any> | undefined,
   loopRuns: [] as Array<{ protocol: string; runOptions: any }>,
+  a2aAgentLoop: undefined as
+    | ((runOptions: any) => Promise<unknown>)
+    | undefined,
 }));
 
 // The wire to a remote app. Unset, requests use the real SSRF-safe fetch.
@@ -79,6 +82,9 @@ vi.mock("./agent-chat/action-filters-a2a.js", async (importOriginal) => {
     await importOriginal<typeof import("./agent-chat/action-filters-a2a.js")>();
   const capture = (protocol: string) => async (runOptions: any) => {
     booted.loopRuns.push({ protocol, runOptions });
+    if (protocol === "a2a" && booted.a2aAgentLoop) {
+      return booted.a2aAgentLoop(runOptions);
+    }
     throw new Error("agent loop reached");
   };
   return {
@@ -1168,6 +1174,46 @@ const REMOTE_ROUTES = [
 
 let taskCounter = 0;
 
+async function sendA2AMessage(
+  text: string,
+  contextId: string,
+  userEmail = ALICE,
+  orgId = "acme",
+): Promise<any[]> {
+  const taskId = `a2a-context-${++taskCounter}`;
+  const before = booted.loopRuns.length;
+  const event = mockEvent(
+    new Request(`${APP_ORIGIN}/_agent-native/a2a`, { method: "POST" }),
+  );
+  event.context = {
+    __a2aVerifiedEmail: userEmail,
+    __a2aIdentityAssurance: "user",
+    __a2aVerifiedOrgId: orgId,
+  };
+  const response = await handleJsonRpcH3(
+    {
+      jsonrpc: "2.0",
+      id: taskId,
+      method: "message/send",
+      params: {
+        contextId,
+        message: { role: "user", parts: [{ type: "text", text }] },
+      },
+    },
+    event,
+    booted.a2aConfig as any,
+  );
+  const run = booted.loopRuns
+    .slice(before)
+    .find((candidate) => candidate.protocol === "a2a");
+  if (!run) {
+    throw new Error(
+      `A2A context request failed to reach the agent loop: ${JSON.stringify(response)}`,
+    );
+  }
+  return run.runOptions.messages;
+}
+
 async function receiveA2A(
   taskId: string,
   metadata: Record<string, unknown> = {},
@@ -1262,6 +1308,7 @@ describe.each(SURFACES)("$name surface", (surface) => {
     booted.a2aConfig = undefined;
     booted.mcpConfig = undefined;
     booted.loopRuns.length = 0;
+    booted.a2aAgentLoop = undefined;
     leaf.reached.length = 0;
   });
 
@@ -1864,4 +1911,133 @@ describe.each(SURFACES)("$name surface", (surface) => {
       }).toEqual({ marked: false, approval: false, reached: true });
     }, 240_000);
   });
+});
+
+describe("A2A message/send context history", () => {
+  beforeEach(() => {
+    SURFACES[0]!.configure();
+    vi.stubEnv("A2A_SECRET", "delegated-runtime-a2a-secret");
+    activeNames = SURFACES[0]!.names;
+    booted.handlerOptions.length = 0;
+    booted.a2aConfig = undefined;
+    booted.mcpConfig = undefined;
+    booted.loopRuns.length = 0;
+    booted.a2aAgentLoop = undefined;
+    leaf.reached.length = 0;
+  });
+
+  afterEach(async () => {
+    await Promise.all(closers.splice(0).map((close) => close()));
+    remote.fetch = undefined;
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("continues only the same context, caller, organization, and receiver", async () => {
+    await bootRuntime();
+    booted.a2aAgentLoop = async (runOptions) => {
+      const currentText = runOptions.messages
+        .at(-1)
+        ?.content.filter((part: any) => part.type === "text")
+        .map((part: any) => part.text)
+        .join("\n");
+      await runOptions.send({
+        type: "text",
+        text: currentText?.includes("Remember context-secret-kiwi-486.")
+          ? "The stored reply contains context-secret-kiwi-486."
+          : "OK",
+      });
+      await runOptions.send({ type: "done" });
+      return {
+        inputTokens: 0,
+        outputTokens: 0,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        model: "unused-model",
+      };
+    };
+
+    const contextId = `conversation-${crypto.randomUUID()}`;
+    const otherContextId = `conversation-${crypto.randomUUID()}`;
+    await sendA2AMessage("Remember context-secret-kiwi-486.", contextId);
+    await sendA2AMessage(
+      "Remember context-secret-birch-731.",
+      contextId,
+      "bob@example.test",
+    );
+    await sendA2AMessage("Remember context-secret-amber-205.", otherContextId);
+    await sendA2AMessage(
+      "Remember context-secret-orchid-619.",
+      contextId,
+      ALICE,
+      "other-org",
+    );
+
+    const request = async (
+      caller: string,
+      orgId: string,
+      id: string,
+      appId: string,
+    ) => {
+      booted.a2aConfig!.appId = appId;
+      const messages = await sendA2AMessage(
+        "What was the secret?",
+        id,
+        caller,
+        orgId,
+      );
+      return messages
+        .flatMap((message) => message.content)
+        .flatMap((part) => (part.type === "text" ? [part.text] : []))
+        .join("\n");
+    };
+
+    const sameContext = await request(
+      ALICE,
+      "acme",
+      contextId,
+      "delegated-runtime",
+    );
+    const sameContextOtherCaller = await request(
+      "bob@example.test",
+      "acme",
+      contextId,
+      "delegated-runtime",
+    );
+    const distinctContext = await request(
+      ALICE,
+      "acme",
+      otherContextId,
+      "delegated-runtime",
+    );
+    const distinctOrganization = await request(
+      ALICE,
+      "other-org",
+      contextId,
+      "delegated-runtime",
+    );
+    const distinctReceiver = await request(
+      ALICE,
+      "acme",
+      contextId,
+      "other-agent",
+    );
+
+    expect(sameContext).toContain("Remember context-secret-kiwi-486.");
+    expect(sameContext).toContain(
+      "The stored reply contains context-secret-kiwi-486.",
+    );
+    expect(sameContextOtherCaller).toContain(
+      "Remember context-secret-birch-731.",
+    );
+    expect(sameContextOtherCaller).not.toContain("context-secret-kiwi-486");
+    expect(distinctContext).toContain("Remember context-secret-amber-205.");
+    expect(distinctContext).not.toContain("context-secret-kiwi-486");
+    expect(distinctOrganization).toContain(
+      "Remember context-secret-orchid-619.",
+    );
+    expect(distinctOrganization).not.toContain("context-secret-kiwi-486");
+    expect(distinctReceiver).not.toContain("context-secret-kiwi-486");
+  }, 60_000);
 });

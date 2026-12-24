@@ -1277,6 +1277,7 @@ async function handleSend(
 
   const { ownerEmail: ownerEmailForTask, ownerScope: ownerScopeForTask } =
     verifiedTaskOwner(event);
+  const agentId = config.appId?.trim() || config.name.trim() || null;
   let idempotencyKey: string | undefined;
   if (ownerScopeForTask && params.idempotencyKey !== undefined) {
     if (typeof params.idempotencyKey !== "string") {
@@ -1402,6 +1403,7 @@ async function handleSend(
       ownerEmailForTask,
       ownerScopeForTask,
       idempotencyKey,
+      agentId,
     );
     if (reused) {
       return {
@@ -1445,6 +1447,7 @@ async function handleSend(
       ownerEmailForTask,
       ownerScopeForTask,
       idempotencyKey,
+      agentId,
     );
     if (reused) {
       return {
@@ -1620,6 +1623,7 @@ async function handleStream(
   );
   const { ownerEmail: ownerEmailForTask, ownerScope: ownerScopeForTask } =
     verifiedTaskOwner(event);
+  const agentId = config.appId?.trim() || config.name.trim() || null;
 
   await withA2ARequestContext(metadata, event, async () => {
     const task = await createTask(
@@ -1628,6 +1632,7 @@ async function handleStream(
       undefined,
       ownerEmailForTask,
       ownerScopeForTask,
+      agentId,
     );
 
     await updateTask(task.id, { state: "working" });
