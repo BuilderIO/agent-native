@@ -18,3 +18,14 @@ export const wordcraftReport: StudyClip = {
   caption:
     "WordCraft uses Word’s tab names, so most commands are where you’d look for them.",
 };
+
+export const lightcraftNightfall: StudyClip = {
+  src: "/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4?v=6d74153c40",
+  poster:
+    "/store-preview/guides/lightroom/lightcraft-nightfall-clip.webp?v=4b7a0e7a96",
+  width: 1280,
+  height: 800,
+  alt: "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up.",
+  caption:
+    "In LightCraft’s web edition, drag a gradient down the photo and it gets darker from the top.",
+};

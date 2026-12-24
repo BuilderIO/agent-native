@@ -803,6 +803,18 @@ credits.set("/store-preview/apps/squoosh-clip.mp4", {
   href: "https://www.loc.gov/item/2020742760/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
+credits.set("/store-preview/guides/lightroom/lightcraft-light-clip.mp4", {
+  prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1915.723",
+  suffix: ", CC0 (1915.723). Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);
 

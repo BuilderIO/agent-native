@@ -1,3 +1,4 @@
+import { clipSlide, lightcraftNightfall } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -128,7 +129,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   apps: {
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clip shows the web edition, and our pictures show LightCraft 0.23.0 for Mac.**",
+        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.**",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -150,16 +151,7 @@ export const lightroomAlternatives: AlternativesGuide = {
             href: "https://discuss.pixls.us/t/13804",
           },
         },
-        {
-          src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
-          alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
-          caption:
-            "Darkening the sky in LightCraft for Mac. **Two lines on the photo show where the change starts and ends.**",
-          credit: {
-            text: "Photo: Kees, CC0",
-            href: "https://discuss.pixls.us/t/13804",
-          },
-        },
+        clipSlide(lightcraftNightfall),
       ],
       review: {
         intro:

@@ -1,3 +1,4 @@
+import { clipSlide, lightcraftNightfall } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,18 +38,16 @@ export const lightcraft: AppGuide = {
     ],
   },
   slides: [
-    {
-      src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
-      alt: "A misty purple heath at sunrise in LightCraft, with light and color sliders on the right",
+    clipSlide({
+      src: "/store-preview/guides/lightroom/lightcraft-light-clip.mp4?v=ca333d0ad0",
+      poster:
+        "/store-preview/guides/lightroom/lightcraft-light-clip.webp?v=8b84bc2a43",
+      width: 1280,
+      height: 800,
+      alt: "A dark still life of fruit and wine in LightCraft. A bright oval moves from the glass and cut apple across to the grapes, then back.",
       caption:
-        "LightCraft for Mac puts thumbnails below the photo and sliders on the right. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-      width: 2160,
-      height: 1350,
-      credit: {
-        text: "Photo: Kees, CC0",
-        href: "https://discuss.pixls.us/t/13804",
-      },
-    },
+        "In LightCraft’s web edition, drag an oval mask to move the light across the picture.",
+    }),
     {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
@@ -59,16 +58,7 @@ export const lightcraft: AppGuide = {
         href: "https://discuss.pixls.us/t/13804",
       },
     },
-    {
-      src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
-      alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
-      caption:
-        "Darkening the sky in LightCraft for Mac. **Two lines on the photo show where the change starts and ends.**",
-      credit: {
-        text: "Photo: Kees, CC0",
-        href: "https://discuss.pixls.us/t/13804",
-      },
-    },
+    clipSlide(lightcraftNightfall),
   ],
   clip: {
     src: "/store-preview/guides/lightroom/lightcraft-grid-clip.mp4?v=483c3f6cc9",
@@ -255,7 +245,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Which edition of LightCraft does Get install?",
-      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our three heath pictures show the Mac app.",
+      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
