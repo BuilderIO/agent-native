@@ -147,7 +147,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
         bad: [
-          "**macOS can block it at first.** The Mac download isn’t signed by a developer. Its makers say to open Privacy and Security in System Settings and allow darktable there. You may have to do that again after an update.",
+          "**macOS can block it at first.** The Mac download isn’t signed by a developer. Its makers say to open Privacy and Security in System Settings and allow darktable there.",
           "**Plan to learn its ways.** darktable has many tools with names of their own, so the first week is slow. Try it on a finished shoot first.",
           "**AI tools take some setup.** You can click a subject to select it, clean up noise and enlarge photos with AI, but you turn that on and download a model for each job first. There’s no Sky or Subject button.",
           "**Your photos stay on one computer.** There’s no phone app and no online storage. To use a second computer, you sync the folders yourself.",

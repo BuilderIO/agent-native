@@ -34,7 +34,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   datagrip:
     "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
   "dbdiagram-io":
-    "ChartDB turns the SQL you have into a diagram, with no account. drawDB suits typing DBML. Keep dbdiagram.io to edit with colleagues or in VS Code.",
+    "drawDB suits typing DBML, with no account. ChartDB turns the SQL you have into a diagram. Keep dbdiagram.io to edit with colleagues or in VS Code.",
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:

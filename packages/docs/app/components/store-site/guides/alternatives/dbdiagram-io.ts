@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **ChartDB** starts from your SQL, and **drawDB** lets you keep typing the text format you know.",
+  lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
-    "**Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. **Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. Check the result after an import in either one: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. 4 of the 12 files we tried didn’t open in the drawDB edition Get installs, and we haven’t tested a round trip in ChartDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
@@ -85,60 +85,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     },
   },
   apps: {
-    chartdb: {
-      intro:
-        "ChartDB is an open-source database diagram editor for people who start from SQL.",
-      slides: [
-        {
-          src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",
-          alt: "An airline booking database drawn in ChartDB, with tables grouped by color",
-          caption:
-            "Color each part of the database and see how the tables connect.",
-        },
-        {
-          src: "/store-preview/guides/dbdiagram-io/export-chartdb.webp",
-          alt: "The Export SQL window in ChartDB with PostgreSQL code",
-          caption: "Copy the finished design as SQL, with no account.",
-        },
-      ],
-      review: {
-        intro:
-          "**Paste SQL, import DBML or run one query in your database, and the tables appear linked.** You can also type DBML in a side panel, check a preview of the changes, and accept them. The editor is free and open source. Editing together live and version history need a paid hosted plan.",
-        good: [
-          "**Start from SQL you already have.** Its import choices include SQL files that create tables, DBML text, and the result of one query you run in your own database.",
-          "**Export SQL without an account or an API key.** For the kind of database you picked, its own code writes the script. Using AI to move a design to a different kind of database asks for your own key.",
-          "**Add tables, colors, areas and notes with the mouse.** ChartDB can also reorder linked tables for you, and it saves pictures as PNG, JPEG or SVG.",
-        ],
-        bad: [
-          "**Typing DBML is not live.** You edit in a side panel, read a preview of what would change, and press accept. drawDB redraws as you type.",
-          "**You can’t save a PDF.** Its picture export offers PNG, JPEG and SVG only. It has no Mermaid export either.",
-          "**Editing together costs extra.** Its pricing page lists it under Team, at $59 a month. The open-source editor keeps diagrams in your browser.",
-        ],
-        questions: [
-          {
-            q: "Is ChartDB free?",
-            a: "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person and allows up to 100 tables in a hosted database, and Team costs $59 a month for up to 200 tables. You can also run your own copy with Docker for free, without the hosted limits.",
-            sources: [["ChartDB’s prices", "https://chartdb.io/pricing"]],
-          },
-          {
-            q: "Do I need an account or an API key to export SQL?",
-            a: "No account, its makers say. For the same kind of database, its export code writes the SQL itself. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
-            sources: [
-              ["ChartDB", "https://github.com/chartdb/chartdb"],
-              [
-                "ChartDB’s SQL export dialog in its code",
-                "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/export-sql-dialog/export-sql-dialog.tsx",
-              ],
-            ],
-          },
-          {
-            q: "Can I run ChartDB on my own server?",
-            a: "Yes. Its README gives a Docker command that runs the editor on your own computer.",
-            sources: [["ChartDB", "https://github.com/chartdb/chartdb"]],
-          },
-        ],
-      },
-    },
     drawdb: {
       intro: "drawDB is a free, open source editor for database diagrams.",
       slides: [],
@@ -204,6 +150,60 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
                 "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
               ],
             ],
+          },
+        ],
+      },
+    },
+    chartdb: {
+      intro:
+        "ChartDB is an open-source database diagram editor for people who start from SQL.",
+      slides: [
+        {
+          src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",
+          alt: "An airline booking database drawn in ChartDB, with tables grouped by color",
+          caption:
+            "Color each part of the database and see how the tables connect.",
+        },
+        {
+          src: "/store-preview/guides/dbdiagram-io/export-chartdb.webp",
+          alt: "The Export SQL window in ChartDB with PostgreSQL code",
+          caption: "Copy the finished design as SQL, with no account.",
+        },
+      ],
+      review: {
+        intro:
+          "**Paste SQL, import DBML or run one query in your database, and the tables appear linked.** You can also type DBML in a side panel, check a preview of the changes, and accept them. The editor is free and open source. Editing together live and version history need a paid hosted plan.",
+        good: [
+          "**Start from SQL you already have.** Its import choices include SQL files that create tables, DBML text, and the result of one query you run in your own database.",
+          "**Export SQL without an account or an API key.** For the kind of database you picked, its own code writes the script. Using AI to move a design to a different kind of database asks for your own key.",
+          "**Add tables, colors, areas and notes with the mouse.** ChartDB can also reorder linked tables for you, and it saves pictures as PNG, JPEG or SVG.",
+        ],
+        bad: [
+          "**Typing DBML is not live.** You edit in a side panel, read a preview of what would change, and press accept. drawDB redraws as you type.",
+          "**You can’t save a PDF.** Its picture export offers PNG, JPEG and SVG only. It has no Mermaid export either.",
+          "**Editing together costs extra.** Its pricing page lists it under Team, at $59 a month. The open-source editor keeps diagrams in your browser.",
+        ],
+        questions: [
+          {
+            q: "Is ChartDB free?",
+            a: "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person and allows up to 100 tables in a hosted database, and Team costs $59 a month for up to 200 tables. You can also run your own copy with Docker for free, without the hosted limits.",
+            sources: [["ChartDB’s prices", "https://chartdb.io/pricing"]],
+          },
+          {
+            q: "Do I need an account or an API key to export SQL?",
+            a: "No account, its makers say. For the same kind of database, its export code writes the SQL itself. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
+            sources: [
+              ["ChartDB", "https://github.com/chartdb/chartdb"],
+              [
+                "ChartDB’s SQL export dialog in its code",
+                "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/export-sql-dialog/export-sql-dialog.tsx",
+              ],
+            ],
+          },
+          {
+            q: "Can I run ChartDB on my own server?",
+            a: "Yes. Its README gives a Docker command that runs the editor on your own computer.",
+            sources: [["ChartDB", "https://github.com/chartdb/chartdb"]],
           },
         ],
       },

@@ -112,7 +112,7 @@ export const lightroom: GuideData = {
         id: "remove-objects",
         name: "Remove distractions",
         values: ["verified", "partial", "partial"],
-        note: "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap. darktable's retouch module clones or heals over a spot from elsewhere in the photo. Its makers say the AI features do not invent new content, so a big removal still needs a clean area to copy from.",
+        note: "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap. darktable's retouch module clones or heals over a spot from elsewhere in the photo, so a big removal still needs a clean area to copy from.",
         sources: [
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L276",
@@ -134,7 +134,7 @@ export const lightroom: GuideData = {
         id: "select-parts-of-a-person",
         name: "Select just hair, skin or teeth",
         values: ["verified", "missing", "partial"],
-        note: "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand. darktable does not pick out hair, skin or teeth for you. You click that part with its AI object tool, or brush it by hand, after turning the AI features on.",
+        note: "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand. darktable does not pick out hair, skin or teeth for you. You click that part with its AI object tool, sometimes more than once, or brush it by hand. You turn the AI features on first.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L306",
@@ -145,7 +145,7 @@ export const lightroom: GuideData = {
         id: "merge-photos",
         name: "Merge photos into an HDR or panorama",
         values: ["verified", "partial", "partial"],
-        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, a script that comes with darktable hands the shots to Hugin, a separate free app you install yourself.",
+        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, you need a separate app.",
         sources: [
           "https://helpx.adobe.com/lightroom-cc/using/hdr-panorama.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L364",
@@ -351,7 +351,7 @@ export const lightroom: GuideData = {
     ],
     [
       "Is darktable a good replacement for Lightroom?",
-      "**It covers most of the everyday jobs on this page, but takes longer to learn.** It reads some ratings, tags and edits from the settings files Lightroom can save beside your photos, and its makers warn that the look will differ. It has no phone app. Its Mac version isn't signed by a developer, so macOS can block it the first time you open it.",
+      "**It covers most of the everyday jobs on this page, but takes longer to learn.** It reads some ratings, tags and edits from the settings files Lightroom can save beside your photos, and its makers warn that the look will differ. It has no phone app.",
       "darktable’s manual on importing sidecar files from other apps",
       "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
     ],

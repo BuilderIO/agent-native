@@ -123,7 +123,7 @@ export const dbdiagramIo: GuideData = {
         id: "sql-views",
         name: "SQL views",
         values: ["missing", "verified", "partial"],
-        note: "This is a view saved in the database itself. It’s an open request for dbdiagram.io’s text format. drawDB builds one from joins and columns. ChartDB shows views it imports and lets you add one, but its SQL export skips views for every database kind it supports.",
+        note: "This is a view saved in the database itself. It’s an open request for dbdiagram.io’s text format. drawDB builds one from joins and columns. ChartDB shows views it imports and lets you add one, but its SQL export for PostgreSQL skips views.",
         sources: [
           "https://github.com/holistics/dbml/issues/336",
           "https://www.drawdb.app/",
@@ -189,7 +189,7 @@ export const dbdiagramIo: GuideData = {
         id: "password",
         name: "Password-protected links",
         values: ["partial", "missing", "missing"],
-        note: "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords. The open-source ChartDB editor keeps diagrams in your browser, so it has no shared links to protect with a password. Its hosted Team plan lists two-factor sign-in for accounts, which is not the same thing.",
+        note: "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords. The open-source ChartDB editor keeps diagrams in your browser, so it has no shared links to protect with a password.",
         sources: [
           "https://docs.dbdiagram.io/password-private",
           "https://www.drawdb.app/pricing",
@@ -255,7 +255,7 @@ export const dbdiagramIo: GuideData = {
         id: "coding-agents",
         name: "Works with coding agents",
         values: ["verified", "partial", "missing"],
-        note: "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them. ChartDB has no connection for coding agents in its open-source code. Its makers say the open-source version’s AI only converts SQL to a different database kind, and making a diagram from the command line is still an open request.",
+        note: "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them. ChartDB has no connection for coding agents in its open-source code.",
         sources: [
           "https://docs.dbdiagram.io/cli",
           "https://www.drawdb.app/",
@@ -361,7 +361,7 @@ export const dbdiagramIo: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to ChartDB** if you start from SQL files or a live database and want SQL back at the end. It imports SQL files, DBML and the result of one query in your database, and writes SQL back without an account. You can add tables, areas and notes with the mouse.\n\n**Switch to drawDB** if you design databases on your own by typing DBML, want SQL without signing up, or like to mix typing with clicking. It redraws as you type. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into ChartDB or drawDB. You don’t need an account for either to find out.",
+    "**Switch to drawDB** if you design databases on your own by typing DBML, want SQL without signing up, or like to mix typing with clicking. It redraws as you type. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Switch to ChartDB** if you start from SQL files or a live database and want SQL back at the end. It imports SQL files, DBML and the result of one query in your database, and writes SQL back without an account. You can add tables, areas and notes with the mouse.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB or ChartDB. You don’t need an account for either to find out.",
   method:
     "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.\n\ndrawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.\n\nWhat we say about ChartDB comes from its code, documentation, issue list and pricing page, read on December 24, 2026. For the pictures, we ran its open-source version 1.21.0, opened a made-up airline database and exported it as SQL. We haven’t tested its other features ourselves. Its hosted Team plan is where its makers list collaboration, migration, versioning and its AI assistant, so those rows are partial. The free hosted plan allows one database with up to 10 tables. Running your own copy with Docker avoids that limit.",
 };
