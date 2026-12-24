@@ -860,6 +860,7 @@ const esES = {
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
     viewMod: "Ver mod",
+    linuxOnly: "Solo para Linux",
     overview: "Resumen",
     sort: "Ordenar por",
     category: "Categoría",

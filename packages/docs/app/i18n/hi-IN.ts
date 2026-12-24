@@ -823,6 +823,7 @@ const hiIN = {
     popularMods: "लोकप्रिय मॉड",
     searchMods: "मॉड खोजें",
     viewMod: "मॉड देखें",
+    linuxOnly: "सिर्फ़ Linux के लिए",
     overview: "अवलोकन",
     sort: "क्रम बदलें",
     category: "श्रेणी",

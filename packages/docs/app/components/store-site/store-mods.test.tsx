@@ -8,7 +8,7 @@ import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { ShellSettledProvider } from "../../shell-ready";
 import { appGroups, apps } from "./store-content";
 import { hasModDetail } from "./store-mod-details";
-import { ModsBrowser, StoreMods } from "./store-mods";
+import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import { modName } from "./store-mods-copy";
 import {
   everydayMods,
@@ -129,6 +129,22 @@ it("never pairs two cards from the same app or with the same name", () => {
     expect(new Set(pair.map((mod) => modName(mod.id))).size).toBe(2);
   for (const pair of pairs.slice(0, -1))
     expect(new Set(pair.map((mod) => mod.app)).size).toBe(2);
+});
+
+it("marks Linux-only mods in a review", () => {
+  for (const [appId, count] of [
+    ["immich", modsForApp("immich").length],
+    ["squoosh", 0],
+  ] as const) {
+    const { queryAllByText } = render(
+      <MemoryRouter>
+        <ReviewMods appId={appId} />
+      </MemoryRouter>,
+    );
+    expect(queryAllByText("Get mod")).toHaveLength(modsForApp(appId).length);
+    expect(queryAllByText("Linux only")).toHaveLength(count);
+    cleanup();
+  }
 });
 
 it("marks a linked mod in its row", () => {

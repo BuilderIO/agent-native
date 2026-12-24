@@ -21,6 +21,7 @@ import {
   type DownloadOption,
 } from "../components/desktop-download";
 import { DesktopLinkForm } from "../components/store-site/desktop-link";
+import { isLinuxOnly } from "../components/store-site/store-content";
 import { readStoreDestination } from "../components/store-site/store-destination";
 import { useModCopy } from "../components/store-site/store-mods-copy";
 import { modHref } from "../components/store-site/store-pages";
@@ -335,6 +336,11 @@ export default function DownloadPage() {
       {selection && (
         <div className="flex flex-col items-center gap-3 text-sm">
           {listing}
+          {isLinuxOnly(selection.app.id) && (
+            <span className="text-[var(--b-text-secondary)]">
+              {t("store.linuxOnly")}
+            </span>
+          )}
           <div className="flex flex-wrap justify-center items-center gap-3 text-[var(--b-text-secondary)]">
             {t("downloadPage.afterInstall")}
             <Button

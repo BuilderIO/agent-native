@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
+import { isLinuxOnly } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { StoreSetup } from "./store-setup";
 import {
@@ -20,17 +21,26 @@ export function StoreActions({
   const download = useDesktopDownloadPath(destination);
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
+  const note = isLinuxOnly(app.id) && (
+    <span className="text-sm text-[var(--b-text-secondary)]">
+      {t("store.linuxOnly")}
+    </span>
+  );
+  const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
   if (mobile)
     return (
-      <DesktopLinkDialog
-        key={destination.hash}
-        hash={destination.hash}
-        label={
-          mod
-            ? t("store.modDetail.get")
-            : t("downloadPage.getApp", { app: app.name })
-        }
-      />
+      <div className={row}>
+        <DesktopLinkDialog
+          key={destination.hash}
+          hash={destination.hash}
+          label={
+            mod
+              ? t("store.modDetail.get")
+              : t("downloadPage.getApp", { app: app.name })
+          }
+        />
+        {note}
+      </div>
     );
   const secondary = mod && (
     <a
@@ -63,14 +73,10 @@ export function StoreActions({
   );
   const end = align ? align === "end" : Boolean(mod);
   return (
-    <div
-      className={
-        "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3" +
-        (end ? " sm:justify-end" : "")
-      }
-    >
+    <div className={row + (end ? " sm:justify-end" : "")}>
       {end ? secondary : primary}
       {end ? primary : secondary}
+      {note}
     </div>
   );
 }
