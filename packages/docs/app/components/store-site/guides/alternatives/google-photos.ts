@@ -133,7 +133,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         bad: [
           "**Hosted space fills up.** The free plan holds 10 GB in total. A bigger library needs a paid plan, or your own server and drive.",
           "**Some help is missing on the web.** Face groups and Magic search run in the phone and desktop apps, not on the hosted web app.",
-          "**Editing stays basic.** You can crop, straighten, rotate, flip, filter and adjust light and color, and the edit is saved as a copy. There is no tool to blur just part of a photo or remove an object.",
+          "**Editing stays basic.** You can crop, straighten, rotate, flip and filter a photo, adjust its light and color, and add drawings, text or stickers. The edit is saved as a copy. There is no tool to blur just part of a photo.",
         ],
         questions: [
           {
@@ -176,7 +176,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I move my Google Photos library into Ente Photos?",
-            a: "Ente Photos can read a Google Takeout download, including the separate detail files Google puts beside photos, as long as each photo and its detail file stay in the same folder. Keep your Google copy until you have checked dates and albums in Ente.",
+            a: "Yes, in Ente’s desktop app or on its website, but not in its phone apps. Unzip every part of your Google Takeout download into one folder and keep the subfolders as they are. Ente needs each photo beside the detail file Google made for it. Keep your Google copy until you have checked dates and albums in Ente.",
             sources: [
               [
                 "Ente Photos on Google Takeout metadata",

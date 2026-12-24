@@ -65,7 +65,7 @@ export const googlePhotos: GuideData = {
         id: "editing",
         name: "Editing",
         values: ["verified", "partial", "partial"],
-        note: "Google has light, color and object-removal tools. Immich can crop, rotate and flip. Ente Photos crops, straightens, rotates, flips, filters and adjusts light and color, and saves the edit as a copy. It has no tool to blur part of a photo.",
+        note: "Google has light, color and object-removal tools. Immich can crop, rotate and flip. Ente Photos crops, straightens, rotates, flips, filters, adjusts light and color and adds drawings, text or stickers, and saves the edit as a copy. It has no tool to blur part of a photo.",
         sources: [
           "https://blog.google/products-and-platforms/products/photos/google-photos-editing-features-availability/",
           "https://docs.immich.app/features/editing",
