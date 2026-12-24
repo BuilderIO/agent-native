@@ -41,8 +41,8 @@ owners/admins; use user scope for a personal source.
 
 Saving a source always asks the user to approve its address and key names. A
 request that fails with `provider_address_approval_required` belongs to a source
-saved before that approval existed: read it with operation `get`, save the same
-settings again with `upsert`, then repeat the request. A key with allowed
+whose address or keys nobody approved: read it with operation `get`, save the
+same settings again with `upsert`, then repeat the request. A key with allowed
 addresses in Settings only goes to those addresses.
 
 The Analytics Data Sources page provides a bounded GET test with an optional

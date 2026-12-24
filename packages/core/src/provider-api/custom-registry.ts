@@ -20,7 +20,7 @@
  * cannot be expressed in the simple header/key model.
  */
 
-import { getDbExec } from "../db/client.js";
+import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
@@ -111,6 +111,13 @@ export const customApiProvidersStore = defineStore({
           "approved_address",
           `ALTER TABLE custom_api_providers ADD COLUMN IF NOT EXISTS approved_address TEXT`,
         );
+      },
+    },
+    {
+      name: "approve-saved-addresses",
+      kind: "data",
+      run: async (exec) => {
+        await approveSavedAddresses(exec);
       },
     },
   ],
@@ -265,6 +272,38 @@ function addressSignature(
     [...config.allowedHostSuffixes].sort(),
     customProviderKeyNames(config.auth),
   ]);
+}
+
+/**
+ * Providers saved before approvals were recorded keep working: each counts as
+ * approved for exactly the address, hosts and keys it has now. The update
+ * matches the values it read, so a row changed meanwhile stays unapproved.
+ */
+async function approveSavedAddresses(exec: DbExec): Promise<void> {
+  const { rows } = await exec.execute(
+    `SELECT id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at, approved_address FROM custom_api_providers WHERE approved_address IS NULL`,
+  );
+  for (const row of rows) {
+    let approvedAddress: string;
+    try {
+      approvedAddress = addressSignature(rowToConfig(row));
+    } catch {
+      // coercion-ok: a row that can't be read has no address to approve.
+      continue;
+    }
+    await exec.execute({
+      sql: `UPDATE custom_api_providers SET approved_address=? WHERE scope=? AND scope_id=? AND id=? AND approved_address IS NULL AND base_url=? AND auth_json=? AND allowed_host_suffixes_json=?`,
+      args: [
+        approvedAddress,
+        row.scope,
+        row.scope_id,
+        row.id,
+        row.base_url,
+        row.auth_json,
+        row.allowed_host_suffixes_json,
+      ],
+    });
+  }
 }
 
 export class CustomProviderAuthError extends Error {

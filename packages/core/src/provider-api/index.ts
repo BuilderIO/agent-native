@@ -3936,13 +3936,13 @@ async function assertCustomProviderAddress(
   if (policy === "allowed") return;
   if (policy === "refused") {
     fail(
-      `The key "${credential.key}" can't be sent to ${url.origin}. Add that address to the key's allowed addresses in Settings, or use another key for "${customConfig.label}".`,
+      `The key "${credential.key}" can't be sent to ${url.origin}, because its allowed addresses don't include it. To allow it, add ${url.origin} to that key's allowed addresses in Settings, or clear that list.`,
       { errorCode: "key_address_not_allowed", statusCode: 403 },
     );
   }
   if (customConfig.addressApproved) return;
   fail(
-    `Sending the key "${credential.key}" to ${url.origin} needs approval once. Read this provider with provider-api-register (operation "get", id "${customConfig.id}", scope "${customConfig.scope}"), then save the same settings again with operation "upsert", which asks for that approval.${customConfig.scope === "org" ? " An organization owner or admin has to do this." : ""}`,
+    `Nobody has approved sending the key "${credential.key}" to ${url.origin}. Read this provider with provider-api-register (operation "get", id "${customConfig.id}", scope "${customConfig.scope}"), then save the same settings again with operation "upsert", which asks for that approval.${customConfig.scope === "org" ? " An organization owner or admin has to do this." : ""}`,
     { errorCode: "provider_address_approval_required", statusCode: 403 },
   );
 }
