@@ -142,11 +142,11 @@ export const sourcePackages = {
   },
   "vscode-fold-repeats": {
     manifest: vscodeFoldRepeats,
-    patchId: "49dcb117ea773fd264742c101b67bbd1ebb6736cf506fa4aeb0634f96b60276e",
+    patchId: "72c9d5a439c36e7d181d44ad68893942022e0a0525efeab71a1e7bbfea999e78",
   },
   "vscode-code-move": {
     manifest: vscodeCodeMove,
-    patchId: "e429246945a283dc4bd13e1bcfadf0c1c2f59b5bf27bb35df73eb509fe94d77d",
+    patchId: "3ce02c7b83087abccb2a3bf1ddda8570084a747cf9be152ef3f27edb38215e8d",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

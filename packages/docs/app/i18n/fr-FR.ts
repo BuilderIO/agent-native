@@ -437,6 +437,26 @@ const frFR = {
           "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le projet affiché est fictif.",
         alt: "L’éditeur dans une présentation sombre et compacte, avec un projet fictif nommé tide-clock. Les fichiers sont à gauche, tide.ts au centre et un chat vide à droite.",
       },
+      "vscode-fold-repeats": {
+        intro:
+          "Un grand renommage produit des centaines de lignes modifiées qui disent la même chose. Repliez-les en une seule ligne et lisez ce qui reste.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
+        task: "Relire un grand renommage",
+        workflow:
+          "Ouvrez un diff de plusieurs fichiers et appuyez sur Commande-F7. La ligne affiche l’ancien texte, le nouveau, ainsi que le nombre de lignes et de fichiers concernés. Cliquez dessus pour parcourir chaque ligne repliée, ou choisissez Unfold pour toutes les rétablir.",
+        alt: "Une comparaison dans VS Code avec 161 fichiers modifiés. Les lignes qui remplacent un nom de SDK par un autre se replient en une seule ligne qui en compte 248, et les autres changements restent visibles. Unfold rétablit ensuite les lignes.",
+      },
+      "vscode-code-move": {
+        intro:
+          "Du code passé dans un autre fichier ressemble à une grosse suppression et à un gros ajout. Regardez-le glisser vers sa nouvelle place, puis lisez seulement ce qui a vraiment changé.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
+        task: "Relire du code passé dans un autre fichier",
+        workflow:
+          "Ouvrez un diff de plusieurs fichiers et appuyez sur Option-F7. Les lignes déplacées se replient en une ligne dans les deux fichiers. Cliquez sur un nom de fichier pour aller à l’autre bout. Les lignes qui ont aussi été modifiées restent visibles.",
+        alt: "Une comparaison dans VS Code où une classe est passée dans son propre fichier. Le bloc glisse de l’ancien fichier vers le nouveau et se replie en une ligne qui indique d’où il vient. Puis les lignes reviennent.",
+      },
       "vscode-canvas": {
         requires:
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
@@ -654,6 +674,8 @@ const frFR = {
       "jspaint-mirror-brush": "Pinceau miroir",
       "jspaint-tile-preview": "Aperçu en mosaïque",
       "deckcraft-estimate-pacing": "Estimer la durée",
+      "vscode-fold-repeats": "Replier les changements répétitifs",
+      "vscode-code-move": "Suivre le code déplacé",
       "vscode-canvas": "Canevas",
       "deckcraft-flag-overflow": "Signaler les débordements",
       "wordcraft-find-repeats": "Repérer les doublons",
@@ -766,6 +788,10 @@ const frFR = {
         "Prévisualisez vos motifs sans couture dans une grille 3x3 en direct tout en peignant la tuile centrale.",
       "deckcraft-estimate-pacing":
         "Repérez les diapositives dont la lecture des notes dépasse le temps prévu.",
+      "vscode-fold-repeats":
+        "Repliez en une seule ligne un remplacement qui se répète dans un grand diff.",
+      "vscode-code-move":
+        "Regardez le code déplacé rejoindre son nouveau fichier, puis lisez seulement les modifications.",
       "vscode-canvas":
         "Modifiez les fichiers ouverts dans des cartes reliées par leurs imports.",
       "deckcraft-flag-overflow":

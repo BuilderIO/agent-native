@@ -269,6 +269,19 @@ export async function clickWord(page, scope, lineText, word) {
   await page.mouse.click(at.x, at.y);
 }
 
+/** Scrolls up in steps until nothing changes any more. */
+export async function toTop(page) {
+  let before = "";
+  let same = 0;
+  for (let i = 0; i < 400 && same < 3; i++) {
+    await page.mouse.wheel(0, -900);
+    await sleep(80);
+    const now = (await visibleLines(page, ".multiDiffEntry")).join("\n");
+    same = now === before ? same + 1 : 0;
+    before = now;
+  }
+}
+
 /** Scrolls through the whole comparison and returns every line a person can see on the way. */
 export async function readAll(page) {
   const box = await page
@@ -278,8 +291,7 @@ export async function readAll(page) {
     .first()
     .boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.wheel(0, -1e6);
-  await sleep(400);
+  await toTop(page);
   const seen = new Set();
   let before = "";
   for (let i = 0; i < 60; i++) {
@@ -291,8 +303,7 @@ export async function readAll(page) {
     await page.mouse.wheel(0, 260);
     await sleep(250);
   }
-  await page.mouse.wheel(0, -1e6);
-  await sleep(300);
+  await toTop(page);
   return [...seen];
 }
 export async function until(work, what, tries = 100) {

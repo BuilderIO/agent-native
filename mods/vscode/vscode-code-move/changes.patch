@@ -384,7 +384,7 @@ index 00000000..d4e9d7b0
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
 new file mode 100644
-index 00000000..3404ea92
+index 00000000..9043dc9b
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
 @@ -0,0 +1,120 @@
@@ -460,8 +460,8 @@ index 00000000..3404ea92
 +		if (fold.match.move.changes.length) {
 +			const detail = $('span.code-move-detail');
 +			detail.textContent = fold.match.move.changes.length === 1
-+				? localize('moveEditedOnce', "1 edit inside stays visible")
-+				: localize('moveEdited', "{0} edits inside stay visible", fold.match.move.changes.length);
++				? localize('moveEditedOnce', "1 edit stays visible")
++				: localize('moveEdited', "{0} edits stay visible", fold.match.move.changes.length);
 +			root.appendChild(detail);
 +		}
 +	}
@@ -729,10 +729,10 @@ index 00000000..4f5ff48b
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoves.css b/src/vs/editor/browser/widget/multiDiffEditor/codeMoves.css
 new file mode 100644
-index 00000000..ff919310
+index 00000000..c299f1ed
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoves.css
-@@ -0,0 +1,115 @@
+@@ -0,0 +1,127 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -830,17 +830,29 @@ index 00000000..ff919310
 +	border-inline-start: 2px solid var(--vscode-diffEditor-move-border);
 +
 +	.monaco-action-bar {
++		flex: 0 1 auto;
 +		font-size: inherit;
 +		min-width: 0;
 +	}
 +
++	.actions-container, .action-item {
++		min-width: 0;
++	}
++
++	.action-item:first-child {
++		flex: none;
++	}
++
 +	.code-move-detail {
++		flex: 0 20 auto;
++		min-width: 4em;
 +		color: var(--vscode-descriptionForeground);
 +		overflow: hidden;
 +		text-overflow: ellipsis;
 +	}
 +
 +	.action-item .action-label:not(.codicon) {
++		display: block;
 +		color: var(--vscode-textLink-foreground);
 +		font-size: inherit;
 +		padding-inline: var(--vscode-spacing-size60);

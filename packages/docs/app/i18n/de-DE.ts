@@ -435,6 +435,26 @@ const deDE = {
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
         alt: "Der Editor im kompakten dunklen Layout mit einem erfundenen Projekt namens tide-clock. Links stehen die Dateien, in der Mitte tide.ts und rechts ein leerer Chat.",
       },
+      "vscode-fold-repeats": {
+        intro:
+          "Eine große Umbenennung erzeugt Hunderte geänderte Zeilen, die alle dasselbe sagen. Klappe sie zu einer Zeile zusammen und lies, was übrig bleibt.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Eine große Umbenennung prüfen",
+        workflow:
+          "Öffne einen Diff mit mehreren Dateien und drücke Command-F7. Die Zeile zeigt den alten Text, den neuen Text und wie viele Zeilen und Dateien sie umfasst. Klicke darauf, um jede eingeklappte Zeile durchzusehen, oder hole mit „Unfold“ alle zurück.",
+        alt: "Ein Vergleich in VS Code mit 161 geänderten Dateien. Zeilen, die einen SDK-Namen durch einen anderen ersetzen, klappen zu einer einzigen Zeile mit der Zahl 248 zusammen, die übrigen Änderungen bleiben stehen. Danach holt „Unfold“ die Zeilen zurück.",
+      },
+      "vscode-code-move": {
+        intro:
+          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann nur, was sich wirklich geändert hat.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Code prüfen, der in eine andere Datei gewandert ist",
+        workflow:
+          "Öffne einen Diff mit mehreren Dateien und drücke Option-F7. Die verschobenen Zeilen klappen in beiden Dateien zu einer Zeile zusammen. Klicke auf einen Dateinamen, um zum anderen Ende zu springen. Zeilen, die zusätzlich bearbeitet wurden, bleiben sichtbar.",
+        alt: "Ein Vergleich in VS Code, bei dem eine Klasse in eine eigene Datei gewandert ist. Der Block gleitet von der alten in die neue Datei und klappt zu einer Zeile zusammen, die seine Herkunft nennt. Danach erscheinen die Zeilen wieder.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -652,6 +672,8 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-fold-repeats": "Langweilige Änderungen einklappen",
+      "vscode-code-move": "Code beim Umzug zusehen",
       "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
@@ -764,6 +786,10 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, deren Vortragsnotizen beim Vorlesen mehr Zeit als vorgesehen brauchen.",
+      "vscode-fold-repeats":
+        "Klappe eine Ersetzung, die sich in einem großen Diff wiederholt, zu einer Zeile zusammen.",
+      "vscode-code-move":
+        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann nur die Änderungen.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":

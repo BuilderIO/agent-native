@@ -433,6 +433,26 @@ const esES = {
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
         alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
       },
+      "vscode-fold-repeats": {
+        intro:
+          "Un cambio de nombre grande deja cientos de líneas modificadas que dicen lo mismo. Pliégalas en una fila y lee lo que queda.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
+        task: "Revisar un cambio de nombre grande",
+        workflow:
+          "Abre un diff con varios archivos y pulsa Comando-F7. La fila muestra el texto antiguo, el nuevo y cuántas líneas y archivos abarca. Haz clic en ella para ver todas las líneas plegadas o elige Unfold para recuperarlas.",
+        alt: "Una comparación en VS Code con 161 archivos modificados. Las líneas que sustituyen un nombre de SDK por otro se pliegan en una sola fila que cuenta 248, y los demás cambios siguen a la vista. Después, Unfold recupera las líneas.",
+      },
+      "vscode-code-move": {
+        intro:
+          "El código que pasa a otro archivo parece una gran eliminación y una gran adición. Míralo deslizarse a su nuevo sitio y lee solo lo que cambió de verdad.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
+        task: "Revisar código que pasó a otro archivo",
+        workflow:
+          "Abre un diff con varios archivos y pulsa Opción-F7. Las líneas movidas se pliegan en una fila en ambos archivos. Haz clic en el nombre de un archivo para ir al otro extremo. Las líneas que además se editaron siguen a la vista.",
+        alt: "Una comparación en VS Code en la que una clase pasó a su propio archivo. El bloque se desliza del archivo antiguo al nuevo y se pliega en una fila que indica de dónde viene. Después vuelven las líneas.",
+      },
       "vscode-canvas": {
         requires:
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
@@ -650,6 +670,8 @@ const esES = {
       "jspaint-mirror-brush": "Pincel espejo",
       "jspaint-tile-preview": "Vista en mosaico",
       "deckcraft-estimate-pacing": "Estimar duración",
+      "vscode-fold-repeats": "Plegar los cambios aburridos",
+      "vscode-code-move": "Ver el código en movimiento",
       "vscode-canvas": "Lienzo",
       "deckcraft-flag-overflow": "Marcar desbordes",
       "wordcraft-find-repeats": "Buscar repeticiones",
@@ -761,6 +783,10 @@ const esES = {
         "Previsualiza patrones continuos en una cuadrícula 3x3 en vivo mientras pintas el mosaico central.",
       "deckcraft-estimate-pacing":
         "Detecta las diapositivas cuyas notas del orador tardan más en leerse que el tiempo asignado.",
+      "vscode-fold-repeats":
+        "Pliega en una sola fila un reemplazo que se repite en un diff grande.",
+      "vscode-code-move":
+        "Mira cómo el código movido viaja a su nuevo archivo y lee solo los cambios.",
       "vscode-canvas":
         "Edita los archivos abiertos en tarjetas conectadas por sus importaciones.",
       "deckcraft-flag-overflow":

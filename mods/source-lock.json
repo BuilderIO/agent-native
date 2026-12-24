@@ -117,8 +117,8 @@
   "vectorcraft/vectorcraft-flag-fractional-edges": "9103790a402048c93afa84c86704cbbae40ca6ab06ebbddff78c8575d27cfc7a",
   "vscode/vscode-agent-workbench": "b6c486f0d8cf1b74a463070db003d6ad2c0d6b715545b98f33c7c43d1bd15b4c",
   "vscode/vscode-canvas": "831cd876b7c19b095e408fe73c1de2f34c2cc9a02451cc824d8d2202e63702ef",
-  "vscode/vscode-code-move": "ef81ffdd1a031a4ade95ea50fbdca4348f6a90d69a83524ff3f756e9ce43dcdb",
-  "vscode/vscode-fold-repeats": "4cf5fe0d95b15a5ef54f18fe7cd7b8a54a6bd7293cc3a411037e336c9072ca54",
+  "vscode/vscode-code-move": "c7d62abbac91e918db8892a14192790dd4181e2404279406c5672a797b3c66eb",
+  "vscode/vscode-fold-repeats": "36b11b923f3b1b8966174efb639f8f7d0d59834c38774c0ebe2cfbf170d2c5ee",
   "vscode/vscode-live-component": "dcc4b51b62c2d717cfc8b96cdf5503fde401ae2368ba6dc02390907ef4278fbc",
   "wordcraft/wordcraft-check-acronyms": "9c6a0df3d88dffef4e3e8ee7138015f948ef6bf879609354d8426e44f3d41cc0",
   "wordcraft/wordcraft-find-repeats": "f4ace88ae77ca5704314e2d269ecc4b8e855a03f9d329b8517a2afe0d15e9387"

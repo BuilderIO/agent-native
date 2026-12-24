@@ -202,6 +202,24 @@ export async function foldLocal(app) {
       await unfolded(page);
     },
   );
+  await step("fold: the row fits and says everything", async () => {
+    await page.keyboard.press("Meta+F7");
+    await folded(page);
+    const cut = await page.evaluate(() => {
+      const bar = document.querySelector(
+        ".multi-diff-editor-with-file-list-editor > .repeated-edits",
+      );
+      const where = bar.querySelector(".where");
+      return [
+        bar.scrollHeight - bar.clientHeight,
+        bar.offsetWidth - bar.clientWidth,
+        where.scrollWidth - where.clientWidth,
+      ];
+    });
+    assert.deepEqual(cut, [0, 0, 0]);
+    await page.keyboard.press("Meta+F7");
+    await unfolded(page);
+  });
   await step("fold: Fold All gives each replacement a row", async () => {
     await s.command("Fold All Repeated Edits");
     await folded(page);
@@ -248,6 +266,7 @@ export async function foldLocal(app) {
       .filter({ hasText: "app.ts" })
       .first()
       .locator(".editor.modified .view-line")
+      .filter({ hasText: "timeout = 90" })
       .first()
       .click();
     await page.keyboard.press("Meta+f");
@@ -317,7 +336,7 @@ export async function foldLocal(app) {
       assert.match((await texts(page))[0], /×8 \| in 5 files, 3 files hidden/);
       const line = page
         .locator(".multiDiffEntry:visible .editor.modified .view-line")
-        .filter({ hasText: "timeout" })
+        .filter({ hasText: "timeout = 90" })
         .first();
       await line.click();
       await page.keyboard.press("End");

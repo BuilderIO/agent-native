@@ -13,7 +13,13 @@ import { join, resolve } from "node:path";
 import { film } from "./film.mjs";
 import { foldLocal, foldPublic, foldSmoke } from "./fold.mjs";
 import { failed, out, run, sleep, step, tmp, windowTool } from "./lib.mjs";
-import { moveLocal, movePublic, moveSmoke, together } from "./move.mjs";
+import {
+  firstLine,
+  moveLocal,
+  movePublic,
+  moveSmoke,
+  together,
+} from "./move.mjs";
 
 const lane = process.env.LANE;
 const sisters = ["vscode-pr-map", "vscode-peel-stack"];
@@ -223,6 +229,7 @@ if (lane === "all") {
   await local(app);
   await open_(app);
   await step("film", () => film(first, app));
+  if (lane === "move") await firstLine(app, "with-move");
   if (lane === "move") await together(app);
   if (lane === "move") await tests(app.cwd);
   await step("remove " + first, () => {
@@ -234,6 +241,7 @@ if (lane === "all") {
   );
   await step("exactly the mod that stays", () => holds(kept.commit, last));
   await smoke(kept, "kept");
+  if (lane === "move") await firstLine(kept, "without-move");
   await step("remove " + last, () => {
     cli("remove", last, "--repo", "vscode");
     drop(kept);

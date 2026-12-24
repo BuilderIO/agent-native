@@ -9,6 +9,7 @@ import {
   step,
   themes,
   until,
+  visibleLines,
 } from "./lib.mjs";
 
 export const compare = "Git: Compare Two Revisions for Moves";
@@ -168,9 +169,7 @@ export async function moveLocal(app) {
       const all = await names(page);
       assert(
         all.some((name) =>
-          /Moved from shop\.ts, 8 lines.*1 edit inside stays visible/.test(
-            name,
-          ),
+          /Moved from shop\.ts, 8 lines.*1 edit stays visible/.test(name),
         ),
         all.join(" | "),
       );
@@ -262,6 +261,8 @@ export async function moveLocal(app) {
     await page.getByText("No unique code moves found.").first().waitFor();
     await s.shot("move-none");
   });
+  s.save({ "diffEditor.renderSideBySide": true });
+  await sleep(1000);
   await step("move: 59,900 lines between two files", async () => {
     const begin = Date.now();
     await s.compare(compare, "main", "big");
@@ -271,6 +272,7 @@ export async function moveLocal(app) {
     await flight(page).waitFor({ timeout: 30000 });
     await landed(page);
     await s.shot("move-big");
+    assert((await names(page)).some((name) => /59,?900 lines/.test(name)));
     return `ready after ${ready} ms. ${(await names(page)).join(" | ")}`;
   });
   await s.close();
@@ -320,6 +322,34 @@ export async function moveLocal(app) {
     assert.equal(await flight(page).count(), 0);
   });
   await s.close();
+}
+
+/** How long the same large comparison takes to show its first line. Run with and without the mod. */
+export async function firstLine(app, name) {
+  const f = fixture(name);
+  for (const side of [true, false]) {
+    const s = await start({
+      ...app,
+      name: name + (side ? "-side" : "-inline"),
+      folder: f.root,
+      settings: { ...trusted, "diffEditor.renderSideBySide": side },
+    });
+    await step(
+      `large comparison, ${side ? "side by side" : "inline"} (${name})`,
+      async () => {
+        const begin = Date.now();
+        await s.compare(compare, "main", "big");
+        for (;;) {
+          const lines = await visibleLines(s.page, ".multiDiffEntry");
+          const ms = Date.now() - begin;
+          if (lines.length) return `first line after ${ms} ms`;
+          if (ms > 150000) return "no line within 150 s";
+          await sleep(500);
+        }
+      },
+    );
+    await s.close();
+  }
 }
 
 let shared;

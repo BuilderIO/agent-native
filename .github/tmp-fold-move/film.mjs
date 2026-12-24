@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { compare as foldCompare, foldRepo } from "./fold.mjs";
-import { out, run, sleep, start, tmp, windowTool } from "./lib.mjs";
+import { out, run, sleep, start, tmp, toTop, windowTool } from "./lib.mjs";
 import { compare as moveCompare, moveRepo } from "./move.mjs";
 
 export async function film(mod, app) {
@@ -156,12 +156,13 @@ export async function film(mod, app) {
         for (const line of document.querySelectorAll(
           ".multiDiffEntry .view-line, .multiDiffEntry .line-delete > div",
         ))
-          if (
-            line.textContent.replaceAll("\u00a0", " ").includes(text) &&
-            line.getBoundingClientRect().height
-          )
-            return line.getBoundingClientRect().y;
+          if (line.textContent.replaceAll("\u00a0", " ").includes(text)) {
+            // Editors that wait for reuse are kept far outside the window.
+            const { y, height } = line.getBoundingClientRect();
+            if (height && y > -400 && y < innerHeight + 400) return y;
+          }
       }, text);
+    if ((await find()) === undefined) await toTop(page);
     for (let i = 0; i < 400; i++) {
       const now = await find();
       if (now !== undefined && Math.abs(now - y) < 6) return;

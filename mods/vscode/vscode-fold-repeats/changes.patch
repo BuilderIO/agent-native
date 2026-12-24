@@ -930,10 +930,10 @@ index 27c333ca..faeea677 100644
  			variants: multiDiffEditorVariants,
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/media/repeatedEdits.css b/src/vs/workbench/contrib/multiDiffEditor/browser/media/repeatedEdits.css
 new file mode 100644
-index 00000000..2d199293
+index 00000000..e3acbbe3
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/media/repeatedEdits.css
-@@ -0,0 +1,152 @@
+@@ -0,0 +1,162 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -948,6 +948,7 @@ index 00000000..2d199293
 +		z-index: 2;
 +		overflow-y: auto;
 +		overflow-x: hidden;
++		scrollbar-color: var(--vscode-scrollbarSlider-background) transparent;
 +		background: var(--vscode-multiDiffEditor-headerBackground);
 +		color: var(--vscode-foreground);
 +	}
@@ -955,11 +956,14 @@ index 00000000..2d199293
 +	.repeated-row {
 +		display: flex;
 +		align-items: center;
++		box-sizing: border-box;
++		height: var(--replacement-height);
 +		border-bottom: var(--vscode-strokeThickness) solid var(--vscode-multiDiffEditor-border);
 +
 +		.repeated-edit {
 +			flex: 1 1 auto;
 +			min-width: 0;
++			height: 100%;
 +		}
 +
 +		.monaco-button.repeat-unfold {
@@ -1007,6 +1011,12 @@ index 00000000..2d199293
 +			line-height: 1.5;
 +			padding: 0 var(--vscode-spacing-size60);
 +			border-radius: var(--vscode-cornerRadius-small);
++		}
++
++		/* The names give way first, so that the row always says how much it hides. */
++		.before, .after {
++			flex: 0 1000 auto;
++			min-width: 3em;
 +		}
 +
 +		.before {
@@ -1183,7 +1193,7 @@ index b28a9dfc..03a0a90c 100644
  		this._preferredFileListWidth = this._storageService.getNumber(MultiDiffEditorWithFileListWidget.FILE_LIST_WIDTH_STORAGE_KEY, StorageScope.PROFILE, MultiDiffEditorWithFileListWidget.DEFAULT_FILE_LIST_WIDTH);
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts
 new file mode 100644
-index 00000000..9ec85060
+index 00000000..b9041b77
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts
 @@ -0,0 +1,312 @@
@@ -1374,7 +1384,7 @@ index 00000000..9ec85060
 +		const gone = hidden === 1 ? localize('repeatedHidesOneFile', "1 file hidden") : hidden ? localize('repeatedHidesFiles', "{0} files hidden", hidden) : '';
 +		const label = localize('showRepeated', "Show {0} replacements of {1} with {2}", group.locations.length, group.before, group.after)
 +			+ ', ' + where + (gone && ', ' + gone);
-+		const button = store.add(new Button(container, { ariaLabel: label }));
++		const button = store.add(new Button(container, { ariaLabel: label, title: label }));
 +		const row = button.element;
 +		row.classList.add('repeated-edit');
 +		row.append(renderIcon(Codicon.chevronRight));

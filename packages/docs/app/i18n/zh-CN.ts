@@ -386,6 +386,26 @@ const zhCN = {
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
         alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。",
       },
+      "vscode-fold-repeats": {
+        intro:
+          "大规模重命名会产生数百行内容相同的更改。将它们折叠成一行，只看剩下的部分。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "审查大规模重命名",
+        workflow:
+          "打开包含多个文件的差异，然后按 Command-F7。折叠行会显示旧文本、新文本以及涉及的行数和文件数。点击它可查看每一处折叠的行，选择 Unfold 可全部恢复。",
+        alt: "VS Code 中一个包含 161 个更改文件的比较。将一个 SDK 名称替换为另一个的行折叠成一行，并标明共 248 处，其他更改保持可见。随后 Unfold 恢复这些行。",
+      },
+      "vscode-code-move": {
+        intro:
+          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后只看真正更改的部分。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "审查在文件之间移动的代码",
+        workflow:
+          "打开包含多个文件的差异，然后按 Option-F7。移动的行会在两个文件中各折叠成一行。点击文件名可跳到另一端。同时被修改的行保持可见。",
+        alt: "VS Code 中的一个比较，其中一个类被移到单独的文件。代码块从旧文件滑到新文件，并折叠成一行，标明它来自哪里。随后这些行恢复显示。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -594,6 +614,8 @@ const zhCN = {
       "jspaint-mirror-brush": "镜像画笔",
       "jspaint-tile-preview": "平铺预览",
       "deckcraft-estimate-pacing": "估算讲解时间",
+      "vscode-fold-repeats": "折叠重复更改",
+      "vscode-code-move": "观看代码移动",
       "vscode-canvas": "画布",
       "deckcraft-flag-overflow": "标记溢出",
       "wordcraft-find-repeats": "查找重复段落",
@@ -697,6 +719,8 @@ const zhCN = {
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
       "deckcraft-estimate-pacing":
         "找出朗读演讲者备注所需时间超过设定时长的幻灯片。",
+      "vscode-fold-repeats": "将大型差异中重复出现的替换折叠成一行。",
+      "vscode-code-move": "观看代码移到新文件的过程，然后只看修改之处。",
       "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",

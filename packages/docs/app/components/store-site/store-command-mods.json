@@ -2,5 +2,7 @@
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",
+  "vscode-fold-repeats",
+  "vscode-code-move",
   "ghostty-tag-agent"
 ]
