@@ -227,14 +227,14 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 如果您之前透過舊的不記名權杖流程連線了 Claude Code，只需再次執行相同的 `npx @agent-native/core@latest connect ... --client claude-code` 指令即可。 CLI 將舊版 `Authorization` 標頭替換為僅包含 URL 的 OAuth 條目，並告訴您從 `/mcp` 重新進行驗證。
 
-| 本機用戶端                  | `connect`編寫的設定                                   | 驗證流程                                    |
-| --------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取決於 `--scope`     | Claude 的`/mcp` UI 中的標準遙控器 MCP OAuth |
-| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的 MCP UI 中的標準遙控器 MCP OAuth   |
-| OpenCode                    | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的標準遠端 MCP OAuth   |
-| GitHub Copilot / VS Code    | `.vscode/mcp.json` 或 VS Code 使用者 MCP 設定         | VS Code 中的標準遠端 MCP OAuth MCP UI       |
-| Codex                       | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 瀏覽器授權的承載回退                        |
-| Claude Cowork               | 使用 Claude Code MCP 形狀的 `~/.cowork/mcp.json`      | 瀏覽器授權的承載回退                        |
+| 本機用戶端                  | `connect`編寫的設定                                   | 驗證流程                                  |
+| --------------------------- | ----------------------------------------------------- | ----------------------------------------- |
+| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取決於 `--scope`     | Claude 的`/mcp` UI 中的標準遠端 MCP OAuth |
+| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的 MCP UI 中的標準遠端 MCP OAuth   |
+| OpenCode                    | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的標準遠端 MCP OAuth |
+| GitHub Copilot / VS Code    | `.vscode/mcp.json` 或 VS Code 使用者 MCP 設定         | VS Code 中的標準遠端 MCP OAuth MCP UI     |
+| Codex                       | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 瀏覽器授權的承載回退                      |
+| Claude Cowork               | 使用 Claude Code MCP 形狀的 `~/.cowork/mcp.json`      | 瀏覽器授權的承載回退                      |
 
 連線後重新啟動代理用戶端，以便它取得新的 MCP 伺服器；然後，OAuth 本機用戶端可能會提示您從其 MCP UI 進行驗證。
 
@@ -316,7 +316,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 對於無法完成標準遠端 MCP OAuth 流程的 MCP 用戶端，或者當您明確想要貼上權杖時進行一次性偵錯，請使用此手動承載塊。
 
-### 標準遙控器 MCP OAuth {#standard-oauth}
+### 標準遠端 MCP OAuth {#standard-oauth}
 
 託管 Agent-Native 應用程式還支援標準遠端 MCP OAuth 流。對於實現 MCP OAuth 的用戶端，新增不帶靜態標頭的遠端 HTTP 伺服器 URL：
 

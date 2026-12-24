@@ -399,31 +399,31 @@ reste de Agent-Native :
 - Utilisez `agent-teams` / `spawnTask()` lorsque le UI délègue du travail à un
   sous-agent en arrière-plan d'une discussion d'application normale.
 
-N'ajoutez pas d'agent d'exécution d'arrière-plan parallèle simplement parce qu'une nouvelle surface a besoin d'un
-mise en page différente. Construisez un adaptateur hôte ou un emplacement UI au-dessus du partage
-fondation run-manager à la place.
+N'ajoutez pas un exécuteur d'agents d'arrière-plan parallèle simplement parce qu'une nouvelle interface a besoin d'une
+mise en page différente. Construisez plutôt un adaptateur hôte ou un emplacement UI au-dessus de la
+base run-manager partagée.
 
 ## Suivi
 
 Les suivis des exécutions actives prennent en charge deux modes de diffusion :
 
-- Appuyer sur Entrée ou cliquer sur Envoyer enregistre une invite de direction immédiate que le
-  Le coureur actif s'applique au prochain point de continuation sûr.
-- Appuyer sur Cmd+Entrée sur macOS ou Ctrl+Entrée ailleurs met en file d'attente l'invite à exécuter
+- Appuyer sur Entrée ou cliquer sur Envoyer enregistre une invite de pilotage immédiate que
+  l'exécuteur actif applique au prochain point de continuation sûr.
+- Appuyer sur Cmd+Entrée sur macOS ou Ctrl+Entrée ailleurs met l'invite en file d'attente ; elle s'exécute
   après la fin du tour en cours.
 
 Les exécutions inactives conservent le comportement compatible : le suivi est ajouté et l'exécution reprend immédiatement.
 
-Cela donne à Code la même forme de messagerie bidirectionnelle destinée à l'utilisateur que les équipes d'agents :
-l'utilisateur peut continuer à parler du travail actif, mais l'exécution ne consomme que cela
-message à un point de continuation sûr. Si un coureur ne peut pas diriger immédiatement, il
-doit conserver le suivi en tant que travail en file d'attente plutôt que de l'abandonner ou de le précipiter.
+Cela donne à Code la même forme de messagerie bidirectionnelle qu'Agent Teams :
+l'utilisateur peut continuer à parler au travail en cours, mais l'exécution ne prend en compte ce
+message qu'à un point de continuation sûr. Si un exécuteur ne peut pas être piloté immédiatement, il
+doit conserver le suivi comme travail en file d'attente plutôt que de l'abandonner ou d'entrer en concurrence avec lui.
 
-## Envoi à distance
+## Dispatch à distance
 
-Le bureau peut exposer le programme d'exécution de l'agent de code local à un relais de répartition déployé afin qu'un
-Le chat par téléphone ou Telegram peut démarrer, surveiller et poursuivre les sessions pendant que
-l'ordinateur est réveillé.
+L'application de bureau peut exposer l'exécuteur local de Code Agent à un relais Dispatch déployé, afin qu'un
+téléphone ou une discussion Telegram puisse démarrer, surveiller et poursuivre des sessions tant que
+l'ordinateur est actif.
 
 La connexion est sortante uniquement depuis Desktop :
 

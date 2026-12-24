@@ -96,8 +96,8 @@ description: "使用 <AgentPanel>、<AgentSidebar> 和 sendToAgentChat() 将代�
 ## 80%的情况：`<AgentSidebar>` {#sidebar}
 
 最常见的设置是在任何屏幕上从右侧打开侧边栏。
-用 `<AgentSidebar>` 包裹现有的根布局；无论你传递什么
-孩子们留在主应用程序区域。代理聊天位于侧面板。
+用 `<AgentSidebar>` 包裹现有的根布局；作为 `children` 传入的所有内容
+都会留在主应用程序区域。代理聊天位于侧面板。
 
 <AnnotatedCode
   id="doc-block-1kp2s91"
@@ -333,7 +333,7 @@ export default function Root() {
 </Button>
 ```
 
-用户在标题中看到一个聊天按钮，可以打开它，并可以与客服人员交谈。您的按钮将工作交给同一个代理，而不是运行一次性 LLM 调用。
+用户在标题中看到一个聊天按钮，可以打开它，并可以与代理交谈。您的按钮将工作交给同一个代理，而不是运行一次性 LLM 调用。
 
 ## 下一步是什么
 

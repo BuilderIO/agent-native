@@ -220,7 +220,7 @@ registerSandboxAdapter(new RemoteSandboxAdapter());
 // Pass `null` to clear the override and fall back to env-var / default resolution.
 ```
 
-## 耐久性のあるランナーのための縫い目 {#durable}
+## 永続ランナー用の拡張ポイント {#durable}
 
 組み込みの `background` アダプターは、すでに耐久キューと新しい実行予算を提供します。一方、実際の実行には引き続き非キューアダプターまたはローカル子プロセスのフォールバックが使われます。別途登録したリモートまたは分離アダプター（Docker や Vercel-Sandbox スタイルのランナー）は、異なる実行境界を提供し、呼び出しごとのバックグラウンド処理も実行できます。
 

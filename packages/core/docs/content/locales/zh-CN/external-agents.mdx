@@ -229,8 +229,8 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 | 本地客户端                  | `connect`编写的配置                                   | 身份验证流程                              |
 | --------------------------- | ----------------------------------------------------- | ----------------------------------------- |
-| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取决于 `--scope`     | Claude的`/mcp` UI中的标准遥控器MCP OAuth  |
-| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的MCP UI中的标准遥控器MCP OAuth    |
+| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取决于 `--scope`     | Claude的`/mcp` UI中的标准远程 MCP OAuth   |
+| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的MCP UI中的标准远程 MCP OAuth     |
 | OpenCode                    | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的标准远程 MCP OAuth |
 | GitHub Copilot / VS Code    | `.vscode/mcp.json` 或 VS Code 用户 MCP 配置           | VS Code 中的标准远程 MCP OAuth MCP UI     |
 | Codex                       | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 浏览器授权的承载回退                      |
@@ -316,7 +316,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 对于无法完成标准远程 MCP OAuth 流程的 MCP 客户端，或者当您明确想要粘贴令牌时进行一次性调试，请使用此手动承载块。
 
-### 标准遥控器MCP OAuth {#standard-oauth}
+### 标准远程 MCP OAuth {#standard-oauth}
 
 托管 Agent-Native 应用程序还支持标准远程 MCP OAuth 流。对于实现 MCP OAuth 的客户端，添加不带静态标头的远程 HTTP 服务器 URL：
 

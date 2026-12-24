@@ -12,7 +12,7 @@ description: "تكامل أفضل للمصادقة مع البريد الإلك�
 يتم تكوين المصادقة تلقائيًا عبر `autoMountAuth(app)` في البرنامج الإضافي لخادم المصادقة. هناك ثلاثة أوضاع:
 
 - **الافتراضي:** روابط تسجيل الدخول السحرية أولاً في Better Auth عندما يكون البريد الصادر جاهزًا، مع استخدام البريد الإلكتروني/كلمة المرور كخيار احتياطي ومقدمي الخدمات الاجتماعية. اضبط `AUTH_MAGIC_LINK=0` لفرض الخيار الاحتياطي.
-- **جهاز التحكم عن بعد MCP OAuth:** معيار OAuth 2.1 لمضيفي MCP مثل Claude Code وموصلات ChatGPT.
+- **MCP OAuth عن بُعد:** معيار OAuth 2.1 لمضيفي MCP مثل Claude Code وموصلات ChatGPT.
 - **مخصص:** قم بإحضار المصادقة الخاصة بك عبر رد الاتصال `getSession`.
 
 <Diagram id="doc-block-5y2l0x" title={"ثلاث طرق في جلسة واحدة"} summary={"يقوم كل زوار المستعرض ومضيفي MCP والموفرين المخصصين بالتوصل إلى نفس AuthSession الذي يقرأه النطاق النهائي."}>
@@ -27,7 +27,7 @@ description: "تكامل أفضل للمصادقة مع البريد الإلك�
       >
     </div>
     <div class="diagram-card">
-      <span class="diagram-pill">جهاز التحكم عن بعد MCP OAuth</span
+      <span class="diagram-pill">MCP OAuth عن بُعد</span
       ><strong>OAuth 2.1 + MCP</strong
       ><small class="diagram-muted">موصلات Claude Code، ChatGPT</small>
     </div>
@@ -241,7 +241,7 @@ ACCESS_TOKENS=token1,token2,token3
 
 لا يؤدي تكوين هذه المتغيرات أبدًا إلى عرض صفحة تسجيل دخول مميزة للزائرين. يظل تسجيل الدخول عبر الويب على Better Auth أو موفر `getSession` المخصص لديك.
 
-## جهاز التحكم عن بعد MCP OAuth {#remote-mcp-oauth}
+## MCP OAuth عن بُعد {#remote-mcp-oauth}
 
 يمكن أن تعمل نقطة نهاية MCP لكل تطبيق كمورد MCP قياسي محمي. يمكن تكوين العملاء القادرين على OAuth باستخدام MCP URL البعيد فقط:
 

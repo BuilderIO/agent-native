@@ -26,7 +26,7 @@ description: "누가, 언제, 어떤 앱 데이터를 변경했는지, 본인인
 When any **mutating** action runs (anything that isn't a read-only `GET`), the framework appends one row to `agent_audit_log` with:
 
 - **Action** — the action name (e.g. `delete-recording`).
-- **배우** — `agent`, `human` 또는 `system` 및 배우의 이메일 — **에이전트 통화의 경우에도** 채워지므로 "에이전트, alice@을 대신하여 작업, …"이 표시됩니다. 이 이메일은 호출이 실행되는 계정입니다. 누가 호출을 승인했는지는 알려 주지 않습니다.
+- **배우** — `agent`, `human` 또는 `system` 및 배우의 이메일 — **에이전트 호출의 경우에도** 채워지므로 "에이전트, alice@을 대신하여 작업, …"이 표시됩니다. 이 이메일은 호출이 실행되는 계정입니다. 누가 호출을 승인했는지는 알려 주지 않습니다.
 - **연결 실행** — 호출(도구 호출)을 트리거한 에이전트 `threadId` / `turnId`이므로 돌연변이는 정확한 에이전트 차례까지 추적됩니다.
 - **Surface** — `tool` (에이전트), `frontend`, `http`, `cli`, `mcp`, `webmcp` 또는 `a2a`. 이들은 에이전트용 프로토콜이므로 `mcp`, `webmcp`, `a2a`를 통한 호출은 사용자 본인이 아니라 사용자를 대신하는 `agent`로 기록됩니다.
 - **Outcome** — `success`, `error` (with an error code), or `denied` (blocked by a human-approval gate).
@@ -103,7 +103,7 @@ const { data } = useActionQuery("list-audit-events", {
 // data.events → [{ action, actorKind, actorEmail, turnId, status, summary, createdAt }, …]
 ```
 
-상담원은 동일한 작업을 호출할 수 있습니다. "이 녹음에서 무엇을 변경했나요?"라고 물어보세요. 트레일에서 응답합니다.
+에이전트는 동일한 작업을 호출할 수 있습니다. "이 녹음에서 무엇을 변경했나요?"라고 물어보세요. 트레일에서 응답합니다.
 
 ## SIEM으로 내보내기 (OCSF) {#ocsf}
 
