@@ -5870,7 +5870,7 @@ index 38bebcdb15563b0830f9913bd2a6665fded9a08a..5532cc9b7d05b98546af922c73da8e9e
  			const { sessionHandler, agentHostService, chatAgentService, chatWidgetService } = createContribution(disposables, { provider: 'codex' });
  			const sessionResource = URI.from({ scheme: 'agent-host-copilot', path: '/codex-implicit-notebook-cell' });
 diff --git a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
-index bf04e26d95f6c3fc46f8d7e0d5ce495deb708481..d6872ce7ea179489355d03bd4b9ffa7d6c914997 100644
+index bf04e26d95f6c3fc46f8d7e0d5ce495deb708481..52fa22048020a3702036eb5b751d909e2607d9e7 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
 +++ b/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
 @@ -84,6 +84,8 @@ import { resetShownWarnings } from '../../../common/chatPermissionWarnings.js';
@@ -5882,14 +5882,17 @@ index bf04e26d95f6c3fc46f8d7e0d5ce495deb708481..d6872ce7ea179489355d03bd4b9ffa7d
  import { testIWorkspace } from '../../../../../../platform/workspace/test/common/testWorkspace.js';
  
  suite('AgentHostChatInputPicker - combined mode and permissions', () => {
-@@ -779,6 +781,79 @@ suite('AgentHostChatInputPicker - combined mode and permissions', () => {
+@@ -779,6 +781,82 @@ suite('AgentHostChatInputPicker - combined mode and permissions', () => {
  		assert.strictEqual(rig.permissionContainer.style.display, 'none');
  	});
  
 +	test('Agent Workbench hides the row below the input only while the permissions are known to be the default', async () => {
 +		const rig = setup(false);
-+		const { sessionResource } = rig.widget.viewModel!;
++		const viewModel = rig.widget.viewModel!;
++		const { sessionResource } = viewModel;
++		rig.widget.viewModel = undefined;
 +		const pickers = [rig.modePicker, rig.permissionPicker, rig.createPicker(ClaudeSessionConfigKey.PermissionMode), rig.createPicker(CodexSessionConfigKey.PermissionsPreset)];
++		rig.widget.viewModel = viewModel;
 +		const workbench = dom.append(document.body, dom.$('.monaco-workbench.skin.vs-dark'));
 +		store.add(toDisposable(() => workbench.remove()));
 +		const bar = dom.append(workbench, dom.$('.part.auxiliarybar'));
