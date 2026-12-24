@@ -205,6 +205,18 @@ export const onenoteAlternatives: AlternativesGuide = {
             href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
           },
         },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
       ],
       review: {
         intro:
