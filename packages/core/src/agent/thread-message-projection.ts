@@ -579,25 +579,24 @@ function sharedFoldedRootMatch(
   takenRootIds: ReadonlySet<string>,
 ): { rootId: string; rootContentRepresented: boolean } | undefined {
   if (claimedRunIds.size < 2) return undefined;
+  const snapshotText = text(snapshot);
   let matched: { rootId: string; rootContentRepresented: boolean } | undefined;
   for (const root of rootMessages) {
     if (root.role !== "assistant" || typeof root.id !== "string") continue;
     if (takenRootIds.has(root.id)) continue;
     const folded = foldedRunIds(root);
-    if (folded.length < 2) continue;
+    if (folded.length < 2 || !folded.some((runId) => claimedRunIds.has(runId))) {
+      continue;
+    }
     const sameFoldedRuns =
       folded.length === claimedRunIds.size &&
       folded.every((runId) => claimedRunIds.has(runId));
     const rootText = text(root);
-    const snapshotText = text(snapshot);
     // Approval resumes can use a protocol run ID that differs from the saved
-    // continuation. The shared run, full text, and tool calls identify the reply.
+    // continuation. Match the entire reply and its tool calls in the shared run.
     if (
       !sameFoldedRuns &&
-      (!isTerminalAssistant(root) ||
-        !rootText ||
-        rootText !== snapshotText ||
-        !folded.some((runId) => claimedRunIds.has(runId)))
+      (!isTerminalAssistant(root) || !rootText || rootText !== snapshotText)
     ) {
       continue;
     }
