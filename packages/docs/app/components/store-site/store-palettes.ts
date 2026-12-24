@@ -154,6 +154,7 @@ export const byApp: Partial<Record<string, Swatch>> = {
   markmap: palette.blue,
   syncthing: palette.blue,
   stackedit: palette.gold,
+  "actual-budget": palette.purple,
   jspaint: palette.gold,
   effectcraft: palette.gold,
   "open-webui": palette.gold,

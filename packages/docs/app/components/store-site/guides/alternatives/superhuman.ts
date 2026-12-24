@@ -2,9 +2,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
-  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **If you use Gmail, how much of that routine can you keep for free with Agent-Native Mail?**",
+  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
-    "**Try Agent-Native Mail alongside Superhuman if you use Gmail and want a free inbox.** Keep Superhuman if you use Microsoft 365 or rely on read receipts.",
+    "**Try Thunderbird first if you want a free desktop inbox for Gmail.** You can set up Microsoft 365 too, but check that a work account can send mail before you rely on it. Agent-Native Mail is the lighter web option for Gmail, and it is still in alpha. Keep Superhuman if you rely on its read receipts or its keyboard routine.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
@@ -55,6 +55,60 @@ export const superhumanAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    thunderbird: {
+      intro:
+        "Thunderbird is a free desktop mail app from Mozilla that works with Gmail, lets you set up Microsoft 365 accounts and keeps copies of your mail on your computer.",
+      slides: [
+        {
+          src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
+          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
+          caption:
+            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+        },
+        {
+          src: "/store-preview/guides/superhuman/filter-thunderbird.webp",
+          alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
+          caption:
+            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
+        },
+      ],
+      review: {
+        intro:
+          "Thunderbird runs on Windows, Mac and Linux. It does not copy Superhuman’s keyboard-first routine. You sort mail with tags, filters that run when new mail arrives, and saved search folders that act as your own splits.",
+        good: [
+          "**No monthly bill for the app.** It is open source and free, for Gmail and Microsoft 365 accounts alike. Your mailbox bill, if you have one, stays whatever it is now.",
+          "**Several accounts in one list.** Unified Folders brings accounts together, and saved search folders split the mail back into groups such as one sender or one project.",
+          "**It works without a connection.** Thunderbird keeps copies of your mail on the computer and can start offline, and messages you write meanwhile wait to be sent.",
+        ],
+        bad: [
+          "**It is not built around the keyboard.** Shortcuts exist, including a button for its filter bar, but clearing mail without the mouse is not the routine Thunderbird is organized around.",
+          "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+          "**Check a work account before you rely on it.** Setup can find Microsoft Exchange and Office 365 servers, and your employer may still need to allow another mail app.",
+        ],
+        questions: [
+          {
+            q: "Can Thunderbird tell me when someone opened my mail?",
+            a: "Only if you ask for a return receipt and the other person’s mail app sends one back. That is not automatic open tracking, and a receipt can be blocked or arrive late.",
+            sources: [
+              [
+                "Thunderbird’s read receipt settings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/preferences/receipts.ftl",
+              ],
+            ],
+          },
+          {
+            q: "Can I send a message at a chosen time?",
+            a: "Not in the built-in app. Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+            sources: [
+              [
+                "Thunderbird’s send strings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     mail: {
       intro:
         "We make Agent-Native Mail, a free inbox for Gmail. It’s still in alpha.",
@@ -107,4 +161,13 @@ export const superhumanAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "thunderbird",
+      name: "Thunderbird",
+      icon: "thunderbird.png",
+      href: "https://www.thunderbird.net/",
+      action: "Visit Thunderbird",
+    },
+  ],
 };

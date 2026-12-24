@@ -7022,6 +7022,123 @@ describe("createAgentNativeAgentKitTransport", () => {
     },
   );
 
+  // Approving an action starts run-approved, which has no prompt of its own.
+  // It hands the rest of the turn to run-final.
+  it.each([
+    {
+      label: "is completed when the run after it finished the turn",
+      status: { type: "complete", reason: "stop" },
+      finalRun: { status: "completed", terminalReason: "done" },
+      active: { active: false, status: "idle" },
+      expected: "completed",
+    },
+    {
+      label: "stays failed when the run after it failed",
+      status: { type: "incomplete", reason: "error" },
+      finalRun: { status: "errored", terminalReason: "error:run_failed" },
+      active: { active: false, status: "idle" },
+      expected: "failed",
+    },
+    {
+      label: "stays failed when a reply saved as complete never finished",
+      status: { type: "complete", reason: "stop" },
+      finalRun: {
+        status: "truncated",
+        terminalReason: "turn_continuation_budget_exhausted",
+      },
+      active: { active: false, status: "idle" },
+      expected: "failed",
+    },
+    {
+      label: "stays failed when the server still reports the run before it",
+      status: { type: "incomplete", reason: "error" },
+      finalRun: { status: "errored", terminalReason: "error:run_failed" },
+      active: {
+        active: false,
+        status: "completed",
+        runId: "run-asked",
+        turnId: "turn-1",
+      },
+      expected: "failed",
+    },
+  ])(
+    "an approved action's run $label",
+    async ({ status, finalRun, active, expected }) => {
+      const threadId = "thread-approved-action";
+      const lifecycle = {
+        startedAt: 1000,
+        completedAt: 2000,
+        errorCode: null,
+        abortReason: null,
+      };
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          if (String(input).includes("/runs/active")) {
+            return json(active);
+          }
+          return json({
+            id: threadId,
+            runLifecycles: {
+              queriedRunIds: ["run-approved", "run-final"],
+              runs: [
+                {
+                  ...lifecycle,
+                  id: "run-approved",
+                  status: "truncated",
+                  terminalReason: "stream_ended",
+                },
+                { ...lifecycle, id: "run-final", ...finalRun },
+              ],
+            },
+            threadData: JSON.stringify({
+              messages: [
+                {
+                  message: {
+                    id: "server-reply",
+                    role: "assistant",
+                    status,
+                    content: [{ type: "text", text: "Saved." }],
+                    metadata: {
+                      runId: "run-final",
+                      custom: {
+                        turnId: "turn-1",
+                        foldedRunIds: [
+                          "run-asked",
+                          "run-approved",
+                          "run-final",
+                        ],
+                      },
+                    },
+                  },
+                },
+              ],
+              agentKit: {
+                messages: [],
+                runs: [
+                  {
+                    id: "run-approved",
+                    threadId,
+                    status: "running",
+                    lastSequence: 0,
+                  },
+                ],
+              },
+            }),
+          });
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+
+      const run = snapshot?.runs?.find((entry) => entry.id === "run-approved");
+      expect(run?.status).toBe(expected);
+      expect(run?.error?.code).toBe(
+        expected === "failed" ? "stream_ended" : undefined,
+      );
+      await transport.dispose();
+    },
+  );
+
   it("shows a recovered turn's reply once after the open page followed the successor", async () => {
     const transport = createAgentNativeAgentKitTransport({
       fetch: vi.fn(async (input: string | URL | Request) =>

@@ -429,7 +429,7 @@ const deDE = {
         intro:
           "Der Chat bleibt neben deinem Code, und die Sitzungen deiner Agenten findest du in einem eigenen Fenster. Das Aussehen ist für dunkle Themes gemacht. Bei hellen Themes und Themes mit hohem Kontrast siehst du das Standardaussehen von VS Code.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Bekanntes Problem: Ein laufender Chat im Fenster „Agents“ zeigt die Schaltflächen für Berechtigungen und Agentenmodus nur, wenn das Aussehen des Mods ausgeschaltet ist. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast.",
         task: "Fragen zum Code stellen, den du gerade liest",
         workflow:
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
@@ -626,6 +626,8 @@ const deDE = {
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
+      "actual-budget-check-balances": "Kontostände prüfen",
+      "actual-budget-find-repeats": "Mögliche Duplikate finden",
       "stackedit-paste-table": "Tabelle einfügen",
       "stackedit-check-anchors": "Anker prüfen",
       "mermaid-rename-node": "Umbenennung prüfen",
@@ -710,6 +712,10 @@ const deDE = {
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":
         "Finde Fremdschlüssel ohne passenden Index.",
+      "actual-budget-check-balances":
+        "Vergleiche vor dem Import die Kontostände einer YNAB-Datei mit ihren Buchungen.",
+      "actual-budget-find-repeats":
+        "Zeige Buchungen mit gleichem Konto, Empfänger, Datum und Betrag.",
       "stackedit-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation als Markdown-Tabelle in den Editor ein.",
       "stackedit-check-anchors":
@@ -1253,6 +1259,8 @@ const deDE = {
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
       squoosh: "Komprimiere Bilder und vergleiche die Qualität.",
       jsoncrack: "Erkunde JSON als interaktiven Graphen.",
+      "actual-budget":
+        "Plane ein Monatsbudget, das auf deinem Computer bleibt.",
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",

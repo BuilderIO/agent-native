@@ -258,6 +258,14 @@ export const apps: App[] = [
     icon: "super-productivity.png",
   },
   {
+    id: "actual-budget",
+    name: "Actual Budget", // i18n-ignore: upstream product name
+    category: "Finance",
+    source: "https://github.com/actualbudget/actual",
+    url: "https://actualbudget.org/",
+    icon: "actual-budget.png",
+  },
+  {
     id: "readest",
     name: "Readest",
     category: "Reading",
@@ -734,6 +742,7 @@ export const apps: App[] = [
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
+  "actual-budget": [[2880, 1800]],
   anicraft: [
     [1600, 940],
     [1600, 940],
@@ -1104,7 +1113,10 @@ export const appGroups = [
     ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
   { id: "communication", ids: ["mail", "mailcraft", "clips"] },
-  { id: "productivity", ids: ["calendar", "super-productivity"] },
+  {
+    id: "productivity",
+    ids: ["calendar", "super-productivity", "actual-budget"],
+  },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {

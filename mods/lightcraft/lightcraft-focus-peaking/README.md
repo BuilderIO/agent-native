@@ -8,4 +8,4 @@ Highlight sharp edges to check focus.
 
 ## Source and verification
 
-Apply `changes.patch` to the pinned LightCraft `v0.22.0` revision (`84fad67b66816941bd8b35adf86f60ec5155413c`). Build the web app with `cargo xtask web --dev`, open a demo photo in the Loupe, turn on **View > Loupe Overlay > Focus Peaking**, confirm sharp edges are marked while soft areas are not, then press **Esc** and confirm the overlay is gone. The patch applies on its own and together with Blink compare.
+Apply `changes.patch` to the pinned LightCraft `v0.23.0` revision (`4ddea79fae78d10b3d2b86ac108a26fa9ed01581`). Build the web app with `cargo xtask web --dev`, open a demo photo in the Loupe, turn on **View > Loupe Overlay > Focus Peaking**, confirm sharp edges are marked while soft areas are not, then press **Esc** and confirm the overlay is gone. The patch applies on its own and together with Blink compare.
