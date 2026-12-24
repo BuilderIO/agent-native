@@ -179,6 +179,32 @@ export function codeLaunch(
   ];
 }
 
+// Name every missing tool at once, before a build that takes minutes.
+function checkGhosttyTools(cwd: string, env: NodeJS.ProcessEnv) {
+  const output = (program: string, ...args: string[]) => {
+    const result = spawnSync(program, args, { cwd, env, encoding: "utf8" });
+    return result.status === 0 ? result.stdout.trim() : undefined;
+  };
+  const missing: string[] = [];
+  const xcode = /^Xcode (\d+)/.exec(output("xcodebuild", "-version") ?? "");
+  if (Number(xcode?.[1] ?? 0) < 26)
+    missing.push("Xcode 26 or later, selected with xcode-select");
+  else if (output("xcrun", "metal", "--version") === undefined)
+    missing.push(
+      "Apple's Metal toolchain. Run xcodebuild -downloadComponent MetalToolchain",
+    );
+  if (output("zig", "version") !== "0.17.0")
+    missing.push("Zig 0.17.0, exactly this version, on your PATH");
+  if (output("msgfmt", "--version") === undefined)
+    missing.push("gettext. With Homebrew, run brew install gettext");
+  check(
+    !missing.length,
+    "Ghostty Tag can't be built yet. Missing on this Mac:\n" +
+      missing.map((tool) => "- " + tool + "\n").join("") +
+      "Then run the same command again. Setup steps: https://github.com/BuilderIO/agent-native/blob/main/mods/ghostty/ghostty-tag-agent/README.md",
+  );
+}
+
 function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
@@ -205,6 +231,7 @@ function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const marker = join(profile, "built", basename(cwd));
   return withLease(common, () => {
     if (!existsSync(marker) || !existsSync(executable)) {
+      checkGhosttyTools(cwd, env);
       rmSync(marker, { force: true });
       const buildEnv = { ...env, ...privateHome(home) };
       buildStep(cwd, buildEnv, "Building GhosttyKit with Zig 0.17.0", [
@@ -253,9 +280,14 @@ function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
       realpathSync(config) === config,
       "Refusing a redirected Ghostty config.",
     );
-    env.GHOSTTY_CONFIG_PATH = config;
     if (!existsSync(marker)) save(marker, true);
-    return [executable, "--working-directory=" + process.cwd()];
+    // Release builds ignore GHOSTTY_CONFIG_PATH. Read this file and no other.
+    return [
+      executable,
+      "--config-default-files=false",
+      "--config-file=" + config,
+      "--working-directory=" + process.cwd(),
+    ];
   });
 }
 

@@ -17,7 +17,9 @@ pnpm --filter @agent-native/mod build
 pnpm --filter @agent-native/mod test
 ```
 
-Review the lock and index diffs. Test installation and removal against the pinned app. Include a changeset for `@agent-native/mod` and `an-mod` when the shipped catalog or CLI changes.
+Review the lock and index diffs. Test installation and removal against the pinned app. The website publishes the index a few minutes after merge, and the CLI reads it from there. A mod added for an app the CLI already supports needs no npm release. Include a changeset for `@agent-native/mod` and `an-mod` when the CLI, a native app pin or the offline copy changes.
+
+To withdraw a mod, revert its merge. New installs stop once the website deploys, and installed copies stay in place.
 
 Desktop imports a pinned snapshot. After merge, update [Desktop's revision](https://github.com/BuilderIO/agent-native-desktop/tree/main/agent-native/mods) and run `node agent-native/sync-mods.ts` in that repo. Verify the host tests and packaged resources there.
 

@@ -24,7 +24,7 @@ import { pathToFileURL } from "node:url";
 
 import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
-import { paths, remoteLocation } from "../src/packages.ts";
+import { hasPrivateText, paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
@@ -67,6 +67,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
     GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
@@ -276,7 +277,10 @@ syncBuiltinESMExports();
     const result = spawnSync(
       process.execPath,
       ["--import", hook, cli, ...verify],
-      { cwd: repo, env },
+      {
+        cwd: repo,
+        env,
+      },
     );
     assert.equal(result.signal, "SIGKILL");
     assert.equal(git(repo, "rev-parse", first.branch), first.commit);
@@ -887,6 +891,126 @@ test("publication dry run and immutable Git reference round trip", (t) => {
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
   call([...args, "--yes"], 2);
+});
+
+test("publishing allows app folders named home or users", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const target = "app/components/home/page/item.tsx";
+  mkdirSync(join(repo, "app/components/home/page"), { recursive: true });
+  writeFileSync(join(repo, target), "original\n");
+  git(repo, "add", ".");
+  const folder = mod("feature", target);
+  const patch = join(folder, "changes.patch");
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8")
+      .replace("@@ -1 +1 @@", "@@ -1 +1,3 @@")
+      .replace(
+        "+feature\n",
+        '+feature\n+import HomePage from "@/components/home/HomePage";\n+import { Card } from "@/components/ui/card";\n',
+      ),
+  );
+  const args = ["publish", folder, "--to", "example/fixture/mods/feature"];
+  assert.equal(call([...args, "--dry-run"]).state, "planned");
+  const published = call([...args, "--yes"]);
+  assert.match(
+    git(
+      join(home, "fixture.git"),
+      "show",
+      published.branch + ":mods/feature/changes.patch",
+    ),
+    /@\/components\/home\/HomePage/,
+  );
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8").replace(
+      "@/components/ui/card",
+      "/home/sam/card/x",
+    ),
+  );
+  call([...args, "--dry-run"], 2);
+});
+
+test("the publishing check separates app paths from home folders", () => {
+  const next = '\nimport { Card } from "@/components/ui/card";\n';
+  for (const text of [
+    'import HomePage from "@/components/home/HomePage";',
+    "import { Row } from '@/features/users/table/Row';",
+    'import { Tab } from "./components/home/Tab";',
+    'import { Row } from "@/routes/(main)/users/[id]/Row";',
+    "See `app/components/home/HomePage.tsx`.",
+    '{"file":"src/routes/users/list/index.tsx"}',
+    "--- a/app/routes/home/page.tsx",
+    "+++ b/app/routes/home/page.tsx",
+    "diff --git a/app/users/list/a.tsx b/app/users/list/a.tsx",
+  ])
+    assert.equal(hasPrivateText(text + next), false, text);
+  for (const text of [
+    '+const file = "/Users/sam/work/app.ts";',
+    "+const file = '/home/sam/work/app.ts';",
+    "+/home/sam/work/app.ts",
+    "+cat ~/x /Users/sam/work/app.ts",
+    "+file:///Users/sam/work/app.ts",
+    "+scp server:/home/sam/work/app.ts",
+    "+cc -I/home/sam/include/x.h",
+    "+cd C:/Users/sam/work",
+    '+const file = "C:\\Users\\sam\\work";',
+    '+const file = "/Volumes/My Disk/Users/sam/work";',
+    '+const file = "/mnt/c/Users/sam/work";',
+    '+const file = "../../Users/sam/work";',
+    '+const file = "@/components/../../../Users/sam/work";',
+    "+curl -d '@/home/sam/work/data.json'",
+    "+const file = root + '/home/sam/work';",
+    '+import { a } from "@/components/home/A"; // /Users/sam/work/a.ts',
+    "+curl -d '@/mnt/c/Users/sam/work/data.json'",
+    "+curl -d '@/var/home/sam/work/data.json'",
+    '+tar -C / "./System/Volumes/Data/Users/sam/work"',
+    "+rsync -av '~/backups/Users/sam/docs' backup:/mnt",
+    '+DATA_DIR="~/mnt/home/sam/work"',
+    "+Loaded from `src/foo(/Users/sam/work/src/foo.ts)`",
+    '+console.log("src/index.ts(/home/sam/work/src/index.ts)");',
+    '+console.log("src/index.ts[/home/sam/work/src/index.ts]");',
+    '+const file = "./src/$(pwd)/home/sam/work/a.ts";',
+    "+const file = `src/foo-/home/sam/work/a.ts`;",
+    '+const file = "src/Users/sam/work/a.ts";',
+    "--- a/var/home/sam/a.ts",
+    '{"main":"lib/home/sam/work/index.js"}',
+    '+tar -C /var -cf dump.tar "./lib/lxc/dev/rootfs/home/sam/work"',
+    "diff --git a/mnt/c/Users/sam/a.ts b/mnt/c/Users/sam/b.ts",
+    "+ghp_" + "a".repeat(24),
+    "+-----BEGIN " + "PRIVATE KEY-----",
+  ])
+    assert.equal(hasPrivateText(text + next), true, text);
+  const app = 'import HomePage from "@/components/home/HomePage";\n';
+  assert.equal(hasPrivateText(app), false);
+  for (const text of [
+    'const dir="/Users/sam";',
+    'const dir="/home/sam";',
+    "const dir='/Users/sam'",
+    "const dir=`/home/sam`",
+    "HOME=/Users/sam",
+    "cd /home/sam",
+    "cd C:/Users/sam",
+    "file:///Users/sam",
+    "/Users/Sam Lee",
+    "/Users//sam/work/a.ts",
+    "/home//sam/work/a.ts",
+    "//home///sam",
+    'const dir="/Users//sam";',
+    "cd C:/Users//sam",
+    '{"dir":"C:\\\\Users\\\\sam"}',
+    '{"dir":"\\/home\\/sam\\/work"}',
+    "\\\\server\\Users\\sam",
+    "file=%2FUsers%2Fsam%2Fwork",
+    '{"dir":"\\u002Fhome\\u002Fsam"}',
+    'to="/users/settings"',
+    'to="/home/overview"',
+  ])
+    for (const end of ["", "\n", "\r\n", "\nplain text\n"]) {
+      assert.equal(hasPrivateText(text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end + app), true, text);
+    }
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
@@ -2051,7 +2175,7 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
 });
 
-test("app and mod command checks its bundled target, installs, runs and reopens the same branch", (t) => {
+test("app and mod command installs, runs and reopens the same branch while the catalog moves", (t) => {
   const { home, env, mod, base } = setup(t, true);
   const dir = mod("custom");
   const patch = readFileSync(join(dir, "changes.patch"), "utf8");
@@ -2096,7 +2220,7 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
       {
         env: {
           ...env,
-          AGENT_NATIVE_MODS_CATALOG: "missing.json",
+          AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
           npm_config_offline: "true",
         },
         cwd: home,
@@ -2117,7 +2241,67 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
     readFileSync(join(first.root, "item.txt"), "utf8"),
     "original\n",
   );
-  assert.equal(run("fixture").commit, first.commit);
+  const repeat = run("fixture");
+  assert.equal(repeat.commit, first.commit);
+  assert.equal(repeat.next, undefined);
+
+  // The Store moves to a new version while the reviewed one is installed.
+  const newer = patch.replace("+custom", "+newer custom");
+  const text = JSON.stringify({ ...JSON.parse(manifest), version: 2 });
+  for (const content of [newer, text])
+    writeFileSync(join(objects, hash(content)), content);
+  const publish = (source, target = {}) =>
+    writeFileSync(
+      join(catalog, "index.json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        repository: "BuilderIO/agent-native",
+        apps: [
+          { ...app, ...target },
+          { ...app, id: "other" },
+        ],
+        mods: [{ ...item, source }],
+      }),
+    );
+  publish({
+    ...item.source,
+    version: 2,
+    patch: hash(newer),
+    identity: hash(newer),
+    manifest: hash(text),
+  });
+  const kept = run("fixture");
+  assert.equal(kept.commit, first.commit);
+  assert.match(kept.next, /Your installed version stays/);
+  const root = ["--repo", first.root, "--json"];
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  const upgraded = run("fixture");
+  assert.equal(
+    readFileSync(join(upgraded.cwd, "item.txt"), "utf8"),
+    "newer custom\n",
+  );
+  // Reverting the listing leaves the installed version alone too.
+  publish(item.source);
+  assert.equal(run("fixture").commit, upgraded.commit);
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  assert.equal(
+    readFileSync(join(run("fixture").cwd, "item.txt"), "utf8"),
+    "custom\n",
+  );
 
   const clone = join(home, "my clone");
   git(home, "clone", "-q", join(home, "fixture.git"), clone);
@@ -2441,13 +2625,103 @@ esac
   assert.match(call(args, 2).error, /different name or bundle ID/);
 });
 
+test("Ghostty Tag starts with its own settings file and never the person's", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const project = join(repo, "macos/Ghostty.xcodeproj");
+  mkdirSync(project, { recursive: true });
+  writeFileSync(
+    join(project, "project.pbxproj"),
+    "PRODUCT_BUNDLE_IDENTIFIER = com.agentnative.ghosttytag;\n",
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Tag"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "ghostty.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/ghostty-org/";
+  const app = call([
+    "install",
+    "ghostty-org/ghostty@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "ghostty", "--foreground"];
+  env.PATH = home + ":" + env.PATH;
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  for (const name of ["xcodebuild", "xcrun", "msgfmt"]) tool(name, "exit 1");
+  tool("zig", "echo 0.16.0");
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 16.4'");
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 26.0'; echo 'Build version 17A1'");
+  assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
+  for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
+  assert.deepEqual(missing(), ["Zig"]);
+  // Stop in the first build step, then stand in for the finished build.
+  tool("zig", '[ "$1" = version ] && echo 0.17.0');
+  assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
+  const profile = join(app.root, ".git/agent-native/ghostty");
+  const commit = git(app.root, "rev-parse", "HEAD");
+  const bundle = join(
+    app.root,
+    ".git/agent-native/launch",
+    commit,
+    "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
+  );
+  mkdirSync(join(bundle, "MacOS"), { recursive: true });
+  mkdirSync(join(profile, "built"), { recursive: true });
+  writeFileSync(join(profile, "built", commit), "true");
+  const plist = {
+    CFBundleIdentifier: "com.agentnative.ghosttytag",
+    CFBundleName: "GhosttyTag",
+    CFBundleDisplayName: "Ghostty Tag",
+    CFBundleExecutable: "ghostty",
+  };
+  writeFileSync(join(bundle, "Info.plist"), JSON.stringify(plist));
+  env.TEST_ROOT = home;
+  env.GHOSTTY_CONFIG_PATH = join(home, "personal");
+  env.GHOSTTY_RESOURCES_DIR = join(home, "personal");
+  writeFileSync(
+    join(bundle, "MacOS/ghostty"),
+    `#!/bin/sh
+env | grep '^GHOSTTY_' > "$TEST_ROOT/ghostty-env"
+printf '%s\\n' "$@" > "$TEST_ROOT/args"
+`,
+    { mode: 0o755 },
+  );
+  const config = join(profile, "config.ghostty");
+  for (const text of ["", "font-size = 22\n"]) {
+    if (text) writeFileSync(config, text);
+    assert.equal(call(args).state, "closed");
+    assert.deepEqual(
+      readFileSync(join(home, "args"), "utf8").trim().split("\n").slice(0, 2),
+      ["--config-default-files=false", "--config-file=" + config],
+    );
+    assert.equal(readFileSync(join(home, "ghostty-env"), "utf8"), "");
+    assert.equal(readFileSync(config, "utf8"), text);
+  }
+  writeFileSync(
+    join(bundle, "Info.plist"),
+    JSON.stringify({ ...plist, CFBundleIdentifier: "com.mitchellh.ghostty" }),
+  );
+  assert.match(call(args, 2).error, /different Ghostty app/);
+});
+
 test("native catalog targets stay separate from host-only mods", (t) => {
   const { call, home } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   for (const [id, repo, base] of [
-    ["ghostty", "ghostty-org/ghostty", "83fb95624b0439ee660c2679b43b38c8b63769cd"],
+    [
+      "ghostty",
+      "ghostty-org/ghostty",
+      "83fb95624b0439ee660c2679b43b38c8b63769cd",
+    ],
     ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
   ]) {
     const app = data.apps.find((a) => a.id === id);
@@ -2536,17 +2810,29 @@ test("one-command source plans require each listing's own pinned app revision", 
       const result = spawnSync(
         process.execPath,
         [join(src, "cli.ts"), id, "custom", "--plan", "--json"],
-        { env, cwd: home, encoding: "utf8" },
+        {
+          env: {
+            ...env,
+            AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
+          },
+          cwd: home,
+          encoding: "utf8",
+        },
       );
       return JSON.parse(result.stdout);
     };
     assert.equal(plan().repo, app.repo);
     row.source.base = "0".repeat(40);
     assert.match(plan().error, /matching app release/);
+    app.base = row.source.base;
+    assert.match(
+      plan().error,
+      new RegExp("npx an-mod@latest " + id + " custom"),
+    );
   }
 });
 
-test("bundled native mods plan offline against their pinned sources", (t) => {
+void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2554,10 +2840,12 @@ test("bundled native mods plan offline against their pinned sources", (t) => {
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
     ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);
@@ -2576,6 +2864,349 @@ test("bundled native mods plan offline against their pinned sources", (t) => {
     assert.equal(plan.recipe, undefined);
   }
   assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+});
+
+function personalCommit(root) {
+  writeFileSync(join(root, "work.txt"), "personal");
+  git(root, "add", "work.txt");
+  git(
+    root,
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=test@example.invalid",
+    "commit",
+    "-qm",
+    "My work",
+  );
+  return git(root, "rev-parse", "HEAD");
+}
+
+function recover(report, saved, env, home) {
+  const message = report.brief ?? report.error;
+  assert.ok(message.includes(saved.branch));
+  assert.ok(message.includes(saved.recover));
+  execFileSync("/bin/sh", ["-ec", saved.recover], {
+    env,
+    cwd: home,
+    stdio: "pipe",
+  });
+}
+
+test("detached commits keep saved mods visible and block unmodified launches and changes", (t) => {
+  const { home, call, mod, env, base } = setup(t, true);
+  const parent = join(home, "My apps' folder");
+  const { root } = call([
+    "install",
+    "example/fixture",
+    "--dir",
+    parent,
+    "--no-setup",
+  ]);
+  const first = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  writeFileSync(join(root, "draft.txt"), "draft");
+  const status = () => call(["status", "--repo", root]);
+  const dirty = status();
+  assert.match(dirty.brief, /commit or stash/i);
+  assert.equal(readFileSync(join(root, "draft.txt"), "utf8"), "draft");
+  rmSync(join(root, "draft.txt"));
+  const report = status();
+  assert.equal(report.published, false);
+  assert.equal(report.commit, personal);
+  assert.deepEqual(report.mods, []);
+  assert.match(report.brief, /not active here/);
+  assert.ok(!report.brief.includes("stash"));
+  assert.equal(report.savedMods.length, 1);
+  const [saved] = report.savedMods;
+  assert.equal(saved.branch, first.branch);
+  assert.equal(saved.commit, first.commit);
+  assert.deepEqual(saved.mods, ["first"]);
+  assert.ok(saved.recover.includes(base));
+  const output = execFileSync(
+    process.execPath,
+    [cli, "status", "--repo", root],
+    {
+      env,
+      encoding: "utf8",
+    },
+  );
+  assert.equal(output.trim(), report.brief);
+  const open = ["open", "fixture", "--dir", parent, "--foreground"];
+  for (const args of [
+    open,
+    ["add", mod("second"), "--repo", root],
+    ["remove", "first", "--repo", root],
+    ["rollback", "--repo", root],
+  ]) {
+    const blocked = call(args, 3);
+    assert.equal(blocked.error, report.brief);
+    assert.deepEqual(blocked.savedMods, report.savedMods);
+  }
+  const refused = spawnSync(process.execPath, [cli, ...open], {
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(refused.status, 3);
+  assert.equal(refused.stderr.trim(), report.brief);
+  assert.ok(!existsSync(join(home, "ran")));
+  assert.equal(git(root, "rev-parse", "HEAD"), personal);
+  assert.equal(git(root, "rev-parse", first.branch), first.commit);
+  recover(report, saved, env, home);
+  assert.equal(git(root, "rev-parse", "HEAD"), base);
+  assert.equal(git(root, "rev-parse", report.backupBranch), personal);
+  assert.equal(
+    git(root, "show", report.backupBranch + ":work.txt"),
+    "personal",
+  );
+  assert.equal(status().mods[0].id, "first");
+  writeFileSync(
+    join(home, "npm"),
+    '#!/bin/sh\nif [ "$1" = run ]; then cat item.txt > "$HOME/ran"; fi\n',
+    { mode: 0o755 },
+  );
+  env.PATH = home + ":/usr/bin:/bin";
+  assert.equal(call(open).commit, first.commit);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
+});
+
+test("a detached commit can continue without its saved mods on the suggested branch", (t) => {
+  const { home, call, mod, env } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  const { brief, backupBranch } = call(["status", "--repo", root]);
+  const [hint, command] = brief.split("\n").slice(-2);
+  assert.match(hint, /without these mods/);
+  execFileSync("/bin/sh", ["-ec", command], { env, cwd: home, stdio: "pipe" });
+  assert.equal(git(root, "branch", "--show-current"), backupBranch);
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
+test("a new named branch opens without the mods saved on another branch", (t) => {
+  const { call, mod, home } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  git(root, "switch", "-qc", "my-changes");
+  const personal = personalCommit(root);
+  const report = call(["list"], 0, root);
+  assert.deepEqual(report.mods, []);
+  assert.ok(report.note.includes(saved.branch));
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), root);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
+test("a changed branch explains how to save commits and recover each mod set", (t) => {
+  const { call, mod, home, env, repo } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const second = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "main");
+  const personal = personalCommit(repo);
+  git(repo, "branch", "mods-" + first.commit.slice(0, 8), personal);
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /main.*changed/);
+  assert.match(report.error, /choose one/i);
+  assert.equal(report.savedMods.length, 2);
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const detached = call(["status"], 0, repo);
+  assert.deepEqual(detached.savedMods, report.savedMods);
+  assert.match(detached.brief, /choose one/i);
+  git(repo, "switch", "-q", "main");
+  for (const original of [first, second]) {
+    const stale = call(["rollback"], 3, repo);
+    const saved = stale.savedMods.find((s) => s.branch === original.branch);
+    assert.deepEqual(saved.mods, [original.mods[0].id]);
+    assert.ok(saved.recover.includes(original.commit));
+    recover(stale, saved, env, home);
+    assert.equal(git(repo, "rev-parse", stale.backupBranch), personal);
+    assert.equal(git(repo, "rev-parse", "main"), personal);
+    assert.equal(git(repo, "rev-parse", "HEAD"), original.commit);
+    assert.equal(call(["status"], 0, repo).mods[0].id, original.mods[0].id);
+    git(repo, "switch", "-q", "main");
+  }
+});
+
+test("recovery keeps an ignored local file that the saved mods would replace", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const origin = "https://github.com/example/fixture.git";
+  git(repo, "remote", "add", "origin", origin);
+  git(repo, "switch", "-qc", "tracked");
+  writeFileSync(join(repo, "local.cfg"), "from the mods branch");
+  git(repo, "add", "local.cfg");
+  const identity = ["-c", "user.name=Fixture"];
+  identity.push("-c", "user.email=test@example.invalid");
+  git(repo, ...identity, "commit", "-qm", "Track settings");
+  call(["add", mod("first")], 0, repo);
+  git(repo, "rm", "-q", "--cached", "local.cfg");
+  writeFileSync(join(repo, ".gitignore"), "local.cfg\n");
+  git(repo, "add", ".gitignore");
+  const personal = personalCommit(repo);
+  writeFileSync(join(repo, "local.cfg"), "mine");
+  const [saved] = call(["status"], 3, repo).savedMods;
+  assert.throws(
+    () =>
+      execFileSync("/bin/sh", ["-ec", saved.recover], {
+        env,
+        cwd: home,
+        stdio: "pipe",
+      }),
+    /local\.cfg/,
+  );
+  assert.equal(readFileSync(join(repo, "local.cfg"), "utf8"), "mine");
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const [detached] = call(["status"], 0, repo).savedMods;
+  assert.ok(detached.recover.includes("switch --no-overwrite-ignore"));
+});
+
+test("unreadable saved mods don't hide the sets that still work", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "--detach", broken.commit);
+  const lock = ".agent-native/mods.lock.json";
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  personalCommit(repo);
+  git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+  git(repo, "switch", "-q", "main");
+  for (const args of [["status"], ["add", mod("third")]]) {
+    const current = call(args, 3, repo);
+    assert.ok(
+      current.error.startsWith(`The mods on ${broken.branch} can't be read.\n`),
+    );
+    assert.ok(!current.error.includes("Restore"));
+    assert.deepEqual(
+      current.savedMods.map((s) => s.branch),
+      [healthy.branch],
+    );
+    assert.ok(!current.error.includes("keep working"));
+  }
+  git(repo, "switch", "-qc", "named", "other");
+  const named = call(["status"], 0, repo);
+  assert.ok(named.note.includes(healthy.branch));
+  assert.ok(named.note.includes("can't be read: " + broken.branch));
+  git(repo, "switch", "-q", "--detach", "other");
+  personalCommit(repo);
+  const report = call(["status"], 0, repo);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.branch),
+    [healthy.branch],
+  );
+  assert.ok(report.brief.includes("can't be read: " + broken.branch));
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), healthy.commit);
+});
+
+test("a saved set with the wrong kind of value doesn't hide the others", (t) => {
+  const { call, mod, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  const stack = JSON.parse(git(repo, "show", broken.commit + ":" + lock));
+  const [saved] = stack.mods;
+  for (const damage of [
+    { upstream: [stack.upstream] },
+    { repo: undefined },
+    { mods: [{ ...saved, id: [saved.id] }] },
+    { mods: [{ ...saved, commit: [saved.commit] }] },
+    { mods: [{ ...saved, checks: undefined }] },
+    { mods: [{ ...saved, checks: [{ file: "a.txt" }] }] },
+  ]) {
+    git(repo, "switch", "-q", "--detach", broken.commit);
+    writeFileSync(join(repo, lock), JSON.stringify({ ...stack, ...damage }));
+    git(repo, "add", lock);
+    personalCommit(repo);
+    git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+    git(repo, "switch", "-q", "main");
+    const current = call(["status"], 3, repo);
+    assert.ok(current.error.startsWith(`The mods on ${broken.branch} can't`));
+    git(repo, "switch", "-q", "--detach", "other");
+    const report = call(["status"], 0, repo);
+    assert.ok(report.brief.includes("can't be read: " + broken.branch));
+    for (const { savedMods } of [current, report])
+      assert.deepEqual(
+        savedMods.map((s) => s.branch),
+        [healthy.branch],
+      );
+  }
+});
+
+test("a Git failure isn't reported as a damaged mods file", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  const blob = git(repo, "rev-parse", "HEAD:" + lock);
+  const object = join(repo, ".git/objects", blob.slice(0, 2), blob.slice(2));
+  renameSync(object, object + ".moved");
+  const { error } = call(["status"], 1, repo);
+  assert.match(error, /^fatal: /);
+  assert.ok(!error.includes("Restore"));
+  renameSync(object + ".moved", object);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
+});
+
+test("a branch recreated with unrelated history still offers its saved mods", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-q", "--orphan", "fresh");
+  const unrelated = personalCommit(repo);
+  git(repo, "branch", "-f", "main", unrelated);
+  git(repo, "switch", "-q", "main");
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /^Branch main changed after you added mods\./);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.commit),
+    [saved.commit],
+  );
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), saved.commit);
+  assert.equal(git(repo, "rev-parse", report.backupBranch), unrelated);
+});
+
+test("a committed mods file that can't be read names where it is and how to fix it", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  const damaged = personalCommit(repo);
+  const fix = `Restore ${lock} from an earlier commit.`;
+  const named = call(["status"], 3, repo);
+  assert.ok(
+    named.error.startsWith(
+      `The mods on branch recovered can't be read.\n${fix}\n`,
+    ),
+  );
+  assert.deepEqual(
+    named.savedMods.map((s) => s.branch),
+    [saved.branch],
+  );
+  git(repo, "switch", "-q", "--detach");
+  assert.ok(
+    call(["status"], 3, repo).error.startsWith(
+      `The mods on commit ${damaged.slice(0, 8)} can't be read.\n`,
+    ),
+  );
+  git(repo, "switch", "-q", "recovered");
+  git(repo, "update-ref", "-d", "refs/heads/" + saved.branch);
+  const alone = call(["status"], 3, repo);
+  assert.equal(
+    alone.error,
+    `The mods on branch recovered can't be read.\n${fix}`,
+  );
+  assert.deepEqual(alone.savedMods, []);
+  git(repo, "checkout", "-q", saved.commit, "--", lock);
+  personalCommit(repo);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
 });
 
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {

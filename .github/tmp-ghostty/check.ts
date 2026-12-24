@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import {
   appendFileSync,
@@ -17,8 +18,9 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 // A person with a new Mac who follows the mod's README. Every command and the
-// settings path come from that file. One difference: npx finds an-mod in a
-// loopback registry with this branch's build, because npm doesn't have it yet.
+// settings path come from that file. Two differences, because the mod isn't out
+// yet: npx finds this branch's an-mod in a loopback registry, and an-mod reads
+// this branch's list of mods.
 assert.equal(process.env.GITHUB_ACTIONS, "true");
 assert.equal(process.arch, "arm64");
 const tmp = process.env.RUNNER_TEMP!;
@@ -30,15 +32,20 @@ const home = homedir();
 const folder = resolve("mods/ghostty/ghostty-tag-agent");
 const patch = join(folder, "changes.patch");
 const base = "83fb95624b0439ee660c2679b43b38c8b63769cd";
+const catalog = resolve("packages/docs/public/mods/index.json");
 const readme = readFileSync(join(folder, "README.md"), "utf8");
 const facts: Record<string, unknown> = {
   commit: process.env.GITHUB_SHA,
-  difference: "an-mod comes from this branch through a loopback registry",
+  differences: [
+    "an-mod comes from this branch through a loopback registry",
+    "the list of mods comes from this branch, not from the website",
+  ],
 };
 
 // Public results use these fixed names only. Details stay in the private log.
 type Step =
   | "readme"
+  | "package"
   | "setup"
   | "install"
   | "own-app"
@@ -76,20 +83,43 @@ const command = (verb: RegExp) => {
   assert(found, "The README lacks " + verb);
   return found;
 };
-// Settings a person may already have for their own Ghostty. If the mod read
-// either file, this title would show in its window.
-const personal = [
-  join(home, ".config/ghostty/config.ghostty"),
-  join(
-    home,
-    "Library/Application Support/com.mitchellh.ghostty/config.ghostty",
-  ),
-];
+// Settings a person may already have for their own Ghostty, in the current and
+// the older file name. If the mod used one, this title would show in its window.
+const library = "Library/Application Support";
+const personal = {
+  config: join(home, ".config/ghostty/config.ghostty"),
+  configOld: join(home, ".config/ghostty/config"),
+  library: join(home, library, "com.mitchellh.ghostty/config.ghostty"),
+  libraryOld: join(home, library, "com.mitchellh.ghostty/config"),
+};
+// The same file in a folder that no program knows. When this one is read too,
+// something on this Mac reads files like these without looking for Ghostty's.
+const files = {
+  ...personal,
+  control: join(home, library, "com.example.no-such-app/config.ghostty"),
+};
+type Name = keyof typeof files;
+const names = Object.keys(files) as Name[];
 const personalTitle = "Personal Ghostty settings";
+const personalText = `title = ${personalTitle}\nfont-size = 40\n`;
 const prompts = join(tmp, "prompts");
-const contents: string[] = [];
-const dates = (file: string) =>
-  utimesSync(file, new Date("2001-01-01"), new Date("2002-01-01"));
+const quiet = 30_000;
+const pause = (ms: number) =>
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+// macOS updates the date of the last read only while it is older than the date
+// of the last change. With a change in the future, every single read shows.
+const future = new Date("2040-01-01T00:00:00Z");
+const lastRead = (name: Name) =>
+  statSync(files[name], { bigint: true, throwIfNoEntry: false })?.atimeNs;
+let before: (bigint | undefined)[] = [];
+// Which files were read since the end of the setup. Looks at dates only.
+const reads: Record<string, Record<string, boolean>> = {};
+const note = (moment: string) => {
+  reads[moment] = Object.fromEntries(
+    names.map((name, i) => [name, lastRead(name) !== before[i]]),
+  );
+  facts.readSinceSetup = reads;
+};
 
 interface Opened {
   pid: number;
@@ -195,15 +225,65 @@ try {
   }));
   facts.readme = steps;
 
+  // The branch's listing, its files and what was packed have to be the same
+  // bytes. Then an-mod has no reason to download either file.
+  step("package", () => {
+    const { mods } = JSON.parse(readFileSync(catalog, "utf8")) as {
+      mods: { id: string; source: Record<"manifest" | "patch", string> }[];
+    };
+    const listed = mods.filter(({ id }) => id === "ghostty-tag-agent");
+    assert.equal(listed.length, 1);
+    const packages = join(tmp, "packages");
+    const packed = JSON.parse(
+      readFileSync(join(packages, "packages.json"), "utf8"),
+    ) as { file: string; manifest: { name: string } }[];
+    const { file } = packed.find(
+      ({ manifest }) => manifest.name === "@agent-native/mod",
+    )!;
+    const hash = (bytes: Buffer) =>
+      createHash("sha256").update(bytes).digest("hex");
+    const { source } = listed[0]!;
+    for (const [name, digest] of [
+      ["mod.json", source.manifest],
+      ["changes.patch", source.patch],
+    ] as const) {
+      assert.match(digest, /^[a-f0-9]{64}$/);
+      assert.equal(hash(readFileSync(join(folder, name))), digest);
+      const object = execFileSync(
+        "/usr/bin/tar",
+        ["-xOf", join(packages, file), "package/dist/objects/" + digest],
+        { maxBuffer: 16 * 1024 ** 2 },
+      );
+      assert.equal(hash(object), digest);
+    }
+    facts.package = source;
+  });
+
   step("setup", () => {
-    for (const file of personal) {
+    for (const name of names) {
+      const file = files[name];
       assert(!existsSync(file));
       mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, `title = ${personalTitle}\nfont-size = 40\n`);
-      dates(file);
-      contents.push(readFileSync(file, "utf8"));
-      dates(file);
+      writeFileSync(file, personalText);
+      utimesSync(file, new Date(), future);
     }
+    // macOS may read new files by itself. Wait until it leaves them alone, with
+    // no app of ours on this Mac yet.
+    const start = Date.now();
+    let since = start;
+    before = names.map(lastRead);
+    while (Date.now() - since < quiet) {
+      assert(Date.now() - start < 5 * quiet, "Something keeps reading them");
+      pause(quiet / 60);
+      const now = names.map(lastRead);
+      if (now.some((date, i) => date !== before[i])) since = Date.now();
+      before = now;
+    }
+    facts.settledSeconds = Math.round((Date.now() - start) / 1000);
+    // The comparison without an app: the same wait again, and nothing may move.
+    pause(quiet);
+    note("setup");
+    assert(!Object.values(reads.setup!).includes(true));
     // Observe prompts from the shell so the test never types too early. This
     // changes nothing the mod uses.
     appendFileSync(
@@ -229,6 +309,8 @@ try {
     // Only macOS and the tools the README asks for.
     PATH: process.env.README_PATH,
     npm_config_registry: readFileSync(url, "utf8"),
+    // an-mod asks the website for its list of mods. This mod isn't in it yet.
+    AGENT_NATIVE_MODS_CATALOG: catalog,
   };
 
   const first = step("install", () => {
@@ -248,8 +330,17 @@ try {
   });
   const { root } = own!;
   const binary = binaryOf(first);
+  note("install");
   step("picker", () => console.error(tool(first, "picker", prompts, shots)));
   step("quit", quit);
+  note("quit");
+  // For the README only. A failed measurement doesn't end the run.
+  try {
+    const used = run(home, "/usr/bin/du", "-sk", root).split("\t")[0];
+    facts.diskMegabytes = Math.round(Number(used) / 1024);
+  } catch (error) {
+    console.error("disk use", error);
+  }
 
   // The README's settings file, one visible setting, then the README's command.
   const title = "Set in the README's file";
@@ -271,20 +362,33 @@ try {
   // The one failure that may continue. The app is ours, its window was captured
   // and its title was read. It's just not the title from the README's file.
   record("settings", shown === title);
+  note("reopen");
   step("no-rebuild", () => assert.equal(statSync(binary).mtimeMs, stamp));
   step("quit", quit);
+  note("second-quit");
 
+  // Three separate facts: nothing changed them, a read would have shown, and
+  // nobody read them. The dates alone never say who read a file.
   step("personal-settings", () => {
-    facts.personalSettingsOpened = personal.map(
-      (file) => statSync(file).atime.getUTCFullYear() !== 2001,
+    const dates = names.map(
+      (name) => statSync(files[name], { throwIfNoEntry: false })?.mtimeMs,
     );
-    personal.forEach((file, i) => {
-      assert.equal(statSync(file).mtime.getUTCFullYear(), 2002);
-      assert.equal(readFileSync(file, "utf8"), contents[i]);
-      // Opening a file updates this date. Prove that on the same file.
-      assert.notEqual(statSync(file).atime.getUTCFullYear(), 2001);
-    });
-    assert.deepEqual(facts.personalSettingsOpened, [false, false]);
+    facts.unchangedDate = dates.every((date) => date === future.getTime());
+    facts.unchangedText = names.every(
+      (name) =>
+        existsSync(files[name]) &&
+        readFileSync(files[name], "utf8") === personalText,
+    );
+    const after = names.map(lastRead);
+    pause(50);
+    for (const name of names) readFileSync(files[name]);
+    facts.readsShow = names.every((name, i) => lastRead(name) !== after[i]);
+    assert(facts.unchangedDate, "A date changed");
+    assert(facts.unchangedText, "A text changed");
+    assert(facts.readsShow, "This Mac doesn't show reads");
+    for (const name of Object.keys(personal))
+      for (const moment of Object.values(reads))
+        assert.equal(moment[name], false);
   });
 
   step("remove", () => {

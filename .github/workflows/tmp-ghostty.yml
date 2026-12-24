@@ -71,7 +71,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           .github/tmp-ghostty/pack.sh "$RUNNER_TEMP/tools" "$RUNNER_TEMP/packages"
           cd packages/mods
-          node --test --test-name-pattern='public catalog distinguishes|native catalog targets|bundled native mods|one-command source plans|Ghostty Tag' tests/mods.test.mjs
+          node --test --test-name-pattern='public catalog distinguishes|native catalog targets|bundled Excalidraw|one-command source plans|Ghostty Tag' tests/mods.test.mjs
       - name: Follow the README on this Mac
         id: proof
         timeout-minutes: 45
