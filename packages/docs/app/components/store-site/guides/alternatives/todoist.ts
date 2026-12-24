@@ -79,7 +79,23 @@ export const todoistAlternatives: AlternativesGuide = {
     "super-productivity": {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/super-productivity.webp",
+          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
+          caption:
+            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/apps/super-productivity-2.webp",
+          alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
+          caption: "These tasks are made up, too.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
