@@ -725,6 +725,8 @@ const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/cli/workspace-yaml.ts",
   "packages/core/src/cli/workspacify.ts",
   "packages/core/src/shared/workspace-app-id.ts",
+  "packages/core/src/vite/action-types-plugin.ts",
+  "packages/core/tsconfig.base.json",
 ]);
 
 const CORE_QUERY_BUDGET_REQUEST_FILES = new Set([
