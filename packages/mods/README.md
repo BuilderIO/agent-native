@@ -45,12 +45,12 @@ To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom p
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
-npx an-mod vscode vscode-agent-workbench
+npx an-mod@latest vscode vscode-agent-workbench
 npx an-mod vscode vscode-canvas
 npx an-mod vscode vscode-live-component
 ```
 
-[Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.skin` to restore the standard layout.
+[Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
 
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
