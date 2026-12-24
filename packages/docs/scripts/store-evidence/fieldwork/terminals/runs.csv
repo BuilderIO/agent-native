@@ -1,0 +1,19 @@
+Job,App,Version,Round,Time ms,Turn,Counts
+Work through a server log of 403 million lines,Warp,0.2026.12.16.08.18.00,1,368535.7,1,yes
+Work through a server log of 403 million lines,Ghostty,1.4.0,1,64243.9,2,yes
+Work through a server log of 403 million lines,Ghostty,1.4.0,2,63767.7,1,yes
+Work through a server log of 403 million lines,Warp,0.2026.12.16.08.18.00,2,375818.9,2,yes
+Work through a server log of 403 million lines,Warp,0.2026.12.16.08.18.00,3,359173.6,1,yes
+Work through a server log of 403 million lines,Ghostty,1.4.0,3,63740.3,2,yes
+Work through 6.8 GB of colored test output,Warp,0.2026.12.16.08.18.00,1,74647.6,1,yes
+Work through 6.8 GB of colored test output,Ghostty,1.4.0,1,30179.3,2,yes
+Work through 6.8 GB of colored test output,Ghostty,1.4.0,2,30307.4,1,yes
+Work through 6.8 GB of colored test output,Warp,0.2026.12.16.08.18.00,2,75360.5,2,yes
+Work through 6.8 GB of colored test output,Warp,0.2026.12.16.08.18.00,3,73886.2,1,yes
+Work through 6.8 GB of colored test output,Ghostty,1.4.0,3,30262.6,2,yes
+Work through 12.9 GB of Japanese text,Warp,0.2026.12.16.08.18.00,1,131306.1,1,yes
+Work through 12.9 GB of Japanese text,Ghostty,1.4.0,1,25290,2,yes
+Work through 12.9 GB of Japanese text,Ghostty,1.4.0,2,25158.4,1,yes
+Work through 12.9 GB of Japanese text,Warp,0.2026.12.16.08.18.00,2,131877,2,yes
+Work through 12.9 GB of Japanese text,Warp,0.2026.12.16.08.18.00,3,130263.3,1,yes
+Work through 12.9 GB of Japanese text,Ghostty,1.4.0,3,25135.4,2,yes

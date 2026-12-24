@@ -2520,20 +2520,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3288,20 +3280,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
