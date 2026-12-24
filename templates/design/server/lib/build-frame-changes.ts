@@ -35,7 +35,7 @@ const STATUS_HISTORY_LIMIT = 1000;
 export async function readStatusByKey(
   designId: string,
   frameId?: string,
-): Promise<Partial<Record<string, BuildRow["status"]>>> {
+): Promise<Record<string, BuildRow["status"]>> {
   // guard:allow-unscoped — callers assert access to designId first (viewer to list, editor to build)
   const history = await getDb()
     .select({
@@ -140,10 +140,12 @@ export async function collectPendingChanges(
     (change) => !change.rule,
   );
   const statusByKey = await readStatusByKey(designId);
-  return changes.filter((change) => {
-    const status = statusByKey[changeKey(change)];
-    return !status || !ALREADY_BUILT_STATUSES.includes(status);
-  });
+  return changes.filter(
+    (change) =>
+      !(ALREADY_BUILT_STATUSES as readonly unknown[]).includes(
+        statusByKey[changeKey(change)],
+      ),
+  );
 }
 
 function capped(value: string, max: number): string {
