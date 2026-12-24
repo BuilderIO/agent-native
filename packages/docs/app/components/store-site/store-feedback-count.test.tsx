@@ -2,7 +2,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { guideScores } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -176,6 +176,13 @@ it("grades Photoshop on every checked source", () => {
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
   expect(gradeText(cell)).toBe("C · 51.8/100");
+});
+
+it("counts the reports of an app that has no feedback text of its own", () => {
+  const row = benchmarkRows().find(({ app }) => app === "LibreCAD");
+  assert(row);
+  expect(row.feedback).toBeNull();
+  expect(row.feedbackCount).toBeGreaterThan(0);
 });
 
 it("gives the ranking a column for a count", () => {
