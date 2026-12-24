@@ -122,7 +122,7 @@ export const midjourney: GuideData = {
         id: "reopen-the-steps-behind-a-picture",
         name: "Reopen the steps behind a picture",
         values: ["partial", "verified", "verified"],
-        note: "Drop a ComfyUI PNG with a saved workflow onto the canvas to reopen its steps. Midjourney lets you reuse the words and a starting number called a seed. InvokeAI stores each picture’s settings inside the file, and **Recall all** brings them back.",
+        note: "Drop a ComfyUI PNG with a saved workflow onto the canvas to reopen its steps. Midjourney lets you reuse the words and a starting number called a seed. InvokeAI stores each picture’s settings inside the file, and Recall all brings them back.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32604356340877-Seeds",
           "https://github.com/Comfy-Org/ComfyUI#readme",

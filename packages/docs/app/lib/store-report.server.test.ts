@@ -140,8 +140,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
       (r) => r.id === "schedules",
     )?.values,
-    // oracle-change: The OpenClaw edition Get installs has schedules turned off.
-  ).toEqual(["verified", "partial"]);
+    // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
+  ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
     "with schedules and chat apps turned off",

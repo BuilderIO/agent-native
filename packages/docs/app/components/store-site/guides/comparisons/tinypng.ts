@@ -21,7 +21,7 @@ export const tinypng: GuideData = {
         id: "shrink-pngs-and-keep-the-transparent-background",
         name: "Shrink PNGs and keep the transparent background",
         values: ["verified", "verified", "verified"],
-        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice preserves sharpness, colors and transparency. **Check soft edges at full size.**",
+        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice preserves sharpness, colors and transparency. Check soft edges at full size.",
         sources: [
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/oxiPNG/shared/meta.ts",
@@ -32,7 +32,7 @@ export const tinypng: GuideData = {
         id: "choose-the-quality-and-watch-it-change",
         name: "Choose the quality and watch it change",
         values: ["missing", "verified", "partial"],
-        note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting. MAZANOKE lets you set a quality or a target file size and shows each finished copy with its old and new sizes, but **it does not update the picture as you move the slider**.",
+        note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting. MAZANOKE lets you set a quality or a target file size and shows each finished copy with its old and new sizes, but it does not update the picture as you move the slider.",
         sources: [
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
@@ -54,7 +54,7 @@ export const tinypng: GuideData = {
         id: "several-pictures-at-once",
         name: "Several pictures at once",
         values: ["verified", "mod", "verified"],
-        note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only. **MAZANOKE takes several pictures at once** and works through the list with one set of settings.",
+        note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only. MAZANOKE takes several pictures at once and works through the list with one set of settings.",
         sources: [
           "https://tinypng.com/pricing/web",
           "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
@@ -88,7 +88,7 @@ export const tinypng: GuideData = {
         id: "convert-to-avif",
         name: "Convert to AVIF",
         values: ["verified", "verified", "missing"],
-        note: "TinyPNG’s free plan shares three conversions a session across all formats. Squoosh can save AVIF for one picture. **MAZANOKE has no AVIF save choice.** Its save choices are JPG, PNG, WebP or ICO.",
+        note: "TinyPNG’s free plan shares three conversions a session across all formats. Squoosh can save AVIF for one picture. MAZANOKE has no AVIF save choice. Its save choices are JPG, PNG, WebP or ICO.",
         sources: [
           "https://tinypng.com/",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
@@ -99,7 +99,7 @@ export const tinypng: GuideData = {
         id: "shrink-svg-files",
         name: "Shrink SVG files",
         values: ["verified", "missing", "missing"],
-        note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG. MAZANOKE does the same and turns an SVG into a PNG picture, so **keep the original SVG for logos**.",
+        note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG. MAZANOKE does the same and turns an SVG into a PNG picture, so keep the original SVG for logos.",
         sources: [
           "https://tinypng.com/",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/index.tsx",
@@ -165,7 +165,7 @@ export const tinypng: GuideData = {
         id: "convert-to-jpeg-xl",
         name: "Convert to JPEG XL",
         values: ["verified", "verified", "missing"],
-        note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers. **MAZANOKE cannot save JPEG XL.** Adding it is still an open request in MAZANOKE’s issue list.",
+        note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers. MAZANOKE cannot save JPEG XL. Adding it is still an open request in MAZANOKE’s issue list.",
         sources: [
           "https://tinypng.com/",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/jxl/shared/meta.ts",

@@ -181,55 +181,6 @@ export const tinypngAlternatives: AlternativesGuide = {
         ],
       },
     },
-    mazanoke: {
-      intro:
-        "A free web app that shrinks a batch of pictures in your browser, on your own device, with no account and nothing to upload.",
-      slides: [],
-      review: {
-        intro:
-          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a largest width and height, then download the finished pictures.",
-        good: [
-          "**A batch is one go.** Choose or drop several pictures at once and MAZANOKE works through the list. Download them one by one or all together in one zip file.",
-          "**Your pictures stay with you.** The shrinking happens on your device, with no account to make and no picture to upload. Once the app has loaded, it can keep working offline.",
-          "**Ask for a target.** Set a quality number, a largest file size, or largest dimensions in pixels, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
-        ],
-        bad: [
-          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished smaller copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
-          "**No AVIF or JPEG XL save option.** MAZANOKE saves JPG, PNG, WebP or ICO. A picture in AVIF or JPEG XL can go in, but there is no choice to save it back in that format.",
-          "**A logo drawing does not stay a drawing.** MAZANOKE turns an SVG file into a PNG picture, so it cannot be enlarged forever without losing sharpness. Keep the original SVG for logos.",
-        ],
-        questions: [
-          {
-            q: "Do my pictures leave my device in MAZANOKE?",
-            a: "No. MAZANOKE’s makers say the processing happens on your device and the pictures never leave it. There is no account in the app.",
-            sources: [
-              [
-                "MAZANOKE on device processing",
-                "https://github.com/civilblur/mazanoke/blob/v1.1.7/README.md",
-              ],
-            ],
-          },
-          {
-            q: "Can MAZANOKE save AVIF or JPEG XL, or shrink an SVG logo?",
-            a: "No to all three. MAZANOKE saves JPG, PNG, WebP or ICO. Adding JPEG XL is still an open request, and an SVG logo comes out as a PNG picture instead of a smaller SVG.",
-            sources: [
-              [
-                "MAZANOKE’s save formats",
-                "https://github.com/civilblur/mazanoke/blob/v1.1.7/index.html",
-              ],
-              [
-                "JPEG XL request",
-                "https://github.com/civilblur/mazanoke/issues/36",
-              ],
-              [
-                "MAZANOKE’s default conversion for SVG",
-                "https://github.com/civilblur/mazanoke/blob/v1.1.7/assets/js/utilities.js",
-              ],
-            ],
-          },
-        ],
-      },
-    },
   },
   outside: [
     {
