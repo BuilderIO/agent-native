@@ -883,6 +883,7 @@ describe("useCollabReconcile — snapshot adoption", () => {
         mergedLocalSave: { sent: WORD, value, revision: answer.revision },
       });
       tabs.saveRevision(answer.revision);
+      if (!registers) tabs.writeOutside(answer.revision);
       // The deletion is saved first, and that tab has nothing left to save, so
       // it takes the next saved body in as soon as it hears of it: a second
       // after the saving tab hears its answer.
@@ -1101,12 +1102,13 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    // The tab that deleted the word reads the saved body before the sender hears
-    // the answer. Only the server knows whether a tab saved that body.
+    // Either tab can read the saved body before the sender hears the answer.
+    // Only the server knows whether a tab saved that body.
     it.each([
-      ["keeps it deleted when a tab saved the body that brings it", false],
-      ["takes it back when an outside write brings it on purpose", true],
-    ])("%s", async (_what, outside) => {
+      ["keeps it deleted when the deleting tab reads that save", 0, false],
+      ["keeps it deleted when the sender reads its own save", 1, false],
+      ["takes it back when an outside write brings it on purpose", 0, true],
+    ])("%s", async (_what, reader, outside) => {
       vi.useFakeTimers();
       const tabs = makeTabs(2, {
         visible: true,
@@ -1119,6 +1121,7 @@ describe("useCollabReconcile — snapshot adoption", () => {
           tabs.settleAdoptions();
         }
       };
+      tabs.registerTyping();
       try {
         tabs.setOptions({
           isEditorFocused: () => false,
@@ -1144,7 +1147,11 @@ describe("useCollabReconcile — snapshot adoption", () => {
 
         if (outside) tabs.writeOutside("revision-3");
         tabs.saveRevision("revision-3");
-        tabs.renderEach([saved(ANSWER, 3), first]);
+        tabs.renderEach(
+          reader === 0
+            ? [saved(ANSWER, 3), first]
+            : [saved(DELETED, 2), saved(ANSWER, 3)],
+        );
         await turns(8);
         const expected = outside ? ANSWER : DELETED;
         expect(tabs.markdown()).toEqual([expected, expected]);
@@ -1176,6 +1183,10 @@ describe("useCollabReconcile — snapshot adoption", () => {
         // The first tab shows the text without the word, then with it.
         tabs.type(1, " more", 55);
         tabs.push(1);
+        tabs.type(1, " Extra", 35);
+        tabs.push(1);
+        tabs.deleteRange(1, 35, 41);
+        tabs.push(1);
         tabs.type(1, " WORD", 17);
         tabs.push(1);
         for (const body of [saved(ANSWER, 2), saved(DELETED, 3)]) {
@@ -1192,7 +1203,7 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    it("takes in sent text the tab never showed, which nobody deleted", async () => {
+    it("takes in sent text the sender never showed, which no tab saved", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {
         expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);

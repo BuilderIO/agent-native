@@ -299,12 +299,13 @@ function defaultIsEditorFocused(editor: Editor): boolean {
   return editor.isFocused;
 }
 
-/** Whether `after` is `before` with text put in at one place. */
+/** Whether `after` can be made from `before` by only putting text in. */
 function onlyInserts(before: string, after: string): boolean {
   if (after.length <= before.length) return false;
-  let start = 0;
-  while (start < before.length && before[start] === after[start]) start += 1;
-  return after.endsWith(before.slice(start));
+  let kept = 0;
+  for (let at = 0; at < after.length && kept < before.length; at += 1)
+    if (after[at] === before[kept]) kept += 1;
+  return kept === before.length;
 }
 
 export function useCollabReconcile({
@@ -351,7 +352,8 @@ export function useCollabReconcile({
   // The saved body each registered text was written on. A newer one can become
   // the base while the save of that text is still out.
   const emittedOnRef = useRef(new Map<string, string>());
-  // What other editors' live changes made this editor show.
+  // What this editor showed, typed here or by others: the text before each
+  // deletion, and the latest.
   const shownLiveRef = useRef<{ ydoc: YDoc | null; texts: string[] }>({
     ydoc: null,
     texts: [],
@@ -824,8 +826,9 @@ export function useCollabReconcile({
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
-    // The same for a body other editors saved: this one showed everything it
-    // brings, so what is missing now was deleted since. An outside write can
+    // The same for a body this editor knows no answer for, saved by another
+    // editor or by its own save still out: it showed everything the body has
+    // over the doc, so what is missing was deleted since. An outside write can
     // bring the same text on purpose, and only the server knows who saved the
     // body, so it can decline (`keepsDeletedSince`). A body that also removes
     // text is taken in as usual: its removal may not have arrived live yet.
@@ -850,15 +853,19 @@ export function useCollabReconcile({
         checked?.revision !== contentRevision ||
         checked.baseRevision !== base.revision
       ) {
+        const live = read(editor);
         checked = {
           revision: contentRevision,
           baseRevision: base.revision,
           deletedSince:
             onlyInserts(base.value, value) &&
-            !holds(base.value, read(editor), value) &&
+            !holds(base.value, live, value) &&
             [...shown.texts]
               .reverse()
-              .some((text) => holds(base.value, text, value)),
+              .some(
+                (text) =>
+                  holds(base.value, text, value) || holds(live, text, value),
+              ),
         };
         shownCheckRef.current = checked;
       }
@@ -1857,6 +1864,18 @@ export function useCollabReconcile({
     return false;
   };
 
+  const recordShown = (markdown: string): void => {
+    if (!serverHoldsLiveChanges) return;
+    if (shownLiveRef.current.ydoc !== ydoc)
+      shownLiveRef.current = { ydoc, texts: [] };
+    const { texts } = shownLiveRef.current;
+    // A text that only grew makes the shorter one needless, so that typing
+    // doesn't push older texts out.
+    if (texts.length && onlyInserts(texts[texts.length - 1], markdown))
+      texts.pop();
+    pushEmittedRing(texts, markdown);
+  };
+
   const reportRemoteUpdate = (transaction: Transaction): void => {
     if (
       !collab ||
@@ -1873,11 +1892,7 @@ export function useCollabReconcile({
     }
     if (!onRemoteSnapshotChange && !serverHoldsLiveChanges) return;
     const markdown = getMarkdown(editor);
-    if (serverHoldsLiveChanges) {
-      if (shownLiveRef.current.ydoc !== ydoc)
-        shownLiveRef.current = { ydoc: ydoc ?? null, texts: [] };
-      pushEmittedRing(shownLiveRef.current.texts, markdown);
-    }
+    recordShown(markdown);
     onRemoteSnapshotChange?.(markdown);
   };
 
@@ -1885,6 +1900,7 @@ export function useCollabReconcile({
     if (collab && !markdown.trim()) return false;
     lastEmittedRef.current = markdown;
     pushEmittedRing(recentEmittedRef.current, markdown);
+    recordShown(markdown);
     const writtenOn = authoritativeBaseRef.current?.value;
     const emittedOn = emittedOnRef.current;
     if (writtenOn !== undefined) emittedOn.set(markdown, writtenOn);

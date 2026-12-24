@@ -824,6 +824,13 @@ test.describe(
             gates.second.pass();
             await gates.second.release();
             await s.tabs.waitForSaveAnswers(second, 1);
+            if (bothVisible)
+              await expect
+                .poll(async () => (await getDocument(s.reader, s.id)).content, {
+                  message: "the stored page without the deleted word",
+                  timeout: 30_000,
+                })
+                .not.toContain(fromSecond);
             s.notes.heldSaves = gates.second.heldCount;
           },
         );
