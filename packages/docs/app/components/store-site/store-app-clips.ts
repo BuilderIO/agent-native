@@ -24,13 +24,6 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second.",
   },
-  designcraft: {
-    src: "/store-preview/apps/designcraft-clip.mp4?v=ff0fc822d4",
-    poster: "/store-preview/apps/designcraft-clip.png?v=81be3b2cbe",
-    width: 1280,
-    height: 800,
-    alt: "DesignCraft page-layout editor showing a Coastal light article beside a lighthouse photograph; the headline changes from dark ink to clay red and back.",
-  },
   drawdb: {
     src: "/store-preview/apps/drawdb-clip.mp4?v=2c70572cf3",
     poster: "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
@@ -51,13 +44,6 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 800,
     alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
-  },
-  figcraft: {
-    src: "/store-preview/apps/figcraft-clip.mp4?v=86d64b0e79",
-    poster: "/store-preview/apps/figcraft-clip.webp?v=718bf31e85",
-    width: 1440,
-    height: 900,
-    alt: "Three phone screens of a hiking app side by side in FigCraft. The middle one changes from light to dark, then back.",
   },
   filmcraft: {
     src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",
