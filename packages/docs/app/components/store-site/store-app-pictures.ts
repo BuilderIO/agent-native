@@ -15,7 +15,8 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
 /**
  * Pictures from our reviews and guides that an app’s own page adds to its
  * listing ones. Leave out failures, older versions, single mods and anything
- * that repeats a listing picture. A credit written into a guide’s caption goes
+ * that repeats a listing picture. An entry with a listing picture’s own address
+ * gives that picture its description and credit. A credit written into a guide’s caption goes
  * in `credit` here, because the app page shows no captions.
  */
 const pictures: Record<string, AppPicture[]> = {
@@ -70,7 +71,7 @@ const pictures: Record<string, AppPicture[]> = {
     },
     {
       lead: true,
-      src: "/store-preview/guides/datagrip/query-dbeaver.webp",
+      src: "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9",
       width: 2880,
       height: 1800,
       alt: "An airline revenue query and its results in DBeaver",
@@ -398,12 +399,6 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
 };
-
-/** Listing pictures that show names from our own test files. The gallery leaves them out. */
-export const testListingPictures = new Set([
-  "/store-preview/apps/dbeaver.webp",
-  "/store-preview/apps/musescore-2.webp",
-]);
 
 export function appPictures(app: Pick<App, "id">): AppPicture[] {
   return pictures[app.id] ?? [];

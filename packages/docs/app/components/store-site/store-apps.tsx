@@ -14,11 +14,7 @@ import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
-import {
-  type AppPicture,
-  appPictures,
-  testListingPictures,
-} from "./store-app-pictures";
+import { type AppPicture, appPictures } from "./store-app-pictures";
 import {
   showShelf,
   shelfLink,
@@ -395,7 +391,7 @@ export function AppDetail({ app }: { app: App }) {
     ...more.filter((picture) => picture.lead),
     ...shots
       .slice(clip ? 1 : 0)
-      .filter(({ src }) => !testListingPictures.has(src)),
+      .filter(({ src }) => !more.some((picture) => picture.src === src)),
     ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
   // The thin line lies over the picture's edge, so a white picture still ends

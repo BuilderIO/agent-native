@@ -677,7 +677,7 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("opens DBeaver’s gallery with query results and without our test database", () => {
+it("opens DBeaver’s gallery with query results and with its data credit", () => {
   const app = storeApps.find((entry) => entry.id === "dbeaver");
   if (!app) throw new Error("Missing DBeaver");
   const { container } = render(
@@ -688,9 +688,10 @@ it("opens DBeaver’s gallery with query results and without our test database",
   const previews = [
     ...container.querySelectorAll("figure button[aria-pressed] img"),
   ].map((image) => image.getAttribute("src"));
-  expect(previews[0]).toContain("query-dbeaver");
+  expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
   expect(previews).toHaveLength(3);
-  expect(previews).not.toContain("/store-preview/apps/dbeaver.webp");
+  expect(new Set(previews).size).toBe(3);
+  screen.getByRole("link", { name: /Airlines demo database/ });
 });
 
 it("keeps an app’s three screenshots in one horizontal Store rail", () => {
