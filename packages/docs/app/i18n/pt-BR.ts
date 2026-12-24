@@ -377,7 +377,7 @@ const ptBR = {
         beforeAlt:
           "Um arquivo de teste no Zed com a imagem de uma loja de luminárias abaixo da linha que falhou. O botão Buy now aparece no lado esperado e falta no lado atual.",
         alt: "O mesmo teste só com os pixels alterados. A forma do botão Buy now que falta se destaca em vermelho.",
-        clipNote: "A espera pelo teste está acelerada.",
+        clipNote: "O vídeo está acelerado.",
       },
       "ghostty-tag-agent": {
         requires:

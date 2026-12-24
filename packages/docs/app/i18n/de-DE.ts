@@ -380,7 +380,7 @@ const deDE = {
         beforeAlt:
           "Eine Testdatei in Zed mit dem Bild eines Lampen-Shops unter der fehlgeschlagenen Zeile. Auf der erwarteten Seite ist die Schaltfläche „Buy now“ zu sehen, auf der tatsächlichen fehlt sie.",
         alt: "Derselbe Test nur mit den geänderten Pixeln. Die Form der fehlenden Schaltfläche „Buy now“ ist rot hervorgehoben.",
-        clipNote: "Das Warten auf den Test ist beschleunigt.",
+        clipNote: "Das Video ist beschleunigt.",
       },
       "ghostty-tag-agent": {
         requires:

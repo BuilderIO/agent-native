@@ -379,7 +379,7 @@ const enUS = {
         beforeAlt:
           "A test file in Zed with a picture of a lamp shop under the failing line. The Buy now button shows on the expected side and is missing on the actual side.",
         alt: "The same test with only the changed pixels. The shape of the missing Buy now button stands out in red.",
-        clipNote: "The wait for the test is sped up.",
+        clipNote: "The clip is sped up.",
       },
       "ghostty-tag-agent": {
         requires:

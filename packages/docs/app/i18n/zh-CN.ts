@@ -334,7 +334,7 @@ const zhCN = {
         beforeAlt:
           "Zed 中的测试文件，失败的那一行下方显示一家灯具店的图片。预期一侧有 Buy now 按钮，实际一侧没有。",
         alt: "同一个测试，只显示有变化的像素。缺失的 Buy now 按钮以红色轮廓突出显示。",
-        clipNote: "等待测试的部分已加速播放。",
+        clipNote: "视频已加速播放。",
       },
       "ghostty-tag-agent": {
         requires:

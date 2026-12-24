@@ -378,7 +378,7 @@ const esES = {
         beforeAlt:
           "Un archivo de prueba en Zed con la imagen de una tienda de lámparas debajo de la línea que falló. El botón Buy now aparece en el lado esperado y falta en el lado real.",
         alt: "La misma prueba solo con los píxeles cambiados. La forma del botón Buy now que falta destaca en rojo.",
-        clipNote: "La espera de la prueba está acelerada.",
+        clipNote: "El vídeo está acelerado.",
       },
       "ghostty-tag-agent": {
         requires:

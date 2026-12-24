@@ -448,7 +448,7 @@ https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE
 
 Zed · Screenshot under the test
 Recorded in My Zed with the Screenshot under the test mod and a real Playwright
-test. The wait for the test runs 8 times faster. Orlo Row is our own made-up
+test. The clip plays at 4 times the recorded speed. Orlo Row is our own made-up
 shop. Its photo is A modern floor lamp beside an orange armchair by
 Robert | Visual Diary, Unsplash License.
 https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr_eakM

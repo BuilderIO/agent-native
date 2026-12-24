@@ -334,7 +334,7 @@ const messages = {
         beforeAlt:
           "Zed 中的測試檔案，失敗的那一行下方顯示一家燈具店的圖片。預期的一側有 Buy now 按鈕，實際的一側沒有。",
         alt: "同一個測試，只顯示有變化的像素。缺少的 Buy now 按鈕以紅色輪廓突顯。",
-        clipNote: "等待測試的部分已加速播放。",
+        clipNote: "影片已加速播放。",
       },
       "ghostty-tag-agent": {
         requires:

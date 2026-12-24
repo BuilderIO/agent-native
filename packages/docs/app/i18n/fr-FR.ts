@@ -382,7 +382,7 @@ const frFR = {
         beforeAlt:
           "Un fichier de test dans Zed avec l’image d’une boutique de lampes sous la ligne en échec. Le bouton Buy now est visible du côté attendu et manque du côté obtenu.",
         alt: "Le même test avec seulement les pixels modifiés. La forme du bouton Buy now manquant ressort en rouge.",
-        clipNote: "L’attente du test est accélérée.",
+        clipNote: "La vidéo est accélérée.",
       },
       "ghostty-tag-agent": {
         requires:

@@ -377,8 +377,8 @@ function checkZedTools(cwd: string, env: NodeJS.ProcessEnv) {
   const missing: string[] = [];
   const cargo = run("cargo", "--version");
   // rustup downloads the version that Zed asks for when the build starts.
-  const rustup = cargo.status !== 0 && /toolchain/.test(cargo.stderr ?? "");
-  const found = /^cargo 1\.(\d+)/.exec(cargo.stdout ?? "")?.[1];
+  const rustup = cargo.status !== 0 && /toolchain/.test(cargo.stderr);
+  const found = /^cargo 1\.(\d+)/.exec(cargo.stdout)?.[1];
   if (!rustup && Number(found ?? 0) < Number(needed))
     missing.push(
       "Rust 1." + needed + " or later. Install rustup from https://rustup.rs",

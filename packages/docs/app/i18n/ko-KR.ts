@@ -368,7 +368,7 @@ const koKR = {
         beforeAlt:
           "Zed의 테스트 파일에서 실패한 줄 아래에 조명 가게 그림이 보입니다. 예상 쪽에는 Buy now 버튼이 있고 실제 쪽에는 없습니다.",
         alt: "같은 테스트에서 바뀐 픽셀만 표시했습니다. 사라진 Buy now 버튼의 모양이 빨간색으로 두드러집니다.",
-        clipNote: "테스트를 기다리는 시간은 빠르게 재생됩니다.",
+        clipNote: "영상은 빠르게 재생됩니다.",
       },
       "ghostty-tag-agent": {
         requires:
