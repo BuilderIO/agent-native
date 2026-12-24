@@ -410,6 +410,11 @@ export function level({ row, chip }) {
   };
 }
 
+/** Whether Claude's stand-in is in use: only that has this model. */
+export const claudeReady = inApp(`
+  const models = await get("workbench/contrib/chat/common/languageModels", "ILanguageModelsService");
+  return models.getLanguageModelIds().some((id) => models.lookupLanguageModel(id)?.name === "Cove");
+`);
 /** How many models Codex and Claude offer in this window. */
 export const agentModels = inApp(`
   const models = await get("workbench/contrib/chat/common/languageModels", "ILanguageModelsService");

@@ -142,10 +142,10 @@ function addTheme(dir) {
 }
 
 /**
- * `agents: false` hides both agents, as in the Store pictures. `chat` adds the offline stand-in for Codex. `extra` goes into the
- * settings of the Agents window only.
+ * `agents: false` hides both agents, as in the Store pictures. `chat` adds the offline stand-in for Codex, `claude` the one for
+ * Claude. `extra` goes into the settings of the Agents window only.
  */
-function makeProfile({ theme = "dark", agents = true, chat = false, git = !chat, settings: more = {}, extra = {} }) {
+function makeProfile({ theme = "dark", agents = true, chat = false, claude = false, git = !chat, settings: more = {}, extra = {} }) {
   const root = fs.realpathSync(fs.mkdtempSync("/tmp/cs-"));
   const work = join(root, "tide-clock");
   const home = join(root, "home");
@@ -204,6 +204,11 @@ function makeProfile({ theme = "dark", agents = true, chat = false, git = !chat,
       "chat.notifyWindowOnResponseReceived": "off",
     });
     Object.assign(env, { CODEX_HOME: empty, VSCODE_AGENT_HOST_CODEX_SDK_ROOT: sdk });
+    if (claude) {
+      const own = join(root, "claude-sdk");
+      write(join(own, "node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs"), fs.readFileSync(join(import.meta.dirname, "claude-sdk.mjs")));
+      env.VSCODE_AGENT_HOST_CLAUDE_SDK_ROOT = own;
+    }
   }
   const stores = [
     { file: join(root, "data/User/settings.json"), extra: {} },
@@ -1158,16 +1163,24 @@ async function chooseLevel(page, agent, words) {
   await until(async () => (await levelNow(page, agent)).words, 40_000);
   if (await chosen()) return;
   if (page !== profile.agents && !(await until(seen, 2000).catch(() => false))) await toggleControls(page, seen);
+  let listed = false;
   await until(async () => {
     if (await chosen()) return true;
     await button.click({ timeout: 3000 });
     const item = page.locator(".action-widget .monaco-list-row:visible").filter({ hasText: words }).first();
     if (!(await item.click({ timeout: 2500 }).then(() => true, () => false))) return void (await page.keyboard.press("Escape"));
+    listed = true;
     // VS Code asks once before a local chat may act without asking.
     const enable = page.locator(".monaco-dialog-box:visible .monaco-button:visible").filter({ hasText: /^\s*Enable\s*$/ });
     if (agent === "Local" && (await until(() => enable.isVisible(), 2000).catch(() => false))) await enable.click();
     return until(chosen, 3000).catch(() => false);
-  }, 40_000);
+  }, 40_000).catch(async (error) => {
+    // Which step it was, in fixed words: whether the button was there, its item was clicked, and which level is on.
+    const now = await levelNow(page, agent).catch(() => ({}));
+    const level = Object.keys(levels[agent]).find((name) => levels[agent][name] === now.words) ?? (now.words ? "other" : "none");
+    log("NOT_CHOSEN", { case: caseName, agent, wanted: Object.keys(levels[agent]).find((name) => levels[agent][name] === words), level, button: await seen().catch(() => false), listed });
+    throw error;
+  });
 }
 /** The session controls as they are by themselves: hidden. */
 async function hideControls(page) {
@@ -1213,10 +1226,13 @@ async function eachLevel(page, visit) {
   }
 }
 async function levelsStart() {
-  const page = await launch({ chat: true });
+  const page = await launch({ chat: true, claude: true });
   await become(page, "dark", true);
   await page.evaluate(inPage.addDefaultAgent);
   await until(async () => Object.values(await page.evaluate(inPage.registered)).every(Boolean), 60_000);
+  // Without an account VS Code doesn't keep a level, so Claude's stand-in has to be in use first.
+  stage = "CLAUDE_READY";
+  await until(() => page.evaluate(inPage.claudeReady), 60_000);
   return page;
 }
 /** Class names from VS Code's own style sheets, the only ones that may be named in the log. */
@@ -1378,7 +1394,7 @@ async function closeApp() {
 /** Stages that wait for something to show, where only that thing is missing when the time is up. */
 const waits = [
   ...["THEME", "MODELS", "PANE_WIDTH", "PANE_WIDTH_BACK", "AGENT", "ADD_ANSWER", "INLINE_MODELS", "INLINE_EDIT"],
-  ...["START_OVER", "START_OVER_ASKS", "START_OVER_AT_ONCE", "LEVEL", "CONTROLS", "CHAT_AGAIN"],
+  ...["START_OVER", "START_OVER_ASKS", "START_OVER_AT_ONCE", "CLAUDE_READY", "LEVEL", "CONTROLS", "CHAT_AGAIN"],
 ];
 /** Whether a case only missed something, with the app and every window as they should be. Anything else ends the part. */
 async function onlyMissed(error) {

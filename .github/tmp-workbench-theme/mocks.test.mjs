@@ -262,6 +262,13 @@ test("the stand-in for Codex is the file that passed, and there is no second one
   assert.equal(isTheOne(), true);
   assert.equal(existsSync(join(import.meta.dirname, "standin.cjs")), false);
 });
+test("the stand-in for Claude has an account, one model and no answer to a message", async () => {
+  const sdk = await import("./claude-sdk.mjs");
+  const { accountInfo, supportedModels, close } = sdk.query();
+  assert.deepEqual([(await accountInfo()).tokenSource, (await supportedModels()).map((one) => one.displayName), close()], ["stand-in", ["Cove"], undefined]);
+  assert.deepEqual([await sdk.listSessions(), await sdk.getSessionInfo("made-up")], [[], undefined]);
+  for (const name of ["startup", "forkSession", "deleteSession", "createSdkMcpServer", "tool"]) assert.throws(sdk[name]);
+});
 const ask = (file) => unansweredQuestions(file, standIn.prompts.first, standIn.answer("first"));
 test("the stand-in answers everything that VS Code asks around a first message", async () => assert.deepEqual(await ask(standInFile), []));
 for (const [method, reply] of [
