@@ -258,6 +258,73 @@ describe("SharedRichEditor remote collaboration updates", () => {
     vi.unstubAllGlobals();
   });
 
+  it.each(["the server's seed", "a collaborator's copy"])(
+    "keeps the fallback on screen until %s arrives",
+    async (source) => {
+      const ydoc = new Y.Doc();
+      const filledDoc = new Y.Doc();
+      const filledEditor = new CoreEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: filledDoc,
+        }),
+      });
+      filledEditor.commands.setContent("Hello");
+      filledEditor.destroy();
+      const filled = Y.encodeStateAsUpdate(filledDoc);
+      let deliverSeed!: (state: Uint8Array) => void;
+      const seed = new Promise<Uint8Array>((resolve) => {
+        deliverSeed = resolve;
+      });
+      const requestInitialSeed = vi.fn(() => seed);
+      const fallback = () => container.querySelector("[data-testid=fallback]");
+      const surface = () =>
+        container.querySelector<HTMLElement>(".an-rich-md-wrapper");
+      const renderWith = (liveDoc: Y.Doc | null) =>
+        act(() =>
+          root.render(
+            <SharedRichEditor
+              value="Hello"
+              onChange={() => undefined}
+              ydoc={liveDoc}
+              collabSynced
+              requestInitialSeed={requestInitialSeed}
+              seedFallback={<p data-testid="fallback">Hello</p>}
+              dragHandle={false}
+            />,
+          ),
+        );
+      try {
+        renderWith(null);
+        expect(fallback()).toBeNull();
+        expect(surface()?.textContent).toContain("Hello");
+
+        renderWith(ydoc);
+        expect(fallback()).not.toBeNull();
+        await act(() =>
+          vi.waitFor(() => expect(requestInitialSeed).toHaveBeenCalledOnce()),
+        );
+        expect(fallback()).not.toBeNull();
+        expect(surface()?.style.display).toBe("none");
+
+        await act(async () => {
+          if (source === "the server's seed") {
+            deliverSeed(filled);
+            await seed;
+          } else {
+            Y.applyUpdate(ydoc, filled, "remote");
+          }
+        });
+        expect(fallback()).toBeNull();
+        expect(surface()?.style.display).toBe("");
+        expect(surface()?.textContent).toContain("Hello");
+      } finally {
+        filledDoc.destroy();
+        ydoc.destroy();
+      }
+    },
+  );
+
   it("reports a collaborator's text arriving through the live document", async () => {
     const ydoc = new Y.Doc();
     const peerDoc = new Y.Doc();
