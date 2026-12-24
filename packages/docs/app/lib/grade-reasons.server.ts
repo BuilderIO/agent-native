@@ -104,7 +104,7 @@ export const gradeReasons: Partial<
     EffectCraft: {
       Compatibility: {
         sentence:
-          "We built these 20 projects ourselves, so they don’t count toward a file grade.",
+          "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
       },
       Development: {
@@ -3073,7 +3073,7 @@ export const gradeReasons: Partial<
     EffectCraft: {
       Compatibility: {
         sentence:
-          "We built these 20 projects ourselves, so they don’t count toward a file grade.",
+          "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
       },
       Development: {
