@@ -54,7 +54,7 @@ const enUS = {
       "google-chrome":
         "Brave uses Chromium and blocks ads and trackers by default. If a sign-in or checkout breaks, you can adjust Shields for that site alone.",
       onenote:
-        "NoteCraft puts sketches and reference material beside your notes. Use a copy for short sessions because edits in this edition last only until you close the tab.",
+        "NoteCraft puts sketches and reference material beside your notes. This edition keeps them inside the app on your computer.",
       "google-sheets":
         "Univer Sheets saves edits on your Mac and supports formulas, filters and comments. This edition can’t import or export Excel files.",
       "vs-code":
@@ -1267,8 +1267,7 @@ const enUS = {
       texturecraft: "Paint textures directly onto 3D models.",
       materialcraft: "Build procedural materials for 3D surfaces.",
       solidcraft: "Model 3D parts with parametric constraints.",
-      notecraft:
-        "Take notes and sketch. Edits last only while this tab stays open.",
+      notecraft: "Take notes and sketch. Your pages stay inside the app.",
       mailcraft: "Explore a sample inbox, calendars and contacts offline.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",

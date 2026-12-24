@@ -101,7 +101,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage } from "./store-mods-data";
+import { modImage, offersMods } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -1792,7 +1792,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   {modGuide.name}
                 </Link>
                 {modGuide.lead}
-                {isReleased(app.id) && (
+                {offersMods(app.id) && (
                   <>
                     {modGuide.intro}
                     <Link

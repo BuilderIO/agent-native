@@ -1078,6 +1078,9 @@ export type Mod = (typeof mods)[number];
 
 export const isReleasedMod = (mod: Mod) =>
   isReleased(mod.id) && isReleased(mod.app);
+/** False while every mod of an app waits for its release. */
+export const offersMods = (appId: string) =>
+  mods.some((mod) => mod.app === appId && isReleasedMod(mod));
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.

@@ -50,7 +50,8 @@ const ptBR = {
         "Edite uma tabela Markdown e um bloco de código conferindo a prévia.",
       "google-chrome":
         "Teste o login e o pagamento com o bloqueio de rastreadores ativo.",
-      onenote: "As edições no NoteCraft se perdem ao fechar a aba.",
+      onenote:
+        "O NoteCraft guarda suas notas dentro do app, no seu computador.",
       "google-sheets":
         "Teste fórmulas e filtros. Esta versão do Univer não importa nem exporta arquivos do Excel.",
       "vs-code":
@@ -1283,8 +1284,7 @@ const ptBR = {
       texturecraft: "Pinte texturas em modelos 3D.",
       materialcraft: "Crie materiais procedurais em 3D.",
       solidcraft: "Modele peças 3D paramétricas.",
-      notecraft:
-        "Escreva e desenhe notas. Fechar a aba descarta as alterações.",
+      notecraft: "Escreva e desenhe notas. Suas páginas ficam no app.",
       mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
       artcraft: "Crie imagens e vídeos com IA.",
       anicraft: "Anime vetores 2D.",

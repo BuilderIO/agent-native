@@ -79,6 +79,7 @@ import {
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
+import { offersMods } from "../components/store-site/store-mods-data";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
@@ -953,7 +954,7 @@ export function buildAlternativesPages(
                   ) +
                     modGuide.lead +
                     (tasks.some(
-                      (t) => t.host === host && !isReleased(t.mod.app),
+                      (t) => t.host === host && !offersMods(t.mod.app),
                     )
                       ? ""
                       : modGuide.intro +

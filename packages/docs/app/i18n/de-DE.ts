@@ -51,8 +51,7 @@ const deDE = {
         "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
       "google-chrome":
         "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
-      onenote:
-        "Änderungen in NoteCraft gehen beim Schließen des Tabs verloren.",
+      onenote: "NoteCraft behält deine Notizen in der App auf deinem Computer.",
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":
@@ -1291,7 +1290,7 @@ const deDE = {
       materialcraft: "Erstelle prozedurale 3D-Materialien.",
       solidcraft: "Modelliere parametrische 3D-Bauteile.",
       notecraft:
-        "Schreibe und skizziere Notizen. Beim Schließen des Tabs gehen Änderungen verloren.",
+        "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",

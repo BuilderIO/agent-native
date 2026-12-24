@@ -51,7 +51,8 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      onenote: "Los cambios en NoteCraft se pierden al cerrar la pestaña.",
+      onenote:
+        "NoteCraft guarda tus notas dentro de la aplicación, en tu ordenador.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":
@@ -1287,7 +1288,7 @@ const esES = {
       materialcraft: "Crea materiales procedurales en 3D.",
       solidcraft: "Modela piezas 3D paramétricas.",
       notecraft:
-        "Escribe y dibuja notas. Los cambios se pierden al cerrar la pestaña.",
+        "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
         "Explora correo, calendarios y contactos de muestra sin conexión.",
       artcraft: "Crea imágenes y vídeos con IA.",
