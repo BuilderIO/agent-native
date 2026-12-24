@@ -22,7 +22,8 @@ export function extensionsQueryOptions<TExtension>(
 
 /**
  * False only once the server has confirmed that this person has no extension:
- * none of their own, none shared with them, and none hidden for everyone.
+ * none of their own, none shared with them, and none hidden for everyone. One
+ * they removed from their own list does not count, as the page never shows it.
  * Loading and failed checks count as "may have one", so nobody loses access to
  * theirs. The second request runs only when the first list is empty.
  */
