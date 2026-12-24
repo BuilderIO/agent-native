@@ -1141,8 +1141,8 @@
         "version": 1,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
         "manifest": "7886fa84269c9bc9e3e99227925cf2e1278f5b83239b1bd8c685bc180f8f956c",
-        "patch": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
-        "identity": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b"
+        "patch": "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
+        "identity": "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195"
       }
     },
     {
