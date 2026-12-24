@@ -367,8 +367,8 @@ it("excludes incomplete Office release histories on guides and their reviews", (
     // oracle-change: Printing and Word files are new confirmed features, so Overall is 97.4.
     ["Microsoft Word", "97.4"],
     ["Microsoft Excel", "100"],
-    // oracle-change: Pictures and charts are a new confirmed feature, so Features is 11 of 12 and Overall 94.4.
-    ["Microsoft PowerPoint", "94.4"],
+    // oracle-change: Three everyday rows are new and confirmed, so Features is 14 of 15 and Overall 95.6.
+    ["Microsoft PowerPoint", "95.6"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);
@@ -1417,9 +1417,9 @@ it("grades an original from at least 20 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: One of Audition’s 13 features isn’t confirmed, so Features is 92.3 and Overall 94.9.
+  // oracle-change: One of Audition’s 15 features isn’t confirmed, so Features is 93.3 and Overall 95.6.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · A · 94.9/100",
+    "- Overall · A · 95.6/100",
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({
