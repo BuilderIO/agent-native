@@ -26,38 +26,6 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
-  "fileHoldLifted": {
-    "google-sheets": ["gridcraft"],
-    "lucidchart": ["drawdb"],
-    "capcut": ["filmcraft", "kdenlive"],
-    "final-cut-pro": ["filmcraft", "kdenlive"],
-    "google-docs": [
-      "wordcraft",
-      "libreoffice-writer",
-      "onlyoffice",
-      "genoffice-docs"
-    ],
-    "onenote": ["affine"]
-  },
-  "fileTestInProgress": [
-    "musescore",
-    "zettlr",
-    "effectcraft",
-    "filmcraft",
-    "kdenlive",
-    "drawdb",
-    "materialcraft",
-    "texturecraft",
-    "wordcraft",
-    "libreoffice-writer",
-    "onlyoffice",
-    "genoffice-docs",
-    "appflowy",
-    "affine",
-    "memos",
-    "chartdb",
-    "scribus"
-  ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
     "notecraft": "We haven’t found a way to reopen an edited section in OneNote.",
@@ -74,18 +42,6 @@
       "id": "warp",
       "category": "editors",
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
-    }
-  ],
-  "waitingForFiles": [
-    {
-      "id": "musescore",
-      "category": "creative",
-      "why": "MuseScore Studio: we couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio."
-    },
-    {
-      "id": "texturecraft",
-      "category": "creative",
-      "why": "TextureCraft: its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app."
     }
   ],
   "speedGrades": [

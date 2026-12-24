@@ -104,11 +104,6 @@ export const gradeReasons: Partial<
           "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
       },
-      Overall: {
-        sentence:
-          "We made the test projects ourselves, so they don’t earn a grade. Counting them would change Overall a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have one project that the apps all open.",
@@ -188,11 +183,6 @@ export const gradeReasons: Partial<
           "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
         status: "Not graded",
       },
-      Overall: {
-        sentence:
-          "None of the 13 notes passed. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
@@ -230,11 +220,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
@@ -640,11 +625,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Overall: {
-        sentence:
-          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
@@ -661,11 +641,6 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
-      Overall: {
-        sentence:
-          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
@@ -940,7 +915,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1008,7 +983,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+          "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1282,11 +1257,6 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
-      Overall: {
-        sentence:
-          "None of the 14 layouts we counted came in unchanged. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 14 did, and none of them came in unchanged.",
@@ -1352,11 +1322,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We need a file compatibility grade for Agent-Native Clips before we can give it an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1661,11 +1626,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/notion": {
     AFFiNE: {
-      Overall: {
-        sentence:
-          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
@@ -1673,11 +1633,6 @@ export const gradeReasons: Partial<
       },
     },
     AppFlowy: {
-      Overall: {
-        sentence:
-          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
@@ -2019,11 +1974,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 20 files by other people that we’re allowed to use.",
         status: "Not graded",
       },
-      Overall: {
-        sentence:
-          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t finished timing these video editors on the same project.",
@@ -2034,11 +1984,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
         status: "Not graded",
       },
       Performance: {
@@ -2072,11 +2017,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2166,11 +2106,6 @@ export const gradeReasons: Partial<
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "Only 4 of the 12 saved copies looked right in Designer to both of our AI readers. Counting that would lower this score by more than 10 points, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -2222,11 +2157,6 @@ export const gradeReasons: Partial<
           "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
-      Overall: {
-        sentence:
-          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -2258,7 +2188,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2290,7 +2220,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Even with a features grade, Superhuman would have only one of the two grades needed for an overall grade.",
+          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2491,11 +2421,6 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Overall: {
-        sentence:
-          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
@@ -2570,11 +2495,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/word": {
     "GenOffice Docs": {
-      Overall: {
-        sentence:
-          "We’ve checked how these documents look back in Word, but not yet in GenOffice itself. That could change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2586,11 +2506,6 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {
-      Overall: {
-        sentence:
-          "Only 3 of 12 documents came back right in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2607,22 +2522,12 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
-      Overall: {
-        sentence:
-          "We’ve checked how these documents look back in Word, but not yet in ONLYOFFICE itself. That could change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
     },
     WordCraft: {
-      Overall: {
-        sentence:
-          "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2631,11 +2536,6 @@ export const gradeReasons: Partial<
   },
   "reviews/appflowy": {
     AppFlowy: {
-      Overall: {
-        sentence:
-          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
@@ -2732,7 +2632,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+          "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2767,11 +2667,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We need a file compatibility grade for Agent-Native Clips before we can give it an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -3006,11 +2901,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Overall: {
-        sentence:
-          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
@@ -3044,11 +2934,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We made the test projects ourselves, so they don’t earn a grade. Counting them would change Overall a lot, so we’re holding it back.",
         status: "Not graded",
       },
       Performance: {
@@ -3137,11 +3022,6 @@ export const gradeReasons: Partial<
   },
   "reviews/filmcraft": {
     FilmCraft: {
-      Overall: {
-        sentence:
-          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t finished timing these video editors on the same project.",
@@ -3337,11 +3217,6 @@ export const gradeReasons: Partial<
           "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
         status: "Not graded",
       },
-      Overall: {
-        sentence:
-          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t finished timing these video editors on the same project.",
@@ -3422,7 +3297,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -3527,11 +3402,6 @@ export const gradeReasons: Partial<
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "Only 4 of the 12 saved copies looked right in Designer to both of our AI readers. Counting that would lower this score by more than 10 points, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -3583,11 +3453,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
@@ -3658,11 +3523,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
         status: "Can't test yet",
       },
       Performance: {
@@ -3742,11 +3602,6 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
-      Overall: {
-        sentence:
-          "We’ve checked how these documents look back in Word, but not yet in ONLYOFFICE itself. That could change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4269,11 +4124,6 @@ export const gradeReasons: Partial<
           "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
-      Overall: {
-        sentence:
-          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -4356,11 +4206,6 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
-      Overall: {
-        sentence:
-          "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4432,11 +4277,6 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Overall: {
-        sentence:
-          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",

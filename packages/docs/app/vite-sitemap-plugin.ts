@@ -69,7 +69,6 @@ import {
   fileNotes,
   gradesMarkdown,
   gradeText,
-  inTest,
   missingFileNote,
   notCountedText,
   overallValue,
@@ -839,25 +838,16 @@ function benchmarkPages() {
   const result = rankApps(benchmarkRows().map(guideScore));
   const unranked = [
     unrankedNote(result),
-    ...[...choices.notRanked, ...choices.waitingForFiles].map(({ why }) => why),
+    ...choices.notRanked.map(({ why }) => why),
   ]
     .filter(Boolean)
     .join(" ");
   const fields = rankingFields(result);
-  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
-  const ranking = [...result.ranked, ...waiting].map((row) => {
+  const ranking = result.ranked.map((row) => {
     const grades = appValues(row);
-    const testing = row.hold === "testing";
-    // A row on hold lists only the grades it has.
     const others = gradesMarkdown(
       grades,
-      gradeColumns.map(
-        (label, i) =>
-          i > 0 &&
-          (testing
-            ? grades.cells[i - 1]?.value != null
-            : fields.includes(label)),
-      ),
+      gradeColumns.map((label, i) => i > 0 && fields.includes(label)),
     ).map((line) => {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
@@ -865,7 +855,7 @@ function benchmarkPages() {
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
+      "Overall · " + gradeText(overallValue(grades)),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
@@ -886,9 +876,9 @@ function benchmarkPages() {
         ),
         ...ranking,
         "",
-        ...fileNotes(
-          [...result.ranked, ...result.testing].map((row) => appValues(row)),
-        ).flatMap((note) => [note, ""]),
+        ...fileNotes(result.ranked.map((row) => appValues(row))).flatMap(
+          (note) => [note, ""],
+        ),
         missingFileNote,
         "",
         ...(unranked ? [unranked, ""] : []),
