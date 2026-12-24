@@ -340,7 +340,9 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
       ...(total > 0 &&
         sources.every(({ finalCheck }) => finalCheck) && { count: total }),
     };
-  const contributing = sources.filter(({ counts }) => counts.some((n) => n > 0));
+  const contributing = sources.filter(({ counts }) =>
+    counts.some((n) => n > 0),
+  );
   const only = contributing.at(0);
   if (only && contributing.length === 1)
     return { total, score, singleSource: { label: only.label, total } };
