@@ -119,7 +119,7 @@ export async function designDataWithFrameTypeChange(
   );
 }
 
-function parseStoredDesignData(
+export function parseStoredDesignData(
   designId: string,
   serialized: string | null,
 ): Record<string, unknown> {

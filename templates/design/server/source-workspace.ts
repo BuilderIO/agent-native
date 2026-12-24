@@ -56,7 +56,10 @@ import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
 } from "./lib/legacy-email-frame-type.js";
-import { readDesignDataForUpdate } from "./lib/screen-frame-type-store.js";
+import {
+  parseStoredDesignData,
+  readDesignDataForUpdate,
+} from "./lib/screen-frame-type-store.js";
 import "./db/index.js";
 
 type LegacyEmailIds = ReadonlySet<string>;
@@ -596,20 +599,30 @@ export async function assertLiveFrameWritable(
     designId: string;
     fileId: string;
     filename: string | null | undefined;
-    refresh: boolean;
   },
 ): Promise<void> {
-  if (input.refresh || isBoardFile(input.filename ?? "")) return;
-  const data = await readDesignDataForUpdate(tx, input.designId);
+  if (isBoardFile(input.filename ?? "")) return;
+  refuseLiveFrameWrite(
+    await readDesignDataForUpdate(tx, input.designId),
+    input.fileId,
+  );
+}
+
+function refuseLiveFrameWrite(
+  data: Record<string, unknown>,
+  fileId: string,
+): void {
   const screenMetadata = data.screenMetadata;
   const metadata =
     screenMetadata && typeof screenMetadata === "object"
-      ? (screenMetadata as Record<string, unknown>)[input.fileId]
+      ? (screenMetadata as Record<string, unknown>)[fileId]
       : undefined;
-  const sourceType =
-    normalizeDesignSourceType(
-      (metadata as { sourceType?: unknown } | undefined)?.sourceType,
-    ) ?? designSourceTypeFromData(data);
+  // Only the screen's own type marks the live frame. A screen with no type
+  // inherits the design's Fusion type, and copies made from the live frame
+  // never get one, so they stay writable.
+  const sourceType = normalizeDesignSourceType(
+    (metadata as { sourceType?: unknown } | undefined)?.sourceType,
+  );
   if (sourceType !== "fusion" || appFrameScope(metadata) !== null) return;
   fail(
     "This is the live app and can't be edited. Copy it first: call navigate with copyLiveFrame: true, then edit the copy.",
@@ -666,7 +679,6 @@ async function writeInlineSourceFileContent(
         designId: req.designId,
         fileId: req.file.id,
         filename: currentFile.filename,
-        refresh: false,
       });
       let hasCollaborationState = false;
       try {
@@ -1283,6 +1295,25 @@ async function writeInlineSourceFilesBatchContent(
 
       await transaction(async (tx) => {
         await lockDesignSourceMutation(tx, args.designId);
+        const liveFrameFiles = args.files.filter(
+          ({ file }) => !isBoardFile(file.filename),
+        );
+        if (liveFrameFiles.length > 0) {
+          const designRows = await tx.execute({
+            sql: "SELECT data FROM designs WHERE id = ? FOR UPDATE",
+            args: [args.designId],
+          });
+          if (designRows.rows.length === 0) {
+            throw new Error(`Design "${args.designId}" not found.`);
+          }
+          const designData = parseStoredDesignData(
+            args.designId,
+            (designRows.rows[0] as { data: string | null }).data,
+          );
+          for (const { file } of liveFrameFiles) {
+            refuseLiveFrameWrite(designData, file.id);
+          }
+        }
         if (args.expectedHtmlFileIds !== undefined) {
           const currentHtmlFiles = await tx.execute({
             sql: "SELECT id FROM design_files WHERE design_id = ? AND LOWER(file_type) = 'html' ORDER BY id FOR UPDATE",
