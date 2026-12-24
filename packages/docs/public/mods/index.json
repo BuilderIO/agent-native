@@ -2428,11 +2428,11 @@
       "status": "source",
       "source": {
         "id": "figcraft-check-tap-zones",
-        "version": 1,
+        "version": 2,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "092afaa7e8634bdc11ee50f1fb535c738ad66d82f8cc5e1ee5ae751229c988b3",
-        "patch": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
-        "identity": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7"
+        "manifest": "15b9b723e182dc6179a2f20d10a1331dabf88616d258028b657bd193638377aa",
+        "patch": "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1",
+        "identity": "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1"
       }
     },
     {

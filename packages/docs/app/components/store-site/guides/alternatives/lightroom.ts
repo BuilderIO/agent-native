@@ -132,10 +132,40 @@ export const lightroomAlternatives: AlternativesGuide = {
         "darktable is a free, open-source photo organizer and RAW editor for Mac, Windows and Linux. **Expect deep controls and a slow first week.**",
       slides: [
         {
-          src: "/store-preview/guides/lightroom/edit-darktable.webp",
-          alt: "darktable’s darkroom with a photo of a squirrel, a histogram and a list of editing tools",
+          ...clipSlide({
+            src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
+            poster:
+              "/store-preview/guides/lightroom/darktable-compare-clip.webp?v=8bbe2adadb",
+            width: 1280,
+            height: 800,
+            alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
+            caption:
+              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
+          }),
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
           caption:
-            "darktable’s darkroom, with editing tools on the right and your other photos below. The picture is from darktable’s manual and shows an older version.",
+            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/grid-darktable.webp",
+          alt: "Seven photos in darktable’s grid with star ratings under each one",
+          caption:
+            "Rate your photos with stars in darktable’s grid, then filter by rating along the top. Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
         },
       ],
       review: {

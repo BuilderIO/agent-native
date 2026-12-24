@@ -218,9 +218,9 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown.
+  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 4, missing: 2 },
+    { app: "Immich", supported: 5, missing: 2 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;

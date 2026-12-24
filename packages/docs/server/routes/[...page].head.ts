@@ -4,7 +4,6 @@ import { fileURLToPath } from "url";
 
 import {
   createH3SSRHandler,
-  resolveSsrCacheHeaders,
   resolveSsrCacheKeyHeaders,
 } from "@agent-native/core/server/ssr-handler";
 import {
@@ -17,10 +16,12 @@ import {
 
 import { estimateMarkdownTokens } from "../../../core/src/agent-web/index";
 import { isLegacyChunkRecoveryRequest } from "../../../core/src/shared/route-chunk-recovery-bootstrap.js";
+import { applyDocsBrowserCacheControl } from "../../lib/browser-cache";
 import {
   applyCommunityAppSsrCacheHeaders,
   applyDocsSsrCacheKeyHeaders,
   isCloudGettingStartedPath,
+  resolveDocsSsrCacheHeaders,
 } from "../../lib/ssr-cache";
 import {
   acceptsMarkdown,
@@ -75,6 +76,7 @@ export default async function docsHeadHandler(event: H3Event) {
     response.status,
     { isLegacyRecovery },
   );
+  applyDocsBrowserCacheControl(headers);
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -83,7 +85,7 @@ export default async function docsHeadHandler(event: H3Event) {
 }
 
 function setSsrCacheHeaders(event: H3Event) {
-  for (const [name, value] of Object.entries(resolveSsrCacheHeaders())) {
+  for (const [name, value] of Object.entries(resolveDocsSsrCacheHeaders())) {
     setHeader(event, name, value);
   }
   for (const [k, v] of Object.entries(resolveSsrCacheKeyHeaders())) {

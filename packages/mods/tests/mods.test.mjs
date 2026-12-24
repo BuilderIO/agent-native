@@ -153,6 +153,21 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(git(root, "show", one.branch + ":item.txt"), "first");
   const clash = run(["add", second], 4);
   assert.match(clash.brief, /^```text\n[\s\S]+\n```$/);
+  const plain = spawnSync(process.execPath, [cli, "add", second], {
+    cwd: root,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(plain.status, 4);
+  assert.match(
+    plain.stderr,
+    /^second doesn't fit .* Your app hasn't changed\./,
+  );
+  assert.ok(
+    plain.stderr.includes("  /an-mod-add " + second + " --repo " + root),
+  );
+  assert.ok(plain.stderr.includes("  npx an-mod skills install"));
+  assert.ok(!plain.stderr.includes("diff --git"));
   assert.equal(run(["status"]).commit, one.commit);
   const resolveOp = ["resolve", clash.operation];
   const file = join(clash.candidate, "item.txt");
@@ -2381,6 +2396,22 @@ test("app and mod command installs, runs and reopens the same branch while the c
   );
   assert.equal(run("fixture", [...select, "--plan"]).root, clone);
   assert.equal(run("fixture", ["--plan"]).root, first.root);
+  writeFileSync(join(clone, "item.txt"), "their own change\n");
+  git(
+    clone,
+    "-c",
+    "user.email=a@b.invalid",
+    "-c",
+    "user.name=A",
+    "commit",
+    "-qam",
+    "Own",
+  );
+  assert.equal(
+    run("fixture", select, 4).skill,
+    "/an-mod fixture custom --repo " + clone,
+  );
+  git(clone, "reset", "-q", "--hard", "HEAD~1");
   const dirtyPackage = JSON.stringify({ scripts: { dev: "uncommitted" } });
   writeFileSync(join(clone, "package.json"), dirtyPackage);
   const custom = run("fixture", select);

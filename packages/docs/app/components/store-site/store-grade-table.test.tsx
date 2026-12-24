@@ -19,7 +19,6 @@ import { featureReportMarkdown } from "./store-photo-report-data";
 import {
   appValues,
   comparesFiles,
-  countText,
   defaults,
   featureScore,
   fileNotes,
@@ -952,15 +951,14 @@ it("explains every missing guide and review grade and clears the reason when a g
           .map((row) => appValues(guideScore(row))),
       ]) {
         for (const cell of [overallValue(product), ...product.cells]) {
-          const split = cell.gap === "split" && cell.count;
-          const needsReason = cell.value == null && !split;
+          // oracle-change: Sources that disagree no longer withhold a letter, so no cell shows a count for it.
+          const needsReason = cell.value == null;
           expect(cell.reason !== undefined).toBe(needsReason);
           expect(Boolean(cell.reason?.status)).toBe(needsReason);
           expect(
             cell.reason?.sentence === undefined ||
               cell.reason.sentence.endsWith("."),
           ).toBe(true);
-          expect(!split || gradeText(cell) === countText(split)).toBe(true);
         }
       }
     }
@@ -1350,8 +1348,9 @@ it("grades an original from at least 20 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
+  // oracle-change: One of Audition’s 13 features isn’t confirmed, so Features is 92.3 and Overall 94.9.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · A · 100/100",
+    "- Overall · A · 94.9/100",
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({

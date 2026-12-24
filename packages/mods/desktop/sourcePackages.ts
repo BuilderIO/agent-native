@@ -365,7 +365,10 @@ export const sourcePackages = {
   },
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
-    patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    patchId: "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1",
+    previousPatchIds: [
+      "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    ],
   },
   "figcraft-explode-layers": {
     manifest: figcraftExplodeLayers,
