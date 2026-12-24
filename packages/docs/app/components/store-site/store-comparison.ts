@@ -13,7 +13,7 @@ import {
   alternativesPath,
   guideAppNames,
   guideApps,
-  pageApps,
+  orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
@@ -75,7 +75,7 @@ export function comparisonPage(
     );
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
-  const listed = pageApps(cover, locale, orders);
+  const listed = orderedApps(cover, locale, orders);
   const primary =
     listed.find((app) => app.id === decision?.app) ?? listed.at(0);
   const title = guide

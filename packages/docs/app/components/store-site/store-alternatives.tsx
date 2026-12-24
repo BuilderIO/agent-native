@@ -24,7 +24,7 @@ import {
   alternatives,
   alternativesPath,
   guideAppNames,
-  pageApps,
+  orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { appClip, openingWindow } from "./store-app-clips";
@@ -1328,7 +1328,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const t = useT();
   const { decision } = page;
 
-  const apps = pageApps(guide, page.locale, page.orders);
+  const apps = orderedApps(guide, page.locale, page.orders);
   const primary = apps.find(({ id }) => id === page.primaryId);
   const screens = guideScreens(guide, apps, page);
   const hero = heroWindows({

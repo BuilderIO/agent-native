@@ -138,7 +138,7 @@ export function guideApps(guide: Comparison, locale: string) {
 }
 
 /** A page’s Store apps, in the page’s order. */
-export function pageApps(
+export function orderedApps(
   guide: Comparison,
   locale: string,
   orders: PageOrders,
