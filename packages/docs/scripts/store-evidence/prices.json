@@ -304,6 +304,11 @@
     "note": "Open-source photo editor. Local editing requires no subscription.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "label": "Free",
+    "note": "LilyPond and Frescobaldi are both free and open source.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/LICENSE"
+  },
   "Loom": {
     "label": "Free tier",
     "note": "Starter includes up to 25 videos per person and 5 minutes per recording.",
@@ -394,6 +399,11 @@
     "note": "The desktop notation editor is free under GPLv3. No score subscription is required.",
     "url": "https://github.com/musescore/MuseScore"
   },
+  "Nextcloud": {
+    "label": "Free software, server extra",
+    "note": "The server and desktop app are free to download. You pay for the server itself: an always-on computer at home, or a hosting company by the month. Nextcloud Enterprise support starts at 71.29 euros per user per year for 100 users.",
+    "url": "https://nextcloud.com/pricing/"
+  },
   "NoteCraft": {
     "label": "Free",
     "note": "Free and open source. No subscription is required to sketch or type notes.",
@@ -483,6 +493,11 @@
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Scribus": {
+    "label": "Free",
+    "note": "Scribus is free and open source under the GPL.",
+    "url": "https://www.scribus.net/downloads/"
   },
   "Shotcut": {
     "label": "Free",

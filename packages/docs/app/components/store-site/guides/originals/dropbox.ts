@@ -42,13 +42,7 @@ export const dropbox: OriginalGuide = {
   ],
   plans:
     "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026.",
-  choices: [
-    [
-      "Nextcloud",
-      "https://nextcloud.com/",
-      "for running your own online storage, with links to share",
-    ],
-  ],
+  choices: [],
   guideLink: "Best Dropbox alternatives",
   studies: [],
 };

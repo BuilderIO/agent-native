@@ -9,7 +9,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "ableton-live":
     "openDAW suits arranging audio and MIDI in a browser. Helio suits writing melodies. Keep Ableton Live if you build a performance from several takes.",
   acrobat:
-    "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat if you need trusted timestamps. Don’t use PdfCraft for sensitive redactions.",
+    "PdfCraft suits plain PDF work on your computer. ONLYOFFICE suits people who also live in Word files. Keep Acrobat for trusted timestamps.",
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
@@ -36,7 +36,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "dbdiagram-io":
     "drawDB suits typing DBML, with no account. ChartDB turns the SQL you have into a diagram. Keep dbdiagram.io to edit with colleagues or in VS Code.",
   dropbox:
-    "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
+    "Nextcloud suits shared links on a server you run or pay for. Syncthing suits your own computers for free. Keep Dropbox to send links daily.",
   excel:
     "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:
@@ -60,7 +60,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
-    "DesignCraft suits new layouts you finish yourself and send as a PDF. Keep InDesign if the next designer needs an editable INDD file.",
+    "Scribus suits new print work. DesignCraft can open old InDesign files, but check every page. Keep InDesign if someone needs an editable .indd file.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
   loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
@@ -90,7 +90,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "premiere-pro":
     "Kdenlive suits new interviews, Shotcut suits mixed footage and FilmCraft mirrors Premiere’s layout. Keep Premiere Pro if clients need editable project files.",
   sibelius:
-    "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
+    "MuseScore Studio suits clicking notes in for free. LilyPond suits typing music as text for the printed page. Keep Sibelius for scores in rehearsal.",
   solidworks:
     "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
@@ -104,7 +104,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tinypng:
     "MAZANOKE shrinks a whole batch on your device for free. Squoosh suits one photo you compare first. Keep TinyPNG for background removal or WordPress.",
   tldraw:
-    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
+    "Excalidraw suits instant sketching with people, no account needed. AFFiNE suits boards kept with notes in a workspace. Keep tldraw for pages and comments.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:
