@@ -426,6 +426,16 @@ const frFR = {
           "Le menu Color vision à côté d'un graphique mensuel des commandes avec des séries rouges et vertes.",
         link: "Une discussion sur les aperçus de vision des couleurs en design",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "Gardez le chat à côté du code et parcourez les sessions de vos agents dans leur propre fenêtre. Cette apparence est conçue pour les thèmes sombres. Avec un thème clair ou à contraste élevé, vous retrouvez l’apparence standard de VS Code.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter.",
+        task: "Poser une question sur le code que vous lisez",
+        workflow:
+          "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le clip montre un projet fictif.",
+        alt: "L’éditeur dans une présentation sombre et compacte, avec un projet fictif nommé tide-clock. Les fichiers sont à gauche, tide.ts au centre et un chat vide à droite. L’apparence est ensuite désactivée, la présentation standard de VS Code s’affiche, puis l’apparence est réactivée.",
+      },
       "vscode-canvas": {
         requires:
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
@@ -646,6 +656,7 @@ const frFR = {
       "wordcraft-find-repeats": "Repérer les doublons",
       "wordcraft-check-acronyms": "Vérifier les sigles",
       "vscode-live-component": "Composant en direct",
+      "vscode-agent-workbench": "Espace de travail des agents",
       "designcraft-size-cover": "Dimensionner la couverture",
       "designcraft-weigh-copies": "Peser les exemplaires",
       "cadcraft-total-paths": "Additionner les tracés",
@@ -758,6 +769,8 @@ const frFR = {
         "Repérez les sigles utilisés avant leur première définition.",
       "vscode-live-component":
         "Faites glisser un nombre dans le code React et observez le composant changer juste en dessous.",
+      "vscode-agent-workbench":
+        "Gardez le chat à côté du code et passez à la fenêtre Agents dans une présentation sombre et compacte.",
       "designcraft-size-cover":
         "Calculez le dos, les plis et les dimensions de la couverture d’un livre à dos carré collé.",
       "designcraft-weigh-copies":

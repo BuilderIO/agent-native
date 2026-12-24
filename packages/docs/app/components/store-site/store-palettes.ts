@@ -175,6 +175,7 @@ export const byApp: Partial<Record<string, Swatch>> = {
   "vscode-canvas": palette.blue,
   "photocraft-darkroom": palette.teal,
   "vscode-live-component": palette.teal,
+  "vscode-agent-workbench": palette.iris,
   "simple-sidebar": palette.blue,
   "figcraft-explode-layers": palette.rose,
   "figcraft-classic-tools": palette.blue,

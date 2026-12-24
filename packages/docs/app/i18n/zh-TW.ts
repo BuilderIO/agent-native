@@ -375,6 +375,16 @@ const messages = {
         beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
         link: "設計工作中色覺預覽的討論",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "在程式碼旁聊天，並在獨立視窗中瀏覽代理程式的工作階段。這套外觀專為深色主題設計。使用淺色或高對比主題時，會顯示 VS Code 的標準外觀。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。聊天需要使用你自己的代理程式，其中大多數需要登入。",
+        task: "詢問正在閱讀的程式碼",
+        workflow:
+          "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。影片中呈現的是虛構的專案。",
+        alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。接著這套外觀關閉，顯示 VS Code 的標準配置，然後重新開啟。",
+      },
       "vscode-canvas": {
         requires:
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
@@ -590,6 +600,7 @@ const messages = {
       "wordcraft-find-repeats": "查找重復段落",
       "wordcraft-check-acronyms": "檢查縮寫",
       "vscode-live-component": "即時元件",
+      "vscode-agent-workbench": "代理程式工作區",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
@@ -690,6 +701,8 @@ const messages = {
       "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
       "vscode-live-component":
         "拖曳 React 程式碼中的數字，就能在下方看到元件的變化。",
+      "vscode-agent-workbench":
+        "在程式碼旁聊天，並在精簡的深色配置中切換到獨立的 Agents 視窗。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",

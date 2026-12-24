@@ -421,6 +421,16 @@ const ptBR = {
           "O menu Color vision ao lado de um gráfico mensal de pedidos com séries vermelhas e verdes.",
         link: "Uma discussão sobre pré-visualizações de visão de cores no design",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login.",
+        task: "Perguntar sobre o código que você está lendo",
+        workflow:
+          "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O clipe mostra um projeto fictício.",
+        alt: "O editor em um layout escuro e compacto com um projeto fictício chamado tide-clock. Os arquivos ficam à esquerda, tide.ts no centro e um chat vazio à direita. Em seguida, o visual é desativado, o layout padrão do VS Code aparece e o visual é ativado de novo.",
+      },
       "vscode-canvas": {
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
@@ -641,6 +651,7 @@ const ptBR = {
       "wordcraft-find-repeats": "Encontrar repetições",
       "wordcraft-check-acronyms": "Verificar siglas",
       "vscode-live-component": "Componente ao vivo",
+      "vscode-agent-workbench": "Espaço dos agentes",
       "designcraft-size-cover": "Dimensionar capa",
       "designcraft-weigh-copies": "Pesar exemplares",
       "cadcraft-total-paths": "Somar caminhos",
@@ -752,6 +763,8 @@ const ptBR = {
         "Encontre siglas usadas antes de serem escritas por extenso.",
       "vscode-live-component":
         "Arraste um número no código React e veja o componente mudar logo abaixo.",
+      "vscode-agent-workbench":
+        "Deixe o chat ao lado do código e alterne para a janela separada Agents em um layout escuro e compacto.",
       "designcraft-size-cover":
         "Calcule a lombada, as dobras e o tamanho total da capa de um livro com encadernação colada.",
       "designcraft-weigh-copies":

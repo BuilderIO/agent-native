@@ -424,6 +424,16 @@ const deDE = {
           "Das Menü Color vision neben einem Monatsdiagramm der Bestellungen mit roter und grüner Reihe.",
         link: "Eine Diskussion über Vorschauen für Farbsehen in der Designarbeit",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "Der Chat bleibt neben deinem Code, und die Sitzungen deiner Agenten findest du in einem eigenen Fenster. Das Aussehen ist für dunkle Themes gemacht. Bei hellen Themes und Themes mit hohem Kontrast siehst du das Standardaussehen von VS Code.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden.",
+        task: "Fragen zum Code stellen, den du gerade liest",
+        workflow:
+          "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Der Clip zeigt ein erfundenes Projekt.",
+        alt: "Der Editor im kompakten dunklen Layout mit einem erfundenen Projekt namens tide-clock. Links stehen die Dateien, in der Mitte tide.ts und rechts ein leerer Chat. Dann wird das Aussehen ausgeschaltet, das Standardlayout von VS Code erscheint, und danach ist es wieder eingeschaltet.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -644,6 +654,7 @@ const deDE = {
       "wordcraft-find-repeats": "Wiederholungen finden",
       "wordcraft-check-acronyms": "Akronyme prüfen",
       "vscode-live-component": "Live-Komponente",
+      "vscode-agent-workbench": "Arbeitsbereich für Agenten",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
@@ -756,6 +767,8 @@ const deDE = {
         "Finde Akronyme, die du vor ihrer ersten Erklärung verwendest.",
       "vscode-live-component":
         "Zieh an einer Zahl im React-Code und sieh direkt darunter, wie sich die Komponente verändert.",
+      "vscode-agent-workbench":
+        "Chatte neben deinem Code und wechsle im kompakten dunklen Layout zum eigenen Fenster „Agents“.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":

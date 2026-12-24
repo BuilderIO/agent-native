@@ -375,6 +375,16 @@ const zhCN = {
         beforeAlt: "月度订单图表旁的 Color vision 菜单，带红色和绿色系列。",
         link: "设计工作中色觉预览的讨论",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。聊天需要使用你自己的智能体，其中大多数需要登录。",
+        task: "就正在阅读的代码提问",
+        workflow:
+          "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。视频中展示的是虚构的项目。",
+        alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。随后这套外观关闭，显示 VS Code 的标准布局，然后重新开启。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -586,6 +596,7 @@ const zhCN = {
       "wordcraft-find-repeats": "查找重复段落",
       "wordcraft-check-acronyms": "检查缩写",
       "vscode-live-component": "实时组件",
+      "vscode-agent-workbench": "智能体工作台",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -685,6 +696,8 @@ const zhCN = {
       "wordcraft-check-acronyms": "找出在写明全称之前就已使用的缩写。",
       "vscode-live-component":
         "拖动 React 代码中的数字，直接在下方查看组件的变化。",
+      "vscode-agent-workbench":
+        "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",

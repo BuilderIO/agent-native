@@ -413,6 +413,16 @@ const jaJP = {
           "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
         link: "デザイン作業での色覚プレビューについての議論",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。",
+        task: "読んでいるコードについて質問する",
+        workflow:
+          "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。動画に映っているのは架空のプロジェクトです。",
+        alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。その後、この表示がオフになってVS Codeの標準レイアウトが現れ、再びオンになります。",
+      },
       "vscode-canvas": {
         requires:
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
@@ -633,6 +643,7 @@ const jaJP = {
       "wordcraft-find-repeats": "重複を検索",
       "wordcraft-check-acronyms": "略語を確認",
       "vscode-live-component": "ライブコンポーネント",
+      "vscode-agent-workbench": "エージェント用ワークスペース",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
@@ -743,6 +754,8 @@ const jaJP = {
         "正式名称を示す前に使われている略語を見つけます。",
       "vscode-live-component":
         "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
+      "vscode-agent-workbench":
+        "コードの横でチャットし、コンパクトなダーク表示のまま専用のAgentsウィンドウに切り替えられます。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":

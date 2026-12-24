@@ -24,6 +24,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",
   },
+  "vscode-agent-workbench": {
+    heading: "Turn the look off", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "In Settings, search for @id:workbench.agentWorkbench and clear Workbench: Agent Workbench. VS Code’s standard look and settings come back without a rebuild. Pane sizes, open panes and the current chat’s agent can stay as they are.",
+  },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",

@@ -423,6 +423,16 @@ const enUS = {
           "The Color vision menu beside a monthly orders chart with red and green series.",
         link: "A discussion of color vision previews in design work",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Chat needs your own agent, and most need you to sign in.",
+        task: "Ask about the code you’re reading",
+        workflow:
+          "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The clip shows a made-up project.",
+        alt: "The editor in a compact dark layout with a made-up project called tide-clock. Files are on the left, tide.ts is in the middle and an empty chat is on the right. The look then turns off to show VS Code’s standard layout and comes back on.",
+      },
       "vscode-canvas": {
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
@@ -643,6 +653,7 @@ const enUS = {
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
       "vscode-live-component": "Live Component",
+      "vscode-agent-workbench": "Agent Workbench",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
@@ -753,6 +764,8 @@ const enUS = {
         "Find acronyms used before you spell them out.",
       "vscode-live-component":
         "Drag a number in React code and watch the component change just below it.",
+      "vscode-agent-workbench":
+        "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":

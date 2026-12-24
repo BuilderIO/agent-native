@@ -170,7 +170,9 @@ const index = {
 for (const id of targets.keys())
   if (!index.apps.some((a) => a.id === id)) throw Error("Missing target " + id);
 async function formatted(file: string, value: unknown) {
-  const { code, errors } = await format(file, JSON.stringify(value, null, 2));
+  const { code, errors } = await format(file, JSON.stringify(value, null, 2), {
+    printWidth: 80,
+  });
   if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
   return code;
 }
