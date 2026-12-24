@@ -471,13 +471,12 @@ it("gives every app and original with a grade that counts an Overall", () => {
         ]);
         // A file count without a letter says it isn’t part of that Overall.
         const files = product.cells.at(1);
-        if (files?.note && files.value == null)
-          expect([
-            guide.slug,
-            product.name,
-            files.note.endsWith(outsideOverall),
-          ]).toEqual([guide.slug, product.name, counts]);
-        else expect(files?.note ?? "").not.toContain(outsideOverall);
+        const uncounted = Boolean(files?.note) && files?.value == null;
+        expect([
+          guide.slug,
+          product.name,
+          files?.note?.endsWith(outsideOverall) ?? false,
+        ]).toEqual([guide.slug, product.name, uncounted && counts]);
         checked++;
       }
     }
