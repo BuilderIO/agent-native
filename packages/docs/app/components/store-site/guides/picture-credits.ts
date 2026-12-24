@@ -820,6 +820,41 @@ credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
   prefix: "",
   maker: "Artwork by us.",
 });
+credits.set("/store-preview/guides/figcraft/figcraft-cards-clip.mp4", {
+  prefix: "Photos: ",
+  maker: "Point Arena Lighthouse, California",
+  href: arena.href,
+  suffix: "",
+  more: [
+    {
+      prefix: "; ",
+      maker: "hydrangeas, Vermont",
+      href: "https://www.loc.gov/item/2017882357/",
+    },
+    {
+      prefix: "; ",
+      maker: "desert sunset, Yuma County, Arizona",
+      href: sunset.href,
+    },
+    {
+      prefix: "; ",
+      maker: "Conservatory of Flowers, San Francisco",
+      href: "https://www.loc.gov/item/2013630075/",
+    },
+    {
+      prefix: "; ",
+      maker: "butterfly, Missouri",
+      href: "https://www.loc.gov/item/2020742760/",
+    },
+    {
+      prefix: "; ",
+      maker: "horses near Venus, Texas",
+      href: "https://www.loc.gov/item/2015630916/",
+      suffix:
+        ". Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
   prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
   maker: "Cleveland Museum of Art",

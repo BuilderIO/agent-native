@@ -435,8 +435,13 @@ it("opens FigCraft on one picture at a time, with every clip’s credit", async 
   const thumbnails = container.querySelectorAll<HTMLElement>(
     "figure button[aria-pressed]",
   );
-  expect(thumbnails).toHaveLength(4);
-  const resize = thumbnails.item(1);
+  expect(thumbnails).toHaveLength(5);
+  const cards = thumbnails.item(1);
+  fireEvent.click(cards);
+  expect(cards.getAttribute("aria-pressed")).toBe("true");
+  expect(figure?.textContent).toContain("store.ownBuild");
+  expect(figure?.textContent).toContain("horses near Venus, Texas");
+  const resize = thumbnails.item(2);
   fireEvent.click(resize);
   expect(resize.getAttribute("aria-pressed")).toBe("true");
   expect(figure?.textContent).toContain("store.ownBuild");

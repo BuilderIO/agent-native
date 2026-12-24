@@ -70,6 +70,15 @@ export const solidcraftPlate: StudyClip = {
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
 };
 
+export const figcraftCards: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-cards-clip.webp?v=8fd019d005",
+  width: 1280,
+  height: 800,
+  alt: "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again.",
+};
+
 export const figcraftResize: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=5ac47b5c8b",
   poster:
