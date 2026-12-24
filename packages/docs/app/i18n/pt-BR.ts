@@ -858,6 +858,7 @@ const ptBR = {
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
     viewMod: "Ver mod",
+    linuxOnly: "Somente para Linux",
     overview: "Visão geral",
     sort: "Ordenar por",
     category: "Categoria",
