@@ -152,7 +152,7 @@ it("says which mod the Clips picture shows, on that picture only", async () => {
   const { container } = render(inSite(<EditorWindows {...props} />));
   const shows = props.windows.map(({ name }) => {
     fireEvent.click(within(container).getByRole("button", { name }));
-    return container.textContent?.includes(caption);
+    return container.textContent.includes(caption);
   });
   expect(shows.filter(Boolean)).toHaveLength(1);
 });
