@@ -623,14 +623,10 @@ export default defineAction({
             discardEdits === true,
           )
         : null;
-    const refreshContext = context && {
-      ...context,
-      liveFrameRefresh: true,
-    };
     if (refreshed && appFrame) {
       await updateFile.run(
         { id: refreshed.frame.id, content: appFrame.html },
-        refreshContext,
+        context,
       );
       const written = await readFrameFile(designId, refreshed.frame.id);
       if (
@@ -677,7 +673,7 @@ export default defineAction({
         if (refreshed) {
           await updateFile.run(
             { id: refreshed.frame.id, content: refreshed.frame.content },
-            refreshContext,
+            context,
           );
         } else {
           await deleteFile.run({ id: created.id, designId }, context);

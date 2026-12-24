@@ -108,9 +108,6 @@ function fileNotFound(id: string): Error & { statusCode?: number } {
   return err;
 }
 
-/** Set only by capture-screen-to-canvas's Refresh save; never agent-controllable. */
-export type LiveFrameRefreshContext = { liveFrameRefresh?: boolean };
-
 export default defineAction({
   description:
     "Update an existing file in a design project. " +
@@ -457,9 +454,6 @@ export default defineAction({
           designId: file.designId,
           fileId: id,
           filename: file.filename,
-          refresh:
-            (context as LiveFrameRefreshContext | undefined)
-              ?.liveFrameRefresh === true,
         });
         // An explicit frame type commits with the content write, so a failed
         // write leaves neither behind. A skipped write passes null for
