@@ -258,7 +258,7 @@ const zhCN = {
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
         task: "沿着连线找到导入的文件",
         workflow:
-          "在 Mac 上按 Control-Command-M，其他系统按 Ctrl+Alt+空格键。沿着连线找到导入的文件，直接在卡片中编辑。再按一次相同的快捷键即可返回标签页。",
+          "按 Control-Command-M。沿着连线找到导入的文件，直接在卡片中编辑。再按一次相同的快捷键即可返回标签页。",
         alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
       },
       "openpencil-spacing-guides": {

@@ -306,7 +306,7 @@ const deDE = {
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
         task: "Einem Import zur nächsten Datei folgen",
         workflow:
-          "Drücke auf dem Mac Control-Command-M, sonst Strg+Alt+Leertaste. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Mit demselben Kürzel kehrst du zu den Tabs zurück.",
+          "Drücke Control-Command-M. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Mit demselben Kürzel kehrst du zu den Tabs zurück.",
         alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {

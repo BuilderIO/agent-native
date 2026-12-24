@@ -296,7 +296,7 @@ const jaJP = {
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
         task: "インポート先のファイルをたどる",
         workflow:
-          "Mac では Control＋Command＋M、それ以外では Ctrl＋Alt＋Space を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
+          "Control＋Command＋M を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
         alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {

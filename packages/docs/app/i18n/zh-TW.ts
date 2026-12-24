@@ -258,7 +258,7 @@ const messages = {
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
         task: "沿著連線找到匯入的檔案",
         workflow:
-          "在 Mac 上按 Control-Command-M，其他系統則按 Ctrl+Alt+空白鍵。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
+          "按 Control-Command-M。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
         alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {

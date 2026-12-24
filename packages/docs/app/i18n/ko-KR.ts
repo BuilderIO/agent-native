@@ -295,7 +295,7 @@ const koKR = {
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
         task: "연결선을 따라 가져온 파일 찾기",
         workflow:
-          "Mac에서는 Control-Command-M을, 다른 환경에서는 Ctrl+Alt+Space를 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
+          "Control-Command-M을 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
         alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
       },
       "openpencil-spacing-guides": {

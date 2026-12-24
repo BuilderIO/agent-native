@@ -306,7 +306,7 @@ const enUS = {
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
         task: "Follow an import between open files",
         workflow:
-          "Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+          "Press Control-Command-M. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
         alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
