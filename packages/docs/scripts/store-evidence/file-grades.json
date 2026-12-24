@@ -66,6 +66,16 @@
       "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
     }
   },
+  "capcut": {
+    "label": "Projects from other editors",
+    "total": 2,
+    "passed": {
+      "Shotcut": 0
+    },
+    "instead": {
+      "Shotcut": "Can’t open CapCut projects"
+    }
+  },
   "final-cut-pro": {
     "label": "Projects from other editors",
     "total": 1,
