@@ -94,3 +94,31 @@ it("lists what a restore would change, add back and remove", async () => {
     });
   });
 });
+
+it("reports a moved frame as a canvas change, not a settings change", async () => {
+  await seedDesign(exec, "design-moved", [
+    { filename: "home.html", content: "<main>One</main>" },
+  ]);
+  await runWithRequestContext({ userEmail: "owner@example.com" }, async () => {
+    const version = await createDesignVersionSnapshot("design-moved", {
+      label: "v1",
+    });
+    const [home] = await getDb()
+      .select()
+      .from(schema.designFiles)
+      .where(eq(schema.designFiles.designId, "design-moved"));
+    await getDb()
+      .update(schema.designs)
+      .set({
+        data: JSON.stringify({ canvasFrames: { [home.id]: { x: 40, y: 0 } } }),
+      })
+      .where(eq(schema.designs.id, "design-moved"));
+
+    await expect(
+      previewRestoreDesignVersion({
+        designId: "design-moved",
+        versionId: version.id,
+      }),
+    ).resolves.toMatchObject({ board: true, settings: false });
+  });
+});

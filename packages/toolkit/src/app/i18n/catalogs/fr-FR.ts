@@ -958,7 +958,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "Seront modifiés",
   "message.revertAdded": "Seront rétablis",
   "message.revertRemoved": "Seront supprimés",
-  "message.revertBoard": "Les formes et les notes du canevas seront modifiées",
+  "message.revertBoard": "Le canevas sera modifié",
   "message.revertSettings": "Les paramètres du design seront modifiés",
   "message.revertByAgent": "Modifié par l’agent",
   "message.revertByUser": "Modifié à la main",

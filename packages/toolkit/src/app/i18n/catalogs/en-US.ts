@@ -1239,7 +1239,7 @@ const messages = {
   "message.revertChanged": "Will change",
   "message.revertAdded": "Will come back",
   "message.revertRemoved": "Will be removed",
-  "message.revertBoard": "Canvas shapes and notes will change",
+  "message.revertBoard": "The canvas will change",
   "message.revertSettings": "Design settings will change",
   "message.revertByAgent": "Agent edit",
   "message.revertByUser": "Manual edit",

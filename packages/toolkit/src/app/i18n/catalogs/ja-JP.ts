@@ -1258,7 +1258,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "変更されます",
   "message.revertAdded": "復元されます",
   "message.revertRemoved": "削除されます",
-  "message.revertBoard": "キャンバスの図形とメモが変更されます",
+  "message.revertBoard": "キャンバスが変更されます",
   "message.revertSettings": "デザインの設定が変更されます",
   "message.revertByAgent": "エージェントによる編集",
   "message.revertByUser": "手動編集",

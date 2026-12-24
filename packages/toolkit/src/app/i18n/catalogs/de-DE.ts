@@ -953,7 +953,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "Wird geändert",
   "message.revertAdded": "Kommt zurück",
   "message.revertRemoved": "Wird entfernt",
-  "message.revertBoard": "Formen und Notizen auf der Leinwand werden geändert",
+  "message.revertBoard": "Die Leinwand wird geändert",
   "message.revertSettings": "Die Design-Einstellungen werden geändert",
   "message.revertByAgent": "Vom Agenten bearbeitet",
   "message.revertByUser": "Manuell bearbeitet",

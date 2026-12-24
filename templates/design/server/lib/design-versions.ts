@@ -1970,25 +1970,46 @@ export async function previewRestoreDesignVersion(args: {
       .limit(1),
   );
   if (!design) throw new Error(`Design not found: ${args.designId}`);
-  const settings =
-    (target.designData !== undefined &&
-      parseDesignData(
-        args.designId,
-        withServerOwnedTweakSelectionsRevisionJson(
-          args.designId,
-          design.data,
-          target.designData,
+  // Per-frame layout is canvas state, and added or removed frames are already listed.
+  const splitLayout = (serialized: string) => {
+    const { canvasFrames, screenMetadata, ...rest } = JSON.parse(
+      parseDesignData(args.designId, serialized),
+    );
+    return {
+      layout: stableStringify(
+        [...kept].map((id) =>
+          id ? [canvasFrames?.[id], screenMetadata?.[id]] : null,
         ),
-      ) !== parseDesignData(args.designId, design.data)) ||
+      ),
+      rest: stableStringify(rest),
+    };
+  };
+  const data =
+    target.designData === undefined
+      ? undefined
+      : {
+          next: splitLayout(
+            withServerOwnedTweakSelectionsRevisionJson(
+              args.designId,
+              design.data,
+              target.designData,
+            ),
+          ),
+          current: splitLayout(parseDesignData(args.designId, design.data)),
+        };
+  const settings =
+    (data !== undefined && data.next.rest !== data.current.rest) ||
     (target.designTitle !== undefined && target.designTitle !== design.title) ||
     (target.designDescription !== undefined &&
       target.designDescription !== (design.description ?? null)) ||
     (target.projectType !== undefined &&
       target.projectType !== design.projectType);
   return {
-    board: Object.values(listed).some((list) =>
-      list.some(({ name }) => isBoardFile(name)),
-    ),
+    board:
+      (data !== undefined && data.next.layout !== data.current.layout) ||
+      Object.values(listed).some((list) =>
+        list.some(({ name }) => isBoardFile(name)),
+      ),
     settings,
     changed: frames(listed.changed),
     added: frames(listed.added),
