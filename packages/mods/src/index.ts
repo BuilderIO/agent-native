@@ -381,7 +381,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     );
     const mods = await add.load();
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
-    return project(root).change(mods, [], !!v.plan);
+    return withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
+      project(root).change(mods, [], !!v.plan),
+    );
   }
   if (action === "diff") {
     count(0);
@@ -470,6 +472,17 @@ async function prepareAdd(refs: string[], file?: string) {
       return mods;
     },
   };
+}
+
+// Name the skill that can finish a mod that doesn't fit this copy yet.
+function withSkill<T>(words: (string | undefined)[], work: () => T): T {
+  try {
+    return work();
+  } catch (error) {
+    if (error instanceof Failure && error.code === 4)
+      error.details.skill = words.filter(Boolean).join(" ");
+    throw error;
+  }
 }
 
 // Bare IDs use the published catalog. Explicit paths opt into trusted source packages.
@@ -598,7 +611,8 @@ async function launchMod(
   const stack = project(app.root);
   if (!receipt) {
     if (native) console.error("Applying " + mod.manifest.title + "...");
-    stack.change([mod]);
+    const copy = custom ? "--repo " + app.root : dir && "--dir " + dir;
+    withSkill(["/an-mod", name, ref, copy], () => stack.change([mod]));
   }
   const status = stack.status();
   check(
