@@ -1223,7 +1223,7 @@ const esES = {
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
       filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      lightcraft: "Edita fotos y ajusta luz y color.",
       pdfcraft: "Lee, organiza y protege PDF.",
       effectcraft: "Crea gráficos animados y efectos visuales.",
       designcraft: "Maqueta páginas para impresión.",

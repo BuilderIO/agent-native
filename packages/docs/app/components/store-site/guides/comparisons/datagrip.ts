@@ -9,6 +9,17 @@ export const datagrip: GuideData = {
     apps: ["DataGrip", "DBeaver", "DbGate"],
     rows: [
       {
+        id: "browse-tables",
+        name: "Browse and filter table data",
+        values: ["unknown", "verified", "verified"],
+        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. We haven’t confirmed this in DataGrip.",
+        sources: [
+          "",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
+          "https://github.com/dbgate/dbgate/blob/a2b36ee098b586811c89d5dcbe454c44023ee389/packages/web/src/datagrid/DataGridCore.svelte#L2448-L2520",
+        ],
+      },
+      {
         id: "completion",
         name: "Suggestions as you type",
         values: ["verified", "verified", "verified"],

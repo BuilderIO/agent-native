@@ -1201,7 +1201,7 @@ const enUS = {
       photocraft: "Edit photos, masks and layered PSD files.",
       vectorcraft: "Draw vector illustrations and refine paths.",
       filmcraft: "Cut video and adjust color and sound.",
-      lightcraft: "Develop raw photos and adjust light and color.",
+      lightcraft: "Edit photos and adjust light and color.",
       pdfcraft: "Read, organize and protect PDFs.",
       effectcraft: "Compose motion graphics and visual effects.",
       designcraft: "Lay out pages for print and publishing.",
