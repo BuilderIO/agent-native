@@ -22,9 +22,16 @@ export function publicHost(id: string): HostApp | undefined {
   return [...storeApps, ...unlistedHosts].find((app) => app.id === id);
 }
 
+// Listed here before a Desktop or an-mod release includes them. Remove an ID once it ships.
+export const unreleasedMods = new Set<string>([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+  "ghostty-tag-agent",
+]);
+
 /** The terminal command for a mod that Desktop can't install. */
 export function installCommand(mod: { id: string; app: string }) {
-  return commandMods.includes(mod.id)
+  return commandMods.includes(mod.id) && !unreleasedMods.has(mod.id)
     ? `npx an-mod@latest ${mod.app} ${mod.id}`
     : undefined;
 }

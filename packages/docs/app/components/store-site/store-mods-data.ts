@@ -6,7 +6,7 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
-import { unlistedHosts } from "./store-mod-hosts";
+import { unlistedHosts, unreleasedMods } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -1031,11 +1031,6 @@ export const mods = [
 ] as const;
 export type Mod = (typeof mods)[number];
 
-// Listed here before a Desktop release includes them. Remove an ID once it ships.
-const unreleasedMods = new Set<string>([
-  "excalidraw-run-diagram",
-  "figcraft-explode-layers",
-]);
 export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
 export type ModAppId = Mod["app"];
 
