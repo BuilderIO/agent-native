@@ -1432,11 +1432,11 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Hemos contado el informe de una persona. Una calificación necesita {{reportsNeeded}}.",
+      "Hemos contado la publicación de una persona. Una calificación necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "Hemos contado los informes de {{count}} personas. Una calificación necesita {{reportsNeeded}}.",
-    reportsCount: "{{total}} informes",
-    fewReports: "Una nota necesita {{reportsNeeded}} informes.",
+      "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
+    reportsCount: "{{total}} publicaciones",
+    fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
