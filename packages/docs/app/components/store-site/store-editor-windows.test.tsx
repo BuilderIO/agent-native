@@ -85,7 +85,7 @@ function checkTabs(page: string, props: Props) {
     for (const line of visibleCredits(container)) seen.add(line.innerHTML);
   };
   const { windows } = props;
-  const [first] = windows;
+  const first = windows.at(0);
   if (first) check(first);
   note();
   if (windows.length > 1)
