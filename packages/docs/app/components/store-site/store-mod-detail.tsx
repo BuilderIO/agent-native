@@ -16,7 +16,7 @@ import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
-import { PictureCredit } from "./store-picture-credit";
+import { ClipCredit, PictureCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -170,6 +170,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 poster={video.alone.poster}
                 alt={locale === "en-US" ? video.alone.alt : name}
               />
+              <ClipCredit src={video.src} className="mt-2" />
             </div>
           )}
           {detail.id !== "svgedit-merge-shades" && !video?.alone && (

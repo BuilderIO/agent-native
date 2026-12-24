@@ -149,6 +149,11 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    resizedPreview: ". Aperçu redimensionné et recadré.",
+    comfyResizeAlt:
+      "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
+    comfyResizeCaption:
+      "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
     clipsChaptersAlt:
       "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
     clipsLoopAlt:
@@ -184,6 +189,36 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "squoosh-presets": {
+        task: "Allège une photo pour la bannière d’une page web",
+        workflow:
+          "Ouvre une photo et choisis Web hero dans le menu à côté de Compress. Squoosh passe en AVIF à la qualité 48, et cette photo de phare de 2,85 MB descend à 212 kB. Avatar utilise WebP à la qualité 80 et arrive à 406 kB. Fais glisser la séparation sur les arbres pour comparer les détails. Si tu déplaces le curseur Quality, le menu passe à Custom.",
+        alt: "Une photo de panda roux dans Squoosh avec la recette Web hero sélectionnée, en AVIF à la qualité 48, et un fichier 82 % plus petit que l’original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Vérifie comment une page de boutique tient sur un téléphone",
+        workflow:
+          "Sélectionne le cadre qui contient la page et choisis View → Preview breakpoints. La page de la boutique apparaît à 390, 768 et 1280 pixels. Ses quatre produits tiennent sur une seule rangée sur ordinateur, forment deux rangées sur tablette et s’empilent en une colonne sur téléphone. Vérifie les boutons Add to bag à chaque largeur, puis appuie sur Échap pour revenir à l’édition.",
+        alt: "Une page de paiement affichée côte à côte aux largeurs téléphone, tablette et ordinateur de 390, 768 et 1280 pixels.",
+      },
+      "excalidraw-code-window": {
+        task: "Montre une fonction à côté de ton schéma",
+        workflow:
+          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, par exemple sous les blocs Build et Ship ici. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
+        alt: "Un schéma Excalidraw d’un envoi de photo à côté d’une fenêtre de code sombre contenant une fonction TypeScript qui vérifie l’espace libre et enregistre la photo.",
+      },
+      "photocraft-history-wipe": {
+        task: "Compare une retouche avec la photo d’origine",
+        workflow:
+          "Ouvre le panneau History. Dans la liste en haut, l’instantané pris à l’ouverture du fichier est sélectionné au départ. Clique sur Pin Wipe. Le côté gauche montre l’affiche d’origine en bleu canard et jaune, et le côté droit la montre en noir et blanc. Fais glisser la poignée sur le titre pour comparer le lettrage. Appuie sur Échap pour fermer la comparaison et garder tes retouches.",
+        alt: "Une affiche de film de surf dans PhotoCraft, coupée par une séparation : l’original en bleu canard et jaune à gauche, la retouche en noir et blanc à droite.",
+      },
+      "excalidraw-slides": {
+        task: "Présente un road trip depuis ton tableau blanc",
+        workflow:
+          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Appuie sur Alt+P, ou Option+P sur Mac, et passe d’un cadre à l’autre avec les touches fléchées. Ce road trip en compte quatre, et le compteur dans le coin indique 2 / 4 à Point Montara. Pour commencer à une étape précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
+        alt: "La deuxième des quatre diapositives montre le phare de Point Montara avec la note « Start here. Arrive an hour before sunset. »",
+      },
       "photocraft-darkroom": {
         task: "Concentre-toi sur les couleurs d'une photo",
         workflow:
@@ -297,7 +332,7 @@ const frFR = {
       "openpencil-simulate-colorblindness": {
         task: "Prévisualise un design avec une autre vision des couleurs",
         workflow:
-          "Choisis View → Color vision et compare Protanopia avec Tritanopia sur le même graphique. Vérifie si les séries en ligne et en magasin restent distinctes. Choisis Normal pour restaurer l'affichage. L'aperçu ne touche ni aux remplissages ni aux contours du document.",
+          "Choisis View → Color vision → Deuteranopia et regarde les parties de ton design que seule la couleur distingue. Les rouges et les verts peuvent se transformer en nuances voisines d’olive et de brun. Essaie aussi Protanopia et Tritanopia, puis choisis Normal pour retrouver les couleurs. L’aperçu ne touche ni aux remplissages ni aux contours du document.",
         alt: "Les deux courbes des commandes mensuelles sont presque identiques en simulation de deutéranopie.",
         beforeAlt:
           "Le menu Color vision à côté d'un graphique mensuel des commandes avec des séries rouges et vertes.",

@@ -3,9 +3,10 @@ import { publisherScreens } from "../store-interface-sources";
 
 type Credit = {
   maker: string;
-  href: string;
+  href?: string;
   prefix: string;
   suffix?: string;
+  suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
 };
 
@@ -432,12 +433,14 @@ credit(
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
 );
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-  "/store-preview/apps/comfyui-2.webp",
-);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
 credit(
   "Warp",
   "https://docs.warp.dev/terminal/blocks/",
@@ -479,6 +482,57 @@ credits.set("/store-preview/guides/designcraft/coastal-light.png", {
   prefix: "Photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
+  suffix: ". Cropped.",
+});
+
+// Samples shown in Store clips, filed under each clip's MP4.
+credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
+  prefix: "Poster drawn by us. Lettering: ",
+  maker: "Inter",
+  href: "https://github.com/rsms/inter",
+  suffix: ", SIL Open Font License 1.1.",
+});
+credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
+  prefix:
+    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1991.314.1",
+  suffix: ", CC0 (1991.314.1, 2022.168).",
+});
+credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
+  prefix: "",
+  maker: "Generated picture.",
+});
+credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
+  prefix: "Shop and prices made up. Product photos: ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/2018.261",
+  suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
+});
+credits.set("/store-preview/mods/squoosh-presets.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/figcraft-clip.mp4", {
+  prefix: "Sample design: Ridgeline app, an example file from ",
+  maker: "FigCraft",
+  href: "https://github.com/storytold/figcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
+});
+credits.set("/store-preview/apps/photocraft-clip.mp4", {
+  prefix:
+    "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
+  maker: "Wikimedia Commons",
+  href: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/lightcraft-clip.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped.",
 });
 

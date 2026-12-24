@@ -10,7 +10,8 @@ import { unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
- * and after pictures, over a still of its finished result. Cards keep their picture.
+ * and after pictures, over a still of its finished result. Cards and rows start on
+ * that still too, so the picture matches the clip.
  */
 export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
 
@@ -19,6 +20,11 @@ const siteClips: Record<string, ModClip> = {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
     width: 1280,
     height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=18c84a5dbf",
+      alt: "A dark code window with sample code appears on a launch plan board. The sample is selected, a short function is typed in its place, and the window is removed.",
+    },
   },
   "excalidraw-tidy-diagram": {
     src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=56ad8eb873",
@@ -35,10 +41,59 @@ const siteClips: Record<string, ModClip> = {
       alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
     },
   },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
+  "openpencil-preview-breakpoints": {
+    src: "/store-preview/mods/openpencil-preview-breakpoints.mp4?v=e1b9d7e0ba",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-preview-breakpoints-result.webp?v=c21c7d9105",
+      alt: "Preview breakpoints showing a shop page at phone, tablet and desktop widths side by side; the phone view stacks its cards in one column, then the preview closes back to the editor.",
+    },
+  },
   "photocraft-darkroom": {
     src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
     height: 720,
+  },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
+  },
+  "squoosh-presets": {
+    src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-presets-result.webp?v=438fc9035b",
+      alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
+    },
   },
 };
 
@@ -901,7 +956,7 @@ export function modPicture(name: string) {
 
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
-    return "/store-preview/mods/photocraft-darkroom.webp?v=7653d325b3";
+    return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
@@ -916,6 +971,12 @@ export function modImage(mod: Mod) {
     return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? modPicture(mod.id) : undefined;
 }
+
+/** The still a card or row shows before the mod's clip plays. */
+export function modPoster(mod: Mod) {
+  return modVideo(mod)?.alone?.poster ?? modImage(mod);
+}
+
 export const illustratedMods = [
   "vscode-canvas",
   "vscode-live-component",

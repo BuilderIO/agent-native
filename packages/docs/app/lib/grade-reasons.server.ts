@@ -59,16 +59,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -238,8 +228,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -282,16 +272,6 @@ export const gradeReasons: Partial<
       },
     },
     Brave: {
-      Features: {
-        sentence:
-          "We couldn’t confirm whether Brave clears old tabs, previews links or opens links in a chosen space.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade enough of Brave’s features to give it an overall grade against Arc.",
-        status: "Not tested",
-      },
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
@@ -756,16 +736,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -1228,16 +1198,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
@@ -1988,16 +1948,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -2570,20 +2520,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2624,16 +2566,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -3069,16 +3001,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3358,20 +3280,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3805,8 +3719,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3968,16 +3882,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -4148,16 +4052,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -4184,16 +4078,6 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -4650,16 +4534,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -4742,16 +4616,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",

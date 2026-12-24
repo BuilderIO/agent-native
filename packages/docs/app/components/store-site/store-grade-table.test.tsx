@@ -270,9 +270,9 @@ it("shows an unfinished score without a letter, and says what it’s missing", (
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
   const expected = new Map([
-    ["Microsoft Word", "98.6"],
+    ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
-    ["Microsoft PowerPoint", "100"],
+    ["Microsoft PowerPoint", "93.9"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);
@@ -1038,6 +1038,7 @@ it("grades files from the results file alone", () => {
   const typora = {
     label: "Files",
     total: 20,
+    note: "Graded on 20 themes.",
     passed: { Zettlr: 7, StackEdit: 0 },
     instead: { StackEdit: "No way to open Typora themes" },
   };
@@ -1045,10 +1046,13 @@ it("grades files from the results file alone", () => {
     passed: 7,
     total: 20,
     label: "Files",
+    note: "Graded on 20 themes.",
   });
   // None is a result too, not a missing one.
   expect(fileGrade("typora", "StackEdit", { typora })).toMatchObject({
     passed: 0,
+    // We tried none of the files, so the note about them stays away.
+    note: undefined,
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();

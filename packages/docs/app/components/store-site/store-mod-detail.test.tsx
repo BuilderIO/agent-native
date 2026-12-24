@@ -8,6 +8,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
+import { pictureCredit } from "./guides/picture-credits";
 import { InstallCommand } from "./store-command";
 import { StoreModDetail } from "./store-mod-detail";
 import {
@@ -18,8 +19,8 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { installCommand } from "./store-mod-hosts";
-import { ModHost, ModPromoGrid, ModsBrowser } from "./store-mods";
-import { modPicture, mods, modVideo } from "./store-mods-data";
+import { ModHost, ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
+import { modImage, modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -236,7 +237,8 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
 
 const galleries = mods.flatMap((mod) => {
   const detail = modDetail(mod);
-  return detail && "id" in detail && detail.secondary
+  // oracle-change: a clip that plays alone takes the place of the thumbnails.
+  return detail && "id" in detail && detail.secondary && !modVideo(mod)?.alone
     ? [{ mod, detail, second: detail.secondary }]
     : [];
 });
@@ -404,7 +406,9 @@ it("frames feature close-ups within the original Store captures", () => {
     const art = modArtwork(mod);
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
-    expect(container.querySelector(`img[src="${screenshot}"]`)).toBeTruthy();
+    // oracle-change: a card with a clip that plays alone shows the clip's still.
+    const image = modVideo(mod)?.alone?.poster ?? screenshot;
+    expect(container.querySelector(`img[src="${image}"]`)).toBeTruthy();
     expect(missingFiles([screenshot])).toEqual([]);
     const origins = [focus.after, focus.before ?? focus.after];
     for (const [x, y] of origins) {
@@ -416,30 +420,49 @@ it("frames feature close-ups within the original Store captures", () => {
   }
 });
 
-it("plays the Color vision clip alone over its finished result", () => {
-  const mod = findMod("figcraft-simulate-colorblindness");
-  const detail = modDetail(mod);
-  const clip = modVideo(mod);
-  if (!detail || !("id" in detail) || !detail.before || !clip?.alone)
-    throw new Error(mod.id);
-  const { container } = render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  expect(container.querySelectorAll("article video")).toHaveLength(1);
-  expect(container.querySelector("figcaption")).toBeNull();
-  for (const frame of [detail.before, detail])
+it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
+  "plays the %s clip alone over its finished result",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    const clip = modVideo(mod);
+    if (!detail || !("id" in detail) || !clip?.alone) throw new Error(id);
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll("article video")).toHaveLength(1);
+    expect(container.querySelector("figcaption")).toBeNull();
+    expect(container.querySelector('[role="group"]')).toBeNull();
+    const pictures = [detail.before, detail.secondary, detail].flatMap(
+      (frame) => (frame ? [frame.screenshot] : []),
+    );
     expect(
-      container.querySelector(`img[src="${frame.screenshot}"]`),
-    ).toBeNull();
-  const still = screen.getByAltText(clip.alone.alt);
-  expect(still.getAttribute("src")).toBe(clip.alone.poster);
-  expect(still.getAttribute("loading")).toBe("eager");
-});
+      pictures.filter((src) => container.querySelector(`img[src="${src}"]`)),
+    ).toEqual([]);
+    const still = screen.getByAltText(clip.alone.alt);
+    expect(still.getAttribute("src")).toBe(clip.alone.poster);
+    expect(still.getAttribute("loading")).toBe("eager");
+    const credit = pictureCredit(clip.src.split("?")[0] ?? "");
+    expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+
+    for (const list of [
+      <ModPromoGrid key="cards" list={[mod]} />,
+      <ModRows key="rows" list={[mod]} thumbnails />,
+    ]) {
+      const { container: shelf } = render(<MemoryRouter>{list}</MemoryRouter>);
+      expect(
+        shelf
+          .querySelector("video")
+          ?.parentElement?.parentElement?.querySelector("img")?.src,
+      ).toContain(clip.alone.poster);
+      expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
+    }
+  },
+);
 
 it.each([
-  "openpencil-simulate-colorblindness",
   "ghostty-toggle-tabs",
   "univer-match-names",
   "univer-unpivot-columns",

@@ -1,3 +1,4 @@
+import { terminalPerformance } from "../terminal-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -43,5 +44,6 @@ export const warp: OriginalGuide = {
     ],
   ],
   guideLink: "See Warp alternatives",
+  performance: terminalPerformance,
   studies: [],
 };

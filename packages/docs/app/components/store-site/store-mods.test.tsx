@@ -226,10 +226,11 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       list.filter((mod) => mod !== current),
     );
     const featured = current ? 4 : 2;
-    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(
-      featured,
-    );
-    expect(container.querySelectorAll('a[id^="mod-"]')).toHaveLength(
+    // oracle-change: Count cards by their poster; a row that plays a clip is a div too.
+    const items = [...container.querySelectorAll('[id^="mod-"]')];
+    const cards = items.filter((item) => item.querySelector(".store-poster"));
+    expect(cards).toHaveLength(featured);
+    expect(items.length - cards.length).toBe(
       list.length - featured - Number(Boolean(current)),
     );
     unmount();

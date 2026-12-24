@@ -38,7 +38,6 @@
   },
   "fileTestInProgress": [
     "musescore",
-    "univer",
     "zettlr",
     "effectcraft",
     "filmcraft",
@@ -71,5 +70,12 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel", "vs-code", "claude-code", "google-chrome", "arc"]
+  "speedGrades": [
+    "excel",
+    "vs-code",
+    "claude-code",
+    "google-chrome",
+    "arc",
+    "warp"
+  ]
 }

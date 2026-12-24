@@ -35,6 +35,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
+  "excalidraw-code-window": {
+    intro:
+      "Put a short piece of code in its own window on the board. It gets syntax colors and stays editable, right next to your boxes and arrows.",
+    heading: "Match the window to a Python script", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
+  },
   "excalidraw-export-grid": {
     intro:
       "Include the background grid when you export a drawing or copy it as an image.",
@@ -56,6 +63,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-slides": {
+    intro:
+      "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
+    heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "excalidraw-tidy-diagram": {
     intro:
@@ -134,6 +148,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
   },
+  "openpencil-preview-breakpoints": {
+    intro:
+      "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
+    heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
+  },
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
@@ -197,6 +218,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Use Darkroom when you need to see more of a wide landscape. Move the floating panels away from the horizon as you edit, then switch back to Essentials to dock them again. Your adjustments stay in place.",
   },
+  "photocraft-history-wipe": {
+    intro:
+      "Pin an earlier state from the History panel and drag a divider across the canvas to compare it with the picture as it is now.",
+    heading: "Find the edit that went too far", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say you brightened a photo, sharpened it and then raised the contrast, and now the sky looks harsh. Pin the original, then choose the sharpening step from the same list. The divider stays where it is while the left side changes. If the sky still looks fine there, the contrast is to blame. Press Escape and undo that one step.",
+  },
   "photocraft-separate-texture": {
     intro:
       "Frequency separation puts fine detail and broad areas of color on two editable layers above the original photo.",
@@ -210,6 +238,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Compare two formats under the same upload limit", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Set MozJPEG on one side and lossy WebP on the other. Enter 200 KB on both sides because each has its own target. Compare the edges of small lettering at the same zoom. For a form with a strict byte limit, 200 KB here means 200,000 bytes.",
+  },
+  "squoosh-presets": {
+    intro:
+      "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
+    heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
   },
   "svgedit-merge-shades": {
     intro:

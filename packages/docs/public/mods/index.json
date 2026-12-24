@@ -657,7 +657,7 @@
       "app": "excalidraw",
       "title": "Code window",
       "summary": "Add syntax highlighting to code snippets in an Excalidraw sketch.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-code-window",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-code-window/",
       "status": "source",
       "source": {
         "id": "excalidraw-code",
@@ -689,7 +689,7 @@
       "app": "photocraft",
       "title": "History wipe",
       "summary": "Drag a divider to compare the canvas with a pinned history state.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=photocraft-history-wipe",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-history-wipe/",
       "status": "source",
       "source": {
         "id": "photocraft-history",
@@ -825,7 +825,7 @@
       "app": "excalidraw",
       "title": "Present frames",
       "summary": "Use the arrow keys to move between frames and Esc to return to your canvas.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-slides",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-slides/",
       "status": "source",
       "source": {
         "id": "excalidraw-slides",
@@ -1602,11 +1602,11 @@
       "status": "source",
       "source": {
         "id": "squoosh-crop-freely",
-        "version": 1,
+        "version": 2,
         "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
-        "manifest": "285dad14bf7c6340ce246baa2f422979562d7649d8ae8462a4d84d5703d1861e",
-        "patch": "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
-        "identity": "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17"
+        "manifest": "ec9138047a79d684076eed70309dd68f434b6032997d05c9701916cb587b983f",
+        "patch": "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+        "identity": "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea"
       }
     },
     {
@@ -1630,7 +1630,7 @@
       "app": "squoosh",
       "title": "Compression recipes",
       "summary": "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-presets",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-presets/",
       "status": "source",
       "source": {
         "id": "squoosh-presets",
@@ -2358,7 +2358,7 @@
       "app": "openpencil",
       "title": "Preview breakpoints",
       "summary": "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openpencil-preview-breakpoints",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-preview-breakpoints/",
       "status": "source",
       "source": {
         "id": "openpencil-preview-breakpoints",
@@ -3148,7 +3148,7 @@
         "id": "lightcraft-darkroom",
         "version": 1,
         "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "c8c2690f0e8136c3c99c6ee4da72578cbf2fd36852abb4f0d17eb5ef6747482f",
+        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
         "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
         "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
       }
