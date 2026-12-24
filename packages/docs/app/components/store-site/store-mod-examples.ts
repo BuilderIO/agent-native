@@ -24,7 +24,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open an account and choose Find possible duplicates in its menu. Two cinema payments of 32.00 on the same day could be a repeat or two real visits, and the notes can help you tell. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "Open an account, clear any search or filters, and choose Find possible duplicates in its menu. Two cinema payments of 32.00 on the same day could be a repeat or two real visits, and the notes can help you tell. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
   "appflowy-export-markdown": {
     intro:
