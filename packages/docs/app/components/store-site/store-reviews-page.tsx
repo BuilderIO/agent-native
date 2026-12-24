@@ -49,7 +49,7 @@ export function StoreReviewsPage() {
                     (listed ? appIcon(listed) : "")
                   }
                   video={clip}
-                  dimensions={shot}
+                  {...(shot && { dimensions: shot })}
                   srcSet={
                     clip ? smallerCopies(clip.poster, clip.width) : undefined
                   }
