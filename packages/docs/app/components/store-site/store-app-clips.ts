@@ -85,7 +85,7 @@ const clips: Record<string, AppClip> = {
     poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
     width: 1280,
     height: 800,
-    alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view a quarter of the way around the part, then back to where it started.",
+    alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
   },
   soundcraft: {
     src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
