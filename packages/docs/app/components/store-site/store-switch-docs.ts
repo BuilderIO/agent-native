@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. The Agent-Native version kept our typed text too.",
+    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. The Agent-Native version kept our typed text and pen lines too.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "The Agent-Native version keeps typed text between starts, but we haven’t checked a drawing. Take a screenshot of the sketch before you quit. Draw directly in OneNote if you need to edit the strokes later.",
+          "The Agent-Native version keeps the page on your Mac, so you can draw more on it later. Take a screenshot if someone else needs to see the sketch. Draw directly in OneNote if other people need to edit it.",
       },
     },
     notes: [

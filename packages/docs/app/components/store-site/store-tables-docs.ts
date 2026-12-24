@@ -126,7 +126,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Revise the drawing tomorrow",
-        "We’ve only checked that typed text is kept. Take a screenshot of the drawing.",
+        "Reopen the page on the same Mac and keep drawing.",
         "Reopen the page and edit the ink.",
       ],
     ],
