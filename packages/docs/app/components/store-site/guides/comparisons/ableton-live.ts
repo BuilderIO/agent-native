@@ -40,6 +40,17 @@ export const abletonLive: GuideData = {
         ],
       },
       {
+        id: "cut-clips",
+        name: "Cut and trim clips",
+        values: ["verified", "verified", "missing"],
+        note: "You can split, trim and move audio clips in the arrangement in Ableton Live and in openDAW, where the pieces on the timeline are called regions. Helio arranges note clips, not audio clips, so there is no audio clip to split, trim or move.",
+        sources: [
+          "https://www.ableton.com/en/manual/arrangement-view/#splitting-clips",
+          "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx#L256-L265",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/Core/Tree/ProjectNode.h",
+        ],
+      },
+      {
         id: "loops",
         name: "Launching loops live",
         values: ["verified", "verified", "missing"],

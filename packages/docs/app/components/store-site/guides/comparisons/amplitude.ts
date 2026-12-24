@@ -7,6 +7,26 @@ export const amplitude: GuideData = {
     apps: ["Amplitude", "PostHog"],
     rows: [
       {
+        id: "event-charts",
+        name: "Chart what people do",
+        values: ["verified", "verified"],
+        note: "Both chart how often an event happens over time and break it down by a property. Amplitude's free plan saves up to ten charts.",
+        sources: [
+          "https://amplitude.com/docs/analytics/charts/find-the-right-chart",
+          "https://posthog.com/docs/product-analytics/trends/overview",
+        ],
+      },
+      {
+        id: "dashboards",
+        name: "Dashboards",
+        values: ["verified", "verified"],
+        note: "Both keep several charts together on one page you can share with teammates. In Amplitude, public links for people without an account need a Startups, Growth or Enterprise plan.",
+        sources: [
+          "https://amplitude.com/docs/analytics/share-dashboards",
+          "https://posthog.com/docs/product-analytics/dashboards",
+        ],
+      },
+      {
         id: "conversion-funnels",
         name: "Conversion funnels",
         values: ["verified", "verified"],

@@ -580,8 +580,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("SoundCraft")?.score).toBe("C72.2");
+  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  expect(find("SoundCraft")?.score).toBe("C74.4");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
@@ -614,8 +614,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("SoundCraft")?.score).toBe("C72.2");
+  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  expect(find("SoundCraft")?.score).toBe("C74.4");
 });
 
 it("switches AppFlowy screenshots, captions and full-size links together", async () => {
