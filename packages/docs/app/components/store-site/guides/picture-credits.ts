@@ -496,6 +496,18 @@ credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
   maker: "Generated picture.",
 });
+credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
+  prefix: "Shop and prices made up. Product photos: ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/2018.261",
+  suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
+});
+credits.set("/store-preview/mods/squoosh-presets.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
   prefix: "Sample design: Ridgeline app, an example file from ",
   maker: "FigCraft",

@@ -145,7 +145,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 poster={video.alone.poster}
                 alt={locale === "en-US" ? video.alone.alt : name}
               />
-              <ClipCredit src={video.src} />
+              <ClipCredit src={video.src} className="mt-2" />
             </div>
           )}
           {detail.id !== "svgedit-merge-shades" && !video?.alone && (

@@ -30,6 +30,7 @@ import {
   featuredMods,
   illustratedMods,
   modImage,
+  modPoster,
   modVideo,
   modIcon,
   mods,
@@ -83,7 +84,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
-  const image = modImage(mod);
+  const image = modPoster(mod);
   const detail = modArtwork(mod);
   return image ? (
     <FeatureCard
@@ -195,7 +196,7 @@ export function ModPreview({
   children: ReactNode;
 }) {
   const clip = modVideo(mod);
-  const poster = modImage(mod);
+  const poster = modPoster(mod);
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (
@@ -455,7 +456,7 @@ export function ModsBrowser({
   const { hash } = useLocation();
   const settled = useShellSettled();
   const art = selected && modArtwork(selected);
-  const preview = selected && modImage(selected);
+  const preview = selected && modPoster(selected);
   const video = selected && modVideo(selected);
   const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {

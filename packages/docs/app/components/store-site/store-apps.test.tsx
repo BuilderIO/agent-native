@@ -437,7 +437,7 @@ it("opens Desktop collection and search links", () => {
     target: { value: "excalidraw-slides" },
   });
   expect(
-    page.container.querySelector('[href*="mod=excalidraw-slides"]'),
+    page.container.querySelector('[href*="/apps/mods/excalidraw-slides/"]'),
   ).toBeTruthy();
   expect(
     page.container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),

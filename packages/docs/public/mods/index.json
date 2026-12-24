@@ -657,7 +657,7 @@
       "app": "excalidraw",
       "title": "Code window",
       "summary": "Add syntax highlighting to code snippets in an Excalidraw sketch.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-code-window",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-code-window/",
       "status": "source",
       "source": {
         "id": "excalidraw-code",
@@ -689,7 +689,7 @@
       "app": "photocraft",
       "title": "History wipe",
       "summary": "Drag a divider to compare the canvas with a pinned history state.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=photocraft-history-wipe",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-history-wipe/",
       "status": "source",
       "source": {
         "id": "photocraft-history",
@@ -825,7 +825,7 @@
       "app": "excalidraw",
       "title": "Present frames",
       "summary": "Use the arrow keys to move between frames and Esc to return to your canvas.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-slides",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-slides/",
       "status": "source",
       "source": {
         "id": "excalidraw-slides",
@@ -1598,7 +1598,7 @@
       "app": "squoosh",
       "title": "Compression recipes",
       "summary": "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-presets",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-presets/",
       "status": "source",
       "source": {
         "id": "squoosh-presets",
@@ -2326,7 +2326,7 @@
       "app": "openpencil",
       "title": "Preview breakpoints",
       "summary": "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openpencil-preview-breakpoints",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-preview-breakpoints/",
       "status": "source",
       "source": {
         "id": "openpencil-preview-breakpoints",

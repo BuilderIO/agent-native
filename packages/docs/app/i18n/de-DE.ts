@@ -186,6 +186,36 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "squoosh-presets": {
+        task: "Ein Foto für ein Webseiten-Banner verkleinern",
+        workflow:
+          "Öffne ein Foto und wähle Web hero im Menü neben Compress. Squoosh wechselt zu AVIF mit Qualität 48, und dieses 2,85 MB große Leuchtturmfoto schrumpft auf 212 kB. Avatar verwendet WebP mit Qualität 80 und kommt auf 406 kB. Ziehe die Trennlinie über die Bäume, um die Details zu vergleichen. Wenn du den Regler Quality bewegst, wechselt das Menü zu Custom.",
+        alt: "Ein Foto eines Roten Pandas in Squoosh mit ausgewähltem Rezept Web hero, AVIF mit Qualität 48 und einer Datei, die 82 % kleiner ist als das Original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Prüfen, wie eine Shop-Seite auf ein Smartphone passt",
+        workflow:
+          "Wähle den Rahmen mit der Seite aus und dann View → Preview breakpoints. Die Shop-Seite erscheint mit 390, 768 und 1280 Pixeln Breite. Ihre vier Produkte stehen auf dem Desktop in einer Reihe, bilden auf dem Tablet zwei Reihen und stehen auf dem Smartphone untereinander in einer Spalte. Prüfe bei jeder Breite die Schaltflächen Add to bag und drücke dann Escape, um zur Bearbeitung zurückzukehren.",
+        alt: "Eine Checkout-Seite nebeneinander in den Breiten für Smartphone, Tablet und Desktop mit 390, 768 und 1280 Pixeln.",
+      },
+      "excalidraw-code-window": {
+        task: "Eine Funktion neben deinem Diagramm zeigen",
+        workflow:
+          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zum Beispiel unter den Feldern Build und Ship. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
+        alt: "Ein Excalidraw-Diagramm eines Foto-Uploads neben einem dunklen Codefenster mit einer TypeScript-Funktion, die den freien Speicherplatz prüft und das Foto speichert.",
+      },
+      "photocraft-history-wipe": {
+        task: "Eine Bearbeitung mit dem Originalfoto vergleichen",
+        workflow:
+          "Öffne das Panel History. In der Liste oben ist zuerst der Schnappschuss vom Öffnen der Datei ausgewählt. Klicke auf Pin Wipe. Die linke Seite zeigt das Originalplakat in Petrol und Gelb, die rechte Seite zeigt es in Schwarzweiß. Ziehe den Griff über den Titel, um die Schrift zu vergleichen. Drücke Escape, um den Vergleich zu schließen und deine Bearbeitungen zu behalten.",
+        alt: "Ein Plakat für einen Surffilm in PhotoCraft, durch eine Trennlinie geteilt: links das Original in Petrol und Gelb, rechts die Schwarzweiß-Bearbeitung.",
+      },
+      "excalidraw-slides": {
+        task: "Einen Roadtrip von deinem Whiteboard präsentieren",
+        workflow:
+          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Drücke Alt+P, auf dem Mac Option+P, und wechsle mit den Pfeiltasten zwischen den Rahmen. Dieser Roadtrip hat vier, und der Zähler in der Ecke zeigt bei Point Montara 2 / 4. Um bei einem bestimmten Halt zu beginnen, wähle zuerst dessen Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
+        alt: "Die zweite von vier Folien zeigt den Leuchtturm Point Montara mit der Notiz „Start here. Arrive an hour before sunset.“",
+      },
       "photocraft-darkroom": {
         task: "Farben in einem Foto gezielt betonen",
         workflow:
@@ -300,7 +330,7 @@ const deDE = {
       "openpencil-simulate-colorblindness": {
         task: "Ein Design mit anderem Farbsehen vorschauen",
         workflow:
-          "Wähle View → Color vision und vergleiche Protanopia mit Tritanopia anhand desselben Diagramms. Prüfe, ob sich die Reihen für Online und Filiale noch unterscheiden lassen. Wähle Normal, um die Ansicht wiederherzustellen. Die Vorschau lässt Füllungen und Konturen des Dokuments unverändert.",
+          "Wähle View → Color vision → Deuteranopia und sieh dir die Teile deines Designs an, die sich nur durch die Farbe unterscheiden. Rot- und Grüntöne können zu ähnlichen Oliv- und Brauntönen werden. Probiere auch Protanopia und Tritanopia aus und wähle dann Normal, um die Farben zurückzuholen. Die Vorschau lässt Füllungen und Konturen des Dokuments unverändert.",
         alt: "Bei simulierter Deuteranopie sehen die beiden Linien für monatliche Bestellungen fast gleich aus.",
         beforeAlt:
           "Das Menü Color vision neben einem Monatsdiagramm der Bestellungen mit roter und grüner Reihe.",

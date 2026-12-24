@@ -141,6 +141,36 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "squoosh-presets": {
+        task: "把照片壓縮成網頁橫幅圖",
+        workflow:
+          "開啟一張照片，在 Compress 旁的選單中選擇 Web hero。Squoosh 會切換成品質 48 的 AVIF，這張 2.85 MB 的燈塔照片降到 212 kB。Avatar 使用品質 80 的 WebP，結果為 406 kB。把分隔線拖過樹木，比較細節。如果移動 Quality 滑桿，選單會變成 Custom。",
+        alt: "Squoosh 中的小貓熊照片，已選取 Web hero 配方，格式為品質 48 的 AVIF，檔案比原圖小 82%。",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "檢查商店頁面在手機上的版面",
+        workflow:
+          "選取包住頁面的框架，選擇 View → Preview breakpoints。商店頁面會以 390、768 和 1280 像素顯示。頁面上的四件商品在桌機上排成一排，在平板上分成兩排，在手機上疊成一欄。在每個寬度下檢查 Add to bag 按鈕，然後按 Escape 鍵回到編輯。",
+        alt: "結帳頁面以 390、768 和 1280 像素的手機、平板和桌機寬度並排顯示。",
+      },
+      "excalidraw-code-window": {
+        task: "在圖表旁展示一個函式",
+        workflow:
+          "點選工具列中的程式碼視窗按鈕。畫布的空白處會出現一個附範例程式碼的視窗，例如這裡的 Build 和 Ship 方塊下方。按兩下程式碼，全選後輸入你自己的內容。按 Escape 鍵結束編輯，就能看到語法上色。要移除視窗，選取它後按 Delete 鍵。",
+        alt: "Excalidraw 中的照片上傳流程圖，旁邊是深色程式碼視窗，裡面的 TypeScript 函式會檢查剩餘空間並儲存照片。",
+      },
+      "photocraft-history-wipe": {
+        task: "比較編輯結果與原始照片",
+        workflow:
+          "開啟 History 面板。頂端清單一開始選取的是開啟檔案時的快照。點選 Pin Wipe。左側顯示藍綠色與黃色的原版海報，右側顯示黑白版本。把控點拖過標題，比較文字效果。按 Escape 鍵關閉比較，你的編輯會保留。",
+        alt: "PhotoCraft 中的衝浪電影海報，以分隔線一分為二：左邊是藍綠色與黃色的原版，右邊是黑白編輯版。",
+      },
+      "excalidraw-slides": {
+        task: "用白板簡報一趟公路旅行",
+        workflow:
+          "在畫布上想展示的每個部分外畫一個框架。按 Alt+P（Mac 上按 Option+P），再用方向鍵在框架之間切換。這趟公路旅行有四個框架，停在 Point Montara 時，角落的計數器顯示 2 / 4。若要從某一站開始，請先選取它的框架。按 Escape 鍵回到畫布。",
+        alt: "四張投影片中的第二張是 Point Montara 燈塔，附有便條「Start here. Arrive an hour before sunset.」",
+      },
       "photocraft-darkroom": {
         task: "專注照片的色彩",
         workflow:
@@ -252,7 +282,7 @@ const messages = {
       "openpencil-simulate-colorblindness": {
         task: "用不同色覺預覽設計",
         workflow:
-          "選擇 View → Color vision，在同一圖表上比較 Protanopia 與 Tritanopia。檢查線上與店內兩組數據是否仍能分清。選擇 Normal 恢復視圖。預覽不會改動文件的填充和描邊。",
+          "選擇 View → Color vision → Deuteranopia，查看設計中只靠顏色區分的部分。紅色和綠色可能變成相近的橄欖色和棕色。再試試 Protanopia 和 Tritanopia，然後選擇 Normal 恢復原本的顏色。預覽不會改動文件的填充和描邊。",
         alt: "模擬綠色盲時，表示每月訂單量的兩條線顏色幾乎相同。",
         beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
         link: "設計工作中色覺預覽的討論",

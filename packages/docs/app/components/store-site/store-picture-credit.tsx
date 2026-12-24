@@ -3,11 +3,17 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { pictureCredit, picturePrefix } from "./guides/picture-credits";
 
 /** A clip's credit is filed under its MP4 without the `?v=` version. */
-export function ClipCredit({ src }: { src: string }) {
+export function ClipCredit({
+  src,
+  className = "",
+}: {
+  src: string;
+  className?: string;
+}) {
   const file = src.split("?")[0] ?? src;
   if (!pictureCredit(file)) return null;
   return (
-    <p className="m-0 text-[var(--b-text-secondary)]">
+    <p className={`m-0 text-[var(--b-text-secondary)] ${className}`}>
       <PictureCredit src={file} />
     </p>
   );

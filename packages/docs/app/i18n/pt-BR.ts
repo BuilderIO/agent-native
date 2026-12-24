@@ -185,6 +185,36 @@ const ptBR = {
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
+      "squoosh-presets": {
+        task: "Reduza o tamanho de uma foto para o banner de um site",
+        workflow:
+          "Abra uma foto e escolha Web hero no menu ao lado de Compress. O Squoosh muda para AVIF com qualidade 48, e esta foto de um farol de 2,85 MB cai para 212 kB. Avatar usa WebP com qualidade 80 e chega a 406 kB. Arraste o divisor sobre as árvores para comparar os detalhes. Se você mover o controle Quality, o menu muda para Custom.",
+        alt: "Uma foto de um panda-vermelho no Squoosh com a receita Web hero selecionada, AVIF com qualidade 48 e um arquivo 82% menor que o original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Veja como uma página de loja fica no celular",
+        workflow:
+          "Selecione a moldura que contém a página e escolha View → Preview breakpoints. A página da loja aparece em 390, 768 e 1280 pixels. Seus quatro produtos dividem uma única linha no computador, formam duas linhas no tablet e ficam empilhados em uma coluna no celular. Confira os botões Add to bag em cada largura e depois pressione Escape para voltar à edição.",
+        alt: "Uma página de checkout exibida lado a lado nas larguras de celular, tablet e computador: 390, 768 e 1280 pixels.",
+      },
+      "excalidraw-code-window": {
+        task: "Mostre uma função ao lado do seu diagrama",
+        workflow:
+          "Clique no botão de janela de código na barra de ferramentas. Uma janela com código de exemplo aparece em um espaço livre da tela, como aqui, abaixo das caixas Build e Ship. Clique duas vezes no código, selecione tudo e digite o seu. Pressione Escape para terminar e ver as cores de sintaxe. Para remover a janela, selecione-a e pressione Delete.",
+        alt: "Um diagrama do Excalidraw sobre o envio de uma foto ao lado de uma janela de código escura com uma função em TypeScript que verifica o espaço livre e salva a foto.",
+      },
+      "photocraft-history-wipe": {
+        task: "Compare uma edição com a foto original",
+        workflow:
+          "Abra o painel History. A lista no topo começa no instantâneo de quando você abriu o arquivo. Clique em Pin Wipe. O lado esquerdo mostra o pôster original em azul-petróleo e amarelo, e o lado direito o mostra em preto e branco. Arraste a alça sobre o título para comparar as letras. Pressione Escape para fechar a comparação e manter suas edições.",
+        alt: "Um pôster de filme de surfe no PhotoCraft, dividido por um separador: o original em azul-petróleo e amarelo à esquerda e a edição em preto e branco à direita.",
+      },
+      "excalidraw-slides": {
+        task: "Apresente uma viagem de carro a partir do seu quadro branco",
+        workflow:
+          "Desenhe uma moldura em volta de cada parte da tela que você quer mostrar. Pressione Alt+P, ou Option+P no Mac, e passe de uma moldura para outra com as teclas de seta. Esta viagem de carro tem quatro, e o contador no canto marca 2 / 4 em Point Montara. Para começar em uma parada específica, selecione antes a moldura dela. Pressione Escape para voltar à tela.",
+        alt: "O segundo de quatro slides mostra o farol de Point Montara com a nota “Start here. Arrive an hour before sunset.”",
+      },
       "photocraft-darkroom": {
         task: "Foque nas cores de uma foto",
         workflow:
@@ -298,7 +328,7 @@ const ptBR = {
       "openpencil-simulate-colorblindness": {
         task: "Pré-visualize um design com outra visão de cores",
         workflow:
-          "Escolha View → Color vision e compare Protanopia com Tritanopia no mesmo gráfico. Verifique se as séries online e na loja continuam distinguíveis. Escolha Normal para restaurar a visualização. A pré-visualização não altera os preenchimentos nem os traços do documento.",
+          "Escolha View → Color vision → Deuteranopia e observe as partes do seu design que só se diferenciam pela cor. Vermelhos e verdes podem virar tons parecidos de oliva e marrom. Teste também Protanopia e Tritanopia e depois escolha Normal para recuperar as cores. A pré-visualização não altera os preenchimentos nem os traços do documento.",
         alt: "As duas linhas de pedidos mensais ficam quase iguais na simulação de deuteranopia.",
         beforeAlt:
           "O menu Color vision ao lado de um gráfico mensal de pedidos com séries vermelhas e verdes.",
