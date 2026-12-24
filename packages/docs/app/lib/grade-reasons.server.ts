@@ -1312,6 +1312,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    darktable: {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added darktable on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
