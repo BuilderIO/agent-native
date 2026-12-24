@@ -187,6 +187,14 @@ const koKR = {
           "계좌를 열고 검색과 필터를 지운 뒤 계좌 메뉴에서 Find possible duplicates를 선택합니다. 거래처, 날짜, 금액이 같은 출금이나 입금이 위아래로 나란히 표시됩니다. 똑같은 거래가 둘 다 맞을 수도 있으니 삭제하기 전에 메모를 확인합니다. 거래를 수정한 뒤에는 다시 실행합니다.",
         alt: "Everyday Card에 영화관, 주유소, 식료품점에서 결제한 같은 거래가 세 쌍 표시되어 있습니다.",
       },
+      "mailcraft-split-inbox": {
+        task: "개인 메일을 먼저 읽고 뉴스레터는 나중에 보기",
+        workflow:
+          "메시지 목록 위의 By Date 메뉴를 열고 Split inbox를 선택하세요. 받은편지함 위쪽에서 Direct와 Lists를 오갈 수 있습니다. 개인 메시지를 먼저 읽고 뉴스레터와 자동 알림은 나중에 확인하세요. Esc를 누르면 다시 모두 함께 표시됩니다. 메시지는 원래 자리에 그대로 있습니다.",
+        alt:
+          "MailCraft 예시 받은편지함의 Direct 탭. 동료가 보낸 메시지만 있고 뉴스레터는 없다.",
+        detailAlt: "같은 받은편지함의 Lists 탭. 뉴스레터와 자동 알림이 있다.",
+      },
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:

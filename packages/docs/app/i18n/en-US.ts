@@ -198,6 +198,15 @@ const enUS = {
           "Open an account, clear any search or filters and choose Find possible duplicates in the account menu. Payments or deposits with the same payee, date and amount appear one below the other. Read the notes before you delete anything, because two identical entries can both be real. Run the check again after an edit.",
         alt: "Everyday Card filtered to three pairs of matching payments for a cinema, a fuel station and a grocer.",
       },
+      "mailcraft-split-inbox": {
+        task: "Read personal mail first, newsletters later",
+        workflow:
+          "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox. Read personal messages first, then catch up on newsletters and automated notices. Press Esc to see everything together again. Your messages stay where they are.",
+        alt:
+          "A sample MailCraft inbox on the Direct tab, with messages from colleagues and no newsletters.",
+        detailAlt:
+          "The same inbox on the Lists tab, with newsletters and automated notices.",
+      },
       "figcraft-swatch-pinning": {
         task: "Keep your brand colors one click away",
         workflow:

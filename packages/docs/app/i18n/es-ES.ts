@@ -197,6 +197,16 @@ const esES = {
           "Abre una cuenta, quita las búsquedas y los filtros y elige Find possible duplicates en el menú de la cuenta. Los pagos o ingresos con el mismo beneficiario, fecha e importe aparecen uno debajo del otro. Lee las notas antes de borrar nada, porque dos entradas idénticas pueden ser reales. Repite la comprobación después de un cambio.",
         alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
       },
+      "mailcraft-split-inbox": {
+        task:
+          "Lee primero los mensajes personales y deja los boletines para después",
+        workflow:
+          "Abre el menú By Date encima de tus mensajes y elige Split inbox. Cambia entre Direct y Lists en la parte superior de la bandeja de entrada. Lee primero los mensajes personales y después los boletines y avisos automáticos. Pulsa Esc para volver a verlo todo junto. Tus mensajes no se mueven de sitio.",
+        alt:
+          "Bandeja de entrada de ejemplo de MailCraft en la pestaña Direct, con mensajes de compañeros y sin boletines.",
+        detailAlt:
+          "La misma bandeja en la pestaña Lists, con boletines y avisos automáticos.",
+      },
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:

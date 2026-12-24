@@ -153,6 +153,14 @@ const zhCN = {
           "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
         alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
       },
+      "mailcraft-split-inbox": {
+        task: "先读私人邮件，稍后再看新闻简报",
+        workflow:
+          "打开邮件列表上方的 By Date 菜单，选择 Split inbox。然后在收件箱顶部切换 Direct 和 Lists。先读私人邮件，再看新闻简报和自动通知。按 Esc 即可重新显示全部邮件。邮件的位置不会改变。",
+        alt:
+          "MailCraft 示例收件箱的 Direct 标签页，只有同事发来的邮件，没有新闻简报。",
+        detailAlt: "同一收件箱的 Lists 标签页，显示新闻简报和自动通知。",
+      },
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:

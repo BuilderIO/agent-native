@@ -156,7 +156,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {!detail && <ModOverview mod={mod} name={name} />}
       {detail && video && !singleFrame && !video.alone && (
-        <div className="mx-auto w-full max-w-4xl rounded-xl">
+        <div className="w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
             poster={modImage(mod) ?? detail.screenshot}
@@ -174,7 +174,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {!detail ? null : "id" in detail ? (
         <>
           {video?.alone && (
-            <div className="mx-auto w-full max-w-4xl rounded-xl">
+            <div className="w-full max-w-4xl rounded-xl">
               <StoreVideo
                 hero
                 clip={video}
@@ -310,7 +310,7 @@ function ModOverview({ mod, name }: { mod: Mod; name: string }) {
         {copy.summary(mod.id)}
       </p>
       {image && "width" in mod && (
-        <div className="mx-auto w-full max-w-4xl rounded-xl">
+        <div className="w-full max-w-4xl rounded-xl">
           {video ? (
             <StoreVideo hero clip={video} poster={image} alt={name} />
           ) : (
@@ -440,10 +440,10 @@ function ModGallery({
   const [selected, setSelected] = useState(0);
   if (thumbnails)
     return (
-      <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-5">
+      <div className="flex w-full min-w-0 max-w-4xl flex-col gap-5">
         {children(selected === 1)}
         <div
-          className="flex justify-center gap-3"
+          className="flex gap-3"
           role="group"
           aria-label={name}
         >
@@ -470,7 +470,7 @@ function ModGallery({
       </div>
     );
   if (!compare)
-    return <div className="mx-auto w-full max-w-4xl">{children(false)}</div>;
+    return <div className="w-full max-w-4xl">{children(false)}</div>;
   return (
     <div className="grid min-w-0 gap-5 md:grid-cols-2">
       {(["before", "after"] as const).map((step) => (
@@ -516,7 +516,7 @@ function ModComparison({
                 className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
               />
               <span
-                className="mx-auto mt-3 block w-full"
+                className="mt-3 block w-full"
                 style={{ maxWidth: detail.focus.width }}
               >
                 <ModCloseUp detail={detail} src={src} before={before} />

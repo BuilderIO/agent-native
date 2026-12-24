@@ -201,6 +201,15 @@ const frFR = {
           "Ouvre un compte, efface la recherche et les filtres, puis choisis Find possible duplicates dans le menu du compte. Les paiements ou dépôts ayant le même bénéficiaire, la même date et le même montant s’affichent l’un sous l’autre. Lis les notes avant de supprimer quoi que ce soit, car deux entrées identiques peuvent être réelles. Relance la vérification après une modification.",
         alt: "Everyday Card filtré sur trois paires de paiements identiques à un cinéma, une station-service et une épicerie.",
       },
+      "mailcraft-split-inbox": {
+        task: "Lire d’abord les messages personnels, les newsletters ensuite",
+        workflow:
+          "Ouvrez le menu By Date au-dessus de vos messages et choisissez Split inbox. Passez de Direct à Lists en haut de votre boîte de réception. Lisez d’abord les messages personnels, puis les newsletters et les notifications automatiques. Appuyez sur Échap pour tout revoir ensemble. Vos messages restent à leur place.",
+        alt:
+          "Boîte de réception d’exemple de MailCraft dans l’onglet Direct, avec des messages de collègues et sans newsletters.",
+        detailAlt:
+          "La même boîte de réception dans l’onglet Lists, avec des newsletters et des notifications automatiques.",
+      },
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:
