@@ -166,10 +166,10 @@ const messages = {
         alt: "照片上傳的 Excalidraw 流程圖，Receive photo 方塊及其下方的所有方塊作為一個分支被選取。",
       },
       "excalidraw-dark": {
-        task: "在夜裡查看燈塔之旅畫板",
+        task: "在夜裡查看海岸之旅畫板",
         workflow:
-          "將 Desktop 切換為深色主題並開啟畫板。畫布變成黑色，文字變成淺色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便條方塊顯示為深藍色、綠色和棕色。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
-        alt: "一張黑色的燈塔公路旅行 Excalidraw 畫板：三張編號的海岸照片呈現自然色彩，下方是深藍、綠色和棕色的便條方塊。",
+          "將 Desktop 切換為深色主題並開啟畫板。畫布變成純黑色，文字變成淺色，而 Point Montara 的照片保持自然色彩。淺藍的天空變成深藏青色，紅色、藍色和綠色便條的顏色變得更濃。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
+        alt: "一張標題為 The lighthouse coast 的黑色 Excalidraw 畫板：夜色中的手繪燈塔旁是一張色彩自然的 Point Montara 照片，還有週五、週六和週日的紅色、藍色、綠色便條。",
       },
       "excalidraw-insert-equation": {
         task: "把標準差公式放到畫板上",

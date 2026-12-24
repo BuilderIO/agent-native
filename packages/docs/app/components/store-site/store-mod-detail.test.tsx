@@ -444,11 +444,6 @@ it.each([
     "Photo: Carol M. Highsmith Archive, Library of Congress",
     "https://www.loc.gov/item/2011630359/",
   ],
-  [
-    "excalidraw-dark",
-    "Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
-    undefined,
-  ],
 ])("credits the photos under the still picture of %s", (id, text, link) => {
   const mod = findMod(id);
   const { container } = render(
@@ -470,7 +465,7 @@ const credited = mods.flatMap((mod) => {
 
 it("covers the credit under a clip and under a still", () => {
   expect(credited.map(({ id }) => id)).toEqual(
-    expect.arrayContaining(["vscode-canvas", "excalidraw-dark"]),
+    expect.arrayContaining(["vscode-canvas", "excalidraw-slides"]),
   );
 });
 
@@ -496,6 +491,23 @@ it.each([
   renderListing(id);
   const credit = screen.getByRole("article").querySelector("bdi");
   expect(credit?.textContent).toBe(text);
+});
+
+it("credits the photo under the excalidraw-dark clip", () => {
+  render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("excalidraw-dark")} />
+    </MemoryRouter>,
+  );
+  const link = screen.getByRole("link", {
+    name: "Carol M. Highsmith Archive, Library of Congress",
+  });
+  expect(link.getAttribute("href")).toBe(
+    "https://www.loc.gov/item/2011630359/",
+  );
+  expect(link.parentElement?.textContent).toContain(
+    "Photo: Point Montara Lighthouse, Montara, California.",
+  );
 });
 
 it("frames feature close-ups within the original Store captures", () => {

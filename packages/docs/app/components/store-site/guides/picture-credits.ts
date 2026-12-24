@@ -529,12 +529,19 @@ for (const clip of [
     suffix: ", Prints and Photographs Division. Cropped.",
   });
 }
-// These mod pages show a still, not a clip.
-credits.set("/store-preview/mods/excalidraw-dark.webp", {
-  prefix: "Photos: ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  suffix: ", Prints and Photographs Division.",
-});
+for (const file of [
+  "excalidraw-dark.mp4",
+  "excalidraw-dark.webp",
+  "excalidraw-dark-result.webp",
+]) {
+  credits.set(`/store-preview/mods/${file}`, {
+    prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630359/",
+    suffix: ", Prints and Photographs Division.",
+  });
+}
+// This mod page shows a still, not a clip.
 credits.set("/store-preview/mods/excalidraw-slides.webp", {
   prefix: "Photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",

@@ -214,10 +214,10 @@ const frFR = {
         alt: "Un organigramme Excalidraw d’un envoi de photo, avec le bloc Receive photo et tous les blocs en dessous sélectionnés comme une seule branche.",
       },
       "excalidraw-dark": {
-        task: "Consulte de nuit un tableau de road trip entre phares",
+        task: "Consulte de nuit le tableau d’un voyage sur la côte",
         workflow:
-          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient noir et l’écriture claire, tandis que les photos de Point Montara, Point Arena et Heceta Head gardent leurs couleurs naturelles. Les blocs de notes apparaissent en bleu foncé, vert et brun. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
-        alt: "Un tableau Excalidraw noir pour un road trip entre phares : trois photos de côte numérotées, en couleurs naturelles, au-dessus de blocs de notes bleu foncé, vert et brun.",
+          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient d’un noir pur et l’écriture claire, tandis que la photo de Point Montara garde ses couleurs naturelles. Le ciel pâle devient bleu nuit, et les notes rouge, bleue et verte prennent une teinte plus soutenue. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
+        alt: "Un tableau Excalidraw noir intitulé The lighthouse coast : un phare dessiné de nuit à côté d’une photo de Point Montara aux couleurs naturelles, avec des notes rouge, bleue et verte pour vendredi, samedi et dimanche.",
       },
       "excalidraw-insert-equation": {
         task: "Ajoute la formule de l’écart type à un tableau",

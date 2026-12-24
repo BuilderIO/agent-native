@@ -53,10 +53,10 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "excalidraw-dark": {
     intro:
-      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and matches six-digit hex colors in the picker.",
+      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
     heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. If you pick a new color, use all six digits, then switch Desktop to light and check the board there too.",
+      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
   "excalidraw-export-grid": {
     intro:

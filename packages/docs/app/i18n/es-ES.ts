@@ -210,10 +210,10 @@ const esES = {
         alt: "Un diagrama de flujo de Excalidraw sobre la subida de una foto, con la caja Receive photo y todas las cajas inferiores seleccionadas como una sola rama.",
       },
       "excalidraw-dark": {
-        task: "Repasa de noche la pizarra de un viaje entre faros",
+        task: "Repasa de noche la pizarra de un viaje por la costa",
         workflow:
-          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro y la escritura se vuelve clara, mientras las fotos de Point Montara, Point Arena y Heceta Head conservan sus colores naturales. Las cajas de notas se ven en azul oscuro, verde y marrón. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
-        alt: "Una pizarra negra de Excalidraw sobre un viaje por carretera entre faros: tres fotos numeradas de la costa en color natural sobre cajas de notas en azul oscuro, verde y marrón.",
+          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro puro y la escritura se vuelve clara, mientras la foto de Point Montara conserva sus colores naturales. El cielo claro pasa a azul marino profundo y las notas roja, azul y verde toman un tono más intenso. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
+        alt: "Una pizarra negra de Excalidraw titulada The lighthouse coast: un faro dibujado de noche junto a una foto de Point Montara en color natural, con notas roja, azul y verde para viernes, sábado y domingo.",
       },
       "excalidraw-insert-equation": {
         task: "Pon la fórmula de la desviación estándar en una pizarra",

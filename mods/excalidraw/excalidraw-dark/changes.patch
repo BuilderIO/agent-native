@@ -128,10 +128,10 @@ index fd6a8da..569eed8 100644
  
 diff --git a/packages/excalidraw/darkModeColor.ts b/packages/excalidraw/darkModeColor.ts
 new file mode 100644
-index 0000000..31c05de
+index 0000000..b218e4c
 --- /dev/null
 +++ b/packages/excalidraw/darkModeColor.ts
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,73 @@
 +import { THEME } from "./constants";
 +
 +import type { Theme } from "./element/types";
@@ -146,29 +146,65 @@ index 0000000..31c05de
 +  [0.426, 1.43, -0.856],
 +];
 +
-+const HEX_RE = /^#([0-9a-f]{6})$/i;
++const HEX_RE = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 +
-+export const applyThemeFilterToHex = (hex: string): string => {
-+  const match = HEX_RE.exec(hex);
-+  if (!match) {
-+    return hex;
++/** any CSS color -> its hex form, or null if the browser can't read it */
++const toHex = (color: string): string | null => {
++  if (HEX_RE.test(color)) {
++    return color;
 +  }
-+  const n = parseInt(match[1], 16);
++  const context = document.createElement("canvas").getContext("2d");
++  if (!context) {
++    return null;
++  }
++  // an invalid color is ignored and keeps the preset, so two presets disagree
++  const read = (preset: string) => {
++    context.fillStyle = preset;
++    context.fillStyle = color;
++    return String(context.fillStyle);
++  };
++  const value = read("#000000");
++  if (value !== read("#ffffff")) {
++    return null;
++  }
++  if (HEX_RE.test(value)) {
++    return value;
++  }
++  const parts = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(value);
++  if (!parts) {
++    return null;
++  }
++  const [, r, g, b, a] = parts;
++  const channels = [+r, +g, +b, ...(a ? [Math.round(+a * 255)] : [])];
++  return `#${channels.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
++};
++
++export const applyThemeFilterToColor = (color: string): string => {
++  const hex = toHex(color)?.slice(1);
++  if (!hex) {
++    return color;
++  }
++  const full = hex.length < 6 ? hex.replace(/./g, "$&$&") : hex;
++  const alpha = full.slice(6);
++  if (alpha === "00") {
++    return color;
++  }
++  const n = parseInt(full.slice(0, 6), 16);
 +  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 +  const out = HUE_ROTATE_180.map((row) => {
 +    const v = 255 - (row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2]);
 +    return Math.max(0, Math.min(255, Math.round(v)));
 +  });
-+  return `#${out.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
++  return `#${out.map((v) => v.toString(16).padStart(2, "0")).join("")}${alpha}`;
 +};
 +
-+/** stored hex -> hex shown in the color picker */
++/** stored color -> color shown in the color picker */
 +export const toDisplayedColor = (color: string, theme: Theme): string =>
-+  theme === THEME.DARK ? applyThemeFilterToHex(color) : color;
++  theme === THEME.DARK ? applyThemeFilterToColor(color) : color;
 +
-+/** hex typed in the color picker -> hex to store */
++/** color typed in the color picker -> color to store */
 +export const fromDisplayedColor = (color: string, theme: Theme): string =>
-+  theme === THEME.DARK ? applyThemeFilterToHex(color) : color;
++  theme === THEME.DARK ? applyThemeFilterToColor(color) : color;
 diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
 index 55c9a6f..f19d861 100644
 --- a/packages/excalidraw/renderer/renderElement.ts

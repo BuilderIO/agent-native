@@ -27,6 +27,15 @@ const siteClips: Record<string, ModClip> = {
       alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
     },
   },
+  "excalidraw-dark": {
+    src: "/store-preview/mods/excalidraw-dark.mp4?v=87fb791157",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=f55d5250fe",
+      alt: "An Excalidraw board for a lighthouse coast trip switches from dark to light and back. In dark mode the canvas is true black, and the photo of Point Montara keeps its colors in both.",
+    },
+  },
   "excalidraw-highlight-words": {
     src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=29facd1a13",
     width: 1280,
@@ -1040,7 +1049,7 @@ export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
   "excalidraw-code-window": "2b126e2582",
-  "excalidraw-dark": "2a0914e976",
+  "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
   "excalidraw-highlight-words": "82b83dbe9c",
   "excalidraw-paste-table": "5ec2bb5eeb",
@@ -1163,7 +1172,7 @@ export const illustratedMods = [
   "figcraft-classic-tools",
   "figcraft-compare-gaps",
   "figcraft-stress-test-text",
-  "excalidraw-dark",
+  "excalidraw-tidy-diagram",
   "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
@@ -1258,7 +1267,7 @@ export const featuredMods = illustratedMods.filter(
 export const everydayMods = [
   "excalidraw-tidy-diagram",
   "figcraft-classic-tools",
-  "excalidraw-dark",
+  "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
   "zed-open-workspace",

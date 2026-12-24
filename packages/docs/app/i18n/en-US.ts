@@ -211,10 +211,10 @@ const enUS = {
         alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
       },
       "excalidraw-dark": {
-        task: "Look over a lighthouse trip board at night",
+        task: "Look over a coast trip board at night",
         workflow:
-          "Switch Desktop to its dark theme and open your board. The canvas turns black and the writing turns light, while the photos of Point Montara, Point Arena and Heceta Head keep their natural colors. The note boxes show as dark blue, green and brown. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
-        alt: "A black Excalidraw board for a lighthouse road trip: three numbered coast photos in natural color above dark blue, green and brown note boxes.",
+          "Switch Desktop to its dark theme and open your board. The canvas turns true black and the writing turns light, while the photo of Point Montara keeps its natural colors. The pale sky turns deep navy, and the red, blue and green notes turn a richer shade. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
+        alt: "A black Excalidraw board titled The lighthouse coast: a drawn lighthouse at night beside a photo of Point Montara in natural color, with red, blue and green notes for Friday, Saturday and Sunday.",
       },
       "excalidraw-insert-equation": {
         task: "Put the standard deviation formula on a board",
