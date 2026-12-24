@@ -29,22 +29,26 @@
     "total": 20,
     "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     "passed": {
+      "Adobe Audition": 20,
       "Audacity": 20,
       "SoundCraft": 20
     },
     "notes": {
       "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
-      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+      "Adobe Audition": "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed."
     }
   },
   "typora": {
     "label": "Markdown files that passed",
-    "total": 18,
-    "passed": {},
+    "total": 20,
+    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "passed": {
+      "StackEdit": 11
+    },
     "counts": {
-      "StackEdit": "9 of 18 Markdown files from open-source projects passed so far. Two more aren’t included yet. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
-      "MarkText": "8 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
-      "Zettlr": "3 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Zettlr": "3 of 18 Markdown files from open-source projects passed in Zettlr on Linux. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
       "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit. We didn’t give Typora a letter because this test is for the apps you’d switch to."
     }
   },
@@ -58,7 +62,8 @@
       "Shotcut": "No way to open Premiere Pro projects"
     },
     "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves."
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves.",
+      "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
     }
   },
   "final-cut-pro": {
@@ -112,6 +117,9 @@
     },
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
+    },
+    "counts": {
+      "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files. An app needs 20 different files for a letter, so we show only the count."
     }
   },
   "pitch": {
@@ -153,15 +161,22 @@
     "note": "Graded on 20 workbooks published by other people. Two of the 20 are sample files that a software library keeps for its own tests.",
     "passed": {
       "GridCraft": 6,
-      "LibreOffice Calc": 7
+      "LibreOffice Calc": 7,
+      "GenOffice Sheets": 8,
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     }
   },
   "google-sheets": {
-    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
-    "total": 20,
-    "passed": {},
-    "counts": {
-      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
+    "label": "Excel files",
+    "total": 1,
+    "passed": {
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     }
   },
   "illustrator": {
@@ -194,6 +209,14 @@
       "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
       "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
       "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
+    }
+  },
+  "indesign": {
+    "label": "Layouts that reopened in InDesign with the change and looked right",
+    "total": 16,
+    "passed": {},
+    "counts": {
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
     }
   }
 }

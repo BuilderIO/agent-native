@@ -1,3 +1,4 @@
+import { browserPerformance } from "../browser-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -10,7 +11,9 @@ export const brave: AppGuide = {
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
   intro:
     "Brave promises to block third-party ads while letting you keep your Chrome extensions. What happens to the passwords and open tabs you’ve been sharing through your Google Account?",
-  edition: "December 2026 · Brave 1.101.67 for Mac · Based on documentation",
+  performance: browserPerformance.summary,
+  edition:
+    "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68",
   choice:
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:

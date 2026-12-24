@@ -67,10 +67,16 @@ export const deckcraft: AppGuide = {
       "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
+      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+    ],
+    [
+      "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint. We give a letter only from 20 files.",
+    ],
+    [
+      "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details, so this is a count, not a grade. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we didn’t prove that fonts caused any fail.",
     ],
   ],
   original: "powerpoint",

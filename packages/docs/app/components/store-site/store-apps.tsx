@@ -12,6 +12,7 @@ import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   showShelf,
@@ -45,6 +46,7 @@ import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -63,6 +65,7 @@ import {
   StoreScreenshot,
   storeTitle,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const stars: Record<string, number> = snapshot.stars;
 function count(app: App) {
@@ -368,26 +371,43 @@ function customizationIntro(id: string, t: ReturnType<typeof useT>) {
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
+  const { locale } = useLocale();
+  const clip = appClip(app);
   const shots = appScreenshots(app);
   const screenshots = shots.map((shot, index) => (
     <div
       key={shot.src}
       className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
     >
-      <StoreScreenshot
-        hero={index === 0}
-        src={shot.src}
-        width={shot.width}
-        height={shot.height}
-        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-        alt={
-          screenshotAlt(shot.src, t) ??
-          (shots.length > 1
-            ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name)
-        }
-        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-      />
+      {clip && index === 0 ? (
+        <div
+          className="w-full rounded-lg shadow-xl"
+          style={{ maxWidth: (560 * clip.width) / clip.height }}
+        >
+          <StoreVideo
+            hero
+            zoom={false}
+            clip={clip}
+            poster={clip.poster}
+            alt={locale === "en-US" ? clip.alt : app.name}
+          />
+        </div>
+      ) : (
+        <StoreScreenshot
+          hero={index === 0}
+          src={shot.src}
+          width={shot.width}
+          height={shot.height}
+          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          alt={
+            screenshotAlt(shot.src, t) ??
+            (shots.length > 1
+              ? `${app.name} ${index + 1}/${shots.length}`
+              : app.name)
+          }
+          className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+        />
+      )}
     </div>
   ));
   const listing = useListingCopy(app.id);
@@ -396,7 +416,6 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const { locale } = useLocale();
   const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
     app.id,
     locale,
@@ -497,6 +516,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
+          {clip && <ClipCredit src={clip.src} />}
           {description.length > 0 && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">

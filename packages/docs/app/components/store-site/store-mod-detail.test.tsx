@@ -7,6 +7,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
+import { pictureCredit } from "./guides/picture-credits";
 import { StoreModDetail } from "./store-mod-detail";
 import {
   hasModDetail,
@@ -16,7 +17,7 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
-import { modPicture, mods } from "./store-mods-data";
+import { modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -51,9 +52,10 @@ it.each(mods.filter(hasModDetail))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    // oracle-change: Merge shades keeps the instructions without a gallery.
+    // oracle-change: Merge shades keeps the instructions without a gallery, and
+    // a clip that plays alone takes the place of the before and after pair.
     const bare = mod.id === "svgedit-merge-shades";
-    const pictures = modDetail(mod)?.before ? 2 : 1;
+    const pictures = !modVideo(mod)?.alone && modDetail(mod)?.before ? 2 : 1;
     expect(heroes).toHaveLength(bare ? 0 : pictures);
     expect(
       screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
@@ -114,7 +116,7 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   expect(
     container.querySelectorAll(`img[src="${detail.screenshot}"]`),
   ).toHaveLength(1);
-  const player = videos[0]?.parentElement;
+  const player = videos[0]?.parentElement?.parentElement;
   expect(player?.querySelector("a")?.getAttribute("href")).toBe(
     detail.screenshot,
   );
@@ -135,7 +137,8 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
 
 const galleries = mods.flatMap((mod) => {
   const detail = modDetail(mod);
-  return detail && "id" in detail && detail.secondary
+  // oracle-change: a clip that plays alone takes the place of the thumbnails.
+  return detail && "id" in detail && detail.secondary && !modVideo(mod)?.alone
     ? [{ mod, detail, second: detail.secondary }]
     : [];
 });
@@ -315,9 +318,36 @@ it("frames feature close-ups within the original Store captures", () => {
   }
 });
 
+it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
+  "plays the %s clip alone over its finished result",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    const clip = modVideo(mod);
+    if (!detail || !("id" in detail) || !clip?.alone) throw new Error(id);
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll("article video")).toHaveLength(1);
+    expect(container.querySelector("figcaption")).toBeNull();
+    expect(container.querySelector('[role="group"]')).toBeNull();
+    const pictures = [detail.before, detail.secondary, detail].flatMap(
+      (frame) => (frame ? [frame.screenshot] : []),
+    );
+    expect(
+      pictures.filter((src) => container.querySelector(`img[src="${src}"]`)),
+    ).toEqual([]);
+    const still = screen.getByAltText(clip.alone.alt);
+    expect(still.getAttribute("src")).toBe(clip.alone.poster);
+    expect(still.getAttribute("loading")).toBe("eager");
+    const credit = pictureCredit(clip.src.split("?")[0] ?? "");
+    expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+  },
+);
+
 it.each([
-  "figcraft-simulate-colorblindness",
-  "openpencil-simulate-colorblindness",
   "ghostty-toggle-tabs",
   "univer-match-names",
   "univer-unpivot-columns",
@@ -429,9 +459,11 @@ it.each([720, 800])(
       />,
     );
     const video = container.querySelector("video");
-    expect(
-      Number.parseFloat(video?.parentElement?.style.aspectRatio ?? ""),
-    ).toBeCloseTo(1280 / height);
+    // oracle-change: the video sits in a layer that clips it to the frame.
+    const frame = video?.parentElement?.parentElement;
+    expect(Number.parseFloat(frame?.style.aspectRatio ?? "")).toBeCloseTo(
+      1280 / height,
+    );
     expect(video?.getAttribute("src")).toBeNull();
     expect(video?.preload).toBe("none");
     expect(video?.loop).toBe(true);

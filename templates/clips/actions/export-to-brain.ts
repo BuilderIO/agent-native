@@ -17,6 +17,7 @@ import {
   getCurrentOwnerEmail,
   ownerEmailMatches,
 } from "../server/lib/recordings.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import {
   normalizeTranscriptSegments,
   parseTranscriptSegments,
@@ -341,10 +342,16 @@ export async function interpretBrainResponse(
   };
 }
 
+// Defer without changing a pending attempt or replacing a previous receipt.
+function skipHeldExport(recordingId: string): BrainExportResult {
+  return { recordingId, status: "skipped", reason: "viewer-copy-hold" };
+}
+
 async function exportRecording(
   recording: Recording,
   transcript: RecordingTranscript,
   destination: BrainDestination,
+  mode: "explicit" | "automatic" | "backfill",
   attempt = 1,
 ): Promise<BrainExportResult> {
   const payload = await buildPayload(recording, transcript);
@@ -358,6 +365,33 @@ async function exportRecording(
     return result;
   }
 
+  const body = JSON.stringify(payload);
+  if (mode !== "explicit") {
+    // Meeting and participant lookups can race a trim. Re-read the timeline
+    // after preparing the request, even for a previously eligible backfill.
+    const matches = await getDb()
+      .select({
+        editsJson: schema.recordings.editsJson,
+        ownerEmail: schema.recordings.ownerEmail,
+      })
+      .from(schema.recordings)
+      .where(
+        and(
+          eq(schema.recordings.id, recording.id),
+          eq(schema.recordings.organizationId, recording.organizationId),
+          ownerEmailMatches(schema.recordings.ownerEmail, recording.ownerEmail),
+          isNull(schema.recordings.trashedAt),
+        ),
+      )
+      .limit(1);
+    const current = matches.values().next().value;
+    if (
+      !current ||
+      viewerCuts(current.editsJson, current.ownerEmail) !== "original"
+    )
+      return skipHeldExport(recording.id);
+  }
+
   try {
     const response = await ssrfSafeFetch(
       destination.ingestUrl,
@@ -367,7 +401,7 @@ async function exportRecording(
           "content-type": "application/json",
           authorization: `Bearer ${destination.ingestToken}`,
         },
-        body: JSON.stringify(payload),
+        body,
         signal: AbortSignal.timeout(10_000),
       },
       { maxRedirects: 0 },
@@ -491,47 +525,66 @@ async function backfillRecordings(
     new Date(
       Date.parse(until) - lookbackDays * 24 * 60 * 60 * 1000,
     ).toISOString();
-  const continuation = cursor
-    ? or(
-        gt(schema.recordings.createdAt, cursor.afterCreatedAt),
+  const rows: Array<{ recording: Recording; transcript: RecordingTranscript }> =
+    [];
+  let after = cursor
+    ? { createdAt: cursor.afterCreatedAt, id: cursor.afterId }
+    : undefined;
+  while (rows.length <= options.limit) {
+    const continuation = after
+      ? or(
+          gt(schema.recordings.createdAt, after.createdAt),
+          and(
+            eq(schema.recordings.createdAt, after.createdAt),
+            gt(schema.recordings.id, after.id),
+          ),
+        )
+      : undefined;
+    const page = await getDb()
+      .select({
+        recording: schema.recordings,
+        transcript: schema.recordingTranscripts,
+      })
+      .from(schema.recordings)
+      .innerJoin(
+        schema.recordingTranscripts,
+        eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
+      )
+      .where(
         and(
-          eq(schema.recordings.createdAt, cursor.afterCreatedAt),
-          gt(schema.recordings.id, cursor.afterId),
+          accessFilter(schema.recordings, schema.recordingShares),
+          ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+          eq(schema.recordings.organizationId, organizationId),
+          isNull(schema.recordings.trashedAt),
+          gte(schema.recordings.createdAt, since),
+          lte(schema.recordings.createdAt, until),
+          continuation,
+          eq(schema.recordingTranscripts.status, "ready"),
+          sql`TRIM(${schema.recordingTranscripts.fullText}) <> ''`,
         ),
       )
-    : undefined;
-  const rows = await getDb()
-    .select({
-      recording: schema.recordings,
-      transcript: schema.recordingTranscripts,
-    })
-    .from(schema.recordings)
-    .innerJoin(
-      schema.recordingTranscripts,
-      eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
-    )
-    .where(
-      and(
-        accessFilter(schema.recordings, schema.recordingShares),
-        ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-        eq(schema.recordings.organizationId, organizationId),
-        isNull(schema.recordings.trashedAt),
-        gte(schema.recordings.createdAt, since),
-        lte(schema.recordings.createdAt, until),
-        continuation,
-        eq(schema.recordingTranscripts.status, "ready"),
-        sql`TRIM(${schema.recordingTranscripts.fullText}) <> ''`,
-      ),
-    )
-    .orderBy(asc(schema.recordings.createdAt), asc(schema.recordings.id))
-    .limit(options.limit + 1);
+      .orderBy(asc(schema.recordings.createdAt), asc(schema.recordings.id))
+      .limit(options.limit + 1);
+    for (const row of page) {
+      if (
+        viewerCuts(row.recording.editsJson, row.recording.ownerEmail) ===
+        "original"
+      )
+        rows.push(row);
+      if (rows.length > options.limit) break;
+    }
+    if (page.length <= options.limit) break;
+    const last = page.slice(-1).values().next().value?.recording;
+    if (!last) break;
+    after = { createdAt: last.createdAt, id: last.id };
+  }
   const truncated = rows.length > options.limit;
   const candidates = rows.slice(0, options.limit);
   const results = await mapWithConcurrency(
     candidates,
     options.concurrency,
     ({ recording, transcript }) =>
-      exportRecording(recording, transcript, destination),
+      exportRecording(recording, transcript, destination, "backfill"),
   );
   const lastCandidate = candidates[candidates.length - 1]?.recording;
   const nextCursor =
@@ -610,6 +663,13 @@ export default defineAction({
       const access = assertRecordingNotExpired(
         await assertAccess("recording", args.recordingId, "editor"),
       );
+      const recording = access.resource as Recording;
+      if (
+        args.retryAttempt !== undefined &&
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+      )
+        return skipHeldExport(recording.id);
+
       const destinationResult = await resolveBrainDestination();
       if (!destinationResult.destination) {
         const result: BrainExportResult = {
@@ -639,9 +699,10 @@ export default defineAction({
         return result;
       }
       return exportRecording(
-        access.resource as Recording,
+        recording,
         transcript,
         destinationResult.destination,
+        args.retryAttempt === undefined ? "explicit" : "automatic",
         args.retryAttempt ?? 1,
       );
     }

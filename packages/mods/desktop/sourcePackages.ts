@@ -15,6 +15,7 @@ import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-gri
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
 import excalidrawPasteTable from "../../../mods/excalidraw/excalidraw-paste-table/mod.json" with { type: "json" };
+import excalidrawRunDiagram from "../../../mods/excalidraw/excalidraw-run-diagram/mod.json" with { type: "json" };
 import excalidrawSelectBranch from "../../../mods/excalidraw/excalidraw-select-branch/mod.json" with { type: "json" };
 import excalidrawSlides from "../../../mods/excalidraw/excalidraw-slides/mod.json" with { type: "json" };
 import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diagram/mod.json" with { type: "json" };
@@ -38,6 +39,7 @@ import hyperframesZoomClicks from "../../../mods/hyperframes/hyperframes-zoom-cl
 import jspaintMirrorBrush from "../../../mods/jspaint/jspaint-mirror-brush/mod.json" with { type: "json" };
 import jspaintTilePreview from "../../../mods/jspaint/jspaint-tile-preview/mod.json" with { type: "json" };
 import lightcraftBlinkCompare from "../../../mods/lightcraft/lightcraft-blink-compare/mod.json" with { type: "json" };
+import lightcraftDarkroom from "../../../mods/lightcraft/lightcraft-darkroom/mod.json" with { type: "json" };
 import lightcraftFocusPeaking from "../../../mods/lightcraft/lightcraft-focus-peaking/mod.json" with { type: "json" };
 import mailcraftCheckAudience from "../../../mods/mailcraft/mailcraft-check-audience/mod.json" with { type: "json" };
 import mailcraftSplitInbox from "../../../mods/mailcraft/mailcraft-split-inbox/mod.json" with { type: "json" };
@@ -524,6 +526,10 @@ export const sourcePackages = {
     manifest: lightcraftBlinkCompare,
     patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
   },
+  "lightcraft-darkroom": {
+    manifest: lightcraftDarkroom,
+    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+  },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,
     patchId: "d06fc7e11a5db3d3593c2c4d9a4d5fa06bd8c8a43e8f5abe2d23905a3c123ee2",
@@ -572,7 +578,10 @@ export const sourcePackages = {
   },
   "squoosh-crop-freely": {
     manifest: squooshCropFreely,
-    patchId: "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    patchId: "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+    previousPatchIds: [
+      "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    ],
   },
   "squoosh-choose-background": {
     manifest: squooshChooseBackground,
@@ -655,6 +664,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
+  },
+  "excalidraw-run-diagram": {
+    manifest: excalidrawRunDiagram,
+    patchId: "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,

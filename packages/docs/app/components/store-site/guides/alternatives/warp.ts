@@ -9,7 +9,24 @@ export const warpAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Warp is a terminal rebuilt around blocks and a text editor, with a coding agent built in.",
-    slides: [],
+    slides: [
+      {
+        src: "/store-preview/guides/warp/blocks-mac.png",
+        alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
+        caption:
+          "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
+        width: 1392,
+        height: 912,
+      },
+      {
+        src: "/store-preview/guides/warp/editor-mac.png",
+        alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
+        caption:
+          "Warp wraps a long command onto a second line so you can edit it before you run it.",
+        width: 1392,
+        height: 912,
+      },
+    ],
     review: {
       intro:
         "Warp looks more like a chat app than an old-fashioned terminal. You type in a proper text box at the bottom, and each command lands above it in its own box, together with whatever it printed. An AI agent sits close by, and you can switch it off.",

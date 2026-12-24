@@ -27,21 +27,28 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: These apps have a file grade from 20 published workbooks.
   expect(
     Object.fromEntries(
-      scores(["gridcraft", "libreoffice"]).map((row) => [
+      scores(["gridcraft", "libreoffice", "genoffice"]).map((row) => [
         row.id,
         row.compatibility?.passed,
       ]),
     ),
-  ).toEqual({ gridcraft: 6, libreoffice: 7 });
-  for (const result of scores(["gridcraft", "libreoffice"])) {
+  ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
     expect(result.hold).toBeUndefined();
     expect(result.score).not.toBeNull();
   }
-  for (const result of scores(["genoffice", "univer"]))
-    expect(result).toMatchObject({ hold: "testing", score: null });
-  for (const result of scores(["genoffice", "univer"]))
-    expect(result.compatibility).toBeUndefined();
-  // oracle-change: GridCraft's own count moves Overall by only five points.
+  // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
+  const none = {
+    hold: undefined,
+    complete: true,
+    compatibility: {
+      passed: 0,
+      note: undefined,
+      instead: expect.stringContaining("can’t open or save Excel files"),
+    },
+  };
+  expect(scores(["univer"])).toMatchObject([none]);
+  // oracle-change: GridCraft has no file count here now. Its score so far stays the same.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -50,13 +57,13 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(counted.complete).toBe(false);
   expect(counted.score).toBeCloseTo(50, 5);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
-    expect(guideScore(row)).toMatchObject({ hold: "testing", score: null });
+    expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);
     return guideScore(reviewReport(review).score);
   };
-  expect(scoreOf("univer")).toMatchObject({ hold: "testing", score: null });
+  expect(scoreOf("univer")).toMatchObject(none);
   // oracle-change: The GridCraft review follows its Excel result.
   expect(scoreOf("gridcraft").score).toBe(
     excel.find((row) => row.id === "gridcraft")?.score,
@@ -64,19 +71,10 @@ it("uses each Excel file result on the guide and the reviews", () => {
 });
 
 it("keeps the Excel file grades off the Google Sheets guide", () => {
-  // oracle-change: GridCraft shows its own Google Sheets count, without a grade.
-  const sheets = rowsFor("google-sheets");
-  const gridcraft = sheets.find((row) => row.id === "gridcraft");
-  if (!gridcraft) throw new Error("Missing GridCraft");
-  const counted = guideScore(gridcraft);
-  expect(counted.values[1]).toBeNull();
-  expect(counted.compatibility).toMatchObject({
-    total: 0,
-    note: expect.stringMatching(
-      /^13 of 20 .*We made the spreadsheets ourselves\.$/,
-    ),
-  });
-  for (const row of sheets.filter((item) => item.id !== "gridcraft")) {
+  // oracle-change: Only Univer Sheets has a result here, because it can’t open the files at all.
+  for (const row of rowsFor("google-sheets").filter(
+    ({ id }) => id !== "univer",
+  )) {
     const { compatibility, values } = guideScore(row);
     expect(values[1]).toBeNull();
     expect(compatibility).toBeUndefined();
@@ -131,6 +129,6 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     expect(page).toContain(note + apart);
     expect(page?.split(note)).toHaveLength(3);
   }
-  // The Google Sheets guide lists GridCraft without a speed grade.
-  expect(await guideHtml("google-sheets")).not.toContain(note);
+  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
+  expect(await guideHtml("google-sheets")).toContain(note);
 });

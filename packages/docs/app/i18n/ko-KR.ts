@@ -138,6 +138,10 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    resizedPreview: ". 미리보기는 크기를 줄이고 가장자리를 잘랐습니다.",
+    comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
+    comfyResizeCaption:
+      "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
     clipsChaptersAlt:
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
@@ -224,6 +228,13 @@ const koKR = {
           "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
         alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
+      },
+      "figcraft-explode-layers": {
+        task: "뒤에 가려진 레이어 선택하기",
+        workflow:
+          "현재 프레임을 기울이고 레이어 사이를 벌리세요. 틈으로 보이는 레이어를 선택하세요. 문서는 그대로 유지됩니다.",
+        beforeAlt: "평면으로 본 프레임 안에 레이어가 겹쳐 있습니다.",
+        alt: "같은 프레임이 3D로 기울어져 레이어 사이에 틈이 보입니다.",
       },
       "figcraft-simulate-colorblindness": {
         task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
@@ -496,6 +507,7 @@ const koKR = {
       "notecraft-find-broken-links": "깨진 링크 찾기",
       "mailcraft-split-inbox": "받은편지함 나누기",
       "mailcraft-check-audience": "수신자 확인",
+      "figcraft-explode-layers": "레이어 펼치기",
       "vectorcraft-compare-gaps": "간격 비교",
       "vectorcraft-flag-fractional-edges": "소수 픽셀 가장자리 표시",
       "lightcraft-focus-peaking": "초점 피킹",
@@ -614,6 +626,8 @@ const koKR = {
         "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
       "mailcraft-check-audience":
         "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
+      "figcraft-explode-layers":
+        "프레임을 3D로 기울이고 레이어 사이를 벌려 아래에 무엇이 있는지 확인하세요.",
       "vectorcraft-compare-gaps":
         "선택한 도형의 한 줄에서 간격이 고르지 않은 한 곳을 캔버스에 바로 표시합니다.",
       "vectorcraft-flag-fractional-edges":

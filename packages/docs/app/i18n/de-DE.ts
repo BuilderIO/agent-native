@@ -147,6 +147,11 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    resizedPreview: ". Vorschau verkleinert und zugeschnitten.",
+    comfyResizeAlt:
+      "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
+    comfyResizeCaption:
+      "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
     clipsChaptersAlt:
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
@@ -233,6 +238,14 @@ const deDE = {
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
         alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
+      },
+      "figcraft-explode-layers": {
+        task: "Eine verdeckte Ebene auswählen",
+        workflow:
+          "Kippe den aktuellen Frame und zieh seine Ebenen auseinander. Wähle die freigelegte Ebene aus. Das Dokument bleibt unverändert.",
+        beforeAlt:
+          "Übereinanderliegende Ebenen in der flachen Ansicht des Frames.",
+        alt: "Der gekippte Frame mit Abstand zwischen den Ebenen in 3D.",
       },
       "figcraft-simulate-colorblindness": {
         task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
@@ -507,6 +520,7 @@ const deDE = {
       "notecraft-find-broken-links": "Defekte Links finden",
       "mailcraft-split-inbox": "Geteilter Posteingang",
       "mailcraft-check-audience": "Empfänger prüfen",
+      "figcraft-explode-layers": "Ebenen auseinanderziehen",
       "vectorcraft-compare-gaps": "Abstände vergleichen",
       "vectorcraft-flag-fractional-edges": "Gebrochene Kanten markieren",
       "lightcraft-focus-peaking": "Schärfe-Peaking",
@@ -627,6 +641,8 @@ const deDE = {
         "Trenne Mailinglisten und automatische Benachrichtigungen im Posteingang sauber von direkten Unterhaltungen.",
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
+      "figcraft-explode-layers":
+        "Kippe einen Frame in 3D und zieh die Ebenen auseinander, um darunterzuschauen.",
       "vectorcraft-compare-gaps":
         "Markiere direkt auf der Zeichenfläche den einen ungleichmäßigen Abstand in einer Reihe ausgewählter Formen.",
       "vectorcraft-flag-fractional-edges":

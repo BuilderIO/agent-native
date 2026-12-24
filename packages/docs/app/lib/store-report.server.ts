@@ -10,6 +10,7 @@ import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
+  alternativesPath,
   type Comparison,
 } from "../components/store-site/store-alternatives-data";
 import {
@@ -25,6 +26,7 @@ import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
   speedScores,
+  trialNames,
 } from "../components/store-site/store-fieldwork";
 import { fileGrade } from "../components/store-site/store-file-results";
 import { featureReport } from "../components/store-site/store-photo-report-data";
@@ -222,6 +224,33 @@ function feedbackSource(
     : undefined;
 }
 
+// Recompute from the complete source test, including its other participants.
+function sharedSpeed(slug: string, name: string) {
+  if (slug === "cursor" && name === "Zed")
+    return {
+      source: "vs-code",
+      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+    };
+  if (slug === "google-sheets" && name === "GridCraft")
+    return {
+      source: "excel",
+      note: "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test.",
+    };
+  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
+  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
+    return { source: "datagrip" };
+}
+
+function sourceSpeed(slug: string, name: string) {
+  if (!speedGraded.has(slug)) return;
+  const source = storeFieldwork("en-US", slug);
+  const names = trialNames(source);
+  const result = speedScores(names, source?.trial, source?.additionalTrials)[
+    names.indexOf(name)
+  ];
+  return { result, note: source?.trial?.gradeNotes?.[name] };
+}
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -236,13 +265,26 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
+  // Use the complete timed group even on a page comparing only some of it.
+  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
   const speeds = speedGraded.has(guide.slug)
-    ? speedScores(grid.apps, trial, fieldwork?.additionalTrials)
+    ? speedScores(participants, trial, fieldwork?.additionalTrials)
     : [];
   const speed = (index: number) => {
-    const result = speeds.at(index);
-    const note = result && trial?.gradeNotes?.[grid.apps[index] ?? ""];
+    const name = grid.apps[index] ?? "";
+    const shared = sharedSpeed(guide.slug, name);
+    const from = shared && sourceSpeed(shared.source, name);
+    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const note =
+      result &&
+      (shared?.note
+        ? [shared.note, from?.note].filter(Boolean).join(" ")
+        : trial?.gradeNotes?.[name]);
     return {
+      ...(result &&
+        shared?.note && {
+          performanceHref: alternativesPath + shared.source + "/#performance",
+        }),
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),
       ...(note && { performanceNote: note }),
@@ -299,7 +341,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
-    fileNote: fileGrade(guide.slug, guide.name)?.note,
+    compatibility: fileGrade(guide.slug, guide.name),
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };

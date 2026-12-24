@@ -8,6 +8,7 @@ import {
   display,
   letterGrade,
   rangeText,
+  roundOmitted,
   setsTheStandard,
   type ScoreRange,
 } from "./store-grade";
@@ -310,13 +311,14 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
-  /** The original’s own file count, when it earns no letter. */
-  fileNote?: string | undefined;
+  /** Includes count-only results, which have no grade. */
+  compatibility?: FileResult | undefined;
   /** Why the original gets an A for files in its own format. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  performanceHref?: string | undefined;
   reason?: GradeReason | undefined;
   sourceNote?: string | undefined;
   value: number | null | undefined;
@@ -329,6 +331,8 @@ export type GradeValue = {
   range?: ScoreRange | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
+  /** The original’s measured result for the panel behind its grade. */
+  fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
   /** A score without every grade that counts. It has no letter. */
@@ -412,8 +416,15 @@ export function originalValues(
   weights: Weights = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
-  const standard = scores?.standard;
-  const files = standard ? 100 : null;
+  const resultFiles = scores?.compatibility;
+  const measured =
+    resultFiles && resultFiles.total >= 20 ? resultFiles : undefined;
+  const standard = measured ? undefined : scores?.standard;
+  const files = measured
+    ? (measured.passed * 100) / measured.total
+    : standard
+      ? 100
+      : null;
   const values = [
     gone ? null : (scores?.features ?? null),
     files,
@@ -437,7 +448,8 @@ export function originalValues(
           value: files,
           applies: scores?.compares ?? true,
           standard,
-          note: scores?.fileNote,
+          note: resultFiles?.note,
+          fileResult: measured,
         },
         {
           value: scores?.performance,
@@ -482,6 +494,7 @@ export function appValues(
         {
           value: speed,
           range: result?.performanceRange,
+          performanceHref: result?.performanceHref,
           note: result?.performanceNote,
         },
         {
@@ -779,7 +792,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     shown,
     files: fileNotes(products),
     reasons: gradeReasons(products),
-    note: notes.filter(Boolean).join(" ") || undefined,
+    note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
   };
 }
 
@@ -813,7 +826,15 @@ export function gradeText({
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +
-        (range ? ", " + borderline + " (" + rangeText(range) + ")" : "");
+        (range
+          ? ", " +
+            borderline +
+            " (" +
+            rangeText(range) +
+            " " +
+            roundOmitted +
+            ")"
+          : "");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {

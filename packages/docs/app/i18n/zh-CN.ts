@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    resizedPreview: "。预览图已缩小并裁剪。",
+    comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
+    comfyResizeCaption:
+      "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
@@ -189,6 +193,13 @@ const zhCN = {
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
         alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
+      },
+      "figcraft-explode-layers": {
+        task: "选中被遮挡的图层",
+        workflow:
+          "倾斜当前画框，拉开图层间距。从缝隙中选中露出的图层。文档内容保持不变。",
+        beforeAlt: "平面视图中，画框内的图层相互重叠。",
+        alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
         task: "检查图表颜色是否仍可区分",
@@ -452,6 +463,7 @@ const zhCN = {
       "notecraft-find-broken-links": "查找失效链接",
       "mailcraft-split-inbox": "分栏收件箱",
       "mailcraft-check-audience": "检查收件人",
+      "figcraft-explode-layers": "拆分查看图层",
       "vectorcraft-compare-gaps": "比较间距",
       "vectorcraft-flag-fractional-edges": "标记小数像素边缘",
       "lightcraft-focus-peaking": "对焦峰值",
@@ -556,6 +568,8 @@ const zhCN = {
         "在收件箱中将邮件列表和自动通知与直接对话清晰分开。",
       "mailcraft-check-audience":
         "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
+      "figcraft-explode-layers":
+        "在三维视图中倾斜画框，拉开图层，查看下方的内容。",
       "vectorcraft-compare-gaps":
         "直接在画布上标出一排选中形状中那一处不均匀的间距。",
       "vectorcraft-flag-fractional-edges":

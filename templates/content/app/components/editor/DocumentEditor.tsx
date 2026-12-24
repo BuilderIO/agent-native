@@ -10545,6 +10545,12 @@ function PageEditorSessionBody({
       );
       if (
         suggestion &&
+        editableSuggestionDraft({
+          suggestion,
+          currentUserEmail: session?.email,
+          canonicalContent: document.content,
+          canonicalRevision: canonicalSuggestionRevision(document, suggestion),
+        }) &&
         !startingSuggestionRef.current &&
         !queuedSuggestionDecisions(documentId).some((entry) =>
           entry.members.some((member) => member.id === suggestionId),
@@ -10583,6 +10589,7 @@ function PageEditorSessionBody({
       isSuggesting,
       prepareSuggestionDraftDocument,
       savedSuggestions,
+      session?.email,
       startSuggestionDraft,
       suggestionThreadOnPage,
     ],

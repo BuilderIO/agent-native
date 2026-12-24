@@ -45,8 +45,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "People liked Photoshop’s **brushes and selection tools**.",
-    "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
+    "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”.",
+    "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”.",
   ],
   figcraft: [
     "FigCraft",

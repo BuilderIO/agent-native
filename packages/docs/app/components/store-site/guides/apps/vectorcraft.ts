@@ -29,7 +29,7 @@ export const vectorcraft: AppGuide = {
       height: 1400,
       credit: {
         text: "Screenshot and Neon Drive artwork by the VectorCraft contributors (MIT)",
-        href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-1-neon.png",
+        href: "https://github.com/storytold/vectorcraft",
         license: "/store-preview/apps/CREDITS.txt",
       },
     },

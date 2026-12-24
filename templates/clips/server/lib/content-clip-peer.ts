@@ -560,7 +560,8 @@ export async function handleContentClipPlayback(
     const copy = await playerCopy(
       recording.id,
       recording.editsJson,
-      ["owner", "admin", "editor"].includes(String(role)),
+      // Playback grants are transferable, even when issued to an editor.
+      false,
       recording.ownerEmail,
     );
     if (copy.blocked)

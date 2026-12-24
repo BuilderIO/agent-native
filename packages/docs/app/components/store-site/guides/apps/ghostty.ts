@@ -1,3 +1,4 @@
+import { terminalPerformance } from "../terminal-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -196,6 +197,7 @@ export const ghostty: AppGuide = {
       ],
     },
   ],
+  performance: terminalPerformance.summary,
   compatibility: {
     heading: "Will your shell and servers work in Ghostty?",
     body: "Keep using the same shell and your usual aliases, scripts and prompt should feel familiar. Copy out any commands you keep in Warp Drive before switching. **Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address. Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type.",
@@ -210,13 +212,13 @@ export const ghostty: AppGuide = {
     "**Ghostty shipped stable releases in March and October 2026.** Those were the only two release months in the year through November, which explains the low Development grade. Its public code changed every month from June through November, but those changes don’t count until they ship.",
   method: [
     [
-      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp come from each maker’s documentation and from people who use them.",
+      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a rented Mac.",
     ],
     [
       "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve. Ghostty’s test builds don’t count.",
     ],
     [
-      "The pictures of Ghostty are ours and show the history and status of Git’s own project.",
+      "The pictures of Ghostty are ours and show the history and status of Git’s own project. We took both Warp pictures ourselves on a rented Mac, while signed out.",
     ],
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",

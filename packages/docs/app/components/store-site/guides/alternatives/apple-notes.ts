@@ -71,7 +71,15 @@ export const appleNotesAlternatives: AlternativesGuide = {
     memos: {
       intro:
         "Memos is a free, private place for quick notes that reads like a personal feed.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/memos/memos-notes.png",
+          alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
+          caption: "Memos 26.11.3 with a made-up note.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Memos is a stream of short notes. You can run it on your own computer and open it in a browser.",
@@ -112,7 +120,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ guide explains how to restore its own backups. We couldn’t verify a way to import an Apple Notes export.",
+            a: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
             sources: [
               [
                 "Memos documentation",

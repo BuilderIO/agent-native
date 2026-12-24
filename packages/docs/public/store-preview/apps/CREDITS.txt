@@ -5,6 +5,19 @@ their respective owners and identify the pictured software. No endorsement is im
 
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
+Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
+  /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
+  Excalidraw as published, without our mods, on a sample launch plan board.
+  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
+  https://github.com/storytold/figcraft
+  /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/apps/photocraft-clip.mp4, photocraft-clip.webp
+  Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
 The unmodified app-icon SVG identifies OpenPencil and is generated from assets/brand/mark.svg at commit c67206c77864d0c4cf45d5852e217cc20943f676:
@@ -2119,9 +2132,10 @@ Ghostty (command palette and background image)
 https://ghostty.org/images/1-2-0/palette-macos.png
 https://ghostty.org/images/1-2-0/background-image.png
 
-ComfyUI (workflow tutorials)
-https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/result.png
-https://mintcdn.com/dripart/OltlUSVBSNcJsDMs/images/tutorial/basic/text-image-workflow.jpg
+ComfyUI (comfyui-butterfly.webp and comfyui-butterfly-2.webp)
+Local captures of ComfyUI 0.49.0 running a small sample workflow without a model: it loads, resizes and previews a photo.
+Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
+https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
 Zen Browser, https://zen-browser.app/
 zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
@@ -2283,6 +2297,10 @@ https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/import-pst.png
   /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
+
+Memos
+  /store-preview/guides/memos/memos-notes.png
+  Our screenshot of our own made-up note in Memos 26.11.3, with a disposable local account.
 
 CADCraft
   /store-preview/guides/cadcraft/twin-vent.png

@@ -3,9 +3,10 @@ import { publisherScreens } from "../store-interface-sources";
 
 type Credit = {
   maker: string;
-  href: string;
+  href?: string;
   prefix: string;
   suffix?: string;
+  suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
 };
 
@@ -270,6 +271,99 @@ for (const picture of [
     suffix: ".",
   });
 }
+// Translated guides use Store pictures in the heading and beside each app.
+credit(
+  "CADCraft contributors",
+  "https://github.com/storytold/cadcraft",
+  "/store-preview/apps/cadcraft.webp",
+  "/store-preview/apps/cadcraft-2.webp",
+);
+credit(
+  "DeckCraft contributors",
+  "https://github.com/storytold/deckcraft",
+  "/store-preview/apps/deckcraft.webp",
+);
+credit(
+  "DesignCraft contributors",
+  "https://github.com/storytold/designcraft",
+  "/store-preview/apps/designcraft.webp",
+);
+credit(
+  "FilmCraft contributors",
+  "https://github.com/storytold/filmcraft",
+  "/store-preview/apps/filmcraft.webp",
+  "/store-preview/apps/filmcraft-2.webp",
+);
+credit(
+  "Ghostty",
+  "https://ghostty.org/",
+  "/store-preview/apps/ghostty.webp",
+  "/store-preview/apps/ghostty-2.webp",
+);
+credit(
+  "LightCraft contributors",
+  "https://github.com/storytold/lightcraft",
+  "/store-preview/apps/lightcraft.webp",
+  "/store-preview/apps/lightcraft-2.webp",
+);
+credit(
+  "MaterialCraft contributors",
+  "https://github.com/storytold/materialcraft",
+  "/store-preview/apps/materialcraft.webp",
+  "/store-preview/apps/materialcraft-2.webp",
+);
+credit(
+  "NoteCraft contributors",
+  "https://github.com/AlienTechSoftware/notecraft",
+  "/store-preview/apps/notecraft.webp",
+  "/store-preview/apps/notecraft-2.webp",
+);
+credit(
+  "PdfCraft contributors",
+  "https://github.com/storytold/pdfcraft",
+  "/store-preview/apps/pdfcraft.webp",
+  "/store-preview/apps/pdfcraft-2.webp",
+);
+credit(
+  "PhotoCraft contributors",
+  "https://github.com/storytold/photocraft",
+  "/store-preview/apps/photocraft.webp",
+  "/store-preview/apps/photocraft-2.webp",
+);
+credit(
+  "SoundCraft contributors",
+  "https://github.com/storytold/soundcraft",
+  "/store-preview/apps/soundcraft.webp",
+  "/store-preview/apps/soundcraft-2.webp",
+);
+credit(
+  "TextureCraft contributors",
+  "https://github.com/storytold/texturecraft",
+  "/store-preview/apps/texturecraft.webp",
+  "/store-preview/apps/texturecraft-2.webp",
+);
+credit(
+  "WordCraft contributors",
+  "https://github.com/storytold/wordcraft",
+  "/store-preview/apps/wordcraft.webp",
+  "/store-preview/apps/wordcraft-2.webp",
+);
+credit(
+  "Zed Industries",
+  "https://github.com/zed-industries/zed",
+  "/store-preview/apps/zed.webp",
+);
+credit(
+  "VectorCraft contributors",
+  "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+  "/store-preview/apps/vectorcraft-2.webp",
+);
+credits.set("/store-preview/apps/vectorcraft.webp", {
+  prefix: "Screenshot and Neon Drive artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: " (MIT)",
+});
 credit(
   "Zed Industries",
   "https://zed.dev/blog/parallel-agents",
@@ -321,6 +415,8 @@ credit(
 credit(
   "MailCraft contributors",
   "https://github.com/UCSLabs/mailcraft",
+  "/store-preview/apps/mailcraft.webp",
+  "/store-preview/apps/mailcraft-2.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
@@ -330,11 +426,14 @@ credit(
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
 );
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
 
 credit(
   "Pitch",
@@ -366,6 +465,45 @@ credits.set("/store-preview/guides/designcraft/coastal-light.png", {
   prefix: "Photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
+  suffix: ". Cropped.",
+});
+
+// Samples shown in Store clips, filed under each clip's MP4.
+credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
+  prefix: "Poster drawn by us. Lettering: ",
+  maker: "Inter",
+  href: "https://github.com/rsms/inter",
+  suffix: ", SIL Open Font License 1.1.",
+});
+credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
+  prefix:
+    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1991.314.1",
+  suffix: ", CC0 (1991.314.1, 2022.168).",
+});
+credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
+  prefix: "",
+  maker: "Generated picture.",
+});
+credits.set("/store-preview/apps/figcraft-clip.mp4", {
+  prefix: "Sample design: Ridgeline app, an example file from ",
+  maker: "FigCraft",
+  href: "https://github.com/storytold/figcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
+});
+credits.set("/store-preview/apps/photocraft-clip.mp4", {
+  prefix:
+    "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
+  maker: "Wikimedia Commons",
+  href: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/lightcraft-clip.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped.",
 });
 

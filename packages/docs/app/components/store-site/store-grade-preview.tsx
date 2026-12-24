@@ -388,10 +388,18 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const columns = timed.filter(
-    (item) =>
-      item === original || item === (product === original ? other : product),
-  );
+  const group = trials.find((trial) => trial.fullGroup);
+  const columns = group
+    ? group.runs.map(({ app }) => ({
+        name: app,
+        listed: app,
+        icon: app,
+      }))
+    : timed.filter(
+        (item) =>
+          item === original ||
+          item === (product === original ? other : product),
+      );
   const rows = trials.flatMap((trial) => {
     const names = columns.flatMap(
       ({ name, listed }) =>
@@ -412,7 +420,7 @@ function PerformancePanel({
             {columns.map(({ name, icon }) => (
               <th key={name} scope="col" className="ps-3 pb-1.5">
                 <span className="flex justify-end [&_img]:size-5!">{icon}</span>
-                <span className="sr-only">{name}</span>
+                {!group && <span className="sr-only">{name}</span>}
               </th>
             ))}
           </tr>
@@ -626,6 +634,7 @@ export function gradePanels({
             note: cell.value == null ? undefined : cell.note,
             count: cell.count,
             href: cell.href,
+            performanceHref: cell.performanceHref,
           },
         ]
       : [];
@@ -633,7 +642,8 @@ export function gradePanels({
   const files = product.cells.at(1);
   const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
-  const compatibility = row && guideScore(row).compatibility;
+  const compatibility =
+    files?.fileResult ?? (row && guideScore(row).compatibility);
   const tested = row && comparedFiles[row.slug]?.tested;
   const panels: Record<string, ReactNode> = {
     Features: (
@@ -687,7 +697,17 @@ export function gradePanels({
       panel: <OverallPanel product={product} grades={grades} />,
     },
     ...grades.map(
-      ({ label, value, standard, range, note, count, href, reason }) => {
+      ({
+        label,
+        value,
+        standard,
+        range,
+        note,
+        count,
+        href,
+        reason,
+        performanceHref,
+      }) => {
         // Nothing to jump to until the tests are on the page.
         const untested =
           value === null &&
@@ -703,7 +723,7 @@ export function gradePanels({
           count,
           reason,
           soFar: undefined,
-          href: "#" + target,
+          href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : go[label]) ?? "",
           panel: (
             <>
@@ -716,7 +736,7 @@ export function gradePanels({
                   reports={reports}
                 />
               ) : (
-                panels[label]
+                !performanceHref && panels[label]
               )}
               {note && <p className={line + " mt-1.5"}>{note}</p>}
               {(value !== null || count) && apart && (

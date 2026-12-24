@@ -146,6 +146,11 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    resizedPreview: ". Prévia redimensionada e recortada.",
+    comfyResizeAlt:
+      "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
+    comfyResizeCaption:
+      "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
     clipsChaptersAlt:
       "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
     clipsLoopAlt:
@@ -232,6 +237,13 @@ const ptBR = {
           "Selecione a moldura que você quer limpar e escolha Edit → Merge shades. O FigCraft agrupa cores semelhantes e sugere o tom mais comum em cada grupo. Escolha outra amostra se o seu sistema de design especificar uma e revise os grupos antes de mesclar.",
         alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
+      },
+      "figcraft-explode-layers": {
+        task: "Selecionar uma camada escondida atrás de outra",
+        workflow:
+          "Incline o quadro atual e separe as camadas. Selecione a camada que aparece no espaço entre elas. O documento permanece intacto.",
+        beforeAlt: "As camadas se sobrepõem na vista plana do quadro.",
+        alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
       },
       "figcraft-simulate-colorblindness": {
         task: "Verifique se as cores do gráfico continuam distinguíveis",
@@ -506,6 +518,7 @@ const ptBR = {
       "notecraft-find-broken-links": "Encontrar links quebrados",
       "mailcraft-split-inbox": "Caixa de entrada dividida",
       "mailcraft-check-audience": "Verificar destinatários",
+      "figcraft-explode-layers": "Separar camadas",
       "vectorcraft-compare-gaps": "Comparar espaçamentos",
       "vectorcraft-flag-fractional-edges": "Sinalizar bordas fracionárias",
       "lightcraft-focus-peaking": "Foco com destaque",
@@ -625,6 +638,8 @@ const ptBR = {
         "Separe listas de discussão e avisos automáticos das conversas diretas na sua Caixa de Entrada.",
       "mailcraft-check-audience":
         "Destaque destinatários adicionados desde a resposta anterior junto com verificações de endereços externos e parecidos em Responder a todos.",
+      "figcraft-explode-layers":
+        "Incline um quadro em 3D e afaste as camadas para ver o que está por baixo.",
       "vectorcraft-compare-gaps":
         "Marque o único espaçamento irregular em uma fileira de formas selecionadas diretamente na tela.",
       "vectorcraft-flag-fractional-edges":

@@ -12,6 +12,7 @@ type EditorWindow = {
   shot: { src: string; width: number; height: number };
   alt: string;
   caption?: string | undefined;
+  galleryCreditHref?: string | undefined;
 };
 
 /** The page heading: beside its pictures, or one column when it has none. */
@@ -30,7 +31,10 @@ export function EditorWindows({
   const [active, setActive] = useState(0);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
-  const credited = windows.filter(({ shot }) => pictureCredit(shot.src));
+  const credited = windows.filter(({ shot, galleryCreditHref }) => {
+    const credit = pictureCredit(shot.src);
+    return credit && credit.href !== galleryCreditHref;
+  });
   return (
     <div className="min-w-0">
       <div className="relative aspect-[8/5]">

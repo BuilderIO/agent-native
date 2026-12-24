@@ -111,7 +111,7 @@ mailspring-check-recipients.webp
 
 photocraft-darkroom.mp4
 photocraft-darkroom.webp
-  PhotoCraft 0.24.6 with Darkroom Layout. The poster is the first frame of the saturation adjustment.
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is a frame of the same clip with every label in view.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
   Unsplash License, https://unsplash.com/license
 
@@ -123,6 +123,26 @@ photocraft-darkroom-after.webp
 excalidraw-tidy-diagram.mp4
 excalidraw-code-window.mp4
   Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
+
+figcraft-simulate-colorblindness.mp4
+figcraft-simulate-colorblindness-result.webp
+  FigCraft with Color vision on our own made-up sales chart. The poster is the finished result from the clip.
+
+figcraft-stress-test-text.mp4
+figcraft-stress-test-text-result.webp
+  FigCraft with Stress test text on our own made-up coffee order screen; the shop and prices are made up. The poster is the finished result from the clip.
+  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. Cleveland Museum of Art, CC0 (1991.314.1, 2022.168).
+  https://clevelandart.org/art/1991.314.1
+
+openpencil-simulate-colorblindness.mp4
+openpencil-simulate-colorblindness-result.webp
+  OpenPencil with Color vision on our own poster. The poster is the finished result from the clip.
+  Poster drawn by us. Lettering: Inter, SIL Open Font License 1.1. https://github.com/rsms/inter
+
+photocraft-separate-texture.mp4
+photocraft-separate-texture-result.webp
+  PhotoCraft with Separate texture on a generated picture. The poster is the finished result from the clip.
+  Generated picture.
 
 Additional workflow images from Apps & Mods in Agent-Native Desktop
 

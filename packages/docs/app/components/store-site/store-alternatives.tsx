@@ -17,6 +17,7 @@ import {
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
+import { pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -100,7 +101,8 @@ import { modHref, modsHub } from "./store-pages";
 import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport } from "./store-photo-report-data";
+import { type FeatureGrid, featureReport } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
 import {
@@ -533,7 +535,8 @@ const heroDescriptions: Partial<Record<string, string>> = {
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
-  comfyui: "Connected image processing nodes and a preview of a purple bottle",
+  comfyui:
+    "Three connected steps that load, resize and preview a butterfly photo",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
   appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
@@ -946,12 +949,14 @@ function AppSections({
   page,
   screens,
   grades,
+  grid,
 }: {
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
   screens: ReturnType<typeof guideScreens>;
   grades: GradedProduct[];
+  grid: FeatureGrid | undefined;
 }) {
   const { shown } = gradeCoverage(grades);
   const path = useStorePath();
@@ -1023,6 +1028,23 @@ function AppSections({
             ? appScreenshots(app)
             : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
+        const gallery =
+          shot?.src === "/store-preview/apps/comfyui-butterfly-2.webp"
+            ? [
+                {
+                  ...shot,
+                  alt: t("store.comfyResizeAlt"),
+                  caption: t("store.comfyResizeCaption"),
+                },
+              ]
+            : slides;
+        const illustration =
+          app &&
+          shot &&
+          (guideIllustration(page, app.id) ?? {
+            ...shot,
+            alt: screenshotAlt(shot.src, t) ?? app.name,
+          });
         const notes = text
           ? ([
               [sectionCopy.unique + name, text.unique],
@@ -1143,7 +1165,7 @@ function AppSections({
                     <PreviewGrades
                       product={own}
                       products={grades}
-                      grid={page.fieldwork?.grid}
+                      grid={grid}
                       trials={trials}
                       reports={reports}
                       results={page.scores}
@@ -1164,21 +1186,24 @@ function AppSections({
                     : "mt-4"
                 }
               >
-                {slides.length > 0 ? (
+                {gallery.length > 0 ? (
                   <div className="min-w-0">
-                    <InterfaceGallery slides={slides} />
+                    <InterfaceGallery slides={gallery} />
                   </div>
                 ) : (
-                  app &&
-                  shot && (
-                    <StoreScreenshot
-                      {...(guideIllustration(page, app.id) ?? {
-                        ...shot,
-                        alt: screenshotAlt(shot.src, t) ?? app.name,
-                      })}
-                      hero={false}
-                      className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                    />
+                  illustration && (
+                    <div className="min-w-0">
+                      <StoreScreenshot
+                        {...illustration}
+                        hero={false}
+                        className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                      />
+                      {illustration.src && pictureCredit(illustration.src) && (
+                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                          <PictureCredit src={illustration.src} />
+                        </p>
+                      )}
+                    </div>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
@@ -1400,6 +1425,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         page={page}
         screens={screens}
         grades={products}
+        grid={scoreGrid}
       />
 
       {page.locale === "en-US" && (

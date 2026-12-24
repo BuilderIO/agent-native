@@ -59,16 +59,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -238,8 +228,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -282,25 +272,10 @@ export const gradeReasons: Partial<
       },
     },
     Brave: {
-      Features: {
-        sentence:
-          "We couldn’t confirm whether Brave clears old tabs, previews links or opens links in a chosen space.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade enough of Brave’s features to give it an overall grade against Arc.",
-        status: "Not tested",
-      },
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
       },
     },
     Zen: {
@@ -309,11 +284,6 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
-      },
     },
   },
   "alternatives/audition": {
@@ -321,11 +291,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
         status: "Not tested",
       },
       Development: {
@@ -428,7 +393,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm whether CapCut can exchange editable timelines with other editors.",
+          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
       Performance: {
@@ -633,10 +598,6 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We can’t finish timing these apps without a Cursor account.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/datagrip": {
@@ -740,20 +701,10 @@ export const gradeReasons: Partial<
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished our new Excel file test, so this app has no final count yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -785,16 +736,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -1082,10 +1023,6 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     "Google Chrome": {
       Compatibility: {
@@ -1093,20 +1030,12 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Zen: {
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -1254,18 +1183,13 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We’ve only tried small spreadsheets we made ourselves. A grade needs 20 real ones.",
-        status: "Not graded",
+          "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
+        status: "Not tested",
       },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -1274,16 +1198,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
@@ -1342,18 +1256,13 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2019,18 +1928,13 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We checked PowerPoint files with DeckCraft’s command-line tool. We haven’t finished testing its web version.",
-        status: "Not tested",
+          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2044,16 +1948,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -2109,13 +2003,13 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
-        status: "Not tested",
+          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
+        status: "Not graded",
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2309,7 +2203,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
       Development: {
@@ -2319,7 +2213,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
@@ -2472,8 +2366,9 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
+        status: "Not graded",
       },
     },
     tldraw: {
@@ -2483,8 +2378,9 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
+        status: "Not graded",
       },
     },
   },
@@ -2624,20 +2520,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2678,16 +2566,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2770,11 +2648,6 @@ export const gradeReasons: Partial<
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2801,20 +2674,12 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     "Google Chrome": {
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3051,7 +2916,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm whether CapCut can exchange editable timelines with other editors.",
+          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
       Performance: {
@@ -3116,18 +2981,13 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We checked PowerPoint files with DeckCraft’s command-line tool. We haven’t finished testing its web version.",
-        status: "Not tested",
+          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3141,16 +3001,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3174,18 +3024,13 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3435,20 +3280,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3605,13 +3442,13 @@ export const gradeReasons: Partial<
     Kdenlive: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
-        status: "Not tested",
+          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
+        status: "Not graded",
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -3882,8 +3719,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -4045,16 +3882,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -4225,16 +4052,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -4261,16 +4078,6 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -4484,11 +4291,6 @@ export const gradeReasons: Partial<
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
-      Compatibility: {
-        sentence:
-          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -4700,7 +4502,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
       Development: {
@@ -4710,7 +4512,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
@@ -4732,16 +4534,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -4825,16 +4617,6 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4911,11 +4693,6 @@ export const gradeReasons: Partial<
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
       },
     },
   },

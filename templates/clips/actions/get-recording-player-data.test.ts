@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -405,6 +407,38 @@ describe("get-recording-player-data view count", () => {
 
   afterEach(() => {
     mockPlayerQuery.build = null;
+  });
+
+  it.each([
+    null,
+    "",
+    '{"trims":"bad"}',
+    '{"trims":[{"startMs":0,"endMs":100,"excluded":true}]}',
+  ])("holds the signed-in viewer with edits %s", async (editsJson) => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        id: "rec-1",
+        visibility: "public",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        videoUrl: "/api/video/rec-1",
+        durationMs: 3000,
+        editsJson,
+        filmstripUrl: "/film.jpg",
+        enableDownloads: true,
+      },
+    });
+    const result = await action.run({ recordingId: "rec-1" });
+    expect(result.recording).toMatchObject({
+      videoUrl: null,
+      filmstripUrl: null,
+      enableDownloads: false,
+      viewerMessage: "This clip isn't available right now.",
+    });
+    expect(result.transcript).toBeNull();
   });
 
   it.each(["viewer", "editor", "owner"])(

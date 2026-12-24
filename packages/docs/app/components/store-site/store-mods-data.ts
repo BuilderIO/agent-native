@@ -7,7 +7,13 @@ import {
   groupForApp,
 } from "./store-content";
 
-const siteClips: Record<string, StoreClip> = {
+/**
+ * A clip with `alone` plays by itself on its mod page in place of the before
+ * and after pictures, over a still of its finished result. Cards keep their picture.
+ */
+export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+
+const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
     width: 1280,
@@ -18,14 +24,54 @@ const siteClips: Record<string, StoreClip> = {
     width: 1280,
     height: 800,
   },
+  "figcraft-simulate-colorblindness": {
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
+      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+    },
+  },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
   "photocraft-darkroom": {
-    src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
+    src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
     height: 720,
   },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
+  },
 };
 
-export function modVideo(mod: Mod): StoreClip | undefined {
+export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
@@ -173,6 +219,7 @@ export const mods = [
     width: 2880,
     height: 1800,
   },
+  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
     app: "figcraft",
@@ -876,7 +923,7 @@ export function modPicture(name: string) {
 
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
-    return "/store-preview/mods/photocraft-darkroom.webp?v=fed0b251c0";
+    return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
@@ -893,6 +940,7 @@ export function modImage(mod: Mod) {
 }
 export const illustratedMods = [
   "photocraft-darkroom",
+  "figcraft-explode-layers",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
   "opendaw-strip-silence",

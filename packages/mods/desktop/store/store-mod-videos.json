@@ -1,4 +1,16 @@
 {
+  "excalidraw-run-diagram": {
+    "id": "excalidraw-run-diagram",
+    "src": "/store-preview/mods/excalidraw-run-diagram.mp4?v=bc6d2f9200",
+    "width": 1280,
+    "height": 760
+  },
+  "figcraft-explode-layers": {
+    "id": "figcraft-explode-layers",
+    "src": "/store-preview/mods/figcraft-explode-layers.mp4?v=f70898bcb2",
+    "width": 1280,
+    "height": 800
+  },
   "photocraft-history-wipe": {
     "id": "photocraft-history",
     "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=52ff890ddd",

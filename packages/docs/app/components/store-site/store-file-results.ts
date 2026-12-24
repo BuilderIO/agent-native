@@ -61,7 +61,8 @@ export function fileGrade(
         passed,
         total: test.total,
         label: test.label,
-        note: test.note,
+        // The set’s note says which files we tried. With no way to open them, we tried none.
+        note: test.instead?.[app] ? undefined : test.note,
         detail: test.notes?.[app],
         instead: test.instead?.[app],
       }
