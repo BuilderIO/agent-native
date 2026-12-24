@@ -3281,7 +3281,8 @@ export function createAgentChatPlugin(
                       part.type === "text",
                   )
                   .map((part) => part.text)
-                  .join("\n");
+                  .join("\n")
+                  .slice(-32_000);
                 if (!text.trim()) return [];
                 return [
                   {

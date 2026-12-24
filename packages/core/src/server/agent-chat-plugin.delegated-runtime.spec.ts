@@ -1942,12 +1942,14 @@ describe("A2A message/send context history", () => {
         ?.content.filter((part: any) => part.type === "text")
         .map((part: any) => part.text)
         .join("\n");
-      await runOptions.send({
-        type: "text",
-        text: currentText?.includes("Remember context-secret-kiwi-486.")
-          ? "The stored reply contains context-secret-kiwi-486."
-          : "OK",
-      });
+      if ((currentText?.length ?? 0) <= 32_000) {
+        await runOptions.send({
+          type: "text",
+          text: currentText?.includes("Remember context-secret-kiwi-486.")
+            ? "The stored reply contains context-secret-kiwi-486."
+            : "OK",
+        });
+      }
       await runOptions.send({ type: "done" });
       return {
         inputTokens: 0,
@@ -2039,5 +2041,25 @@ describe("A2A message/send context history", () => {
     );
     expect(distinctOrganization).not.toContain("context-secret-kiwi-486");
     expect(distinctReceiver).not.toContain("context-secret-kiwi-486");
+
+    const oversizedContextId = `conversation-${crypto.randomUUID()}`;
+    await sendA2AMessage(`Remember ${"x".repeat(40_000)}.`, oversizedContextId);
+    const boundedHistory = await sendA2AMessage(
+      "Continue.",
+      oversizedContextId,
+    );
+    const priorHistoryChars = boundedHistory
+      .slice(0, -1)
+      .reduce(
+        (total, message) =>
+          total +
+          message.content.reduce(
+            (messageTotal: number, part: any) =>
+              messageTotal + (part.type === "text" ? part.text.length : 0),
+            0,
+          ),
+        0,
+      );
+    expect(priorHistoryChars).toBeLessThanOrEqual(32_000);
   }, 60_000);
 });
