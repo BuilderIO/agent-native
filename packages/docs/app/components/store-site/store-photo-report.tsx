@@ -305,7 +305,7 @@ export function FeatureReport({
                           aria-controls={key + "-notes"}
                           aria-expanded={open}
                           onClick={toggle}
-                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
                         >
                           <IconChevronDown
                             aria-hidden
@@ -326,7 +326,7 @@ export function FeatureReport({
                           {status === "mod" ? (
                             <a
                               href={sources[i]}
-                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
                             >
                               <Mark status={status} />
                               {apps[i] === "Compositor" ? "Compare edits" : mod}

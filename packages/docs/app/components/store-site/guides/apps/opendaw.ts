@@ -9,7 +9,7 @@ export const opendaw: AppGuide = {
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
     "openDAW suits beat makers who want a free browser studio. Keep Ableton Live if you build a vocal from several takes or depend on VST plug-ins.",
-  edition: "Agent-Native version · openDAW Studio 0.5.2",
+  edition: "Agent-Native version · openDAW Studio, build 8984bf5",
   choice: "A free music studio that opens in your browser",
   reason:
     "openDAW lets you build beats and full arrangements with its own instruments, for free. It can’t load the VST plug-ins you already own.",
