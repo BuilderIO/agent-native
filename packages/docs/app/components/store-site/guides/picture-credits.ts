@@ -668,3 +668,11 @@ credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
 });
 
 export const pictureCredit = (src: string) => credits.get(src);
+
+/** Whether the file's license asks for a credit. Public domain and our own work don't. */
+export function needsCredit(src: string) {
+  const { prefix, maker, suffix = "" } = credits.get(src) ?? {};
+  return /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(
+    [prefix, maker, suffix].join(""),
+  );
+}

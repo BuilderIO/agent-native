@@ -77,7 +77,8 @@ it.each(reviews)(
     const pair = review.pairs?.windows ?? [review.window, original.window];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
-    const clip = appClip(review);
+    // FilmCraft's needs a credit its review doesn't show, so its window stays.
+    const clip = review.id === "filmcraft" ? undefined : appClip(review);
     const windows = pair[0]
       ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
       : [];
