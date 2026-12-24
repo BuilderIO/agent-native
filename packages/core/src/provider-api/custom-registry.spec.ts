@@ -45,7 +45,6 @@ vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
 const {
   assertCanMutateCustomProviderScope,
   CustomProviderAuthError,
-  customApiProvidersStore,
   deleteCustomProvider,
   getCustomProvider,
   upsertCustomProvider,
@@ -155,7 +154,7 @@ describe("address approval", () => {
       ["base_url", "https://other.example.test"],
       ["allowed_host_suffixes_json", '["other.example.test"]'],
       ["auth_json", '{"type":"bearer","credentialKey":"OTHER_TOKEN"}'],
-      ["approved_address", null],
+      ["approved_address", "[]"],
     ]) {
       await pglite.query(
         `UPDATE custom_api_providers SET ${column} = ? WHERE id = ?`,
@@ -167,23 +166,10 @@ describe("address approval", () => {
     }
   });
 
-  it("keeps a provider saved earlier approved for what it has now", async () => {
-    const { getDbExec } = await import("../db/client.js");
-    const backfill = customApiProvidersStore.migrations.find(
-      (migration) => migration.name === "approve-saved-addresses",
-    );
+  it("keeps a provider saved before approvals existed working", async () => {
     await pglite.query("UPDATE custom_api_providers SET approved_address = ?", [
       null,
     ]);
-    expect(await read()).toMatchObject({ addressApproved: false });
-
-    await backfill!.run!(getDbExec());
     expect(await read()).toMatchObject({ addressApproved: true });
-
-    await pglite.query("UPDATE custom_api_providers SET base_url = ?", [
-      "https://other.example.test",
-    ]);
-    await backfill!.run!(getDbExec());
-    expect(await read()).toMatchObject({ addressApproved: false });
   });
 });

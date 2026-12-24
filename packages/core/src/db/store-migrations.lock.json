@@ -553,10 +553,6 @@
     {
       "name": "approved-address",
       "checksum": null
-    },
-    {
-      "name": "approve-saved-addresses",
-      "checksum": null
     }
   ],
   "data_programs": [
