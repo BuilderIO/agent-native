@@ -2,9 +2,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos per person, while **Agent-Native Clips** lets you connect your own storage.",
+  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos per person. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
-    "**Try Agent-Native Clips if you’ve hit Loom’s free limit or only pay to trim recordings.** Stay with Loom if you record on your phone or want someone else to look after the videos.",
+    "**Try Cap if you want a native app with a full local editor, or Agent-Native Clips if you want free commercial use with storage you connect yourself.** Stay with Loom if you record on your phone or want someone else to look after the videos. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
   original: {
     intro:
       "Loom records your screen and camera, stores the video and gives you a link to send.",
@@ -62,6 +62,57 @@ export const loomAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    cap: {
+      intro:
+        "Cap is an open-source screen recorder for Mac, Windows and Linux, with a local editor and share links.",
+      slides: [],
+      review: {
+        intro:
+          "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link. Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open for anyone to read and change under licenses called AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
+        good: [
+          "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. A local Studio recording has no time limit.",
+          "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and in Chrome. Its code includes an iPhone app, but its download page lists no phone download.",
+          "**You can bring Loom videos and your own storage.** Cap can import Loom videos. On Cap Pro it can also keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself.",
+        ],
+        bad: [
+          "**Free means personal use.** Cap’s makers require a paid desktop license or Cap Pro for commercial work. They count team communication and demos of your employer’s product as commercial.",
+          "**Cloud sharing has free limits.** Free share links stop at 25 a month and five minutes each. Passwords, viewer analytics and automatic titles, summaries and chapters need Cap Pro.",
+          "**Sharing needs an account.** Making a shareable link requires signing in. A Studio project stays on your computer until you choose to share it.",
+        ],
+        questions: [
+          {
+            q: "Can I use Cap for work recordings on the free plan?",
+            a: "Not on the free plan. Cap’s makers say a paid Desktop License or Cap Pro is required for commercial purposes, and they define those to include communication between team members and promoting your employer’s product.",
+            sources: [
+              [
+                "Cap’s commercial license page",
+                "https://cap.so/docs/commercial-license",
+              ],
+              ["Cap’s pricing", "https://cap.so/pricing"],
+            ],
+          },
+          {
+            q: "How long can I record for free?",
+            a: "As long as you like in a local Studio recording. The five-minute limit applies to free cloud share links, which also stop at 25 a month.",
+            sources: [["Cap’s pricing", "https://cap.so/pricing"]],
+          },
+          {
+            q: "Can I move my Loom videos to Cap?",
+            a: "Yes, on Cap Pro. Cap offers a Loom importer for single videos and larger migrations, and it tells you to keep Loom until each import is checked complete.",
+            sources: [
+              [
+                "Cap’s guide to moving from Loom",
+                "https://cap.so/docs/migrating-to-cap",
+              ],
+              [
+                "Cap’s plan comparison in its code",
+                "https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/web/components/pages/pricing/ComparePlans.tsx",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     clips: {
       intro:
         "We make Agent-Native Clips, a free, open-source screen recorder. It’s in beta.",
@@ -122,4 +173,13 @@ export const loomAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "cap",
+      name: "Cap",
+      icon: "cap.png",
+      href: "https://cap.so",
+      action: "Visit Cap",
+    },
+  ],
 };

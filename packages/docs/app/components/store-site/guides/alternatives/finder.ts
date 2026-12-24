@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finderAlternatives: AlternativesGuide = {
   slug: "finder",
-  lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles** puts both folders in one window, but can you trust it with the whole project?",
+  lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles and muCommander both put two folders in one window.** Which one fits your work?",
   overview:
-    "Finder and RustyFiles share your folders and color tags. **RustyFiles also lets you browse a ZIP like a folder** without unpacking it first.",
+    "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {
     intro:
       "The file manager built into every Mac, connected to AirDrop, iCloud and your other Apple devices.",
@@ -192,5 +192,72 @@ export const finderAlternatives: AlternativesGuide = {
         ],
       },
     },
+    mucommander: {
+      intro:
+        "muCommander is a free, open-source file manager whose two panels and server connections set it apart from Finder.",
+      slides: [],
+      review: {
+        intro:
+          "muCommander puts two folders side by side, each with its own tabs. It also connects to file servers. The app is free and open source.",
+        good: [
+          "**It compares two folders for you.** Its makers say the compare action marks the files that differ between the two panels.",
+          "**It connects to servers in the same window.** Its website lists FTP, SFTP, SMB and NFS beside your own folders.",
+          "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
+        ],
+        bad: [
+          "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
+          "**You set color tags in Finder.** muCommander keeps your tags when it copies a file on this Mac, but its code only copies tags it finds.",
+          "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
+        ],
+        questions: [
+          {
+            q: "Can muCommander replace Finder on my Mac?",
+            a: "Not completely. It opens in its own window beside Finder, and Finder still runs the desktop. We found no AirDrop or Smart Folder support in its makers’ feature list, which lists two panels and multiple tabs.",
+            sources: [
+              ["muCommander’s website", "https://www.mucommander.com/"],
+            ],
+          },
+          {
+            q: "How do I preview a file in muCommander?",
+            a: "Press F3 to open its viewer. The space bar marks the file instead.",
+            sources: [
+              [
+                "muCommander’s shortcut for View",
+                "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-os-api/src/main/java/com/mucommander/desktop/ActionShortcuts.java#L266",
+              ],
+            ],
+          },
+          {
+            q: "Can muCommander compare two folders?",
+            a: "Yes. Its compare action marks the files that differ between the two panels.",
+            sources: [
+              [
+                "The compare action in muCommander’s source",
+                "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-core/src/main/java/com/mucommander/ui/action/impl/CompareFoldersAction.java#L35",
+              ],
+            ],
+          },
+          {
+            q: "Does muCommander keep my color tags?",
+            a: "When it copies a file on this Mac, it copies the Finder tags with the file. You set tags in Finder.",
+            sources: [
+              [
+                "How muCommander copies tags on macOS",
+                "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-os-macos/src/main/java/com/mucommander/desktop/macos/OSXDesktopAdapter.java#L190",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "mucommander",
+      name: "muCommander",
+      icon: "mucommander.png",
+      href: "https://www.mucommander.com/",
+      action: "Visit muCommander",
+    },
+  ],
 };

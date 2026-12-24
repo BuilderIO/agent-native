@@ -136,6 +136,30 @@ jan.png
 Apache License 2.0, resized. Identifies Jan in our comparison.
 https://github.com/janhq/jan/blob/a7752d5be16fc5d92df7809def274ffd2b27db07/src-tauri/icons/icon.png
 
+mucommander.png
+GNU GPL v3, resized. Identifies muCommander in our comparison.
+https://github.com/mucommander/mucommander/blob/1.6.2-1/package/osx/icon.icns
+
+cap.png
+GNU AGPL v3, resized. Identifies Cap in our comparison.
+https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/desktop-gpui/icons/icon.png
+
+hermes-agent.png
+MIT, resized. Identifies Hermes Agent in our comparison.
+https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/desktop/assets/icon.png
+
+invokeai.png
+Apache License 2.0, resized. Identifies InvokeAI in our comparison.
+https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/invokeai/frontend/webv2/public/invoke-icon.svg
+
+codex-cli.png
+OpenAI’s mark on a dark tile, resized. Identifies Codex CLI in our comparison.
+https://github.com/openai/codex
+
+mazanoke.png
+GNU GPL v3, resized. Identifies MAZANOKE in our comparison.
+https://github.com/civilblur/mazanoke/blob/v1.1.7/assets/images/android-chrome-512x512.png
+
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
 trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:

@@ -26,7 +26,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   chatgpt:
     "Open WebUI suits people who want most tools on their own setup. Jan is the easy start, an app you download and open. Keep ChatGPT for a phone app.",
   "claude-code":
-    "OpenCode suits people who switch between AI models or want to start without paying. Keep Claude Code if Claude is the model you want anyway.",
+    "OpenCode suits people who switch models or start free. Codex CLI suits OpenAI users and local models. Keep Claude Code if Claude is the model you want.",
   conductor:
     "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
   cursor:
@@ -44,7 +44,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "final-cut-pro":
     "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
   finder:
-    "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
+    "RustyFiles suits sorting photos between two folders. muCommander suits servers and comparing folders. Keep Finder for iCloud, AirDrop and Smart Folders.",
   gmail:
     "Agent-Native Mail lets you group Gmail into project tabs in an early version. Stay in Gmail if you rely on its phone app or read your mail offline.",
   "google-calendar":
@@ -63,13 +63,13 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "DesignCraft suits new layouts you finish yourself and send as a PDF. Keep InDesign if the next designer needs an editable INDD file.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
-  loom: "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay to trim. Keep Loom if you record on your phone or don’t want to set up storage.",
+  loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
   lucidchart:
     "Excalidraw suits sketches, Mermaid suits docs diagrams and drawDB suits databases. Keep Lucidchart for formal team diagrams or paid Visio editing.",
   manus:
-    "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
+    "Hermes Agent has schedules and chat apps built in. OpenClaw suits setting up software yourself. Keep Manus for finished work with no setup.",
   midjourney:
-    "ComfyUI suits people who want to choose the model and reuse the same steps on many images. Midjourney suits people who’d rather just type a prompt.",
+    "InvokeAI suits beginners making pictures on their own computer. ComfyUI suits repeatable recipes. Keep Midjourney to start with just a sentence.",
   miro: "Excalidraw suits live sketching. Mermaid suits diagrams beside docs. Keep Miro for team workshops, ready-made boards and connections to other work apps.",
   notion:
     "AppFlowy suits pages and databases you use alone on your own computer. AFFiNE suits people who sketch as well as write. Keep Notion for a busy team.",
@@ -102,7 +102,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tableplus:
     "DBeaver Community suits depth past TablePlus’s two tabs. DbGate Community adds free MongoDB and Redis. Keep TablePlus for charts, dashboards or iPhone.",
   tinypng:
-    "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
+    "MAZANOKE shrinks a whole batch on your device for free. Squoosh suits one photo you compare first. Keep TinyPNG for background removal or WordPress.",
   tldraw:
     "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
   todoist:
