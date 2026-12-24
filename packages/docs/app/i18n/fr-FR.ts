@@ -1239,7 +1239,7 @@ const frFR = {
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
       filmcraft: "Montez des vidéos et réglez couleurs et son.",
-      lightcraft: "Développez vos photos RAW et ajustez la lumière.",
+      lightcraft: "Retouchez vos photos et ajustez la lumière.",
       pdfcraft: "Lisez, classez et protégez vos PDF.",
       effectcraft: "Créez des animations et des effets visuels.",
       designcraft: "Composez des pages pour l’impression.",

@@ -19,6 +19,17 @@ export const dbdiagramIo: GuideData = {
         tested: [1],
       },
       {
+        id: "relationships",
+        name: "Connect tables",
+        values: ["verified", "verified", "verified"],
+        note: "In dbdiagram.io and drawDB, you can link a column in one table to a column in another table, see the line between them, and set its kind, such as many rows in one table pointing to one row in another. ChartDB links a column to a column in another table and shows the line with its one-to-many kind. You draw the link on the canvas or import it from SQL, DBML or the result of one query in your database.",
+        sources: [
+          "https://docs.dbdiagram.io/relationships",
+          "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorCanvas/Relationship.jsx#L212-L283",
+          "https://github.com/chartdb/chartdb/blob/v1.21.0/src/pages/editor-page/canvas/canvas.tsx#L801-L856",
+        ],
+      },
+      {
         id: "mouse",
         name: "Build tables with the mouse",
         values: ["partial", "verified", "verified"],

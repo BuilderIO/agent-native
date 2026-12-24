@@ -4,6 +4,7 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isListed,
   isReleased,
   groupForApp,
 } from "./store-content";
@@ -1298,7 +1299,7 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => isReleased(mod.app) && canPromote(mod.app) && modImage(mod),
+  (mod) => isListed(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.

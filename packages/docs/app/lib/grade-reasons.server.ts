@@ -998,9 +998,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1020,9 +1019,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
   },
@@ -2442,8 +2440,8 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2453,8 +2451,8 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2464,8 +2462,8 @@ export const gradeReasons: Partial<
     Vikunja: {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Not graded",
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2781,9 +2779,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2803,9 +2800,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
   },
@@ -4411,8 +4407,8 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4422,8 +4418,8 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4594,13 +4590,13 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Overall: {
         sentence:
-          "A sign-in check stopped our file test in Todoist, so we can’t give it an overall grade.",
-        status: "Can't test yet",
+          "We can’t give Todoist an overall grade because we haven’t graded how it handles files or timed it.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4610,13 +4606,13 @@ export const gradeReasons: Partial<
     Vikunja: {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Not graded",
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
       },
       Overall: {
         sentence:
-          "We can’t give Vikunja an overall grade without checking whether Todoist can reopen tasks edited in Vikunja.",
-        status: "Can't test yet",
+          "We can’t give Vikunja an overall grade because we haven’t graded how it handles files or timed it.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",

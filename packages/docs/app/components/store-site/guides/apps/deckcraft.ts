@@ -67,7 +67,7 @@ export const deckcraft: AppGuide = {
       "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
+      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
