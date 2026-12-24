@@ -8,7 +8,7 @@ export const miroAlternatives: AlternativesGuide = {
     "**Excalidraw is the closer match for a brainstorm.** Excalidraw lists live collaboration in its free editor. A Mermaid Live Editor link gives each person a separate copy. If you need a timer and a vote, Miro lists both from Starter up.",
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
-    body: "**Keep the original in Miro if you still need to move notes or change labels.** We couldn't check Miro's files because our test account could only join an existing team.",
+    body: "**Keep the original in Miro if you still need to move notes or change labels.** We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
     evidence: {
       label: "Excalidraw’s plans for migration tools",
       href: "https://plus.excalidraw.com/roadmap",
