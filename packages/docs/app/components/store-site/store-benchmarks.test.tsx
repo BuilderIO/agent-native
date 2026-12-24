@@ -562,7 +562,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ),
   ).toEqual([
     ["OpenCode", "38.8"],
-    ["Zed", "89.7"],
+    // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
+    ["VS Code (OSS)", "15.7"],
+    ["Zed", "87.9"],
     // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.

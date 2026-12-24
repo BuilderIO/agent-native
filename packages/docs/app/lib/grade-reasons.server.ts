@@ -665,11 +665,6 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
@@ -2851,11 +2846,6 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
@@ -3191,11 +3181,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
-        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
