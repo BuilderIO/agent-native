@@ -93,6 +93,8 @@ function buildComparisons() {
     figma: "figcraft",
     outlook: "mailcraft",
   };
+  // These guides list Zed's mods and picture first.
+  const covers: Record<string, string> = { cursor: "zed", "vs-code": "zed" };
   const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
     const { name } = listed;
     const chosen = pageApps(slug);
@@ -101,7 +103,7 @@ function buildComparisons() {
       throw new Error("No alternatives on the " + slug + " page");
     const candidates = apps.length ? apps : listed.apps;
     const cover =
-      (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
+      apps.find((app) => app.id === (chosen ? covers : recommended)[slug]) ??
       candidates.find((app) => appScreenshots(app).length > 0);
     const shot = cover && appScreenshots(cover)[0];
     if (!cover || !shot)

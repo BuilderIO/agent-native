@@ -280,6 +280,7 @@ Agent-Native workspaces and mod comparisons use synthetic documents and QA data.
 T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
+VS Code (OSS) shows the unmodified code-server 4.150.0 release, signed out and without mods (our own picture, Dec 24, 2026). We wrote the sample project for this picture.
 OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
 Mermaid Live and the first Graphviz Online picture show examples we made ourselves (our own test pictures, Dec 23, 2026). The second Graphviz Online picture is also our own test picture. Its airports and routes come from Postgres Professional's Airlines demo database (MIT License), https://github.com/postgrespro/demodb. drawDB shows an example schema we made ourselves (our own test picture, Dec 23, 2026). StackEdit and SVG-Edit show editor examples.
 ArtCraft shows a torus in an empty hosted project. FontCraft shows local type samples.
