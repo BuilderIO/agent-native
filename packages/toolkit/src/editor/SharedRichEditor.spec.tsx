@@ -258,58 +258,71 @@ describe("SharedRichEditor remote collaboration updates", () => {
     vi.unstubAllGlobals();
   });
 
-  it("keeps the fallback on screen until the server's seed arrives", async () => {
-    const ydoc = new Y.Doc();
-    const seedDoc = new Y.Doc();
-    const seedEditor = new CoreEditor({
-      extensions: createRichMarkdownExtensions({
-        dialect: "gfm",
-        ydoc: seedDoc,
-      }),
-    });
-    seedEditor.commands.setContent("Hello");
-    seedEditor.destroy();
-    let deliverSeed!: (state: Uint8Array) => void;
-    const seed = new Promise<Uint8Array>((resolve) => {
-      deliverSeed = resolve;
-    });
-    const requestInitialSeed = vi.fn(() => seed);
-    const surface = () =>
-      container.querySelector<HTMLElement>(".an-rich-md-wrapper");
-    const settle = () =>
-      act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 50));
+  it.each(["the server's seed", "a collaborator's copy"])(
+    "keeps the fallback on screen until %s arrives",
+    async (source) => {
+      const ydoc = new Y.Doc();
+      const filledDoc = new Y.Doc();
+      const filledEditor = new CoreEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: filledDoc,
+        }),
       });
-    try {
-      act(() =>
-        root.render(
-          <SharedRichEditor
-            value="Hello"
-            onChange={() => undefined}
-            ydoc={ydoc}
-            collabSynced
-            requestInitialSeed={requestInitialSeed}
-            seedFallback={<p data-testid="fallback">Hello</p>}
-            dragHandle={false}
-          />,
-        ),
-      );
-      expect(container.querySelector("[data-testid=fallback]")).not.toBeNull();
-      await settle();
-      expect(requestInitialSeed).toHaveBeenCalledOnce();
-      expect(container.querySelector("[data-testid=fallback]")).not.toBeNull();
-      expect(surface()?.style.display).toBe("none");
+      filledEditor.commands.setContent("Hello");
+      filledEditor.destroy();
+      const filled = Y.encodeStateAsUpdate(filledDoc);
+      let deliverSeed!: (state: Uint8Array) => void;
+      const seed = new Promise<Uint8Array>((resolve) => {
+        deliverSeed = resolve;
+      });
+      const requestInitialSeed = vi.fn(() => seed);
+      const fallback = () => container.querySelector("[data-testid=fallback]");
+      const surface = () =>
+        container.querySelector<HTMLElement>(".an-rich-md-wrapper");
+      const settle = () =>
+        act(async () => {
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        });
+      const renderWith = (liveDoc: Y.Doc | null) =>
+        act(() =>
+          root.render(
+            <SharedRichEditor
+              value="Hello"
+              onChange={() => undefined}
+              ydoc={liveDoc}
+              collabSynced
+              requestInitialSeed={requestInitialSeed}
+              seedFallback={<p data-testid="fallback">Hello</p>}
+              dragHandle={false}
+            />,
+          ),
+        );
+      try {
+        renderWith(null);
+        await settle();
+        expect(fallback()).toBeNull();
+        expect(surface()?.textContent).toContain("Hello");
 
-      deliverSeed(Y.encodeStateAsUpdate(seedDoc));
-      await settle();
-      expect(container.querySelector("[data-testid=fallback]")).toBeNull();
-      expect(surface()?.style.display).toBe("");
-      expect(surface()?.textContent).toContain("Hello");
-    } finally {
-      seedDoc.destroy();
-      ydoc.destroy();
-    }
-  });
+        renderWith(ydoc);
+        expect(fallback()).not.toBeNull();
+        await settle();
+        expect(requestInitialSeed).toHaveBeenCalledOnce();
+        expect(fallback()).not.toBeNull();
+        expect(surface()?.style.display).toBe("none");
+
+        if (source === "the server's seed") deliverSeed(filled);
+        else act(() => Y.applyUpdate(ydoc, filled, "remote"));
+        await settle();
+        expect(fallback()).toBeNull();
+        expect(surface()?.style.display).toBe("");
+        expect(surface()?.textContent).toContain("Hello");
+      } finally {
+        filledDoc.destroy();
+        ydoc.destroy();
+      }
+    },
+  );
 
   it("reports a collaborator's text arriving through the live document", async () => {
     const ydoc = new Y.Doc();

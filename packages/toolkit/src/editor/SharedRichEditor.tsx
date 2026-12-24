@@ -2,7 +2,14 @@ import type { Extension, Node, Mark } from "@tiptap/core";
 import { Selection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import type { StarterKitOptions } from "@tiptap/starter-kit";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import type { Awareness } from "y-protocols/awareness";
 import type { Doc as YDoc } from "yjs";
 
@@ -252,6 +259,24 @@ export function SharedRichEditor({
   });
   guardsRef.current = collabState;
 
+  // Read from the current editor, not `useEditorState`: that keeps the previous
+  // editor's value after a swap until the new one has a transaction.
+  const subscribeToEditor = useCallback(
+    (notify: () => void) => {
+      editor?.on("transaction", notify);
+      return () => {
+        editor?.off("transaction", notify);
+      };
+    },
+    [editor],
+  );
+  const isEditorEmpty = () => editor?.isEmpty ?? true;
+  const editorIsEmpty = useSyncExternalStore(
+    subscribeToEditor,
+    isEditorEmpty,
+    isEditorEmpty,
+  );
+
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     // Flipping editability around a server seed is not a content change, so it
@@ -305,7 +330,7 @@ export function SharedRichEditor({
   }
 
   const showSeedFallback =
-    seedFallback != null && collabState.initialSeedPending && editor.isEmpty;
+    seedFallback != null && collabState.initialSeedPending && editorIsEmpty;
 
   const surface = (
     <div
