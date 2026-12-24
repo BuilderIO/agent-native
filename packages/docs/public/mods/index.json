@@ -208,6 +208,10 @@
         {
           "file": "002-variables.patch",
           "digest": "e96179af29e8d03bdf8dca924d78480bf48ea4f4c2131acfd1fc442ae7428974"
+        },
+        {
+          "file": "003-nearly-level-shapes.patch",
+          "digest": "a6c56862c7e0d19ac0d9b9f12f1eab78d58e98c7df88899a58f0f05a53865be5"
         }
       ]
     },
