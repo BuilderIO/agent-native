@@ -53,7 +53,6 @@ export const amplitude: GuideData = {
         note: "PostHog has a free version to run yourself, without support. It recommends its hosted service for most companies.",
         sources: [
           "https://amplitude.com/terms",
-          "https://github.com/PostHog/posthog#readme",
           "https://posthog.com/docs/self-host/open-source/disclaimer",
         ],
       },
