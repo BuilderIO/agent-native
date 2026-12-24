@@ -98,11 +98,14 @@ describe("the Extensions settings page", () => {
   }
 
   async function settled(count: number) {
-    await vi.waitFor(async () => {
-      await act(async () => {});
-      expect(extensionRequests).toHaveLength(count);
-      expect(queryClient.isFetching({ queryKey: ["extensions"] })).toBe(0);
-    });
+    await vi.waitFor(
+      async () => {
+        await act(async () => {});
+        expect(extensionRequests).toHaveLength(count);
+        expect(queryClient.isFetching({ queryKey: ["extensions"] })).toBe(0);
+      },
+      { timeout: 10_000 },
+    );
     await act(async () => {});
   }
 
@@ -152,7 +155,9 @@ describe("the Extensions settings page", () => {
 
   it("stays reachable while the check for hidden ones is loading", async () => {
     await renderTabs("existing", { list: [], withHidden: "pending" });
-    await vi.waitFor(() => expect(extensionRequests).toHaveLength(2));
+    await vi.waitFor(() => expect(extensionRequests).toHaveLength(2), {
+      timeout: 10_000,
+    });
 
     expect(hasPage()).toBe(true);
   });

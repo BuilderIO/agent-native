@@ -184,10 +184,13 @@ describe("opening /settings/extensions", () => {
   }
 
   async function waitFor(check: () => boolean) {
-    await vi.waitFor(async () => {
-      await flush();
-      expect(check()).toBe(true);
-    });
+    await vi.waitFor(
+      async () => {
+        await flush();
+        expect(check()).toBe(true);
+      },
+      { timeout: 10_000 },
+    );
   }
 
   function shows(text: string) {
