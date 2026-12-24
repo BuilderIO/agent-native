@@ -642,21 +642,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -921,7 +921,7 @@ export const gradeReasons: Partial<
     Finder: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
+          "All three manage your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -938,7 +938,7 @@ export const gradeReasons: Partial<
     RustyFiles: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
+          "All three manage your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -2444,21 +2444,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     TablePlus: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
