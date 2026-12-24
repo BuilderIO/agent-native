@@ -65,7 +65,7 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(3),
-        explanation: `${developmentRule} ${developmentLimits} We now require a complete release record covering at least six full months, so some unchanged apps lost their Development grade. The small charts show how often the public code changed. They don’t affect the grade.`,
+        explanation: `${developmentRule} ${developmentLimits} Until December 24, 2026, an app needed at least six full months of releases. Newer apps can now have this grade too, and the details say how short their record is. The small charts show how often the public code changed. They don’t affect the grade.`,
         sources: [
           ["Release months", evidence + "activity/releases.json"],
           ["Method and project mapping", evidence + "activity/README.md"],

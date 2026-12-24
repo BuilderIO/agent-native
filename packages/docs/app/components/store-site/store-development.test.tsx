@@ -22,10 +22,29 @@ function required(name: string) {
 }
 
 // oracle-change: Development grades now count months with a public release instead of weeks with commits.
-// oracle-change: Require six months and complete coverage, including months with no releases.
-it("grades only six or more fully checked months", () => {
+// oracle-change: Require complete coverage, including months with no releases. Short records need proof of updates instead of six months.
+it("grades fully checked months, and short records only with proof of updates", () => {
   expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
   expect(releaseScore({ counted: 5, released: 5 })).toBeNull();
+  const short = { first: "2026-08-02", counted: 3, released: 3 };
+  const updates = ["2026-08-04", "2026-08-18"];
+  expect(releaseScore({ ...short, updates })).toBe(100);
+  expect(releaseScore({ ...short, released: 1, updates })).toBeCloseTo(33.3, 1);
+  expect(
+    releaseScore({ ...short, released: 2, unknown: 1, updates }),
+  ).toBeNull();
+  // One update, two updates 13 days apart, or the first release itself prove too little.
+  expect(releaseScore({ ...short, updates: ["2026-08-04"] })).toBeNull();
+  expect(
+    releaseScore({ ...short, updates: ["2026-08-04", "2026-08-17"] }),
+  ).toBeNull();
+  expect(
+    releaseScore({ ...short, updates: ["2026-08-02", "2026-08-18"] }),
+  ).toBeNull();
+  // No full month, no division by zero.
+  expect(
+    releaseScore({ ...short, counted: 0, released: 0, updates }),
+  ).toBeNull();
   expect(releaseScore({ counted: 6, released: 6 })).toBe(100);
   expect(releaseScore({ counted: 12, released: 0 })).toBe(0);
   expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
@@ -40,18 +59,25 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Adobe Acrobat").score).toBeNull();
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
   expect(required("Adobe Illustrator").score).toBe(75);
-  // oracle-change: Only dated app releases count, and the six-month minimum applies equally to new apps.
+  // oracle-change: Only dated app releases count, and one rule applies to every maker.
   expect(required("SVG-Edit").score).toBe(0);
   expect(required("drawDB").score).toBeCloseTo(8.3, 1);
   expect(required("Helio").status).toBe("No dated releases");
   expect(required("Arc").status).toBe("No longer available");
   expect(required("Cursor").status).toBe("No public record");
   expect(releaseSummary(required("Excalidraw"))).toBe("No dated releases");
-  expect(releaseSummary(required("GridCraft"))).toBe("New");
+  // oracle-change: A newer app with proof of updates has a grade, and its summary says how short the record is.
+  expect(releaseSummary(required("GridCraft"))).toBe(
+    "public releases in 1 of 1 full month, November 2026",
+  );
+  expect(releaseSummary(required("MaterialCraft"))).toBe("New");
   expect(releaseSummary(required("OpenPencil"))).toBe(
     "public releases in 7 of its 9 full months, March to November 2026",
   );
-  expect(releaseSummary(required("GenOffice Sheets"))).toBe("New");
+  // oracle-change: Three full months with proof of updates earn a grade now.
+  expect(releaseSummary(required("GenOffice Sheets"))).toBe(
+    "public releases in 3 of 3 full months, September to November 2026",
+  );
   expect(releaseSummary(required("LibreOffice Calc"))).toBe(
     "public releases in 11 of the last 12 months",
   );
@@ -63,9 +89,19 @@ it("grades originals and alternatives by the same rule, under either name", () =
   );
 });
 
-it("marks only products with fewer than six months of releases as new", () => {
+it("says when an app with a short record came out", () => {
+  // oracle-change: The line gives the full date and says how short the record is.
   expect(newSince(required("GridCraft"))).toBe(
-    "New: first released October 2026",
+    "First released on October 8, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
+  );
+  expect(newSince(required("Compositor"))).toBe(
+    "First released on September 16, 2026. It had public updates in both of its full months so far. This grade counts toward Overall after six full months.",
+  );
+  expect(newSince(required("GenOffice Sheets"))).toBe(
+    "First released on August 2, 2026. It had public updates in all 3 of its full months so far. This grade counts toward Overall after six full months.",
+  );
+  expect(newSince(required("MaterialCraft"))).toBe(
+    "First released on November 3, 2026. It has no full month on record yet.",
   );
   expect(newSince(required("Open Slide"))).toBeUndefined();
   expect(newSince(required("Univer Sheets"))).toBeUndefined();
@@ -149,7 +185,10 @@ it("puts the grades and the charts in Markdown", () => {
     "A (100) · a public release in each of the last 12 months",
   );
   expect(text).toContain("Microsoft Excel · Couldn’t check");
-  expect(text).toContain("New: first released October 2026");
+  // oracle-change: GridCraft has a grade now, with its first release and its short record beside it.
+  expect(text).toContain(
+    "A (100) · public releases in 1 of 1 full month, November 2026 · First released on October 8, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
+  );
   expect(text).toMatch(
     /\[GridCraft\]\(https:\/\/github\.com\S+\): Oct [\d,]+, Nov/,
   );

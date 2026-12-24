@@ -4,7 +4,11 @@ import {
   minimumVisibleReports,
   type FeedbackGap,
 } from "./store-community-data";
-import { development, releaseGradeNotes } from "./store-development";
+import {
+  development,
+  releaseGradeNotes,
+  tooEarlyForOverall,
+} from "./store-development";
 import {
   borderline,
   gradeStatusLabel,
@@ -158,10 +162,13 @@ function overallGrade(
   weights: Weights,
   {
     compares,
+    early,
     own,
     testing,
   }: {
     compares: boolean;
+    /** Its Development grade covers too few months to count yet. */
+    early?: boolean;
     /** One of our own apps. */
     own?: boolean;
     /**
@@ -179,15 +186,17 @@ function overallGrade(
       values[i] == null &&
       (i !== 1 || compares),
   );
+  const counts = (value: number | null, i: number) =>
+    value !== null && !(early && benchmarkFields[i] === "Development");
   const used = values.map((value, i) =>
-    value === null ? 0 : (weights[i] ?? 0),
+    counts(value, i) ? (weights[i] ?? 0) : 0,
   );
   const sum = used.reduce((a, b) => a + b, 0);
   const parts = values.map((value, i) =>
     sum ? ((value ?? 0) * (used[i] ?? 0)) / sum : 0,
   );
   const counted = values.filter(
-    (value, i) => value != null && weights[i] !== undefined,
+    (value, i) => counts(value, i) && weights[i] !== undefined,
   ).length;
   const complete = missing.length === 0 && counted >= 2;
   const hold: Hold | undefined = complete
@@ -210,6 +219,7 @@ function overallGrade(
 
 export function fitScore(row: RankedApp, weights: Weights) {
   const project = development(row.app);
+  const early = tooEarlyForOverall(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
   const compatibility = compares ? row.compatibility : undefined;
   const total = row.supported + row.partial + row.missing + row.unknown;
@@ -226,7 +236,8 @@ export function fitScore(row: RankedApp, weights: Weights) {
     ...row,
     compatibility,
     values,
-    ...overallGrade(values, weights, { ...row, compares }),
+    ...overallGrade(values, weights, { ...row, compares, early }),
+    early,
     project,
     total,
     compares,
@@ -336,6 +347,8 @@ export type GradeValue = {
   fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
+  /** Shown, but too short a record to count toward Overall yet. */
+  early?: boolean | undefined;
   /** A score without every grade that counts, so it can still change. */
   soFar?: boolean | undefined;
   /** Held back until its file test is finished. */
@@ -433,8 +446,10 @@ export function originalValues(
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
+  const early = scores?.name ? tooEarlyForOverall(scores.name) : false;
   const result = overallGrade(values, weights, {
     compares: scores?.compares ?? true,
+    early,
   });
   return explain(
     {
@@ -464,7 +479,7 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
-        { value: values[3], gone },
+        { value: values[3], gone, early },
       ],
     },
     scores?.reasons,
@@ -504,7 +519,7 @@ export function appValues(
           count: result?.feedbackCount,
           sourceNote: result?.feedbackSource,
         },
-        { value: project },
+        { value: project, early: result?.early },
       ],
     },
     result?.reasons,
@@ -543,7 +558,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "Too few apps have a speed grade to count it."
       : undefined,
-    `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features grade to get a score. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -708,7 +723,10 @@ const gradeDetails = (
     if (item.value == null) return [];
     const counted = gradeColumns.filter(
       (label, at) =>
-        at > 0 && cells[at - 1]?.value != null && !left.includes(label),
+        at > 0 &&
+        cells[at - 1]?.value != null &&
+        !cells[at - 1]?.early &&
+        !left.includes(label),
     );
     return [
       // The reasons after this say why the other grades are missing.
