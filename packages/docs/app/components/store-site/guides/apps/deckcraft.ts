@@ -173,7 +173,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "Can I copy and paste text, pictures and shapes in DeckCraft?",
-      body: "Text should, if you use Ctrl+V or Cmd+V. In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. If that happens, press Undo. **Pictures are less certain**: a report of copied images not arriving, on several systems, is still open, so use the Picture button on the Home tab if yours doesn’t. Slides and shapes can’t be copied between two DeckCraft windows. We haven’t tested pasting from other apps ourselves.",
+      body: "Text should paste, if you use Ctrl+V or Cmd+V. In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. If that happens, press Undo. **Pictures are less certain**: a report of copied images not arriving, on several systems, is still open, so use the Picture button on the Home tab if yours doesn’t. Slides and shapes can’t be copied between two DeckCraft windows. We haven’t tested pasting from other apps ourselves.",
       images: [
         {
           label: "PowerPoint’s Home tab",

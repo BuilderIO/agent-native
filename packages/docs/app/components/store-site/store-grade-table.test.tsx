@@ -1357,7 +1357,7 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

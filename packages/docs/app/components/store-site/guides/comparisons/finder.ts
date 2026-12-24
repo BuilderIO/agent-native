@@ -63,7 +63,7 @@ export const finder: GuideData = {
         id: "compare-two-folders",
         name: "Compare two folders",
         values: ["missing", "mod"],
-        note: "RustyFiles: Compare folders.",
+        note: "RustyFiles needs the Compare folders mod for this.",
         sources: [
           "",
           "https://www.agent-native.com/apps/mods/rustyfiles-compare-folders/",
@@ -120,7 +120,7 @@ export const finder: GuideData = {
         id: "rename-many-files-at-once",
         name: "Rename many files at once",
         values: ["verified", "verified"],
-        note: "RustyFiles: and it warns you about clashes.",
+        note: "RustyFiles: It warns you about clashes.",
         sources: [
           "https://support.apple.com/guide/mac-help/mchlp1144/mac",
           "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/macos/Sources/RustyFiles/BulkRename.swift",
