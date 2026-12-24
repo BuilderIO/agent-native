@@ -1139,7 +1139,7 @@ const jaJP = {
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
     download: "macOS版をダウンロード",
     apps: "アプリ",
-    intro: "無料のオープンソースアプリを探しましょう。",
+    intro: "どの部分もカスタマイズできる、無料のオープンソースアプリを見つけましょう。",
     search: "アプリを検索",
     results: "検索結果",
     more: "その他のアプリ",
@@ -1741,7 +1741,7 @@ const jaJP = {
   common: {
     copied: "コピーされました",
     copyFailed: "コピーできませんでした",
-    copyCommand: "コピーコマンド",
+    copyCommand: "コマンドをコピー",
     copyCode: "コードをコピーする",
     tryIt: "試す",
     customizeIt: "カスタマイズ",
