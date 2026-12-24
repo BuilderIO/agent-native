@@ -44,14 +44,14 @@ export const vectorcraft: AppGuide = {
     ],
     bad: [
       "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
-      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about two-thirds ready for professional work.",
+      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work.",
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
   body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and pen strokes that don’t register.",
   result:
     "We traced a butterfly photo in VectorCraft 0.25.3 and changed the color of one patch on its wing.",
-  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",
+  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",
   comparison: "Features",
   notes: {
     "open-ai-files":

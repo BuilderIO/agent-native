@@ -228,7 +228,7 @@ export const rustyfiles: AppGuide = {
   questions: [
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
@@ -317,7 +317,7 @@ export const rustyfiles: AppGuide = {
       "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
       "**The Mac app is still in beta.** It needs macOS 26 or later.",
       "**Keep Finder handy for AirDrop.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, we saw AirDrop under Send with Ferry when we right-clicked a file. We didn’t send one.",
-      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com or its GitHub page. Check Apps & Mods (called Store in older versions) for updates.",
+      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Check Apps & Mods (called Store in older versions) for updates.",
     ],
   },
 };

@@ -15,7 +15,7 @@ export const zed: AppGuide = {
     "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. You don’t need an account to edit.",
   verdict: {
     intro:
-      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files.** How much of your VS Code or Cursor setup can you bring along?",
+      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files.** How much of your setup from VS Code or Cursor, now called Grok Build, can you bring along?",
     good: [
       "**Eight languages have debuggers built in.** Zed’s list includes Python and TypeScript. We stepped through the same program in Zed and VS Code on a Mac.",
       "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. Zed doesn’t charge to connect them, though your provider may. One setting hides the AI tools.",

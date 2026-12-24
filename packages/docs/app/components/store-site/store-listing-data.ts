@@ -394,7 +394,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   zed: {
     alternative: "Cursor",
     overview:
-      "Zed is a free, open-source alternative to Cursor for writing code in a fast, native editor. Built in Rust with GPU-accelerated rendering, it opens in its own window without touching your personal Zed settings.",
+      "Zed is a free, open-source alternative to Cursor, now called Grok Build, for writing code in a fast, native editor. Built in Rust with GPU-accelerated rendering, it opens in its own window without touching your personal Zed settings.",
     features: [
       "Edit code across files in multi-buffer views",
       "Use integrated Git and terminal support",

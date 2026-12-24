@@ -79,7 +79,7 @@ export const cursorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I use Claude or GPT in Cursor’s agent on the Plus plan?",
-          a: "No. On new individual plans, Cursor’s agent offers only Grok’s own models with Free and Plus. Third-party models start on the $30 monthly Premium plan and use prepaid credit at the provider’s API rates. Older Cursor plans keep their terms.",
+          a: "No. On new individual plans, Cursor’s agent offers only Grok Build’s own models with Free and Plus. Third-party models start on the $30 monthly Premium plan and use prepaid credit at the provider’s API rates. Older Cursor plans keep their terms.",
           sources: [
             [
               "Cursor’s models and pricing",
