@@ -152,7 +152,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I present from Excalidraw?",
-            a: "Yes, with Plus, which turns parts of your drawing into slides. It costs $6 a month per person, billed yearly. On the free version, share your screen and zoom in as you talk.",
+            a: "Yes, with Plus, which turns parts of your drawing into slides. It costs $6 a month per person, billed yearly. On the free version, share your screen and zoom in as you talk. In the Agent-Native version, the Present frames mod lets you step through frames.",
             sources: [
               ["Excalidraw’s plans", "https://plus.excalidraw.com/pricing"],
             ],

@@ -356,7 +356,7 @@ export const zed: AppGuide = {
     ],
     [
       "Is Cursor the same as Grok Build now?",
-      "**Yes.** Cursor became Grok Build in November 2026. Older Cursor plans keep their terms. On new individual plans, Premium ($30 a month) adds cloud agents. You can also pay extra to use third-party models in Cursor’s agent.",
+      "**Yes.** Cursor became Grok Build in November 2026. Older Cursor plans keep their terms. On new individual plans, Premium ($30 a month) adds cloud agents. Premium also lets you use third-party models in Cursor’s agent, with usage charged on top.",
       "Plans for Grok Build",
       "https://grok.com/pricing",
     ],

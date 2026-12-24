@@ -151,7 +151,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
+          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model below them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
           "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",

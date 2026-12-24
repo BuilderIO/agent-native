@@ -167,7 +167,7 @@ export const miro: GuideData = {
         id: "present",
         name: "Present step by step",
         values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s presentations need Plus. Miro has slides.",
+        note: "Excalidraw’s presentations need Plus. In the Agent-Native version, the Present frames mod lets you step through frames. Miro has slides.",
         sources: [
           "https://miro.com/pricing/",
           "https://plus.excalidraw.com/pricing",
