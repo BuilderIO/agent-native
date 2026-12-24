@@ -93,7 +93,7 @@ export const materialcraft: AppGuide = {
     "sbs-projects":
       "We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. MaterialCraft’s makers don’t promise you can take every change back, so keep the original and work on a copy.",
     "adjust-in-painter":
-      "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app. Its web edition only displays them.",
+      "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
       "With MaterialCraft’s command-line tool on a Mac, 163 of 180 library items worked at 1024 pixels. The other 17 didn't.",
     "svg-artwork":

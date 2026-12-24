@@ -12,7 +12,7 @@ export const photocraft: AppGuide = {
     "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them. What happens to your layered files if you cancel Photoshop?",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while our editing examples come from the Mac app.",
+      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
     good: [
       "**You can share PSDs with people who use Photoshop.** Photoshop reopened all 26 small sample PSDs we saved in PhotoCraft’s Mac app. On a poster we edited in the Mac app, a teammate could still change the text in Photoshop. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",

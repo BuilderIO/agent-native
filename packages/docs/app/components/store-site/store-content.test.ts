@@ -22,6 +22,7 @@ import { hostApp, installCommand } from "./store-mod-hosts";
 import {
   featuredMods,
   illustratedMods,
+  isReleasedMod,
   mods,
   modIcon,
   modImage,
@@ -229,7 +230,13 @@ it("keeps download selections routable and rejects retired offers", () => {
     expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
     expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
   }
-  for (const mod of mods.filter((entry) => !retired.includes(entry))) {
+  for (const mod of mods.filter((entry) => !isReleasedMod(entry))) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+    expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
+  }
+  for (const mod of mods.filter(
+    (entry) => !retired.includes(entry) && isReleasedMod(entry),
+  )) {
     const target = storeDestination({ type: "mod", id: mod.id });
     if (!target) throw new Error(`Missing download destination for ${mod.id}`);
     expect(target.mod?.id).toBe(mod.id);

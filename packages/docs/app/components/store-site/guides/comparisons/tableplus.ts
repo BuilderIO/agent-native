@@ -62,7 +62,7 @@ export const tableplus: GuideData = {
       {
         id: "diagram-editing",
         name: "Change tables from the diagram",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "TablePlus can add tables, columns and links on the diagram. DBeaver keeps that for Enterprise and Ultimate.",
         sources: [
           "https://tableplus.com/docs/gui-tools/diagram",
@@ -83,7 +83,7 @@ export const tableplus: GuideData = {
       {
         id: "result-charts",
         name: "Turn a result into a chart",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "TablePlus draws line, bar and pie charts. DBeaver’s charts for query results start with its paid Lite edition.",
         sources: [
           "https://tableplus.com/docs/query-editor/working-with-query-results",
@@ -114,8 +114,8 @@ export const tableplus: GuideData = {
       {
         id: "nosql",
         name: "MongoDB and Redis",
-        values: ["verified", "missing"],
-        note: "DBeaver connects to them only in its paid editions.",
+        values: ["verified", "partial"],
+        note: "DBeaver connects to them in Lite and higher editions.",
         sources: [
           "https://tableplus.com/",
           "https://github.com/dbeaver/dbeaver#readme",
@@ -184,7 +184,7 @@ export const tableplus: GuideData = {
       {
         id: "scheduled-backups",
         name: "Back up on a schedule",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "DBeaver keeps its scheduler for Enterprise and Ultimate.",
         sources: [
           "https://tableplus.com/docs/gui-tools/schedule-tasks",
@@ -231,7 +231,7 @@ export const tableplus: GuideData = {
       {
         id: "compare-data",
         name: "Compare the data in two tables",
-        values: ["missing", "missing"],
+        values: ["missing", "partial"],
         note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
         sources: [
           "https://github.com/TablePlus/TablePlus/issues/2213",
@@ -351,4 +351,6 @@ export const tableplus: GuideData = {
   ],
   takeaway:
     "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Stay with TablePlus** if you’ve already paid and it suits you. A one-time desktop license doesn’t expire. You only pay again if you want newer versions. Stay, too, if you use the iPhone app or rely on its dashboards.",
+  method:
+    "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
 };

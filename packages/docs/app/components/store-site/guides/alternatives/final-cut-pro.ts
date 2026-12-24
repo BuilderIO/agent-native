@@ -208,7 +208,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "worked on a handful of documentaries each year with it and it is only improving.",
-            source: "Linux app store, review 665850",
+            source: "Linux app store, January 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
           },
         ],
@@ -438,7 +438,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
-            source: "Linux app store, review 671083",
+            source: "Linux app store, April 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
           },
           {

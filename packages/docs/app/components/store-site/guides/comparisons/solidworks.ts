@@ -44,8 +44,8 @@ export const solidworks: GuideData = {
       {
         id: "product-renders",
         name: "Product renders",
-        values: ["missing", "verified", "partial"],
-        note: "SOLIDWORKS lists photorealistic rendering with Professional and Premium. SolidCraft documents a built-in Render workspace. FreeCAD’s Render add-on needs a separate rendering program.",
+        values: ["partial", "verified", "partial"],
+        note: "SOLIDWORKS lists photorealistic rendering with Professional and Premium, not with Standard. SolidCraft documents a built-in Render workspace. FreeCAD’s Render add-on needs a separate rendering program.",
         sources: [
           "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/render-workspace.md",
@@ -232,7 +232,7 @@ export const solidworks: GuideData = {
     ],
   },
   gridIntro:
-    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. We graded SOLIDWORKS on its Standard plan, so product renders, which need a higher plan, count as unavailable.",
+    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. We graded SOLIDWORKS on its Standard plan. Product renders need Professional or Premium, so they count for half a point.",
   feedback: [
     {
       name: "SOLIDWORKS",

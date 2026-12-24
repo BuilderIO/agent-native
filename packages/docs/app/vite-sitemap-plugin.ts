@@ -70,6 +70,7 @@ import {
   gradesMarkdown,
   gradeText,
   inTest,
+  missingFileNote,
   notCountedText,
   overallValue,
   rankApps,
@@ -838,7 +839,7 @@ function benchmarkPages() {
   const result = rankApps(benchmarkRows().map(guideScore));
   const unranked = [
     unrankedNote(result),
-    ...choices.notRanked.map(({ why }) => why),
+    ...[...choices.notRanked, ...choices.waitingForFiles].map(({ why }) => why),
   ]
     .filter(Boolean)
     .join(" ");
@@ -888,6 +889,8 @@ function benchmarkPages() {
         ...fileNotes(
           [...result.ranked, ...result.testing].map((row) => appValues(row)),
         ).flatMap((note) => [note, ""]),
+        missingFileNote,
+        "",
         ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",

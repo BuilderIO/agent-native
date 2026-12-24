@@ -1,5 +1,5 @@
 import { IconArrowDown } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
@@ -214,10 +214,25 @@ export function GradeTable({
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
+// Below 360px there is no room beside it, so the app column scrolls along.
 const first =
-  "sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
+  "min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
+
+/** Wraps between words only. Browsers would also break “$9.99/mo” after the slash. */
+function Price({ label }: { label: string }) {
+  return (
+    <span>
+      {label.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="whitespace-nowrap">{word}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
 function Row({
   product,
@@ -233,7 +248,7 @@ function Row({
   const custom = options[listed]?.level;
   const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
   const extras = [
-    [price?.label, "#prices"],
+    [price && <Price label={price.label} />, "#prices"],
     [custom && copy.levels[custom], "#customization"],
   ] as const;
   return (
@@ -251,7 +266,7 @@ function Row({
             <IconArrowDown
               size={15}
               aria-hidden
-              className="-ms-1.5 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+              className="-ms-1.5 shrink-0 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
             />
           </a>
         ) : (

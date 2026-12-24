@@ -231,6 +231,11 @@ export const gradeReasons: Partial<
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
         status: "Not tested",
       },
+      Overall: {
+        sentence:
+          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
@@ -626,16 +631,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
-      Features: {
-        sentence:
-          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "dbdiagram.io has no overall grade yet because its features grade is missing.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -959,8 +954,8 @@ export const gradeReasons: Partial<
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -2703,8 +2698,8 @@ export const gradeReasons: Partial<
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -3036,16 +3031,6 @@ export const gradeReasons: Partial<
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
-      Features: {
-        sentence:
-          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "dbdiagram.io has no overall grade yet because its features grade is missing.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -3710,6 +3695,11 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {

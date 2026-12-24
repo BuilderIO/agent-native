@@ -169,8 +169,11 @@ it("hides the still only while a playing clip covers it", () => {
       disconnect() {}
     },
   );
-  vi.stubGlobal("matchMedia", () =>
-    Object.assign(new EventTarget(), { matches: false }),
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", (query: string) =>
+    query.includes("reduced-motion")
+      ? motion
+      : Object.assign(new EventTarget(), { matches: false }),
   );
   const media = HTMLMediaElement.prototype;
   vi.spyOn(media, "pause").mockReturnValue();
@@ -190,7 +193,10 @@ it("hides the still only while a playing clip covers it", () => {
     },
   });
   video.setAttribute("src", "blob:clip");
-  const hidden = () => still.classList.contains("opacity-0");
+  // oracle-change: The still now hides only while its video is marked as playing.
+  const hidden = () =>
+    still.classList.contains("group-has-data-playing/clip:opacity-0") &&
+    video.hasAttribute("data-playing");
   const play = () => {
     fireEvent.playing(video);
     expect(hidden()).toBe(false);
@@ -203,5 +209,10 @@ it("hides the still only while a playing clip covers it", () => {
   play();
   // The player empties the video when the clip fails to load.
   fireEvent.emptied(video);
+  expect(hidden()).toBe(false);
+  play();
+  // The still is back at once, before the video reports its pause.
+  motion.matches = true;
+  motion.dispatchEvent(new Event("change"));
   expect(hidden()).toBe(false);
 });

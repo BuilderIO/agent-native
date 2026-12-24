@@ -100,6 +100,27 @@ const cells = (view: ReturnType<typeof render>, name: string) => {
     .map((cell) => cell.textContent);
 };
 
+it("wraps a price between words only", () => {
+  const view = render(
+    <GradeTable
+      products={["Adobe Illustrator", "DataGrip"].map((name) =>
+        originalGrades(name, name, "", undefined, "reports"),
+      )}
+    />,
+  );
+  const words = (name: string) => {
+    const line = view.getByRole("rowheader", { name }).closest("tr");
+    const price = line?.querySelector('a[href="#prices"]');
+    const parts = [...(price?.querySelectorAll(".whitespace-nowrap") ?? [])];
+    expect(price?.textContent).toBe(
+      parts.map((part) => part.textContent).join(" "),
+    );
+    return parts.map((part) => part.textContent);
+  };
+  expect(words("Adobe Illustrator")).toEqual(["$22.99/mo"]);
+  expect(words("DataGrip")).toEqual(["Free", "for", "non-commercial", "use"]);
+});
+
 it("gives a letter only to a product graded in every category that counts", () => {
   // oracle-change: A page shows an unfinished score too, so “complete” now says who gets a letter.
   expect(guideScore(full).complete).toBe(true);
@@ -1357,7 +1378,7 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

@@ -75,20 +75,22 @@ export function StoreVideo({
       }
     };
   }, [src]);
+  // The player drops data-playing before React hears of the pause, so the
+  // still depends on both and is back in the frame the video disappears.
   const image = (
     <img
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
       decoding="async"
-      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${covered ? "opacity-0" : ""}`}
+      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (
     <span
       style={{ aspectRatio: width / height }}
-      className="relative block w-full rounded-[inherit]"
+      className="group/clip relative block w-full rounded-[inherit]"
     >
       {zoom ? (
         <a

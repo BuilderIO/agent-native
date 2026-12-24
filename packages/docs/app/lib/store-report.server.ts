@@ -234,7 +234,7 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",
-      note: "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test.",
+      note: "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
     };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))

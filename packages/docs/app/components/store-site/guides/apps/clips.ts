@@ -41,7 +41,7 @@ export const clips: AppGuide = {
   body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
-  snag: "We couldn’t find a Clips phone app to install. Its release notes describe camera recording on the mobile website. If you need to record your phone’s screen, stay with Loom.",
+  snag: "We couldn’t find a Clips phone app to install. Its release notes describe recording camera videos in an Agent-Native phone app. If you need to record your phone’s screen, stay with Loom.",
   comparison: "Features",
   tradeoff:
     "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features. Loom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
@@ -96,7 +96,7 @@ export const clips: AppGuide = {
     ],
     [
       "Can people watch without an account?",
-      "**Yes, if you set the video to anyone with the link.** Check the Share panel before sending. You can add a password or limit access to your team.",
+      "**Yes.** New recordings are public by default unless an admin changes the setting. Check the Share panel before sending. You can add a password or limit access to your team.",
       "Sharing in Clips",
       "https://www.agent-native.com/docs/template-clips-features#share",
     ],

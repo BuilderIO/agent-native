@@ -821,6 +821,8 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
 }
 
 export const inTest = "Waiting for a file grade";
+export const missingFileNote =
+  "Under Compatibility, “Can’t test yet” and “Not tested” mean we don’t have a file result to show for that app. Its page explains why.";
 export function gradeText({
   reason,
   value,

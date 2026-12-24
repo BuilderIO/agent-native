@@ -7,7 +7,7 @@ export type ModExample = {
   example: string;
   sample?: string;
   language?: "typescript" | "json" | "latex";
-  /** The steps mention the sample, so translated pages show it too. */
+  /** The steps mention the sample, so every page shows it below them. */
   sampleInSteps?: true;
 };
 
@@ -186,7 +186,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose View → Zoom 100% and watch one petal edge. If it looks soft in only one of the shots, the label tells you which one. The Candidate here is a copy of LC01249 with Exposure at +0.55. Judge the edge by its detail, because the shots may also differ in brightness.",
+      "Choose View → Zoom 100% and watch one rocky edge. If it looks soft in only one of the shots, the label tells you which one. The Select here is a black-and-white copy of the same photo. Judge the edge by its detail, because the shots also differ in color.",
   },
   "lightcraft-focus-peaking": {
     intro:
@@ -277,7 +277,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The list shows six of the seven regions, and Next takes you to the last one. Click “Light halo · 906 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
+      "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
   },
   "photocraft-darkroom": {
     intro:
@@ -305,7 +305,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
     heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If the face turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back some of the leaves. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
   },
   "squoosh-limit-size": {
     intro:
@@ -375,7 +375,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
     heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The 72 px gap needs to lose 48 px. Select the two tiles to its right and lower X by 48, taking the row from 600 to 552 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+      "The 48 px gap needs to lose 24 px. Select the two badges to its right and lower X by 24, taking the row from 912 to 888 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
   },
   "vectorcraft-flag-fractional-edges": {
     intro:
@@ -417,10 +417,13 @@ export function modExample(id: Mod["id"], locale: string) {
   return locale === "en-US" ? examples[id] : undefined;
 }
 
-/** Translated pages have no English exercise, only the sample that their steps need. */
-export function stepsSample(id: Mod["id"], locale: string) {
+/** The sample that belongs to the steps, on English and translated pages alike. */
+export function stepsSample(id: Mod["id"]) {
   const example = examples[id];
-  return locale !== "en-US" && example?.sampleInSteps
-    ? example.sample
-    : undefined;
+  return example?.sampleInSteps ? example.sample : undefined;
+}
+
+/** The sample that belongs to the English exercise. */
+export function exerciseSample({ sample, sampleInSteps }: ModExample) {
+  return sampleInSteps ? undefined : sample;
 }

@@ -214,15 +214,15 @@ const jaJP = {
         alt: "Population standard deviation というタイトルの暗い Excalidraw のボードで、点数についての青い問いの下に、シグマを求める平方根の式が大きく組まれています。",
       },
       "squoosh-crop-freely": {
-        task: "レッサーパンダの写真を顔に合わせて切り抜く",
+        task: "山の写真を尾根に合わせて切り抜く",
         workflow:
-          "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして顔に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 1024 × 896 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。Reset を使うと、再び写真全体が選択されます。",
-        alt: "レッサーパンダの写真の顔の周りに、グリッド付きの切り抜き枠があります。下には 1024 × 896 px というサイズと、Reset、Cancel、Apply のボタンがあります。",
+          "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして尾根に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 640 × 440 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。写真全体に戻すには、もう一度 Crop をクリックし、続けて Reset、Apply の順にクリックします。",
+        alt: "Squoosh で尾根の一部に切り抜かれた山の写真。Edit パネルの Crop の横に 640 × 440 と表示されています。",
       },
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
-          "Select and Mask の View Mode で Check fringes にチェックを入れます。このカメラの切り抜きでは「4 light · 3 dark halo regions」と表示されます。「Dark halo · 1426 px」をクリックすると、明るいマット上でその縁がズーム表示され、該当部分はマゼンタに色づきます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
+          "Select and Mask の View Mode で Check fringes にチェックを入れます。この海岸の切り抜きでは「24 light · 0 dark halo regions」と表示されます。一覧で「Light halo · 1140 px」をクリックすると、その縁がズーム表示されます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
         alt: "PhotoCraft の Select and Mask で Check fringes をオンにした画面です。暗いマット上にカメラの切り抜きがあり、ハローの領域がシアンとマゼンタの枠で囲まれ、領域の一覧が表示されています。",
       },
       "lightcraft-focus-peaking": {
@@ -232,15 +232,15 @@ const jaJP = {
         alt: "厚い雲に覆われたティトン山脈のモノクロ写真で、山頂、尾根、雲の縁、川に沿って細いアンバー色のマークが付いています。",
       },
       "lightcraft-blink-compare": {
-        task: "花の写真の 2 つのバージョンを切り替えて見比べる",
+        task: "山の写真の 2 つのバージョンを切り替えて見比べる",
         workflow:
-          "2 枚の写真を選択した状態で View → Compare を選び、続けて View → Before/After → Blink Compare を選びます。2 枚が同じ位置で交互に入れ替わり、表示中の写真の名前がラベルに出ます。この例では「Candidate · LC01249.JPG」です。花びらと茎にずれがないか注意して見ます。Esc を押すと左右に並べた表示に戻ります。点滅表示でレーティングや編集内容が変わることはありません。",
+          "2 枚の写真を選択した状態で View → Compare を選び、続けて View → Before/After → Blink Compare を選びます。2 枚が同じ位置で交互に入れ替わり、表示中の写真の名前がラベルに出ます。この例では「Candidate · Matterhorn.png」です。稜線と雲にずれがないか注意して見ます。Esc を押すと左右に並べた表示に戻ります。点滅表示でレーティングや編集内容が変わることはありません。",
         alt: "LightCraft の 1 つの画面に紫の花の写真が 1 枚表示され、Candidate · LC01249.JPG というラベルが付いています。下のフィルムストリップには、その写真の 2 つのバージョンが並んでいます。",
       },
       "vectorcraft-compare-gaps": {
-        task: "1 列の中で間隔がずれたタイルを見つける",
+        task: "1 列の中で間隔がずれたバッジを見つける",
         workflow:
-          "6 枚のタイルをすべて選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 72 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
+          "中央の列にある 6 個のバッジを選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 48 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
         alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 72 px, typical 24 px というラベルの付いたオレンジの帯があります。",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -461,9 +461,9 @@ const jaJP = {
         alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
       },
       "squoosh-limit-size": {
-        task: "JPEG を 200 KB の制限に圧縮する",
+        task: "JPEG を 50 KB の制限に圧縮する",
         workflow:
-          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+          "MozJPEG を選び、Limit size に 50 KB と入力して Fit をクリックします。境界線を花びらの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
         alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
       },
       "univer-compare-sheets": {
@@ -810,6 +810,219 @@ const jaJP = {
         "埋め込みテキストと新しいスキャン結果を比較し、置き換える範囲を選べます。",
       "hyperframes-linked-narration":
         "別テイクを試聴し、字幕と音声をまとめて差し替えられます。",
+      "appflowy-export-markdown":
+        "AppFlowy のページやスペースを、見出し、チェックリスト、表、コードを保持したまま Markdown にエクスポートできます。",
+      "excalidraw-paste-table":
+        "コピーしたスプレッドシートのセルを貼り付けるだけで、編集可能なホワイトボードの表に変換できます。",
+      "univer-compare-sheets":
+        "見積もりの 2 つのバージョンを比べて、どの価格が変わったかを正確に確認できます。",
+      "univer-formula-auditor":
+        "数式を 1 ステップずつたどり、使用しているセルと影響を受けるセルをハイライトできます。",
+      "univer-match-names":
+        "2 つのリスト間で「Acme, Inc.」と「ACME Incorporated」を対応付け、曖昧な一致は確認用に残すことができます。",
+      "univer-split-rows":
+        "カンマ区切りのゲストリストを 1 人につき 1 行に変換し、イベントの詳細も各行にコピーできます。",
+      "univer-unpivot-columns":
+        "12 か月分の列を、日付と売上のすっきりした一覧に変換できます。各顧客との対応もそのまま残ります。",
+      "excalidraw-tidy-diagram":
+        "絡まったフローチャートを、矢印をつないだまま、読みやすい行に整えられます。",
+      "excalidraw-slides":
+        "矢印キーでフレーム間を移動し、Esc でキャンバスに戻ることができます。",
+      "appflowy-assistant": "ページ上の選択したテキストについて質問できます。",
+      "excalidraw-agent-mentions":
+        "図の中で @Claude や @ChatGPT をメンションできます。",
+      "excalidraw-export-grid":
+        "間取り図を PNG として保存するとき、方眼紙を背景に残すことができます。",
+      "excalidraw-highlight-words":
+        "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
+      "excalidraw-insert-equation":
+        "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "rustyfiles-compare-folders":
+        "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
+      "univer-agent-mentions":
+        "セルのコメントで @Claude や @ChatGPT をメンションし、同じスレッドで返信できます。",
+      "appflowy-agent-mentions":
+        "コメントで、ノートや選択したテキストについて @Claude や @ChatGPT に質問できます。",
+      "excalidraw-select-branch":
+        "フローチャートの他の部分を崩さずに、判断の分岐全体を 1 回のドラッグで移動できます。",
+      "gridcraft-compare-sheets":
+        "2 つのシート間で、変更、追加、削除された値をハイライトできます。",
+      "gridcraft-unpivot-columns":
+        "月ごとの列を新しいシートの行に変換し、元のシートはそのまま保持できます。",
+      "hyperframes-copy-chapters":
+        "完成したチャプタータイトルとタイムスタンプの一覧を、動画の説明欄に直接貼り付けできます。",
+      "memos-carry-unfinished":
+        "メモの未完了タスクだけを引き継いだ、リンク付きの下書きを作成できます。",
+      "memos-split-headings":
+        "Markdown の見出しごとに、内容を確認してリンク付きのメモを作成できます。",
+      "univer-highlight-duplicates":
+        "重複した値や行を見つけ、整理したデータを新しいシートにコピーできます。",
+      "univer-quick-pivot":
+        "売上シートを 1 クリックで地域別・月別の合計に変換できます。",
+      "posthog-pin-baseline":
+        "ダッシュボードの数値を固定し、更新後にそれぞれがどの程度変化するか確認できます。",
+      "univer-keep-latest":
+        "各 ID の最新の行を保持し、古い行は参照用に保存できます。",
+      "design-check-tap-zones":
+        "小さすぎるタッチターゲットや重なっているタッチターゲットをハイライトできます。",
+      "design-stress-text": "デザインを変更せずに、ラベルを 35% 長くできます。",
+      "figcraft-simulate-colorblindness": "4つの色覚モードを比較します。",
+      "openpencil-merge-shades":
+        "アイコン一式の中から似た塗りや線を、各グループで最もよく使われている色合いにそろえます。",
+      "openpencil-simulate-colorblindness":
+        "塗りを1つも変えずに、グラフのどの赤い線と緑の線が区別できなくなるかを確認できます。",
+      "openslide-print-handouts":
+        "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
+      "pdfcraft-find-blanks":
+        "両面スキャンで空白と思われるページを確認し、選択したページだけを削除します。",
+      "figcraft-original-tabs": "デザインファイルごとにタブを開きます。",
+      "figcraft-agent-mentions":
+        "デザインのコメントで Claude や Codex をメンションします。",
+      "chrome-devtools-responsive-bar":
+        "ローカルページをビューポートの端からはみ出させている要素を見つけます。",
+      "figcraft-compare-gaps":
+        "カードの列の中で、1つだけ不揃いな間隔を見つけます。",
+      "figcraft-export-presets": "3つのPNGサイズを1ステップで",
+      "figcraft-merge-shades":
+        "選択範囲内の、ほぼ同じ6つのグレーを1つの塗りに統一します。",
+      "figcraft-stress-test-text":
+        "ラベルを35%伸ばして、デザインを翻訳したときにどのボタンが崩れるかを確認します。",
+      "figcraft-swatch-pinning":
+        "お気に入りのカラースウォッチをカラーピッカーに固定し、他のファイルでも再利用できます。",
+      "openpencil-agent-mentions":
+        "デザインのコメントで @Claude や @ChatGPT をメンションして、テキストやレイアウトを編集してもらいます。",
+      "openpencil-remap-fonts":
+        "ページを新しい書体に切り替え、見つからない Semibold を Medium に一括で置き換えます。",
+      "openpencil-spacing-guides":
+        "何かを動かす前に、料金カードの間隔をピクセル単位で測ります。",
+      "openpencil-stress-test-text":
+        "フレームのコピーで、アクセント記号付きの長めのラベルをプレビューし、翻訳前に文字切れを見つけます。",
+      "openslide-agent-mentions":
+        "スライドのコメントで @Claude や @ChatGPT をメンションして、選択したテキストや領域への提案をもらいます。",
+      "openslide-loop-slides":
+        "製品デモをブースの画面で繰り返し再生します。冒頭のスライドは1回だけ再生されます。",
+      "openslide-skip-slides":
+        "技術的なスライドを資料から削除せずに、講演の短縮版を発表できます。",
+      "openslide-speaker-notes":
+        "発表前に、時間がかかりすぎるスライドを確認できます。",
+      "pdfcraft-agent-mentions":
+        "PDFのコメントで、条項について @Claude や @ChatGPT に質問します。",
+      "storybook-story-jump":
+        "トップバーから、ローカルの Storybook インデックスにある任意のストーリーへ直接移動します。",
+      "storybook-viewport-bar":
+        "ストーリーが選択した幅からはみ出していないか確認します。",
+      "comfyui-compare-workflows":
+        "Workflow を開いて、シード、ステップ、サンプラー、リンクを別のJSONファイルと比較します。",
+      "comfyui-trace-inputs":
+        "ノードを右クリックすると、そのノードへの入力元をすべて選択できます。Esc を押すと解除します。",
+      "openpencil-export-sets":
+        "1x、2x、3x のPNGとSVGをワンクリックで追加し、まとめて ZIP としてエクスポートします。",
+      "clips-copy-chapters":
+        "編集したチャプターをプレビューし、YouTube のタイムスタンプとしてコピーします。",
+      "clips-loop-selection":
+        "選択した文字起こし箇所を、Escape を押すまで繰り返し再生します。",
+      "opendaw-strip-silence":
+        "ボーカルテイク間の無音部分をカットし、すべてのフレーズを拍に合ったまま保ちます。",
+      "photocraft-separate-texture": "肌の質感と色調を別々にレタッチできます。",
+      "super-productivity-freshstart":
+        "実行できなかった予定をまとめて移動します。締め切りは変わりません。",
+      "photocraft-darkroom": "PhotoCraft で画面端まで使って編集できます。",
+      "photocraft-agent-mentions":
+        "写真へのコメントで Claude や Codex をメンションします。",
+      "brave-ask-my-tabs": "質問を共有する前に、出典と表現を確認します。",
+      "compositor-compare-edits":
+        "メニューバーから、保存済みの2つのプロジェクトや画像を、仕切りをドラッグして比較します。",
+      "helio-arpeggio-patterns":
+        "選択したコードで5種類のアルペジオパターンを試せます。",
+      "helio-custom-scale":
+        "編集できるブルーススケールを追加します。カスタムスケールをまだ追加していない場合に使ってください。",
+      "opendaw-select-alternates":
+        "ハイハットを1つおきに一度で選択し、裏拍をまとめて柔らかくします。",
+      "squoosh-choose-background":
+        "JPEG を書き出す前に、透明なロゴを正確なブランドカラーの上に置きます。",
+      "squoosh-crop-freely":
+        "残したい部分の周りに切り取り枠をドラッグし、切り取った画像そのもので両方のエンコーダーを比較します。",
+      "squoosh-limit-size":
+        "画質スライダーを手探りで動かさずに、JPEG を 200 KB 未満に収めます。",
+      "squoosh-presets":
+        "Web 画像、アバター、SNS 投稿向けのレシピを選んでから画質を微調整します。",
+      "zen-agent-split-view":
+        "Zen を Agent-Native のチャットウィンドウ全体の横に並べます。",
+      "zen-ask-my-tabs":
+        "ページを選び、アシスタントに送る内容を正確に編集できます。",
+      "zen-link-scrolling":
+        "ドキュメントの2つのバージョンを分割ビューで一緒にスクロールします。",
+      "zen-snooze-tabs":
+        "調査用のタブを明日の朝までしまっておき、元のワークスペースで再び開きます。",
+      "zen-tab-cleanup":
+        "重複したタブや使われていないタブを一度に閉じ、あとで復元できます。",
+      "zen-website-redesign":
+        "特定のサイト用に、文字サイズとコントラストの設定を保存します。",
+      "immich-selection-focus":
+        "写真を選んでいる間、選択していないサムネイルを暗く表示します。",
+      "immich-thumbnail-privacy":
+        "ホバーするかキーボードでフォーカスすると、各写真が表示されます。",
+      "syncthing-sync-help":
+        "フォルダ名、パス、デバイス ID を省略したレポートを確認します。",
+      "super-productivity-quick-capture":
+        "タスク、日付、#project、所要時間を1行で入力します。Enter キーで保存します。",
+      "syncthing-test-ignores":
+        "保存する前に、相対パスを Ignore Patterns に貼り付けて最初に一致するルールを確認します。",
+      "immich-compare-details":
+        "2枚の写真で同じ顔を同時にズームし、より良い表情を選べます。",
+      "immich-rank-sharpness":
+        "残す写真を選ぶ前に、よく似た写真のうちディテールが最も鮮明なものを確認できます。",
+      "dbeaver-copy-mermaid":
+        "編集可能なデータベース関係図を README に直接貼り付けます。",
+      "ghostty-toggle-tabs":
+        "間に別のタブが 6 つあっても、ログとシェルを直接行き来できます。",
+      "zed-compare-syntax":
+        "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
+      "zed-open-workspace":
+        "VS Code のワークスペースファイルを開くと、ローカルのプロジェクトフォルダがすべて Zed に揃って表示されます。",
+      "code-server-vertical-tabs":
+        "縦型サイドバーで、エディターグループごとに開いているファイルを検索できます。",
+      "mail-priority-inbox": "重要な会話を先に表示します。",
+      "calendar-conflict-preview":
+        "予定の重なりを確認して、別の時刻を試せます。",
+      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      inbox: "返信が必要なチャットを見つけられます。",
+      "calendar-focus-blocks": "フォーカス時間をブロック",
+      "mail-compose-dock": "受信トレイを見ながら下書きを作成できます。",
+      "mail-unanswered-questions": "下書きでまだ答えていない質問に気づけます。",
+      "calendar-meeting-briefs":
+        "予定をもとに、非公開のブリーフィングを用意できます。",
+      "dbeaver-assistant": "実行せずに、選択した SQL について質問できます。",
+      "last-project":
+        "⌘N を押すと、現在または直近のプロジェクトでチャットを開始できます。利用できるプロジェクトがない場合は、1 つ選んでください。",
+      "codeedit-review-changes":
+        "メニューバーからコードの変更を 1 つずつ確認し、確認したものに印を付けられます。",
+      "ghostty-assistant-handoff":
+        "Cmd+Shift+A で、ターミナルのスクロールバックや画面出力をアシスタント用に取り込めます。",
+      "ghostty-fix-this-error":
+        "エラーを選択して ⇧⌘I を押すと、Agent-Native に修正方法を尋ねられます。",
+      "ghostty-natural-language-terminal":
+        "⌘I を押してやりたいことを説明すると、Agent-Native にシェルコマンドを提案してもらえます。",
+      "lapce-review-changes":
+        "メニューバーからコードの変更を 1 つずつ確認し、確認したものに印を付けられます。",
+      "openclaw-prompt-preflight":
+        "プロンプトを実行する前に、危険な操作が含まれていないか確認できます。",
+      "openclaw-session-brief-export":
+        "このセッションをすっきりまとめた要約を、別のワークスペースに持ち込めます。",
+      "opencode-diff-bookmarks":
+        "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
+      "zed-agent-tasks":
+        "Zed のタスクランナーから、選択したコードをファイル名と行番号付きで保存します。",
+      "code-server-ask-selection":
+        "選択したコードをファイル名と一緒にコピーして、チャットで質問できます。",
+      "code-server-modern-workbench":
+        "ツールバーをサイドバーの上に移動し、Cmd+K を押して選択したコードについてエージェントに質問できます。",
+      "dbeaver-query-studio":
+        "小さめのツールバーとコンパクトな縞模様の行で、SQL と結果をより多く表示できます。",
+      "zed-cursor-mode":
+        "使い慣れた VS Code や Cursor のショートカットで、Cursor のライトテーマとダークテーマが使えます。",
+      "code-server-route-comments":
+        "// @Claude や // @ChatGPT のレビューメモを、適用前に確認できる的を絞った編集に変換します。",
     },
     modImages: {
       figcraft: {

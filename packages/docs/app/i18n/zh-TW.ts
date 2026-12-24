@@ -178,15 +178,15 @@ const messages = {
         alt: "標題為 Population standard deviation 的深色 Excalidraw 畫板，一個關於分數的藍色問題下方是以大字排版、帶根號的 sigma 公式。",
       },
       "squoosh-crop-freely": {
-        task: "把小貓熊照片裁切到臉部",
+        task: "把山峰照片裁切到山脊部分",
         workflow:
-          "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住臉部，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 1024 × 896 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。Reset 會重新選取整張照片。",
-        alt: "小貓熊照片臉部周圍有附格線的裁切框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按鈕。",
+          "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住山脊，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 640 × 440 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。要恢復整張照片，請再次點選 Crop，然後依序點選 Reset 和 Apply。",
+        alt: "Squoosh 中一張裁切到山脊局部的山峰照片，Edit 面板的 Crop 旁顯示 640 × 440。",
       },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
-          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張相機去背圖顯示「4 light · 3 dark halo regions」。點選「Dark halo · 1426 px」，即可在淺色襯底上放大檢視該處邊緣，邊緣會染成洋紅色。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
+          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張海岸去背圖顯示「24 light · 0 dark halo regions」。點選清單中的「Light halo · 1140 px」，即可放大檢視該處邊緣。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
         alt: "PhotoCraft 的 Select and Mask 中開啟了 Check fringes：深色襯底上的相機去背圖，光暈區域以青色和洋紅色框出，並列出各個區域。",
       },
       "lightcraft-focus-peaking": {
@@ -196,15 +196,15 @@ const messages = {
         alt: "烏雲密布下的提頓山脈黑白照片，山峰、稜線、雲層邊緣和河流上有細細的琥珀色標記。",
       },
       "lightcraft-blink-compare": {
-        task: "在兩版花卉照片之間來回切換",
+        task: "在兩版山景照片之間來回切換",
         workflow:
-          "選取兩張照片後，選擇 View → Compare，再選擇 View → Before/After → Blink Compare。兩張照片會在同一位置不斷交替，標籤會標明目前顯示的是哪一張，這裡是「Candidate · LC01249.JPG」。留意花瓣和花莖是否有位移。按 Esc 鍵回到並排檢視。閃爍比較不會評分，也不會修改任何內容。",
+          "選取兩張照片後，選擇 View → Compare，再選擇 View → Before/After → Blink Compare。兩張照片會在同一位置不斷交替，標籤會標明目前顯示的是哪一張，這裡是「Candidate · Matterhorn.png」。留意山脊和雲層是否有位移。按 Esc 鍵回到並排檢視。閃爍比較不會評分，也不會修改任何內容。",
         alt: "LightCraft 在單一窗格中顯示一張紫色花朵照片，標示 Candidate · LC01249.JPG，下方的底片列中有這張照片的兩個版本。",
       },
       "vectorcraft-compare-gaps": {
-        task: "找出一列中間距過寬的色塊",
+        task: "找出一列中間距過寬的徽章",
         workflow:
-          "選取全部六個色塊，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 72 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
+          "選取中間一列的六個徽章，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 48 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
         alt: "VectorCraft 中一列六個選取的彩色色塊，一處較寬的間距中有橘色色帶，標籤為 Gap 72 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -421,9 +421,9 @@ const messages = {
         alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 壓縮到 200 KB 限制內",
+        task: "把 JPEG 壓縮到 50 KB 限制內",
         workflow:
-          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+          "選擇 MozJPEG，在 Limit size 中輸入 50 KB，按一下 Fit。拖曳分隔線以檢查花瓣細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
         alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
       },
       "univer-compare-sheets": {
@@ -744,6 +744,188 @@ const messages = {
         "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
       "pdfcraft-compare-ocr": "比對內嵌文字與新的掃描結果，選擇要取代的區域。",
       "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",
+      "appflowy-export-markdown":
+        "將 AppFlowy 頁面或空間匯出為 Markdown，並保留標題、清單、表格和程式碼。",
+      "excalidraw-paste-table":
+        "一次貼上即可將複製的試算表儲存格變成可編輯的白板表格。",
+      "univer-compare-sheets": "準確查看報價單的兩個版本之間有哪些價格變動。",
+      "univer-formula-auditor":
+        "逐步追蹤公式，並醒目標示它使用和影響的儲存格。",
+      "univer-match-names":
+        "在兩份清單中將「Acme, Inc.」與「ACME Incorporated」配對，並將不明確的比對留待檢視。",
+      "univer-split-rows":
+        "將逗號分隔的賓客名單拆成每人一列，並在每列填入活動詳情。",
+      "univer-unpivot-columns":
+        "將十二個月份欄轉換為整潔的日期和銷售額清單，每筆記錄仍對應原本的客戶。",
+      "excalidraw-tidy-diagram":
+        "將雜亂的流程圖整理成清晰的一列列，同時保持箭頭相連。",
+      "excalidraw-slides": "使用方向鍵在畫框之間移動，按 Esc 返回畫布。",
+      "appflowy-assistant": "詢問頁面中已選文字的相關問題。",
+      "excalidraw-agent-mentions": "在圖表中標記 @Claude 或 @ChatGPT。",
+      "excalidraw-export-grid": "將平面圖另存為 PNG 時保留其背後的方格紙。",
+      "excalidraw-highlight-words":
+        "只把截止日期標成黃色，不必將段落拆成多個文字方塊。",
+      "excalidraw-insert-equation":
+        "輸入 LaTeX 分數，即可得到可在白板上重新開啟並編輯的清晰公式。",
+      "rustyfiles-compare-folders":
+        "透過選單列找出兩個資料夾中缺少和已變更的檔案。",
+      "univer-agent-mentions":
+        "在儲存格留言中標記 @Claude 或 @ChatGPT，並在同一討論串中回覆。",
+      "appflowy-agent-mentions":
+        "在留言中就筆記或已選文字向 @Claude 或 @ChatGPT 提問。",
+      "excalidraw-select-branch":
+        "一次拖曳即可移動整個決策分支而不影響流程圖的其餘部分。",
+      "gridcraft-compare-sheets":
+        "醒目標示兩張工作表之間變更、新增和刪除的值。",
+      "gridcraft-unpivot-columns":
+        "將月份欄轉換為新工作表中的列，並保持原表不變。",
+      "hyperframes-copy-chapters":
+        "將整理好的章節標題和時間戳記清單直接貼到影片說明中。",
+      "memos-carry-unfinished": "只用備忘錄中未勾選的任務建立一份關聯草稿。",
+      "memos-split-headings": "檢視每個 Markdown 標題，並為其建立關聯備忘錄。",
+      "univer-highlight-duplicates":
+        "找出重複的值或列，並將清理後的資料複製到新工作表。",
+      "univer-quick-pivot": "一鍵將銷售表按地區和月份彙總。",
+      "posthog-pin-baseline":
+        "釘選儀表板上的數字，並查看重新整理後每個數字的變化幅度。",
+      "univer-keep-latest": "保留每個 ID 的最新列，並儲存較舊的列以供參考。",
+      "design-check-tap-zones": "醒目標示過小或重疊的觸控目標。",
+      "design-stress-text": "在不改變設計的情況下將標籤加長 35%。",
+      "figcraft-simulate-colorblindness": "比較四種色覺模式。",
+      "openpencil-merge-shades":
+        "將圖示集中相似的填滿和描邊統一為每組中最常見的色調。",
+      "openpencil-simulate-colorblindness":
+        "查看圖表中哪些紅線和綠線會變得無法區分，不必更改任何填滿。",
+      "openslide-print-handouts":
+        "在每個 PDF 頁面上放置三張投影片，旁邊留出有橫線的筆記區。",
+      "pdfcraft-find-blanks":
+        "查看雙面掃描中可能為空白的頁面，僅刪除你選取的頁面。",
+      "figcraft-original-tabs": "為每個設計檔案開啟獨立的分頁。",
+      "figcraft-agent-mentions": "在設計留言中標記 Claude 或 Codex。",
+      "chrome-devtools-responsive-bar":
+        "找出導致本機頁面超出檢視區邊緣的元素。",
+      "figcraft-compare-gaps": "找出一排卡片中那一處不均勻的間距。",
+      "figcraft-export-presets": "一步匯出三種 PNG 尺寸",
+      "figcraft-merge-shades":
+        "將選取範圍中六種幾乎相同的灰色統一為同一種填滿。",
+      "figcraft-stress-test-text":
+        "將標籤加長 35%，查看設計翻譯後哪些按鈕會變形。",
+      "figcraft-swatch-pinning":
+        "將喜愛的顏色樣本釘選在選色器中，並在其他檔案中重複使用。",
+      "openpencil-agent-mentions":
+        "在設計留言中標記 @Claude 或 @ChatGPT，請它編輯文字或版面。",
+      "openpencil-remap-fonts":
+        "將頁面切換到新字體，並一次將缺少的 Semibold 替換為 Medium。",
+      "openpencil-spacing-guides":
+        "在搬動任何元素前，以像素為單位測量定價卡之間的間距。",
+      "openpencil-stress-test-text":
+        "在畫框的副本上預覽更長且帶重音符號的標籤，在翻譯前發現被截斷的文字。",
+      "openslide-agent-mentions":
+        "在投影片留言中標記 @Claude 或 @ChatGPT，取得關於所選文字或區域的建議。",
+      "openslide-loop-slides":
+        "讓產品示範在攤位螢幕上循環播放，開場投影片只播放一次。",
+      "openslide-skip-slides":
+        "講一場精簡版的演講，不必從簡報中刪除技術投影片。",
+      "openslide-speaker-notes": "上台簡報前，先看看哪些投影片會花太多時間。",
+      "pdfcraft-agent-mentions":
+        "在 PDF 留言中向 @Claude 或 @ChatGPT 詢問某個條款。",
+      "storybook-story-jump":
+        "從頂端列直接跳到本機 Storybook 索引中的任一 story。",
+      "storybook-viewport-bar": "檢查 story 是否超出所選寬度。",
+      "comfyui-compare-workflows":
+        "開啟 Workflow，與另一個 JSON 檔案比較種子、步數、取樣器和連線。",
+      "comfyui-trace-inputs":
+        "在節點上按右鍵，即可選取為其提供輸入的所有內容。按 Esc 清除選取。",
+      "openpencil-export-sets":
+        "一鍵加入 1x、2x 和 3x PNG 以及 SVG，並一併匯出為 ZIP。",
+      "clips-copy-chapters":
+        "預覽編輯後的章節，並將其複製為 YouTube 時間戳記。",
+      "clips-loop-selection": "重複播放所選的逐字稿段落，直到你按下 Escape。",
+      "opendaw-strip-silence":
+        "剪掉人聲錄音之間的無聲部分，同時讓每個樂句保持在節拍上。",
+      "photocraft-separate-texture": "分別修飾膚質紋理與色調。",
+      "super-productivity-freshstart": "將錯過的計畫一起改期，不更動截止日期。",
+      "photocraft-darkroom": "在 PhotoCraft 中進行邊到邊的全幅編輯。",
+      "photocraft-agent-mentions": "在照片留言中標記 Claude 或 Codex。",
+      "brave-ask-my-tabs": "分享問題前，先檢查來源與用語。",
+      "compositor-compare-edits":
+        "透過選單列比較兩個已儲存的專案或圖片，拖曳分隔線即可對照檢視。",
+      "helio-arpeggio-patterns": "在選取的和弦上試用五種琶音模式。",
+      "helio-custom-scale":
+        "新增可編輯的藍調音階。如果你還沒新增過自訂音階，可以使用它。",
+      "opendaw-select-alternates":
+        "一次操作即可每隔一個選取 Hi-Hat 音符，並統一柔化反拍。",
+      "squoosh-choose-background":
+        "匯出 JPEG 前，將透明標誌放在與品牌完全一致的顏色上。",
+      "squoosh-crop-freely":
+        "拖曳裁剪框圍住要保留的部分，並用這張裁剪後的圖片比較兩種編碼器。",
+      "squoosh-limit-size":
+        "不必反覆試調品質滑桿，即可將 JPEG 控制在 200 KB 以下。",
+      "squoosh-presets": "為網頁圖片、頭像或社群貼文選擇配方，然後微調品質。",
+      "zen-agent-split-view": "將 Zen 並排在完整的 Agent-Native 聊天視窗旁邊。",
+      "zen-ask-my-tabs": "選擇頁面，並精確編輯送給助理的內容。",
+      "zen-link-scrolling": "在分割檢視中一起捲動同一份文件的兩個版本。",
+      "zen-snooze-tabs": "先收起研究分頁，明早再讓它在所屬工作區中重新開啟。",
+      "zen-tab-cleanup": "一次關閉重複與閒置分頁，之後再還原。",
+      "zen-website-redesign": "為某個網站儲存字型大小與對比度設定。",
+      "immich-selection-focus": "選照片時調暗未選取的縮圖。",
+      "immich-thumbnail-privacy": "在滑鼠停留或鍵盤聚焦時顯示每張照片。",
+      "syncthing-sync-help": "檢視一份省略資料夾名稱、路徑與裝置 ID 的報告。",
+      "super-productivity-quick-capture":
+        "在一行輸入任務、日期、#project 與時長。按 Enter 儲存。",
+      "syncthing-test-ignores":
+        "將相對路徑貼到 Ignore Patterns，在儲存前查看第一條相符規則。",
+      "immich-compare-details":
+        "同時放大兩張照片中的同一張臉，挑選較好的表情。",
+      "immich-rank-sharpness":
+        "決定保留哪張前，先看哪張近乎重複的照片細節最清晰。",
+      "dbeaver-copy-mermaid": "將可編輯的資料庫關係圖直接貼到 README 中。",
+      "ghostty-toggle-tabs":
+        "即使中間隔著其他六個分頁，也能直接在記錄和 shell 之間切換。",
+      "zed-compare-syntax":
+        "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
+      "zed-open-workspace":
+        "開啟 VS Code 工作區檔案，即可看到所有本機專案資料夾一起出現在 Zed 中。",
+      "code-server-vertical-tabs":
+        "在垂直側邊欄中依編輯器群組搜尋已開啟的檔案。",
+      "mail-priority-inbox": "先顯示重要的對話。",
+      "calendar-conflict-preview": "檢查時間衝突並嘗試其他時間。",
+      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      inbox: "找出需要回覆的聊天。",
+      "calendar-focus-blocks": "鎖定專注時間",
+      "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",
+      "mail-unanswered-questions": "發現草稿尚未回答的問題。",
+      "calendar-meeting-briefs": "根據行程準備一份私人摘要。",
+      "dbeaver-assistant": "針對選取的 SQL 提問，不必執行。",
+      "last-project":
+        "按 ⌘N 在目前或最近的專案中開始聊天。若沒有可用專案，請選擇一個。",
+      "codeedit-review-changes":
+        "從選單列逐項檢視程式碼變更，並標記已檢查的項目。",
+      "ghostty-assistant-handoff":
+        "使用 Cmd+Shift+A 擷取終端機捲動記錄或畫面輸出，供助理使用。",
+      "ghostty-fix-this-error":
+        "選取一個錯誤並按 ⇧⌘I，向 Agent-Native 詢問如何修正。",
+      "ghostty-natural-language-terminal":
+        "按 ⌘I 描述你的需求，並請 Agent-Native 給出一條 shell 指令。",
+      "lapce-review-changes":
+        "從選單列逐項檢視程式碼變更，並標記已檢查的項目。",
+      "openclaw-prompt-preflight": "在提示詞執行前，找出其中有風險的操作。",
+      "openclaw-session-brief-export":
+        "將這次工作階段的簡潔摘要帶到另一個工作區。",
+      "opencode-diff-bookmarks":
+        "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
+      "zed-agent-tasks":
+        "透過 Zed 的工作執行器，將選取的程式碼連同檔案名稱和行號一起儲存。",
+      "code-server-ask-selection":
+        "複製選取的程式碼及其檔案名稱，用於聊天提問。",
+      "code-server-modern-workbench":
+        "將工具列移到側邊欄上方，並按 Cmd+K 向代理詢問選取的程式碼。",
+      "dbeaver-query-studio":
+        "工具列更小、列更緊湊且有條紋，能查看更多 SQL 和結果。",
+      "zed-cursor-mode":
+        "使用 Cursor 的淺色和深色主題，以及熟悉的 VS Code 和 Cursor 快捷鍵。",
+      "code-server-route-comments":
+        "將 // @Claude 或 // @ChatGPT 審查備註轉換為有針對性的編輯，並在套用前檢查。",
     },
     modImages: {
       figcraft: {

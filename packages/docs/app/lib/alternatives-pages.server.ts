@@ -19,6 +19,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  clipMarkdown,
   creditText,
   fileTableMarkdown,
   galleryMarkdown,
@@ -262,6 +263,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 /** An app's written review, in the order the page shows it. */
 function reviewMarkdown(review: AppReviewText) {
   return [
+    ...(review.clip ? [clipMarkdown(review.clip)] : []),
     review.intro,
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(

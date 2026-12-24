@@ -43,7 +43,7 @@ export const calendar: AppGuide = {
     "Google lets you ask guests your own questions. We couldn’t confirm whether Agent-Native Calendar does. A question mark for Agent-Native Calendar means we haven’t confirmed it. Google’s answers come from its help pages. **Google Calendar’s limits are mostly about price.** A free personal account gets one booking page. Checking several calendars before someone books and reminding guests by email need an eligible paid plan, and only some plans take payment. Working location and focus time need an eligible Google Workspace account, such as one from work or school.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
-    body: "In Google Calendar, it depends on the device. **Its phone apps can show your Outlook and iCloud calendars, and you can add events to them there.** On a computer, it can add one only from a public link, so don’t make a private calendar public just to see it there. We haven’t confirmed what Agent-Native Calendar does with outside calendars. If your work runs on Outlook or your family is on iCloud, don’t switch to it in the hope of bringing everything together. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead.",
+    body: "In Google Calendar, it depends on the device. **Its phone apps can show your Outlook and iCloud calendars, and you can add events to them there.** On a computer, it can add one only from a public link, so don’t make a private calendar public just to see it there. We haven’t confirmed what Agent-Native Calendar does with outside calendars. If your work runs on Outlook or your family is on iCloud, don’t switch to it in the hope of bringing everything together. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead. It did import the two files without repeating events that we tried.",
     evidence: {
       label:
         "How Google Calendar’s phone apps work with Outlook and Apple calendars",
@@ -132,7 +132,7 @@ export const calendar: AppGuide = {
     ],
     [
       "How do I remove Agent-Native Calendar?",
-      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so email support@builder.io and ask for that too.",
+      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so write to us through our contact page and ask for that too.",
       "Contact us about Agent-Native",
       "https://www.agent-native.com/contact/",
     ],
@@ -151,7 +151,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing and published pictures. We haven’t tried the mods.",
+      "Our descriptions of Agent-Native Calendar come from its listing and published pictures, apart from one test of importing calendar files. We haven’t tried the mods.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

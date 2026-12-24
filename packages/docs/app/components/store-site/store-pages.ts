@@ -23,7 +23,7 @@ import {
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
-import { modExample, stepsSample } from "./store-mod-examples";
+import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
 import {
   type HostApp,
   installCommand,
@@ -31,7 +31,7 @@ import {
   unlistedHosts,
 } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods, modsForApp, type Mod } from "./store-mods-data";
+import { isReleasedMod, mods, modsForApp, type Mod } from "./store-mods-data";
 import { reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
@@ -112,7 +112,8 @@ function modMarkdown(
   locale: DocsLocale,
 ) {
   const example = modExample(mod.id, locale);
-  const sample = stepsSample(mod.id, locale);
+  const sample = stepsSample(mod.id);
+  const exercise = example && exerciseSample(example);
   const path = (href: string) => sitePathForLocale(href, locale);
   const command = installCommand(mod);
   const intro = ("id" in detail && detail.intro) || example?.intro;
@@ -137,7 +138,7 @@ function modMarkdown(
     ...(intro ? ["", intro] : []),
     "",
     detail.workflow,
-    ...(sample ? ["", "~~~", sample, "~~~"] : []),
+    ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
     ...(example
@@ -146,8 +147,8 @@ function modMarkdown(
           "",
           example.example,
           "",
-          ...(example.sample
-            ? ["~~~" + (example.language ?? "tsv"), example.sample, "~~~", ""]
+          ...(exercise
+            ? ["~~~" + (example.language ?? "tsv"), exercise, "~~~", ""]
             : []),
         ]
       : []),
@@ -159,13 +160,20 @@ function modMarkdown(
           "",
         ]
       : []),
-    command
-      ? "~~~sh\n" +
-        command +
-        "\n~~~" +
-        ("id" in detail && detail.requires ? "\n\n" + detail.requires : "")
-      : `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
-    "",
+    ...(command
+      ? [
+          "~~~sh\n" +
+            command +
+            "\n~~~" +
+            ("id" in detail && detail.requires ? "\n\n" + detail.requires : ""),
+          "",
+        ]
+      : isReleasedMod(mod)
+        ? [
+            `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+            "",
+          ]
+        : []),
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
       : []),

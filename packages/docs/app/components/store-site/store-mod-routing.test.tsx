@@ -9,6 +9,7 @@ import { nativeApps } from "../../../../mods/src/native-apps";
 import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
+import enUS from "../../i18n/en-US";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
@@ -19,7 +20,7 @@ import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { installCommand, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
-import { modPicture, mods, modsForApp } from "./store-mods-data";
+import { isReleasedMod, modPicture, mods, modsForApp } from "./store-mods-data";
 import {
   buildModPages,
   buildStorePages,
@@ -95,17 +96,31 @@ it.each(byCommand)("shows the command for $id", async (mod) => {
   );
 });
 
-it.each(inDesktop)("offers $id in Desktop", async (mod) => {
-  await openMod(mod.id);
-  const { link, primary } = installLinks(mod);
-  expect(primary?.getAttribute("href")).toBe("/download/#store=mod/" + mod.id);
-  expect(link?.nextElementSibling).toBe(primary);
-  expect(link?.getAttribute("href")).toBe(
-    "openApp" in mod
-      ? "agentnative-app://store/app/" + mod.app
-      : "agentnative-app://store/mod/" + mod.id,
-  );
-});
+// oracle-change: a mod the Desktop release doesn't include yet has no Get or Open link.
+it.each(inDesktop.filter((mod) => !isReleasedMod(mod)))(
+  "shows no way to get $id yet",
+  async (mod) => {
+    await openMod(mod.id);
+    expect(installLinks(mod)).toEqual({ link: null, primary: null });
+  },
+);
+
+it.each(inDesktop.filter(isReleasedMod))(
+  "offers $id in Desktop",
+  async (mod) => {
+    await openMod(mod.id);
+    const { link, primary } = installLinks(mod);
+    expect(primary?.getAttribute("href")).toBe(
+      "/download/#store=mod/" + mod.id,
+    );
+    expect(link?.nextElementSibling).toBe(primary);
+    expect(link?.getAttribute("href")).toBe(
+      "openApp" in mod
+        ? "agentnative-app://store/app/" + mod.app
+        : "agentnative-app://store/mod/" + mod.id,
+    );
+  },
+);
 
 it.each(published)(
   "opens the exact mod from $id with unrelated query parameters",
@@ -223,6 +238,15 @@ it("adds the code that the translated steps mention to their markdown", () => {
   const path = "/de-de/apps/mods/excalidraw-insert-equation/";
   const page = buildModPages("de-DE", deDE).find((item) => item.path === path);
   expect(page?.markdown).toContain("~~~\n\\sigma = \\sqrt{");
+});
+
+it("puts the equation before the exercise in the English markdown", () => {
+  const path = "/apps/mods/excalidraw-insert-equation/";
+  const page = buildModPages("en-US", enUS).find((item) => item.path === path);
+  const parts = page?.markdown.split("~~~latex\n\\sigma = \\sqrt{");
+  expect(parts).toHaveLength(2);
+  expect(parts?.[0]).not.toContain("## Turn it into the variance formula");
+  expect(parts?.[1]).toContain("## Turn it into the variance formula");
 });
 
 it("keeps the SVG-Edit catalog guide accessible but out of search", () => {

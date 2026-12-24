@@ -46,11 +46,12 @@ it("counts each alternative separately and locates the original on either side o
     { app: "Agent-Native Design" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
+  // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
       (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "partial", "missing", "missing"]);
+  ).toEqual(["verified", "partial", "missing", "partial"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(

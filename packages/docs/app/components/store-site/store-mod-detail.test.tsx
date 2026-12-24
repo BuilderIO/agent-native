@@ -19,12 +19,20 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { installCommand } from "./store-mod-hosts";
-import { ModHost, ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
 import {
+  ModHost,
+  ModPromoGrid,
+  ModRows,
+  ModsBrowser,
+  ReviewMods,
+} from "./store-mods";
+import {
+  isReleasedMod,
   modCardPoster,
   modImage,
   modPicture,
   mods,
+  modsForApp,
   modVideo,
 } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
@@ -88,16 +96,19 @@ it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
         ?.querySelector('img[src^="/store-preview/icons/"]')
         ?.getAttribute("alt"),
     ).toBe("");
+    // oracle-change: a mod the Desktop release doesn't include yet has no Open link.
     expect(
       screen
-        .getByRole("link", {
+        .queryByRole("link", {
           name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
         })
-        .getAttribute("href"),
+        ?.getAttribute("href"),
     ).toBe(
-      "openApp" in mod
-        ? "agentnative-app://store/app/" + mod.app
-        : "agentnative-app://store/mod/" + mod.id,
+      !isReleasedMod(mod)
+        ? undefined
+        : "openApp" in mod
+          ? "agentnative-app://store/app/" + mod.app
+          : "agentnative-app://store/mod/" + mod.id,
     );
     // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
     const narration = ["", "-after"].map((step) =>
@@ -206,6 +217,20 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   expect(container.innerHTML).not.toContain("/apps/store/");
   expect(container.textContent).toContain(
     "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+  );
+});
+
+it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
+  render(
+    <MemoryRouter>
+      <ReviewMods appId="figcraft" />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
+  ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
+  expect(screen.getAllByText("Get mod")).toHaveLength(
+    modsForApp("figcraft").length - 1,
   );
 });
 
@@ -375,18 +400,19 @@ function renderListing(id: string) {
     .querySelector('a[href^="/store-preview/mods/"]');
 }
 
-it("shows both batch results in a single responsive screenshot", () => {
+// oracle-change: the batch clip now plays in the listing, so the responsive
+// pair of screenshots no longer shows there.
+it("plays the batch clip in place of its screenshots in the listing", () => {
   const prefix = "/store-preview/mods/squoosh-batch-compression-";
-  const narrow = prefix + "narrow.webp";
-  const wide = prefix + "wide.webp";
-  const listing = renderListing("squoosh-batch-compression");
-  expect(listing?.querySelectorAll("img")).toHaveLength(1);
-  expect(listing?.querySelector("picture img")?.getAttribute("src")).toBe(wide);
-  const source = listing?.querySelector("picture source");
-  expect(source?.getAttribute("srcset")).toBe(narrow);
-  expect(source?.getAttribute("media")).toBe("(width < 48rem)");
-  expect(listing?.getAttribute("href")).toBe(wide);
-  expect(missingFiles([wide, narrow])).toEqual([]);
+  renderListing("squoosh-batch-compression");
+  const article = screen.getByRole("article");
+  expect(article.querySelectorAll("video")).toHaveLength(1);
+  expect(article.querySelector("picture source")).toBeNull();
+  const poster = modVideo(findMod("squoosh-batch-compression"))?.alone?.poster;
+  expect(article.querySelector(`img[src="${poster}"]`)).toBeTruthy();
+  for (const name of ["narrow.webp", "wide.webp"]) {
+    expect(article.querySelector(`img[src="${prefix + name}"]`)).toBeNull();
+  }
 });
 
 it("pairs the Classic toolbar close-up with a populated editor", () => {
@@ -448,6 +474,19 @@ it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
   expect(container.textContent.split(credit.maker)).toHaveLength(2);
 });
 
+// These two mods have no page of their own, so the list is the only place for a credit.
+it.each([
+  [
+    "squoosh-batch-compression",
+    "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+  ],
+  ["mail-split-pane", undefined],
+])("credits the clip the mods list shows for %s", (id, text) => {
+  renderListing(id);
+  const credit = screen.getByRole("article").querySelector("bdi");
+  expect(credit?.textContent).toBe(text);
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);
@@ -474,7 +513,21 @@ it("frames feature close-ups within the original Store captures", () => {
   }
 });
 
-it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
+const aloneMods = mods.filter((mod) => modVideo(mod)?.alone);
+const withPage = aloneMods.filter((mod) => {
+  const detail = modDetail(mod);
+  return !!detail && "id" in detail;
+});
+
+// oracle-change: Batch and Today three have no page of their own, so only their
+// listings and cards play the clip.
+it("gives every clip that plays alone a page, except Batch and Today three", () => {
+  expect(
+    aloneMods.filter((mod) => !withPage.includes(mod)).map((mod) => mod.id),
+  ).toEqual(["squoosh-batch-compression", "super-productivity-focus3"]);
+});
+
+it.each(withPage.map((mod) => mod.id))(
   "plays the %s clip alone over its finished result",
   (id) => {
     const mod = findMod(id);
@@ -500,7 +553,13 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
     expect(still.getAttribute("loading")).toBe("eager");
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
     expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+  },
+);
 
+it.each(aloneMods.map((mod) => mod.id))(
+  "shows the %s clip's small still on cards and rows",
+  (id) => {
+    const mod = findMod(id);
     const small = modCardPoster(mod) ?? "";
     expect(small).toContain("-800.webp?v=");
     expect(missingFiles([small])).toEqual([]);
@@ -638,6 +697,24 @@ it("shows the code that the translated steps mention", () => {
   ]);
   expect(code[0]?.dir).toBe("ltr");
   expect(container.textContent).not.toContain(example?.heading);
+  expect(screen.queryByRole("button", { name: "Copy code" })).toBeNull();
+});
+
+it("keeps the equation and its copy button with the steps that mention it", () => {
+  const mod = findMod("excalidraw-insert-equation");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const code = container.querySelectorAll("pre");
+  const button = screen.getByRole("button", { name: "Copy code" });
+  const steps = code[0]?.closest("section");
+  expect(code).toHaveLength(1);
+  expect(steps?.textContent).toContain("with the sample below");
+  expect(steps?.contains(button)).toBe(true);
+  expect(steps?.textContent).not.toContain("variance");
+  expect(container.textContent).toContain("Turn it into the variance formula");
 });
 
 it.each([720, 800])(

@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-這段程式碼只描述資料表的結構。若要建立資料表，還需要新增[遷移](/docs/server-database#migrations)。執行遷移並登入一次應用程式後，停止 `pnpm dev`，再用下列指令查看本機資料庫。
+這段程式碼只描述資料表的結構。若要建立資料表，還需要新增[遷移](/docs/server-database#migrations)。執行遷移並登入一次應用程式後，用下列指令查看本機資料庫。不必停止 `pnpm dev`。
 
 ```bash
 pnpm action db-schema

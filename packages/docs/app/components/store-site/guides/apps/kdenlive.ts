@@ -296,7 +296,7 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Is Kdenlive a good replacement for CapCut?",
-      "On a computer, yes, if you want more control and don’t mind learning. It has a layout for vertical video, with guides for keeping text in view. There’s no phone app, no voice made from text and no ready-made videos to fill in.",
+      "On a computer, yes, if you want more control and don’t mind learning. It has a layout for vertical video, with guides for keeping text in view. There’s no phone app and no ready-made videos to fill in, and we couldn’t find a way to make a voice from text.",
       "Vertical video in Kdenlive",
       "https://kdenlive.org/news/releases/25.12.0/",
     ],
