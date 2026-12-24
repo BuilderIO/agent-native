@@ -24,7 +24,6 @@ export const vectorcraft: AppGuide = {
     {
       src: "/store-preview/apps/vectorcraft.webp",
       alt: "The Neon Drive poster in VectorCraft with the title selected",
-      caption: "Select the title to see its font and size on the right.",
       width: 2240,
       height: 1400,
       credit: {

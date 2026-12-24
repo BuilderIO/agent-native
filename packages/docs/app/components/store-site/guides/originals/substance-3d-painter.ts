@@ -12,8 +12,6 @@ export const substance3dPainter: OriginalGuide = {
     {
       src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
       alt: "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right",
-      caption:
-        "A painted machine in Substance 3D Painter, with its materials and layers.",
       source:
         "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
       width: 1300,

@@ -13,7 +13,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
         alt: "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English",
-        caption: "ChatGPT translates a photo of a Spanish menu into English.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1125,
@@ -21,8 +20,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-images.webp",
         alt: "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request",
-        caption:
-          "ChatGPT generates an alien landscape, then a beach when asked to return to Earth.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1463,
@@ -106,7 +103,16 @@ export const chatgptAlternatives: AlternativesGuide = {
     "open-webui": {
       intro:
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/open-webui.webp",
+          alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
+          caption:
+            "We wrote this sample chat in Open WebUI 0.14.0. It isn’t an answer from a model.",
+          width: 2176,
+          height: 1360,
+        },
+      ],
       review: {
         intro:
           "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",

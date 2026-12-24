@@ -17,8 +17,6 @@ export const indesign: OriginalGuide = {
       width: 2804,
       height: 2156,
       alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
-      caption:
-        "The center square is selected in InDesign. Its settings are on the right.",
     },
   ],
   plans:

@@ -37,19 +37,15 @@ export const compositor: AppGuide = {
     {
       src: "/store-preview/samples/riviera-compositor.webp",
       alt: "Riviera travel poster imported with five separate layers in Compositor",
-      caption:
-        "All five layers remain separate. The sun can slide behind the hills without moving the lettering or the coast.",
+      caption: "All five layers remain separate.",
     },
     {
       src: "/store-preview/samples/riviera-compositor-sun.webp",
       alt: "Compositor with the sun moved to the left behind the Riviera coastline",
-      caption: "With the sun selected, the handles outline just that layer.",
     },
     {
       src: "/store-preview/samples/compositor-portrait.webp",
       alt: "A portrait in Compositor with Levels and Curves above the photo",
-      caption:
-        "Compositor keeps the tools and layer stack in view and gives the rest of the window to the photo.",
       source:
         "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md",
     },

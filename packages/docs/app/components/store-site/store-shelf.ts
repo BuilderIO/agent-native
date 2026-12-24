@@ -10,7 +10,6 @@ import {
   homeCatalog,
   type App,
 } from "./store-content";
-import { themedTiles } from "./store-palettes";
 
 function categoryLead(app: App) {
   return app.id === "zen" || app.id === "zed";
@@ -39,7 +38,6 @@ export function useFeaturedShelf() {
     const picks = featuredPicks(seed);
     return {
       picks,
-      tiles: themedTiles(picks, [], picks.length),
       rows: homeCatalog.filter((app) => !picks.includes(app)),
     };
   }, [seed]);
@@ -71,9 +69,7 @@ function shelfItems(
 export function useAppShelves(discover: boolean) {
   const seed = useStoreSeed();
   const featured = useFeaturedShelf();
-  // Featured shows one full-width card, so only that color sits above the shelves.
-  let previous = featured.tiles.slice(0, 1).map((tile) => tile.theme);
-  const shelves = appGroups.map(({ id }) => {
+  return appGroups.map(({ id }) => {
     const group = appsInGroup(id);
     const { picks, rows } = shelfItems(
       seed,
@@ -83,10 +79,7 @@ export function useAppShelves(discover: boolean) {
       group.find(categoryLead),
     );
     // One large card alone leaves half the row empty.
-    if (picks.length < 2) return { id, tiles: [], rows: group };
-    const tiles = themedTiles(picks, previous);
-    previous = tiles.map((tile) => tile.theme);
-    return { id, tiles, rows };
+    if (picks.length < 2) return { id, picks: [], rows: group };
+    return { id, picks, rows };
   });
-  return { shelves, previous };
 }

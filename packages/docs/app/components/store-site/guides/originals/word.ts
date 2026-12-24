@@ -15,21 +15,16 @@ export const word: OriginalGuide = {
     {
       src: "/store-preview/guides/word/editor-microsoft-word.webp",
       alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
-      caption:
-        "Microsoft Word checks spelling and grammar in a panel beside the page.",
       source: "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
     },
     {
       src: "/store-preview/guides/word/comments-microsoft-word.webp",
       alt: "Comments from two people beside an article in Microsoft Word for Mac",
-      caption:
-        "Microsoft Word shows comments beside the text and a co-editor’s place in it.",
       source: "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
     },
     {
       src: "/store-preview/guides/word/table-microsoft-word.webp",
       alt: "Table styles open above a table of coffee drinks in Microsoft Word for Mac",
-      caption: "Microsoft Word previews dozens of table styles.",
       source: "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
     },
   ],

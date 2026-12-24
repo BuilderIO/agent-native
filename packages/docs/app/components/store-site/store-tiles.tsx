@@ -8,7 +8,6 @@ import { appClip } from "./store-app-clips";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
-import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -81,7 +80,6 @@ export function CornerBadge({ children }: { children: ReactNode }) {
 
 export function FeatureCard({
   to,
-  theme,
   name,
   summary,
   image,
@@ -95,7 +93,6 @@ export function FeatureCard({
   action,
 }: {
   to: string;
-  theme: TileTheme;
   name: string;
   summary: string;
   image: string;
@@ -121,10 +118,6 @@ export function FeatureCard({
   ) : (
     name
   );
-  const art = {
-    "data-art": theme.finish,
-    style: theme.style,
-  };
   const clip = video && (
     <StoreVideo
       clip={video}
@@ -161,19 +154,18 @@ export function FeatureCard({
         {badge && <div className="absolute -bottom-3 start-4">{badge}</div>}
       </div>
       <div
-        {...art}
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl p-5 pt-6"}`}
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
       >
         <h3
           className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
         >
           {title}
         </h3>
-        <p className="m-0 text-pretty text-base leading-snug [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
           {summary}
         </p>
         <span
-          className={`max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit ${hero ? "mt-1" : "mt-auto"}`}
+          className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
         >
           {action}
         </span>
@@ -193,12 +185,10 @@ export function FeatureCard({
 }
 export function PromoTile({
   app,
-  theme,
   eager,
   hero,
 }: {
   app: App;
-  theme: TileTheme;
   eager?: boolean;
   hero?: boolean;
 }) {
@@ -209,7 +199,6 @@ export function PromoTile({
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
       image={clip?.poster ?? shot?.src ?? asset + app.icon}
@@ -289,14 +278,13 @@ export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { tiles, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf();
   const t = useT();
   const id = useId();
-  const cards = tiles.map(({ item: app, theme }, index) => (
+  const cards = picks.map((app, index) => (
     <PromoTile
       key={app.id}
       app={app}
-      theme={theme}
       hero={!!action}
       eager={!!action && index === 0}
     />

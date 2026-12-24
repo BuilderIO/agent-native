@@ -15,14 +15,12 @@ export const photoshop: OriginalGuide = {
     {
       src: "/store-preview/samples/curves-photoshop-window.webp",
       alt: "A sunset in Photoshop with the Curves properties open",
-      caption:
-        "Photoshop shows the Curves graph above the Layers panel. The adjustment sits on its own layer above the photo.",
     },
     {
       src: "/store-preview/samples/riviera-photoshop.webp",
       alt: "Riviera poster with the same layers in Photoshop",
       caption:
-        "Photoshop opens the same five layers. The title is an image in this file, so changing the wording means replacing the lettering.",
+        "The title is an image in this file, so changing the wording means replacing the lettering.",
     },
   ],
   plans:

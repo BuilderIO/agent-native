@@ -9,21 +9,16 @@ export const cursor: OriginalGuide = {
     {
       src: "/store-preview/guides/cursor/c-cur-main.webp",
       alt: "Cursor with a list of agents, a chat and the changed files.",
-      caption:
-        "Your agents on the left, the chat in the middle, and what changed on the right.",
       source: "https://cursor.com/changelog/3-0",
     },
     {
       src: "/store-preview/guides/cursor/c-cur-editor.webp",
       alt: "A code file open in Cursor.",
-      caption:
-        "It’s still a full editor when you want to type the code yourself.",
       source: "https://cursor.com/changelog/2-3",
     },
     {
       src: "/store-preview/guides/cursor/c-cur-changes.webp",
       alt: "Reviewing an agent’s changes in Cursor.",
-      caption: "Cursor lists the changed files below the Commit & Push button.",
       source: "https://cursor.com/blog/cursor-3",
     },
   ],

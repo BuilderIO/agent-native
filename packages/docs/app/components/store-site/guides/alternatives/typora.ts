@@ -13,23 +13,18 @@ export const typoraAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/typora/plan-typora.webp",
         alt: "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist",
-        caption: "Typora, an exhibition plan with a picture and a checklist.",
       },
       {
         src: "/store-preview/guides/typora/table-typora.webp",
         alt: "Typora with a table of eight Hokusai prints, their sizes, rooms and status",
-        caption: "Typora, a table of prints.",
       },
       {
         src: "/store-preview/guides/typora/label-typora.webp",
         alt: "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms",
-        caption: "Typora, a wall label under Red Fuji.",
       },
       {
         src: "/store-preview/guides/typora/official-typora.webp",
         alt: "Typora with matching files in the sidebar and the search word highlighted in the open document",
-        caption:
-          "Typora highlights the search term and lists the matching files.",
         source: "https://typora.io/presskit.zip",
       },
     ],
@@ -88,15 +83,11 @@ export const typoraAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/typora/table-marktext.webp",
           alt: "MarkText in a dark theme with a heading, a table, a block of code and a formula on one page",
-          caption:
-            "MarkText shows a table and a block of code on the same page.",
           source: "https://github.com/marktext/marktext",
         },
         {
           src: "/store-preview/guides/marktext/restored-marktext.webp",
           alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
-          caption:
-            "MarkText 0.24.0 on Linux shows the files and the outline to the left of the page.",
           width: 1920,
           height: 1200,
         },
@@ -162,18 +153,14 @@ export const typoraAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/typora/intro-zettlr.webp",
           alt: "Zettlr with four chapters on the left, Hokusai’s Great Wave in the first one, and a table of contents on the right",
-          caption:
-            "Zettlr, a chapter with its files on the left and its headings on the right.",
         },
         {
           src: "/store-preview/guides/typora/search-zettlr.webp",
           alt: "Zettlr with six matches for “mountain” across four files, beside an open chapter",
-          caption: "Zettlr, one search across four chapters.",
         },
         {
           src: "/store-preview/guides/typora/export-zettlr.webp",
           alt: "Zettlr with its export menu open over a chapter, set to HTML",
-          caption: "Zettlr, the export menu.",
         },
       ],
       review: {

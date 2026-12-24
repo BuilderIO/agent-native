@@ -12,8 +12,6 @@ export const outlookAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/interfaces/notesui-outlook.webp",
         alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
-        caption:
-          "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
         source:
           "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
         width: 1800,
@@ -73,20 +71,16 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption:
-            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+          caption: "The studio and its mail are made up.",
         },
         {
           src: "/store-preview/guides/outlook/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption:
-            "Three calendars share one week, each in its own color. The events are made up.",
+          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/outlook/filter-thunderbird.webp",
           alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
-          caption:
-            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
         },
       ],
       review: {
@@ -133,7 +127,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
           alt: "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right",
-          caption: "MailCraft’s sample inbox with the full ribbon open.",
+          caption: "This is MailCraft’s sample inbox.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -146,7 +140,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
           alt: "A week of invented meetings in MailCraft’s calendar",
-          caption: "A week in MailCraft’s sample calendar.",
+          caption: "This is MailCraft’s sample calendar.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
       ],

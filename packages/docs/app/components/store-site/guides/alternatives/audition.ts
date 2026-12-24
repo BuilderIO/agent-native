@@ -18,19 +18,18 @@ export const auditionAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/audition/audition-main.webp",
         alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
         caption:
-          "A narrated episode in Audition’s Multitrack view. The pale lines across the music are its volume, dipping under the voice. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
       },
       {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
-        caption:
-          "Audition’s spectral view shows frequency as height. A beep shows up as a bright bar you can select on its own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+        caption: "Narration: Farthest North, LibriVox, public domain.",
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
         alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
         caption:
-          "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The underscore is almost silent here. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
       },
     ],
     review: {
@@ -96,7 +95,14 @@ export const auditionAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
           caption:
-            "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        },
+        {
+          src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
+          alt: "A voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
+          caption: "Tame sibilance is our mod. It doesn’t come with Audacity.",
+          width: 1920,
+          height: 960,
         },
       ],
       review: {
@@ -154,13 +160,13 @@ export const auditionAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/audition/soundcraft-main.webp",
           alt: "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
           caption:
-            "A narrated episode in SoundCraft on a Mac, with the voice clips on one track and each piece of music on its own. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
           caption:
-            "The same episode in SoundCraft’s mixer on a Mac. The voice has its own EQ, de-esser and compressor, and a maximizer controls the level of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {

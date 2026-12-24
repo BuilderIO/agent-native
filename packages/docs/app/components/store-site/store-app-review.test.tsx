@@ -79,7 +79,7 @@ it.each([
   "opens the gallery in the %s guide with the clip, its caption and credit",
   async (slug, id, credit) => {
     const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
-    if (!clip) throw new Error("Missing clip");
+    if (!clip?.caption) throw new Error("Missing clip or caption");
     const root = await servedPage(slug);
     const section = root.querySelector("#option-" + id);
     expect(section?.querySelectorAll("video")).toHaveLength(1);
@@ -163,7 +163,8 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   ).toContain(commits?.toLocaleString("en-US"));
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>
-      link.textContent.startsWith("See our full PhotoCraft breakdown"),
+      // oracle-change: Every link to a review now reads “Read our … review”.
+      link.textContent.startsWith("Read our PhotoCraft review"),
     )?.pathname,
   ).toBe(reviewFor("photocraft")?.path);
   expect(section?.querySelector("details:not([open])")?.textContent).toMatch(

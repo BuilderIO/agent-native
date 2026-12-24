@@ -37,8 +37,6 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/transit-concat.webp",
       alt: "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects",
-      caption:
-        "The same 33-second edit on Linux. Select a sound to see its level and fades.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0. Helicopter by senorstudy and rain by cognito perceptu via Karol J. Piczak, CC BY 3.0",
         href: "https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
@@ -48,8 +46,6 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/aisle-concat.webp",
       alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
-      caption:
-        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0",
         href: "https://github.com/intel-iot-devkit/sample-videos",
@@ -59,8 +55,6 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/opening-concat.webp",
       alt: "The words IN TRANSIT above a yellow hard hat, with Concat’s title styles at left",
-      caption:
-        "Concat on Linux. The Poster title sits on its own track, so it can disappear before the first caption comes in.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0",
         href: "https://github.com/intel-iot-devkit/sample-videos",
@@ -70,8 +64,6 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/tracking-concat.webp",
       alt: "A red pepper has rolled left of a white ring in Concat. Diamonds beside Position X and Y let you set keyframes for the ring.",
-      caption:
-        "Concat on Linux. The diamonds beside Position X and Y let you set keyframes for the white ring.",
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0",
         href: "https://github.com/intel-iot-devkit/sample-videos",
@@ -81,8 +73,6 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/mac-color-concat.webp",
       alt: "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels",
-      caption:
-        "Concat on a Mac. The Adjust panel puts the color wheels below the sliders.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",

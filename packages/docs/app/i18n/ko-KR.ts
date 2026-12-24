@@ -1170,7 +1170,7 @@ const koKR = {
     utilities: "브라우저 및 유틸리티",
     develop: "개발 도구",
     modsShelf: "무료 모드",
-    title: "AI 에이전트로 오픈 소스 앱을 맞춤 설정하세요.",
+    title: "한 사람 한 사람에게 맞춰지는 앱.",
     tagline:
       "내 것으로 만들 수 있는 무료 오픈 소스 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
@@ -1894,7 +1894,7 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "앱이 나에게 맞춰져야 합니다.",
+      tagline: "한 사람 한 사람에게 맞춰지는 앱.",
       framework: "프레임워크",
       resources: "리소스",
       community: "커뮤니티",
@@ -4220,8 +4220,8 @@ const koKR = {
     relatedLinks: "관련 링크",
   },
   desktopHome: {
-    title: "앱이 나에게 {{word}}야 합니다.",
-    word: "맞춰져",
+    title: "한 사람 한 사람에게 {{word}} 앱.",
+    word: "맞춰지는",
     intro:
       "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",

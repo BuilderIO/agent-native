@@ -15,8 +15,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
         alt: "The Google Photos home screen on a phone, with memories above recent photos",
-        caption:
-          "Google Photos puts **memories at the top and your newest photos below**.",
         source: "https://www.google.com/photos/about/",
         width: 1800,
         height: 993,
@@ -24,8 +22,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/documents-google-photos.webp",
         alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
-        caption:
-          "Google Photos groups **screenshots, receipts and recipes** under Documents.",
         source: "https://www.google.com/photos/about/",
         width: 1168,
         height: 1000,
@@ -127,7 +123,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
           alt: "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date",
-          caption: "Photos sorted by date in Ente Photos’ web app.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. All other photos: CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",

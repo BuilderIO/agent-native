@@ -37,8 +37,6 @@ export const qcad: AppGuide = {
     {
       src: "/store-preview/guides/qcad-review/01-plan.webp",
       alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-      caption:
-        "QCAD puts the layer list above the properties of the selected line.",
       credit: {
         text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
         href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
@@ -48,8 +46,6 @@ export const qcad: AppGuide = {
     {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
-      caption:
-        "Select a line in QCAD and the panel on the right gives its exact start point, length and angle.",
       credit: {
         text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
         href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",

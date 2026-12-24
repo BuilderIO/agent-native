@@ -1075,7 +1075,7 @@ const messages = {
     utilities: "瀏覽器與公用程式",
     develop: "開發工具",
     modsShelf: "免費模組",
-    title: "用你的 AI 代理自訂開源應用程式。",
+    title: "適應每個人的應用程式。",
     tagline:
       "免費開源應用程式，打造成你自己的樣子。告訴你的 AI 代理要改什麼，或安裝社群模組。可搭配你現有的 Claude 或 ChatGPT 方案。",
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
@@ -1784,7 +1784,7 @@ const messages = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
-      tagline: "你的應用程式應該適應你。",
+      tagline: "適應每個人的應用程式。",
       framework: "框架",
       resources: "資源",
       community: "社群",
@@ -4057,7 +4057,7 @@ const messages = {
     relatedLinks: "相關連結",
   },
   desktopHome: {
-    title: "你的應用程式應該{{word}}你。",
+    title: "{{word}}每個人的應用程式。",
     word: "適應",
     intro: "安裝免費的開源應用程式，再用你自己的 AI 代理或社群模組修改它們。",
     explore: "探索應用程式",

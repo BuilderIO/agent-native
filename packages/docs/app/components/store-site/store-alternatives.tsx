@@ -104,13 +104,12 @@ import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
-import { reviewCopy } from "./store-review-data";
+import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
@@ -245,17 +244,15 @@ function GuideCards({
   const t = useT();
   const titleFor = useGuideTitle();
   const { locale } = useLocale();
-  const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => {
+      {list.map((item) => {
         const clip = appClip(item.cover);
         return (
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
             badge={<GuideIcon guide={item} />}
-            theme={theme}
             action={t("alternatives.compare")}
             image={clip?.poster ?? item.shot.src}
             video={clip}
@@ -811,7 +808,7 @@ function heroWindows({
         width: reference.width,
         height: reference.height,
       },
-      alt: reference.caption,
+      alt: reference.alt,
     });
   }
   return { windows, note: words?.heroNote };
@@ -824,7 +821,7 @@ export function guideScreens(
 ) {
   const captures = new Map<
     string,
-    { src: string; alt: string; caption: string }[]
+    { src: string; alt: string; caption?: string | undefined }[]
   >();
   const { decision } = page;
   const primary = apps.find(({ id }) => id === page.primaryId);
@@ -880,7 +877,7 @@ export function guideScreens(
     captures.set(publisher.app, [
       {
         src: publisher.src,
-        alt: publisher.caption,
+        alt: publisher.alt,
         caption: publisher.caption,
       },
     ]);
@@ -895,7 +892,7 @@ export function guideScreens(
     if (roster.length && !roster.includes(name)) continue;
     const slides = captures.get(name) ?? [];
     if (slides.some((item) => item.src === shot.src)) continue;
-    slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
+    slides.push({ src: shot.src, alt: shot.alt, caption: shot.caption });
     captures.set(name, slides);
   }
   if (guide.slug === "figma" && page.locale === "en-US")
@@ -911,12 +908,12 @@ export function guideScreens(
     }
     const shot = appScreenshots(app).at(0);
     if (shot && !slides.some((item) => item.src === shot.src)) {
-      const caption =
+      const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
         page.items.find((item) => item.name === app.name)?.description ??
         app.name;
-      slides.push({ src: shot.src, alt: app.name + " · " + caption, caption });
+      slides.push({ src: shot.src, alt: app.name + " · " + description });
     }
     if (slides.length) captures.set(name, slides);
   }
@@ -935,7 +932,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1137,7 +1133,7 @@ function AppSections({
             )}
             {found && (
               <Link to={found.path} className={outlined}>
-                {sectionCopy.full.replace("{{app}}", name)}
+                {reviewLinkLabel(name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
             )}
