@@ -42,7 +42,7 @@
   "typora": {
     "label": "Markdown files that passed",
     "total": 20,
-    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it. We didn’t give Typora a letter because this test is for the apps you’d switch to.",
     "passed": {
       "StackEdit": 11
     },

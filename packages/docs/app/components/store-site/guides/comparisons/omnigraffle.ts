@@ -297,7 +297,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Can a free app arrange a messy diagram for me?",
-      "**Yes, Graphviz Online.** It uses the same engine as OmniGraffle’s automatic layout. The difference comes afterward: OmniGraffle lets you drag things to finish the job, and Graphviz Online doesn’t.",
+      "**Yes, Graphviz Online.** It uses the same engine as OmniGraffle’s automatic layout. The difference comes afterward: OmniGraffle lets you drag things to finish the job, and Graphviz Online doesn’t. In the Agent-Native version of Excalidraw, the Tidy diagram mod can arrange a messy flowchart for you.",
       "How OmniGraffle’s layout works",
       "https://www.omnigroup.com/omnigraffle/features/",
     ],
@@ -321,7 +321,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Who should switch, and who should stay with OmniGraffle?",
-      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale**, reuse your own shapes or care how every line meets.",
+      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale** or care how every line meets.",
       "Everything in OmniGraffle Standard and Pro",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],

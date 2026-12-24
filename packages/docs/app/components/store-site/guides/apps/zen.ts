@@ -31,7 +31,7 @@ export const zen: AppGuide = {
     "different-sign-ins-side-by-side":
       "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
-    "old-tabs-cleared-away": "Zen: Archive idle tabs.",
+    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
       "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",

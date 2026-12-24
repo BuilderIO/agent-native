@@ -16,7 +16,7 @@ export const relatedFeatures: Record<
     ],
     curves: [
       "partial",
-      "Compositor reads Curves adjustments but leaves adjustment layers out of a PSD export.",
+      "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It leaves adjustment layers out of a PSD export.",
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [

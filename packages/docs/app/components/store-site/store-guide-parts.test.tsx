@@ -146,7 +146,7 @@ it("keeps the artist and updates the linked maker with the selected picture", ()
     view.getByRole("link", { name: "Photographer" }).getAttribute("href"),
   ).toBe("/photo");
   expect(view.getByRole("link", { name: "OpenAI" }).getAttribute("href")).toBe(
-    "https://openai.com/chatgpt/",
+    "https://apps.apple.com/us/app/chatgpt/id6448311069",
   );
   expect(view.queryByText("Publisher image")).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Sample" }));

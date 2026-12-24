@@ -208,7 +208,7 @@ credit(
 );
 credit(
   "Microsoft",
-  "https://www.microsoft.com/en-us/microsoft-365/word",
+  "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
   "/store-preview/guides/onlyoffice/comments-microsoft-word.webp",
   "/store-preview/guides/word/comments-microsoft-word.webp",
   "/store-preview/guides/word/editor-microsoft-word.webp",
@@ -226,7 +226,7 @@ credit(
 );
 credit(
   "OpenAI",
-  "https://openai.com/chatgpt/",
+  "https://apps.apple.com/us/app/chatgpt/id6448311069",
   "/store-preview/guides/chatgpt/chatgpt-images.webp",
   "/store-preview/guides/chatgpt/chatgpt-photo.webp",
 );
@@ -240,6 +240,8 @@ credit(
   "OpenCode (Anomaly)",
   "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
   "/store-preview/guides/claude-code/opencode-desktop.webp",
+  "/store-preview/guides/claude-code/opencode-session.webp",
+  "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
 credit(
   "OpenCode (Anomaly)",
@@ -379,9 +381,7 @@ credit(
 credit(
   "OpenCode (Anomaly)",
   "https://opencode.ai/",
-  "/store-preview/guides/claude-code/opencode-session.webp",
   "/store-preview/guides/opencode-review/opencode-model.webp",
-  "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
 
 credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.webp", {
