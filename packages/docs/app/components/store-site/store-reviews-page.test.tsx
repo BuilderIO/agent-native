@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews, reviewFor } from "./guides";
+import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { storeApps } from "./store-content";
 import { StoreReview } from "./store-review";
@@ -85,6 +86,27 @@ it("shows each app icon at its own size, never stretched over the picture area",
         .closest(".group")
         ?.querySelector('video, img:not([width="36"]), [width="96"]'),
     );
+  }
+});
+
+it("fills the cards of reviews without a picture, each with its note", () => {
+  const { container } = wrap(<StoreReviewsPage />);
+  for (const [id, picture] of Object.entries(reviewCardPictures)) {
+    const review = reviewFor(id);
+    ok(review && picture);
+    expect(review.window ?? review.pairs).toBeUndefined();
+    expect(review.slides).toEqual([]);
+    const image = container.querySelector(`img[src="${picture.src}"]`);
+    ok(image);
+    const card = image.closest(".group");
+    ok(card);
+    expect(card.querySelector("h3")?.textContent.trim()).toBe(review.name);
+    if (picture.note) expect(card.textContent).toContain(picture.note.text);
+    if (picture.note?.href) {
+      const credit = card.querySelector(`a[href="${picture.note.href}"]`);
+      ok(credit);
+      expect(credit.parentElement?.closest("a")).toBeNull();
+    }
   }
 });
 
