@@ -584,6 +584,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
     ["Brave", "49.3"],
+    // oracle-change: RustyFiles was timed against Finder on December 24.
+    ["RustyFiles", "70.3"],
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
