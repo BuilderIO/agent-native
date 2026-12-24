@@ -214,10 +214,18 @@ export const acrobatAlternatives: AlternativesGuide = {
           caption:
             "ONLYOFFICE puts a box around each line you can edit. This page comes from NASA’s Earth at Night.",
         },
+        {
+          src: "/store-preview/guides/acrobat/form-onlyoffice.webp",
+          width: 1920,
+          height: 1080,
+          alt: "A sign-up form in ONLYOFFICE with a name, an email address, a market day and a ticked box, and buttons for new form fields along the top",
+          caption:
+            "You can make your own fillable form in ONLYOFFICE. The answers here are invented.",
+        },
       ],
       review: {
         intro:
-          "If you want one desktop app for Word files and PDFs, ONLYOFFICE feels familiar straight away. Open a copy of your own PDF, edit a word, then save and reopen it before you cancel anything.",
+          "If you want one desktop app for Word files and PDFs, try ONLYOFFICE. Open a copy of your own PDF, edit a word, then save and reopen it before you cancel anything.",
         good: [
           "**It edits the words in a PDF, free.** Its makers say the Edit Text option is in the Community Edition build, and you edit text inside marked-up text boxes.",
           "**Pages are easy to put right.** You can drag thumbnails to change their order, insert and delete pages, and copy pages from one PDF into another.",
