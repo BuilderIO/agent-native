@@ -120,7 +120,8 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
-          caption: "Drag the sun up from behind the hills in FigCraft.",
+          caption:
+            "Drag the sun up from behind the hills in FigCraft. This is our own build with mods in it, not an untouched download.",
         }),
       ],
       review: {

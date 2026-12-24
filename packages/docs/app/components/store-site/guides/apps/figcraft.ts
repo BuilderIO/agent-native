@@ -41,7 +41,7 @@ export const figcraft: AppGuide = {
       height: 800,
       alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer pulls a corner of the painting until it sits behind the headline, then pulls it back.",
       caption:
-        "Pull one corner in FigCraft, and the painting grows until it sits behind the headline.",
+        "Pull one corner in FigCraft, and the painting grows until it sits behind the headline. This is our own build with mods in it, not an untouched download.",
     }),
   ],
   headline: "How does FigCraft feel next to Figma?",
