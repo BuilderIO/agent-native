@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+// oracle-change: together.test.mjs now adds and removes every pair of mods, these two included.
 import { packageForPatch, sourcePackages } from "../desktop/sourcePackages.ts";
 
 test("Desktop finds every FigCraft mod by the patch it ships", () => {

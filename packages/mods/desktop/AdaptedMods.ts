@@ -4,6 +4,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import { shareAPlace } from "./shareAPlace.ts";
 import { sourceModKey, type SourceModPackage } from "./SourceModPackage.ts";
 import { patchMismatch, type ReviewedChange } from "./transaction.ts";
 // Never substitute model output for a catalog payload in the trust check. A receipt
@@ -118,164 +119,6 @@ async function applyTo(
   return repo.tree();
 }
 
-// Lines `at` up to `end` of the original, replaced by `added`.
-type Edit = { at: number; end: number; added: string };
-
-function editsOf(diff: string) {
-  const files = new Map<string, { plain: boolean; edits: Edit[] }>();
-  for (const file of diff.split(/^(?=diff --git )/m)) {
-    const [head = "", ...hunks] = file.split(/^(?=@@ -)/m);
-    const edits: Edit[] = [];
-    for (const hunk of hunks) {
-      const [, start, count] = /^@@ -(\d+)(?:,(\d+))? /.exec(hunk) ?? [];
-      let line = Number(start) - (count === "0" ? 0 : 1);
-      let edit: Edit | undefined;
-      for (const text of hunk.split(/^/m).slice(1)) {
-        if (!/^[+-]/.test(text)) {
-          edit = undefined;
-          line++;
-          continue;
-        }
-        if (!edit) edits.push((edit = { at: line, end: line, added: "" }));
-        if (text.startsWith("+")) edit.added += text.slice(1);
-        else edit.end = ++line;
-      }
-    }
-    files.set(head.slice(0, head.indexOf("\n")), {
-      // New, deleted, binary and unterminated files have no lines to compare.
-      plain: !!hunks.length && !/^(?:\S+ (?:file )?mode |\\ )/m.test(file),
-      edits,
-    });
-  }
-  return files;
-}
-
-function rebuild(original: readonly string[], edits: readonly Edit[]) {
-  let text = "";
-  let line = 0;
-  for (const edit of edits.toSorted((a, b) => a.at - b.at || a.end - b.end)) {
-    for (; line < edit.at; line++) text += original[line] + "\n";
-    text += edit.added;
-    line = edit.end;
-  }
-  return text + original.slice(line).join("\n");
-}
-
-const overlaps = (a: Edit, b: Edit) => a.at < b.end && b.at < a.end;
-
-// When lines repeat, such as a blank line, one insertion or deletion can be read at
-// several positions with the same result. Read it `by` lines further down, or up.
-function slide(edit: Edit, by: number, original: readonly string[]) {
-  if (edit.added && edit.end > edit.at) return;
-  const block = edit.added
-    ? edit.added.split("\n").slice(0, -1)
-    : original.slice(edit.at, edit.end);
-  let { at, end } = edit;
-  for (const step = Math.sign(by); by; by -= step) {
-    // What follows the last newline is not a line.
-    if (step > 0 && end >= original.length - 1) return;
-    const passed = original[step > 0 ? end : at - 1];
-    if (passed === undefined || passed !== block.at(step > 0 ? 0 : -1)) return;
-    if (step > 0) block.push(block.shift() ?? "");
-    else block.unshift(block.pop() ?? "");
-    at += step;
-    end += step;
-  }
-  return { at, end, added: edit.added && block.join("\n") + "\n" };
-}
-
-// Self-contained additions keep their meaning beside each other. Half a block,
-// a list item without its comma or a name both sides declare does not.
-function standAlone(blocks: readonly string[], before: string) {
-  const names = new Set<string>();
-  for (const block of blocks) {
-    let open = "";
-    for (const char of block.replace(/[^()[\]{}]/g, "")) {
-      if ("([{".includes(char)) open += char;
-      else if (open.at(-1) === "([{"[")]}".indexOf(char)])
-        open = open.slice(0, -1);
-      else return false;
-    }
-    if (
-      open ||
-      (before.trimEnd().endsWith(",") && !block.trimEnd().endsWith(","))
-    )
-      return false;
-    const lines = block.split("\n").filter((line) => /\w/.test(line));
-    const indent = Math.min(...lines.map((line) => line.search(/\S/)));
-    const own = new Set(
-      lines
-        .filter((line) => line.search(/\S/) === indent)
-        .map(
-          (line) =>
-            /^\s*((?:[\w$]+\s+)*["']?[\w.$-]+["']?)\s*[:=]/.exec(line)?.[1] ??
-            line.trim(),
-        ),
-    );
-    if (!own.size || [...own].some((name) => names.has(name))) return false;
-    for (const name of own) names.add(name);
-  }
-  return true;
-}
-
-// Split what another edition inserted into the insertions of its installed mods.
-// Anything left over is a person's own work, which never shares a position.
-function installedRuns(text: string, known: readonly string[]) {
-  const runs: string[] = [];
-  for (let rest = text; rest; ) {
-    const run = known.find((item) => item && rest.startsWith(item));
-    if (!run) return;
-    runs.push(run);
-    rest = rest.slice(run.length);
-  }
-  return runs;
-}
-
-// Both changes to one file, or nothing if either replaces a line the other changed.
-function joinFile(
-  files: { original: string; current: string; target: string },
-  existing: readonly Edit[],
-  incoming: readonly Edit[],
-  known: readonly string[],
-) {
-  const original = files.original.split("\n");
-  const [theirs, ours] = [[...existing], [...incoming]];
-  for (const [i, a] of theirs.entries())
-    for (const [j, b] of ours.entries()) {
-      if (!overlaps(a, b)) continue;
-      const moved =
-        slide(a, b.at - a.end, original) ?? slide(a, b.end - a.at, original);
-      if (moved) theirs[i] = moved;
-      else
-        ours[j] =
-          slide(b, a.at - b.end, original) ??
-          slide(b, a.end - b.at, original) ??
-          b;
-    }
-  if (
-    theirs.some((a) => ours.some((b) => overlaps(a, b))) ||
-    // Without either change, exactly the other one must remain.
-    rebuild(original, theirs) !== files.current ||
-    rebuild(original, ours) !== files.target
-  )
-    return;
-  for (const [i, edit] of ours.entries()) {
-    const at = theirs.findIndex(
-      (near) =>
-        near.at === edit.at && near.end === edit.end && near.at === near.end,
-    );
-    const near = theirs[at];
-    if (!near) continue;
-    const runs = installedRuns(near.added, known);
-    const before = original.slice(0, edit.at).findLast((line) => line.trim());
-    if (!runs || !standAlone([...runs, edit.added], before ?? "")) return;
-    theirs.splice(at, 1);
-    // A fixed order, so the same mods always give the same file.
-    ours[i] = { ...edit, added: [...runs, edit.added].toSorted().join("") };
-  }
-  return rebuild(original, [...theirs, ...ours]);
-}
-
 // A packaged diff can have abbreviated or missing blob IDs. Materialize its
 // preimage in our private index before asking Git for a three-way merge.
 export async function mergeChange(
@@ -283,7 +126,6 @@ export async function mergeChange(
   base: string,
   current: string,
   target: string,
-  installed: readonly string[] = [],
 ) {
   if (base === current) return target;
   if (base === target || target === current) return current;
@@ -292,75 +134,35 @@ export async function mergeChange(
     return await applyTo(repo, current, delta, false, true);
   } catch (error) {
     patchMismatch(error);
-    // Git refuses edits that merely touch. Rebuild those files line by line.
-    const edits = async (to: string) =>
-      editsOf(
+    // Git groups even adjacent single-line replacements. Accept a zero-context
+    // retry only if both sides retain exactly the same edits at the same offsets.
+    const edits = async (from: string, to: string) =>
+      (
         await repo.indexed([
           "diff",
           "--no-renames",
           "--no-ext-diff",
           "--no-textconv",
           "-U0",
-          base,
+          from,
           to,
-        ]),
-      );
-    const existing = await edits(current);
-    const incoming = await edits(target);
-    const known = installed
-      .flatMap((patch) => [...editsOf(patch).values()])
-      .flatMap((file) => file.edits)
-      .flatMap((edit) => (edit.at === edit.end ? [edit.added] : []))
-      // The longest first, so one mod's block never hides another's.
-      .toSorted((a, b) => b.length - a.length);
+        ])
+      )
+        .replace(/^index .*\n/gm, "")
+        .replace(/^(@@ .*? @@).*$/gm, "$1");
+    const incoming = await edits(base, target);
     await repo.indexed(["read-tree", current]);
-    for (const [header, { plain, edits }] of incoming) {
-      const path = /^diff --git a\/(.+) b\/\1$/.exec(header)?.[1];
-      if (!path) throw error;
-      const other = existing.get(header);
-      if (!other) {
-        await repo.indexed([
-          "--literal-pathspecs",
-          "restore",
-          "--staged",
-          "--source=" + target,
-          "--",
-          path,
-        ]);
-        continue;
-      }
-      const read = (tree: string) =>
-        repo.indexed(["cat-file", "blob", `${tree}:${path}`]);
-      const joined =
-        plain &&
-        other.plain &&
-        joinFile(
-          {
-            original: await read(base),
-            current: await read(current),
-            target: await read(target),
-          },
-          other.edits,
-          edits,
-          known,
-        );
-      // Text that did not survive decoding must not be written back.
-      if (!joined || joined.includes("\uFFFD")) throw error;
-      const blob = await repo.indexed(["hash-object", "-w", "--stdin"], joined);
-      const entry = await repo.indexed([
-        "--literal-pathspecs",
-        "ls-files",
-        "--stage",
-        "--",
-        path,
-      ]);
-      await repo.indexed([
-        "update-index",
-        "--cacheinfo",
-        `${entry.slice(0, 6)},${blob.trim()},${path}`,
-      ]);
-    }
-    return repo.tree();
+    await repo.indexed(
+      ["apply", "--cached", "--unidiff-zero", "--whitespace=nowarn", "-"],
+      incoming,
+    );
+    const merged = await repo.tree();
+    if (
+      (await edits(current, merged)) !== incoming ||
+      (await edits(target, merged)) !== (await edits(base, current))
+    )
+      throw error;
+    return merged;
   }
 }
 
@@ -388,20 +190,111 @@ async function onBase(
   base: string,
   current: string,
   patch: string,
-  installed: readonly AdaptedMod[],
 ) {
   const direct = await applyTo(repo, current, patch).catch(patchMismatch);
   if (direct) return direct;
-  return mergeChange(
-    repo,
-    base,
-    current,
-    await applyTo(repo, base, patch),
-    // A receipt that carries a person's draft can't vouch for its lines.
-    installed.flatMap((mod) =>
-      mod.draftPatch ? [] : [mod.standalone ?? mod.patch],
-    ),
-  );
+  return mergeChange(repo, base, current, await applyTo(repo, base, patch));
+}
+
+/**
+ * The original source with a set of published mods. It depends only on the set, so every
+ * order of adding and removing them gives the same files. Undefined when they can't be combined.
+ */
+function publishedMods(repo: Index, base: string) {
+  const known = new Map<string, Promise<string | undefined>>();
+  const plain = (args: string[]) =>
+    repo.indexed(["--literal-pathspecs", ...args]);
+  const diff = (from: string, to: string, how: string[], path?: string) =>
+    plain([
+      "diff",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--no-renames",
+      ...how,
+      from,
+      to,
+      ...(path ? ["--", path] : []),
+    ]);
+  const paths = async (tree: string) =>
+    (await diff(base, tree, ["--name-only", "-z"])).split("\0").filter(Boolean);
+  // One file of a tree: its text, and its edits since the original.
+  const file = async (tree: string, path: string) => {
+    const listed = await plain(["ls-tree", tree, "--", path]);
+    const [, mode, blob] = /^(100\d+) blob (\w+)/.exec(listed) ?? [];
+    if (!blob) return;
+    return {
+      mode,
+      text: await plain(["cat-file", "blob", blob]),
+      diff: await diff(base, tree, ["-U0"], path),
+    };
+  };
+
+  async function join(current: string, target: string) {
+    const direct = await mergeChange(repo, base, current, target).catch(
+      patchMismatch,
+    );
+    if (direct) return direct;
+    const taken = await paths(current);
+    let result = current;
+    for (const path of await paths(target)) {
+      const delta = await diff(
+        base,
+        target,
+        ["--binary", "--full-index"],
+        path,
+      );
+      const next = await applyTo(repo, result, delta, false, true).catch(
+        patchMismatch,
+      );
+      if (next) {
+        result = next;
+        continue;
+      }
+      if (!taken.includes(path)) return;
+      const original = await file(base, path);
+      const ours = await file(current, path);
+      const theirs = await file(target, path);
+      if (
+        !original ||
+        ours?.mode !== original.mode ||
+        theirs?.mode !== original.mode
+      )
+        return;
+      const text = shareAPlace(path, original.text, ours, theirs);
+      if (text === undefined) return;
+      const blob = await repo.indexed(["hash-object", "-w", "--stdin"], text);
+      await repo.indexed(["read-tree", result]);
+      await repo.indexed([
+        "update-index",
+        "--cacheinfo",
+        `${original.mode},${blob.trim()},${path}`,
+      ]);
+      result = await repo.tree();
+    }
+    return result;
+  }
+
+  return function together(
+    sources: readonly string[],
+  ): Promise<string | undefined> {
+    const ordered = sources.toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const source = ordered.pop();
+    if (source === undefined) return Promise.resolve(base);
+    const key = JSON.stringify([...ordered, source]);
+    const found =
+      known.get(key) ??
+      (async () => {
+        const rest = await together(ordered);
+        if (!rest) return;
+        const alone = await applyTo(repo, base, source).catch(patchMismatch);
+        if (!alone || rest === base) return alone;
+        const both = await join(rest, alone);
+        // A mod that is already part of another one couldn't be removed again.
+        return both === rest || both === alone ? undefined : both;
+      })();
+    known.set(key, found);
+    return found;
+  };
 }
 
 // Each receipt describes the difference between this edition with and without
@@ -440,6 +333,12 @@ export function createModComposer<App extends string>({
     if (change.operation === "undo") return adaptedChange(receipts, change);
     const mods = [...receipts];
     const patches: ReviewedChange["patches"][number][] = [];
+    const together = publishedMods(repo, base);
+    // An agent's own version of a mod is not a published patch.
+    const published = (list: readonly AdaptedMod[]) =>
+      list.some((mod) => mod.draftPatch)
+        ? Promise.resolve(undefined)
+        : together(list.map((mod) => mod.standalone ?? mod.patch));
     let before = saved;
     for (const item of change.patches) {
       change.signal.throwIfAborted();
@@ -450,15 +349,44 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
+        const others = mods.filter((mod) => mod !== old);
+        const incoming = removing ? [] : [{ id, patch: source }];
+        const rest = addition ? undefined : await published(others);
+        const next = rest && (await published([...others, ...incoming]));
+        // Without edits of a person's own, the result only depends on the mods in it.
+        const exact =
+          next &&
+          (removing || updating) === Boolean(old) &&
+          (await published(mods)) === before
+            ? next
+            : undefined;
         const without =
-          removing || updating
-            ? await applyTo(repo, before, old?.patch ?? item.patch, true)
-            : before;
-        const after = removing
-          ? without
-          : addition
-            ? await applyTo(repo, before, addition.patch)
-            : await onBase(repo, base, without, source, mods);
+          exact && rest
+            ? rest
+            : removing || updating
+              ? await applyTo(repo, before, old?.patch ?? item.patch, true)
+              : before;
+        const after =
+          exact ??
+          (removing
+            ? without
+            : addition
+              ? await applyTo(repo, before, addition.patch)
+              : await onBase(repo, base, without, source).catch(
+                  async (cause: unknown) => {
+                    patchMismatch(cause);
+                    // Bring in only what this mod adds to the others. Git still refuses
+                    // when that touches anything the person changed.
+                    if (!rest || !next || updating) throw cause;
+                    return applyTo(
+                      repo,
+                      before,
+                      await repo.patch(rest, next),
+                      false,
+                      true,
+                    );
+                  },
+                ));
         const delta = await repo.patch(before, after);
         if (!delta) throw reviewedBlock("no-change");
         if (updating && /^deleted file mode /m.test(delta))
@@ -473,19 +401,41 @@ export function createModComposer<App extends string>({
             continue;
           if (await applyTo(repo, after, mod.patch, true).catch(patchMismatch))
             continue;
+          const left =
+            next &&
+            (await published([
+              ...others.filter((other) => other !== mod),
+              ...incoming,
+            ]));
+          if (exact && left) {
+            mods[index] = {
+              ...mod,
+              patch: await repo.patch(left, after),
+              standalone: mod.standalone ?? mod.patch,
+            };
+            continue;
+          }
           const absent = await applyTo(repo, before, mod.patch, true);
-          let next = await mergeChange(repo, before, after, absent).catch(
+          let without = await mergeChange(repo, before, after, absent).catch(
             patchMismatch,
           );
-          if (!next && addition && !addition.draftPatch && !mod.draftPatch) {
+          if (!without && next && left)
+            without = await applyTo(
+              repo,
+              after,
+              await repo.patch(next, left),
+              false,
+              true,
+            ).catch(patchMismatch);
+          if (!without && addition && !addition.draftPatch && !mod.draftPatch) {
             const independent = updating
               ? await applyTo(repo, absent, old?.standalone ?? item.patch, true)
               : absent;
-            next = await onBase(repo, base, independent, source, mods);
+            without = await onBase(repo, base, independent, source);
           }
-          if (!next && removing && mod.standalone)
-            next = await applyTo(repo, after, mod.standalone, true);
-          if (!next || next === after)
+          if (!without && removing && mod.standalone)
+            without = await applyTo(repo, after, mod.standalone, true);
+          if (!without || without === after)
             throw conflict({
               modId: id,
               message: "These changes cannot be separated safely.",
@@ -493,7 +443,7 @@ export function createModComposer<App extends string>({
             });
           mods[index] = {
             ...mod,
-            patch: await repo.patch(next, after),
+            patch: await repo.patch(without, after),
             standalone: mod.standalone ?? mod.patch,
           };
         }

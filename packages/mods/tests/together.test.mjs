@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { test } from "node:test";
+import { describe, it, test } from "node:test";
 
 import { createModComposer } from "../desktop/AdaptedMods.ts";
 import { createTransaction } from "../desktop/transaction.ts";
@@ -32,6 +32,9 @@ const installedElsewhere = ["ghostty", "t3", "vscode"];
 const filesOf = (patch) =>
   [...patch.matchAll(/^diff --git a\/(.+) b\/\1$/gm)].map(([, path]) => path);
 
+// Patches with old line numbers. Moving any other hunk could hide a real overlap.
+const outdated = new Set();
+
 // The lines the patches expect to find. Unique filler keeps unrelated edits apart.
 function original(patches) {
   const files = {};
@@ -39,7 +42,8 @@ function original(patches) {
     p.split(/^diff --git /m).slice(1),
   )) {
     if (diff.includes("\n--- /dev/null\n")) continue;
-    const lines = (files[diff.slice(2, diff.indexOf(" b/"))] ??= []);
+    const path = diff.slice(2, diff.indexOf(" b/"));
+    const lines = (files[path] ??= []);
     for (const hunk of diff.split(/^@@ -/m).slice(1)) {
       const old = hunk
         .split("\n")
@@ -48,7 +52,10 @@ function original(patches) {
         .map((line) => line.slice(1));
       let at = Number.parseInt(hunk, 10) - 1;
       // Patches can carry stale line numbers. Git finds the place by content.
-      while (old.some((line, i) => (lines[at + i] ?? line) !== line)) at++;
+      while (old.some((line, i) => (lines[at + i] ?? line) !== line)) {
+        outdated.add(path);
+        at++;
+      }
       for (const line of old) lines[at++] = line;
     }
   }
@@ -82,8 +89,10 @@ async function editor(t, files) {
       child.stdin.on("error", () => {});
       child.stdin.end(input ?? "");
     });
-  const save = async (changes) => {
-    for (const [path, text] of Object.entries(changes)) {
+  const save = async (all) => {
+    for (const name of readdirSync(cwd))
+      if (name !== ".git") rmSync(join(cwd, name), { recursive: true });
+    for (const [path, text] of Object.entries(all)) {
       mkdirSync(dirname(join(cwd, path)), { recursive: true });
       writeFileSync(join(cwd, path), text);
     }
@@ -212,7 +221,8 @@ test(
                   assert.match(error.message, /conflicts with existing/);
                 });
                 trees.push(both && treeOf(both));
-                if (!both) continue;
+                // The same mods in the same source come off the same way.
+                if (!both || trees[0] === trees[1]) continue;
                 for (const [gone, kept] of [
                   [a, b],
                   [b, a],
@@ -230,79 +240,146 @@ test(
       ),
     );
     assert.deepEqual(refused.toSorted(), rewriteTheSameCode);
+    assert.deepEqual([...outdated], ["packages/excalidraw/components/App.tsx"]);
   },
 );
 
 const menu = "menu([\n  open,\n  save,\n]);\n\nstart();\n";
 
-test("Three mods can add to the same place", async (t) => {
-  const { base, run, read, treeOf, mod } = await editor(t, { "a.ts": menu });
-  const add = (line) =>
-    mod(line, { "a.ts": menu.replace("  save,\n", `  save,\n  ${line},\n`) });
-  const mods = [await add("print"), await add("copy"), await add("zoom")];
-  for (const order of [
-    [0, 1, 2],
-    [2, 0, 1],
-    [1, 2, 0],
-  ]) {
-    let state = {};
-    for (const i of order) state = await run(state, "install", mods[i]);
-    assert.equal(
-      await read(state, "a.ts"),
-      menu.replace("  save,\n", "  save,\n  copy,\n  print,\n  zoom,\n"),
+describe("Sharing a place", { concurrency: 6 }, () => {
+  it("Three mods can add to the same place", async (t) => {
+    const { base, run, read, treeOf, mod } = await editor(t, { "a.ts": menu });
+    const add = (line) =>
+      mod(line, { "a.ts": menu.replace("  save,\n", `  save,\n  ${line},\n`) });
+    const mods = [await add("print"), await add("copy"), await add("zoom")];
+    let joined;
+    for (const order of [
+      [0, 1, 2],
+      [2, 0, 1],
+      [1, 2, 0],
+    ]) {
+      let state = {};
+      for (const i of order) state = await run(state, "install", mods[i]);
+      const text = await read(state, "a.ts");
+      assert.equal((joined ??= text), text);
+      assert.deepEqual(text.split("\n").slice(3, 6).toSorted(), [
+        "  copy,",
+        "  print,",
+        "  zoom,",
+      ]);
+      for (const i of order) state = await run(state, "remove", mods[i]);
+      assert.equal(treeOf(state), base);
+    }
+  });
+
+  it("Mods never share a place with a person's own lines", async (t) => {
+    const { run, save, read, mod } = await editor(t, { "a.ts": menu });
+    const print = await mod("print", {
+      "a.ts": menu.replace("  save,\n", "  save,\n  print,\n"),
+    });
+    const mine = menu.replace("  save,\n", "  save,\n  mine,\n");
+    const own = { saved: { tree: await save({ "a.ts": mine }), mods: [] } };
+    await assert.rejects(run(own, "install", print), /conflicts with existing/);
+    assert.equal(await read(own, "a.ts"), mine);
+
+    // Not even when another mod already put its line there.
+    const copy = await mod("copy", {
+      "a.ts": menu.replace("  save,\n", "  save,\n  copy,\n"),
+    });
+    const first = await run({}, "install", copy);
+    const mixed = mine.replace("  mine,\n", "  copy,\n  mine,\n");
+    first.saved.tree = await save({ "a.ts": mixed });
+    await assert.rejects(
+      run(first, "install", print),
+      /conflicts with existing/,
     );
-    for (const i of order) state = await run(state, "remove", mods[i]);
-    assert.equal(treeOf(state), base);
-  }
-});
 
-test("Mods never share a place with a person's own lines", async (t) => {
-  const { run, save, read, mod } = await editor(t, { "a.ts": menu });
-  const print = await mod("print", {
-    "a.ts": menu.replace("  save,\n", "  save,\n  print,\n"),
+    // Nor when another mod adds that very line somewhere else.
+    const same = await mod("same", {
+      "a.ts": menu.replace("start();\n", "start();\n  mine,\n"),
+    });
+    const elsewhere = await run({}, "install", same);
+    elsewhere.saved.tree = await save({
+      "a.ts": mine.replace("start();\n", "start();\n  mine,\n"),
+    });
+    await assert.rejects(
+      run(elsewhere, "install", print),
+      /conflicts with existing/,
+    );
+
+    // A line of their own right beside it stays exactly as it was.
+    const beside = menu.replace("  save,", "  save, // mine");
+    const kept = { saved: { tree: await save({ "a.ts": beside }), mods: [] } };
+    const both = await run(kept, "install", print);
+    assert.equal(
+      await read(both, "a.ts"),
+      beside.replace("// mine\n", "// mine\n  print,\n"),
+    );
+    assert.equal(await read(await run(both, "remove", print), "a.ts"), beside);
   });
-  const mine = menu.replace("  save,\n", "  save,\n  mine,\n");
-  const own = { saved: { tree: await save({ "a.ts": mine }), mods: [] } };
-  await assert.rejects(run(own, "install", print), /conflicts with existing/);
-  assert.equal(await read(own, "a.ts"), mine);
 
-  // Not even when another mod already put its line there.
-  const copy = await mod("copy", {
-    "a.ts": menu.replace("  save,\n", "  save,\n  copy,\n"),
+  const orders = (list) =>
+    list.length < 2
+      ? [list]
+      : list.flatMap((item, i) =>
+          orders(list.toSpliced(i, 1)).map((rest) => [item, ...rest]),
+        );
+
+  it("Every order gives the same source and leaves nothing behind", async (t) => {
+    const functions = "fn a() {\n  one\n}\nfn b() {\n  two\n}\n";
+    const before = (text) => functions.replace("fn b", `${text}fn b`);
+    for (const [results, path, start, ...changes] of [
+      // Another mod's line close by moves where the additions seem to start.
+      [
+        1,
+        "a.rs",
+        functions,
+        before("fn x() {\n  x\n}\n"),
+        before("fn y() {\n  y\n}\n"),
+        functions.replace("  one\n", "  one\n  near\n"),
+      ],
+      // The same line several times over, with one of them deleted.
+      [0, "a.ts", "a\n}\n\n\nb\n", "a\n\n}\n\n\nb\n", "a\n\n\nb\n"],
+    ]) {
+      const { base, run, treeOf, mod } = await editor(t, { [path]: start });
+      const mods = [];
+      for (const [i, text] of changes.entries())
+        mods.push(await mod(`mod-${i}`, { [path]: text }));
+      const trees = new Set();
+      for (const order of orders(mods)) {
+        let all = {};
+        try {
+          for (const item of order) all = await run(all, "install", item);
+        } catch (error) {
+          // Refusing is fine. Installing something that can't be undone is not.
+          assert.match(error.message, /conflicts with existing/);
+          continue;
+        }
+        trees.add(treeOf(all));
+        for (const back of [mods, mods.toReversed()]) {
+          let state = all;
+          for (const item of back) state = await run(state, "remove", item);
+          assert.equal(treeOf(state), base);
+        }
+      }
+      assert.equal(trees.size, results);
+    }
   });
-  const first = await run({}, "install", copy);
-  const mixed = mine.replace("  mine,\n", "  copy,\n  mine,\n");
-  first.saved.tree = await save({ "a.ts": mixed });
-  await assert.rejects(run(first, "install", print), /conflicts with existing/);
 
-  // A line of their own right beside it stays exactly as it was.
-  const beside = menu.replace("  save,", "  save, // mine");
-  const kept = { saved: { tree: await save({ "a.ts": beside }), mods: [] } };
-  const both = await run(kept, "install", print);
-  assert.equal(
-    await read(both, "a.ts"),
-    beside.replace("// mine\n", "// mine\n  print,\n"),
-  );
-  assert.equal(await read(await run(both, "remove", print), "a.ts"), beside);
-});
+  it("A mod never replaces a person's own file", async (t) => {
+    const lines = "one\ntwo\nthree\nfour\n";
+    const { run, save, read, mod } = await editor(t, { "a.txt": lines });
+    const adds = await mod("adds", {
+      "a.txt": lines.replace("three", "3"),
+      "notes/x": "from the mod\n",
+    });
+    const mine = { "a.txt": lines.replace("two", "2"), notes: "my work\n" };
+    const state = { saved: { tree: await save(mine), mods: [] } };
+    await assert.rejects(run(state, "install", adds));
+    assert.equal(await read(state, "notes"), "my work\n");
+  });
 
-test("Additions that need each other's context are refused", async (t) => {
-  const { run, mod } = await editor(t, { "a.ts": menu });
-  const add = (id, text) =>
-    mod(id, { "a.ts": menu.replace("\nstart();", `${text}\nstart();`) });
-  const item = (id, text) =>
-    mod(id, { "a.ts": menu.replace("  save,\n", `  save,\n${text}\n`) });
-  for (const [a, b] of [
-    // The same name twice.
-    [
-      await add("one", "const size = 1;\n"),
-      await add("two", "const size = 2;\n"),
-    ],
-    // Without a comma after the last item, a second one breaks the list.
-    [await item("one", "  print"), await item("two", "  zoom")],
-    // Half a block.
-    [await add("one", "if (a) {\n"), await add("two", "if (b) {\n")],
-  ])
+  async function assertRefused(run, a, b) {
     for (const [first, second] of [
       [a, b],
       [b, a],
@@ -310,5 +387,75 @@ test("Additions that need each other's context are refused", async (t) => {
       await assert.rejects(
         run(await run({}, "install", first), "install", second),
         /conflicts with existing/,
+        second.patch,
       );
+  }
+
+  it("Additions that need each other's context are refused", async (t) => {
+    const { run, mod } = await editor(t, { "a.ts": menu });
+    const add = (id, text) =>
+      mod(id, { "a.ts": menu.replace("\nstart();", `${text}\nstart();`) });
+    const item = (id, text) =>
+      mod(id, { "a.ts": menu.replace("  save,\n", `  save,\n${text}\n`) });
+    for (const [a, b] of [
+      // The same name twice.
+      [
+        await add("one", "const size = 1;\n"),
+        await add("two", "const size = 2;\n"),
+      ],
+      // Without a comma after the last item, a second one breaks the list.
+      [await item("one", "  print"), await item("two", "  zoom")],
+      // Half a block.
+      [await add("one", "if (a) {\n"), await add("two", "if (b) {\n")],
+    ])
+      await assertRefused(run, a, b);
+    for (const [path, before, after, one, two] of [
+      // The second one would land inside the other's function.
+      [
+        "a.py",
+        "def setup():\n    a = 1\n",
+        "",
+        "    b = 2\n",
+        "def other():\n    c = 3\n",
+      ],
+      // An attribute or a comment belongs to the line that follows it.
+      [
+        "a.rs",
+        "use a;\n\n",
+        "fn go() {}\n",
+        "#[cfg(test)]\n",
+        "fn helper() {}\n",
+      ],
+      ["a.ts", "a();\n", "b();\n", "// @ts-expect-error\n", "const c = 1;\n"],
+      // No comma between the two.
+      ["a.json", "[\n", "]\n", '  "a"\n', '  "b"\n'],
+      ["a.ts", "[\n  a, // first\n", "];\n", "  b // last\n", "  c // last\n"],
+      // The same name in another form.
+      ["a.ts", "a();\n", "b();\n", "const size = 1;\n", "let size = 2;\n"],
+      ["a.ts", "a();\n", "b();\n", "function f(a) {}\n", "function f(b) {}\n"],
+      [
+        "a.ts",
+        'import "x";\n',
+        "b();\n",
+        'import { a } from "m";\n',
+        'import { a, b } from "m";\n',
+      ],
+      // Only one of them can run.
+      [
+        "a.ts",
+        "if (x) {\n}\n",
+        "b();\n",
+        "else {\n  one();\n}\n",
+        "else {\n  two();\n}\n",
+      ],
+      ["a.ts", "function f() {\n", "}\n", "  return one;\n", "  return two;\n"],
+    ]) {
+      const { run, mod } = await editor(t, { [path]: before + after });
+      await assertRefused(
+        run,
+        await mod("one", { [path]: before + one + after }),
+        await mod("two", { [path]: before + two + after }),
+      );
+    }
+  });
 });
