@@ -117,4 +117,21 @@ describe("mergeLocalEditOverNewerFrame", () => {
     expect(merged).toMatchObject({ replaced: [] });
     expect("content" in merged && merged.content).toMatch(/agent.*mine/);
   });
+
+  it("blocks when the newer HTML adds an identical twin of the edited element", () => {
+    const page = (body: string) =>
+      `<!DOCTYPE html><html><head></head><body>${body}</body></html>`;
+    const base = page("<p>one</p>");
+    const local = ensureCodeLayerNodeIdsInHtml(base, {
+      source: { kind: "design-file", fileId: "f" },
+    }).content.replace("one", "mine");
+    expect(
+      mergeLocalEditOverNewerFrame({
+        fileId: "f",
+        base,
+        local,
+        newer: page("<p>one</p><p>one</p>"),
+      }),
+    ).toEqual({ blocked: "newer-change" });
+  });
 });

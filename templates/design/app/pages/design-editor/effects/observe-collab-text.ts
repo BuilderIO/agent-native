@@ -97,9 +97,9 @@ export function runObserveCollabText({
     const pending = pendingLocalFileContentsRef.current.get(fileId);
     const pendingLocalContent = pending?.content;
     if (
-      pendingLocalContent &&
+      pendingLocalContent !== undefined &&
       pending?.identityMigrationSourceContent === undefined &&
-      !pending.deferCollabReconcile &&
+      !pending?.deferCollabReconcile &&
       rawNext !== pendingLocalContent &&
       !isLocalEdit
     ) {

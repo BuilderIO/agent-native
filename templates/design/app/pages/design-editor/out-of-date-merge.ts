@@ -26,21 +26,21 @@ const parseHtml = (html: string) =>
 
 // Maps the markup of each element without an id to its position, if unique.
 function untaggedElements(html: string) {
+  const elements = [...parseHtml(html).querySelectorAll("*")];
   const positions = new Map<string, number>();
   const repeated = new Set<string>();
-  parseHtml(html)
-    .querySelectorAll("*")
-    .forEach((el, position) => {
-      if (el.hasAttribute(NODE_ID_ATTRIBUTE)) return;
-      if (positions.has(el.outerHTML)) repeated.add(el.outerHTML);
-      else positions.set(el.outerHTML, position);
-    });
+  elements.forEach((el, position) => {
+    if (el.hasAttribute(NODE_ID_ATTRIBUTE)) return;
+    if (positions.has(el.outerHTML)) repeated.add(el.outerHTML);
+    else positions.set(el.outerHTML, position);
+  });
   for (const markup of repeated) positions.delete(markup);
-  return positions;
+  return { elements, positions, repeated };
 }
 
 // Generated ids depend on source offsets, so an earlier change in the newer HTML
-// would otherwise rename elements nobody touched.
+// would otherwise rename elements nobody touched. Returns the ids of elements
+// whose identical twins make that match a guess.
 function keepBaseIds(
   newerDoc: Document,
   newer: string,
@@ -49,13 +49,25 @@ function keepBaseIds(
 ) {
   const newerElements = newerDoc.querySelectorAll("*");
   const baseElements = baseDoc.querySelectorAll("*");
-  const basePositions = untaggedElements(base);
-  for (const [markup, position] of untaggedElements(newer)) {
-    const basePosition = basePositions.get(markup);
+  const baseRaw = untaggedElements(base);
+  const newerRaw = untaggedElements(newer);
+  const idAt = (position: number) =>
+    baseElements[position]?.getAttribute(NODE_ID_ATTRIBUTE);
+  for (const [markup, position] of newerRaw.positions) {
+    const basePosition = baseRaw.positions.get(markup);
     if (basePosition === undefined) continue;
-    const id = baseElements[basePosition]?.getAttribute(NODE_ID_ATTRIBUTE);
+    const id = idAt(basePosition);
     if (id) newerElements[position]?.setAttribute(NODE_ID_ATTRIBUTE, id);
   }
+  const ambiguous = new Set<string>();
+  if (newer === base) return ambiguous;
+  baseRaw.elements.forEach((el, position) => {
+    const markup = el.outerHTML;
+    if (!baseRaw.repeated.has(markup) && !newerRaw.repeated.has(markup)) return;
+    const id = idAt(position);
+    if (id) ambiguous.add(id);
+  });
+  return ambiguous;
 }
 
 function nodesById(doc: Document) {
@@ -131,7 +143,9 @@ export function mergeLocalEditOverNewerFrame({
     return { blocked: "local-duplicate" };
   }
   const newerDoc = parseHtml(prepare(newer));
-  if (localIsCanonical) keepBaseIds(newerDoc, newer, baseParsed.doc, base);
+  const ambiguous = localIsCanonical
+    ? keepBaseIds(newerDoc, newer, baseParsed.doc, base)
+    : new Set<string>();
   const newerParsed = nodesById(newerDoc);
   // Page-wide edits (styles, untagged markup) have no id to merge them by.
   const basePage = ownContent(baseParsed.doc.documentElement).outerHTML;
@@ -153,6 +167,7 @@ export function mergeLocalEditOverNewerFrame({
     if (!localEl) return { blocked: "local-delete" };
     const localOwn = ownContent(localEl);
     if (localOwn.outerHTML === baseOwn.outerHTML) continue;
+    if (ambiguous.has(id)) return { blocked: "newer-change" };
     let target = newerParsed.nodes.get(id);
     if (!target) return { blocked: "newer-change" };
     const newerOwn = ownContent(target);
