@@ -617,9 +617,8 @@ function refuseLiveFrameWrite(
     screenMetadata && typeof screenMetadata === "object"
       ? (screenMetadata as Record<string, unknown>)[fileId]
       : undefined;
-  // Only the screen's own type marks the live frame. A screen with no type
-  // inherits the design's Fusion type, and copies made from the live frame
-  // never get one, so they stay writable.
+  // Only the screen's own type marks the live frame: a screen with no type
+  // inherits the design's Fusion type, so it must not count as live.
   const sourceType = normalizeDesignSourceType(
     (metadata as { sourceType?: unknown } | undefined)?.sourceType,
   );
