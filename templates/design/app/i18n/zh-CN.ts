@@ -3304,6 +3304,7 @@ export default {
     banner: {
       starting: "正在启动你的应用…",
       buildFailed: "无法构建你的应用",
+      buildTimedOut: "应用没有响应。更改可能仍会生效；再次构建前请检查实时画面",
       retry: "重试",
     },
     setup: {

@@ -32,6 +32,11 @@ export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
   );
 }
 
+// Only read once a build has ended: while running, unconfirmed rows are still in flight.
+export function hasTimedOutBuild(rows: readonly BuildRow[]) {
+  return rows.some((row) => row.status === "unconfirmed");
+}
+
 // The app holds a slot's newest build, so a value sent before a later build of that slot is pending again.
 export function newestStatusByKey<S>(
   oldestFirst: readonly { change: PendingChange; status: S }[],
