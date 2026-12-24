@@ -26,14 +26,11 @@ jobs:
           sparse-checkout: |
             .github/tmp-ghostty
             packages/mods
+            packages/an-mod
             packages/docs/public/mods
             mods
             skills
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "24.22.3"
-          package-manager-cache: false
-      - name: Install pinned build tools and prepare the bundled CLI
+      - name: Install the README's tools and pack this branch's command
         id: tools
         timeout-minutes: 10
         run: |
@@ -41,31 +38,54 @@ jobs:
           echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
           exec > "$RUNNER_TEMP/tools.log" 2>&1
           test "$(uname -m)" = arm64
-          xcodebuild -version
-          mkdir "$RUNNER_TEMP/evidence"
+          mkdir "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/tools" "$RUNNER_TEMP/agents"
           cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --retry 2 -o zig.tar.xz https://ziglang.org/download/0.17.0/zig-aarch64-macos-0.17.0.tar.xz
-          echo 'b607e9b9234790a008116ae5bdb71c6243b84b9fb42a53a9e70fde41c06c536a  zig.tar.xz' | shasum -a 256 -c -
+          fetch() {
+            curl --fail --silent --show-error --location -o "$1" "$2"
+            echo "$3  $1" | shasum -a 256 -c -
+          }
+          fetch node.tar.gz https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd
+          fetch zig.tar.xz https://ziglang.org/download/0.17.0/zig-aarch64-macos-0.17.0.tar.xz b607e9b9234790a008116ae5bdb71c6243b84b9fb42a53a9e70fde41c06c536a
+          tar -xf node.tar.gz
           tar -xf zig.tar.xz
+          node="$RUNNER_TEMP/node-v24.22.3-darwin-arm64/bin"
+          export PATH="$node:$PATH"
+          # The lockfile pins every npm package by checksum. The agents are only
+          # there for the picker to find. Neither is signed in or sent a request.
+          cp "$GITHUB_WORKSPACE"/.github/tmp-ghostty/package*.json tools/
+          npm ci --prefix tools --ignore-scripts --no-audit --no-fund
+          for agent in claude codex; do
+            test -x "tools/node_modules/.bin/$agent"
+            ln -s "$RUNNER_TEMP/tools/node_modules/.bin/$agent" "agents/$agent"
+          done
+          # Apple's tools and gettext are already on GitHub's Mac. Nothing else
+          # from Homebrew is on the PATH that runs the README's commands.
+          gettext=/opt/homebrew/opt/gettext/bin
+          need() { echo "$1" >> "$RUNNER_TEMP/failed"; exit 1; }
+          test -x "$gettext/msgfmt" || need gettext-missing
+          /usr/bin/xcrun metal --version || need metal-toolchain-missing
+          echo "README_PATH=$node:$RUNNER_TEMP/zig-aarch64-macos-0.17.0:$RUNNER_TEMP/agents:$gettext:/usr/bin:/bin:/usr/sbin:/sbin" >> "$GITHUB_ENV"
+          echo "$node" >> "$GITHUB_PATH"
           echo "$RUNNER_TEMP/zig-aarch64-macos-0.17.0" >> "$GITHUB_PATH"
-          # Install real executables for picker discovery only. No agent is sent a request.
-          npm install --prefix tools --ignore-scripts --no-audit --no-fund @typescript/typescript6@6.0.2 @types/node@25.9.3 @openai/codex@0.179.0 @anthropic-ai/claude-code@2.1.353
-          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
-          cd "$GITHUB_WORKSPACE/packages/mods"
-          "$RUNNER_TEMP/tools/node_modules/.bin/tsc6" --typeRoots "$RUNNER_TEMP/tools/node_modules/@types"
-          node scripts/snapshot.ts
-          node --test --test-name-pattern='public catalog distinguishes|native catalog targets|bundled native mods|one-command source plans' tests/mods.test.mjs
-      - name: Install, launch, capture the picker, reopen and remove
+          { sw_vers -productVersion; /usr/bin/xcodebuild -version; } > evidence/mac.txt
+          cd "$GITHUB_WORKSPACE"
+          .github/tmp-ghostty/pack.sh "$RUNNER_TEMP/tools" "$RUNNER_TEMP/packages"
+          cd packages/mods
+          node --test --test-name-pattern='public catalog distinguishes|native catalog targets|bundled native mods|one-command source plans|Ghostty Tag' tests/mods.test.mjs
+      - name: Follow the README on this Mac
         id: proof
-        timeout-minutes: 40
+        timeout-minutes: 45
         run: |
           exec > "$RUNNER_TEMP/proof.log" 2>&1
           swiftc .github/tmp-ghostty/window.swift -o "$RUNNER_TEMP/window"
           node .github/tmp-ghostty/check.ts
-      - name: Run isolated Swift and terminal tests on the installed source
+      - name: Run the app's Swift and terminal tests on the installed source
         id: tests
-        if: always() && steps.tools.outcome == 'success'
-        timeout-minutes: 22
+        # Only after a proven app and a clean stop. See check.ts.
+        if: >-
+          !cancelled() && steps.tools.outcome == 'success' &&
+          steps.proof.outputs.proven == 'yes'
+        timeout-minutes: 15
         run: bash .github/tmp-ghostty/tests.sh > "$RUNNER_TEMP/tests.log" 2>&1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: evidence
@@ -73,7 +93,7 @@ jobs:
         with:
           name: ghostty-tag-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence/
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
       - name: Report fixed results
         if: always()
@@ -86,10 +106,12 @@ jobs:
         run: |
           elapsed=0
           if [[ "$START" =~ ^[0-9]+$ ]]; then elapsed=$(( $(date +%s) - START )); fi
+          names() { { grep -E '^[a-z-]+$' "$RUNNER_TEMP/$1" 2>/dev/null || true; } | paste -sd, -; }
           count=0
           for shot in prompt picker; do
             if [[ -s "$RUNNER_TEMP/evidence/$shot.png" ]]; then count=$((count+1)); fi
           done
-          passed=$(tr '\n' ',' < "$RUNNER_TEMP/passed" 2>/dev/null || true)
-          echo "::notice::Ghostty Tag $GITHUB_SHA passed=${passed:-none} CLI=$CLI install-build-open-reopen-remove=$PROOF Swift-Zig=$TESTS screenshots=$count evidence=$EVIDENCE seconds=$elapsed"
+          passed=$(names passed)
+          failed=$(names failed)
+          echo "::notice::Ghostty Tag $GITHUB_SHA passed=${passed:-none} failed=${failed:-none} CLI=$CLI README=$PROOF Swift-Zig=$TESTS screenshots=$count evidence=$EVIDENCE seconds=$elapsed"
           test "$CLI:$PROOF:$TESTS:$EVIDENCE:$count" = success:success:success:success:2
