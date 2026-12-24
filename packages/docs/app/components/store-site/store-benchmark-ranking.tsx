@@ -458,7 +458,8 @@ function Row({
       {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
         const files = field === "Compatibility" ? r.compatibility : undefined;
-        const reason = r.reasons?.[field];
+        const reason =
+          field === "User feedback" ? r.reasons?.[field] : undefined;
         const details = files?.note
           ? [
               files.total > 0 &&
