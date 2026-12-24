@@ -66,7 +66,7 @@ export const finder: GuideData = {
         note: "RustyFiles needs the Compare folders mod for this.",
         sources: [
           "",
-          "https://www.agent-native.com/apps/mods/rustyfiles-compare-folders/",
+          "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-compare-folders",
         ],
         mod: "Compare folders",
       },
