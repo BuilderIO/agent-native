@@ -755,18 +755,19 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
  
  /**
 diff --git a/src/vs/sessions/browser/workbench.ts b/src/vs/sessions/browser/workbench.ts
-index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b141241012 100644
+index 0b93bbb296b0031a5b7308353532ae0d937a20f5..ab7b59628d19720be55c882c9fb5d737cf3e6965 100644
 --- a/src/vs/sessions/browser/workbench.ts
 +++ b/src/vs/sessions/browser/workbench.ts
-@@ -96,6 +96,7 @@ import { agentsPanelsSpacing } from '../../platform/theme/common/sizeRegistry.js
+@@ -96,6 +96,8 @@ import { agentsPanelsSpacing } from '../../platform/theme/common/sizeRegistry.js
  import { ITelemetryService } from '../../platform/telemetry/common/telemetry.js';
  import { createMainWindowInstantiationService } from '../../workbench/services/sessions/browser/sessionHost.js';
  import { AgentWorkbenchLayout, ISessionsHostLayoutService, ISessionsHostSidePane } from '../../workbench/services/sessions/browser/sessionsHostLayoutService.js';
 +import { isSkinOn, SKIN_HEADER_HEIGHT, SKIN_SETTING_ID } from '../../workbench/contrib/skin/common/skin.js';
++import { isThemeWithoutSkin, skinDefaults } from '../../workbench/contrib/skin/common/skinDefaults.js';
  
  // Two virtual rows share the item padding and button focus margins around 44px touch targets.
  const PHONE_NOTIFICATION_ROW_HEIGHT = 56;
-@@ -161,6 +162,8 @@ export interface IPartVisibilityState {
+@@ -161,6 +163,8 @@ export interface IPartVisibilityState {
  	customViewGrid: boolean;
  }
  
@@ -775,7 +776,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  interface IPartSizesState {
  	sidebar?: number;
  	auxiliaryBar?: number;
-@@ -440,7 +443,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -440,7 +444,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  
  		if (this.isVisible(Parts.TITLEBAR_PART, mainWindow)) {
  			top = this.getPart(Parts.TITLEBAR_PART).maximumHeight;
@@ -785,7 +786,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		} else if (this.mobileTopBarElement) {
  			// On phone layout the MobileTitlebarPart replaces the titlebar
  			top = this.mobileTopBarElement.offsetHeight;
-@@ -531,6 +535,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -531,6 +536,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  	readonly openedDefaultEditors = false;
  
  	protected _savedPartSizes: IPartSizesState = {};
@@ -794,7 +795,15 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  
  	//#endregion
  
-@@ -786,6 +792,10 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -635,6 +642,7 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+ 				const configurationService = accessor.get(IConfigurationService);
+ 				const sizeService = accessor.get(ISizeService);
+ 				const themeService = accessor.get(IThemeService);
++				skinDefaults.apply(configurationService, isThemeWithoutSkin(configurationService, themeService.getColorTheme()));
+ 				const updatePanelSpacing = () => {
+ 					const spacing = sizeService.getSize(agentsPanelsSpacing, themeService.getColorTheme())!.value;
+ 					if (spacing !== this.panelSpacing) {
+@@ -786,6 +794,10 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		this.updateLayoutDensity(configurationService);
  		this._register(configurationService.onDidChangeConfiguration(e => {
  			this.updateFontAliasing(e, configurationService);
@@ -805,7 +814,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  			if (e.affectsConfiguration(LayoutSettings.MODERN_UI_DENSITY)) {
  				this.updateLayoutDensity(configurationService);
  			}
-@@ -911,7 +921,11 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -911,7 +923,11 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  	private _applyPersistedPartVisibility(): void {
  		const savedPartVisibility = this._loadPartVisibility(this.storageService);
  		this.partVisibility.editor = savedPartVisibility.editor ?? this.partVisibility.editor;
@@ -818,7 +827,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		this.partVisibility.sidebar = savedPartVisibility.sidebar ?? this.partVisibility.sidebar;
  		// The desktop layout governs the bottom panel at the workbench level
  		// (like the side pane), so its visibility is restored here. The mobile
-@@ -921,6 +935,14 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -921,6 +937,14 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		}
  	}
  
@@ -833,7 +842,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  	protected _savePartVisibility(): void {
  		if (this.layoutPolicy.viewportClass.get() === 'phone') {
  			return;
-@@ -928,8 +950,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -928,8 +952,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  
  		this.storageService.store(Workbench._PART_VISIBILITY_KEY, JSON.stringify({
  			editor: this.partVisibility.editor,
@@ -844,7 +853,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  			// Only the desktop layout persists panel visibility at the workbench
  			// level; the mobile layout tracks it per session instead.
  			panel: this.agentWorkbenchLayout === AgentWorkbenchLayout.Desktop ? this.partVisibility.panel : undefined,
-@@ -976,10 +998,16 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -976,10 +1000,16 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  			this._savedPartSizes = { ...this._savedPartSizes, editor: editorWidth };
  		}
  
@@ -863,7 +872,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  			editor: editorWidth,
  			auxiliaryBarHeight: this.agentWorkbenchLayout === AgentWorkbenchLayout.Desktop ? this.getDockedAuxiliaryBarHeight() : undefined,
  			panel: this._persistedGridViewSize(this.panelPartView, 'height', this._effectiveVisible(Parts.PANEL_PART)),
-@@ -1560,6 +1588,31 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -1560,6 +1590,31 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		return editorGridWidth;
  	}
  
@@ -895,7 +904,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  	protected _defaultSideBarSize(policySideBarSize: number): number {
  		return policySideBarSize;
  	}
-@@ -1951,7 +2004,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -1951,7 +2006,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		const sizes = this.layoutPolicy.getPartSizes(width, height);
  		// For hidden parts, still provide a reasonable cached size for when they're shown later.
  		// Saved sizes from a previous session take precedence over policy defaults.
@@ -905,7 +914,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		const sideBarSize = this._savedPartSizes.sidebar
  			?? (this.partVisibility.sidebar ? defaultSideBarSize : Math.max(defaultSideBarSize, 250));
  		const defaultAuxiliaryBarSize = this.agentWorkbenchLayout === AgentWorkbenchLayout.Desktop
-@@ -1981,6 +2035,10 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -1981,6 +2037,10 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		const sessionsWidth = this._savedPartSizes.sessions
  			?? Math.max(0, rightSectionWidth - effectiveAuxBarWidth - effectiveEditorWidth);
  
@@ -916,7 +925,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		const contentHeight = Math.max(0, height - titleBarHeight);
  		const topRightHeight = Math.max(0, contentHeight - panelSize);
  
-@@ -2125,6 +2183,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2125,6 +2185,8 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  	//#region Layout Methods
  
  	protected _previousViewportClass: string | undefined;
@@ -925,7 +934,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  
  	layout(): void {
  		const layoutViewportDimension = getClientArea(
-@@ -2192,6 +2252,24 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2192,6 +2254,24 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		}
  		this._previousViewportClass = currentClass;
  
@@ -950,7 +959,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		this.logService.trace(`Workbench#layout, height: ${this._mainContainerDimension.height}, width: ${this._mainContainerDimension.width}`);
  
  		size(this.mainContainer, this._mainContainerDimension.width, this._mainContainerDimension.height);
-@@ -2555,6 +2633,7 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2555,6 +2635,7 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  	setPartHidden(hidden: boolean, part: Parts): void {
  		switch (part) {
  			case Parts.SIDEBAR_PART:
@@ -958,7 +967,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  				this.setSideBarHidden(hidden);
  				break;
  			case Parts.AUXILIARYBAR_PART:
-@@ -2700,6 +2779,9 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2700,6 +2781,9 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		);
  
  		this._applySideBarResize(hidden, resizeContext);
@@ -968,7 +977,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  
  		// If sidebar becomes hidden, also hide the current active pane composite
  		if (hidden && this.paneCompositeService.getActivePaneComposite(ViewContainerLocation.Sidebar)) {
-@@ -2728,7 +2810,7 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2728,7 +2812,7 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  		this._setAuxiliaryBarHidden(hidden, 'resize');
  	}
  
@@ -977,7 +986,7 @@ index 0b93bbb296b0031a5b7308353532ae0d937a20f5..cb9943dfcdb9bb7847c6f490241ef3b1
  		if (this.partVisibility.auxiliaryBar === !hidden) {
  			return;
  		}
-@@ -2741,10 +2823,11 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
+@@ -2741,10 +2825,11 @@ export abstract class Workbench extends Disposable implements IAgentWorkbenchLay
  
  		this._onWillHideAuxiliaryBar(hidden);
  
@@ -1945,10 +1954,10 @@ index 7fe70fd647647a7dd2faba83b6d029c69f076d25..b07f060b91fdf235f981b41b275d8054
  		const headerRow = mainWindow.document.createElement('div');
 diff --git a/src/vs/sessions/contrib/skin/browser/agentsSkin.contribution.ts b/src/vs/sessions/contrib/skin/browser/agentsSkin.contribution.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..de93f7ea36c640e9f70f5f7675fe5c23b83d0637
+index 0000000000000000000000000000000000000000..203a47d6ddec2605cbca262ea79f6ac19f7c0603
 --- /dev/null
 +++ b/src/vs/sessions/contrib/skin/browser/agentsSkin.contribution.ts
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,118 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1967,44 +1976,13 @@ index 0000000000000000000000000000000000000000..de93f7ea36c640e9f70f5f7675fe5c23
 +import { DesktopLayoutContext, SessionIsArchivedContext, SessionIsCreatedContext, SessionSupportsMultipleChatsContext, SessionSupportsSideChatContext } from '../../../../workbench/contrib/sessions/common/contextkeys.js';
 +import { Menus } from '../../../../workbench/contrib/sessions/browser/menus.js';
 +import { resolveSessionCommandTarget } from '../../../../workbench/contrib/sessions/browser/sessionCommandTarget.js';
-+import { skinDefaults } from '../../../../workbench/contrib/skin/common/skinDefaults.js';
 +import { SKIN_SETTING_ID } from '../../../../workbench/contrib/skin/common/skin.js';
 +import { EditorMaximizedContext } from '../../../common/agentsWindowContextKeys.js';
 +import { ChatContextKeys } from '../../../../workbench/contrib/chat/common/actions/chatContextKeys.js';
 +import { AgentsWindowMenus } from '../../../browser/agentsWindowMenus.js';
++import './agentsSkinDefaults.js';
 +import './media/agents.css';
 +import './media/agentIcons.css';
-+
-+/** How the Agents window starts with a look on. Whatever the user sets wins. */
-+skinDefaults.add({
-+	source: 'agentsSkin',
-+	donotCache: true,
-+	preventExperimentOverride: true,
-+	overrides: {
-+		'window.density.layout': 'compact',
-+		'workbench.experimental.modernUIEditorTabStyle': 'pill',
-+		'sessions.sidebar.separateNavigation': true,
-+		'chat.automations.enabled': true,
-+		'sessions.workspaces.enabled': true,
-+		'sessions.sidebar.customizationsAtBottom': false,
-+		'chat.customizations.showInChatInput': false,
-+		'sessions.showSessionActivityBar': false,
-+		'sessions.list.showEmptyDefaultGroups': false,
-+		'sessions.list.showArchivedByDefault': false,
-+		'sessions.list.showUnreadInCollapsedSections': true,
-+		'sessions.list.nestedStatus.enabled': false,
-+		'sessions.list.indentItems': false,
-+		'sessions.markAsDoneConfetti': false,
-+		'sessions.chat.experimental.welcomePhrases': false,
-+		'sessions.chat.welcomeGraphic': 'none',
-+		'sessions.getStarted.checklist': 'none',
-+		'onboarding.enabled': false,
-+		'chat.tips.enabled': false,
-+		'sessions.developerJoy.enabled': false,
-+		'chat.agentHost.claudeAgent.enabled': true,
-+		'chat.agentHost.codexAgent.enabled': true,
-+	},
-+});
 +
 +const skinOn = ContextKeyExpr.has(`config.${SKIN_SETTING_ID}`);
 +const inAgentsWindow = ContextKeyExpr.and(skinOn, IsSessionsWindowContext)!;
@@ -2098,6 +2076,59 @@ index 0000000000000000000000000000000000000000..de93f7ea36c640e9f70f5f7675fe5c23
 +for (const { id, primary, when } of rules) {
 +	KeybindingsRegistry.registerKeybindingRule({ id, primary, weight, when: when ?? inAgentsWindow });
 +}
+diff --git a/src/vs/sessions/contrib/skin/browser/agentsSkinDefaults.ts b/src/vs/sessions/contrib/skin/browser/agentsSkinDefaults.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..18a0f63f28bc2145327ef194cbecfe02956911c1
+--- /dev/null
++++ b/src/vs/sessions/contrib/skin/browser/agentsSkinDefaults.ts
+@@ -0,0 +1,47 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { skinDefaults } from '../../../../workbench/contrib/skin/common/skinDefaults.js';
++
++// How the Agents window starts with a look on. Whatever the user sets wins.
++
++/** Parts that people work with. They stay when a light or high contrast theme shows the standard look. */
++skinDefaults.add({
++	source: 'agentsSkin',
++	donotCache: true,
++	preventExperimentOverride: true,
++	overrides: {
++		'chat.automations.enabled': true,
++		'sessions.workspaces.enabled': true,
++	},
++});
++
++skinDefaults.add({
++	source: 'agentsSkin',
++	donotCache: true,
++	preventExperimentOverride: true,
++	overrides: {
++		'window.density.layout': 'compact',
++		'workbench.experimental.modernUIEditorTabStyle': 'pill',
++		'sessions.sidebar.separateNavigation': true,
++		'sessions.sidebar.customizationsAtBottom': false,
++		'chat.customizations.showInChatInput': false,
++		'sessions.showSessionActivityBar': false,
++		'sessions.list.showEmptyDefaultGroups': false,
++		'sessions.list.showArchivedByDefault': false,
++		'sessions.list.showUnreadInCollapsedSections': true,
++		'sessions.list.nestedStatus.enabled': false,
++		'sessions.list.indentItems': false,
++		'sessions.markAsDoneConfetti': false,
++		'sessions.chat.experimental.welcomePhrases': false,
++		'sessions.chat.welcomeGraphic': 'none',
++		'sessions.getStarted.checklist': 'none',
++		'onboarding.enabled': false,
++		'chat.tips.enabled': false,
++		'sessions.developerJoy.enabled': false,
++		'chat.agentHost.claudeAgent.enabled': true,
++		'chat.agentHost.codexAgent.enabled': true,
++	},
++}, false);
 diff --git a/src/vs/sessions/contrib/skin/browser/media/agentIcons.css b/src/vs/sessions/contrib/skin/browser/media/agentIcons.css
 new file mode 100644
 index 0000000000000000000000000000000000000000..ec1b86350353c337cc62c88945ca04ac6c58a4e7
@@ -2186,10 +2217,10 @@ index 0000000000000000000000000000000000000000..ec1b86350353c337cc62c88945ca04ac
 +}
 diff --git a/src/vs/sessions/contrib/skin/browser/media/agents.css b/src/vs/sessions/contrib/skin/browser/media/agents.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..40cee05d64f66cedcc632e07d359641165d92b12
+index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b36996bbedbd3
 --- /dev/null
 +++ b/src/vs/sessions/contrib/skin/browser/media/agents.css
-@@ -0,0 +1,939 @@
+@@ -0,0 +1,934 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -2250,14 +2281,6 @@ index 0000000000000000000000000000000000000000..40cee05d64f66cedcc632e07d3596411
 +		background: transparent;
 +		justify-content: space-between;
 +		-webkit-app-region: no-drag;
-+	}
-+
-+	.chat-secondary-toolbar :is([data-session-config-property="branch"], [data-session-config-property="isolation"]):not(.disabled, .loading, .resolving) > .action-label[aria-haspopup="listbox"]:not([aria-disabled="true"], [aria-readonly="true"], :has(.codicon-chevron-down))::after {
-+		content: "";
-+		flex: 0 0 12px;
-+		height: 12px;
-+		background: currentColor;
-+		mask: var(--skin-icon-down) center / contain no-repeat;
 +	}
 +
 +	.titlebar-left .action-item:has(> .codicon-search) { margin-inline-start: -1px; }
@@ -3098,7 +3121,10 @@ index 0000000000000000000000000000000000000000..40cee05d64f66cedcc632e07d3596411
 +		height: 28px;
 +		padding: 0 10px;
 +		margin-bottom: 8px;
-+		font: 400 13px/18px var(--vscode-font-family);
++		font-family: inherit;
++		font-size: 13px;
++		font-weight: 400;
++		line-height: 18px;
 +		cursor: pointer;
 +
 +		&:hover { background-color: var(--skin-control); }
@@ -3129,6 +3155,53 @@ index 0000000000000000000000000000000000000000..40cee05d64f66cedcc632e07d3596411
 +		&:hover { color: var(--skin-text); }
 +	}
 +}
+diff --git a/src/vs/sessions/contrib/skin/test/browser/agentsSkin.test.ts b/src/vs/sessions/contrib/skin/test/browser/agentsSkin.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..44bf77b320d545215c17b71fedc37df6aad19722
+--- /dev/null
++++ b/src/vs/sessions/contrib/skin/test/browser/agentsSkin.test.ts
+@@ -0,0 +1,41 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { Extensions, IConfigurationRegistry } from '../../../../../platform/configuration/common/configurationRegistry.js';
++import { TestConfigurationService } from '../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { Registry } from '../../../../../platform/registry/common/platform.js';
++import { SKIN_CHOICE_ID } from '../../../../../workbench/contrib/skin/common/skin.js';
++import { skinDefaults } from '../../../../../workbench/contrib/skin/common/skinDefaults.js';
++import '../../browser/agentsSkinDefaults.js';
++
++suite('Workbench skin in the Agents window', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('keeps only Automations and workspaces in themes without the look, and comes back in a dark one', async () => {
++		const configuration = new TestConfigurationService({ [SKIN_CHOICE_ID]: true });
++		store.add(configuration.onDidChangeConfigurationEmitter);
++		const applied = (themeWithoutSkin: boolean): Record<string, unknown> => {
++			skinDefaults.apply(configuration, themeWithoutSkin);
++			const registered = Registry.as<IConfigurationRegistry>(Extensions.Configuration).getRegisteredDefaultConfigurations();
++			return Object.assign({}, ...registered.filter(({ source }) => source === 'agentsSkin').map(({ overrides }) => overrides));
++		};
++		try {
++			const dark = applied(false);
++			assert.deepStrictEqual({
++				density: dark['window.density.layout'],
++				tabs: dark['workbench.experimental.modernUIEditorTabStyle'],
++				activityBar: dark['sessions.showSessionActivityBar'],
++			}, { density: 'compact', tabs: 'pill', activityBar: false });
++			assert.deepStrictEqual(applied(true), { 'chat.automations.enabled': true, 'sessions.workspaces.enabled': true });
++			assert.deepStrictEqual(applied(false), dark);
++		} finally {
++			await configuration.setUserConfiguration(SKIN_CHOICE_ID, false);
++			skinDefaults.apply(configuration);
++		}
++		assert.deepStrictEqual(applied(false), {});
++	});
++});
 diff --git a/src/vs/sessions/electron-browser/parts/titlebarPart.ts b/src/vs/sessions/electron-browser/parts/titlebarPart.ts
 index 145b09808d9696859027b820c9cdc4fca8eb2a0c..1fd96f1a1fb3e1c2d7c15b232a6e9e8ba52d080b 100644
 --- a/src/vs/sessions/electron-browser/parts/titlebarPart.ts
@@ -3481,7 +3554,7 @@ index 67dfe56f34fbb15c314f41afe61cc3de074f5a93..767267ec5a866e863e2a540a8202103e
  		function restoredPanel(desktop: boolean): boolean {
  			const workbench = createWorkbenchHarness();
 diff --git a/src/vs/workbench/browser/layout.ts b/src/vs/workbench/browser/layout.ts
-index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..9a596c2bb8642c747d81581be562bdf948df768d 100644
+index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..f5e11e3e4691a24d7d039136cd2132294d5fe112 100644
 --- a/src/vs/workbench/browser/layout.ts
 +++ b/src/vs/workbench/browser/layout.ts
 @@ -3,6 +3,8 @@
@@ -3489,7 +3562,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..9a596c2bb8642c747d81581be562bdf9
   *--------------------------------------------------------------------------------------------*/
  
 +import { isSkinOn } from '../contrib/skin/common/skin.js';
-+import { isSkinHighContrast, skinDefaults } from '../contrib/skin/common/skinDefaults.js';
++import { isSkinVisible, isThemeWithoutSkin, skinDefaults } from '../contrib/skin/common/skinDefaults.js';
  import { Disposable, DisposableMap, DisposableStore, IDisposable, MutableDisposable, toDisposable } from '../../base/common/lifecycle.js';
  import { Event, Emitter } from '../../base/common/event.js';
  import { onUnexpectedError } from '../../base/common/errors.js';
@@ -3497,7 +3570,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..9a596c2bb8642c747d81581be562bdf9
  		this.contextService = accessor.get(IWorkspaceContextService);
  		this.storageService = accessor.get(IStorageService);
  		this.themeService = accessor.get(IThemeService);
-+		skinDefaults.apply(this.configurationService, isSkinHighContrast(this.configurationService, this.themeService.getColorTheme()));
++		skinDefaults.apply(this.configurationService, isThemeWithoutSkin(this.configurationService, this.themeService.getColorTheme()));
  		this.extensionService = accessor.get(IExtensionService);
  		this.logService = accessor.get(ILogService);
  		this.telemetryService = accessor.get(ITelemetryService);
@@ -3505,7 +3578,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..9a596c2bb8642c747d81581be562bdf9
  
  		this.stateModel = new LayoutStateModel(this.storageService, this.configurationService, this.contextService, this.environmentService);
  		this.stateModel.load({
-+			compact: isSkinOn(this.configurationService) && !isSkinHighContrast(this.configurationService, this.themeService.getColorTheme()),
++			compact: isSkinVisible(this.configurationService, this.themeService),
  			mainContainerDimension: this._mainContainerDimension,
  			resetLayout: Boolean(this.layoutOptions?.resetLayout)
  		});
@@ -9367,7 +9440,7 @@ index c7fdd4f963e0000592c6a9117e0314950cfac87d..f420fe90e51587b08bfa9b929129a778
  			const el = node.element;
 diff --git a/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts b/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..84a444caedcd1dfa4db965bdaa6618c5a94c5c83
+index 0000000000000000000000000000000000000000..de9e0dc0f98cfb0c9ab7e367cea14c0d11fb8a60
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts
 @@ -0,0 +1,405 @@
@@ -9390,7 +9463,6 @@ index 0000000000000000000000000000000000000000..84a444caedcd1dfa4db965bdaa6618c5
 +import { IDialogService } from '../../../../platform/dialogs/common/dialogs.js';
 +import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
 +import { INotificationService, Severity } from '../../../../platform/notification/common/notification.js';
-+import { isHighContrast } from '../../../../platform/theme/common/theme.js';
 +import { IThemeService } from '../../../../platform/theme/common/themeService.js';
 +import { IWorkbenchContribution } from '../../../common/contributions.js';
 +import { ACTIVE_GROUP, IEditorService } from '../../../services/editor/common/editorService.js';
@@ -9401,7 +9473,8 @@ index 0000000000000000000000000000000000000000..84a444caedcd1dfa4db965bdaa6618c5
 +import type { ChatViewPane } from '../../chat/browser/widgetHosts/viewPane/chatViewPane.js';
 +import { IChatService } from '../../chat/common/chatService/chatService.js';
 +import { isUntitledChatSession, LocalChatSessionUri } from '../../chat/common/model/chatUri.js';
-+import { isSkinOn, SKIN_SETTING_ID } from '../common/skin.js';
++import { SKIN_SETTING_ID } from '../common/skin.js';
++import { isSkinVisible } from '../common/skinDefaults.js';
 +
 +interface IChatTab {
 +	readonly resource: URI;
@@ -9461,7 +9534,7 @@ index 0000000000000000000000000000000000000000..84a444caedcd1dfa4db965bdaa6618c5
 +		const pane = this.views.getActiveViewWithId<ChatViewPane>(ChatViewId);
 +		const part = pane?.element.closest('.part.auxiliarybar');
 +		const title = part?.querySelector(':scope > .title > .title-label');
-+		if (!pane?.widget || !title || !isSkinOn(this.configuration) || isHighContrast(this.themes.getColorTheme().type)) {
++		if (!pane?.widget || !title || !isSkinVisible(this.configuration, this.themes)) {
 +			return;
 +		}
 +
@@ -9778,7 +9851,7 @@ index 0000000000000000000000000000000000000000..84a444caedcd1dfa4db965bdaa6618c5
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/editorFrame.ts b/src/vs/workbench/contrib/skin/browser/editorFrame.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..41f1d57d5c526207c8e7f6e5d3099aea35bf2cb1
+index 0000000000000000000000000000000000000000..0f4b8a0a03b9bc1c4c8528b3080bee80d3b3b168
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/editorFrame.ts
 @@ -0,0 +1,213 @@
@@ -9802,7 +9875,6 @@ index 0000000000000000000000000000000000000000..41f1d57d5c526207c8e7f6e5d3099aea
 +import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 +import { IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
 +import { IContextMenuService } from '../../../../platform/contextview/browser/contextView.js';
-+import { isHighContrast } from '../../../../platform/theme/common/theme.js';
 +import { IThemeService } from '../../../../platform/theme/common/themeService.js';
 +import { PaneComposite } from '../../../browser/panecomposite.js';
 +import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
@@ -9811,7 +9883,8 @@ index 0000000000000000000000000000000000000000..41f1d57d5c526207c8e7f6e5d3099aea
 +import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
 +import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
 +import { OPEN_AGENTS_WINDOW_COMMAND_ID } from '../../chat/common/constants.js';
-+import { isSkinOn, SKIN_SETTING_ID } from '../common/skin.js';
++import { SKIN_SETTING_ID } from '../common/skin.js';
++import { isSkinVisible } from '../common/skinDefaults.js';
 +
 +export function glyph(name: string): HTMLElement {
 +	const element = $('span.skin-glyph', { 'aria-hidden': 'true' });
@@ -9903,7 +9976,7 @@ index 0000000000000000000000000000000000000000..41f1d57d5c526207c8e7f6e5d3099aea
 +
 +	private render(): void {
 +		this.controls.clear();
-+		if (!isSkinOn(this.configuration) || isHighContrast(this.themes.getColorTheme().type)) {
++		if (!isSkinVisible(this.configuration, this.themes)) {
 +			return;
 +		}
 +
@@ -11006,10 +11079,10 @@ index 0000000000000000000000000000000000000000..ab4d4a28f2cfa9fc268e35ee7d3c66c2
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/conversation.css b/src/vs/workbench/contrib/skin/browser/media/conversation.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..80774c7fedd71267b0f8136b2c566438743ef4af
+index 0000000000000000000000000000000000000000..7aaaa4b549b353f4cb56f58c37c6f331588d73b8
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/conversation.css
-@@ -0,0 +1,161 @@
+@@ -0,0 +1,163 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11070,7 +11143,9 @@ index 0000000000000000000000000000000000000000..80774c7fedd71267b0f8136b2c566438
 +		display: block;
 +		text-align: center;
 +		margin-block: 12px;
-+		font: 500 12px/18px var(--vscode-font-family);
++		font-size: 12px;
++		font-weight: 500;
++		line-height: 18px;
 +		color: var(--skin-unread);
 +		background: linear-gradient(to right, currentColor calc(50% - 24px), transparent calc(50% - 24px) calc(50% + 24px), currentColor calc(50% + 24px)) center / 100% 1px no-repeat;
 +	}
@@ -11122,7 +11197,7 @@ index 0000000000000000000000000000000000000000..80774c7fedd71267b0f8136b2c566438
 +
 +		.chat-file-changes-label {
 +			text-transform: capitalize;
-+			font-weight: var(--vscode-fontWeight-medium);
++			font-weight: 500;
 +		}
 +
 +		.chat-file-changes-chevron {
@@ -11173,10 +11248,10 @@ index 0000000000000000000000000000000000000000..80774c7fedd71267b0f8136b2c566438
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/editor.css b/src/vs/workbench/contrib/skin/browser/media/editor.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..7d6018e1821324159e0dcf796a4c254b5be6a571
+index 0000000000000000000000000000000000000000..1a78f969f59a88c284296e786107a12734af6a40
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/editor.css
-@@ -0,0 +1,592 @@
+@@ -0,0 +1,598 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11481,6 +11556,11 @@ index 0000000000000000000000000000000000000000..7d6018e1821324159e0dcf796a4c254b
 +			right: 16px;
 +			width: auto;
 +			z-index: 1;
++			/* It lies on the edge of the message, so it needs a ground of its own. */
++			.action-item:not(.confirming) > .action-label:not(:hover) {
++				background-color: var(--skin-surface);
++				border-color: var(--skin-chat-border);
++			}
 +		}
 +		> .value {
 +			width: 100%;
@@ -11583,7 +11663,8 @@ index 0000000000000000000000000000000000000000..7d6018e1821324159e0dcf796a4c254b
 +		color: var(--vscode-editorWidget-foreground, var(--skin-text));
 +		border: 1px solid var(--vscode-contrastBorder, var(--vscode-editorWidget-border, var(--skin-line)));
 +		box-shadow: var(--vscode-shadow-sm);
-+		font: var(--skin-font-size) var(--vscode-font-family);
++		font-size: var(--skin-font-size);
++		line-height: normal;
 +	}
 +
 +	.edit-box:focus-within {
@@ -11875,10 +11956,10 @@ index 0000000000000000000000000000000000000000..2b15d9b55ad970f62159c661d4af76b2
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/skin.contribution.ts b/src/vs/workbench/contrib/skin/browser/skin.contribution.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..9b2de846030f3d35a82de0a76c0e5a714533ae1c
+index 0000000000000000000000000000000000000000..004245b6aee5a17115c1de2e1f878ea6ef1bf4a7
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/skin.contribution.ts
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,88 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11895,8 +11976,8 @@ index 0000000000000000000000000000000000000000..9b2de846030f3d35a82de0a76c0e5a71
 +import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
 +import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
 +import { ThemeSettings } from '../../../services/themes/common/workbenchThemeService.js';
-+import { SKIN_CLASS, SKIN_SETTING_ID, SkinVisibleContext } from '../common/skin.js';
-+import { isSkinHighContrast, isSkinVisible, onDidChangeSkinVisible, skinDefaults } from '../common/skinDefaults.js';
++import { SKIN_CHOICE_ID, SKIN_CLASS, SKIN_SETTING_ID, SkinVisibleContext } from '../common/skin.js';
++import { isSkinVisible, isThemeWithoutSkin, onDidChangeSkinVisible, skinDefaults } from '../common/skinDefaults.js';
 +import './media/tokens.css';
 +import './media/icons.css';
 +import './media/composer.css';
@@ -11915,18 +11996,28 @@ index 0000000000000000000000000000000000000000..9b2de846030f3d35a82de0a76c0e5a71
 +	source: 'skin',
 +});
 +
++// Every part of the look follows this setting. In light and high contrast themes all of it goes, not only the styles.
++skinDefaults.add({ overrides: { [SKIN_SETTING_ID]: true }, donotCache: true, preventExperimentOverride: true, source: 'skin' }, false);
++
 +registry.registerConfiguration({
 +	...workbenchConfigurationNodeBase,
 +	properties: {
-+		[SKIN_SETTING_ID]: {
++		[SKIN_CHOICE_ID]: {
 +			type: 'boolean',
 +			default: true,
-+			description: localize('skin', "Use the compact layout and dark theme in the editor and Agents windows."),
++			description: localize('skin', "Use the compact layout and dark theme in the editor and Agents windows. Light and high contrast themes show the standard look."),
++		},
++		[SKIN_SETTING_ID]: {
++			type: 'boolean',
++			default: false,
++			// Kept out of the Settings editor. Such a setting only has a value if it is marked as an experiment.
++			included: false,
++			experiment: { mode: 'startup' },
 +		},
 +	},
 +});
 +
-+class SkinContribution extends Disposable implements IWorkbenchContribution {
++export class SkinContribution extends Disposable implements IWorkbenchContribution {
 +	static readonly ID = 'workbench.contrib.skin';
 +
 +	constructor(
@@ -11939,30 +12030,30 @@ index 0000000000000000000000000000000000000000..9b2de846030f3d35a82de0a76c0e5a71
 +		const visibleContext = SkinVisibleContext.bindTo(contextKeys);
 +		const visible = () => isSkinVisible(configuration, themes);
 +		const update = () => {
-+			skinDefaults.apply(configuration, isSkinHighContrast(configuration, themes.getColorTheme()));
++			skinDefaults.apply(configuration, isThemeWithoutSkin(configuration, themes.getColorTheme()));
 +			for (const container of layout.containers) {
 +				container.classList.toggle(SKIN_CLASS, visible());
 +			}
 +			visibleContext.set(visible());
 +		};
++		update();
 +		this._register(layout.onDidAddContainer(({ container }) => container.classList.toggle(SKIN_CLASS, visible())));
 +		this._register(themes.onDidColorThemeChange(update));
 +		this._register(configuration.onDidChangeConfiguration(e => {
-+			if (e.affectsConfiguration(SKIN_SETTING_ID)) {
++			if (e.affectsConfiguration(SKIN_CHOICE_ID) || e.affectsConfiguration(SKIN_SETTING_ID)) {
 +				update();
 +			}
 +		}));
 +		this._register(onDidChangeSkinVisible(configuration, themes, () => layout.layout()));
-+		update();
 +	}
 +}
 +registerWorkbenchContribution2(SkinContribution.ID, SkinContribution, WorkbenchPhase.BlockStartup);
 diff --git a/src/vs/workbench/contrib/skin/common/skin.ts b/src/vs/workbench/contrib/skin/common/skin.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..757f388e13b0dfef7e3368bf0ac22ddcdd104905
+index 0000000000000000000000000000000000000000..d5ad539c5b1ac65abf6416ea1adbd71d5224bef4
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/common/skin.ts
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,30 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11971,27 +12062,34 @@ index 0000000000000000000000000000000000000000..757f388e13b0dfef7e3368bf0ac22ddc
 +import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 +import { RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 +
-+/** The setting that picks the look of both windows. */
++/** The person's choice for both windows. */
++export const SKIN_CHOICE_ID = 'workbench.agentWorkbench';
++
++/** Whether the look is on now: it is chosen, and the theme is one it is made for. Follows both, never set by hand. */
 +export const SKIN_SETTING_ID = 'workbench.skin';
 +
 +/** On every workbench container while a look is on. */
 +export const SKIN_CLASS = 'skin';
 +
-+/** Whether that class is on. The setting alone doesn't tell: high contrast takes the look away while it stays on. */
++/** Whether that class is on. */
 +export const SkinVisibleContext = new RawContextKey<boolean>('skinVisible', false);
 +
 +export const SKIN_OFF = false;
 +export const SKIN_HEADER_HEIGHT = 40;
++
++export function isSkinChosen(configurationService: IConfigurationService): boolean {
++	return configurationService.getValue<boolean>(SKIN_CHOICE_ID) === true;
++}
 +
 +export function isSkinOn(configurationService: IConfigurationService | undefined): boolean {
 +	return configurationService?.getValue?.<boolean>(SKIN_SETTING_ID) === true;
 +}
 diff --git a/src/vs/workbench/contrib/skin/common/skinDefaults.ts b/src/vs/workbench/contrib/skin/common/skinDefaults.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..9a693250f734c3148f40876aae16e32719d8456d
+index 0000000000000000000000000000000000000000..f6daddcaca879873a6ab41411054dcfcc760d0f8
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/common/skinDefaults.ts
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,100 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -12001,29 +12099,34 @@ index 0000000000000000000000000000000000000000..9a693250f734c3148f40876aae16e327
 +import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 +import { Extensions, IConfigurationDefaults, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
 +import { Registry } from '../../../../platform/registry/common/platform.js';
-+import { isHighContrast } from '../../../../platform/theme/common/theme.js';
++import { ColorScheme, isHighContrast } from '../../../../platform/theme/common/theme.js';
 +import { IColorTheme, IThemeService } from '../../../../platform/theme/common/themeService.js';
-+import { ThemeSettingDefaults, ThemeSettings } from '../../../services/themes/common/workbenchThemeService.js';
-+import { isSkinOn, SKIN_SETTING_ID } from './skin.js';
++import { migrateThemeSettingsId, ThemeSettingDefaults, ThemeSettings } from '../../../services/themes/common/workbenchThemeService.js';
++import { isSkinChosen, isSkinOn, SKIN_SETTING_ID } from './skin.js';
 +
-+/** The initial theme comes from profile storage, or an unnamed fallback until extensions load. */
-+export function isSkinHighContrast(configuration: IConfigurationService, theme: IColorTheme): boolean {
-+	if (isHighContrast(theme.type)) {
-+		return true;
++/** VS Code's own themes that aren't dark, or are high contrast. */
++const themesWithoutSkin = new Set<string>([
++	ThemeSettingDefaults.COLOR_THEME_HC_DARK, ThemeSettingDefaults.COLOR_THEME_HC_LIGHT,
++	ThemeSettingDefaults.COLOR_THEME_LIGHT, 'Light Modern', 'Light+', 'Visual Studio Light', 'Quiet Light', 'Solarized Light',
++]);
++
++/**
++ * The look is made for dark themes. Light and high contrast themes show VS Code's own design.
++ * The initial theme comes from profile storage, or an unnamed fallback until extensions load.
++ */
++export function isThemeWithoutSkin(configuration: IConfigurationService, theme: IColorTheme): boolean {
++	if (!theme.label && !isHighContrast(theme.type) && !configuration.getValue(ThemeSettings.DETECT_COLOR_SCHEME)) {
++		return themesWithoutSkin.has(migrateThemeSettingsId(configuration.getValue(ThemeSettings.COLOR_THEME)));
 +	}
-+	if (!theme.label && !configuration.getValue(ThemeSettings.DETECT_COLOR_SCHEME)) {
-+		const configured = configuration.getValue(ThemeSettings.COLOR_THEME);
-+		return configured === ThemeSettingDefaults.COLOR_THEME_HC_DARK || configured === ThemeSettingDefaults.COLOR_THEME_HC_LIGHT;
-+	}
-+	return false;
++	return theme.type !== ColorScheme.DARK;
 +}
 +
-+/** Whether the look shows. High contrast takes it away while its setting stays on. */
++/** Whether the look shows. Right after a change of theme the setting may not have followed yet. */
 +export function isSkinVisible(configuration: IConfigurationService, themes: IThemeService): boolean {
-+	return isSkinOn(configuration) && !isSkinHighContrast(configuration, themes.getColorTheme());
++	return isSkinOn(configuration) && !isThemeWithoutSkin(configuration, themes.getColorTheme());
 +}
 +
-+/** Calls the listener when the look comes or goes, by its setting or by high contrast. */
++/** Calls the listener when the look comes or goes, by the person's choice or by the theme. */
 +export function onDidChangeSkinVisible(configuration: IConfigurationService, themes: IThemeService, listener: () => void): IDisposable {
 +	let visible = isSkinVisible(configuration, themes);
 +	const update = () => {
@@ -12051,26 +12154,26 @@ index 0000000000000000000000000000000000000000..9a693250f734c3148f40876aae16e327
 +		return SkinDefaults._applying;
 +	}
 +
-+	private readonly defaults: { value: IConfigurationDefaults; allowHighContrast: boolean }[] = [];
++	private readonly defaults: { value: IConfigurationDefaults; everyTheme: boolean }[] = [];
 +
-+	add(value: IConfigurationDefaults, allowHighContrast = true): void {
-+		this.defaults.push({ value, allowHighContrast });
++	add(value: IConfigurationDefaults, everyTheme = true): void {
++		this.defaults.push({ value, everyTheme });
 +	}
 +
-+	/** Only install defaults that are safe in every contrast mode until the theme service has read the profile. */
++	/** Only install defaults that are safe in every theme until the theme service has read the profile. */
 +	applyBeforeTheme(configuration: IConfigurationService): void {
 +		this.apply(configuration, true);
 +	}
 +
-+	/** Apply one registry change before creating the workbench, and on later setting or contrast changes. */
-+	apply(configuration: IConfigurationService, highContrast = false): void {
++	/** Apply one registry change before creating the workbench, and on later setting or theme changes. */
++	apply(configuration: IConfigurationService, themeWithoutSkin = false): void {
 +		const registry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
 +		const registered = registry.getRegisteredDefaultConfigurations();
-+		const enabled = isSkinOn(configuration);
++		const enabled = isSkinChosen(configuration);
 +		const addedDefaults: IConfigurationDefaults[] = [];
 +		const removedDefaults: IConfigurationDefaults[] = [];
-+		for (const { value, allowHighContrast } of this.defaults) {
-+			const wanted = enabled && (allowHighContrast || !highContrast);
++		for (const { value, everyTheme } of this.defaults) {
++			const wanted = enabled && (everyTheme || !themeWithoutSkin);
 +			if (wanted !== registered.includes(value)) {
 +				(wanted ? addedDefaults : removedDefaults).push(value);
 +			}
@@ -12385,7 +12488,7 @@ index 0000000000000000000000000000000000000000..874fa52f552fd88ff834bd6f37b0cca1
 +});
 diff --git a/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts b/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8eae84ceb9
+index 0000000000000000000000000000000000000000..3ecc6a9c4939b78b7573a11f2dd353ef0976a0f1
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts
 @@ -0,0 +1,117 @@
@@ -12410,14 +12513,14 @@ index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8e
 +import { NullPolicyService } from '../../../../../platform/policy/common/policy.js';
 +import { Registry } from '../../../../../platform/registry/common/platform.js';
 +import { AbstractTextEditor } from '../../../../browser/parts/editor/textEditor.js';
-+import { SKIN_SETTING_ID } from '../../common/skin.js';
++import { SKIN_CHOICE_ID } from '../../common/skin.js';
 +import { SkinDefaults } from '../../common/skinDefaults.js';
 +
 +suite('Workbench skin defaults', () => {
 +	const store = ensureNoDisposablesAreLeakedInTestSuite();
 +
 +	test('waits for configuration before registering and removes only active overrides', async () => {
-+		const configuration = new TestConfigurationService({ [SKIN_SETTING_ID]: false });
++		const configuration = new TestConfigurationService({ [SKIN_CHOICE_ID]: false });
 +		store.add(configuration.onDidChangeConfigurationEmitter);
 +		const registry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
 +		const shared: IConfigurationDefaults = { source: 'testSharedSkin', donotCache: true, overrides: { 'test.skin.shared': true } };
@@ -12435,7 +12538,7 @@ index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8e
 +			assert.strictEqual(changes, 0);
 +			defaults.apply(configuration);
 +			assert.strictEqual(changes, 0);
-+			await configuration.setUserConfiguration(SKIN_SETTING_ID, true);
++			await configuration.setUserConfiguration(SKIN_CHOICE_ID, true);
 +			defaults.applyBeforeTheme(configuration);
 +			assert.strictEqual(changes, 1);
 +			assert.strictEqual(registry.getRegisteredDefaultConfigurations().includes(shared), true);
@@ -12451,18 +12554,18 @@ index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8e
 +			defaults.apply(configuration, true);
 +			assert.strictEqual(registry.getRegisteredDefaultConfigurations().includes(shared), true);
 +			assert.strictEqual(registry.getRegisteredDefaultConfigurations().includes(editor), false);
-+			await configuration.setUserConfiguration(SKIN_SETTING_ID, false);
++			await configuration.setUserConfiguration(SKIN_CHOICE_ID, false);
 +			defaults.apply(configuration);
 +			assert.strictEqual(registry.getRegisteredDefaultConfigurations().includes(shared), false);
 +			assert.strictEqual(changes, 4);
 +		} finally {
-+			await configuration.setUserConfiguration(SKIN_SETTING_ID, false);
++			await configuration.setUserConfiguration(SKIN_CHOICE_ID, false);
 +			defaults.apply(configuration);
 +		}
 +	});
 +
 +	test('an open file gets the settings of the look when it goes on and VS Code\'s own when it goes off', async () => {
-+		const look = new TestConfigurationService({ [SKIN_SETTING_ID]: false });
++		const look = new TestConfigurationService({ [SKIN_CHOICE_ID]: false });
 +		store.add(look.onDidChangeConfigurationEmitter);
 +		const registry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
 +		const node = registry.registerConfiguration({ id: 'testOpenFile', properties: { 'editor.testOpenFile': { type: 'string', default: 'standard' } } });
@@ -12489,9 +12592,9 @@ index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8e
 +			});
 +			store.add(settings.onDidChangeConfiguration(e => pane.handleConfigurationChangeEvent(e)));
 +
-+			await look.setUserConfiguration(SKIN_SETTING_ID, true);
++			await look.setUserConfiguration(SKIN_CHOICE_ID, true);
 +			defaults.apply(look);
-+			await look.setUserConfiguration(SKIN_SETTING_ID, false);
++			await look.setUserConfiguration(SKIN_CHOICE_ID, false);
 +			defaults.apply(look);
 +			assert.deepStrictEqual(applied, ['look', 'standard']);
 +
@@ -12499,12 +12602,122 @@ index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8e
 +			registry.registerDefaultConfigurations([extension]);
 +			assert.deepStrictEqual({ applied, applying: SkinDefaults.applying }, { applied: ['look', 'standard'], applying: false });
 +		} finally {
-+			await look.setUserConfiguration(SKIN_SETTING_ID, false);
++			await look.setUserConfiguration(SKIN_CHOICE_ID, false);
 +			defaults.apply(look);
 +			registry.deregisterDefaultConfigurations([extension]);
 +			registry.deregisterConfigurations([node]);
 +		}
 +	});
++});
+diff --git a/src/vs/workbench/contrib/skin/test/browser/skinTheme.test.ts b/src/vs/workbench/contrib/skin/test/browser/skinTheme.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a729b1f6c17c0e7fe8124f4c3b8c3188480f62d4
+--- /dev/null
++++ b/src/vs/workbench/contrib/skin/test/browser/skinTheme.test.ts
+@@ -0,0 +1,104 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { VSBuffer } from '../../../../../base/common/buffer.js';
++import { Event } from '../../../../../base/common/event.js';
++import { DisposableStore } from '../../../../../base/common/lifecycle.js';
++import { Schemas } from '../../../../../base/common/network.js';
++import { URI } from '../../../../../base/common/uri.js';
++import { upcastPartial } from '../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { Extensions, IConfigurationRegistry } from '../../../../../platform/configuration/common/configurationRegistry.js';
++import { ConfigurationService } from '../../../../../platform/configuration/common/configurationService.js';
++import { TestConfigurationService } from '../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { createInMemoryFileService } from '../../../../../platform/files/test/common/inMemoryFileService.js';
++import { MockContextKeyService } from '../../../../../platform/keybinding/test/common/mockKeybindingService.js';
++import { NullLogService } from '../../../../../platform/log/common/log.js';
++import { NullPolicyService } from '../../../../../platform/policy/common/policy.js';
++import { Registry } from '../../../../../platform/registry/common/platform.js';
++import { ColorScheme } from '../../../../../platform/theme/common/theme.js';
++import { IColorTheme } from '../../../../../platform/theme/common/themeService.js';
++import { TestColorTheme, TestThemeService } from '../../../../../platform/theme/test/common/testThemeService.js';
++import { IWorkbenchLayoutService } from '../../../../services/layout/browser/layoutService.js';
++import { ThemeSettingDefaults, ThemeSettings } from '../../../../services/themes/common/workbenchThemeService.js';
++import '../../../../services/themes/common/themeConfiguration.js';
++import { SkinContribution } from '../../browser/skin.contribution.js';
++import { isSkinOn, SKIN_CHOICE_ID, SKIN_CLASS, SKIN_SETTING_ID, SkinVisibleContext } from '../../common/skin.js';
++import { isSkinVisible, skinDefaults } from '../../common/skinDefaults.js';
++
++suite('Workbench skin and the theme', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('shows in dark themes only', () => {
++		const configuration = new TestConfigurationService({ [SKIN_SETTING_ID]: true });
++		store.add(configuration.onDidChangeConfigurationEmitter);
++		const visible = Object.values(ColorScheme).filter(type => isSkinVisible(configuration, new TestThemeService(new TestColorTheme({}, type))));
++		assert.deepStrictEqual(visible, [ColorScheme.DARK]);
++	});
++
++	test('goes by the chosen theme until the theme is loaded', () => {
++		// Without a stored theme, VS Code starts with an unnamed one: dark on the desktop, light on the web.
++		const visible = (type: ColorScheme, settings: Record<string, unknown>) => {
++			const configuration = new TestConfigurationService({ [SKIN_SETTING_ID]: true, ...settings });
++			store.add(configuration.onDidChangeConfigurationEmitter);
++			return isSkinVisible(configuration, new TestThemeService(upcastPartial<IColorTheme>({ label: '', type })));
++		};
++		const followSystem = { [ThemeSettings.DETECT_COLOR_SCHEME]: true, [ThemeSettings.COLOR_THEME]: 'Workbench Dark' };
++		assert.deepStrictEqual({
++			dark: visible(ColorScheme.DARK, { [ThemeSettings.COLOR_THEME]: 'Workbench Dark' }),
++			darkOnTheWeb: visible(ColorScheme.LIGHT, { [ThemeSettings.COLOR_THEME]: 'Workbench Dark' }),
++			light: visible(ColorScheme.DARK, { [ThemeSettings.COLOR_THEME]: ThemeSettingDefaults.COLOR_THEME_LIGHT }),
++			highContrast: visible(ColorScheme.DARK, { [ThemeSettings.COLOR_THEME]: ThemeSettingDefaults.COLOR_THEME_HC_DARK }),
++			systemDark: visible(ColorScheme.DARK, followSystem),
++			systemLight: visible(ColorScheme.LIGHT, followSystem),
++		}, { dark: true, darkOnTheWeb: true, light: false, highContrast: false, systemDark: true, systemLight: false });
++		// Other light themes that come with VS Code, and names from before they were changed
++		const others = ['Light Modern', 'Light+', 'Visual Studio Light', 'Quiet Light', 'Solarized Light', 'Default Light Modern', 'Default Light+', 'Experimental Light', 'VS Code Light'];
++		assert.deepStrictEqual(others.filter(name => visible(ColorScheme.DARK, { [ThemeSettings.COLOR_THEME]: name })), []);
++	});
++
++	for (const [name, settings] of [['by default', {}], ['with an explicit choice', { [SKIN_CHOICE_ID]: true }]] as const) {
++		test(`leaves an open window in light and high contrast themes and comes back in a dark one, ${name}`, async () => {
++			const resource = URI.file('settings.json');
++			const files = createInMemoryFileService(store, Schemas.file);
++			await files.writeFile(resource, VSBuffer.fromString(JSON.stringify(settings)));
++			const configuration = store.add(new ConfigurationService(resource, files, new NullPolicyService(), new NullLogService()));
++			await configuration.initialize();
++			const themes = new TestThemeService(new TestColorTheme({}, ColorScheme.DARK));
++			const contextKeys = new MockContextKeyService();
++			const container = document.createElement('div');
++			let layouts = 0;
++			const layout = upcastPartial<IWorkbenchLayoutService>({ containers: [container], onDidAddContainer: Event.None, layout: () => { layouts++; } });
++			const state = () => ({
++				on: isSkinOn(configuration),
++				styles: container.classList.contains(SKIN_CLASS),
++				context: contextKeys.getContextKeyValue(SkinVisibleContext.key),
++				// The dark theme to come back to when VS Code follows the system
++				darkTheme: configuration.getValue(ThemeSettings.PREFERRED_DARK_THEME),
++			});
++			const shown = { on: true, styles: true, context: true, darkTheme: 'Workbench Dark' };
++			const gone = { on: false, styles: false, context: false, darkTheme: 'Workbench Dark' };
++			const contribution = store.add(new DisposableStore());
++			try {
++				contribution.add(new SkinContribution(configuration, layout, themes, contextKeys));
++				const states = [state()];
++				for (const type of [ColorScheme.LIGHT, ColorScheme.DARK, ColorScheme.HIGH_CONTRAST_LIGHT, ColorScheme.HIGH_CONTRAST_DARK, ColorScheme.LIGHT, ColorScheme.DARK]) {
++					themes.setTheme(new TestColorTheme({}, type));
++					states.push(state());
++				}
++				assert.deepStrictEqual({ states, layouts }, { states: [shown, gone, shown, gone, gone, gone, shown], layouts: 4 });
++			} finally {
++				// While it still listens, it would put its defaults back for every test that follows.
++				contribution.dispose();
++				const off = new TestConfigurationService({ [SKIN_CHOICE_ID]: false });
++				skinDefaults.apply(off);
++				off.onDidChangeConfigurationEmitter.dispose();
++			}
++			const left = Registry.as<IConfigurationRegistry>(Extensions.Configuration).getRegisteredDefaultConfigurations().filter(({ source }) => source === 'skin');
++			assert.deepStrictEqual({ left, on: isSkinOn(configuration) }, { left: [], on: false });
++		});
++	}
 +});
 diff --git a/src/vs/workbench/electron-browser/desktop.main.ts b/src/vs/workbench/electron-browser/desktop.main.ts
 index 1cff49ea17def8c7456af7813ab761d35f86bb5d..c08e2353016430b36318143de5f2560653304c27 100644
