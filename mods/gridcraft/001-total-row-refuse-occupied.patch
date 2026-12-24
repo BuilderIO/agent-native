@@ -1,0 +1,153 @@
+Refuse Table Design > Total Row when the row below the table is occupied.
+
+Adapted from upstream pull request storytold/gridcraft#1118
+(commit 1a6147e9020e499f31922f4e8175a02cb2e13302 by MarekSpodBiedry, fixing
+storytold/gridcraft#1029) onto pinned GridCraft v0.20.0
+(fc9fd456b70041e7beced6d295085b83349c3ea3), plus one undo regression test.
+Licensed under MIT OR Apache-2.0, matching GridCraft.
+
+diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
+index cb39a20..6a8822c 100644
+--- a/crates/engine/src/cmd/insert.rs
++++ b/crates/engine/src/cmd/insert.rs
+@@ -794,4 +794,116 @@ mod tests {
+         };
+         assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
+     }
++
++    #[test]
++    fn total_row_refuses_to_overwrite_occupied_row() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        // Only the middle column below the table is occupied.
++        s.execute("range.setValues", json!({"range": "B4", "values": [["keep"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 2);
++        assert_eq!(sh.value(CellRef::new(3, 1)).display(), "keep");
++        // A cell outside the table's columns does not block it.
++        s.execute("cell.set", json!({"cell": "B4", "input": ""})).unwrap();
++        s.execute("cell.set", json!({"cell": "D4", "input": "outside"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(sh.tables[0].totals_row);
++        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++        assert_eq!(sh.value(CellRef::new(3, 3)).display(), "outside");
++    }
++
++    #[test]
++    fn total_row_refuses_when_a_formula_is_below() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2"], ["1", "2"]]})).unwrap();
++        // Entered before the table exists: typing right below a table extends it.
++        s.execute("cell.set", json!({"cell": "B3", "input": "=A2"})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:B2", "header": true})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert!(sh.cell(CellRef::new(2, 1)).is_some_and(|c| c.formula.is_some()));
++    }
++
++    #[test]
++    fn total_row_refuses_when_another_table_is_below() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2"], ["1", "2"]]})).unwrap();
++        s.execute("range.setValues", json!({"range": "A3", "values": [["G1", "G2"], ["3", "4"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:B2", "header": true})).unwrap();
++        s.execute("insert.table", json!({"range": "A3:B4", "header": true})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 1);
++    }
++
++    #[test]
++    fn total_row_refuses_when_a_spill_reaches_the_row_below() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "B1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "B1:D3", "header": true})).unwrap();
++        s.execute("cell.set", json!({"cell": "A4", "input": "=SEQUENCE(1,4)"})).unwrap();
++        s.execute("selection.set", json!({"range": "B2"})).unwrap();
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 2);
++    }
++
++    #[test]
++    fn total_row_refusal_keeps_undo_clean_and_enabled_total_row_undoes() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true})).unwrap();
++        s.execute("cell.set", json!({"cell": "A4", "input": "Note"})).unwrap();
++        s.execute("cell.set", json!({"cell": "B4", "input": "keep"})).unwrap();
++        s.execute("cell.set", json!({"cell": "C4", "input": "=C2+C3"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++
++        // Refusing Total Row leaves the typed row intact and pushes no undo entry.
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Enter Cell");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(!sh.tables[0].totals_row);
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Note");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "keep");
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
++        }
++
++        // Clearing the remaining cells allows Total Row, which records a workbook snapshot
++        // so Undo restores the pre-Total-Row table range and cells cleanly.
++        s.execute("cell.set", json!({"cell": "A4", "input": ""})).unwrap();
++        s.execute("cell.set", json!({"cell": "B4", "input": ""})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(sh.tables[0].totals_row);
++            assert_eq!(sh.tables[0].range.end.row, 3);
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
++        }
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Total Row");
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 2);
++        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
++    }
+ }
+diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
+index 9cb6b72..219f9ca 100644
+--- a/crates/engine/src/cmd/insert/table.rs
++++ b/crates/engine/src/cmd/insert/table.rs
+@@ -164,6 +164,19 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
+     let on = bool_param(p, "on");
+     edit(s, |cx| {
+         let sh = cx.sheet_mut(si)?;
++        if which == "totals"
++            && let Some(t) = sh.tables.get(ti)
++            && on.unwrap_or(!t.totals_row)
++            && !t.totals_row
++            && t.range.end.row.saturating_add(1) < MAX_ROWS
++        {
++            let below = RangeRef::new(CellRef::new(t.range.end.row + 1, t.range.start.col), CellRef::new(t.range.end.row + 1, t.range.end.col));
++            let used = (below.start.col..=below.end.col).any(|c| sh.cell(CellRef::new(below.start.row, c)).is_some_and(Cell::has_content))
++                || sh.spill_ranges.values().any(|r| r.intersects(&below));
++            if used || sh.tables.iter().enumerate().any(|(i, o)| i != ti && o.range.intersects(&below)) {
++                return Err(EngineError::Other("The row below the table is not empty, so there's no room for the total row.".into()));
++            }
++        }
+         let Some(t) = sh.tables.get_mut(ti) else { return Ok(Json::Null) };
+         match which {
+             "totals" => {
