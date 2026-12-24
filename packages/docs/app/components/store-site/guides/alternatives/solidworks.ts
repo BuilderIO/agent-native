@@ -1,3 +1,4 @@
+import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -93,7 +94,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     solidcraft: {
       intro:
         "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
-      slides: [],
+      slides: [clipSlide(solidcraftPlate)],
       review: {
         intro:
           "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
