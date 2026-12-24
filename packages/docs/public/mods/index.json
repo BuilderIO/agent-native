@@ -3118,7 +3118,7 @@
         "id": "ghostty-tag-agent",
         "version": 1,
         "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
-        "manifest": "8a120bf739c125919f2fe88c83062fc1c4fb58010ce18b875cd8c1932f464b0a",
+        "manifest": "f48191e8f2c37c5379fac1c5be4fa062a2934faf3ece2887d6beb10926ce870f",
         "patch": "f28820f22425bfee5ddf517b4af256c600a3217550079c793c76d1b187f22a4d",
         "identity": "f28820f22425bfee5ddf517b4af256c600a3217550079c793c76d1b187f22a4d"
       }

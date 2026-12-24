@@ -10,8 +10,9 @@
   "defaultOn": false,
   "version": 1,
   "icon": "assets/icon.svg",
-  "promoTile": "assets/promo.png",
-  "screenshots": ["assets/preview-1.png", "assets/preview-2.png"],
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
   "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
   "target": {
     "repo": "ghostty-org/ghostty",
