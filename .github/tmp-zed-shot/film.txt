@@ -3,13 +3,13 @@ wait 1500
 film @a.mp4
 wait 400
 move 568 447 700
-wait 150
+wait 400
 down
 drag 792 447 1800
-wait 350
+wait 400
 up
 move 17 196 900
-wait 150
+wait 400
 tap
 move 700 690 750
 until shown 30
@@ -19,13 +19,13 @@ wait 800
 film @b.mp4
 wait 400
 move 568 447 700
-wait 150
+wait 400
 down
 drag 792 447 1800
-wait 350
+wait 400
 up
 move 17 196 900
-wait 150
+wait 400
 tap
 move 700 690 750
 until shown 30
@@ -35,13 +35,13 @@ wait 800
 film @c.mp4
 wait 400
 move 568 447 700
-wait 150
+wait 400
 down
 drag 792 447 1800
-wait 350
+wait 400
 up
 move 17 196 900
-wait 150
+wait 400
 tap
 move 700 690 750
 until shown 30
@@ -51,13 +51,45 @@ wait 800
 film @d.mp4
 wait 400
 move 568 447 700
-wait 150
+wait 400
 down
 drag 792 447 1800
-wait 350
+wait 400
 up
 move 17 196 900
-wait 150
+wait 400
+tap
+move 700 690 750
+until shown 30
+wait 1000
+cut
+wait 800
+film @e.mp4
+wait 400
+move 568 447 700
+wait 400
+down
+drag 792 447 1800
+wait 400
+up
+move 17 196 900
+wait 400
+tap
+move 700 690 750
+until shown 30
+wait 1000
+cut
+wait 800
+film @f.mp4
+wait 400
+move 568 447 700
+wait 400
+down
+drag 792 447 1800
+wait 400
+up
+move 17 196 900
+wait 400
 tap
 move 700 690 750
 until shown 30
