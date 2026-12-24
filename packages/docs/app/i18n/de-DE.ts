@@ -301,6 +301,12 @@ const deDE = {
           "Das Menü Color vision neben einem Monatsdiagramm der Bestellungen mit roter und grüner Reihe.",
         link: "Eine Diskussion über Vorschauen für Farbsehen in der Designarbeit",
       },
+      "vscode-canvas": {
+        task: "Einem Import zur nächsten Datei folgen",
+        workflow:
+          "Drücke auf dem Mac Control-Command-M, sonst Strg+Alt+Leertaste. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Mit demselben Kürzel kehrst du zu den Tabs zurück.",
+        alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
+      },
       "openpencil-spacing-guides": {
         task: "Abstände zwischen Preistarifen prüfen",
         workflow:
@@ -424,6 +430,13 @@ const deDE = {
         alt: "Ein Reiseartikel mit Auswahl für morgen, nächste Woche oder eine eigene Zeit und der Aktion Wake now.",
         link: "Der Ansatz eines Zen-Nutzers zum Zurückstellen von Tabs",
       },
+      "vscode-live-component": {
+        task: "Einen Wert im JSX-Tag anpassen",
+        workflow:
+          "Starte den Komponentenserver in einem vertrauenswürdigen Vite-Projekt. Setze die Einfügemarke in ein JSX-Tag und wähle „Toggle Live Component“. Halte die Befehlstaste gedrückt und zieh eine Zahl nach links oder rechts. Einmal „Rückgängig“ setzt den Wert zurück.",
+        beforeAlt: "Ein JSX-Tag mit einem Zahlenwert im Editor.",
+        alt: "Die gerenderte React-Komponente direkt unter dem Tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Einen offenen Editor in einer vertikalen Tabliste finden",
         workflow:
@@ -496,9 +509,11 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
       "wordcraft-check-acronyms": "Akronyme prüfen",
+      "vscode-live-component": "Live-Komponente",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
@@ -598,12 +613,16 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, deren Vortragsnotizen beim Vorlesen mehr Zeit als vorgesehen brauchen.",
+      "vscode-canvas":
+        "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":
         "Springe zu Textfeldern, deren Text trotz automatischer Anpassung über den Rand hinausragt.",
       "wordcraft-find-repeats":
         "Springe zwischen identischen Absätzen in deinem Dokument.",
       "wordcraft-check-acronyms":
         "Finde Akronyme, die du vor ihrer ersten Erklärung verwendest.",
+      "vscode-live-component":
+        "Zieh an einer Zahl im React-Code und sieh direkt darunter, wie sich die Komponente verändert.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":

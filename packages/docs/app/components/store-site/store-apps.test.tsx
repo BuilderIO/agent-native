@@ -105,6 +105,16 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("finds a mod for an app that has no listing of its own", () => {
+  const { container } = render(<StorePages at="/apps/?tab=apps&q=VS%20Code" />);
+  const hrefs = Array.from(container.querySelectorAll("a[href]"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(hrefs).toContain("/fr-fr/apps/store/code-server/");
+  expect(hrefs).toContain("/fr-fr/apps/mods/vscode-canvas/");
+  expect(hrefs).not.toContain("/fr-fr/apps/store/vscode/");
+});
+
 const appLinks = (root: Element) =>
   Array.from(
     root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),

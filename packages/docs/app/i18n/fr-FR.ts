@@ -303,6 +303,12 @@ const frFR = {
           "Le menu Color vision à côté d'un graphique mensuel des commandes avec des séries rouges et vertes.",
         link: "Une discussion sur les aperçus de vision des couleurs en design",
       },
+      "vscode-canvas": {
+        task: "Suivre un import entre deux fichiers ouverts",
+        workflow:
+          "Appuyez sur Contrôle-Commande-M sur Mac ou sur Ctrl+Alt+Espace ailleurs. Suivez le trait jusqu’au fichier importé et modifiez-le dans sa carte. Répétez le raccourci pour revenir aux onglets.",
+        alt: "Dans VS Code, trois affiches de phares et trois fichiers de code sont réunis sur un même canevas. Des traits relient index.html aux deux fichiers qu’il charge. La vue zoome sur l’affiche de Heceta Head, puis revient en arrière.",
+      },
       "openpencil-spacing-guides": {
         task: "Vérifie l'espacement entre les offres tarifaires",
         workflow:
@@ -426,6 +432,13 @@ const frFR = {
         alt: "Un article de voyage avec des choix pour demain, la semaine prochaine ou une heure personnalisée et une action Wake now.",
         link: "L'approche d'un utilisateur Zen pour reporter des onglets",
       },
+      "vscode-live-component": {
+        task: "Ajuster une valeur dans une balise JSX",
+        workflow:
+          "Démarrez le serveur de composants dans un projet Vite de confiance. Placez le curseur dans une balise JSX et choisissez Toggle Live Component. Maintenez Commande et faites glisser un nombre horizontalement. Annulez une seule fois pour retrouver la valeur de départ.",
+        beforeAlt: "Une balise JSX avec une valeur numérique dans l’éditeur.",
+        alt: "Le composant React s’affiche juste sous la balise.",
+      },
       "code-server-vertical-tabs": {
         task: "Trouve un éditeur ouvert dans une liste verticale d'onglets",
         workflow:
@@ -498,9 +511,11 @@ const frFR = {
       "jspaint-mirror-brush": "Pinceau miroir",
       "jspaint-tile-preview": "Aperçu en mosaïque",
       "deckcraft-estimate-pacing": "Estimer la durée",
+      "vscode-canvas": "Canevas",
       "deckcraft-flag-overflow": "Signaler les débordements",
       "wordcraft-find-repeats": "Repérer les doublons",
       "wordcraft-check-acronyms": "Vérifier les sigles",
+      "vscode-live-component": "Composant en direct",
       "designcraft-size-cover": "Dimensionner la couverture",
       "designcraft-weigh-copies": "Peser les exemplaires",
       "cadcraft-total-paths": "Additionner les tracés",
@@ -600,12 +615,16 @@ const frFR = {
         "Prévisualisez vos motifs sans couture dans une grille 3x3 en direct tout en peignant la tuile centrale.",
       "deckcraft-estimate-pacing":
         "Repérez les diapositives dont la lecture des notes dépasse le temps prévu.",
+      "vscode-canvas":
+        "Modifiez les fichiers ouverts dans des cartes reliées par leurs imports.",
       "deckcraft-flag-overflow":
         "Accédez aux zones de texte dont le contenu déborde malgré l’ajustement automatique.",
       "wordcraft-find-repeats":
         "Passez d’une occurrence à l’autre d’un même paragraphe dans le document.",
       "wordcraft-check-acronyms":
         "Repérez les sigles utilisés avant leur première définition.",
+      "vscode-live-component":
+        "Faites glisser un nombre dans le code React et observez le composant changer juste en dessous.",
       "designcraft-size-cover":
         "Calculez le dos, les plis et les dimensions de la couverture d’un livre à dos carré collé.",
       "designcraft-weigh-copies":

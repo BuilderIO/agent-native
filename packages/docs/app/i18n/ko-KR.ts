@@ -290,6 +290,12 @@ const koKR = {
           "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",
         link: "디자인 작업의 색각 미리보기에 대한 논의",
       },
+      "vscode-canvas": {
+        task: "연결선을 따라 가져온 파일 찾기",
+        workflow:
+          "Mac에서는 Control-Command-M을, 다른 환경에서는 Ctrl+Alt+Space를 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
+        alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
+      },
       "openpencil-spacing-guides": {
         task: "가격 플랜 전체에서 간격 확인하기",
         workflow:
@@ -412,6 +418,13 @@ const koKR = {
         alt: "내일과 다음 주와 사용자 지정 시간 선택지와 Wake now 동작이 있는 여행 기사.",
         link: "탭 스누즈에 대한 Zen 사용자의 방식",
       },
+      "vscode-live-component": {
+        task: "JSX 태그 안에서 값 조정하기",
+        workflow:
+          "신뢰할 수 있는 Vite 프로젝트에서 컴포넌트 서버를 시작하세요. JSX 태그 안에 커서를 놓고 Toggle Live Component를 선택하세요. Command를 누른 채 숫자를 좌우로 드래그하세요. 실행 취소를 한 번 하면 드래그 전 값으로 돌아갑니다.",
+        beforeAlt: "편집기에서 숫자가 들어 있는 JSX 태그가 보입니다.",
+        alt: "태그 바로 아래에 React 컴포넌트가 렌더링됩니다.",
+      },
       "code-server-vertical-tabs": {
         task: "수직 탭 목록에서 열린 편집기 찾기",
         workflow:
@@ -484,9 +497,11 @@ const koKR = {
       "jspaint-mirror-brush": "미러 브러시",
       "jspaint-tile-preview": "타일 미리보기",
       "deckcraft-estimate-pacing": "발표 시간 예상",
+      "vscode-canvas": "캔버스",
       "deckcraft-flag-overflow": "넘친 텍스트 표시",
       "wordcraft-find-repeats": "중복 단락 찾기",
       "wordcraft-check-acronyms": "약어 확인",
+      "vscode-live-component": "실시간 컴포넌트",
       "designcraft-size-cover": "표지 크기 계산",
       "designcraft-weigh-copies": "인쇄물 무게 계산",
       "cadcraft-total-paths": "경로 길이 합산",
@@ -585,11 +600,15 @@ const koKR = {
         "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
       "deckcraft-estimate-pacing":
         "발표자 노트를 읽는 데 설정한 시간보다 오래 걸리는 슬라이드를 찾습니다.",
+      "vscode-canvas":
+        "열린 파일을 카드에서 편집하고 가져오기 관계를 연결선으로 확인하세요.",
       "deckcraft-flag-overflow":
         "자동 맞춤 후에도 글자가 테두리를 벗어나는 텍스트 상자로 이동합니다.",
       "wordcraft-find-repeats": "문서에서 내용이 같은 단락 사이를 이동합니다.",
       "wordcraft-check-acronyms":
         "전체 명칭을 설명하기 전에 사용한 약어를 찾습니다.",
+      "vscode-live-component":
+        "React 코드에서 숫자를 드래그하면 바로 아래에서 컴포넌트가 바뀝니다.",
       "designcraft-size-cover":
         "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
       "designcraft-weigh-copies":

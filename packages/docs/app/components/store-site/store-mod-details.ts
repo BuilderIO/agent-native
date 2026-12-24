@@ -1,5 +1,5 @@
 import enUS from "../../i18n/en-US";
-import { storeApps } from "./store-content";
+import { publicHost } from "./store-mod-hosts";
 import { modImage, modPicture, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
@@ -196,6 +196,12 @@ const comparisons: Partial<
     height: 1700,
     verifiedInApp: true,
   },
+  "vscode-live-component": {
+    step: "after",
+    width: 1656,
+    height: 1570,
+    verifiedInApp: true,
+  },
   "openpencil-simulate-colorblindness": {
     step: "before",
     width: 1280,
@@ -294,13 +300,13 @@ export function hasModDetail(mod: Mod) {
 }
 
 export function hasPublicModPage(mod: Mod) {
-  return hasModDetail(mod) && storeApps.some((app) => app.id === mod.app);
+  return hasModDetail(mod) && !!publicHost(mod.app);
 }
 
 export function isModIndexable(mod: Mod) {
   // The menu and live preview still need verification in a released Desktop build.
   if (mod.id === "svgedit-merge-shades") return false;
-  if (!storeApps.some((app) => app.id === mod.app)) return false;
+  if (!publicHost(mod.app)) return false;
   const detail = modDetail(mod);
   if (
     !detail?.workflow.trim() ||

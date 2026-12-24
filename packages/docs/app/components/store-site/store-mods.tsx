@@ -21,6 +21,7 @@ import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
+import { hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -75,8 +76,8 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
         style={{ width: size, height: size }}
       />
     );
-  const storeApp = apps.find((entry) => entry.id === app);
-  return storeApp ? <AppIcon app={storeApp} size={size} /> : null;
+  const host = hostApp(app);
+  return host ? <AppIcon app={host} size={size} /> : null;
 }
 
 function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
@@ -602,7 +603,7 @@ export function ModHost({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
   const host = apps.find((item) => item.id === mod.app);
-  if (!host) return null;
+  if (!host) return <StoreMods appId={mod.app} current={mod} />;
   const product = listingCopy(host.id)?.alternative;
   const summary = listingText(host.id, t).summary;
   return (
@@ -788,7 +789,7 @@ export function StoreMods({
         >
           {current
             ? t("store.modDetail.more", {
-                app: apps.find((app) => app.id === appId)?.name ?? appId,
+                app: hostApp(appId)?.name ?? appId,
               })
             : t("guides.mods")}{" "}
           <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
@@ -801,7 +802,7 @@ export function StoreMods({
       )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} thumbnails />}
-      <MakeModAction appId={appId} />
+      {!(current && installCommand(current)) && <MakeModAction appId={appId} />}
     </section>
   );
 }

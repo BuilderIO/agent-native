@@ -7,6 +7,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { StoreModDetail } from "./store-mod-detail";
 import {
   hasModDetail,
@@ -15,7 +16,8 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { ModPromoGrid, ModsBrowser } from "./store-mods";
+import { installCommand } from "./store-mod-hosts";
+import { ModHost, ModPromoGrid, ModsBrowser } from "./store-mods";
 import { modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
@@ -42,7 +44,7 @@ function missingFiles(images: string[]) {
   );
 }
 
-it.each(mods.filter(hasModDetail))(
+it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
     const { container } = render(
@@ -100,6 +102,65 @@ it.each(mods.filter(hasModDetail))(
     expect(shown).toEqual(expected);
   },
 );
+
+it.each(mods.filter((mod) => installCommand(mod)))(
+  "gives $id a command to copy and no way into Desktop, on phones too",
+  async (mod) => {
+    const command = "npx an-mod@latest " + mod.app + " " + mod.id;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const agent = vi
+      .spyOn(navigator, "userAgent", "get")
+      .mockReturnValue("iPhone Mobile");
+    try {
+      const { container } = render(
+        <SnackbarProvider>
+          <MemoryRouter>
+            <StoreModDetail mod={mod} />
+            <ModHost mod={mod} />
+          </MemoryRouter>
+        </SnackbarProvider>,
+      );
+      expect(container.querySelector("header code")?.textContent).toBe(
+        "$ " + command,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
+      await screen.findByText("common.copied");
+      expect(writeText).toHaveBeenCalledWith(command);
+      expect(
+        container.querySelector(
+          'a[href^="agentnative-app:"], a[href*="/download"]',
+        ),
+      ).toBeNull();
+      expect(screen.queryByText("store.modDetail.get")).toBeNull();
+      expect(screen.queryByText("downloadPage.makeMod")).toBeNull();
+    } finally {
+      agent.mockRestore();
+      if (original) Object.defineProperty(navigator, "clipboard", original);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    }
+  },
+);
+
+it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits its photographs", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-canvas")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.querySelector("header")?.textContent).toContain("VS Code");
+  expect(container.querySelector("header a")).toBeNull();
+  expect(container.innerHTML).not.toContain("/apps/store/");
+  expect(container.textContent).toContain(
+    "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+  );
+});
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
   const mod = findMod("photocraft-darkroom");

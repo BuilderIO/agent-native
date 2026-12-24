@@ -2,7 +2,10 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
+import { InstallCommand } from "./store-command";
 import { storeDestination, type StoreTarget } from "./store-destination";
+import { installCommand } from "./store-mod-hosts";
+import { mods } from "./store-mods-data";
 import { StoreSetup } from "./store-setup";
 import {
   useDesktopDownloadPath,
@@ -18,6 +21,12 @@ export function StoreActions({
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
   const download = useDesktopDownloadPath(destination);
+  const listed =
+    target.type === "mod"
+      ? mods.find((entry) => entry.id === target.id)
+      : undefined;
+  const command = listed && installCommand(listed);
+  if (command) return <InstallCommand command={command} />;
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
   if (mobile)

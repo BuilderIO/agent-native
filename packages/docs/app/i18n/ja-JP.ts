@@ -291,6 +291,12 @@ const jaJP = {
           "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
         link: "デザイン作業での色覚プレビューについての議論",
       },
+      "vscode-canvas": {
+        task: "インポート先のファイルをたどる",
+        workflow:
+          "Mac では Control＋Command＋M、それ以外では Ctrl＋Alt＋Space を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
+        alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
+      },
       "openpencil-spacing-guides": {
         task: "料金プラン全体で間隔を確認する",
         workflow:
@@ -414,6 +420,13 @@ const jaJP = {
         alt: "明日と来週とカスタム時刻の選択肢と Wake now アクションがある旅行記事。",
         link: "タブのスヌーズへの Zen ユーザーのアプローチ",
       },
+      "vscode-live-component": {
+        task: "JSX タグ内の値を調整する",
+        workflow:
+          "信頼できる Vite プロジェクトでコンポーネントサーバーを起動します。JSX タグにカーソルを置き、「Toggle Live Component」を選びます。Command キーを押しながら数値を左右にドラッグします。「元に戻す」1 回でドラッグ前の値に戻ります。",
+        beforeAlt: "エディター内の数値を含む JSX タグ。",
+        alt: "タグのすぐ下に描画された React コンポーネント。",
+      },
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
@@ -486,9 +499,11 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
       "wordcraft-check-acronyms": "略語を確認",
+      "vscode-live-component": "ライブコンポーネント",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
@@ -587,11 +602,15 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "発表者ノートを読み上げると設定時間を超えるスライドを見つけます。",
+      "vscode-canvas":
+        "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":
         "自動調整後も文字が枠からはみ出しているテキストボックスに移動します。",
       "wordcraft-find-repeats": "文書内で同じ内容の段落を順に移動します。",
       "wordcraft-check-acronyms":
         "正式名称を示す前に使われている略語を見つけます。",
+      "vscode-live-component":
+        "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":

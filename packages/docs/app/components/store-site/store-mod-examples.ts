@@ -16,6 +16,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
   },
+  "vscode-live-component": {
+    intro: "Your Vite project renders the JSX tag between the lines of code.",
+    heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",
+  },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
     heading: "Find the tests you already have open", // i18n-ignore: English exercise, gated by modExample.
@@ -141,6 +147,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
     example:
       "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
+    heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
   },
   "openpencil-spacing-guides": {
     intro:

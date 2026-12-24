@@ -299,6 +299,12 @@ const ptBR = {
           "O menu Color vision ao lado de um gráfico mensal de pedidos com séries vermelhas e verdes.",
         link: "Uma discussão sobre pré-visualizações de visão de cores no design",
       },
+      "vscode-canvas": {
+        task: "Seguir uma importação entre arquivos abertos",
+        workflow:
+          "Pressione Control-Command-M no Mac ou Ctrl+Alt+Espaço nos outros sistemas. Siga a linha até o arquivo importado e edite o código no cartão. Repita o atalho para voltar às abas.",
+        alt: "No VS Code, três pôsteres de faróis e três arquivos de código ficam em uma única tela. Linhas ligam index.html aos dois arquivos que ele carrega. A visualização se aproxima do pôster de Heceta Head e depois se afasta.",
+      },
       "openpencil-spacing-guides": {
         task: "Verifique o espaçamento entre planos de preços",
         workflow:
@@ -422,6 +428,13 @@ const ptBR = {
         alt: "Um artigo de viagem com opções para amanhã, próxima semana ou um horário personalizado e uma ação Wake now.",
         link: "A abordagem de um usuário do Zen para adiar guias",
       },
+      "vscode-live-component": {
+        task: "Ajustar um valor em uma tag JSX",
+        workflow:
+          "Inicie o servidor de componentes em um projeto Vite de confiança. Posicione o cursor dentro de uma tag JSX e escolha Toggle Live Component. Segure Command e arraste um número para a esquerda ou a direita. Desfaça uma vez para voltar ao valor inicial.",
+        beforeAlt: "Uma tag JSX com um valor numérico no editor.",
+        alt: "O componente React renderizado logo abaixo da tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Encontre um editor aberto em uma lista vertical de guias",
         workflow:
@@ -494,9 +507,11 @@ const ptBR = {
       "jspaint-mirror-brush": "Pincel espelhado",
       "jspaint-tile-preview": "Prévia em mosaico",
       "deckcraft-estimate-pacing": "Estimar duração",
+      "vscode-canvas": "Tela de edição",
       "deckcraft-flag-overflow": "Sinalizar excesso",
       "wordcraft-find-repeats": "Encontrar repetições",
       "wordcraft-check-acronyms": "Verificar siglas",
+      "vscode-live-component": "Componente ao vivo",
       "designcraft-size-cover": "Dimensionar capa",
       "designcraft-weigh-copies": "Pesar exemplares",
       "cadcraft-total-paths": "Somar caminhos",
@@ -595,12 +610,16 @@ const ptBR = {
         "Visualize padrões contínuos em uma grade 3x3 ao vivo enquanto pinta o bloco central.",
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações do apresentador levam mais tempo para ler do que o previsto.",
+      "vscode-canvas":
+        "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":
         "Vá até as caixas em que o texto ultrapassa as bordas mesmo após o ajuste automático.",
       "wordcraft-find-repeats":
         "Alterne entre as cópias do mesmo parágrafo no documento.",
       "wordcraft-check-acronyms":
         "Encontre siglas usadas antes de serem escritas por extenso.",
+      "vscode-live-component":
+        "Arraste um número no código React e veja o componente mudar logo abaixo.",
       "designcraft-size-cover":
         "Calcule a lombada, as dobras e o tamanho total da capa de um livro com encadernação colada.",
       "designcraft-weigh-copies":

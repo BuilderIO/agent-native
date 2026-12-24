@@ -5,15 +5,19 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import sourceLock from "../../../../../mods/source-lock.json" with { type: "json" };
+import { nativeApps } from "../../../../mods/src/native-apps";
 import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
+import commandMods from "./store-command-mods.json" with { type: "json" };
 import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
+import { installCommand, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
 import { modPicture, mods, modsForApp } from "./store-mods-data";
 import {
@@ -55,13 +59,23 @@ it.each(published)(
       { initialEntries: [initial] },
     );
     try {
-      render(<RouterProvider router={router} />);
+      render(
+        <SnackbarProvider>
+          <RouterProvider router={router} />
+        </SnackbarProvider>,
+      );
       // oracle-change: The listing heading identifies the installed command.
       expect(
         (await screen.findByRole("heading", { level: 1 })).textContent,
       ).toBe(modName(mod.id));
-      const host = screen.getByRole("link", { name: "store.modDetail.about" });
-      expect(host.getAttribute("href")).toBe("/apps/store/" + mod.app + "/");
+      // oracle-change: a host without a listing has no page to link to.
+      const listed = storeApps.some((app) => app.id === mod.app);
+      const host = screen.queryByRole("link", {
+        name: "store.modDetail.about",
+      });
+      expect(host?.getAttribute("href")).toBe(
+        listed ? "/apps/store/" + mod.app + "/" : undefined,
+      );
       // Mail and Calendar don't publish their source.
       const closedSource = ["mail", "calendar"].includes(mod.app);
       expect(
@@ -94,19 +108,30 @@ it.each(published)(
         content: cardFor(mod.id),
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
-      const link = screen.getByRole("link", {
+      const command = installCommand(mod);
+      const link = screen.queryByRole("link", {
         name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
       });
-      const primary = screen.getByRole("link", { name: "store.modDetail.get" });
-      expect(link.nextElementSibling).toBe(primary);
-      expect(primary.getAttribute("href")).toBe(
-        "/download/#store=mod/" + mod.id,
-      );
-      expect(link.getAttribute("href")).toBe(
-        "openApp" in mod
-          ? "agentnative-app://store/app/" + mod.app
-          : "agentnative-app://store/mod/" + mod.id,
-      );
+      const primary = screen.queryByRole("link", {
+        name: "store.modDetail.get",
+      });
+      // oracle-change: a mod that Desktop can't install shows its command.
+      if (command) {
+        expect([link, primary]).toEqual([null, null]);
+        expect(document.querySelector("header code")?.textContent).toBe(
+          "$ " + command,
+        );
+      } else {
+        expect(link?.nextElementSibling).toBe(primary);
+        expect(primary?.getAttribute("href")).toBe(
+          "/download/#store=mod/" + mod.id,
+        );
+        expect(link?.getAttribute("href")).toBe(
+          "openApp" in mod
+            ? "agentnative-app://store/app/" + mod.app
+            : "agentnative-app://store/mod/" + mod.id,
+        );
+      }
       expect(
         screen
           .getByRole("link", { name: "store.seeAllMods" })
@@ -119,7 +144,7 @@ it.each(published)(
             (anchor) =>
               anchor.getAttribute("href") === "/apps/store/" + mod.app + "/",
           ),
-      ).toBe(true);
+      ).toBe(listed);
       // oracle-change: App pages own comparisons. Feature pages link to the host.
       expect(
         screen.queryByRole("link", { name: "alternatives.title" }),
@@ -140,6 +165,32 @@ it.each(published)(
     }
   },
 );
+
+it("lists every source mod of a native app as installed by command", () => {
+  const listed = Object.keys(sourceLock).filter((path) => {
+    const [app, id] = path.split("/");
+    return (
+      nativeApps.some((native) => native.id === app) &&
+      mods.some((mod) => mod.id === id)
+    );
+  });
+  expect(listed.length).toBeGreaterThan(0);
+  expect(
+    commandMods
+      .map((id) => mods.find((mod) => mod.id === id)?.app + "/" + id)
+      .sort(),
+    "Run pnpm --filter @agent-native/mod catalog",
+  ).toEqual(listed.sort());
+  const pages = buildStorePages(undefined);
+  for (const id of commandMods) {
+    const page = pages.find((entry) => entry.path === "/apps/mods/" + id + "/");
+    expect(page?.markdown).toContain("~~~sh\nnpx an-mod@latest ");
+    expect(page?.markdown).not.toContain("/download/");
+    expect(index.mods.find((mod) => mod.id === id)?.url).toBe(
+      site + "/apps/mods/" + id + "/",
+    );
+  }
+});
 
 it("publishes the flowchart result", () => {
   const pages = buildStorePages(undefined);
@@ -220,7 +271,7 @@ it("indexes only complete records and shares cards while retaining original scre
     expect(tags.some((tag) => "script:ld+json" in tag)).toBe(indexable);
     if (!indexable) continue;
     const page = pages.find((entry) => entry.path === path);
-    const app = storeApps.find((entry) => entry.id === mod.app);
+    const app = publicHost(mod.app);
     if (!app) throw new Error(mod.app);
     expect(page?.title).toContain(app.name);
     expect(page?.markdown).toContain(detail.workflow);

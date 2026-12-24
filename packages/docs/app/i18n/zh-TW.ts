@@ -253,6 +253,12 @@ const messages = {
         beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
         link: "設計工作中色覺預覽的討論",
       },
+      "vscode-canvas": {
+        task: "沿著連線找到匯入的檔案",
+        workflow:
+          "在 Mac 上按 Control-Command-M，其他系統則按 Ctrl+Alt+空白鍵。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
+        alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
+      },
       "openpencil-spacing-guides": {
         task: "檢查定價方案的間距",
         workflow:
@@ -373,6 +379,13 @@ const messages = {
         alt: "旅行文章，帶明天和下週和自訂時間和 Wake now 操作的選擇。",
         link: "一位 Zen 使用者延期分頁的做法",
       },
+      "vscode-live-component": {
+        task: "調整 JSX 標籤中的值",
+        workflow:
+          "在信任的 Vite 專案中啟動元件伺服器。將游標移到 JSX 標籤內，選擇「Toggle Live Component」。按住 Command 鍵左右拖曳數字。復原一次就能回到拖曳前的值。",
+        beforeAlt: "編輯器中含有數值的 JSX 標籤。",
+        alt: "JSX 標籤正下方顯示算繪出的 React 元件。",
+      },
       "code-server-vertical-tabs": {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
@@ -444,9 +457,11 @@ const messages = {
       "jspaint-mirror-brush": "鏡像畫筆",
       "jspaint-tile-preview": "平鋪預覽",
       "deckcraft-estimate-pacing": "估算講解時間",
+      "vscode-canvas": "畫布",
       "deckcraft-flag-overflow": "標記溢出",
       "wordcraft-find-repeats": "查找重復段落",
       "wordcraft-check-acronyms": "檢查縮寫",
+      "vscode-live-component": "即時元件",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
@@ -538,9 +553,13 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出朗讀演講者備注所需時間超過設定時長的投影片。",
+      "vscode-canvas":
+        "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
       "wordcraft-find-repeats": "在文檔中內容相同的段落之間跳轉。",
       "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
+      "vscode-live-component":
+        "拖曳 React 程式碼中的數字，就能在下方看到元件的變化。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",

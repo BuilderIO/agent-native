@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
 import { copyText } from "../website-redesign/ds/clipboard";
+import { pictureCredit } from "./guides/picture-credits";
 import { apps } from "./store-content";
 import {
   modDetail,
@@ -10,10 +11,12 @@ import {
   type ModComparisonDetail,
 } from "./store-mod-details";
 import { modExample, type ModExample } from "./store-mod-examples";
+import { type HostApp, hostApp } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
+import { PictureCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -53,6 +56,9 @@ export function ModCloseUp({
   );
 }
 
+const hostStyle =
+  "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
+
 export function StoreModDetail({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
@@ -60,10 +66,17 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const { locale } = useLocale();
   const example = modExample(mod.id, locale);
   const detail = modDetail(mod);
-  const app = apps.find((entry) => entry.id === mod.app);
+  const app = hostApp(mod.app);
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const listed = apps.some((entry) => entry.id === app.id);
+  const host = (
+    <>
+      <AppIcon app={app} size={18} />
+      {app.name}
+    </>
+  );
   const video = modVideo(mod);
 
   const secondary = "id" in detail ? detail.secondary : undefined;
@@ -104,13 +117,16 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}
             </h1>
-            <Link
-              className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
-              to={path(`/apps/store/${app.id}`)}
-            >
-              <AppIcon app={app} size={18} />
-              {app.name}
-            </Link>
+            {listed ? (
+              <Link
+                className={hostStyle + " underline-offset-4 hover:underline"}
+                to={path(`/apps/store/${app.id}`)}
+              >
+                {host}
+              </Link>
+            ) : (
+              <span className={hostStyle}>{host}</span>
+            )}
           </div>
         </div>
         <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
@@ -193,6 +209,11 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 );
               }}
             </ModGallery>
+          )}
+          {pictureCredit(detail.screenshot) && (
+            <p className="mx-auto -mt-3 mb-0 w-full max-w-4xl text-[var(--b-text-secondary)]">
+              <PictureCredit src={detail.screenshot} />
+            </p>
           )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
             <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
@@ -398,7 +419,7 @@ function ModComparison({
 }: {
   detail: ModComparisonDetail;
   name: string;
-  app: (typeof apps)[number];
+  app: HostApp;
 }) {
   const t = useT();
   return (

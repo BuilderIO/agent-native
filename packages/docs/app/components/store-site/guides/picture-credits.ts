@@ -270,6 +270,13 @@ for (const picture of [
     suffix: ".",
   });
 }
+credits.set("/store-preview/mods/vscode-canvas.webp", {
+  prefix: "Photos: Point Montara, Heceta Head and Point Arena lighthouses. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ". Cropped, darkened and lettered.",
+});
 // Translated guides use Store pictures in the heading and beside each app.
 credit(
   "CADCraft contributors",

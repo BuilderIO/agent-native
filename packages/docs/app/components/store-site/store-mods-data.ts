@@ -6,6 +6,7 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -188,6 +189,13 @@ export const mods = [
     app: "figcraft",
     width: 2880,
     height: 1800,
+  },
+  { id: "vscode-canvas", app: "vscode", width: 2400, height: 1500 },
+  {
+    id: "vscode-live-component",
+    app: "vscode",
+    width: 1656,
+    height: 1570,
   },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
@@ -909,6 +917,8 @@ export function modImage(mod: Mod) {
   return "width" in mod ? modPicture(mod.id) : undefined;
 }
 export const illustratedMods = [
+  "vscode-canvas",
+  "vscode-live-component",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",
@@ -1072,7 +1082,10 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
-const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+const groups = new Map([
+  ...apps.map((app) => [app.id, groupForApp(app)] as const),
+  ...unlistedHosts.map((host) => [host.id, host.group] as const),
+]);
 export const modsInGroup = (id: AppGroupId) =>
   mods.filter((mod) => groups.get(mod.app) === id);
 

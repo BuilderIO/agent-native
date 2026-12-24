@@ -13,11 +13,11 @@ Have **12 GB of free disk space**. The first install takes about **5 minutes** a
 npx an-mod@latest vscode vscode-live-component
 ```
 
-This command installs Live Component in its own Code - OSS build. Choose the default location for a separate checkout. The editor opens as **My Code** with private settings and extensions. Use `npx an-mod open vscode` to reuse the completed build.
+This command installs Live Component in its own Code - OSS build. Choose the default location for a separate checkout. The editor opens as **My Code** with private settings and extensions. Use `npx an-mod@latest open vscode` to reuse the completed build.
 
 ## Start the component server
 
-Use a trusted React 19 project with Vite and its React plugin installed. The installer prints **In your trusted Vite project, start Live Component with** followed by a complete `node '…/scripts/live-component.mjs'` command. Copy that line exactly. In a terminal at your project root, paste it instead of starting Vite as usual. If you lose the line, run `npx an-mod open vscode` to print it again. Use the new command after changing the mod stack.
+Use a trusted React 19 project with Vite and its React plugin installed. The installer prints **In your trusted Vite project, start Live Component with** followed by a complete `node '…/scripts/live-component.mjs'` command. Copy that line exactly. In a terminal at your project root, paste it instead of starting Vite as usual. If you lose the line, run `npx an-mod@latest open vscode` to print it again. Use the new command after changing the mod stack.
 
 The script runs your project’s Vite configuration on the loopback interface. Use port 5173 or set `liveComponent.port` in My Code to match your Vite server. Stop the server with Control-C when you finish.
 
@@ -47,7 +47,7 @@ pnpm run typecheck-client
 
 ## Remove
 
-Save your work, stop the server and close My Code. Run `npx an-mod remove vscode-live-component --repo vscode` for a managed install and reopen the editor to build the resulting branch.
+Save your work, stop the server and close My Code. Run `npx an-mod@latest remove vscode-live-component --repo vscode` for a managed install and reopen the editor to build the resulting branch.
 
 ## Files and complete removal
 

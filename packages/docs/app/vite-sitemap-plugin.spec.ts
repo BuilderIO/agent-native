@@ -22,6 +22,7 @@ import {
 } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
+import { pictureCredit } from "./components/store-site/guides/picture-credits";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
@@ -29,6 +30,7 @@ import {
 } from "./components/store-site/store-app-descriptions";
 import { storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
@@ -316,7 +318,12 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        expect(sources).toEqual(discussion ? [discussion] : []);
+        // oracle-change: Pictures with photographs by others name their source.
+        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        expect(sources).toEqual([
+          ...(credit ? ["[" + credit.maker + "](https://"] : []),
+          ...(discussion ? [discussion] : []),
+        ]);
         expect(page?.markdown).toContain(
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
@@ -352,7 +359,11 @@ describe("docs agent web generation", () => {
       const hub = pages.find((page) => page.path === "/apps/mods/");
       for (const mod of mods) {
         expect(hub?.markdown).toContain(modSummary(mod.id));
-        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+        // oracle-change: Hosts without a listing appear by name only.
+        const host = unlistedHosts.find((app) => app.id === mod.app);
+        expect(hub?.markdown).toContain(
+          host ? "## " + host.name + "\n" : "/apps/store/" + mod.app + "/",
+        );
       }
       for (const app of storeApps) {
         const detail = pages.find(

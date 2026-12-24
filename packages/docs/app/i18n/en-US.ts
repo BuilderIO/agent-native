@@ -301,6 +301,12 @@ const enUS = {
           "The Color vision menu beside a monthly orders chart with red and green series.",
         link: "A discussion of color vision previews in design work",
       },
+      "vscode-canvas": {
+        task: "Follow an import between open files",
+        workflow:
+          "Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+        alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
+      },
       "openpencil-spacing-guides": {
         task: "Measure the gaps between pricing cards",
         workflow:
@@ -424,6 +430,13 @@ const enUS = {
         alt: "A travel article with choices for tomorrow, next week or a custom time and a Wake now action.",
         link: "A Zen user’s approach to snoozing tabs",
       },
+      "vscode-live-component": {
+        task: "Adjust a value in a JSX tag",
+        workflow:
+          "Start the component server in your trusted Vite project. Place the caret inside a JSX tag and choose Toggle Live Component. Hold Command and drag a number left or right. Undo once to reverse the whole drag.",
+        beforeAlt: "A JSX tag with a numeric value in the editor.",
+        alt: "The rendered React component just below the tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
@@ -496,9 +509,11 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
+      "vscode-live-component": "Live Component",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
@@ -597,12 +612,15 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Spot slides whose speaker notes take longer to read than the time you set.",
+      "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
       "wordcraft-find-repeats":
         "Jump between copies of the same paragraph in your document.",
       "wordcraft-check-acronyms":
         "Find acronyms used before you spell them out.",
+      "vscode-live-component":
+        "Drag a number in React code and watch the component change just below it.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
