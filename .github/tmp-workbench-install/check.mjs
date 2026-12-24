@@ -42,6 +42,10 @@ const buildLog = join(profile, "home/an-mod-build.log");
 const windowTool = join(tmp, "window");
 const keychain = join(out, "keychain.txt");
 const log = openSync(join(tmp, "private.log"), "a");
+/** The patch in this checkout. BUNDLED_FILES proves that the command brings exactly this one. */
+const patch = createHash("sha256")
+  .update(readFileSync(resolve("mods/vscode", mod, "changes.patch")))
+  .digest("hex");
 const quiet = { stdio: ["ignore", log, log] };
 const run = (cmd, ...args) =>
   execFileSync(cmd, args, {
@@ -234,6 +238,7 @@ const modded = {
 let active;
 let watcher;
 let passed = false;
+console.log(JSON.stringify({ code: "PATCH", patch }));
 try {
   assert(!existsSync(root));
   await step("CLI_BUILD", () => {
@@ -372,8 +377,8 @@ try {
   current = "KEYCHAIN";
   assert.equal(watcher.exitCode, null);
   assert.match(read(keychain), /^No keychain dialog observed/);
-  writeFileSync(join(out, "result.json"), JSON.stringify({ usedGiB }) + "\n");
-  console.log(JSON.stringify({ code: "PASS", usedGiB }));
+  writeFileSync(join(out, "result.json"), JSON.stringify({ patch, usedGiB }) + "\n");
+  console.log(JSON.stringify({ code: "PASS", patch, usedGiB }));
   passed = true;
 } catch (error) {
   const line = /check\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1];

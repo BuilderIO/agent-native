@@ -16,7 +16,8 @@ jobs:
     if: >-
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-agent-workbench-install'
+      github.ref == 'refs/heads/steve8708/tmp-agent-workbench-install' &&
+      github.run_attempt == 1
     runs-on: macos-15
     timeout-minutes: 60
     steps:
@@ -49,16 +50,13 @@ jobs:
           node-version: "24.22.3"
           package-manager-cache: false
       - name: Install, use, reopen and remove Agent Workbench
-        env:
-          # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           unset AN_MOD_TEST_PROFILE
           node .github/tmp-workbench-install/raw-host.mjs
           node .github/tmp-workbench-install/check.mjs
+      # Only after everything passed. A failed run leaves fixed codes and numbers in the log and nothing else.
       - name: Save pictures and measured steps
-        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: workbench-install-${{ github.run_attempt }}

@@ -8,10 +8,15 @@ const { setTimeout: delay } = require("node:timers/promises");
 const command = (id, ...args) => vscode.commands.executeCommand(id, ...args);
 const file = (name) => path.join(__dirname, name);
 const get = (key) => vscode.workspace.getConfiguration().get(key);
+/** The person's own setting. `workbench.skin` says whether the look is on now, and follows it. */
 const setLook = (value) =>
   vscode.workspace
     .getConfiguration()
-    .update("workbench.skin", value, vscode.ConfigurationTarget.Global);
+    .update(
+      "workbench.agentWorkbench",
+      value,
+      vscode.ConfigurationTarget.Global,
+    );
 const state = () => ({
   look: get("workbench.skin") ?? null,
   minimap: get("editor.minimap.enabled"),
