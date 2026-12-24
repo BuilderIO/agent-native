@@ -1,4 +1,9 @@
-import { clipSlide, figcraftResize, lightcraftNightfall } from "./guides/clips";
+import {
+  clipSlide,
+  figcraftCards,
+  figcraftResize,
+  lightcraftNightfall,
+} from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import type { App } from "./store-content";
 
@@ -20,7 +25,10 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * in `credit` here, because the app page shows no captions.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [{ ...clipSlide(figcraftResize), note: "ownBuild" }],
+  figcraft: [
+    { ...clipSlide(figcraftCards), note: "ownBuild" },
+    { ...clipSlide(figcraftResize), note: "ownBuild" },
+  ],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
