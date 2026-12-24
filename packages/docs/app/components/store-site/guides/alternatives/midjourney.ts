@@ -134,7 +134,16 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "Every picture keeps its own settings inside the file. **Recall all brings back its model, words and starting number**, ready to change one thing.",
       good: "**You start from a form, not a wiring diagram.** Pick a model, write the prompt and set the size, then press Invoke. Its Model Manager installs a starter model for you.",
       bad: "**There is still a model to download first.** Until a model that can generate is installed, InvokeAI cannot make a picture for you. A starter bundle installs in one click, but large models take a while.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
+          alt: "InvokeAI with a prompt and size settings on the left, a picture of a blue kettle on a wooden table in the middle and a gallery on the right",
+          caption:
+            "We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+          width: 1920,
+          height: 960,
+        },
+      ],
       review: {
         intro:
           "InvokeAI opens on a workbench. On the left is the Generate panel: a model picker, a prompt box and a size. In the middle, the picture grows. **It reads more like a form to fill in than a diagram to wire up.**",
