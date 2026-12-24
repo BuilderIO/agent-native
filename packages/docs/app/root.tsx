@@ -562,9 +562,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Keyed on the build, not the hostname, so the prerendered and
             hydrated head agree. */}
         {isBetaDocsBuild() ? <meta name="robots" content="noindex" /> : null}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
         {!STORE_SITE_ENABLED && (
           <script
+            suppressHydrationWarning
             dangerouslySetInnerHTML={{ __html: STORE_PREVIEW_INIT_SCRIPT }}
           />
         )}
@@ -575,6 +579,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
         <SeoLinks />

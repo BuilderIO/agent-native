@@ -29,6 +29,7 @@ import {
   buildMarkdownNotFoundResponse,
 } from "../lib/agent-web-responses";
 import { fetchMarkdownMirror } from "../lib/markdown-mirror";
+import { recoverPrerenderedPage } from "../lib/prerendered-page";
 
 const SITE_URL = "https://www.agent-native.com";
 const MARKDOWN_REWRITE_PREFIX = "/__agent-native-markdown";
@@ -79,7 +80,10 @@ export default async function docsPageHandler(event: H3Event) {
     return buildMarkdownNotFoundResponse();
   }
   const requestUrl = getRequestURL(event);
-  return responseWithVaryAccept(response, requestUrl);
+  return responseWithVaryAccept(
+    await recoverPrerenderedPage(response, requestUrl),
+    requestUrl,
+  );
 }
 
 function setSsrCacheHeaders(event: H3Event) {
