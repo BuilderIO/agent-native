@@ -15,7 +15,7 @@ import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { storeDestination } from "./store-destination";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
@@ -482,7 +482,7 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   }
 });
 
-it("leaves NoteCraft's download links out of every plain-text page", () => {
+it("links to NoteCraft's download and leaves held apps out of every plain-text page", () => {
   const text = [
     ...buildStorePages(undefined),
     ...buildAlternativesPages("true"),
@@ -490,5 +490,8 @@ it("leaves NoteCraft's download links out of every plain-text page", () => {
     .map((page) => page.markdown)
     .join("\n");
   expect(text).toContain("#store=app/appflowy");
-  expect(text).not.toMatch(/#store=(app|mod)\/notecraft/);
+  // oracle-change: NoteCraft can be installed again, so its links are back.
+  expect(text).toContain("#store=app/notecraft");
+  for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
+    expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });

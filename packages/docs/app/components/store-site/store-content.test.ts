@@ -256,7 +256,7 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft", "notecraft"]);
+  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft"]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
@@ -269,12 +269,14 @@ it("offers no way to get a held app or its mods", () => {
   for (const app of held.filter(({ id }) => !isListed(id)))
     expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
-  const heldMods = mods.filter((mod) => mod.app === "notecraft");
-  expect(heldMods.map((mod) => mod.id)).toEqual([
-    "notecraft-show-backlinks",
-    "notecraft-find-broken-links",
-  ]);
-  expect(heldMods.filter(isReleasedMod)).toEqual([]);
+  // oracle-change: NoteCraft and both of its mods can be installed again.
+  expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
+  expect(
+    mods
+      .filter((mod) => mod.app === "notecraft")
+      .filter(isReleasedMod)
+      .map((mod) => mod.id),
+  ).toEqual(["notecraft-show-backlinks", "notecraft-find-broken-links"]);
 });
 
 it.each(Object.keys(pictureRevisions))(
