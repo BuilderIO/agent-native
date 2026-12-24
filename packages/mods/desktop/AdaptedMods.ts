@@ -4,6 +4,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import { shareAPlace } from "./shareAPlace.ts";
 import { sourceModKey, type SourceModPackage } from "./SourceModPackage.ts";
 import { patchMismatch, type ReviewedChange } from "./transaction.ts";
 // Never substitute model output for a catalog payload in the trust check. A receipt
@@ -195,6 +196,177 @@ async function onBase(
   return mergeChange(repo, base, current, await applyTo(repo, base, patch));
 }
 
+/** Every line a patch adds and removes, per file, wherever it sits. */
+function editsIn(patch: string) {
+  const edits: string[] = [];
+  let file = "";
+  let inHunk = false;
+  for (const line of patch.split("\n")) {
+    if (line.startsWith("diff --git ")) {
+      file = line;
+      inHunk = false;
+      edits.push(file);
+    } else if (line.startsWith("@@ ")) inHunk = true;
+    else if (inHunk ? /^[+-]/.test(line) : /^(?:new|old|deleted) /.test(line))
+      edits.push(`${file}\n${line}`);
+    else if (!inHunk && /^(?:Binary |GIT binary |literal |delta )/.test(line))
+      edits.push(`${file}\n${line}`);
+  }
+  return edits.toSorted().join("\0");
+}
+
+/** The lines a patch adds or removes on balance, per file. One that only moves isn't among them. */
+function linesIn(patch: string) {
+  const balance = new Map<string, number>();
+  for (const edit of editsIn(patch).split("\0")) {
+    const [, file, sign, text] = /^(.*)\n([+-])(.*)$/s.exec(edit) ?? [];
+    if (file === undefined) continue;
+    const line = `${file}\n${text}`;
+    balance.set(line, (balance.get(line) ?? 0) + (sign === "+" ? 1 : -1));
+  }
+  return JSON.stringify(
+    [...balance]
+      .filter(([, count]) => count)
+      .toSorted(([a], [b]) => (a < b ? -1 : 1)),
+  );
+}
+
+/** A mod's published patch. */
+const sourceOf = (mod: AdaptedMod) => mod.standalone ?? mod.patch;
+
+/** Whether a receipt still holds all of the mod's own edits, so removing it leaves nothing. */
+const isWhole = (mod: AdaptedMod, receipt = mod.patch) =>
+  !mod.draftPatch && editsIn(receipt) === editsIn(sourceOf(mod));
+
+/**
+ * What a person's files become when the mods in them change from one known set to another.
+ * Files they never touched are taken as they are. In the others their edits keep their place,
+ * and both sides must come out line for line as they were. Undefined when that isn't certain.
+ */
+async function keepingEdits(
+  repo: Index,
+  from: string,
+  to: string,
+  current: string,
+) {
+  if (from === current) return to;
+  if (from === to) return current;
+  const moved = await mergeIndependent(repo, from, current, to);
+  const same = async (a: string, b: string, c: string, d: string) =>
+    editsIn(await repo.patch(a, b)) === editsIn(await repo.patch(c, d));
+  return moved &&
+    (await same(from, current, to, moved)) &&
+    (await same(from, to, current, moved))
+    ? moved
+    : undefined;
+}
+
+/**
+ * The original source with a set of published mods. It depends only on the set, so every
+ * order of adding and removing them gives the same files. Undefined when they can't be combined.
+ */
+function publishedMods(repo: Index, base: string) {
+  const known = new Map<string, Promise<string | undefined>>();
+  const single = new Map<string, Promise<string | undefined>>();
+  const plain = (args: string[]) =>
+    repo.indexed(["--literal-pathspecs", ...args]);
+  const diff = (from: string, to: string, how: string[], path?: string) =>
+    plain([
+      "diff",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--no-renames",
+      ...how,
+      from,
+      to,
+      ...(path ? ["--", path] : []),
+    ]);
+  const paths = async (tree: string) =>
+    (await diff(base, tree, ["--name-only", "-z"])).split("\0").filter(Boolean);
+  // One file of a tree: its text, and its edits since the original.
+  const file = async (tree: string, path: string) => {
+    const listed = await plain(["ls-tree", tree, "--", path]);
+    const [, mode, blob] = /^(100\d+) blob (\w+)/.exec(listed) ?? [];
+    if (!blob) return;
+    return {
+      mode,
+      text: await plain(["cat-file", "blob", blob]),
+      diff: await diff(base, tree, ["-U0"], path),
+    };
+  };
+
+  async function join(current: string, target: string) {
+    const direct = await mergeChange(repo, base, current, target).catch(
+      patchMismatch,
+    );
+    if (direct) return direct;
+    const taken = await paths(current);
+    let result = current;
+    for (const path of await paths(target)) {
+      const delta = await diff(
+        base,
+        target,
+        ["--binary", "--full-index"],
+        path,
+      );
+      const next = await applyTo(repo, result, delta, false, true).catch(
+        patchMismatch,
+      );
+      if (next) {
+        result = next;
+        continue;
+      }
+      if (!taken.includes(path)) return;
+      const original = await file(base, path);
+      const ours = await file(current, path);
+      const theirs = await file(target, path);
+      if (
+        !original ||
+        ours?.mode !== original.mode ||
+        theirs?.mode !== original.mode
+      )
+        return;
+      const text = shareAPlace(path, original.text, ours, theirs);
+      if (text === undefined) return;
+      const blob = await repo.indexed(["hash-object", "-w", "--stdin"], text);
+      await repo.indexed(["read-tree", result]);
+      await repo.indexed([
+        "update-index",
+        "--cacheinfo",
+        `${original.mode},${blob.trim()},${path}`,
+      ]);
+      result = await repo.tree();
+    }
+    return result;
+  }
+
+  return function together(
+    sources: readonly string[],
+  ): Promise<string | undefined> {
+    const ordered = sources.toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const source = ordered.pop();
+    if (source === undefined) return Promise.resolve(base);
+    const key = JSON.stringify([...ordered, source]);
+    const found =
+      known.get(key) ??
+      (async () => {
+        const rest = await together(ordered);
+        if (!rest) return;
+        const applied =
+          single.get(source) ??
+          applyTo(repo, base, source).catch(patchMismatch);
+        single.set(source, applied);
+        const alone = await applied;
+        if (!alone || rest === base) return alone;
+        const both = await join(rest, alone);
+        // A mod that is already part of another one couldn't be removed again.
+        return both === rest || both === alone ? undefined : both;
+      })();
+    known.set(key, found);
+    return found;
+  };
+}
+
 // Each receipt describes the difference between this edition with and without
 // one mod. Rebase those differences whenever another mod changes their context.
 export function adaptationId(target: SourceModPackage) {
@@ -231,6 +403,20 @@ export function createModComposer<App extends string>({
     if (change.operation === "undo") return adaptedChange(receipts, change);
     const mods = [...receipts];
     const patches: ReviewedChange["patches"][number][] = [];
+    const together = publishedMods(repo, base);
+    // The original with these mods, when each of them can be taken out again whole. An edit
+    // that two mods share belongs to neither, and one a person made too must stay theirs.
+    const combined = async (list: readonly AdaptedMod[]) => {
+      if (!list.every((mod) => isWhole(mod))) return;
+      const sources = list.map(sourceOf);
+      const all = await together(sources);
+      if (!all) return;
+      for (const [index, mod] of list.entries()) {
+        const rest = await together(sources.toSpliced(index, 1));
+        if (!rest || !isWhole(mod, await repo.patch(rest, all))) return;
+      }
+      return all;
+    };
     let before = saved;
     for (const item of change.patches) {
       change.signal.throwIfAborted();
@@ -241,17 +427,79 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
+        const others = mods.filter((mod) => mod !== old);
+        const incoming = removing
+          ? []
+          : [{ id, patch: source, version: NodeCrypto.hash("sha256", source) }];
+        const now = addition ? undefined : await combined(mods);
+        const rest = now && (old ? await together(others.map(sourceOf)) : now);
+        const next = rest && (await combined([...others, ...incoming]));
+        // The files only depend on the set of mods in them and on the person's own edits.
+        const known =
+          now && rest && next && (removing || updating) === Boolean(old)
+            ? await (async () => {
+                const after = await keepingEdits(repo, now, next, before);
+                const without =
+                  after && (await keepingEdits(repo, now, rest, before));
+                if (!after || !without) return;
+                const own = await repo.patch(without, after);
+                if (!removing && !isWhole({ id, patch: source }, own)) return;
+                const lefts = new Map<AdaptedMod, string>();
+                for (const mod of others) {
+                  const fewer = await together(
+                    [
+                      ...others.filter((other) => other !== mod),
+                      ...incoming,
+                    ].map(sourceOf),
+                  );
+                  const left =
+                    fewer && (await keepingEdits(repo, next, fewer, after));
+                  if (!left || !isWhole(mod, await repo.patch(left, after)))
+                    return;
+                  lefts.set(mod, left);
+                }
+                return { after, without, lefts };
+              })()
+            : undefined;
+        const refuse = (message: string) =>
+          conflict({ modId: id, message, cause: undefined });
+        const inseparable = () =>
+          refuse("These changes cannot be separated safely.");
         const without =
-          removing || updating
+          known?.without ??
+          (removing || updating
             ? await applyTo(repo, before, old?.patch ?? item.patch, true)
-            : before;
-        const after = removing
-          ? without
-          : addition
-            ? await applyTo(repo, before, addition.patch)
-            : await onBase(repo, base, without, source);
+            : before);
+        const after =
+          known?.after ??
+          (removing
+            ? without
+            : addition
+              ? await applyTo(repo, before, addition.patch)
+              : await onBase(repo, base, without, source));
+        // Taking a mod out from between others must leave their lines and the person's own.
+        // Its lines can have moved since, by the person's hand or an agent's.
+        if (
+          removing &&
+          !known &&
+          others.length &&
+          now &&
+          next &&
+          linesIn(await repo.patch(now, before)) !==
+            linesIn(await repo.patch(next, after))
+        )
+          throw inseparable();
         const delta = await repo.patch(before, after);
         if (!delta) throw reviewedBlock("no-change");
+        // Mods that share an edit, so that taking one out would take part of the other.
+        if (
+          !removing &&
+          rest &&
+          !next &&
+          others.length &&
+          (await combined(incoming))
+        )
+          throw refuse(`${name} conflicts with existing changes.`);
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
         for (const [index, mod] of mods.entries()) {
@@ -262,29 +510,43 @@ export function createModComposer<App extends string>({
               ?.some((header) => delta.includes(header + "\n"))
           )
             continue;
-          if (await applyTo(repo, after, mod.patch, true).catch(patchMismatch))
-            continue;
-          const absent = await applyTo(repo, before, mod.patch, true);
-          let next = await mergeChange(repo, before, after, absent).catch(
+          const left = known?.lefts.get(mod);
+          const off = await applyTo(repo, after, mod.patch, true).catch(
             patchMismatch,
           );
-          if (!next && addition && !addition.draftPatch && !mod.draftPatch) {
+          if (off && (!known || off === left)) continue;
+          if (left) {
+            mods[index] = {
+              ...mod,
+              patch: await repo.patch(left, after),
+              standalone: mod.standalone ?? mod.patch,
+            };
+            continue;
+          }
+          const absent = await applyTo(repo, before, mod.patch, true);
+          let without = await mergeChange(repo, before, after, absent).catch(
+            patchMismatch,
+          );
+          if (!without && addition && !addition.draftPatch && !mod.draftPatch) {
             const independent = updating
               ? await applyTo(repo, absent, old?.standalone ?? item.patch, true)
               : absent;
-            next = await onBase(repo, base, independent, source);
+            without = await onBase(repo, base, independent, source);
           }
-          if (!next && removing && mod.standalone)
-            next = await applyTo(repo, after, mod.standalone, true);
-          if (!next || next === after)
-            throw conflict({
-              modId: id,
-              message: "These changes cannot be separated safely.",
-              cause: undefined,
-            });
+          if (!without && removing && mod.standalone)
+            without = await applyTo(repo, after, mod.standalone, true);
+          if (!without || without === after) throw inseparable();
+          const patch = await repo.patch(without, after);
+          // A mod that stays must keep all the edits it had, or removing it later leaves some.
+          if (
+            removing &&
+            editsIn(patch) !== editsIn(mod.patch) &&
+            !isWhole(mod, patch)
+          )
+            throw inseparable();
           mods[index] = {
             ...mod,
-            patch: await repo.patch(next, after),
+            patch,
             standalone: mod.standalone ?? mod.patch,
           };
         }

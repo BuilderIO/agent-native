@@ -23,7 +23,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 try {
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/?control`);
   await page.waitForFunction(() => window.figcraft?.request && !document.getElementById("figcraft_loading"), null, { timeout: 120_000 });
   const ask = (method, params = {}) => page.evaluate(([m, p]) => window.figcraft.request(m, p), [method, params]);
   const run = (id, params = {}) => page.evaluate(([m, p]) => window.figcraft.execute(m, p), [id, params]);

@@ -1,35 +1,69 @@
 diff --git a/crates/pathops/src/level.rs b/crates/pathops/src/level.rs
 new file mode 100644
-index 0000000..2559a6f
+index 0000000..e0c19eb
 --- /dev/null
 +++ b/crates/pathops/src/level.rs
-@@ -0,0 +1,59 @@
-+//! Shapes made ready for the sweep: heights that are nearly the same become the same.
+@@ -0,0 +1,94 @@
++//! Shapes made ready for the sweep: turned out of the way of edges that are almost level.
 +//!
 +//! `linesweeper` 0.5 can panic on an edge that is almost level (its ends less than about 1e-6
 +//! apart up and down), as an icon turned by a rounded angle has them. The browser can't catch
-+//! that panic, so the page stops. Heights this close are a rounding error, far below anything
-+//! drawn, so they are evened out first. All other shapes come back as they are.
++//! that panic, so the page stops. Shapes with such an edge are swept turned, and what comes out
++//! is turned back: no point is moved relative to another, so shapes that nearly touch still
++//! relate as drawn. All other shapes are swept as they are.
 +
-+use figcraft_geom::kurbo::{BezPath, PathEl, Point};
++use figcraft_geom::kurbo::{Affine, BezPath, PathEl, Point};
 +
-+/// Heights closer than this (document units) count as the same.
++/// An edge whose ends are closer than this up and down (document units) is almost level.
 +const LEVEL: f64 = 1e-5;
 +
 +/// The most a height moves when several close ones follow each other.
 +const MAX_MOVE: f64 = 4.0 * LEVEL;
 +
-+/// Make nearly equal heights in `paths` equal, across all of them. Paths without any stay as they are.
-+pub(crate) fn level(paths: &mut [BezPath]) {
-+    let Some(moves) = moves(paths) else { return };
-+    for p in paths {
-+        *p = moved(p, &moves);
-+    }
++/// Turns to try, as cosine and sine: a right angle, which is exact, then angles far from the
++/// usual ones.
++const TURNS: [(f64, f64); 4] = [(0.0, 1.0), (0.8, 0.6), (5.0 / 13.0, 12.0 / 13.0), (15.0 / 17.0, 8.0 / 17.0)];
++
++fn turn((cos, sin): (f64, f64)) -> Affine {
++    Affine::new([cos, sin, -sin, cos, 0.0, 0.0])
 +}
 +
-+/// Every height that moves and where it goes, in ascending order.
-+fn moves(paths: &[BezPath]) -> Option<Vec<(f64, f64)>> {
-+    let mut heights: Vec<f64> = paths.iter().flat_map(BezPath::elements).filter_map(PathEl::end_point).map(|p| p.y).collect();
++/// `paths` ready for the sweep, with the turn that brings the result back. Without an almost level
++/// edge that is the paths as they are, otherwise every turn that leaves none.
++pub(crate) fn ready(paths: &[BezPath]) -> Vec<(Vec<BezPath>, Affine)> {
++    if !paths.iter().any(almost_level) {
++        return vec![(paths.to_vec(), Affine::IDENTITY)];
++    }
++    let mut out: Vec<_> = TURNS
++        .into_iter()
++        .map(|(cos, sin)| (paths.iter().map(|p| turn((cos, sin)) * p).collect::<Vec<_>>(), turn((cos, -sin))))
++        .filter(|(turned, _)| !turned.iter().any(almost_level))
++        .collect();
++    if out.is_empty() {
++        // Edges in every direction: even their heights out instead.
++        out.push((level(paths), Affine::IDENTITY));
++    }
++    out
++}
++
++/// Does `path` have an edge that is almost, but not exactly, level?
++fn almost_level(path: &BezPath) -> bool {
++    let (mut start, mut at) = (0.0, 0.0);
++    path.elements().iter().any(|el| {
++        let from = at;
++        at = el.end_point().map_or(start, |p| p.y);
++        if matches!(el, PathEl::MoveTo(_)) {
++            start = at;
++            return false;
++        }
++        at != from && (at - from).abs() <= LEVEL
++    })
++}
++
++/// `paths` with nearly equal heights made equal, across all of them.
++pub(crate) fn level(paths: &[BezPath]) -> Vec<BezPath> {
++    // Adding zero makes a negative zero positive: they are the same height.
++    let mut heights: Vec<f64> = paths.iter().flat_map(BezPath::elements).filter_map(PathEl::end_point).map(|p| p.y + 0.0).collect();
 +    heights.sort_unstable_by(f64::total_cmp);
 +    let mut moves = Vec::new();
 +    let (mut to, mut last) = (f64::NEG_INFINITY, f64::NEG_INFINITY);
@@ -41,11 +75,12 @@ index 0000000..2559a6f
 +        }
 +        last = y;
 +    }
-+    (!moves.is_empty()).then_some(moves)
++    paths.iter().map(|p| moved(p, &moves)).collect()
 +}
 +
++/// `path` with its ends at the heights in `moves` (from and to, ascending) moved.
 +fn moved(path: &BezPath, moves: &[(f64, f64)]) -> BezPath {
-+    let to = |y: f64| moves.binary_search_by(|(from, _)| from.total_cmp(&y)).ok().and_then(|i| moves.get(i)).map_or(y, |(_, to)| *to);
++    let to = |y: f64| moves.binary_search_by(|(from, _)| from.total_cmp(&(y + 0.0))).ok().and_then(|i| moves.get(i)).map_or(y, |(_, to)| *to);
 +    let end = |p: Point| Point::new(p.x, to(p.y));
 +    // A cubic's handle moves with the end it belongs to, so the curve keeps its direction there.
 +    let handle = |c: Point, p: Point| Point::new(c.x, c.y + (to(p.y) - p.y));
@@ -65,17 +100,17 @@ index 0000000..2559a6f
 +}
 diff --git a/crates/pathops/src/level_tests.rs b/crates/pathops/src/level_tests.rs
 new file mode 100644
-index 0000000..10f7009
+index 0000000..c9767cc
 --- /dev/null
 +++ b/crates/pathops/src/level_tests.rs
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,122 @@
 +//! Shapes turned by a rounding error, which used to stop the sweep and with it the browser page.
 +
 +use figcraft_doc::BoolOp;
 +use figcraft_geom::kurbo::{Affine, BezPath, Circle, Shape};
 +use figcraft_geom::{Point, Rect};
 +
-+use crate::level::level;
++use crate::level::{level, ready};
 +use crate::{boolean, faces};
 +
 +/// A circle, and a rectangle from its middle down, both turned by five millionths of a degree.
@@ -110,31 +145,89 @@ index 0000000..10f7009
 +    assert!(areas.iter().zip(expected).all(|(a, e)| (a - e).abs() < 0.05), "{areas:?} instead of {expected:?}");
 +}
 +
++/// Splitting into faces goes through the sweep twice: each outline by itself, then all together.
 +#[test]
-+fn only_heights_that_are_nearly_equal_move() {
-+    let slanted = BezPath::from_svg("M0 0L10 0.001L10 5L0 5Z").unwrap();
-+    let mut paths = [slanted.clone(), Circle::new((3.0, 4.0), 2.0).to_path(1e-3)];
-+    let before = paths.clone();
-+    level(&mut paths);
-+    assert_eq!(paths, before);
++fn a_nearly_level_outline_splits_by_itself() {
++    let [circle, rect] = nearly_level();
++    let mut both = circle;
++    both.extend(rect.elements().iter().copied());
++    let found = faces(&[(both, false)]).unwrap();
++    let area: f64 = found.iter().map(|f| f.path.area().abs()).sum();
++    assert!((area - (quarter() * 3.0 + 150.0)).abs() < 0.05, "{area}");
++}
 +
-+    let mut paths = [slanted, BezPath::from_svg("M0 5.000001L4 0.0000001L4 9L0 9Z").unwrap()];
-+    level(&mut paths);
-+    assert_eq!(paths[1], BezPath::from_svg("M0 5L4 0L4 9L0 9Z").unwrap());
++/// Two outlines that nearly touch keep their outline: a stroke on them must not gain a line.
++#[test]
++fn shapes_that_nearly_touch_keep_their_outline() {
++    let a = BezPath::from_svg("M0 0L100 100L0 100Z").unwrap();
++    let b = BezPath::from_svg("M20 20L80 80L90 40L60 19.999992Z").unwrap();
++    let length = boolean(&[a, b], BoolOp::Union).unwrap().perimeter(1e-3);
++    assert!((length - 373.9).abs() < 0.1, "{length}");
 +}
 +
 +#[test]
-+fn a_long_row_of_close_heights_does_not_drift() {
-+    let steps: String = (1..100).map(|i| format!("L{i} {}", f64::from(i) * 0.9e-5)).collect();
-+    let mut paths = [BezPath::from_svg(&format!("M0 0{steps}L99 5L0 5Z")).unwrap()];
-+    let before = paths.clone();
-+    level(&mut paths);
++fn only_shapes_with_an_almost_level_edge_turn() {
++    let slanted = BezPath::from_svg("M0 0L10 0.001L10 5L0 5Z").unwrap();
++    let paths = [slanted.clone(), Circle::new((3.0, 4.0), 2.0).to_path(1e-3), BezPath::from_svg("M0 5.000001L4 -0.0L4 9L0 9Z").unwrap()];
++    assert_eq!(ready(&paths), [(paths.to_vec(), Affine::IDENTITY)]);
++
++    let paths = [slanted, BezPath::from_svg("M0 0L4 0.000001L4 9L0 9Z").unwrap()];
++    let (turned, back) = ready(&paths).swap_remove(0);
++    assert_ne!(turned, paths);
++    assert_eq!(turned.into_iter().map(|p| back * p).collect::<Vec<_>>(), paths);
++}
++
++/// The last edge of an open or closed outline counts too, and so does an edge that is almost upright
++/// once the right angle has turned it.
++#[test]
++fn almost_level_and_almost_upright_edges_both_clear() {
++    let paths = [BezPath::from_svg("M0 0L4 5L0.000001 9L8 0.000001Z").unwrap(), BezPath::from_svg("M1 1L1.000001 7L9 7Z").unwrap()];
++    let (turned, back) = ready(&paths).swap_remove(0);
 +    let ends = |p: &BezPath| p.elements().iter().filter_map(|e| e.end_point()).collect::<Vec<_>>();
-+    let moved = ends(&before[0]).iter().zip(ends(&paths[0])).map(|(a, b)| a.distance(b)).fold(0.0, f64::max);
++    for (p, before) in turned.iter().zip(&paths) {
++        assert!(ends(&(back * p)).iter().zip(ends(before)).all(|(x, y)| x.distance(y) < 1e-12));
++    }
++    assert_eq!(ready(&turned), [(turned.clone(), Affine::IDENTITY)]);
++}
++
++/// Edges almost level under every turn that is tried: their heights are evened out instead.
++#[test]
++fn edges_in_every_direction_move_a_little() {
++    let edge = |x: f64, y: f64| format!("M0 0L{} {}L{} {}Z", x * 9.0 - y * 1e-7, y * 9.0 + x * 1e-7, x * 5.0 - y * 4.0, y * 5.0 + x * 4.0);
++    let directions = [(1.0, 0.0), (0.0, 1.0), (0.8, -0.6), (5.0 / 13.0, -12.0 / 13.0), (15.0 / 17.0, -8.0 / 17.0)];
++    let paths = directions.map(|(x, y)| BezPath::from_svg(&edge(x, y)).unwrap());
++    let found = ready(&paths);
++    let [(level, Affine::IDENTITY)] = found.as_slice() else { panic!("{found:?}") };
++    let ends = |p: &BezPath| p.elements().iter().filter_map(|e| e.end_point()).collect::<Vec<_>>();
++    let moved = paths.iter().zip(level).flat_map(|(a, b)| ends(a).into_iter().zip(ends(b))).map(|(a, b)| a.distance(b)).fold(0.0, f64::max);
 +    assert!(moved > 0.0 && moved <= 4e-5, "{moved}");
 +}
++
++/// One outline of two parts that nearly coincide, and outlines whose faces the sweep loses at the
++/// first turn: every face is found.
++#[test]
++fn faces_add_up_where_outlines_nearly_coincide() {
++    let turned = |p: BezPath, x: f64, y: f64, deg: f64| Affine::rotate_about(deg.to_radians(), Point::new(x, y)) * p;
++    let circle = |x: f64, y: f64, d: f64| Circle::new((x + d / 2.0, y + d / 2.0), d / 2.0).to_path(1e-3);
++    let mut one = turned(circle(20.0, 20.0, 10.0), 20.0, 20.0, -1e-6);
++    one.extend(turned(Rect::new(20.0, 20.0, 30.0, 30.0).to_path(1e-3), 20.0, 20.0, 2e-6));
++    let rect = turned(Rect::new(0.0, 25.0, 20.0, 50.0).to_path(1e-3), 0.0, 25.0, 2e-6);
++    let two = [rect, turned(circle(0.0, 25.0, 10.0), 0.0, 25.0, 1e-6)];
++    for (paths, expected) in [(vec![(one, false)], 100.0), (two.map(|p| (p, false)).to_vec(), 500.0)] {
++        let area: f64 = faces(&paths).unwrap().iter().map(|f| f.path.area().abs()).sum();
++        assert!((area - expected).abs() < 0.1, "{area} instead of {expected}");
++    }
++}
++
++/// Negative and positive zero are one height: a level edge between them stays level.
++#[test]
++fn both_zeros_are_the_same_height() {
++    let paths = [BezPath::from_svg("M0 -0.0000005L4 -5L9 -0.0L0 0.0L-3 5Z").unwrap()];
++    let ys: Vec<f64> = level(&paths)[0].elements().iter().filter_map(|e| e.end_point()).map(|p| p.y).collect();
++    assert_eq!(ys, [-5e-7, -5.0, -5e-7, -5e-7, 5.0]);
++}
 diff --git a/crates/pathops/src/lib.rs b/crates/pathops/src/lib.rs
-index c85fdf2..e5f02db 100644
+index c85fdf2..ecd6f6f 100644
 --- a/crates/pathops/src/lib.rs
 +++ b/crates/pathops/src/lib.rs
 @@ -23,6 +23,9 @@ mod dash_cap_tests;
@@ -151,33 +244,83 @@ index c85fdf2..e5f02db 100644
  
  /// Run the sweep library on `f`. Version 0.4 can panic on rare near-degenerate input (an internal
  /// `unwrap` while ordering curves, hit by some font outlines): that is bad input, not a crash.
-+/// [`level`] keeps the known kind of such input away from it.
++/// [`level::ready`] keeps the known kind of such input away from it.
  // shortcut: wasm32 can't catch it (panics abort there): the page stops and its panic hook keeps the
  // unsaved files (apps/figcraft-web/src/recovery.rs); drop this once linesweeper no longer panics.
  fn sweep<T>(f: impl FnOnce() -> Result<T, PathOpsError>) -> Result<T, PathOpsError> {
-@@ -124,7 +128,9 @@ fn binary_by(a: &BezPath, b: &BezPath, rule: linesweeper::FillRule, op: lineswee
+@@ -124,10 +128,21 @@ fn binary_by(a: &BezPath, b: &BezPath, rule: linesweeper::FillRule, op: lineswee
      if !finite(a) || !finite(b) {
          return Err(PathOpsError::BadInput);
      }
 -    let (a, b) = (closed(a), closed(b));
-+    let mut both = [closed(a), closed(b)];
-+    level::level(&mut both);
-+    let [a, b] = both;
-     budget::check([&a, &b])?;
-     let contours = sweep(|| linesweeper::binary_op(&a, &b, rule, op).map_err(|_| PathOpsError::BadInput))?;
-     Ok(solid_contours(&contours))
-@@ -285,9 +291,12 @@ pub fn faces(paths: &[(BezPath, bool)]) -> Result<Vec<ArrangementFace>, PathOpsE
-     // segment ambiguous where they touch, which made the sweep report overlapping faces. Reducing
-     // every input to the simple contours of the area it fills first keeps the faces disjoint.
-     // Closing adds edges, so what `plain` sweeps is checked first.
--    let closed_inputs: Vec<BezPath> = paths.iter().map(|(p, _)| closed(p)).collect();
-+    let mut closed_inputs: Vec<BezPath> = paths.iter().map(|(p, _)| closed(p)).collect();
-+    level::level(&mut closed_inputs);
-     budget::check(&closed_inputs)?;
--    let closed_paths: Vec<BezPath> = closed_inputs.iter().zip(paths).map(|(p, (_, even_odd))| plain(p, *even_odd)).collect();
-+    let mut closed_paths: Vec<BezPath> = closed_inputs.iter().zip(paths).map(|(p, (_, even_odd))| plain(p, *even_odd)).collect();
-+    // Where outlines cross, the sweep adds points of its own.
-+    level::level(&mut closed_paths);
-     if closed_paths.iter().all(|p| p.elements().is_empty()) {
-         return Ok(Vec::new());
+-    budget::check([&a, &b])?;
+-    let contours = sweep(|| linesweeper::binary_op(&a, &b, rule, op).map_err(|_| PathOpsError::BadInput))?;
+-    Ok(solid_contours(&contours))
++    let both = [closed(a), closed(b)];
++    budget::check(&both)?;
++    combine(&both, rule, op)
++}
++
++/// Sweep two closed operands by `op`.
++fn combine(both: &[BezPath; 2], rule: linesweeper::FillRule, op: linesweeper::BinaryOp) -> Result<BezPath, PathOpsError> {
++    let ready = level::ready(both);
++    let Some(([a, b], back)) =
++        ready.first().map(|(paths, back)| (paths.as_slice(), *back)).and_then(|(p, back)| <&[BezPath; 2]>::try_from(p).ok().zip(Some(back)))
++    else {
++        return Err(PathOpsError::BadInput);
++    };
++    let contours = sweep(|| linesweeper::binary_op(a, b, rule, op).map_err(|_| PathOpsError::BadInput))?;
++    Ok(back * solid_contours(&contours))
+ }
+ 
+ /// The thinnest contour (mean width, document units) kept from a sweep: narrower ones are slivers
+@@ -293,10 +308,36 @@ pub fn faces(paths: &[(BezPath, bool)]) -> Result<Vec<ArrangementFace>, PathOpsE
      }
+     let bbox = closed_paths.iter().filter(|p| !p.elements().is_empty()).map(Shape::bounding_box).reduce(|a, b| a.union(b));
+     let m = bbox.map(|b| b.x0.abs().max(b.x1.abs()).max(b.y0.abs()).max(b.y1.abs())).unwrap_or(0.0);
+-    let eps = (m * f64::EPSILON * 64.0).max(1e-6);
++    let tolerance = |least: f64| (m * f64::EPSILON * 64.0).max(least);
+     // Simplifying split the inputs where they crossed themselves: the arrangement is checked too.
+     budget::check(&closed_paths)?;
+-    sweep(|| arrange(&closed_paths, eps))
++    let mut found = Err(PathOpsError::BadInput);
++    let ready = level::ready(&closed_paths);
++    // The finer tolerance finds a hole that touches its outline, which the first can miss.
++    for (eps, (paths, back)) in [1e-6, 1e-7].into_iter().flat_map(|least| ready.iter().map(move |r| (tolerance(least), r))) {
++        let Ok(mut faces) = sweep(|| arrange(paths, eps)) else { continue };
++        let whole = covers_all(&faces, paths);
++        if whole || found.is_err() {
++            for face in &mut faces {
++                face.path = *back * std::mem::take(&mut face.path);
++            }
++            found = Ok(faces);
++        }
++        if whole {
++            break;
++        }
++    }
++    found
++}
++
++/// Do the faces covered by each path add up to its area? The sweep can lose a face, or give one
++/// twice, where outlines nearly coincide.
++fn covers_all(faces: &[ArrangementFace], paths: &[BezPath]) -> bool {
++    let slivers = MIN_CONTOUR_WIDTH * paths.iter().map(|p| p.perimeter(1.0)).sum::<f64>();
++    paths.iter().enumerate().all(|(i, p)| {
++        let covered: f64 = faces.iter().filter(|f| f.cover.contains(&i)).map(|f| f.path.area().abs()).sum();
++        (covered - p.area().abs()).abs() <= slivers
++    })
+ }
+ 
+ /// The area `path` fills under `even_odd` as simple contours (self-intersections and overlapping
+@@ -307,9 +348,7 @@ fn plain(path: &BezPath, even_odd: bool) -> BezPath {
+         return BezPath::new();
+     }
+     let rule = if even_odd { linesweeper::FillRule::EvenOdd } else { linesweeper::FillRule::NonZero };
+-    let swept = sweep(|| linesweeper::binary_op(path, &BezPath::new(), rule, linesweeper::BinaryOp::Union).map_err(|_| PathOpsError::BadInput));
+-    let Ok(contours) = swept else { return path.clone() };
+-    solid_contours(&contours)
++    combine(&[path.clone(), BezPath::new()], rule, linesweeper::BinaryOp::Union).unwrap_or_else(|_| path.clone())
+ }
+ 
+ /// [`faces`] of the closed, simple `paths`, swept with tolerance `eps`.
