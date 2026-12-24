@@ -633,5 +633,38 @@ credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
   suffix:
     ", Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
+for (const app of ["deckcraft", "pdfcraft"]) {
+  credits.set(`/store-preview/apps/${app}-clip.mp4`, {
+    prefix: "Photos: ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix:
+      ", Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.",
+  });
+}
+credits.set("/store-preview/apps/effectcraft-clip.mp4", {
+  prefix: "Sample project: EffectCraft Intro, included with ",
+  maker: "EffectCraft",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.",
+});
+credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
+  prefix: "",
+  maker: "Sample tasks made up by us.",
+});
+credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
+  prefix:
+    "Poster made by us. Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1940.1002",
+  suffix: ", CC0 (1940.1002). Cropped.",
+});
+credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped. Black-and-white version by us.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);

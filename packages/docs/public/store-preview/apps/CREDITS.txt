@@ -9,6 +9,9 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/designcraft-clip.mp4, designcraft-clip.png
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
+  /store-preview/apps/effectcraft-clip.mp4, effectcraft-clip.webp
+  Sample project: EffectCraft Intro, included with EffectCraft. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.
+  https://github.com/storytold/effectcraft
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
   Excalidraw as published, without our mods, on a sample launch plan board.
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
@@ -28,6 +31,22 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/vectorcraft-clip.mp4, vectorcraft-clip.webp
   Artwork by the VectorCraft contributors, MIT OR Apache-2.0.
   https://github.com/storytold/vectorcraft
+
+Clips on the DeckCraft and PdfCraft app pages, recorded by us on Dec 24, 2026. Each poster is the clip's first frame.
+  /store-preview/apps/deckcraft-clip.mp4, deckcraft-clip.webp
+  /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630359/
+  Photo: Point Arena Lighthouse in California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2013632217/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: Sunset over the desert, Yuma County, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018701505/
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
 Clip in the PhotoCraft review, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-hue-clip.mp4, photocraft-hue-clip.webp
@@ -2202,7 +2221,7 @@ The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
 musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
-  with a blank score (--session-type start-with-new).
+  with the Prelude in C major, BWV 846, by Johann Sebastian Bach, written out by us.
 musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
   piano etude fixture inside an isolated Agent-Native profile.
 MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of

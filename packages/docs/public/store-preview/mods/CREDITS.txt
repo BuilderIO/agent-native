@@ -157,6 +157,12 @@ excalidraw-select-branch-result.webp
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
+openpencil-remap-fonts.mp4
+openpencil-remap-fonts-result.webp
+  OpenPencil with Remap fonts on our own poster. The poster is the finished result from the clip.
+  Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
+  https://clevelandart.org/art/1940.1002
+
 openpencil-preview-breakpoints.mp4
 openpencil-preview-breakpoints-result.webp
   OpenPencil with Preview breakpoints on our own shop page; the shop and prices are made up. The poster is the finished result from the clip.
@@ -195,6 +201,17 @@ squoosh-batch-compression-result.webp
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
   Butterfly drawn by us.
+
+super-productivity-focus3.mp4
+super-productivity-focus3-result.webp
+  Super Productivity with Today three. The poster is the clip's first frame.
+  Sample tasks made up by us.
+
+lightcraft-blink-compare.mp4
+lightcraft-blink-compare-result.webp
+  LightCraft with Blink Compare. The poster is the first frame of the clip.
+  Photo by Tingwei Zhang on Unsplash. Cropped. Black-and-white version by us.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
 squoosh-presets.mp4
 squoosh-presets-result.webp
@@ -261,9 +278,14 @@ Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 
-Audacity 4.0.2 uses a synthetic voice recording with harmonics, thumps and
-noise bursts. MuseScore Studio 4.7.8 uses synthetic MusicXML scores. Both
+Audacity 4.0.2 · Tame sibilance shows our own sample narration in a computer
+voice (eSpeak NG). Detect plosives uses a synthetic voice recording with
+harmonics, thumps and noise bursts. MuseScore Studio 4.7.8 shows scores we wrote out ourselves,
+among them the Prelude in C major, BWV 846, by Johann Sebastian Bach. Both
 were captured in isolated profiles on Apple silicon Macs.
+
+VectorCraft · Compare gaps and Flag fractional edges
+Icon sheets by us with Phosphor Icons, MIT, https://github.com/phosphor-icons/core
 
 LightCraft 0.22.0 uses bundled demo photos and a crop of The Tetons and the
 Snake River by Ansel Adams (1942, U.S. National Archives, public domain).

@@ -16,12 +16,14 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
+import { ModPromoGrid, ModRows, ModsBrowser, ReviewMods } from "./store-mods";
 import {
+  isReleasedMod,
   modCardPoster,
   modImage,
   modPicture,
   mods,
+  modsForApp,
   modVideo,
 } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
@@ -85,16 +87,19 @@ it.each(mods.filter(hasModDetail))(
         ?.querySelector('img[src^="/store-preview/icons/"]')
         ?.getAttribute("alt"),
     ).toBe("");
+    // oracle-change: a mod the Desktop release doesn't include yet has no Open link.
     expect(
       screen
-        .getByRole("link", {
+        .queryByRole("link", {
           name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
         })
-        .getAttribute("href"),
+        ?.getAttribute("href"),
     ).toBe(
-      "openApp" in mod
-        ? "agentnative-app://store/app/" + mod.app
-        : "agentnative-app://store/mod/" + mod.id,
+      !isReleasedMod(mod)
+        ? undefined
+        : "openApp" in mod
+          ? "agentnative-app://store/app/" + mod.app
+          : "agentnative-app://store/mod/" + mod.id,
     );
     // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
     const narration = ["", "-after"].map((step) =>
@@ -108,6 +113,20 @@ it.each(mods.filter(hasModDetail))(
     expect(shown).toEqual(expected);
   },
 );
+
+it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
+  render(
+    <MemoryRouter>
+      <ReviewMods appId="figcraft" />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
+  ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
+  expect(screen.getAllByText("Get mod")).toHaveLength(
+    modsForApp("figcraft").length - 1,
+  );
+});
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
   const mod = findMod("photocraft-darkroom");
@@ -326,6 +345,19 @@ it.each([
   expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
 });
 
+// These two mods have no page of their own, so the list is the only place for a credit.
+it.each([
+  [
+    "squoosh-batch-compression",
+    "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+  ],
+  ["mail-split-pane", undefined],
+])("credits the clip the mods list shows for %s", (id, text) => {
+  renderListing(id);
+  const credit = screen.getByRole("article").querySelector("bdi");
+  expect(credit?.textContent).toBe(text);
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);
@@ -358,12 +390,12 @@ const withPage = aloneMods.filter((mod) => {
   return !!detail && "id" in detail;
 });
 
-// oracle-change: Batch has no page of its own, so only its listing and cards
-// play the clip.
-it("gives every clip that plays alone a page, except Batch", () => {
+// oracle-change: Batch and Today three have no page of their own, so only their
+// listings and cards play the clip.
+it("gives every clip that plays alone a page, except Batch and Today three", () => {
   expect(
     aloneMods.filter((mod) => !withPage.includes(mod)).map((mod) => mod.id),
-  ).toEqual(["squoosh-batch-compression"]);
+  ).toEqual(["squoosh-batch-compression", "super-productivity-focus3"]);
 });
 
 it.each(withPage.map((mod) => mod.id))(

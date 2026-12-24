@@ -188,6 +188,36 @@ const siteClips: Record<string, ModClip> = {
       alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
     },
   },
+  "super-productivity-focus3": {
+    src: "/store-preview/mods/super-productivity-focus3.mp4?v=47521b0b4c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-focus3-result.webp?v=1df6d9631b",
+      alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
+    },
+  },
+  "openpencil-remap-fonts": {
+    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=9c429c6204",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=a46304f45e",
+      alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
+    },
+  },
+  "lightcraft-blink-compare": {
+    src: "/store-preview/mods/lightcraft-blink-compare.mp4?v=59d6e8979c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
+      alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
@@ -882,14 +912,14 @@ export const mods = [
   {
     id: "vectorcraft-compare-gaps",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "vectorcraft-flag-fractional-edges",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "lightcraft-focus-peaking",
@@ -965,8 +995,8 @@ export const mods = [
   {
     id: "musescore-check-page-turns",
     app: "musescore",
-    width: 1600,
-    height: 1000,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
   {
@@ -979,17 +1009,22 @@ export const mods = [
   {
     id: "audacity-tame-sibilance",
     app: "audacity",
-    width: 1344,
-    height: 840,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
 ] as const;
 export type Mod = (typeof mods)[number];
+
+// Listed here before a Desktop release includes them. Remove an ID once it ships.
+const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
+export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
+  "audacity-tame-sibilance": "73ad9d3980",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "2a0914e976",
   "excalidraw-export-grid": "10dedf9868",
@@ -1015,6 +1050,7 @@ export const pictureRevisions: Record<string, string> = {
   "jspaint-tile-preview": "8847d6c6ca",
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
+  "musescore-check-page-turns": "3eb62763dd",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
@@ -1031,6 +1067,8 @@ export const pictureRevisions: Record<string, string> = {
   "svgedit-merge-shades": "e4bef10ce9",
   "svgedit-select-matching-paint": "894589ae45",
   "univer-keep-latest": "840f7ff892",
+  "vectorcraft-compare-gaps": "15c4840271",
+  "vectorcraft-flag-fractional-edges": "41d151e55d",
   "wordcraft-check-acronyms": "15656729a3",
   "wordcraft-find-repeats": "ea407ac482",
 };

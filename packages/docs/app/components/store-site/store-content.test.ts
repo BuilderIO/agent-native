@@ -21,6 +21,7 @@ import { readStoreDestination, storeDestination } from "./store-destination";
 import {
   featuredMods,
   illustratedMods,
+  isReleasedMod,
   mods,
   modIcon,
   modImage,
@@ -217,7 +218,13 @@ it("keeps download selections routable and rejects retired offers", () => {
   for (const mod of mods.filter((entry) => entry.app === "mailspring")) {
     expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
   }
-  for (const mod of mods.filter((entry) => entry.app !== "mailspring")) {
+  for (const mod of mods.filter((entry) => !isReleasedMod(entry))) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+    expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
+  }
+  for (const mod of mods.filter(
+    (entry) => entry.app !== "mailspring" && isReleasedMod(entry),
+  )) {
     const target = storeDestination({ type: "mod", id: mod.id });
     if (!target) throw new Error(`Missing download destination for ${mod.id}`);
     expect(target.mod?.id).toBe(mod.id);

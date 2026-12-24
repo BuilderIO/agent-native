@@ -9,12 +9,26 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  deckcraft: {
+    src: "/store-preview/apps/deckcraft-clip.mp4?v=5935673234",
+    poster: "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",
+    width: 1280,
+    height: 800,
+    alt: "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second.",
+  },
   designcraft: {
     src: "/store-preview/apps/designcraft-clip.mp4?v=ff0fc822d4",
     poster: "/store-preview/apps/designcraft-clip.png?v=81be3b2cbe",
     width: 1280,
     height: 800,
     alt: "DesignCraft page-layout editor showing a Coastal light article beside a lighthouse photograph; the headline changes from dark ink to clay red and back.",
+  },
+  effectcraft: {
+    src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
+    poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
+    width: 1280,
+    height: 778,
+    alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
   },
   excalidraw: {
     src: "/store-preview/apps/excalidraw-clip.mp4?v=41766f181f",
@@ -43,6 +57,13 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 800,
     alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
+  },
+  pdfcraft: {
+    src: "/store-preview/apps/pdfcraft-clip.mp4?v=61d74030f2",
+    poster: "/store-preview/apps/pdfcraft-clip.webp?v=c4eaa7cd6e",
+    width: 1280,
+    height: 800,
+    alt: "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
   },
   photocraft: {
     src: "/store-preview/apps/photocraft-clip.mp4?v=5fc14d4f3d",
