@@ -316,10 +316,10 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   };
   const google = checked("Google Sheets");
   expect(google.total).toBeGreaterThanOrEqual(40);
+  // oracle-change: Google Sheets now has reports from two forums too, so no single source is named.
   expect(google.value).toEqual({
     total: google.total,
     score: (100 * (google.positive + google.mixed / 2)) / google.total,
-    singleSource: { label: "Hacker News", total: google.total },
   });
   const { value, total, positive, mixed } = checked("Todoist");
   expect(total).toBeGreaterThanOrEqual(40);
