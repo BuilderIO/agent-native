@@ -1,5 +1,18 @@
 # @agent-native/toolkit
 
+## 0.247.0
+
+### Patch Changes
+
+- 4664b7a: Read link addresses in diagram, wireframe and Mermaid blocks the same way browsers do
+- c6e05e1: Skip escaped characters that don't exist when checking block styles and links.
+- 7993d03: The Revert confirmation says when canvas shapes or design settings will change.
+- f771170: `SharedRichEditor` accepts `seedFallback`, content to show while a server-seeded document waits for its first content.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.247.0
+  - @agent-native/design-system@0.247.0
+
 ## 0.246.2
 
 ### Patch Changes
@@ -2118,14 +2131,5 @@
 
 - Release all public npm packages with a patch version bump.
 - e973e00: Move the auth form to the top of the page on small screens and hide the learn-more link there.
-
-## 0.20.5
-
-### Patch Changes
-
-- 58b0779: Expand the shared font picker with curated Google Fonts.
-- 3ecc476: Preserve Alt/Option modifier metadata through design scrub gestures for mirrored padding edits.
-- Release all public npm packages with a patch version bump.
-- 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

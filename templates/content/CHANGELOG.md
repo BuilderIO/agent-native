@@ -13,6 +13,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- A word you delete while another tab is still saving it no longer comes back.
 - When another tab's edit arrives while your page is saving, a save that has to be sent again no longer shows a false "could not be saved" message.
 - An agent's edit no longer fails when someone's typing in another paragraph saves at the same moment.
 - Editing a page while an agent writes to it no longer drops the agent's text or shows a false save error.

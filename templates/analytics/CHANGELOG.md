@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-24
+
+### Improved
+
+- Saving a custom API source from chat now asks you to approve its address and keys. Sources saved earlier keep working.
+
+### Fixed
+
+- Links and images in analyses keep their full web address, including underscores and several parameters.
+- Saving a custom API in Data sources works again.
+- The agent can now explain when a saved analysis lacks source evidence instead of ending the chat.
+
 ## 2026-12-22
 
 ### Fixed
@@ -1276,11 +1288,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Changed
 
 - New error alert emails are now off by default and can be enabled in Settings.
-
-## 2026-08-01
-
-### Added
-
-- New error alerts now reach you by email, and a scheduled dashboard report that gives up retrying tells its owner instead of only logging
 
 For the full list of updates, see the [changelog folder](./changelog/).
