@@ -585,7 +585,10 @@ function sharedFoldedRootMatch(
     if (root.role !== "assistant" || typeof root.id !== "string") continue;
     if (takenRootIds.has(root.id)) continue;
     const folded = foldedRunIds(root);
-    if (folded.length < 2 || !folded.some((runId) => claimedRunIds.has(runId))) {
+    if (
+      folded.length < 2 ||
+      !folded.some((runId) => claimedRunIds.has(runId))
+    ) {
       continue;
     }
     const sameFoldedRuns =
