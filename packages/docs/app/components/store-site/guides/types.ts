@@ -243,6 +243,8 @@ export type ReviewQuote = {
 export type AppReviewText = Verdict & {
   /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
   quotes?: ReviewQuote[];
+  /** A clip of the app. It opens the picture gallery. */
+  clip?: StudyClip;
   /** The original’s button. Other apps already have one. */
   link?: [label: string, url: string];
   /** Questions about this app only. */

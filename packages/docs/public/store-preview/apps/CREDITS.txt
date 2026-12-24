@@ -41,6 +41,17 @@ Clip in the LightCraft review, recorded by us on Dec 23, 2026. The poster is the
   https://www.loc.gov/item/2011630340/
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
+Clip on the Photoshop comparison page, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
+  /store-preview/guides/photocraft/photocraft-blend-clip.mp4, photocraft-blend-clip.webp
+  Photos: Matterhorn by Tingwei Zhang on Unsplash. Heceta Head Lighthouse, Yachats, Oregon, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Both cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  https://www.loc.gov/item/2011630340/
+
+Clip on the Lightroom comparison page, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
+  /store-preview/guides/lightroom/lightcraft-temp-clip.mp4, lightcraft-temp-clip.webp
+  Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.
+  https://www.loc.gov/item/2015630916/
+
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
 The unmodified app-icon SVG identifies OpenPencil and is generated from assets/brand/mark.svg at commit c67206c77864d0c4cf45d5852e217cc20943f676:
