@@ -102,7 +102,7 @@ export const filmcraft: AppGuide = {
   headline: "What will feel familiar from Premiere Pro?",
   body: "**The project bin, source monitor and program monitor are where a Premiere editor would look for them.** Switch to Color and the scopes sit beside the shot. For a phone video, the Vertical workspace gives the tall picture more room.",
   result:
-    "In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones.",
+    "In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones.\n\nFilmCraft’s web edition stopped twice in our tests while we worked with 4K video: once while we jumped along the timeline, and once at the very end of an export, which left no file. Other tries with the same settings worked. That was version 0.21.1.",
   snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:
