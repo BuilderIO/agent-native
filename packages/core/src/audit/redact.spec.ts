@@ -194,8 +194,12 @@ describe("redactArgsToJson", () => {
           {
             resourceId: id,
             ids: [id],
+            dashboardID: id,
+            RECORD_ID: id,
             secretId: id,
+            secretIds: [id, `ghp_${opaque}`],
             pageIdOrUrl: id,
+            body: { secretId: id },
             note: opaque,
             PHPSESSID: opaque,
             sessionId: opaque,
@@ -209,8 +213,12 @@ describe("redactArgsToJson", () => {
     expect(read("except-ids")).toEqual({
       resourceId: id,
       ids: [id],
+      dashboardID: id,
+      RECORD_ID: id,
       secretId: id,
+      secretIds: [id, "[redacted]"],
       pageIdOrUrl: id,
+      body: { secretId: "[redacted]" },
       note: "[redacted]",
       PHPSESSID: "[redacted]",
       sessionId: "[redacted]",
@@ -221,6 +229,39 @@ describe("redactArgsToJson", () => {
       resourceId: "[redacted]",
       secretId: "[redacted]",
     });
+  });
+
+  it.each([
+    [
+      "/gmail/v1/users/me/messages/18c2f0a1b2c3d4e5",
+      "/gmail/v1/users/me/messages/18c2f0a1b2c3d4e5",
+    ],
+    [
+      "users/me/threads/18c2f0a1b2c3d4e5/trash",
+      "users/me/threads/18c2f0a1b2c3d4e5/trash",
+    ],
+    [
+      `/gmail/v1/users/me/settings/filters/${"aB3".repeat(12)}`,
+      "/gmail/v1/users/me/settings/filters/[redacted]",
+    ],
+    [
+      "/services/T00000000/B00000000/abcdefghijklmnop",
+      "/services/[redacted]/[redacted]/[redacted]",
+    ],
+    [
+      "/trigger/event/with/key/abcdefghijklmnopqrst",
+      "/trigger/event/with/key/[redacted]",
+    ],
+    [`/v1/items/${"aB3dE".repeat(4)}/notes`, "/v1/items/[redacted]/notes"],
+    ["aBcDeFgHiJkLm/K7MnOpQ/rStUvWxYzAbCdEfGh", "[redacted]"],
+  ])("shows the readable parts of the API path %s", (path, shown) => {
+    const read = (args: object) =>
+      redactArgsToJson(args, { redactGenericOpaqueStrings: "except-ids" });
+
+    expect(read({ path })).toBe(JSON.stringify({ path: shown }));
+    expect(read({ body: { path } })).toBe(
+      JSON.stringify({ body: { path: "[redacted]" } }),
+    );
   });
 
   it("redacts embedded credentials before truncating oversized strings", () => {

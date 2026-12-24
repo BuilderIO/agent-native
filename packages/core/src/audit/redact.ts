@@ -18,9 +18,17 @@ const SENSITIVE_KEY =
 
 // `id`, `ids`, `dashboardId`, `resource_ids`, `pageIdOrUrl`: fields that name
 // an item. An all-capitals name such as `PHPSESSID` is not one.
-const ID_KEY = /^ids?$|(?:Id|[a-z\d]ID|_id)s?$|IdOrUrl$/;
-// Names a saved secret's row, never its value.
+const ID_KEY = /^(?:id|ID)s?$|(?:Id|[a-z\d]ID|_(?:id|ID))s?$|IdOrUrl$/;
+// Names a saved secret's row, never its value. Only an action's own argument
+// does: a field of the same name inside a free-form body can hold anything.
 const SECRET_ROW_KEY = /^secretIds?$/;
+
+// An API path such as `/users/me/messages/18c2f0a1b2c3d4e5`. It has to start
+// with a plain word, so a base64 secret that contains `/` is not one.
+const API_PATH = /^\/?(?:v\d\/)?[a-z]{3,}[a-z\d._-]*(?:\/[\w.-]+)+\/?$/;
+// What follows one of these in a path is a secret, however short it is.
+const SECRET_PATH_SEGMENT =
+  /^(?:services|hooks?|keys?|invit(?:e|ation)s?|reset|verify|auth|bot.*)$|webhook/i;
 
 const REDACTED = "[redacted]";
 // What a cut leaves behind. `redactedArgsWereCut` reads these back.
@@ -57,6 +65,37 @@ function looksSecret(value: string): boolean {
     looksCredential(value) ||
     (value.length >= 32 && /^[A-Za-z0-9_\-+/=.]+$/.test(value))
   );
+}
+
+// Shorter than `looksSecret` asks for: a path carries tokens of about 20
+// characters, while the item IDs in it use digits and one case.
+function looksSecretSegment(segment: string): boolean {
+  return (
+    looksSecret(segment) ||
+    (segment.length >= 20 &&
+      /[a-z]/.test(segment) &&
+      /[A-Z]/.test(segment) &&
+      /\d/.test(segment))
+  );
+}
+
+/**
+ * An API path with only its secret-looking segments hidden, so a reviewer sees
+ * which item a request affects. `null` when `value` is not such a path.
+ */
+function redactApiPath(value: string): string | null {
+  if (!API_PATH.test(value)) return null;
+  let afterSecretName = false;
+  return value
+    .split("/")
+    .map((segment) => {
+      if (segment === "") return segment;
+      if (afterSecretName || looksSecretSegment(segment)) return REDACTED;
+      afterSecretName =
+        SECRET_PATH_SEGMENT.test(segment) || SENSITIVE_KEY.test(segment);
+      return segment;
+    })
+    .join("/");
 }
 
 function redactString(
@@ -193,10 +232,20 @@ function redact(
       }
       n += 1;
       const isItem = namesItems(k, v, limits);
+      const isSecretRow = depth === 0 && isItem && SECRET_ROW_KEY.test(k);
       out[k] =
-        SENSITIVE_KEY.test(k) && !(isItem && SECRET_ROW_KEY.test(k))
+        SENSITIVE_KEY.test(k) && !isSecretRow
           ? REDACTED
           : redact(v, depth + 1, isItem ? idLimits : limits);
+      if (
+        depth === 0 &&
+        k === "path" &&
+        typeof v === "string" &&
+        out[k] === REDACTED &&
+        limits.redactGenericOpaqueStrings === "except-ids"
+      ) {
+        out[k] = redactApiPath(v) ?? REDACTED;
+      }
     }
     return out;
   }
@@ -216,8 +265,9 @@ export interface RedactLimits {
   redactEmbeddedSecrets?: boolean;
   /**
    * Whether long opaque strings are hidden even when nothing marks them as a
-   * secret. "except-ids" keeps the ones in ID fields, for a person who has to
-   * see which item they approve. Known credential formats are always hidden.
+   * secret. "except-ids" keeps the ones in ID fields and the readable parts of
+   * an API `path`, for a person who has to see which item they approve. Known
+   * credential formats are always hidden.
    */
   redactGenericOpaqueStrings?: boolean | "except-ids";
 }
