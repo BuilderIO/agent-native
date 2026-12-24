@@ -71,8 +71,25 @@ jobs:
 
       # Every step from here on needs all steps before it. After a failure there is no other part and no other picture.
 
+      - name: Show both windows in every kind of theme without a chat, offline
+        id: looks
+        timeout-minutes: 23
+        run: bash "$LOOK/offline.sh" looks
+      - name: Pick the pictures of "looks"
+        if: ${{ steps.looks.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" looks "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/looks"
+      - name: Save the pictures of "looks"
+        if: ${{ steps.looks.outputs.network_restored == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-theme-looks
+          path: ${{ runner.temp }}/publish/looks/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Follow both windows with a chat through every kind of theme, offline
         id: chat
+        if: ${{ steps.looks.outputs.network_restored == 'true' }}
         timeout-minutes: 23
         run: bash "$LOOK/offline.sh" chat
       - name: Pick the pictures of "chat"
@@ -87,43 +104,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Start in light, in high contrast and by the setting of the Mac, offline
-        id: themes
-        if: ${{ steps.chat.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" themes
-      - name: Pick the pictures of "themes"
-        if: ${{ steps.themes.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" themes "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/themes"
-      - name: Save the pictures of "themes"
-        if: ${{ steps.themes.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-themes
-          path: ${{ runner.temp }}/publish/themes/
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: See the patch before this one fail the same check, offline
-        id: old
-        if: ${{ steps.themes.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" old
-      - name: Pick the pictures of "old"
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" old "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/old"
-      - name: Save the pictures of "old"
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-old
-          path: ${{ runner.temp }}/publish/old/
-          if-no-files-found: error
-          retention-days: 7
-
       - name: Compare with plain VS Code, offline
         id: plain
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
+        if: ${{ steps.chat.outputs.network_restored == 'true' }}
         timeout-minutes: 23
         run: bash "$LOOK/offline.sh" plain
       - name: Pick the pictures of "plain"
@@ -138,9 +121,32 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Settings page, more light themes, drafts, Start Over and inline edit, offline
-        id: more
+      - name: Take the same first steps of a chat in plain VS Code, offline
+        id: plain_chat
         if: ${{ steps.plain.outputs.network_restored == 'true' }}
+        timeout-minutes: 23
+        run: bash "$LOOK/offline.sh" plain-chat
+
+      - name: See the patch before this one fail the same check, offline
+        id: old
+        if: ${{ steps.plain_chat.outputs.network_restored == 'true' }}
+        timeout-minutes: 23
+        run: bash "$LOOK/offline.sh" old
+      - name: Pick the pictures of "old"
+        if: ${{ steps.old.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" old "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/old"
+      - name: Save the pictures of "old"
+        if: ${{ steps.old.outputs.network_restored == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-theme-old
+          path: ${{ runner.temp }}/publish/old/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Start in light, more light themes, drafts, Start Over and inline edit, offline
+        id: more
+        if: ${{ steps.old.outputs.network_restored == 'true' }}
         timeout-minutes: 23
         run: bash "$LOOK/offline.sh" more
       - name: Pick the pictures of "more"
@@ -155,24 +161,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Show the buttons for the branch with the patch before, offline
-        id: old_repo
-        if: ${{ steps.more.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" old-repo
-      - name: Pick the pictures of "old-repo"
-        if: ${{ steps.old_repo.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" old-repo "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/old-repo"
-      - name: Save the pictures of "old-repo"
-        if: ${{ steps.old_repo.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-old-repo
-          path: ${{ runner.temp }}/publish/old-repo/
-          if-no-files-found: error
-          retention-days: 7
-
       # A skipped part leaves the job green, so this counts them.
       - name: Every part passed
         run: |
-          for part in chat themes old plain more old-repo; do test "$(cat "$RUNNER_TEMP/local/$part.ok")" = "$part"; done
+          for part in looks chat plain plain-chat old more; do test "$(cat "$RUNNER_TEMP/local/$part.ok")" = "$part"; done

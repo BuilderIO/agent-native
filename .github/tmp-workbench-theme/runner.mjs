@@ -105,3 +105,37 @@ export async function until(test, ms = 20_000) {
     if (Date.now() >= end) throw Error("timeout");
   }
 }
+
+/** Something that stops a case, with a fixed code for the public log. */
+export class Stop extends Error {}
+/** Why a case stopped, never with an error's own words. */
+export const reasonOf = (error) =>
+  error instanceof Stop ? error.message : error?.name === "AssertionError" ? "ASSERTION" : error?.name === "TimeoutError" || error?.message === "timeout" ? "TIMEOUT" : "ERROR";
+
+/**
+ * Waits for the first words of an answer, then for the end of its loading. `reason` says what didn't come. A dialog or a question
+ * that throws ends the wait at once.
+ */
+export async function awaitAnswer({ shown, loading, dialog }, { answer = 40_000, end = 20_000, pause = 120 } = {}) {
+  const seconds = {};
+  const wait = async (name, done, ms) => {
+    const start = Date.now();
+    try {
+      for (;;) {
+        if (await dialog()) return "DIALOG";
+        if (await done()) return;
+        if (Date.now() - start >= ms) return "TIMEOUT";
+        await delay(pause);
+      }
+    } catch {
+      return "ERROR";
+    } finally {
+      seconds[name] = Math.round((Date.now() - start) / 100) / 10;
+    }
+  };
+  const first = await wait("answerSeconds", shown, answer);
+  if (first) return { reason: first === "TIMEOUT" ? "NO_ANSWER" : `${first}_BEFORE_ANSWER`, ...seconds };
+  const last = await wait("loadingSeconds", async () => !(await loading()), end);
+  if (last) return { reason: last === "TIMEOUT" ? "STILL_LOADING" : `${last}_WHILE_LOADING`, ...seconds };
+  return seconds;
+}

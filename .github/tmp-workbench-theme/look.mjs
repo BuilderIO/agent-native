@@ -4,13 +4,14 @@
 // here stays on the runner: stage.mjs later picks the named pictures of a part that passed.
 // The parts run one after another, and nothing follows one that didn't pass. `unit` has a workflow and a Mac of its own:
 //   unit:     types, unit tests, and the new tests with the old rule put back
-//   chat:     both windows with a chat, a typed draft and every kind of theme. The setting off and on.
-//   themes:   starts in light, in high contrast and by the Mac's setting
-//   old:      the patch before this fix. The same check of the texts must fail there.
-//   plain:    the starts in light and high contrast and a chat in Solarized Light without the mod, to compare with
-//   more:     the Settings page, a draft while the Mac switches, Start Over, inline edit, buttons for the branch, Quiet Light,
-//             Solarized Light, and a light theme from an extension
-//   old-repo: the same buttons with the patch before
+//   looks:      every kind of theme in both windows, by the Mac's setting too, the setting off and on, and the Settings page.
+//               Nothing is sent here, so a chat that fails can't take these results along.
+//   chat:       both windows with a chat, a typed draft and every kind of theme. The setting off and on.
+//   plain:      the starts in light and high contrast without the mod, to compare with
+//   plain-chat: the same steps of a first chat without the mod, in Solarized Light
+//   old:        the patch before this fix. The same check of the texts must fail there. Its buttons for the branch.
+//   more:       a start in light, a draft while the Mac switches, Start Over, inline edit, buttons for the branch, Quiet Light,
+//               Solarized Light, and a light theme from an extension
 // A wrong number lets the other cases of its part finish measuring, without another picture. Anything unexpected ends the run there.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -19,6 +20,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
+import standIn from "../tmp-chat-standin/standin.cjs";
 import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 import { judge, painted } from "./contrast.mjs";
 import { IdentityError, plainGit, verifySource } from "./identity.mjs";
@@ -26,9 +28,9 @@ import { barButtons, layout, panelButton } from "./layout.mjs";
 import { size } from "./media.mjs";
 import * as inPage from "./page.mjs";
 import { makeProject, reviewChanges } from "./project.mjs";
+import { isTheOne, standInFile, unknownQuestions } from "./questions.mjs";
 import { read } from "./report.mjs";
-import { compare, lineOf, runCases, until } from "./runner.mjs";
-import standIn from "./standin.cjs";
+import { Stop, awaitAnswer, compare, lineOf, reasonOf, runCases, until } from "./runner.mjs";
 import { buttonChanges, caught, exactly, noWeaker, onlyThese, settingsRight } from "./verdict.mjs";
 
 const [phase, srcArg, outArg, patchArg, oldArg] = process.argv.slice(2);
@@ -186,7 +188,7 @@ function makeProfile({ theme = "dark", agents = true, chat = false, git = !chat,
     fs.mkdirSync(empty);
     write(join(root, "audit/fixture"), "");
     const bin = join(sdk, "node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex");
-    write(bin, fs.readFileSync(join(import.meta.dirname, "standin.cjs")));
+    write(bin, fs.readFileSync(standInFile));
     fs.chmodSync(bin, 0o700);
     // Whether Claude and Codex are on isn't written, because that has to hold by itself in every theme.
     Object.assign(settings, {
@@ -311,7 +313,7 @@ async function quiet(page) {
     open.includes(page) && open.length === (profile.agents ? 2 : 1) && seen.window === (page === profile.agents ? "agents" : "editor");
   if (ours && seen.fixture && !seen.count) return;
   log("NOT_QUIET", { case: caseName, stage, ours, fixture: seen.fixture, notices: seen.count });
-  throw Error("not quiet");
+  throw new Stop("NOT_QUIET");
 }
 /** One picture of the page. It leaves the runner only when the whole part passed, so there is none after a failed check. */
 async function shot(page, name, move = true) {
@@ -489,39 +491,87 @@ async function type(page, words) {
   await page.keyboard.type(words, { delay: 12 });
   await until(async () => (await typedIn(box)) === words, 5000);
 }
-const turns = (code) => {
+/** What the stand-in wrote down about the app's requests. */
+const events = (kind) => {
   const file = join(profile.root, "audit/events");
-  if (!fs.existsSync(file)) return 0;
+  if (!fs.existsSync(file)) return [];
   const lines = fs.readFileSync(file, "utf8").split("\n").filter(Boolean);
-  return lines.map((line) => JSON.parse(line)).filter((one) => one.kind === "turn" && one.code === code).length;
+  return lines.map((line) => JSON.parse(line)).filter((one) => one.kind === kind);
 };
+const turns = (code) => events("turn").filter((one) => one.code === code).length;
+/** How many questions the stand-in has answered to the end. It keeps each chat in a file of its own. */
+const answered = () => {
+  const audit = join(profile.root, "audit");
+  const chats = fs.readdirSync(audit).filter((name) => name.startsWith("thread-"));
+  return chats.flatMap((name) => JSON.parse(fs.readFileSync(join(audit, name), "utf8")).turns).filter((turn) => turn.status === "completed").length;
+};
+const counts = (asked) => ({
+  starts: events("start").length,
+  chats: events("thread").length,
+  received: turns(asked),
+  receivedAny: events("turn").length,
+  answered: answered(),
+  unknownRequests: events("unhandled").length,
+});
 /** Sends what is typed, waits for the stand-in's answer, and types the next words without sending them. */
 async function send(page, view, asked, next) {
   stage = "SEND";
   await quiet(page);
-  const before = turns(asked);
+  const before = counts(asked);
   const box = composer(page);
   assert.equal(await typedIn(box), prompts[asked]);
   await box.locator(".monaco-editor:visible").first().click();
   await page.keyboard.press("Enter");
   stage = "ANSWER";
   const shown = page.locator(".interactive-response:visible .rendered-markdown:visible").filter({ hasText: answer(asked) }).last();
-  await shown.waitFor({ timeout: 40_000 });
-  await until(async () => !(await page.locator(".interactive-response.chat-response-loading:visible").count()), 20_000);
+  const { reason, ...seconds } = await awaitAnswer({
+    shown: () => shown.isVisible(),
+    loading: () => page.locator(".interactive-response.chat-response-loading:visible").count(),
+    dialog: () => page.locator(".monaco-dialog-box:visible").count(),
+  });
+  // Numbers and fixed names only, about what the stand-in got and what is on the page.
+  const since = () => {
+    try {
+      const now = counts(asked);
+      return Object.fromEntries(Object.keys(now).map((name) => [name, now[name] - before[name]]));
+    } catch {
+      return "UNREADABLE";
+    }
+  };
+  if (reason) {
+    const onPage = await page.evaluate(inPage.answerOnPage, answer(asked)).catch(() => ({ page: "UNREADABLE" }));
+    const stillTyped = await typedIn(box).then((words) => words !== "", () => "UNREADABLE");
+    log("ANSWER_MISSING", { case: caseName, view, asked, reason, ...seconds, standIn: since(), stillTyped, ...onPage });
+    throw new Stop(reason);
+  }
+  log("ANSWERED", { case: caseName, view, asked, ...seconds });
   const reached = await page.evaluate(() => globalThis.__reachedDefault);
-  check(`${view}_answer_${asked}`, turns(asked) === before + 1 && reached === 0, { received: turns(asked) - before, reached });
+  check(`${view}_answer_${asked}`, turns(asked) === before.received + 1 && reached === 0, { received: turns(asked) - before.received, reached });
   page.chat = { asked, typed: next };
   await type(page, prompts[next]);
 }
 /** Starts a chat with Codex, which is the offline stand-in here. */
 async function startChat(page, view, offers = false) {
   stage = "CHAT";
+  const width = async () => (await page.evaluate(inPage.columns)).chat;
+  let ownWidth;
+  let steps = 0;
   await page.evaluate(inPage.addDefaultAgent);
   await until(async () => (await page.evaluate(inPage.registered)).codex, 60_000);
   if (view === "editor") {
     const open = () => page.locator(pane + " .interactive-session:visible").first().isVisible();
     if (!(await until(open, 5000).catch(() => false))) await page.evaluate(inPage.openChat);
     await until(open, 20_000);
+    // VS Code's own look opens this pane so narrow that the name of the model is cut to an icon or moves into a menu.
+    if (!(await measured(page)).look) {
+      stage = "PANE_WIDTH";
+      ownWidth = await width();
+      for (; steps < 6 && (await width()) < 480; steps++) {
+        await page.evaluate(inPage.resizeChat("increase"));
+        await delay(200);
+      }
+      assert((await width()) >= 480);
+    }
   } else {
     const welcome = page.locator(".new-chat-widget-container:visible").first();
     await until(async () => /\btide-clock\b/i.test(await welcome.innerText()), 25_000);
@@ -533,6 +583,14 @@ async function startChat(page, view, offers = false) {
     .locator(".model-picker-name:visible,.model-picker-item:visible:not(:has(.model-picker-name))")
     .last();
   await until(async () => /Reef|Tide/i.test(await models.evaluate((el) => el.innerText + " " + el.ariaLabel)), 40_000);
+  if (steps) {
+    stage = "PANE_WIDTH_BACK";
+    for (; steps; steps--) {
+      await page.evaluate(inPage.resizeChat("decrease"));
+      await delay(200);
+    }
+    await until(async () => (await width()) === ownWidth, 3000);
+  }
   await type(page, prompts.first);
   await send(page, view, "first", "settingOff");
 }
@@ -1119,7 +1177,7 @@ const runAll = (names) =>
       try {
         await cases[name]();
       } catch (error) {
-        log("STOPPED", { case: caseName, stage });
+        log("STOPPED", { case: caseName, stage, reason: reasonOf(error) });
         throw error;
       }
     },
@@ -1134,18 +1192,20 @@ const runAll = (names) =>
 /** `after` is the part that has to be over and green before this one starts. */
 const phases = {
   unit: { version: "new", names: [] },
-  chat: { version: "new", names: ["still", "chat"] },
-  themes: { version: "new", names: ["light", "compare", "mac"], after: "chat" },
-  old: { version: "old", names: ["old"], after: "themes" },
-  plain: { version: "none", names: ["plain", "plainSolarized"], after: "old" },
-  more: { version: "new", names: ["settings", "choice", "draft", "inline", "files", "repo", "quiet", "solarized", "paper"], after: "plain" },
-  "old-repo": { version: "old", names: ["oldRepo"], after: "more" },
+  looks: { version: "new", names: ["still", "compare", "mac", "choice", "settings"] },
+  chat: { version: "new", names: ["chat"], after: "looks" },
+  plain: { version: "none", names: ["plain"], after: "chat" },
+  "plain-chat": { version: "none", names: ["plainSolarized"], after: "plain" },
+  old: { version: "old", names: ["old", "oldRepo"], after: "plain-chat" },
+  more: { version: "new", names: ["light", "draft", "inline", "files", "repo", "quiet", "solarized", "paper"], after: "old" },
 };
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.getegid(), 4321);
   assert(!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN);
   assert(Object.hasOwn(phases, phase));
+  assert(isTheOne());
+  assert.deepEqual(unknownQuestions(src), []);
   const { names, after, version: wanted } = phases[phase];
   // Written only when a part had passed and its app had certainly ended.
   if (after) assert.equal(fs.readFileSync(join(out, after + ".ok"), "utf8"), after);
@@ -1163,6 +1223,6 @@ try {
 } catch (error) {
   failed = true;
   if (error instanceof IdentityError) log("IDENTITY", { phase, result: error.code, ...error.fields });
-  log("FAILED", { phase, stage, line: lineOf(error) });
+  log("FAILED", { phase, stage, reason: reasonOf(error), line: lineOf(error) });
 }
 process.exitCode = failed || !ended ? 1 : 0;

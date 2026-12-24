@@ -7,9 +7,11 @@ import test from "node:test";
 import { crc32, deflateSync } from "node:zlib";
 
 import { judge, painted, pixels, ratio } from "./contrast.mjs";
+import standIn from "../tmp-chat-standin/standin.cjs";
 import { published } from "./media.mjs";
+import { isTheOne, standInFile, unansweredQuestions } from "./questions.mjs";
 import { read } from "./report.mjs";
-import { compare, runCases } from "./runner.mjs";
+import { Stop, awaitAnswer, compare, reasonOf, runCases } from "./runner.mjs";
 import { stage } from "./stage.mjs";
 import { buttonChanges, caught, exactly, noWeaker, onlyThese, settingsRight } from "./verdict.mjs";
 
@@ -238,6 +240,56 @@ test("nothing is opened or pressed after a case that stopped", async () => {
 });
 test("with an app that may still be open nothing is deleted and nothing else starts", async () => {
   assert.deepEqual(await running(["a", "b"], { open: ["a"] }), { ok: false, seen: ["a", "CASE_DONE", "APP_STILL_OPEN"] });
+});
+
+test("the stand-in for Codex is the file that passed, and there is no second one", () => {
+  assert.equal(isTheOne(), true);
+  assert.equal(existsSync(join(import.meta.dirname, "standin.cjs")), false);
+});
+const ask = (file) => unansweredQuestions(file, standIn.prompts.first, standIn.answer("first"));
+test("the stand-in answers everything that VS Code asks around a first message", async () => assert.deepEqual(await ask(standInFile), []));
+for (const [method, reply] of [
+  ["hooks/list", "{}"],
+  ["model/list", "{data:[]}"],
+  ["turn/start", "{}"],
+])
+  test(`a stand-in without an answer to ${method} is noticed`, async () => {
+    const root = mkdtempSync(join(tmpdir(), "old-"));
+    const own = readFileSync(standInFile, "utf8");
+    const broken = own.replace(`case '${method}':`, `case '${method}':return reply(${reply});case 'none-${method}':`);
+    assert.notEqual(broken, own);
+    writeFileSync(join(root, "standin.cjs"), broken);
+    try {
+      assert((await ask(join(root, "standin.cjs"))).includes(method));
+    } finally {
+      rmSync(root, { recursive: true });
+    }
+  });
+const waiting = (page) => awaitAnswer({ shown: () => true, loading: () => 0, dialog: () => 0, ...page }, { answer: 40, end: 40, pause: 5 });
+const throws = () => {
+  throw Error("a private message");
+};
+for (const [name, page, reason] of [
+  ["an answer that is there", {}, undefined],
+  ["no answer", { shown: () => false }, "NO_ANSWER"],
+  ["an answer that never ends loading", { loading: () => 1 }, "STILL_LOADING"],
+  ["a dialog without an answer", { shown: () => false, dialog: () => 1 }, "DIALOG_BEFORE_ANSWER"],
+  ["a dialog over an answer", { dialog: () => 1 }, "DIALOG_BEFORE_ANSWER"],
+  ["a dialog while it loads", { loading: () => 1, dialog: ((n) => () => n++)(0) }, "DIALOG_WHILE_LOADING"],
+  ["a place that can't be read", { shown: throws }, "ERROR_BEFORE_ANSWER"],
+  ["loading that can't be read", { loading: throws }, "ERROR_WHILE_LOADING"],
+])
+  test(`waiting for an answer: ${name}`, async () => {
+    const result = await waiting(page);
+    assert.equal(result.reason, reason);
+    assert(!JSON.stringify(result).includes("private"));
+  });
+test("the log says why a case stopped, never in an error's own words", () => {
+  assert.equal(reasonOf(new Stop("NO_ANSWER")), "NO_ANSWER");
+  assert.equal(reasonOf(Error("timeout")), "TIMEOUT");
+  assert.equal(reasonOf(new assert.AssertionError({ message: "a private message" })), "ASSERTION");
+  assert.equal(reasonOf(Error("a private message")), "ERROR");
+  assert.equal(reasonOf(undefined), "ERROR");
 });
 
 const picture = () => {

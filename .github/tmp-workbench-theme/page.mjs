@@ -205,6 +205,37 @@ export function columns() {
   return { sidebar: width("sidebar"), chat: width("auxiliarybar") };
 }
 
+/** Where an answer is that didn't show up, and what else is on screen: only counts, for fixed kinds of elements. */
+export function answerOnPage(words) {
+  const all = (selector) => [...document.querySelectorAll(selector)];
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const count = (list) => ({ there: list.length, visible: list.filter(visible).length });
+  const has = (el) => el.textContent.replace(/\s+/g, " ").includes(words);
+  const kinds = {
+    dialog: ".monaco-dialog-box",
+    toast: ".notification-toast",
+    banner: ".part.banner",
+    picker: ".quick-input-widget",
+    notice: ".chat-notification-widget",
+    inputNotice: ".chat-input-notification-widget",
+    question: ".chat-question-carousel",
+    confirmation: "[class*='chat-confirmation-widget']",
+    error: "[class*='chat-error-']",
+  };
+  return {
+    questions: count(all(".interactive-request")),
+    responses: count(all(".interactive-response")),
+    loading: count(all(".interactive-response.chat-response-loading")),
+    answer: count(all(".interactive-response").filter(has)),
+    answerInUsualPlace: count(all(".interactive-response .rendered-markdown").filter(has)),
+    answerAnywhere: has(document.body),
+    onScreen: Object.fromEntries(Object.entries(kinds).map(([kind, selector]) => [kind, count(all(selector)).visible]).filter(([, n]) => n)),
+  };
+}
+
 /** What must be true before and after a picture: which window this is, the made-up project, and nothing unexpected. */
 export function notices(prompt) {
   const shown = (selector) =>
@@ -351,6 +382,13 @@ export const registered = inApp(`
 export const openChat = inApp(`
   const commands = await get("platform/commands/common/commands", "ICommandService");
   commands.executeCommand("workbench.action.chat.open");
+`);
+
+/** Makes the chat pane one step wider or narrower, with VS Code's own commands. */
+export const resizeChat = (how) => inApp(`
+  const commands = await get("platform/commands/common/commands", "ICommandService");
+  await commands.executeCommand("workbench.action.focusAuxiliaryBar");
+  await commands.executeCommand("workbench.action.${how}ViewSize");
 `);
 
 /** Every setting that the Settings page shows right now, by its name in the settings file. */

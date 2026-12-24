@@ -5,14 +5,14 @@ export const size = { width: 1440, height: 900 };
 const both = (...names) => names.flatMap((name) => [`${name}-editor.png`, `${name}-agents.png`]);
 /** The pictures of each part. They leave only when the whole part passed. */
 export const published = {
-  chat: [...both("still", "dark", "light", "again", "hc-dark", "hc-light", "off")],
-  themes: [...both("start-light", "compare-hc-dark", "compare-hc-light", "compare-light", "mac-light", "mac-dark")],
+  looks: [...both("still", "compare-hc-dark", "compare-hc-light", "compare-light", "mac-light", "mac-dark"), "settings.png"],
+  chat: [...both("dark", "light", "again", "hc-dark", "hc-light", "off")],
   plain: [...both("plain-hc-dark", "plain-hc-light", "plain-light")],
-  old: [...both("old-dark", "old-light")],
+  "plain-chat": [],
+  old: [...both("old-dark", "old-light"), "old-repo-agents.png"],
   unit: [],
   more: [
-    "settings.png",
-    ...both("paper", "quiet", "solarized", "draft-light", "draft-dark"),
+    ...both("start-light", "paper", "quiet", "solarized", "draft-light", "draft-dark"),
     "start-over-rest.png",
     "start-over-hover.png",
     "start-over-confirm.png",
@@ -20,7 +20,6 @@ export const published = {
     "files-changed.png",
     "repo-agents.png",
   ],
-  "old-repo": ["old-repo-agents.png"],
 };
 
 /** Reads one regular file of our own. A link, a second name or another owner is refused. */
