@@ -362,6 +362,28 @@ it("stops a clip when data saving is turned on", async () => {
   expect(button.hidden).toBe(false);
 });
 
+it("starts clips the browser refused on the first tap anywhere", async () => {
+  const { moving, settle, show } = startPlayer();
+  const refused = new DOMException("Not allowed", "NotAllowedError");
+  vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockRejectedValueOnce(refused)
+    .mockRejectedValueOnce(refused);
+  const { videos, button } = show(2);
+  const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
+  await settle();
+  expect(moving(videos)).toEqual([false, false]);
+  // Until then Safari can show the same file as a moving picture.
+  expect(pictures()).toHaveLength(2);
+  fireEvent.click(document.body);
+  await settle();
+  expect(moving(videos)).toEqual([true, true]);
+  // A clip someone pauses stays paused and doesn't move as a picture either.
+  fireEvent.click(button);
+  expect(pictures()).toHaveLength(1);
+  fireEvent.click(document.body);
+  expect(moving(videos)).toEqual([false, true]);
+});
+
 it("downloads a failed clip once more, for every place that shows it", async () => {
   const { download, moving, settle, show } = startPlayer();
   download.mockRejectedValueOnce(new TypeError("Failed to fetch"));
