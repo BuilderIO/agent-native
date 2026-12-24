@@ -175,6 +175,7 @@ Squoosh: local capture of the single-image editor with its built-in Large photo 
 https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg
 
 PhotoCraft Darkroom Layout screenshots, captured in PhotoCraft 0.24.6.
+Clip at the top of the Mods page, /store-preview/mods/photocraft-darkroom-lake.mp4, recorded by us on Dec 24, 2026. It shows the Moraine Lake photo.
 Photographs used under the Unsplash License (https://unsplash.com/license).
 Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 Kingfisher by Boris Smokrovic, https://unsplash.com/photos/Ori_JWlqVpc
