@@ -66,20 +66,10 @@ export const gradeReasons: Partial<
       },
     },
     PdfCraft: {
-      Development: {
-        sentence:
-          "PdfCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for PdfCraft.",
-        status: "Too few reports",
       },
     },
     "ONLYOFFICE Document Editor": {
@@ -92,11 +82,6 @@ export const gradeReasons: Partial<
         sentence:
           "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -118,11 +103,6 @@ export const gradeReasons: Partial<
         sentence:
           "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Overall: {
         sentence:
@@ -150,11 +130,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have one project that the apps all open.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for HyperFrames.",
-        status: "Too few reports",
       },
     },
   },
@@ -222,11 +197,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
       },
     },
     "Apple Notes": {
@@ -334,22 +304,12 @@ export const gradeReasons: Partial<
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
-      },
     },
     SoundCraft: {
       Performance: {
         sentence:
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       "User feedback": {
         sentence:
@@ -372,11 +332,6 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
@@ -389,22 +344,12 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     "QCAD Community": {
       Performance: {
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     AutoCAD: {
@@ -437,22 +382,12 @@ export const gradeReasons: Partial<
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CapCut.",
-        status: "Too few reports",
-      },
     },
     Concat: {
       Compatibility: {
         sentence:
           "We haven’t checked how videos and captions exported from Concat look in CapCut.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Concat first came out in August 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -471,20 +406,10 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
       },
     },
     Kdenlive: {
@@ -518,11 +443,6 @@ export const gradeReasons: Partial<
         sentence:
           "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     "Open WebUI": {
@@ -664,11 +584,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     Zed: {
@@ -818,11 +733,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
-      Development: {
-        sentence:
-          "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -831,18 +741,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
-        status: "Too few reports",
-      },
-    },
-    GridCraft: {
-      Development: {
-        sentence:
-          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -889,11 +787,6 @@ export const gradeReasons: Partial<
           "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
@@ -937,20 +830,10 @@ export const gradeReasons: Partial<
           "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
       },
     },
     "Final Cut Pro": {
@@ -1006,7 +889,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "RustyFiles first came out in November 2026, so we have fewer than six full months of releases to check.",
+          "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
       Performance: {
@@ -1202,11 +1085,6 @@ export const gradeReasons: Partial<
           "We didn’t reopen the edited documents in Google Docs to check how they looked.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
@@ -1258,11 +1136,6 @@ export const gradeReasons: Partial<
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     WordCraft: {
       Compatibility: {
@@ -1270,20 +1143,10 @@ export const gradeReasons: Partial<
           "We didn’t reopen the edited documents in Google Docs to check how they looked.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -1359,16 +1222,6 @@ export const gradeReasons: Partial<
           "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Univer Sheets": {
       Performance: {
@@ -1402,19 +1255,9 @@ export const gradeReasons: Partial<
       },
     },
     VectorCraft: {
-      Development: {
-        sentence:
-          "VectorCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for VectorCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -1432,20 +1275,10 @@ export const gradeReasons: Partial<
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DesignCraft.",
-        status: "Too few reports",
       },
     },
     Scribus: {
@@ -1490,20 +1323,10 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "LightCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LightCraft.",
-        status: "Too few reports",
       },
     },
     darktable: {
@@ -1621,11 +1444,6 @@ export const gradeReasons: Partial<
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Lucidchart.",
-        status: "Too few reports",
-      },
     },
     "Mermaid Live Editor": {
       Compatibility: {
@@ -1684,11 +1502,6 @@ export const gradeReasons: Partial<
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     OpenClaw: {
       Compatibility: {
@@ -1700,11 +1513,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped one OpenClaw search at the newest 1,000 matches, leaving fewer than 40 verified opinions to grade.",
-        status: "Too few reports",
       },
     },
     "Hermes Agent": {
@@ -1863,11 +1671,6 @@ export const gradeReasons: Partial<
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
-      },
     },
     AppFlowy: {
       Overall: {
@@ -1879,11 +1682,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
-        status: "Too few reports",
       },
     },
     Notion: {
@@ -1940,11 +1738,6 @@ export const gradeReasons: Partial<
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for OmniGraffle.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/onenote": {
@@ -1958,11 +1751,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
       },
     },
     "Microsoft OneNote": {
@@ -1998,11 +1786,6 @@ export const gradeReasons: Partial<
           "We found a way to import OneNote sections, but no way to send an editable notebook back.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "NoteCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -2021,11 +1804,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
-      },
-      Development: {
-        sentence:
-          "MailCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -2091,11 +1869,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Development: {
-        sentence:
-          "Compositor first came out in September 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2107,11 +1880,6 @@ export const gradeReasons: Partial<
       },
     },
     PhotoCraft: {
-      Development: {
-        sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2124,11 +1892,6 @@ export const gradeReasons: Partial<
         sentence:
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -2178,11 +1941,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "Compositor first came out in September 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2198,11 +1956,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2222,11 +1975,6 @@ export const gradeReasons: Partial<
         sentence:
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -2271,11 +2019,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 20 files by other people that we’re allowed to use.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Overall: {
         sentence:
           "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
@@ -2285,11 +2028,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
       },
     },
     Kdenlive: {
@@ -2358,11 +2096,6 @@ export const gradeReasons: Partial<
           "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Sibelius.",
-        status: "Too few reports",
-      },
     },
     "LilyPond and Frescobaldi": {
       Compatibility: {
@@ -2413,11 +2146,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "SolidCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
@@ -2431,16 +2159,11 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps on the same material.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Material Maker.",
-        status: "Too few reports",
-      },
     },
     MaterialCraft: {
       Development: {
         sentence:
-          "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
+          "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
       Overall: {
@@ -2465,11 +2188,6 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about Substance 3D Designer, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/substance-3d-painter": {
@@ -2484,21 +2202,11 @@ export const gradeReasons: Partial<
           "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for ArmorPaint.",
-        status: "Too few reports",
-      },
     },
     "Material Maker": {
       Performance: {
         sentence: "We haven’t timed these apps on the same model.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Material Maker.",
-        status: "Too few reports",
       },
     },
     "Substance 3D Painter": {
@@ -2507,22 +2215,12 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven't verified the 40 firsthand opinions needed to grade user feedback for Substance 3D Painter.",
-        status: "Too few reports",
-      },
     },
     TextureCraft: {
       Compatibility: {
         sentence:
           "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Overall: {
         sentence:
@@ -2600,11 +2298,6 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Superhuman email app, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     Thunderbird: {
       Compatibility: {
@@ -2669,11 +2362,6 @@ export const gradeReasons: Partial<
           "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Squoosh.",
-        status: "Too few reports",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -2690,11 +2378,6 @@ export const gradeReasons: Partial<
         sentence:
           "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TinyPNG.",
-        status: "Too few reports",
       },
     },
     MAZANOKE: {
@@ -2751,11 +2434,6 @@ export const gradeReasons: Partial<
           "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/todoist": {
@@ -2791,11 +2469,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/typora": {
@@ -2804,11 +2477,6 @@ export const gradeReasons: Partial<
         sentence:
           "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
     Typora: {
@@ -2832,11 +2500,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/vs-code": {
@@ -2855,11 +2518,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Visual Studio Code": {
@@ -2912,11 +2570,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/word": {
     "GenOffice Docs": {
-      Development: {
-        sentence:
-          "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Overall: {
         sentence:
           "We’ve checked how these documents look back in Word, but not yet in GenOffice itself. That could change the Overall score a lot, so we’re holding it back.",
@@ -2963,18 +2616,8 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     WordCraft: {
-      Development: {
-        sentence:
-          "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Overall: {
         sentence:
           "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
@@ -2983,11 +2626,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3002,11 +2640,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
-        status: "Too few reports",
       },
     },
     Notion: {
@@ -3033,11 +2666,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
       },
     },
     Audacity: {
@@ -3070,11 +2698,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       "User feedback": {
         sentence:
@@ -3192,11 +2815,6 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Visual Studio Code": {
       Compatibility: {
@@ -3255,11 +2873,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Development: {
-        sentence:
-          "Compositor first came out in September 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -3293,22 +2906,12 @@ export const gradeReasons: Partial<
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CapCut.",
-        status: "Too few reports",
-      },
     },
     Concat: {
       Compatibility: {
         sentence:
           "We haven’t checked how videos and captions exported from Concat look in CapCut.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Concat first came out in August 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -3344,11 +2947,6 @@ export const gradeReasons: Partial<
         sentence:
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Performance: {
         sentence:
@@ -3388,20 +2986,10 @@ export const gradeReasons: Partial<
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DesignCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -3457,11 +3045,6 @@ export const gradeReasons: Partial<
         sentence:
           "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Overall: {
         sentence:
@@ -3533,11 +3116,6 @@ export const gradeReasons: Partial<
           "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
@@ -3559,11 +3137,6 @@ export const gradeReasons: Partial<
   },
   "reviews/filmcraft": {
     FilmCraft: {
-      Development: {
-        sentence:
-          "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Overall: {
         sentence:
           "We made the test timelines ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
@@ -3573,11 +3146,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
       },
     },
     "Premiere Pro": {
@@ -3664,26 +3232,9 @@ export const gradeReasons: Partial<
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for OmniGraffle.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/gridcraft": {
-    GridCraft: {
-      Development: {
-        sentence:
-          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
     "Microsoft Excel": {
       Development: {
         sentence: "We couldn't check a full year of dated releases for Excel.",
@@ -3745,11 +3296,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have one project that both apps open.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for HyperFrames.",
-        status: "Too few reports",
       },
     },
   },
@@ -3822,11 +3368,6 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     AutoCAD: {
       Performance: {
@@ -3855,20 +3396,10 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "LightCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LightCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -3930,11 +3461,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "MailCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
@@ -3981,11 +3507,6 @@ export const gradeReasons: Partial<
           "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     Typora: {
       Performance: {
@@ -4003,7 +3524,7 @@ export const gradeReasons: Partial<
     MaterialCraft: {
       Development: {
         sentence:
-          "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
+          "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
       Overall: {
@@ -4027,11 +3548,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about Substance 3D Designer, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -4113,11 +3629,6 @@ export const gradeReasons: Partial<
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Lucidchart.",
-        status: "Too few reports",
-      },
     },
     "Mermaid Live Editor": {
       Compatibility: {
@@ -4171,11 +3682,6 @@ export const gradeReasons: Partial<
           "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Sibelius.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/notecraft": {
@@ -4212,11 +3718,6 @@ export const gradeReasons: Partial<
           "We found a way to import OneNote sections, but no way to send an editable notebook back.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "NoteCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -4250,11 +3751,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/open-webui": {
@@ -4268,11 +3764,6 @@ export const gradeReasons: Partial<
         sentence:
           "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     "Open WebUI": {
@@ -4305,11 +3796,6 @@ export const gradeReasons: Partial<
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     OpenClaw: {
       Compatibility: {
@@ -4321,11 +3807,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped one OpenClaw search at the newest 1,000 matches, leaving fewer than 40 verified opinions to grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -4437,20 +3918,10 @@ export const gradeReasons: Partial<
       },
     },
     PdfCraft: {
-      Development: {
-        sentence:
-          "PdfCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for PdfCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -4462,11 +3933,6 @@ export const gradeReasons: Partial<
       },
     },
     PhotoCraft: {
-      Development: {
-        sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4511,11 +3977,6 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     AutoCAD: {
       Performance: {
@@ -4551,7 +4012,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "RustyFiles first came out in November 2026, so we have fewer than six full months of releases to check.",
+          "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
       Performance: {
@@ -4606,11 +4067,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "SolidCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
@@ -4630,22 +4086,12 @@ export const gradeReasons: Partial<
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
-      },
     },
     SoundCraft: {
       Performance: {
         sentence:
           "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       "User feedback": {
         sentence:
@@ -4666,11 +4112,6 @@ export const gradeReasons: Partial<
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Squoosh.",
-        status: "Too few reports",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -4687,11 +4128,6 @@ export const gradeReasons: Partial<
         sentence:
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TinyPNG.",
-        status: "Too few reports",
       },
     },
   },
@@ -4826,22 +4262,12 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven't verified the 40 firsthand opinions needed to grade user feedback for Substance 3D Painter.",
-        status: "Too few reports",
-      },
     },
     TextureCraft: {
       Compatibility: {
         sentence:
           "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
       },
       Overall: {
         sentence:
@@ -4888,19 +4314,9 @@ export const gradeReasons: Partial<
       },
     },
     VectorCraft: {
-      Development: {
-        sentence:
-          "VectorCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for VectorCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -4926,11 +4342,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/wordcraft": {
@@ -4945,11 +4356,6 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
-      Development: {
-        sentence:
-          "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
-        status: "New",
-      },
       Overall: {
         sentence:
           "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
@@ -4958,11 +4364,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -5039,11 +4440,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
   },

@@ -61,7 +61,7 @@ export const onlyoffice: AppGuide = {
   takeaway:
     "**Choose ONLYOFFICE if Word files come to you all the time** and you want to read and edit them for free. Before sending an edited file back, ask the recipient to check a copy in Word. **Stay with Microsoft Word if you need mail merge or macros on your computer**, or if your team already shares files in OneDrive or SharePoint. **For a novel or a thesis, try LibreOffice Writer first.** Before you switch, open three files you’ve already finished in Word and compare the page counts. That tells you more than any review.",
   feedback:
-    "For ONLYOFFICE Document Editor, we counted reports from Hacker News and Linux app store reviews. We left out reviews of the phone and tablet apps. Every report we counted for Microsoft Word came from Hacker News.",
+    "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps.",
   original: "word",
   method: [
     [
