@@ -83,6 +83,7 @@ const resolveWorkspaceConnectionForApp = vi.fn();
 const resolveWorkspaceConnectionCredentialForApp = vi.fn();
 const resolveSecret = vi.fn();
 const writeWorkspaceFile = vi.fn();
+const keyAddressPolicy = vi.fn();
 
 vi.mock("../credentials/index.js", () => ({
   assertCredentialCanReachEndpoint,
@@ -115,6 +116,11 @@ vi.mock("../workspace-connections/credentials.js", async (importOriginal) => ({
     typeof import("../workspace-connections/credentials.js")
   >()),
   resolveWorkspaceConnectionCredentialForApp,
+}));
+
+vi.mock("../secrets/substitution.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../secrets/substitution.js")>()),
+  keyAddressPolicy,
 }));
 
 vi.mock("../server/credential-provider.js", () => ({ resolveSecret }));
@@ -269,6 +275,8 @@ describe("provider API runtime", () => {
     });
     resolveSecret.mockReset();
     resolveSecret.mockResolvedValue(null);
+    keyAddressPolicy.mockReset();
+    keyAddressPolicy.mockResolvedValue("unlisted");
     writeWorkspaceFile.mockReset();
     writeWorkspaceFile.mockResolvedValue({ id: "workspace-file-1" });
     resolveWorkspaceConnectionForApp.mockResolvedValue({
@@ -320,6 +328,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
       });
@@ -1628,6 +1637,69 @@ describe("provider API runtime", () => {
     ).rejects.toThrow(/shared endpoint/i);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it.each([
+    { policy: "allowed", addressApproved: false, error: null },
+    { policy: "unlisted", addressApproved: true, error: null },
+    {
+      policy: "unlisted",
+      addressApproved: false,
+      error: "provider_address_approval_required",
+    },
+    {
+      policy: "refused",
+      addressApproved: true,
+      error: "key_address_not_allowed",
+    },
+  ])(
+    "sends a custom provider key by its address settings: $policy, approved $addressApproved",
+    async ({ policy, addressApproved, error }) => {
+      keyAddressPolicy.mockResolvedValueOnce(policy);
+      const fetchMock = vi.mocked(globalThis.fetch);
+      const request = createProviderApiRuntime({
+        appId: "analytics",
+        providerIds: ["grafana"],
+        getCredentialContext: () => credentialContext,
+        getCustomProviders: async () => [
+          {
+            id: "partner-api",
+            scope: "org",
+            scopeId: "org-1",
+            label: "Partner API",
+            baseUrl: "https://partner-api.example.test",
+            auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
+            docsUrls: [],
+            allowedHostSuffixes: [],
+            defaultHeaders: {},
+            notes: "",
+            createdAt: 0,
+            updatedAt: 0,
+            addressApproved,
+          },
+        ],
+        resolveCredential: async ({ key }) => ({
+          key,
+          value: "partner-token",
+          source: "app_local",
+          provider: "partner-api",
+          scope: "org",
+          scopeId: "org-1",
+        }),
+      }).executeRequest({ provider: "partner-api", path: "/records" });
+
+      if (error) {
+        await expect(request).rejects.toMatchObject({ errorCode: error });
+        expect(fetchMock).not.toHaveBeenCalled();
+      } else {
+        await request;
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+      }
+      expect(keyAddressPolicy).toHaveBeenCalledWith(
+        { name: "PARTNER_TOKEN", scope: "org", scopeId: "org-1" },
+        "https://partner-api.example.test/records",
+      );
+    },
+  );
 
   it.each([
     {
@@ -7523,6 +7595,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
         resolveCredential: async ({ key }) => ({

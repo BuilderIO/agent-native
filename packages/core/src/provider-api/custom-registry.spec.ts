@@ -9,18 +9,46 @@
  * its wiring into `upsertCustomProvider` / `deleteCustomProvider`.
  *
  * The negative cases below never reach `ensureTable()` / `getDbExec()` (the
- * guard is the first statement in both mutating functions), so no DB mock
- * is needed here.
+ * guard is the first statement in both mutating functions). The address
+ * approval tests run the genuine SQL against PGlite.
  */
 
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import {
+import { createTestPglite } from "../a2a/test-pglite.js";
+import type { DbExec } from "../db/client.js";
+
+let pglite: Awaited<ReturnType<typeof createTestPglite>>;
+
+vi.mock("../db/client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../db/client.js")>()),
+  getDbExec: () => ({
+    execute: async (input: string | { sql: string; args?: unknown[] }) => {
+      if (typeof input === "string") {
+        await pglite.exec(input);
+        return { rows: [], rowsAffected: 0 };
+      }
+      const result = await pglite.query(input.sql, input.args ?? []);
+      return {
+        rows: result.rows as Record<string, unknown>[],
+        rowsAffected: result.affectedRows ?? 0,
+      };
+    },
+    transaction: <T>(fn: (tx: DbExec) => Promise<T>) => pglite.transaction(fn),
+  }),
+}));
+vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../extensions/url-safety.js")>()),
+  isBlockedExtensionUrlWithDns: async () => false,
+}));
+
+const {
   assertCanMutateCustomProviderScope,
   CustomProviderAuthError,
   deleteCustomProvider,
+  getCustomProvider,
   upsertCustomProvider,
-} from "./custom-registry.js";
+} = await import("./custom-registry.js");
 
 describe("assertCanMutateCustomProviderScope", () => {
   it("allows user-scope writes regardless of org role", () => {
@@ -94,5 +122,47 @@ describe("upsertCustomProvider / deleteCustomProvider — defense in depth", () 
     await expect(
       deleteCustomProvider("org", "org-1", "my-api", null),
     ).rejects.toThrow(CustomProviderAuthError);
+  });
+});
+
+describe("address approval", () => {
+  const owner = "ada@example.com";
+  const read = () => getCustomProvider("user", owner, "my-api");
+
+  beforeAll(async () => {
+    pglite = await createTestPglite();
+  });
+  afterAll(async () => {
+    await pglite.close();
+  });
+
+  it("holds only for the address, hosts and keys that were saved", async () => {
+    const save = () =>
+      upsertCustomProvider({
+        scope: "user",
+        scopeId: owner,
+        id: "my-api",
+        label: "My API",
+        baseUrl: "https://api.example.test/v1",
+        auth: { type: "bearer", credentialKey: "MY_API_TOKEN" },
+        orgRole: null,
+      });
+    await save();
+    expect(await read()).toMatchObject({ addressApproved: true });
+
+    for (const [column, value] of [
+      ["base_url", "https://other.example.test"],
+      ["allowed_host_suffixes_json", '["other.example.test"]'],
+      ["auth_json", '{"type":"bearer","credentialKey":"OTHER_TOKEN"}'],
+      ["approved_address", null],
+    ]) {
+      await pglite.query(
+        `UPDATE custom_api_providers SET ${column} = ? WHERE id = ?`,
+        [value, "my-api"],
+      );
+      expect(await read()).toMatchObject({ addressApproved: false });
+      await save();
+      expect(await read()).toMatchObject({ addressApproved: true });
+    }
   });
 });

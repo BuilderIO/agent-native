@@ -21,7 +21,7 @@
  */
 
 import { getDbExec } from "../db/client.js";
-import { ensureTableExists } from "../db/ddl-guard.js";
+import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { isBlockedExtensionUrlWithDns } from "../extensions/url-safety.js";
@@ -47,6 +47,12 @@ export interface CustomProviderConfig {
   notes: string;
   createdAt: number;
   updatedAt: number;
+  /**
+   * Whether a person approved sending this provider's keys to its current
+   * address. False once the address, the allowed hosts or the keys differ
+   * from what was approved.
+   */
+  addressApproved?: boolean;
 }
 
 export interface UpsertCustomProviderArgs {
@@ -95,6 +101,16 @@ export const customApiProvidersStore = defineStore({
           "created_at",
           "updated_at",
         ]);
+      },
+    },
+    {
+      name: "approved-address",
+      run: async () => {
+        await ensureColumnExists(
+          "custom_api_providers",
+          "approved_address",
+          `ALTER TABLE custom_api_providers ADD COLUMN IF NOT EXISTS approved_address TEXT`,
+        );
       },
     },
   ],
@@ -228,6 +244,29 @@ export function validateAllowedHostSuffixes(suffixes: string[]): string[] {
   return normalized;
 }
 
+/** The credential key names an auth setting reads, each once. */
+export function customProviderKeyNames(auth: CustomProviderAuthKind): string[] {
+  if (auth.type === "none") return [];
+  if (auth.type === "basic") {
+    return [...new Set([auth.usernameKey, auth.passwordKey])];
+  }
+  return [auth.credentialKey];
+}
+
+/** Everything that decides which key goes to which address, as one string. */
+function addressSignature(
+  config: Pick<
+    CustomProviderConfig,
+    "baseUrl" | "auth" | "allowedHostSuffixes"
+  >,
+): string {
+  return JSON.stringify([
+    new URL(config.baseUrl).origin,
+    [...config.allowedHostSuffixes].sort(),
+    customProviderKeyNames(config.auth),
+  ]);
+}
+
 export class CustomProviderAuthError extends Error {
   constructor(
     readonly statusCode: number,
@@ -267,6 +306,11 @@ export function assertCanMutateCustomProviderScope(
   );
 }
 
+/**
+ * Saves a provider and records its address as approved for its keys. Call it
+ * only for a request a person made or approved, as `provider-api-register`
+ * does.
+ */
 export async function upsertCustomProvider(
   args: UpsertCustomProviderArgs,
 ): Promise<string> {
@@ -280,6 +324,12 @@ export async function upsertCustomProvider(
     args.allowedHostSuffixes ?? [],
   );
 
+  const approvedAddress = addressSignature({
+    baseUrl,
+    auth: args.auth,
+    allowedHostSuffixes,
+  });
+
   const now = Date.now();
   const client = getDbExec();
 
@@ -290,7 +340,7 @@ export async function upsertCustomProvider(
 
   if (rows.length > 0) {
     await client.execute({
-      sql: `UPDATE custom_api_providers SET label=?, base_url=?, auth_json=?, docs_urls_json=?, allowed_host_suffixes_json=?, default_headers_json=?, notes=?, updated_at=? WHERE scope=? AND scope_id=? AND id=?`,
+      sql: `UPDATE custom_api_providers SET label=?, base_url=?, auth_json=?, docs_urls_json=?, allowed_host_suffixes_json=?, default_headers_json=?, notes=?, updated_at=?, approved_address=? WHERE scope=? AND scope_id=? AND id=?`,
       args: [
         args.label,
         baseUrl,
@@ -300,6 +350,7 @@ export async function upsertCustomProvider(
         JSON.stringify(args.defaultHeaders ?? {}),
         args.notes ?? "",
         now,
+        approvedAddress,
         args.scope,
         args.scopeId,
         args.id,
@@ -307,7 +358,7 @@ export async function upsertCustomProvider(
     });
   } else {
     await client.execute({
-      sql: `INSERT INTO custom_api_providers (id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+      sql: `INSERT INTO custom_api_providers (id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at, approved_address) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       args: [
         args.id,
         args.scope,
@@ -321,6 +372,7 @@ export async function upsertCustomProvider(
         args.notes ?? "",
         now,
         now,
+        approvedAddress,
       ],
     });
   }
@@ -351,7 +403,7 @@ export async function listCustomProviders(
   await ensureTable();
   const client = getDbExec();
   const { rows } = await client.execute({
-    sql: `SELECT id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at FROM custom_api_providers WHERE scope=? AND scope_id=? ORDER BY updated_at DESC`,
+    sql: `SELECT id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at, approved_address FROM custom_api_providers WHERE scope=? AND scope_id=? ORDER BY updated_at DESC`,
     args: [scope, scopeId],
   });
   return rows.map(rowToConfig);
@@ -365,7 +417,7 @@ export async function getCustomProvider(
   await ensureTable();
   const client = getDbExec();
   const { rows } = await client.execute({
-    sql: `SELECT id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at FROM custom_api_providers WHERE scope=? AND scope_id=? AND id=? LIMIT 1`,
+    sql: `SELECT id, scope, scope_id, label, base_url, auth_json, docs_urls_json, allowed_host_suffixes_json, default_headers_json, notes, created_at, updated_at, approved_address FROM custom_api_providers WHERE scope=? AND scope_id=? AND id=? LIMIT 1`,
     args: [scope, scopeId, id],
   });
   if (rows.length === 0) return null;
@@ -373,7 +425,7 @@ export async function getCustomProvider(
 }
 
 function rowToConfig(row: Record<string, unknown>): CustomProviderConfig {
-  return {
+  const config: CustomProviderConfig = {
     id: row.id as string,
     scope: row.scope as CustomProviderScope,
     scopeId: row.scope_id as string,
@@ -391,5 +443,9 @@ function rowToConfig(row: Record<string, unknown>): CustomProviderConfig {
     notes: row.notes as string,
     createdAt: Number(row.created_at),
     updatedAt: Number(row.updated_at),
+  };
+  return {
+    ...config,
+    addressApproved: row.approved_address === addressSignature(config),
   };
 }

@@ -243,6 +243,7 @@ describe("sensitive framework tables", () => {
   it.each([
     "sandbox_executions",
     "automation_runs",
+    "custom_api_providers",
     "agent_trace_spans",
     "agent_trace_summaries",
     "agent_feedback",

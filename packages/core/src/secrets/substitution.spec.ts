@@ -30,6 +30,7 @@ vi.mock("../credentials/index.js", () => ({
 import {
   getKeyAllowlist,
   getResolvedKeyAllowlist,
+  keyAddressPolicy,
   resolveKeyReferences,
   resolveKeyReferencesWithRequestScopes,
   validateUrlAllowlist,
@@ -519,6 +520,36 @@ describe("validateUrlAllowlist", () => {
       validateUrlAllowlist("https://api.test/x", ["::::garbage", "also bad"]),
     ).toBe(false);
   });
+});
+
+describe("keyAddressPolicy", () => {
+  it.each([
+    [
+      "MY_KEY",
+      ["https://api.example.test"],
+      "https://api.example.test",
+      "allowed",
+    ],
+    ["MY_KEY", ["https://api.example.test"], "https://other.test", "refused"],
+    ["MY_KEY", null, "https://api.example.test", "unlisted"],
+    ["MY_KEY", [], "https://api.example.test", "unlisted"],
+    ["GITHUB_TOKEN", null, "https://api.github.com", "allowed"],
+    ["GITHUB_TOKEN", null, "https://github.example.test", "unlisted"],
+    [
+      "GITHUB_TOKEN",
+      ["https://api.github.com"],
+      "https://github.example.test",
+      "refused",
+    ],
+  ])(
+    "%s with addresses %j sent to %s is %s",
+    async (name, stored, url, policy) => {
+      mockReadAppSecretMeta.mockResolvedValue({ urlAllowlist: stored });
+      await expect(
+        keyAddressPolicy({ name, scope: "org", scopeId: "org_123" }, url),
+      ).resolves.toBe(policy);
+    },
+  );
 });
 
 describe("getKeyAllowlist", () => {

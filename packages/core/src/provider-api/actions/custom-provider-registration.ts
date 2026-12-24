@@ -4,6 +4,7 @@ import { defineAction } from "../../action.js";
 import { getCredentialContext } from "../../server/request-context.js";
 import {
   assertCanMutateCustomProviderScope,
+  customProviderKeyNames,
   deleteCustomProvider,
   getCustomProvider,
   listCustomProviders,
@@ -84,6 +85,22 @@ export const CustomProviderRegistrationSchema = z.object({
 
 type RegistrationArgs = z.output<typeof CustomProviderRegistrationSchema>;
 
+const OPERATIONS_WITHOUT_APPROVAL: readonly string[] = [
+  "delete",
+  "list",
+  "get",
+];
+
+function registrationApprovalLabel(args: RegistrationArgs): string {
+  const origin = new URL(args.baseUrl ?? "").origin;
+  const hosts = args.allowedHostSuffixes?.length
+    ? ` and any address under ${args.allowedHostSuffixes.join(", ")}`
+    : "";
+  const keys = args.auth ? customProviderKeyNames(args.auth) : [];
+  if (keys.length === 0) return `Connect to ${origin}${hosts} without a key?`;
+  return `Send the ${keys.length > 1 ? "keys" : "key"} ${keys.join(" and ")} to ${origin}${hosts}?`;
+}
+
 export interface CustomProviderRegistrationContext {
   userEmail: string;
   orgId: string | null;
@@ -108,9 +125,16 @@ export function createCustomProviderRegistrationAction<
       return operation === "upsert" || operation === "delete";
     },
     requiresSignedInBrowser: true,
+    needsApproval: (args) =>
+      !OPERATIONS_WITHOUT_APPROVAL.includes(
+        (args as RegistrationArgs).operation,
+      ),
+    allowPersistentApproval: false,
+    approvalLabel: (args) =>
+      registrationApprovalLabel(args as RegistrationArgs),
     description:
       options.description ??
-      "Register, inspect, or delete a custom API provider for provider-api-request. This stores credential key names only, never secret values. Save required credentials through the app's secrets surface before registration.",
+      "Register, inspect, or delete a custom API provider for provider-api-request. This stores credential key names only, never secret values. Saving a provider asks the user to approve its address and keys. Save required credentials through the app's secrets surface before registration.",
     schema,
     http: false,
     run: async (rawArgs) => {

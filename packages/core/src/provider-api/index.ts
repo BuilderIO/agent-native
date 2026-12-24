@@ -40,6 +40,8 @@ import {
   resolveOAuthTokenBundleAccess,
   saveOAuthTokens,
 } from "../oauth-tokens/index.js";
+import type { SecretScope } from "../secrets/register.js";
+import { keyAddressPolicy } from "../secrets/substitution.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
 import { verificationAccessToken } from "../server/google-verification.js";
@@ -69,6 +71,7 @@ import type {
   CustomProviderConfig,
   CustomProviderAuthKind,
 } from "./custom-registry.js";
+import { customProviderKeyNames } from "./custom-registry.js";
 import { noteProviderWriteDispatch } from "./provider-dispatch.js";
 import {
   createProviderQuotaIdentity,
@@ -117,6 +120,7 @@ export {
   validateCustomBaseUrl,
   assertCanMutateCustomProviderScope,
   CustomProviderAuthError,
+  customProviderKeyNames,
 } from "./custom-registry.js";
 import { setBodyValueAtPath } from "./request-body.js";
 
@@ -2090,7 +2094,7 @@ export async function listRegisteredCustomProviderCapabilities(
       )
     )
       continue;
-    const keys = extractCredentialKeysFromCustomAuth(provider.auth);
+    const keys = customProviderKeyNames(provider.auth);
     const credentials = await Promise.all(
       keys.map((key) =>
         (runtime.resolveCredential ?? defaultProviderApiCredentialResolver)({
@@ -3667,6 +3671,7 @@ async function executeCustomProviderApiRequest(
       credential,
       credential.key,
     );
+    await assertCustomProviderAddress(customConfig, credential, url);
   }
 
   const extraHeaders = args.headers ?? {};
@@ -3910,6 +3915,38 @@ async function executeCustomProviderApiRequest(
   };
 }
 
+/**
+ * A key goes to an address its own settings allow. A key without address
+ * settings goes only to an address a person approved for this provider.
+ */
+async function assertCustomProviderAddress(
+  customConfig: CustomProviderConfig,
+  credential: Omit<ProviderApiResolvedCredential, "value">,
+  url: URL,
+): Promise<void> {
+  const policy = await keyAddressPolicy(
+    {
+      name: credential.key,
+      // The ownership check has already refused every other scope.
+      scope: credential.scope as SecretScope,
+      scopeId: credential.scopeId ?? "",
+    },
+    url.href,
+  );
+  if (policy === "allowed") return;
+  if (policy === "refused") {
+    fail(
+      `The key "${credential.key}" can't be sent to ${url.origin}. Add that address to the key's allowed addresses in Settings, or use another key for "${customConfig.label}".`,
+      { errorCode: "key_address_not_allowed", statusCode: 403 },
+    );
+  }
+  if (customConfig.addressApproved) return;
+  fail(
+    `Sending the key "${credential.key}" to ${url.origin} needs approval once. Read this provider with provider-api-register (operation "get", id "${customConfig.id}", scope "${customConfig.scope}"), then save the same settings again with operation "upsert", which asks for that approval.${customConfig.scope === "org" ? " An organization owner or admin has to do this." : ""}`,
+    { errorCode: "provider_address_approval_required", statusCode: 403 },
+  );
+}
+
 async function resolveCustomAuth(
   customConfig: CustomProviderConfig,
   runtime: ProviderApiRuntimeOptions,
@@ -4033,7 +4070,7 @@ function customProviderToCatalogEntry(config: CustomProviderConfig) {
     defaultBaseUrl: config.baseUrl,
     baseUrlCredentialKey: null,
     auth: describeCustomAuth(config.auth),
-    credentialKeys: extractCredentialKeysFromCustomAuth(config.auth),
+    credentialKeys: customProviderKeyNames(config.auth),
     docsUrls: config.docsUrls,
     specUrls: [] as string[],
     allowedHostSuffixes: config.allowedHostSuffixes,
@@ -4045,19 +4082,6 @@ function customProviderToCatalogEntry(config: CustomProviderConfig) {
     templateUses: [] as string[],
     custom: true,
   };
-}
-
-function extractCredentialKeysFromCustomAuth(
-  auth: CustomProviderAuthKind,
-): string[] {
-  if (auth.type === "bearer") return [auth.credentialKey];
-  if (auth.type === "basic") {
-    return auth.usernameKey === auth.passwordKey
-      ? [auth.usernameKey]
-      : [auth.usernameKey, auth.passwordKey];
-  }
-  if (auth.type === "api-key-header") return [auth.credentialKey];
-  return [];
 }
 
 async function listProviderApiCatalogWithCustom(
