@@ -327,13 +327,14 @@ const zhCN = {
       },
       "zed-test-screenshot": {
         requires:
-          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。",
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。登录信息和 AI 密钥以未加密形式保存。基于 Zed 源代码构建，与 Zed 无关联。",
         task: "查看截图测试发现了什么",
         workflow:
           "在装有 Playwright 并保存了参考截图的项目中，点击测试旁的三角形。如果页面有变化，图片会出现在失败的那一行下方。拖动即可对比，也可以只显示有变化的像素。修好页面后重新运行测试，图片就会消失。",
         beforeAlt:
           "Zed 中的测试文件，失败的那一行下方显示一家灯具店的图片。预期一侧有 Buy now 按钮，实际一侧没有。",
         alt: "同一个测试，只显示有变化的像素。缺失的 Buy now 按钮以红色轮廓突出显示。",
+        clipNote: "视频已加速播放。",
       },
       "ghostty-tag-agent": {
         requires:
@@ -344,6 +345,7 @@ const zhCN = {
         beforeAlt:
           "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
         alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
+        clipNote: "输入和等待过程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
@@ -1097,7 +1099,7 @@ const zhCN = {
       photocraft: "编辑照片、蒙版和 PSD 图层。",
       vectorcraft: "绘制矢量图并调整路径。",
       filmcraft: "剪辑视频并调整颜色和声音。",
-      lightcraft: "处理 RAW 照片并调整光线和颜色。",
+      lightcraft: "处理照片并调整光线和颜色。",
       pdfcraft: "阅读、整理和保护 PDF。",
       effectcraft: "制作动态图形和视觉特效。",
       designcraft: "为印刷出版排版。",

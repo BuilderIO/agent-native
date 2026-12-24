@@ -10,6 +10,7 @@ import {
   openSync,
   readFileSync,
   rmSync,
+  statfsSync,
 } from "node:fs";
 import { basename, join } from "node:path";
 
@@ -64,6 +65,8 @@ export function checkCodeProduct(cwd: string, prepare = false) {
   );
 }
 
+class Stopped extends Failure {}
+
 function buildStep(
   cwd: string,
   env: NodeJS.ProcessEnv,
@@ -85,6 +88,8 @@ function buildStep(
       stdio: ["ignore", fd, fd],
     });
     if (result.error) throw result.error;
+    if (result.signal === "SIGINT" || result.status === 130)
+      throw new Stopped(130, title + " was stopped.");
     if (optional && result.status !== null && result.status !== 0) {
       console.error(
         "Could not download built-in debug extensions. Continuing without them. See " +
@@ -308,68 +313,123 @@ function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   });
 }
 
-// Only the detached launch checkout gets a new identity, so My Zed never shares
+// The Welcome page draws this shape in the theme's own colour.
+const myEditorLogo = `<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 14h32M54 14h14M10 34h76v48H10zM48 26v64" stroke="black" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`;
+
+// Only the detached launch checkout gets a new identity, so My Editor never shares
 // a name, bundle ID, data folder or keychain entry with the person's own Zed.
-function checkZedProduct(cwd: string, prepare: boolean) {
-  const changes = [
+function checkZedProduct(cwd: string, data: string, prepare: boolean) {
+  const changes: [string, string, string][] = [
     // Zed checks at compile time that this matches the program's file name.
     [
       "paths/src/paths.rs",
       'pub const APP_NAME: &str = "Zed";',
-      'pub const APP_NAME: &str = "My-Zed";',
+      'pub const APP_NAME: &str = "My-Editor";',
     ],
     [
       "release_channel/src/lib.rs",
       'ReleaseChannel::Dev => "Zed Dev",',
-      'ReleaseChannel::Dev => "My Zed",',
+      'ReleaseChannel::Dev => "My Editor",',
     ],
     [
       "release_channel/src/lib.rs",
       'ReleaseChannel::Dev => "dev.zed.Zed-Dev",',
-      'ReleaseChannel::Dev => "com.agentnative.myzed",',
+      'ReleaseChannel::Dev => "com.agentnative.myeditor",',
     ],
     // A login shell can set ZED_DEVELOPMENT_USE_KEYCHAIN again after launch.
     [
       "zed_credentials_provider/src/zed_credentials_provider.rs",
       "if use_development_provider {",
-      'if use_development_provider || paths::APP_NAME == "My-Zed" {',
+      'if use_development_provider || paths::APP_NAME == "My-Editor" {',
     ],
-    ["zed/Cargo.toml", 'default-run = "zed"', 'default-run = "my-zed"'],
-    ["zed/Cargo.toml", '[[bin]]\nname = "zed"', '[[bin]]\nname = "my-zed"'],
-  ] as const;
+    // Opened from the Dock, it gets no arguments but still needs its own folder.
+    [
+      "zed/src/main.rs",
+      "= args.user_data_dir.as_deref() {",
+      "= args.user_data_dir.as_deref().or(Some(" +
+        JSON.stringify(data) +
+        ")) {",
+    ],
+    ["zed/Cargo.toml", 'default-run = "zed"', 'default-run = "my-editor"'],
+    ["zed/Cargo.toml", '[[bin]]\nname = "zed"', '[[bin]]\nname = "my-editor"'],
+    ["zed/src/zed.rs", 'Some("About Zed".into())', 'Some("About".into())'],
+    // Zed's own icon isn't ours to show.
+    [
+      "zed/src/zed.rs",
+      "img(self.app_icon.clone()).size_16()",
+      "img(self.app_icon.clone()).size_0()",
+    ],
+    [
+      "zed/src/zed/app_menus.rs",
+      'name: "Zed".into()',
+      'name: "My Editor".into()',
+    ],
+    ["zed/src/zed/app_menus.rs", '"About Zed"', '"About"'],
+    ["zed/src/zed/app_menus.rs", '"Hide Zed"', '"Hide My Editor"'],
+    ["zed/src/zed/app_menus.rs", '"Quit Zed"', '"Quit My Editor"'],
+    [
+      "onboarding/src/onboarding.rs",
+      '"Welcome to Zed"',
+      '"Welcome to My Editor"',
+    ],
+    ["workspace/src/welcome.rs", '"Welcome to Zed"', '"Welcome to My Editor"'],
+    [
+      "workspace/src/welcome.rs",
+      '"Welcome back to Zed"',
+      '"Welcome back to My Editor"',
+    ],
+  ];
   for (const [file, stock, branded] of changes) {
     const path = join(cwd, "crates", file);
-    check(realpathSync(path) === path, "Redirected My Zed source file");
+    check(realpathSync(path) === path, "Redirected My Editor source file");
     const text = read(path);
     if (prepare && text.includes(stock))
-      atomic(path, text.replace(stock, branded));
+      atomic(
+        path,
+        text.replace(stock, () => branded),
+      );
     else
       check(
         text.includes(branded) && !text.includes(stock),
-        "Unexpected My Zed identity in " + file,
+        "Unexpected My Editor identity in " + file,
       );
   }
+  const logo = join(cwd, "assets/images/zed_logo.svg");
+  check(realpathSync(logo) === logo, "Redirected My Editor source file");
+  if (prepare) atomic(logo, myEditorLogo);
+  else check(read(logo) === myEditorLogo, "Unexpected My Editor logo");
 }
 
 const zedPlist = `<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.agentnative.myzed</string>
-<key>CFBundleExecutable</key><string>my-zed</string>
-<key>CFBundleName</key><string>My Zed</string>
-<key>CFBundleDisplayName</key><string>My Zed</string>
+<key>CFBundleIdentifier</key><string>com.agentnative.myeditor</string>
+<key>CFBundleExecutable</key><string>my-editor</string>
+<key>CFBundleName</key><string>My Editor</string>
+<key>CFBundleDisplayName</key><string>My Editor</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1.33.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>`;
 
-// Name every missing tool at once, before a build that takes minutes.
-function checkZedTools(cwd: string, env: NodeJS.ProcessEnv) {
-  const run = (program: string, ...args: string[]) =>
-    spawnSync(program, args, {
+// The first build peaked at 13 GB, including the source that is already here.
+const zedBuildSpace = 13e9;
+
+// Name everything that is missing at once, before a build that takes minutes.
+function checkZedTools(cwd: string, env: NodeJS.ProcessEnv, building: boolean) {
+  const run = (program: string, ...args: string[]) => {
+    const result = spawnSync(program, args, {
       cwd,
       env: { ...env, RUSTUP_AUTO_INSTALL: "0" },
       encoding: "utf8",
     });
+    // Without the program, Node returns null instead of its output.
+    return result.error
+      ? { status: 1, stdout: "", stderr: "" }
+      : { status: result.status, stdout: result.stdout, stderr: result.stderr };
+  };
   const needed = /channel = "1\.(\d+)/.exec(
     read(join(cwd, "rust-toolchain.toml")),
   )?.[1];
@@ -377,8 +437,8 @@ function checkZedTools(cwd: string, env: NodeJS.ProcessEnv) {
   const missing: string[] = [];
   const cargo = run("cargo", "--version");
   // rustup downloads the version that Zed asks for when the build starts.
-  const rustup = cargo.status !== 0 && /toolchain/.test(cargo.stderr ?? "");
-  const found = /^cargo 1\.(\d+)/.exec(cargo.stdout ?? "")?.[1];
+  const rustup = cargo.status !== 0 && cargo.stderr.includes("toolchain");
+  const found = /^cargo 1\.(\d+)/.exec(cargo.stdout)?.[1];
   if (!rustup && Number(found ?? 0) < Number(needed))
     missing.push(
       "Rust 1." + needed + " or later. Install rustup from https://rustup.rs",
@@ -387,80 +447,147 @@ function checkZedTools(cwd: string, env: NodeJS.ProcessEnv) {
     missing.push("Apple's Command Line Tools. Run xcode-select --install");
   if (run("cmake", "--version").status !== 0)
     missing.push("CMake. With Homebrew, run brew install cmake");
+  const disk = statfsSync(cwd);
+  const free = disk.bavail * disk.bsize;
+  // A build that failed halfway already holds part of the space.
+  if (!building && free < zedBuildSpace)
+    missing.push(
+      "Disk space. The build needs 13 GB free, and this Mac has " +
+        Math.floor(free / 1e9) +
+        " GB",
+    );
   check(
     !missing.length,
-    "My Zed can't be built yet. Missing on this Mac:\n" +
+    "My Editor can't be built yet. Missing on this Mac:\n" +
       missing.map((tool) => "- " + tool + "\n").join("") +
       "Then run the same command again. Setup steps: https://github.com/BuilderIO/agent-native/blob/main/mods/zed/zed-test-screenshot/README.md",
   );
 }
 
+// A personal Cargo setting can move the finished program to another folder.
+function zedTarget(own: string, env: NodeJS.ProcessEnv) {
+  const cargo = env.CARGO_HOME || join(own, ".cargo");
+  const personal =
+    env.CARGO_BUILD_TARGET ||
+    ["config.toml", "config"].some((name) => {
+      const file = join(cargo, name);
+      return existsSync(file) && /^\s*(build\.)?target\s*=/m.test(read(file));
+    });
+  return personal ? "aarch64-apple-darwin" : undefined;
+}
+
+// Two copies must never write to the same data folder.
+function runningZed(profile: string) {
+  const list = spawnSync("/bin/ps", ["-axww", "-o", "command="], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  check(list.status === 0, "Could not check whether My Editor is open.");
+  const built = join(profile, "built") + "/";
+  const end = "/Contents/MacOS/my-editor";
+  for (const line of list.stdout.split("\n"))
+    if (line.startsWith(built) && line.includes(end))
+      return line.slice(0, line.indexOf(end) + end.length);
+  return undefined;
+}
+
 function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
-    "My Zed requires a Mac with Apple silicon.",
+    "My Editor requires a Mac with Apple silicon.",
   );
   const profile = join(common, "agent-native", "zed");
   const home = join(profile, "home");
   const data = join(profile, "data");
   const target = join(profile, "target");
-  const bundle = join(profile, "built", basename(cwd), "My Zed.app/Contents");
-  const executable = join(bundle, "MacOS/my-zed");
+  const app = join(profile, "built", basename(cwd), "My Editor.app");
+  const bundle = join(app, "Contents");
+  const executable = join(bundle, "MacOS/my-editor");
   const info = join(bundle, "Info.plist");
   // Launching from a terminal inside Zed can pass that app's own settings.
   for (const key of Object.keys(env))
     if (key.startsWith("ZED_")) delete env[key];
   env.ZED_RELEASE_CHANNEL = "dev";
   return withLease(common, () => {
-    for (const path of [home, data, join(bundle, "MacOS")]) {
+    const running = runningZed(profile);
+    check(
+      !running || running === executable,
+      "My Editor is open with an earlier set of mods. Save your work, quit it and run the same command again.",
+      3,
+    );
+    const config = join(data, "config");
+    for (const path of [home, config, join(bundle, "MacOS")]) {
       mkdirSync(path, { recursive: true });
-      check(realpathSync(path) === path, "Refusing a redirected Zed profile.");
+      check(
+        realpathSync(path) === path,
+        "Refusing a redirected My Editor profile.",
+      );
     }
-    // Zed's development sign-in store is a plain file in this folder.
+    // The development sign-in store is a plain file in this folder.
     chmodSync(data, 0o700);
+    const settings = join(config, "settings.json");
+    if (!existsSync(settings))
+      save(settings, { telemetry: { diagnostics: false, metrics: false } });
     // The property list is written last, so it marks a finished build.
     if (!existsSync(info) || !existsSync(executable)) {
-      checkZedTools(cwd, env);
-      checkZedProduct(cwd, true);
+      checkZedTools(cwd, env, existsSync(target));
+      checkZedProduct(cwd, data, true);
       const own = env.HOME;
       check(own, "Missing home folder");
-      buildStep(
-        cwd,
-        {
-          ...env,
-          ...privateHome(home),
-          RUSTUP_HOME: env.RUSTUP_HOME || join(own, ".rustup"),
-          CARGO_HOME: env.CARGO_HOME || join(own, ".cargo"),
-          CARGO_TARGET_DIR: target,
-          CARGO_INCREMENTAL: "0",
-          // Both, or Cargo compiles hundreds of packages twice.
-          CARGO_PROFILE_DEV_DEBUG: "0",
-          CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG: "0",
-        },
-        "Building My Zed. The first build takes a while",
-        [
-          "cargo",
-          "build",
-          "--locked",
-          "--package",
-          "zed",
-          "--bin",
-          "my-zed",
-          "--features",
-          "gpui_platform/runtime_shaders,util/debug-embed",
-        ],
-      );
+      const triple = zedTarget(own, env);
+      const buildEnv: NodeJS.ProcessEnv = {
+        ...env,
+        ...privateHome(home),
+        RUSTUP_HOME: env.RUSTUP_HOME || join(own, ".rustup"),
+        CARGO_HOME: env.CARGO_HOME || join(own, ".cargo"),
+        CARGO_TARGET_DIR: target,
+        CARGO_INCREMENTAL: "0",
+        // Both, or Cargo compiles hundreds of packages twice.
+        CARGO_PROFILE_DEV_DEBUG: "0",
+        CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG: "0",
+      };
+      delete buildEnv.CARGO_BUILD_TARGET;
+      // Node waits for Cargo, which Control-C stops. Then the files are removed.
+      const wait = () => undefined;
+      process.on("SIGINT", wait);
+      try {
+        buildStep(
+          cwd,
+          buildEnv,
+          "Building My Editor. The first build takes about 20 minutes",
+          [
+            "cargo",
+            "build",
+            "--locked",
+            "--package",
+            "zed",
+            "--bin",
+            "my-editor",
+            "--features",
+            "gpui_platform/runtime_shaders,util/debug-embed",
+            ...(triple ? ["--target", triple] : []),
+          ],
+        );
+      } catch (error) {
+        if (error instanceof Stopped)
+          rmSync(target, { recursive: true, force: true, maxRetries: 5 });
+        throw error;
+      } finally {
+        process.off("SIGINT", wait);
+      }
       rmSync(executable, { force: true });
-      copyFileSync(join(target, "debug/my-zed"), executable);
+      copyFileSync(join(target, triple ?? "", "debug/my-editor"), executable);
       atomic(info, zedPlist);
       // Gigabytes that only the build needs. A failed build keeps them.
       rmSync(target, { recursive: true, force: true });
     }
-    checkZedProduct(cwd, false);
+    checkZedProduct(cwd, data, false);
     check(
       realpathSync(executable) === executable && read(info) === zedPlist,
-      "Refusing to open a different Zed app.",
+      "Refusing to open a different My Editor app.",
     );
+    // macOS brings the open copy to the front.
+    if (running) return ["/usr/bin/open", app];
     return [executable, "--user-data-dir", data];
   });
 }

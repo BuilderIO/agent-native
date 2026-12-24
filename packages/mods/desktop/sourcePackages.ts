@@ -125,7 +125,7 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 export const sourcePackages = {
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
-    patchId: "3e2f084cdb5042030e658ef40e3dbac9437b6c9d5748a0217220954dfa963439",
+    patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,

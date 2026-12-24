@@ -371,13 +371,14 @@ const esES = {
       },
       "zed-test-screenshot": {
         requires:
-          "Solo para Mac con chip de Apple. Necesita las Command Line Tools de Apple, Rust, CMake, Node.js 22.18 o posterior y 16 GB libres. La primera instalación puede tardar 20 minutos.",
+          "Solo para Mac con chip de Apple. Necesita las Command Line Tools de Apple, Rust, CMake, Node.js 22.18 o posterior y 16 GB libres. La primera instalación puede tardar 20 minutos. Los inicios de sesión y las claves de IA se guardan sin cifrar. Creado a partir del código fuente de Zed. Sin relación con Zed.",
         task: "Ver qué detectó una prueba de captura",
         workflow:
           "En un proyecto con Playwright y capturas de referencia guardadas, haz clic en el triángulo junto a una prueba. Si la página ha cambiado, la imagen aparece debajo de la línea que falló. Arrastra sobre ella para comparar o muestra solo los píxeles cambiados. Corrige la página y repite la prueba para que la imagen desaparezca.",
         beforeAlt:
           "Un archivo de prueba en Zed con la imagen de una tienda de lámparas debajo de la línea que falló. El botón Buy now aparece en el lado esperado y falta en el lado real.",
         alt: "La misma prueba solo con los píxeles cambiados. La forma del botón Buy now que falta destaca en rojo.",
+        clipNote: "El vídeo está acelerado.",
       },
       "ghostty-tag-agent": {
         requires:
@@ -388,6 +389,7 @@ const esES = {
         beforeAlt:
           "El terminal indica que el puerto 3000 está reservado. Claude ha escrito PORT=3001 npm run dev en la línea de comandos, con una breve explicación debajo.",
         alt: "Tras pedir un cambio, se ha ejecutado PORT=3002 npm run dev y el servidor está listo en el puerto 3002.",
+        clipNote: "La escritura y la espera están aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Vuelve a la última pestaña activa del terminal",
@@ -1235,7 +1237,7 @@ const esES = {
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
       filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      lightcraft: "Edita fotos y ajusta luz y color.",
       pdfcraft: "Lee, organiza y protege PDF.",
       effectcraft: "Crea gráficos animados y efectos visuales.",
       designcraft: "Maqueta páginas para impresión.",

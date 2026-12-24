@@ -361,13 +361,14 @@ const koKR = {
       },
       "zed-test-screenshot": {
         requires:
-          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다.",
+          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다. 로그인 정보와 AI 키는 암호화되지 않은 상태로 저장됩니다. Zed의 소스 코드로 빌드했으며 Zed와 제휴 관계가 없습니다.",
         task: "스크린샷 테스트가 찾은 변화 보기",
         workflow:
           "Playwright와 저장된 기준 스크린샷이 있는 프로젝트에서 테스트 옆의 삼각형을 클릭하세요. 페이지가 바뀌었다면 실패한 줄 아래에 그림이 나타납니다. 드래그해서 비교하거나 바뀐 픽셀만 표시하세요. 페이지를 고치고 테스트를 다시 실행하면 그림이 사라집니다.",
         beforeAlt:
           "Zed의 테스트 파일에서 실패한 줄 아래에 조명 가게 그림이 보입니다. 예상 쪽에는 Buy now 버튼이 있고 실제 쪽에는 없습니다.",
         alt: "같은 테스트에서 바뀐 픽셀만 표시했습니다. 사라진 Buy now 버튼의 모양이 빨간색으로 두드러집니다.",
+        clipNote: "영상은 빠르게 재생됩니다.",
       },
       "ghostty-tag-agent": {
         requires:
@@ -378,6 +379,7 @@ const koKR = {
         beforeAlt:
           "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
         alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
+        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -1206,7 +1208,7 @@ const koKR = {
       photocraft: "사진과 마스크, PSD 레이어 편집.",
       vectorcraft: "벡터 그리기와 경로 조정.",
       filmcraft: "영상 편집과 색상 및 음향 조정.",
-      lightcraft: "RAW 사진 현상과 빛 및 색상 조정.",
+      lightcraft: "사진 현상과 빛 및 색상 조정.",
       pdfcraft: "PDF 읽기, 정리 및 보호.",
       effectcraft: "모션 그래픽과 시각 효과 제작.",
       designcraft: "인쇄용 페이지 구성.",

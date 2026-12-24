@@ -362,13 +362,14 @@ const jaJP = {
       },
       "zed-test-screenshot": {
         requires:
-          "Appleシリコン搭載Mac専用です。AppleのCommand Line Tools、Rust、CMake、Node.js 22.18以降と、16 GBの空き容量が必要です。初回のインストールには20分ほどかかることがあります。",
+          "Appleシリコン搭載Mac専用です。AppleのCommand Line Tools、Rust、CMake、Node.js 22.18以降と、16 GBの空き容量が必要です。初回のインストールには20分ほどかかることがあります。サインイン情報とAIキーは暗号化されずに保存されます。Zedのソースコードからビルドしたもので、Zedとは提携していません。",
         task: "スクリーンショットテストが見つけた変化を見る",
         workflow:
           "Playwright と保存済みの基準スクリーンショットがあるプロジェクトで、テストの横の三角をクリックします。ページが変わっていると、失敗した行の下に画像が表示されます。ドラッグして比較するか、変わったピクセルだけを表示します。ページを直してテストをもう一度実行すると、画像は消えます。",
         beforeAlt:
           "Zed のテストファイルで、失敗した行の下に照明ショップの画像が表示されています。期待される側には Buy now ボタンがあり、実際の側にはありません。",
         alt: "同じテストで、変わったピクセルだけを表示しています。消えた Buy now ボタンの形が赤く目立ちます。",
+        clipNote: "動画は早送りしています。",
       },
       "ghostty-tag-agent": {
         requires:
@@ -379,6 +380,7 @@ const jaJP = {
         beforeAlt:
           "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
         alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+        clipNote: "入力と待ち時間は早送りしています。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -1212,7 +1214,7 @@ const jaJP = {
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
       filmcraft: "動画を編集して色と音を調整。",
-      lightcraft: "RAW写真を現像して光と色を調整。",
+      lightcraft: "写真を現像して光と色を調整。",
       pdfcraft: "PDFの閲覧、整理、保護。",
       effectcraft: "モーショングラフィックスと映像効果を制作。",
       designcraft: "印刷用ページをレイアウト。",

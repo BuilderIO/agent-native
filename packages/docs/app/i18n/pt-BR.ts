@@ -370,13 +370,14 @@ const ptBR = {
       },
       "zed-test-screenshot": {
         requires:
-          "Somente para Mac com chip da Apple. Requer as Command Line Tools da Apple, Rust, CMake, Node.js 22.18 ou mais recente e 16 GB livres. A primeira instalação pode levar 20 minutos.",
+          "Somente para Mac com chip da Apple. Requer as Command Line Tools da Apple, Rust, CMake, Node.js 22.18 ou mais recente e 16 GB livres. A primeira instalação pode levar 20 minutos. Os logins e as chaves de IA são salvos sem criptografia. Feito a partir do código-fonte do Zed. Sem vínculo com o Zed.",
         task: "Ver o que um teste de captura encontrou",
         workflow:
           "Em um projeto com Playwright e capturas de referência salvas, clique no triângulo ao lado de um teste. Se a página mudou, a imagem aparece abaixo da linha que falhou. Arraste sobre ela para comparar ou mostre só os pixels alterados. Corrija a página e rode o teste de novo para a imagem sumir.",
         beforeAlt:
-          "Um arquivo de teste no Zed com a imagem de uma loja de luminárias abaixo da linha que falhou. O botão Buy now aparece no lado esperado e falta no lado atual.",
+          "Um arquivo de teste no Zed com a imagem de uma loja de luminárias abaixo da linha que falhou. O botão Buy now aparece no lado esperado e falta no lado obtido.",
         alt: "O mesmo teste só com os pixels alterados. A forma do botão Buy now que falta se destaca em vermelho.",
+        clipNote: "O vídeo está acelerado.",
       },
       "ghostty-tag-agent": {
         requires:
@@ -387,6 +388,7 @@ const ptBR = {
         beforeAlt:
           "O terminal mostra que a porta 3000 está reservada. O Claude colocou PORT=3001 npm run dev na linha de comando, com uma breve explicação abaixo.",
         alt: "Depois de um pedido de mudança, PORT=3002 npm run dev foi executado e o servidor está pronto na porta 3002.",
+        clipNote: "A digitação e a espera estão aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Volte para a última guia ativa do terminal",
@@ -1230,7 +1232,7 @@ const ptBR = {
       photocraft: "Edite fotos, máscaras e camadas PSD.",
       vectorcraft: "Desenhe vetores e ajuste caminhos.",
       filmcraft: "Edite vídeos, cores e áudio.",
-      lightcraft: "Revele fotos RAW e ajuste luz e cor.",
+      lightcraft: "Edite fotos e ajuste luz e cor.",
       pdfcraft: "Leia, organize e proteja PDFs.",
       effectcraft: "Crie animações e efeitos visuais.",
       designcraft: "Diagrame páginas para impressão.",

@@ -1,0 +1,35 @@
+name: Temporary Zed screenshot mod tests
+
+on:
+  push:
+    branches: [steve8708/tmp-zed-shot]
+    paths:
+      - .github/workflows/tmp-zed-shot-tests.yml
+      - mods/zed/zed-test-screenshot/changes.patch
+      - packages/mods/src/native.ts
+      - packages/mods/tests/mods.test.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-zed-shot-tests
+  cancel-in-progress: true
+
+jobs:
+  cli:
+    if: github.repository == 'BuilderIO/agent-native' && github.ref == 'refs/heads/steve8708/tmp-zed-shot'
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Install
+        run: |
+          npm install --global pnpm@10.29.1
+          pnpm install --frozen-lockfile --ignore-scripts --filter @agent-native/mod --filter an-mod
+      - name: Test an-mod on a Mac
+        run: |
+          pnpm --filter @agent-native/mod build
+          pnpm --filter @agent-native/mod test

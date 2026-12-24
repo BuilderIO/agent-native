@@ -62,7 +62,7 @@ index 018c8f71265ff5c9e93f23b97dcf8b789976b115..b8b20c4a77ad6adcfc6697d53f7bdf9a
                              indent_guide_padding: indent_guides
                                  .as_ref()
 diff --git a/crates/editor/src/runnables.rs b/crates/editor/src/runnables.rs
-index 6b4da50e3b825b15baee818219b707d26fa9e757..277259b2d52763fbf60f618d935a212e3e633b7f 100644
+index 6b4da50e3b825b15baee818219b707d26fa9e757..616781cebbad6942f9e9197496556a5fc90c8548 100644
 --- a/crates/editor/src/runnables.rs
 +++ b/crates/editor/src/runnables.rs
 @@ -1,3 +1,5 @@
@@ -96,18 +96,19 @@ index 6b4da50e3b825b15baee818219b707d26fa9e757..277259b2d52763fbf60f618d935a212e
                  .update(cx, |editor, cx| {
                      editor.set_runnable_task_status(
                          buffer_id,
-@@ -382,8 +386,9 @@ impl Editor {
+@@ -382,8 +386,10 @@ impl Editor {
                          RunnableTaskStatus::Running,
                          cx,
                      );
 +                    editor.begin_screenshot(&mut resolved_task, buffer_id, buffer_row, cx)
                  })
 -                .ok();
-+                .ok()?;
++                .ok()
++                .flatten();
              workspace
                  .update_in(cx, |workspace, window, cx| {
                      workspace.schedule_resolved_task_with_completion(
-@@ -393,10 +398,11 @@ impl Editor {
+@@ -393,10 +399,11 @@ impl Editor {
                          move |result, cx| {
                              editor
                                  .update(cx, |editor, cx| {
@@ -123,10 +124,10 @@ index 6b4da50e3b825b15baee818219b707d26fa9e757..277259b2d52763fbf60f618d935a212e
                                  })
 diff --git a/crates/editor/src/runnables/screenshot.rs b/crates/editor/src/runnables/screenshot.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca384c7fda
+index 0000000000000000000000000000000000000000..c2b08898b0f15dd57058171fdf9de29a298f2b3c
 --- /dev/null
 +++ b/crates/editor/src/runnables/screenshot.rs
-@@ -0,0 +1,618 @@
+@@ -0,0 +1,613 @@
 +mod report;
 +
 +use super::RunnableTaskStatus;
@@ -134,7 +135,6 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +    Editor,
 +    display_map::{BlockContext, BlockPlacement, BlockProperties, BlockStyle, CustomBlockId},
 +};
-+use clock::Global;
 +use gpui::{
 +    AccessibleAction, AnyElement, AppContext as _, Context, DragMoveEvent, Empty, Entity,
 +    MouseButton, Pixels, RenderImage, Role, WeakEntity, img,
@@ -162,7 +162,6 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +    token: u64,
 +    report: PathBuf,
 +    file: PathBuf,
-+    version: Global,
 +    end_row: u32,
 +}
 +
@@ -212,7 +211,6 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +            return None;
 +        }
 +        let end_row = buffer.snapshot().offset_to_point(end).row;
-+        let version = buffer.version().clone();
 +        let token = OsRng.try_next_u64().ok()?;
 +        let report = std::env::temp_dir().join(format!("zed-playwright-{token:016x}.json"));
 +        spawn
@@ -224,7 +222,6 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +            token,
 +            report,
 +            file,
-+            version,
 +            end_row,
 +        })
 +    }
@@ -271,7 +268,6 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +                    };
 +                    let buffer = buffer.read(cx);
 +                    if buffer.remote_id() != id
-+                        || buffer.version().changed_since(&run.version)
 +                        || buffer.is_dirty()
 +                        || buffer
 +                            .file()
@@ -747,14 +743,14 @@ index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca
 +}
 diff --git a/crates/editor/src/runnables/screenshot/report.rs b/crates/editor/src/runnables/screenshot/report.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f4556d715
+index 0000000000000000000000000000000000000000..63bb12b99e846100e44ef656efa2dfdb52d3d643
 --- /dev/null
 +++ b/crates/editor/src/runnables/screenshot/report.rs
-@@ -0,0 +1,291 @@
+@@ -0,0 +1,338 @@
 +use gpui::{Image, ImageFormat, RenderImage, SvgRenderer};
 +use serde_json::Value;
 +use std::sync::Arc;
-+use std::{fs, io::Read, path::Path};
++use std::{fs, io::Read, path::Path, time::Duration};
 +
 +pub(super) struct Comparison {
 +    pub row: u32,
@@ -843,6 +839,16 @@ index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f
 +    if !file.starts_with(&root) {
 +        return None;
 +    }
++    // Saving may format the file first, so only a save after the start counts as an edit.
++    let duration = Duration::try_from_secs_f64(json["stats"]["duration"].as_f64()? / 1000.).ok()?;
++    let started = fs::metadata(report)
++        .ok()?
++        .modified()
++        .ok()?
++        .checked_sub(duration)?;
++    if fs::metadata(&file).ok()?.modified().ok()? > started {
++        return None;
++    }
 +    let mut found = None;
 +    find_spec(
 +        json["suites"].as_array()?,
@@ -908,7 +914,11 @@ index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f
 +    if stem != actual_stem || stem != diff_stem || actual.parent()? != diff.parent()? {
 +        return None;
 +    }
-+    let expected = attachment_bytes(expected, &root)?;
++    // `snapshotPathTemplate` starts at the config file, which can be above the tests.
++    let expected = attachment_bytes(expected, &root).or_else(|| {
++        let folder = Path::new(config["configFile"].as_str()?).parent()?;
++        attachment_bytes(expected, &folder.canonicalize().ok()?)
++    })?;
 +    let actual = attachment_bytes(actual, &output)?;
 +    let diff = attachment_bytes(diff, &output)?;
 +    let mut comparison = Comparison {
@@ -994,6 +1004,7 @@ index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f
 +            }]
 +        });
 +        let mut document = json!({
++            "stats":{"duration":0.0},
 +            "config":{"rootDir":dir,"projects":[{"id":"chrome","name":"chrome","outputDir":dir}]},
 +            "suites":[{"specs":[],"suites":[{"specs":[{"file":"shop.spec.ts","line":1,
 +            "tests":[{"status":"expected","projectId":"webkit"},test]}]}]}]
@@ -1017,6 +1028,38 @@ index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f
 +            fs::write(&path, TEST_PNG).expect("restore image");
 +        }
 +        let tests = "/suites/0/suites/0/specs/0/tests";
++        // Reference screenshots beside the config file, above the test folder.
++        let above = dir.join("__screenshots__");
++        fs::create_dir_all(&above).expect("screenshot folder");
++        fs::create_dir_all(dir.join("tests")).expect("test folder");
++        let nested = dir.join("tests/shop.spec.ts");
++        fs::copy(&file, &nested).expect("nested spec");
++        fs::write(above.join("shop.png"), TEST_PNG).expect("reference");
++        let mut layout = document.clone();
++        for (path, value) in [
++            ("/config/rootDir", json!(dir.join("tests"))),
++            (
++                format!("{tests}/1/results/1/errorLocation/file").as_str(),
++                json!(nested),
++            ),
++            (
++                format!("{tests}/1/results/1/attachments/0/path").as_str(),
++                json!(above.join("shop.png")),
++            ),
++        ] {
++            *layout.pointer_mut(path).expect("fixture") = value;
++        }
++        let read_nested = |document: &Value| {
++            fs::write(&report, document.to_string()).expect("report");
++            load(&report, &nested, 0, SvgRenderer::new(Arc::new(())))
++        };
++        assert!(read_nested(&layout).is_none());
++        layout["config"]["configFile"] = json!(dir.join("playwright.config.ts"));
++        assert!(read_nested(&layout).expect("layout").pictures.is_some());
++        // The file was saved while the test ran.
++        document["stats"]["duration"] = json!(60_000.0);
++        assert!(read(&document).is_none());
++        document["stats"]["duration"] = json!(0.0);
 +        for (path, replacement) in [
 +            ("/1/status", json!("flaky")),
 +            ("/1/results/1/status", json!("passed")),

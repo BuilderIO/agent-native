@@ -375,13 +375,14 @@ const frFR = {
       },
       "zed-test-screenshot": {
         requires:
-          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes.",
+          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes. Les connexions et les clés d’IA sont enregistrées sans chiffrement. Compilé à partir du code source de Zed. Sans lien avec Zed.",
         task: "Voir ce qu’un test de capture a détecté",
         workflow:
           "Dans un projet avec Playwright et des captures de référence enregistrées, cliquez sur le triangle à côté d’un test. Si la page a changé, l’image apparaît sous la ligne en échec. Faites glisser le séparateur pour comparer ou affichez seulement les pixels modifiés. Corrigez la page et relancez le test pour que l’image disparaisse.",
         beforeAlt:
           "Un fichier de test dans Zed avec l’image d’une boutique de lampes sous la ligne en échec. Le bouton Buy now est visible du côté attendu et manque du côté obtenu.",
         alt: "Le même test avec seulement les pixels modifiés. La forme du bouton Buy now manquant ressort en rouge.",
+        clipNote: "La vidéo est accélérée.",
       },
       "ghostty-tag-agent": {
         requires:
@@ -392,6 +393,7 @@ const frFR = {
         beforeAlt:
           "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
         alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
+        clipNote: "La saisie et l’attente sont accélérées.",
       },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",
@@ -1245,7 +1247,7 @@ const frFR = {
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
       filmcraft: "Montez des vidéos et réglez couleurs et son.",
-      lightcraft: "Développez vos photos RAW et ajustez la lumière.",
+      lightcraft: "Retouchez vos photos et ajustez la lumière.",
       pdfcraft: "Lisez, classez et protégez vos PDF.",
       effectcraft: "Créez des animations et des effets visuels.",
       designcraft: "Composez des pages pour l’impression.",

@@ -2,15 +2,15 @@ import AVFoundation
 import AppKit
 import ScreenCaptureKit
 
-// ui <pid> <executable> <script>. Works on one My Zed only, on a disposable GitHub Mac. One command per line.
+// ui <pid> <executable> <script>. Works on one My Editor only, on a disposable GitHub Mac. One command per line.
 // Points count from the window's top left. Any surprise ends the run.
 let args = CommandLine.arguments
 let pid = args.count == 4 ? Int32(args[1]) ?? 0 : 0
 func fail(_ reason: String) -> Never { print("ui:", reason); exit(1) }
 guard ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true",
-      let app = NSRunningApplication(processIdentifier: pid), app.bundleIdentifier == "com.agentnative.myzed",
+      let app = NSRunningApplication(processIdentifier: pid), app.bundleIdentifier == "com.agentnative.myeditor",
       app.executableURL?.resolvingSymlinksInPath().path == URL(fileURLWithPath: args[2]).resolvingSymlinksInPath().path
-else { fail("not My Zed") }
+else { fail("not My Editor") }
 
 func spin(_ s: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: s)) }
 func list() -> [[String: Any]] {
@@ -26,8 +26,8 @@ func calm() {
     for w in list() where system.contains(w[kCGWindowOwnerName as String] as? String ?? "") && frame(w).width >= 100 && frame(w).height >= 60 {
         fail("macOS asks something: \(w[kCGWindowOwnerName as String] ?? "")")
     }
-    guard !app.isTerminated else { fail("My Zed ended") }
-    // The Open panel belongs to a helper, but My Zed stays the active app.
+    guard !app.isTerminated else { fail("My Editor ended") }
+    // The Open panel belongs to a helper, but My Editor stays the active app.
     guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else { fail("not in front") }
 }
 let codes: [Character: CGKeyCode] = [
@@ -35,7 +35,7 @@ let codes: [Character: CGKeyCode] = [
     "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23, "9": 25, "7": 26, "-": 27, "8": 28, "0": 29, "o": 31, "u": 32, "i": 34, "p": 35, "l": 37,
     "j": 38, "k": 40, ",": 43, "/": 44, "n": 45, "m": 46, ".": 47, " ": 49, "_": 27, ":": 41,
 ]
-let names: [String: CGKeyCode] = ["return": 36, "tab": 48, "escape": 53, "down": 125, "up": 126]
+let names: [String: CGKeyCode] = ["return": 36, "tab": 48, "escape": 53, "down": 125, "up": 126, "right": 124]
 func press(_ code: CGKeyCode, _ flags: CGEventFlags, _ text: String? = nil) {
     calm()
     for down in [true, false] {
@@ -72,7 +72,7 @@ func glide(_ to: CGPoint, _ seconds: Double, _ type: CGEventType = .mouseMoved) 
         let from = at, steps = max(1, Int((seconds * 30).rounded()))
         for i in 1...steps {
             tick()
-            let k = type == .leftMouseDragged ? even(Double(i) / Double(steps)) : ease(Double(i) / Double(steps))
+            let k = even(Double(i) / Double(steps))
             at = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
             mouse(type, at)
         }
@@ -101,7 +101,7 @@ func capture(_ path: String) -> NSBitmapImageRep {
     guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let image = NSBitmapImageRep(data: data) else { fail("no picture") }
     return image
 }
-/// How much of the window shows the shop's cream background, in thousandths. Nothing else in My Zed has this colour.
+/// How much of the window shows the shop's cream background, in thousandths. Nothing else in My Editor has this colour.
 func cream() -> Int {
     let image = capture(NSTemporaryDirectory() + "cream.png")
     var hits = 0, all = 0
@@ -207,11 +207,15 @@ for line in script.split(separator: "\n").map(String.init) {
     let p = rest.split(separator: " ").map(String.init)
     switch w[0] {
     case "front":
-        for _ in 0..<600 where window() == nil { if app.isTerminated { fail("My Zed ended") }; spin(0.1) }
+        for _ in 0..<600 where window() == nil { if app.isTerminated { fail("My Editor ended") }; spin(0.1) }
         guard window() != nil else { fail("no window") }
         app.activate(options: [.activateAllWindows])
         for _ in 0..<100 where NSWorkspace.shared.frontmostApplication?.processIdentifier != pid { spin(0.1) }
         calm()
+    case "active": // Someone else brings it to the front.
+        for _ in 0..<100 where NSWorkspace.shared.frontmostApplication?.processIdentifier != pid { spin(0.1) }
+        calm()
+        print("active")
     case "windows":
         print("screen", NSScreen.main?.frame ?? .zero, NSScreen.main?.backingScaleFactor ?? 0)
         for x in list() where frame(x).width > 60 { print(x[kCGWindowOwnerName as String] ?? "", x[kCGWindowLayer as String] ?? "", frame(x)) }

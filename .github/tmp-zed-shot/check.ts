@@ -6,6 +6,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -76,7 +77,7 @@ const size = (path: string) =>
       )
     : 0;
 
-// Files of a Zed that the person already has. My Zed must not use or change them.
+// Files of a Zed that the person already has. My Editor must not use or change them.
 const personal = [
   ".config/zed/settings.json",
   "Library/Application Support/Zed/db/marker",
@@ -85,7 +86,7 @@ const personalText = '{ "theme": "One Light", "ui_font_size": 40 }\n';
 const keychain = () =>
   (
     run(home, "/usr/bin/security", "dump-keychain").match(
-      /zed|agentnative/gi,
+      /zed|agentnative|my.?editor/gi,
     ) ?? []
   ).length;
 
@@ -95,6 +96,12 @@ interface Opened {
   commit: string;
   launch: string[];
 }
+const profile = join(root, ".git/agent-native/zed");
+const copies = () =>
+  run(home, "/bin/ps", "-axww", "-o", "pid=,command=")
+    .split("\n")
+    .filter((l) => l.includes(profile + "/built/") && !l.includes("--crash-handler"))
+    .map((l) => Number.parseInt(l));
 const saved = join(tmp, "opened.json");
 const open = (line: string) => {
   const r = type(line);
@@ -186,6 +193,12 @@ const phases: Record<string, () => void> = {
       folderMB: size(root),
       appMB: size(dirname(dirname(dirname(app.launch[0]!)))),
       cargoMB: size(join(home, ".cargo")),
+      registryMB:
+        size(join(home, ".cargo/registry")) + size(join(home, ".cargo/git")),
+      rustMB: size(
+        join(home, ".rustup/toolchains/1.100.0-aarch64-apple-darwin"),
+      ),
+      toolchains: readdirSync(join(home, ".rustup/toolchains")),
       rustup: run(app.cwd, "rustup", "toolchain", "list").trim().split("\n"),
       rustc: run(app.cwd, "rustc", "--version").trim(),
       cmake: run(home, "cmake", "--version").split("\n")[0],
@@ -208,7 +221,46 @@ const phases: Record<string, () => void> = {
     );
   },
   first() {
+    assert.deepEqual(JSON.parse(readFileSync(settings, "utf8")), {
+      telemetry: { diagnostics: false, metrics: false },
+    });
     ui("first", "front", "wait 6000", "windows", "shot @01-first.png", "quit");
+    // From Finder or the Dock it gets no arguments.
+    const app = JSON.parse(readFileSync(saved, "utf8")) as Opened;
+    run(home, "/usr/bin/open", dirname(dirname(dirname(app.launch[0]!))));
+    let pids: number[] = [];
+    for (let i = 0; i < 40 && !pids.length; i++) {
+      run(home, "/bin/sleep", "0.5");
+      pids = copies();
+    }
+    assert.equal(pids.length, 1);
+    writeFileSync(saved, JSON.stringify({ ...app, pid: pids[0] }));
+    ui("dock", "front", "wait 6000", "shot @01-dock.png", "quit");
+    assert(!existsSync(join(home, "Library/Application Support/My-Editor")));
+    note({ firstSettings: "telemetry off", dock: "own data folder" });
+  },
+  interrupt() {
+    // A separate Mac: Control-C in the middle of the build, then a personal Cargo target.
+    const line = command(/zed zed-test-screenshot$/);
+    const target = join(profile, "target");
+    const code = execFileSync(
+      process.execPath,
+      [resolve(".github/tmp-zed-shot/interrupt.ts"), line, target, "700"],
+      { cwd: home, env: env(), encoding: "utf8" },
+    );
+    console.log(code);
+    assert.match(code, /exit 130/);
+    assert(!existsSync(target));
+    writeFileSync(
+      join(home, ".cargo/config.toml"),
+      '[build]\ntarget = "wasm32-wasip2"\n',
+    );
+    const app = open(line);
+    assert(!existsSync(target));
+    note({
+      controlC: "exit 130, build files gone",
+      secondInstall: app.seconds,
+    });
   },
   project() {
     // A normal project: the page is right, its reference screenshot is saved, then a change hides the button.
@@ -230,7 +282,10 @@ const phases: Record<string, () => void> = {
     writeFileSync(join(demo, ".zed/tasks.json"), task);
   },
   open() {
-    writeFileSync(settings, '{ "theme": "One Dark", "enable_language_server": false, "cursor_blink": false }\n');
+    writeFileSync(
+      settings,
+      '{ "telemetry": { "diagnostics": false, "metrics": false }, "theme": "One Dark", "enable_language_server": false, "cursor_blink": false }\n',
+    );
     const before = statSync(
       JSON.parse(readFileSync(saved, "utf8")).launch[0],
     ).mtimeMs;
@@ -274,6 +329,14 @@ const phases: Record<string, () => void> = {
       "wait 4000",
       "shot @05-spec.png",
     );
+    // The same command again, while another app is in front.
+    run(home, "/usr/bin/open", "-a", "Finder");
+    run(home, "/bin/sleep", "2");
+    const again = type(command(/open zed$/));
+    assert.equal(again.status, 0);
+    ui("again", "active", "wait 1000", "shot @05-again.png");
+    assert.deepEqual(copies(), [app.pid]);
+    note({ secondOpen: "one copy, in front" });
   },
   fail() {
     ui(
@@ -318,6 +381,58 @@ const phases: Record<string, () => void> = {
       "quit",
     );
   },
+  layout() {
+    // The folders from Playwright's documentation: tests in one, reference screenshots in another.
+    const page = join(demo, "shop.html");
+    const right = readFileSync(page, "utf8");
+    const config = join(demo, "playwright.config.ts");
+    const spec = join(demo, "tests/lamp.spec.ts");
+    mkdirSync(dirname(spec));
+    renameSync(join(demo, "shop.spec.ts"), spec);
+    const text = readFileSync(config, "utf8").replace(
+      "defineConfig({",
+      "defineConfig({\n  testDir: './tests',\n  snapshotPathTemplate: '__screenshots__/{testFilePath}/{arg}{ext}',",
+    );
+    writeFileSync(config, text);
+    execFileSync("/bin/zsh", ["-c", "npx playwright test --update-snapshots"], {
+      cwd: demo,
+      env: env(),
+      stdio: "inherit",
+    });
+    assert(existsSync(join(demo, "__screenshots__/lamp.spec.ts/halo.png")));
+    writeFileSync(
+      page,
+      readFileSync(resolve(".github/tmp-zed-shot/demo/shop.html")),
+    );
+    assert.notEqual(readFileSync(page, "utf8"), right);
+    const before = readFileSync(spec, "utf8");
+    open(command(/open zed$/));
+    ui(
+      "layout",
+      "front",
+      "wait 6000",
+      "shot @21-restored.png",
+      "key cmd p",
+      "wait 1200",
+      "type lamp.spec",
+      "wait 1500",
+      "key return",
+      "wait 4000",
+      // Spaces at the end of a line go away when the task saves the file.
+      "key cmd right",
+      "type   ",
+      "wait 500",
+      "shot @22-edited.png",
+      `click ${click.run}`,
+      "until shown 60",
+      "move 700 700 200",
+      "wait 1500",
+      "shot @23-layout.png",
+      "quit",
+    );
+    assert.equal(readFileSync(spec, "utf8"), before);
+    note({ layout: "testDir and snapshotPathTemplate, saved at the start" });
+  },
   after() {
     for (const file of personal)
       assert.equal(readFileSync(file, "utf8"), personalText);
@@ -338,6 +453,10 @@ const phases: Record<string, () => void> = {
       "4",
       "-iname",
       "*zed*",
+      "-prune",
+      "-o",
+      "-iname",
+      "My-Editor*",
       "-prune",
     )
       .trim()
