@@ -86,6 +86,16 @@ it.each(reviews)(
       expect(hero).toContain('decoding="async"');
     }
     expect(shown).toContain(review.headline);
+    if (review.clip) {
+      const part = shown.split('id="interface"')[1]?.split("</section>")[0];
+      expect(part).toContain(review.clip.caption);
+      expect(part).toContain(`src="${review.clip.poster}"`);
+      const { markdown } =
+        buildReviewPages(guideScore, siteUrl).find(
+          ({ path }) => path === review.path,
+        ) ?? {};
+      expect(markdown).toContain(review.clip.caption);
+    }
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
     expect(intro).not.toContain("**");

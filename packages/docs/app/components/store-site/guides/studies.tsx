@@ -42,7 +42,7 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
   );
 }
 
-function ClipFigure({ clip }: { clip: StudyClip }) {
+export function ClipFigure({ clip }: { clip: StudyClip }) {
   return (
     <figure className="m-0 mt-2 grid w-full max-w-3xl min-w-0 gap-2">
       <div className="rounded-lg">

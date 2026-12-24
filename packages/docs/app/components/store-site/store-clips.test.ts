@@ -27,10 +27,12 @@ it("finds the file behind every Store clip", () => {
       const clip = appClip(app);
       return clip ? [clip.src, clip.poster] : [];
     }),
-    ...reviews.flatMap(reviewSections).flatMap((study) => {
-      const clip = "clip" in study ? study.clip : undefined;
-      return clip ? [clip.src, clip.poster] : [];
-    }),
+    ...reviews
+      .flatMap((review) => [review, ...reviewSections(review)])
+      .flatMap((part) => {
+        const clip = "clip" in part ? part.clip : undefined;
+        return clip ? [clip.src, clip.poster] : [];
+      }),
   ];
   expect(missingFiles(files)).toEqual([]);
 });

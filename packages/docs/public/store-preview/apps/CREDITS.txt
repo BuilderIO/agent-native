@@ -23,6 +23,13 @@ Clip in the PhotoCraft review, recorded by us on Dec 23, 2026. The poster is the
   Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634320/
 
+Clip in the LightCraft review, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
+  /store-preview/guides/lightroom/lightcraft-grid-clip.mp4, lightcraft-grid-clip.webp
+  Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
+  https://www.loc.gov/item/2011634320/
+  https://www.loc.gov/item/2013632217/
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
 The unmodified app-icon SVG identifies OpenPencil and is generated from assets/brand/mark.svg at commit c67206c77864d0c4cf45d5852e217cc20943f676:

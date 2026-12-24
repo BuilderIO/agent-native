@@ -83,7 +83,7 @@ export function galleryMarkdown(
   return Array.from(entries.values());
 }
 
-const clipMarkdown = ({ caption, src }: StudyClip) =>
+export const clipMarkdown = ({ caption, src }: StudyClip) =>
   link(caption, src) + creditText(src.split("?")[0] ?? src);
 
 export function studyMarkdown(study: Study | StoryStudy) {

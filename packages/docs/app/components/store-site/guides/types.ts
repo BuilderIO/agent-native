@@ -16,7 +16,7 @@ export type GuideImage = {
   height?: number;
 };
 
-/** A silent loop under a study's pictures. File its credit under the MP4. */
+/** A silent loop under a section's pictures. File its credit under the MP4. */
 export type StudyClip = {
   src: string;
   /** The clip's own first frame. */
@@ -182,6 +182,8 @@ export type AppGuide = {
   /** The full app window. Leave out when there’s no picture we may show. */
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Shown under the close-ups. */
+  clip?: StudyClip;
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;
   /** Matched pictures made for this review: the app’s, then the original’s. */
