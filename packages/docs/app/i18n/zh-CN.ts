@@ -334,6 +334,7 @@ const zhCN = {
         beforeAlt:
           "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
         alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
+        clipNote: "输入和等待过程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
@@ -1084,7 +1085,7 @@ const zhCN = {
       photocraft: "编辑照片、蒙版和 PSD 图层。",
       vectorcraft: "绘制矢量图并调整路径。",
       filmcraft: "剪辑视频并调整颜色和声音。",
-      lightcraft: "处理 RAW 照片并调整光线和颜色。",
+      lightcraft: "处理照片并调整光线和颜色。",
       pdfcraft: "阅读、整理和保护 PDF。",
       effectcraft: "制作动态图形和视觉特效。",
       designcraft: "为印刷出版排版。",

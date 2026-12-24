@@ -378,6 +378,7 @@ const esES = {
         beforeAlt:
           "El terminal indica que el puerto 3000 está reservado. Claude ha escrito PORT=3001 npm run dev en la línea de comandos, con una breve explicación debajo.",
         alt: "Tras pedir un cambio, se ha ejecutado PORT=3002 npm run dev y el servidor está listo en el puerto 3002.",
+        clipNote: "La escritura y la espera están aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Vuelve a la última pestaña activa del terminal",
@@ -1222,7 +1223,7 @@ const esES = {
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
       filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      lightcraft: "Edita fotos y ajusta luz y color.",
       pdfcraft: "Lee, organiza y protege PDF.",
       effectcraft: "Crea gráficos animados y efectos visuales.",
       designcraft: "Maqueta páginas para impresión.",

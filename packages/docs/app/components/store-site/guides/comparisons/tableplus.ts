@@ -9,6 +9,17 @@ export const tableplus: GuideData = {
     apps: ["TablePlus", "DBeaver", "DbGate"],
     rows: [
       {
+        id: "browse-tables",
+        name: "Browse and filter table data",
+        values: ["verified", "verified", "verified"],
+        note: "In TablePlus, DBeaver and DbGate, you can open a table, move through its rows, and sort and filter them without writing SQL. Free TablePlus allows two advanced filters at a time.",
+        sources: [
+          "https://tableplus.com/docs/gui-tools/working-with-table/row",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
+          "https://github.com/dbgate/dbgate/blob/a2b36ee098b586811c89d5dcbe454c44023ee389/packages/web/src/datagrid/DataGridCore.svelte#L2448-L2520",
+        ],
+      },
+      {
         id: "completion",
         name: "Suggestions as you type",
         values: ["verified", "verified", "verified"],

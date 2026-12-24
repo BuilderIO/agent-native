@@ -380,6 +380,7 @@ const deDE = {
         beforeAlt:
           "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
         alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
+        clipNote: "Tippen und Warten sind beschleunigt.",
       },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
@@ -1225,7 +1226,7 @@ const deDE = {
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",
       vectorcraft: "Zeichne Vektoren und passe Pfade an.",
       filmcraft: "Schneide Videos und passe Ton und Farben an.",
-      lightcraft: "Entwickle RAW-Fotos und korrigiere Licht und Farbe.",
+      lightcraft: "Bearbeite Fotos und korrigiere Licht und Farbe.",
       pdfcraft: "Lies, ordne und schütze PDFs.",
       effectcraft: "Erstelle Animationen und visuelle Effekte.",
       designcraft: "Gestalte Druckseiten.",

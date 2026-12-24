@@ -334,6 +334,7 @@ const messages = {
         beforeAlt:
           "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
         alt: "提出修改後，PORT=3002 npm run dev 已執行，伺服器已在連接埠 3002 上就緒。",
+        clipNote: "輸入和等待過程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",
@@ -1098,7 +1099,7 @@ const messages = {
       photocraft: "編輯相片、遮色片和 PSD 圖層。",
       vectorcraft: "繪製向量圖並調整路徑。",
       filmcraft: "剪輯影片並調整顏色和聲音。",
-      lightcraft: "處理 RAW 相片並調整光線和色彩。",
+      lightcraft: "處理相片並調整光線和色彩。",
       pdfcraft: "閱讀、整理和保護 PDF。",
       effectcraft: "製作動態圖形和視覺特效。",
       designcraft: "為印刷出版排版。",

@@ -699,7 +699,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: [
       "Import a whole shoot into one collection",
       "Choose the strongest frames from a series",
-      "Develop RAW photos while preserving the originals",
+      "Develop photos while preserving the originals",
       "Give a series a consistent look",
       "Fine-tune individual photos after applying a look",
     ],

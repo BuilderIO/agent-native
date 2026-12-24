@@ -16,7 +16,7 @@ export const tableplusTrial: Trial = {
   method: "December 24, 2026 · " + tested + " " + method + " " + limits,
   gradeNotes: {
     DBeaver:
-      "DBeaver’s letter comes from our PostgreSQL test against DataGrip. The times here are from MySQL.",
+      "DBeaver’s speed grade comes from our PostgreSQL test against DataGrip. The times next to TablePlus are from MySQL.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/tableplus-dbeaver/README.md",
