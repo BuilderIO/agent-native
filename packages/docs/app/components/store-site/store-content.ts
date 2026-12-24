@@ -1132,14 +1132,18 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
-// Listed here before a Desktop or an-mod release includes them, or while Get waits for a
-// fix. An app ID also holds its mods. Remove an ID to bring Get back.
+// Listed here before a Desktop or an-mod release includes them. An app ID also holds
+// its mods. Remove an ID to bring Get back.
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
   "notecraft",
 ]);
-export const isReleased = (id: string) => !unreleased.has(id);
+// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
+// stay. Remove an ID once a Desktop release installs the fixed version.
+const paused = new Set(["lightcraft"]);
+export const isListed = (id: string) => !unreleased.has(id);
+export const isReleased = (id: string) => isListed(id) && !paused.has(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);
@@ -1154,7 +1158,7 @@ export function canPromote(appId: string) {
 }
 export function eligibleApp(app: App) {
   return (
-    isReleased(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
   );
 }
 
