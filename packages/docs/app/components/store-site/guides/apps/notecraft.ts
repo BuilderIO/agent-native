@@ -157,7 +157,7 @@ export const notecraft: AppGuide = {
     "open-onenote":
       "On a Mac, NoteCraft’s import tool converted all five notebooks. Pen marks sat about two lines too high on both pages we checked in the Mac app.",
     "take-out":
-      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder.",
+      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder. In Agent-Native, clicking File stopped the app in our tests.",
     "ink-to-text":
       "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
     "search-pictures":
