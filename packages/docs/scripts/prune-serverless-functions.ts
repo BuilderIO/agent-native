@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { DOCS_SLUG_REDIRECTS } from "../app/components/docs-slug-redirects.js";
+import { writeNetlifyHeaders } from "../lib/netlify-headers";
 
 const DOCS_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -172,6 +173,8 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
+  // Core runs this script right after it writes `_headers` with its own policy.
+  writeNetlifyHeaders(PUBLISH_DIR);
   main();
 }
 

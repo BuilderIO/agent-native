@@ -8,6 +8,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CHUNK_RECOVERY_BROWSER_CACHE_CONTROL } from "../../core/src/shared/cache-control.js";
 import { CHUNK_RECOVERY_PATH_SUFFIX } from "../../core/src/shared/route-chunk-recovery-bootstrap.js";
 import {
+  applyDocsBrowserCacheControl,
+  DOCS_BROWSER_CACHE_CONTROL,
+} from "../lib/browser-cache";
+import {
   renderNetlifyHeaders,
   writeNetlifyHeaders,
 } from "../lib/netlify-headers";
@@ -303,12 +307,58 @@ describe("Docs SSR cache key wrapper", () => {
     expect(headers.get("netlify-cdn-cache-control")).toBe("no-store");
   });
 
-  it("keeps prerendered public pages on core's default SWR cache policy", () => {
+  it("lets a browser show an old page for two minutes at most", () => {
+    const seconds = Array.from(
+      DOCS_BROWSER_CACHE_CONTROL.matchAll(
+        /(?:max-age|stale-while-revalidate)=(\d+)/g,
+      ),
+      ([, value]) => Number(value),
+    );
+    expect(seconds).toHaveLength(2);
+    expect(seconds.reduce((sum, value) => sum + value)).toBeLessThanOrEqual(
+      120,
+    );
+  });
+
+  it.each(["/apps/", "/docs/getting-started/"])(
+    "shortens only the browser's copy of a rendered page at %s",
+    (pathname) => {
+      const headers = new Headers({
+        ...resolveSsrCacheHeaders({}),
+        "content-type": "text/html; charset=utf-8",
+      });
+      applyCommunityAppSsrCacheHeaders(headers, pathname);
+      const cdn = headers.get("cdn-cache-control");
+      const netlify = headers.get("netlify-cdn-cache-control");
+
+      applyDocsBrowserCacheControl(headers);
+
+      expect(headers.get("cache-control")).toBe(DOCS_BROWSER_CACHE_CONTROL);
+      expect(headers.get("cdn-cache-control")).toBe(cdn);
+      expect(headers.get("netlify-cdn-cache-control")).toBe(netlify);
+    },
+  );
+
+  it.each([
+    CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
+    "no-store",
+    "public, max-age=300, stale-while-revalidate=300, stale-if-error=3600",
+  ])("leaves a browser policy that isn't core's default alone: %s", (value) => {
+    const headers = new Headers({ "cache-control": value });
+    applyDocsBrowserCacheControl(headers);
+    expect(headers.get("cache-control")).toBe(value);
+  });
+
+  // oracle-change: browsers no longer keep prerendered pages for core's week.
+  it("shortens only the browser's copy of prerendered pages", () => {
     const coreHeaders = resolveSsrCacheHeaders({});
     const netlifyHeaders = renderNetlifyHeaders({});
 
     expect(netlifyHeaders).toContain(
-      `Cache-Control: ${coreHeaders["cache-control"]}`,
+      `\n  Cache-Control: ${DOCS_BROWSER_CACHE_CONTROL}\n`,
+    );
+    expect(netlifyHeaders).not.toContain(
+      `\n  Cache-Control: ${coreHeaders["cache-control"]}\n`,
     );
     expect(netlifyHeaders).toContain(
       `CDN-Cache-Control: ${coreHeaders["cdn-cache-control"]}`,
@@ -375,6 +425,9 @@ describe("Docs SSR cache key wrapper", () => {
       const headersPath = path.join(publishDir, "_headers");
       writeFileSync(headersPath, '/*\n  Link: </llms.txt>; rel="llms-txt"\n');
       writeNetlifyHeaders(publishDir, {});
+      expect(readFileSync(headersPath, "utf8")).toContain(
+        `\n  Cache-Control: ${DOCS_BROWSER_CACHE_CONTROL}\n`,
+      );
       writeNetlifyHeaders(publishDir, {
         AGENT_NATIVE_SSR_CACHE: "5m",
       });
