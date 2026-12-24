@@ -1,162 +1,214 @@
 // Git takes a mod out at the first place that looks right. After a person moved or copied
-// code, that place can be in their own code. These checks tell when it isn't certain.
+// code, that can be their own. So a file they edited only changes where a whole block still
+// reads exactly as the mod left it, once. In every other case nothing changes.
 
-type Repo = {
-  indexed(args: string[], input?: string): Promise<string>;
-  tree(): Promise<string>;
+type Repo = { indexed(args: string[], input?: string): Promise<string> };
+type Lines = readonly string[];
+
+/** What one change does to a file: its content before and after, and to which whole blocks. */
+export type FileChange = {
+  path: string;
+  before?: string;
+  after?: string;
+  /** Missing when a change isn't inside clear blocks. Then only the whole file counts. */
+  blocks?: { before: string[]; after: string[] }[];
 };
-
-type Edit = { path: string; lines: readonly string[]; at: number; end: number };
-
-const isWord = (line = "") => /\w/.test(line);
-/** Neither blank nor only a comment. */
-const isCode = (line: string) =>
-  !/^\s*(?:$|\/\/|\/\*(?!.*\*\/\s*\S)|(?:\*|#)(?:\s[^{]*)?$|\*\/|<!--)/.test(
-    line,
-  );
-const indentOf = (line: string) => line.length - line.trimStart().length;
 
 /** The message for a change that was refused because of an uncertain place. */
 export const unclearPlace = (name: string, operation: "remove" | "update") =>
   `It's unclear which lines ${name} added and which are your own, so nothing was changed. Ask in a chat to ${operation} it, or undo your edits around it and try again.`;
 
-async function linesOf(repo: Repo, tree: string, path: string) {
-  const listed = await repo.indexed([
-    "--literal-pathspecs",
-    "ls-tree",
-    tree,
+const plain = (repo: Repo, args: string[]) =>
+  repo.indexed(["--literal-pathspecs", ...args]);
+
+const diff = (repo: Repo, from: string, to: string, how: string, path = ".") =>
+  plain(repo, [
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-renames",
+    ...how.split(" "),
+    from,
+    to,
     "--",
     path,
   ]);
-  const blob = /^\d+ blob (\w+)/.exec(listed)?.[1];
-  return blob
-    ? (await repo.indexed(["cat-file", "blob", blob])).split("\n")
-    : [];
+
+const changedPaths = async (repo: Repo, from: string, to: string) =>
+  (await diff(repo, from, to, "--name-only -z")).split("\0").filter(Boolean);
+
+/** The mode and content ID of a file, or nothing when it doesn't exist. */
+async function fileId(repo: Repo, tree: string, path: string) {
+  const listed = await plain(repo, ["ls-tree", "--full-tree", tree, path]);
+  return listed.split("\t")[0] || undefined;
 }
 
-/** Every place where `to` differs from `from`, as positions in the lines of `to`. */
-async function editsBetween(repo: Repo, from: string, to: string) {
-  const diff = (how: string[], paths: string[] = []) =>
-    repo.indexed([
-      "--literal-pathspecs",
-      "diff",
-      "--no-ext-diff",
-      "--no-textconv",
-      "--no-renames",
-      ...how,
-      from,
-      to,
-      ...paths,
-    ]);
-  const edits: Edit[] = [];
-  // A file that only one side has can't be mistaken for another place.
-  for (const path of (
-    await diff(["--name-only", "--diff-filter=M", "-z"])
-  ).split("\0")) {
-    if (!path) continue;
-    const lines = await linesOf(repo, to, path);
-    for (const [, start, count = "1"] of (
-      await diff(["-U0"], ["--", path])
-    ).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)) {
-      const at = Number(start) - (count === "0" ? 0 : 1);
-      edits.push({ path, lines, at, end: at + Number(count) });
+const textOf = (repo: Repo, id: string) =>
+  repo.indexed(["cat-file", "blob", id.split(" ")[2] ?? ""]);
+
+// Languages where a line that isn't indented starts or ends a block. In others, such as
+// Markdown, HTML and Python, nothing marks the end of one.
+const hasBlocks = /\.(?:[cm]?[jt]sx?|rs|s?css|less|go|swift|kt|java)$/;
+const isOuter = (line: string) => /^\S/.test(line);
+const closes = (line: string) => /^[)\]}]/.test(line);
+const opens = (line: string) => /(?:[([{]|=>)\s*$/.test(line);
+const isImport = (line: string) =>
+  /^(?:import\b.*["'][^"']+["'];?|export (?:\*|\{.*\}).* from ["'][^"']+["'];?|(?:pub(?:\([\w: ]+\))? )?(?:use [^{}]*(?:\{[^{}]*\})?|mod \w+);)$/.test(
+    line,
+  );
+
+/** Where the block that starts at this line ends, if it is a clear one. */
+function blockEnd(lines: Lines, start: number) {
+  const first = lines[start] ?? "";
+  if (!isOuter(first) || closes(first) || !opens(first) || !/\w/.test(first))
+    return;
+  for (let at = start + 1; at < lines.length; at++) {
+    const line = lines[at] ?? "";
+    if (!isOuter(line)) continue;
+    if (!closes(line)) return;
+    if (!opens(line)) return at + 1;
+  }
+  return;
+}
+
+/** The outermost block that holds all of these lines. */
+function blockAround(lines: Lines, at: number, end: number) {
+  let start = at === end ? at - 1 : at;
+  while (start >= 0) {
+    const line = lines[start] ?? "";
+    if (isOuter(line) && !closes(line)) break;
+    start--;
+  }
+  const stop = start < 0 ? undefined : blockEnd(lines, start);
+  if (stop === undefined || end > stop || (at === end && at >= stop)) return;
+  return { start, stop };
+}
+
+/** Lines that mean the same wherever they are: imports, and blocks that are all there. */
+function standsAlone(lines: Lines) {
+  let found = false;
+  for (let at = 0; at < lines.length; ) {
+    const line = lines[at] ?? "";
+    if (!line.trim() || /^(?:\/\/|#\[.*\]$)/.test(line)) at++;
+    else if (line.startsWith("/*")) {
+      const end = lines.findIndex((text, i) => i >= at && text.includes("*/"));
+      if (end < 0) return false;
+      at = end + 1;
+    } else {
+      const end = isImport(line) ? at + 1 : blockEnd(lines, at);
+      if (end === undefined) return false;
+      found = true;
+      at = end;
     }
   }
-  return edits;
+  return found;
 }
 
-/** The lines that open the blocks around an edit, such as its function and class. */
-function blocksAround({ lines, at, end }: Edit) {
-  const inside =
-    lines.slice(at, end).find(isWord) ?? lines.slice(end).find(isWord);
-  if (inside === undefined) return "";
-  let indent = indentOf(inside);
-  let closes = false;
-  const found: string[] = [];
-  for (let i = at - 1; i >= 0 && (indent > 0 || closes); i--) {
-    const line = lines[i] ?? "";
-    if (!isCode(line)) continue;
-    if (closes ? indentOf(line) > indent : indentOf(line) >= indent) continue;
-    indent = indentOf(line);
-    found.push(line.trim());
-    // The end of a signature on several lines. Its name is further up.
-    closes = /^\s*[)\]}]/.test(line);
-    if (closes || isWord(line)) continue;
-    // A bracket alone says nothing. The line that starts the block comes just before it,
-    // and an entry of a list is known by its first line.
-    const previous = lines.slice(0, i).findLast(isCode) ?? "";
-    closes = indentOf(previous) === indent && !/[,;[\]{}]\s*$/.test(previous);
-    if (!closes && indent > 0) found.push(lines[i + 1]?.trim() ?? "");
-  }
-  return found.join("\n");
-}
-
-/** How often these lines follow each other, whatever their indentation. */
-const timesIn = (lines: readonly string[], wanted: readonly string[]) =>
-  lines.filter((_, at) =>
-    wanted.every((line, i) => lines[at + i]?.trim() === line.trim()),
-  ).length;
-
-/** The edit with enough lines to recognize it by, from each side in case the other one changed. */
-function viewsOf({ lines, at, end }: Edit, words: number) {
-  const reach = (from: number, step: 1 | -1, wanted: number) => {
-    let to = from;
-    for (let left = wanted; left > 0; to += step) {
-      const line = lines[step < 0 ? to - 1 : to];
-      if (line === undefined) break;
-      if (isWord(line)) left--;
+/** The whole blocks one change of a file touches. Undefined when some of it isn't in one. */
+function blocksOf(path: string, before: string, after: string, edits: string) {
+  if (!hasBlocks.test(path)) return;
+  const from = before.split("\n");
+  const to = after.split("\n");
+  const ranges: { start: number; stop: number; at: number; end: number }[] = [];
+  for (const [, a, aCount = "1", b, bCount = "1"] of edits.matchAll(
+    /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
+  )) {
+    let start = Number(a) - (aCount === "0" ? 0 : 1);
+    let at = Number(b) - (bCount === "0" ? 0 : 1);
+    let stop = start + Number(aCount);
+    let end = at + Number(bCount);
+    // An import that comes in needs one beside it to find its place by.
+    if (start === stop && start > 0 && isImport(from[start - 1] ?? "")) {
+      start--;
+      at--;
     }
-    return to;
-  };
-  if (at === end)
-    return [lines.slice(reach(at, -1, words / 2), reach(end, 1, words / 2))];
-  const missing = words - lines.slice(at, end).filter(isWord).length;
-  return [
-    lines.slice(reach(at, -1, missing), end),
-    lines.slice(at, reach(end, 1, missing)),
-  ];
+    const alone =
+      standsAlone(from.slice(start, stop)) &&
+      (at === end || standsAlone(to.slice(at, end)));
+    if (!alone) {
+      const block = blockAround(from, start, stop);
+      if (!block) return;
+      at -= start - block.start;
+      end += block.stop - stop;
+      ({ start, stop } = block);
+    }
+    const last = ranges.at(-1);
+    if (last && start < last.stop) {
+      // Another edit in the same block. The later one knows where the block ends now.
+      last.stop = Math.max(last.stop, stop);
+      last.end = end;
+    } else ranges.push({ start, stop, at, end });
+  }
+  return ranges.map(({ start, stop, at, end }) => ({
+    before: from.slice(start, stop),
+    after: to.slice(at, end),
+  }));
 }
 
-const placeOf = (edit: Edit) => `${edit.path}\n${blocksAround(edit)}`;
+/** What a change from one tree to another does, in a form that can be checked later. */
+export async function changesBetween(repo: Repo, from: string, to: string) {
+  const changes: FileChange[] = [];
+  for (const path of await changedPaths(repo, from, to)) {
+    const before = await fileId(repo, from, path);
+    const after = await fileId(repo, to, path);
+    const blocks =
+      before && after && before.split(" ")[0] === after.split(" ")[0]
+        ? blocksOf(
+            path,
+            await textOf(repo, before),
+            await textOf(repo, after),
+            await diff(repo, from, to, "-U0", path),
+          )
+        : undefined;
+    changes.push({
+      path,
+      ...(before ? { before } : {}),
+      ...(after ? { after } : {}),
+      ...(blocks?.length ? { blocks } : {}),
+    });
+  }
+  return changes;
+}
 
-/** Where a mod's lines are, by the blocks around them. */
-export async function placesOf(repo: Repo, without: string, present: string) {
-  const edits = await editsBetween(repo, without, present);
-  return [...new Set(edits.map(placeOf))];
+/** The text with every block replaced, if each one is there exactly once. */
+function withBlocks(text: string, blocks: NonNullable<FileChange["blocks"]>) {
+  let lines = text.split("\n");
+  for (const { before, after } of blocks) {
+    const found = lines.flatMap((_, at) =>
+      before.every((line, i) => lines[at + i] === line) ? [at] : [],
+    );
+    const [at] = found;
+    if (at === undefined || found.length > 1) return;
+    lines = lines.toSpliced(at, before.length, ...after);
+  }
+  return lines.join("\n");
 }
 
 /**
- * Whether taking a mod out touched its own lines for certain. `before` and `after` are the
- * source with and without it, and `places` is where its lines went when it was installed.
- * Leave the other mods out of both, or raise `words` when that isn't possible.
+ * Whether going from `from` to `to` does exactly these changes, and nothing to lines that
+ * can be a person's own. `mods` is a source without any edits of theirs.
  */
-export async function isOwnPlace(
+export async function doesOnly(
   repo: Repo,
-  trees: { base: string; before: string; after: string },
-  places: readonly string[] | undefined,
-  words = 2,
+  from: string,
+  to: string,
+  changes: readonly FileChange[],
+  mods?: string,
 ) {
-  const edits = Map.groupBy(
-    await editsBetween(repo, trees.after, trees.before),
-    ({ path }) => path,
-  );
-  for (const [path, found] of edits) {
-    const mine = await linesOf(repo, trees.after, path);
-    const original = await linesOf(repo, trees.base, path);
-    // Nobody changed anything else in this file.
-    if (mine.join("\n") === original.join("\n")) continue;
-    const here = new Set(found.map(placeOf));
-    const expected = places?.filter((place) => place.startsWith(path + "\n"));
-    if (
-      expected &&
-      (expected.length !== here.size ||
-        expected.some((place) => !here.has(place)))
-    )
+  const paths = await changedPaths(repo, from, to);
+  for (const path of new Set([...paths, ...changes.map((c) => c.path)])) {
+    const now = await fileId(repo, from, path);
+    const next = await fileId(repo, to, path);
+    // Nobody but the mods changed this file, so no line in it is a person's.
+    if (mods && now === (await fileId(repo, mods, path))) continue;
+    const change = changes.find((item) => item.path === path);
+    if (!change) return false;
+    const { before, after, blocks } = change;
+    if (now === before && next === after) continue;
+    if (!blocks || !now || !next || now.split(" ")[0] !== next.split(" ")[0])
       return false;
-    const copied = found
-      .flatMap((edit) => viewsOf(edit, words))
-      .some((view) => timesIn(mine, view) > timesIn(original, view));
-    if (copied) return false;
+    const expected = withBlocks(await textOf(repo, now), blocks);
+    if (expected !== (await textOf(repo, next))) return false;
   }
   return true;
 }
