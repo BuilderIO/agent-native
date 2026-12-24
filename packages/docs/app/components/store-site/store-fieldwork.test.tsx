@@ -174,10 +174,10 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
   expect(speedRatios(["A", "B"], two)).toEqual([null, null]);
   // Another trial’s tasks count only when it’s marked as graded.
   expect(speedRatios(["A", "B"], two, [extra])).toEqual([null, null]);
-  // oracle-change: A second graded test no longer pools its tasks with the first test's, and neither test alone has three shared tasks.
   expect(speedRatios(["A", "B"], two, [{ ...extra, graded: true }])).toEqual([
-    null,
-    null,
+    // oracle-change: Full credit now ends a tenth of a second after the fastest.
+    expect.closeTo((8 / 1.1) ** (1 / 3), 10),
+    1,
   ]);
   // Timing the same task again doesn’t make it a third task.
   expect(speedRatios(["A", "B"], two, [{ ...again, graded: true }])).toEqual([
@@ -197,7 +197,7 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
   };
   expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
 });
-it("keeps each app's first graded test when a second test reverses the result", () => {
+it("scores a test with a new app apart, and pools one without", () => {
   const run = (app: string, ...times: number[]) => ({
     app,
     tasks: times.map((s, i) => ({
@@ -215,9 +215,9 @@ it("keeps each app's first graded test when a second test reverses the result", 
   };
   const second = {
     ...first,
-    runs: [run("A", 2, 2, 2), run("B", 1, 1, 1)],
+    runs: [run("A", 2, 2, 2), run("B", 1, 1, 1), run("C", 1, 1, 1)],
   };
-  // oracle-change: The first complete graded test wins, so reversing the order reverses the grades.
+  // oracle-change: A graded test with an app the main test lacks is scored apart, so the first test keeps A’s and B’s grades. As the main test it pools the smaller test instead, so the grades follow it.
   expect(speedRatios(["A", "B"], first, [second])).toEqual([
     1,
     expect.closeTo(2 / 1.1, 10),

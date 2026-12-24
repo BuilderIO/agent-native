@@ -8,6 +8,7 @@ import {
   gradedTasks,
   matchedTasks,
   MeasurementsDownload,
+  separateTestExtras,
   type Trial,
 } from "./store-fieldwork";
 import { Highlights } from "./store-highlights";
@@ -46,7 +47,7 @@ export function EditorPerformance({
       names: participants,
     }));
   };
-  const gradedExtras = extras.filter((t) => t.graded);
+  const gradedExtras = separateTestExtras(trial, extras);
   const hasGradedExtras = gradedExtras.length > 0;
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
@@ -142,7 +143,10 @@ export function EditorPerformance({
         )}
         <TimingChart
           names={names}
-          rows={[trial, ...extras.filter((t) => !t.graded)].flatMap(rowsFor)}
+          rows={[
+            trial,
+            ...extras.filter((t) => !gradedExtras.includes(t)),
+          ].flatMap(rowsFor)}
           showAll
         />
         <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
@@ -172,7 +176,7 @@ export function EditorPerformance({
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {extra.graded
+                  {gradedExtras.includes(extra)
                     ? extra.runs.map((r) => r.app).join(" and ") +
                       " " +
                       text.evidence

@@ -200,6 +200,14 @@ const gradedTrials = (trial: Trial, extras: readonly Trial[]) => [
   ...extras.filter((extra) => extra.graded),
 ];
 
+/** A graded extra test is scored apart only when it brings an app the main test lacks. Otherwise its jobs join the main test. */
+export function separateTestExtras(trial: Trial, extras: readonly Trial[]) {
+  const main = new Set(trial.runs.map((run) => run.app));
+  return extras.filter(
+    (extra) => extra.graded && extra.runs.some((run) => !main.has(run.app)),
+  );
+}
+
 /** The fewest different shared tasks that earn a grade. Each needs three valid runs. */
 const fewestTasks = 3;
 
@@ -233,10 +241,16 @@ export function speedRatios(
   extras: readonly Trial[] = [],
 ) {
   if (!trial || trial.unranked) return names.map(() => null);
-  // Each graded test scores its own apps; an app takes the first test that grades it.
-  const perTrial = gradedTrials(trial, extras).map((item) =>
-    ratiosFor(names, gradedTasks(names, item)),
+  const separate = separateTestExtras(trial, extras);
+  const pooled = extras.filter(
+    (extra) => extra.graded && !separate.includes(extra),
   );
+  // The main test scores with its pooled extras. A separate test scores its own
+  // apps, and an app takes the first test that grades it.
+  const perTrial = [
+    gradedTasks(names, trial, pooled),
+    ...separate.map((item) => gradedTasks(names, item)),
+  ].map((rows) => ratiosFor(names, rows));
   return names.map(
     (_, i) =>
       perTrial.map((ratios) => ratios[i]).find((r) => r !== null) ?? null,
@@ -344,11 +358,17 @@ export function speedScores(
         : { score };
     });
   };
-  // Each graded test scores its own apps; an app takes the first test that grades it,
-  // so a second test against another app never changes the first test's scores.
-  const perTrial: (SpeedScore | null)[][] = gradedTrials(trial, extras).map(
-    (item) => scored(gradedTasks(names, item)),
+  const separate = separateTestExtras(trial, extras);
+  const pooled = extras.filter(
+    (extra) => extra.graded && !separate.includes(extra),
   );
+  // The main test scores with its pooled extras. A separate test scores its own
+  // apps, and an app takes the first test that grades it, so a test against
+  // another app never changes the first test's scores.
+  const perTrial: (SpeedScore | null)[][] = [
+    gradedTasks(names, trial, pooled),
+    ...separate.map((item) => gradedTasks(names, item)),
+  ].map((rows) => scored(rows));
   return names.map(
     (_, i) =>
       perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null,
@@ -416,7 +436,10 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
-  const severalTests = (fieldwork.additionalTrials ?? []).some((t) => t.graded);
+  const severalTests =
+    !!fieldwork.trial &&
+    separateTestExtras(fieldwork.trial, fieldwork.additionalTrials ?? [])
+      .length > 0;
   const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
     (trial) =>
       trial?.runs.flatMap((run) =>
