@@ -554,8 +554,8 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We added Codex CLI on December 24, 2026, and haven’t collected its user feedback yet.",
-        status: "Not tested",
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Codex CLI.",
+        status: "Too few reports",
       },
     },
   },
@@ -1436,8 +1436,8 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t collected firsthand opinions about it yet.",
-        status: "Not tested",
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Cap.",
+        status: "Too few reports",
       },
     },
   },
@@ -1584,8 +1584,8 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We added Hermes Agent on December 24, 2026, and haven’t graded user feedback for it yet.",
-        status: "Not tested",
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
+        status: "Too few reports",
       },
     },
   },
