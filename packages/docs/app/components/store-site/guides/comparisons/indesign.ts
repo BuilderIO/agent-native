@@ -72,7 +72,7 @@ export const indesign: GuideData = {
         sources: [
           "https://helpx.adobe.com/indesign/desktop/print/preflight/create-and-manage-preflight-profiles.html",
           "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
-          "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/print2.html",
+          "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/specs.html",
         ],
       },
       {
