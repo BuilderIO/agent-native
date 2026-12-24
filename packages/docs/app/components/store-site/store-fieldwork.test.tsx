@@ -1,16 +1,11 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-<<<<<<< HEAD
-import { render, cleanup, within } from "@testing-library/react";
-import type { ComponentProps } from "react";
-=======
 import {
   cleanup,
   render as testingRender,
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
->>>>>>> 71a60dfc3aebd2113924da764b2f71e26196965e
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -32,14 +27,6 @@ import {
 
 afterEach(cleanup);
 
-<<<<<<< HEAD
-const showFeedback = (props: ComponentProps<typeof UserFeedback>) =>
-  render(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
-      <UserFeedback {...props} />
-    </AgentNativeI18nProvider>,
-  );
-=======
 function render(ui: ReactNode) {
   return testingRender(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
@@ -47,12 +34,13 @@ function render(ui: ReactNode) {
     </AgentNativeI18nProvider>,
   );
 }
->>>>>>> 71a60dfc3aebd2113924da764b2f71e26196965e
 
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
-  const v = showFeedback({ id: "reports", name: item.name, reports: item });
+  const v = render(
+    <UserFeedback id="reports" name={item.name} reports={item} />,
+  );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
   // oracle-change: The block now says how many reports a grade needs.
@@ -79,11 +67,9 @@ it("shows feedback sources, accessible counts and support totals from the first 
       ],
       bugReports: { GitHub: 7 },
     };
-    const view = showFeedback({
-      id: "reports",
-      name: reports.name,
-      reports: reports,
-    });
+    const view = render(
+      <UserFeedback id="reports" name={reports.name} reports={reports} />,
+    );
     expect(view.getByRole("img").getAttribute("aria-label")).toBe(
       total - 3 + " positive, 1 mixed, 2 negative",
     );
