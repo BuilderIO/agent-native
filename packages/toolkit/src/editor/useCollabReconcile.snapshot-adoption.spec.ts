@@ -1154,6 +1154,44 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
+    it("takes in a deletion another tab saved before its live change arrived", async () => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(2, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+        });
+        const saved = (value: string, revision: number) => ({
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        });
+        tabs.render(saved(SEED, 1));
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        // The first tab shows the text without the word, then with it.
+        tabs.type(1, " more", 55);
+        tabs.push(1);
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        for (const body of [saved(ANSWER, 2), saved(DELETED, 3)]) {
+          tabs.saveRevision(body.revision);
+          tabs.render(body);
+          for (let turn = 0; turn < 8; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([body.value, body.value]);
+        }
+      } finally {
+        tabs.dispose();
+      }
+    });
+
     it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {

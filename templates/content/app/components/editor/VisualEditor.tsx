@@ -5917,11 +5917,15 @@ export function VisualEditor({
         throw new Error("A document ID is required to adopt a snapshot.");
       let binary = "";
       for (const byte of update) binary += String.fromCharCode(byte);
+      // Within the action's limits, so that no peer's odd ID fails the request.
       const editorSessionIds = [
-        ...(localAwareness?.getStates().values() ?? []),
-      ].flatMap(({ editorSessionId }) =>
-        typeof editorSessionId === "string" ? [editorSessionId] : [],
-      );
+        ...new Set(
+          [...(localAwareness?.getStates().values() ?? [])].flatMap(
+            ({ editorSessionId: id }) =>
+              typeof id === "string" && id && id.length <= 500 ? [id] : [],
+          ),
+        ),
+      ].slice(0, 200);
       const result = await callAction<{
         status: "adopted" | "already-adopted" | "rebase" | "stale" | "declined";
         adoptedRevision: string | null;

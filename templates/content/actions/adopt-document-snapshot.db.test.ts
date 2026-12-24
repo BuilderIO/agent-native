@@ -138,7 +138,12 @@ describe("adopt-document-snapshot", () => {
   it.each([
     ["adopted", "open tabs saved every body", ["tab-a", "tab-b"], true],
     ["declined", "one body has no tab's save", ["tab-a", null], true],
-    ["declined", "a tab's save left another's body as is", ["tab-a", "tab-b"], false],
+    [
+      "declined",
+      "a tab's save left another's body as is",
+      ["tab-a", "tab-b"],
+      false,
+    ],
     ["declined", "a tab that saved one is closed", ["tab-a", "closed"], true],
   ])("answers %s when %s", async (status, _when, savers, changed) => {
     await getDb()
