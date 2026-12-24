@@ -500,10 +500,11 @@ it("names guide destinations and keeps app badges off directory links", async ()
   for (const guide of alternatives) {
     // oracle-change: A card with a clip has its logo before the title's link, so
     // read from the link before it to the link after it.
-    const [before, after] = html.split('href="' + guide.path + '"');
-    const card = [before?.split('href="').at(-1), after?.split('href="')[0]]
-      .filter(Boolean)
-      .join("");
+    const parts = html.split('href="' + guide.path + '"');
+    const card = [
+      parts.at(0)?.split('href="').at(-1),
+      parts.at(1)?.split('href="').at(0),
+    ].join("");
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;

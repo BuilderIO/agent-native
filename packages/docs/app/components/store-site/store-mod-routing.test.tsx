@@ -205,16 +205,19 @@ it("lists every source mod with its command", () => {
   for (const id of commandMods) {
     const mod = mods.find((entry) => entry.id === id);
     if (!mod) throw new Error(id);
-    const page = pages.find((entry) => entry.path === "/apps/mods/" + id + "/");
-    if (page) {
-      // oracle-change: a page shows its command once a release includes the mod.
-      expect(page.markdown.includes("~~~sh\nnpx an-mod@latest ")).toBe(
-        isReleasedMod(mod),
-      );
-      expect(page.markdown.includes("/download/")).toBe(
-        isReleasedMod(mod) && !needsTerminal(mod),
-      );
-    }
+    // oracle-change: a page shows its command once a release includes the mod.
+    const markdown = pages
+      .filter((entry) => entry.path === "/apps/mods/" + id + "/")
+      .map((page) => ({
+        command: page.markdown.includes("~~~sh\nnpx an-mod@latest "),
+        download: page.markdown.includes("/download/"),
+      }));
+    expect(markdown).toEqual(
+      markdown.map(() => ({
+        command: isReleasedMod(mod),
+        download: isReleasedMod(mod) && !needsTerminal(mod),
+      })),
+    );
     expect(index.mods.find((mod) => mod.id === id)?.url).toBe(
       site + "/apps/mods/" + id + "/",
     );
@@ -284,9 +287,12 @@ it("indexes only complete records and shares cards while retaining original scre
       name: "robots",
       content: "noindex",
     });
-    if (detail)
-      for (const tag of [{ property: "og:image" }, { name: "twitter:image" }])
-        expect(tags).toContainEqual({ ...tag, content: card });
+    const pictures = [{ property: "og:image" }, { name: "twitter:image" }];
+    expect(tags).toEqual(
+      expect.arrayContaining(
+        detail ? pictures.map((tag) => ({ ...tag, content: card })) : [],
+      ),
+    );
     const indexable = isModIndexable(mod);
     expect(
       tags.filter((tag) => "name" in tag && tag.name === "robots"),

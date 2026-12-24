@@ -471,7 +471,8 @@ function scrollElementIntoContainerView(target: HTMLElement) {
 }
 
 function ScrollManager() {
-  const { pathname, hash, key } = useLocation();
+  const location = useLocation();
+  const { pathname, hash, key } = location;
   const returning = useNavigationType() === "POP";
   const ref = useRef<HTMLSpanElement>(null);
   const isInitialEffectRef = useRef(true);
@@ -479,7 +480,7 @@ function ScrollManager() {
   useBrowserLayoutEffect(() => {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
-    if (returning && rememberedScroll(key) !== undefined) return;
+    if (returning && rememberedScroll(location) !== undefined) return;
 
     // A Store handoff is navigation state, not an anchor. Reset the shell
     // scroll when Download was reached from the bottom of a listing.
@@ -521,7 +522,7 @@ function ScrollManager() {
 
   // Back and Forward return to the place the page was left at.
   useBrowserLayoutEffect(() => {
-    const top = rememberedScroll(key);
+    const top = rememberedScroll(location);
     if (returning && top !== undefined && ref.current)
       findScrollContainerFrom(ref.current).scrollTo({
         top,
@@ -530,7 +531,7 @@ function ScrollManager() {
     const remember = (event: Event) => {
       const container = ref.current && findScrollContainerFrom(ref.current);
       if (container instanceof HTMLElement && event.target === container)
-        rememberScroll(key, container.scrollTop);
+        rememberScroll(location, container.scrollTop);
     };
     const options = { capture: true, passive: true };
     document.addEventListener("scroll", remember, options);

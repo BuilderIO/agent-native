@@ -22,7 +22,7 @@ export function StoreModsPage() {
   const path = useStorePath();
   const [params, setParams] = useSearchParams();
   const settled = useShellSettled();
-  const { key } = useLocation();
+  const location = useLocation();
   const appId = modAppIds.find((id) => id === params.get("app"));
   const query = params.get("q") ?? "";
   const term = query.trim().toLowerCase();
@@ -40,7 +40,7 @@ export function StoreModsPage() {
   }
   const target = term ? undefined : (category?.id ?? appId);
   useLayoutEffect(() => {
-    if (!target || rememberedScroll(key) !== undefined) return;
+    if (!target || rememberedScroll(location) !== undefined) return;
     document.getElementById(browseId)?.scrollIntoView({ block: "start" });
     showShelf(target);
   }, [target, settled]);

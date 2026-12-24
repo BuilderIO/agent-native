@@ -163,7 +163,7 @@ const hasManyMods = (appId: string) => modsForApp(appId).length >= 4;
 
 /** The large cards for an app's mods. One alone would leave half the row empty. */
 function leadMods(list: readonly Mod[], limit: number) {
-  const [first] = list;
+  const first = list.at(0);
   const large = !!first && hasManyMods(first.app);
   const picks = rankPromos(
     list.filter(large ? (mod) => modImage(mod) : isPromoMod),

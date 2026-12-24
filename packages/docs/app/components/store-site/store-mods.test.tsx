@@ -188,7 +188,7 @@ it("keeps search compact", () => {
 
 it("suggests only an app's other mods on a mod page", () => {
   const squoosh = modsForApp("squoosh");
-  const [current] = squoosh;
+  const current = squoosh.at(0);
   if (!current) throw new Error("Missing Squoosh mods");
   const { container } = render(
     <MemoryRouter>
