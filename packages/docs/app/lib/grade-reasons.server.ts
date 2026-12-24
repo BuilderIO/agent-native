@@ -2006,13 +2006,13 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
+          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     Sibelius: {
@@ -2023,15 +2023,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     "LilyPond and Frescobaldi": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check scores sent back to it. On the way into LilyPond, one of 20 MusicXML scores came out right.",
-        status: "Can't test yet",
+          "We haven’t tested sending scores back to Sibelius, because the trial didn’t activate in our setup. On the way into LilyPond, one of 20 MusicXML scores came out right.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3512,13 +3512,13 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
+          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     Sibelius: {
@@ -3529,8 +3529,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
   },
