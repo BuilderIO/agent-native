@@ -27,7 +27,7 @@ export const powerpoint: GuideData = {
         sources: [
           "#scoring",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md?plain=1#L184",
-          "https://github.com/BuilderIO/agent-native/blob/main/mods/openslide/001-local.patch#L1354-L1370",
+          "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/openslide/001-local.patch#L1354-L1370",
         ],
         tested: [0],
       },
