@@ -195,7 +195,24 @@ export const finderAlternatives: AlternativesGuide = {
     mucommander: {
       intro:
         "muCommander is a free, open-source file manager whose two panels and server connections set it apart from Finder.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/finder/mucommander-panels.webp",
+          alt: "muCommander with a folder of photographs on the left, three of them marked in red, and a delivery folder on the right",
+          caption:
+            "muCommander marks the files you pick in red. Copy [F5] sends them to the folder on the other side.",
+          width: 1200,
+          height: 720,
+        },
+        {
+          src: "/store-preview/guides/finder/mucommander-zip.webp",
+          alt: "muCommander with a folder of photographs on the left and the three photos inside Night Sky.zip on the right",
+          caption:
+            "On the right, muCommander shows the photos inside a ZIP before you unpack it.",
+          width: 1200,
+          height: 720,
+        },
+      ],
       review: {
         intro:
           "muCommander puts two folders side by side, each with its own tabs. It also connects to file servers. The app is free and open source.",

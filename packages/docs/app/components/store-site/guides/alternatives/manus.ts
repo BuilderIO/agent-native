@@ -83,7 +83,16 @@ export const manusAlternatives: AlternativesGuide = {
     "hermes-agent": {
       intro:
         "Hermes Agent is an open-source assistant you run yourself. Its makers say it can run a model on your own computer, with no account and no paid key to arrange first.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/manus/hermes-agent-suppliers.webp",
+          alt: "Hermes Agent with a request to compare three bakery suppliers on the left and the finished summary with a table on the right",
+          caption:
+            "Hermes Agent read three suppliers’ quotes and wrote this summary. The suppliers are made up, and a file in the folder described the summary we wanted.",
+          width: 1920,
+          height: 959,
+        },
+      ],
       review: {
         intro:
           "Hermes Agent’s guide shows how to connect it to chat apps and put work on a schedule. It can also use a managed copy of your real browser profile, logins included, if you opt in. On the computer where it runs, it can run commands and edit files.",
@@ -94,7 +103,7 @@ export const manusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no visual slide editor like Manus’s.** Its makers’ slides skill produces a PowerPoint file on disk for you to deliver, rather than editing slides on screen in the app. You finish the deck in PowerPoint.",
-          "**Hosted models charge by use, and you set one up first.** Its makers say you need at least one provider configured. A hosted model charges for each job, including scheduled runs and helper agents, so a long job can cost a lot. A model on your own computer costs nothing after the download.",
+          "**Paid models charge by use.** Its makers say you need at least one provider configured. The app offered us a free model during setup in December 2026. A paid one charges for each job, including scheduled runs and helper agents, so a long job can cost a lot. A model on your own computer costs nothing after the download.",
           "**A sleeping laptop stops it.** Its makers say it runs anywhere, not just your laptop, and can run on a small server. Put it on a machine that stays on if work must carry on while your laptop is closed.",
         ],
         questions: [
@@ -110,7 +119,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hermes Agent cost money?",
-            a: "The app is open source and free. A hosted model usually costs money by use, or you can run a model on your own computer for nothing after the download. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job and a cheap or local model, and check the provider’s bill. Its makers also offer one subscription that bundles several providers, but it is optional and you can bring your own keys instead.",
+            a: "The app is open source and free. During setup in December 2026 it offered us a free model without an account. Other hosted models usually cost money by use, or you can run a model on your own computer for nothing after the download. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job and a cheap or local model, and check the provider’s bill. Its makers also offer one subscription that bundles several providers, but it is optional and you can bring your own keys instead.",
             sources: [
               [
                 "Hermes Agent on models and providers",

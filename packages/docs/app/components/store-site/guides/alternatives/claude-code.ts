@@ -208,7 +208,16 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     "codex-cli": {
       intro:
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/claude-code/codex-session.webp",
+          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
+          caption:
+            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
+          width: 1920,
+          height: 948,
+        },
+      ],
       review: {
         intro:
           "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
