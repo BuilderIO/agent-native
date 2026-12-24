@@ -5738,26 +5738,33 @@ function PageEditorSessionBody({
             const current = localContentRef.current;
             const generation = editorEditGenerationRef.current;
             const intent = authoredContentIntentRef.current;
+            const revision = lastSavedContentRef.current.revision;
+            // What the earlier attempt carried describes the body it held.
+            const {
+              contentBase: _base,
+              authoredContentIntent: _intent,
+              saveAttemptId: _attemptId,
+              equivalentSaveAttemptIds: _attemptIds,
+              contentAuthoredAfterRevision: _authoredAfter,
+              ...kept
+            } = options;
             return saveDocumentImmediately(localTitleRef.current, current, {
-              ...options,
+              ...kept,
               followsEditor: false,
-              contentBase: undefined,
               titleBase: lastSavedTitleRef.current.title,
               contentEditVersion: contentEditVersionRef.current,
               editGeneration: generation,
               contentObservationEpoch: contentObservationEpochRef.current,
-              contentAuthoredAfterRevision:
-                lastSavedContentRef.current.revision,
-              authoredContentIntent:
-                intent?.editGeneration === generation &&
-                authoredCandidateMatchesContent(
-                  bodyToSave(current),
-                  intent.candidateContent,
-                )
-                  ? intent
-                  : undefined,
-              saveAttemptId: undefined,
-              equivalentSaveAttemptIds: undefined,
+              ...(revision !== undefined
+                ? { contentAuthoredAfterRevision: revision }
+                : {}),
+              ...(intent?.editGeneration === generation &&
+              authoredCandidateMatchesContent(
+                bodyToSave(current),
+                intent.candidateContent,
+              )
+                ? { authoredContentIntent: intent }
+                : {}),
             });
           }
           result = await saveDocumentWithRebase({
