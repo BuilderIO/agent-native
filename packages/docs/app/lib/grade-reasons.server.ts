@@ -1828,6 +1828,28 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/pitch": {
+    DeckCraft: {
+      Compatibility: {
+        sentence:
+          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+        status: "New",
+      },
+      Performance: {
+        sentence:
+          "We added DeckCraft to this page on December 24, 2026, and haven’t timed it against Pitch yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We verified fewer than 40 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
+    },
     "Open Slide": {
       Performance: {
         sentence:

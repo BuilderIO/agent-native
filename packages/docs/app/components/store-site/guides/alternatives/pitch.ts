@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
-  lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for **Open Slide**, whose terminal version saves the talk as files on your computer?",
+  lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for a free replacement? **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site.",
   overview:
-    "Pitch hosts your deck and tracks visits. **Open Slide lets you publish it on your own site.** Its documentation explains how to export the talk as a web page.",
+    "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page.",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
@@ -88,6 +88,104 @@ export const pitchAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    deckcraft: {
+      keepsWindow: true,
+      intro:
+        "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format. You don’t need an account.",
+      slides: [
+        {
+          src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
+          alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
+          caption:
+            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
+        },
+        {
+          src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
+          alt: "A text box selected on a NASA slide in DeckCraft.",
+          caption:
+            "DeckCraft lets you click into a heading and change it in place.",
+        },
+      ],
+      review: {
+        intro:
+          "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
+        good: [
+          "**The controls feel familiar.** Click a heading to edit it right on the slide, hide a slide without deleting it, and leave comments in the deck, as in PowerPoint.",
+          "**Your PowerPoint files stay PowerPoint files.** DeckCraft opens and saves PPTX files, and it’s free. In Pitch, PowerPoint export needs a paid plan.",
+          "**There’s nothing to sign up for, and no AI built in.** The desktop app works on your own computer. You can connect an AI agent if you want one.",
+        ],
+        bad: [
+          "**There’s no hosted link and no visit history.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
+          "**Teammates take turns with the file.** DeckCraft 0.20.0 has no live editing. Its makers are working on it.",
+          "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported video that won’t start and private notes visible in a shared screen.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "And it's much better at opening pptx files…",
+            source:
+              "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice",
+            url: "https://news.ycombinator.com/item?id=50820435",
+          },
+          {
+            kind: "bad",
+            text: "Transitions appear stuttery, laggy, and less fluid than expected.",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/deckcraft/issues/1624",
+          },
+        ],
+        questions: [
+          {
+            q: "Can DeckCraft open a deck I made in Pitch?",
+            a: "**Export it from Pitch first, then open the PowerPoint file.** Check that your Pitch plan includes PowerPoint export. Pitch says animations are lost and uploaded videos turn into still pictures, so keep the original.",
+            sources: [
+              [
+                "Pitch on PowerPoint export",
+                "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
+              ],
+              [
+                "DeckCraft’s documentation",
+                "https://github.com/storytold/deckcraft#readme",
+              ],
+            ],
+          },
+          {
+            q: "Can someone without DeckCraft view my deck?",
+            a: "**Send a PDF or the PowerPoint file.** DeckCraft can’t publish a deck as a web page. Open Slide can, if you want to host it yourself.",
+            sources: [
+              [
+                "DeckCraft’s documentation",
+                "https://github.com/storytold/deckcraft#readme",
+              ],
+              [
+                "DeckCraft’s HTML export request",
+                "https://github.com/storytold/deckcraft/issues/120",
+              ],
+            ],
+          },
+          {
+            q: "Can Claude or ChatGPT build decks in DeckCraft?",
+            a: "**An outside agent can, if you connect one.** DeckCraft’s makers say an AI agent can use every button through MCP, a common way to connect AI to other apps. There’s no assistant built in.",
+            sources: [
+              [
+                "DeckCraft on agents, the CLI and MCP",
+                "https://github.com/storytold/deckcraft#readme",
+              ],
+            ],
+          },
+          {
+            q: "Where do my speaker notes appear when I present?",
+            a: "**In a separate presenter window.** It may not open on your own screen, so check where it is before you share anything.",
+            sources: [
+              [
+                "DeckCraft on presenter view",
+                "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/slideshow-parity.md#L45-L52",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     openslide: {
       intro:
         "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
