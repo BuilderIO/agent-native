@@ -60,13 +60,14 @@ export const googleChrome: GuideData = {
       {
         id: "profiles",
         name: "Keep people or work apart",
-        values: ["verified", "unknown", "unknown"],
-        note: "Chrome keeps bookmarks, history and sign-ins separate. We haven’t confirmed all three in Brave or Zen.",
+        values: ["verified", "unknown", "verified"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. In Zen, the second profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t confirmed all three in Brave, tested Zen sign-ins on real sites, or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
           "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",
           "",
         ],
+        tested: [2],
       },
       {
         id: "tab-groups",
@@ -301,5 +302,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
   method:
-    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, not from our own tests. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, except Zen’s profiles row, which we checked ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
