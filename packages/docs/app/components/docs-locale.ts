@@ -73,11 +73,20 @@ export function routeLocaleFromPathname(
 
 // Use-case pages and articles are English unless one has a translation; any
 // other locale-prefixed URL 301s to the English path, so nothing may offer a
-// switch to it (see usePageLocales for the translated ones).
+// switch to it (see usePageLocales for the translated ones). Reviews are
+// English until one is translated; their localized addresses temporarily
+// redirect to the English review, so nothing may offer a switch to them
+// either.
 export function isSiteContentPathname(pathname: string) {
   const segments = pathSegments(pathname);
-  const root = docsLocaleFromSegment(segments[0]) ? segments[1] : segments[0];
-  return root === "articles" || root === "use-cases";
+  const rest = docsLocaleFromSegment(segments[0])
+    ? segments.slice(1)
+    : segments;
+  return (
+    rest[0] === "articles" ||
+    rest[0] === "use-cases" ||
+    (rest[0] === "apps" && rest[1] === "reviews")
+  );
 }
 
 export function docsLocaleFromPathname(

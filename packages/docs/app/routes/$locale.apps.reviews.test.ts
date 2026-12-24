@@ -1,0 +1,65 @@
+import { RouterContextProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { reviewFor } from "../components/store-site/guides";
+import { loader } from "./$locale.apps.reviews.$slug";
+
+function loadReview(locale: string, slug: string, search = "") {
+  const url = new URL(
+    "/" + locale + "/apps/reviews/" + slug + "/" + search,
+    "https://docs.test",
+  );
+  try {
+    return loader({
+      params: { locale, slug },
+      url,
+      request: new Request(url),
+      pattern: "/:locale/apps/reviews/:slug",
+      context: new RouterContextProvider(),
+    }) as unknown as Response;
+  } catch (response) {
+    if (!(response instanceof Response)) throw response;
+    return response;
+  }
+}
+
+describe("localized review redirect", () => {
+  it("temporarily redirects a known review to its English page", () => {
+    const review = reviewFor("figcraft");
+    expect(review).toBeDefined();
+    const response = loadReview("de-de", "figcraft");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(review?.path);
+  });
+
+  it("preserves the query string on the temporary redirect", () => {
+    const review = reviewFor("figcraft");
+    const response = loadReview("ja-jp", "figcraft", "?ref=store");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(review?.path + "?ref=store");
+  });
+
+  it("redirects the en-us address to the unprefixed English review", () => {
+    const review = reviewFor("figcraft");
+    const response = loadReview("en-us", "figcraft");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(review?.path);
+  });
+
+  it("answers 404 for an unknown review", () => {
+    // The English loader answers data(null, { status: 404 }); the framework
+    // turns that into the HTTP 404 the unlocalized route already returns.
+    const response = loadReview("de-de", "no-such-review-xyz") as unknown as {
+      data: unknown;
+      status?: number;
+      headers?: Headers;
+    };
+    expect(response.data).toBeNull();
+    expect(response.headers?.get("location")).toBeUndefined();
+  });
+
+  it("answers 404 for an unknown locale", () => {
+    const response = loadReview("xx-xx", "figcraft");
+    expect(response.status).toBe(404);
+  });
+});
