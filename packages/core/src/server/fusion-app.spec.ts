@@ -494,6 +494,32 @@ describe("sendFusionBranchMessage", () => {
       }),
     ).resolves.toMatchObject({ sent: true, unconfirmed: true });
   });
+
+  it("is unconfirmed, not unsent, when the connection drops after sending", async () => {
+    let pulls = 0;
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(
+        new ReadableStream({
+          pull(controller) {
+            if (pulls++) return controller.error(new Error("terminated"));
+            controller.enqueue(
+              new TextEncoder().encode('{"type":"sending-message"}\n'),
+            );
+          },
+        }),
+        { status: 200 },
+      ),
+    );
+
+    await expect(
+      sendFusionBranchMessage({
+        projectId: "project-1",
+        branchName: "main",
+        prompt: "Make the header blue",
+        fireAndForget: false,
+      }),
+    ).resolves.toEqual({ sent: true, unconfirmed: true, error: "terminated" });
+  });
 });
 
 describe("isFusionDevServerServing", () => {
