@@ -19,7 +19,7 @@ import { methodologyMarkdown } from "./benchmark-methodology";
 import { inPageOrder, reviews } from "./guides";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
-import { priceGrade, prices } from "./store-comparison-sources";
+import { options, priceGrade, prices } from "./store-comparison-sources";
 import { EvenIcon } from "./store-even-icon";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
@@ -1580,4 +1580,32 @@ it("shows localized grade labels with the original first", async () => {
   const rows = table.querySelectorAll("tbody tr");
   expect(rows[0]?.textContent).toContain("Lightroom");
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
+});
+
+it("says Unverified, without a grade or a link, when we have no Customization answer", async () => {
+  expect(options.Loom).toBeUndefined();
+  for (const [locale, label] of [
+    ["en-US", "Unverified"],
+    ["fr-FR", "Non vérifié"],
+  ] as const) {
+    const view = render(
+      <GradeTable
+        products={["Loom", "Cap"].map((name) =>
+          originalGrades(name, name, "", undefined, "reports"),
+        )}
+      />,
+      locale,
+    );
+    await view.findByText(label);
+    const last = (name: string) =>
+      view
+        .getByRole("rowheader", { name })
+        .closest("tr")
+        ?.querySelector("td:last-child");
+    expect(last("Loom")?.textContent).toBe(label);
+    expect(last("Loom")?.querySelector("a")).toBeNull();
+    expect(last("Loom")?.innerHTML).not.toMatch(/emerald|amber|rose/);
+    expect(last("Cap")?.textContent).not.toBe(label);
+    view.unmount();
+  }
 });
