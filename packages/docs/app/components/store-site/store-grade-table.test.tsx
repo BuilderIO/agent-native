@@ -191,7 +191,11 @@ it("knows when every category that counts is graded", () => {
   expect(guideScore({ ...full, performance: null }).complete).toBe(true);
   for (const missing of [{ features: null }, { slug: "miro" }])
     expect(guideScore({ ...full, ...missing }).complete).toBe(false);
-  expect(guideScore({ ...full, features: null }).score).toBeNull();
+  // oracle-change: The other grades that count make an Overall without Features.
+  expect(guideScore({ ...full, features: null })).toMatchObject({
+    complete: false,
+    waiting: ["Features"],
+  });
   const view = render(
     <GradeTable
       products={[
@@ -321,7 +325,8 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   });
   // oracle-change: PhotoCraft has fewer than six full months, leaving Features alone.
   const reason =
-    "Compatibility isn’t graded. We can’t open its files. This score is a weighted average of its other grades that count.";
+    "Compatibility isn’t graded. We can’t open its files. This score comes from its features grade alone.";
+  // oracle-change: With one grade left, the sentence names it.
   expect(overallLine(unfinished)).toBe("- Overall · A · 90/100. " + reason);
   const product = {
     ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
@@ -428,7 +433,7 @@ it("shows an Overall from the first grade that counts", () => {
   expect(overallLine(releases)).toContain(
     "This score comes from its development grade alone.",
   );
-  expect(note(own, releases)).toContain(
+  expect(gradeCoverage([own, releases]).details).toContain(
     "Only development counts for now, so the score can still change.",
   );
   // MaterialCraft came out too recently for its releases to count.
@@ -462,7 +467,9 @@ it("gives every app and original with a grade that counts an Overall", () => {
         originalValues(originalScores),
         ...rows.map((item) => appValues(guideScore(item))),
       ]) {
-        const [features, files, , , releases] = product.cells;
+        const [features, files, releases] = [0, 1, 4].map((i) =>
+          product.cells.at(i),
+        );
         const counts = [
           features?.value,
           files?.value,
@@ -758,7 +765,8 @@ it("can leave categories out of the overall grade with one setting", () => {
   expect(fitScore(measured, off).score).toBeCloseTo(expected);
   // The grades themselves still show, and every other category is still needed.
   expect(fitScore(measured, off).values.slice(2)).toEqual([83, 100, 51]);
-  expect(fitScore({ ...silent, features: null }, off).score).toBeNull();
+  // oracle-change: Files are the only grade left that counts.
+  expect(fitScore({ ...silent, features: null }, off).score).toBeCloseTo(files);
 
   const original = {
     features: 100,
@@ -1279,14 +1287,18 @@ it("grades files from the results file alone", () => {
   });
 });
 
-// oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.
-it("gives no overall score without a features grade", () => {
+// oracle-change: Steve approved an Overall from any grade that counts, on December 24, 2026.
+it("gives an overall score without a features grade, and none without any grade", () => {
   const measured = guideScore(full);
   expect(fitScore(measured, defaults).score).not.toBeNull();
   expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
-    score: null,
+    score: measured.values.at(1),
     waiting: ["Features"],
   });
+  expect(
+    fitScore({ ...measured, features: null, compatibility: undefined }, defaults)
+      .score,
+  ).toBeNull();
 });
 
 it("scales up icon files that leave space around the picture", () => {

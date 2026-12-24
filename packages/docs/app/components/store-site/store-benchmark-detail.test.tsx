@@ -295,7 +295,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('href="/oss-benchmarks/methodology/');
     expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
     for (const row of rows.filter((r) => r.slug === slug)) {
-      expect(row.own).toBe(["clips", "design"].includes(row.id));
+      // oracle-change: Our own apps follow the same rule, so rows no longer mark them.
       // oracle-change: An app with its own review has the grades and link from there.
       // oracle-change: A review against another original isn’t where the ranked grades are.
       const reviewed = reviewFor(row.id);

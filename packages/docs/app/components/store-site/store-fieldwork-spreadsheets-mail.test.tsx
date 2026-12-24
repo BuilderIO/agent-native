@@ -33,6 +33,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
       ]),
     ),
   ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  // oracle-change: Scores no longer have a hold, so there is none to check here or below.
   for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
     expect(result.score).not.toBeNull();
   }

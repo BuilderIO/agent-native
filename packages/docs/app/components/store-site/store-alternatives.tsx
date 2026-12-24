@@ -1223,18 +1223,18 @@ function AppSections({
                   (own || reports) && (
                     <div className="grid gap-5">
                       {own && (
-                    <PreviewGrades
-                      product={own}
-                      products={grades}
-                      grid={grid}
-                      trials={trials}
-                      reports={reports}
-                      results={page.scores}
-                      taskLabels={
-                        originalGuide(guide.slug)?.performance?.shortLabels
-                      }
-                    />
-                  )}
+                        <PreviewGrades
+                          product={own}
+                          products={grades}
+                          grid={grid}
+                          trials={trials}
+                          reports={reports}
+                          results={page.scores}
+                          taskLabels={
+                            originalGuide(guide.slug)?.performance?.shortLabels
+                          }
+                        />
+                      )}
                       {reports && <FeedbackCounts reports={reports} />}
                     </div>
                   )

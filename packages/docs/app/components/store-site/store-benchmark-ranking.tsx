@@ -314,8 +314,7 @@ export function Ranking({
             muted
           }
         >
-          {text.months}{" "}
-          {notCountedText(columns.map(({ field }) => field))}
+          {text.months} {notCountedText(columns.map(({ field }) => field))}
         </p>
       )}
       {ranked.some(({ compatibility }) => compatibility?.note) && (

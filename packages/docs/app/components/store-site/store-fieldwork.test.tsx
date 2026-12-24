@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { render, cleanup, within } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { afterEach, assert, it, expect } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import {
   recordedFieldwork,
   storeFieldwork,
@@ -20,12 +23,17 @@ import {
 
 afterEach(cleanup);
 
+const showFeedback = (props: ComponentProps<typeof UserFeedback>) =>
+  render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <UserFeedback {...props} />
+    </AgentNativeI18nProvider>,
+  );
+
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
-  const v = render(
-    <UserFeedback id="reports" name={item.name} reports={item} />,
-  );
+  const v = showFeedback({ id: "reports", name: item.name, reports: item });
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
   // oracle-change: The block now says how many reports a grade needs.
@@ -52,13 +60,14 @@ it("shows feedback sources, accessible counts and support totals from the first 
       ],
       bugReports: { GitHub: 7 },
     };
-    const view = render(
-      <UserFeedback id="reports" name={reports.name} reports={reports} />,
-    );
+    const view = showFeedback({ id: "reports", name: reports.name, reports: reports });
     expect(view.getByRole("img").getAttribute("aria-label")).toBe(
       total - 3 + " positive, 1 mixed, 2 negative",
     );
-    for (const text of [view.container.textContent, feedbackMarkdown(reports)]) {
+    for (const text of [
+      view.container.textContent,
+      feedbackMarkdown(reports),
+    ]) {
       expect(text).toContain(total + " reports");
       expect(text).toContain("Hacker News");
       expect(text).toContain("7 bug reports on GitHub");

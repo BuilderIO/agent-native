@@ -209,7 +209,10 @@ it("gives the ranking no column for a count alone", () => {
 });
 
 it.each([
-  [0, "We found no user reports we could count in the public forums we checked."],
+  [
+    0,
+    "We found no user reports we could count in the public forums we checked.",
+  ],
   [1, "1 report"],
   [39, "39 reports"],
   [40, "40 reports"],
@@ -242,15 +245,15 @@ it.each([
   expect(feedbackMarkdown(item)).toContain(text);
   expect(bar?.getAttribute("aria-label")).toBe(total ? kinds : undefined);
   // The words are on the page too, not only in the bar’s colors.
-  expect([...container.querySelectorAll("li")].map((li) => li.textContent)).toEqual(
-    total ? kinds.split(", ") : [],
-  );
+  expect(
+    [...container.querySelectorAll("li")].map((li) => li.textContent),
+  ).toEqual(total ? kinds.split(", ") : []);
   expect(container.querySelectorAll("strong")).toHaveLength(total < 40 ? 0 : 1);
   expect(page.includes("A grade needs 40.")).toBe(total > 0 && total < 40);
   // Only a source with an address is a link.
-  expect([...container.querySelectorAll("a")].map((a) => a.textContent)).toEqual(
-    total ? ["Hacker News"] : [],
-  );
+  expect(
+    [...container.querySelectorAll("a")].map((a) => a.textContent),
+  ).toEqual(total ? ["Hacker News"] : []);
   expect(page.includes("A forum")).toBe(total > 0);
 });
 
@@ -287,11 +290,12 @@ it("shows every counted app’s reports on its comparison page", async () => {
       const total = reports.sources
         .flatMap(({ counts }) => counts)
         .reduce((a, b) => a + b, 0);
-      const section = container.querySelector("#option-" + id);
-      expect([name, Boolean(section?.querySelector('[role="img"]'))]).toEqual([
-        name,
-        total > 0,
-      ]);
+      const positive = reports.sources.reduce((n, s) => n + s.counts[0], 0);
+      // The section can have a release chart too.
+      const bar = container.querySelector(
+        `#option-${id} [role="img"][aria-label^="${positive} "]`,
+      );
+      expect([name, Boolean(bar)]).toEqual([name, total > 0]);
       shown++;
     }
     expect(shown).toBeGreaterThan(0);

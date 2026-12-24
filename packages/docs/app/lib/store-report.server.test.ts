@@ -41,9 +41,9 @@ it("counts each alternative separately and locates the original on either side o
   // oracle-change: Each app has its own counts, and every row in the list counts.
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
-    { app: "OpenPencil" },
-    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    // oracle-change: Agent-Native Design has a score now, so it’s in order with the others.
     { app: "Agent-Native Design" },
+    { app: "OpenPencil" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.

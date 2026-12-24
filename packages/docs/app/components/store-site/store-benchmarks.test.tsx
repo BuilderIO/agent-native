@@ -214,12 +214,13 @@ it("says what a Development grade measures under the ranking", () => {
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
   const rows = benchmarkRows()
     .map(guideScore)
-    .map((row) => ({
+    .map((row, i) => ({
       ...row,
       performance: 90,
       performanceRange: [89, 91] as [number, number],
-      feedback: null,
-      feedbackCount: 20,
+      // oracle-change: The column needs one app with a letter.
+      feedback: i ? null : 90,
+      feedbackCount: i ? 20 : 50,
     }));
   const view = show(
     <Ranking rows={rows} notes={[]}>
@@ -304,7 +305,8 @@ it("shows a written Not graded file status beside the score", () => {
   expect(file("MuseScore Studio")).toBe("Not tested");
   for (const { rank, score } of ranking(view)) {
     expect(rank).toMatch(/^\d+$/);
-    expect(score).toMatch(/^[A-D][\d.]+$/);
+    // oracle-change: An unfinished score is a button that names its app first.
+    expect(score).toMatch(/(^| Score )[A-D][\d.]+$/);
   }
 });
 
@@ -362,8 +364,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: With 16 of 28 features unconfirmed, VS Code (OSS) cannot enter the ranking.
-  expect(all).not.toContain("VS Code (OSS)");
+  // oracle-change: Its Development grade counts, so VS Code (OSS) has a place without a Features grade.
+  expect(all).toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
     // oracle-change: Zed still has a Features grade and appears under Coding tools.
@@ -447,12 +449,21 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
       .length,
   );
+  // oracle-change: VS Code (OSS) has no Features grade either, so this reads the file column alone.
+  const column = view
+    .getAllByRole("columnheader")
+    .findIndex((header) => header.textContent === "Compatibility");
   expect(
-    view.getAllByText("Not tested").length +
-      // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
-      view.getAllByText("Can’t test yet").length +
-      view.queryAllByText("Not graded").length,
-  ).toBe(missing);
+    listed.filter((_, i) =>
+      ["Not tested", "Can’t test yet", "Not graded"].includes(
+        view
+          .getAllByRole("rowheader")
+          .at(i)
+          ?.closest("tr")
+          ?.cells.item(column)?.textContent ?? "",
+      ),
+    ),
+  ).toHaveLength(missing);
   const one = rows.filter(({ id }) =>
     // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
     ["soundcraft", "solidcraft"].includes(id),
