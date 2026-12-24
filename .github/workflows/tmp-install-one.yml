@@ -49,6 +49,10 @@ jobs:
       - id: check
         name: Run the page's command, use the mod offline, remove it and open the app again
         shell: bash
+        env:
+          # GitHub's Macs share one small hourly limit for signed-out requests. an-mod tells people to set this then.
+          # Read-only, for this public repository, and only until this job ends. The offline part doesn't get it.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version=0.2.3 # What "latest" has to be. Anything else stops before the install.
@@ -57,7 +61,7 @@ jobs:
           checks="$GITHUB_WORKSPACE/.github/tmp-nightly-install"
           cd "$RUNNER_TEMP"
           mkdir evidence
-          unset AN_MOD_TEST_PROFILE GITHUB_TOKEN GH_TOKEN NODE_AUTH_TOKEN NPM_TOKEN
+          unset AN_MOD_TEST_PROFILE GH_TOKEN NODE_AUTH_TOKEN NPM_TOKEN
           export COREPACK_ENABLE_NETWORK=0
           export npm_config_fetch_retries=0 npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false
           # Keep uncaught tool diagnostics and paths off the public log.
