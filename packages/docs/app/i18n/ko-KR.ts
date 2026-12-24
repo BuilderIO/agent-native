@@ -783,6 +783,217 @@ const koKR = {
         "문서에 포함된 텍스트를 새로 스캔한 결과와 비교하고 바꿀 영역을 선택하세요.",
       "hyperframes-linked-narration":
         "새 녹음을 들어 보고 자막과 오디오를 한 번에 교체하세요.",
+      "appflowy-export-markdown":
+        "AppFlowy 페이지나 공간을 제목, 체크리스트, 표, 코드를 그대로 유지한 채 Markdown으로 내보냅니다.",
+      "excalidraw-paste-table":
+        "복사한 스프레드시트 셀을 한 번 붙여넣어 편집 가능한 화이트보드 표로 바꿉니다.",
+      "univer-compare-sheets":
+        "견적서의 두 버전에서 어떤 가격이 바뀌었는지 정확히 확인합니다.",
+      "univer-formula-auditor":
+        "수식을 단계별로 추적하고, 수식이 사용하는 셀과 영향을 주는 셀을 강조 표시합니다.",
+      "univer-match-names":
+        "두 목록에서 'Acme, Inc.'와 'ACME Incorporated'를 서로 짝짓고, 애매한 항목은 검토할 수 있도록 남겨 둡니다.",
+      "univer-split-rows":
+        "쉼표로 구분된 손님 명단을 한 사람당 한 행으로 바꾸고 이벤트 세부 정보를 각 행에 복사합니다.",
+      "univer-unpivot-columns":
+        "월별 열 12개를 날짜와 매출의 깔끔한 목록으로 바꾸고, 각 고객과의 연결은 그대로 유지합니다.",
+      "excalidraw-tidy-diagram":
+        "뒤엉킨 흐름도를 화살표 연결은 유지한 채 읽기 쉬운 행으로 정리합니다.",
+      "excalidraw-slides":
+        "화살표 키로 프레임 사이를 이동하고 Esc를 눌러 캔버스로 돌아갑니다.",
+      "appflowy-assistant": "페이지에서 선택한 텍스트에 대해 질문합니다.",
+      "excalidraw-agent-mentions":
+        "다이어그램에서 @Claude 또는 @ChatGPT를 태그합니다.",
+      "excalidraw-export-grid":
+        "평면도를 PNG로 저장할 때 모눈종이를 배경에 그대로 유지합니다.",
+      "excalidraw-highlight-words":
+        "문단을 별도 상자로 나누지 않고 마감 기한만 노란색으로 표시합니다.",
+      "excalidraw-insert-equation":
+        "LaTeX 분수를 입력하면 보드에서 다시 열어 편집할 수 있는 선명한 수식이 만들어집니다.",
+      "rustyfiles-compare-folders":
+        "메뉴 막대에서 두 폴더의 누락되거나 변경된 파일을 찾습니다.",
+      "univer-agent-mentions":
+        "셀 댓글에서 @Claude 또는 @ChatGPT를 태그하고 같은 스레드에서 답글을 답니다.",
+      "appflowy-agent-mentions":
+        "댓글에서 메모나 선택한 텍스트에 대해 @Claude 또는 @ChatGPT에게 질문합니다.",
+      "excalidraw-select-branch":
+        "흐름도의 나머지를 건드리지 않고 결정 분기 전체를 한 번의 드래그로 이동합니다.",
+      "gridcraft-compare-sheets":
+        "두 시트 사이에서 변경, 추가, 제거된 값을 강조 표시합니다.",
+      "gridcraft-unpivot-columns":
+        "월별 열을 새 시트의 행으로 바꾸고 원본은 그대로 둡니다.",
+      "hyperframes-copy-chapters":
+        "완성된 챕터 제목과 타임스탬프 목록을 동영상 설명에 바로 붙여넣습니다.",
+      "memos-carry-unfinished":
+        "메모에서 체크하지 않은 할 일만 가져와 연결된 초안을 시작합니다.",
+      "memos-split-headings":
+        "각 Markdown 제목을 검토하고 제목마다 연결된 메모를 만듭니다.",
+      "univer-highlight-duplicates":
+        "반복되는 값이나 행을 찾고 정리된 데이터를 새 시트로 복사합니다.",
+      "univer-quick-pivot":
+        "클릭 한 번으로 판매 시트를 지역별, 월별 합계로 바꿉니다.",
+      "posthog-pin-baseline":
+        "대시보드의 숫자를 고정하고 새로 고침 후 각 숫자가 얼마나 변하는지 확인합니다.",
+      "univer-keep-latest":
+        "각 ID의 가장 최신 행을 유지하고 오래된 행은 참조용으로 저장합니다.",
+      "design-check-tap-zones": "작거나 겹치는 터치 대상을 강조 표시합니다.",
+      "design-stress-text": "디자인을 바꾸지 않고 레이블 길이를 35% 늘립니다.",
+      "figcraft-simulate-colorblindness": "네 가지 색각 모드를 비교하세요.",
+      "openpencil-merge-shades":
+        "아이콘 세트에서 비슷한 채우기와 선을 각 그룹에서 가장 많이 쓰인 색조로 맞추세요.",
+      "openpencil-simulate-colorblindness":
+        "채우기를 하나도 바꾸지 않고 차트의 어떤 빨간색 선과 녹색 선이 구분되지 않는지 확인하세요.",
+      "openslide-print-handouts":
+        "PDF 페이지마다 슬라이드 세 장을 줄이 그어진 메모 공간과 나란히 배치하세요.",
+      "pdfcraft-find-blanks":
+        "양면 스캔에서 빈 페이지로 보이는 페이지를 확인하고 선택한 페이지만 삭제하세요.",
+      "figcraft-original-tabs": "디자인 파일을 각각 별도의 탭에서 여세요.",
+      "figcraft-agent-mentions": "디자인 댓글에서 Claude나 Codex를 태그하세요.",
+      "chrome-devtools-responsive-bar":
+        "로컬 페이지가 뷰포트 가장자리를 넘어가게 만드는 요소를 찾으세요.",
+      "figcraft-compare-gaps":
+        "한 줄로 놓인 카드에서 간격이 고르지 않은 한 곳을 찾아내세요.",
+      "figcraft-export-presets": "PNG 크기 세 가지를 한 번에",
+      "figcraft-merge-shades":
+        "선택 영역에 있는 거의 동일한 회색 여섯 가지를 하나의 채우기로 통일하세요.",
+      "figcraft-stress-test-text":
+        "레이블을 35% 늘려 디자인을 번역했을 때 어떤 버튼이 깨지는지 확인하세요.",
+      "figcraft-swatch-pinning":
+        "좋아하는 색상 견본을 색상 선택기에 고정하고 여러 파일에서 재사용하세요.",
+      "openpencil-agent-mentions":
+        "디자인 댓글에서 @Claude나 @ChatGPT를 태그해 텍스트나 레이아웃을 편집하게 하세요.",
+      "openpencil-remap-fonts":
+        "페이지를 새 글꼴로 바꾸고 누락된 Semibold를 한 번에 Medium으로 대체하세요.",
+      "openpencil-spacing-guides":
+        "요소를 옮기기 전에 가격 카드 사이의 간격을 픽셀 단위로 측정하세요.",
+      "openpencil-stress-test-text":
+        "프레임 사본에서 악센트 부호가 붙은 더 긴 레이블을 미리 보고, 번역 전에 잘리는 텍스트를 찾아내세요.",
+      "openslide-agent-mentions":
+        "슬라이드 댓글에서 @Claude나 @ChatGPT를 태그해 선택한 텍스트나 영역에 대한 제안을 받으세요.",
+      "openslide-loop-slides":
+        "제품 데모는 부스 화면에서 반복 재생하고 오프닝 슬라이드는 한 번만 재생하세요.",
+      "openslide-skip-slides":
+        "기술 슬라이드를 프레젠테이션에서 삭제하지 않고 짧은 버전으로 발표하세요.",
+      "openslide-speaker-notes":
+        "발표 전에 어떤 슬라이드가 너무 오래 걸리는지 확인하세요.",
+      "pdfcraft-agent-mentions":
+        "PDF 댓글에서 @Claude나 @ChatGPT에게 조항에 대해 물어보세요.",
+      "storybook-story-jump":
+        "상단 막대에서 로컬 Storybook 인덱스의 원하는 스토리로 바로 이동하세요.",
+      "storybook-viewport-bar": "스토리가 선택한 너비를 넘어서는지 확인하세요.",
+      "comfyui-compare-workflows":
+        "Workflow를 열어 시드, 단계, 샘플러, 연결을 다른 JSON 파일과 비교하세요.",
+      "comfyui-trace-inputs":
+        "노드를 마우스 오른쪽 버튼으로 클릭해 그 노드에 입력되는 모든 항목을 선택하세요. Esc를 누르면 선택이 해제됩니다.",
+      "openpencil-export-sets":
+        "클릭 한 번으로 1x, 2x, 3x PNG와 SVG를 추가하고 ZIP으로 함께 내보내세요.",
+      "clips-copy-chapters":
+        "편집한 챕터를 미리 보고 YouTube 타임스탬프로 복사하세요.",
+      "clips-loop-selection":
+        "Escape를 누를 때까지 선택한 녹취록 구간을 반복 재생하세요.",
+      "opendaw-strip-silence":
+        "보컬 테이크 사이의 무음을 잘라내면서 모든 프레이즈의 박자를 그대로 유지하세요.",
+      "photocraft-separate-texture": "피부 질감과 톤을 따로 리터칭하세요.",
+      "super-productivity-freshstart":
+        "마감일은 바꾸지 않고 놓친 계획을 한꺼번에 옮기세요.",
+      "photocraft-darkroom":
+        "PhotoCraft에서 화면 끝에서 끝까지 채워 편집하세요.",
+      "photocraft-agent-mentions":
+        "사진 댓글에서 Claude 또는 Codex를 태그하세요.",
+      "brave-ask-my-tabs": "질문을 공유하기 전에 출처와 표현을 확인하세요.",
+      "compositor-compare-edits":
+        "메뉴 막대에서 저장된 프로젝트나 이미지 두 개를 구분선을 드래그하며 비교하세요.",
+      "helio-arpeggio-patterns":
+        "선택한 코드에서 아르페지오 패턴 다섯 가지를 시도해 보세요.",
+      "helio-custom-scale":
+        "편집할 수 있는 블루스 스케일을 추가하세요. 아직 사용자 지정 스케일을 추가하지 않은 경우에 사용하세요.",
+      "opendaw-select-alternates":
+        "하이햇을 하나 건너 하나씩 한 번에 선택하고 엇박을 함께 부드럽게 만드세요.",
+      "squoosh-choose-background":
+        "JPEG로 내보내기 전에 투명 로고를 정확한 브랜드 색상 위에 올려놓으세요.",
+      "squoosh-crop-freely":
+        "유지할 부분에 맞춰 자르기 영역을 드래그하고, 잘라낸 바로 그 이미지로 두 인코더를 비교하세요.",
+      "squoosh-limit-size":
+        "품질 슬라이더를 이리저리 맞춰 보지 않고도 JPEG를 200KB 미만으로 줄이세요.",
+      "squoosh-presets":
+        "웹 이미지, 아바타 또는 소셜 게시물용 레시피를 선택한 뒤 품질을 미세 조정하세요.",
+      "zen-agent-split-view":
+        "Zen을 전체 Agent-Native 채팅 창 옆에 나란히 표시하세요.",
+      "zen-ask-my-tabs":
+        "페이지를 선택하고 어시스턴트에게 보낼 내용을 원하는 그대로 편집하세요.",
+      "zen-link-scrolling": "분할 보기에서 문서의 두 버전을 함께 스크롤하세요.",
+      "zen-snooze-tabs":
+        "리서치 탭을 내일 아침까지 치워 두고 원래 워크스페이스에서 다시 열리게 하세요.",
+      "zen-tab-cleanup":
+        "중복되거나 사용하지 않는 탭을 한 번에 닫고 나중에 복원하세요.",
+      "zen-website-redesign":
+        "특정 사이트에 적용할 글꼴 크기와 대비 설정을 저장하세요.",
+      "immich-selection-focus":
+        "사진을 고르는 동안 선택되지 않은 썸네일을 어둡게 표시하세요.",
+      "immich-thumbnail-privacy":
+        "마우스를 올리거나 키보드로 포커스를 옮겨 각 사진을 표시하세요.",
+      "syncthing-sync-help":
+        "폴더 이름, 경로, 기기 ID가 생략된 보고서를 검토하세요.",
+      "super-productivity-quick-capture":
+        "한 줄에 할 일, 날짜, #project, 소요 시간을 입력하세요. Enter를 눌러 저장하세요.",
+      "syncthing-test-ignores":
+        "저장하기 전에 상대 경로를 Ignore Patterns에 붙여넣어 처음 일치하는 규칙을 확인하세요.",
+      "immich-compare-details":
+        "두 사진에서 같은 얼굴을 동시에 확대하고 더 나은 표정을 고르세요.",
+      "immich-rank-sharpness":
+        "남길 사진을 고르기 전에 거의 똑같은 사진 중 디테일이 가장 선명한 것을 확인하세요.",
+      "dbeaver-copy-mermaid":
+        "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
+      "ghostty-toggle-tabs":
+        "사이에 다른 탭이 여섯 개 있어도 로그와 셸 사이를 바로 오갈 수 있습니다.",
+      "zed-compare-syntax":
+        "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
+      "zed-open-workspace":
+        "VS Code 워크스페이스 파일을 열고 모든 로컬 프로젝트 폴더가 Zed에 함께 나타나는 것을 확인하세요.",
+      "code-server-vertical-tabs":
+        "세로 사이드바에서 에디터 그룹별로 열린 파일을 검색하세요.",
+      "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
+      "calendar-conflict-preview":
+        "겹치는 일정을 확인하고 다른 시간을 시도해 보세요.",
+      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      inbox: "답장이 필요한 채팅을 찾으세요.",
+      "calendar-focus-blocks": "집중 시간 확보하기",
+      "mail-compose-dock": "받은 편지함을 둘러보면서 초안을 작성하세요.",
+      "mail-unanswered-questions": "초안이 아직 답하지 않은 질문을 찾아내세요.",
+      "calendar-meeting-briefs":
+        "이벤트를 바탕으로 비공개 브리핑을 준비하세요.",
+      "dbeaver-assistant":
+        "선택한 SQL을 실행하지 않고도 그 내용에 대해 물어보세요.",
+      "last-project":
+        "⌘N을 눌러 현재 프로젝트나 마지막으로 사용한 프로젝트에서 채팅을 시작하세요. 사용할 수 있는 프로젝트가 없으면 하나를 선택하세요.",
+      "codeedit-review-changes":
+        "메뉴 막대에서 코드 변경 사항을 단계별로 살펴보고 확인한 항목에 표시하세요.",
+      "ghostty-assistant-handoff":
+        "Cmd+Shift+A로 터미널 스크롤백이나 화면 출력을 어시스턴트용으로 캡처하세요.",
+      "ghostty-fix-this-error":
+        "오류를 선택하고 ⇧⌘I를 눌러 Agent-Native에 수정 방법을 물어보세요.",
+      "ghostty-natural-language-terminal":
+        "⌘I를 눌러 원하는 것을 설명하고 Agent-Native에게 셸 명령을 요청하세요.",
+      "lapce-review-changes":
+        "메뉴 막대에서 코드 변경 사항을 단계별로 살펴보고 확인한 항목에 표시하세요.",
+      "openclaw-prompt-preflight":
+        "실행 전에 프롬프트에서 위험한 작업을 찾아내세요.",
+      "openclaw-session-brief-export":
+        "이 세션의 깔끔한 요약을 다른 워크스페이스로 가져가세요.",
+      "opencode-diff-bookmarks":
+        "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
+      "zed-agent-tasks":
+        "Zed의 작업 실행기에서 선택한 코드를 파일 이름과 줄 번호와 함께 저장하세요.",
+      "code-server-ask-selection":
+        "선택한 코드와 파일 이름을 복사해 채팅에 사용하세요.",
+      "code-server-modern-workbench":
+        "도구 모음을 사이드바 위로 이동하고 Cmd+K를 눌러 선택한 코드에 대해 에이전트에게 물어보세요.",
+      "dbeaver-query-studio":
+        "더 작은 도구 모음과 줄무늬가 있는 컴팩트한 행으로 더 많은 SQL과 결과를 확인하세요.",
+      "zed-cursor-mode":
+        "익숙한 VS Code 및 Cursor 단축키로 Cursor의 라이트 및 다크 테마를 사용하세요.",
+      "code-server-route-comments":
+        "// @Claude나 // @ChatGPT 검토 메모를 해당 부분만 고치는 수정안으로 바꾸고, 적용하기 전에 확인하세요.",
     },
     modImages: {
       figcraft: {
