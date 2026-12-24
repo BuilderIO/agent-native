@@ -146,6 +146,8 @@ export function StoreVideo({
           <img
             src={picture}
             alt=""
+            loading="lazy"
+            decoding="async"
             onError={() => setPicture(undefined)}
             className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover ${crop}`}
           />
