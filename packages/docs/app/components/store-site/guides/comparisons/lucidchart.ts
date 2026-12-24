@@ -267,7 +267,7 @@ export const lucidchart: GuideData = {
       {
         id: "phone",
         name: "Edit on a phone or tablet",
-        values: ["verified", "verified", "unknown", "unknown"],
+        values: ["partial", "verified", "unknown", "unknown"],
         note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We couldn’t verify mobile editing in Mermaid Live Editor or drawDB.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",

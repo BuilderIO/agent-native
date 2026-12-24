@@ -93,7 +93,7 @@ export const datagrip: GuideData = {
       {
         id: "compare-data",
         name: "Compare the data in two tables",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/compare-data.html",
@@ -113,7 +113,7 @@ export const datagrip: GuideData = {
       {
         id: "result-charts",
         name: "Turn a result into a chart",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "DBeaver’s charts for query results start with its paid Lite edition.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/tables-view-data.html",
@@ -133,8 +133,8 @@ export const datagrip: GuideData = {
       {
         id: "mongodb",
         name: "MongoDB",
-        values: ["verified", "missing"],
-        note: "DBeaver connects to MongoDB only in its paid editions.",
+        values: ["verified", "partial"],
+        note: "DBeaver connects to MongoDB in Lite and higher editions.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/mongodb.html",
           "https://github.com/dbeaver/dbeaver#readme",
@@ -253,8 +253,8 @@ export const datagrip: GuideData = {
       {
         id: "visual-query-builder",
         name: "Build a query by dragging tables",
-        values: ["missing", "missing"],
-        note: "It’s a long-standing request for DataGrip. DBeaver has one in its paid editions.",
+        values: ["missing", "partial"],
+        note: "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-2638",
           "https://github.com/dbeaver/dbeaver/wiki/Visual-Query-Builder",
@@ -263,7 +263,7 @@ export const datagrip: GuideData = {
       {
         id: "scheduled-tasks",
         name: "Run a job on a schedule",
-        values: ["missing", "missing"],
+        values: ["missing", "partial"],
         note: "It’s an open request for DataGrip. DBeaver keeps its scheduler for Enterprise and Ultimate.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-6657",
@@ -356,4 +356,6 @@ export const datagrip: GuideData = {
   ],
   takeaway:
     "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
+  method:
+    "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
 };

@@ -9,7 +9,7 @@ export const pitch: GuideData = {
       {
         id: "viewer-analytics",
         name: "See who viewed a deck",
-        values: ["verified", "missing"],
+        values: ["partial", "missing"],
         note: "Pitch includes detailed tracking on Team and above.",
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",

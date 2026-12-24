@@ -142,8 +142,8 @@ export const tldraw: GuideData = {
       {
         id: "ai",
         name: "Draw from a written description",
-        values: ["partial", "verified"],
-        note: "Excalidraw has this built in, with ten free requests a day. tldraw does it through your own AI app, such as ChatGPT.",
+        values: ["partial", "partial"],
+        note: "Excalidraw has this built in, with ten free requests a day. Plus allows more. tldraw does it through your own AI app, such as ChatGPT.",
         sources: [
           "https://tldraw.dev/blog/introducing-tldraw-for-chatgpt-and-codex",
           "https://plus.excalidraw.com/pricing",
@@ -202,7 +202,7 @@ export const tldraw: GuideData = {
       {
         id: "comments",
         name: "Comments",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Excalidraw keeps comments for Plus.",
         sources: [
           "https://tldraw.dev/blog/building-with-the-tldraw-mcp",
@@ -212,7 +212,7 @@ export const tldraw: GuideData = {
       {
         id: "board-list",
         name: "A saved list of your boards",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Free Excalidraw keeps one drawing in your browser. Plus adds unlimited drawings and folders.",
         sources: [
           "https://tldraw.dev/blog/whats-new-2025",
@@ -233,7 +233,7 @@ export const tldraw: GuideData = {
       {
         id: "export-pdf",
         name: "Save as PDF",
-        values: ["missing", "missing"],
+        values: ["missing", "partial"],
         note: "It’s an open request for tldraw. Excalidraw keeps it for Plus.",
         sources: [
           "https://github.com/tldraw/tldraw/issues/10545",
@@ -358,5 +358,5 @@ export const tldraw: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nYou can start new drawings in Excalidraw and keep editing your existing boards in tldraw.",
   method:
-    "tldraw sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nOn December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG.\n\nWe used Excalidraw 0.18.1, the version Get builds on. Its Open command rejected the original tldraw board we tried, so we copied 20 boards from tldraw and pasted them into Excalidraw. We rebuilt the 20 boards ourselves in tldraw from published diagrams. For board 18, we used the spare we’d chosen in advance because we couldn’t create the original in tldraw. We saved and reopened all 20 in Excalidraw. We pasted 19 back into tldraw and checked them there. A menu blocked that step for board 11, which had already lost its shapes in Excalidraw. Excalidraw’s Overall grade fell to a D because it can’t open tldraw files.\n\nQuotes link to the original posts. Prices come from each maker’s own page.",
+    "tldraw sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nOn December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG.\n\nWe used Excalidraw 0.18.1, the version Get builds on. Its Open command rejected the original tldraw board we tried, so we copied 20 boards from tldraw and pasted them into Excalidraw. We rebuilt the 20 boards ourselves in tldraw from published diagrams. For board 18, we used the spare we’d chosen in advance because we couldn’t create the original in tldraw. We saved and reopened all 20 in Excalidraw. We pasted 19 back into tldraw and checked them there. A menu blocked that step for board 11, which had already lost its shapes in Excalidraw. Excalidraw can’t open tldraw files, which holds back its Overall grade. Excalidraw’s Features grade went from a C to a B because we now give half a point each for comments, a saved list of boards and PDF export, which its maker sells in Plus. AI drawing dropped from a full point to half, because the free version limits it to ten requests a day. Together, these changes moved its Overall grade from a D to a C. The free version didn’t change.\n\nQuotes link to the original posts. Prices come from each maker’s own page.",
 };

@@ -109,7 +109,7 @@ export const sibelius: GuideData = {
       {
         id: "page-turns",
         name: "Warns about awkward page turns",
-        values: ["verified", "mod"],
+        values: ["partial", "mod"],
         note: "Sibelius Ultimate can break the page after a rest by itself and print a warning where a turn is hard. In MuseScore Studio, the Check page turns mod jumps to every page where a player has too little rest.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=660",
@@ -120,7 +120,7 @@ export const sibelius: GuideData = {
       {
         id: "parallels",
         name: "Finds parallel fifths and octaves",
-        values: ["verified", "mod"],
+        values: ["partial", "mod"],
         note: "Sibelius does this with a plug-in that comes with its Ultimate edition. In MuseScore Studio, the Find parallels mod steps through them between two parts.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf",
