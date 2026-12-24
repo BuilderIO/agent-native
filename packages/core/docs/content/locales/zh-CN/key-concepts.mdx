@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-这段代码只描述表的结构。要创建表，还需要添加[迁移](/docs/server-database#migrations)。运行迁移并登录一次应用后，停止 `pnpm dev`，再用以下命令查看本地数据库。
+这段代码只描述表的结构。要创建表，还需要添加[迁移](/docs/server-database#migrations)。运行迁移并登录一次应用后，用以下命令查看本地数据库。无需停止 `pnpm dev`。
 
 ```bash
 pnpm action db-schema

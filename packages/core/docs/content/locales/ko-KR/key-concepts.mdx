@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-이 코드만으로는 테이블이 정의될 뿐 생성되지는 않습니다. [마이그레이션](/docs/server-database#migrations)도 추가하세요. 마이그레이션을 실행하고 앱에 한 번 로그인한 뒤 `pnpm dev`를 중지하고 다음 명령으로 로컬 데이터베이스를 살펴보세요.
+이 코드만으로는 테이블이 정의될 뿐 생성되지는 않습니다. [마이그레이션](/docs/server-database#migrations)도 추가하세요. 마이그레이션을 실행하고 앱에 한 번 로그인한 뒤 다음 명령으로 로컬 데이터베이스를 살펴보세요. `pnpm dev`는 계속 실행해 두어도 됩니다.
 
 ```bash
 pnpm action db-schema
