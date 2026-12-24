@@ -3,7 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
 import { InstallCommand } from "./store-command";
-import { isLinuxOnly, isReleased } from "./store-content";
+import { isLinuxOnly, isPaused, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
@@ -41,7 +41,12 @@ export function StoreActions({
       />
     );
   }
-  if (!destination) return null;
+  if (!destination)
+    return isPaused(listed?.app ?? target.id) ? (
+      <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
+        {t("store.getPaused")}
+      </p>
+    ) : null;
   const { app, mod, directMod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">

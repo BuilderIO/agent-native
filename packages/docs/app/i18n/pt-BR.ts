@@ -1097,6 +1097,8 @@ const ptBR = {
       },
     },
     freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    getPaused:
+      "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",

@@ -33,7 +33,7 @@ import {
   appScreenshots,
   storeApps,
   appsInGroup,
-  isReleased,
+  isListed,
 } from "./store-content";
 import {
   listingCopy,
@@ -481,7 +481,7 @@ export function AppDetail({ app }: { app: App }) {
                   )}
                 </div>
               </div>
-              {canOpenInDesktop && isReleased(app.id) && (
+              {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
                   <StoreActions type="app" id={app.id} align="end" />
                 </div>

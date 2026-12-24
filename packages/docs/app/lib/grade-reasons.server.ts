@@ -500,11 +500,6 @@ export const gradeReasons: Partial<
       },
     },
     Shotcut: {
-      Compatibility: {
-        sentence:
-          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
@@ -1953,11 +1948,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
-      },
     },
     Compositor: {
       Development: {
@@ -3097,11 +3087,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     Compositor: {
@@ -4309,11 +4294,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     PhotoCraft: {

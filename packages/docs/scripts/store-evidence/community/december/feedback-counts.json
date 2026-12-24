@@ -967,6 +967,50 @@
       {
         "label": "Hacker News",
         "counts": [9, 3, 17]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [13, 1, 10]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [6, 1, 6]
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [6, 0, 5]
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [7, 2, 1]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 3]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 0, 2]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 2]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 0, 0]
       }
     ]
   },
