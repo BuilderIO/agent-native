@@ -240,6 +240,12 @@ const enUS = {
           "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the ridge, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 640 × 440 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. To bring back the whole photo, click Crop again, then Reset and Apply.",
         alt: "A mountain photo in Squoosh cropped to a section of its ridge, with 640 × 440 beside Crop in the Edit panel.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Replace a warped picture and keep its bend",
+        workflow:
+          "Open the PSD, select the warped smart object and choose Replace Contents. Pick the new picture and it follows the same curve. Undo brings the old picture back, redo returns the new one. Save and reopen the PSD and the bend is still there. This covers 4 by 2 and 2 by 4 warp meshes; other mesh sizes behave as in PhotoCraft itself.",
+        alt: "In PhotoCraft, a green and gold nebula follows the same wave after Replace Contents on a warped smart object.",
+      },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:
@@ -707,6 +713,7 @@ const enUS = {
       "solidcraft-compare-blanks": "Compare blanks",
       "texturecraft-check-seams": "Check seams",
       "texturecraft-budget-maps": "Budget maps",
+      "photocraft-keep-the-warp": "Keep the warp",
       "photocraft-check-fringes": "Check fringes",
       "posthog-rotate-dashboards": "Rotate dashboards",
       "opendesign-comments": "Design feedback",
@@ -850,6 +857,8 @@ const enUS = {
         "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
       "texturecraft-budget-maps":
         "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
+      "photocraft-keep-the-warp":
+        "Keep the bend when swapping pictures in a warped smart object.",
       "photocraft-check-fringes":
         "Spot white and dark matte halo fringes in Select and Mask.",
       "posthog-rotate-dashboards":

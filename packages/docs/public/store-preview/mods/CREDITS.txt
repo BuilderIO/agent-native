@@ -184,6 +184,15 @@ openpencil-preview-breakpoints-result.webp
   Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).
   https://clevelandart.org/art/2018.261
 
+photocraft-keep-the-warp.mp4
+photocraft-keep-the-warp-result.webp
+photocraft-keep-the-warp.webp
+  PhotoCraft with Keep the warp. The poster is the finished result from the clip.
+  Pictures: Bug Nebula (NGC 6302) by ESA/NASA & Albert Zijlstra, CC BY 4.0, edited.
+  https://esahubble.org/images/heic0407a/
+  Messier 17 by European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0, edited.
+  https://esahubble.org/images/heic0305a/
+
 photocraft-check-fringes.mp4
 photocraft-check-fringes-result.webp
   PhotoCraft with Check fringes in Select and Mask. The poster is the finished result from the clip.

@@ -1024,6 +1024,12 @@ export const mods = [
     height: 1000,
   },
   {
+    id: "photocraft-keep-the-warp",
+    app: "photocraft",
+    width: 1600,
+    height: 1000,
+  },
+  {
     id: "posthog-rotate-dashboards",
     app: "posthog",
     width: 1920,
@@ -1264,6 +1270,7 @@ export const illustratedMods = [
   "pdfcraft-interleave-scans",
   "pdfcraft-split-spreads",
   "photocraft-check-fringes",
+  "photocraft-keep-the-warp",
   "pireel-correct-all",
   "pireel-import-captions",
   "plannotator-check-anchors",

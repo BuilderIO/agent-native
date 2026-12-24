@@ -243,6 +243,12 @@ const frFR = {
           "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à l’arête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 640 × 440 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Pour retrouver la photo entière, clique de nouveau sur Crop, puis sur Reset et Apply.",
         alt: "Une photo de montagne dans Squoosh, recadrée sur une partie de son arête, avec 640 × 440 à côté de Crop dans le panneau Edit.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Remplacer une image déformée en gardant sa courbure",
+        workflow:
+          "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. Ceci couvre les maillages de déformation 4×2 et 2×4 ; les autres tailles de maillage se comportent comme dans PhotoCraft lui-même.",
+        alt: "Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
+      },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
@@ -710,6 +716,7 @@ const frFR = {
       "solidcraft-compare-blanks": "Comparer les bruts",
       "texturecraft-check-seams": "Vérifier les coutures",
       "texturecraft-budget-maps": "Budget des textures",
+      "photocraft-keep-the-warp": "Garder la courbure",
       "photocraft-check-fringes": "Vérifier les franges",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
       "opendesign-comments": "Retours sur le design",
@@ -856,6 +863,8 @@ const frFR = {
         "Comparez les bords opposés d'un canal aux gradients voisins et marquez les pires raccords de répétition.",
       "texturecraft-budget-maps":
         "Estimez la mémoire par jeu et par canal avec les niveaux mip, en comparant pleine et demi-résolution.",
+      "photocraft-keep-the-warp":
+        "Garder la courbure lors du remplacement d'une image dans un objet dynamique déformé.",
       "photocraft-check-fringes":
         "Repérez les franges claires et sombres dans Sélectionner et masquer.",
       "posthog-rotate-dashboards":

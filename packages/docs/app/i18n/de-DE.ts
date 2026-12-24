@@ -240,6 +240,12 @@ const deDE = {
           "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
         alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Ein gekrümmtes Bild ersetzen und seine Biegung behalten",
+        workflow:
+          "Öffne die PSD, wähle das gekrümmte Smart-Objekt und wähle Inhalte ersetzen. Wähle das neue Bild, und es folgt derselben Kurve. Rückgängig bringt das alte Bild zurück, Wiederholen das neue. Speichere die PSD und öffne sie erneut, und die Biegung ist noch da. Dies gilt für 4×2- und 2×4-Verzerrungsnetze; andere Netzgrößen verhalten sich wie in PhotoCraft selbst.",
+        alt: "In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
@@ -708,6 +714,7 @@ const deDE = {
       "solidcraft-compare-blanks": "Rohlinge vergleichen",
       "texturecraft-check-seams": "Nähte prüfen",
       "texturecraft-budget-maps": "Map-Budget",
+      "photocraft-keep-the-warp": "Die Krümmung behalten",
       "photocraft-check-fringes": "Randsäume prüfen",
       "posthog-rotate-dashboards": "Dashboards rotieren",
       "opendesign-comments": "Design-Feedback",
@@ -854,6 +861,8 @@ const deDE = {
         "Vergleiche gegenüberliegende Kanten eines Kanals mit nahen Verläufen und markiere die stärksten Kachelnähte.",
       "texturecraft-budget-maps":
         "Schätze den Grafikspeicher pro Set und Kanal inklusive Mip-Stufen im Vergleich von voller und halber Auflösung.",
+      "photocraft-keep-the-warp":
+        "Die Biegung beim Austauschen von Bildern in einem gekrümmten Smart-Objekt behalten.",
       "photocraft-check-fringes":
         "Helle und dunkle Randsäume in Auswählen und maskieren erkennen.",
       "posthog-rotate-dashboards":

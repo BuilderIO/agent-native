@@ -239,6 +239,12 @@ const esES = {
           "En el panel Edit, haz clic en Crop. Arrastra las esquinas y los bordes del marco para ajustarlo a la arista, o arrastra por dentro para moverlo. Si arrastras por fuera, dibujas un marco nuevo. Fíjate en el tamaño que aparece debajo, como 640 × 440 px. Haz clic en Apply para recortar los dos lados o pulsa Escape para dejar la foto como estaba. Para recuperar la foto entera, vuelve a hacer clic en Crop y después en Reset y Apply.",
         alt: "La foto de una montaña en Squoosh, recortada a una parte de su arista, con 640 × 440 junto a Crop en el panel Edit.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Sustituir una imagen deformada conservando su curva",
+        workflow:
+          "Abre el PSD, selecciona el objeto inteligente deformado y elige Sustituir contenido. Elige la nueva imagen y sigue la misma curva. Deshacer devuelve la imagen anterior y Rehacer la nueva. Guarda el PSD y ábrelo de nuevo: la curva sigue ahí. Esto cubre mallas de deformación de 4×2 y 2×4; otros tamaños de malla se comportan como en el propio PhotoCraft.",
+        alt: "En PhotoCraft, una nebulosa verde y dorada sigue la misma onda tras Sustituir contenido en un objeto inteligente deformado.",
+      },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:
@@ -706,6 +712,7 @@ const esES = {
       "solidcraft-compare-blanks": "Comparar bloques",
       "texturecraft-check-seams": "Revisar costuras",
       "texturecraft-budget-maps": "Presupuesto de mapas",
+      "photocraft-keep-the-warp": "Mantener la curvatura",
       "photocraft-check-fringes": "Revisar halos",
       "posthog-rotate-dashboards": "Alternar paneles",
       "opendesign-comments": "Comentarios de diseño",
@@ -851,6 +858,8 @@ const esES = {
         "Compara los bordes opuestos de un canal compuesto con gradientes cercanos y marca las peores costuras.",
       "texturecraft-budget-maps":
         "Estima la memoria por conjunto y canal con niveles mip, comparando formatos a resolución completa y media.",
+      "photocraft-keep-the-warp":
+        "Mantener la curva al cambiar la imagen de un objeto inteligente deformado.",
       "photocraft-check-fringes":
         "Detecta halos claros y oscuros en Seleccionar y aplicar máscara.",
       "posthog-rotate-dashboards":

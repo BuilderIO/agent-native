@@ -687,6 +687,20 @@ credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
   href: "https://github.com/storytold/vectorcraft",
   suffix: ", MIT OR Apache-2.0.",
 });
+credits.set("/store-preview/mods/photocraft-keep-the-warp.mp4", {
+  prefix: "Pictures: Bug Nebula (NGC 6302), edited; Messier 17, edited. ",
+  maker: "ESA/NASA & Albert Zijlstra",
+  href: "https://esahubble.org/images/heic0407a/",
+  suffix: ", CC BY 4.0; ",
+  more: [
+    {
+      prefix: "",
+      maker: "European Space Agency, NASA, and J. Hester (Arizona State University)",
+      href: "https://esahubble.org/images/heic0305a/",
+      suffix: ", CC BY 4.0.",
+    },
+  ],
+});
 credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",

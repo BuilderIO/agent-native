@@ -195,6 +195,12 @@ const messages = {
           "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住山脊，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 640 × 440 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。要恢復整張照片，請再次點選 Crop，然後依序點選 Reset 和 Apply。",
         alt: "Squoosh 中一張裁切到山脊局部的山峰照片，Edit 面板的 Crop 旁顯示 640 × 440。",
       },
+      "photocraft-keep-the-warp": {
+        task: "替換彎曲圖片並保持其彎曲",
+        workflow:
+          "開啟 PSD，選擇彎曲的智能物件，然後選擇替換內容。選擇新圖片，它會沿著同一條曲線。復原可回復舊圖片，重做可回復新圖片。儲存並重新開啟 PSD，彎曲仍在。此功能支援 4×2 與 2×4 變形網格，其他網格尺寸與 PhotoCraft 本身的行為相同。",
+        alt: "在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
+      },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
@@ -654,6 +660,7 @@ const messages = {
       "solidcraft-compare-blanks": "比較毛坯",
       "texturecraft-check-seams": "檢查接縫",
       "texturecraft-budget-maps": "貼圖記憶體預算",
+      "photocraft-keep-the-warp": "保持彎曲",
       "photocraft-check-fringes": "檢查雜邊",
       "posthog-rotate-dashboards": "輪播儀錶盤",
       "opendesign-comments": "設計反饋",
@@ -782,6 +789,8 @@ const messages = {
         "將合成通道的對邊與鄰近像素梯度對比，並標出最明顯的平鋪接縫。",
       "texturecraft-budget-maps":
         "按貼圖集和通道估算含多級漸遠紋理的顯存佔用，並對比全分辨率與半分辨率格式。",
+      "photocraft-keep-the-warp":
+        "在替換彎曲的智能物件圖片時保持彎曲。",
       "photocraft-check-fringes": "在選擇並遮住中識別淺色和深色底色光暈雜邊。",
       "posthog-rotate-dashboards":
         "在團隊共用的一塊螢幕上全屏輪播產品、收入和可靠性儀錶盤。",
