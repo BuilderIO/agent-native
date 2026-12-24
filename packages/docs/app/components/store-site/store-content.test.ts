@@ -26,6 +26,7 @@ import {
   illustratedMods,
   isReleasedMod,
   mods,
+  offersMods,
   modIcon,
   modImage,
   modPicture,
@@ -269,14 +270,17 @@ it("offers no way to get a held app or its mods", () => {
   for (const app of held.filter(({ id }) => !isListed(id)))
     expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
-  // oracle-change: NoteCraft and both of its mods can be installed again.
+  // oracle-change: NoteCraft can be installed again. Its mods wait for a test.
   expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
-  expect(
-    mods
-      .filter((mod) => mod.app === "notecraft")
-      .filter(isReleasedMod)
-      .map((mod) => mod.id),
-  ).toEqual(["notecraft-show-backlinks", "notecraft-find-broken-links"]);
+  const waiting = mods.filter((mod) => mod.app === "notecraft");
+  expect(waiting.map((mod) => mod.id)).toEqual([
+    "notecraft-show-backlinks",
+    "notecraft-find-broken-links",
+  ]);
+  expect(waiting.filter(isReleasedMod)).toEqual([]);
+  expect(waiting.filter(installCommand)).toEqual([]);
+  expect(offersMods("notecraft")).toBe(false);
+  expect(offersMods("figcraft")).toBe(true);
 });
 
 it.each(Object.keys(pictureRevisions))(

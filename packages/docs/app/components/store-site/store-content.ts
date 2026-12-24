@@ -1149,6 +1149,8 @@ export function supportsLargeCards(appId: string) {
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
+  "notecraft-find-broken-links",
+  "notecraft-show-backlinks",
   "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures

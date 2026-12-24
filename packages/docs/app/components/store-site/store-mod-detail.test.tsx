@@ -253,16 +253,15 @@ it("offers View mod for Explode layers and Get mod for FigCraft's other mods", (
   );
 });
 
-it("offers Get mod for both of NoteCraft's mods and invites people to make one", () => {
+it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
   render(
     <MemoryRouter>
       <ReviewMods appId="notecraft" />
     </MemoryRouter>,
   );
-  // oracle-change: NoteCraft's Get is back, so its mods can be installed too.
-  expect(screen.getAllByText("Get mod")).toHaveLength(2);
-  expect(screen.queryByText("View mod")).toBeNull();
-  expect(screen.getByRole("link", { name: "make your own" })).toBeTruthy();
+  expect(screen.getAllByText("View mod")).toHaveLength(2);
+  expect(screen.queryByText("Get mod")).toBeNull();
+  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
