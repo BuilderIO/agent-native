@@ -763,8 +763,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1440, 900],
   ],
   comfyui: [
-    [1200, 952],
-    [2640, 1384],
+    [2880, 1800],
+    [2880, 1800],
   ],
   compositor: [
     [1280, 800],
@@ -1008,10 +1008,15 @@ export const clipsPreviews = [
   },
 ] as const;
 
+// Files that aren't named after their app.
+const shotNames: Partial<Record<string, string>> = {
+  comfyui: "comfyui-butterfly",
+};
+
 export function appScreenshots(app: App): Screenshot[] {
   if (app.id === "clips") return [...clipsPreviews];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
-    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
+    src: `/store-preview/apps/${shotNames[app.id] ?? app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
     height,
   }));

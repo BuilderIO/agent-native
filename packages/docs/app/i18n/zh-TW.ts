@@ -107,6 +107,10 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    resizedPreview: "。預覽圖已縮小並裁切。",
+    comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
+    comfyResizeCaption:
+      "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
     clipsChaptersAlt:
       "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
     clipsLoopAlt:

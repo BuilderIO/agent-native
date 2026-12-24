@@ -23,9 +23,8 @@ import { EASE_IN_OUT, EASE_OUT } from "../../kit/Scene";
 import { clip, ring } from "./frame";
 import type { ClipSpec } from "./frame";
 
-// ComfyUI, rebuilt from store-preview/apps/comfyui.webp, comfyui-2.webp, and
-// comfyui-trace-inputs.webp: dark dot-grid node graph, typed colored sockets and bezier wires,
-// KSampler parameters, floating blue Run bar, and the real Store galaxy-bottle render in SaveImage.
+// ComfyUI, redrawn from its node graph: dark dot grid, typed colored sockets and bezier wires,
+// KSampler parameters and a floating blue Run bar. The workflow hasn't run, so Save Image is empty.
 // Change prompt: add a live Seed Lock toggle beside Run so good renders stay reproducible.
 
 const C = {
@@ -43,46 +42,6 @@ const C = {
 const RAIL = 22;
 const TOP = 18;
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
-
-// Exact galaxy bottle render inside /store-preview/apps/comfyui.webp (1200x952)
-const BOTTLE_SRC = "/store-preview/apps/comfyui.webp";
-const BOTTLE_FULL_W = 1200;
-const BOTTLE_FULL_H = 952;
-const BOTTLE_SX = 80;
-const BOTTLE_SY = 230;
-const BOTTLE_SW = 280;
-const BOTTLE_SH = 285;
-
-function GalaxyBottleRender({ w, h }: { w: number; h: number }) {
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: w,
-        height: h,
-        borderRadius: 4,
-        overflow: "hidden",
-        border: "0.5px solid #383842",
-      }}
-    >
-      <img
-        src={BOTTLE_SRC}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={{
-          position: "absolute",
-          left: -(BOTTLE_SX / BOTTLE_SW) * w,
-          top: -(BOTTLE_SY / BOTTLE_SH) * h,
-          width: (BOTTLE_FULL_W / BOTTLE_SW) * w,
-          height: (BOTTLE_FULL_H / BOTTLE_SH) * h,
-          maxWidth: "none",
-          display: "block",
-        }}
-      />
-    </div>
-  );
-}
 
 const SOCKET = {
   model: "#a78bfa",
@@ -747,7 +706,7 @@ export function ComfyUI({
           <SocketRow left="vae" leftColor={SOCKET.vae} />
         </NodeShell>
 
-        {/* 6. Save Image with actual Store galaxy bottle artwork */}
+        {/* 6. Save Image */}
         <NodeShell
           x={save.x}
           y={save.y}
@@ -757,9 +716,6 @@ export function ComfyUI({
         >
           <SocketRow left="images" leftColor={SOCKET.image} />
           <ParamRow label="prefix" value="SD1.5_00001_" />
-          <div style={{ marginTop: 5 }}>
-            <GalaxyBottleRender w={132} h={134} />
-          </div>
         </NodeShell>
 
         {/* Bottom-right canvas controls */}

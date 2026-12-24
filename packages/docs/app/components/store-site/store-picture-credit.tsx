@@ -33,7 +33,7 @@ export function PictureCredit({ src }: { src: string }) {
       ) : (
         credit.maker
       )}
-      {credit.suffix}
+      {credit.suffixKey ? t(credit.suffixKey) : credit.suffix}
     </span>
   );
 }

@@ -149,6 +149,11 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    resizedPreview: ". Aperçu redimensionné et recadré.",
+    comfyResizeAlt:
+      "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
+    comfyResizeCaption:
+      "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
     clipsChaptersAlt:
       "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
     clipsLoopAlt:

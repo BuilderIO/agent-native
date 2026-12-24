@@ -147,6 +147,11 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    resizedPreview: ". Vista previa reducida y recortada.",
+    comfyResizeAlt:
+      "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
+    comfyResizeCaption:
+      "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
     clipsChaptersAlt:
       "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
     clipsLoopAlt:
