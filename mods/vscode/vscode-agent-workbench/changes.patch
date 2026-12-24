@@ -621,7 +621,7 @@ index 5734b3ec38d82bb6619eb0d1320733d12c383b42..8bb962d48f614897a4a7c897fc782c37
  
  		// Restore the full grid-allocated dimensions so that Part.relayout() works correctly.
 diff --git a/src/vs/sessions/browser/parts/titlebarPart.ts b/src/vs/sessions/browser/parts/titlebarPart.ts
-index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b4054351f39 100644
+index af675acef8cd140fc44b53471d32228a890cb4a0..67783e096bcaf48aaf5a84d199826373f2e6662a 100644
 --- a/src/vs/sessions/browser/parts/titlebarPart.ts
 +++ b/src/vs/sessions/browser/parts/titlebarPart.ts
 @@ -12,12 +12,12 @@ import { hasCustomTitlebar, hasNativeTitlebar, DEFAULT_CUSTOM_TITLEBAR_HEIGHT, T
@@ -679,7 +679,15 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
  	//#endregion
  
  	//#region Events
-@@ -152,6 +171,7 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+@@ -98,6 +117,7 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+ 	private leftContent!: HTMLElement;
+ 	private leftToolbarContainer!: HTMLElement;
+ 	private centerContent!: HTMLElement;
++	private titleContent!: HTMLElement;
+ 	private rightContent!: HTMLElement;
+ 	private readonly overflowManagedToolBarElements: HTMLElement[] = [];
+ 	/** The groups of actions at the right, in order, the last shown of which ends the title bar of a window with layout actions. */
+@@ -152,6 +172,7 @@ export class TitlebarPart extends Part implements ITitlebarPart {
  				this._onDidChange.fire(undefined);
  			}
  		}));
@@ -687,7 +695,18 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
  	}
  
  	private onBlur(): void {
-@@ -422,6 +442,32 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+@@ -330,8 +351,8 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+ 
+ 		// Center toolbar - command center (renders session picker via IActionViewItemService)
+ 		// Uses .window-title > .command-center nesting to match default workbench CSS selectors
+-		const windowTitle = append(this.centerContent, $('div.window-title'));
+-		const centerToolbarContainer = append(windowTitle, $('div.command-center'));
++		this.titleContent = append(this.centerContent, $('div.window-title'));
++		const centerToolbarContainer = append(this.titleContent, $('div.command-center'));
+ 		const centerToolbar = this._register(this.instantiationService.createInstance(MenuWorkbenchToolBar, centerToolbarContainer, AgentsWindowMenus.CommandCenter, {
+ 			hoverDelegate,
+ 			contextMenu: AgentsWindowMenus.TitleBarContext,
+@@ -422,6 +443,34 @@ export class TitlebarPart extends Part implements ITitlebarPart {
  			this.registerOverflowManagedToolBar(windowLayoutContainer, windowLayoutToolBar);
  		}
  
@@ -699,6 +718,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
 +				const observer = widths.add(new DisposableResizeObserver('TitlebarPart.content', () => this.publishContentWidths(), getWindow(parent)));
 +				widths.add(observer.observe(this.leftContent));
 +				widths.add(observer.observe(this.rightContent));
++				widths.add(observer.observe(this.titleContent));
 +				const container = this.layoutService.getContainer(getWindow(parent));
 +				const style = container.style;
 +				// The native window takes the last mark in page order where drag areas overlap. The columns come after the title
@@ -711,6 +731,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
 +				widths.add(toDisposable(() => {
 +					style.removeProperty('--skin-titlebar-left-width');
 +					style.removeProperty('--skin-titlebar-right-width');
++					style.removeProperty('--skin-titlebar-actions-width');
 +				}));
 +			}
 +		};
@@ -720,7 +741,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
  		// Context menu on the titlebar
  		this._register(addDisposableListener(this.rootContainer, EventType.CONTEXT_MENU, e => {
  			EventHelper.stop(e);
-@@ -472,9 +518,20 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+@@ -472,9 +521,22 @@ export class TitlebarPart extends Part implements ITitlebarPart {
  		// Laid out in the window it is in, which it may have been moved to since it was created.
  		this.trackFullscreenOfWindow();
  		this.updateLayout();
@@ -739,11 +760,13 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..56bcc379fab729bad63e6e237dfe9b40
 +		}
 +		const style = this.layoutService.getContainer(getWindow(this.element)).style;
 +		style.setProperty('--skin-titlebar-left-width', `${this.leftContent.offsetWidth}px`);
-+		style.setProperty('--skin-titlebar-right-width', `${this.rightContent.offsetWidth}px`);
++		// The title is hidden here, except while it says that another session waits. Then it stands left of the actions.
++		style.setProperty('--skin-titlebar-actions-width', `${this.rightContent.offsetWidth}px`);
++		style.setProperty('--skin-titlebar-right-width', `${this.rightContent.offsetWidth + this.titleContent.offsetWidth}px`);
  	}
  
  	private registerOverflowManagedToolBar(element: HTMLElement, toolBar: MenuWorkbenchToolBar): void {
-@@ -574,6 +631,10 @@ export class MainTitlebarPart extends TitlebarPart {
+@@ -574,6 +636,10 @@ export class MainTitlebarPart extends TitlebarPart {
  	) {
  		super(Parts.TITLEBAR_PART, mainWindow, contextMenuService, configurationService, instantiationService, themeService, storageService, layoutService, contextKeyService, hostService);
  	}
@@ -1533,6 +1556,300 @@ index 54c5409b642e131b8292f98aa23c4bd3ab46baa7..d0629f51c0ed1fe174c1c7b5ec5dc6f6
  			this._filesTabDismissed = false;
  		} finally {
  			this._changingFilesInternally = false;
+diff --git a/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostRunningSessionChatInputRow.test.ts b/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostRunningSessionChatInputRow.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..161de6fa2aedbe1e44f6f887eac826bf2f90577a
+--- /dev/null
++++ b/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostRunningSessionChatInputRow.test.ts
+@@ -0,0 +1,288 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import * as dom from '../../../../../../base/browser/dom.js';
++import { mainWindow } from '../../../../../../base/browser/window.js';
++import { timeout } from '../../../../../../base/common/async.js';
++import { Event } from '../../../../../../base/common/event.js';
++import { Disposable, DisposableStore, toDisposable } from '../../../../../../base/common/lifecycle.js';
++import { constObservable } from '../../../../../../base/common/observable.js';
++import { URI } from '../../../../../../base/common/uri.js';
++import { mock, upcastPartial } from '../../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
++import { IResolvedTextEditorModel, ITextModelService } from '../../../../../../editor/common/services/resolverService.js';
++import { ISuggestMemoryService } from '../../../../../../editor/contrib/suggest/browser/suggestMemory.js';
++import { IActionViewItemService } from '../../../../../../platform/actions/browser/actionViewItemService.js';
++import { IMenuService, MenuId } from '../../../../../../platform/actions/common/actions.js';
++import { MenuService } from '../../../../../../platform/actions/common/menuService.js';
++import { IActionWidgetService } from '../../../../../../platform/actionWidget/browser/actionWidget.js';
++import { IAgentHostConnectionsService } from '../../../../../../platform/agentHost/common/agentHostConnectionsService.js';
++import { IAgentHostEnablementService } from '../../../../../../platform/agentHost/common/agentHostEnablementService.js';
++import { IAgentHostService } from '../../../../../../platform/agentHost/common/agentService.js';
++import { SessionConfigKey } from '../../../../../../platform/agentHost/common/sessionConfigKeys.js';
++import { ResolveSessionConfigResult } from '../../../../../../platform/agentHost/common/state/protocol/commands.js';
++import { IClipboardService } from '../../../../../../platform/clipboard/common/clipboardService.js';
++import { TestClipboardService } from '../../../../../../platform/clipboard/test/common/testClipboardService.js';
++import { ICommandService } from '../../../../../../platform/commands/common/commands.js';
++import { NullCommandService } from '../../../../../../platform/commands/test/common/nullCommandService.js';
++import { TestConfigurationService } from '../../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { ContextKeyService } from '../../../../../../platform/contextkey/browser/contextKeyService.js';
++import { IContextKeyService } from '../../../../../../platform/contextkey/common/contextkey.js';
++import { IDefaultAccountService } from '../../../../../../platform/defaultAccount/common/defaultAccount.js';
++import { getSingletonServiceDescriptors } from '../../../../../../platform/instantiation/common/extensions.js';
++import { SyncDescriptor } from '../../../../../../platform/instantiation/common/descriptors.js';
++import { InstantiationService } from '../../../../../../platform/instantiation/common/instantiationService.js';
++import { ServiceCollection } from '../../../../../../platform/instantiation/common/serviceCollection.js';
++import { TestInstantiationService } from '../../../../../../platform/instantiation/test/common/instantiationServiceMock.js';
++import { IOpenerService } from '../../../../../../platform/opener/common/opener.js';
++import { NullOpenerService } from '../../../../../../platform/opener/test/common/nullOpenerService.js';
++import { IQuickInputService } from '../../../../../../platform/quickinput/common/quickInput.js';
++import { IUserInteractionService } from '../../../../../../platform/userInteraction/browser/userInteractionService.js';
++import { UserInteractionService } from '../../../../../../platform/userInteraction/browser/userInteractionServiceImpl.js';
++import { ISharedWebContentExtractorService } from '../../../../../../platform/webContentExtractor/common/webContentExtractor.js';
++import { IsSessionsWindowContext } from '../../../../../../workbench/common/contextkeys.js';
++import { IViewDescriptorService } from '../../../../../../workbench/common/views.js';
++import { IVoiceModeOnboardingService } from '../../../../../../workbench/contrib/agentsVoice/browser/voiceModeOnboarding.js';
++import { IAgentHostNewSessionFolderService } from '../../../../../../workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNewSessionFolderService.js';
++import { IAgentHostSessionWorkingDirectoryResolver } from '../../../../../../workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionWorkingDirectoryResolver.js';
++import { IAgentHostUntitledProvisionalSessionService } from '../../../../../../workbench/contrib/chat/browser/agentSessions/agentHost/agentHostUntitledProvisionalSessionService.js';
++import { IAgentSessionsService } from '../../../../../../workbench/contrib/chat/browser/agentSessions/agentSessionsService.js';
++import { IChatAttachmentResolveService } from '../../../../../../workbench/contrib/chat/browser/attachments/chatAttachmentResolveService.js';
++import { ChatAttachmentWidgetRegistry, IChatAttachmentWidgetRegistry } from '../../../../../../workbench/contrib/chat/browser/attachments/chatAttachmentWidgetRegistry.js';
++import { IChatUserImageAttachmentService } from '../../../../../../workbench/contrib/chat/browser/attachments/chatUserImageAttachments.js';
++import { IChatWidget } from '../../../../../../workbench/contrib/chat/browser/chat.js';
++import { IChatPetService } from '../../../../../../workbench/contrib/chat/browser/chatPetService.js';
++import { IChatContextService } from '../../../../../../workbench/contrib/chat/browser/contextContrib/chatContextService.js';
++import { ChatSpeechToTextState, IChatSpeechToTextService } from '../../../../../../workbench/contrib/chat/browser/speechToText/chatSpeechToTextService.js';
++import { IDictationOnboardingService } from '../../../../../../workbench/contrib/chat/browser/speechToText/dictationOnboarding.js';
++import { IVoiceSessionController } from '../../../../../../workbench/contrib/chat/browser/voiceClient/voiceSessionController.js';
++import { IChatInputNoticeHubService } from '../../../../../../workbench/contrib/chat/browser/widget/input/chatInputNoticeHub.js';
++import { IChatInputNotificationService } from '../../../../../../workbench/contrib/chat/browser/widget/input/chatInputNotificationService.js';
++import { ChatInputPart, IChatInputPartOptions, IChatInputStyles } from '../../../../../../workbench/contrib/chat/browser/widget/input/chatInputPart.js';
++import { IChatPhoneInputPresenter } from '../../../../../../workbench/contrib/chat/browser/widget/input/chatPhoneInputPresenter.js';
++import { ChatContextKeys } from '../../../../../../workbench/contrib/chat/common/actions/chatContextKeys.js';
++import { IChatModeService } from '../../../../../../workbench/contrib/chat/common/chatModes.js';
++import { IChatService } from '../../../../../../workbench/contrib/chat/common/chatService/chatService.js';
++import { SessionType } from '../../../../../../workbench/contrib/chat/common/chatSessionsService.js';
++import { IChatSessionsService } from '../../../../../../workbench/contrib/chat/common/chatSessionsService.js';
++import { ChatAgentLocation } from '../../../../../../workbench/contrib/chat/common/constants.js';
++import { ILanguageModelsService } from '../../../../../../workbench/contrib/chat/common/languageModels.js';
++import { IChatModel } from '../../../../../../workbench/contrib/chat/common/model/chatModel.js';
++import { IChatViewModel } from '../../../../../../workbench/contrib/chat/common/model/chatViewModel.js';
++import { IChatAgentService } from '../../../../../../workbench/contrib/chat/common/participants/chatAgents.js';
++import { Target } from '../../../../../../workbench/contrib/chat/common/promptSyntax/promptTypes.js';
++import { ILanguageModelToolsService } from '../../../../../../workbench/contrib/chat/common/tools/languageModelToolsService.js';
++import { IChatLayoutService } from '../../../../../../workbench/contrib/chat/common/widget/chatLayoutService.js';
++import { IChatWidgetHistoryService } from '../../../../../../workbench/contrib/chat/common/widget/chatWidgetHistoryService.js';
++import { MockChatService } from '../../../../../../workbench/contrib/chat/test/common/chatService/mockChatService.js';
++import { MockChatModeService } from '../../../../../../workbench/contrib/chat/test/common/mockChatModeService.js';
++import { ISCMService } from '../../../../../../workbench/contrib/scm/common/scm.js';
++import { ISessionChangesService } from '../../../../../../workbench/contrib/sessionChanges/browser/sessionChangesService.js';
++import { IChatViewFactory } from '../../../../../../workbench/contrib/sessions/browser/chatViewFactory.js';
++import { ISessionsProvidersService } from '../../../../../../workbench/contrib/sessions/browser/sessionsProvidersService.js';
++import { ISessionsService } from '../../../../../../workbench/contrib/sessions/browser/sessionsService.js';
++import { IAgentHostSessionsProvider, LOCAL_AGENT_HOST_PROVIDER_ID } from '../../../../../../workbench/contrib/sessions/common/agentHostSessionsProvider.js';
++import { SessionIdContext } from '../../../../../../workbench/contrib/sessions/common/contextkeys.js';
++import { ISessionsProvider } from '../../../../../../workbench/contrib/sessions/common/sessionsProvider.js';
++import { AgentHostSessionConfigPickerContribution } from '../../../../../../workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.js';
++import { SKIN_SETTING_ID } from '../../../../../../workbench/contrib/skin/common/skin.js';
++import { ISnippetsService } from '../../../../../../workbench/contrib/snippets/browser/snippets.js';
++import { IAuthenticationService } from '../../../../../../workbench/services/authentication/common/authentication.js';
++import { IPreferencesService } from '../../../../../../workbench/services/preferences/common/preferences.js';
++import { createSessionHostServices, ISessionHostService, SessionHost, SessionHostKind } from '../../../../../../workbench/services/sessions/browser/sessionHost.js';
++import { AgentWorkbenchLayout, ISessionsHostLayoutService } from '../../../../../../workbench/services/sessions/browser/sessionsHostLayoutService.js';
++import { IChat, ISession, SessionStatus } from '../../../../../../workbench/services/sessions/common/session.js';
++import { IViewsService } from '../../../../../../workbench/services/views/common/viewsService.js';
++import { workbenchInstantiationService } from '../../../../../../workbench/test/browser/workbenchTestServices.js';
++// The actions and menu items of the pickers, as the workbench registers them
++import '../../browser/agentHostSessionConfigPicker.contribution.js';
++
++const SESSION_ID = 'local-agent-host:running';
++const CHAT = URI.from({ scheme: SessionType.AgentHostCopilot, path: '/running' });
++
++/** A running Copilot session in a worktree off `main`, in Plan mode, asking before tools run. */
++const CONFIG: ResolveSessionConfigResult = {
++	schema: {
++		type: 'object',
++		properties: {
++			[SessionConfigKey.Isolation]: { type: 'string', title: 'Isolation', enum: ['folder', 'worktree'], enumLabels: ['Folder', 'Worktree'] },
++			[SessionConfigKey.Branch]: { type: 'string', title: 'Base Branch', enum: ['main', 'dev'] },
++			[SessionConfigKey.Mode]: { type: 'string', title: 'Mode', sessionMutable: true, enum: ['interactive', 'plan', 'autopilot'], enumLabels: ['Interactive', 'Plan', 'Autopilot'] },
++			[SessionConfigKey.AutoApprove]: { type: 'string', title: 'Permissions', sessionMutable: true, enum: ['default', 'assisted', 'autoApprove'], enumLabels: ['Manual permissions', 'Assisted permissions', 'Allow all'] },
++		},
++	},
++	values: { [SessionConfigKey.Isolation]: 'worktree', [SessionConfigKey.Branch]: 'main', [SessionConfigKey.Mode]: 'plan', [SessionConfigKey.AutoApprove]: 'default' },
++};
++
++/** The chat services a chat input reads, which the workbench's test services leave out. */
++function stubChatInputServices(services: TestInstantiationService, store: DisposableStore): void {
++	services.set(IChatLayoutService, upcastPartial<IChatLayoutService>({ fontFamily: constObservable(null), fontSize: constObservable(13) }));
++	services.set(ILanguageModelsService, upcastPartial<ILanguageModelsService>({
++		onDidChangeLanguageModels: Event.None, onDidChangeLanguageModelVendors: Event.None, onDidChangeModelVisibility: Event.None,
++		getLanguageModelIds: () => [], lookupLanguageModel: () => undefined, getVendors: () => [], hasResolvedVendor: () => false,
++		getModelConfiguration: () => undefined, getModelConfigurationActions: () => [],
++	}));
++	services.set(IChatAgentService, upcastPartial<IChatAgentService>({ onDidChangeAgents: Event.None, getAgents: () => [], getActivatedAgents: () => [], getDefaultAgent: () => undefined }));
++	services.set(ISharedWebContentExtractorService, upcastPartial<ISharedWebContentExtractorService>({}));
++	services.set(IChatModeService, new MockChatModeService());
++	services.set(ILanguageModelToolsService, upcastPartial<ILanguageModelToolsService>({ onDidChangeTools: Event.None, onDidPrepareToolCallBecomeUnresponsive: Event.None, getTools: () => [] }));
++	services.set(IChatSessionsService, upcastPartial<IChatSessionsService>({
++		onDidChangeSessionOptions: Event.None, onDidChangeOptionGroups: Event.None, onDidChangeAvailability: Event.None,
++		getAllChatSessionContributions: () => [], getChatSessionContribution: () => undefined, getCustomAgentTargetForSessionType: () => Target.Undefined,
++		requiresCustomModelsForSessionType: () => false, supportsAutoModelForSessionType: () => false, getOptionGroupsForSessionType: () => [],
++		supportsDelegationForSessionType: () => false, getSessionOption: () => undefined, getCapabilitiesForSessionType: () => undefined,
++		getChatInputCompletionTriggerCharacters: async () => [], sessionSupportsFork: () => false, sessionSupportsSideChat: () => false,
++	}));
++	services.set(IChatContextService, upcastPartial<IChatContextService>({}));
++	services.set(IAgentSessionsService, upcastPartial<IAgentSessionsService>({ model: upcastPartial<IAgentSessionsService['model']>({ onDidChangeSessions: Event.None }), getSession: () => undefined }));
++	services.set(IChatSpeechToTextService, upcastPartial<IChatSpeechToTextService>({ onDidChangeState: Event.None, onDidChangePreparingModel: Event.None, state: ChatSpeechToTextState.Idle, isPreparingModel: false }));
++	services.set(IDictationOnboardingService, upcastPartial<IDictationOnboardingService>({ isVisible: false, registerHost: () => Disposable.None }));
++	services.set(IChatInputNoticeHubService, upcastPartial<IChatInputNoticeHubService>({ registerHost: () => Disposable.None, toggleNoticeFocus: () => false }));
++	services.set(IChatUserImageAttachmentService, upcastPartial<IChatUserImageAttachmentService>({ onDidAttachImages: Event.None }));
++	services.set(ISCMService, upcastPartial<ISCMService>({ onDidAddRepository: Event.None, onDidRemoveRepository: Event.None, repositories: [], repositoryCount: 0 }));
++	services.set(IViewDescriptorService, upcastPartial<IViewDescriptorService>({ onDidChangeLocation: Event.None }));
++	services.set(IChatAttachmentWidgetRegistry, new ChatAttachmentWidgetRegistry());
++	services.set(IChatInputNotificationService, upcastPartial<IChatInputNotificationService>({ onDidChange: Event.None, getActiveNotification: () => undefined, announceRendered: () => { } }));
++	services.set(IVoiceModeOnboardingService, upcastPartial<IVoiceModeOnboardingService>({ isVisible: false, registerHost: () => Disposable.None }));
++	services.set(IVoiceSessionController, upcastPartial<IVoiceSessionController>({ targetSession: constObservable(undefined), hasDraftTarget: constObservable(false) }));
++	services.set(IChatService, new MockChatService());
++	services.set(IChatPetService, upcastPartial<IChatPetService>({ enabled: constObservable(false) }));
++	services.set(IActionWidgetService, upcastPartial<IActionWidgetService>({ isVisible: false, show: () => { }, hide: () => { } }));
++	services.set(IAgentHostService, upcastPartial<IAgentHostService>({
++		onAgentHostStart: Event.None, onAgentHostExit: Event.None, onDidNotification: Event.None, authenticationPending: constObservable(false),
++		rootState: { value: undefined, verifiedValue: undefined, onDidChange: Event.None, onWillApplyAction: Event.None, onDidApplyAction: Event.None },
++	}));
++	services.set(IAuthenticationService, upcastPartial<IAuthenticationService>({ onDidChangeSessions: Event.None, onDidRegisterAuthenticationProvider: Event.None, onDidUnregisterAuthenticationProvider: Event.None }));
++	services.set(IDefaultAccountService, upcastPartial<IDefaultAccountService>({ onDidChangeDefaultAccount: Event.None, getDefaultAccount: async () => null }));
++	services.set(ISuggestMemoryService, upcastPartial<ISuggestMemoryService>({ memorize: () => { }, select: () => 0 }));
++	// The input's model is the model service's.
++	services.set(ITextModelService, upcastPartial<ITextModelService>({ createModelReference: async () => ({ object: upcastPartial<IResolvedTextEditorModel>({}), dispose: () => { } }) }));
++	services.set(IAgentHostEnablementService, upcastPartial<IAgentHostEnablementService>({ enabled: constObservable(true), managedSandboxEnforced: constObservable(false), managedSandboxAllowsBypass: constObservable(true) }));
++	services.set(IClipboardService, new TestClipboardService());
++	services.set(IOpenerService, NullOpenerService);
++	services.set(IPreferencesService, upcastPartial<IPreferencesService>({}));
++	services.set(IAgentHostConnectionsService, upcastPartial<IAgentHostConnectionsService>({ onDidChangeSessionResolution: Event.None, resolveSessionResource: () => undefined, resolveSessionResourceIdentity: () => undefined }));
++	services.set(IUserInteractionService, new UserInteractionService());
++	services.set(ISnippetsService, upcastPartial<ISnippetsService>({ getSnippets: async () => [], getSnippetsSync: () => [] }));
++	services.set(IAgentHostUntitledProvisionalSessionService, upcastPartial<IAgentHostUntitledProvisionalSessionService>({ onDidChange: Event.None, get: () => undefined, getInitialSessionConfig: () => undefined, getPreparedSessionConfig: () => undefined, getResolvedConfig: () => undefined }));
++	services.set(IAgentHostSessionWorkingDirectoryResolver, upcastPartial<IAgentHostSessionWorkingDirectoryResolver>({ resolve: () => undefined }));
++	services.set(IAgentHostNewSessionFolderService, upcastPartial<IAgentHostNewSessionFolderService>({ onDidChangeFolder: Event.None, getFolder: () => undefined, getDefaultFolder: () => undefined, resolveNewSessionPrimary: () => undefined }));
++	services.set(IChatWidgetHistoryService, upcastPartial<IChatWidgetHistoryService>({ getHistory: () => [], onDidChangeHistory: Event.None }));
++	services.set(IChatAttachmentResolveService, upcastPartial<IChatAttachmentResolveService>({ resolveDirectoryImages: async () => [], countDirectoryImages: async () => 0 }));
++}
++
++suite('Agent Host chat input: a running session in the Agents window', () => {
++
++	const disposables = ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('with the look on, a running chat with a branch and isolation builds its mode and approvals pickers, and the edit box of an earlier message opens', async () => {
++		const store = disposables.add(new DisposableStore());
++		const configurationService = new TestConfigurationService({ [SKIN_SETTING_ID]: true });
++		store.add(configurationService.onDidChangeConfigurationEmitter);
++
++		const services = workbenchInstantiationService({
++			configurationService: () => configurationService,
++			contextKeyService: () => store.add(new ContextKeyService(configurationService)),
++		}, store);
++		services.set(ICommandService, NullCommandService);
++		services.set(IMenuService, store.add(services.createInstance(MenuService)));
++		stubChatInputServices(services, store);
++		// The workbench's own registry of action view items, where the pickers register theirs.
++		const actionViewItems: SyncDescriptor<IActionViewItemService> = getSingletonServiceDescriptors().find(([id]) => id === IActionViewItemService)![1];
++		services.set(IActionViewItemService, services.createInstance(actionViewItems));
++
++		const chat = upcastPartial<IChat>({ resource: CHAT });
++		const session = upcastPartial<ISession>({
++			providerId: LOCAL_AGENT_HOST_PROVIDER_ID,
++			sessionId: SESSION_ID,
++			sessionType: 'copilotcli',
++			resource: CHAT,
++			status: constObservable(SessionStatus.Completed),
++			mainChat: constObservable(chat),
++		});
++		const provider = new class extends mock<IAgentHostSessionsProvider>() {
++			override readonly id = LOCAL_AGENT_HOST_PROVIDER_ID;
++			override readonly onDidChangeSessionConfig = Event.None;
++			override getSessionConfig() { return CONFIG; }
++			// The session is running: it has no create config.
++			override getCreateSessionConfig() { return undefined; }
++			override isSessionConfigResolving() { return constObservable(false); }
++		}();
++		services.set(ISessionsProvidersService, new class extends mock<ISessionsProvidersService>() {
++			override readonly onDidChangeProviders = Event.None;
++			override getProviders(): ISessionsProvider[] { return [provider]; }
++			override getProvider<T extends ISessionsProvider>(id: string): T | undefined { return id === provider.id ? provider as ISessionsProvider as T : undefined; }
++		}());
++
++		// The Agents window, with a pane of its grid that shows the running chat.
++		const windowContext = services.get(IContextKeyService);
++		IsSessionsWindowContext.bindTo(windowContext).set(true);
++		ChatContextKeys.enabled.bindTo(windowContext).set(true);
++		const paneContext = store.add(windowContext.createScoped(dom.$('div')));
++		SessionIdContext.bindTo(paneContext).set(SESSION_ID);
++		ChatContextKeys.chatIsAgentHostSession.bindTo(paneContext).set(true);
++		const host = new SessionHost({ kind: SessionHostKind.Pane, parent: undefined, session: constObservable(session), chat: constObservable(chat), contextKeyService: paneContext });
++		services.set(ISessionHostService, upcastPartial<ISessionHostService>({ hosts: constObservable([host]) }));
++		services.set(ISessionsService, upcastPartial<ISessionsService>({ slotPanes: constObservable([]) }));
++		services.set(IChatPhoneInputPresenter, upcastPartial<IChatPhoneInputPresenter>({ enabled: constObservable(false) }));
++		services.set(IChatViewFactory, upcastPartial<IChatViewFactory>({ newSessionInput: undefined }));
++		// What the repository pickers need besides the picker visibility.
++		services.set(ISessionChangesService, upcastPartial<ISessionChangesService>({}));
++		services.set(IViewsService, upcastPartial<IViewsService>({}));
++		services.set(IQuickInputService, upcastPartial<IQuickInputService>({}));
++		services.set(ISessionsHostLayoutService, upcastPartial<ISessionsHostLayoutService>({ agentWorkbenchLayout: AgentWorkbenchLayout.Desktop }));
++		store.add(services.createInstance(AgentHostSessionConfigPickerContribution));
++		// The pane's scope creates strictly, as the window does: a service no one provides throws. The new-chat composer's
++		// picker visibility is not among its services.
++		const pane = store.add(new InstantiationService(createSessionHostServices(paneContext, host), true, services));
++
++		const widget = new class extends mock<IChatWidget>() {
++			override readonly onDidChangeViewModel = Event.None;
++			override readonly viewModel = upcastPartial<IChatViewModel>({
++				sessionResource: CHAT,
++				model: upcastPartial<IChatModel>({ sessionResource: CHAT, lastRequestObs: constObservable(undefined), getRequests: () => [] }),
++			});
++			override readonly contribs = [];
++			override readonly location = ChatAgentLocation.Chat;
++			override readonly viewContext = {};
++		}();
++		const options: IChatInputPartOptions = {
++			renderFollowups: false,
++			renderInputToolbarBelowInput: false,
++			renderWorkingSet: false,
++			renderSecondaryToolbar: true,
++			menus: { executeToolbar: MenuId.ChatExecute, telemetrySource: 'test' },
++			widgetViewKindTag: 'view',
++			isSessionsWindow: true,
++		};
++		const styles: IChatInputStyles = { overlayBackground: '', listForeground: '', listBackground: '' };
++		const container = dom.append(mainWindow.document.body, dom.$('.monaco-workbench.interactive-session'));
++		store.add(toDisposable(() => container.remove()));
++
++		// The chat's input, whose row below it holds the pickers of the session.
++		const input = store.add(pane.createInstance(ChatInputPart, ChatAgentLocation.Chat, options, styles, false));
++		input.render(dom.append(container, dom.$('div')), '', widget);
++		input.layout(800);
++		const row = [...input.element.querySelectorAll<HTMLElement>('.chat-secondary-toolbar .action-item')].map(item => item.textContent?.trim()).filter(Boolean);
++
++		// The edit box of an earlier message: an inline input in the scope of its request, as the chat widget creates it.
++		const requestContext = store.add(paneContext.createScoped(dom.$('div')));
++		const requestScope = store.add(pane.createChild(new ServiceCollection([IContextKeyService, requestContext])));
++		const edit = store.add(requestScope.createInstance(ChatInputPart, ChatAgentLocation.Chat, options, styles, true));
++		edit.render(dom.append(container, dom.$('div')), 'Fix the failing test', widget);
++		edit.layout(800);
++
++		const editBox = { editor: !!edit.inputEditor.getDomNode()?.isConnected, text: edit.inputEditor.getValue() };
++		// The inputs release their text models once the references they took settle.
++		store.dispose();
++		await timeout(0);
++
++		assert.deepStrictEqual({ row, editBox }, {
++			row: ['Plan', 'Default permissions'],
++			editBox: { editor: true, text: 'Fix the failing test' },
++		});
++	});
++});
 diff --git a/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostSessionChangesets.test.ts b/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostSessionChangesets.test.ts
 index 328c10bc0c9b1c537bac5b367cb08516821af8ff..764eb1f697c4e9419006c5750140208e92bb155d 100644
 --- a/src/vs/sessions/contrib/providers/agentHost/test/browser/agentHostSessionChangesets.test.ts
@@ -2217,10 +2534,10 @@ index 0000000000000000000000000000000000000000..ec1b86350353c337cc62c88945ca04ac
 +}
 diff --git a/src/vs/sessions/contrib/skin/browser/media/agents.css b/src/vs/sessions/contrib/skin/browser/media/agents.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b36996bbedbd3
+index 0000000000000000000000000000000000000000..5d4c789261773cb332128d3d8e316c4539d86db9
 --- /dev/null
 +++ b/src/vs/sessions/contrib/skin/browser/media/agents.css
-@@ -0,0 +1,934 @@
+@@ -0,0 +1,961 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -2315,6 +2632,31 @@ index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b3699
 +
 +		> :not(.titlebar-center-nav-container) {
 +			display: none;
++		}
++
++		/* Another session waits for the person, or has just been approved: this shows left of the window's actions */
++		> .window-title:has(.agent-sessions-titlebar-requires-input, .agent-sessions-titlebar-approved, .agent-sessions-titlebar-attention-reminder) {
++			position: fixed;
++			top: 0;
++			right: var(--skin-titlebar-actions-width, 0px);
++			display: flex;
++			align-items: center;
++			height: var(--skin-header-height);
++			padding-inline: var(--vscode-spacing-size40);
++			pointer-events: auto;
++
++			.agent-sessions-titlebar-container {
++				width: auto;
++				max-width: clamp(120px, 26vw, 260px);
++			}
++
++			/* The chat header already names this session */
++			.agent-sessions-titlebar-center { display: none; }
++
++			.agent-sessions-titlebar-attention-reminder {
++				margin-left: 0;
++				padding-left: 0;
++			}
 +		}
 +	}
 +
@@ -2958,6 +3300,12 @@ index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b3699
 +		.chat-secondary-toolbar {
 +			margin-top: 3px;
 +			padding-right: 2px;
++
++			/* Room for the mode and the permissions in words. In a narrow column the branch and the location give way first. */
++			.agent-workspace + .chat-responsive-picker-container {
++				flex: 1 0 280px;
++				max-width: 100%;
++			}
 +		}
 +	}
 +
@@ -3081,7 +3429,7 @@ index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b3699
 +		color: var(--skin-text-2);
 +		font-size: 13px;
 +		min-width: 0;
-+		max-width: 60%;
++		overflow: hidden;
 +
 +		> span:not(:empty) {
 +			overflow: hidden;
@@ -3101,14 +3449,10 @@ index 0000000000000000000000000000000000000000..fd2ca4e5bd6488fba2aaee84ad5b3699
 +			}
 +		}
 +
++		.agent-location { flex: none; }
 +		.agent-location:not(:empty)::before { mask-image: var(--agent-desktop); }
 +		.agent-location[data-location="cloud"]:not(:empty)::before { mask-image: var(--agent-cloud); }
 +		.agent-location[data-location="worktree"]:not(:empty)::before { mask-image: var(--agent-branch); }
-+	}
-+
-+	.chat-secondary-toolbar:has([data-session-config-property="branch"]:not(:empty)) .agent-branch,
-+	.chat-secondary-toolbar:has([data-session-config-property="isolation"]:not(:empty)) .agent-location {
-+		display: none;
 +	}
 +
 +	.agent-create-repo:not([hidden]) {
@@ -4889,7 +5233,7 @@ index 44b7aa14be6f7e7c8d96d0bd47ac2ff0f3a4968c..be92812c56f1f2a41602f3b9b0542b1d
  		this._requestToolsWidget.set(undefined, undefined);
  		super.dispose();
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
-index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992d937276e 100644
+index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..babb1b6076a66ceda45a374037abdc937c762364 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
 +++ b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
 @@ -96,6 +96,7 @@ import { IChatEntitlementService } from '../../../../../services/chat/common/cha
@@ -4918,7 +5262,23 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  const CachedLanguageModelsKey = 'chat.cachedLanguageModels.v2';
  const PERMISSION_LEVEL_OPTION_ID = 'permissionLevel';
  const CHAT_INPUT_COMPACT_PICKER_WIDTH = 22;
-@@ -314,6 +315,8 @@ export interface IChatPetHorizontalPlatformProvider {
+@@ -236,6 +237,7 @@ export function getToolbarPickerResponsiveItems(
+ 	compactStates: ReadonlyMap<string, ISettableObservable<boolean>>,
+ 	minimalStates?: ReadonlyMap<string, ISettableObservable<boolean>>,
+ 	excludedActionId?: string,
++	compactLast?: ReadonlySet<string>,
+ ): IChatInputPickerResponsiveLayoutItem[] {
+ 	const items: IChatInputPickerResponsiveLayoutItem[] = [];
+ 	const visibleActionIds = new Set<string>();
+@@ -254,6 +256,7 @@ export function getToolbarPickerResponsiveItems(
+ 		items.push({
+ 			element,
+ 			canShrink: action.id === OpenModelPickerAction.ID,
++			compactLast: compactLast?.has(action.id),
+ 			isCompact: () => viewItemState?.isCompact() ?? state!.get(),
+ 			isMinimal: minimalState ? () => minimalState.get() : undefined,
+ 			setCompact: compact => {
+@@ -314,6 +317,8 @@ export interface IChatPetHorizontalPlatformProvider {
  	getJumpGameElement?(): HTMLElement | undefined;
  }
  
@@ -4927,7 +5287,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  export interface IChatInputPartOptions {
  	readonly sandboxToggleChecked?: IObservable<boolean>;
  	readonly inputPlaceholder?: string;
-@@ -614,7 +617,8 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -614,7 +619,8 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  
  	private inputSideToolbarContainer?: HTMLElement;
  	private secondaryToolbarContainer!: HTMLElement;
@@ -4937,7 +5297,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  	private statusToolbarContainer!: HTMLElement;
  
  	private followupsContainer!: HTMLElement;
-@@ -670,10 +674,41 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -670,10 +676,41 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		return this.attachmentsContainer;
  	}
  
@@ -4979,7 +5339,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  	/** Reserves horizontal space at the trailing edge of the input editor. */
  	setInputEditorTrailingSpace(width: number): void {
  		const trailingSpace = Math.max(0, width);
-@@ -1346,6 +1381,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1346,6 +1383,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		}));
  
  		this.registerChatSessionPickerListeners();
@@ -4991,7 +5351,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  
  		// Listen for session type changes from the welcome page delegate
  		if (this.options.sessionTypePickerDelegate?.onDidChangeActiveSessionProvider) {
-@@ -1435,6 +1475,15 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1435,6 +1477,15 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		this.history = this._register(this.instantiationService.createInstance(ChatHistoryNavigator, this.location));
  
  		this._register(this.configurationService.onDidChangeConfiguration(e => {
@@ -5007,7 +5367,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  			const newOptions: IEditorOptions = {};
  			if (e.affectsConfiguration(ChatConfiguration.GlobalAutoApprove)) {
  				this.setPermissionLevel(this._currentPermissionLevel.get());
-@@ -1854,7 +1903,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1854,7 +1905,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			showManageModelsAction: useRichPicker,
  			showUnavailableFeatured: useRichPicker && !this.getAgentModelPreferences()?.required,
  			showAutoModel: this._showAutoModel(),
@@ -5016,7 +5376,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  		};
  	}
  
-@@ -1944,8 +1993,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1944,8 +1995,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		return level;
  	}
  
@@ -5031,7 +5391,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  	}
  
  	/**
-@@ -3159,7 +3212,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -3159,7 +3214,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		// Block sending when the session type has no usable model (and can't
  		// fall back to Auto): there is nothing to send the request with. A host
  		// that owns model selection reports that through `canSubmit` instead.
@@ -5043,7 +5403,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  			&& !getAgentModelPolicyError(this.getAgentModelPreferences(), this._currentLanguageModel.get()?.identifier, this.getModels()));
  		this.inputEditorHasSendableContent.set(hasSendableContent && hasUsableModel && (hostSubmit?.canSubmit.get() ?? true));
  	}
-@@ -3241,7 +3297,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -3241,7 +3299,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  
  		// Check if this session type requires custom models
  		const requiresCustomModels = sessionType && this.chatSessionsService.requiresCustomModelsForSessionType(sessionType);
@@ -5055,7 +5415,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  
  		const visibleOptionGroups = this.getVisibleOptionGroups(sessionResource);
  		this.updateLocalSandboxToggleAvailability(sessionResource);
-@@ -4262,7 +4321,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4262,7 +4323,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  
  		this._register(this._inputEditor.onDidChangeModelContent(() => {
  			const currentHeight = Math.min(this._inputEditor.getContentHeight(), this._effectiveInputEditorMaxHeight);
@@ -5068,7 +5428,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  				this.inputEditorHeight = currentHeight;
  				// Directly update editor layout - ResizeObserver will notify parent about height change
  				if (this.cachedWidth) {
-@@ -4337,7 +4400,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4337,7 +4402,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			minimal: actionId === OpenModelPickerAction.ID ? getCompactState(inputPickerMinimalStates, actionId) : undefined,
  		});
  		const getSecondaryPickerOptions = (actionId: string): IChatInputPickerOptions => ({
@@ -5077,7 +5437,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  			actionContext: { widget },
  			compact: getCompactState(secondaryPickerCompactStates, actionId),
  		});
-@@ -4623,6 +4686,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4623,6 +4688,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			},
  		}));
  		this.executeToolbar.getElement().classList.add('chat-execute-toolbar');
@@ -5085,9 +5445,14 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  		this.executeToolbar.context = createChatInputToolbarContext(widget);
  		// The lone dictation / Voice Mode control drops its circular border and
  		// only regains it when both share the row (see the matching rules in
-@@ -4688,10 +4752,6 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4687,11 +4753,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+ 			[OpenAgentHostFolderPickerAction.ID, CHAT_INPUT_COMPACT_PICKER_WIDTH],
  			['sessions.tunnelHost.toggleSharing', 16],
  		]);
++		const permissionPickers = new Set<string>([
++			OpenPermissionPickerAction.ID, OpenAgentHostAutoApprovePickerAction.ID, OpenAgentHostPermissionModePickerAction.ID, OpenAgentHostCodexApprovalsPickerAction.ID,
++			'sessions.agentHost.runningSessionConfigPicker', 'sessions.agentHost.runningSessionPermissionModePicker', 'sessions.agentHost.runningSessionCodexApprovalsPicker',
++		]);
  		const checkoutBranchContainer = dom.$('.chat-secondary-generic-chips');
 -		const checkoutBranchPicker = this.options.renderSecondaryToolbar !== false
 -			? this._register(this.instantiationService.createInstance(AgentHostCheckoutBranchPicker, widget))
@@ -5096,7 +5461,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  		const getSecondaryToolbarAvailableWidth = (): number => {
  			const laneWidth = responsivePickerContainer.getBoundingClientRect().width;
  			if (checkoutBranchContainer.parentElement !== responsivePickerContainer || checkoutBranchContainer.getClientRects().length === 0) {
-@@ -4700,10 +4760,30 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4700,10 +4766,30 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			const gap = Number.parseFloat(dom.getWindow(responsivePickerContainer).getComputedStyle(responsivePickerContainer).columnGap) || 0;
  			return Math.max(0, laneWidth - checkoutBranchContainer.getBoundingClientRect().width - gap);
  		};
@@ -5131,7 +5496,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  				telemetrySource: this.options.menus.telemetrySource,
  				menuOptions: { shouldForwardArgs: true },
  				hiddenItemStrategy: HiddenItemStrategy.NoHide,
-@@ -4846,21 +4926,33 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4846,21 +4932,33 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  					return undefined;
  				}
  			}));
@@ -5159,7 +5524,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
 -		}
 +			this._secondaryPickerResponsiveLayout = store.add(new ChatInputPickerResponsiveLayout('ChatInputPart.secondaryPicker', responsivePickerContainer, {
 +				getItems: () => [
-+					...getToolbarPickerResponsiveItems(toolbar, secondaryPickerCompactStates),
++					...getToolbarPickerResponsiveItems(toolbar, secondaryPickerCompactStates, undefined, undefined, isSkinOn(this.configurationService) ? permissionPickers : undefined),
 +					...checkoutBranchPicker.getCompactableElements()
 +						.map(element => ({
 +							element,
@@ -5175,7 +5540,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  
  		// Extension-contributed status indicators; non-responsive so items don't collapse.
  		if (this.options.renderStatusToolbar !== false) {
-@@ -4881,21 +4973,6 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -4881,21 +4979,6 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			relayout: () => this.inputActionsToolbar.relayout(),
  		}));
  
@@ -5197,7 +5562,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  
  		this._inputPickerResponsiveLayout.layout();
  		this._secondaryPickerResponsiveLayout?.layout();
-@@ -6229,8 +6306,66 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -6229,8 +6312,66 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  	}
  
  	private previousInputEditorDimension: IDimension | undefined;
@@ -5264,7 +5629,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  
  		const followupsWidth = width - data.inputPartHorizontalPadding;
  		this.followupsContainer.style.width = `${followupsWidth}px`;
-@@ -6242,14 +6377,16 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -6242,14 +6383,16 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			? this.previousInputEditorDimension.height
  			: this._inputEditor.getContentHeight();
  		const clampedContentHeight = Math.min(contentHeight, effectiveMaxHeight);
@@ -5283,7 +5648,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  			try {
  				this._inputEditor.layout(newDimension);
  			} finally {
-@@ -6258,6 +6395,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -6258,6 +6401,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			this.previousInputEditorDimension = newDimension;
  		}
  
@@ -5296,7 +5661,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  		if (allowRecurse && initialEditorScrollWidth < 10) {
  			// This is probably the initial layout. Now that the editor is layed out with its correct width, it should report the correct contentHeight
  			return this._layout(width, false, preserveInputEditorHeight);
-@@ -6265,7 +6408,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -6265,7 +6414,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  	}
  
  	private _getInputEditorPadding(): { readonly top: number; readonly bottom: number } {
@@ -5305,7 +5670,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  	}
  
  	private getLayoutData() {
-@@ -6300,8 +6443,8 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -6300,8 +6449,8 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			// content cards. The editor width is computed here, so it must account
  			// for the same 48px total horizontal gutter or the editor overflows its
  			// container and renders wider than the message content above it.
@@ -5316,6 +5681,40 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..72ed77412dfc85ab3eb511738065d992
  			toolbarsWidth: this.options.renderStyle === 'compact' ? getToolbarsWidthCompact() : 0,
  			sideToolbarWidth: inputSideToolbarWidth > 0 ? inputSideToolbarWidth + 4 /*gap*/ : 0,
  		};
+diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPickerResponsiveLayout.ts b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPickerResponsiveLayout.ts
+index 44d5d3a515bf0c29fdc5e5c2fbc63e496cceea2f..13e6f977ae8a830f6de177d68d6b185339a4cab0 100644
+--- a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPickerResponsiveLayout.ts
++++ b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPickerResponsiveLayout.ts
+@@ -28,6 +28,8 @@ export interface IChatInputPickerResponsiveLayoutItem extends IChatInputPickerRe
+ 	readonly element: HTMLElement | undefined;
+ 	/** Let the item's CSS minimum width determine when its expanded form compacts. */
+ 	readonly canShrink?: boolean;
++	/** Keeps its words until every other item is compact. */
++	readonly compactLast?: boolean;
+ }
+ 
+ export function isChatInputPickerResponsiveState(candidate: object | undefined): candidate is IChatInputPickerResponsiveState {
+@@ -116,7 +118,7 @@ export class ChatInputPickerResponsiveLayout extends Disposable {
+ 			}
+ 
+ 			const items = this._getVisibleItemBounds()
+-				.sort((a, b) => b.bounds.left - a.bounds.left)
++				.sort((a, b) => Number(!!a.item.compactLast) - Number(!!b.item.compactLast) || b.bounds.left - a.bounds.left)
+ 				.map(({ item }) => item);
+ 			for (const item of items) {
+ 				item.setMinimal?.(false);
+diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/modePickerActionItem.ts b/src/vs/workbench/contrib/chat/browser/widget/input/modePickerActionItem.ts
+index 27628c449121619eccc8aefef3f1a77fbd39306e..e206f9cef8c9879e901f35b972857af36a6fdd62 100644
+--- a/src/vs/workbench/contrib/chat/browser/widget/input/modePickerActionItem.ts
++++ b/src/vs/workbench/contrib/chat/browser/widget/input/modePickerActionItem.ts
+@@ -338,6 +338,7 @@ export class ModePickerActionItem extends ChatInputPickerActionViewItem {
+ 		const labelElements = [];
+ 		const collapsed = this.pickerOptions.compact.get();
+ 		element.classList.toggle('icon-only', collapsed && !!icon);
++		element.classList.toggle('usual-mode', currentMode.id === ChatMode.Agent.id);
+ 		if (icon) {
+ 			labelElements.push(...renderLabelWithIcons(`$(${getCompactCodicon(icon).id})`));
+ 		}
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerConfiguration.ts b/src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerConfiguration.ts
 index 89c81104f2b5560d6a0b55945c765e0bb6bbd19f..9a41382dc7522daeec69b7d5a65de1dc8d33eb1c 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerConfiguration.ts
@@ -6787,6 +7186,28 @@ index 17f7dca359fbb1af6c9a5d6283c2f1a838fc18a8..f62f5104888b4cc1b4b8d3707f855233
  	test('uses the Sessions content gutter for composer layout', () => {
  		const followupsContainer = dom.$('div');
  		const editorLayouts: { width: number; height: number }[] = [];
+diff --git a/src/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPickerResponsiveLayout.test.ts b/src/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPickerResponsiveLayout.test.ts
+index cb230f13893fb2b1d71da66212cd1c1a0516c443..5942f92b475bc85f4234d4916733b3367b84ce22 100644
+--- a/src/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPickerResponsiveLayout.test.ts
++++ b/src/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPickerResponsiveLayout.test.ts
+@@ -171,6 +171,17 @@ suite('ChatInputPickerResponsiveLayout', () => {
+ 		});
+ 	});
+ 
++	test('keeps the words of an item marked compactLast until every other item is compact', () => {
++		const { lane, items, layout } = createPickerLane(180, [80, 80, 80]);
++		Object.assign(items[2], { compactLast: true });
++		const compactAt = (width: number) => {
++			lane.style.width = `${width}px`;
++			layout.layout();
++			return items.map(item => item.isCompact());
++		};
++		assert.deepStrictEqual([180, 120, 60].map(compactAt), [[false, true, false], [true, true, false], [true, true, true]]);
++	});
++
+ 	test('restores expanded items when compaction is disabled', () => {
+ 		const lane = dom.append(host, dom.$('.picker-lane'));
+ 		lane.style.display = 'flex';
 diff --git a/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts b/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts
 index 7f301027180378bc96e919c742e95e894ab12e0d..b3ee9aba662a45c8a5fb300e3170ce32765d4cde 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts
@@ -7245,7 +7666,7 @@ index 0000000000000000000000000000000000000000..490d6d664360077cda66736cf7dc5989
 +	}
 +}
 diff --git a/src/vs/workbench/contrib/sessions/browser/chat/chatView.ts b/src/vs/workbench/contrib/sessions/browser/chat/chatView.ts
-index 4b0fbf0e946a4acd9ce158de0051520dcd63e863..3247d26ef49628900067844a4f7e5f4204739ffc 100644
+index 4b0fbf0e946a4acd9ce158de0051520dcd63e863..40aaba0d6ed9a5e47cde45ef3a1a4fe154dbdf15 100644
 --- a/src/vs/workbench/contrib/sessions/browser/chat/chatView.ts
 +++ b/src/vs/workbench/contrib/sessions/browser/chat/chatView.ts
 @@ -22,6 +22,9 @@ import { isEqual } from '../../../../../base/common/resources.js';
@@ -7365,7 +7786,7 @@ index 4b0fbf0e946a4acd9ce158de0051520dcd63e863..3247d26ef49628900067844a4f7e5f42
 +				if (!this._agentTools.value) {
 +					const tools = this._agentTools.value = scopedInstantiationService.createInstance(AgentTools);
 +					this.element.appendChild(tools.element);
-+					tools.attachComposer(this._widgetContainer, this._currentSessionObs, this._currentChatResourceObs);
++					tools.attachComposer(this._widget.inputPart.element, this._currentSessionObs, this._currentChatResourceObs);
 +				}
 +			} else {
 +				this._agentTools.clear();
@@ -8912,79 +9333,48 @@ index f1dd25699597bcdf4538c7c66100dd6494dda4e5..e8adaf4f028b15885c8afe2ac2b9ee0b
  
  		const pullRequestCreation = new AgentHostPullRequestCreation(
 diff --git a/src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts b/src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts
-index aaf0cac83f3b0b7471f548b5b5e6d5f40624cd98..12e947345fa789ac0e1ab47f555a9e3d1473e6a1 100644
+index aaf0cac83f3b0b7471f548b5b5e6d5f40624cd98..43cd0fed687597337bf0a4deadde1d10c4c90d69 100644
 --- a/src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts
 +++ b/src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts
-@@ -28,6 +28,8 @@ import { IActionViewItemService, type IActionViewItemFactory } from '../../../..
- import { Action2, MenuId, MenuItemAction, MenuRegistry, registerAction2 } from '../../../../../../platform/actions/common/actions.js';
- import { CommandsRegistry } from '../../../../../../platform/commands/common/commands.js';
- import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
-+import { IsSessionsWindowContext } from '../../../../../common/contextkeys.js';
-+import { SKIN_SETTING_ID } from '../../../../skin/common/skin.js';
- import { ContextKeyExpr, IContextKeyService } from '../../../../../../platform/contextkey/common/contextkey.js';
- import { IDialogService } from '../../../../../../platform/dialogs/common/dialogs.js';
- import { IInstantiationService, ServicesAccessor } from '../../../../../../platform/instantiation/common/instantiation.js';
-@@ -2435,6 +2437,21 @@ export class AgentHostSessionConfigPickerContribution extends Disposable impleme
- 				const order = index + 1;
- 				const workspaceScoped = property === workspace.isolation?.key || property === workspace.baseBranch?.key
- 					|| property === getSessionCheckoutBranchProperty(config.schema)?.key || getSessionConfigPresentationKey(property, config.schema) === 'newBranch';
-+				// Reuse the repository controls in running desktop chats. The
-+				// checkout picker already covers hosts with a live branch switcher.
-+				const branch = property === workspace.baseBranch?.key && !getSessionCheckoutBranchProperty(config.schema);
-+				const value = config.values[property];
-+				if (!isNewSession && (branch || property === workspace.isolation?.key) && typeof value === 'string' && value.trim()) {
-+					this._repositoryMenuItems.add(MenuRegistry.appendMenuItem(MenuId.ChatInputSecondary, {
-+						command: { id: commandId, title: schema.title ?? property },
-+						group: 'navigation',
-+						order: branch ? 1 : 2,
-+						when: ContextKeyExpr.and(IsSessionsWindowContext, IsPhoneLayoutContext.negate(),
-+							ContextKeyExpr.has(`config.${SKIN_SETTING_ID}`),
-+							ChatContextKeys.enabled, ChatContextKeyExprs.isAgentHostSession, InSessionHostScopeContext,
-+							SessionIdContext.isEqualTo(session.sessionId)),
-+					}));
-+				}
- 				this._repositoryMenuItems.add(MenuRegistry.appendMenuItem(Menus.NewSessionRepositoryConfig, {
- 					command: {
- 						id: commandId,
-@@ -2462,23 +2479,21 @@ export class AgentHostSessionConfigPickerContribution extends Disposable impleme
- 
- 		const store = new DisposableStore();
- 		store.add(CommandsRegistry.registerCommand(commandId, () => { }));
--		store.add(actionViewItemService.register(
--			Menus.NewSessionRepositoryConfig,
--			commandId,
--			(action, options, scopedInstantiationService) => {
--				const host = scopedInstantiationService.invokeFunction(accessor => accessor.get(ISessionHost));
--				return new PickerActionViewItem(
--					scopedInstantiationService.createInstance(MobileAgentHostSessionConfigPicker, host, {
--						property,
--						isolationPresentation: this._chatViewFactory.newSessionInput?.createIsolationPicker?.(host.session, scopedInstantiationService),
--					}),
--					undefined,
--					true,
--					options,
--					action,
--				);
--			},
--		));
-+		const createPicker: IActionViewItemFactory = (action, options, scopedInstantiationService) => {
-+			const host = scopedInstantiationService.invokeFunction(accessor => accessor.get(ISessionHost));
-+			return new PickerActionViewItem(
-+				scopedInstantiationService.createInstance(MobileAgentHostSessionConfigPicker, host, {
-+					property,
-+					isolationPresentation: this._chatViewFactory.newSessionInput?.createIsolationPicker?.(host.session, scopedInstantiationService),
-+				}),
-+				undefined,
-+				true,
-+				options,
-+				action,
-+			);
-+		};
-+		store.add(actionViewItemService.register(Menus.NewSessionRepositoryConfig, commandId, createPicker));
-+		store.add(actionViewItemService.register(MenuId.ChatInputSecondary, commandId, createPicker));
- 		this._repositoryPropertyRegistrations.set(commandId, store);
- 		return commandId;
+@@ -2360,16 +2360,16 @@ export class AgentHostSessionConfigPickerContribution extends Disposable impleme
+ 		);
+ 		registerRunningSessionPicker(
+ 			RUNNING_SESSION_PERMISSION_MODE_PICKER_ID,
+-			(_action, _options, scopedInstantiationService) => {
++			(action, _options, scopedInstantiationService) => {
+ 				const host = scopedInstantiationService.invokeFunction(accessor => accessor.get(ISessionHost));
+-				return this._createEnumPermissionPicker(scopedInstantiationService.createInstance(AgentHostClaudePermissionModePicker, host), host);
++				return this._createEnumPermissionPicker(scopedInstantiationService.createInstance(AgentHostClaudePermissionModePicker, host), host, action);
+ 			},
+ 		);
+ 		registerRunningSessionPicker(
+ 			RUNNING_SESSION_CODEX_APPROVALS_PICKER_ID,
+-			(_action, _options, scopedInstantiationService) => {
++			(action, _options, scopedInstantiationService) => {
+ 				const host = scopedInstantiationService.invokeFunction(accessor => accessor.get(ISessionHost));
+-				return this._createEnumPermissionPicker(scopedInstantiationService.createInstance(AgentHostCodexApprovalsPicker, host), host);
++				return this._createEnumPermissionPicker(scopedInstantiationService.createInstance(AgentHostCodexApprovalsPicker, host), host, action);
+ 			},
+ 		);
  	}
+@@ -2495,7 +2495,7 @@ export class AgentHostSessionConfigPickerContribution extends Disposable impleme
+ 		return new PickerActionViewItem(picker, delegate);
+ 	}
+ 
+-	private _createEnumPermissionPicker(picker: AgentHostClaudePermissionModePicker | AgentHostCodexApprovalsPicker, host: ISessionHost): PickerActionViewItem {
++	private _createEnumPermissionPicker(picker: AgentHostClaudePermissionModePicker | AgentHostCodexApprovalsPicker, host: ISessionHost, action?: IAction): PickerActionViewItem {
+ 		if (this._phonePresenter.supportsUnifiedConfiguration?.get()) {
+ 			picker.setPickerPresenter(anchor => this._phonePresenter.showCombinedModeAndModelSheet(anchor, {
+ 				kind: 'session',
+@@ -2503,7 +2503,7 @@ export class AgentHostSessionConfigPickerContribution extends Disposable impleme
+ 				initialSection: 'permissions',
+ 			}));
+ 		}
+-		return new PickerActionViewItem(picker);
++		return new PickerActionViewItem(picker, undefined, undefined, undefined, action);
+ 	}
+ 
+ 	/**
 diff --git a/src/vs/workbench/contrib/sessions/providers/agentHost/browser/baseAgentHostSessionsProvider.ts b/src/vs/workbench/contrib/sessions/providers/agentHost/browser/baseAgentHostSessionsProvider.ts
 index 1faf7a1564abaed6c41f7a7aad53d6d23e5af9a2..6df3cb804ff60da5d919a90d77395ca65a4dc116 100644
 --- a/src/vs/workbench/contrib/sessions/providers/agentHost/browser/baseAgentHostSessionsProvider.ts
@@ -11129,10 +11519,10 @@ index 0000000000000000000000000000000000000000..10a0884bf6ddee27f5f04598076af3f9
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/composer.css b/src/vs/workbench/contrib/skin/browser/media/composer.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..ab4d4a28f2cfa9fc268e35ee7d3c66c26f9162df
+index 0000000000000000000000000000000000000000..426dff7cc10c2a318d022d7c059de3b88ee38f85
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/composer.css
-@@ -0,0 +1,209 @@
+@@ -0,0 +1,212 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11261,17 +11651,20 @@ index 0000000000000000000000000000000000000000..ab4d4a28f2cfa9fc268e35ee7d3c66c2
 +		.chat-editor-container { padding-left: 0; }
 +		border-radius: var(--skin-composer-radius);
 +		.chat-input-toolbar .action-item.chat-mode-picker-item .action-label {
-+			width: 44px;
 +			padding-inline: 6px;
 +			gap: 4px;
-+			.chat-input-picker-label:not(:only-child) { display: none; }
-+			.codicon:first-child::before {
-+				content: "";
-+				display: block;
-+				width: 16px;
-+				height: 16px;
-+				background: currentColor;
-+				mask: var(--skin-icon-mode) center / contain no-repeat;
++			/* Only the usual mode is a symbol. Ask, Plan and any other keep their name. */
++			&.usual-mode {
++				width: 44px;
++				.chat-input-picker-label:not(:only-child) { display: none; }
++				.codicon:first-child::before {
++					content: "";
++					display: block;
++					width: 16px;
++					height: 16px;
++					background: currentColor;
++					mask: var(--skin-icon-mode) center / contain no-repeat;
++				}
 +			}
 +			&::after {
 +				content: "";
@@ -11338,7 +11731,7 @@ index 0000000000000000000000000000000000000000..ab4d4a28f2cfa9fc268e35ee7d3c66c2
 +	padding: 0 var(--vscode-spacing-size80);
 +	font-size: var(--skin-font-size-small);
 +
-+	.action-label {
++	.action-label:not(.warning, .info) {
 +		color: var(--skin-text-3);
 +	}
 +}
@@ -11513,7 +11906,7 @@ index 0000000000000000000000000000000000000000..7aaaa4b549b353f4cb56f58c37c6f331
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/editor.css b/src/vs/workbench/contrib/skin/browser/media/editor.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..3abcea25cee470b00ceb72b18b789dbabcdd2ee2
+index 0000000000000000000000000000000000000000..d52881feb70cf941b35773499d303ca2076a89c7
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/editor.css
 @@ -0,0 +1,604 @@
@@ -11808,9 +12201,9 @@ index 0000000000000000000000000000000000000000..3abcea25cee470b00ceb72b18b789dba
 +	.chat-welcome-view-container:not(.chat-agent-empty-chat-message) > .chat-welcome-view > :is(.chat-welcome-view-icon, .chat-welcome-view-title) { display: none; }
 +
 +	> .content, .interactive-session { background-color: var(--skin-surface); }
-+	/* This row is hidden only while the permissions are known to be the default. Any other level shows it, and so does
-+	 * one that is unknown or still loading. It keeps its width, or its pickers would move into the overflow menu. */
-+	.chat-viewpane-container:not(.show-session-controls) .chat-secondary-toolbar:has([data-permissions="default"]):not(:has([data-permissions="changed"], .warning, .info, .chat-input-status-container .action-item)) {
++	/* This row is hidden only while the permissions are known to be the default. Any other level shows it, and so do
++	 * one that is unknown or still loading and remote connections that are on. It keeps its width, or its pickers would move into the overflow menu. */
++	.chat-viewpane-container:not(.show-session-controls) .chat-secondary-toolbar:has([data-permissions="default"]):not(:has([data-permissions="changed"], .warning, .info, .sharing, .connecting, .chat-input-status-container .action-item)) {
 +		visibility: hidden;
 +		height: 0;
 +		margin: 0;
