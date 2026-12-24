@@ -179,6 +179,16 @@
     "note": "Modify the compositor to add a layer effect or change how keyframes animate it.",
     "url": "https://github.com/storytold/effectcraft"
   },
+  "Emdash": {
+    "level": "source",
+    "note": "Emdash’s code is public, so you can change it. You can also add agents and integrations as plug-ins.",
+    "url": "https://github.com/generalaction/emdash/tree/v1.2.24/packages/plugins"
+  },
+  "Ente Photos": {
+    "level": "source",
+    "note": "Modify the app or server source, or run the same server on your own machine.",
+    "url": "https://github.com/ente/ente"
+  },
   "Excalidraw": {
     "level": "source",
     "note": "Fork the whiteboard to change its drawing tools or the way it renders hand-drawn shapes.",
@@ -283,6 +293,11 @@
     "level": "source",
     "note": "Change the app’s own code, or add your own steps to workflows.",
     "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "level": "source",
+    "note": "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.",
+    "url": "https://github.com/gnachman/iTerm2"
   },
   "Jan": {
     "level": "source",

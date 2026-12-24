@@ -713,15 +713,16 @@ function heroWindows({
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => {
         const review = reviewFor(app.id);
+        const opening = review && openingWindow(review);
+        const slide =
+          opening || withoutPictures(app.id)
+            ? undefined
+            : words.apps[app.id]?.slides?.[0];
         return {
           name: app.name,
           icon: appIcon(app),
-          clip: loop(app),
-          slide:
-            (review && openingWindow(review)) ??
-            (withoutPictures(app.id)
-              ? undefined
-              : words.apps[app.id]?.slides?.[0]),
+          clip: loop(app) ?? slide?.clip,
+          slide: opening ?? slide,
         };
       }),
       {

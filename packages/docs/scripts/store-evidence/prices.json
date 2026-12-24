@@ -174,6 +174,16 @@
     "note": "The open-source motion graphics and compositing editor is free to run locally.",
     "url": "https://github.com/storytold/effectcraft"
   },
+  "Emdash": {
+    "label": "Free",
+    "note": "The app is free and open source, and you don’t need an Emdash account. You pay for your coding agents separately.",
+    "url": "https://github.com/generalaction/emdash/blob/v1.2.24/README.md"
+  },
+  "Ente Photos": {
+    "label": "Free app, 10 GB hosted free",
+    "note": "The Ente Photos app and server are open source and free to run yourself. Hosted by Ente, the first 10 GB are free forever; paid plans start at 50 GB and rise to several terabytes, monthly or yearly, and only paid plans can set up a family plan. You pay for hosted storage, or you supply your own server and storage.",
+    "url": "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/storage-and-plans.md"
+  },
   "Excalidraw": {
     "label": "Free",
     "note": "The MIT-licensed whiteboard is free to self-host. Hosting may cost extra.",
@@ -278,6 +288,11 @@
     "label": "Free",
     "note": "InvokeAI is free and open source on your own computer, with no paid plan. Each model has its own license, and some limit commercial use. Outside provider models are billed by that provider for each request.",
     "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "label": "Free",
+    "note": "The Mac terminal is free and open source. Optional AI features use your own provider key or a local model.",
+    "url": "https://iterm2.com/index.html"
   },
   "Jan": {
     "label": "Free",
