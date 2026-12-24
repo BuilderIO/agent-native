@@ -16,7 +16,7 @@ export const drawdb: AppGuide = {
     intro:
       "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** If a colleague needs to edit alongside you, compare the cost of two drawDB seats with the guest editors included in dbdiagram.io’s Personal Pro plan.",
     good: [
-      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. Check the result, because 4 of the 12 files we tried didn’t open in the drawDB edition Get installs. You can also start with the SQL that creates your tables.",
+      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. Check the result, because 4 of the 12 files from our own app designs we tried didn’t open in the drawDB edition Get installs. You can also start with the SQL that creates your tables.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
       "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
     ],
@@ -45,7 +45,7 @@ export const drawdb: AppGuide = {
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, dbdiagram.io left out 8 and imported 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in drawDB or dbdiagram.io, and 1 came back without its named composite key definitions. Only 2 of the 16 came back complete. In one returned export, an index still pointed at the column’s old name after the rename. Separately, with diagrams from our own apps, we tried to rename a column in 12 diagrams and none came back complete: 4 didn’t open in the drawDB edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and the other 6 lost a setting that starts some text fields empty. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
+    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, 19 in SQL and 5 in DBML, we left out 8 that dbdiagram.io couldn’t open and used the DBML from its editor for the other 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in drawDB or dbdiagram.io, and 1 came back without its named composite key definitions. Only 2 of the 16 came back complete. In two exports, an index still referred to the column’s old name. Separately, with diagrams from our own apps, we tried to rename a column in 12 diagrams and none came back complete: 4 didn’t open in the drawDB edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and the other 6 lost a setting that starts some text fields empty. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
@@ -63,7 +63,7 @@ export const drawdb: AppGuide = {
       "We used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
     ],
     [
-      "In a separate test, we took 24 published DBML designs through dbdiagram.io and drawDB in the same way: import, rename one column, export DBML, and reopen the export in both editors. Only 2 of the 16 designs dbdiagram.io imported came back complete. We report that count without a letter too, and we don’t add it to the 12-file count above.",
+      "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. We needed 20 published designs for a letter, so we report this count separately from the 12 designs from our own apps. We blocked Sentry, Crisp and community.dbdiagram.io before the first load and requested only Sentry.",
     ],
     [
       "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
@@ -129,7 +129,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Some of them.** Four of the 12 files we tried didn’t open in the drawDB edition Get installs. One setting can go missing even in files that open. In a small made-up example of our own, not one of the 12 files, the file set an empty default on a text column. The drawDB edition Get installs imported the column, but its Default field was empty, and exporting dropped the empty default. In a separate copy of the same file with a non-empty default instead, drawDB kept that value. The picture shows the column’s settings after the empty-default import.",
+            "**Some of them.** Four of the 12 files from our own app designs we tried didn’t open in the drawDB edition Get installs. One setting can go missing even in files that open. In a small made-up example of our own, not one of the 12 files, the file set an empty default on a text column. The drawDB edition Get installs imported the column, but its Default field was empty, and exporting dropped the empty default. In a separate copy of the same file with a non-empty default instead, drawDB kept that value. The picture shows the column’s settings after the empty-default import.",
           ],
         },
         {
