@@ -232,9 +232,14 @@ export function speedRatios(
   trial?: Trial,
   extras: readonly Trial[] = [],
 ) {
-  return ratiosFor(
-    names,
-    trial && !trial.unranked ? gradedTasks(names, trial, extras) : [],
+  if (!trial || trial.unranked) return names.map(() => null);
+  // Each graded test scores its own apps; an app takes the first test that grades it.
+  const perTrial = gradedTrials(trial, extras).map((item) =>
+    ratiosFor(names, gradedTasks(names, item)),
+  );
+  return names.map(
+    (_, i) =>
+      perTrial.map((ratios) => ratios[i]).find((r) => r !== null) ?? null,
   );
 }
 
@@ -310,31 +315,42 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   gradedTrials(trial, extras).forEach(checkRounds);
-  const rows = gradedTasks(names, trial, extras);
-  const checks = everyRound(rows.flatMap(({ series }) => series)).map((left) =>
-    ratiosFor(
-      names,
-      rows.map((row) => ({
-        ...row,
-        values: mediansWithout(row.series, left),
-      })),
-    ),
-  );
-  return ratiosFor(names, rows).map((ratio, i) => {
-    if (ratio === null) return null;
-    const score = scoreFor(ratio);
-    const near = letterCutoffs.some(
-      (cutoff) => Math.abs(score - cutoff) <= closeCall,
+  const scored = (rows: GradedTask[]) => {
+    const checks = everyRound(rows.flatMap(({ series }) => series)).map(
+      (left) =>
+        ratiosFor(
+          names,
+          rows.map((row) => ({
+            ...row,
+            values: mediansWithout(row.series, left),
+          })),
+        ),
     );
-    const without = checks.flatMap((ratios) => {
-      const other = ratios.at(i);
-      return other ? [scoreFor(other)] : [];
+    return ratiosFor(names, rows).map((ratio, i) => {
+      if (ratio === null) return null;
+      const score = scoreFor(ratio);
+      const near = letterCutoffs.some(
+        (cutoff) => Math.abs(score - cutoff) <= closeCall,
+      );
+      const without = checks.flatMap((ratios) => {
+        const other = ratios.at(i);
+        return other ? [scoreFor(other)] : [];
+      });
+      return near &&
+        without.some((other) => letterGrade(other) !== letterGrade(score))
+        ? { score, range: [Math.min(...without), Math.max(...without)] }
+        : { score };
     });
-    return near &&
-      without.some((other) => letterGrade(other) !== letterGrade(score))
-      ? { score, range: [Math.min(...without), Math.max(...without)] }
-      : { score };
-  });
+  };
+  // Each graded test scores its own apps; an app takes the first test that grades it,
+  // so a second test against another app never changes the first test's scores.
+  const perTrial = gradedTrials(trial, extras).map((item) =>
+    scored(gradedTasks(names, item)),
+  );
+  return names.map(
+    (_, i) =>
+      perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null,
+  );
 }
 
 const milliseconds = new Intl.NumberFormat("en-US", {
