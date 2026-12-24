@@ -52,7 +52,7 @@ it.each(locales)(
       ["/apps/mods/photocraft-darkroom/", expect.stringMatching(/\S/)],
       ["/apps/store/photocraft/", "PhotoCraft"],
     ]);
-    expect(html).not.toMatch(/<a\b(?:(?!<\/a>).)*<a\b/);
+    expect(html).not.toMatch(/<a\b(?:(?!<\/a>).)*<(?:a|button)\b/);
     expect(caption).not.toMatch(/\[(app|mod)\]|{{/);
   },
 );
