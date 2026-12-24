@@ -65,8 +65,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
+        status: "Not graded",
       },
     },
     PdfCraft: {
@@ -76,8 +77,9 @@ export const gradeReasons: Partial<
         status: "New",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -153,7 +155,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two demos use different data, so the same chart can take more work to draw in one app.",
+          "We haven’t timed this, because we don’t have the same events loaded into both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -170,7 +172,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two demos use different data, so the same chart can take more work to draw in one app.",
+          "We haven’t timed this, because we don’t have the same events loaded into both.",
         status: "Can't test yet",
       },
     },
@@ -360,7 +362,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
+          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -476,8 +478,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+        status: "Not graded",
       },
     },
   },
@@ -567,7 +569,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a Cursor account.",
+        sentence:
+          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
         status: "Not tested",
       },
     },
@@ -586,10 +589,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We can’t finish timing these apps without a Cursor account.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -733,7 +732,7 @@ export const gradeReasons: Partial<
     "Univer Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
         status: "Not tested",
       },
       "User feedback": {
@@ -853,8 +852,8 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+        status: "Not graded",
       },
     },
   },
@@ -923,7 +922,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Gmail and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
         status: "Not tested",
       },
       "User feedback": {
@@ -945,7 +944,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Gmail and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
         status: "Not tested",
       },
     },
@@ -1130,7 +1129,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Google Photos and Immich with the same photos already loaded in both apps yet.",
+          "We haven’t timed these two because we don’t have the same photo library set up in both.",
         status: "Not tested",
       },
     },
@@ -1142,7 +1141,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Google Photos and Immich with the same photos already loaded in both apps yet.",
+          "We haven’t timed these two because we don’t have the same photo library set up in both.",
         status: "Not tested",
       },
     },
@@ -1347,7 +1346,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
     },
@@ -1374,7 +1373,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1396,7 +1395,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1413,7 +1412,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1442,7 +1441,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Manus.",
+          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -1473,7 +1472,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
+          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
         status: "Can't test yet",
       },
     },
@@ -1481,12 +1480,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Compatibility: {
         sentence:
@@ -1500,7 +1499,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
+          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
         status: "Can't test yet",
       },
     },
@@ -1678,7 +1677,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn't have the same notebook ready to search and print in each app.",
+          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1710,7 +1709,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn't have the same notebook ready to search and print in each app.",
+          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
       },
     },
@@ -1727,7 +1726,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn't have the same notebook ready to search and print in each app.",
+          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1741,7 +1740,7 @@ export const gradeReasons: Partial<
     MailCraft: {
       Compatibility: {
         sentence:
-          "Without a separate Outlook test mailbox, we couldn’t check whether exported drafts stayed editable when reopened.",
+          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -1751,8 +1750,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same test inbox in both apps to time searches and moving messages in bulk.",
-        status: "Can't test yet",
+          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1763,7 +1762,7 @@ export const gradeReasons: Partial<
     "Microsoft Outlook": {
       Compatibility: {
         sentence:
-          "Without a separate Outlook test mailbox, we couldn’t check whether exported drafts stayed editable when reopened.",
+          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -1783,8 +1782,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same test inbox in both apps to time searches and moving messages in bulk.",
-        status: "Can't test yet",
+          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+        status: "Not tested",
       },
     },
   },
@@ -1844,7 +1843,7 @@ export const gradeReasons: Partial<
     Pitch: {
       Compatibility: {
         sentence:
-          "Pitch requires a paid plan to export PowerPoint files, so we couldn’t check whether the slides reopened with edits intact.",
+          "We haven’t tested this, because the PowerPoint export we’d need is part of a paid Pitch plan.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2012,8 +2011,8 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+        status: "Not graded",
       },
     },
   },
@@ -2231,7 +2230,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Superhuman and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2263,7 +2262,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Superhuman and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2301,7 +2300,7 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2318,7 +2317,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
         status: "Can't test yet",
       },
       Development: {
@@ -2393,7 +2392,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2402,7 +2401,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Vikunja.",
+          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -2411,12 +2410,12 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MarkText.",
+          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -2445,7 +2444,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
+          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -2821,7 +2820,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
+          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
         status: "Can't test yet",
       },
     },
@@ -2829,12 +2828,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Compatibility: {
         sentence:
@@ -2848,7 +2847,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
+          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
         status: "Can't test yet",
       },
     },
@@ -3391,7 +3390,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Google Photos and Immich with the same photos already loaded in both apps yet.",
+          "We haven’t timed these two because we don’t have the same photo library set up in both.",
         status: "Not tested",
       },
     },
@@ -3403,7 +3402,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Google Photos and Immich with the same photos already loaded in both apps yet.",
+          "We haven’t timed these two because we don’t have the same photo library set up in both.",
         status: "Not tested",
       },
     },
@@ -3448,7 +3447,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
+          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -3520,7 +3519,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Gmail and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3542,7 +3541,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Gmail and Agent-Native Mail because we don’t have an identical test inbox in both apps yet.",
+          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
         status: "Not tested",
       },
     },
@@ -3551,7 +3550,7 @@ export const gradeReasons: Partial<
     MailCraft: {
       Compatibility: {
         sentence:
-          "Without a separate Outlook test mailbox, we couldn’t check whether exported drafts stayed editable when reopened.",
+          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -3561,8 +3560,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same test inbox in both apps to time searches and moving messages in bulk.",
-        status: "Can't test yet",
+          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3573,7 +3572,7 @@ export const gradeReasons: Partial<
     "Microsoft Outlook": {
       Compatibility: {
         sentence:
-          "Without a separate Outlook test mailbox, we couldn’t check whether exported drafts stayed editable when reopened.",
+          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -3593,8 +3592,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same test inbox in both apps to time searches and moving messages in bulk.",
-        status: "Can't test yet",
+          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+        status: "Not tested",
       },
     },
   },
@@ -3602,12 +3601,12 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MarkText.",
+          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -3825,7 +3824,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn't have the same notebook ready to search and print in each app.",
+          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
       },
     },
@@ -3842,7 +3841,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn't have the same notebook ready to search and print in each app.",
+          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3930,7 +3929,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Manus.",
+          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -4059,8 +4058,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
+        status: "Not graded",
       },
     },
     PdfCraft: {
@@ -4070,8 +4070,9 @@ export const gradeReasons: Partial<
         status: "New",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -4113,7 +4114,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two demos use different data, so the same chart can take more work to draw in one app.",
+          "We haven’t timed this, because we don’t have the same events loaded into both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -4130,7 +4131,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two demos use different data, so the same chart can take more work to draw in one app.",
+          "We haven’t timed this, because we don’t have the same events loaded into both.",
         status: "Can't test yet",
       },
     },
@@ -4213,8 +4214,8 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+        status: "Not graded",
       },
     },
   },
@@ -4289,7 +4290,7 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
         status: "Can't test yet",
       },
       Performance: {
@@ -4306,7 +4307,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
         status: "Can't test yet",
       },
       Development: {
@@ -4501,7 +4502,7 @@ export const gradeReasons: Partial<
     "Univer Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4557,7 +4558,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
@@ -4571,7 +4572,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Vikunja.",
+          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },
@@ -4687,7 +4688,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
+          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
         status: "Too few reports",
       },
     },

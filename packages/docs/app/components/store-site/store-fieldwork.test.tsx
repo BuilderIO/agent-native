@@ -28,7 +28,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-  expect(v.getByText("Still collecting reports")).toBeTruthy();
+  // oracle-change: The block now says how many reports a grade needs.
+  expect(v.getByText("A grade needs 40 reports.")).toBeTruthy();
   // oracle-change: Support totals stay hidden until the feedback bar appears.
   expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
