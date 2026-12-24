@@ -16,8 +16,8 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { ModPromoGrid, ModsBrowser } from "./store-mods";
-import { modPicture, mods, modVideo } from "./store-mods-data";
+import { ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
+import { modImage, modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -306,7 +306,9 @@ it("frames feature close-ups within the original Store captures", () => {
     const art = modArtwork(mod);
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
-    expect(container.querySelector(`img[src="${screenshot}"]`)).toBeTruthy();
+    // oracle-change: a card with a clip that plays alone shows the clip's still.
+    const image = modVideo(mod)?.alone?.poster ?? screenshot;
+    expect(container.querySelector(`img[src="${image}"]`)).toBeTruthy();
     expect(missingFiles([screenshot])).toEqual([]);
     const origins = [focus.after, focus.before ?? focus.after];
     for (const [x, y] of origins) {
@@ -344,6 +346,19 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
     expect(still.getAttribute("loading")).toBe("eager");
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
     expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+
+    for (const list of [
+      <ModPromoGrid key="cards" list={[mod]} />,
+      <ModRows key="rows" list={[mod]} thumbnails />,
+    ]) {
+      const { container: shelf } = render(<MemoryRouter>{list}</MemoryRouter>);
+      expect(
+        shelf
+          .querySelector("video")
+          ?.parentElement?.parentElement?.querySelector("img")?.src,
+      ).toContain(clip.alone.poster);
+      expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
+    }
   },
 );
 

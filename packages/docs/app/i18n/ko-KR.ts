@@ -172,6 +172,36 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "squoosh-presets": {
+        task: "웹 페이지 배너에 쓸 사진 용량 줄이기",
+        workflow:
+          "사진을 열고 Compress 옆 메뉴에서 Web hero를 선택합니다. Squoosh가 품질 48의 AVIF로 전환되고, 2.85 MB였던 이 등대 사진이 212 kB로 줄어듭니다. Avatar는 품질 80의 WebP를 사용하며 406 kB가 됩니다. 구분선을 나무 위로 드래그해 세부 묘사를 비교합니다. Quality 슬라이더를 움직이면 메뉴가 Custom으로 바뀝니다.",
+        alt: "Squoosh의 레서판다 사진에 Web hero 레시피가 선택되어 있고, 품질 48의 AVIF로 파일이 원본보다 82% 작아졌습니다.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "쇼핑 페이지가 휴대폰에 어떻게 맞는지 확인하기",
+        workflow:
+          "페이지가 담긴 프레임을 선택하고 View → Preview breakpoints를 선택합니다. 쇼핑 페이지가 390, 768, 1280픽셀 너비로 표시됩니다. 상품 네 개는 데스크톱에서는 한 줄에 놓이고, 태블릿에서는 두 줄이 되며, 휴대폰에서는 한 열로 쌓입니다. 각 너비에서 Add to bag 버튼을 확인한 뒤 Esc를 눌러 편집으로 돌아갑니다.",
+        alt: "결제 페이지가 390, 768, 1280픽셀의 휴대폰, 태블릿, 데스크톱 너비로 나란히 표시됩니다.",
+      },
+      "excalidraw-code-window": {
+        task: "다이어그램 옆에 함수 보여주기",
+        workflow:
+          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 창이 보드의 빈 곳에 나타납니다. 이 예에서는 Build와 Ship 상자 아래입니다. 코드를 두 번 클릭하고 전부 선택한 뒤 원하는 코드를 입력합니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
+        alt: "사진 업로드를 그린 Excalidraw 다이어그램 옆에, 남은 공간을 확인하고 사진을 저장하는 TypeScript 함수가 담긴 어두운 코드 창이 있습니다.",
+      },
+      "photocraft-history-wipe": {
+        task: "편집 결과를 원본 사진과 비교하기",
+        workflow:
+          "History 패널을 엽니다. 위쪽 목록에는 처음에 파일을 열었을 때의 스냅샷이 선택되어 있습니다. Pin Wipe를 클릭합니다. 왼쪽에는 청록색과 노란색의 원본 포스터가, 오른쪽에는 흑백 포스터가 표시됩니다. 제목 위로 핸들을 드래그해 글자를 비교합니다. Esc를 누르면 비교가 닫히고 편집 내용은 그대로 남습니다.",
+        alt: "PhotoCraft의 서핑 영화 포스터가 구분선으로 나뉘어, 왼쪽에는 청록색과 노란색의 원본이, 오른쪽에는 흑백 편집본이 보입니다.",
+      },
+      "excalidraw-slides": {
+        task: "화이트보드로 자동차 여행 발표하기",
+        workflow:
+          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
+        alt: "슬라이드 네 장 중 두 번째에 Point Montara 등대와 “Start here. Arrive an hour before sunset.”라는 메모가 보입니다.",
+      },
       "photocraft-darkroom": {
         task: "사진의 색상에 집중하기",
         workflow:
@@ -284,7 +314,7 @@ const koKR = {
       "openpencil-simulate-colorblindness": {
         task: "다른 색각으로 디자인 미리보기",
         workflow:
-          "View → Color vision을 선택하고 같은 차트에서 Protanopia와 Tritanopia를 비교합니다. 온라인과 매장 시리즈를 여전히 구분할 수 있는지 확인합니다. Normal을 선택하면 보기가 복원됩니다. 미리보기는 문서의 채우기와 윤곽선을 그대로 둡니다.",
+          "View → Color vision → Deuteranopia를 선택하고 디자인에서 색상으로만 구분되는 부분을 살펴봅니다. 빨간색과 녹색은 비슷한 올리브색과 갈색 계열로 보일 수 있습니다. Protanopia와 Tritanopia도 시도한 뒤 Normal을 선택해 원래 색상으로 되돌립니다. 미리보기는 문서의 채우기와 윤곽선을 그대로 둡니다.",
         alt: "녹색맹을 시뮬레이션하면 월별 주문을 나타내는 두 선이 거의 같은 색으로 보입니다.",
         beforeAlt:
           "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",

@@ -182,6 +182,36 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "squoosh-presets": {
+        task: "Shrink a photo for a web page banner",
+        workflow:
+          "Open a photo and choose Web hero from the menu beside Compress. Squoosh switches to AVIF at quality 48, and this 2.85 MB lighthouse photo drops to 212 kB. Avatar uses WebP at quality 80 and comes to 406 kB. Drag the divider across the trees to compare the detail. If you move the Quality slider, the menu changes to Custom.",
+        alt: "A red panda photo in Squoosh with the Web hero recipe selected, AVIF at quality 48 and a file 82% smaller than the original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Check how a shop page fits on a phone",
+        workflow:
+          "Select the frame that holds the page and choose View → Preview breakpoints. The shop page appears at 390, 768 and 1280 pixels. Its four products share one row on the desktop, form two rows on the tablet and stack in one column on the phone. Check the Add to bag buttons at each width, then press Escape to go back to editing.",
+        alt: "A checkout page side by side at phone, tablet and desktop widths of 390, 768 and 1280 pixels.",
+      },
+      "excalidraw-code-window": {
+        task: "Show a function next to your diagram",
+        workflow:
+          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, such as below the Build and Ship boxes here. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
+        alt: "An Excalidraw diagram of a photo upload beside a dark code window with a TypeScript function that checks the free space and saves the photo.",
+      },
+      "photocraft-history-wipe": {
+        task: "Compare an edit with the original photo",
+        workflow:
+          "Open the History panel. The list at the top starts on the snapshot from when you opened the file. Click Pin Wipe. The left side shows the original poster in teal and yellow, and the right side shows it in black and white. Drag the handle across the title to compare the lettering. Press Escape to close the comparison and keep your edits.",
+        alt: "A surf film poster in PhotoCraft, split by a divider: the original in teal and yellow on the left, the black and white edit on the right.",
+      },
+      "excalidraw-slides": {
+        task: "Present a road trip from your whiteboard",
+        workflow:
+          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
+        alt: "The second of four slides shows Point Montara lighthouse with the note “Start here. Arrive an hour before sunset.”",
+      },
       "photocraft-darkroom": {
         task: "Focus on the colors in a photo",
         workflow:
@@ -295,7 +325,7 @@ const enUS = {
       "openpencil-simulate-colorblindness": {
         task: "Preview a design with different color vision",
         workflow:
-          "Choose View → Color vision and compare Protanopia with Tritanopia on the same chart. Check whether the online and in-store series can still be told apart. Choose Normal to restore the view. The preview leaves the document’s fills and strokes untouched.",
+          "Choose View → Color vision → Deuteranopia and look at the parts of your design that only color tells apart. Reds and greens can turn into similar shades of olive and brown. Try Protanopia and Tritanopia too, then choose Normal to bring the colors back. The preview leaves the document’s fills and strokes untouched.",
         alt: "The two monthly order lines look almost identical under the Deuteranopia simulation.",
         beforeAlt:
           "The Color vision menu beside a monthly orders chart with red and green series.",
