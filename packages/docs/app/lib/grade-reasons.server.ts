@@ -1374,7 +1374,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1396,7 +1396,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2074,7 +2074,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
         status: "Can't test yet",
       },
     },
@@ -2301,7 +2301,7 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG rejected uploads during testing, so we couldn’t check enough matching images to grade detail and transparency.",
+          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2318,7 +2318,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG rejected uploads during testing, so we couldn’t check enough matching images to grade detail and transparency.",
+          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
         status: "Can't test yet",
       },
       Development: {
@@ -3238,7 +3238,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
         status: "Can't test yet",
       },
     },
@@ -3733,7 +3733,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3755,7 +3755,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -4227,7 +4227,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
         status: "Can't test yet",
       },
     },
@@ -4289,7 +4289,7 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG rejected uploads during testing, so we couldn’t check enough matching images to grade detail and transparency.",
+          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
         status: "Can't test yet",
       },
       Performance: {
@@ -4306,7 +4306,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG rejected uploads during testing, so we couldn’t check enough matching images to grade detail and transparency.",
+          "TinyPNG's website refused our test uploads, so we couldn't run the same pictures through both.",
         status: "Can't test yet",
       },
       Development: {
