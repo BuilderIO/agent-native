@@ -14,6 +14,7 @@ export const effectcraft: AppGuide = {
     "A free, open-source After Effects alternative for Mac, Windows, Linux and the browser",
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
+  opensWithClip: true,
   slides: [],
   headline: "Can EffectCraft replace After Effects?",
   body: "**Yes, for titles and layered graphics.** EffectCraft’s guide describes a familiar way to animate them. Put each title on a layer, set keyframes and adjust the timing in the Graph Editor.",

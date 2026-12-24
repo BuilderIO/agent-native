@@ -29,3 +29,31 @@ export const lightcraftNightfall: StudyClip = {
   caption:
     "In LightCraft’s web edition, drag a gradient down the photo and it gets darker from the top.",
 };
+
+export const effectcraftIntro: StudyClip = {
+  src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
+  poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
+  width: 1280,
+  height: 778,
+  alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
+  caption:
+    "Drag EffectCraft’s playhead back and forth to check how a title builds up.",
+};
+
+export const hyperframesFilm: StudyClip = {
+  src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
+  poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
+  width: 1280,
+  height: 800,
+  alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
+  caption: "Drag the playhead in HyperFrames to jump to any part of the film.",
+};
+
+export const solidcraftPlate: StudyClip = {
+  src: "/store-preview/apps/solidcraft-clip.mp4?v=4cb7f431c6",
+  poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
+  width: 1280,
+  height: 800,
+  alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
+  caption: "Turn the part in SolidCraft to look at it from another side.",
+};
