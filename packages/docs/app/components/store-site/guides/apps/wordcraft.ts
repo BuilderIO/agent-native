@@ -13,7 +13,6 @@ export const wordcraft: AppGuide = {
   choice: "A free word processor with familiar Word tabs",
   reason:
     "WordCraft puts Word’s tabs, styles and review tools in a free app. It suits a solo writer who can check page breaks before sharing a finished draft. Keep Word for macros and Google Docs for writing together.",
-  keepsWindow: true,
   window: {
     src: "/store-preview/guides/wordcraft/contents-wordcraft.webp",
     width: 2000,

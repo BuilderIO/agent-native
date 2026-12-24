@@ -135,15 +135,11 @@ export function StoreReview({
       first?.src === shot.src && first.credit?.license
         ? first.credit.href
         : undefined;
-    const loop = name === app.name ? appClip(app) : undefined;
-    const clip =
-      loop &&
-      !review.keepsWindow &&
-      (!needsCredit(loop.src) || creditedBelow.has(app.id))
-        ? loop
-        : undefined;
+    const clip = name === app.name ? appClip(app) : undefined;
+    const creditsClip =
+      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
     const alt = clip?.alt ?? shot.alt;
-    return [{ name, icon, shot, alt, galleryCreditHref, clip }];
+    return [{ name, icon, shot, alt, galleryCreditHref, creditsClip, clip }];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
