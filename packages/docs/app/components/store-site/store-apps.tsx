@@ -14,7 +14,11 @@ import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
-import { type AppPicture, appPictures } from "./store-app-pictures";
+import {
+  type AppPicture,
+  appPictures,
+  testListingPictures,
+} from "./store-app-pictures";
 import {
   showShelf,
   shelfLink,
@@ -388,8 +392,11 @@ export function AppDetail({ app }: { app: App }) {
   const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [
     ...(clip ? [{ src: clip.poster, alt: clip.alt, clip }] : []),
     ...more.filter((picture) => picture.clip),
-    ...shots.slice(clip ? 1 : 0),
-    ...more.filter((picture) => !picture.clip),
+    ...more.filter((picture) => picture.lead),
+    ...shots
+      .slice(clip ? 1 : 0)
+      .filter(({ src }) => !testListingPictures.has(src)),
+    ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
   // The thin line lies over the picture's edge, so a white picture still ends
   // somewhere on a light page and a clip and its still have the same size.
@@ -530,27 +537,26 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {slides.length > 3 ? (
-            <div className="max-w-[960px]">
-              <InterfaceGallery
-                key={app.id}
-                hero
-                slides={slides.map(({ note, ...slide }, index) => ({
-                  ...slide,
-                  alt:
-                    (english && slide.alt) ||
-                    (screenshotAlt(slide.src, t) ??
-                      `${app.name} ${index + 1}/${slides.length}`),
-                  caption: note && t(`store.${note}`, { app: app.name }),
-                }))}
-              />
-            </div>
+          {more.length > 0 ? (
+            <InterfaceGallery
+              key={app.id}
+              hero
+              side
+              slides={slides.map(({ note, lead: _lead, ...slide }, index) => ({
+                ...slide,
+                alt:
+                  (english && slide.alt) ||
+                  (screenshotAlt(slide.src, t) ??
+                    `${app.name} ${index + 1}/${slides.length}`),
+                caption: note && t(`store.${note}`, { app: app.name }),
+              }))}
+            />
           ) : shots.length === 1 ? (
             <div className="max-w-[960px]">{screenshots}</div>
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {clip && slides.length <= 3 && <ClipCredit src={clip.src} />}
+          {clip && more.length === 0 && <ClipCredit src={clip.src} />}
           {readingPath && (
             <Link
               to={storePath(readingPath)}

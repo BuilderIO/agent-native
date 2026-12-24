@@ -8,6 +8,8 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
   /** What the page has to say so the picture doesn’t mislead: it shows our own build with mods, or the Mac app when Get installs the web edition. */
   note?: "ownBuild" | "macApp";
+  /** Opens the gallery, ahead of the listing pictures. */
+  lead?: boolean;
 };
 
 /**
@@ -67,6 +69,7 @@ const pictures: Record<string, AppPicture[]> = {
       },
     },
     {
+      lead: true,
       src: "/store-preview/guides/datagrip/query-dbeaver.webp",
       width: 2880,
       height: 1800,
@@ -91,6 +94,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   appflowy: [
     {
+      lead: true,
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       width: 1920,
       height: 1200,
@@ -273,6 +277,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   mermaid: [
     {
+      lead: true,
       src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
       width: 2880,
       height: 1800,
@@ -292,6 +297,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   graphviz: [
     {
+      lead: true,
       src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
       width: 2880,
       height: 1800,
@@ -316,6 +322,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   openslide: [
     {
+      lead: true,
       src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
       width: 1440,
       height: 900,
@@ -328,6 +335,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   zed: [
     {
+      lead: true,
       src: "/store-preview/guides/cursor/d-zed-main.webp",
       width: 1600,
       height: 1000,
@@ -354,6 +362,7 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
     },
     {
+      lead: true,
       src: "/store-preview/guides/warp/ghostty-splits.webp",
       width: 2600,
       height: 1600,
@@ -381,6 +390,7 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "T3 Code with a list of threads on the left and a request being worked on by four agents",
     },
     {
+      lead: true,
       src: "/store-preview/guides/conductor/t3-phone.webp",
       width: 2000,
       height: 1367,
@@ -388,6 +398,12 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
 };
+
+/** Listing pictures that show names from our own test files. The gallery leaves them out. */
+export const testListingPictures = new Set([
+  "/store-preview/apps/dbeaver.webp",
+  "/store-preview/apps/musescore-2.webp",
+]);
 
 export function appPictures(app: Pick<App, "id">): AppPicture[] {
   return pictures[app.id] ?? [];
