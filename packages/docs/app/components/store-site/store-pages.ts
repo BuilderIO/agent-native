@@ -25,7 +25,7 @@ import {
 } from "./store-mod-details";
 import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods, modsForApp, type Mod } from "./store-mods-data";
+import { isReleasedMod, mods, modsForApp, type Mod } from "./store-mods-data";
 import { reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
@@ -152,8 +152,12 @@ function modMarkdown(
           "",
         ]
       : []),
-    `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
-    "",
+    ...(isReleasedMod(mod)
+      ? [
+          `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+          "",
+        ]
+      : []),
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
       : []),
