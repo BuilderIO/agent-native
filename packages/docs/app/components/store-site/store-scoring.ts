@@ -723,6 +723,32 @@ export function gradeNotesMarkdown({
     .join("\n\n");
 }
 
+/**
+ * Names the grades only the original has. A hidden compatibility grade still
+ * counts toward the original’s Overall, so the note says by how much.
+ */
+function leadOnlyNote(
+  { name, overall, pending, cells }: ProductGrades,
+  alone: readonly string[],
+) {
+  const note = `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
+  const files = cells.at(1);
+  if (!alone.includes("Compatibility") || files?.value == null) return note;
+  const letter = overall !== null && !pending;
+  const points = files.standard ? "100" : display(files.value);
+  if (alone.length > 1)
+    return letter
+      ? `${note} Its compatibility counts as ${points} toward its overall grade.`
+      : note;
+  if (files.standard)
+    return letter
+      ? `${note} It sets the standard, so it counts as ${points} toward its overall grade.`
+      : `Only ${name} has a compatibility grade, because it sets the standard for its own files.`;
+  return letter
+    ? `${note} Its ${points} out of 100 counts toward its overall grade.`
+    : note;
+}
+
 /** These columns stay while they’re empty. Every app is due both grades. */
 const alwaysShown = ["Features", "Development"];
 /** The original’s own grade is enough to show these. */
@@ -736,7 +762,7 @@ const withOriginal = ["Overall", "User feedback"];
  * instead, since it can still count toward the original’s Overall.
  */
 export function gradeCoverage(products: ProductGrades[], left = notCounted) {
-  const lead = products.find(({ original }) => original)?.name;
+  const lead = products.find(({ original }) => original);
   const columns = gradeColumns.map((label, i) => {
     const items = products.map((product) => ({
       ...everyGrade(product)[i],
@@ -752,7 +778,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     return {
       label,
       shown,
-      leadOnly: Boolean(lead) && some,
+      leadOnly: Boolean(lead?.name) && some,
       // A column on show with the original’s grade in it isn’t ungraded.
       ungraded: i > 0 && applies && !graded && !(shown && some),
     };
@@ -762,9 +788,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     .map((column) => column.label);
   const shown = columns.map((column) => column.shown);
   const notes = [
-    alone.length
-      ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
-      : undefined,
+    lead && alone.length ? leadOnlyNote(lead, alone) : undefined,
     ...products.flatMap(({ cells }) =>
       cells.flatMap(({ value, note }, i) =>
         i !== 1 && value != null && note ? [note] : [],
@@ -797,6 +821,8 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
 }
 
 export const inTest = "Waiting for a file grade";
+export const missingFileNote =
+  "Under Compatibility, “Can’t test yet” and “Not tested” mean we don’t have a file result to show for that app. Its page explains why.";
 export function gradeText({
   reason,
   value,

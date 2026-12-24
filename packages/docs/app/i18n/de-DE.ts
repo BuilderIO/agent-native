@@ -147,6 +147,11 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    resizedPreview: ". Vorschau verkleinert und zugeschnitten.",
+    comfyResizeAlt:
+      "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
+    comfyResizeCaption:
+      "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
     clipsChaptersAlt:
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
@@ -181,6 +186,108 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Deine Markenfarben mit einem Klick erreichbar halten",
+        workflow:
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+        alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
+      },
+      "figcraft-export-presets": {
+        task: "Ein Plakat in drei PNG-Größen exportieren",
+        workflow:
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
+      },
+      "code-server-modern-workbench": {
+        task: "Eine Frage zu einer Schleife stellen, ohne sie zu verlassen",
+        workflow:
+          "Markiere die Zeilen 22–28 von route.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @route.ts:22-28 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
+        alt: "Ein Fragefeld über einer markierten Schleife, beschriftet mit @route.ts:22-28, mit der Bitte, Segmente der Länge null abzufangen.",
+      },
+      "excalidraw-select-branch": {
+        task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
+        workflow:
+          "Klicke mit der rechten Maustaste auf das Feld Newport und wähle Zweig auswählen. Newport, Crab lunch und der Pfeil dazwischen sind ausgewählt. Klicke in der Zeile Hintergrund auf das gelbe Farbfeld, und beide Felder werden hellgelb. Klicke auf Rückgängig machen, um das Rosa zurückzuholen. Du kannst die Auswahl auch ziehen, und ein Klick auf die leere Zeichenfläche hebt sie auf.",
+        alt: "Ein Excalidraw-Flussdiagramm eines Foto-Uploads, in dem das Feld Receive photo und alle Felder darunter als ein Zweig ausgewählt sind.",
+      },
+      "excalidraw-dark": {
+        task: "Eine Leuchtturm-Reisetafel bei Nacht ansehen",
+        workflow:
+          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird schwarz und die Schrift hell, während die Fotos von Point Montara, Point Arena und Heceta Head ihre natürlichen Farben behalten. Die Notizfelder erscheinen dunkelblau, grün und braun. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
+        alt: "Eine schwarze Excalidraw-Tafel für einen Leuchtturm-Roadtrip: drei nummerierte Küstenfotos in natürlichen Farben über dunkelblauen, grünen und braunen Notizfeldern.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Die Formel der Standardabweichung auf eine Tafel setzen",
+        workflow:
+          "Öffne in der Werkzeugleiste Weitere Werkzeuge und wähle Equation. Ersetze das Beispiel im Feld LaTeX durch den Beispielcode unten. Sobald die Vorschau erscheint, drücke Enter. Die Formel landet auf deiner Tafel, mit σ, einem langen Wurzelzeichen und einer Summe von i = 1 bis N. Um das Fenster zu schließen, ohne etwas hinzuzufügen, klicke auf Abbrechen.",
+        alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
+      },
+      "squoosh-crop-freely": {
+        task: "Ein Bergfoto auf den Grat zuschneiden",
+        workflow:
+          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
+        alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
+      },
+      "photocraft-check-fringes": {
+        task: "Halo-Säume rund um einen Freisteller finden",
+        workflow:
+          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Küste meldet „24 light · 0 dark halo regions“. Klicke in der Liste auf „Light halo · 1140 px“, um zu dieser Kante zu zoomen. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
+        alt: "Select and Mask in PhotoCraft mit aktiviertem Check fringes: ein Kamera-Freisteller auf dunkler Matte, Halo-Bereiche in Cyan und Magenta umrahmt und eine Liste der Bereiche.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Prüfen, welche Details scharf geworden sind",
+        workflow:
+          "Öffne ein Foto in der Loupe und wähle View → Loupe Overlay → Focus Peaking. In dieser Teton-Szene zeichnen bernsteinfarbene Linien die Gipfel, Wolkenränder und das Flussufer nach. Drücke Z, um hineinzuzoomen, und noch einmal, um wieder herauszuzoomen. Die Markierungen folgen beim Schwenken und Zoomen. Drücke Escape, um sie auszuschalten. Dein Foto und seine Bearbeitungen bleiben unverändert.",
+        alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Zwischen zwei Versionen eines Bergfotos wechseln",
+        workflow:
+          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · Matterhorn.png“. Achte auf Verschiebungen an Grat und Wolken. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
+        alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Das eine verrutschte Abzeichen in einer Reihe finden",
+        workflow:
+          "Wähle die sechs Abzeichen in der mittleren Reihe aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 48 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
+        alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 48 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Kanten auf halben Pixeln vor dem PNG-Export aufspüren",
+        workflow:
+          "Wähle ohne aktive Auswahl File → Export → Flag Fractional Edges, um die ganze Zeichnung zu prüfen. Hier zeigt die Statusleiste „3 objects have fractional edges at 1x“. Fahre mit der Maus darüber, um die Liste zu sehen. Beschriftungen benennen jedes Problem, zum Beispiel „Cafe: left, right 0.5 px“. Nichts wird verschoben. Drücke Escape, um die Markierungen zu entfernen.",
+        alt: "Drei Reihen farbiger Symbol-Kacheln in VectorCraft, drei davon mit gestrichelten orangefarbenen Umrissen und Beschriftungen zu Kanten auf Pixelbruchteilen.",
+      },
+      "squoosh-presets": {
+        task: "Ein Foto für ein Webseiten-Banner verkleinern",
+        workflow:
+          "Öffne ein Foto und wähle Web hero im Menü neben Compress. Squoosh wechselt zu AVIF mit Qualität 48, und dieses 2,85 MB große Leuchtturmfoto schrumpft auf 212 kB. Avatar verwendet WebP mit Qualität 80 und kommt auf 406 kB. Ziehe die Trennlinie über die Bäume, um die Details zu vergleichen. Wenn du den Regler Quality bewegst, wechselt das Menü zu Custom.",
+        alt: "Ein Foto eines Roten Pandas in Squoosh mit ausgewähltem Rezept Web hero, AVIF mit Qualität 48 und einer Datei, die 82 % kleiner ist als das Original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Prüfen, wie eine Shop-Seite auf ein Smartphone passt",
+        workflow:
+          "Wähle den Rahmen mit der Seite aus und dann View → Preview breakpoints. Die Shop-Seite erscheint mit 390, 768 und 1280 Pixeln Breite. Ihre vier Produkte stehen auf dem Desktop in einer Reihe, bilden auf dem Tablet zwei Reihen und stehen auf dem Smartphone untereinander in einer Spalte. Prüfe bei jeder Breite die Schaltflächen Add to bag und drücke dann Escape, um zur Bearbeitung zurückzukehren.",
+        alt: "Eine Checkout-Seite nebeneinander in den Breiten für Smartphone, Tablet und Desktop mit 390, 768 und 1280 Pixeln.",
+      },
+      "excalidraw-code-window": {
+        task: "Eine Funktion neben deinem Diagramm zeigen",
+        workflow:
+          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zwischen der Packliste und dem Foto. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
+        alt: "Ein Excalidraw-Diagramm eines Foto-Uploads neben einem dunklen Codefenster mit einer TypeScript-Funktion, die den freien Speicherplatz prüft und das Foto speichert.",
+      },
+      "photocraft-history-wipe": {
+        task: "Eine Bearbeitung mit dem Originalfoto vergleichen",
+        workflow:
+          "Öffne das Panel History. In der Liste oben ist zuerst der Schnappschuss vom Öffnen der Datei ausgewählt. Klicke auf Pin Wipe. Die linke Seite zeigt das Originalplakat in Petrol und Gelb, die rechte Seite zeigt es in Schwarzweiß. Ziehe den Griff über den Titel, um die Schrift zu vergleichen. Drücke Escape, um den Vergleich zu schließen und deine Bearbeitungen zu behalten.",
+        alt: "Ein Plakat für einen Surffilm in PhotoCraft, durch eine Trennlinie geteilt: links das Original in Petrol und Gelb, rechts die Schwarzweiß-Bearbeitung.",
+      },
+      "excalidraw-slides": {
+        task: "Einen Roadtrip von deinem Whiteboard präsentieren",
+        workflow:
+          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Drücke Alt+P, auf dem Mac Option+P, und wechsle mit den Pfeiltasten zwischen den Rahmen. Dieser Roadtrip hat vier, und der Zähler in der Ecke zeigt bei Point Montara 2 / 4. Um bei einem bestimmten Halt zu beginnen, wähle zuerst dessen Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
+        alt: "Die zweite von vier Folien zeigt den Leuchtturm Point Montara mit der Notiz „Start here. Arrive an hour before sunset.“",
+      },
       "photocraft-darkroom": {
         task: "Farben in einem Foto gezielt betonen",
         workflow:
@@ -211,6 +318,12 @@ const deDE = {
           "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
         alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
+      },
+      "excalidraw-run-diagram": {
+        task: "Einem Foto-Upload durch die Pipeline folgen",
+        workflow:
+          "Klicke auf Originals und dann auf die Wiedergabetaste daneben. Ein Impuls läuft die Pfeile entlang, teilt sich bei Upload topic und erreicht Gallery und Photo index. Zieh die Spitze des Pfeils von Gallery zu Review und starte erneut. Diesmal erreicht der Impuls Review statt Gallery. Mit Escape brichst du einen Durchlauf ab.",
+        alt: "In Excalidraw läuft ein Diagramm für einen Foto-Upload Schritt für Schritt ab. Ein Pfeil wird von Gallery zu Review gezogen, dann läuft das Diagramm auf dem neuen Weg noch einmal ab.",
       },
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
@@ -258,6 +371,16 @@ const deDE = {
         alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 oder neuer und ein angemeldetes Claude Code oder Codex.",
+        task: "Einen vorgeschlagenen Befehl ändern",
+        workflow:
+          "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
+        beforeAlt:
+          "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
+        alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
+      },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
         workflow:
@@ -295,11 +418,19 @@ const deDE = {
       "openpencil-simulate-colorblindness": {
         task: "Ein Design mit anderem Farbsehen vorschauen",
         workflow:
-          "Wähle View → Color vision und vergleiche Protanopia mit Tritanopia anhand desselben Diagramms. Prüfe, ob sich die Reihen für Online und Filiale noch unterscheiden lassen. Wähle Normal, um die Ansicht wiederherzustellen. Die Vorschau lässt Füllungen und Konturen des Dokuments unverändert.",
+          "Wähle View → Color vision → Deuteranopia und sieh dir die Teile deines Designs an, die sich nur durch die Farbe unterscheiden. Rot- und Grüntöne können zu ähnlichen Oliv- und Brauntönen werden. Probiere auch Protanopia und Tritanopia aus und wähle dann Normal, um die Farben zurückzuholen. Die Vorschau lässt Füllungen und Konturen des Dokuments unverändert.",
         alt: "Bei simulierter Deuteranopie sehen die beiden Linien für monatliche Bestellungen fast gleich aus.",
         beforeAlt:
           "Das Menü Color vision neben einem Monatsdiagramm der Bestellungen mit roter und grüner Reihe.",
         link: "Eine Diskussion über Vorschauen für Farbsehen in der Designarbeit",
+      },
+      "vscode-canvas": {
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Einem Import zur nächsten Datei folgen",
+        workflow:
+          "Drücke Control-Command-M. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Mit demselben Kürzel kehrst du zu den Tabs zurück.",
+        alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {
         task: "Abstände zwischen Preistarifen prüfen",
@@ -356,9 +487,9 @@ const deDE = {
         alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
-        task: "Ein JPEG auf 200 KB komprimieren",
+        task: "Ein JPEG auf 50 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+          "Wähle MozJPEG, gib unter Limit size 50 KB ein und klicke auf Fit. Ziehe die Trennlinie über die Blütenblätter, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
         alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {
@@ -424,6 +555,17 @@ const deDE = {
         alt: "Ein Reiseartikel mit Auswahl für morgen, nächste Woche oder eine eigene Zeit und der Aktion Wake now.",
         link: "Der Ansatz eines Zen-Nutzers zum Zurückstellen von Tabs",
       },
+      "vscode-live-component": {
+        intro:
+          "Sieh deine React-Komponente direkt unter ihrer Codezeile. Zieh an einer Zahl und sie ändert sich live.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten. Funktioniert mit React-Projekten, die Vite nutzen.",
+        task: "Einen Wert im JSX-Tag anpassen",
+        workflow:
+          "Starte den Komponentenserver in einem vertrauenswürdigen Vite-Projekt. Setze die Einfügemarke in ein JSX-Tag und wähle „Toggle Live Component“. Halte die Befehlstaste gedrückt und zieh eine Zahl nach links oder rechts. Einmal „Rückgängig“ setzt den Wert zurück.",
+        beforeAlt: "Ein JSX-Tag mit einem Zahlenwert im Editor.",
+        alt: "Die gerenderte React-Komponente direkt unter dem Tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Einen offenen Editor in einer vertikalen Tabliste finden",
         workflow:
@@ -470,6 +612,7 @@ const deDE = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
       "stackedit-paste-table": "Tabelle einfügen",
@@ -496,15 +639,18 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
       "wordcraft-check-acronyms": "Akronyme prüfen",
+      "vscode-live-component": "Live-Komponente",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
       "cadcraft-group-circles": "Kreise gruppieren",
       "filmcraft-copy-chapters": "Kapitel kopieren",
       "filmcraft-zoom-clicks": "Klicks heranzoomen",
+      "ghostty-tag-agent": "Agenten ansprechen",
       "soundcraft-select-alternates": "Jede n-te Note auswählen",
       "soundcraft-strum-chords": "Akkorde anschlagen",
       "materialcraft-find-dead-ends": "Sackgassen finden",
@@ -538,6 +684,8 @@ const deDE = {
       "audacity-tame-sibilance": "Zischlaute bändigen",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Drücke auf die Wiedergabetaste und folge dem Impuls entlang der Pfeile.",
       "mailspring-check-recipients":
         "Für bestehende Mailspring-Installationen. Erkenne vor dem Senden, ob deine Antwort an alle geht, und antworte bei Bedarf nur dem Absender.",
       "mailspring-palette":
@@ -598,12 +746,16 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, deren Vortragsnotizen beim Vorlesen mehr Zeit als vorgesehen brauchen.",
+      "vscode-canvas":
+        "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":
         "Springe zu Textfeldern, deren Text trotz automatischer Anpassung über den Rand hinausragt.",
       "wordcraft-find-repeats":
         "Springe zwischen identischen Absätzen in deinem Dokument.",
       "wordcraft-check-acronyms":
         "Finde Akronyme, die du vor ihrer ersten Erklärung verwendest.",
+      "vscode-live-component":
+        "Zieh an einer Zahl im React-Code und sieh direkt darunter, wie sich die Komponente verändert.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":
@@ -616,6 +768,8 @@ const deDE = {
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
+      "ghostty-tag-agent":
+        "Frag @claude oder @codex nach einem Fehler im Terminal und lass den vorgeschlagenen Befehl bei Bedarf ändern.",
       "soundcraft-select-alternates":
         "Wähle bei jeder MIDI-Tonhöhe jeden zweiten Anschlag aus, um seine Stärke anzupassen.",
       "soundcraft-strum-chords":
@@ -692,6 +846,227 @@ const deDE = {
         "Vergleiche den eingebetteten Text mit einem neuen Scan und wähle aus, welche Bereiche du ersetzen möchtest.",
       "hyperframes-linked-narration":
         "Hör dir eine neue Aufnahme an und ersetze Untertitel und Ton in einem Schritt.",
+      "appflowy-export-markdown":
+        "Exportiere eine AppFlowy-Seite oder einen Bereich als Markdown. Überschriften, Checklisten, Tabellen und Code bleiben erhalten.",
+      "excalidraw-paste-table":
+        "Füge kopierte Zellen aus einer Tabellenkalkulation in einem Schritt als bearbeitbare Whiteboard-Tabelle ein.",
+      "univer-compare-sheets":
+        "Sieh genau, welche Preise sich zwischen zwei Versionen eines Angebots geändert haben.",
+      "univer-formula-auditor":
+        "Vollziehe eine Formel Schritt für Schritt nach und hebe die Zellen hervor, die sie verwendet und beeinflusst.",
+      "univer-match-names":
+        "Ordne „Acme, Inc.“ und „ACME Incorporated“ in zwei Listen einander zu und lass mehrdeutige Treffer zur Prüfung offen.",
+      "univer-split-rows":
+        "Mach aus einer kommagetrennten Gästeliste eine Zeile pro Person und übernimm die Veranstaltungsdetails in jede Zeile.",
+      "univer-unpivot-columns":
+        "Verwandle zwölf Monatsspalten in eine übersichtliche Liste mit Datum und Umsatz, in der jeder Kunde zugeordnet bleibt.",
+      "excalidraw-tidy-diagram":
+        "Bring ein wirres Flussdiagramm in lesbare Reihen, ohne dass die Pfeile ihre Verbindung verlieren.",
+      "excalidraw-slides":
+        "Wechsle mit den Pfeiltasten zwischen Rahmen und kehre mit Esc zu deiner Arbeitsfläche zurück.",
+      "appflowy-assistant":
+        "Stelle Fragen zum ausgewählten Text auf einer Seite.",
+      "excalidraw-agent-mentions":
+        "Erwähne @Claude oder @ChatGPT in einem Diagramm.",
+      "excalidraw-export-grid":
+        "Behalte das karierte Papier hinter einem Grundriss, wenn du ihn als PNG speicherst.",
+      "excalidraw-highlight-words":
+        "Markiere nur die Frist gelb, ohne den Absatz in einzelne Textfelder zu zerlegen.",
+      "excalidraw-insert-equation":
+        "Gib einen LaTeX-Bruch ein und erhalte eine gestochen scharfe Gleichung, die du auf dem Board wieder öffnen und bearbeiten kannst.",
+      "rustyfiles-compare-folders":
+        "Finde fehlende und geänderte Dateien in zwei Ordnern über die Menüleiste.",
+      "univer-agent-mentions":
+        "Erwähne @Claude oder @ChatGPT in einem Zellkommentar und antworte im selben Thread.",
+      "appflowy-agent-mentions":
+        "Stelle @Claude oder @ChatGPT in einem Kommentar Fragen zu einer Notiz oder zu ausgewähltem Text.",
+      "excalidraw-select-branch":
+        "Verschiebe einen ganzen Entscheidungszweig in einem Zug, ohne den Rest des Flussdiagramms durcheinanderzubringen.",
+      "gridcraft-compare-sheets":
+        "Hebe geänderte, hinzugefügte und entfernte Werte in zwei Tabellenblättern hervor.",
+      "gridcraft-unpivot-columns":
+        "Verwandle Monatsspalten in Zeilen auf einem neuen Blatt und lasse das Original unverändert.",
+      "hyperframes-copy-chapters":
+        "Füge eine fertige Liste mit Kapiteltiteln und Zeitstempeln direkt in eine Videobeschreibung ein.",
+      "memos-carry-unfinished":
+        "Starte einen verknüpften Entwurf nur mit den unerledigten Aufgaben aus einem Memo.",
+      "memos-split-headings":
+        "Prüfe und erstelle für jede Markdown-Überschrift ein verknüpftes Memo.",
+      "univer-highlight-duplicates":
+        "Finde wiederholte Werte oder Zeilen und kopiere die bereinigten Daten in ein neues Blatt.",
+      "univer-quick-pivot":
+        "Verwandle eine Umsatztabelle mit einem Klick in Summen nach Region und Monat.",
+      "posthog-pin-baseline":
+        "Hefte die Zahlen auf einem Dashboard an und sieh, wie stark sich jede einzelne nach dem Aktualisieren ändert.",
+      "univer-keep-latest":
+        "Behalte die neueste Zeile für jede ID und speichere ältere Zeilen als Referenz.",
+      "design-check-tap-zones":
+        "Hebe kleine oder überlappende Tippziele hervor.",
+      "design-stress-text":
+        "Verlängere Beschriftungen um 35 %, ohne das Design zu verändern.",
+      "figcraft-simulate-colorblindness":
+        "Vergleiche vier Modi für das Farbsehen.",
+      "openpencil-merge-shades":
+        "Gleiche ähnliche Füllungen und Konturen in einem Icon-Set an den häufigsten Farbton jeder Gruppe an.",
+      "openpencil-simulate-colorblindness":
+        "Sieh, welche roten und grünen Diagrammlinien nicht mehr zu unterscheiden sind, ohne eine einzige Füllung zu ändern.",
+      "openslide-print-handouts":
+        "Setze auf jede PDF-Seite drei Folien neben linierten Platz für Notizen.",
+      "pdfcraft-find-blanks":
+        "Sieh dir Seiten an, die in einem doppelseitigen Scan vermutlich leer sind, und lösche nur die ausgewählten.",
+      "figcraft-original-tabs": "Öffne jede Designdatei in einem eigenen Tab.",
+      "figcraft-agent-mentions":
+        "Erwähne Claude oder Codex in einem Designkommentar.",
+      "chrome-devtools-responsive-bar":
+        "Finde Elemente, durch die eine lokale Seite über den Rand des Viewports hinausragt.",
+      "figcraft-compare-gaps":
+        "Finde den einen ungleichmäßigen Abstand in einer Reihe von Karten.",
+      "figcraft-export-presets": "Drei PNG-Größen in einem Schritt",
+      "figcraft-merge-shades":
+        "Verwandle sechs nahezu identische Grautöne in der Auswahl in eine einheitliche Füllung.",
+      "figcraft-stress-test-text":
+        "Verlängere Beschriftungen um 35 %, um zu sehen, welche Schaltflächen bei einer Übersetzung des Designs aus der Form geraten.",
+      "figcraft-swatch-pinning":
+        "Hefte bevorzugte Farbfelder in der Farbauswahl an und verwende sie in anderen Dateien wieder.",
+      "openpencil-agent-mentions":
+        "Erwähne @Claude oder @ChatGPT in einem Designkommentar, um Text oder Layout bearbeiten zu lassen.",
+      "openpencil-remap-fonts":
+        "Stelle eine Seite auf eine neue Schriftart um und ersetze fehlendes Semibold im selben Durchgang durch Medium.",
+      "openpencil-spacing-guides":
+        "Miss den Abstand zwischen Preiskarten in Pixeln, bevor du etwas verschiebst.",
+      "openpencil-stress-test-text":
+        "Sieh dir auf einer Kopie deines Frames längere Beschriftungen mit Akzentzeichen an, um abgeschnittenen Text vor der Übersetzung zu erkennen.",
+      "openslide-agent-mentions":
+        "Erwähne @Claude oder @ChatGPT in einem Folienkommentar, um Vorschläge zum ausgewählten Text oder Bereich zu erhalten.",
+      "openslide-loop-slides":
+        "Lass eine Produktdemo auf einem Messebildschirm in Schleife laufen, während die Startfolien nur einmal gezeigt werden.",
+      "openslide-skip-slides":
+        "Halte die Kurzfassung eines Vortrags, ohne die technischen Folien aus deiner Präsentation zu löschen.",
+      "openslide-speaker-notes":
+        "Sieh vor dem Präsentieren, welche Folien zu viel Zeit brauchen.",
+      "pdfcraft-agent-mentions":
+        "Stelle @Claude oder @ChatGPT in einem PDF-Kommentar Fragen zu einer Klausel.",
+      "storybook-story-jump":
+        "Springe direkt aus der oberen Leiste zu jeder Story in deinem lokalen Storybook-Index.",
+      "storybook-viewport-bar":
+        "Prüfe, ob eine Story über die gewählte Breite hinausragt.",
+      "comfyui-compare-workflows":
+        "Öffne Workflow, um Seeds, Schritte, Sampler und Verbindungen mit einer anderen JSON-Datei zu vergleichen.",
+      "comfyui-trace-inputs":
+        "Klicke mit der rechten Maustaste auf einen Knoten, um alles auszuwählen, was ihn speist. Drücke Esc, um die Auswahl aufzuheben.",
+      "openpencil-export-sets":
+        "Füge 1x-, 2x- und 3x-PNGs plus ein SVG mit einem Klick hinzu. Exportiere sie zusammen als ZIP.",
+      "clips-copy-chapters":
+        "Sieh dir die bearbeiteten Kapitel in der Vorschau an und kopiere sie als YouTube-Zeitstempel.",
+      "clips-loop-selection":
+        "Spiele einen ausgewählten Transkriptabschnitt immer wieder ab, bis du Escape drückst.",
+      "opendaw-strip-silence":
+        "Schneide die Stille zwischen Gesangs-Takes heraus, ohne dass eine Phrase aus dem Takt gerät.",
+      "photocraft-separate-texture":
+        "Retuschiere Hautstruktur und Hautton getrennt voneinander.",
+      "super-productivity-freshstart":
+        "Verschiebe liegen gebliebene Aufgaben gemeinsam, ohne ihre Fristen zu ändern.",
+      "photocraft-darkroom": "Bearbeite in PhotoCraft von Rand zu Rand.",
+      "photocraft-agent-mentions":
+        "Erwähne Claude oder Codex in einem Fotokommentar.",
+      "brave-ask-my-tabs":
+        "Prüfe Quellen und Wortlaut, bevor du eine Frage teilst.",
+      "compositor-compare-edits":
+        "Vergleiche zwei gespeicherte Projekte oder Bilder über die Menüleiste, indem du eine Trennlinie darüberziehst.",
+      "helio-arpeggio-patterns":
+        "Probiere fünf Arpeggio-Muster mit ausgewählten Akkorden aus.",
+      "helio-custom-scale":
+        "Füge eine bearbeitbare Blues-Tonleiter hinzu. Geeignet, wenn du noch keine eigenen Tonleitern hinzugefügt hast.",
+      "opendaw-select-alternates":
+        "Wähle jeden zweiten Hi-Hat-Schlag auf einmal aus und mache die Offbeats gemeinsam weicher.",
+      "squoosh-choose-background":
+        "Lege ein transparentes Logo auf die exakte Markenfarbe, bevor du es als JPEG exportierst.",
+      "squoosh-crop-freely":
+        "Ziehe den Ausschnitt um den gewünschten Bereich und vergleiche beide Encoder an genau diesem Bild.",
+      "squoosh-limit-size":
+        "Bring ein JPEG unter 200 KB, ohne am Qualitätsregler herumzuprobieren.",
+      "squoosh-presets":
+        "Wähle ein Rezept für Webbilder, Avatare oder Social-Media-Beiträge und stelle dann die Qualität fein ein.",
+      "zen-agent-split-view":
+        "Ordne Zen neben deinem vollständigen Agent-Native-Chatfenster an.",
+      "zen-ask-my-tabs":
+        "Wähle Seiten aus und bearbeite genau das, was an deinen Assistenten geht.",
+      "zen-link-scrolling":
+        "Scrolle in der geteilten Ansicht gleichzeitig durch zwei Versionen eines Dokuments.",
+      "zen-snooze-tabs":
+        "Schick einen Recherche-Tab bis morgen früh weg und lass ihn dann in seinem Arbeitsbereich wieder öffnen.",
+      "zen-tab-cleanup":
+        "Schließe doppelte und inaktive Tabs in einem Durchgang und stelle sie später wieder her.",
+      "zen-website-redesign":
+        "Speichere Schriftgröße und Kontrast für eine bestimmte Website.",
+      "immich-selection-focus":
+        "Dunkle nicht ausgewählte Vorschaubilder ab, während du Fotos auswählst.",
+      "immich-thumbnail-privacy":
+        "Zeige jedes Foto erst an, wenn du mit der Maus darüberfährst oder es per Tastatur fokussierst.",
+      "syncthing-sync-help":
+        "Prüfe einen Bericht ohne Ordnernamen, Pfade und Geräte-IDs.",
+      "super-productivity-quick-capture":
+        "Gib Aufgabe, Datum, #project und Dauer in einer Zeile ein. Drücke zum Speichern Enter.",
+      "syncthing-test-ignores":
+        "Füge relative Pfade in Ignore Patterns ein, um vor dem Speichern die erste passende Regel zu sehen.",
+      "immich-compare-details":
+        "Zoome in zwei Fotos gleichzeitig auf dasselbe Gesicht und wähle den besseren Gesichtsausdruck.",
+      "immich-rank-sharpness":
+        "Sieh, welches von mehreren fast identischen Fotos die schärfsten Details hat, bevor du entscheidest, was du behältst.",
+      "dbeaver-copy-mermaid":
+        "Füge ein bearbeitbares Beziehungsdiagramm der Datenbank direkt in eine README ein.",
+      "ghostty-toggle-tabs":
+        "Springe direkt zwischen Logs und einer Shell hin und her, selbst wenn sechs weitere Tabs dazwischen liegen.",
+      "zed-compare-syntax":
+        "Sieh dir den einen geänderten Ausdruck in einer Datei voller Formatierungsänderungen an.",
+      "zed-open-workspace":
+        "Öffne eine VS-Code-Arbeitsbereichsdatei und sieh zu, wie alle lokalen Projektordner gemeinsam in Zed erscheinen.",
+      "code-server-vertical-tabs":
+        "Durchsuche geöffnete Dateien in einer vertikalen Seitenleiste, geordnet nach Editorgruppe.",
+      "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
+      "calendar-conflict-preview":
+        "Prüfe Überschneidungen und probiere eine andere Uhrzeit aus.",
+      "mail-split-pane": "Lies E-Mails neben deinem Posteingang.",
+      inbox: "Finde Chats, die noch eine Antwort brauchen.",
+      "calendar-focus-blocks": "Fokuszeit blockieren",
+      "mail-compose-dock":
+        "Schreibe einen Entwurf, während du deinen Posteingang durchsiehst.",
+      "mail-unanswered-questions":
+        "Erkenne, welche Fragen dein Entwurf noch nicht beantwortet hat.",
+      "calendar-meeting-briefs":
+        "Bereite aus einem Termin ein privates Briefing vor.",
+      "dbeaver-assistant":
+        "Stelle Fragen zu ausgewähltem SQL, ohne es auszuführen.",
+      "last-project":
+        "Drücke ⌘N, um einen Chat in deinem aktuellen oder letzten Projekt zu starten. Wenn kein Projekt verfügbar ist, wähle eines aus.",
+      "codeedit-review-changes":
+        "Gehe Codeänderungen über die Menüleiste Schritt für Schritt durch und markiere, was du geprüft hast.",
+      "ghostty-assistant-handoff":
+        "Erfasse mit Cmd+Shift+A den Terminal-Scrollback oder die Bildschirmausgabe für einen Assistenten.",
+      "ghostty-fix-this-error":
+        "Wähle einen Fehler aus und drücke ⇧⌘I, um Agent-Native zu fragen, wie er zu beheben ist.",
+      "ghostty-natural-language-terminal":
+        "Drücke ⌘I, um zu beschreiben, was du willst, und Agent-Native um einen Shell-Befehl zu bitten.",
+      "lapce-review-changes":
+        "Gehe Codeänderungen über die Menüleiste Schritt für Schritt durch und markiere, was du geprüft hast.",
+      "openclaw-prompt-preflight":
+        "Erkenne eine riskante Aktion in deinem Prompt, bevor sie ausgeführt wird.",
+      "openclaw-session-brief-export":
+        "Nimm eine übersichtliche Zusammenfassung dieser Sitzung in einen anderen Arbeitsbereich mit.",
+      "opencode-diff-bookmarks":
+        "Hefte Diff-Abschnitte an, um später darauf zurückzukommen, und behalte geprüfte Dateien im gesamten Arbeitsbereich im Blick.",
+      "zed-agent-tasks":
+        "Speichere ausgewählten Code mit Dateiname und Zeilennummer über den Task-Runner von Zed.",
+      "code-server-ask-selection":
+        "Kopiere ausgewählten Code mit seinem Dateinamen für den Chat.",
+      "code-server-modern-workbench":
+        "Verschiebe die Symbolleiste über die Seitenleiste und drücke Cmd+K, um einen Agenten zu ausgewähltem Code zu befragen.",
+      "dbeaver-query-studio":
+        "Sieh mehr SQL und Ergebnisse mit einer kleineren Symbolleiste und kompakten, gestreiften Zeilen.",
+      "zed-cursor-mode":
+        "Nutze die hellen und dunklen Cursor-Themes mit vertrauten Shortcuts aus VS Code und Cursor.",
+      "code-server-route-comments":
+        "Verwandle eine // @Claude- oder // @ChatGPT-Prüfnotiz in eine gezielte Änderung, die du vor dem Anwenden prüfen kannst.",
     },
     modImages: {
       figcraft: {
@@ -756,6 +1131,7 @@ const deDE = {
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
     viewMod: "Mod ansehen",
+    linuxOnly: "Nur für Linux",
     overview: "Überblick",
     sort: "Sortieren nach",
     category: "Kategorie",

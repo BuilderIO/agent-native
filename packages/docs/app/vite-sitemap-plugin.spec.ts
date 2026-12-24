@@ -22,6 +22,7 @@ import {
 } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
+import { pictureCredit } from "./components/store-site/guides/picture-credits";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
@@ -29,6 +30,7 @@ import {
 } from "./components/store-site/store-app-descriptions";
 import { storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
@@ -177,7 +179,7 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, leaving 52 ranked apps and 15 waiting for file grades.
+    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
     expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
@@ -187,7 +189,7 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: GenOffice Sheets has a new Excel file result and is back in the ranking.
+    // oracle-change: Memos is on hold until its file check is finished.
     expect(held).toHaveLength(15);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
@@ -316,11 +318,30 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        expect(sources).toEqual(discussion ? [discussion] : []);
+        // oracle-change: Pictures with photographs by others name their source.
+        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        expect(page?.markdown).toContain(credit?.maker ?? "");
+        expect(sources).toEqual([
+          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
+          ...(discussion ? [discussion] : []),
+        ]);
         expect(page?.markdown).toContain(
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
+      const extras = Object.entries(published).map(([id, guide]) => ({
+        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+        intro: "intro" in guide ? guide.intro : undefined,
+        requires: "requires" in guide ? guide.requires : undefined,
+      }));
+      const introduced = extras.filter(({ intro }) => intro);
+      const demanding = extras.filter(({ requires }) => requires);
+      expect(introduced).not.toHaveLength(0);
+      expect(demanding).not.toHaveLength(0);
+      for (const { path, intro } of introduced)
+        expect(byPath.get(path)?.markdown).toContain(intro);
+      for (const { path, requires } of demanding)
+        expect(byPath.get(path)?.markdown).toContain(requires);
     }
   });
 
@@ -352,7 +373,11 @@ describe("docs agent web generation", () => {
       const hub = pages.find((page) => page.path === "/apps/mods/");
       for (const mod of mods) {
         expect(hub?.markdown).toContain(modSummary(mod.id));
-        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+        // oracle-change: Hosts without a listing appear by name only.
+        const host = unlistedHosts.find((app) => app.id === mod.app);
+        expect(hub?.markdown).toContain(
+          host ? "## " + host.name + "\n" : "/apps/store/" + mod.app + "/",
+        );
       }
       for (const app of storeApps) {
         const detail = pages.find(

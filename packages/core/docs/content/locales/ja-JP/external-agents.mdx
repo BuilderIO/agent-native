@@ -475,7 +475,7 @@ Core の `db-schema` と `db-query` は外部の自動読み取りとして公�
 - **トークンごと** — JWT に `catalog_scope: "full"` クレームを埋め込む `--full-catalog` でミントします。後続のリクエストは、そのトークンのコンパクト フィルターをバイパスします。
 
   ```bash
-  npx @agent-native/core@latest 接続 https://plan.agent-native.com --client codex --full-catalog
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **デプロイメントごと** — すべての呼び出し元に全面的にサービスを提供するように `AGENT_NATIVE_MCP_FULL_CATALOG=1` (サーバー プロセス環境) を設定します。トークンごとのオプトアップを行わずに全サーフェスを必要とするシングルテナントでホストされるインスタンスに使用します。

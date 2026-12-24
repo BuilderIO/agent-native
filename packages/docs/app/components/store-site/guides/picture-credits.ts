@@ -3,9 +3,10 @@ import { publisherScreens } from "../store-interface-sources";
 
 type Credit = {
   maker: string;
-  href: string;
+  href?: string;
   prefix: string;
   suffix?: string;
+  suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
 };
 
@@ -207,7 +208,7 @@ credit(
 );
 credit(
   "Microsoft",
-  "https://www.microsoft.com/en-us/microsoft-365/word",
+  "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
   "/store-preview/guides/onlyoffice/comments-microsoft-word.webp",
   "/store-preview/guides/word/comments-microsoft-word.webp",
   "/store-preview/guides/word/editor-microsoft-word.webp",
@@ -225,7 +226,7 @@ credit(
 );
 credit(
   "OpenAI",
-  "https://openai.com/chatgpt/",
+  "https://apps.apple.com/us/app/chatgpt/id6448311069",
   "/store-preview/guides/chatgpt/chatgpt-images.webp",
   "/store-preview/guides/chatgpt/chatgpt-photo.webp",
 );
@@ -239,6 +240,8 @@ credit(
   "OpenCode (Anomaly)",
   "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
   "/store-preview/guides/claude-code/opencode-desktop.webp",
+  "/store-preview/guides/claude-code/opencode-session.webp",
+  "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
 credit(
   "OpenCode (Anomaly)",
@@ -270,6 +273,13 @@ for (const picture of [
     suffix: ".",
   });
 }
+credits.set("/store-preview/mods/vscode-canvas.webp", {
+  prefix: "Photos: Point Montara, Heceta Head and Point Arena lighthouses. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ". Cropped, darkened and lettered.",
+});
 // Translated guides use Store pictures in the heading and beside each app.
 credit(
   "CADCraft contributors",
@@ -378,9 +388,7 @@ credit(
 credit(
   "OpenCode (Anomaly)",
   "https://opencode.ai/",
-  "/store-preview/guides/claude-code/opencode-session.webp",
   "/store-preview/guides/opencode-review/opencode-model.webp",
-  "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
 
 credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.webp", {
@@ -425,22 +433,14 @@ credit(
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
 );
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-  "/store-preview/apps/comfyui-2.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/blocks/",
-  "/store-preview/guides/warp/warp-blocks.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/editor/",
-  "/store-preview/guides/warp/warp-editor.webp",
-);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
 
 credit(
   "Pitch",
@@ -473,6 +473,205 @@ credits.set("/store-preview/guides/designcraft/coastal-light.png", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
   suffix: ". Cropped.",
+});
+
+// Samples shown in Store clips, filed under each clip's MP4.
+credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
+  prefix: "Poster drawn by us. Lettering: ",
+  maker: "Inter",
+  href: "https://github.com/rsms/inter",
+  suffix: ", SIL Open Font License 1.1.",
+});
+credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
+  prefix:
+    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1991.314.1",
+  suffix: ", CC0 (1991.314.1, 2022.168).",
+});
+credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
+  prefix: "",
+  maker: "Generated picture.",
+});
+credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/excalidraw-code-window.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
+  prefix: "Shop and prices made up. Product photos: ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/2018.261",
+  suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
+});
+credits.set("/store-preview/mods/squoosh-presets.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+for (const clip of [
+  "excalidraw-tidy-diagram-coast",
+  "excalidraw-highlight-words",
+  "excalidraw-paste-table",
+]) {
+  credits.set(`/store-preview/mods/${clip}.mp4`, {
+    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
+}
+// These mod pages show a still, not a clip.
+credits.set("/store-preview/mods/excalidraw-dark.webp", {
+  prefix: "Photos: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  suffix: ", Prints and Photographs Division.",
+});
+credits.set("/store-preview/mods/excalidraw-slides.webp", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+});
+credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-batch-compression.mp4", {
+  prefix: "Photos: snapdragons, ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix:
+    ", Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+});
+credits.set("/store-preview/apps/filmcraft-clip.mp4", {
+  prefix: "",
+  maker: "FilmCraft’s built-in demo project",
+  href: "https://github.com/storytold/filmcraft",
+  suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/apps/figcraft-clip.mp4", {
+  prefix: "Sample design: Ridgeline app, an example file from ",
+  maker: "FigCraft",
+  href: "https://github.com/storytold/figcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
+});
+credits.set("/store-preview/apps/photocraft-clip.mp4", {
+  prefix:
+    "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
+  maker: "Wikimedia Commons",
+  href: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/lightcraft-clip.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped.",
+});
+credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
+  prefix:
+    "Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix:
+    ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/apps/designcraft-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
+  prefix: "Artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: ", MIT OR Apache-2.0.",
+});
+credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix:
+    ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
+});
+credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
+  prefix: "",
+  maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
+});
+credits.set("/store-preview/apps/soundcraft-clip.mp4", {
+  prefix: "",
+  maker: "Music tracks generated by us. Cropped. Pause at the end shortened.",
+});
+credits.set("/store-preview/guides/photocraft/photocraft-blend-clip.mp4", {
+  prefix: "Photos: Matterhorn by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix:
+    ". Heceta Head Lighthouse, Yachats, Oregon, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Both cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
+  prefix: "Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2015630916/",
+  suffix:
+    ", Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
+for (const app of ["deckcraft", "pdfcraft"]) {
+  credits.set(`/store-preview/apps/${app}-clip.mp4`, {
+    prefix: "Photos: ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix:
+      ", Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.",
+  });
+}
+credits.set("/store-preview/apps/effectcraft-clip.mp4", {
+  prefix: "Sample project: EffectCraft Intro, included with ",
+  maker: "EffectCraft",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.",
+});
+credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
+  prefix: "",
+  maker: "Sample tasks made up by us.",
+});
+credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
+  prefix:
+    "Poster made by us. Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1940.1002",
+  suffix: ", CC0 (1940.1002). Cropped.",
+});
+credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped. Black-and-white version by us.",
 });
 
 export const pictureCredit = (src: string) => credits.get(src);

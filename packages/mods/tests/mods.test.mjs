@@ -2655,7 +2655,9 @@ test("Ghostty Tag starts with its own settings file and never the person's", (t)
   const missing = () =>
     [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
   assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
-  tool("xcodebuild", "exit 0");
+  tool("xcodebuild", "echo 'Xcode 16.4'");
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 26.0'; echo 'Build version 17A1'");
   assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
   for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
   assert.deepEqual(missing(), ["Zig"]);
@@ -2856,6 +2858,7 @@ void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline a
       writeFileSync(join(objects, digest), bytes);
     }
     const plan = call([app, id, "--plan"]);
+    assert.equal(plan.app, app);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
     assert.equal(plan.repo, repo);

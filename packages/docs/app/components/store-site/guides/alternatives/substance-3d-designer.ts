@@ -151,7 +151,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
+          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model below them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
           "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
@@ -186,15 +186,15 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           },
           {
             q: "Can someone adjust my MaterialCraft material without MaterialCraft?",
-            a: "**Yes, but only in TextureCraft’s desktop app.** The makers say your sliders stay live there. Painter can’t read the file, so send finished images to anyone who uses it.",
+            a: "**No.** TextureCraft’s guide says you can adjust a linked material in its desktop app, but only if MaterialCraft is installed too. Painter can’t read the file, so send finished images to anyone who doesn’t have both apps.",
             sources: [
               [
                 "MaterialCraft’s documentation",
                 "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
               ],
               [
-                "TextureCraft’s roadmap",
-                "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md",
+                "TextureCraft’s guide to linked materials",
+                "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
               ],
             ],
           },

@@ -73,7 +73,7 @@ export const wordcraft: AppGuide = {
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
     ],
     [
-      "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs. An app needs 20 different files for a letter, so we show only the count.",
@@ -88,7 +88,12 @@ export const wordcraft: AppGuide = {
       "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files but didn’t open them in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
-      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
+      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
+      {
+        text: "separate benchmark of 1,000 Word files",
+        href: "https://github.com/jandira-tech/neurotic_docx_bench",
+      },
+      " by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
     ],
   ],
   studies: {},
@@ -110,12 +115,7 @@ export const wordcraft: AppGuide = {
           text: "University of Alberta Library",
           href: "https://zenodo.org/records/15802038",
         },
-        ", used under CC BY 4.0. The outside test is ",
-        {
-          text: "a benchmark of 1,000 Word files",
-          href: "https://github.com/jandira-tech/neurotic_docx_bench",
-        },
-        ", whose author also makes a competing tool.",
+        ", used under CC BY 4.0.",
       ],
     },
     {

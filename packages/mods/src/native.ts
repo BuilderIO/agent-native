@@ -186,7 +186,8 @@ function checkGhosttyTools(cwd: string, env: NodeJS.ProcessEnv) {
     return result.status === 0 ? result.stdout.trim() : undefined;
   };
   const missing: string[] = [];
-  if (output("xcodebuild", "-version") === undefined)
+  const xcode = /^Xcode (\d+)/.exec(output("xcodebuild", "-version") ?? "");
+  if (Number(xcode?.[1] ?? 0) < 26)
     missing.push("Xcode 26 or later, selected with xcode-select");
   else if (output("xcrun", "metal", "--version") === undefined)
     missing.push(

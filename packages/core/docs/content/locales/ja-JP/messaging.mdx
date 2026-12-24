@@ -93,7 +93,7 @@ description: "Slack、Microsoft Teams、Discord インタラクション、メ�
    - `SLACK_ALLOWED_API_APP_IDS` — マルチワークスペース アプリに推奨。この署名シークレットの使用を許可されるカンマ区切りの Slack アプリ ID
 6. Slack に戻り、**イベント サブスクリプション** を開き、オンに切り替えて、次のリクエスト URL を貼り付けます。
 
-   ```テキスト
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -381,7 +381,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — BotFather からのトークン
 4. デプロイ後、`POST`ing によって Webhook を次の場所にあるアプリに登録します。
 
-   ```テキスト
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -407,7 +407,7 @@ export default defineAction({
    - **ブランド:** Resend の **ドメイン** ページにカスタム ドメイン (`yourcompany.com` など) を追加し、DNS の手順に従います。
 3. 再送信で、**Webhooks** → **エンドポイントの追加** を開き、次の場所を指定します。
 
-   ```テキスト
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -424,12 +424,12 @@ export default defineAction({
 
 1. **[sendgrid.com](https://sendgrid.com)** でサインアップしてください。
 2. 受信メールが SendGrid に流れるように、ドメインの MX レコードを追加します。
-   ```テキスト
+   ```text
    MX yourcompany.com → mx.sendgrid.net (優先度 10)
    ```
 3. **[設定] → [受信解析]** を開き、**[ホストと URL の追加]** をクリックして、宛先を次のように設定します。
 
-   ```テキスト
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -471,7 +471,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 選択したランダムな文字列
 6. Meta の WhatsApp 設定に戻り、Webhook セクションを開いて次のように設定します。
 
-   ```テキスト
+   ```text
    コールバック URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    トークンの検証: WHATSAPP_VERIFY_TOKEN として設定したのと同じランダムな文字列
    ```

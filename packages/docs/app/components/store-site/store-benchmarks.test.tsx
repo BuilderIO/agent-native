@@ -137,7 +137,7 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: GenOffice Sheets has a new Excel file result and is back in the ranking.
+  // oracle-change: Memos is on hold until its file check is finished.
   expect(text()).toContain("Showing 12 of 52 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
@@ -205,11 +205,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: GenOffice Sheets has a new Excel file result and is back in the ranking.
+    // oracle-change: Memos is on hold until its file check is finished.
     15,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same apps.
+  // oracle-change: The same apps, plus Memos.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
@@ -219,10 +219,10 @@ it("shows only the grades that count for an app on hold", () => {
     "Kdenlive",
     "LibreOffice Writer",
     "MaterialCraft",
+    "Memos",
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
     "TextureCraft",
-    "Univer Sheets",
     "WordCraft",
     "Zettlr",
     "drawDB",
@@ -523,6 +523,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   ).toEqual([
     ["OpenCode", "38.8"],
     ["Zed", "89.7"],
+    // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
+    ["Ghostty", "100.0"],
     ["Brave", "49.3"],
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.

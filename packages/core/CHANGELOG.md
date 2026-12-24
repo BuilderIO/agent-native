@@ -51,6 +51,78 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.246.1
+
+### Patch Changes
+
+- 08a524e: Confirm a stopped run from one database read, so a second Stop arriving at the same moment no longer reports a lost execution lease.
+- 93824c8: Skip notifying agent chat context subscribers when a republish leaves the items unchanged, avoiding a "Maximum update depth exceeded" render loop.
+- b6117c2: Call the Desktop app's catalog "Apps & Mods", its new name, in the docs
+- 2efd788: Call the Desktop app's catalog "Apps & Mods" on two more docs pages
+- 40a807f: Teach the agent how to handle a message that is only an attachment, in both the full and compact prompts. It reads the whole file first, follows it when it is a task addressed to the agent, and otherwise summarizes it and offers next steps. Typed text alongside a file still wins, and empty, unreadable, or truncated files are reported rather than guessed. A long paste into `PromptComposer` stays part of the typed request, while an uploaded file is always sent as a file, even when its name looks like a paste. `isPastedTextFile` from the toolkit composer tells hosts which one they have.
+- fe7534f: Expose bounded terminal run error types in agent run metrics for clearer failure diagnosis.
+- 8d62a87: Failed build step reports never send output text. The CLI keeps the last 8,192 characters of each output stream for classification while streaming the full output locally; only a fixed label describing what that output shows and a constrained TypeScript diagnostic code (`TS` plus four or five digits) may be derived from the retained tail. Reports also carry `outputDrainTimedOut: true` when no `close` was observed within the one-second drain window after the step exited; this does not show that more output was still arriving, and the label and code may then be based on a partial captured tail.
+- b3effd7: Distinguish build step termination signals in Sentry fingerprints.
+- 4f61eaf: Keep cross-app `call-agent` calls inside a hosted run's time slice: the wait on a slow peer now ends before the slice does and returns the peer's taskId, so the next slice keeps polling the same task instead of the turn stopping at its time limit. Agent tool calls also get `deadlineAt` on their action context.
+- 9d852e1: Prevent framework database helpers from starting new statements after action cancellation, with an explicit cleanup scope for compensating work.
+- 68972cc: Keep chat ordering stable when saves do not change conversation data.
+- 07b96c9: Keep retry context aligned with cleared assistant drafts while retaining tool results and write verification warnings.
+- d2f0942: Give failed builds up to one second after exit to finish reading and forwarding their output.
+- d3a9951: Clarify when to export a trimmed recording before sharing it.
+- c6857c3: Guide composer requests to available integrations, including matches from provider document hostnames without inspecting URL contents.
+- 9b8f399: Allow apps to check access to each stored application-state entry on single and batch reads.
+- d02d451: Framework routes now return a retryable 503 after one readiness deadline instead of blocking through duplicate waits.
+- 8e1471a: Let `pnpm action db-schema` read the local PGlite database through the running dev server.
+- 7ba7435: Run local PGlite database scripts through the dev server when it is already holding the database, and tell people to close `pnpm dev` first for one-off key and token migrations.
+- 73f58d6: Fix `agent-native agent` skipping `navigate` and `view-screen` when the app has a TypeScript manifest. Existing apps need no file changes.
+- 47d9abe: Keep Dispatch admin pages and shared key details away from organization members. Approvals, Audit and Operations show members an admin-access notice instead of admin controls. The approval policy and audit log actions refuse members with a 403, and the Dispatch overview and the agent's screen summary leave the approval policy out for members. The registered secrets list still tells a member that a workspace or Vault key is set, but no longer returns its last four characters or update time, and no longer offers them Rotate or Delete. The ad-hoc secrets list now shows members only their own keys, not workspace or Vault rows. Metrics hides the Workspace toggle from members and explains a workspace 403 instead of showing a generic error.
+- 6126809: Start Builder agent runs as the connected credential's owner instead of naming the signed-in user, so organization members can create apps and request code changes over the workspace's shared Builder connection; the requester is recorded in the run's `context.requestedBy`. Dispatch reports a Builder 4xx with Builder's own reason (never ids or internal errors) instead of calling it temporary, and suggested app ids are a few words cut at word boundaries, never a reserved route.
+- 14f1de6: Rewrite the Apps, Skills and Mod CLI docs around steps you can follow, and add a guide to using a custom frontend in the desktop app.
+- ac3ef5a: Rewrite the framework docs so a first app is easier to create, connect to a model, and deploy
+- 2ac3222: Replace the Extensions docs page with a guide to modding an app you built yourself
+- 896cb12: Organize the docs into Apps, Skills and Framework, with a start page and a page for the mod skills.
+- 853f3dd: Fix translated docs pages that showed raw link and bold markup, and warn near the top of the publish guide about what `an-mod publish` makes public
+- eca2d3d: Avoid spurious stale lease failures when a durable agent run abort has already revoked its execution lease.
+- 2083071: Inline Core dependencies in the shared Vitest configuration so installed workspace tests can mock Core modules.
+- 7a6ef67: Explain when a run stops after losing its execution lease and warn that unsaved output may be missing.
+- e94a459: When AI setup was last confirmed missing and a later readiness check gets no answer, keep the setup card on screen instead of dropping it. `useAgentEngineConfigured` returns an optional `setupHint` for this, while `state` and `missing` keep reporting the unreadable status. `BuilderSetupCard` can show the localized “Couldn't confirm AI is ready.” message with Retry, and `retryRepeatable` keeps Retry usable after each failed attempt. `PromptComposer` accepts an optional `hideProviderStatusNotice` for hosts that already show this message; it only hides the composer's own unavailable notice. When the server refuses a send because setup is missing, `rememberAgentEngineSetupRefusal` shares that with every setup card for the same status source, for the session the message was sent in.
+- 6a5621d: Preserve a newer active chat selection when an initial thread restore finishes late.
+- 8029a9d: Retry transient database login failures once in legacy-cookie session resolution and in release-owned server schema verification instead of answering a signed-in user with a 503.
+- 0d0566b: Preserve upstream magic-link error statuses and use HTTP 500 for unrecognized failures without one.
+- Release all public npm packages with a patch version bump.
+- de35b2b: Expose verified MCP caller identity, credential provenance and revocation timing. Check current organization membership before admitting domain-scoped OAuth callers to MCP or bearer-authenticated actions.
+- 9c8c1ed: Model-call metrics report `email_verification_required` as its own `error.type` instead of `_OTHER`.
+- 3d2c478: New apps use `diagnostics.failOnBuild: "hosted"`. Production builds on Netlify, Vercel, Render and Koyeb fail if required settings are missing, the database address is local or unusable, or `AUTH_DISABLED` is on. Local builds and other hosts show one warning. Set the option to `false` if your host supplies settings only at startup.
+- 1978d6e: Preserve explicitly safe empty fields alongside optional null padding while continuing to refuse ambiguous writes.
+- 28ae227: Agent provider resolution no longer treats unreadable owner-key stores as missing credentials or falls through to host credentials.
+- f44b834: Account for setup time when tightening transaction statement timeouts. The second setup reserves the larger of 50 ms and 125% of the first round trip, limited so the cap stays at or above half the remaining budget unless an existing cap is stricter. Restore the prior timeout after a delayed acknowledgement and roll back if the connection state is uncertain. Network timing can still cause earlier cancellation.
+- 95557dd: Point people who need to connect a provider to Settings > Agent > Model.
+- e229841: Add an opt-out for automatic context prefetch and extra first-turn tools in agent chat.
+- 80cdb1f: Return a bounded fallback when final-response guard checks throw.
+- 94e4a0a: File uploads that need the Builder connection reconnected now say to reconnect Builder instead of "storage isn't responding, try again".
+- 1ae8268: Allow non-shareable organization resources to register a tenant-bound read policy for change-event delivery, evaluated in the viewer's isolated request context. Custom delivery is unavailable with the hosted realtime gateway until it can securely verify event tenant identity.
+- 6cfc848: Stop a second dev server before it prints an unusable address. Show where the app is already running when the local database owner is known.
+- 93bbddd: Keep repeated focus and visibility events from indefinitely delaying the session unavailable state when the session endpoint cannot be read.
+- 604a90f: Show the proposed content, resolved audience, and visibility/expiry behavior in approval prompts for shared resource and organization memory writes, persist the preview across reloads without storing private labels, and require the existing per-write approval before saving shared learnings.
+- 918fa05: Enable Notion as a Slides workspace connection and provider API.
+- 586b094: Show recoverable guidance for generic chat server errors.
+- 2b2f169: `spawnTask` now applies the `systemPrompt` and `actions` it is given. A custom `systemPrompt` replaces the sub-agent's default prompt and the task owner's app resources are appended when the run executes. The child's actions are limited to the declared `actions` (narrowed by `allowedActionNames`) and never exceed the parent run's allowlist. The built-in `agent-teams` tool no longer persists the parent's composed prompt with the queued run; the sub-agent runs on the deployment's sub-agent prompt plus the owner's resources.
+- 0b65797: After an interrupted `update-dashboard` run, the continuation note recommends ID-based `mutate-dashboard` edits for adding panels. Calls interrupted by the run time limit no longer count toward the repeated-failure stop. During internal continuation or recovery, the agent can repeat an interrupted read and holds back an interrupted write until its outcome is confirmed. A fresh user turn can receive guidance about the previous turn without inheriting that runtime hold.
+
+  Every `update-dashboard` call using JSON-pointer `ops` now requires `expectedUpdatedAt`, including calls from the app UI, embedded panels, and the CLI. A missing or stale revision leaves the dashboard unchanged. Full-config saves and `panelOrder` keep their existing behavior.
+
+  Tool and extension bridge requests cannot claim the signed-in browser's UI authority.
+
+- 1c71422: Keep explicit Builder credit-limit errors terminal even when gateway messages or statuses suggest a transient failure.
+- 35f9136: Report workspace app authorization lookup failures as retryable errors instead of incomplete lists or denials.
+- Updated dependencies [7a6ef67]
+- Updated dependencies
+- Updated dependencies [a4a143b]
+- Updated dependencies [ad18825]
+  - @agent-native/agentkit@0.246.1
+  - @agent-native/actions@0.1.22
+  - @agent-native/recap-cli@0.5.133
+
 ## 0.246.0
 
 ### Minor Changes
@@ -4113,71 +4185,5 @@
   - @agent-native/agentkit@0.2.5
   - @agent-native/toolkit@0.20.5
   - @agent-native/recap-cli@0.5.35
-
-## 0.182.1
-
-### Patch Changes
-
-- ffafd84: Add `compileUserRegex`, `testUserRegex`, and `analyzeRegexSource` to
-  `@agent-native/core/shared` for evaluating regular expressions that come from an
-  agent or an end user rather than from source.
-
-  `new RegExp(source).test(value)` is not a bounded operation, and JavaScript has
-  no way to time a match out once V8 is inside it. A pattern an LLM routinely
-  writes to mean "at least two words" — `^([A-Za-z]+\s?)+$` — is 17 characters,
-  compiles cleanly, and backtracks exponentially: a 26-character non-matching
-  value already costs ~750 ms and the cost doubles with every further character.
-  Stored on a form field it froze the respondent's tab and, because the same
-  pattern was re-checked on submit, the request handler's event loop with it.
-  Capping the input length does not help, because the blowup is reached well
-  inside any sane cap.
-
-  `analyzeRegexSource` recognises the ambiguity signatures that cause
-  super-linear backtracking (nested and adjacent overlapping repetition, nullable
-  parts under an unbounded repeat, overlapping single-atom alternatives) and
-  refuses those patterns instead of running them. Patterns it clears are still
-  evaluated against a capped input. `testUserRegex` returns a tri-state result so
-  "did not match" and "was not evaluated" stay distinguishable — collapsing the
-  second into the first is how an unenforceable rule silently becomes an
-  enforced-looking one.
-
-- c40c9e0: Prevent Builder connect popups from racing their refreshed signed URL navigation.
-- 4dcc031: Let the agent render the Builder connect card on the first request in local
-  dev. `connect-builder` is registered in every registry that receives the
-  browser tools, but its name reached the first-request tool list only through
-  the hosted-only handoff, so a local `npx` app answered "connect Builder for me"
-  with no tool and no chip while the composer and setup card still offered
-  "Connect Builder.io".
-- 5ede9f7: Keep editor recovery bases stable and combine non-overlapping concurrent edits before asking the user to recover a draft.
-  Keep optional Node SQLite cache code from breaking Cloudflare Pages bundles.
-- b6857ea: Improve Design review comments with reactions, filtering, reopen and undo controls, image attachments, mentions, and movable canvas pins.
-- d157801: `pnpm action db-query` now forwards to the running local dev server instead
-  of failing when PGlite's single-process lock is already held by `pnpm dev`.
-  The forwarded query runs through the same validation and row scoping as the
-  in-process path, using the caller's resolved identity, and falls back to
-  opening the database directly when no dev server is running or a custom
-  `--db` directory is given.
-- 88b143c: Fix chat stream replay, stop-state, and historical tool activity status.
-- 07ff903: Prevent duplicate workspace user group names, keep failed group deletions visible until they can be retried, and keep headless scaffolds installable against the published Amplitude dependency set.
-- 166b6cd: Use generated LLM titles for chat tabs instead of displaying the full prompt.
-- 34054a0: Lazy-seed collaborative documents on first access instead of scanning source tables during every serverless cold start.
-- Release all public npm packages with a patch version bump.
-- c884b5c: Align first-run onboarding capability requirements and recommendations across apps.
-- d3a010a: Limit Sentry source-map cleanup to files emitted by the current Vite build, preserve maps shipped with bundled dependencies, and bind uploads to the build ID embedded in the resolved client bundle.
-- 092e16a: Make image upload actions retryable and clean up provider objects after interrupted browser imports.
-- 75b8639: Prevent aborted WebMCP mutations from running after approval is shown.
-- 7587d7e: Remove the chat streaming cursor and prevent completed responses from replaying
-  their reveal animation when a new message is submitted.
-- f463754: Keep keyboard @ mentions in the comment composer and preserve selected mentions through Design draft and reply submissions.
-- 29f4316: Keep fresh multi-app workspace scaffolds on the verified Sentry bundler plugin version and supported pnpm release so installs do not resolve unavailable registry tarballs or ignore workspace policy. Keep generated shadcn guidance honest about which lint configuration is present.
-- 2b387a1: Serialize same-database boot migrations so authentication cannot race schema setup.
-- c503f47: Keep concurrent chat submissions on one durable thread head and retry transient thread saves so newer user turns remain visible and ordered.
-- Updated dependencies [5ede9f7]
-- Updated dependencies
-- Updated dependencies [ffafd84]
-- Updated dependencies [424d0cd]
-  - @agent-native/toolkit@0.20.4
-  - @agent-native/agentkit@0.2.4
-  - @agent-native/recap-cli@0.5.34
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

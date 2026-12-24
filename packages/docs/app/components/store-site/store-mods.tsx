@@ -17,10 +17,16 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { notPlainlyOpenSource } from "./store-comparison";
-import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
+import {
+  type AppGroupId,
+  apps,
+  isLinuxOnly,
+  supportsLargeCards,
+} from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
+import { hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -29,7 +35,10 @@ import {
   everydayMods,
   featuredMods,
   illustratedMods,
+  isReleasedMod,
   modImage,
+  modCardPoster,
+  modPoster,
   modVideo,
   modIcon,
   mods,
@@ -38,6 +47,7 @@ import {
 import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { highlightMod } from "./store-section-nav";
@@ -75,15 +85,15 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
         style={{ width: size, height: size }}
       />
     );
-  const storeApp = apps.find((entry) => entry.id === app);
-  return storeApp ? <AppIcon app={storeApp} size={size} /> : null;
+  const host = hostApp(app);
+  return host ? <AppIcon app={host} size={size} /> : null;
 }
 
 function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
-  const image = modImage(mod);
+  const image = modCardPoster(mod);
   const detail = modArtwork(mod);
   return image ? (
     <FeatureCard
@@ -195,7 +205,7 @@ export function ModPreview({
   children: ReactNode;
 }) {
   const clip = modVideo(mod);
-  const poster = modImage(mod);
+  const poster = modCardPoster(mod);
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (
@@ -455,7 +465,7 @@ export function ModsBrowser({
   const { hash } = useLocation();
   const settled = useShellSettled();
   const art = selected && modArtwork(selected);
-  const preview = selected && modImage(selected);
+  const preview = selected && modPoster(selected);
   const video = selected && modVideo(selected);
   const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
@@ -494,6 +504,7 @@ export function ModsBrowser({
                 poster={preview}
                 alt={copy.name(selected.id)}
               />
+              <ClipCredit src={video.src} className="mt-2" />
             </div>
           ) : art && frame ? (
             <a
@@ -602,7 +613,7 @@ export function ModHost({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
   const host = apps.find((item) => item.id === mod.app);
-  if (!host) return null;
+  if (!host) return <StoreMods appId={mod.app} current={mod} />;
   const product = listingCopy(host.id)?.alternative;
   const summary = listingText(host.id, t).summary;
   return (
@@ -669,6 +680,7 @@ const detailPicks = new Set([
 // i18n-ignore: English reviews only.
 const reviewMods = {
   title: "Mods",
+  view: "View mod",
   all: "See all mods",
   lead: "Mods change how an app looks or works.",
   get: " Get one below, or ",
@@ -676,7 +688,11 @@ const reviewMods = {
   describe: " by describing the change you want. ",
   what: "What are mods?",
   action: "Get mod",
+  linux: "Linux only",
 };
+
+const modAction = (mod: Mod) =>
+  isReleasedMod(mod) ? reviewMods.action : reviewMods.view;
 
 /** An app's mods in its review: a picture, what it does and a way to get it. */
 export function ReviewMods({ appId }: { appId: string }) {
@@ -745,11 +761,16 @@ export function ReviewMods({ appId }: { appId: string }) {
               </p>
               <Link
                 to={modHref(path, mod)}
-                aria-label={reviewMods.action + " · " + copy.name(mod.id)}
+                aria-label={modAction(mod) + " · " + copy.name(mod.id)}
                 className="inline-flex rounded-md bg-[var(--b-text-primary)] px-3.5 py-2 text-sm font-medium whitespace-nowrap text-[var(--b-bg-page)] no-underline hover:no-underline"
               >
-                {reviewMods.action}
+                {modAction(mod)}
               </Link>
+              {isLinuxOnly(appId) && (
+                <span className="ms-3 text-sm text-[var(--b-text-secondary)]">
+                  {reviewMods.linux}
+                </span>
+              )}
             </div>
           </div>
         ))}
@@ -788,7 +809,7 @@ export function StoreMods({
         >
           {current
             ? t("store.modDetail.more", {
-                app: apps.find((app) => app.id === appId)?.name ?? appId,
+                app: hostApp(appId)?.name ?? appId,
               })
             : t("guides.mods")}{" "}
           <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
@@ -801,7 +822,7 @@ export function StoreMods({
       )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} thumbnails />}
-      <MakeModAction appId={appId} />
+      {!(current && installCommand(current)) && <MakeModAction appId={appId} />}
     </section>
   );
 }

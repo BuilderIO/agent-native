@@ -2,6 +2,7 @@ import { existsSync, lstatSync, realpathSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 import { desktopApps, type DesktopApp } from "./desktop.ts";
+import { nativeApps } from "./native-apps.ts";
 import { origin } from "./packages.ts";
 import {
   assertCliPath,
@@ -30,20 +31,7 @@ const folder = () => join(stateHome(), "apps");
 export const registry = (root: string) =>
   join(folder(), hash(dirname(root) + "\n" + basename(root)) + ".json");
 
-export const nativeApps = [
-  {
-    id: "ghostty",
-    name: "Ghostty",
-    repo: "ghostty-org/ghostty",
-    base: "83fb95624b0439ee660c2679b43b38c8b63769cd",
-  },
-  {
-    id: "vscode",
-    name: "VS Code",
-    repo: "microsoft/vscode",
-    base: "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-  },
-];
+export { nativeApps };
 
 export function nativeCommands(id: string) {
   return { launch: ["an-mod", "open", id], setup: [] };

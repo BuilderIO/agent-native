@@ -100,6 +100,27 @@ const cells = (view: ReturnType<typeof render>, name: string) => {
     .map((cell) => cell.textContent);
 };
 
+it("wraps a price between words only", () => {
+  const view = render(
+    <GradeTable
+      products={["Adobe Illustrator", "DataGrip"].map((name) =>
+        originalGrades(name, name, "", undefined, "reports"),
+      )}
+    />,
+  );
+  const words = (name: string) => {
+    const line = view.getByRole("rowheader", { name }).closest("tr");
+    const price = line?.querySelector('a[href="#prices"]');
+    const parts = [...(price?.querySelectorAll(".whitespace-nowrap") ?? [])];
+    expect(price?.textContent).toBe(
+      parts.map((part) => part.textContent).join(" "),
+    );
+    return parts.map((part) => part.textContent);
+  };
+  expect(words("Adobe Illustrator")).toEqual(["$22.99/mo"]);
+  expect(words("DataGrip")).toEqual(["Free", "for", "non-commercial", "use"]);
+});
+
 it("gives a letter only to a product graded in every category that counts", () => {
   // oracle-change: A page shows an unfinished score too, so “complete” now says who gets a letter.
   expect(guideScore(full).complete).toBe(true);
@@ -270,9 +291,9 @@ it("shows an unfinished score without a letter, and says what it’s missing", (
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
   const expected = new Map([
-    ["Microsoft Word", "98.6"],
+    ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
-    ["Microsoft PowerPoint", "100"],
+    ["Microsoft PowerPoint", "93.9"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);
@@ -458,7 +479,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
       // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
       // oracle-change: User feedback has its own column now, so only the two hidden grades are named.
-      "Only Adobe Photoshop has compatibility and performance grades. User feedback doesn’t count toward the overall grade yet. Scores marked “so far” use only the grades we have.",
+      // oracle-change: The note says what the hidden compatibility grade adds to Photoshop’s Overall.
+      "Only Adobe Photoshop has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade. User feedback doesn’t count toward the overall grade yet. Scores marked “so far” use only the grades we have.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -997,13 +1019,76 @@ it("says which grades only the original has, since they count toward its score",
   const note = (from: typeof original) => gradeCoverage([from, app]).note;
   expect(original.pending).toBeUndefined();
   expect(gradeCoverage([original, app]).shown[2]).toBe(false);
-  expect(note(original)).toContain("Only Figma has a compatibility grade.");
+  // oracle-change: The note says how the hidden grade counts toward Overall.
+  expect(note(original)).toContain(
+    "Only Figma has a compatibility grade. It sets the standard, so it counts as 100 toward its overall grade.",
+  );
   expect(note(original)).not.toContain("ompatibility isn’t graded");
   // The first alternative with the grade brings the column back.
   const tested = gradeCoverage([original, graded({})]);
   expect(tested.shown[2]).toBe(true);
   expect(tested.note).not.toContain("Only Figma");
 });
+
+it.each([
+  // Without a features grade the original has no Overall.
+  {
+    features: null,
+    standard: true,
+    performance: null,
+    says: "Only Figma has a compatibility grade, because it sets the standard for its own files.",
+  },
+  {
+    features: 90,
+    standard: false,
+    performance: null,
+    says: "Only Figma has a compatibility grade. Its 95 out of 100 counts toward its overall grade.",
+  },
+  {
+    features: null,
+    standard: false,
+    performance: null,
+    says: "Only Figma has a compatibility grade.",
+  },
+  {
+    features: 90,
+    standard: true,
+    performance: 80,
+    says: "Only Figma has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade.",
+  },
+  {
+    features: 90,
+    standard: false,
+    performance: 80,
+    says: "Only Figma has compatibility and performance grades. Its compatibility counts as 95 toward its overall grade.",
+  },
+  {
+    features: null,
+    standard: true,
+    performance: 80,
+    says: "Only Figma has compatibility and performance grades.",
+  },
+])(
+  "explains a compatibility grade only the original has: $says",
+  ({ features, standard, performance, says }) => {
+    const original = originalValues({
+      name: "Figma",
+      features,
+      performance,
+      feedback: null,
+      development: 100,
+      compares: true,
+      ...(standard
+        ? { standard: "It made the format." }
+        : { compatibility: { passed: 19, total: 20, label: "Files" } }),
+    });
+    const app = graded({ slug: "miro", performance: null, feedback: null });
+    const { note = "" } = gradeCoverage([original, app]);
+    // The next sentence is about something else.
+    const [sentence] = note.split(/ (?=User feedback|Performance|Scores|We )/);
+    expect(sentence).toBe(says);
+  },
+);
 
 it("doesn’t wait for grades of a product that’s no longer available", () => {
   const arc = originalValues({
@@ -1038,6 +1123,7 @@ it("grades files from the results file alone", () => {
   const typora = {
     label: "Files",
     total: 20,
+    note: "Graded on 20 themes.",
     passed: { Zettlr: 7, StackEdit: 0 },
     instead: { StackEdit: "No way to open Typora themes" },
   };
@@ -1045,10 +1131,13 @@ it("grades files from the results file alone", () => {
     passed: 7,
     total: 20,
     label: "Files",
+    note: "Graded on 20 themes.",
   });
   // None is a result too, not a missing one.
   expect(fileGrade("typora", "StackEdit", { typora })).toMatchObject({
     passed: 0,
+    // We tried none of the files, so the note about them stays away.
+    note: undefined,
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
@@ -1289,7 +1378,7 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

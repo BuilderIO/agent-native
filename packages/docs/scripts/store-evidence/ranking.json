@@ -38,7 +38,6 @@
   },
   "fileTestInProgress": [
     "musescore",
-    "univer",
     "zettlr",
     "effectcraft",
     "filmcraft",
@@ -51,7 +50,8 @@
     "onlyoffice",
     "genoffice-docs",
     "appflowy",
-    "affine"
+    "affine",
+    "memos"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
@@ -71,5 +71,24 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel", "vs-code", "claude-code", "google-chrome", "arc"]
+  "waitingForFiles": [
+    {
+      "id": "musescore",
+      "category": "creative",
+      "why": "MuseScore Studio: we couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio."
+    },
+    {
+      "id": "texturecraft",
+      "category": "creative",
+      "why": "TextureCraft: its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app."
+    }
+  ],
+  "speedGrades": [
+    "excel",
+    "vs-code",
+    "claude-code",
+    "google-chrome",
+    "arc",
+    "warp"
+  ]
 }

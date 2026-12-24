@@ -1,6 +1,6 @@
 # Tag your agent
 
-When a command fails, type `@claude fix this` or `@codex fix this` at the next empty prompt and press Return. The agent explains the failure and puts one suggested command at the prompt. Nothing runs until you press Return again.
+When a command fails, type `@claude fix this` or `@codex fix this` at the next empty prompt and press Return. The agent explains the failure and puts one suggested command at the prompt. Nothing runs until you press Return again, and Return is ignored for the first half second.
 
 Want something else? Press ⌘R and say so, for example `no, use 3002 instead`. The new suggestion replaces the old one.
 
@@ -42,11 +42,13 @@ npx an-mod@latest ghostty ghostty-tag-agent
 
 Press Return when it asks where to install. The first run builds **Ghostty Tag** from [Ghostty 1.4.0](https://github.com/ghostty-org/ghostty/tree/83fb95624b0439ee660c2679b43b38c8b63769cd) and opens it. That takes several minutes. If a tool is missing, the command names it before the build starts.
 
-Ghostty Tag is a separate app. It doesn't read or change the settings of a Ghostty you already have. Its own settings file is `~/.agent-native/apps/ghostty/.git/agent-native/ghostty/config.ghostty`. It starts empty and takes the usual [Ghostty options](https://ghostty.org/docs/config). Edit that file directly, because **Settings…** in the app's menu opens a different file that this copy ignores. Then quit Ghostty Tag and open it again:
+Ghostty Tag is a separate app. It doesn't use or change the settings of a Ghostty you already have. Its own settings file is `~/.agent-native/apps/ghostty/.git/agent-native/ghostty/config.ghostty`. It starts empty and takes the usual [Ghostty options](https://ghostty.org/docs/config). Edit that file directly, because **Settings…** in the app's menu opens a different file that this copy ignores. Then quit Ghostty Tag and open it again:
 
 ```sh
 npx an-mod@latest open ghostty
 ```
+
+Always open it with this command. Opened from the Dock, it doesn't use this settings file. Ghostty Tag doesn't check for updates.
 
 ## Ask
 
@@ -58,14 +60,14 @@ npx an-mod@latest open ghostty
 ## Follow up
 
 - Press ⌘R while the explanation is showing and type what should change. Any other key closes the explanation and leaves the command for you to edit.
-- The agent remembers your last four questions and suggestions in the same shell. A new tab, split or shell starts fresh. Very long ones may be dropped sooner.
+- The agent remembers your last four questions and suggestions in the same shell, or fewer if they are very long. A new tab or split starts fresh. Restarting the shell in place with `exec zsh` doesn't.
 - If you use ⌘K or ⌘R for something else in Ghostty Tag, your shortcut wins.
 
 ## What the agent sees
 
-Your chosen CLI sends your question, the folder you are in and those remembered questions and suggestions to its provider. By default it also sends what is on the screen and just above it, up to 200 rows or 16 KiB. Look for secrets there first. To leave the screen out, click **Include screen** or press Tab after choosing the agent. Earlier answers that were based on the screen are then left out too.
+Your chosen CLI sends your question, the folder you are in and those remembered questions and suggestions to its provider. By default it also sends what is on the screen and just above it, up to 200 rows or 16 KiB. Look for secrets there first. To leave the screen out, click **Include screen** or press Tab after choosing the agent. Earlier answers that were based on the screen are then left out too. Ghostty Tag keeps your choice until you quit it.
 
-The agent can still read project files. Claude runs the Haiku model with only its Read tool. Codex runs with its shell tool off and can ask for one project text file of up to 8 KiB, never a hidden one. The mod turns off hooks, web tools and integrations for both. It rejects suggestions with several lines, control characters or more than 1,000 bytes.
+Neither agent can open files itself. Each can ask Ghostty Tag for one project text file. Its first 8 KiB then go to the provider too. Hidden files, hidden folders and anything outside the folder you are in are refused. A suggested command can still read any file once you run it. Claude runs the Haiku model. The mod turns off hooks, web tools and integrations for both. Codex still sends your own `~/.codex/AGENTS.md` and the names of your skills. It rejects suggestions with several lines, control characters, long gaps or more than 1,000 bytes.
 
 ## Remove
 

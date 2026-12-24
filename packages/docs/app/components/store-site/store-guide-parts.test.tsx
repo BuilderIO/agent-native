@@ -37,6 +37,39 @@ it("keeps the maker link with a translated picture label", async () => {
   ).toBe("https://github.com/pingdotgg/t3code");
 });
 
+it("keeps the English part of a credit together on Arabic pages", async () => {
+  const messages = await loadDocsMessages("ar-SA");
+  if (!messages) throw new Error("Missing Arabic messages");
+  const parts = (src: string) => {
+    const { container } = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="ar-SA"
+        initialMessages={messages}
+        persistPreference={false}
+      >
+        <PictureCredit src={src} />
+      </AgentNativeI18nProvider>,
+    );
+    return [container.textContent, container.querySelector("bdi")?.textContent];
+  };
+  expect(parts("/store-preview/guides/conductor/t3-phone.webp")).toEqual([
+    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+    "T3 Tools",
+  ]);
+  expect(parts("/store-preview/apps/comfyui-butterfly.webp")).toEqual([
+    messages.templateLanding.assets.imageCredits +
+      " · Wilfredo Rodríguez (CC0)" +
+      messages.store.resizedPreview,
+    "Wilfredo Rodríguez (CC0)",
+  ]);
+  const clip =
+    "Shop and prices made up. Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).";
+  expect(
+    parts("/store-preview/mods/openpencil-preview-breakpoints.mp4"),
+  ).toEqual([clip, clip]);
+});
+
 it("links each credited work and its license", () => {
   const view = render(
     <Credits
@@ -113,7 +146,7 @@ it("keeps the artist and updates the linked maker with the selected picture", ()
     view.getByRole("link", { name: "Photographer" }).getAttribute("href"),
   ).toBe("/photo");
   expect(view.getByRole("link", { name: "OpenAI" }).getAttribute("href")).toBe(
-    "https://openai.com/chatgpt/",
+    "https://apps.apple.com/us/app/chatgpt/id6448311069",
   );
   expect(view.queryByText("Publisher image")).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Sample" }));

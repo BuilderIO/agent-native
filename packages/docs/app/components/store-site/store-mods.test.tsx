@@ -3,12 +3,13 @@
 import { cleanup, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { ShellSettledProvider } from "../../shell-ready";
-import { appGroups, apps } from "./store-content";
+import { appGroups } from "./store-content";
 import { hasModDetail } from "./store-mod-details";
-import { ModsBrowser, StoreMods } from "./store-mods";
+import { hostApp } from "./store-mod-hosts";
+import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import { modName } from "./store-mods-copy";
 import {
   everydayMods,
@@ -102,8 +103,9 @@ it("shelves every mod once under its app's Store category", () => {
     );
     for (const row of rows) {
       const mod = list.find((item) => row.id === "mod-" + item.id);
-      const app = apps.find((item) => item.id === mod?.app);
-      expect(row.textContent).toContain(app?.name + " · ");
+      const app = mod && hostApp(mod.app);
+      assert(app);
+      expect(row.textContent).toContain(app.name + " · ");
     }
   }
 });
@@ -129,6 +131,22 @@ it("never pairs two cards from the same app or with the same name", () => {
     expect(new Set(pair.map((mod) => modName(mod.id))).size).toBe(2);
   for (const pair of pairs.slice(0, -1))
     expect(new Set(pair.map((mod) => mod.app)).size).toBe(2);
+});
+
+it("marks Linux-only mods in a review", () => {
+  for (const [appId, count] of [
+    ["immich", modsForApp("immich").length],
+    ["squoosh", 0],
+  ] as const) {
+    const { queryAllByText } = render(
+      <MemoryRouter>
+        <ReviewMods appId={appId} />
+      </MemoryRouter>,
+    );
+    expect(queryAllByText("Get mod")).toHaveLength(modsForApp(appId).length);
+    expect(queryAllByText("Linux only")).toHaveLength(count);
+    cleanup();
+  }
 });
 
 it("marks a linked mod in its row", () => {
@@ -224,10 +242,11 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       list.filter((mod) => mod !== current),
     );
     const featured = current ? 4 : 2;
-    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(
-      featured,
-    );
-    expect(container.querySelectorAll('a[id^="mod-"]')).toHaveLength(
+    // oracle-change: Count cards by their poster; a row that plays a clip is a div too.
+    const items = [...container.querySelectorAll('[id^="mod-"]')];
+    const cards = items.filter((item) => item.querySelector(".store-poster"));
+    expect(cards).toHaveLength(featured);
+    expect(items.length - cards.length).toBe(
       list.length - featured - Number(Boolean(current)),
     );
     unmount();

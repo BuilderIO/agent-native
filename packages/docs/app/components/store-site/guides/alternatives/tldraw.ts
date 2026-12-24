@@ -99,7 +99,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard that opens without an account. It gets a D overall because it can’t open tldraw files.",
+        "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
       slides: [],
       review: {
         intro:
@@ -110,7 +110,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
         ],
         bad: [
-          "**Free Excalidraw keeps one drawing at a time.** There’s no list of boards and there are no pages. Saving files is your job.",
+          "**Free Excalidraw keeps one drawing at a time.** Plus adds a saved list of boards. There are no pages. Saving files is your job.",
           "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
           "**Keep your original tldraw boards.** When we pasted them into Excalidraw, the boxes and arrows disappeared.",
         ],

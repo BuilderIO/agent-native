@@ -8,7 +8,7 @@
   "description": "Select a shape and press Play to follow its arrows. Watch the pulse split at branches and stop at loops. Reconnect an arrow and play again to see the new destination.",
   "author": "Agent-Native",
   "defaultOn": false,
-  "version": 1,
+  "version": 2,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.png",
   "screenshots": ["assets/preview-1.png", "assets/preview-2.png"],

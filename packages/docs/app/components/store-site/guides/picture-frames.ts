@@ -81,7 +81,8 @@ const borderless = new Set([
   "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
   "/store-preview/guides/typora/official-typora.webp",
-  "/store-preview/guides/warp/warp-blocks.webp",
+  "/store-preview/guides/warp/blocks-mac.png",
+  "/store-preview/guides/warp/editor-mac.png",
   // Their real size would move the page when you switch pictures.
   "/store-preview/guides/musescore/page-turns-musescore.webp",
   "/store-preview/guides/typora/label-typora.webp",

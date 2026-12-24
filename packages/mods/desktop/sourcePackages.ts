@@ -123,7 +123,7 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 export const sourcePackages = {
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "f28820f22425bfee5ddf517b4af256c600a3217550079c793c76d1b187f22a4d",
+    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -364,7 +364,7 @@ export const sourcePackages = {
   },
   "figcraft-explode-layers": {
     manifest: figcraftExplodeLayers,
-    patchId: "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
+    patchId: "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -583,7 +583,10 @@ export const sourcePackages = {
   },
   "squoosh-crop-freely": {
     manifest: squooshCropFreely,
-    patchId: "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    patchId: "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+    previousPatchIds: [
+      "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    ],
   },
   "squoosh-choose-background": {
     manifest: squooshChooseBackground,
@@ -669,7 +672,7 @@ export const sourcePackages = {
   },
   "excalidraw-run-diagram": {
     manifest: excalidrawRunDiagram,
-    patchId: "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
+    patchId: "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,

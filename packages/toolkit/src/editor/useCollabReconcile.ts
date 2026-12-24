@@ -1285,6 +1285,7 @@ export function useCollabReconcile({
                   release();
                   return;
                 }
+                const held = reconcileCallbacksRef.current.getMarkdown(editor);
                 isSettingContentRef.current = true;
                 try {
                   applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
@@ -1295,6 +1296,21 @@ export function useCollabReconcile({
                 }
                 isSettingContentRef.current = false;
                 release();
+                // Applied silently, so a host left on the older text would
+                // save it back. `settle` reports the change itself when it
+                // runs and finds text other than `beforeMarkdown`.
+                const applied =
+                  reconcileCallbacksRef.current.getMarkdown(editor);
+                const settleReports =
+                  !cancelled &&
+                  result.status !== "stale" &&
+                  result.status !== "rebase" &&
+                  applied !== beforeMarkdown;
+                if (applied !== held && !settleReports) {
+                  reconcileCallbacksRef.current.onRemoteSnapshotChange?.(
+                    applied,
+                  );
+                }
                 const taken =
                   result.status === "adopted" ||
                   result.status === "already-adopted";

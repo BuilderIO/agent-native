@@ -65,7 +65,7 @@ export const abletonLive: GuideData = {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
         values: ["verified", "partial", "unknown"],
-        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t.",
+        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t. We couldn’t confirm whether Helio can link knobs or pads.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",

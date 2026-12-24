@@ -478,11 +478,9 @@ Core `db-schema`와 `db-query`는 자동 외부 읽기로 공개되지 않습니
 
 - **토큰당** — JWT에 `catalog_scope: "full"` 클레임을 포함하는 `--full-catalog`로 발행됩니다. 후속 요청은 해당 토큰에 대한 압축 필터를 우회합니다.
 
-  ````배시
-  npx @agent-native/core@latest 연결 https://plan.agent-native.com --client codex --full-catalog
+  ```bash
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
-
-  ````
 
 - **배포당** — `AGENT_NATIVE_MCP_FULL_CATALOG=1`(서버 프로세스 환경)를 설정하여 모든 호출자에게 전체 표면을 제공합니다. 토큰별 선택 없이 전체 표면을 원하는 단일 테넌트 호스팅 인스턴스에 사용하세요.
 

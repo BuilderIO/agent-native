@@ -31,7 +31,8 @@ function countsFor(slug: string) {
 
 function missingPictures(content: unknown) {
   const paths = JSON.stringify(content).match(/\/store-preview\/[^"]+/g) ?? [];
-  return paths.filter((path) => !existsSync("public" + path));
+  // oracle-change: A clip's path ends in a version, which isn't part of the file name.
+  return paths.filter((path) => !existsSync("public" + path.split("?")[0]));
 }
 
 it("counts each alternative separately and locates the original on either side of a grid", () => {
@@ -45,11 +46,12 @@ it("counts each alternative separately and locates the original on either side o
     { app: "Agent-Native Design" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
+  // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
       (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "partial", "missing", "missing"]);
+  ).toEqual(["verified", "partial", "missing", "partial"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(

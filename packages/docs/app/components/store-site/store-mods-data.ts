@@ -6,23 +6,65 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
- * and after pictures, over a still of its finished result. Cards keep their picture.
+ * and after pictures, over a still of its finished result. Cards and rows start on
+ * that still too, so the picture matches the clip.
  */
 export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
 
 const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
-    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
     height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
+      alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
+    },
+  },
+  "excalidraw-highlight-words": {
+    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=29facd1a13",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-highlight-words-result.webp?v=a6e154922b",
+      alt: "On the Oregon coast board, the words Friday 3pm in Leave Friday 3pm, bring the camera are highlighted yellow.",
+    },
+  },
+  "excalidraw-paste-table": {
+    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=e7868dc063",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-paste-table-result.webp?v=d659a0d052",
+      alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
+    },
+  },
+  "excalidraw-select-branch": {
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=3bc345fcbb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-select-branch-result.webp?v=74c7e72ead",
+      alt: "Excalidraw coast board: the Newport and Crab lunch boxes turn light yellow, then pink again.",
+    },
   },
   "excalidraw-tidy-diagram": {
-    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=56ad8eb873",
+    src: "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4?v=e13fd28413",
     width: 1280,
     height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp?v=e544b94d94",
+      alt: "Oregon coast board: scattered boxes with crossing arrows become a tidy tree, with Leave Friday above Cannon Beach, Newport and Heceta Head, and Sunset walk, Crab lunch and Lighthouse below.",
+    },
   },
   "figcraft-simulate-colorblindness": {
     src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
@@ -34,10 +76,148 @@ const siteClips: Record<string, ModClip> = {
       alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
     },
   },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "opendaw-strip-silence": {
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=a4d38783a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendaw-strip-silence-result.webp?v=74b3d69857",
+      alt: "In openDAW, Strip silence splits one audio clip into three phrases without the gaps. Undo then restores the clip.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
+  "openpencil-preview-breakpoints": {
+    src: "/store-preview/mods/openpencil-preview-breakpoints.mp4?v=e1b9d7e0ba",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-preview-breakpoints-result.webp?v=c21c7d9105",
+      alt: "Preview breakpoints showing a shop page at phone, tablet and desktop widths side by side; the phone view stacks its cards in one column, then the preview closes back to the editor.",
+    },
+  },
   "photocraft-darkroom": {
     src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
     height: 720,
+  },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
+  },
+  "photocraft-check-fringes": {
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=41dd111f3f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=0588d83e6d",
+      alt: "In PhotoCraft's Select and Mask, Check fringes is ticked and blue boxes outline the light halo along the Heceta Head coastline. Then the window closes and the photo looks as before.",
+    },
+  },
+  "vectorcraft-compare-gaps": {
+    src: "/store-preview/mods/vectorcraft-compare-gaps.mp4?v=2b2179b3d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vectorcraft-compare-gaps-result.webp?v=015e9b245e",
+      alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
+    },
+  },
+  "squoosh-batch-compression": {
+    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-batch-compression-result.webp?v=3f0a64ed62",
+      alt: "In Squoosh, three compressed pictures, snapdragons, a butterfly drawing and a mountain, each show their savings. The start page appears, then all three are compressed again.",
+    },
+  },
+  "squoosh-crop-freely": {
+    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
+      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
+    },
+  },
+  "squoosh-limit-size": {
+    src: "/store-preview/mods/squoosh-limit-size.mp4?v=42542388a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=a0c14bc44d",
+      alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
+    },
+  },
+  "squoosh-presets": {
+    src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-presets-result.webp?v=438fc9035b",
+      alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
+    },
+  },
+  "super-productivity-focus3": {
+    src: "/store-preview/mods/super-productivity-focus3.mp4?v=47521b0b4c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-focus3-result.webp?v=1df6d9631b",
+      alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
+    },
+  },
+  "openpencil-remap-fonts": {
+    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=9c429c6204",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=a46304f45e",
+      alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
+    },
+  },
+  "lightcraft-blink-compare": {
+    src: "/store-preview/mods/lightcraft-blink-compare.mp4?v=59d6e8979c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
+      alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
+    },
   },
 };
 
@@ -189,6 +369,13 @@ export const mods = [
     width: 2880,
     height: 1800,
   },
+  { id: "vscode-canvas", app: "vscode", width: 2400, height: 1500 },
+  {
+    id: "vscode-live-component",
+    app: "vscode",
+    width: 1656,
+    height: 1570,
+  },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
@@ -218,6 +405,7 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "ghostty-tag-agent", app: "ghostty", width: 1600, height: 1000 },
   {
     id: "ghostty-toggle-tabs",
     app: "ghostty",
@@ -488,6 +676,12 @@ export const mods = [
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
+    id: "excalidraw-run-diagram",
+    app: "excalidraw",
+    width: 2560,
+    height: 1520,
+  },
+  {
     id: "excalidraw-select-branch",
     app: "excalidraw",
     width: 2880,
@@ -733,14 +927,14 @@ export const mods = [
   {
     id: "vectorcraft-compare-gaps",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "vectorcraft-flag-fractional-edges",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "lightcraft-focus-peaking",
@@ -816,8 +1010,8 @@ export const mods = [
   {
     id: "musescore-check-page-turns",
     app: "musescore",
-    width: 1600,
-    height: 1000,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
   {
@@ -830,17 +1024,25 @@ export const mods = [
   {
     id: "audacity-tame-sibilance",
     app: "audacity",
-    width: 1344,
-    height: 840,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
 ] as const;
 export type Mod = (typeof mods)[number];
+
+// Listed here before a Desktop release includes them. Remove an ID once it ships.
+const unreleasedMods = new Set<string>([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+]);
+export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
+  "audacity-tame-sibilance": "73ad9d3980",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "2a0914e976",
   "excalidraw-export-grid": "10dedf9868",
@@ -866,6 +1068,7 @@ export const pictureRevisions: Record<string, string> = {
   "jspaint-tile-preview": "8847d6c6ca",
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
+  "musescore-check-page-turns": "3eb62763dd",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
@@ -882,6 +1085,8 @@ export const pictureRevisions: Record<string, string> = {
   "svgedit-merge-shades": "e4bef10ce9",
   "svgedit-select-matching-paint": "894589ae45",
   "univer-keep-latest": "840f7ff892",
+  "vectorcraft-compare-gaps": "15c4840271",
+  "vectorcraft-flag-fractional-edges": "41d151e55d",
   "wordcraft-check-acronyms": "15656729a3",
   "wordcraft-find-repeats": "ea407ac482",
 };
@@ -893,7 +1098,7 @@ export function modPicture(name: string) {
 
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
-    return "/store-preview/mods/photocraft-darkroom.webp?v=7653d325b3";
+    return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
@@ -908,7 +1113,23 @@ export function modImage(mod: Mod) {
     return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? modPicture(mod.id) : undefined;
 }
+
+/** The full-size still that goes with the mod's clip. */
+export function modPoster(mod: Mod) {
+  return modVideo(mod)?.alone?.poster ?? modImage(mod);
+}
+
+/** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
+export function modCardPoster(mod: Mod) {
+  return (
+    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+  );
+}
+
 export const illustratedMods = [
+  "vscode-canvas",
+  "vscode-live-component",
+  "ghostty-tag-agent",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",
@@ -1072,7 +1293,10 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
-const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+const groups = new Map([
+  ...apps.map((app) => [app.id, groupForApp(app)] as const),
+  ...unlistedHosts.map((host) => [host.id, host.group] as const),
+]);
 export const modsInGroup = (id: AppGroupId) =>
   mods.filter((mod) => groups.get(mod.app) === id);
 

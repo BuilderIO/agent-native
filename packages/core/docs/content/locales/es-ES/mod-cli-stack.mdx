@@ -47,8 +47,8 @@ Tras ejecutar `add`, ejecuta el comando `git diff HEAD ...` que aparece en `next
 
 No hagas commits ni cambies de rama en una copia con mods. La CLI vincula los mods a la rama o al commit de partida.
 
-- Una copia creada con `install` no está en ninguna rama. Si haces un commit ahí, `status` y `open` dejarán de encontrar tus mods. Ejecuta `git switch -c my-changes` antes de hacer el commit. La rama nueva empieza sin mods.
-- En tu propio clon, si haces un commit después de añadir mods, los comandos posteriores se detendrán con `Checkout changed since publication`.
+- Una copia creada con `install` no está en ninguna rama. Si haces un commit ahí, tus mods dejarán de estar activos. `status` y `open` te avisan y muestran un comando que guarda tu commit en una rama nueva y recupera tus mods. Para separarlos desde el principio, ejecuta `git switch -c my-changes` antes de hacer el commit. La rama nueva empieza sin mods.
+- En tu propio clon, si haces un commit después de añadir mods, los comandos posteriores se detendrán con `Your saved mods are not active here` y mostrarán un comando similar.
 
 ## Instala un mod desde una URL de GitHub {#github}
 

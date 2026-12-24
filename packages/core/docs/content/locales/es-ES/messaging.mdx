@@ -93,7 +93,7 @@ Conecta tu agente a Slack, Microsoft Teams, interacciones de Discord, correo ele
    - `SLACK_ALLOWED_API_APP_IDS`: recomendado para aplicaciones de múltiples espacios de trabajo; Los ID de aplicación Slack separados por comas pueden utilizar este secreto de firma
 6. De vuelta en Slack, abra **Suscripciones a eventos**, actívelo y pegue esta Solicitud URL:
 
-   ```texto
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -392,7 +392,7 @@ Cuando no funciona:
    - `TELEGRAM_BOT_TOKEN` — el token de BotFather
 4. Después de la implementación, registre el webhook mediante `POST`ing en su aplicación en:
 
-   ```texto
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -418,7 +418,7 @@ El correo electrónico es la integración más poderosa: su agente obtiene su pr
    - **Branded:** agregue un dominio personalizado (como `yourcompany.com`) en la página **Dominios** de Resend y siga los pasos de DNS.
 3. En Reenviar, abra **Webhooks** → **Agregar punto final** y apúntelo a:
 
-   ```texto
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -435,12 +435,12 @@ El correo electrónico es la integración más poderosa: su agente obtiene su pr
 
 1. Regístrese en **[sendgrid.com](https://sendgrid.com)**.
 2. Agregue el registro MX de su dominio para que el correo entrante fluya a SendGrid:
-   ```texto
+   ```text
    MX tuempresa.com → mx.sendgrid.net (prioridad 10)
    ```
 3. Abra **Configuración → Análisis entrante**, haga clic en **Agregar host y URL** y establezca el destino en:
 
-   ```texto
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -482,7 +482,7 @@ El correo electrónico es la integración más poderosa: su agente obtiene su pr
    - `WHATSAPP_VERIFY_TOKEN`: la cadena aleatoria que elegiste
 6. De vuelta en la configuración de WhatsApp de Meta, abre la sección de webhook y configura:
 
-   ```texto
+   ```text
    Devolución de llamada URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    Token de verificación: la misma cadena aleatoria que configuraste como WHATSAPP_VERIFY_TOKEN
    ```

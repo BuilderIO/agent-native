@@ -1,3 +1,5 @@
+import { bodyHoldsChanges } from "@shared/document-intent-merge";
+
 import type { PageSaveResult } from "./pageSession";
 
 export function authoredCandidateMatchesContent(
@@ -30,7 +32,9 @@ type SaveOwner = {
 
 export function pendingSaveRetrySnapshot(
   result: PageSaveResult,
-  pending: SaveOwner,
+  pending: SaveOwner & {
+    authoredContentIntent?: { baseContent: string } | undefined;
+  },
   current: SaveOwner & SaveSnapshot & { active: boolean; canEdit: boolean },
 ): SaveSnapshot | null {
   if (
@@ -46,7 +50,26 @@ export function pendingSaveRetrySnapshot(
     return null;
   }
 
-  if (current.contentObservationEpoch !== pending.contentObservationEpoch) {
+  // A save that never left keeps its own text and base. Text another writer
+  // added since has no authored base here, and the server files a body without
+  // one in History instead of saving it. The page already holding the editor's
+  // text needs only its confirmation, and once the editor no longer holds what
+  // this save wrote, sending it would bring back text someone removed.
+  const unsent =
+    result.outcome === "pending_collaboration_flush"
+      ? result.recoveryDraft
+      : undefined;
+  const unsentBase =
+    pending.authoredContentIntent?.baseContent ?? unsent?.baseContent;
+  const keepsUnsent =
+    unsent !== undefined &&
+    unsentBase !== undefined &&
+    current.content !== current.contentBase.content &&
+    bodyHoldsChanges(unsentBase, current.content, unsent.content);
+  if (
+    !keepsUnsent &&
+    current.contentObservationEpoch !== pending.contentObservationEpoch
+  ) {
     return {
       title: current.title,
       content: current.content,
@@ -70,6 +93,6 @@ export function pendingSaveRetrySnapshot(
             revision: recovery.baseRevision,
           },
     titleBase: current.titleBase,
-    contentObservationEpoch: current.contentObservationEpoch,
+    contentObservationEpoch: pending.contentObservationEpoch,
   };
 }

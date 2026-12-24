@@ -2,22 +2,25 @@
 
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
+import { pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
-import { appScreenshots, featuredApps } from "./store-content";
+import { apps, appScreenshots, featuredApps } from "./store-content";
 import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
-const { appClip } = vi.hoisted(() => ({
+const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<() => AppClip | undefined>(),
+  page: { locale: "en-US" },
 }));
 vi.mock("./store-app-clips", () => ({ appClip }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
-  useLocale: () => ({ locale: "en-US" }),
+  useLocale: () => ({ locale: page.locale }),
+  useOptionalLocale: () => ({ locale: page.locale }),
   useT: () => (key: string) => key,
 }));
 
@@ -80,6 +83,59 @@ it("plays an app’s clip in place of its first picture only", () => {
     expect(page.querySelector(`img[src="${src}"]`)).not.toBeNull();
 });
 
+it("shows the credit for each app clip’s sample under the pictures", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const credited = apps.flatMap((app) => {
+    const clip = real.appClip(app);
+    const credit = clip && pictureCredit(clip.src.split("?")[0] ?? "");
+    return clip && credit ? [{ app, clip, credit }] : [];
+  });
+  expect(credited.length).toBeGreaterThan(0);
+  for (const { app, clip, credit } of credited) {
+    appClip.mockReturnValue(clip);
+    const { container } = render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const link = [...container.querySelectorAll("a")].find(
+      (anchor) => anchor.textContent === credit.maker,
+    );
+    expect([app.id, link?.getAttribute("href")]).toEqual([app.id, credit.href]);
+    cleanup();
+  }
+});
+
+it("keeps the whole PhotoCraft sample credit on German pages", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const app = apps.find(({ id }) => id === "photocraft");
+  if (!app) throw new Error("PhotoCraft is missing from the Store apps");
+  page.locale = "de-DE";
+  onTestFinished(() => {
+    page.locale = "en-US";
+  });
+  appClip.mockReturnValue(real.appClip(app));
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  for (const part of [
+    "Katsushika Hokusai",
+    "Under the Wave off Kanagawa",
+    "Public domain",
+    "Metropolitan Museum of Art",
+    "Wikimedia Commons",
+  ])
+    expect([part, container.textContent.includes(part)]).toEqual([part, true]);
+});
+
 it("keeps the pictures of an app without a clip", () => {
   const { shots } = photocraft();
   const page = renderPage();
@@ -113,8 +169,11 @@ it("hides the still only while a playing clip covers it", () => {
       disconnect() {}
     },
   );
-  vi.stubGlobal("matchMedia", () =>
-    Object.assign(new EventTarget(), { matches: false }),
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", (query: string) =>
+    query.includes("reduced-motion")
+      ? motion
+      : Object.assign(new EventTarget(), { matches: false }),
   );
   const media = HTMLMediaElement.prototype;
   vi.spyOn(media, "pause").mockReturnValue();
@@ -134,7 +193,10 @@ it("hides the still only while a playing clip covers it", () => {
     },
   });
   video.setAttribute("src", "blob:clip");
-  const hidden = () => still.classList.contains("opacity-0");
+  // oracle-change: The still now hides only while its video is marked as playing.
+  const hidden = () =>
+    still.classList.contains("group-has-data-playing/clip:opacity-0") &&
+    video.hasAttribute("data-playing");
   const play = () => {
     fireEvent.playing(video);
     expect(hidden()).toBe(false);
@@ -147,5 +209,10 @@ it("hides the still only while a playing clip covers it", () => {
   play();
   // The player empties the video when the clip fails to load.
   fireEvent.emptied(video);
+  expect(hidden()).toBe(false);
+  play();
+  // The still is back at once, before the video reports its pause.
+  motion.matches = true;
+  motion.dispatchEvent(new Event("change"));
   expect(hidden()).toBe(false);
 });

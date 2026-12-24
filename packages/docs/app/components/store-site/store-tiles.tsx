@@ -139,6 +139,8 @@ export function FeatureCard({
       </Link>
     );
   }
+  // The tallest a picture or clip gets, in cqw. The width follows from its shape.
+  const tallest = carousel ? 30 : 40;
   const card = {
     "data-art": theme.finish,
     style: theme.style,
@@ -180,8 +182,7 @@ export function FeatureCard({
           <div
             className="mx-auto rounded-lg shadow-xl"
             style={{
-              maxWidth:
-                ((carousel ? 30 : 40) * video.width) / video.height + "cqw",
+              maxWidth: (tallest * video.width) / video.height + "cqw",
             }}
           >
             <StoreVideo
@@ -206,6 +207,11 @@ export function FeatureCard({
               width={dimensions?.width}
               height={dimensions?.height}
               alt={imageAlt}
+              style={
+                dimensions && {
+                  maxWidth: `min(100%, ${(tallest * dimensions.width) / dimensions.height}cqw)`,
+                }
+              }
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           ))

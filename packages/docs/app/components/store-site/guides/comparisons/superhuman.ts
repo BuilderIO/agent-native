@@ -74,10 +74,10 @@ export const superhuman: GuideData = {
         id: "split",
         name: "Split inbox",
         values: ["verified", "verified"],
-        note: "The picture on the Priority Inbox mod’s page shows Agent-Native Mail split into tabs.",
+        note: "Agent-Native Mail has an Add Split button for making your own tabs.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-priority-inbox",
+          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
         ],
       },
       {

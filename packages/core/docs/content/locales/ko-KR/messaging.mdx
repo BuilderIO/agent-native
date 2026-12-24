@@ -93,7 +93,7 @@ description: "Slack, Microsoft Teams, Discord 인터랙션, 이메일, Telegram 
    - `SLACK_ALLOWED_API_APP_IDS` — 다중 작업 공간 앱에 권장됩니다. 이 서명 비밀을 사용하도록 허용된 쉼표로 구분된 Slack 앱 ID
 6. Slack로 돌아가 **이벤트 구독**을 열고 이를 켠 다음 이 요청 URL를 붙여넣습니다.
 
-   ```텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -380,7 +380,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — BotFather의 토큰
 4. 배포 후 다음 위치에서 `POST`ing을 통해 웹훅을 앱에 등록하세요.
 
-   ```텍스트
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -406,7 +406,7 @@ export default defineAction({
    - **브랜드:** Resend의 **도메인** 페이지에 사용자 정의 도메인(예: `yourcompany.com`)을 추가하고 DNS 단계를 따르세요.
 3. 재전송에서 **Webhooks** → **엔드포인트 추가**를 열고 다음을 가리킵니다.
 
-   ```텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -423,17 +423,14 @@ export default defineAction({
 
 1. [**sendgrid.com**](https://sendgrid.com)에서 가입하세요.
 2. 인바운드 메일이 SendGrid로 흐르도록 도메인에 대한 MX 레코드를 추가하세요.
-   ````텍스트
-   MX yourcompany.com → mx.sendgrid.net(우선순위 10)
+   ```text
+   MX  yourcompany.com  →  mx.sendgrid.net  (우선순위 10)
    ```
-   ````
 3. **설정 → 인바운드 구문 분석**을 열고 **호스트 추가 및 URL**를 클릭한 후 대상을 다음으로 설정하세요.
 
-   ````텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
-
-   ````
 
 4. 환경 변수 설정:
    - `EMAIL_AGENT_ADDRESS` — 에이전트가 받는 주소
@@ -473,7 +470,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 귀하가 선택한 임의의 문자열
 6. Meta의 WhatsApp 구성으로 돌아가서 웹훅 섹션을 열고 다음을 설정하세요.
 
-   ```텍스트
+   ```text
    콜백 URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    확인 토큰: WHATSAPP_VERIFY_TOKEN로 설정한 것과 동일한 임의 문자열
    ```
