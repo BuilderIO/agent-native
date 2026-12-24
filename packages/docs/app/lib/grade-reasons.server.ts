@@ -1371,12 +1371,12 @@ export const gradeReasons: Partial<
     Scribus: {
       Compatibility: {
         sentence:
-          "We added Scribus on December 24, 2026, and haven’t opened any layouts in it yet.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 14 did, and none of them came in unchanged.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
-          "We added Scribus on December 24, 2026, and haven’t timed it yet.",
+          "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",
         status: "Not tested",
       },
       "User feedback": {
