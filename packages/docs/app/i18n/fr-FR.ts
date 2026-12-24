@@ -375,7 +375,7 @@ const frFR = {
       },
       "zed-test-screenshot": {
         requires:
-          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes.",
+          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes. Les connexions et les clés d’IA sont enregistrées sans chiffrement. Compilé à partir du code source de Zed. Sans lien avec Zed.",
         task: "Voir ce qu’un test de capture a détecté",
         workflow:
           "Dans un projet avec Playwright et des captures de référence enregistrées, cliquez sur le triangle à côté d’un test. Si la page a changé, l’image apparaît sous la ligne en échec. Faites glisser le séparateur pour comparer ou affichez seulement les pixels modifiés. Corrigez la page et relancez le test pour que l’image disparaisse.",

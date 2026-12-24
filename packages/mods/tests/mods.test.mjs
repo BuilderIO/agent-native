@@ -2777,7 +2777,7 @@ printf '%s\\n' "$@" > "$TEST_ROOT/args"
   assert.match(call(args, 2).error, /different Ghostty app/);
 });
 
-test("My Zed keeps its own identity, settings and sign-in store", (t) => {
+test("My Editor keeps its own identity, settings and sign-in store", (t) => {
   if (process.platform !== "darwin" || process.arch !== "arm64")
     return t.skip("Apple silicon bundle fixture");
   const { home, env, call, repo } = setup(t);
@@ -2789,6 +2789,15 @@ test("My Zed keeps its own identity, settings and sign-in store", (t) => {
       'ReleaseChannel::Dev => "Zed Dev",\nReleaseChannel::Dev => "dev.zed.Zed-Dev",',
     "crates/zed/Cargo.toml":
       'name = "zed"\ndefault-run = "zed"\n[[bin]]\nname = "zed"\n',
+    "crates/zed/src/main.rs":
+      "if let Some(directory) = args.user_data_dir.as_deref() {",
+    "crates/zed/src/zed.rs":
+      'Some("About Zed".into()) img(self.app_icon.clone()).size_16()',
+    "assets/images/zed_logo.svg": "<svg/>",
+    "crates/zed/src/zed/app_menus.rs":
+      'name: "Zed".into(), "About Zed" "Hide Zed" "Quit Zed"',
+    "crates/onboarding/src/onboarding.rs": '"Welcome to Zed"',
+    "crates/workspace/src/welcome.rs": '"Welcome back to Zed" "Welcome to Zed"',
     "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n',
   };
   for (const [file, text] of Object.entries(stock)) {
@@ -2831,24 +2840,46 @@ test("My Zed keeps its own identity, settings and sign-in store", (t) => {
   exit 1
 fi
 [ "$HOME" != "$TEST_ROOT" ] || exit 2
-[ ! -e "$TEST_ROOT/broken" ] || exit 1
-echo "$*" >> "$TEST_ROOT/builds"
 mkdir -p "$CARGO_TARGET_DIR/debug"
-cat > "$CARGO_TARGET_DIR/debug/my-zed" <<'SCRIPT'
+[ ! -e "$TEST_ROOT/broken" ] || exit 1
+[ ! -e "$TEST_ROOT/stopped" ] || kill -INT $$
+echo "$*" >> "$TEST_ROOT/builds"
+out="$CARGO_TARGET_DIR/aarch64-apple-darwin/debug"
+mkdir -p "$out"
+cat > "$out/my-editor" <<'SCRIPT'
 #!/bin/sh
 { printf '%s\\n' "$HOME" "$@"; env | grep '^ZED_'; } > "$TEST_ROOT/args"
 SCRIPT
-chmod +x "$CARGO_TARGET_DIR/debug/my-zed"`,
+chmod +x "$out/my-editor"`,
   );
   writeFileSync(join(home, "broken"), "");
-  assert.match(call(args, 1).error, /Building My Zed.*failed/);
+  assert.match(call(args, 1).error, /Building My Editor.*failed/);
   rmSync(join(home, "broken"));
+  // Control-C leaves no gigabytes behind.
+  assert.equal(existsSync(join(profile, "target")), true);
+  writeFileSync(join(home, "stopped"), "");
+  assert.match(call(args, 130).error, /Building My Editor.*stopped/);
+  assert.equal(existsSync(join(profile, "target")), false);
+  rmSync(join(home, "stopped"));
+  // Usage data is off at first, and the person's later choice stays.
+  const settings = join(profile, "data/config/settings.json");
+  assert.deepEqual(JSON.parse(readFileSync(settings, "utf8")), {
+    telemetry: { diagnostics: false, metrics: false },
+  });
+  writeFileSync(settings, "{}");
+  // A personal Cargo target puts the finished program in another folder.
+  mkdirSync(join(home, ".cargo"));
+  writeFileSync(
+    join(home, ".cargo/config.toml"),
+    '[build]\ntarget = "wasm32-wasip2"\n',
+  );
   const { cwd } = call(args);
   assert.deepEqual(
     readFileSync(join(home, "args"), "utf8").trim().split("\n"),
     [home, "--user-data-dir", join(profile, "data"), "ZED_RELEASE_CHANNEL=dev"],
   );
   assert.equal(statSync(join(profile, "data")).mode & 0o777, 0o700);
+  assert.equal(readFileSync(settings, "utf8"), "{}");
   assert.equal(existsSync(join(profile, "target")), false);
   // Only the launch checkout is renamed.
   for (const [file, text] of Object.entries(stock))
@@ -2856,9 +2887,12 @@ chmod +x "$CARGO_TARGET_DIR/debug/my-zed"`,
   const source = (file) => readFileSync(join(cwd, "crates", file), "utf8");
   assert.match(
     source("zed_credentials_provider/src/zed_credentials_provider.rs"),
-    /use_development_provider \|\| paths::APP_NAME == "My-Zed"/,
+    /use_development_provider \|\| paths::APP_NAME == "My-Editor"/,
   );
-  assert.match(source("release_channel/src/lib.rs"), /com\.agentnative\.myzed/);
+  assert.match(
+    source("release_channel/src/lib.rs"),
+    /com\.agentnative\.myeditor/,
+  );
   // Opening it again never builds.
   assert.equal(call(args).cwd, cwd);
   assert.equal(
@@ -2869,20 +2903,20 @@ chmod +x "$CARGO_TARGET_DIR/debug/my-zed"`,
     profile,
     "built",
     basename(cwd),
-    "My Zed.app/Contents/Info.plist",
+    "My Editor.app/Contents/Info.plist",
   );
   const plist = readFileSync(info, "utf8");
-  writeFileSync(info, plist.replace("com.agentnative.myzed", "dev.zed.Zed"));
-  assert.match(call(args, 2).error, /different Zed app/);
+  writeFileSync(info, plist.replace("com.agentnative.myeditor", "dev.zed.Zed"));
+  assert.match(call(args, 2).error, /different My Editor app/);
   writeFileSync(info, plist);
   writeFileSync(
     join(cwd, "crates/paths/src/paths.rs"),
     stock["crates/paths/src/paths.rs"],
   );
-  assert.match(call(args, 2).error, /Unexpected My Zed identity/);
+  assert.match(call(args, 2).error, /Unexpected My Editor identity/);
   renameSync(join(profile, "data"), join(profile, "saved"));
   symlinkSync(home, join(profile, "data"));
-  assert.match(call(args, 2).error, /redirected Zed profile/);
+  assert.match(call(args, 2).error, /redirected My Editor profile/);
 });
 
 test("native catalog targets stay separate from host-only mods", (t) => {

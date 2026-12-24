@@ -373,7 +373,7 @@ const deDE = {
       },
       "zed-test-screenshot": {
         requires:
-          "Nur für Macs mit Apple-Chip. Benötigt Apples Command Line Tools, Rust, CMake, Node.js 22.18 oder neuer und 16 GB freien Speicher. Die erste Installation kann 20 Minuten dauern.",
+          "Nur für Macs mit Apple-Chip. Benötigt Apples Command Line Tools, Rust, CMake, Node.js 22.18 oder neuer und 16 GB freien Speicher. Die erste Installation kann 20 Minuten dauern. Anmeldungen und KI-Schlüssel werden unverschlüsselt gespeichert. Aus dem Quellcode von Zed gebaut. Nicht mit Zed verbunden.",
         task: "Sehen, was ein Screenshot-Test gefunden hat",
         workflow:
           "Klick in einem Projekt mit Playwright und gespeicherten Referenz-Screenshots auf das Dreieck neben einem Test. Hat sich die Seite geändert, erscheint das Bild unter der fehlgeschlagenen Zeile. Zieh darüber, um zu vergleichen, oder zeig nur die geänderten Pixel. Korrigiere die Seite und starte den Test erneut, dann verschwindet das Bild.",

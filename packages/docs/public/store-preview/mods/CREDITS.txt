@@ -447,8 +447,8 @@ Ghostty is by Mitchell Hashimoto and contributors, MIT License.
 https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE
 
 Zed · Screenshot under the test
-Recorded in My Zed with the Screenshot under the test mod and a real Playwright
-test. The clip plays at 4 times the recorded speed. Orlo Row is our own made-up
+Recorded in My Editor, built from Zed's source, with the Screenshot under the
+test mod and a real Playwright test. The clip plays at 4 times the recorded speed. Orlo Row is our own made-up
 shop. Its photo is A modern floor lamp beside an orange armchair by
 Robert | Visual Diary, Unsplash License.
 https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr_eakM

@@ -372,7 +372,7 @@ const enUS = {
       },
       "zed-test-screenshot": {
         requires:
-          "Apple silicon Mac only. Needs Apple’s Command Line Tools, Rust, CMake, Node.js 22.18 or newer and 16 GB free. The first install can take 20 minutes.",
+          "Apple silicon Mac only. Needs Apple’s Command Line Tools, Rust, CMake, Node.js 22.18 or newer and 16 GB free. The first install can take 20 minutes. Sign-ins and AI keys are saved unencrypted. Built from Zed’s source. Not affiliated with Zed.",
         task: "See what a failed screenshot test caught",
         workflow:
           "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line. Drag across it to compare, or show only the changed pixels. Fix the page and run the test again, and the picture goes away.",

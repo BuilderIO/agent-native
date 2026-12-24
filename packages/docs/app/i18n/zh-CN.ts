@@ -327,7 +327,7 @@ const zhCN = {
       },
       "zed-test-screenshot": {
         requires:
-          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。",
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。登录信息和 AI 密钥以未加密形式保存。基于 Zed 源代码构建，与 Zed 无关联。",
         task: "查看截图测试发现了什么",
         workflow:
           "在装有 Playwright 并保存了参考截图的项目中，点击测试旁的三角形。如果页面有变化，图片会出现在失败的那一行下方。拖动即可对比，也可以只显示有变化的像素。修好页面后重新运行测试，图片就会消失。",

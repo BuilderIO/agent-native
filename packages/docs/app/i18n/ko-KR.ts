@@ -361,7 +361,7 @@ const koKR = {
       },
       "zed-test-screenshot": {
         requires:
-          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다.",
+          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다. 로그인 정보와 AI 키는 암호화되지 않은 상태로 저장됩니다. Zed의 소스 코드로 빌드했으며 Zed와 제휴 관계가 없습니다.",
         task: "스크린샷 테스트가 찾은 변화 보기",
         workflow:
           "Playwright와 저장된 기준 스크린샷이 있는 프로젝트에서 테스트 옆의 삼각형을 클릭하세요. 페이지가 바뀌었다면 실패한 줄 아래에 그림이 나타납니다. 드래그해서 비교하거나 바뀐 픽셀만 표시하세요. 페이지를 고치고 테스트를 다시 실행하면 그림이 사라집니다.",

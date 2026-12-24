@@ -58,7 +58,7 @@ On an Apple silicon Mac with Apple's Command Line Tools, [Rust](https://rustup.r
 npx an-mod@latest zed zed-test-screenshot
 ```
 
-The CLI builds **My Zed** as a separate app with its own settings. Have 16 GB of free disk space. The first install took 20 minutes and up to 12.5 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. [Setup steps and how sign-ins are stored](../../mods/zed/zed-test-screenshot/README.md). Reopen it with `npx an-mod@latest open zed`.
+The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
 
 ### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
 
