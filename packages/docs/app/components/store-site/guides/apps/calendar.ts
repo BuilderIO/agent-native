@@ -132,7 +132,7 @@ export const calendar: AppGuide = {
     ],
     [
       "How do I remove Agent-Native Calendar?",
-      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so email support@builder.io and ask for that too.",
+      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so write to us through our contact page and ask for that too.",
       "Contact us about Agent-Native",
       "https://www.agent-native.com/contact/",
     ],
