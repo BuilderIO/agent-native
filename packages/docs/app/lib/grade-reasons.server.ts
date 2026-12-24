@@ -2062,7 +2062,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -2074,7 +2074,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -2091,7 +2091,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -3226,7 +3226,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
         status: "Can't test yet",
       },
     },
@@ -3238,7 +3238,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
         status: "Can't test yet",
       },
     },
@@ -3733,7 +3733,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3755,7 +3755,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
+          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -4227,7 +4227,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "SOLIDWORKS only runs on Windows, so we can't time it on the same Mac as the other apps.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -4244,7 +4244,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
         status: "Can't test yet",
       },
     },
