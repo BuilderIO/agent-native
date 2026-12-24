@@ -559,21 +559,21 @@ export const gradeReasons: Partial<
     "Claude Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
     },
     OpenCode: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
     },
     "Codex CLI": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -1509,7 +1509,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for both apps.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1526,7 +1526,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for both apps.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
         status: "Can't test yet",
       },
     },
@@ -1538,8 +1538,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2632,12 +2632,12 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
         status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2649,7 +2649,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
         status: "Can't test yet",
       },
       Development: {
@@ -2659,7 +2659,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2671,13 +2671,13 @@ export const gradeReasons: Partial<
     MAZANOKE: {
       Compatibility: {
         sentence:
-          "We added MAZANOKE on December 24, 2026, and haven’t run TinyPNG’s test pictures through it yet.",
-        status: "Not tested",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
+        status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "We added MAZANOKE on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
