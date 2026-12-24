@@ -7,6 +7,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
 
+import { why } from "./why.mjs";
+
 // An answer of 401, 403 or 429 in the forms that VS Code's build steps, their packages, npm, pnpm, Git and curl log it.
 // The number alone doesn't count, because pnpm also logs how many packages it has.
 const refusals = [
@@ -58,6 +60,21 @@ export async function stopGroup(pid, { kill = process.kill, ms = 5000 } = {}) {
   return certain ? "gone" : "uncertain";
 }
 
+// Only a hint for the report. Whatever goes wrong here must not change how the stop ended.
+function hint(buildLog, errors, output) {
+  try {
+    let build = "";
+    try {
+      if (buildLog) build = readFileSync(buildLog, "utf8");
+    } catch {
+      build = null;
+    }
+    return why({ "build log": build, errors, output }, refusals);
+  } catch {
+    return { lastStage: "unknown", matches: [] };
+  }
+}
+
 export async function guarded(
   program,
   args,
@@ -106,12 +123,14 @@ export async function guarded(
       stopped.then(() => [null]),
     ]);
     inspect();
+    const ended = await cleanup;
     return {
       status,
       output,
       errors,
       refused: !!cleanup,
-      cleanup: await cleanup,
+      cleanup: ended,
+      why: cleanup && hint(buildLog, errors, output),
     };
   } finally {
     clearInterval(timer);

@@ -126,6 +126,11 @@ async function checked(program, args, cwd = tmp) {
       result.cleanup === "gone"
         ? "DOWNLOAD_REFUSED"
         : "DOWNLOAD_REFUSED_CLEANUP_UNCERTAIN";
+    try {
+      report({ code: "STOPPED_BECAUSE", ...result.why });
+    } catch {
+      // The stop and its cleanup result are reported below either way.
+    }
     throw Error();
   }
   assert.equal(result.status, 0);

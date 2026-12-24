@@ -2,7 +2,7 @@ name: Temporary public My Code install, use and removal
 
 on:
   push:
-    branches: [steve8708/tmp-nightly-install]
+    branches: [steve8708/tmp-nightly-install-why]
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-nightly-install'
+      github.ref == 'refs/heads/steve8708/tmp-nightly-install-why'
     runs-on: macos-15
     timeout-minutes: 60
     steps:
