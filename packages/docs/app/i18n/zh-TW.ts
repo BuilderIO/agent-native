@@ -382,8 +382,8 @@ const messages = {
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。聊天需要使用你自己的代理程式，其中大多數需要登入。",
         task: "詢問正在閱讀的程式碼",
         workflow:
-          "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。影片中呈現的是虛構的專案。",
-        alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。接著這套外觀關閉，顯示 VS Code 的標準配置，然後重新開啟。",
+          "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
+        alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。",
       },
       "vscode-canvas": {
         requires:

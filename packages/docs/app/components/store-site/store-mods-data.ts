@@ -241,7 +241,11 @@ const siteClips: Record<string, ModClip> = {
   },
 };
 
+/** These mods show their still until they get a new clip. */
+const stillOnly = new Set(["vscode-agent-workbench"]);
+
 export function modVideo(mod: Mod): ModClip | undefined {
+  if (stillOnly.has(mod.id)) return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }

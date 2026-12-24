@@ -429,8 +429,8 @@ const esES = {
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión.",
         task: "Preguntar por el código que estás leyendo",
         workflow:
-          "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El clip muestra un proyecto inventado.",
-        alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha. Después el aspecto se desactiva, aparece la disposición estándar de VS Code y vuelve a activarse.",
+          "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
+        alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
       },
       "vscode-canvas": {
         requires:

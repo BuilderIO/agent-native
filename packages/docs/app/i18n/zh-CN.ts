@@ -382,8 +382,8 @@ const zhCN = {
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。聊天需要使用你自己的智能体，其中大多数需要登录。",
         task: "就正在阅读的代码提问",
         workflow:
-          "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。视频中展示的是虚构的项目。",
-        alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。随后这套外观关闭，显示 VS Code 的标准布局，然后重新开启。",
+          "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
+        alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。",
       },
       "vscode-canvas": {
         requires:
