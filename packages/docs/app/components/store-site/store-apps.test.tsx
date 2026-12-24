@@ -303,10 +303,8 @@ it("loads the first app screenshot eagerly and defers the rest", () => {
   const shots = container.querySelectorAll(
     'img[src^="/store-preview/apps/photocraft"]',
   );
-  // oracle-change: one large picture, then a thumbnail for each.
   expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
     "eager",
-    "lazy",
     "lazy",
     "lazy",
   ]);

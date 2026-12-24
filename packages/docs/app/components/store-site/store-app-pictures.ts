@@ -31,26 +31,6 @@ const pictures: Record<string, AppPicture[]> = {
       height: 1191,
       alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
     },
-    {
-      src: "/store-preview/samples/lake-compositor.webp",
-      width: 1300,
-      height: 816,
-      alt: "An alpine lake photo open in Compositor with one layer listed on the right",
-    },
-  ],
-  rustyfiles: [
-    {
-      src: "/store-preview/guides/finder/rustyfiles-rename.webp",
-      width: 2560,
-      height: 1600,
-      alt: "RustyFiles, checking new names before it changes them",
-    },
-    {
-      src: "/store-preview/guides/finder/rustyfiles-usage.webp",
-      width: 2560,
-      height: 1600,
-      alt: "RustyFiles, what takes up the most space in a folder",
-    },
   ],
   musescore: [
     {
@@ -58,12 +38,20 @@ const pictures: Record<string, AppPicture[]> = {
       width: 3456,
       height: 2168,
       alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
+      credit: {
+        text: "Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0",
+        href: "https://musescore.com/user/37221589/scores/10502527",
+      },
     },
     {
       src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
       width: 3456,
       height: 2168,
       alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
+      credit: {
+        text: "Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0",
+        href: "https://musescore.com/user/37221589/scores/10502527",
+      },
     },
   ],
   dbeaver: [
@@ -72,18 +60,33 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "An airline database drawn as a diagram in DBeaver",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, with invented passengers",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
     {
       src: "/store-preview/guides/datagrip/query-dbeaver.webp",
       width: 2880,
       height: 1800,
       alt: "An airline revenue query and its results in DBeaver",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, with invented passengers",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
     {
       src: "/store-preview/guides/datagrip/edit-dbeaver.webp",
       width: 2880,
       height: 1800,
       alt: "A changed flight status highlighted in DBeaver’s table editor",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, with invented passengers",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
   ],
   appflowy: [
@@ -92,24 +95,27 @@ const pictures: Record<string, AppPicture[]> = {
       width: 1920,
       height: 1200,
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
+      credit: {
+        text: "A sample exhibition plan with made-up rooms, dates and amounts",
+      },
     },
     {
       src: "/store-preview/guides/notion/grid-appflowy.webp",
       width: 1920,
       height: 1200,
       alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
+      credit: {
+        text: "A sample exhibition plan with made-up rooms, dates and amounts",
+      },
     },
     {
       src: "/store-preview/guides/notion/board-appflowy.webp",
       width: 1920,
       height: 1200,
       alt: "AppFlowy with Hokusai prints as cards, grouped by framed, at conservation and to frame",
-    },
-    {
-      src: "/store-preview/guides/notion/calendar-appflowy.webp",
-      width: 1920,
-      height: 1200,
-      alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
+      credit: {
+        text: "A sample exhibition plan with made-up rooms, dates and amounts",
+      },
     },
   ],
   filmcraft: [
@@ -150,15 +156,6 @@ const pictures: Record<string, AppPicture[]> = {
       },
     },
   ],
-  photocraft: [
-    {
-      note: "macApp",
-      src: "/store-preview/guides/photocraft/photocraft-brush.webp",
-      width: 2000,
-      height: 1250,
-      alt: "Loops drawn with a hard brush above a smooth wave drawn with a soft one in PhotoCraft",
-    },
-  ],
   lightcraft: [clipSlide(lightcraftNightfall)],
   pdfcraft: [
     {
@@ -167,6 +164,10 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2000,
       height: 1250,
       alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
+      credit: {
+        text: "“Earth at Night”, NASA",
+        href: "https://www.nasa.gov/ebooks/earth-at-night/",
+      },
     },
     {
       note: "macApp",
@@ -174,16 +175,13 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2000,
       height: 1250,
       alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
+      credit: {
+        text: "“Earth at Night”, NASA",
+        href: "https://www.nasa.gov/ebooks/earth-at-night/",
+      },
     },
   ],
   wordcraft: [
-    {
-      note: "macApp",
-      src: "/store-preview/guides/word/contract-wordcraft.webp",
-      width: 2000,
-      height: 1289,
-      alt: "A photography contract with tracked changes and comments in WordCraft",
-    },
     {
       note: "macApp",
       src: "/store-preview/guides/word/contents-wordcraft.webp",
@@ -213,6 +211,10 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2000,
       height: 1250,
       alt: "A NASA slideshow as a grid of thumbnails in DeckCraft",
+      credit: {
+        text: "“Expanding Our View”, NASA and STScI",
+        href: "https://svs.gsfc.nasa.gov/14175",
+      },
     },
     {
       note: "macApp",
@@ -220,6 +222,10 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2000,
       height: 1250,
       alt: "A text box selected on a NASA slide in DeckCraft",
+      credit: {
+        text: "“Expanding Our View”, NASA and STScI",
+        href: "https://svs.gsfc.nasa.gov/14175",
+      },
     },
   ],
   cadcraft: [
@@ -265,28 +271,17 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
     },
   ],
-  notecraft: [
-    {
-      note: "macApp",
-      src: "/store-preview/guides/onenote/checklist-notecraft.webp",
-      width: 1920,
-      height: 1200,
-      alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
-    },
-    {
-      note: "macApp",
-      src: "/store-preview/guides/onenote/page-notecraft.webp",
-      width: 1920,
-      height: 1200,
-      alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
-    },
-  ],
   mermaid: [
     {
       src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
       width: 2880,
       height: 1800,
       alt: "The tables of an airline database and their links in Mermaid Live Editor",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, with invented passengers",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
     {
       src: "/store-preview/guides/lucidchart-alternatives/sequence-mermaid.webp",
@@ -301,12 +296,22 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "Eighteen airports in Graphviz Online as a loose network, with linked airports close together",
+      credit: {
+        text: "Routes from the Airlines demo by Postgres Professional",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
     {
       src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
       width: 2880,
       height: 1800,
       alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
+      credit: {
+        text: "Routes from the Airlines demo by Postgres Professional",
+        href: "https://postgrespro.com/community/demodb",
+        license: "MIT",
+      },
     },
   ],
   openslide: [

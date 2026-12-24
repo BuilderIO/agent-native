@@ -79,8 +79,7 @@ it("plays an app’s clip in place of its first picture only", () => {
   const { shots } = photocraft();
   const page = renderPage();
   const stills = page.querySelectorAll(`img[src="${clip.poster}"]`);
-  // oracle-change: the large picture and its thumbnail.
-  expect(stills).toHaveLength(2);
+  expect(stills).toHaveLength(1);
   const still = stills.item(0);
   expect(still.getAttribute("alt")).toBe(clip.alt);
   expect(still.getAttribute("loading")).toBe("eager");
