@@ -1012,10 +1012,11 @@ export function mountA2A(
         setResponseHeader(event, "referrer-policy", "no-referrer");
         const expired = approval.expiresAt <= Date.now();
         const pending = approval.status === "pending" && !expired;
+        const { approvalNotice } = config;
         const notice =
-          pending && config.approvalNotice
+          pending && approvalNotice
             ? await runWithApprovalScope(approval, session.email, () =>
-                readApprovalNotice(config.approvalNotice!, approval),
+                readApprovalNotice(approvalNotice, approval),
               )
             : undefined;
         const active = pending || approval.status === "processing";

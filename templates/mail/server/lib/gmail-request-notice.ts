@@ -169,7 +169,8 @@ async function describeItem(
             ? draftSchema.parse(result).message
             : messageSchema.parse(result),
         ];
-  const first = messages[0]!;
+  const [first] = messages;
+  if (!first) throw new Error("Gmail returned no email.");
   const subject = oneLine(header(first, "subject"));
   const count = messages.length > 1 ? ` (${messages.length} emails)` : "";
   const person =
