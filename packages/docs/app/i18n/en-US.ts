@@ -372,7 +372,7 @@ const enUS = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Apple silicon Mac only. Needs Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 or newer, and Claude Code or Codex signed in.",
+          "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",

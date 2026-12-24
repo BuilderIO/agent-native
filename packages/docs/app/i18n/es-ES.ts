@@ -371,7 +371,7 @@ const esES = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Solo para Mac con chip de Apple. Necesita Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 o posterior y Claude Code o Codex con la sesión iniciada.",
+          "Solo para Mac con chip de Apple. Necesita Xcode 26 con la toolchain de Metal, Zig 0.17.0, gettext, Node.js 22.18 o posterior, 3 GB libres y Claude Code o Codex con la sesión iniciada.",
         task: "Cambiar un comando sugerido",
         workflow:
           "Con la línea de comandos vacía, escribe @claude o @codex y pregunta por el error. El agente te lo explica y deja un comando escrito. Pulsa Comando-R para pedir un cambio. No se ejecuta nada hasta que pulses Intro.",

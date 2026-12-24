@@ -352,7 +352,7 @@ const arSA = {
       },
       "ghostty-tag-agent": {
         requires:
-          "لأجهزة Mac المزوّدة بشريحة Apple فقط. يتطلب Xcode 26 وZig 0.17.0 وgettext وNode.js 22.18 أو أحدث، مع تسجيل الدخول إلى Claude Code أو Codex.",
+          "لأجهزة Mac المزوّدة بشريحة Apple فقط. يتطلب Xcode 26 مع Metal toolchain وZig 0.17.0 وgettext وNode.js 22.18 أو أحدث ومساحة خالية قدرها 3 غيغابايت، مع تسجيل الدخول إلى Claude Code أو Codex.",
         task: "تغيير أمر مقترح",
         workflow:
           "اكتب @claude أو @codex في سطر أوامر فارغ واسأل عن الخطأ. يشرح الوكيل الخطأ ويضع أمرًا واحدًا في السطر. اضغط Command-R لطلب تغيير. لا يُنفَّذ أي شيء حتى تضغط Return.",

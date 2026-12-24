@@ -362,7 +362,7 @@ const jaJP = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Appleシリコン搭載Mac専用です。Xcode 26、Zig 0.17.0、gettext、Node.js 22.18以降と、サインイン済みのClaude CodeまたはCodexが必要です。",
+          "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
         task: "提案されたコマンドを変更する",
         workflow:
           "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
