@@ -23,7 +23,7 @@ import {
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
-import { modExample } from "./store-mod-examples";
+import { modExample, stepsSample } from "./store-mod-examples";
 import {
   type HostApp,
   installCommand,
@@ -112,6 +112,7 @@ function modMarkdown(
   locale: DocsLocale,
 ) {
   const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id, locale);
   const path = (href: string) => sitePathForLocale(href, locale);
   const command = installCommand(mod);
   const intro = ("id" in detail && detail.intro) || example?.intro;
@@ -136,6 +137,7 @@ function modMarkdown(
     ...(intro ? ["", intro] : []),
     "",
     detail.workflow,
+    ...(sample ? ["", "~~~", sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
     ...(example
@@ -173,7 +175,8 @@ function modMarkdown(
           "",
         ]
       : []),
-    `![${alt}](${detail.screenshot})` + creditText(detail.screenshot),
+    `![${alt}](${detail.screenshot})` +
+      creditText(detail.screenshot.split("?")[0] ?? ""),
     ...("id" in detail && detail.secondary
       ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
       : []),

@@ -608,8 +608,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     DataGrip: {
@@ -619,8 +619,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
   },
@@ -874,16 +874,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Finder has no overall grade yet because we couldn't grade its features or development.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -2301,8 +2291,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     TablePlus: {
@@ -2312,8 +2302,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
   },
@@ -2961,8 +2951,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     DataGrip: {
@@ -2972,8 +2962,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
   },
@@ -4192,16 +4182,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Finder has no overall grade yet because we couldn't grade its features or development.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:

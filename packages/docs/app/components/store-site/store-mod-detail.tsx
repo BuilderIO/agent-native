@@ -3,20 +3,19 @@ import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
 import { copyText } from "../website-redesign/ds/clipboard";
-import { pictureCredit } from "./guides/picture-credits";
 import { apps } from "./store-content";
 import {
   modDetail,
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
-import { modExample, type ModExample } from "./store-mod-examples";
+import { modExample, stepsSample, type ModExample } from "./store-mod-examples";
 import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
-import { ClipCredit, PictureCredit } from "./store-picture-credit";
+import { ClipCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -65,6 +64,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const copy = useModCopy();
   const { locale } = useLocale();
   const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id, locale);
   const detail = modDetail(mod);
   const app = hostApp(mod.app);
   if (!detail || !app) return null;
@@ -192,39 +192,38 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                           defaultValue: detail.alt,
                         })}
                       />
+                      <ClipCredit src={detail.screenshot} className="mt-2" />
                     </div>
                   );
                 const frame = before
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
                 return (
-                  <a
-                    href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
-                  >
-                    <StoreScreenshot
-                      hero
-                      src={frame.screenshot}
-                      width={frame.width}
-                      height={frame.height}
-                      alt={
-                        frames?.[before ? 1 : 0].alt ??
-                        t(
-                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                          { defaultValue: frame.alt },
-                        )
-                      }
-                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                    />
-                  </a>
+                  <>
+                    <a
+                      href={frame.screenshot}
+                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                    >
+                      <StoreScreenshot
+                        hero
+                        src={frame.screenshot}
+                        width={frame.width}
+                        height={frame.height}
+                        alt={
+                          frames?.[before ? 1 : 0].alt ??
+                          t(
+                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                            { defaultValue: frame.alt },
+                          )
+                        }
+                        className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                      />
+                    </a>
+                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                  </>
                 );
               }}
             </ModGallery>
-          )}
-          {pictureCredit(detail.screenshot) && (
-            <p className="mx-auto -mt-3 mb-0 w-full max-w-4xl text-[var(--b-text-secondary)]">
-              <PictureCredit src={detail.screenshot} />
-            </p>
           )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
             <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
@@ -237,6 +236,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 defaultValue: detail.workflow,
               })}
             </p>
+            {sample && <CodeSample>{sample}</CodeSample>}
             {mod.app === "univer" && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.univerLimit")}
@@ -284,6 +284,17 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   );
 }
 
+function CodeSample({ children }: { children: ReactNode }) {
+  return (
+    <pre
+      dir="ltr"
+      className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm"
+    >
+      <code>{children}</code>
+    </pre>
+  );
+}
+
 function WorkedExample({ value }: { value: ModExample }) {
   const [copied, setCopied] = useState<boolean>();
   const { sample } = value;
@@ -316,11 +327,7 @@ function WorkedExample({ value }: { value: ModExample }) {
         </span>
       </div>
       <div className="flex min-w-0 flex-col gap-4">
-        {value.language && (
-          <pre className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm">
-            <code>{sample}</code>
-          </pre>
-        )}
+        {value.language && <CodeSample>{sample}</CodeSample>}
         {rows && (
           <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
             <table

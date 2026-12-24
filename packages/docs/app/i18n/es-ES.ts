@@ -186,6 +186,78 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Ten los colores de tu marca a un clic",
+        workflow:
+          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como las de color verde azulado, índigo y rojo de aquí. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
+        alt: "Un selector de color con tres muestras fijadas y con contorno al principio de la cuadrícula, y el menú Pin swatch abierto.",
+      },
+      "figcraft-export-presets": {
+        task: "Exporta un póster en tres tamaños PNG",
+        workflow:
+          "Selecciona Festival poster y haz clic en + junto a Export. Abre Presets y elige PNG 1x, 2x, 3x. Obtienes tres filas, con los sufijos @2x y @3x en los tamaños mayores. Haz clic en Export Festival poster. Para quitar el conjunto, vuelve a elegir su entrada marcada, o deshaz tu última elección.",
+        alt: "Un póster de festival seleccionado, con filas de exportación PNG a 1x, 2x y 3x bajo un botón Presets cerrado.",
+      },
+      "code-server-modern-workbench": {
+        task: "Pregunta por un bucle sin salir de él",
+        workflow:
+          "Resalta las líneas 22–28 de route.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @route.ts:22-28 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
+        alt: "Un cuadro de preguntas sobre un bucle resaltado, con la etiqueta @route.ts:22-28, que pide protegerse contra segmentos de longitud cero.",
+      },
+      "excalidraw-select-branch": {
+        task: "Cambia el color de una parada en el diagrama de un viaje por carretera",
+        workflow:
+          "Haz clic derecho en la caja Newport y elige Seleccionar rama. Quedan seleccionadas Newport, Crab lunch y la flecha que las une. En la fila Fondo, haz clic en la muestra amarilla y las dos cajas pasan a amarillo claro. Haz clic en Deshacer para recuperar el rosa. También puedes arrastrar la selección, y al hacer clic en una zona vacía del lienzo se anula.",
+        alt: "Un diagrama de flujo de Excalidraw sobre la subida de una foto, con la caja Receive photo y todas las cajas inferiores seleccionadas como una sola rama.",
+      },
+      "excalidraw-dark": {
+        task: "Repasa de noche la pizarra de un viaje entre faros",
+        workflow:
+          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro y la escritura se vuelve clara, mientras las fotos de Point Montara, Point Arena y Heceta Head conservan sus colores naturales. Las cajas de notas se ven en azul oscuro, verde y marrón. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
+        alt: "Una pizarra negra de Excalidraw sobre un viaje por carretera entre faros: tres fotos numeradas de la costa en color natural sobre cajas de notas en azul oscuro, verde y marrón.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Pon la fórmula de la desviación estándar en una pizarra",
+        workflow:
+          "Abre Más herramientas en la barra de herramientas y elige Equation. Sustituye el ejemplo del cuadro LaTeX por el texto de muestra de más abajo. Cuando aparezca la vista previa, pulsa Enter. La fórmula llega a la pizarra con σ, una raíz cuadrada larga y un sumatorio que va de i = 1 a N. Para cerrar el cuadro sin añadir nada, haz clic en Cancelar.",
+        alt: "Una pizarra oscura de Excalidraw titulada Population standard deviation, con la fórmula de sigma y su raíz cuadrada compuesta en grande bajo una pregunta en azul sobre puntuaciones.",
+      },
+      "squoosh-crop-freely": {
+        task: "Recorta la foto de un panda rojo hasta su cara",
+        workflow:
+          "En el panel Edit, haz clic en Crop. Arrastra las esquinas y los bordes del marco para ajustarlo a la cara, o arrastra por dentro para moverlo. Si arrastras por fuera, dibujas un marco nuevo. Fíjate en el tamaño que aparece debajo, como 1024 × 896 px. Haz clic en Apply para recortar los dos lados o pulsa Escape para dejar la foto como estaba. Reset vuelve a seleccionar la foto entera.",
+        alt: "Una foto de un panda rojo con un marco de recorte y una cuadrícula alrededor de la cara, encima del tamaño 1024 × 896 px y los botones Reset, Cancel y Apply.",
+      },
+      "photocraft-check-fringes": {
+        task: "Encuentra halos alrededor de un recorte",
+        workflow:
+          "En Select and Mask, marca Check fringes en View Mode. Este recorte de una cámara indica «4 light · 3 dark halo regions». Haz clic en «Dark halo · 1426 px» para ampliar ese borde sobre un fondo claro, donde aparece teñido de magenta. Desmarca Check fringes para volver a la vista anterior. La comprobación no modifica ningún píxel.",
+        alt: "Select and Mask en PhotoCraft con Check fringes activado: el recorte de una cámara sobre un fondo oscuro, las zonas con halo enmarcadas en cian y magenta, y la lista de regiones.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Comprueba qué detalles han salido nítidos",
+        workflow:
+          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. En este paisaje de los Teton, el color ámbar recorre las cumbres, los bordes de las nubes y la orilla del río. Pulsa Z para ampliar y vuelve a pulsarla para alejar. Las marcas siguen el desplazamiento y el zoom. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
+        alt: "Una foto en blanco y negro de la cordillera Teton bajo nubes densas, con finas marcas de color ámbar en las cumbres, las crestas, los bordes de las nubes y el río.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Alterna entre dos versiones de la foto de una flor",
+        workflow:
+          "Con dos fotos seleccionadas, elige View → Compare y después View → Before/After → Blink Compare. Las dos se van turnando en el mismo sitio y una etiqueta indica cuál se está viendo, en este caso «Candidate · LC01249.JPG». Fíjate en si los pétalos y el tallo se mueven. Pulsa Esc para volver a la vista en paralelo. El parpadeo no puntúa ni edita nada.",
+        alt: "LightCraft muestra una foto de una flor morada en un único panel, con la etiqueta Candidate · LC01249.JPG, sobre una tira de miniaturas con dos versiones de esa foto.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Encuentra la única ficha descolocada de una fila",
+        workflow:
+          "Selecciona las seis fichas y elige Object → Align → Compare Gaps. Una banda naranja rellena el espacio ancho, con la etiqueta «Gap 72 px, typical 24 px», y la barra de estado lo sitúa en el hueco 4 de 5. Pulsa Esc para quitar la banda. Tus formas y la selección se quedan como estaban.",
+        alt: "Seis fichas de colores seleccionadas en fila en VectorCraft, con una banda naranja en un espacio ancho y la etiqueta Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Detecta bordes de medio píxel antes de exportar un PNG",
+        workflow:
+          "Sin nada seleccionado, elige File → Export → Flag Fractional Edges para revisar todo el dibujo. Aquí la barra de estado indica «7 objects have fractional edges at 1x». Pasa el cursor por encima para ver la lista. Las etiquetas describen cada problema, como «Button: right 0.25 px». Nada se mueve. Pulsa Esc para borrar las marcas.",
+        alt: "Formas en VectorCraft con contornos naranjas discontinuos y etiquetas que indican los bordes fraccionarios, y una lista de siete objetos encima de la barra de estado.",
+      },
       "squoosh-presets": {
         task: "Reduce el peso de una foto para el banner de una web",
         workflow:
@@ -201,7 +273,7 @@ const esES = {
       "excalidraw-code-window": {
         task: "Muestra una función junto a tu diagrama",
         workflow:
-          "Haz clic en el botón de ventana de código de la barra de herramientas. Aparece una ventana con código de ejemplo en un espacio libre del lienzo, como aquí, debajo de las cajas Build y Ship. Haz doble clic en el código, selecciónalo todo y escribe el tuyo. Pulsa Escape para terminar y ver los colores de sintaxis. Para quitar la ventana, selecciónala y pulsa Supr.",
+          "Haz clic en el botón de ventana de código de la barra de herramientas. Aparece una ventana con código de ejemplo en un espacio libre del lienzo, aquí entre la lista de equipaje y la foto. Haz doble clic en el código, selecciónalo todo y escribe el tuyo. Pulsa Escape para terminar y ver los colores de sintaxis. Para quitar la ventana, selecciónala y pulsa Supr.",
         alt: "Un diagrama de Excalidraw sobre la subida de una foto junto a una ventana de código oscura con una función de TypeScript que comprueba el espacio libre y guarda la foto.",
       },
       "photocraft-history-wipe": {
@@ -213,7 +285,7 @@ const esES = {
       "excalidraw-slides": {
         task: "Presenta un viaje por carretera desde tu pizarra",
         workflow:
-          "Dibuja un marco alrededor de cada parte del lienzo que quieras mostrar. Pulsa Alt+P, u Option+P en un Mac, y pasa de un marco a otro con las teclas de flecha. Este viaje por carretera tiene cuatro, y el contador de la esquina marca 2 / 4 en Point Montara. Para empezar en una parada concreta, selecciona antes su marco. Pulsa Escape para volver al lienzo.",
+          "Dibuja un marco alrededor de cada parte del lienzo que quieras mostrar. Pulsa Alt+P, u Option+P en un Mac, y pasa de un marco a otro con las teclas de flecha. Este viaje por carretera tiene cuatro, y el contador de la esquina marca 2 / 4 en Point Montara. Para empezar en una parada concreta, selecciona antes su marco. Pulsa Escape para volver al lienzo.",
         alt: "La segunda de cuatro diapositivas muestra el faro de Point Montara con la nota «Start here. Arrive an hour before sunset.»",
       },
       "photocraft-darkroom": {

@@ -8,20 +8,20 @@ export const warp: OriginalGuide = {
   icon: "/store-preview/brands/warp.png",
   slides: [
     {
-      src: "/store-preview/guides/warp/warp-blocks.webp",
-      alt: "Warp with one command and its output outlined as a block, and a menu to copy or share it",
+      src: "/store-preview/guides/warp/blocks-mac.png",
+      alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
       caption:
-        "Warp keeps a command and its output together, with a menu to copy or share either one.",
-      source: "https://docs.warp.dev/terminal/blocks/",
+        "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
+      width: 1392,
+      height: 912,
     },
     {
-      src: "/store-preview/guides/warp/warp-editor.webp",
-      alt: "Warp with a long two-line command in the text box at the bottom of the window",
+      src: "/store-preview/guides/warp/editor-mac.png",
+      alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
       caption:
-        "Warp’s text box at the bottom wraps a long command so you can edit it.",
-      source: "https://docs.warp.dev/terminal/editor/",
-      width: 1282,
-      height: 262,
+        "Warp wraps a long command onto a second line so you can edit it before you run it.",
+      width: 1392,
+      height: 912,
     },
   ],
   plans:

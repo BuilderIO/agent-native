@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, assert, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
@@ -20,12 +20,19 @@ import {
 import { modExample } from "./store-mod-examples";
 import { installCommand } from "./store-mod-hosts";
 import { ModHost, ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
-import { modImage, modPicture, mods, modVideo } from "./store-mods-data";
+import {
+  modCardPoster,
+  modImage,
+  modPicture,
+  mods,
+  modVideo,
+} from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
+const page = vi.hoisted(() => ({ locale: "en-US" }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
-  useLocale: () => ({ locale: "en-US" }),
+  useLocale: () => page,
   useT: () => (key: string, options?: { defaultValue?: string }) =>
     options?.defaultValue ?? key,
 }));
@@ -394,6 +401,53 @@ it("pairs the Classic toolbar close-up with a populated editor", () => {
   ]);
 });
 
+it.each([
+  [
+    "excalidraw-slides",
+    "Photo: Carol M. Highsmith Archive, Library of Congress",
+    "https://www.loc.gov/item/2011630359/",
+  ],
+  [
+    "excalidraw-dark",
+    "Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
+    undefined,
+  ],
+])("credits the photos under the still picture of %s", (id, text, link) => {
+  const mod = findMod(id);
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const picture = container.querySelector(`a[href="${modImage(mod)}"]`);
+  const credit = picture?.nextElementSibling;
+  expect(credit?.textContent).toBe(text);
+  expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
+});
+
+const credited = mods.flatMap((mod) => {
+  const picture = modDetail(mod)?.screenshot.split("?")[0] ?? "";
+  const credit = pictureCredit(picture);
+  return credit && !modVideo(mod)?.alone ? [{ id: mod.id, credit }] : [];
+});
+
+it("covers the credit under a clip and under a still", () => {
+  expect(credited.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(["vscode-canvas", "excalidraw-dark"]),
+  );
+});
+
+it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent.split(credit.maker)).toHaveLength(2);
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);
@@ -407,7 +461,7 @@ it("frames feature close-ups within the original Store captures", () => {
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
     // oracle-change: a card with a clip that plays alone shows the clip's still.
-    const image = modVideo(mod)?.alone?.poster ?? screenshot;
+    const image = modVideo(mod)?.alone ? modCardPoster(mod) : screenshot;
     expect(container.querySelector(`img[src="${image}"]`)).toBeTruthy();
     expect(missingFiles([screenshot])).toEqual([]);
     const origins = [focus.after, focus.before ?? focus.after];
@@ -447,6 +501,9 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
     expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
 
+    const small = modCardPoster(mod) ?? "";
+    expect(small).toContain("-800.webp?v=");
+    expect(missingFiles([small])).toEqual([]);
     for (const list of [
       <ModPromoGrid key="cards" list={[mod]} />,
       <ModRows key="rows" list={[mod]} thumbnails />,
@@ -456,7 +513,7 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
         shelf
           .querySelector("video")
           ?.parentElement?.parentElement?.querySelector("img")?.src,
-      ).toContain(clip.alone.poster);
+      ).toContain(small);
       expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
     }
   },
@@ -562,6 +619,26 @@ it.each(["zed-open-workspace", "zed-compare-syntax"])(
     expect(screen.queryByRole("table")).toBeNull();
   },
 );
+
+it("shows the code that the translated steps mention", () => {
+  onTestFinished(() => {
+    page.locale = "en-US";
+  });
+  page.locale = "ar-SA";
+  const mod = findMod("excalidraw-insert-equation");
+  const example = modExample(mod.id, "en-US");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const code = container.querySelectorAll("pre");
+  expect(Array.from(code, (item) => item.textContent)).toEqual([
+    example?.sample,
+  ]);
+  expect(code[0]?.dir).toBe("ltr");
+  expect(container.textContent).not.toContain(example?.heading);
+});
 
 it.each([720, 800])(
   "reserves the 1280 by %i clip before loading media",

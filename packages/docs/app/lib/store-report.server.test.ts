@@ -31,7 +31,8 @@ function countsFor(slug: string) {
 
 function missingPictures(content: unknown) {
   const paths = JSON.stringify(content).match(/\/store-preview\/[^"]+/g) ?? [];
-  return paths.filter((path) => !existsSync("public" + path));
+  // oracle-change: A clip's path ends in a version, which isn't part of the file name.
+  return paths.filter((path) => !existsSync("public" + path.split("?")[0]));
 }
 
 it("counts each alternative separately and locates the original on either side of a grid", () => {

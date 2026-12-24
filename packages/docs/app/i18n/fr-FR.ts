@@ -189,6 +189,78 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Garde les couleurs de ta marque à portée de clic",
+        workflow:
+          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme ici celles en bleu canard, indigo et rouge. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
+        alt: "Un sélecteur de couleur avec trois pastilles épinglées et entourées au début de la grille, et un menu Pin swatch ouvert.",
+      },
+      "figcraft-export-presets": {
+        task: "Exporte une affiche en trois tailles PNG",
+        workflow:
+          "Sélectionne Festival poster et clique sur + à côté d’Export. Ouvre Presets et choisis PNG 1x, 2x, 3x. Tu obtiens trois lignes, avec les suffixes @2x et @3x pour les plus grandes tailles. Clique sur Export Festival poster. Pour retirer le lot, choisis de nouveau son entrée cochée, ou annule ton dernier choix avec Undo.",
+        alt: "Une affiche de festival sélectionnée, avec des lignes d’export PNG en 1x, 2x et 3x sous un bouton Presets fermé.",
+      },
+      "code-server-modern-workbench": {
+        task: "Pose une question sur une boucle sans la quitter",
+        workflow:
+          "Surligne les lignes 22–28 de route.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @route.ts:22-28, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
+        alt: "Une boîte de question au-dessus d’une boucle surlignée, étiquetée @route.ts:22-28, qui demande de se protéger contre les segments de longueur nulle.",
+      },
+      "excalidraw-select-branch": {
+        task: "Recolore une étape d’un organigramme de road trip",
+        workflow:
+          "Fais un clic droit sur le bloc Newport et choisis Sélectionner la branche. Newport, Crab lunch et la flèche qui les relie sont sélectionnés. Sur la ligne Arrière-plan, clique sur la pastille jaune et les deux blocs deviennent jaune clair. Clique sur Annuler pour retrouver le rose. Tu peux aussi faire glisser la sélection, et un clic sur le canevas vide la désélectionne.",
+        alt: "Un organigramme Excalidraw d’un envoi de photo, avec le bloc Receive photo et tous les blocs en dessous sélectionnés comme une seule branche.",
+      },
+      "excalidraw-dark": {
+        task: "Consulte de nuit un tableau de road trip entre phares",
+        workflow:
+          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient noir et l’écriture claire, tandis que les photos de Point Montara, Point Arena et Heceta Head gardent leurs couleurs naturelles. Les blocs de notes apparaissent en bleu foncé, vert et brun. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
+        alt: "Un tableau Excalidraw noir pour un road trip entre phares : trois photos de côte numérotées, en couleurs naturelles, au-dessus de blocs de notes bleu foncé, vert et brun.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Ajoute la formule de l’écart type à un tableau",
+        workflow:
+          "Ouvre Plus d’outils dans la barre d’outils et choisis Equation. Remplace l’exemple dans le champ LaTeX par le code ci-dessous. Dès que l’aperçu apparaît, appuie sur Enter. La formule se pose sur ton tableau avec σ, une longue racine carrée et une somme allant de i = 1 à N. Pour fermer la boîte sans rien ajouter, clique sur Annuler.",
+        alt: "Un tableau Excalidraw sombre intitulé Population standard deviation, avec la formule à racine carrée de sigma composée en grand sous une question en bleu sur des scores.",
+      },
+      "squoosh-crop-freely": {
+        task: "Recadre une photo de panda roux sur sa tête",
+        workflow:
+          "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à la tête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 1024 × 896 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Reset sélectionne de nouveau la photo entière.",
+        alt: "Une photo de panda roux avec un cadre de recadrage et une grille autour de sa tête, au-dessus de la taille 1024 × 896 px et des boutons Reset, Cancel et Apply.",
+      },
+      "photocraft-check-fringes": {
+        task: "Repère les franges de halo autour d’un détourage",
+        workflow:
+          "Dans Select and Mask, coche Check fringes sous View Mode. Ce détourage d’appareil photo indique « 4 light · 3 dark halo regions ». Clique sur « Dark halo · 1426 px » pour zoomer sur ce bord sur un cache clair, où il est teinté en magenta. Décoche Check fringes pour revenir à ta vue précédente. La vérification ne modifie aucun pixel.",
+        alt: "Select and Mask dans PhotoCraft avec Check fringes activé : un appareil photo détouré sur un cache sombre, des zones de halo encadrées en cyan et magenta, et la liste des zones.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Vérifie quels détails sont nets",
+        workflow:
+          "Ouvre une photo dans la Loupe et choisis View → Loupe Overlay → Focus Peaking. Dans cette scène des Tetons, des traits ambrés suivent les sommets, le pourtour des nuages et la berge. Appuie sur Z pour zoomer, puis de nouveau pour dézoomer. Les marques suivent tes déplacements et ton zoom. Appuie sur Échap pour les désactiver. Ta photo et ses retouches restent inchangées.",
+        alt: "Une photo en noir et blanc de la chaîne des Tetons sous de lourds nuages, avec de fines marques ambrées le long des sommets, des crêtes, du bord des nuages et de la rivière.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Alterne entre deux versions d’une photo de fleur",
+        workflow:
+          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · LC01249.JPG ». Guette les décalages sur les pétales et la tige. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
+        alt: "LightCraft affiche une photo de fleur violette dans un seul volet, étiquetée Candidate · LC01249.JPG, au-dessus d’une pellicule avec deux versions de cette photo.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Trouve la tuile décalée dans une rangée",
+        workflow:
+          "Sélectionne les six tuiles et choisis Object → Align → Compare Gaps. Une bande orange remplit le grand espace, avec l’étiquette « Gap 72 px, typical 24 px », et la barre d’état le situe à l’écart 4 sur 5. Appuie sur Échap pour effacer la bande. Tes formes et ta sélection restent telles quelles.",
+        alt: "Six tuiles colorées sélectionnées en rangée dans VectorCraft, avec une bande orange dans un grand espace, étiquetée Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Repère les bords au demi-pixel avant un export PNG",
+        workflow:
+          "Sans rien sélectionner, choisis File → Export → Flag Fractional Edges pour vérifier tout le dessin. Ici, la barre d’état indique « 7 objects have fractional edges at 1x ». Survole-la pour afficher la liste. Des étiquettes nomment chaque problème, par exemple « Button: right 0.25 px ». Rien n’est déplacé. Appuie sur Échap pour effacer les marques.",
+        alt: "Des formes dans VectorCraft avec des contours orange en pointillés et des étiquettes indiquant les bords fractionnaires, et une liste de sept objets au-dessus de la barre d’état.",
+      },
       "squoosh-presets": {
         task: "Allège une photo pour la bannière d’une page web",
         workflow:
@@ -204,7 +276,7 @@ const frFR = {
       "excalidraw-code-window": {
         task: "Montre une fonction à côté de ton schéma",
         workflow:
-          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, par exemple sous les blocs Build et Ship ici. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
+          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, ici entre la liste des affaires à emporter et la photo. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
         alt: "Un schéma Excalidraw d’un envoi de photo à côté d’une fenêtre de code sombre contenant une fonction TypeScript qui vérifie l’espace libre et enregistre la photo.",
       },
       "photocraft-history-wipe": {
@@ -216,7 +288,7 @@ const frFR = {
       "excalidraw-slides": {
         task: "Présente un road trip depuis ton tableau blanc",
         workflow:
-          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Appuie sur Alt+P, ou Option+P sur Mac, et passe d’un cadre à l’autre avec les touches fléchées. Ce road trip en compte quatre, et le compteur dans le coin indique 2 / 4 à Point Montara. Pour commencer à une étape précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
+          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Appuie sur Alt+P, ou Option+P sur Mac, et passe d’un cadre à l’autre avec les touches fléchées. Ce road trip en compte quatre, et le compteur dans le coin indique 2 / 4 à Point Montara. Pour commencer à une étape précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
         alt: "La deuxième des quatre diapositives montre le phare de Point Montara avec la note « Start here. Arrive an hour before sunset. »",
       },
       "photocraft-darkroom": {

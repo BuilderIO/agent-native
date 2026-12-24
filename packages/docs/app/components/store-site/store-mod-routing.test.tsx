@@ -21,6 +21,7 @@ import { installCommand, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
 import { modPicture, mods, modsForApp } from "./store-mods-data";
 import {
+  buildModPages,
   buildStorePages,
   publicMod,
   storeModPage,
@@ -216,6 +217,12 @@ it("publishes the flowchart result", () => {
   );
   expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram.webp");
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+});
+
+it("adds the code that the translated steps mention to their markdown", () => {
+  const path = "/de-de/apps/mods/excalidraw-insert-equation/";
+  const page = buildModPages("de-DE", deDE).find((item) => item.path === path);
+  expect(page?.markdown).toContain("~~~\n\\sigma = \\sqrt{");
 });
 
 it("keeps the SVG-Edit catalog guide accessible but out of search", () => {

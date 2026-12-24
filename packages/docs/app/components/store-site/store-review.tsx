@@ -4,7 +4,7 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { GuideStudies, InlineText } from "./guides/studies";
+import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -247,6 +247,7 @@ export function StoreReview({
                 ))}
               </div>
             )}
+            {review.clip && <ClipFigure clip={review.clip} />}
             {original.interfaceLink && (
               <a className={link} href={original.interfaceLink.href}>
                 {original.interfaceLink.text}

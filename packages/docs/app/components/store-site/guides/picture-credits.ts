@@ -441,16 +441,6 @@ for (const view of ["", "-2"])
     suffix: ". Preview resized and cropped.",
     suffixKey: "store.resizedPreview",
   });
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/blocks/",
-  "/store-preview/guides/warp/warp-blocks.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/editor/",
-  "/store-preview/guides/warp/warp-editor.webp",
-);
 
 credit(
   "Pitch",
@@ -503,6 +493,18 @@ credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
   maker: "Generated picture.",
 });
+credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/excalidraw-code-window.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
   prefix: "Shop and prices made up. Product photos: ",
   maker: "Cleveland Museum of Art",
@@ -514,6 +516,29 @@ credits.set("/store-preview/mods/squoosh-presets.mp4", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630340/",
   suffix: ", Prints and Photographs Division. Cropped.",
+});
+for (const clip of [
+  "excalidraw-tidy-diagram-coast",
+  "excalidraw-highlight-words",
+  "excalidraw-paste-table",
+]) {
+  credits.set(`/store-preview/mods/${clip}.mp4`, {
+    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
+}
+// These mod pages show a still, not a clip.
+credits.set("/store-preview/mods/excalidraw-dark.webp", {
+  prefix: "Photos: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  suffix: ", Prints and Photographs Division.",
+});
+credits.set("/store-preview/mods/excalidraw-slides.webp", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
 });
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
   prefix: "Sample design: Ridgeline app, an example file from ",
@@ -534,6 +559,20 @@ credits.set("/store-preview/apps/lightcraft-clip.mp4", {
   maker: "Tingwei Zhang on Unsplash",
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped.",
+});
+credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
+  prefix:
+    "Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix:
+    ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
 
 export const pictureCredit = (src: string) => credits.get(src);

@@ -221,6 +221,7 @@ function makeTabs(
       }),
       onUpdate: ({ transaction }) => {
         guardsRef.current?.shouldIgnoreUpdate(transaction);
+        guardsRef.current?.reportRemoteUpdate(transaction);
       },
     });
     editors[index] = editor;
@@ -308,6 +309,34 @@ function makeTabs(
       next: Partial<UseCollabReconcileOptions>,
     ) => {
       tabOptions.set(index, next);
+    },
+    /** Settles adoptions before sync has carried them to any tab. */
+    settleAdoptionsUnrelayed: () => {
+      relayPaused = true;
+      try {
+        settleAdoptions();
+      } finally {
+        relayPaused = false;
+      }
+    },
+    /** A peer's paragraph that reaches the server, and every tab, live. */
+    peerAppends: (text: string) => {
+      const writer = new CoreEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: server,
+        }),
+      });
+      try {
+        act(() => {
+          writer.commands.insertContentAt(writer.state.doc.content.size, {
+            type: "paragraph",
+            content: [{ type: "text", text }],
+          });
+        });
+      } finally {
+        writer.destroy();
+      }
     },
     deleteFirstParagraph: (index: number) =>
       act(() => {
@@ -1570,4 +1599,77 @@ describe("useCollabReconcile — snapshot adoption", () => {
       tabs.dispose();
     }
   });
+});
+
+describe("useCollabReconcile — adopted text reaches the host", () => {
+  const PEER = `${BASELINE}\n\nPeer paragraph.`;
+  const BOTH = `${OUTSIDE}\n\nPeer paragraph.`;
+
+  it("reports the adopted body once when its adoption settles", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    const reported: string[] = [];
+    tabs.setOptions({
+      onRemoteSnapshotChange: (markdown) => reported.push(markdown),
+    });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.saveRevision(SECOND.revision);
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.holdAnswersFor(0);
+      await act(async () => tabs.settleAdoptionsUnrelayed());
+      await act(async () => tabs.deliverHeldAnswers());
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(reported).toEqual([OUTSIDE]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it.each([
+    ["nothing is typed here", "", BOTH],
+    ["this tab types while the adoption is out", "Typed ", `Typed ${BOTH}`],
+  ])(
+    "reports the adopted body when a newer snapshot cancelled the adoption (%s)",
+    async (_case, typed, expected) => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(1, { visible: true, adoption: "server" });
+      const reported: string[] = [];
+      tabs.setOptions({
+        onRemoteSnapshotChange: (markdown) => reported.push(markdown),
+      });
+      try {
+        tabs.render(FIRST);
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        tabs.saveRevision(SECOND.revision);
+        tabs.render(SECOND);
+        await act(async () => vi.advanceTimersByTimeAsync(100));
+        expect(tabs.adoptionCalls).toHaveLength(1);
+
+        // The server takes the proposal, but its answer is slow.
+        tabs.holdAnswersFor(0);
+        await act(async () => tabs.settleAdoptionsUnrelayed());
+        if (typed) tabs.type(0, typed);
+        tabs.peerAppends("Peer paragraph.");
+        expect(reported.at(-1)).toBe(typed ? `Typed ${PEER}` : PEER);
+        // The peer's save is a newer snapshot, which cancels the adoption.
+        tabs.render({
+          value: BOTH,
+          revision: "revision-3",
+          updatedAt: "2024-01-01T00:00:03.000Z",
+        });
+
+        await act(async () => tabs.deliverHeldAnswers());
+        await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+        expect(tabs.markdown()).toEqual([expected]);
+        expect(reported.at(-1)).toBe(expected);
+      } finally {
+        tabs.dispose();
+      }
+    },
+  );
 });

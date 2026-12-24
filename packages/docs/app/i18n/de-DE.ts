@@ -186,6 +186,78 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Deine Markenfarben mit einem Klick erreichbar halten",
+        workflow:
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+        alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
+      },
+      "figcraft-export-presets": {
+        task: "Ein Plakat in drei PNG-Größen exportieren",
+        workflow:
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
+      },
+      "code-server-modern-workbench": {
+        task: "Eine Frage zu einer Schleife stellen, ohne sie zu verlassen",
+        workflow:
+          "Markiere die Zeilen 22–28 von route.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @route.ts:22-28 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
+        alt: "Ein Fragefeld über einer markierten Schleife, beschriftet mit @route.ts:22-28, mit der Bitte, Segmente der Länge null abzufangen.",
+      },
+      "excalidraw-select-branch": {
+        task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
+        workflow:
+          "Klicke mit der rechten Maustaste auf das Feld Newport und wähle Zweig auswählen. Newport, Crab lunch und der Pfeil dazwischen sind ausgewählt. Klicke in der Zeile Hintergrund auf das gelbe Farbfeld, und beide Felder werden hellgelb. Klicke auf Rückgängig machen, um das Rosa zurückzuholen. Du kannst die Auswahl auch ziehen, und ein Klick auf die leere Zeichenfläche hebt sie auf.",
+        alt: "Ein Excalidraw-Flussdiagramm eines Foto-Uploads, in dem das Feld Receive photo und alle Felder darunter als ein Zweig ausgewählt sind.",
+      },
+      "excalidraw-dark": {
+        task: "Eine Leuchtturm-Reisetafel bei Nacht ansehen",
+        workflow:
+          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird schwarz und die Schrift hell, während die Fotos von Point Montara, Point Arena und Heceta Head ihre natürlichen Farben behalten. Die Notizfelder erscheinen dunkelblau, grün und braun. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
+        alt: "Eine schwarze Excalidraw-Tafel für einen Leuchtturm-Roadtrip: drei nummerierte Küstenfotos in natürlichen Farben über dunkelblauen, grünen und braunen Notizfeldern.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Die Formel der Standardabweichung auf eine Tafel setzen",
+        workflow:
+          "Öffne in der Werkzeugleiste Weitere Werkzeuge und wähle Equation. Ersetze das Beispiel im Feld LaTeX durch den Beispielcode unten. Sobald die Vorschau erscheint, drücke Enter. Die Formel landet auf deiner Tafel, mit σ, einem langen Wurzelzeichen und einer Summe von i = 1 bis N. Um das Fenster zu schließen, ohne etwas hinzuzufügen, klicke auf Abbrechen.",
+        alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
+      },
+      "squoosh-crop-freely": {
+        task: "Ein Foto eines Roten Pandas auf sein Gesicht zuschneiden",
+        workflow:
+          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Gesicht passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 1024 × 896 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Reset wählt wieder das ganze Foto aus.",
+        alt: "Ein Foto eines Roten Pandas mit Zuschneiderahmen und Raster um sein Gesicht, darunter die Größe 1024 × 896 px und die Schaltflächen Reset, Cancel und Apply.",
+      },
+      "photocraft-check-fringes": {
+        task: "Halo-Säume rund um einen Freisteller finden",
+        workflow:
+          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Kamera meldet „4 light · 3 dark halo regions“. Klicke auf „Dark halo · 1426 px“, um auf einer hellen Matte zu dieser Kante zu zoomen, wo sie magenta eingefärbt ist. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
+        alt: "Select and Mask in PhotoCraft mit aktiviertem Check fringes: ein Kamera-Freisteller auf dunkler Matte, Halo-Bereiche in Cyan und Magenta umrahmt und eine Liste der Bereiche.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Prüfen, welche Details scharf geworden sind",
+        workflow:
+          "Öffne ein Foto in der Loupe und wähle View → Loupe Overlay → Focus Peaking. In dieser Teton-Szene zeichnen bernsteinfarbene Linien die Gipfel, Wolkenränder und das Flussufer nach. Drücke Z, um hineinzuzoomen, und noch einmal, um wieder herauszuzoomen. Die Markierungen folgen beim Schwenken und Zoomen. Drücke Escape, um sie auszuschalten. Dein Foto und seine Bearbeitungen bleiben unverändert.",
+        alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Zwischen zwei Versionen einer Blumenaufnahme wechseln",
+        workflow:
+          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · LC01249.JPG“. Achte auf Verschiebungen an Blütenblättern und Stiel. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
+        alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Die eine verrutschte Kachel in einer Reihe finden",
+        workflow:
+          "Wähle alle sechs Kacheln aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 72 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
+        alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Kanten auf halben Pixeln vor dem PNG-Export aufspüren",
+        workflow:
+          "Wähle ohne aktive Auswahl File → Export → Flag Fractional Edges, um die ganze Zeichnung zu prüfen. Hier zeigt die Statusleiste „7 objects have fractional edges at 1x“. Fahre mit der Maus darüber, um die Liste zu sehen. Beschriftungen benennen jedes Problem, zum Beispiel „Button: right 0.25 px“. Nichts wird verschoben. Drücke Escape, um die Markierungen zu entfernen.",
+        alt: "Formen in VectorCraft mit gestrichelten orangefarbenen Umrissen und Beschriftungen zu Kanten auf Pixelbruchteilen sowie eine Liste mit sieben Objekten über der Statusleiste.",
+      },
       "squoosh-presets": {
         task: "Ein Foto für ein Webseiten-Banner verkleinern",
         workflow:
@@ -201,7 +273,7 @@ const deDE = {
       "excalidraw-code-window": {
         task: "Eine Funktion neben deinem Diagramm zeigen",
         workflow:
-          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zum Beispiel unter den Feldern Build und Ship. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
+          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zwischen der Packliste und dem Foto. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
         alt: "Ein Excalidraw-Diagramm eines Foto-Uploads neben einem dunklen Codefenster mit einer TypeScript-Funktion, die den freien Speicherplatz prüft und das Foto speichert.",
       },
       "photocraft-history-wipe": {
@@ -213,7 +285,7 @@ const deDE = {
       "excalidraw-slides": {
         task: "Einen Roadtrip von deinem Whiteboard präsentieren",
         workflow:
-          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Drücke Alt+P, auf dem Mac Option+P, und wechsle mit den Pfeiltasten zwischen den Rahmen. Dieser Roadtrip hat vier, und der Zähler in der Ecke zeigt bei Point Montara 2 / 4. Um bei einem bestimmten Halt zu beginnen, wähle zuerst dessen Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
+          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Drücke Alt+P, auf dem Mac Option+P, und wechsle mit den Pfeiltasten zwischen den Rahmen. Dieser Roadtrip hat vier, und der Zähler in der Ecke zeigt bei Point Montara 2 / 4. Um bei einem bestimmten Halt zu beginnen, wähle zuerst dessen Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
         alt: "Die zweite von vier Folien zeigt den Leuchtturm Point Montara mit der Notiz „Start here. Arrive an hour before sunset.“",
       },
       "photocraft-darkroom": {

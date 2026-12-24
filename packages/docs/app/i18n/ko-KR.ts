@@ -176,6 +176,78 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "브랜드 색상을 클릭 한 번으로 쓰기",
+        workflow:
+          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 여기의 청록색, 남색, 빨간색처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
+        alt: "색상 선택기의 격자 맨 앞에 윤곽선이 있는 고정 견본 세 개가 있고, Pin swatch 메뉴가 열려 있습니다.",
+      },
+      "figcraft-export-presets": {
+        task: "포스터를 세 가지 PNG 크기로 내보내기",
+        workflow:
+          "Festival poster를 선택하고 Export 옆의 +를 클릭합니다. Presets를 열고 PNG 1x, 2x, 3x를 선택합니다. 행 세 개가 생기고, 큰 크기에는 @2x와 @3x 접미사가 붙습니다. Export Festival poster를 클릭합니다. 이 세트를 빼려면 체크된 항목을 다시 선택하거나 마지막 선택을 실행 취소합니다.",
+        alt: "Festival poster가 선택되어 있고, 닫힌 Presets 버튼 아래에 1x, 2x, 3x PNG 내보내기 행이 있습니다.",
+      },
+      "code-server-modern-workbench": {
+        task: "편집기를 벗어나지 않고 반복문에 대해 질문하기",
+        workflow:
+          "route.ts의 22–28행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @route.ts:22-28 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
+        alt: "강조 표시된 반복문 위에 @route.ts:22-28 라벨이 붙은 질문 상자가 있으며, 길이가 0인 선분에 대한 방어 처리를 요청하는 내용입니다.",
+      },
+      "excalidraw-select-branch": {
+        task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
+        workflow:
+          "Newport 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Newport, Crab lunch, 그리고 둘 사이의 화살표가 선택됩니다. ‘배경색’ 행에서 노란색 견본을 클릭하면 두 상자가 연한 노란색으로 바뀝니다. ‘실행 취소’를 클릭하면 분홍색으로 돌아옵니다. 선택한 부분을 드래그할 수도 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
+        alt: "사진 업로드를 그린 Excalidraw 순서도에서 Receive photo 상자와 그 아래의 모든 상자가 하나의 분기로 선택되어 있습니다.",
+      },
+      "excalidraw-dark": {
+        task: "밤에 등대 여행 보드 살펴보기",
+        workflow:
+          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 검은색, 글씨는 밝은색으로 바뀌고, Point Montara, Point Arena, Heceta Head 사진은 자연스러운 색을 유지합니다. 메모 상자는 어두운 파란색, 녹색, 갈색으로 보입니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
+        alt: "등대 자동차 여행을 담은 검은색 Excalidraw 보드입니다. 번호가 붙은 해안 사진 세 장이 자연스러운 색으로 놓여 있고, 그 아래에 어두운 파란색, 녹색, 갈색 메모 상자가 있습니다.",
+      },
+      "excalidraw-insert-equation": {
+        task: "보드에 표준편차 공식 넣기",
+        workflow:
+          "도구 모음에서 ‘다른 도구’를 열고 Equation을 선택합니다. LaTeX 입력란의 예시를 아래 샘플로 바꿉니다. 미리 보기가 나타나면 Enter를 누릅니다. σ, 긴 제곱근, i = 1부터 N까지의 합이 있는 수식이 보드에 놓입니다. 아무것도 추가하지 않고 입력란을 닫으려면 ‘취소’를 클릭합니다.",
+        alt: "Population standard deviation이라는 제목의 어두운 Excalidraw 보드에서 점수에 관한 파란색 질문 아래에 시그마의 제곱근 공식이 크게 조판되어 있습니다.",
+      },
+      "squoosh-crop-freely": {
+        task: "레서판다 사진을 얼굴에 맞춰 자르기",
+        workflow:
+          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 얼굴에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 1024 × 896 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. Reset은 사진 전체를 다시 선택합니다.",
+        alt: "레서판다 사진의 얼굴 주위에 격자가 있는 자르기 프레임이 있고, 아래에 1024 × 896 px 크기와 Reset, Cancel, Apply 버튼이 있습니다.",
+      },
+      "photocraft-check-fringes": {
+        task: "누끼 가장자리의 헤일로 찾기",
+        workflow:
+          "Select and Mask에서 View Mode 아래의 Check fringes를 체크합니다. 이 카메라 누끼에는 “4 light · 3 dark halo regions”라고 표시됩니다. “Dark halo · 1426 px”를 클릭하면 밝은 매트 위에서 해당 가장자리가 확대되며, 그 부분은 마젠타색으로 칠해집니다. Check fringes의 체크를 해제하면 이전 보기로 돌아갑니다. 이 검사는 픽셀을 편집하지 않습니다.",
+        alt: "PhotoCraft의 Select and Mask에서 Check fringes를 켠 화면입니다. 어두운 매트 위에 카메라 누끼가 있고, 헤일로 영역이 시안색과 마젠타색 상자로 표시되며 영역 목록이 보입니다.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "어느 디테일이 선명하게 찍혔는지 확인하기",
+        workflow:
+          "Loupe에서 사진을 열고 View → Loupe Overlay → Focus Peaking을 선택합니다. 이 티턴 풍경에서는 호박색 선이 봉우리, 구름 가장자리, 강둑을 따라 그려집니다. Z를 누르면 확대되고 다시 누르면 축소됩니다. 표시는 화면 이동과 확대/축소를 따라갑니다. Esc를 누르면 꺼집니다. 사진과 편집 내용은 바뀌지 않습니다.",
+        alt: "짙은 구름 아래 티턴 산맥을 담은 흑백 사진에 봉우리, 능선, 구름 가장자리, 강을 따라 가는 호박색 표시가 있습니다.",
+      },
+      "lightcraft-blink-compare": {
+        task: "꽃 사진의 두 버전을 번갈아 보기",
+        workflow:
+          "사진 두 장을 선택한 상태에서 View → Compare를 선택한 다음 View → Before/After → Blink Compare를 선택합니다. 두 사진이 같은 자리에서 계속 번갈아 나타나고, 라벨에 지금 보이는 사진의 이름이 표시됩니다. 여기서는 “Candidate · LC01249.JPG”입니다. 꽃잎과 줄기가 달라지는 부분을 살펴봅니다. Esc를 누르면 나란히 보기로 돌아갑니다. 깜박임 비교는 별점을 매기거나 사진을 편집하지 않습니다.",
+        alt: "LightCraft의 단일 화면에 Candidate · LC01249.JPG 라벨이 붙은 보라색 꽃 사진 한 장이 있고, 아래 필름스트립에는 그 사진의 두 버전이 있습니다.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "한 줄에서 간격이 벌어진 타일 찾기",
+        workflow:
+          "타일 여섯 개를 모두 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 72 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
+        alt: "VectorCraft에서 색색의 타일 여섯 개가 한 줄로 선택되어 있고, 넓은 간격 한 곳에 Gap 72 px, typical 24 px 라벨이 붙은 주황색 띠가 있습니다.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "PNG로 내보내기 전에 반 픽셀 가장자리 잡아내기",
+        workflow:
+          "아무것도 선택하지 않은 상태에서 File → Export → Flag Fractional Edges를 선택하면 전체 그림을 검사합니다. 여기서는 상태 표시줄에 “7 objects have fractional edges at 1x”라고 표시됩니다. 그 위에 마우스를 올리면 목록이 나타납니다. “Button: right 0.25 px”처럼 라벨이 각 문제를 알려 줍니다. 아무것도 이동하지 않습니다. Esc를 누르면 표시가 지워집니다.",
+        alt: "VectorCraft의 도형에 주황색 점선 윤곽선과 가장자리의 소수점 값을 알려 주는 라벨이 있고, 상태 표시줄 위에 객체 일곱 개의 목록이 있습니다.",
+      },
       "squoosh-presets": {
         task: "웹 페이지 배너에 쓸 사진 용량 줄이기",
         workflow:
@@ -191,7 +263,7 @@ const koKR = {
       "excalidraw-code-window": {
         task: "다이어그램 옆에 함수 보여주기",
         workflow:
-          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 창이 보드의 빈 곳에 나타납니다. 이 예에서는 Build와 Ship 상자 아래입니다. 코드를 두 번 클릭하고 전부 선택한 뒤 원하는 코드를 입력합니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
+          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 창이 보드의 빈 곳에 나타납니다. 이 예에서는 준비물 목록과 사진 사이입니다. 코드를 두 번 클릭하고 전부 선택한 뒤 원하는 코드를 입력합니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
         alt: "사진 업로드를 그린 Excalidraw 다이어그램 옆에, 남은 공간을 확인하고 사진을 저장하는 TypeScript 함수가 담긴 어두운 코드 창이 있습니다.",
       },
       "photocraft-history-wipe": {
@@ -203,7 +275,7 @@ const koKR = {
       "excalidraw-slides": {
         task: "화이트보드로 자동차 여행 발표하기",
         workflow:
-          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
+          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
         alt: "슬라이드 네 장 중 두 번째에 Point Montara 등대와 “Start here. Arrive an hour before sunset.”라는 메모가 보입니다.",
       },
       "photocraft-darkroom": {
