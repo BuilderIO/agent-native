@@ -1345,6 +1345,9 @@ const hiIN = {
     countedMany:
       "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
     reportsCount: "{{total}} रिपोर्ट",
+    reportsCountOne: "{{total}} रिपोर्ट",
+    noReports:
+      "हमने जो सार्वजनिक फ़ोरम देखे, उनमें हमें गिनने लायक कोई यूज़र रिपोर्ट नहीं मिली।",
     fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्ट चाहिए।",
   },
   demoVideo: {
@@ -4225,7 +4228,6 @@ const hiIN = {
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
-    waitingForFileGrade: "फ़ाइल ग्रेड की प्रतीक्षा है",
     setsTheStandard: "मानक तय करता है",
     borderline: "सीमावर्ती",
     roundOmitted: "एक राउंड छोड़कर",

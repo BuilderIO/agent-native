@@ -91,7 +91,6 @@ assert.isDefined(app);
 
 const full: RankingRows[number] = {
   ...row,
-  testing: false,
   reasons: {},
   performance: 83,
   feedback: 51,
@@ -381,7 +380,7 @@ it("excludes incomplete Office release histories on guides and their reviews", (
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
         "Couldn’t check",
       );
-      // oracle-change: Withholding Features also removes Overall, independent of release coverage.
+      // oracle-change: Without a Features grade, Overall comes from the app’s own file format, if it has one.
       const withheld = originalScores.features === null;
       expect(product.overall === null ? null : display(product.overall)).toBe(
         withheld ? null : score,
@@ -392,7 +391,7 @@ it("excludes incomplete Office release histories on guides and their reviews", (
       );
       expect(
         originalValues({ ...originalScores, features: null }).overall,
-      ).toBeNull();
+      ).toBe(product.cells.at(1)?.value ?? null);
       checked++;
     }
   }
@@ -413,30 +412,33 @@ it("keeps a checked zero and its release note beside the grade", () => {
   }
 });
 
-it("holds back the scores the ranking holds back, and says why", () => {
+// oracle-change: Steve approved showing Overall from the first grade that counts, on December 24, 2026. Our own apps, unfinished file tests and a missing Features grade no longer hold it back.
+it("shows an Overall from the first grade that counts", () => {
   const page = { slug: "miro", features: 90 };
   const note = (...products: ReturnType<typeof graded>[]) =>
     gradeNotesMarkdown(gradeCoverage(products));
-  const own = graded({ ...page, app: "Agent-Native Clips", own: true });
-  const testing = graded({ ...page, app: "Zettlr", testing: true });
-  const unchecked = graded({ ...page, app: "LibreCAD", features: null });
-  expect([own, testing, unchecked].map(({ overall }) => overall)).toEqual([
-    null,
-    null,
-    null,
-  ]);
-  expect(overallLine(own)).toBe("- Overall · Not tested");
-  expect(overallLine(testing)).toBe("- Overall · Not tested");
-  expect(overallLine(unchecked)).toBe("- Overall · Not tested");
-  expect(gradeCoverage([own, testing, unchecked]).shown[0]).toBe(false);
-  // oracle-change: The visible reasons group apps by grade, including held scores.
-  expect(note(own)).toContain("We make Agent-Native Clips");
-  expect(note(own, testing)).toContain("The file test for Zettlr");
-  expect(note(testing)).toContain("The file test for Zettlr");
-  expect(note(unchecked)).toContain("We haven’t checked enough of LibreCAD");
-  // Both kinds of app get their score with the last grade.
-  for (const change of [{ own: true }, { testing: true }])
-    expect(overallLine(graded(change))).toBe(overallLine(graded({})));
+  const own = graded({ ...page, app: "Agent-Native Clips" });
+  const files = graded({ ...page, app: "Zettlr", slug: "typora" });
+  const releases = graded({ ...page, app: "LibreCAD", features: null });
+  for (const product of [own, files, releases])
+    expect(product.overall).not.toBeNull();
+  expect(overallLine(own)).toMatch(/^- Overall · [A-D] · /);
+  expect(gradeCoverage([own]).shown[0]).toBe(true);
+  // LibreCAD has only its release history here, and the page says so.
+  expect(overallLine(releases)).toContain(
+    "This score comes from its development grade alone.",
+  );
+  expect(note(own, releases)).toContain(
+    "Only development counts for now, so the score can still change.",
+  );
+  // MaterialCraft came out too recently for its releases to count.
+  const none = graded({ ...page, app: "MaterialCraft", features: null });
+  expect(none.overall).toBeNull();
+  expect(overallLine(none)).toBe("- Overall · Not tested");
+  expect(gradeCoverage([none]).shown[0]).toBe(false);
+  expect(note(none)).toContain(
+    "MaterialCraft doesn’t have a grade that counts toward the overall score yet.",
+  );
   // One app with a score brings the column, the original included.
   const original = originalValues({
     features: 90,
@@ -445,14 +447,67 @@ it("holds back the scores the ranking holds back, and says why", () => {
     development: 80,
     compares: false,
   });
-  expect(gradeCoverage([original, own]).shown[0]).toBe(true);
+  expect(gradeCoverage([original, none]).shown[0]).toBe(true);
+});
+
+it("gives every app and original with a grade that counts an Overall", () => {
+  let checked = 0;
+  for (const guide of alternatives)
+    for (const review of [
+      undefined,
+      ...reviews.filter(({ original }) => original === guide.slug),
+    ]) {
+      const { rows, originalScores } = guideScores(guide, review);
+      for (const product of [
+        originalValues(originalScores),
+        ...rows.map((item) => appValues(guideScore(item))),
+      ]) {
+        const [features, files, , , releases] = product.cells;
+        const counts = [
+          features?.value,
+          files?.value,
+          releases?.early ? null : releases?.value,
+        ].some((value) => value != null);
+        expect([guide.slug, product.name, product.overall !== null]).toEqual([
+          guide.slug,
+          product.name,
+          counts,
+        ]);
+        checked++;
+      }
+    }
+  expect(checked).toBeGreaterThan(200);
+  const rows = benchmarkRows();
+  const { ranked, ungraded } = rankApps(rows.map(guideScore));
+  expect(ranked.length + ungraded.length).toBe(rows.length);
+  for (const { rank, score } of ranked) {
+    expect(rank).not.toBeNull();
+    expect(score).not.toBeNull();
+  }
+});
+
+it("gives a file count without a letter no weight", () => {
+  const guide = alternatives.find(({ slug }) => slug === "acrobat");
+  assert.isDefined(guide);
+  const item = guideScores(guide).rows.find(({ id }) => id === "onlyoffice");
+  assert.isDefined(item);
+  const without = fitScore({ ...item, compatibility: undefined }, defaults);
+  const counted = fitScore(
+    {
+      ...item,
+      compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
+    },
+    defaults,
+  );
+  expect(counted.score).not.toBeNull();
+  expect(counted.score).toBe(without.score);
+  expect(guideScore(item).score).toBe(without.score);
 });
 
 it("gives the same page data the same Overall in the ranking and on the page", () => {
-  const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Ten more apps wait for their file tests, so 46 are ranked.
+  const { ranked } = rankApps(benchmarkRows().map(guideScore));
   expect(ranked.length).toBeGreaterThan(40);
-  for (const row of [...ranked, ...testing]) {
+  for (const row of ranked) {
     const guide = alternatives.find(({ slug }) => slug === row.slug);
     assert.isDefined(guide);
     const review = reviews.find(
@@ -463,18 +518,9 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       review && reviewReport(review).score,
     ].filter((entry) => entry !== undefined);
     expect(pages.length).toBeGreaterThan(0);
-    // oracle-change: MuseScore Studio’s file test can’t run until the Sibelius trial activates.
-    // oracle-change: An app on hold with a file count was tested, so it says “Not graded”.
-    const held =
-      row.id === "musescore"
-        ? "Can’t test yet"
-        : row.compatibility?.note
-          ? "Not graded"
-          : "Not tested";
-    const shown = testing.some(({ id }) => id === row.id)
-      ? held
-      : // oracle-change: Every score has a letter, finished or not.
-        letterGrade(row.score ?? 0) + " · " + display(row.score) + "/100";
+    // oracle-change: Every score has a letter, finished or not. No ranked app is on hold any more.
+    const shown =
+      letterGrade(row.score ?? 0) + " · " + display(row.score) + "/100";
     for (const page of pages)
       expect([
         row.app,
@@ -778,7 +824,6 @@ it("ranks every app on the grades it has, and our own only when they’re comple
     name: string,
     features: number | null,
     files: number | null,
-    own = false,
   ) => ({
     ...full,
     // oracle-change: Keep Development at 100 with a full year of evidence.
@@ -786,7 +831,6 @@ it("ranks every app on the grades it has, and our own only when they’re comple
     id: name,
     original: name,
     features,
-    own,
     compatibility:
       files === null ? undefined : { passed: files, total: 100, label: "" },
   });
@@ -795,52 +839,40 @@ it("ranks every app on the grades it has, and our own only when they’re comple
     entry("tied", 80, 60),
     entry("unfinished", 90, null),
     entry("unchecked", null, 100),
-    entry("ours", 100, null, true),
-    entry("ours, complete", 50, 50, true),
-    { ...entry("in test", 95, null), testing: true },
-    { ...entry("tested", 70, 40), testing: true },
+    { ...entry("nothing", null, null), app: "MaterialCraft" },
   ];
   const places = (...weights: Parameters<typeof rankApps>[1][]) =>
     rankApps(rows, ...weights).ranked.map(({ id, rank }) => [id, rank]);
   const result = rankApps(rows);
+  // oracle-change: One grade that counts is enough for a place, so “unchecked” ranks on its files and releases.
   expect(places()).toEqual([
-    ["unfinished", 1],
-    ["complete", 2],
-    ["tied", 2],
-    ["tested", 4],
-    ["ours, complete", 5],
+    ["unchecked", 1],
+    ["unfinished", 2],
+    ["complete", 3],
+    ["tied", 3],
   ]);
-  // A test in progress keeps an app out only until its Compatibility grade is in.
-  expect(result.testing.map(({ id }) => id)).toEqual(["in test"]);
   // 90 × 40 and 100 × 10, over the 50 those two grades weigh.
-  expect(result.ranked.at(0)).toMatchObject({
+  expect(result.ranked.at(1)).toMatchObject({
     // oracle-change: “score” is the number on show, finished or not.
     score: 92,
     complete: false,
     waiting: ["Compatibility"],
   });
-  expect(result.ranked.at(1)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
-  expect(result.ungraded).toHaveLength(1);
-  expect(result.own).toHaveLength(1);
+  expect(result.ranked.at(2)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
+  expect(result.ungraded).toEqual(["MaterialCraft"]);
   expect(rankingNote(result)).toBe(
     "When a grade that counts is missing, the overall score can still change.",
   );
-  expect(
-    unrankedNote({
-      ...result,
-      ungraded: ["A", "B"],
-      own: ["Agent-Native Clips", "Agent-Native Design"],
-    }),
-  ).toBe(
-    // oracle-change: Excluded categories do not hold back our apps.
-    "Not ranked yet: A and B. We haven’t checked enough of their features. We make Agent-Native Clips and Design, so we rank them only once every counted grade is in.",
+  // oracle-change: Only an app without any grade that counts has no place.
+  expect(unrankedNote({ ...result, ungraded: ["A", "B"] })).toBe(
+    "Not ranked yet: A and B don’t have a grade that counts toward the overall score yet.",
   );
+  expect(unrankedNote({ ...result, ungraded: [] })).toBeUndefined();
   // All the weight on a grade it doesn’t have leaves an app nothing to rank on.
   expect(places([0, 100, undefined, 0, undefined])).toEqual([
-    ["complete", 1],
-    ["tied", 1],
-    ["ours, complete", 3],
-    ["tested", 4],
+    ["unchecked", 1],
+    ["complete", 2],
+    ["tied", 2],
     ["unfinished", null],
   ]);
   // At the same score, a complete one is listed before one “so far”.
@@ -927,7 +959,7 @@ it("shows User feedback when only the original has that grade, and says why the 
   expect(column(ungraded, product("Compositor", null, "few"))).toBe(false);
 });
 
-it("shows ungraded user feedback once there are enough reports for a bar", () => {
+it("shows ungraded user feedback from the first reports on", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -952,8 +984,9 @@ it("shows ungraded user feedback once there are enough reports for a bar", () =>
     );
     return view.container.textContent;
   };
-  expect(feedback(9)).not.toContain("User feedback");
-  expect(feedback(10)).toContain("User feedbackNot tested");
+  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
+  expect(feedback(9)).toContain("User feedbackNot tested");
+  expect(feedback(9)).toContain("19 reports");
   expect(feedback(10)).toContain("20 reports");
 });
 

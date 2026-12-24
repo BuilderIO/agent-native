@@ -1437,6 +1437,9 @@ const frFR = {
     countedMany:
       "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
     reportsCount: "{{total}} signalements",
+    reportsCountOne: "{{total}} avis",
+    noReports:
+      "Nous n’avons trouvé aucun avis d’utilisateur à comptabiliser dans les forums publics que nous avons consultés.",
     fewReports: "Une note requiert {{reportsNeeded}} signalements.",
   },
   demoVideo: {
@@ -4383,7 +4386,6 @@ const frFR = {
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
-    waitingForFileGrade: "En attente d’une note de fichier",
     setsTheStandard: "Définit la norme",
     borderline: "limite",
     roundOmitted: "avec une manche omise",

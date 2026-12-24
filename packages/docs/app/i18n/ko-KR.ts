@@ -1373,6 +1373,8 @@ const koKR = {
     countedMany:
       "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
     reportsCount: "{{total}}개 신고",
+    reportsCountOne: "후기 {{total}}개",
+    noReports: "저희가 확인한 공개 포럼에서 집계할 수 있는 사용자 후기를 찾지 못했습니다.",
     fewReports: "등급을 받으려면 신고 {{reportsNeeded}}개가 필요합니다.",
   },
   demoVideo: {
@@ -4257,7 +4259,6 @@ const koKR = {
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
-    waitingForFileGrade: "파일 등급 대기 중",
     setsTheStandard: "표준을 제시함",
     borderline: "경계선상",
     roundOmitted: "한 회차를 제외함",

@@ -1414,6 +1414,9 @@ const ptBR = {
     countedMany:
       "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatórios",
+    reportsCountOne: "{{total}} relato",
+    noReports:
+      "Não encontramos relatos de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatórios.",
   },
   demoVideo: {
@@ -4335,7 +4338,6 @@ const ptBR = {
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
-    waitingForFileGrade: "Aguardando uma nota de arquivo",
     setsTheStandard: "Define o padrão",
     borderline: "limítrofe",
     roundOmitted: "com uma rodada omitida",

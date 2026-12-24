@@ -209,23 +209,19 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  // oracle-change: Markdown hides report totals below 20, just like the feedback panel.
+  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
   const reports = (count: number) =>
     feedbackMarkdown({
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  for (const n of [1, 2, 19]) {
-    // oracle-change: The text now names the 40 reports a grade needs. No other number may show.
-    expect(reports(n).replace("A grade needs 40 reports.", "")).not.toMatch(
-      /\d+ reports?/,
+  for (const n of [1, 2, 19, 20, 39])
+    expect(reports(n)).toBe(
+      `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
     );
-    expect(reports(n)).toContain("A grade needs 40 reports.");
-    expect(reports(n)).toContain("Not yet graded");
-  }
-  expect(reports(20)).toContain(" · 20 reports · ");
+  expect(reports(40)).toContain("A (100) · 40 reports · ");
   for (const { markdown } of pages)
-    expect(markdown).not.toMatch(/Scored reports · 1?\d\b/);
+    expect(markdown).not.toMatch(/Scored reports · 0\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -756,12 +752,11 @@ it("gives every English comparison a table and sourced questions that start clos
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
-      // oracle-change: User feedback shows with any app’s grade or 20 reports, the original included.
+      // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) =>
-            cells[3]?.value != null || (cells[3]?.count ?? 0) >= 20,
+          ({ cells }) => cells[3]?.value != null,
         ),
       ],
       ["Development", true],

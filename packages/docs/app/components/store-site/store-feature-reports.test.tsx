@@ -177,30 +177,30 @@ const totalFor = (name: string) =>
     .reduce((a, b) => a + b, 0) ?? 0;
 const products = Object.keys(pilotIds);
 // oracle-change: One bar and one count replace the three counts and per-source links.
-it.each(products.filter((name) => totalFor(name) >= 20))(
+it.each(products.filter((name) => totalFor(name) > 0))(
   "shows one bar and one count for %s",
   async (name) => {
     const { container: card } = await showFeedback(name);
     expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
       /^\d+ positive, \d+ mixed, \d+ negative$/,
     );
-    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    const total = totalFor(name);
+    expect(
+      within(card).getByText(total + (total === 1 ? " report" : " reports")),
+    ).toBeTruthy();
     for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
       expect(card.textContent).toContain(label);
   },
 );
-it.each(products.filter((name) => totalFor(name) < 20))(
+it.each(products.filter((name) => totalFor(name) === 0))(
   "shows no bar for %s",
   async (name) => {
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      // oracle-change: Below 20 reports we show neither a total nor a bar.
-      // oracle-change: The card says how many people’s reports we counted, and how many a grade needs.
+      // oracle-change: Steve approved this sentence for apps without any reports.
       within(card).getByText(
-        totalFor(name)
-          ? /^We’ve counted .+ A grade needs 40\.$/
-          : "A grade needs 40 reports.",
+        "We found no user reports we could count in the public forums we checked.",
       ),
     ).toBeTruthy();
   },
@@ -358,7 +358,7 @@ it("names phone app reviews for what they are and grades every app by one rule",
     // oracle-change: One rule for every app, so no reports means too few.
     gap: "few",
   });
-  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
   expect(feedbackSummary(none).plus).toBeUndefined();
 });

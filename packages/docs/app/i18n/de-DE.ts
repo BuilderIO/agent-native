@@ -1423,6 +1423,9 @@ const deDE = {
     countedMany:
       "Wir haben die Berichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Berichte",
+    reportsCountOne: "{{total}} Bericht",
+    noReports:
+      "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
     fewReports: "Eine Benotung braucht {{reportsNeeded}} Berichte.",
   },
   demoVideo: {
@@ -4360,7 +4363,6 @@ const deDE = {
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",
-    waitingForFileGrade: "Dateibewertung ausstehend",
     setsTheStandard: "Setzt den Standard",
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",

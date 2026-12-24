@@ -170,7 +170,6 @@ export function GradeTable({
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    inTest: t("grades.waitingForFileGrade"),
     setsTheStandard: t("grades.setsTheStandard"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),

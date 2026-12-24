@@ -168,7 +168,7 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
       rows={rows.map((row) =>
         kept.has(row.id) || !row.compatibility?.total
           ? row
-          : { ...row, compatibility: undefined, own: false, testing: false },
+          : { ...row, compatibility: undefined },
       )}
       notes={[]}
     >
@@ -236,50 +236,43 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   );
 });
 
-it("shows only the grades that count for an app on hold", () => {
-  // oracle-change: No app on hold has a feedback letter after the recount.
-  // Supply a score to prove it stays out of the ranking even when available.
-  const rows = benchmarkRows().map((row) =>
-    row.testing ? { ...row, feedback: 75 } : row,
+// oracle-change: These 20 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
+it("ranks the apps whose scores were on hold", () => {
+  const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
+  expect(ungraded).toEqual([]);
+  expect(ranked.map(({ app }) => app)).toEqual(
+    expect.arrayContaining([
+      "AFFiNE",
+      "Agent-Native Clips",
+      "Agent-Native Design",
+      "AppFlowy",
+      "ChartDB",
+      "EffectCraft",
+      "FilmCraft",
+      "GenOffice Docs",
+      "Kdenlive",
+      "LibreOffice Writer",
+      "MaterialCraft",
+      "Memos",
+      "MuseScore Studio",
+      "ONLYOFFICE Document Editor",
+      "Scribus",
+      "TextureCraft",
+      "VS Code (OSS)",
+      "WordCraft",
+      "Zettlr",
+      "drawDB",
+    ]),
   );
-  expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: Memos is on hold until its file check is finished.
-    // oracle-change: ChartDB and Scribus have a file count without a letter, so they’re on hold too.
-    17,
-  );
-  const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same apps, plus Memos, ChartDB and Scribus.
-  expect(testing.map(({ app }) => app).sort()).toEqual([
-    "AFFiNE",
-    "AppFlowy",
-    "ChartDB",
-    "EffectCraft",
-    "FilmCraft",
-    "GenOffice Docs",
-    "Kdenlive",
-    "LibreOffice Writer",
-    "MaterialCraft",
-    "Memos",
-    "MuseScore Studio",
-    "ONLYOFFICE Document Editor",
-    "Scribus",
-    "TextureCraft",
-    "WordCraft",
-    "Zettlr",
-    "drawDB",
-  ]);
-  for (const { values } of testing)
-    expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });
 
-it("shows a written Not graded file status without changing the overall hold", () => {
+it("shows a written Not graded file status beside the score", () => {
   const rows = benchmarkRows()
     .filter(({ app }) =>
       ["GridCraft", "FilmCraft", "MuseScore Studio"].includes(app),
     )
     .map((row) => ({
       ...row,
-      testing: row.app !== "FilmCraft",
       reasons:
         row.app === "MuseScore Studio"
           ? {}
@@ -307,12 +300,12 @@ it("shows a written Not graded file status without changing the overall hold", (
       ?.cells.item(column)?.textContent;
   expect(file("GridCraft")).toBe("Not graded");
   expect(file("FilmCraft")).toBe("Not graded");
-  expect(file("MuseScore Studio")).toBe("In progress");
-  expect(ranking(view).find(({ app }) => app === "GridCraft")).toEqual({
-    rank: "—",
-    app: "GridCraft",
-    score: "Waiting for a file grade",
-  });
+  // oracle-change: No app is on hold any more, so an untested one says so.
+  expect(file("MuseScore Studio")).toBe("Not tested");
+  for (const { rank, score } of ranking(view)) {
+    expect(rank).toMatch(/^\d+$/);
+    expect(score).toMatch(/^[A-D][\d.]+$/);
+  }
 });
 
 it("links to every guide, including comparisons outside the ranked sample", () => {
@@ -412,29 +405,9 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   const result = rankApps(rows.map(guideScore));
   expect(listed.map(({ app }) => app)).toEqual(
-    [...result.ranked, ...result.testing].map(({ app }) => app),
+    result.ranked.map(({ app }) => app),
   );
-  expect(listed.length + result.ungraded.length + result.own.length).toBe(
-    rows.length,
-  );
-  for (const { app } of result.testing) {
-    expect(listed.find((row) => row.app === app)).toEqual({
-      rank: "—",
-      app,
-      score: "Waiting for a file grade",
-    });
-    expect(chart(view)).not.toContain(app);
-    // Its feedback grade is held back, so no reader hears that it has none.
-    const link = view.getByRole("link", {
-      name: (name) => name.startsWith(app + " Compared with"),
-    });
-    const cells = link.closest("tr")?.querySelectorAll("th, td");
-    const feedback = view
-      .getAllByRole("columnheader")
-      .findIndex(({ textContent }) => textContent.includes("User feedback"));
-    expect(feedback).toBeGreaterThan(0);
-    expect(cells?.item(feedback).textContent).toBe("");
-  }
+  expect(listed.length + result.ungraded.length).toBe(rows.length);
   for (const name of result.ungraded) expect(text).toContain(name);
   // After the rank, a missing grade says why in words.
   for (const row of view.getAllByRole("row"))
@@ -479,10 +452,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
       // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
       view.getAllByText("Can’t test yet").length +
       view.queryAllByText("Not graded").length,
-    // oracle-change: An app on hold can show a count without a letter too.
-  ).toBe(
-    missing + result.testing.filter((row) => row.compatibility?.note).length,
-  );
+  ).toBe(missing);
   const one = rows.filter(({ id }) =>
     // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
     ["soundcraft", "solidcraft"].includes(id),
@@ -492,9 +462,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     "1 of the 2 ranked apps that need a file test doesn't have a grade for it yet. Its score could still change.",
   );
   single.unmount();
-  // Our own apps wait until every grade is in.
-  expect(result.ranked.filter((row) => row.own && !row.complete)).toEqual([]);
-  expect(text).toContain("We make Agent-Native Clips and Design, so we rank");
+  // oracle-change: Our own apps follow the same rule as the others.
+  expect(listed.map(({ app }) => app)).toEqual(
+    expect.arrayContaining(["Agent-Native Clips", "Agent-Native Design"]),
+  );
   // Two more aren’t ranked at all, and the page says why.
   expect(rows.map(({ id }) => id)).not.toContain("open-webui");
   expect(text).toContain("its license restricts rebranding");

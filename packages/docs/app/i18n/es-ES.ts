@@ -1421,6 +1421,9 @@ const esES = {
     countedMany:
       "Hemos contado los informes de {{count}} personas. Una calificación necesita {{reportsNeeded}}.",
     reportsCount: "{{total}} informes",
+    reportsCountOne: "{{total}} informe",
+    noReports:
+      "No encontramos informes de usuarios que pudiéramos contar en los foros públicos que revisamos.",
     fewReports: "Una nota necesita {{reportsNeeded}} informes.",
   },
   demoVideo: {
@@ -4353,7 +4356,6 @@ const esES = {
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
-    waitingForFileGrade: "A la espera de una nota de archivos",
     setsTheStandard: "Marca el estándar",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",

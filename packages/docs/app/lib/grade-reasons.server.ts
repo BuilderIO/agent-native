@@ -560,11 +560,6 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
         status: "Can't test yet",
       },
-      Overall: {
-        sentence:
-          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
-        status: "Can't test yet",
-      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2434,11 +2429,6 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
         status: "Can't test yet",
       },
-      Overall: {
-        sentence:
-          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
-        status: "Can't test yet",
-      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2698,11 +2688,6 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "VS Code (OSS) has no overall grade yet because its features grade is missing.",
         status: "Can't test yet",
       },
       Compatibility: {

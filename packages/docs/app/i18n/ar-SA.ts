@@ -1364,6 +1364,9 @@ const arSA = {
     countedMany:
       "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
     reportsCount: "{{total}} تقارير",
+    reportsCountOne: "رأي واحد",
+    noReports:
+      "لم نجد أي آراء للمستخدمين يمكننا احتسابها في المنتديات العامة التي راجعناها.",
     fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تقارير.",
   },
   demoVideo: {
@@ -4241,7 +4244,6 @@ const arSA = {
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",
-    waitingForFileGrade: "بانتظار درجة الملف",
     setsTheStandard: "يضع المعيار",
     borderline: "حدّي",
     roundOmitted: "مع حذف جولة واحدة",

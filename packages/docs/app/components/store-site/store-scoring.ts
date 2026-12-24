@@ -1,9 +1,6 @@
 import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
-import {
-  minimumVisibleReports,
-  type FeedbackGap,
-} from "./store-community-data";
+import type { FeedbackGap } from "./store-community-data";
 import {
   development,
   releaseGradeNotes,
@@ -267,10 +264,6 @@ export const rankingFields = ({
   benchmarkFields.filter(
     (field, i) =>
       !notCounted.includes(field) ||
-      ranked.some(
-        ({ feedbackCount = 0 }) =>
-          field === "User feedback" && feedbackCount >= minimumVisibleReports,
-      ) ||
       ranked.filter(({ values }) => values[i] != null).length >=
         (field === "Performance" ? speedColumnMinimum : 1),
   );
@@ -609,11 +602,8 @@ const everyGrade = (product: ProductGrades): GradeValue[] => [
   ...product.cells,
 ];
 
-/** A letter, or enough reports to read without one. */
-const hasResult = (cell?: {
-  value?: GradeValue["value"];
-  count?: GradeValue["count"];
-}) => cell?.value != null || (cell?.count ?? 0) >= minimumVisibleReports;
+const hasGrade = (cell?: { value?: GradeValue["value"] }) =>
+  cell?.value != null;
 
 /** Name the affected apps within each grade, then share the sentence across grades. */
 function bySentence(
@@ -780,11 +770,11 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     }));
     const graded = items.some(
       (item) =>
-        hasResult(item) && (!item.original || withOriginal.includes(label)),
+        hasGrade(item) && (!item.original || withOriginal.includes(label)),
     );
     const applies = items.some((item) => item.applies !== false);
     const shown = applies && (graded || alwaysShown.includes(label));
-    const some = items.some(hasResult);
+    const some = items.some(hasGrade);
     return {
       label,
       shown,
