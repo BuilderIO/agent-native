@@ -263,15 +263,14 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
           alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
-          caption: "drawDB lists every table beside the diagram.",
+          caption: "The database is made up.",
           width: 2880,
           height: 1800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
           alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
-          caption:
-            "You can also type your tables in drawDB. The text and the diagram show the same design.",
+          caption: "The database is made up.",
           width: 2880,
           height: 1800,
         },

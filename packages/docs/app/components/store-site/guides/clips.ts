@@ -25,7 +25,7 @@ export const squooshColors: StudyClip = {
   height: 800,
   alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
   caption:
-    "The right side is cut to eight colors, so the difference is easy to see.",
+    "We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
 };
 
 export const wordcraftReport: StudyClip = {
