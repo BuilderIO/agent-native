@@ -43,7 +43,8 @@ async function editor(t, files) {
   const tree = async () => (await git(["write-tree"])).trim();
   await git(["init", "-q"]);
   const base = await save(files);
-  const conflict = ({ message, cause }) => new Error(message, { cause });
+  const conflict = ({ message, cause, unclearPlace }) =>
+    Object.assign(new Error(message, { cause }), { unclearPlace });
   const blocked = (kind, options) => new Error(`blocked: ${kind}`, options);
   const { composeEditorChange } = createModComposer({
     reviewedBlock: blocked,
@@ -258,10 +259,11 @@ for (const composed of [true, false])
         it(`Nothing changes on ${operation} with ${name}`, async (t) => {
           const { edit, read, change, installed } = await setUp(t);
           const state = await edit(installed, { "a.ts": text });
-          await assert.rejects(
-            change(state, operation),
-            /It's unclear which lines Zoom added.*so nothing was changed\. Ask in a chat/,
-          );
+          await assert.rejects(change(state, operation), {
+            message:
+              /It's unclear which lines Zoom added.*so nothing was changed\. Ask in a chat/,
+            unclearPlace: true,
+          });
           assert.equal(await read(state), text);
         });
 

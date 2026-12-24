@@ -51,7 +51,13 @@ export function createTransaction(errors: {
       | "no-change",
     options?: ErrorOptions,
   ): Error;
-  conflict(fields: { modId: string; message: string; cause: unknown }): Error;
+  conflict(fields: {
+    modId: string;
+    message: string;
+    cause: unknown;
+    /** The place isn't certain. An agent must not retry this on its own. */
+    unclearPlace?: boolean;
+  }): Error;
   changed(fields: { message: string; cause: unknown }): Error;
   failure(
     kind: "irreversible" | "draft-changed",
@@ -179,6 +185,7 @@ export function createTransaction(errors: {
               modId: id,
               message: unclearPlace(name, removing ? "remove" : "update"),
               cause: undefined,
+              unclearPlace: true,
             });
           await repo.indexed(["read-tree", present]);
         }
