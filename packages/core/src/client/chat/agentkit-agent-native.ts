@@ -1047,6 +1047,21 @@ function durableReplyRunsByTurn(
   return result;
 }
 
+/** The runs a completed durable reply folded in before its own run finished it. */
+function carriedOnDurableRunIds(
+  messages: AgentMessage[],
+  completedRunIds: Set<string>,
+): Set<string> {
+  return new Set(
+    messages.flatMap((message) => {
+      const finalRunId = asRecord(message.metadata)?.runId;
+      return typeof finalRunId === "string" && completedRunIds.has(finalRunId)
+        ? durableRunIds(message).filter((runId) => runId !== finalRunId)
+        : [];
+    }),
+  );
+}
+
 /** A durable reply's terminal run plus every continuation run folded into it. */
 function durableRunIds(message: AgentMessage): string[] {
   const metadata = asRecord(message.metadata);
@@ -3949,31 +3964,52 @@ export function createAgentNativeAgentKitTransport(
         : undefined;
     const submittedTurns = durableSubmittedTurns(durableMessages);
     const replyRunsByTurn = durableReplyRunsByTurn(durableMessages);
+    const carriedOnRunIds = carriedOnDurableRunIds(
+      durableMessages,
+      completedRunIds,
+    );
     const discoveredTurnId =
       typeof activeStatus.turnId === "string" ? activeStatus.turnId : undefined;
     // The stale-run reaper hands an interrupted turn to a successor run, which
     // then owns the turn's outcome: the server reports it, or it completed a
     // reply. A successor that failed or was stopped leaves the failure showing.
+    // A run that carried out an approved action has no prompt of its own, so
+    // only the turn's saved reply ties it to the turn.
     const carriedOnByNewerRun = (runId: string) => {
+      if (runId === discoveredRun?.id) return false;
+      if (carriedOnRunIds.has(runId)) return true;
       const turnId = submittedTurns.get(runId);
+      if (
+        discoveredRun &&
+        discoveredTurnId !== undefined &&
+        (discoveredTurnId === turnId ||
+          replyRunsByTurn.get(discoveredTurnId)?.has(runId))
+      ) {
+        return true;
+      }
       if (!turnId) return false;
-      if (discoveredRun && discoveredTurnId === turnId) return true;
       return [...(replyRunsByTurn.get(turnId) ?? [])].some(
         (id) => id !== runId && completedRunIds.has(id),
       );
     };
+    const completeCarriedOnRun = (run: AgentRunSnapshot): AgentRunSnapshot => {
+      if (
+        !(
+          ["queued", "running"].includes(run.status) ||
+          (run.status === "failed" &&
+            runOutcomeForCode(run.error?.code) === "interrupted")
+        ) ||
+        !carriedOnByNewerRun(run.id)
+      ) {
+        return run;
+      }
+      const { error: _error, ...attempt } = run;
+      return { ...attempt, status: "completed" };
+    };
     const runs = runsWithAssistantHistory
       .filter((entry) => entry.id !== discoveredRun?.id)
+      .map(completeCarriedOnRun)
       .map((run) => {
-        if (
-          (["queued", "running"].includes(run.status) ||
-            (run.status === "failed" &&
-              runOutcomeForCode(run.error?.code) === "interrupted")) &&
-          carriedOnByNewerRun(run.id)
-        ) {
-          const { error: _error, ...attempt } = run;
-          return { ...attempt, status: "completed" as const };
-        }
         if (
           activeRun === null &&
           run.status === "running" &&
@@ -4033,7 +4069,10 @@ export function createAgentNativeAgentKitTransport(
         stored.runLifecycles,
         discoveredRun ?? undefined,
       ) ?? runs
-    ).map((run) => {
+    ).map((entry) => {
+      // The server's record of an interrupted run does not say that a newer
+      // run finished its turn.
+      const run = completeCarriedOnRun(entry);
       const failure = durableFailures.get(run.id);
       if (run.status !== "failed" || !failure) return run;
       renderedDurableFailures.set(run.id, failure);

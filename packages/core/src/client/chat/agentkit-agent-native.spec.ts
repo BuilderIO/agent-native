@@ -7022,6 +7022,94 @@ describe("createAgentNativeAgentKitTransport", () => {
     },
   );
 
+  // Approving an action starts run-approved, which has no prompt of its own.
+  // It hands the rest of the turn to run-final.
+  it.each([
+    {
+      label: "finished the turn",
+      status: { type: "complete", reason: "stop" },
+      approvedRun: { status: "completed" },
+    },
+    {
+      label: "failed",
+      status: { type: "incomplete", reason: "error" },
+      approvedRun: { status: "failed", error: { code: "stream_ended" } },
+    },
+  ])(
+    "reports an approved action's run by its turn when the run after it $label",
+    async ({ status, approvedRun }) => {
+      const threadId = "thread-approved-action";
+      const lifecycle = {
+        startedAt: 1000,
+        completedAt: 2000,
+        errorCode: null,
+        abortReason: null,
+      };
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          if (String(input).includes("/runs/active")) {
+            return json({ active: false, status: "idle" });
+          }
+          return json({
+            id: threadId,
+            runLifecycles: {
+              queriedRunIds: ["run-approved"],
+              runs: [
+                {
+                  ...lifecycle,
+                  id: "run-approved",
+                  status: "truncated",
+                  terminalReason: "stream_ended",
+                },
+              ],
+            },
+            threadData: JSON.stringify({
+              messages: [
+                {
+                  message: {
+                    id: "server-reply",
+                    role: "assistant",
+                    status,
+                    content: [{ type: "text", text: "Saved." }],
+                    metadata: {
+                      runId: "run-final",
+                      custom: {
+                        turnId: "turn-1",
+                        foldedRunIds: [
+                          "run-asked",
+                          "run-approved",
+                          "run-final",
+                        ],
+                      },
+                    },
+                  },
+                },
+              ],
+              agentKit: {
+                messages: [],
+                runs: [
+                  {
+                    id: "run-approved",
+                    threadId,
+                    status: "running",
+                    lastSequence: 0,
+                  },
+                ],
+              },
+            }),
+          });
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+
+      const run = snapshot?.runs?.find((entry) => entry.id === "run-approved");
+      expect(run).toMatchObject(approvedRun);
+      expect(run?.error?.code).toBe(approvedRun.error?.code);
+      await transport.dispose();
+    },
+  );
+
   it("shows a recovered turn's reply once after the open page followed the successor", async () => {
     const transport = createAgentNativeAgentKitTransport({
       fetch: vi.fn(async (input: string | URL | Request) =>
