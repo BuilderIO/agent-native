@@ -51,7 +51,14 @@ const env = (path = process.env.README_PATH!) => ({
   LANG: "en_US.UTF-8",
   SHELL: "/bin/zsh",
   PATH: path,
-  AGENT_NATIVE_MODS_CATALOG: resolve("packages/docs/public/mods/index.json"),
+  // The public run uses npm and the public list, like everyone.
+  ...(process.env.PUBLIC
+    ? {}
+    : {
+        AGENT_NATIVE_MODS_CATALOG: resolve(
+          "packages/docs/public/mods/index.json",
+        ),
+      }),
 });
 const type = (line: string, path?: string) => {
   const start = Date.now();
@@ -100,7 +107,9 @@ const profile = join(root, ".git/agent-native/zed");
 const copies = () =>
   run(home, "/bin/ps", "-axww", "-o", "pid=,command=")
     .split("\n")
-    .filter((l) => l.includes(profile + "/built/") && !l.includes("--crash-handler"))
+    .filter(
+      (l) => l.includes(profile + "/built/") && !l.includes("--crash-handler"),
+    )
     .map((l) => Number.parseInt(l));
 const saved = join(tmp, "opened.json");
 const open = (line: string) => {
@@ -135,16 +144,18 @@ const phases: Record<string, () => void> = {
       writeFileSync(file, personalText);
     }
     // The website doesn't list the mod yet, so its two files wait where an-mod keeps downloads.
-    const index = JSON.parse(
-      readFileSync(env().AGENT_NATIVE_MODS_CATALOG, "utf8"),
-    );
-    const { source } = index.mods.find(
-      (m: { id: string }) => m.id === "zed-test-screenshot",
-    );
-    const objects = join(home, ".agent-native/mods/objects");
-    mkdirSync(objects, { recursive: true });
-    cpSync(join(folder, "mod.json"), join(objects, source.manifest));
-    cpSync(join(folder, "changes.patch"), join(objects, source.patch));
+    if (!process.env.PUBLIC) {
+      const index = JSON.parse(
+        readFileSync("packages/docs/public/mods/index.json", "utf8"),
+      );
+      const { source } = index.mods.find(
+        (m: { id: string }) => m.id === "zed-test-screenshot",
+      );
+      const objects = join(home, ".agent-native/mods/objects");
+      mkdirSync(objects, { recursive: true });
+      cpSync(join(folder, "mod.json"), join(objects, source.manifest));
+      cpSync(join(folder, "changes.patch"), join(objects, source.patch));
+    }
     note({
       commit: process.env.GITHUB_SHA,
       keychainBefore: keychain(),
@@ -488,6 +499,17 @@ const phases: Record<string, () => void> = {
     );
     assert.equal(run(root, "git", "status", "--porcelain"), "");
     note({ removed: true, sourceEqualToZed: true });
+  },
+  rebuild() {
+    const before = JSON.parse(readFileSync(saved, "utf8")) as Opened;
+    const app = open(command(/open zed$/));
+    assert.notEqual(app.launch[0], before.launch[0]);
+    assert(
+      !existsSync(join(app.cwd, "crates/editor/src/runnables/screenshot.rs")),
+    );
+    ui("rebuild", "front", "wait 6000", "shot @30-without-mod.png", "quit");
+    assert.deepEqual(copies(), []);
+    note({ rebuildSeconds: app.seconds, folderAfterRebuildMB: size(root) });
   },
 };
 phases[phase]!();
