@@ -1,5 +1,5 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -16,10 +16,13 @@ export function InterfaceGallery({
   slides,
   name,
   hero = Boolean(name),
+  side = false,
 }: {
   name?: string;
   /** The gallery opens the page, so its first picture loads at once. */
   hero?: boolean;
+  /** Puts larger previews beside the picture when a 960px one leaves room for them. */
+  side?: boolean;
   slides: {
     src: string;
     alt: string;
@@ -40,8 +43,19 @@ export function InterfaceGallery({
   const credited = clip?.src.split("?")[0] ?? slide.src;
   const attribution = pictureCredit(credited);
   const { width, height, border } = pictureFrame(slide);
-  return (
-    <figure className="m-0 min-w-0">
+  // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
+  const previewWidth = Math.floor(
+    ((600 - 12 * (slides.length - 1)) / slides.length) * 1.6,
+  );
+  const figure = (
+    <figure
+      className={
+        "m-0 min-w-0" +
+        (side
+          ? " max-w-[960px] @min-[1160px]:grid @min-[1160px]:max-w-none @min-[1160px]:grid-cols-[960px_minmax(0,1fr)] @min-[1160px]:grid-rows-[auto_1fr] @min-[1160px]:gap-x-6"
+          : "")
+      }
+    >
       {clip ? (
         <div className="rounded-xl">
           <StoreVideo
@@ -72,7 +86,19 @@ export function InterfaceGallery({
         </a>
       )}
       {slides.length > 1 && (
-        <div className="mt-3 flex gap-2">
+        <div
+          style={
+            side
+              ? ({ "--preview": `${previewWidth}px` } as CSSProperties)
+              : undefined
+          }
+          className={
+            "mt-3 flex gap-2" +
+            (side
+              ? " flex-wrap @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
+              : "")
+          }
+        >
           {slides.map((item, i) => (
             <button
               key={item.src}
@@ -81,7 +107,10 @@ export function InterfaceGallery({
               aria-pressed={selected === i}
               onClick={() => setSelected(i)}
               className={
-                "min-w-0 cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
+                (side
+                  ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
+                  : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
+                "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
                 (item.clip ? " relative" : "")
               }
             >
@@ -90,7 +119,12 @@ export function InterfaceGallery({
                 alt=""
                 hero={false}
                 referrerPolicy="no-referrer"
-                className="aspect-[5/3] w-16 max-w-full rounded-md object-contain"
+                className={
+                  "max-w-full rounded-md object-contain " +
+                  (side
+                    ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
+                    : "aspect-[5/3] w-16")
+                }
               />
               {item.clip && (
                 <span className="absolute inset-0 grid place-items-center">
@@ -139,4 +173,5 @@ export function InterfaceGallery({
       </figcaption>
     </figure>
   );
+  return side ? <div className="@container">{figure}</div> : figure;
 }

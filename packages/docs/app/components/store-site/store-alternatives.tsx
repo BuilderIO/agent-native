@@ -38,6 +38,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
+  listingCopies,
   appGroups,
   canPromote,
   groupForApp,
@@ -907,7 +908,13 @@ export function guideScreens(
       continue;
     }
     const shot = appScreenshots(app).at(0);
-    if (shot && !slides.some((item) => item.src === shot.src)) {
+    const copy = listingCopies[app.id];
+    if (
+      shot &&
+      !slides.some(
+        ({ src }) => src === shot.src || (copy && src.endsWith("/" + copy)),
+      )
+    ) {
       const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
