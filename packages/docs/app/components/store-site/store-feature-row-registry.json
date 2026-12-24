@@ -4784,6 +4784,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "Traducción de documentos"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Abrir y guardar archivos de Word"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "Imprimir un documento"
       }
     },
     "photoshop": {
@@ -9750,6 +9758,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "Traduction de document"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Ouvrir et enregistrer les fichiers Word"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "Imprimer un document"
       }
     },
     "photoshop": {
@@ -14712,6 +14728,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "Dokumentübersetzung"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Word-Dateien öffnen und speichern"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "Dokument drucken"
       }
     },
     "photoshop": {
@@ -19614,6 +19638,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "Tradução de documentos"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Abrir e salvar arquivos do Word"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "Imprimir um documento"
       }
     },
     "photoshop": {
@@ -24576,6 +24608,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "文档翻译"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "打开和保存 Word 文件"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "打印文档"
       }
     },
     "photoshop": {
@@ -29458,6 +29498,14 @@
       "tracker:Translate a document": {
         "english": "Translate a document",
         "name": "翻譯文件"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "開啟與儲存 Word 檔案"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "列印文件"
       }
     },
     "photoshop": {
@@ -34360,6 +34408,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "ドキュメントの翻訳"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Wordファイルの読み込みと保存"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "ドキュメントの印刷"
       }
     },
     "photoshop": {
@@ -39266,6 +39322,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "문서 번역"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Word 파일 열기 및 저장"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "문서 인쇄"
       }
     },
     "photoshop": {
@@ -44232,6 +44296,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "दस्तावेज़ अनुवाद"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "Word फ़ाइलें खोलें और सहेजें"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "दस्तावेज़ प्रिंट करें"
       }
     },
     "photoshop": {
@@ -49194,6 +49266,14 @@
       "tracker:Document translation": {
         "english": "Document translation",
         "name": "ترجمة المستندات"
+      },
+      "word-files": {
+        "english": "Open and save Word files",
+        "name": "فتح وحفظ ملفات Word"
+      },
+      "print": {
+        "english": "Print a document",
+        "name": "طباعة مستند"
       }
     },
     "photoshop": {
