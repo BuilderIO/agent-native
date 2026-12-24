@@ -18,7 +18,9 @@ it("says what each Store app does when its usual title is only its name", () => 
       .filter((path) => path.startsWith("/apps/store/"))
       .sort(),
   ).toEqual(nameOnly.map(({ path }) => path).sort());
-  for (const { name, path } of nameOnly) {
-    expect(searchTitles[path]?.startsWith(name + " - "), path).toBe(true);
-  }
+  expect(
+    nameOnly.filter(
+      ({ name, path }) => !searchTitles[path]?.startsWith(name + " - "),
+    ),
+  ).toEqual([]);
 });
