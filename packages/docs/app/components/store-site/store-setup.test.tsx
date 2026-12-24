@@ -43,6 +43,16 @@ afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
 });
+it.each([
+  ["app", "lightcraft"],
+  ["mod", "lightcraft-darkroom"],
+] as const)("says why Get is paused on the %s page", (type, id) => {
+  show("Macintosh; Intel Mac OS X", id, type);
+  expect(
+    screen.getByText("Get is paused while we fix a crash with RAW photos."),
+  ).toBeTruthy();
+  expect(screen.queryByRole("link")).toBeNull();
+});
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
   const fetch = vi.fn(async () => Response.json(release));

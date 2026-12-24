@@ -1096,6 +1096,8 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    getPaused:
+      "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",

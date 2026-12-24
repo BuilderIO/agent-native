@@ -1079,6 +1079,7 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    getPaused: "Get is paused while we fix a crash with RAW photos.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
