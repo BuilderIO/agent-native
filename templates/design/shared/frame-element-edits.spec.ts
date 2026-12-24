@@ -9,6 +9,15 @@ describe("changedFrameTargets", () => {
     expect(changedFrameTargets(before, after)).toEqual(["|content"]);
   });
 
+  it("counts whitespace inside pre but not formatting between elements", () => {
+    expect(changedFrameTargets("<pre>a  b</pre>", "<pre>a b</pre>")).toEqual([
+      "|content",
+    ]);
+    expect(
+      changedFrameTargets("<p>a</p><p>b</p>", "<p>a</p>\n  <p>b</p>"),
+    ).toEqual([]);
+  });
+
   it("lists the edited element and style rule but not an untouched sibling", () => {
     const before =
       '<style>.a{color:red}</style><p data-agent-native-node-id="a">Hi</p><p data-agent-native-node-id="b">Yo</p>';

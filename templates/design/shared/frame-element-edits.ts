@@ -66,7 +66,13 @@ function stripNodeIds(html: string): string {
 }
 
 function normalized(tree: Tree.DocumentFragment): string {
-  return stripNodeIds(serialize(tree)).replace(/\s+/g, " ");
+  // Odd parts are pre/textarea blocks, where whitespace is content.
+  return stripNodeIds(serialize(tree))
+    .split(/(<(?:pre|textarea)\b[\s\S]*?<\/(?:pre|textarea)>)/)
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/>\s+</g, "><").replace(/\s+/g, " "),
+    )
+    .join("");
 }
 
 /** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
