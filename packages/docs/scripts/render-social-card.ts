@@ -144,7 +144,6 @@ export async function renderCard(
   const top = Math.max(116, (630 - height) / 2);
   if (top + height > 630) throw new Error("Text overflows card");
   const y = top + (icon ? 102 : 0);
-  const glow = card.glow ?? "#998cff";
   const layers: OverlayOptions[] = [];
   if (icon) {
     const { data, info } = await fitPicture(icon, 72, 72);
@@ -187,9 +186,8 @@ export async function renderCard(
     });
   }
   const background = svg(`<defs>
- <radialGradient id="glow"><stop stop-color="${glow}" stop-opacity=".42"/><stop offset=".55" stop-color="${glow}" stop-opacity=".14"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
- </defs><rect width="1200" height="630" fill="#0A0A0A"/><ellipse cx="960" cy="300" rx="640" ry="470" fill="url(#glow)"/>
+ </defs><rect width="1200" height="630" fill="#0A0A0A"/>
  <g transform="translate(56 52) scale(1.12)">${logo}</g>
  ${title.draw(y)}${subtitle?.draw(y + title.height + 26) ?? ""}${shadows}`).render();
   return sharp(background.pixels, {
