@@ -2,7 +2,14 @@
 import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { fireEvent, render, cleanup, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  fireEvent,
+  render as testingRender,
+  cleanup,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { it, expect, afterEach, vi } from "vitest";
 
 import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
@@ -10,6 +17,7 @@ import readable from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { docsI18nCatalog } from "../../i18n";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -17,6 +25,14 @@ import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 afterEach(cleanup);
 it.each(["vs-code", "miro"])(

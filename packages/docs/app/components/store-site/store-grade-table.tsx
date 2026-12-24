@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 
@@ -12,7 +13,7 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade, gradeColors } from "./store-grade";
+import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { GuideQuestion } from "./store-question-columns";
@@ -24,23 +25,36 @@ import {
   originalValues,
   overallValue,
   pendingText,
+  type GradeTextCopy,
   type GradeValue,
   type OriginalScores,
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
 
-const copy = {
-  app: "App",
-  table: "Grades for each app",
-  about: "About these grades",
-  method: "How we grade",
-  columns: [...gradeColumns, "Price", "Customization"],
-  levels: {
-    source: "Full source",
-    extensions: "Extensions",
-    settings: "Settings",
-  } as Record<string, string>,
+const columnKeys = [...gradeColumns, "Price", "Customization"];
+export const columnTextKeys: Record<string, string> = {
+  Overall: "col.overall",
+  Features: "col.features",
+  Compatibility: "col.compatibility",
+  Performance: "col.performance",
+  "User feedback": "col.userFeedback",
+  Development: "col.development",
+  Price: "grades.price",
+  Customization: "grades.customization",
+};
+const statusTextKeys: Record<string, string> = {
+  "Not tested": "status.notTested",
+  "Not graded": "status.notGraded",
+  "Can't test yet": "status.cantTestYet",
+  "Can’t test yet": "status.cantTestYet",
+  "Doesn't apply": "status.doesNotApply",
+  "Doesn’t apply": "status.doesNotApply",
+  "Too few reports": "status.tooFewReports",
+  New: "status.new",
+  "No dated releases": "status.noDatedReleases",
+  "No public record": "status.couldntCheck",
+  "No longer available": "status.noLongerAvailable",
 };
 
 type GradePanels = ReturnType<typeof gradePanels>;
@@ -128,6 +142,13 @@ function filesAnchor({ slug }: RankingRows[number]) {
   return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
+const deadOnTranslatedPages = new Set([
+  "matrix",
+  "performance",
+  "development",
+  "extension-catalog",
+  "file-compatibility",
+]);
 const cell =
   "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain =
@@ -141,6 +162,24 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
+  const textCopy: GradeTextCopy = {
+    notGraded: t("status.notGraded"),
+    notYetGraded: t("grades.notYetGraded"),
+    discontinued: t("grades.noLongerAvailable"),
+    doesNotApply: t("grades.doesNotApply"),
+    inTest: t("grades.waitingForFileGrade"),
+    setsTheStandard: t("grades.setsTheStandard"),
+    borderline: t("grades.borderline"),
+    roundOmitted: t("grades.roundOmitted"),
+    rangeJoiner: t("grades.rangeTo"),
+    statusLabel: (status) =>
+      statusTextKeys[status]
+        ? t(statusTextKeys[status])
+        : gradeStatusLabel(status),
+  };
   const { shown, files, details, note, reasons } = gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
@@ -152,12 +191,13 @@ export function GradeTable({
       </p>
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
-  const labels = copy.columns.filter((_, i) => shown[i] ?? true);
+  const labels = columnKeys.filter((_, i) => shown[i] ?? true);
+  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
   return (
     <div>
       <div
         role="region"
-        aria-label={copy.table}
+        aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
@@ -169,7 +209,10 @@ export function GradeTable({
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[copy.app, ...labels].map((label, i) => (
+              {[
+                t("grades.app"),
+                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
+              ].map((label, i) => (
                 <th
                   key={label}
                   scope="col"
@@ -192,13 +235,22 @@ export function GradeTable({
                 product={product}
                 shown={shown}
                 panels={panels?.(product)}
+                english={english}
+                textCopy={textCopy}
+                methodLabel={t("grades.howWeGrade")}
+                levelLabels={{
+                  source: t("grades.levelFullSource"),
+                  extensions: t("grades.levelExtensions"),
+                  settings: t("grades.levelSettings"),
+                }}
+                columnLabels={columnLabels}
               />
             ))}
           </tbody>
         </table>
       </div>
-      {about && (
-        <GuideQuestion question={copy.about}>
+      {english && about && (
+        <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
             {lines(details)}
             {files.map((text) => (
@@ -260,10 +312,20 @@ function Row({
   product,
   shown,
   panels,
+  english,
+  textCopy,
+  methodLabel,
+  levelLabels,
+  columnLabels,
 }: {
   product: GradedProduct;
   shown: boolean[];
   panels?: GradePanels | undefined;
+  english: boolean;
+  textCopy: GradeTextCopy;
+  methodLabel: string;
+  levelLabels: Record<string, string>;
+  columnLabels: string[];
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
@@ -277,7 +339,7 @@ function Row({
       price && priceGrade(price.label),
     ],
     [
-      custom && copy.levels[custom],
+      custom && levelLabels[custom],
       "#customization",
       custom && customizationGrades[custom],
     ],
@@ -310,18 +372,19 @@ function Row({
           const { value, href, soFar } = item;
           // This A has no number, and an unfinished score can change, so both
           // always come with their reason.
-          const reason =
-            item.standard ??
-            (soFar && pending ? pendingText(pending, name) : undefined);
+          const reason = english
+            ? (item.standard ??
+              (soFar && pending ? pendingText(pending, name) : undefined))
+            : undefined;
           // A borderline score’s range is under the table.
-          const text = gradeText({ ...item, range: undefined });
-          const column = copy.columns[i] ?? "";
+          const text = gradeText({ ...item, range: undefined }, textCopy);
+          const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
               label: column,
               href: "#" + href,
-              go: copy.method,
+              go: methodLabel,
               panel: (
                 <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                   {reason}
@@ -336,7 +399,7 @@ function Row({
             );
           return (
             <td
-              key={copy.columns[i]}
+              key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
               {panel ? (
@@ -354,11 +417,15 @@ function Row({
                 >
                   {text}
                 </span>
+              ) : !english &&
+                !item.performanceHref &&
+                deadOnTranslatedPages.has(href) ? (
+                <span className={cell}>{grade}</span>
               ) : (
                 <a
                   href={item.performanceHref ?? "#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text].join(" · ")}
+                  aria-label={[name, columnLabels[i], text].join(" · ")}
                 >
                   {grade}
                 </a>
@@ -367,25 +434,27 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target, grade]) => (
-        <td key={target} className={"p-0" + above + line}>
-          {text && (
-            <a
-              href={target}
-              className={
-                cell +
-                " " +
-                (grade
-                  ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
-                    gradeColors[grade]
-                  : plain)
-              }
-            >
-              {text}
-            </a>
-          )}
-        </td>
-      ))}
+      {extras.map(([text, target, grade]) => {
+        const cls =
+          cell +
+          " " +
+          (grade
+            ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+              gradeColors[grade]
+            : plain);
+        return (
+          <td key={target} className={"p-0" + above + line}>
+            {text &&
+              (!english && target === "#customization" ? (
+                <span className={cls}>{text}</span>
+              ) : (
+                <a href={target} className={cls}>
+                  {text}
+                </a>
+              ))}
+          </td>
+        );
+      })}
     </tr>
   );
 }

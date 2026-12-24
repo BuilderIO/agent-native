@@ -74,6 +74,7 @@ import { Grade } from "./store-grade";
 import { PreviewGrades } from "./store-grade-preview";
 import {
   appGrades,
+  columnTextKeys,
   GradeTable,
   originalGrades,
   type GradedProduct,
@@ -943,6 +944,7 @@ function Grades({
   product: GradedProduct;
   shown: boolean[];
 }) {
+  const t = useT();
   const grades = [0, 4, 2].flatMap((i) =>
     shown[i + 1] && product.cells[i]?.value != null
       ? [[gradeColumns[i + 1], product.cells[i].value] as const]
@@ -953,7 +955,9 @@ function Grades({
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
       {grades.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
-          <dt className="text-[var(--b-text-secondary)]">{label}</dt>
+          <dt className="text-[var(--b-text-secondary)]">
+            {t(columnTextKeys[label] ?? label)}
+          </dt>
           <dd className="m-0">
             <Grade value={value} />
           </dd>
@@ -1046,11 +1050,9 @@ function AppSections({
     })),
     ...originalSection(guide, page, screens),
   ];
-  const firstFeedback =
-    english &&
-    products.find(({ name }) =>
-      feedbackFor(page.fieldwork, name, displayName(name)),
-    )?.name;
+  const firstFeedback = products.find(({ name }) =>
+    feedbackFor(page.fieldwork, name, displayName(name)),
+  )?.name;
   const overview = words?.overview ?? decision?.overview;
   const { trial, additionalTrials = [] } = page.fieldwork ?? {};
   const trials = [...(trial ? [trial] : []), ...additionalTrials];
@@ -1173,9 +1175,7 @@ function AppSections({
             )}
           </>
         );
-        const gradeRow = english && graded && (
-          <Grades product={graded} shown={shown} />
-        );
+        const gradeRow = graded && <Grades product={graded} shown={shown} />;
         return (
           <section
             key={id}
@@ -1212,7 +1212,7 @@ function AppSections({
                 <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
-            {english && name === firstFeedback && (
+            {name === firstFeedback && (
               <span id="reports" className="block scroll-mt-32" />
             )}
             {text?.review ? (
@@ -1306,7 +1306,7 @@ function AppSections({
                 </div>
               </div>
             )}
-            {english && reports && !text?.review && (
+            {reports && !text?.review && (
               <div className="mt-8">
                 <UserFeedback
                   id={"reports-" + id}
@@ -1389,10 +1389,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const products = [graded, ...options];
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
-  const scoreGrid =
-    page.locale === "en-US"
-      ? (page.fieldwork?.grid ?? featureReport(guide.slug))
-      : undefined;
+  const scoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
   // An app outside the feature table can still have a price, releases and options.
   const named = [
     ...(scoreGrid?.apps ?? []),
@@ -1456,22 +1453,35 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <EditorWindows key={guide.slug} {...hero} />
         )}
       </div>
-      {page.locale === "en-US" && scores.length > 0 && (
-        <GradeTable products={products} />
-      )}
-      {page.locale === "en-US" && (
+      {scores.length > 0 && <GradeTable products={products} />}
+      {(english || scores.length > 0) && (
         <SectionNav
           apps={[...options, graded]}
-          sections={{
-            interface: true,
-            matrix: true,
-            [files ?? "file-compatibility"]: Boolean(files),
-            performance: desktopEditors || hasPrimary || Boolean(extra),
-            prices: true,
-            development: Boolean(scoreGrid) && named.some(development),
-            customization: true,
-            "editor-mods": modApps.length > 0,
-          }}
+          sections={
+            english
+              ? {
+                  interface: true,
+                  matrix: true,
+                  [files ?? "file-compatibility"]: Boolean(files),
+                  performance: desktopEditors || hasPrimary || Boolean(extra),
+                  prices: true,
+                  development: Boolean(scoreGrid) && named.some(development),
+                  customization: true,
+                  "editor-mods": modApps.length > 0,
+                }
+              : {
+                  interface: true,
+                  matrix: false,
+                  [files ?? "file-compatibility"]: Boolean(files),
+                  performance: false,
+                  prices: Boolean(scoreGrid),
+                  development: false,
+                  customization: false,
+                  "editor-mods": false,
+                  recommendation: Boolean(verdict),
+                  questions: false,
+                }
+          }
         />
       )}
       <AppSections
@@ -1636,7 +1646,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           plans={original?.plans}
         />
       )}
-      {desktop && scoreGrid && (
+      {english && desktop && scoreGrid && (
         <section className="border-t border-[var(--b-border-subtle)] pt-8">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
             {article.desktop}
@@ -1664,8 +1674,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && <Development names={named} />}
-      {scoreGrid && (
+      {english && scoreGrid && <Development names={named} />}
+      {english && scoreGrid && (
         <Customization
           names={named}
           modLinks={
@@ -1846,7 +1856,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <IconArrowUpRight size={16} aria-hidden />
         </a>
       )}
-      {verdict && <Recommendation heading={article.verdict} text={verdict} />}
+      {verdict && (
+        <Recommendation
+          heading={english ? article.verdict : t("section.recommendation")}
+          text={verdict}
+        />
+      )}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {!decision && page.choice && primary && (
         <>
@@ -1874,7 +1889,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {scores.length > 0 && (
         <HowWeGrade>
-          <nav aria-label={article.related} className={researchLinks}>
+          <nav
+            aria-label={english ? article.related : t("nav.relatedLinks")}
+            className={researchLinks}
+          >
             {page.fieldwork && (
               <MeasurementsDownload
                 slug={guide.slug}

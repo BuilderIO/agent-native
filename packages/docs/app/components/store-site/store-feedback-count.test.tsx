@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, render as testingRender } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, expect, it } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -21,6 +24,14 @@ import {
   rankingFields,
   type OriginalScores,
 } from "./store-scoring";
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 afterEach(cleanup);
 
