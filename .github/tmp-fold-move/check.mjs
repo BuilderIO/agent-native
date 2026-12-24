@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
   existsSync,
   readFileSync,
@@ -13,6 +14,7 @@ import { join, resolve } from "node:path";
 import { film } from "./film.mjs";
 import { foldLocal, foldPublic, foldSmoke } from "./fold.mjs";
 import { failed, out, run, sleep, step, tmp, windowTool } from "./lib.mjs";
+import { mapReopen } from "./map.mjs";
 import {
   firstLine,
   moveLocal,
@@ -68,6 +70,23 @@ const changed = (commit) =>
 const sister = resolve("sister");
 const folder = (mod) =>
   sisters.includes(mod) ? `${sister}/mods/vscode/${mod}` : `mods/vscode/${mod}`;
+
+const patches = {
+  "vscode-fold-repeats":
+    "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91",
+  "vscode-code-move":
+    "0d8aa92fc8fd1c74697c362ab9a10ee26e15b0afcfee8b94dfc451b8c688b1d9",
+  "vscode-pr-map":
+    "f65069dcb10a7cfa2952d4181b1fb387ff533c6a54e25dcb7ef198264f3488e8",
+  "vscode-peel-stack":
+    "a2697e391528d8ae2939562d7e1544fb2590b5c4ba8b3b6c204c6ed6074f6424",
+  "vscode-canvas":
+    "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
+  "vscode-live-component":
+    "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+  "vscode-agent-workbench":
+    "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+};
 
 /** The checkout holds exactly these mods and nothing else. */
 function holds(commit, ...mods) {
@@ -184,6 +203,16 @@ if (lane === "film") {
     "vscode-live-component",
     "vscode-agent-workbench",
   ];
+  await step("the seven patches are the reviewed ones", () => {
+    for (const mod of all) {
+      const id = createHash("sha256")
+        .update(readFileSync(folder(mod) + "/changes.patch"))
+        .digest("hex");
+      console.log(mod, id);
+      assert.equal(id, patches[mod], mod);
+    }
+  });
+  if (failed()) process.exit(1);
   await need("get VS Code", () => cli("install", "vscode"));
   for (const mod of all)
     await step("add " + mod, () => {
@@ -194,6 +223,7 @@ if (lane === "film") {
   await foldSmoke(app, "all-fold");
   await moveSmoke(app, "all-move");
   await together(app);
+  await mapReopen(app);
   await step("types of the editor", () =>
     run(
       app.cwd,

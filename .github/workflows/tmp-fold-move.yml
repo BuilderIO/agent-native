@@ -6,39 +6,15 @@ on:
 
 permissions:
   contents: read
+  # Reads one saved file from an earlier run of this workflow.
+  actions: read
 
 concurrency:
   group: tmp-fold-move-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
-  # GitHub limits these downloads by address. Every lane reuses this one copy.
-  files:
-    if: >-
-      github.repository == 'BuilderIO/agent-native' &&
-      github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-fold-move'
-    runs-on: macos-15
-    timeout-minutes: 10
-    steps:
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "24.22.3"
-          package-manager-cache: false
-      - name: Download ripgrep once
-        run: |
-          npm install --prefix "$RUNNER_TEMP/rg" --no-audit --no-fund @vscode/ripgrep@1.17.1
-          mkdir -p "$RUNNER_TEMP/files"
-          cp "$(node -p 'os.tmpdir()')"/vscode-ripgrep-cache-1.17.1/* "$RUNNER_TEMP/files/"
-          ls -l "$RUNNER_TEMP/files"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: files
-          path: ${{ runner.temp }}/files/
-          if-no-files-found: error
-          retention-days: 3
   check:
-    needs: files
     if: >-
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
@@ -68,7 +44,7 @@ jobs:
         if: matrix.lane == 'all'
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: f8f27cc95b2bc8a65d18dded03c4f1e4ccb5de21
+          ref: 1f3233f1b02ab76d4063216748f44ffb6d3097b9
           path: sister
           persist-credentials: false
           sparse-checkout: |
@@ -78,16 +54,29 @@ jobs:
         with:
           node-version: "24.22.3"
           package-manager-cache: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: files
-          path: ${{ runner.temp }}/files
-      - name: Put ripgrep where its installer looks first
+      - name: Put the saved ripgrep where its installer looks first
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$(mktemp -d)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17803541380/zip" > files.zip
+          echo "6fa8f69a1261a225399f3ac25f9067582249c535fcdfb36a35cf5a2fbbb1c401  files.zip" | shasum -a 256 -c
+          file=ripgrep-v15.0.1-aarch64-apple-darwin.tar.gz
+          test "$(unzip -Z1 files.zip)" = "$file"
+          unzip -q files.zip
+          echo "2fa16464fd8638588a67c7fc172d3c4b57fbdc65dff366e10b0b0e90734628a6  $file" | shasum -a 256 -c
+          mkdir look
+          tar xf "$file" -C look
+          file look/rg | grep -F "Mach-O 64-bit executable arm64"
+          look/rg --version | grep -F "ripgrep 15.0.0"
           folder="$(node -p 'os.tmpdir()')/vscode-ripgrep-cache-1.17.1"
           mkdir -p "$folder"
-          cp "$RUNNER_TEMP"/files/* "$folder/"
-          ls "$folder"
+          cp "$file" "$folder/"
+          # The installer downloads only when this file is missing. Locked, it can't delete it.
+          chflags uchg "$folder/$file"
+          ls -lO "$folder"
       - name: Build the installer and the small helpers
         run: |
           npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @typescript/typescript6@6.0.2 @types/node@25.9.3
