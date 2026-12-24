@@ -32,7 +32,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   cursor:
     "Zed suits Claude Code or Codex users who want a free editor. VS Code (OSS) gets its extensions from Open VSX. Keep Cursor if you’d miss Tab autocomplete.",
   datagrip:
-    "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
+    "DBeaver Community suits queries, edits and CSV work. DbGate Community adds free MongoDB. Keep DataGrip to rename across queries or compare databases.",
   "dbdiagram-io":
     "drawDB suits typing DBML, with no account. ChartDB turns the SQL you have into a diagram. Keep dbdiagram.io to edit with colleagues or in VS Code.",
   dropbox:
@@ -100,7 +100,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   superhuman:
     "Agent-Native Mail suits Gmail users who want split tabs and shortcuts free. Keep Superhuman for Microsoft 365 mail or its Business plan’s auto-drafts.",
   tableplus:
-    "DBeaver suits people who outgrow free TablePlus’s two-tab limit and need more depth. Keep TablePlus if you already paid, use its iPhone app or dashboards.",
+    "DBeaver Community suits depth past TablePlus’s two tabs. DbGate Community adds free MongoDB and Redis. Keep TablePlus for charts, dashboards or iPhone.",
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:

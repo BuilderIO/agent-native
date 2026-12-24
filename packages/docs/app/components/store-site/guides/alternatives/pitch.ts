@@ -115,9 +115,9 @@ export const pitchAlternatives: AlternativesGuide = {
           "**There’s nothing to sign up for, and no AI built in.** The desktop app works on your own computer. You can connect an AI agent if you want one.",
         ],
         bad: [
-          "**There’s no hosted link, and we found no visit history in its documentation.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
+          "**There’s no hosted link, and it can’t tell you who viewed your deck.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
           "**Teammates take turns with the file.** DeckCraft 0.20.0 has no live editing. Its makers are working on it.",
-          "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported video that won’t start and private notes visible in a shared screen.",
+          "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported private notes visible in a shared screen.",
         ],
         quotes: [
           {
@@ -145,7 +145,7 @@ export const pitchAlternatives: AlternativesGuide = {
               ],
               [
                 "DeckCraft’s documentation",
-                "https://github.com/storytold/deckcraft#readme",
+                "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
               ],
             ],
           },
@@ -155,7 +155,7 @@ export const pitchAlternatives: AlternativesGuide = {
             sources: [
               [
                 "DeckCraft’s documentation",
-                "https://github.com/storytold/deckcraft#readme",
+                "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
               ],
               [
                 "DeckCraft’s HTML export request",
@@ -169,7 +169,7 @@ export const pitchAlternatives: AlternativesGuide = {
             sources: [
               [
                 "DeckCraft on agents, the CLI and MCP",
-                "https://github.com/storytold/deckcraft#readme",
+                "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
               ],
             ],
           },

@@ -138,6 +138,10 @@ Zettlr in our comparison, which its usage terms allow:
 https://www.zettlr.com/press#usage-rights
 https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png
 
+dbgate.png
+GPL-3.0, resized. Identifies DbGate in our comparison.
+https://github.com/dbgate/dbgate/blob/v7.4.0/app/icon512.png
+
 chartdb.png
 GNU Affero General Public License v3.0 (repo LICENSE, at ee95448d154cfdcf65264c45745f440c0480ef84), resized. Identifies ChartDB in our comparison.
 src/assets/logo.png
