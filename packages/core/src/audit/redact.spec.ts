@@ -194,7 +194,10 @@ describe("redactArgsToJson", () => {
           {
             resourceId: id,
             ids: [id],
+            secretId: id,
+            pageIdOrUrl: id,
             note: opaque,
+            PHPSESSID: opaque,
             sessionId: opaque,
             clientId: `ghp_${opaque}`,
             ownerId: { note: opaque },
@@ -206,12 +209,18 @@ describe("redactArgsToJson", () => {
     expect(read("except-ids")).toEqual({
       resourceId: id,
       ids: [id],
+      secretId: id,
+      pageIdOrUrl: id,
       note: "[redacted]",
+      PHPSESSID: "[redacted]",
       sessionId: "[redacted]",
       clientId: "[redacted]",
       ownerId: { note: "[redacted]" },
     });
-    expect(read()).toMatchObject({ resourceId: "[redacted]" });
+    expect(read()).toMatchObject({
+      resourceId: "[redacted]",
+      secretId: "[redacted]",
+    });
   });
 
   it("redacts embedded credentials before truncating oversized strings", () => {

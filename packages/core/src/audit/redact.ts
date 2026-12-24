@@ -16,8 +16,11 @@ import { redactSecretsInText } from "../shared/secret-redaction.js";
 const SENSITIVE_KEY =
   /(?:pass(?:word|phrase)?|secret|token|api[_-]?key|apikey|authorization|bearer|credential|cookie|session[_-]?(?:id|token)|private[_-]?key|client[_-]?secret|signing[_-]?secret|access[_-]?key|refresh[_-]?token|webhook[_-]?(?:url|secret))/i;
 
-// `id`, `ids`, `dashboardId`, `resource_ids`: fields that name an item.
-const ID_KEY = /^ids?$|(?:Id|ID|_id)s?$/;
+// `id`, `ids`, `dashboardId`, `resource_ids`, `pageIdOrUrl`: fields that name
+// an item. An all-capitals name such as `PHPSESSID` is not one.
+const ID_KEY = /^ids?$|(?:Id|[a-z\d]ID|_id)s?$|IdOrUrl$/;
+// Names a saved secret's row, never its value.
+const SECRET_ROW_KEY = /^secretIds?$/;
 
 const REDACTED = "[redacted]";
 // What a cut leaves behind. `redactedArgsWereCut` reads these back.
@@ -189,9 +192,11 @@ function redact(
         break;
       }
       n += 1;
-      out[k] = SENSITIVE_KEY.test(k)
-        ? REDACTED
-        : redact(v, depth + 1, namesItems(k, v, limits) ? idLimits : limits);
+      const isItem = namesItems(k, v, limits);
+      out[k] =
+        SENSITIVE_KEY.test(k) && !(isItem && SECRET_ROW_KEY.test(k))
+          ? REDACTED
+          : redact(v, depth + 1, isItem ? idLimits : limits);
     }
     return out;
   }
