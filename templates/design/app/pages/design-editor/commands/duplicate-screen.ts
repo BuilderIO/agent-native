@@ -433,7 +433,7 @@ export function runDuplicateScreen(
   if (!id || !canEditDesign) return Promise.resolve(undefined);
   const source = files.find((file) => file.id === screenId);
   if (!source) return Promise.resolve(undefined);
-  if (isLiveAppScreen(designDataJsonRef.current, screenId)) {
+  if (isLiveAppScreen(designDataJsonRef.current, source)) {
     toast.add({
       id: "live-frame-duplicate-blocked",
       title: t("designEditor.liveFrame.duplicateBlocked"),

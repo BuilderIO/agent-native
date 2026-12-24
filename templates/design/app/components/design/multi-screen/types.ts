@@ -199,7 +199,7 @@ export interface MultiScreenCanvasProps {
   appFrameLabels?: Record<string, AppFrameLabel>;
   liveBuilding?: boolean;
   liveFrameIds?: ReadonlySet<string>;
-  onEditLiveFrame?: () => void;
+  onEditLiveFrame?: (frameId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;

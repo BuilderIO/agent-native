@@ -383,7 +383,7 @@ export function useEditorScreenRendering({
       } = {},
     ) => {
       if (intent && liveFrameIds.has(screenId)) {
-        editLiveFrame();
+        editLiveFrame(screenId);
         return;
       }
       const currentSelection = selectedElementRef.current;
@@ -1078,7 +1078,7 @@ export function useEditorScreenRendering({
           }}
           onElementMarqueeSelect={(infos, intent) => {
             if (intent && liveFrameIds.has(screen.id)) {
-              editLiveFrame();
+              editLiveFrame(screen.id);
               return;
             }
             activateResponsiveScope();

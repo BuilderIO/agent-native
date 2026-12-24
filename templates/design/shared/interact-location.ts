@@ -75,8 +75,8 @@ export function appFrameScope(metadata: unknown): FrameCaptureScope | null {
     : null;
 }
 
-// Only the screen's own type counts: an untyped screen inherits the design's
-// Fusion type, and treating it as live would lock screens the server accepts.
+// The server guards writes on the screen's own type. The editor's check,
+// isLiveAppScreen, also covers address-only screens that inherit the type.
 export function isLiveAppFrame(metadata: unknown): boolean {
   const sourceType = normalizeDesignSourceType(
     (metadata as { sourceType?: unknown } | null)?.sourceType,
@@ -84,21 +84,22 @@ export function isLiveAppFrame(metadata: unknown): boolean {
   return sourceType === "fusion" && appFrameScope(metadata) === null;
 }
 
-// The editor uses the inherited type too: a hosted-view screen the server
-// accepts still shows the lock, so it can't be duplicated into a second live screen.
+// Only a screen holding an app address inherits the design's type, so hand-made
+// HTML screens stay editable. The server still accepts writes to inherited
+// address-only screens; the editor locks them so a duplicate can't become a second live screen.
 export function isLiveAppScreen(
   data: Record<string, unknown>,
-  fileId: string,
+  screen: { id: string; content: string },
 ): boolean {
   const screens = data.screenMetadata;
   const metadata =
     screens && typeof screens === "object"
-      ? (screens as Record<string, Record<string, unknown>>)[fileId]
+      ? (screens as Record<string, Record<string, unknown>>)[screen.id]
       : undefined;
-  return isLiveAppFrame({
-    ...metadata,
-    sourceType: designScreenSourceTypeFromData(data, fileId),
-  });
+  const sourceType = URL.canParse(screen.content)
+    ? designScreenSourceTypeFromData(data, screen.id)
+    : metadata?.sourceType;
+  return isLiveAppFrame({ ...metadata, sourceType });
 }
 
 export function frameRoute(

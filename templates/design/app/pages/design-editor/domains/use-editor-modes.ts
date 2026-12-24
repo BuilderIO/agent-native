@@ -666,7 +666,7 @@ export function useEditorModes({
     () =>
       new Set(
         overviewScreens
-          .filter((screen) => isLiveAppScreen(designDataJson, screen.id))
+          .filter((screen) => isLiveAppScreen(designDataJson, screen))
           .map((screen) => screen.id),
       ),
     [overviewScreens, designDataJson],
@@ -706,12 +706,17 @@ export function useEditorModes({
     },
     [openAppFrameInInteract],
   );
+  const copyLiveFrameScreen = useCallback(
+    (frameId: string) => {
+      toast.close("live-frame-locked");
+      setPendingRefreshFrameId(frameId);
+      navigateInteractToScreen(frameId);
+    },
+    [navigateInteractToScreen],
+  );
   const copyLiveFrame = useCallback(() => {
-    if (!appScreenId) return;
-    toast.close("live-frame-locked");
-    setPendingRefreshFrameId(appScreenId);
-    navigateInteractToScreen(appScreenId);
-  }, [appScreenId, navigateInteractToScreen]);
+    if (appScreenId) copyLiveFrameScreen(appScreenId);
+  }, [appScreenId, copyLiveFrameScreen]);
   // The agent's request can land before the overview screens load, so it waits for the live frame.
   useEffect(() => {
     if (!liveFrameCopyRequested || !appScreenId) return;
@@ -723,18 +728,21 @@ export function useEditorModes({
     copyLiveFrame,
     setLiveFrameCopyRequested,
   ]);
-  const editLiveFrame = useCallback(() => {
-    toast.add({
-      id: "live-frame-locked",
-      title: t("designEditor.liveFrame.locked"),
-      actionProps: canEditDesign
-        ? {
-            children: t("designEditor.liveFrame.makeCopy"),
-            onClick: copyLiveFrame,
-          }
-        : undefined,
-    });
-  }, [canEditDesign, copyLiveFrame, t]);
+  const editLiveFrame = useCallback(
+    (frameId: string) => {
+      toast.add({
+        id: "live-frame-locked",
+        title: t("designEditor.liveFrame.locked"),
+        actionProps: canEditDesign
+          ? {
+              children: t("designEditor.liveFrame.makeCopy"),
+              onClick: () => copyLiveFrameScreen(frameId),
+            }
+          : undefined,
+      });
+    },
+    [canEditDesign, copyLiveFrameScreen, t],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled

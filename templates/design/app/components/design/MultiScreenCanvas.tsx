@@ -5951,7 +5951,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       >,
     ) => {
       if (liveFrameIds.has(id) && onEditLiveFrame) {
-        onEditLiveFrame();
+        onEditLiveFrame(id);
         return;
       }
       const point = getCanvasPoint(clientX, clientY);
