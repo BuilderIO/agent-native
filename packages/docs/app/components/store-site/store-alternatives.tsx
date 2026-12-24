@@ -41,6 +41,7 @@ import {
   canPromote,
   groupForApp,
   isListed,
+  isPaused,
   isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
@@ -1412,7 +1413,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               }
             />
           </p>
-          {single && primary && (
+          {single && primary && !isPaused(primary.id) && (
             <div className="flex flex-wrap items-center gap-5 self-start">
               <StoreActions type="app" id={primary.id} />
               {page.locale === "en-US" && primary.source && (
