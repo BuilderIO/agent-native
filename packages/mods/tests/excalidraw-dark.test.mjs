@@ -32,8 +32,20 @@ test("Fixed Dark Mode reads every color form the picker takes", async (t) => {
     pathToFileURL(join(cwd, "darkModeColor.ts")).href
   );
 
-  // Stands in for the browser, which reads color names through a canvas.
-  const names = { red: "#ff0000", transparent: "rgba(0, 0, 0, 0)" };
+  // Stands in for the browser canvas, which reads back the colors it knows and
+  // ignores any other value. The rgb() read-back stays as written to cover
+  // that form too.
+  const colors = {
+    "#000000": "#000000",
+    "#ffffff": "#ffffff",
+    black: "#000000",
+    white: "#ffffff",
+    red: "#ff0000",
+    transparent: "rgba(0, 0, 0, 0)",
+    "rgb(255, 0, 0)": "rgb(255, 0, 0)",
+    "hsl(0, 100%, 50%)": "#ff0000",
+    "rgba(255, 0, 0, 0.5)": "rgba(255, 0, 0, 0.5)",
+  };
   const previous = globalThis.document;
   t.after(() => (globalThis.document = previous));
   globalThis.document = {
@@ -42,7 +54,7 @@ test("Fixed Dark Mode reads every color form the picker takes", async (t) => {
         let style = "#000000";
         return {
           set fillStyle(value) {
-            style = names[value] ?? style;
+            style = colors[value] ?? style;
           },
           get fillStyle() {
             return style;
@@ -60,6 +72,18 @@ test("Fixed Dark Mode reads every color form the picker takes", async (t) => {
   assert.equal(toDisplayedColor("#fff", "dark"), "#000000");
   assert.equal(toDisplayedColor("#ff9292", "dark"), "#ac3f3f");
   assert.equal(fromDisplayedColor("transparent", "dark"), "transparent");
+  // A half-typed code is not a color, so it must not turn into white.
+  for (const typed of ["", "#f0", "f"]) {
+    assert.equal(fromDisplayedColor(typed, "dark"), typed, typed);
+    assert.equal(toDisplayedColor(typed, "dark"), typed, typed);
+  }
+  assert.equal(fromDisplayedColor("rgb(255, 0, 0)", "dark"), "#ff9292");
+  assert.equal(fromDisplayedColor("hsl(0, 100%, 50%)", "dark"), "#ff9292");
+  assert.equal(fromDisplayedColor("rgba(255, 0, 0, 0.5)", "dark"), "#ff929280");
+  // Black and white are also the values the rule probes the canvas with.
+  for (const color of ["#000000", "black"])
+    assert.equal(fromDisplayedColor(color, "dark"), "#ffffff", color);
+  assert.equal(fromDisplayedColor("white", "dark"), "#000000");
   for (const color of ["#f00", "red", "#f008", "transparent"]) {
     assert.equal(fromDisplayedColor(color, "light"), color);
     assert.equal(toDisplayedColor(color, "light"), color);

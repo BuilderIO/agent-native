@@ -848,8 +848,8 @@
         "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
         "manifest": "a671894ac54e344f684a8c5b1b371d6b53e12325c7bc2bf096af5e31e58b4c54",
-        "patch": "02bb04d01244255c1db05e70d6aeadc95ebaa9618ca34b5b1c2ecf688c52b603",
-        "identity": "02bb04d01244255c1db05e70d6aeadc95ebaa9618ca34b5b1c2ecf688c52b603"
+        "patch": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
+        "identity": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05"
       }
     },
     {

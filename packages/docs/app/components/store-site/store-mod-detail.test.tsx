@@ -353,6 +353,23 @@ it.each([
   expect(credit?.textContent).toBe(text);
 });
 
+it("credits the photo under the excalidraw-dark clip", () => {
+  render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("excalidraw-dark")} />
+    </MemoryRouter>,
+  );
+  const link = screen.getByRole("link", {
+    name: "Carol M. Highsmith Archive, Library of Congress",
+  });
+  expect(link.getAttribute("href")).toBe(
+    "https://www.loc.gov/item/2011630359/",
+  );
+  expect(link.parentElement?.textContent).toContain(
+    "Photo: Point Montara Lighthouse, Montara, California.",
+  );
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);

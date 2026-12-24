@@ -128,10 +128,10 @@ index fd6a8da..569eed8 100644
  
 diff --git a/packages/excalidraw/darkModeColor.ts b/packages/excalidraw/darkModeColor.ts
 new file mode 100644
-index 0000000..31c05de
+index 0000000..b218e4c
 --- /dev/null
 +++ b/packages/excalidraw/darkModeColor.ts
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,73 @@
 +import { THEME } from "./constants";
 +
 +import type { Theme } from "./element/types";
@@ -157,18 +157,26 @@ index 0000000..31c05de
 +  if (!context) {
 +    return null;
 +  }
-+  context.fillStyle = color;
-+  const value = String(context.fillStyle);
++  // an invalid color is ignored and keeps the preset, so two presets disagree
++  const read = (preset: string) => {
++    context.fillStyle = preset;
++    context.fillStyle = color;
++    return String(context.fillStyle);
++  };
++  const value = read("#000000");
++  if (value !== read("#ffffff")) {
++    return null;
++  }
 +  if (HEX_RE.test(value)) {
 +    return value;
 +  }
-+  const parts = /^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/.exec(value);
-+  return (
-+    parts &&
-+    `#${[+parts[1], +parts[2], +parts[3], Math.round(+parts[4] * 255)]
-+      .map((v) => v.toString(16).padStart(2, "0"))
-+      .join("")}`
-+  );
++  const parts = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(value);
++  if (!parts) {
++    return null;
++  }
++  const [, r, g, b, a] = parts;
++  const channels = [+r, +g, +b, ...(a ? [Math.round(+a * 255)] : [])];
++  return `#${channels.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 +};
 +
 +export const applyThemeFilterToColor = (color: string): string => {

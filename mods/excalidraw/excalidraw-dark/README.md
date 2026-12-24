@@ -4,7 +4,7 @@ Follow Desktop’s theme with a true black canvas, keep images true to color, an
 
 ## Behavior and checks
 
-Follow the host color scheme in the embedded editor. Flip the board with invert(100%) hue-rotate(180deg) so white becomes true black and images stay un-inverted. In dark mode the color picker hex input shows and accepts the displayed color, whether it is typed as a short or long hex code, a hex code with alpha, a color name or transparent. The dark canvas cannot show the most saturated colors, such as pure red, so the field shows the nearest one after you leave it. Preserve saved colors and exports.
+Follow the host color scheme in the embedded editor. Flip the board with invert(100%) hue-rotate(180deg) so white becomes true black and images stay un-inverted. In dark mode the color picker hex input shows and accepts the displayed color, whether it is typed as a short or long hex code, a hex code with alpha, a color name or transparent. The dark canvas cannot show the most saturated colors, such as pure red, so the field shows the nearest one after you leave it. Preserve saved colors and light exports; a dark PNG export now has a true black background.
 
 ## Source and adaptation
 
