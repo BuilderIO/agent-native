@@ -208,7 +208,7 @@ const holdLifted = new Map<string, string[]>(
 );
 
 function feedbackSource(
-  { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
+  { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
   sources: Feedback["sources"],
 ) {
   if (score == null) return undefined;
@@ -219,9 +219,13 @@ function feedbackSource(
   }
   if (singleSource)
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
-  return majoritySource
-    ? `Most of these reports come from ${majoritySource}.`
-    : undefined;
+  if (!swayingSource) return undefined;
+  const reports = (items: Feedback["sources"]) =>
+    items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const swaying = sources.filter(({ label }) => label === swayingSource);
+  return reports(swaying) * 2 > reports(sources)
+    ? `Most of these reports come from ${swayingSource}.`
+    : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
 // Recompute from the complete source test, including its other participants.

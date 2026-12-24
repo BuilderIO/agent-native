@@ -1885,11 +1885,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
-      },
     },
     Compositor: {
       Development: {
@@ -3008,11 +3003,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     Compositor: {
@@ -4223,11 +4213,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     PhotoCraft: {

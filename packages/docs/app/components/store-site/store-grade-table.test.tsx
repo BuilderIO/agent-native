@@ -19,7 +19,6 @@ import { featureReportMarkdown } from "./store-photo-report-data";
 import {
   appValues,
   comparesFiles,
-  countText,
   defaults,
   featureScore,
   fileNotes,
@@ -952,15 +951,13 @@ it("explains every missing guide and review grade and clears the reason when a g
           .map((row) => appValues(guideScore(row))),
       ]) {
         for (const cell of [overallValue(product), ...product.cells]) {
-          const split = cell.gap === "split" && cell.count;
-          const needsReason = cell.value == null && !split;
+          const needsReason = cell.value == null;
           expect(cell.reason !== undefined).toBe(needsReason);
           expect(Boolean(cell.reason?.status)).toBe(needsReason);
           expect(
             cell.reason?.sentence === undefined ||
               cell.reason.sentence.endsWith("."),
           ).toBe(true);
-          expect(!split || gradeText(cell) === countText(split)).toBe(true);
         }
       }
     }

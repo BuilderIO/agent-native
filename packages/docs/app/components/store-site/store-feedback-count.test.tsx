@@ -7,7 +7,6 @@ import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
   benchmarkFeedback,
-  countReasons,
   feedbackMarkdown,
   type Reports,
 } from "./store-community-data";
@@ -52,11 +51,6 @@ const scores = (item: Reports): OriginalScores => {
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
-const split: Counts[] = [
-  // oracle-change: Each side needs at least 20 reports for a split to withhold the letter.
-  [26, 8, 20],
-  [20, 0, 0],
-];
 const few = "A grade needs 40 reports.";
 
 // oracle-change: Ungraded feedback keeps the count beside the reason label.
@@ -74,12 +68,12 @@ it.each([
   },
   { counts: [[20, 10, 10]], cell: "C · 62.5/100" },
   {
-    counts: split,
-    // oracle-change: A checked disagreement shows the count alone and explains it below the table.
-    cell: "46 of 74 positive",
-    // oracle-change: Describe the leave-one-source-out check.
-    reason:
-      "The grade changes too much when we leave out one source, so we show only the count.",
+    // oracle-change: Sources that disagree no longer withhold the letter.
+    counts: [
+      [26, 8, 20],
+      [20, 0, 0],
+    ],
+    cell: "C · 67.6/100",
   },
 ] satisfies { counts: Counts[]; cell: string; reason?: string }[])(
   "shows $cell for $counts",
@@ -95,24 +89,6 @@ it.each([
     );
   },
 );
-
-// oracle-change: Explain the split once below the table, including in Markdown.
-it("explains a split between sources once", () => {
-  const item = reports(true, ...split);
-  const values = originalValues(scores(item));
-  expect(values.cells.at(3)?.reason).toBeUndefined();
-  expect(feedbackMarkdown(item)).not.toContain(countReasons.split);
-  const page = render(
-    <>
-      <GradeTable products={[product(item)]} />
-      <UserFeedback id="reports" name="Example" reports={item} />
-    </>,
-  );
-  expect(page.container.textContent.split(countReasons.split)).toHaveLength(2);
-  expect(gradeNotesMarkdown(gradeCoverage([values]))).toContain(
-    "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
-  );
-});
 
 it("shows the column, cell and reason on a page where no app has a letter", () => {
   const item = reports(true, [12, 2, 6]);
@@ -155,8 +131,9 @@ it("keeps a count back until the reports pass the last check", () => {
     score: null,
     gap: "few",
   });
-  expect(feedbackMarkdown(reports(false, ...split))).toContain(
-    "Not yet graded · 74 reports",
+  // oracle-change: Only an app with too few reports can still wait for the check.
+  expect(feedbackMarkdown(reports(false, [12, 2, 6]))).toContain(
+    "Not yet graded · 20 reports",
   );
 });
 
@@ -179,18 +156,15 @@ it("leaves the overall grade alone", () => {
   expect(pending).toBeUndefined();
 });
 
-it("shows Photoshop’s checked positive count without a letter", () => {
+// oracle-change: Photoshop now has 110 checked reports from 12 sources.
+it("grades Photoshop on every checked source", () => {
   const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert(guide);
   const { originalScores } = guideScores(guide);
-  expect(originalScores.feedback).toBeNull();
-  expect(originalScores.feedbackCount).toMatchObject({
-    positive: 9,
-    total: 29,
-  });
+  expect(originalScores.feedbackCount).toBeUndefined();
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
-  expect(gradeText(cell)).toContain("9 of 29 positive");
+  expect(gradeText(cell)).toBe("C · 51.8/100");
 });
 
 it("gives the ranking a column for a count", () => {
