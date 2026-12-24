@@ -611,20 +611,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     DataGrip: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
   },
@@ -2302,20 +2294,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     TablePlus: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
   },
@@ -2962,20 +2946,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     DataGrip: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
   },

@@ -90,6 +90,8 @@
     "claude-code",
     "google-chrome",
     "arc",
-    "warp"
+    "warp",
+    "datagrip",
+    "tableplus"
   ]
 }
