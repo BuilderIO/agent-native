@@ -99,7 +99,7 @@ export const auditionAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
-          alt: "A voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
+          alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
           caption: "Tame sibilance is our mod. It doesn’t come with Audacity.",
           width: 1920,
           height: 960,

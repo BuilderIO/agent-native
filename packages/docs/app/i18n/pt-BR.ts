@@ -160,6 +160,9 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    macApp: "Este é o {{app}} para Mac. A loja instala a versão web.",
+    ownBuild:
+      "Esta é a nossa própria versão do {{app}} com mods, não um download sem alterações.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
@@ -1182,7 +1185,7 @@ const ptBR = {
     utilities: "Navegadores e utilitários",
     develop: "Desenvolvimento",
     modsShelf: "Mods grátis",
-    title: "Personalize apps de código aberto com seu agente de IA.",
+    title: "Apps que se adaptam a cada pessoa.",
     tagline:
       "Apps gratuitos de código aberto que você pode deixar com a sua cara. Diga ao seu agente de IA o que mudar ou instale mods da comunidade. Funciona com seu plano do Claude ou do ChatGPT.",
     demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
@@ -1927,7 +1930,7 @@ const ptBR = {
       body: "O agente e a UI compartilham as mesmas capacidades. Traga seu próprio LLM e implante em qualquer lugar.",
     },
     footer: {
-      tagline: "Seus apps deveriam se adaptar a você.",
+      tagline: "Apps que se adaptam a cada pessoa.",
       framework: "Framework",
       resources: "Recursos",
       community: "Comunidade",
@@ -4291,8 +4294,8 @@ const ptBR = {
     relatedLinks: "Links relacionados",
   },
   desktopHome: {
-    title: "Seus apps deveriam se {{word}} a você.",
-    word: "adaptar",
+    title: "Apps que se {{word}} a cada pessoa.",
+    word: "adaptam",
     intro:
       "Instale apps gratuitos e de código aberto e mude-os com seu próprio agente de IA ou com mods da comunidade.",
     explore: "Explorar apps",

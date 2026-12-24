@@ -104,8 +104,6 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/export-scribus.webp",
           alt: "Scribus’s Save as PDF window beside the newsletter, with crop marks, registration marks, color bars and page information switched on",
-          caption:
-            "Scribus can add crop marks and color bars to the PDF you send to a printer.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",

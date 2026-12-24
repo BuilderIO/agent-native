@@ -206,6 +206,14 @@ export const conductorAlternatives: AlternativesGuide = {
           width: 2032,
           height: 1071,
         },
+        {
+          src: "/store-preview/guides/conductor/emdash-tasks.webp",
+          alt: "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each",
+          caption:
+            "We made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+          width: 1920,
+          height: 1013,
+        },
       ],
       review: {
         intro:

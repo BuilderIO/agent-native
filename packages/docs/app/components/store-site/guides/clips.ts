@@ -69,3 +69,13 @@ export const solidcraftPlate: StudyClip = {
   height: 800,
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
 };
+
+export const figcraftResize: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=5ac47b5c8b",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=ff5a0aab64",
+  width: 1280,
+  height: 800,
+  alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer pulls a corner of the painting until it sits behind the headline, then pulls it back.",
+  caption: "This is our own build with mods in it, not an untouched download.",
+};

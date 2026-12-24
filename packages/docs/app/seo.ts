@@ -9,7 +9,7 @@ import type { MetaDescriptor } from "react-router";
 export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-const SOCIAL_IMAGE_ALT = "Open-source apps you can make your own.";
+const SOCIAL_IMAGE_ALT = "Apps that adapt to every person.";
 
 export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png";
 

@@ -164,6 +164,9 @@ const frFR = {
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
+    macApp: "Il s’agit de {{app}} pour Mac. Le Store installe la version web.",
+    ownBuild:
+      "Il s’agit de notre propre version de {{app}} avec des mods, et non du téléchargement d’origine.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
@@ -1197,7 +1200,7 @@ const frFR = {
     utilities: "Navigateurs et utilitaires",
     develop: "Développement",
     modsShelf: "Mods gratuits",
-    title: "Personnalisez des applis libres avec votre agent IA.",
+    title: "Des applis qui s’adaptent à chacun.",
     tagline:
       "Des applis libres et gratuites que vous pouvez faire vôtres. Dites à votre agent IA quoi changer ou installez des mods de la communauté. Fonctionne avec votre abonnement Claude ou ChatGPT.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
@@ -1952,7 +1955,7 @@ const frFR = {
       body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
-      tagline: "Vos applis devraient s’adapter à vous.",
+      tagline: "Des applis qui s’adaptent à chacun.",
       framework: "Framework",
       resources: "Ressources",
       community: "Communauté",
@@ -4337,8 +4340,8 @@ const frFR = {
     relatedLinks: "Liens connexes",
   },
   desktopHome: {
-    title: "Vos applis devraient s’{{word}} à vous.",
-    word: "adapter",
+    title: "Des applis qui s’{{word}} à chacun.",
+    word: "adaptent",
     intro:
       "Installez des applis gratuites et open source, puis modifiez-les avec votre propre agent IA ou avec des mods de la communauté.",
     explore: "Explorer les applis",
