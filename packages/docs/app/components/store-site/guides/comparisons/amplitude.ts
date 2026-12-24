@@ -54,7 +54,7 @@ export const amplitude: GuideData = {
         id: "user-paths",
         name: "User paths",
         values: ["verified", "partial", "partial"],
-        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Choosing where a path ends, grouping similar pages or following more than five steps needs the paid plan. Umami shows the top journeys in 3 to 7 steps you choose first.",
+        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan. Umami shows the top journeys in 3 to 7 steps you choose first.",
         sources: [
           "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-paths",
           "https://posthog.com/product-analytics/pricing",

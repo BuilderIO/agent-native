@@ -152,7 +152,7 @@ export const superhuman: GuideData = {
         id: "opens",
         name: "See when someone opened your mail",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail yet. Thunderbird can ask for a return receipt on every message, but that depends on the other person’s mail app sending one back.",
+        note: "Agent-Native Mail has a setting for this, off by default, but we haven’t tried it. Thunderbird can ask for a return receipt on every message, but that depends on the other person’s mail app sending one back.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
           "",
@@ -262,7 +262,7 @@ export const superhuman: GuideData = {
     ],
     [
       "Should I keep Superhuman for read receipts?",
-      "**Yes, if you depend on them.** We haven’t confirmed that Agent-Native Mail can track opens. Treat any read receipt as a hint, because the person you wrote to can block the tracking behind it.",
+      "**Yes, if you depend on them.** Agent-Native Mail has a setting for tracking opens. It’s off by default, and we haven’t tried it. Treat any read receipt as a hint, because the person you wrote to can block the tracking behind it.",
       "How Superhuman’s read statuses work",
       "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
     ],
@@ -270,5 +270,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.",
+    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman.",
 };
