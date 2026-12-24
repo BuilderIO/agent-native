@@ -41,6 +41,7 @@ import {
   gradesMarkdown,
   gradeText,
   originalValues,
+  outsideOverall,
   overallValue,
   overallWeights,
   type RankingRows,
@@ -468,6 +469,15 @@ it("gives every app and original with a grade that counts an Overall", () => {
           product.name,
           counts,
         ]);
+        // A file count without a letter says it isn’t part of that Overall.
+        const files = product.cells.at(1);
+        if (files?.note && files.value == null)
+          expect([
+            guide.slug,
+            product.name,
+            files.note.endsWith(outsideOverall),
+          ]).toEqual([guide.slug, product.name, counts]);
+        else expect(files?.note ?? "").not.toContain(outsideOverall);
         checked++;
       }
     }
@@ -1383,12 +1393,14 @@ it("shows a count as openly as a letter, without grading it", () => {
   };
   const [, cell] = counted.cells;
   assert.isDefined(cell);
-  expect(cell).toMatchObject({ value: null, note: count });
+  // oracle-change: The page says that the count doesn’t change the Overall beside it.
+  const note = count + " " + outsideOverall;
+  expect(cell).toMatchObject({ value: null, note });
   expect(gradeText(cell)).toBe("Not graded");
-  expect(fileNotes([counted])).toEqual([count]);
+  expect(fileNotes([counted])).toEqual([note]);
   const other = { ...appValues(fitScore(full, defaults)), name: "Two" };
   expect(gradeNotesMarkdown(gradeCoverage([counted, other]))).toContain(
-    "One: " + count,
+    "One: " + note,
   );
 });
 
@@ -1456,8 +1468,10 @@ it("shows the original’s count in the open when no alternative has one", () =>
     ...app,
     cells: app.cells.map((item, i) => (i === 1 ? { ...cell, note } : item)),
   });
-  expect(original.cells.at(1)).toMatchObject({ value: null, note: fileNote });
-  expect(fileNotes([other(), original])).toEqual(["Typora: " + fileNote]);
+  // oracle-change: The page says that the count doesn’t change the Overall beside it.
+  const note = fileNote + " " + outsideOverall;
+  expect(original.cells.at(1)).toMatchObject({ value: null, note });
+  expect(fileNotes([other(), original])).toEqual(["Typora: " + note]);
   // An alternative’s count already names the original’s.
   expect(fileNotes([other("8 of 18."), original])).toEqual(["8 of 18."]);
 });

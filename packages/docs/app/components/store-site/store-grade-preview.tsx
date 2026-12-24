@@ -664,8 +664,8 @@ export function gradePanels({
                 .filter(Boolean)
                 .join(" ")
             : (files?.standard ??
-              compatibility?.note ??
               files?.note ??
+              compatibility?.note ??
               about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),

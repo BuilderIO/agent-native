@@ -353,6 +353,9 @@ const editionNotes: Partial<Record<string, string>> = {
     "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
 };
 
+/** Said beside a file count without a letter when the app has an Overall. */
+export const outsideOverall = "This count isn’t part of the Overall grade.";
+
 function explain(
   product: ProductGrades,
   reasons: GradeReasons = {},
@@ -365,8 +368,15 @@ function explain(
       product,
       reasons,
     ),
-    cells: product.cells.map((cell, i) => {
+    cells: product.cells.map((item, i) => {
       const grade = gradeColumns.at(i + 1);
+      const cell =
+        grade === "Compatibility" &&
+        item.value == null &&
+        item.note &&
+        product.overall !== null
+          ? { ...item, note: item.note + " " + outsideOverall }
+          : item;
       if (
         grade === "Development" &&
         cell.value != null &&
