@@ -91,9 +91,10 @@ async function holdAdoption(page: Page, agentMarker: string) {
   };
 }
 
-for (const typing of ["during", "slow", "none", "after"] as const) {
+for (const typing of ["during", "again", "slow", "none", "after"] as const) {
   const name = {
     during: "the person types while the agent's edit is taken in",
+    again: "the person types again before that typing has saved",
     slow: "that typing's save is slow to answer",
     none: "the person types nothing",
     after: "the person types afterwards",
@@ -183,7 +184,7 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       await expect(a.locator(ACTIVE_EDITOR)).not.toContainText(agent);
 
       let releaseSaves = () => {};
-      if (typing === "during" || typing === "slow") {
+      if (typing !== "none" && typing !== "after") {
         const updates = await hold(a, (url) =>
           /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
         );
@@ -220,6 +221,8 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       note("release");
       adoption.release();
       await expect(a.locator(ACTIVE_EDITOR)).toContainText(agent);
+      if (typing === "again")
+        await typeAtParagraphEnd(a, ALPHA, ` ${markers.next("A")}`);
       // fixed-sleep-ok: the wait between taking the text in and freeing A's writes is the delay under test
       await a.waitForTimeout(typing === "slow" ? SETTLE_MS : 500);
       releaseSaves();
