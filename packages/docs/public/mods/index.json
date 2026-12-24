@@ -1130,6 +1130,22 @@
       }
     },
     {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "7886fa84269c9bc9e3e99227925cf2e1278f5b83239b1bd8c685bc180f8f956c",
+        "patch": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
+        "identity": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b"
+      }
+    },
+    {
       "id": "figcraft-stress-test-text",
       "app": "figcraft",
       "title": "Stress test text",
@@ -3074,22 +3090,6 @@
       }
     },
     {
-      "id": "figcraft-explode-layers",
-      "app": "figcraft",
-      "title": "Explode layers",
-      "summary": "Pull the current frame's layers apart in 3D on the canvas.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/figcraft/figcraft-explode-layers",
-      "status": "source",
-      "source": {
-        "id": "figcraft-explode-layers",
-        "version": 1,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "c754d15adcfe15ad07652783d26f41256f6f5de40ddd814901a63f9d9aa29c62",
-        "patch": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
-        "identity": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b"
-      }
-    },
-    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",
@@ -3103,6 +3103,22 @@
         "manifest": "04dc98e2344f9a9484d3f54e504ce836781bbea489be9438123b77bada57c597",
         "patch": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f",
         "identity": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f"
+      }
+    },
+    {
+      "id": "lightcraft-darkroom",
+      "app": "lightcraft",
+      "title": "Darkroom theme",
+      "summary": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/lightcraft/lightcraft-darkroom",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-darkroom",
+        "version": 1,
+        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
+        "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+        "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
       }
     },
     {

@@ -39,6 +39,7 @@ import hyperframesZoomClicks from "../../../mods/hyperframes/hyperframes-zoom-cl
 import jspaintMirrorBrush from "../../../mods/jspaint/jspaint-mirror-brush/mod.json" with { type: "json" };
 import jspaintTilePreview from "../../../mods/jspaint/jspaint-tile-preview/mod.json" with { type: "json" };
 import lightcraftBlinkCompare from "../../../mods/lightcraft/lightcraft-blink-compare/mod.json" with { type: "json" };
+import lightcraftDarkroom from "../../../mods/lightcraft/lightcraft-darkroom/mod.json" with { type: "json" };
 import lightcraftFocusPeaking from "../../../mods/lightcraft/lightcraft-focus-peaking/mod.json" with { type: "json" };
 import mailcraftCheckAudience from "../../../mods/mailcraft/mailcraft-check-audience/mod.json" with { type: "json" };
 import mailcraftSplitInbox from "../../../mods/mailcraft/mailcraft-split-inbox/mod.json" with { type: "json" };
@@ -524,6 +525,10 @@ export const sourcePackages = {
   "lightcraft-blink-compare": {
     manifest: lightcraftBlinkCompare,
     patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+  },
+  "lightcraft-darkroom": {
+    manifest: lightcraftDarkroom,
+    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
   },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,

@@ -238,6 +238,13 @@ const ptBR = {
         alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
+      "figcraft-explode-layers": {
+        task: "Selecionar uma camada escondida atrás de outra",
+        workflow:
+          "Incline o quadro atual e separe as camadas. Selecione a camada que aparece no espaço entre elas. O documento permanece intacto.",
+        beforeAlt: "As camadas se sobrepõem na vista plana do quadro.",
+        alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "Verifique se as cores do gráfico continuam distinguíveis",
         workflow:
@@ -511,6 +518,7 @@ const ptBR = {
       "notecraft-find-broken-links": "Encontrar links quebrados",
       "mailcraft-split-inbox": "Caixa de entrada dividida",
       "mailcraft-check-audience": "Verificar destinatários",
+      "figcraft-explode-layers": "Separar camadas",
       "vectorcraft-compare-gaps": "Comparar espaçamentos",
       "vectorcraft-flag-fractional-edges": "Sinalizar bordas fracionárias",
       "lightcraft-focus-peaking": "Foco com destaque",
@@ -630,6 +638,8 @@ const ptBR = {
         "Separe listas de discussão e avisos automáticos das conversas diretas na sua Caixa de Entrada.",
       "mailcraft-check-audience":
         "Destaque destinatários adicionados desde a resposta anterior junto com verificações de endereços externos e parecidos em Responder a todos.",
+      "figcraft-explode-layers":
+        "Incline um quadro em 3D e afaste as camadas para ver o que está por baixo.",
       "vectorcraft-compare-gaps":
         "Marque o único espaçamento irregular em uma fileira de formas selecionadas diretamente na tela.",
       "vectorcraft-flag-fractional-edges":

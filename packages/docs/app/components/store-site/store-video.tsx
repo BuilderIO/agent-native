@@ -47,14 +47,23 @@ export function StoreVideo({
   const video = useRef<HTMLVideoElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
+  const [covered, setCovered] = useState(false);
   useEffect(() => {
-    if (!video.current || !button.current) return;
+    const element = video.current;
+    if (!element || !button.current) return;
     let clip: ReturnType<typeof sharedClip> | undefined;
     const detach = attachVideo(
-      video.current,
+      element,
       () => (clip ??= sharedClip(src)).url,
       button.current,
-      setPaused,
+      (next) => {
+        setPaused(next);
+        if (next) setCovered(false);
+        // "playing" can fire before a frame is on screen. Hiding the still
+        // then would flash the page behind it.
+        else if ("requestVideoFrameCallback" in element)
+          element.requestVideoFrameCallback(() => setCovered(!element.paused));
+      },
     );
     return () => {
       detach?.();
@@ -72,7 +81,7 @@ export function StoreVideo({
       alt={alt}
       loading={hero ? "eager" : "lazy"}
       decoding="async"
-      className="absolute inset-0 size-full rounded-[inherit] object-cover"
+      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${covered ? "opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
@@ -91,18 +100,23 @@ export function StoreVideo({
       ) : (
         image
       )}
-      {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
-      <video
-        ref={video}
-        aria-hidden="true"
-        muted
-        suppressHydrationWarning
-        playsInline
-        loop
-        preload="none"
-        disablePictureInPicture
-        className="pointer-events-none absolute inset-0 size-full rounded-[inherit] object-cover opacity-0 data-playing:opacity-100"
-      />
+      {/* Browsers can round a video down to a whole pixel. It reaches past the
+          frame, which clips it, so no edge or corner is left uncovered. */}
+      <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+        {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
+        <video
+          ref={video}
+          aria-hidden="true"
+          muted
+          suppressHydrationWarning
+          playsInline
+          loop
+          preload="none"
+          disablePictureInPicture
+          onEmptied={() => setCovered(false)}
+          className="absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100"
+        />
+      </span>
       <button
         ref={button}
         hidden

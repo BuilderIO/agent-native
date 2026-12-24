@@ -35,7 +35,7 @@ export const memos: AppGuide = {
     bad: [
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
       "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. The Agent-Native version needs no setup, but it keeps your notes on one Mac.",
-      "**Keep your Apple Notes for now.** We couldn’t verify a way to import them into Memos. Try it with new notes before moving your archive.",
+      "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive.",
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
@@ -48,7 +48,7 @@ export const memos: AppGuide = {
     "Memos covers checklists, tables, pictures, tags and search. You give up Apple Notes’ scanner, its full handwriting tools and easy shared lists.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
-    body: "Memos’ guide explains how to restore its own backups. We couldn’t verify a way to import files from Apple Notes.",
+    body: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",

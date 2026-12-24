@@ -242,6 +242,13 @@ const frFR = {
         alt: "Un tableau financier avec des groupes d'échantillons gris, violets et verts similaires dans le panneau Merge shades.",
         link: "Comment les designers Figma gèrent les couleurs presque identiques",
       },
+      "figcraft-explode-layers": {
+        task: "Sélectionner un calque masqué par un autre",
+        workflow:
+          "Inclinez le cadre actif et écartez ses calques. Sélectionnez celui qui apparaît dans l’intervalle. Le document reste inchangé.",
+        beforeAlt: "Les calques se superposent dans la vue à plat du cadre.",
+        alt: "Le même cadre incliné en 3D avec un espace entre les calques.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "Vérifie si les couleurs du graphique restent distinctes",
         workflow:
@@ -515,6 +522,7 @@ const frFR = {
       "notecraft-find-broken-links": "Trouver les liens cassés",
       "mailcraft-split-inbox": "Boîte de réception séparée",
       "mailcraft-check-audience": "Vérifier les destinataires",
+      "figcraft-explode-layers": "Vue éclatée des calques",
       "vectorcraft-compare-gaps": "Comparer les espacements",
       "vectorcraft-flag-fractional-edges": "Signaler les bords fractionnaires",
       "lightcraft-focus-peaking": "Mise au point assistée",
@@ -635,6 +643,8 @@ const frFR = {
         "Sépare les listes de diffusion et messages automatisés des conversations directes dans votre boîte de réception.",
       "mailcraft-check-audience":
         "Met en évidence les destinataires ajoutés depuis la réponse précédente ainsi que les vérifications d'adresses externes et sosies dans Répondre à tous.",
+      "figcraft-explode-layers":
+        "Inclinez un cadre en 3D et écartez ses calques pour voir ce qu’ils cachent.",
       "vectorcraft-compare-gaps":
         "Repère directement sur le canevas l’unique espacement irrégulier dans une rangée de formes sélectionnées.",
       "vectorcraft-flag-fractional-edges":

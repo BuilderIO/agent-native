@@ -79,6 +79,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Suppose your dashboard has two almost identical grays for dividers and two subtly different greens for map regions. Uncheck the green group and merge the grays. The dividers now share a color, and the map keeps both greens. One Undo restores the old divider colors.",
   },
+  "figcraft-explode-layers": {
+    intro:
+      "Spread out the layers of the current frame in 3D without changing the document.",
+    heading: "Look behind a label", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If a label covers an icon, tilt the frame until you can see the gap between them. Select the icon in the separated view.",
+  },
   "figcraft-simulate-colorblindness": {
     intro:
       "Four color vision modes show how the same design can look when certain colors are hard to tell apart.",

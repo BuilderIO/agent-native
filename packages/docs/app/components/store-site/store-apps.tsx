@@ -46,6 +46,7 @@ import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -515,6 +516,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
+          {clip && <ClipCredit src={clip.src} />}
           {description.length > 0 && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">

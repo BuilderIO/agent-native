@@ -239,6 +239,13 @@ const esES = {
         alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
+      "figcraft-explode-layers": {
+        task: "Seleccionar una capa oculta tras otra",
+        workflow:
+          "Inclina el marco actual y separa las capas. Selecciona la que queda a la vista entre ellas. El documento se mantiene intacto.",
+        beforeAlt: "Las capas se superponen en la vista plana del marco.",
+        alt: "El mismo marco inclinado en 3D con espacio entre las capas.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "Comprueba si los colores del gráfico se distinguen",
         workflow:
@@ -512,6 +519,7 @@ const esES = {
       "notecraft-find-broken-links": "Buscar enlaces rotos",
       "mailcraft-split-inbox": "Bandeja dividida",
       "mailcraft-check-audience": "Revisar destinatarios",
+      "figcraft-explode-layers": "Separar capas",
       "vectorcraft-compare-gaps": "Comparar espacios",
       "vectorcraft-flag-fractional-edges": "Marcar bordes fraccionarios",
       "lightcraft-focus-peaking": "Enfoque con resaltado",
@@ -631,6 +639,8 @@ const esES = {
         "Separa las listas de correo y avisos automáticos de las conversaciones directas en tu Bandeja de entrada.",
       "mailcraft-check-audience":
         "Resalta los destinatarios añadidos desde la respuesta anterior junto con las comprobaciones de direcciones externas y similares en Responder a todos.",
+      "figcraft-explode-layers":
+        "Inclina un marco en 3D y separa sus capas para ver qué hay debajo.",
       "vectorcraft-compare-gaps":
         "Marca el único espacio irregular en una fila de formas seleccionadas directamente en el lienzo.",
       "vectorcraft-flag-fractional-edges":

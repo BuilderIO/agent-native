@@ -41,12 +41,14 @@
   },
   "typora": {
     "label": "Markdown files that passed",
-    "total": 18,
-    "passed": {},
+    "total": 20,
+    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "passed": {
+      "StackEdit": 11
+    },
     "counts": {
-      "StackEdit": "9 of 18 Markdown files from open-source projects passed so far. Two more aren’t included yet. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
-      "MarkText": "8 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
-      "Zettlr": "3 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Zettlr": "3 of 18 Markdown files from open-source projects passed in Zettlr on Linux. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
       "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit. We didn’t give Typora a letter because this test is for the apps you’d switch to."
     }
   },
@@ -159,7 +161,22 @@
     "note": "Graded on 20 workbooks published by other people. Two of the 20 are sample files that a software library keeps for its own tests.",
     "passed": {
       "GridCraft": 6,
-      "LibreOffice Calc": 7
+      "LibreOffice Calc": 7,
+      "GenOffice Sheets": 8,
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    }
+  },
+  "google-sheets": {
+    "label": "Excel files",
+    "total": 1,
+    "passed": {
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     }
   },
   "illustrator": {

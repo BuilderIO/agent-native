@@ -212,6 +212,13 @@ const hiIN = {
         alt: "Merge shades पैनल में समान भूरे, बैंगनी और हरे स्वैचों के समूहों वाला एक वित्त डैशबोर्ड।",
         link: "Figma डिज़ाइनर लगभग एक जैसे रंगों से कैसे निपटते हैं",
       },
+      "figcraft-explode-layers": {
+        task: "दूसरी परत के पीछे छिपी परत चुनें",
+        workflow:
+          "मौजूदा फ़्रेम को झुकाएँ और परतों के बीच की दूरी बढ़ाएँ। बीच में दिखने वाली परत चुनें। दस्तावेज़ में कोई बदलाव नहीं होता।",
+        beforeAlt: "सामने से देखने पर फ़्रेम में एक-दूसरे के ऊपर रखी परतें।",
+        alt: "3D में झुका वही फ़्रेम और परतों के बीच खाली जगह।",
+      },
       "figcraft-simulate-colorblindness": {
         task: "जांचें कि चार्ट के रंग अलग पहचाने जा सकें",
         workflow:
@@ -484,6 +491,7 @@ const hiIN = {
       "notecraft-find-broken-links": "टूटे लिंक खोजें",
       "mailcraft-split-inbox": "इनबॉक्स बाँटें",
       "mailcraft-check-audience": "प्राप्तकर्ता जाँचें",
+      "figcraft-explode-layers": "परतें अलग करके देखें",
       "vectorcraft-compare-gaps": "अंतर की तुलना करें",
       "vectorcraft-flag-fractional-edges": "अधूरे पिक्सेल चिह्नित करें",
       "lightcraft-focus-peaking": "फ़ोकस उभारें",
@@ -599,6 +607,8 @@ const hiIN = {
         "इनबॉक्स में मेलिंग सूचियों और स्वचालित सूचनाओं को सीधी बातचीत से अलग करें।",
       "mailcraft-check-audience":
         "सभी को जवाब देते समय बाहरी और मिलते-जुलते पतों के साथ पिछले जवाब के बाद जोड़े गए प्राप्तकर्ता देखें।",
+      "figcraft-explode-layers":
+        "फ़्रेम को 3D में झुकाएँ और परतों को दूर खींचकर देखें कि नीचे क्या है।",
       "vectorcraft-compare-gaps":
         "चुनी हुई आकृतियों की कतार में असमान अंतर सीधे कैनवस पर दिखाएँ।",
       "vectorcraft-flag-fractional-edges":

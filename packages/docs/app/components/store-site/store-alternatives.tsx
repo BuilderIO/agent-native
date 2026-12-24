@@ -17,6 +17,7 @@ import {
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
+import { pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -100,7 +101,7 @@ import { modHref, modsHub } from "./store-pages";
 import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport } from "./store-photo-report-data";
+import { type FeatureGrid, featureReport } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
@@ -948,12 +949,14 @@ function AppSections({
   page,
   screens,
   grades,
+  grid,
 }: {
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
   screens: ReturnType<typeof guideScreens>;
   grades: GradedProduct[];
+  grid: FeatureGrid | undefined;
 }) {
   const { shown } = gradeCoverage(grades);
   const path = useStorePath();
@@ -1162,7 +1165,7 @@ function AppSections({
                     <PreviewGrades
                       product={own}
                       products={grades}
-                      grid={page.fieldwork?.grid}
+                      grid={grid}
                       trials={trials}
                       reports={reports}
                       results={page.scores}
@@ -1195,8 +1198,10 @@ function AppSections({
                         hero={false}
                         className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
                       />
-                      {illustration.src && (
-                        <PictureCredit src={illustration.src} />
+                      {illustration.src && pictureCredit(illustration.src) && (
+                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                          <PictureCredit src={illustration.src} />
+                        </p>
                       )}
                     </div>
                   )
@@ -1420,6 +1425,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         page={page}
         screens={screens}
         grades={products}
+        grid={scoreGrid}
       />
 
       {page.locale === "en-US" && (

@@ -279,7 +279,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** We haven’t finished our new Excel file test, so this app has no final count yet. We haven’t tested saving from the app’s window.",
+          "**Check the copy in Excel.** We saved workbooks with GenOffice’s command-line tool. Of 20 copies, eight kept our edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -385,11 +385,14 @@ export const excelAlternatives: AlternativesGuide = {
       rows: [
         { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
         { app: "LibreOffice Calc", cells: [14, 9, 7, "Script"] },
+        {
+          app: "GenOffice Sheets",
+          cells: [19, 19, 8, "Command-line tool"],
+        },
       ],
-      caption:
-        "We finished 20 workbooks in GridCraft and LibreOffice Calc. The count for GenOffice Sheets isn’t final yet.",
+      caption: "We finished 20 workbooks in each app.",
     },
-    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version and a script in LibreOffice Calc.\n\nUniver lists Excel import and export as paid features.",
+    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We haven’t tested saving from GenOffice Sheets’ window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

@@ -219,6 +219,13 @@ const arSA = {
         alt: "لوحة معلومات مالية بها مجموعات عينات رمادية وبنفسجية وخضراء متشابهة في لوحة Merge shades.",
         link: "كيف يتعامل مصممو Figma مع الألوان شبه المتطابقة",
       },
+      "figcraft-explode-layers": {
+        task: "تحديد طبقة تحجبها طبقة أخرى",
+        workflow:
+          "أمِل الإطار الحالي وباعد بين طبقاته. حدّد الطبقة التي تظهر في الفراغ بينها. يظل المستند كما هو.",
+        beforeAlt: "طبقات متراكبة في عرض مسطّح للإطار.",
+        alt: "الإطار نفسه مائل في عرض ثلاثي الأبعاد مع مسافات بين طبقاته.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "التحقق من بقاء ألوان الرسم مميزة",
         workflow:
@@ -490,6 +497,7 @@ const arSA = {
       "notecraft-find-broken-links": "العثور على الروابط المعطّلة",
       "mailcraft-split-inbox": "تقسيم الوارد",
       "mailcraft-check-audience": "مراجعة المستلمين",
+      "figcraft-explode-layers": "تفريق الطبقات",
       "vectorcraft-compare-gaps": "مقارنة المسافات",
       "vectorcraft-flag-fractional-edges": "تمييز حواف أجزاء البكسل",
       "lightcraft-focus-peaking": "إبراز مواضع التركيز",
@@ -608,6 +616,8 @@ const arSA = {
         "افصل القوائم البريدية والإشعارات التلقائية عن المحادثات المباشرة في صندوق الوارد.",
       "mailcraft-check-audience":
         "عند الرد على الجميع، ميّز المستلمين المضافين منذ الرد السابق وتحقّق من العناوين الخارجية والمتشابهة.",
+      "figcraft-explode-layers":
+        "أمِل الإطار في عرض ثلاثي الأبعاد وباعد بين طبقاته لرؤية ما تحتها.",
       "vectorcraft-compare-gaps":
         "ميّز المسافة غير المتساوية في صف من الأشكال المحدّدة على اللوحة مباشرة.",
       "vectorcraft-flag-fractional-edges":

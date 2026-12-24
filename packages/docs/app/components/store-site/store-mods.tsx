@@ -655,6 +655,7 @@ const detailPicks = new Set([
   "openpencil-spacing-guides",
   "openpencil-preview-breakpoints",
   "openpencil-simulate-colorblindness",
+  "figcraft-explode-layers",
   "figcraft-merge-shades",
   "figcraft-classic-tools",
   "figcraft-check-tap-zones",

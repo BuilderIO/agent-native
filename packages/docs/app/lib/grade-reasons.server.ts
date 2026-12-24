@@ -59,16 +59,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -238,8 +228,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -721,20 +711,10 @@ export const gradeReasons: Partial<
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished our new Excel file test, so this app has no final count yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -766,16 +746,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -1238,16 +1208,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
@@ -3815,8 +3775,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -4194,16 +4154,6 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
-      Features: {
-        sentence:
-          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -4660,16 +4610,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",

@@ -194,6 +194,13 @@ const messages = {
         alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
+      "figcraft-explode-layers": {
+        task: "選取被遮住的圖層",
+        workflow:
+          "傾斜目前的畫框，拉開圖層間的距離。從空隙中選取露出的圖層。文件內容維持不變。",
+        beforeAlt: "平面檢視中，畫框內的圖層彼此重疊。",
+        alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
+      },
       "figcraft-simulate-colorblindness": {
         task: "檢查圖表顏色是否仍可區分",
         workflow:
@@ -460,6 +467,7 @@ const messages = {
       "notecraft-find-broken-links": "查找失效連結",
       "mailcraft-split-inbox": "分欄收件箱",
       "mailcraft-check-audience": "檢查收件人",
+      "figcraft-explode-layers": "圖層分解檢視",
       "vectorcraft-compare-gaps": "比較間距",
       "vectorcraft-flag-fractional-edges": "標記小數像素邊緣",
       "lightcraft-focus-peaking": "對焦峰值",
@@ -564,6 +572,8 @@ const messages = {
         "在收件箱中將郵件列表和自動通知與直接對話清晰分開。",
       "mailcraft-check-audience":
         "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
+      "figcraft-explode-layers":
+        "在 3D 檢視中傾斜畫框，拉開圖層，查看底下的內容。",
       "vectorcraft-compare-gaps":
         "直接在畫布上標出一排選中形狀中那一處不均勻的間距。",
       "vectorcraft-flag-fractional-edges":
