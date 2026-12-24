@@ -125,11 +125,6 @@ export interface UseCollabReconcileOptions {
   value: string;
   contentUpdatedAt?: string | null;
   contentRevision?: string | null;
-  /**
-   * How many saved bodies `first` is ahead of `second`: negative when it is
-   * older, null when the two can't be compared. 1 must mean that no other body
-   * was saved between them.
-   */
   compareContentRevisions?: (first: string, second: string) => number | null;
   acknowledgedLocalSnapshot?: {
     value: string;
@@ -190,16 +185,26 @@ export interface UseCollabReconcileOptions {
    * rejection retries with backoff, except a 4xx other than 404, 408 or 429, which
    * stops; the snapshot is never applied here alone. Leave it unset and the
    * snapshot is applied locally.
+   *
+   * With `keepsDeletedSince`, the live doc leaves out text that the bodies
+   * saved after that revision brought, because it was shown here and deleted
+   * since. The server must answer `declined` unless open editors saved all of
+   * those bodies: an outside write, such as a restore, brings its text on
+   * purpose. The snapshot is then taken in as usual.
    */
   requestSnapshotAdoption?: (request: {
     revision: string;
     update: Uint8Array;
-  }) => Promise<{
-    status: "adopted" | "already-adopted" | "rebase" | "stale";
-    adoptedRevision?: string | null;
-    adoptedBody?: string | null;
-    state: Uint8Array;
-  }>;
+    keepsDeletedSince?: string;
+  }) => Promise<
+    | {
+        status: "adopted" | "already-adopted" | "rebase" | "stale";
+        adoptedRevision?: string | null;
+        adoptedBody?: string | null;
+        state: Uint8Array;
+      }
+    | { status: "declined" }
+  >;
   /**
    * Flipping editability around the initial seed emits `update` unless this is
    * set. Set it when `update` saves the document, so that the flip is not
@@ -338,14 +343,17 @@ export function useCollabReconcile({
   // The saved body each registered text was written on. A newer one can become
   // the base while the save of that text is still out.
   const emittedOnRef = useRef(new Map<string, string>());
-  // What other editors' live changes made this editor show, and every body saved
-  // since the first of it, with none missing. Text shown here that none of them
-  // holds was never saved.
-  const shownUnsavedRef = useRef<{
-    ydoc: YDoc | null;
-    bodies: Array<{ value: string; revision: string }>;
-    shown: string[];
-  }>({ ydoc: null, bodies: [], shown: [] });
+  // What other editors' live changes made this editor show.
+  const shownLiveRef = useRef<{ ydoc: YDoc | null; texts: string[] }>({
+    ydoc: null,
+    texts: [],
+  });
+  const shownCheckRef = useRef<{
+    revision: string;
+    baseRevision: string;
+    deletedSince: boolean;
+  } | null>(null);
+  const declinedDeletionRef = useRef<string | null>(null);
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -687,25 +695,6 @@ export function useCollabReconcile({
     initialSeedRetry,
   ]);
 
-  const recentlyShown = () => {
-    const base = authoritativeBaseRef.current;
-    const known = shownUnsavedRef.current;
-    const last = known.bodies[known.bodies.length - 1];
-    if (!base || (known.ydoc === ydoc && last?.revision === base.revision))
-      return known;
-    const follows =
-      known.ydoc === ydoc &&
-      !!last &&
-      known.bodies.length < EMITTED_RING_MAX &&
-      compareContentRevisions?.(base.revision, last.revision) === 1;
-    shownUnsavedRef.current = {
-      ydoc: ydoc ?? null,
-      bodies: follows ? [...known.bodies, base] : [base],
-      shown: follows ? known.shown : [],
-    };
-    return shownUnsavedRef.current;
-  };
-
   const syncedBeforeAdoptRef = useRef<string | null>(null);
   const adoptionInFlightRef = useRef(false);
   const adoptionRebasesRef = useRef<{ revision: string; count: number }>({
@@ -805,6 +794,7 @@ export function useCollabReconcile({
       sent: string;
       writtenOn: string;
       deletedSince: boolean;
+      keepsDeletedSince?: string;
     } | null => {
       const base = authoritativeBaseRef.current;
       const save = mergedLocalSaveRef.current;
@@ -826,27 +816,50 @@ export function useCollabReconcile({
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
-    // The same for another editor's save. This one can't know what was sent, but
-    // it knows the text was deleted since when it showed all this snapshot
-    // brings, and no body saved before it held that. A body it missed might
-    // have, and a restore of that one must come through.
+    // The same for a body other editors saved: this one showed everything it
+    // brings, so what is missing now was deleted since. An outside write can
+    // bring the same text on purpose, and only the server knows who saved the
+    // body, so it can decline (`keepsDeletedSince`).
     const shownThenDeleted = (): ReturnType<typeof answeredSave> => {
       const base = authoritativeBaseRef.current;
       const { serverHoldsLiveChanges: holds, getMarkdown: read } =
         reconcileCallbacksRef.current;
-      const { bodies, shown } = recentlyShown();
+      const shown = shownLiveRef.current;
       if (
         !base ||
         !holds ||
+        !requestSnapshotAdoption ||
         !contentRevision ||
-        shown.length === 0 ||
-        compareContentRevisions?.(contentRevision, base.revision) !== 1 ||
-        holds(base.value, read(editor), value) ||
-        bodies.some((body) => holds(base.value, body.value, value)) ||
-        !shown.some((text) => holds(base.value, text, value))
+        contentRevision === base.revision ||
+        contentRevision === declinedDeletionRef.current ||
+        shown.ydoc !== ydoc ||
+        shown.texts.length === 0
       )
         return null;
-      return { sent: value, writtenOn: base.value, deletedSince: true };
+      let checked = shownCheckRef.current;
+      if (
+        checked?.revision !== contentRevision ||
+        checked.baseRevision !== base.revision
+      ) {
+        checked = {
+          revision: contentRevision,
+          baseRevision: base.revision,
+          deletedSince:
+            !holds(base.value, read(editor), value) &&
+            [...shown.texts]
+              .reverse()
+              .some((text) => holds(base.value, text, value)),
+        };
+        shownCheckRef.current = checked;
+      }
+      return checked.deletedSince
+        ? {
+            sent: value,
+            writtenOn: base.value,
+            deletedSince: true,
+            keepsDeletedSince: base.revision,
+          }
+        : null;
     };
     const accountedFor = () => answeredSave() ?? shownThenDeleted();
     const apply = (deferred = false) => {
@@ -1290,6 +1303,7 @@ export function useCollabReconcile({
           target: ProseMirrorNode,
           settle: () => void,
           onTaken?: () => void,
+          keepsDeletedSince?: string,
         ) => {
           if (!adoptSnapshot || !ydoc || !contentRevision) return;
           let update: Uint8Array;
@@ -1375,8 +1389,19 @@ export function useCollabReconcile({
               release();
               return;
             }
-            void adoptSnapshot({ revision: contentRevision, update }).then(
+            void adoptSnapshot({
+              revision: contentRevision,
+              update,
+              ...(keepsDeletedSince ? { keepsDeletedSince } : {}),
+            }).then(
               (result) => {
+                if (result.status === "declined") {
+                  declinedDeletionRef.current = contentRevision;
+                  release();
+                  if (!cancelled && !editor.isDestroyed)
+                    retry = setTimeout(() => apply(deferred), 0);
+                  return;
+                }
                 if (editor.isDestroyed) {
                   release();
                   return;
@@ -1696,7 +1721,12 @@ export function useCollabReconcile({
             }
             const target =
               plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
-            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
+            adoptThroughServer(
+              target,
+              settleMerged,
+              () => countMergeOnce(0),
+              answered?.keepsDeletedSince,
+            );
             return;
           }
           if (serverHoldsLive()) {
@@ -1715,7 +1745,7 @@ export function useCollabReconcile({
         const settleApplied = () => {
           // The snapshot replaced the doc, so what is missing from it now was
           // not deleted by anyone.
-          shownUnsavedRef.current.shown = [];
+          shownLiveRef.current.texts = [];
           const serialized = scheduledCallbacks.getMarkdown(editor);
           lastEmittedRef.current = serialized;
           pushEmittedRing(recentEmittedRef.current, serialized);
@@ -1844,8 +1874,11 @@ export function useCollabReconcile({
     }
     if (!onRemoteSnapshotChange && !serverHoldsLiveChanges) return;
     const markdown = getMarkdown(editor);
-    if (serverHoldsLiveChanges)
-      pushEmittedRing(recentlyShown().shown, markdown);
+    if (serverHoldsLiveChanges) {
+      if (shownLiveRef.current.ydoc !== ydoc)
+        shownLiveRef.current = { ydoc: ydoc ?? null, texts: [] };
+      pushEmittedRing(shownLiveRef.current.texts, markdown);
+    }
     onRemoteSnapshotChange?.(markdown);
   };
 

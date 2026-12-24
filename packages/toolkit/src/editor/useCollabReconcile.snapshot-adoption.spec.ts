@@ -116,6 +116,7 @@ function makeTabs(
   let failureStatus = 503;
   const adoptionCalls: Array<{ index: number; revision: string }> = [];
   const pendingAdoptions: Array<() => void> = [];
+  const outsideWrites = new Set<string>();
   const heldTabs = new Set<number>();
   const heldAnswers: Array<() => void> = [];
   // The server's half, as `adoptSnapshotOnce` does it: one adoption per
@@ -136,6 +137,10 @@ function makeTabs(
           reject(
             Object.assign(new Error("unavailable"), { status: failureStatus }),
           );
+          return;
+        }
+        if (request.keepsDeletedSince && outsideWrites.has(request.revision)) {
+          resolve({ status: "declined" });
           return;
         }
         const marker = server.getMap("agentNativeSnapshotAdoption");
@@ -399,6 +404,8 @@ function makeTabs(
             );
         });
       }),
+    /** Marks a saved body as one no tab saved, such as a restore. */
+    writeOutside: (revision: string) => outsideWrites.add(revision),
     rebaseWithoutRevision: () => {
       rebaseWithoutRevision = true;
     },
@@ -1094,18 +1101,12 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    // The tab that deleted the word reads the save before its sender hears the
-    // answer, so it has to tell a late save from a restore by itself.
+    // The tab that deleted the word reads the saved body before the sender hears
+    // the answer. Only the server knows whether a tab saved that body.
     it.each([
-      ["keeps it deleted when the next save brings it", [DELETED], 3, DELETED],
-      [
-        "takes it back when an earlier save held it, as in a restore",
-        [WORD, DELETED],
-        4,
-        ANSWER,
-      ],
-      ["takes it back when a save in between was missed", [DELETED], 4, ANSWER],
-    ])("%s", async (_what, saves, next, expected) => {
+      ["keeps it deleted when a tab saved the body that brings it", false],
+      ["takes it back when an outside write brings it on purpose", true],
+    ])("%s", async (_what, outside) => {
       vi.useFakeTimers();
       const tabs = makeTabs(2, {
         visible: true,
@@ -1122,8 +1123,6 @@ describe("useCollabReconcile — snapshot adoption", () => {
         tabs.setOptions({
           isEditorFocused: () => false,
           serverHoldsLiveChanges: holds,
-          compareContentRevisions: (first, second) =>
-            Number(first.split("-")[1]) - Number(second.split("-")[1]),
         });
         const saved = (value: string, revision: number) => ({
           value,
@@ -1135,25 +1134,19 @@ describe("useCollabReconcile — snapshot adoption", () => {
         await act(async () => vi.advanceTimersByTimeAsync(30));
         tabs.type(1, " WORD", 17);
         tabs.push(1);
-        expect(tabs.markdown()).toEqual([WORD, WORD]);
-        if (saves[0] === WORD) {
-          tabs.saveRevision("revision-2");
-          tabs.renderEach([saved(WORD, 2), first]);
-          await turns(1);
-        }
         tabs.deleteRange(0, 17, 22);
         tabs.type(0, " more", 55);
         tabs.push(0);
-        const deletion = saved(DELETED, saves.length + 1);
-        tabs.saveRevision(deletion.revision);
-        tabs.renderEach([deletion, first]);
+        tabs.saveRevision("revision-2");
+        tabs.renderEach([saved(DELETED, 2), first]);
         await turns(1);
         expect(tabs.markdown()).toEqual([DELETED, DELETED]);
 
-        const late = saved(ANSWER, next);
-        tabs.saveRevision(late.revision);
-        tabs.renderEach([late, first]);
+        if (outside) tabs.writeOutside("revision-3");
+        tabs.saveRevision("revision-3");
+        tabs.renderEach([saved(ANSWER, 3), first]);
         await turns(8);
+        const expected = outside ? ANSWER : DELETED;
         expect(tabs.markdown()).toEqual([expected, expected]);
         expect(tabs.serverMarkdown()).toBe(expected);
       } finally {

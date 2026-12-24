@@ -5904,13 +5904,26 @@ export function VisualEditor({
     [documentId],
   );
   const requestSnapshotAdoption = useCallback(
-    async ({ revision, update }: { revision: string; update: Uint8Array }) => {
+    async ({
+      revision,
+      update,
+      keepsDeletedSince,
+    }: {
+      revision: string;
+      update: Uint8Array;
+      keepsDeletedSince?: string;
+    }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
       let binary = "";
       for (const byte of update) binary += String.fromCharCode(byte);
+      const editorSessionIds = [
+        ...(localAwareness?.getStates().values() ?? []),
+      ].flatMap(({ editorSessionId }) =>
+        typeof editorSessionId === "string" ? [editorSessionId] : [],
+      );
       const result = await callAction<{
-        status: "adopted" | "already-adopted" | "rebase" | "stale";
+        status: "adopted" | "already-adopted" | "rebase" | "stale" | "declined";
         adoptedRevision: string | null;
         adoptedBody: string | null;
         stateBase64: string;
@@ -5918,7 +5931,13 @@ export function VisualEditor({
         id: documentId,
         revision,
         adoptionUpdateBase64: btoa(binary),
+        ...(keepsDeletedSince
+          ? {
+              keepsDeleted: { revision: keepsDeletedSince, editorSessionIds },
+            }
+          : {}),
       });
+      if (result.status === "declined") return { status: result.status };
       return {
         status: result.status,
         adoptedRevision: result.adoptedRevision,
@@ -5928,7 +5947,7 @@ export function VisualEditor({
         ),
       };
     },
-    [documentId],
+    [documentId, localAwareness],
   );
   const onInitialSeedError = useCallback(
     (error: unknown) => {
