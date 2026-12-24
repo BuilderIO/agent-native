@@ -6,7 +6,7 @@
   "description": "Tilt the current frame in 3D on the canvas and spread its layers with soft shadows to inspect and select buried layers without changing the document.",
   "summary": "Pull the current frame's layers apart in 3D on the canvas.",
   "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-  "version": 1,
+  "version": 2,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.webp",
