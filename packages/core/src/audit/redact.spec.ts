@@ -203,7 +203,7 @@ describe("redactArgsToJson", () => {
             ownerId: { note: opaque },
           },
           { redactGenericOpaqueStrings },
-        )!,
+        ) ?? "null",
       );
 
     expect(read("except-ids")).toEqual({
