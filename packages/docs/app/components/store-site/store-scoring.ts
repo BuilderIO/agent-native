@@ -540,7 +540,7 @@ export function weightsText(left = notCounted) {
     capital(listed(counted)).replace(" for ", " count for ") + ".",
     notCountedText(benchmarkFields, left),
     left.includes("Performance")
-      ? "We’re still testing speed, and too few apps have a grade to count it."
+      ? "Too few apps have a speed grade to count it."
       : undefined,
     `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. A score says “so far” until we have at least two grades and every category that counts has a grade. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]

@@ -700,7 +700,7 @@ it("shows performance and user feedback beside the overall grade, not as a share
   // oracle-change: Performance no longer counts toward Overall either.
   expect(weightsText()).toMatch(
     // oracle-change: Extension support counts under Features, so only files are named here.
-    /^Features count for 57%, file compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
+    /^Features count for 57%, file compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. Too few apps have a speed grade to count it\./,
   );
   expect(methodologyMarkdown()).not.toMatch(
     /(User feedback|Performance) · \d+%/,
