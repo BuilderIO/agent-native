@@ -142,7 +142,11 @@ const phases = {
       ),
     ];
     const agents = "keeps only Automations and workspaces in themes without the look, and comes back in a dark one";
-    check("new_unit_tests_ran", [...theme, agents].every(inAll));
+    const permissions = [
+      "Agent Workbench hides the row below the input only while the permissions are known to be the default",
+      "marks only the built-in default level as the default",
+    ];
+    check("new_unit_tests_ran", [...theme, agents, ...permissions].every(inAll));
     const menus = [
       "does not contribute New Nested Session to the session or chat header overflow",
       "contributes the Side Chats submenu to the pane group of the session overflow",
