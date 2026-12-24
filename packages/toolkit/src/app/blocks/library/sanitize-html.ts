@@ -41,31 +41,23 @@ const DIAGRAM_ARROW_ENTITY_TEXT: Record<string, string> = {
   "&#8635;": "↻",
 };
 
-const WHITESPACE = /\s+/g;
-const HAS_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+const URL_IGNORED_CHARACTERS = /[\s\u0000-\u0020\u007f-\u009f]+/g;
+const RELATIVE_URL_BASE = "https://relative.invalid/";
 const SAFE_DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp);/i;
 
 function isSafeUrl(value: string): boolean {
-  const v = (value || "").replace(WHITESPACE, "");
-  if (
-    v === "" ||
-    v.startsWith("#") ||
-    v.startsWith("/") ||
-    v.startsWith("./") ||
-    v.startsWith("../")
-  ) {
-    return true;
-  }
-  if (!HAS_SCHEME.test(v)) return true;
-  try {
-    const a = document.createElement("a");
-    a.href = v;
-    const proto = a.protocol.toLowerCase();
-    if (proto === "data:") return SAFE_DATA_IMAGE.test(a.href);
-    return SAFE_SCHEMES.has(proto);
-  } catch {
-    return false;
-  }
+  const compact = (value || "").replace(URL_IGNORED_CHARACTERS, "");
+  if (!URL.canParse(compact, RELATIVE_URL_BASE)) return false;
+  const url = new URL(compact, RELATIVE_URL_BASE);
+  if (url.protocol === "data:") return SAFE_DATA_IMAGE.test(url.href);
+  return SAFE_SCHEMES.has(url.protocol);
+}
+
+function animatesLinkTarget(el: Element): boolean {
+  return Array.from(el.attributes).some(
+    (attr) =>
+      attr.name.toLowerCase() === "attributename" && /href/i.test(attr.value),
+  );
 }
 
 const DANGEROUS_STYLE =
@@ -343,6 +335,10 @@ function sanitizeElementAttributes(
   options?: SanitizeElementOptions,
 ) {
   root.querySelectorAll<HTMLElement>("*").forEach((el) => {
+    if (animatesLinkTarget(el)) {
+      el.remove();
+      return;
+    }
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
       if (name.startsWith("on")) {

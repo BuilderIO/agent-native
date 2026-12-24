@@ -535,7 +535,7 @@ export function sanitizeCustomHtml(value: string): string {
     if (next === out) break;
     out = next;
   }
-  return out
+  out = out
     .replace(FORBIDDEN_TAG, "")
     .replace(FORBIDDEN_ATTR, "")
     .replace(FORBIDDEN_BOUND_ATTR, "")
@@ -548,6 +548,7 @@ export function sanitizeCustomHtml(value: string): string {
     .replace(/\bjava\s*script\s*:/gi, "")
     .replace(/\bvb\s*script\s*:/gi, "")
     .replace(/\bdata\s*:\s*(?:text\/html|image\/svg\+xml)/gi, "");
+  return filterHtmlFragment(out, CUSTOM_HTML_FILTER);
 }
 
 export function sanitizeDiagramHtml(value: string): string {
@@ -557,7 +558,7 @@ export function sanitizeDiagramHtml(value: string): string {
     if (next === out) break;
     out = next;
   }
-  return out
+  out = out
     .replace(DIAGRAM_FORBIDDEN_TAG, "")
     .replace(FORBIDDEN_ATTR, "")
     .replace(FORBIDDEN_BOUND_ATTR, "")
@@ -571,6 +572,7 @@ export function sanitizeDiagramHtml(value: string): string {
     .replace(/\bjava\s*script\s*:/gi, "")
     .replace(/\bvb\s*script\s*:/gi, "")
     .replace(/\bdata\s*:\s*(?:text\/html|image\/svg\+xml)/gi, "");
+  return filterHtmlFragment(out, DIAGRAM_HTML_FILTER);
 }
 
 const STORED_HTML_FORBIDDEN_ELEMENTS = new Set([
@@ -606,11 +608,51 @@ const STORED_HTML_FORBIDDEN_ATTR =
   /^(?:on|:on|x-bind:on|x-on:|@)|^(?::style|x-bind:style|srcdoc)$/;
 const STORED_HTML_MAX_PASSES = 4;
 
-function isAllowedStoredHtmlAttr(attr: Token.Attribute): boolean {
+type HtmlFilter = {
+  forbiddenElements: ReadonlySet<string>;
+  forbiddenAttr: RegExp;
+  checksStyle: boolean;
+};
+
+const STORED_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: STORED_HTML_FORBIDDEN_ELEMENTS,
+  forbiddenAttr: STORED_HTML_FORBIDDEN_ATTR,
+  checksStyle: false,
+};
+const CUSTOM_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: new Set([
+    ...STORED_HTML_FORBIDDEN_ELEMENTS,
+    "style",
+    "link",
+    "meta",
+    "marquee",
+    "svg",
+  ]),
+  // Prototype screens keep their @click and x-on: directives.
+  forbiddenAttr: /^(?:on|:on|x-bind:on)[a-z]|^(?::style|x-bind:style)$/,
+  checksStyle: true,
+};
+const DIAGRAM_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: new Set([
+    ...STORED_HTML_FORBIDDEN_ELEMENTS,
+    "style",
+    "link",
+    "meta",
+    "marquee",
+    "foreignobject",
+  ]),
+  forbiddenAttr: STORED_HTML_FORBIDDEN_ATTR,
+  checksStyle: true,
+};
+
+function isAllowedHtmlAttr(attr: Token.Attribute, filter: HtmlFilter): boolean {
   const name = (
     attr.prefix ? `${attr.prefix}:${attr.name}` : attr.name
   ).toLowerCase();
-  if (STORED_HTML_FORBIDDEN_ATTR.test(name)) return false;
+  if (filter.forbiddenAttr.test(name)) return false;
+  if (filter.checksStyle && name === "style" && hasUnsafeStyle(attr.value)) {
+    return false;
+  }
   if (!STORED_HTML_URL_ATTRS.has(name)) return true;
   const urls = name === "values" ? attr.value.split(";") : [attr.value];
   return !urls.some(hasUnsafeUrl);
@@ -627,29 +669,60 @@ function isMetaRefresh(element: DefaultTreeAdapterTypes.Element): boolean {
   );
 }
 
-function sanitizeStoredHtmlChildren(
+function filterHtmlChildren(
   parent: DefaultTreeAdapterTypes.ParentNode,
-): void {
+  filter: HtmlFilter,
+): boolean {
+  let changed = false;
   parent.childNodes = parent.childNodes.filter((child) => {
     if (!("tagName" in child)) return true;
     if (
-      STORED_HTML_FORBIDDEN_ELEMENTS.has(child.tagName.toLowerCase()) ||
+      filter.forbiddenElements.has(child.tagName.toLowerCase()) ||
       isMetaRefresh(child)
     ) {
+      changed = true;
       return false;
     }
-    child.attrs = child.attrs.filter(isAllowedStoredHtmlAttr);
-    sanitizeStoredHtmlChildren(child);
-    if ("content" in child) sanitizeStoredHtmlChildren(child.content);
+    const attrs = child.attrs.filter((attr) => isAllowedHtmlAttr(attr, filter));
+    if (attrs.length !== child.attrs.length) changed = true;
+    child.attrs = attrs;
+    if (filterHtmlChildren(child, filter)) changed = true;
+    if ("content" in child && filterHtmlChildren(child.content, filter)) {
+      changed = true;
+    }
     return true;
   });
+  return changed;
+}
+
+function findChildElement(
+  parent: DefaultTreeAdapterTypes.ParentNode | undefined,
+  tagName: string,
+): DefaultTreeAdapterTypes.Element | undefined {
+  return parent?.childNodes.find(
+    (child): child is DefaultTreeAdapterTypes.Element =>
+      "tagName" in child && child.tagName === tagName,
+  );
+}
+
+// Markup that needs no change comes back as authored, not reserialized, so
+// stored blocks and text patches against them keep matching.
+function filterHtmlFragment(value: string, filter: HtmlFilter): string {
+  let out = value;
+  for (let pass = 0; pass < STORED_HTML_MAX_PASSES; pass += 1) {
+    const document = parseHtmlDocument(out);
+    if (!filterHtmlChildren(document, filter)) return out;
+    const body = findChildElement(findChildElement(document, "html"), "body");
+    out = body ? serializeHtml(body) : "";
+  }
+  throw new Error("Plan block HTML did not settle after sanitizing.");
 }
 
 export function sanitizeStoredPlanHtml(value: string): string {
   let out = value;
   for (let pass = 0; pass < STORED_HTML_MAX_PASSES; pass += 1) {
     const document = parseHtmlDocument(out);
-    sanitizeStoredHtmlChildren(document);
+    filterHtmlChildren(document, STORED_HTML_FILTER);
     const next = serializeHtml(document);
     if (next === out) return next;
     out = next;

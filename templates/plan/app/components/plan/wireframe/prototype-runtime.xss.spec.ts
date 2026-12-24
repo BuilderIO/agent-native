@@ -59,4 +59,14 @@ describe("prototype runtime — attribute-binding XSS (CRITICAL)", () => {
     expect(src.replace(/\s+/g, "").toLowerCase()).not.toContain("javascript:");
     cleanup();
   });
+
+  it("resolves bound link addresses the way a browser does", async () => {
+    const screen = `<div x-data='{ "a": "\\u0001javascript:run()", "b": "docs/page.html" }'><a :href="a">One</a><a :href="b">Two</a></div>`;
+    const { root, cleanup } = mount(screen);
+    await flush();
+    const [first, second] = Array.from(root.querySelectorAll("a"));
+    expect(first.getAttribute("href")).toBeNull();
+    expect(second.getAttribute("href")).toBe("docs/page.html");
+    cleanup();
+  });
 });
