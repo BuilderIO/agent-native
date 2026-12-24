@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
-  lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**. When signups drop, which one helps you find out whether a bug got in the way?",
+  lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:
-    "Both companies show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people.** PostHog groups errors into issues your engineers can pick up.",
+    "All three show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami keeps funnels, retention and recordings on your own server, without cookies.",
   original: {
     intro:
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",
@@ -120,7 +120,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           },
           {
             q: "Is PostHog too much for a small website?",
-            a: "**Yes, if you only want visitor numbers.** Plausible or another simple counter is easier to live with. PostHog makes sense once you want to know why people leave.",
+            a: "**Yes, if you only want visitor numbers.** Umami on your own server is lighter for basic product questions, or Plausible is easier still for a simple counter. PostHog makes sense once you want to know why people leave.",
             sources: [
               [
                 "A user on PostHog for small sites",
@@ -154,5 +154,81 @@ export const amplitudeAlternatives: AlternativesGuide = {
         ],
       },
     },
+    umami: {
+      intro:
+        "Umami is a free, open-source analytics tool that works without cookies. Run it on your own server or use the hosted service.",
+      slides: [
+        {
+          src: "/store-preview/guides/amplitude/dashboard-umami.webp",
+          alt: "A week of visitors and page views in Umami for an invented furniture shop",
+          caption:
+            "One page shows a week of visitors and views. The shop and its numbers are made up.",
+        },
+        {
+          src: "/store-preview/guides/amplitude/funnel-umami.webp",
+          alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
+          caption:
+            "See the step where people give up. In this made-up shop, most leave after starting to sign up.",
+        },
+      ],
+      review: {
+        intro:
+          "Umami starts from your website’s traffic and grows into product questions. Add events for steps like “Started signup”, then open a funnel, a saved cohort or a recording when numbers fall.",
+        good: [
+          "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
+          "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",
+          "**It’s simpler to run.** Umami needs one database, and it counts visits without cookies.",
+        ],
+        bad: [
+          "**Retention only counts daily returns.** Umami groups people by the day they first visited. You can’t start a retention chart from a chosen event or switch it to weeks or months.",
+          "**Journeys show the top paths only.** Umami’s journey report uses 3 to 7 steps you choose first, so it shows less of what people did before a signup than Amplitude’s Journeys.",
+          "**There are no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
+        ],
+        questions: [
+          {
+            q: "Is Umami really free on my own server?",
+            a: "**Yes, with the same analytics features.** Umami’s comparison says funnels, journeys, retention, cohorts and replays are included in the self-hosted version. You pay only for your server and database. On Umami Cloud you pay for volume after the free plan, and replays and heatmaps need the Business plan there.",
+            sources: [
+              [
+                "Umami’s cloud and self-hosted comparison",
+                "https://docs.umami.is/docs/cloud",
+              ],
+              ["Umami’s pricing", "https://umami.is/pricing"],
+            ],
+          },
+          {
+            q: "Can Umami’s retention chart start from a signup event?",
+            a: "**No.** Umami groups visitors by the day of their first visit and shows returns on following days. Pick a month, and the chart fills in from there.",
+            sources: [
+              [
+                "Umami’s retention guide",
+                "https://docs.umami.is/docs/retention",
+              ],
+            ],
+          },
+          {
+            q: "Does Umami hide what people type in recordings?",
+            a: "**Yes, by default.** Its moderate mask level covers all input fields, and strict masks all inputs and all text.",
+            sources: [
+              ["Umami’s replay guide", "https://docs.umami.is/docs/replays"],
+            ],
+          },
+          {
+            q: "Can I ask Umami questions from Claude or Cursor?",
+            a: "**Yes, if you turn it on.** Umami’s guide explains how to connect Claude, ChatGPT and Cursor to your traffic, events and funnels. On your own server, this is off until you turn it on.",
+            sources: [["Umami’s MCP guide", "https://docs.umami.is/docs/mcp"]],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "umami",
+      name: "Umami",
+      icon: "umami.png",
+      href: "https://umami.is/",
+      action: "Visit Umami",
+    },
+  ],
 };

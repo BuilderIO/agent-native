@@ -653,5 +653,10 @@
     "label": "Free",
     "note": "The open-source desktop editor is free. It’s an early release.",
     "url": "https://github.com/jub0t/Concat"
+  },
+  "Umami": {
+    "label": "Free",
+    "note": "Self-hosting is always free under the MIT license. Umami Cloud starts free with 100K events a month and charges for volume after that; replays and heatmaps need its Business plan.",
+    "url": "https://umami.is/pricing"
   }
 }

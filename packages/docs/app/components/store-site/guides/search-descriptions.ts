@@ -13,7 +13,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
-    "PostHog suits engineers who want the source code and error tracking too. Amplitude suits product and marketing teams, and its free plan covers more events.",
+    "PostHog is closest to Amplitude, with flags and error tracking. Umami suits a lighter tool on your own server. Keep Amplitude for product teams.",
   "apple-notes":
     "Memos suits a private stream of notes on your own server. AFFiNE suits people with Windows or Android too. Most people with an iPhone and a Mac can stay.",
   arc: "Arc has stopped working, but keep it installed so Zen can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",

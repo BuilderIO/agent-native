@@ -171,6 +171,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Umami: {
+      Compatibility: {
+        sentence:
+          "These tools read activity from a website or app, so there’s no project file to move between them.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Umami on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We added Umami on December 24, 2026, and haven’t collected firsthand opinions about it yet.",
+        status: "Not tested",
+      },
+    },
   },
   "alternatives/apple-notes": {
     AFFiNE: {

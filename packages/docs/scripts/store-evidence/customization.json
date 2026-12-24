@@ -653,5 +653,10 @@
     "level": "source",
     "note": "Concat’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/jub0t/Concat"
+  },
+  "Umami": {
+    "level": "source",
+    "note": "Umami’s code is public, so you can change it and run your own copy. Its API lets other tools read your numbers.",
+    "url": "https://github.com/umami-software/umami"
   }
 }
