@@ -1277,16 +1277,6 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
-      Overall: {
-        sentence:
-          "None of the 14 layouts we counted came in unchanged. Counting them would change the Overall score a lot, so we’re holding it back.",
-        status: "Not graded",
-      },
-      Compatibility: {
-        sentence:
-          "We give a letter only when at least 20 layouts have a clear result. Here 14 did, and none of them came in unchanged.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",

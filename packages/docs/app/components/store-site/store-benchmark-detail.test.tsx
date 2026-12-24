@@ -248,11 +248,9 @@ it.each([undefined, "fr-FR"] as const)(
 it("keeps an app without an Overall in its place beside a graded one", () => {
   const guide = alternatives.find(({ slug }) => slug === "indesign");
   ok(guide);
-  // Scribus is first in the guide. Its file test holds its Overall back.
+  // oracle-change: Scribus has a file grade and an Overall now, so this stands in for it with an app that has no grades.
   const rows = guideScores(guide).rows.map((row) =>
-    row.id === "scribus"
-      ? { ...row, compatibility: undefined, testing: true }
-      : row,
+    row.id === "scribus" ? { ...row, app: "Example", features: null } : row,
   );
   const overall = (id: string) => {
     const row = rows.find((item) => item.id === id);
