@@ -102,7 +102,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "groups",
         name: "Table groups",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for groups. They’re free in drawDB, which calls them subject areas.",
         sources: [
           "https://docs.dbdiagram.io/table-groups",
@@ -112,7 +112,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "notes",
         name: "Sticky notes on the diagram",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for sticky notes. They’re free in drawDB.",
         sources: [
           "https://docs.dbdiagram.io/sticky-notes",
@@ -122,7 +122,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "colors",
         name: "Color your tables",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for table colors. They’re free in drawDB.",
         sources: [
           "https://docs.dbdiagram.io/table-header-color",
@@ -153,7 +153,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "migrations",
         name: "SQL for what changed",
-        values: ["missing", "verified"],
+        values: ["missing", "partial"],
         note: "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. It’s an open request for dbdiagram.io’s text format.",
         sources: [
           "https://github.com/holistics/dbml/issues/61",
@@ -163,7 +163,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "live-editing",
         name: "Edit together live",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both charge for it. dbdiagram.io includes a few free guests in Personal Pro. drawDB needs a Team Pro seat for each person.",
         sources: [
           "https://docs.dbdiagram.io/collaborations",
@@ -173,7 +173,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "history",
         name: "Version history",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both list it in a paid plan: dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
         sources: [
           "https://docs.dbdiagram.io/version-history",
@@ -183,7 +183,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "password",
         name: "Password-protected links",
-        values: ["verified", "missing"],
+        values: ["partial", "missing"],
         note: "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords.",
         sources: [
           "https://docs.dbdiagram.io/password-private",
@@ -240,7 +240,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "ai-chat",
         name: "Design by chatting with AI",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both charge for it, in dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
         sources: [
           "https://docs.dbdiagram.io/ai-assistant",
@@ -326,5 +326,5 @@ export const dbdiagramIo: GuideData = {
   takeaway:
     "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
   method:
-    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
+    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. We gave no points for either. Its Features grade is a C either way.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.\n\ndrawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
 };
