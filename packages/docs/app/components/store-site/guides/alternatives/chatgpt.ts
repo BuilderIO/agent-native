@@ -188,6 +188,13 @@ export const chatgptAlternatives: AlternativesGuide = {
           caption:
             "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
         },
+        {
+          src: "/store-preview/guides/chatgpt/models-jan.webp",
+          width: 1552,
+          height: 1013,
+          alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",
+          caption: "“Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
+        },
       ],
       review: {
         intro:
