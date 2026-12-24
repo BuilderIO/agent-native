@@ -119,7 +119,7 @@ export const outlook: GuideData = {
         id: "encrypted",
         name: "Signed and encrypted mail",
         values: ["unknown", "partial", "verified"],
-        note: "MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet. Thunderbird can sign and encrypt mail with OpenPGP or S/MIME. You set up your own key or certificate first.",
+        note: "MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet. Thunderbird can sign and encrypt mail. You set up your own key or certificate first.",
         sources: [
           "",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
@@ -141,7 +141,7 @@ export const outlook: GuideData = {
         id: "m365",
         name: "Microsoft 365 work mail",
         values: ["unknown", "partial", "partial"],
-        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t. Thunderbird’s account setup offers Microsoft Graph and Exchange sign-in for Microsoft 365. That proves the setup, not that sending works, so check a work account sends mail before you rely on it.",
+        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
           "",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
@@ -251,7 +251,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I use Thunderbird instead of Outlook?",
-      "**Yes, for mail and synced calendars.** It connects to Gmail, Outlook.com and Microsoft 365 work accounts, and one list can show several accounts. An old .pst file still needs Outlook itself on Windows to import, so keep that file until your mail checks out.",
+      "**Yes, for mail and synced calendars.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts, and one list can show several of them. Check that a work account can send mail before you rely on it. An old .pst file still needs Outlook itself on Windows to import, so keep that file until your mail checks out.",
       "Thunderbird account setup for Microsoft 365",
       "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountcreation/accountHub.ftl",
     ],
@@ -263,7 +263,7 @@ export const outlook: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Thunderbird first if you want a free mail and calendar app for several accounts, including Microsoft 365 work mail. Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve another mail app.",
+    "**Try Thunderbird first if you want a free mail and calendar app for several accounts. Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve another mail app.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release and its bug reports. For the pictures, we opened Thunderbird on Linux with made-up mail and events. We didn’t connect an account or test its features.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release and its bug reports. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.",
 };

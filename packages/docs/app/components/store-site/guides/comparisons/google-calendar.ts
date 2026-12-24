@@ -186,8 +186,8 @@ export const googleCalendar: GuideData = {
     [
       "Can I use Thunderbird instead of Google Calendar on my computer?",
       "**Yes, for your own calendar.** Thunderbird can show and change your Google events, with no add-on. A booking page needs its makers’ separate Appointment service, which asks you to sign in with a Thunderbird account. We found no payment option or way to ask your own questions in it.",
-      "Thunderbird calendar types",
-      "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/docs/calendars.md",
+      "Thunderbird’s code for Google calendars",
+      "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavProvider.sys.mjs#L267-L300",
     ],
     [
       "Will my Google Calendar events move?",
@@ -223,5 +223,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop calendar for your Google events.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead. It did import the two files without repeating events that we tried. We make Agent-Native Calendar. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead. It did import the two files without repeating events that we tried. We make Agent-Native Calendar. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Thunderbird suits several accounts, with Microsoft 365, in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
+    "Thunderbird suits several mail accounts in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -98,7 +98,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-painter":
     "TextureCraft suits new 3D props; ArmorPaint is a paid one-time option past 1.0. Keep Substance Painter for existing SPP files, which none of them open.",
   superhuman:
-    "Thunderbird is a free desktop inbox for Gmail and Microsoft 365. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
+    "Thunderbird is a free desktop inbox for Gmail and other mail. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
   tableplus:
     "DBeaver suits people who outgrow free TablePlus’s two-tab limit and need more depth. Keep TablePlus if you already paid, use its iPhone app or dashboards.",
   tinypng:

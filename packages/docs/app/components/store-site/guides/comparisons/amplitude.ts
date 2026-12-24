@@ -168,7 +168,7 @@ export const amplitude: GuideData = {
     ],
     [
       "Which has the bigger free hosted plan, Amplitude or PostHog?",
-      "**Amplitude, for events and session replays.** PostHog’s doesn’t list a limit on saved charts and includes a full error tracker. Umami on your own server has no event bill, but you run the server yourself.",
+      "**Amplitude, for events and session replays.** PostHog’s doesn’t list a limit on saved charts and includes a full error tracker.",
       "Amplitude’s plans",
       "https://amplitude.com/pricing",
     ],

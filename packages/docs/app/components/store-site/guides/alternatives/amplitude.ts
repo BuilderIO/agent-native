@@ -172,7 +172,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/amplitude/funnel-umami.webp",
           alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
           caption:
-            "See the step where people give up. In this made-up shop, most leave after starting to sign up.",
+            "See the step where people give up. In this made-up shop, most people who start signing up don’t finish.",
         },
       ],
       review: {

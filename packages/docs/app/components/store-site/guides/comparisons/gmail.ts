@@ -193,7 +193,7 @@ export const gmail: GuideData = {
     ],
     [
       "Can I use Agent-Native Mail with Outlook or iCloud mail?",
-      "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts, and Thunderbird can bring several accounts together on a computer.",
+      "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts.",
       "Add another account in the Gmail app",
       "https://support.google.com/mail/answer/6078445?hl=en",
     ],
@@ -201,5 +201,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together. **Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps.",
   method:
-    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

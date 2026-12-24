@@ -4,7 +4,7 @@ export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
-    "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** Thunderbird connects to Gmail, Outlook.com and Microsoft 365 work accounts, and can show Google calendars. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
+    "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in Thunderbird, and it can show Google calendars. Check that a work account can send mail before you rely on it. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -95,7 +95,7 @@ export const outlookAlternatives: AlternativesGuide = {
         good: [
           "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail.",
           "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar.",
-          "**It costs nothing and needs no new account.** Thunderbird is free, with no paid version. You only need the mail and calendar accounts you already have.",
+          "**It costs nothing and needs no new account.** The app is free. You only need the mail and calendar accounts you already have.",
         ],
         bad: [
           "**An old .pst file is not enough.** Thunderbird imports Outlook mail only through Outlook itself, on the same Windows computer. Keep the original file until you have checked the copy.",
@@ -108,8 +108,8 @@ export const outlookAlternatives: AlternativesGuide = {
             a: "Yes. Sign in with your Google account, and Thunderbird can show and change your events. They stay in Google Calendar.",
             sources: [
               [
-                "Thunderbird calendar types",
-                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/docs/calendars.md",
+                "Thunderbird’s code for Google calendars",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavProvider.sys.mjs#L267-L300",
               ],
             ],
           },

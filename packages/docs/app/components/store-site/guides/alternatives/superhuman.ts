@@ -4,7 +4,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
-    "**Try Thunderbird first if you want a free desktop inbox for Gmail or Microsoft 365.** Agent-Native Mail is the lighter web option for Gmail, and it is still in alpha. Keep Superhuman if you rely on its read receipts or its keyboard routine.",
+    "**Try Thunderbird first if you want a free desktop inbox for Gmail.** You can set up Microsoft 365 too, but check that a work account can send mail before you rely on it. Agent-Native Mail is the lighter web option for Gmail, and it is still in alpha. Keep Superhuman if you rely on its read receipts or its keyboard routine.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
@@ -57,7 +57,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that connects to Gmail and Microsoft 365 accounts and keeps copies of your mail on your computer.",
+        "Thunderbird is a free desktop mail app from Mozilla that works with Gmail, lets you set up Microsoft 365 accounts and keeps copies of your mail on your computer.",
       slides: [
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",

@@ -185,7 +185,7 @@ export const superhuman: GuideData = {
         id: "m365",
         name: "Microsoft 365 accounts",
         values: ["verified", "missing", "partial"],
-        note: "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail. Thunderbird’s account setup offers Microsoft Graph and Exchange sign-in for Microsoft 365. That proves the setup, not that sending works, so check a work account sends mail before you rely on it.",
+        note: "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "https://www.agent-native.com/apps/mail/",
@@ -238,7 +238,7 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**Agent-Native Mail doesn’t.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365, and Thunderbird’s setup can find Microsoft Exchange and Office 365 servers.",
+      "**Agent-Native Mail doesn’t.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
@@ -270,5 +270,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird on Linux with made-up mail and events. We didn’t connect an account or test its features. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.",
+    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.",
 };
