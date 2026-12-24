@@ -187,7 +187,7 @@ export const arcAlternatives: AlternativesGuide = {
           "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers by default.",
         ],
         bad: [
-          "**Check how you open work links.** We couldn’t confirm whether Brave can send links to a particular space the way Arc did.",
+          "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default.",
           "**Keep a copy of your links.** Use Arc’s list to reopen the pages you need in Brave and put them into groups.",
           "**You may still see ads on the start page.** One person says that was enough to make them leave.",
         ],
