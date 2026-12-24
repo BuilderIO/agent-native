@@ -130,6 +130,14 @@ photocraft-darkroom-after.webp
 excalidraw-tidy-diagram.mp4
   Excalidraw with Tidy diagram on our own sample release diagram.
 
+excalidraw-dark.mp4
+excalidraw-dark.webp
+excalidraw-dark-result.webp
+excalidraw-dark-result-800.webp
+  Excalidraw with Fixed Dark Mode on our own drawing of a coast trip. The stills match the first frame of the clip.
+  Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+
 excalidraw-code-window.mp4
 excalidraw-code-window-result.webp
   Excalidraw with Code window on our own coast trip board. The code in the window is made up. The poster is the finished result from the clip.
@@ -332,7 +340,7 @@ selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
 
-Excalidraw · Fixed Dark Mode, Highlight words, Paste table and Slides
+Excalidraw · Highlight words, Paste table and Slides
 https://github.com/excalidraw/excalidraw
 A made-up road trip with photographs from the Carol M. Highsmith Archive,
 Library of Congress, Prints and Photographs Division, no known restrictions:

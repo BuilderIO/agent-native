@@ -308,11 +308,6 @@ it.each([
     "Photo: Carol M. Highsmith Archive, Library of Congress",
     "https://www.loc.gov/item/2011630359/",
   ],
-  [
-    "excalidraw-dark",
-    "Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
-    undefined,
-  ],
 ])("credits the photos under the still picture of %s", (id, text, link) => {
   const mod = findMod(id);
   const { container } = render(

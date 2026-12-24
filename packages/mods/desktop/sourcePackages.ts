@@ -627,7 +627,10 @@ export const sourcePackages = {
   },
   "excalidraw-dark": {
     manifest: excalidrawDark,
-    patchId: "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    patchId: "02bb04d01244255c1db05e70d6aeadc95ebaa9618ca34b5b1c2ecf688c52b603",
+    previousPatchIds: [
+      "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    ],
   },
   "excalidraw-slides": {
     manifest: excalidrawSlides,

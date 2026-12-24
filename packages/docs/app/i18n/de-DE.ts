@@ -211,10 +211,10 @@ const deDE = {
         alt: "Ein Excalidraw-Flussdiagramm eines Foto-Uploads, in dem das Feld Receive photo und alle Felder darunter als ein Zweig ausgewählt sind.",
       },
       "excalidraw-dark": {
-        task: "Eine Leuchtturm-Reisetafel bei Nacht ansehen",
+        task: "Eine Reisetafel zur Küste bei Nacht ansehen",
         workflow:
-          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird schwarz und die Schrift hell, während die Fotos von Point Montara, Point Arena und Heceta Head ihre natürlichen Farben behalten. Die Notizfelder erscheinen dunkelblau, grün und braun. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
-        alt: "Eine schwarze Excalidraw-Tafel für einen Leuchtturm-Roadtrip: drei nummerierte Küstenfotos in natürlichen Farben über dunkelblauen, grünen und braunen Notizfeldern.",
+          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird tiefschwarz und die Schrift hell, während das Foto von Point Montara seine natürlichen Farben behält. Der helle Himmel wird dunkelblau, und die rote, blaue und grüne Notiz bekommen einen satteren Ton. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
+        alt: "Eine schwarze Excalidraw-Tafel mit dem Titel The lighthouse coast: ein gezeichneter Leuchtturm bei Nacht neben einem Foto von Point Montara in natürlichen Farben, mit roten, blauen und grünen Notizen für Freitag, Samstag und Sonntag.",
       },
       "excalidraw-insert-equation": {
         task: "Die Formel der Standardabweichung auf eine Tafel setzen",

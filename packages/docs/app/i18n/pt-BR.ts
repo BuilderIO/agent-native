@@ -210,10 +210,10 @@ const ptBR = {
         alt: "Um fluxograma do Excalidraw sobre o envio de uma foto, com a caixa Receive photo e todas as caixas abaixo dela selecionadas como uma única ramificação.",
       },
       "excalidraw-dark": {
-        task: "Revise à noite o quadro de uma viagem entre faróis",
+        task: "Revise à noite o quadro de uma viagem pelo litoral",
         workflow:
-          "Mude o Desktop para o tema escuro e abra seu quadro. A tela fica preta e a escrita fica clara, enquanto as fotos de Point Montara, Point Arena e Heceta Head mantêm as cores naturais. As caixas de notas aparecem em azul-escuro, verde e marrom. Suas cores salvas continuam as mesmas, e voltar o Desktop para o tema claro traz de volta o quadro claro.",
-        alt: "Um quadro preto do Excalidraw sobre uma viagem de carro entre faróis: três fotos numeradas do litoral em cores naturais acima de caixas de notas em azul-escuro, verde e marrom.",
+          "Mude o Desktop para o tema escuro e abra seu quadro. A tela fica totalmente preta e a escrita fica clara, enquanto a foto de Point Montara mantém as cores naturais. O céu claro vira azul-marinho profundo, e as notas vermelha, azul e verde ganham um tom mais forte. Suas cores salvas continuam as mesmas, e voltar o Desktop para o tema claro traz de volta o quadro claro.",
+        alt: "Um quadro preto do Excalidraw com o título The lighthouse coast: um farol desenhado à noite ao lado de uma foto de Point Montara em cores naturais, com notas vermelha, azul e verde para sexta, sábado e domingo.",
       },
       "excalidraw-insert-equation": {
         task: "Coloque a fórmula do desvio padrão em um quadro",

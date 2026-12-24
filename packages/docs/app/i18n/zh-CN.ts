@@ -166,10 +166,10 @@ const zhCN = {
         alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
       },
       "excalidraw-dark": {
-        task: "在夜里查看灯塔之旅画板",
+        task: "在夜里查看海岸之旅画板",
         workflow:
-          "将 Desktop 切换为深色主题并打开画板。画布变为黑色，文字变为浅色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便条框显示为深蓝色、绿色和棕色。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
-        alt: "一张黑色的灯塔公路旅行 Excalidraw 画板：三张带编号、色彩自然的海岸照片，下方是深蓝、绿色和棕色的便条框。",
+          "将 Desktop 切换为深色主题并打开画板。画布变为纯黑色，文字变为浅色，而 Point Montara 的照片保持自然色彩。浅蓝的天空变为深藏青色，红色、蓝色和绿色便条的颜色变得更浓。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
+        alt: "一张标题为 The lighthouse coast 的黑色 Excalidraw 画板：夜色中的手绘灯塔旁是一张色彩自然的 Point Montara 照片，还有周五、周六和周日的红色、蓝色、绿色便条。",
       },
       "excalidraw-insert-equation": {
         task: "把标准差公式放到画板上",
