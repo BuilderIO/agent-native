@@ -784,6 +784,7 @@ it("ignores arbitrary query text in the link preview", () => {
 });
 
 // oracle-change: Steve asked for neutral cards, so no card brings colors of its own.
+// oracle-change(packages/docs/app/components/store-site/store-palettes.test.ts): The cards are neutral now, so the color palettes this file checked are gone.
 it("puts every highlight on Apps and Mods on the same neutral card", () => {
   const cards = (root: Element) =>
     Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({

@@ -139,14 +139,24 @@ it("shows a caption only for pictures that have one of their own", () => {
   );
 });
 
-it("says on the page and in the text version that AFFiNE’s plan is made up", () => {
+it("says that AFFiNE’s plan is made up", () => {
   const slide = alternativesGuide("notion")?.apps.affine?.slides?.find(
     ({ src }) => src.includes("board-affine"),
   );
   assert.isDefined(slide);
   const view = render(<InterfaceGallery slides={[slide]} />);
-  for (const text of [view.container.textContent, galleryMarkdown([slide])[0]])
-    expect(text).toContain("The launch plan is made up.");
+  expect(view.container.textContent).toContain("The launch plan is made up.");
+});
+
+it("adds a caption to the text version only when the picture has one", () => {
+  const src = "/store-preview/guides/chatgpt/chatgpt-photo.webp";
+  const line = (caption?: string) =>
+    galleryMarkdown([{ src, alt: "Menu", ...(caption && { caption }) }]).join();
+  expect(line("The menu is made up.")).toContain(
+    "[Menu](" + src + ") · The menu is made up. · ",
+  );
+  expect(line()).toContain("[Menu](" + src + ") · ");
+  expect(line()).not.toContain("made up");
 });
 
 it("uses the Omni Group’s attribution once in each gallery caption", () => {
