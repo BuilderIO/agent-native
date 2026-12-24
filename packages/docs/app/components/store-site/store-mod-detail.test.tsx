@@ -186,6 +186,16 @@ it("says what a mod needs under its command and nothing when it has no such line
     );
     unmount();
   }
+  const workbench = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-agent-workbench")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  // oracle-change: Agent Workbench's command is hidden until its fix is out, and the line below it with it.
+  expect(workbench.container.querySelector("header code")).toBeNull();
+  workbench.unmount();
   const bare = render(
     <SnackbarProvider>
       <InstallCommand command="npx an-mod@latest ghostty example" />
