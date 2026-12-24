@@ -49,12 +49,20 @@ vi.mock("./lib/clips-ai-prefs.js", () => ({
 
 import action from "./generate-workflow";
 
-function setupDatabase() {
+function setupDatabase(editsJson = "{}") {
   let selectCount = 0;
   mocks.select.mockImplementation(() => {
     const rows =
       selectCount++ % 2 === 0
-        ? [{ id: "rec_1", title: "Demo recording", description: "" }]
+        ? [
+            {
+              id: "rec_1",
+              title: "Demo recording",
+              description: "",
+              editsJson,
+              ownerEmail: "owner@example.test",
+            },
+          ]
         : [{ status: "complete", fullText: "Transcript" }];
     return {
       from() {
@@ -89,6 +97,20 @@ afterEach(() => {
 });
 
 describe("generate-workflow action", () => {
+  it("checks access before reading the workflow transcript", async () => {
+    setupDatabase(
+      JSON.stringify({ trims: [{ startMs: 1, endMs: 2, excluded: true }] }),
+    );
+    mocks.assertAccess.mockResolvedValue({
+      role: "viewer",
+      resource: { expiresAt: null },
+    });
+    await expect(
+      action.run({ recordingId: "rec_1", kind: "pr" } as never, {} as never),
+    ).rejects.toThrow("isn't available");
+    expect(mocks.select).toHaveBeenCalledTimes(1);
+    expect(mocks.compareAndSetManyAppState).not.toHaveBeenCalled();
+  });
   it("single-flights concurrent requests for one recording", async () => {
     let releaseRead!: () => void;
     const readStarted = new Promise<void>((resolve) => {

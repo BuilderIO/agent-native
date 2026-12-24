@@ -1,5 +1,14 @@
 import { reviewCopy } from "../store-review-data";
-import type { FileResults, Inline, StoryStudy, Study, Verdict } from "./types";
+import { pictureCredit } from "./picture-credits";
+import type {
+  Credit,
+  FileResults,
+  Inline,
+  StoryStudy,
+  Study,
+  StudyClip,
+  Verdict,
+} from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 /** Puts a dot between two links in a row, so their names don't run together. */
@@ -32,15 +41,50 @@ export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
 
 /** The good and bad points, on a review and on an alternatives page. */
 export function pointsMarkdown({ good, bad }: Verdict, level: string) {
-  const list = (points: string[]) =>
-    points.map((point) => "- " + point).join("\n");
-  return [
-    level + " " + reviewCopy.good,
-    list(good),
-    level + " " + reviewCopy.bad,
-    list(bad),
-  ];
+  const list = (label: string, points: string[]) =>
+    points.length
+      ? [level + " " + label, points.map((point) => "- " + point).join("\n")]
+      : [];
+  return [...list(reviewCopy.good, good), ...list(reviewCopy.bad, bad)];
 }
+
+export const creditText = (src: string) => {
+  const credit = pictureCredit(src);
+  return credit
+    ? " · " +
+        credit.prefix +
+        (credit.href ? link(credit.maker, credit.href) : credit.maker) +
+        (credit.suffix ?? "")
+    : "";
+};
+
+export function galleryMarkdown(
+  pictures: (
+    | { src: string; alt: string; caption?: string; credit?: Credit }
+    | undefined
+  )[],
+) {
+  // A gallery slide can add a photographer and a license to the opening shot.
+  const entries = new Map<string, string>();
+  for (const picture of pictures) {
+    if (!picture) continue;
+    const { src, alt, caption, credit } = picture;
+    const maker = pictureCredit(src);
+    if (!maker) continue;
+    let line = link(caption || alt, src);
+    if (credit) {
+      line +=
+        " · " + (credit.href ? link(credit.text, credit.href) : credit.text);
+      if (credit.license) line += " · " + credit.license;
+    }
+    if (credit?.href !== maker.href) line += creditText(src);
+    entries.set(src, line);
+  }
+  return Array.from(entries.values());
+}
+
+export const clipMarkdown = ({ caption, src }: StudyClip) =>
+  link(caption, src) + creditText(src.split("?")[0] ?? src);
 
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")
@@ -49,14 +93,16 @@ export function studyMarkdown(study: Study | StoryStudy) {
       ...study.blocks.flatMap((block) =>
         "text" in block
           ? [inlineMarkdown(block.text)]
-          : block.images.map((image) =>
-              link(
-                [image.label, image.detail].filter(Boolean).join(" "),
-                image.src,
-              ),
+          : block.images.map(
+              (image) =>
+                link(
+                  [image.label, image.detail].filter(Boolean).join(" "),
+                  image.src,
+                ) + creditText(image.src),
             ),
       ),
       ...(study.credit ? [inlineMarkdown(study.credit)] : []),
+      ...(study.clip ? [clipMarkdown(study.clip)] : []),
     ].join("\n\n");
   return (
     study.kind === "edit"
@@ -65,7 +111,9 @@ export function studyMarkdown(study: Study | StoryStudy) {
           study.result,
           study.advice,
           link(study.original.action, study.original.download),
-          ...study.images.map((image) => link(image.label, image.src)),
+          ...study.images.map(
+            (image) => link(image.label, image.src) + creditText(image.src),
+          ),
           link(study.evidence.label, study.evidence.href),
           ...(study.more
             ? [
@@ -80,10 +128,12 @@ export function studyMarkdown(study: Study | StoryStudy) {
           ...(study.prompt ? ["> " + study.prompt] : []),
           study.body,
           ...(study.models ? [study.models] : []),
-          ...study.images.map((image) =>
-            link(image.label + " detail", image.src),
+          ...study.images.map(
+            (image) =>
+              link(image.label + " detail", image.src) + creditText(image.src),
           ),
           inlineMarkdown(study.credit),
+          ...(study.clip ? [clipMarkdown(study.clip)] : []),
         ]
   ).join("\n\n");
 }

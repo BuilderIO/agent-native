@@ -93,7 +93,7 @@ description: "通过 Slack、Microsoft Teams、Discord 交互、电子邮件、T
    - `SLACK_ALLOWED_API_APP_IDS` — 推荐用于多工作区应用程序；允许使用此签名密钥的以逗号分隔的 Slack 应用 ID
 6. 返回 Slack，打开**事件订阅**，将其打开，然后粘贴此请求 URL：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -378,7 +378,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — 来自 BotFather 的代币
 4. 部署后，通过 `POST`ing 将 Webhook 注册到您的应用：
 
-   ```文本
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -404,7 +404,7 @@ export default defineAction({
    - **品牌**：在重新发送的**域名**页面中添加自定义域名（例如 `yourcompany.com`），并按照 DNS 步骤进行操作。
 3. 在重新发送中，打开 **Webhooks** → **添加端点** 并将其指向：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -421,12 +421,12 @@ export default defineAction({
 
 1. 在 **[sendgrid.com](https://sendgrid.com)** 注册。
 2. 添加您的域的 MX 记录，以便入站邮件流向 SendGrid：
-   ```文本
+   ```text
    MX yourcompany.com → mx.sendgrid.net（优先级 10）
    ```
 3. 打开**设置 → 入站解析**，单击**添加主机和 URL**，并将目标设置为：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -468,7 +468,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 您选择的随机字符串
 6. 返回 Meta 的 WhatsApp 配置，打开 Webhook 部分并设置：
 
-   ```文本
+   ```text
    回调URL：https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    验证令牌：与您设置为WHATSAPP_VERIFY_TOKEN的随机字符串相同
    ```

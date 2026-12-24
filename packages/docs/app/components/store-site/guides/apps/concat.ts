@@ -35,17 +35,6 @@ export const concat: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/concat-review/aisle-concat.webp",
-      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
-      caption:
-        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
-    },
-    {
       src: "/store-preview/guides/concat-review/transit-concat.webp",
       alt: "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects",
       caption:
@@ -53,6 +42,17 @@ export const concat: AppGuide = {
       credit: {
         text: "Footage by Intel IoT DevKit, CC BY 4.0. Helicopter by senorstudy and rain by cognito perceptu via Karol J. Piczak, CC BY 3.0",
         href: "https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+    {
+      src: "/store-preview/guides/concat-review/aisle-concat.webp",
+      alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
+      caption:
+        "Concat on Linux. Hide the controls on the right for a larger view of the captions.",
+      credit: {
+        text: "Footage by Intel IoT DevKit, CC BY 4.0",
+        href: "https://github.com/intel-iot-devkit/sample-videos",
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
     },
@@ -232,16 +232,19 @@ export const concat: AppGuide = {
   activity:
     "Concat first came out in August 2026. It had a public release in September, October and November, its first three full months. That’s a short history for a beta.",
   feedback:
-    "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export. On a Mac we opened projects built by script, checked the template gallery and color wheels and exported a travel film. We used the makers’ documentation for the remaining features and for CapCut. We didn’t run CapCut.",
+    "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export. On a Mac we opened projects built by script, checked the template gallery and color wheels and exported a travel film. We used the makers’ documentation for the remaining features and for CapCut.",
   method: [
     [
       "On Linux, a tool sent mouse clicks and keystrokes to Concat. We moved one source file in a separate sample project and reconnected both uses with Locate. For the 20 public files, we reopened both edits and inspected the exports in the app. Scripts checked individual frames, the duration of each export and the waveforms of the four sound effects. Six video excerpts had no audio track and six had silent tracks. The Linux machine had no audio output. We set fades, mixed music with narration and enabled Reduce noise, but couldn’t listen to the mix or judge noise reduction.",
     ],
     [
-      "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save. We also imported one unencrypted CapCut-format project made by a script with pycapcut. We never opened it in CapCut. The one-way import counts partly toward Features. We can’t grade Compatibility without checking projects made in CapCut and reopening the edits there.",
+      "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save. We also imported one unencrypted CapCut-format project made by a script with pycapcut. We never opened it in CapCut. The one-way import counts partly toward Features. We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
     ],
     [
-      "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. We didn’t compare speed because the Linux machine drew the interface in software and we had no matching CapCut run. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
+      "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
+    ],
+    [
+      "The CapCut pictures are CapCut’s own, from its Mac App Store page. We cropped out the headlines and haven’t checked them against the current version.",
     ],
     [
       "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from ",
@@ -310,7 +313,7 @@ export const concat: AppGuide = {
   reports: [
     {
       name: "CapCut",
-      love: "One desktop editor especially liked **the layout**.",
+      love: "One desktop editor especially liked **the interface**.",
       miss: "Another wanted **more of the phone app’s tools on desktop**. CapCut’s own help describes a smaller template selection there.",
       quotes: [
         {
@@ -327,18 +330,13 @@ export const concat: AppGuide = {
     },
     {
       name: "Concat",
-      love: "One editor praised **how smoothly Concat ran on an older computer** and liked the way it splits clips.",
-      miss: "The same editor wanted **more ready-made animations** for social videos. On Android, another editor struggled to find the font their client required.",
+      love: "One editor praised **how smoothly Concat ran on an older computer**.",
+      miss: "The same editor wanted **more ready-made animations** for social videos.",
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
           source: "GitHub, December 2026",
           href: "https://github.com/jub0t/Concat/issues/1016",
-        },
-        {
-          text: "now it just opens a basic font and I couldn’t find where to change it",
-          source: "GitHub, Android, December 2026",
-          href: "https://github.com/jub0t/Concat/discussions/1015",
         },
       ],
     },
@@ -355,12 +353,6 @@ export const concat: AppGuide = {
       "**Download a speech model first.** Concat’s guide says it then turns speech into text on your device. We tried Tiny English on Linux with a computer voice. Check names and similar-sounding words before you post.",
       "How Concat makes captions",
       "https://concatapp.com/guides/auto-captions",
-    ],
-    [
-      "Can I use my own font in Concat?",
-      "On Linux we imported a bold font and the title kept its lettering and outline after reopening. **That font was already installed on the computer.** If you need a client’s typeface, check it on the device you’ll use. An Android user had trouble finding the font control.",
-      "The Android editor’s report",
-      "https://github.com/jub0t/Concat/discussions/1015",
     ],
     [
       "How do I fit a wide shot into a vertical short?",

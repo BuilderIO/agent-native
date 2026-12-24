@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 import { expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
 import type { AppReviewText, ReviewQuote } from "./guides/types";
@@ -71,6 +72,70 @@ it("draws an app's icon the same way everywhere on a guide", async () => {
   );
 });
 
+it.each([
+  ["photoshop", "photocraft", "https://unsplash.com/photos/"],
+  ["lightroom", "lightcraft", "https://www.loc.gov/item/2015630916/"],
+])(
+  "opens the gallery in the %s guide with the clip, its caption and credit",
+  async (slug, id, credit) => {
+    const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
+    if (!clip) throw new Error("Missing clip");
+    const root = await servedPage(slug);
+    const section = root.querySelector("#option-" + id);
+    expect(section?.querySelectorAll("video")).toHaveLength(1);
+    const video = section?.querySelector("video");
+    if (!video) throw new Error("Missing clip");
+    const figure = video.closest("figure");
+    const thumbnails = [...(figure?.querySelectorAll("[aria-pressed]") ?? [])];
+    expect(thumbnails.length).toBeGreaterThan(1);
+    expect(thumbnails[0]?.getAttribute("aria-pressed")).toBe("true");
+    expect(thumbnails[0]?.querySelector("img")?.getAttribute("src")).toBe(
+      clip.poster,
+    );
+    expect(figure?.querySelector("img")?.getAttribute("src")).toBe(clip.poster);
+    // The clip downloads only once it scrolls into view.
+    expect(figure?.innerHTML).not.toContain(clip.src);
+    const path = "/apps/alternatives/" + slug;
+    const page = buildAlternativesPages(undefined).find((entry) =>
+      entry.path.startsWith(path),
+    );
+    for (const text of [figure?.innerHTML, page?.markdown]) {
+      expect(text).toContain(clip.caption);
+      expect(text).toContain(credit);
+    }
+  },
+);
+
+it("takes the clip off the page while a picture is open", () => {
+  const clip = {
+    src: "/clip.mp4",
+    poster: "/clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "The clip",
+    caption: "The clip’s caption",
+  };
+  const view = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <AppReview
+        text={{ ...text([]), clip }}
+        slides={[{ src: "/a.webp", alt: "Picture A", caption: "Caption A" }]}
+        feedbackId="reports-app"
+        actions={null}
+      />
+    </AgentNativeI18nProvider>,
+  );
+  const video = () => view.container.querySelector("video");
+  expect(video()).not.toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Picture A" }));
+  expect(video()).toBeNull();
+  expect(view.container.querySelector("figcaption")?.textContent).toBe(
+    "Caption A",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "The clip" }));
+  expect(video()).not.toBeNull();
+});
+
 it("serves every grade panel, highlight and answer in the page", async () => {
   const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
   if (!photocraft) throw new Error("Missing PhotoCraft");
@@ -87,7 +152,10 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   // oracle-change: A section shows only the grades the app has. The table at the top lists what's missing.
   expect(names).toContain("PhotoCraft Features");
   expect(section?.textContent).not.toContain("Not yet graded");
-  expect(root.querySelector("table")?.textContent).toContain("Not yet graded");
+  // oracle-change: Empty grades use their own status in the table.
+  expect(root.querySelector("table")?.textContent).not.toContain(
+    "Not yet graded",
+  );
   expect(panels).toHaveLength(names.length);
   const commits = development("PhotoCraft")?.changes?.commits.at(-1);
   expect(

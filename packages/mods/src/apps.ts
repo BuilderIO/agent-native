@@ -39,6 +39,7 @@ import {
   git,
   json,
   save,
+  shellQuote,
   slug,
   command,
   rootOf,
@@ -46,9 +47,6 @@ import {
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
 
-export function shellQuote(s: string) {
-  return "'" + s.replaceAll("'", "'\\''") + "'";
-}
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
 }
@@ -245,11 +243,11 @@ export async function install(
     ...launchCommands(root, remote.repo),
   };
   save(registry(root), app);
-  const prepare =
-    setup &&
+  const canPrepare =
     known?.id === "excalidraw" &&
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
+  const prepare = setup && canPrepare;
   if (prepare && app.setup[0])
     command(root, app.setup[0], app.setup.slice(1), {
       env: appEnvironment(app, root) ?? process.env,
@@ -259,7 +257,7 @@ export async function install(
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
     next:
-      prepare || native || app.launch[0] === "cargo"
+      canPrepare || native || app.launch[0] === "cargo"
         ? openCommand(app)
         : app.launch.length
           ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")

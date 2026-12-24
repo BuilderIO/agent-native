@@ -16,6 +16,17 @@ export type GuideImage = {
   height?: number;
 };
 
+/** A silent loop under a section's pictures. File its credit under the MP4. */
+export type StudyClip = {
+  src: string;
+  /** The clip's own first frame. */
+  poster: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
   kind: "images";
@@ -26,8 +37,11 @@ export type ImageStudy = {
   body: string;
   /** Say which model each product used when they differ. */
   models?: string;
+  /** Pictures come in twos to compare, so show two to a row. */
+  pairs?: boolean;
   images: GuideImage[];
   credit: Inline[];
+  clip?: StudyClip;
 };
 
 /** An original file, each product's edit of it and what happened. */
@@ -59,6 +73,7 @@ export type StoryStudy = {
   heading: string;
   blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
   credit?: Inline[];
+  clip?: StudyClip;
 };
 
 export type PerformanceText = {
@@ -66,7 +81,6 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  extraEvidence?: string;
   /** Short chart labels for long task names. */
   shortLabels?: Record<string, string>;
 };
@@ -78,6 +92,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Where to see the original on its own site instead of a gallery. */
+  interfaceLink?: { text: string; href: string };
   /** Nobody can run it any more, so its grades read "No longer available". */
   discontinued?: boolean;
   /** What the original costs and what its plan includes. */
@@ -163,9 +179,11 @@ export type AppGuide = {
   speed?: string;
   choice: string;
   reason: string;
-  /** The full app window. */
-  window: GuideWindow;
+  /** The full app window. Leave out when there’s no picture we may show. */
+  window?: GuideWindow;
   slides: GuideSlide[];
+  /** Shown under the close-ups. */
+  clip?: StudyClip;
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;
   /** Matched pictures made for this review: the app’s, then the original’s. */
@@ -225,6 +243,8 @@ export type ReviewQuote = {
 export type AppReviewText = Verdict & {
   /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
   quotes?: ReviewQuote[];
+  /** A clip of the app. It opens the picture gallery. */
+  clip?: StudyClip;
   /** The original’s button. Other apps already have one. */
   link?: [label: string, url: string];
   /** Questions about this app only. */

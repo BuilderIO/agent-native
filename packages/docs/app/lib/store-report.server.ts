@@ -10,6 +10,7 @@ import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
+  alternativesPath,
   type Comparison,
 } from "../components/store-site/store-alternatives-data";
 import {
@@ -22,12 +23,18 @@ import {
   storeApps,
 } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
-import { speedRatios } from "../components/store-site/store-fieldwork";
+import {
+  type Feedback,
+  speedScores,
+  trialNames,
+} from "../components/store-site/store-fieldwork";
+import { fileGrade } from "../components/store-site/store-file-results";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
   featureScore,
 } from "../components/store-site/store-scoring";
+import { gradeReasons } from "./grade-reasons.server";
 import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 
 // Products in the original four guides have a dedicated collection. The same
@@ -193,9 +200,64 @@ const groups = {
  */
 const speedGraded = new Set<string>(ranking.speedGrades);
 
+/** Why a grade isn’t coming, for the apps where we know. */
+const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+// Guides where the unfinished file test can’t change an app’s Overall much, or doesn’t count at all.
+const holdLifted = new Map<string, string[]>(
+  Object.entries(ranking.fileHoldLifted),
+);
+
+function feedbackSource(
+  { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
+  sources: Feedback["sources"],
+) {
+  if (score == null) return undefined;
+  const dated = sources.find((source) => source.reviewYears);
+  if (dated) {
+    const count = dated.counts.reduce((a, b) => a + b, 0);
+    return `${count} of these reports are ${dated.label} reviews from ${dated.reviewYears}.`;
+  }
+  if (singleSource)
+    return `All ${singleSource.total} reports come from ${singleSource.label}.`;
+  return majoritySource
+    ? `Most of these reports come from ${majoritySource}.`
+    : undefined;
+}
+
+// Recompute from the complete source test, including its other participants.
+function sharedSpeed(slug: string, name: string) {
+  if (slug === "cursor" && name === "Zed")
+    return {
+      source: "vs-code",
+      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+    };
+  if (slug === "google-sheets" && name === "GridCraft")
+    return {
+      source: "excel",
+      note: "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
+    };
+  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
+  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
+    return { source: "datagrip" };
+}
+
+function sourceSpeed(slug: string, name: string) {
+  if (!speedGraded.has(slug)) return;
+  const source = storeFieldwork("en-US", slug);
+  const names = trialNames(source);
+  const result = speedScores(names, source?.trial, source?.additionalTrials)[
+    names.indexOf(name)
+  ];
+  return { result, note: source?.trial?.gradeNotes?.[name] };
+}
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
+  const reasons =
+    gradeReasons[
+      review ? "reviews/" + review.id : "alternatives/" + guide.slug
+    ];
   const category =
     Object.entries(groups).find(([, slugs]) =>
       slugs.includes(guide.slug),
@@ -203,17 +265,33 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
-  const ratios = speedRatios(
-    grid.apps,
-    trial,
-    guide.slug,
-    fieldwork?.additionalTrials,
-  );
-  const speed = (ratio: number | null | undefined) =>
-    ratio && speedGraded.has(guide.slug) ? 100 / ratio : null;
+  // Use the complete timed group even on a page comparing only some of it.
+  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
+  const speeds = speedGraded.has(guide.slug)
+    ? speedScores(participants, trial, fieldwork?.additionalTrials)
+    : [];
+  const speed = (index: number) => {
+    const name = grid.apps[index] ?? "";
+    const shared = sharedSpeed(guide.slug, name);
+    const from = shared && sourceSpeed(shared.source, name);
+    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const note =
+      result &&
+      (shared?.note
+        ? [shared.note, from?.note].filter(Boolean).join(" ")
+        : trial?.gradeNotes?.[name]);
+    return {
+      ...(result &&
+        shared?.note && {
+          performanceHref: alternativesPath + shared.source + "/#performance",
+        }),
+      performance: result?.score ?? null,
+      ...(result?.range && { performanceRange: result.range }),
+      ...(note && { performanceNote: note }),
+    };
+  };
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
-    const ratio = ratios[index];
     const app = [
       ...guide.apps,
       ...(review?.features || review?.table ? [review] : []),
@@ -228,27 +306,42 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     return [
       {
         ...row,
+        reasons: reasons?.[app?.name ?? row.app] ?? reasons?.[row.app],
         category,
         id,
         outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
-        performance: speed(ratio),
+        ...speed(index),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
+        feedbackSource: feedbackSource(feedback, sources),
+        feedbackCount: feedback.count,
         reports: feedback.total,
+        own: Object.hasOwn(firstPartyNames, id),
+        testing:
+          ranking.fileTestInProgress.includes(id) &&
+          !holdLifted.get(guide.slug)?.includes(id),
+        whyMissing: {
+          Compatibility: noFileTest.get(id),
+        },
       },
     ];
   });
-  const ratio = ratios.at(original);
-  const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
+  const originalSources = products.at(original)?.sources ?? [];
+  const feedback = benchmarkFeedback(originalSources);
   const originalScores = {
+    name: guide.name,
+    reasons: reasons?.[guide.name],
     features: originalFeatures,
-    performance: speed(ratio),
+    ...speed(original),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
+    feedbackSource: feedbackSource(feedback, originalSources),
+    feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    compatibility: fileGrade(guide.slug, guide.name),
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
@@ -263,11 +356,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
  */
 const comparedWith = new Map<string, string>(
   Object.entries(ranking.comparedWith),
-);
-/** Why a grade isn’t coming, for the apps where we know. */
-const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-const noReleaseDates = new Map<string, string>(
-  Object.entries(ranking.noReleaseDates),
 );
 
 /**
@@ -286,26 +374,17 @@ export function benchmarkRows() {
     ...reviewed,
     ...alternatives.flatMap((guide) => guideScores(guide).rows),
   ])
-    if (!rows.has(row.id) || comparedWith.get(row.id) === row.slug)
+    // Keep the review’s own explanations when it already uses the chosen original.
+    if (
+      !rows.has(row.id) ||
+      (comparedWith.get(row.id) === row.slug &&
+        rows.get(row.id)?.slug !== row.slug)
+    )
       rows.set(row.id, row);
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
-    return [
-      {
-        ...row,
-        own: Object.hasOwn(firstPartyNames, row.id),
-        testing: ranking.fileTestInProgress.includes(row.id),
-        whyMissing: {
-          Compatibility: noFileTest.get(row.id),
-          Development:
-            noReleaseDates.get(row.id) ??
-            (development(row.app)?.releases?.counted === 0
-              ? "It hasn’t been out for a full month yet."
-              : undefined),
-        },
-      },
-    ];
+    return [row];
   });
 }

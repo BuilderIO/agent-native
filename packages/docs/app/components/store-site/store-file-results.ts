@@ -1,11 +1,6 @@
 import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import {
-  compositorPsdGrade,
-  compositorPsdNote,
-  psdGrade,
-} from "./store-file-fidelity";
-import {
   defaults,
   type FileResult,
   fitScore,
@@ -23,25 +18,8 @@ export const extensionResult = {
   total: extensionMatches.length,
   label: "Extension IDs on Open VSX", // i18n-ignore: English benchmark edition.
 };
-const psdLabel =
-  "Sample PSDs that looked right in the app and again in Photoshop"; // i18n-ignore: English benchmark edition.
 const results = new Map<string, FileResult>([
   ["VS Code (OSS)", extensionResult],
-  [
-    "PhotoCraft",
-    {
-      ...psdGrade,
-      label: psdLabel,
-    },
-  ],
-  [
-    "Compositor",
-    {
-      ...compositorPsdGrade,
-      label: psdLabel,
-      note: compositorPsdNote,
-    },
-  ],
 ]);
 
 type FileResults = Partial<
@@ -51,6 +29,12 @@ type FileResults = Partial<
       label: string;
       total: number;
       passed: Partial<Record<string, number>>;
+      /** What the files are, in a sentence that starts “Graded on”. */
+      note?: string;
+      /** For an app with a count and no letter, in place of the set’s note. Leave the app out of “passed”. */
+      counts?: Partial<Record<string, string>>;
+      /** What an app’s count leaves out. Shown in the panel behind its grade. */
+      notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
     }
@@ -68,11 +52,18 @@ export function fileGrade(
 ) {
   const test = tests[slug];
   const passed = test?.passed[app];
+  const count = test?.counts?.[app];
+  // Without a total there is no grade, only the note.
+  if (test && passed === undefined && count)
+    return { passed: 0, total: 0, label: test.label, note: count };
   return test && passed !== undefined
     ? {
         passed,
         total: test.total,
         label: test.label,
+        // The set’s note says which files we tried. With no way to open them, we tried none.
+        note: test.instead?.[app] ? undefined : test.note,
+        detail: test.notes?.[app],
         instead: test.instead?.[app],
       }
     : undefined;
@@ -82,12 +73,11 @@ export const fileResult = (app: string) =>
   results.get(app) ??
   Object.keys(fileGrades)
     .map((slug) => fileGrade(slug, app))
-    .find(Boolean);
+    // A count without a letter isn’t a result.
+    .find((result) => result?.total);
 export function guideScore(row: RankingRows[number]) {
   const compatibility =
     fileGrade(row.slug, row.app) ??
-    (["photoshop", "vs-code"].includes(row.slug)
-      ? results.get(row.app)
-      : undefined);
+    (row.slug === "vs-code" ? results.get(row.app) : undefined);
   return fitScore({ ...row, compatibility }, defaults);
 }

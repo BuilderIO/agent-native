@@ -352,43 +352,6 @@ Adds and removes hot-reload into the running MCP manager — no process restart,
 
 HTTPS URLs are accepted everywhere; plain `http://` is only allowed for `localhost` during development. Optional auth goes in as a Bearer token that's sent via `Authorization: Bearer …` on every request. OAuth-only providers, including Atlassian Rovo MCP, require the provider's OAuth flow instead of a static header.
 
-### Use connected MCP and OAuth provider data in extensions
-
-Extensions run in a sandboxed iframe and never receive connector URLs, OAuth
-client secrets, access tokens, or refresh tokens. They can call the same
-request-scoped action surface as the host app through the injected helpers:
-
-```html
-<div
-  x-data="{ tools: [] }"
-  x-init="
-  agentNative.mcp.listTools().then(result => tools = result)
-"
->
-  <template x-for="tool in tools" :key="tool.serverId + ':' + tool.name">
-    <p x-text="tool.title || tool.name"></p>
-  </template>
-</div>
-```
-
-To invoke a tool after inspecting its contract, use
-`agentNative.mcp.callTool(serverId, toolName, arguments)`. For regular OAuth
-provider connectors used by Analytics, Dispatch, Mail, Content, Calendar, and
-other templates, use `agentNative.providerApi.catalog(...)` and
-`agentNative.providerApi.docs(...)` to discover the granted provider API. Raw
-`provider-api-request` is intentionally host/agent-only: exposing arbitrary
-method/path requests to shared extensions would make an extension an
-authenticated write proxy. Extensions should use `agentNative.mcp.callTool(...)`
-or a purpose-built app action for bounded provider operations. The discovery
-helpers are also available under `agentNative.connectors.mcp` and
-`agentNative.connectors.providerApi`.
-
-Local-file extensions must explicitly allow `list-mcp-tools`,
-`call-mcp-tool`, and any explicitly supported provider action they use in
-`extension.json`.
-Database-backed extensions use the existing extension role and action gates.
-Never pass a raw bearer token or arbitrary provider URL from extension code.
-
 Under the hood these servers are persisted in the framework's `settings` table under the key `u:<email>:mcp-servers-remote` (Personal) or `o:<orgId>:mcp-servers-remote` (Team) and merged with `mcp.config.json` on startup.
 
 ### HTTP endpoints

@@ -206,6 +206,7 @@ function addProtectedMediaTokenFallback(
 }
 
 export default defineEventHandler(async (event) => {
+  setResponseHeader(event, "Cache-Control", "private, max-age=0, no-store");
   const q = getQuery(event) as {
     id?: string;
     password?: string;

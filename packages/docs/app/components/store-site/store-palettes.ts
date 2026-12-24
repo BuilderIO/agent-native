@@ -39,7 +39,7 @@ function colors(
 type Swatch = ReturnType<typeof colors>;
 export type TileTheme = Swatch & { finish: Finish };
 
-export const palette = {
+const palette = {
   blue: colors(
     "blue",
     "blue",
@@ -118,7 +118,7 @@ export const palette = {
     ["#d8baff", "#fee2ff", "#9c75fa", "#ff74c3"],
   ),
 };
-const byApp: Partial<Record<string, Swatch>> = {
+export const byApp: Partial<Record<string, Swatch>> = {
   excalidraw: palette.rose,
   immich: palette.lime,
   mail: palette.blue,
@@ -148,6 +148,7 @@ const byApp: Partial<Record<string, Swatch>> = {
   dbeaver: palette.purple,
   filmcraft: palette.purple,
   notecraft: palette.purple,
+  "ghostty-tag-agent": palette.green,
   ghostty: palette.purple,
   plannotator: palette.blue,
   markmap: palette.blue,
@@ -171,8 +172,11 @@ const byApp: Partial<Record<string, Swatch>> = {
   helio: palette.purple,
   audacity: palette.purple,
   photocraft: palette.teal,
+  "vscode-canvas": palette.blue,
   "photocraft-darkroom": palette.teal,
+  "vscode-live-component": palette.teal,
   "simple-sidebar": palette.blue,
+  "figcraft-explode-layers": palette.rose,
   "figcraft-classic-tools": palette.blue,
   "browser-element-picker": palette.green,
   "photocraft-history-wipe": palette.green,

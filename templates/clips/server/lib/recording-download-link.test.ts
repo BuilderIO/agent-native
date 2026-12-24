@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -58,7 +60,7 @@ const ready = {
   status: "ready",
   failureCode: null,
   trashedAt: null,
-  editsJson: null,
+  editsJson: "{}",
   videoUrl: "https://storage.example.com/clips/rec-1/clip.webm",
   sourceAppName: null,
   sourceWindowTitle: null,
@@ -358,12 +360,28 @@ describe("resolveRecordingTrackAccess", () => {
 
 describe("recordingTracksRefusal", () => {
   const rich = {
+    ownerEmail: "owner@example.com",
     status: "ready",
     mediaFormat: "rich",
     richManifestUrl: "https://storage.example.com/clips/rec-1/manifest.json",
-    editsJson: null,
+    editsJson: "{}",
   };
 
+  it("holds tracks for all owners", () => {
+    vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+    vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+    const row = {
+      ...rich,
+      editsJson: JSON.stringify({
+        viewerCopyId: "existing",
+        trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+      }),
+    };
+    expect(recordingTracksRefusal(row)).toMatchObject({ statusCode: 409 });
+    expect(
+      recordingTracksRefusal({ ...row, ownerEmail: "selected@example.com" }),
+    ).toMatchObject({ statusCode: 409 });
+  });
   it("allows a rich recording", () => {
     expect(recordingTracksRefusal(rich)).toBeNull();
   });

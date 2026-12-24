@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { createApp, defineEventHandler, type EventHandler } from "h3";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { ProductionAgentOptions } from "../agent/production-agent.js";
 import type { DatabaseRequestTelemetry } from "../db/request-telemetry.js";
@@ -254,6 +254,9 @@ async function chatTurn(
 }
 
 beforeAll(async () => {
+  // The budgets assume warm caches. The experiments cache lasts five seconds, so
+  // on a slow runner its refresh would count as an extra statement.
+  vi.useFakeTimers({ toFake: ["Date"] });
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("AGENT_MODE", "production");
   vi.stubEnv("AUTH_DISABLED", undefined);
@@ -272,6 +275,10 @@ beforeAll(async () => {
   await harness.initPromises.at(-1);
   await chatTurn("handler", "Warm the stores");
 }, 120_000);
+
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 describe("agent-chat endpoint", () => {
   it("streams and saves the same turn as the bare handler", async () => {

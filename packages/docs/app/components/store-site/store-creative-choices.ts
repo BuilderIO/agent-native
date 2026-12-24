@@ -20,12 +20,12 @@ export const creativeChoices = {
       ],
       [
         "Component libraries",
-        "Update a button **within one file**. The Store edition can’t link a local library or publish updates to other files.",
+        "Update a button **within one file**. The Agent-Native version can’t link a local library or publish updates to other files.",
         "Publish to **a team library hosted by Figma**. Other files can receive your button updates without a separate server. Publishing requires an eligible plan.",
       ],
       [
         "Live collaboration",
-        "In the Store edition, **edit on your own**. Take turns with one copy if a teammate needs to make changes.",
+        "In the Agent-Native version, **edit on your own**. Take turns with one copy if a teammate needs to make changes.",
         "Reviewers can **comment without editing** the design. Grant view or edit access to the same file.",
       ],
       [
@@ -35,11 +35,6 @@ export const creativeChoices = {
       ],
     ],
     voices: [
-      {
-        label: "A first look at FigCraft on video", // i18n-ignore: English editorial edition only.
-        body: "Jump to 1:16 for the Figma file import or 4:02 for components and auto layout.",
-        url: "https://youtu.be/GViXkqTHVS8?t=76",
-      },
       {
         label: "Why text can wrap differently after import", // i18n-ignore: English editorial edition only.
         body: "A design can look different even when both editors use the same font. If a character is missing, each editor can choose a different substitute. For a multilingual project, use a typeface that covers all the languages in the design.",
@@ -145,7 +140,7 @@ export const creativeChoices = {
     rows: [
       [
         "Moving a Classic catalog",
-        "**Import a few original photos** into the Store edition. To bring over a .lrcat catalog, use standalone LightCraft for desktop.",
+        "**Import a few original photos** into the Agent-Native version. To bring over a .lrcat catalog, use standalone LightCraft for desktop.",
         "**Keep your Classic catalog** if you rely on Smart Collections. The standalone LightCraft importer turns them into ordinary albums that no longer update automatically.",
       ],
       [

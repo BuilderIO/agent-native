@@ -143,12 +143,20 @@ const enUS = {
       "Open the downloaded DMG, drag Agent-Native to Applications and open it there. To skip setup, choose Set up later, then Start without an agent.",
     open: "Open FigCraft",
     openBody:
-      "In App Store, find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
+      "Open Apps & Mods (called Store in older versions), find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    resizedPreview: ". Preview resized and cropped.",
+    comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
+    comfyResizeCaption:
+      "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    clipsChaptersAlt:
+      "The Copy chapters mod in Clips shows five chapter titles and their start times.",
+    clipsLoopAlt:
+      "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
     cliTitle: "Mod an app with your agent",
     cliBody:
       "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
@@ -166,7 +174,7 @@ const enUS = {
         "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
       all: "All",
       title: "Mods change how an app looks and works",
-      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in the Store.",
+      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
       developers:
         "For developers, it’s like a package manager for edits to an app’s source code.",
       guide: "How mods work",
@@ -178,6 +186,108 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Keep your brand colors one click away",
+        workflow:
+          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the teal, indigo and red ones here. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
+        alt: "A color picker with three outlined pinned swatches at the start of the grid and a Pin swatch menu open.",
+      },
+      "figcraft-export-presets": {
+        task: "Export a poster at three PNG sizes",
+        workflow:
+          "Select Festival poster and click + beside Export. Open Presets and choose PNG 1x, 2x, 3x. You get three rows, with @2x and @3x suffixes on the larger sizes. Click Export Festival poster. To take the set out, choose its checked entry again, or Undo your last choice.",
+        alt: "A festival poster selected, with 1x, 2x and 3x PNG export rows under a closed Presets button.",
+      },
+      "code-server-modern-workbench": {
+        task: "Ask about a loop without leaving it",
+        workflow:
+          "Highlight lines 22–28 of route.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @route.ts:22-28 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
+        alt: "A question box over a highlighted loop, labeled @route.ts:22-28, asking to guard against zero-length segments.",
+      },
+      "excalidraw-select-branch": {
+        task: "Recolor one stop on a road trip flowchart",
+        workflow:
+          "Right-click the Newport box and choose Select branch. Newport, Crab lunch and the arrow between them are selected. In the Background row, click the yellow swatch and both boxes turn light yellow. Click Undo to bring back the pink. You can also drag the selection, and clicking empty canvas clears it.",
+        alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
+      },
+      "excalidraw-dark": {
+        task: "Look over a lighthouse trip board at night",
+        workflow:
+          "Switch Desktop to its dark theme and open your board. The canvas turns black and the writing turns light, while the photos of Point Montara, Point Arena and Heceta Head keep their natural colors. The note boxes show as dark blue, green and brown. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
+        alt: "A black Excalidraw board for a lighthouse road trip: three numbered coast photos in natural color above dark blue, green and brown note boxes.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Put the standard deviation formula on a board",
+        workflow:
+          "Open More tools in the toolbar and choose Equation. Replace the example in the LaTeX box with the sample below. Once the preview appears, press Enter. The formula lands on your board with σ, a long square root and a sum running from i = 1 to N. To close the box without adding anything, click Cancel.",
+        alt: "A dark Excalidraw board titled Population standard deviation, with the square root formula for sigma typeset large beneath a blue question about scores.",
+      },
+      "squoosh-crop-freely": {
+        task: "Crop a mountain photo to its ridge",
+        workflow:
+          "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the ridge, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 640 × 440 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. To bring back the whole photo, click Crop again, then Reset and Apply.",
+        alt: "A mountain photo in Squoosh cropped to a section of its ridge, with 640 × 440 beside Crop in the Edit panel.",
+      },
+      "photocraft-check-fringes": {
+        task: "Find halo fringes around a cutout",
+        workflow:
+          "In Select and Mask, tick Check fringes under View Mode. This coastline cutout reports “24 light · 0 dark halo regions”. Click “Light halo · 1140 px” in the list to zoom to that edge. Untick Check fringes to return to your earlier view. The check edits no pixels.",
+        alt: "Select and Mask in PhotoCraft with Check fringes on: a camera cutout on a dark matte, halo areas boxed in cyan and magenta, and regions listed.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Check which details came out sharp",
+        workflow:
+          "Open a photo in the Loupe and choose View → Loupe Overlay → Focus Peaking. In this Teton scene, amber traces the peaks, cloud rims and riverbank. Press Z to zoom in, and again to zoom back out. The marks follow your pan and zoom. Press Esc to turn them off. Your photo and its edits stay unchanged.",
+        alt: "A black and white photo of the Teton range under heavy clouds, with thin amber marks along peaks, ridges, cloud edges and the river.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Flip between two versions of a mountain photo",
+        workflow:
+          "With two shots selected, choose View → Compare, then View → Before/After → Blink Compare. They keep trading places in the same spot, and a label names the one showing, here “Candidate · Matterhorn.png”. Watch the ridge and clouds for shifts. Press Esc to return to side by side. Blinking rates and edits nothing.",
+        alt: "LightCraft showing one purple flower photo in a single pane, labeled Candidate · LC01249.JPG, above a filmstrip with two versions of that shot.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Find the one loose badge in a row",
+        workflow:
+          "Select the six badges in the middle row and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 48 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
+        alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 48 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Catch half-pixel edges before a PNG export",
+        workflow:
+          "With nothing selected, choose File → Export → Flag Fractional Edges to check the whole drawing. Here the status bar reads “3 objects have fractional edges at 1x”. Hover it for the list. Labels name each problem, such as “Cafe: left, right 0.5 px”. Nothing gets moved. Press Esc to clear the marks.",
+        alt: "Three rows of colored icon badges in VectorCraft, with dashed orange outlines and fractional edge labels on three of them.",
+      },
+      "squoosh-presets": {
+        task: "Shrink a photo for a web page banner",
+        workflow:
+          "Open a photo and choose Web hero from the menu beside Compress. Squoosh switches to AVIF at quality 48, and this 2.85 MB lighthouse photo drops to 212 kB. Avatar uses WebP at quality 80 and comes to 406 kB. Drag the divider across the trees to compare the detail. If you move the Quality slider, the menu changes to Custom.",
+        alt: "A red panda photo in Squoosh with the Web hero recipe selected, AVIF at quality 48 and a file 82% smaller than the original.",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "Check how a shop page fits on a phone",
+        workflow:
+          "Select the frame that holds the page and choose View → Preview breakpoints. The shop page appears at 390, 768 and 1280 pixels. Its four products share one row on the desktop, form two rows on the tablet and stack in one column on the phone. Check the Add to bag buttons at each width, then press Escape to go back to editing.",
+        alt: "A checkout page side by side at phone, tablet and desktop widths of 390, 768 and 1280 pixels.",
+      },
+      "excalidraw-code-window": {
+        task: "Show a function next to your diagram",
+        workflow:
+          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, here between the packing list and the photo. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
+        alt: "An Excalidraw diagram of a photo upload beside a dark code window with a TypeScript function that checks the free space and saves the photo.",
+      },
+      "photocraft-history-wipe": {
+        task: "Compare an edit with the original photo",
+        workflow:
+          "Open the History panel. The list at the top starts on the snapshot from when you opened the file. Click Pin Wipe. The left side shows the original poster in teal and yellow, and the right side shows it in black and white. Drag the handle across the title to compare the lettering. Press Escape to close the comparison and keep your edits.",
+        alt: "A surf film poster in PhotoCraft, split by a divider: the original in teal and yellow on the left, the black and white edit on the right.",
+      },
+      "excalidraw-slides": {
+        task: "Present a road trip from your whiteboard",
+        workflow:
+          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
+        alt: "The second of four slides shows Point Montara lighthouse with the note “Start here. Arrive an hour before sunset.”",
+      },
       "photocraft-darkroom": {
         task: "Focus on the colors in a photo",
         workflow:
@@ -206,8 +316,14 @@ const enUS = {
         task: "Highlight part of a paragraph",
         workflow:
           "Double-click a text box and select just the words you want to mark. Choose a color under Highlight. If the deadline moves, edit the sentence in place. Click inside the highlight to change its color without moving the rest of the paragraph.",
-        alt: "Friday at noon highlighted in yellow inside one handwritten paragraph.",
+        alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
+      },
+      "excalidraw-run-diagram": {
+        task: "Follow a photo upload through a pipeline",
+        workflow:
+          "Click Originals and press the play button that appears beside it. A pulse runs along the arrows, splits at Upload topic and reaches Gallery and Photo index. Drag the tip of the Gallery arrow to Review and press play again. This time it reaches Review instead of Gallery. Press Escape to stop a run early.",
+        alt: "In Excalidraw, a photo upload diagram plays step by step. An arrow is dragged from Gallery to Review, and the diagram runs again along the new path.",
       },
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
@@ -215,14 +331,14 @@ const enUS = {
           "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
           "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
-        alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
+        alt: "A six-day trip budget pasted as a table beside photos of three lighthouses.",
         link: "The Excalidraw community’s request for editable tables",
       },
       "figcraft-compare-gaps": {
         task: "Measure the gaps between cards",
         workflow:
-          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the middle gap is 20 pixels while the others are 16, so you can see exactly where the row loses its rhythm.",
-        alt: "Four dashboard cards with gaps of 16, 20 and 16 pixels and the middle distance marked in red.",
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the last gap is 36 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
+        alt: "Four product cards with gaps of 24, 24 and 36 pixels and the last distance marked in red.",
       },
       "figcraft-merge-shades": {
         task: "Consolidate near-identical colors",
@@ -231,21 +347,38 @@ const enUS = {
         alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
         link: "How Figma designers deal with near-identical colors",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "Check whether chart lines stay distinguishable",
+      "figcraft-explode-layers": {
+        task: "Select a layer hidden behind another",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Follow each line from the legend to the point where the two lines cross. If you lose track, try a dashed stroke or a direct label. Switch back to Normal to check the original palette.",
-        alt: "A traffic chart under the Deuteranopia preview with the Color vision menu open.",
+          "Tilt the current frame and spread its layers apart. Select the layer that was hidden. The document stays unchanged.",
+        beforeAlt: "Overlapping layers in a flat view of the frame.",
+        alt: "The same frame tilted in 3D with space between its layers.",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "Check whether chart colors stay distinguishable",
+        workflow:
+          "Open View → Color vision and choose Deuteranopia. Compare the bars on the left with the bars on the right. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
+        alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
         beforeAlt:
-          "The original traffic chart with separate red and green lines in Normal mode.",
+          "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
         link: "Color vision tools used by Figma designers",
       },
       "figcraft-stress-test-text": {
         task: "Test button labels before translation",
         workflow:
-          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two checkout buttons and look for clipped letters or a second line before deciding how much space to leave.",
-        alt: "A plan card beside a longer accented version whose button text no longer fits.",
+          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two order buttons and look for clipped letters or a second line before deciding how much space to leave.",
+        alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Apple silicon Mac only. Needs Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 or newer, and Claude Code or Codex signed in.",
+        task: "Change a suggested command",
+        workflow:
+          "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
+        beforeAlt:
+          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
+        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -261,8 +394,8 @@ const enUS = {
         workflow:
           "Right-click an audio region and choose Strip silence. Check the shaded gaps before applying the edit. Lower Threshold to keep a quiet syllable, raise Min gap to preserve a short breath and adjust Fade to soften the cuts. The remaining phrases stay in time with the other tracks.",
         detailAlt:
-          "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
-        alt: "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+          "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+        alt: "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
         link: "How Ableton users cut pauses from recorded clips",
       },
       "openpencil-merge-shades": {
@@ -270,8 +403,8 @@ const enUS = {
         workflow:
           "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
         detailAlt:
-          "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
-        alt: "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+          "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+        alt: "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         link: "A Figma discussion about cleaning up similar colors",
       },
       "openpencil-remap-fonts": {
@@ -284,11 +417,19 @@ const enUS = {
       "openpencil-simulate-colorblindness": {
         task: "Preview a design with different color vision",
         workflow:
-          "Choose View → Color vision and compare Protanopia with Tritanopia on the same chart. Check whether the online and in-store series can still be told apart. Choose Normal to restore the view. The preview leaves the document’s fills and strokes untouched.",
+          "Choose View → Color vision → Deuteranopia and look at the parts of your design that only color tells apart. Reds and greens can turn into similar shades of olive and brown. Try Protanopia and Tritanopia too, then choose Normal to bring the colors back. The preview leaves the document’s fills and strokes untouched.",
         alt: "The two monthly order lines look almost identical under the Deuteranopia simulation.",
         beforeAlt:
           "The Color vision menu beside a monthly orders chart with red and green series.",
         link: "A discussion of color vision previews in design work",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
+        task: "Follow an import between open files",
+        workflow:
+          "Press Control-Command-M. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+        alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
         task: "Measure the gaps between pricing cards",
@@ -308,7 +449,7 @@ const enUS = {
         workflow:
           "Open Download and choose Print handouts. Each A4 page pairs three slide thumbnails with eight ruled lines per slide. Save a PDF first to check small chart labels, then print copies for the room. A short final page keeps the same space for writing.",
         detailAlt:
-          "Print handouts is highlighted in the Open Slide export menu above the Product Launch Brief deck.",
+          "Print handouts is highlighted in the Open Slide export menu above the Papercut Zine Fest 2027 deck.",
         alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
         link: "PowerPoint users on leaving room for handwritten notes",
       },
@@ -317,8 +458,8 @@ const enUS = {
         workflow:
           "Choose Edit → Pages → Find blank pages. PDFCraft checks the scan locally and selects likely blanks. Look through the selected thumbnails for faint signatures, pencil marks or a short final paragraph. Deselect pages you need to keep before deleting the rest together.",
         detailAlt:
-          "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
-        alt: "The Find blank pages command in the PDF page thumbnails menu.",
+          "The Find blank pages command in the PDF page thumbnails menu.",
+        alt: "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
         link: "How Acrobat users handle blank pages in scans",
       },
       "photocraft-separate-texture": {
@@ -335,23 +476,20 @@ const enUS = {
         workflow:
           "Select the shapes and arrows, right-click a shape and choose Tidy diagram. The branches line up side by side and the arrows stay connected. Locked shapes stay where you put them. Undo restores the original layout.",
         beforeAlt:
-          "The two branches of the flowchart sit at different heights, with Worker off to the left.",
-        alt: "Cache and Auth sit side by side below Request. Both lead to Queue, then Worker. The locked box remains on the right.",
+          "Arrows cross between the boxes of a photo upload diagram, and some run behind other boxes.",
+        alt: "The same diagram in four rows. The arrows run from top to bottom without crossing.",
       },
       "svgedit-merge-shades": {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        beforeAlt:
-          "The preview groups four blue shapes, two green shapes and three red shapes.",
-        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
       },
       "squoosh-limit-size": {
-        task: "Compress a JPEG to fit a 200 KB limit",
+        task: "Compress a JPEG to fit a 50 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
-        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
-        alt: "The same photo at quality 17 fits under 200 KB.",
+          "Choose MozJPEG, enter 50 KB in Limit size and click Fit. Drag the divider over the petals to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",
@@ -416,6 +554,17 @@ const enUS = {
         alt: "A travel article with choices for tomorrow, next week or a custom time and a Wake now action.",
         link: "A Zen user’s approach to snoozing tabs",
       },
+      "vscode-live-component": {
+        intro:
+          "See your React component right below its line of code. Drag a number and it changes live.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Works with React projects that use Vite.",
+        task: "Adjust a value in a JSX tag",
+        workflow:
+          "Start the component server in your trusted Vite project. Place the caret inside a JSX tag and choose Toggle Live Component. Hold Command and drag a number left or right. Undo once to reverse the whole drag.",
+        beforeAlt: "A JSX tag with a numeric value in the editor.",
+        alt: "The rendered React component just below the tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
@@ -462,6 +611,7 @@ const enUS = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
       "stackedit-paste-table": "Paste table",
@@ -488,15 +638,18 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
+      "vscode-live-component": "Live Component",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
       "materialcraft-find-dead-ends": "Find dead ends",
@@ -507,6 +660,7 @@ const enUS = {
       "notecraft-find-broken-links": "Find broken links",
       "mailcraft-split-inbox": "Split inbox",
       "mailcraft-check-audience": "Check audience",
+      "figcraft-explode-layers": "Explode layers",
       "vectorcraft-compare-gaps": "Compare gaps",
       "vectorcraft-flag-fractional-edges": "Flag fractional edges",
       "lightcraft-focus-peaking": "Focus peaking",
@@ -529,6 +683,16 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Press play to follow a pulse along the arrows in a diagram.",
+      "mailspring-check-recipients":
+        "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
+      "mailspring-palette":
+        "For existing Mailspring installs. Type an action and apply it to the selected message.",
+      "mailspring-smart-followups":
+        "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+      "mailspring-split-inbox":
+        "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
@@ -580,12 +744,15 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Spot slides whose speaker notes take longer to read than the time you set.",
+      "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
       "wordcraft-find-repeats":
         "Jump between copies of the same paragraph in your document.",
       "wordcraft-check-acronyms":
         "Find acronyms used before you spell them out.",
+      "vscode-live-component":
+        "Drag a number in React code and watch the component change just below it.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
@@ -598,6 +765,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "ghostty-tag-agent":
+        "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":
         "Select every other hit of each MIDI pitch to adjust its velocity.",
       "soundcraft-strum-chords":
@@ -618,6 +787,8 @@ const enUS = {
         "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
+      "figcraft-explode-layers":
+        "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
       "vectorcraft-compare-gaps":
         "Mark the one uneven gap in a row of selected shapes right on the canvas.",
       "vectorcraft-flag-fractional-edges":
@@ -670,6 +841,214 @@ const enUS = {
         "Compare embedded text with a new scan and choose which regions to replace.",
       "hyperframes-linked-narration":
         "Audition a new take and replace a caption and its audio together.",
+      "appflowy-export-markdown":
+        "Export an AppFlowy page or space to Markdown with headings, checklists, tables and code intact.",
+      "excalidraw-paste-table":
+        "Turn copied spreadsheet cells into an editable whiteboard table in one paste.",
+      "univer-compare-sheets":
+        "See exactly which prices changed between two versions of a quote.",
+      "univer-formula-auditor":
+        "Trace a formula step by step and highlight the cells it uses and affects.",
+      "univer-match-names":
+        "Pair 'Acme, Inc.' with 'ACME Incorporated' across two lists and leave ambiguous matches for review.",
+      "univer-split-rows":
+        "Turn a comma-separated guest list into one row per person with the event details copied down.",
+      "univer-unpivot-columns":
+        "Turn twelve monthly columns into a clean list of dates and sales with each customer still attached.",
+      "excalidraw-tidy-diagram":
+        "Turn a tangled flowchart into readable rows while keeping its arrows attached.",
+      "excalidraw-slides":
+        "Use the arrow keys to move between frames and Esc to return to your canvas.",
+      "appflowy-assistant": "Ask about selected text on a page.",
+      "excalidraw-agent-mentions": "Tag @Claude or @ChatGPT on a diagram.",
+      "excalidraw-export-grid":
+        "Keep the graph paper behind a floor plan when saving it as a PNG.",
+      "excalidraw-highlight-words":
+        "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
+      "excalidraw-insert-equation":
+        "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "rustyfiles-compare-folders":
+        "Find missing and changed files in two folders from the menu bar.",
+      "univer-agent-mentions":
+        "Tag @Claude or @ChatGPT in a cell comment and reply in the same thread.",
+      "appflowy-agent-mentions":
+        "Ask @Claude or @ChatGPT about a note or selected text in a comment.",
+      "excalidraw-select-branch":
+        "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
+      "gridcraft-compare-sheets":
+        "Highlight changed, added and removed values across two sheets.",
+      "gridcraft-unpivot-columns":
+        "Turn monthly columns into rows on a new sheet and keep the original intact.",
+      "hyperframes-copy-chapters":
+        "Paste a finished list of chapter titles and timestamps straight into a video description.",
+      "memos-carry-unfinished":
+        "Start a linked draft with only the unchecked tasks from a memo.",
+      "memos-split-headings":
+        "Review and create a linked memo for each Markdown heading.",
+      "univer-highlight-duplicates":
+        "Spot repeated values or rows and copy clean data to a new sheet.",
+      "univer-quick-pivot":
+        "Turn a sales sheet into totals by region and month in one click.",
+      "posthog-pin-baseline":
+        "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+      "univer-keep-latest":
+        "Keep the newest row for each ID and save older rows for reference.",
+      "design-check-tap-zones": "Highlight small or overlapping touch targets.",
+      "design-stress-text": "Expand labels by 35% without changing the design.",
+      "figcraft-simulate-colorblindness": "Compare four color vision modes.",
+      "openpencil-merge-shades":
+        "Match similar fills and strokes across a set of icons using the most common shade in each group.",
+      "openpencil-simulate-colorblindness":
+        "See which red and green chart lines become indistinguishable without changing a single fill.",
+      "openslide-print-handouts":
+        "Put three slides beside ruled note space on each PDF page.",
+      "pdfcraft-find-blanks":
+        "Review likely blank pages in a double-sided scan and delete only the pages you select.",
+      "figcraft-original-tabs": "Open each design file in its own tab.",
+      "figcraft-agent-mentions": "Tag Claude or Codex in a design comment.",
+      "chrome-devtools-responsive-bar":
+        "Find elements that push a local page past the edge of the viewport.",
+      "figcraft-compare-gaps": "Spot the one uneven gap in a row of cards.",
+      "figcraft-export-presets": "Three PNG sizes in one step",
+      "figcraft-merge-shades":
+        "Turn six nearly identical grays into one consistent fill across the selection.",
+      "figcraft-stress-test-text":
+        "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "figcraft-swatch-pinning":
+        "Pin favorite color swatches in the color picker and reuse them across files.",
+      "openpencil-agent-mentions":
+        "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
+      "openpencil-remap-fonts":
+        "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
+      "openpencil-spacing-guides":
+        "Measure the space between pricing cards in pixels before moving anything.",
+      "openpencil-stress-test-text":
+        "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
+      "openslide-agent-mentions":
+        "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
+      "openslide-loop-slides":
+        "Let a product demo repeat on a booth screen while the opening slides play only once.",
+      "openslide-skip-slides":
+        "Give the short version of a talk without deleting the technical slides from your deck.",
+      "openslide-speaker-notes":
+        "See which slides run long before you present.",
+      "pdfcraft-agent-mentions":
+        "Ask @Claude or @ChatGPT about a clause in a PDF comment.",
+      "storybook-story-jump":
+        "Jump straight to any story from your local Storybook index directly from the top bar.",
+      "storybook-viewport-bar":
+        "Check whether a story spills past the selected width.",
+      "comfyui-compare-workflows":
+        "Open Workflow to compare seeds, steps, samplers and links with another JSON file.",
+      "comfyui-trace-inputs":
+        "Right-click a node to select everything that feeds it. Press Esc to clear.",
+      "openpencil-export-sets":
+        "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
+      "clips-copy-chapters":
+        "Preview and copy edited chapters as YouTube timestamps.",
+      "clips-loop-selection":
+        "Replay a selected transcript passage until you press Escape.",
+      "opendaw-strip-silence":
+        "Cut the dead air between vocal takes while keeping every phrase on the beat.",
+      "photocraft-separate-texture":
+        "Retouch skin texture and tone separately.",
+      "super-productivity-freshstart":
+        "Move missed plans together without changing deadlines.",
+      "photocraft-darkroom": "Edit edge to edge in PhotoCraft.",
+      "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
+      "brave-ask-my-tabs":
+        "Check the sources and wording before sharing a question.",
+      "compositor-compare-edits":
+        "Drag a divider across two saved projects or images from the menu bar.",
+      "helio-arpeggio-patterns":
+        "Try five arpeggio patterns on selected chords.",
+      "helio-custom-scale":
+        "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
+      "opendaw-select-alternates":
+        "Select every second hi-hat in one move and soften the offbeats together.",
+      "squoosh-choose-background":
+        "Put a transparent logo on the exact brand color before exporting a JPEG.",
+      "squoosh-crop-freely":
+        "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
+      "squoosh-limit-size":
+        "Fit a JPEG under 200 KB without guessing at the quality slider.",
+      "squoosh-presets":
+        "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
+      "zen-agent-split-view":
+        "Tile Zen beside your full Agent-Native chat window.",
+      "zen-ask-my-tabs":
+        "Choose pages and edit exactly what goes to your assistant.",
+      "zen-link-scrolling":
+        "Scroll two versions of a document together in split view.",
+      "zen-snooze-tabs":
+        "Send a research tab away until tomorrow morning and have it reopen in its workspace.",
+      "zen-tab-cleanup":
+        "Close duplicate and idle tabs in one pass and restore them later.",
+      "zen-website-redesign":
+        "Save a type size and contrast setting for one site.",
+      "immich-selection-focus":
+        "Dim unselected thumbnails while you choose photos.",
+      "immich-thumbnail-privacy":
+        "Reveal each photo on hover or keyboard focus.",
+      "syncthing-sync-help":
+        "Review a report that omits folder names, paths and device IDs.",
+      "super-productivity-quick-capture":
+        "Type a task, date, #project and duration in one line. Press Enter to save.",
+      "syncthing-test-ignores":
+        "Paste relative paths in Ignore Patterns to see the first matching rule before saving.",
+      "immich-compare-details":
+        "Zoom into the same face in two photos at once and pick the better expression.",
+      "immich-rank-sharpness":
+        "See which near-duplicate has the clearest detail before choosing what to keep.",
+      "dbeaver-copy-mermaid":
+        "Paste an editable database relationship diagram straight into a README.",
+      "ghostty-toggle-tabs":
+        "Jump straight between logs and a shell even when six other tabs sit between them.",
+      "zed-compare-syntax":
+        "See the one expression that changed inside a file full of formatting edits.",
+      "zed-open-workspace":
+        "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
+      "code-server-vertical-tabs":
+        "Search open files by editor group in a vertical sidebar.",
+      "mail-priority-inbox": "Show important conversations first.",
+      "calendar-conflict-preview": "Check overlaps and try a different time.",
+      "mail-split-pane": "Read mail beside your inbox.",
+      inbox: "Find chats that need a response.",
+      "calendar-focus-blocks": "Block focus time",
+      "mail-compose-dock": "Write a draft while browsing your inbox.",
+      "mail-unanswered-questions": "Spot questions your draft hasn’t answered.",
+      "calendar-meeting-briefs": "Prepare a private brief from an event.",
+      "dbeaver-assistant": "Ask about selected SQL without running it.",
+      "last-project":
+        "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
+      "codeedit-review-changes":
+        "Step through code changes from the menu bar and mark what you’ve checked.",
+      "ghostty-assistant-handoff":
+        "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
+      "ghostty-fix-this-error":
+        "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
+      "ghostty-natural-language-terminal":
+        "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
+      "lapce-review-changes":
+        "Step through code changes from the menu bar and mark what you’ve checked.",
+      "openclaw-prompt-preflight":
+        "Spot a risky action in your prompt before it runs.",
+      "openclaw-session-brief-export":
+        "Take a clean summary of this session into another workspace.",
+      "opencode-diff-bookmarks":
+        "Pin diff hunks to revisit and track reviewed files across your workspace.",
+      "zed-agent-tasks":
+        "Save selected code with its file name and line number from Zed’s task runner.",
+      "code-server-ask-selection":
+        "Copy selected code and its file name for chat.",
+      "code-server-modern-workbench":
+        "Move the toolbar above the sidebar and press Cmd+K to ask an agent about selected code.",
+      "dbeaver-query-studio":
+        "See more SQL and results with a smaller toolbar and compact, striped rows.",
+      "zed-cursor-mode":
+        "Use Cursor light and dark themes with familiar VS Code and Cursor shortcuts.",
+      "code-server-route-comments":
+        "Turn a // @Claude or // @ChatGPT review note into a targeted edit you can inspect before applying.",
     },
     modImages: {
       figcraft: {
@@ -703,8 +1082,6 @@ const enUS = {
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
-      narrationExample:
-        "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
       before: "Before",
       after: "After",
       figcraft:
@@ -716,7 +1093,7 @@ const enUS = {
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
     },
-    storeName: "Store",
+    storeName: "Apps & Mods",
     discover: "Discover",
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
@@ -732,6 +1109,7 @@ const enUS = {
     popularMods: "Popular mods",
     searchMods: "Search mods",
     viewMod: "View mod",
+    linuxOnly: "Linux only",
     overview: "Overview",
     sort: "Sort by",
     category: "Category",
@@ -748,6 +1126,8 @@ const enUS = {
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     browseAll: "Browse all apps",
     mods: "Free mods",
+    framework:
+      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
     intro: "Explore free, open-source apps you can customize any part of.",
@@ -761,6 +1141,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    builtWith: "Built with Agent-Native",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -845,7 +1226,7 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Edit spreadsheets built on an open-source engine.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server": "Run VS Code in a browser tab.",
+      "code-server": "Open-source VS Code you can customize without limits.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant that runs on your own computer.",
@@ -1037,141 +1418,6 @@ const enUS = {
     feedbackPlaceholder:
       "Describe what happened before this Docs error appeared.",
     openGitHubIssue: "Open GitHub issue",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native: the React framework for apps your agent can use too",
-    title: "The React framework for apps your agent can use too",
-    intro:
-      "Write each thing your app does once, in TypeScript. Your buttons, a built-in agent chat, Claude, ChatGPT and your terminal all run that same code. Sign-in and a database are already set up.",
-    start: "Get started",
-    copyPrompt: "Copy the prompt for your coding agent",
-    existingShort: "Already have a Next.js app?",
-    license: "Free and open source",
-    actionTitle: "One action, six ways to run it",
-    actionBody:
-      "An action is one thing your app can do. It says who’s allowed to run it and when to ask a person first, and that holds everywhere it runs. Pick another one to see.",
-    surfaces: {
-      ui: "UI",
-      chat: "Agent chat",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "A button runs it",
-      chat: "The agent in your app runs it",
-      http: "Any script or service can call it",
-      mcp: "Claude, ChatGPT, Codex and Cursor can use it",
-      a2a: "Another app’s agent can ask for it",
-      cli: "Run it from your terminal",
-    },
-    surfaceBody: {
-      ui: "One hook calls the action from any React component. Its types come from the schema, and the table updates when it’s done.",
-      chat: "Every new app comes with an agent chat, and your actions are its tools. This refund is over $100, so it stops and asks you first.",
-      http: "Each action gets its own address. The same schema and sign-in checks apply.",
-      mcp: "Connect them to your app once it’s online, and choose which actions they see. This refund is over $100, so they get a link where you approve it.",
-      a2a: "One agent asks in plain words, and your app’s agent works out which action to run.",
-      cli: "Handy for testing, and for coding agents like Claude Code. For a refund over $100, it stops until a person confirms.",
-    },
-    reply: "Reply",
-    toolCall: "Claude’s request",
-    chatAlt:
-      "An orders app with a table of orders. In the chat beside it, someone asks to refund Marcus $240, and the agent waits with Approve and Deny buttons.",
-    tableAlt:
-      "A table of orders. Priya Shah’s camp stove is marked Refunded, and the orders below have Refund buttons.",
-    includedTitle: "Already set up in a new app",
-    includedBody: "You’d usually add these yourself, one library at a time.",
-    included: {
-      chat: "Agent chat",
-      chatBody:
-        "Replies stream in, results show as tables and charts, and risky steps wait for your OK.",
-      screen: "An agent that sees the page",
-      screenBody:
-        "It knows which page and record you’re on, and its changes show up right away.",
-      signIn: "Sign-in, teams and sharing",
-      signInBody: "Accounts, organizations, roles and links you can share.",
-      database: "A PostgreSQL database",
-      databaseBody:
-        "It runs on your computer with nothing to install. Use a hosted one when you go live.",
-      schedules: "Work that runs by itself",
-      schedulesBody:
-        "Agents can start on a schedule, or when something happens in your app.",
-      coding: "Notes for coding agents",
-      codingBody:
-        "Claude Code, Codex and Cursor can read how your app is built before they change it.",
-    },
-    compareTitle: "Agent-Native or Next.js?",
-    compareBody:
-      "Both are full-stack React frameworks. You can build agents with either, but Agent-Native comes with that part done.",
-    compare: {
-      call: "Code your buttons run",
-      callOurs: "Actions, with typed React hooks",
-      callNext: "Server Actions",
-      agents: "The same code for agents, MCP and the terminal",
-      agentsOurs: "Included",
-      agentsNext: "You add it, for example with the AI SDK and an MCP adapter",
-      chat: "Agent chat in your app",
-      chatOurs: "Included, with approvals and live updates",
-      chatNext: "You build it",
-      signIn: "Sign-in",
-      signInOurs: "Included, with teams and sharing",
-      signInNext: "You add a library",
-      database: "Database",
-      databaseOurs: "PostgreSQL, set up for you",
-      databaseNext: "You choose and connect one",
-      server: "Server Components, image and caching tools",
-      serverOurs: "Not included",
-      serverNext: "Included",
-      age: "Track record",
-      ageOurs: "New, still below version 1.0",
-      ageNext: "Many years, and a very large community",
-    },
-    otherTitle: "When to pick something else",
-    otherBody:
-      "Pick Astro or Next.js for a blog, docs or a marketing site. Pick Next.js if you need Server Components or its image and caching tools, or if an agent wouldn’t have a real job in your app.",
-    existingTitle: "Already have a Next.js app?",
-    existingBody:
-      "Keep it, and add just the actions. You get the hooks, HTTP API, MCP and CLI, without the chat, sign-in or live updates. It works with Vite, SvelteKit, Vue and SolidStart too.",
-    existingLink: "Add actions to your app",
-    stackTitle: "Built on tools you know",
-    stackBody:
-      "It’s ordinary React and TypeScript. Your components and npm packages work, and all the code is yours.",
-    stack: {
-      ui: "Pages and UI",
-      server: "Build and server",
-      data: "Data",
-      signIn: "Sign-in",
-      model: "Your choice of model",
-      modelBody: "Anthropic, OpenAI, Google and more",
-      database: "Your choice of database",
-      databaseBody: "Neon, Supabase, Amazon RDS or any PostgreSQL",
-      host: "Your choice of host",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker or Node.js",
-    },
-    builtTitle: "Apps built with Agent-Native",
-    builtBody: "We made these with the framework. Open one and look around.",
-    designBody: "Interactive prototypes with your AI agent.",
-    live: "Live",
-    early: "Early build",
-    startTitle: "Start your app",
-    startBody:
-      "You’ll have a working app on your computer in a few minutes, with sign-in, a database and an agent chat.",
-    withTerminal: "In your terminal",
-    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
-    withAgent: "Or ask your coding agent",
-    prompt:
-      "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
-    withAgentNote:
-      "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
-    linkStart: "Getting started",
-    linkDeploy: "Put it online",
-    copy: "Copy",
-    otherWays:
-      "Don’t want to build one? Get a free open-source app, or change how one works with a mod.",
-    browseApps: "Browse apps",
-    browseMods: "Browse mods",
   },
   home: {
     hero: {
@@ -1497,12 +1743,88 @@ const enUS = {
     },
   },
   homepage: {
+    hero: {
+      title: "The framework for apps that adapt to every user",
+      bodyLine1: "People can make any part of your app their own with mods.",
+      bodyLine2: "Bring your own LLM. Deploy anywhere.",
+      tryAnApp: "Try an app",
+    },
     install: {
       copyCommand: "Copy install command",
+    },
+    mods: {
+      title: "Personalize anything with mods",
+      body: "Share your app’s code, and people can change how it looks, rearrange it, and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. Mods can change any of the code, so no part is off limits.",
+      link: "How to make a mod",
+      original: "The original calendar app",
+      versions: {
+        family: "Calendar for a family",
+        freelancer: "Calendar for a freelancer",
+        day: "Calendar for one day at a time",
+      },
+    },
+    actions: {
+      title: "One Action powers every surface",
+      bodyLine1: "Define a capability once with defineAction().",
+      bodyLine2:
+        "Your agent, UI, HTTP clients, and integrations all call the same code.",
+      diagramAlt:
+        "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
+    },
+    builtIn: {
+      title: "Everything your agent needs",
+      body: "UI, context, data, permissions, and infrastructure, already wired together.",
+      pillars: {
+        screens: {
+          title: "Full app UI",
+          body: "Give users familiar screens for browsing, editing, and reviewing work.",
+        },
+        agentChat: {
+          title: "Embedded agent chat",
+          body: "Let users delegate work, ask questions, and review results in the same UI.",
+        },
+        sharedState: {
+          title: "Shared application state",
+          body: "The agent knows what users are viewing, selecting, and editing.",
+        },
+        sharedSql: {
+          title: "Shared PostgreSQL data",
+          body: "Users and agents read and update the same source of truth.",
+        },
+        skillsMemory: {
+          title: "Skills and memory",
+          body: "Give agents reusable expertise and persistent context.",
+        },
+        automations: {
+          title: "Automations",
+          body: "Run agent work automatically on schedules or events.",
+        },
+        agentTeams: {
+          title: "Agent teams",
+          body: "Delegate work to specialist agents in the same workspace or across connected agents.",
+        },
+        auth: {
+          title: "Authentication and organizations",
+          body: "Sign-in, user accounts, and organization membership are built in.",
+        },
+        sharing: {
+          title: "Sharing and permissions",
+          body: "Control who can view, comment, edit, or manage what people share.",
+        },
+      },
+    },
+    stack: {
+      title: "Bring your own stack",
+      body: "Agent-Native is open-source TypeScript. Choose your model, PostgreSQL database, and host, then keep the application code in your repository.",
+      integrations: "See all integrations",
     },
     showcase: {
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
+    },
+    bottomCta: {
+      title: "Build your first app",
+      body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
       tagline: "Your apps should adapt to you.",
@@ -2002,7 +2324,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar is a free and open-source AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
+          "The Agent-Native Calendar template is free and open source. It is an AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
         question2: "Which calendars can I connect?",
         answer2:
           "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only.",
@@ -2160,10 +2482,6 @@ const enUS = {
       teammatesLine:
         "Your teammates can watch the same recording in the player.",
       teammatesLinkLabel: "Read the agent-sharing guide",
-      seeInActionHeading: "See Clips in action",
-      seeInActionBody:
-        "Watch Clips in use, from recording a browser workflow to showing an AI agent how to perform a task.",
-      watchClipLabel: "Watch the clip",
       finalCtaHeading: "Put your next clip to work",
       finalCtaBody:
         "Record an explanation or bring a shared clip to your AI agent.",
@@ -2748,7 +3066,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail is a free and open-source email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
+          "The Agent-Native Mail template is free and open source. It is an email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
         question2: "Does Mail work with my existing Gmail account?",
         answer2:
           "Yes. Connect your existing Gmail account to read and send email through Mail. You can connect multiple Gmail accounts and search across them. Mail does not provide a new email address, and it currently supports Gmail rather than Outlook or other email providers.",
@@ -3194,7 +3512,7 @@ const enUS = {
     chooseInstaller: "Choose an installer",
     openInstaller: "Install Agent-Native",
     continueApp: "Continue with {{app}}",
-    returnHere: "Choose Get on the {{app}} Store page to install it.",
+    returnHere: "Choose Get on the {{app}} page to install it.",
     openApp: "Open {{app}} in Agent-Native",
     otherDownloads: "Other downloads",
     chooseMac:
@@ -3211,7 +3529,7 @@ const enUS = {
     emailLimit: "Too many requests. Please try again later.",
     emailAddress: "Email address",
     afterInstall: "After installation",
-    findApp: "Find {{app}} in the Store",
+    findApp: "Find {{app}} in Apps & Mods",
     notAvailable: "Unavailable",
     cached: "Showing saved version {{version}}.",
     getNotified: "Get notified",
@@ -3727,7 +4045,7 @@ const enUS = {
     workspaceGovernance: "Workspace Governance",
     recurringJobs: "Recurring Jobs",
     automations: "Automations",
-    extensions: "Extensions",
+    modYourApp: "Mod your own app",
     dataPrograms: "Data Programs",
     multiAppWorkspaces: "Multi-App Workspaces",
     onboardingApiKeys: "Onboarding & API Keys",
@@ -3846,7 +4164,8 @@ const enUS = {
     intro:
       "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
     explore: "Explore apps",
-    heroVideo: "Agent-Native Desktop with the Store open beside an agent chat",
+    heroVideo:
+      "Agent-Native Desktop with Apps & Mods open beside an agent chat",
     frictionTitle: "Make it yours. Keep it up to date.",
     frictionBody:
       "AI agents can edit the code, but the setup, builds, and updates are still on you.",
@@ -3864,7 +4183,7 @@ const enUS = {
     pick: "Pick",
     prompt: "Prompt",
     use: "Use",
-    appsTitle: "A whole store of free, infinitely customizable apps.",
+    appsTitle: "Free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     subscriptionTitle: "Use your existing subscription",
     subscriptionBody:

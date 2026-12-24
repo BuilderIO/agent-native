@@ -28,7 +28,7 @@ export const meta = () =>
       {
         name: "description",
         content:
-          "Manage Google Calendar with your AI agent. Find meeting times, reschedule events, and share booking links with Calendar, a free and open-source scheduling app.",
+          "The Agent-Native Calendar template is free and open source. Manage Google Calendar, find meeting times, and share booking links with your AI agent.",
       },
       {
         property: "og:title",
@@ -37,7 +37,7 @@ export const meta = () =>
       {
         property: "og:description",
         content:
-          "Manage Google Calendar with your AI agent. Find meeting times, reschedule events, and share booking links with Calendar, a free and open-source scheduling app.",
+          "The Agent-Native Calendar template is free and open source. Manage Google Calendar, find meeting times, and share booking links with your AI agent.",
       },
       {
         name: "keywords",

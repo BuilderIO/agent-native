@@ -17,6 +17,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -486,6 +488,7 @@ describe("frames", () => {
   });
 
   it("takes and reports atMs on the edited timeline of a trimmed clip", async () => {
+    mockUserEmail.value = OWNER;
     // The owner cut 10s-20s, so 15s as played is 25s of the original.
     mockRecordings.rows = [
       makeRecording({
@@ -706,6 +709,18 @@ describe("frames", () => {
     expect(error.errorCode).toBe("frames_unsupported");
   });
 
+  it("checks incomplete screenshot metadata before reading bytes", async () => {
+    mockRecordings.rows = [
+      makeRecording({
+        kind: "image",
+        durationMs: null,
+        editsJson: '{"viewerCopyId":"stale"}',
+      }),
+    ];
+    const result = await failureOf(run({ recordingId: "rec-1" }));
+    expect(result.statusCode).toBe(409);
+    expect(mockLoadScreenshotJpeg).not.toHaveBeenCalled();
+  });
   it("returns a screenshot's picture as its one frame", async () => {
     mockRecordings.rows = [makeRecording({ kind: "image", durationMs: null })];
     const result = await run({ recordingId: "rec-1" });
@@ -856,6 +871,18 @@ describe("source timeline", () => {
     );
     expect(refused.errorCode).toBe("invalid_input");
     expect(refused.message).toContain("sampleCount");
+    expect(mockInspectSourceFrames).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    JSON.stringify({ viewerCopyId: "stale" }),
+    JSON.stringify({ trims: [{ startMs: 10, endMs: 2, excluded: true }] }),
+  ])("withholds source frames for invalid edits %s", async (editsJson) => {
+    mockRecordings.rows = [makeRecording({ editsJson })];
+    const refused = await failureOf(
+      run({ recordingId: "rec-1", timeline: "source", startMs: 0, endMs: 100 }),
+    );
+    expect(refused.errorCode).toBe("source_timeline_unavailable");
     expect(mockInspectSourceFrames).not.toHaveBeenCalled();
   });
 

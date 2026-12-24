@@ -11,6 +11,7 @@ import {
   originalGuide,
   outsideApp,
   productText,
+  reviewFor,
   reviews,
 } from "../components/store-site/guides";
 import {
@@ -18,7 +19,10 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  clipMarkdown,
+  creditText,
   fileTableMarkdown,
+  galleryMarkdown,
   pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
@@ -29,6 +33,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
+  minimumVisibleReports,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -57,11 +62,14 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compositorPsdNote } from "../components/store-site/store-file-fidelity";
+import {
+  compositorPsdDetail,
+  psdNote,
+  templateMethod,
+} from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
-  webScreens,
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -90,6 +98,7 @@ import {
   appValues,
   featuresText,
   gradeCoverage,
+  gradeNotesMarkdown,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -109,9 +118,12 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
-    "Of the 22 sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
-    compositorPsdNote +
-    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. On two PhotoCraft designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
+    "Of the 22 small sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
+    compositorPsdDetail +
+    " " +
+    psdNote +
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. " +
+    templateMethod,
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -129,9 +141,15 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     ];
   if (trial) {
     if (trial.scope) lines.push(trial.scope, "");
-    const matched = matchedTasks(names, trial);
+    // A page can list apps we never timed. The ones we did time still compare.
+    const timed = names.filter((name) =>
+      trial.runs.some(({ app }) => app === name),
+    );
+    const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
+    for (const note of new Set(notes)) lines.push(note, "");
+    const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
-      names.forEach((name, i) => {
+      timed.forEach((name, i) => {
         const ms = values.at(i);
         if (ms !== undefined) lines.push(row(task, name, ms));
       });
@@ -245,6 +263,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 /** An app's written review, in the order the page shows it. */
 function reviewMarkdown(review: AppReviewText) {
   return [
+    ...(review.clip ? [clipMarkdown(review.clip)] : []),
     review.intro,
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
@@ -307,6 +326,7 @@ export function buildAlternativesPages(
         ...results.map(appValues),
       ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -317,9 +337,13 @@ export function buildAlternativesPages(
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const reviewQuotes = words
+        ? [words.original, ...Object.values(words.apps)].flatMap(
+            ({ review }) => review?.quotes ?? [],
+          )
+        : [];
       const verdict =
         reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
-      const web = sharedEntry(webScreens, slug);
       const publisher = sharedEntry(publisherScreens, slug);
       const reference = sharedEntry(interfaceReferences, slug);
       const desktop = sharedEntry(desktopSuites, slug);
@@ -327,7 +351,7 @@ export function buildAlternativesPages(
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
-        link(label, new URL(src, url(path)).href);
+        link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
@@ -393,7 +417,7 @@ export function buildAlternativesPages(
                       " missing, " +
                       row.unknown +
                       " unverified",
-                    ...(compatibility
+                    ...(compatibility?.total
                       ? [
                           "- " +
                             compatibility.label +
@@ -402,18 +426,19 @@ export function buildAlternativesPages(
                               compatibility.passed +
                                 "/" +
                                 compatibility.total) +
-                            (compatibility.note
-                              ? ". " + compatibility.note
+                            (compatibility.detail
+                              ? ". " + compatibility.detail
                               : ""),
                         ]
                       : []),
-                    ...(row.reports
+                    ...(row.reports >= minimumVisibleReports
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",
                   ];
                 }),
-                ...(coverage.note ? [coverage.note, ""] : []),
+                gradeNotesMarkdown(coverage),
+                "",
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),
@@ -444,12 +469,29 @@ export function buildAlternativesPages(
                 ]),
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);
+                const review = id === "original" ? undefined : reviewFor(id);
+                const opening =
+                  id === "original" ? original?.window : review?.window;
+                const slides = text?.slides ?? review?.slides ?? [];
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
+                    line,
+                    "",
+                  ]),
+                  ...(id === "original" && original?.interfaceLink
+                    ? [
+                        link(
+                          original.interfaceLink.text,
+                          original.interfaceLink.href,
+                        ),
+                        "",
+                      ]
+                    : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
@@ -501,11 +543,15 @@ export function buildAlternativesPages(
                   ? [
                       decision.overview,
                       "",
-                      capture(
-                        decision.canvas,
-                        decision.galleryPair?.app.src ?? shot.src,
-                      ),
-                      "",
+                      ...(shot
+                        ? [
+                            capture(
+                              decision.canvas,
+                              decision.galleryPair?.app.src ?? shot.src,
+                            ),
+                            "",
+                          ]
+                        : []),
                       capture(
                         decision.originalCanvas,
                         decision.galleryPair?.original.src ??
@@ -518,15 +564,12 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : [
-                      ...(web ? [capture(web.caption, web.src), ""] : []),
                       ...(publisher
                         ? [
                             capture(
                               publisher.app + " · " + publisher.caption,
                               publisher.src,
-                            ) +
-                              " · " +
-                              link("Source", publisher.source),
+                            ),
                             "",
                           ]
                         : []),
@@ -569,7 +612,15 @@ export function buildAlternativesPages(
                     (item.href ? link(item.name, item.href) : item.name) +
                     (item.period ? " · " + item.period : ""),
                   "",
-                  feedbackMarkdown(item),
+                  feedbackMarkdown({
+                    ...item,
+                    quotes: (item.quotes ?? []).filter(
+                      ({ href, text }) =>
+                        !reviewQuotes.some(
+                          (quote) => quote.url === href && quote.text === text,
+                        ),
+                    ),
+                  }),
                   "",
                 ]),
                 dataDate("sentiment"),
@@ -704,31 +755,20 @@ export function buildAlternativesPages(
                 ...(slug === "photoshop"
                   ? [
                       sampleFindings.poster,
-                      sample("PhotoCraft", "riviera-editor.webp"),
                       sample("Photoshop", "riviera-photoshop.webp"),
                       sample("Compositor", "riviera-compositor.webp"),
-                      link("Poster results", evidence("photocraft")),
-                      "",
-                      sampleFindings.photo,
                       link(
-                        "Compare the PNG exports",
-                        evidence("psd-import/workflow"),
+                        "Poster results",
+                        evidenceUrl.replace(
+                          "/README.md",
+                          "/fieldwork/visual/template-edits.md#riviera-travel-poster",
+                        ),
                       ),
                       "",
                       "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
                       link(
-                        "Per-file data (CSV)",
-                        url("/store-preview/samples/psd/results.csv"),
-                      ),
-                      link("Reproduction instructions", evidence("psd-import")),
-                      link("PSD import results", evidence("psd-import")),
-                      link(
                         "Results in both Mac apps",
                         evidence("psd-import/mac-apps"),
-                      ),
-                      link(
-                        "Reopening in Photoshop",
-                        evidence("psd-import/handoff"),
                       ),
                     ]
                   : []),
@@ -761,14 +801,6 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                ...(slug === "photoshop"
-                  ? [
-                      "## Performance",
-                      "",
-                      "We timed opening, PNG export, saving and blur, but we haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
-                      "",
-                    ]
-                  : []),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
@@ -899,6 +931,9 @@ export function buildAlternativesPages(
                 ]),
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
+            : []),
+          ...(slug && results.length && method
+            ? ["## " + reviewCopy.methodology, "", method, ""]
             : []),
           ...(words?.credits
             ? [

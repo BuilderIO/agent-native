@@ -443,7 +443,7 @@ De forma predeterminada, cada agente conectado ve un catálogo pequeño y selecc
 - **Herramientas integradas entre aplicaciones**: `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** siempre está presente para el descubrimiento. Una action descubierta aún debe estar en el catálogo del conector, incluida por la política de lecturas autenticadas o habilitada mediante la opción explícita de catálogo completo antes de que `tools/call` pueda ejecutarla.
 
-Las herramientas fuera de la lista (por ejemplo, `db-exec`, `seed-*`, el conjunto de extensiones, las herramientas de sesión del navegador y las herramientas de rayos X de contexto) no se anuncian y las llamadas a ellas se rechazan con "Herramienta desconocida" a menos que la persona que llama haya optado por el catálogo completo. Esto mantiene pequeña la ventana de contexto de cada agente conectado y elimina las barreras que solo son seguras para el desarrollo local de un solo inquilino.
+Las herramientas que no figuran en la lista, como `db-exec`, `seed-*`, las de sesión del navegador y las de Context X-Ray, no se anuncian. Las llamadas se rechazan con "Unknown tool". Ni el catálogo completo ni `connectorCatalog` las exponen. Así se mantiene pequeña la ventana de contexto de cada agente conectado y se evitan riesgos que solo son aceptables en desarrollo local con un único inquilino.
 
 `tool-search` funciona de dos maneras: llámelo **sin consulta** para ver el menú completo de nombres de herramientas más descripciones de una línea (barato, sin esquemas), o con una consulta para obtener coincidencias clasificadas con resúmenes de parámetros. Ayuda a un cliente compacto a descubrir capacidades; use `ask_app` para cualquier tarea que requiera el razonamiento más amplio del agente de la aplicación o una escritura.
 
@@ -477,7 +477,7 @@ La política es autenticada, no anónima. La identidad de MCP OAuth/connect se c
 
 `db-schema` y `db-query` de Core no se exponen automáticamente como lecturas externas. Siguen disponibles para el agente interno de la aplicación mediante el flujo SQL con ámbito habitual, pero el acceso amplio al esquema/SQL es demasiado potente para inferirlo solo de metadatos de lectura. Si una aplicación necesita consultas externas directas, debe exponer una action GET propia con controles y límites de acceso, o una lista explícita de tablas/columnas con límites de filas, bytes, tiempo y auditoría. `db-exec` y `db-patch` quedan fuera de la superficie automática.
 
-Se trata de una exclusión estricta basada en el nombre, no solo de una omisión de metadatos: las herramientas genéricas de base de datos, seed, sesión del navegador, extensiones y rayos X de contexto nunca se exponen automáticamente, aunque un cambio futuro anote alguna de ellas por error con el conjunto completo de indicadores de lectura autenticada — siempre requieren una entrada explícita en `connectorCatalog`.
+La exclusión se aplica por nombre. Las herramientas genéricas de bases de datos, datos iniciales, sesión del navegador y Context X-Ray nunca se exponen automáticamente, aunque más adelante se les asignen por error todos los indicadores de lectura autenticada. Añadir sus nombres a `connectorCatalog` tampoco las expone.
 
 Una aplicación que proporciona `resolveExecutionContext` sustituye explícitamente esta secuencia de identidad predeterminada. Su resolver debe rechazar de forma independiente a los autores no verificados, invitados, miembros externos y espacios de trabajo no vinculados antes de devolver un principal.
 
@@ -490,7 +490,7 @@ La superficie de acción completa de ~105 herramientas se ofrece solo mediante s
 - **Por token**: perfecto con `--full-catalog`, que incorpora un reclamo de `catalog_scope: "full"` en el JWT. Las solicitudes posteriores omiten el filtro compacto para ese token:
 
   ```bash
-  npx @agent-native/core@latest connect https://plan.agent-native.com --códice del cliente --catálogo completo
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **Por implementación**: configure `AGENT_NATIVE_MCP_FULL_CATALOG=1` (entorno de proceso del servidor) para ofrecer toda la superficie a todas las personas que llaman. Úselo para instancias alojadas de un solo inquilino que desean la superficie completa sin opción de suscripción por token.
@@ -569,7 +569,7 @@ Los agentes externos obtienen las herramientas reales de creación/actualizació
 
 `embedApp()` comienza desde el objetivo `link` de la acción, crea una sesión de inserción de corta duración e inicia esa ruta de aplicación firmada. La web Claude utiliza una ruta de trasplante de un solo cuadro; ChatGPT obtiene un iframe de ruta controlada con el host `window.openai` API. Todas las rutas representan la ruta normal React. Las rutas directamente hidratadas llaman a `ui/update-model-context`, `ui/message`, `ui/open-link` y `ui/request-display-mode` a través del puente de host; la ruta ChatGPT transmite las mismas solicitudes a través de `agentNative.mcpHost.*` postMessage. `embedApp({ height })` está predeterminado en `560px` y se fija en `320-900px`.
 
-Consulte [MCP Apps](/docs/mcp-apps) para obtener detalles completos del puente: trasplante frente a marco controlado, modos de inserción, tablas `ui/*` y postMessage, reglas `embedStartUrl`, CSP, incorporación de extensión `srcDoc`, fijación de altura y el cliente de puente host completo API.
+Consulta [MCP Apps](/docs/mcp-apps) para conocer los detalles del puente, incluidos transplant y controlled-frame, modos de inserción, las tablas de `ui/*` y postMessage, `embedStartUrl`, las reglas de CSP, los límites de altura y la API completa del cliente del puente del host.
 
 ### Verbos genéricos entre aplicaciones {#cross-app}
 

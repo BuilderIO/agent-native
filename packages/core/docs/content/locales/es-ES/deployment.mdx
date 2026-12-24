@@ -46,6 +46,8 @@ Guarda la URL de conexión a la base de datos en el host como `DATABASE_URL`. Un
 
 Define un valor estable de `BETTER_AUTH_SECRET` para firmar las sesiones. Genéralo una sola vez con `openssl rand -hex 32` y guárdalo en la configuración de secretos del host. Los espacios de trabajo alojados también necesitan `A2A_SECRET` para firmar las solicitudes entre aplicaciones y pasar tareas a procesos en segundo plano. Consulta la [referencia de variables de entorno](/docs/deployment-environment-variables).
 
+En las apps nuevas, `diagnostics.failOnBuild` tiene el valor `"hosted"` en `agent-native.json`. En Netlify, Vercel, Render y Koyeb, la compilación de producción se detiene si falta un ajuste obligatorio, si la base de datos es local o si `AUTH_DISABLED` está activado. En tu equipo y en otras plataformas solo aparece un aviso. Usa `false` para mostrar solo avisos en todos los casos o `true` para detener la compilación ante cualquier problema.
+
 ### Ejecuta las migraciones {#run-migrations}
 
 Desde la carpeta de la aplicación independiente, ejecuta `pnpm migrate:production` en la base de datos de producción antes de la primera visita y después de cada actualización. El comando crea y actualiza tablas. Sigue la guía de tu host para incluirlo en el proceso de publicación.

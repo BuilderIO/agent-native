@@ -132,7 +132,7 @@ beforeEach(() => {
     imageUrl: "https://store.example/flattened.png",
     thumbnailUrl: "https://store.example/flattened.png",
     baseImageUrl: "https://store.example/original.png",
-    editsJson: null,
+    editsJson: "{}",
     mediaUpdatedAt: "rev-1",
   };
 });

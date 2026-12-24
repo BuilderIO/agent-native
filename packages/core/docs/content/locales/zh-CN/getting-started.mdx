@@ -173,7 +173,7 @@ return { message: `Welcome, ${name}.` };
 
 **`Directory "my-app" already exists.`** 换一个名称，或在不需要该文件夹时将其删除。
 
-**`PGlite database directory "./data/pglite" is already owned by process`.** 本地数据库同一时间只能由一个程序打开。为同一个应用再次运行 `pnpm dev` 时，终端仍会显示地址，但页面无法正常打开。请回到第一个终端，或在那里按 `Ctrl+C` 停止进程。运行 `pnpm action db-schema` 等读取数据库的命令前，也要先停止 `pnpm dev`。
+**`PGlite database directory "./data/pglite" is already owned by process`.** 本地数据库同一时间只能由一个程序打开。为同一个应用再次运行 `pnpm dev` 时，终端仍会显示地址，但页面无法正常打开。请回到第一个终端，或在那里按 `Ctrl+C` 停止进程。`pnpm dev` 运行期间，仍可使用 `pnpm action db-schema` 和 `pnpm action db-query`。
 
 **`Port 8080 was in use`.** 其他程序正在占用这个端口。请使用终端显示的地址。
 

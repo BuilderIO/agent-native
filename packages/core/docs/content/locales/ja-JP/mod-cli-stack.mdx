@@ -47,12 +47,12 @@ CLI は別のフォルダーで現在のコミットまたは既存のスタッ�
 
 Mod のあるコピーでは、コミットやブランチの切り替えをしないでください。CLI は作業開始時のブランチまたはコミットに Mod を関連付けます。
 
-- `install` で作成したコピーはどのブランチにも属しません。そこでコミットすると、`status` と `open` で Mod が見つからなくなります。コミットする前に `git switch -c my-changes` を実行してください。新しいブランチには最初は Mod がありません。
-- 自分のクローンで Mod の追加後にコミットすると、以降のコマンドは `Checkout changed since publication` と表示して停止します。
+- `install` で作成したコピーはどのブランチにも属しません。そこでコミットすると、Mod は有効ではなくなります。`status` と `open` はそのことを知らせ、コミットを新しいブランチに保存して Mod を元に戻すコマンドを表示します。最初から分けておくには、コミットする前に `git switch -c my-changes` を実行してください。新しいブランチには最初は Mod がありません。
+- 自分のクローンで Mod の追加後にコミットすると、以降のコマンドは `Your saved mods are not active here` と表示して停止し、同様のコマンドを示します。
 
 ## GitHub の URL から Mod をインストールする {#github}
 
-Store に掲載されていない Mod も使えます。ここでは macOS 版の Ghostty を例にします。
+「アプリと Mod」に掲載されていない Mod も使えます。ここでは macOS 版の Ghostty を例にします。
 
 ```bash
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "excalidraw-run-diagram",
+  "app": "excalidraw",
+  "title": "Run diagram",
+  "summary": "Send a pulse through connected shapes to see where a request goes.",
+  "description": "Select a shape and press Play to follow its arrows. Watch the pulse split at branches and stop at loops. Reconnect an arrow and play again to see the new destination.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 2,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.png",
+  "screenshots": ["assets/preview-1.png", "assets/preview-2.png"],
+  "video": "assets/demo.mp4",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "target": {
+    "repo": "excalidraw/excalidraw",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Play the route from selected shapes using arrow bindings. Draw the pulse on a separate canvas to preserve the scene, history and exports. Respect reduced motion.",
+    "checks": [
+      {
+        "file": "packages/excalidraw/runDiagram/route.ts",
+        "includes": "planRun"
+      },
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Run diagram"
+      }
+    ]
+  }
+}

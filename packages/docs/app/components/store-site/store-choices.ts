@@ -19,9 +19,9 @@ const choices: Partial<Record<string, EditorChoice>> = {
   ...documentChoices,
   photoshop: {
     artwork: {
-      src: "/store-preview/samples/lake-photocraft.webp",
-      width: 1560,
-      height: 1020,
+      src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
+      width: 2000,
+      height: 1250,
     },
     title: photoshopTitle, // i18n-ignore: English editorial edition only.
     lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
@@ -32,7 +32,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       [
         "PSD compatibility",
         "**All 26 PSDs reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. That doesn’t test changing a mask, text or a filter. Some patterns and color adjustments looked different while we worked in PhotoCraft.",
-        "After replacing a missing font, we could **edit the text we added in PhotoCraft**. If a client needs to adjust layer effects, keep the master in Photoshop.",
+        "We could **edit the city name in Photoshop** after changing it in PhotoCraft’s Mac app. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
         "Reusable designs",
@@ -51,11 +51,6 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
     ],
     voices: [
-      {
-        label: "A designer making a video title card", // i18n-ignore: English editorial edition only.
-        body: "A designer on deadline built a textured background in PhotoCraft. The familiar tools helped, but selecting the artwork took several clicks with the Magic Wand. The designer also missed separate color controls for the bevel.",
-        url: "https://www.reddit.com/r/graphic_design/comments/1xaeofd/real_world_experience_an_deep_dive_on_artcrafts/",
-      },
       {
         label: "A business card mockup in both editors", // i18n-ignore: English editorial edition only.
         body: "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
@@ -117,13 +112,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
         "The SDK lets you define custom shapes and synchronize a shared document. **Production use requires a license key**. This applies to developers embedding the editor.",
       ],
     ],
-    voices: [
-      {
-        label: "How one Obsidian user shares complex diagrams", // i18n-ignore: English editorial edition only.
-        body: "One contributor switched to tldraw to share snapshots of multipage diagrams. A screenshot worked well for a small sketch, but teammates needed to navigate larger drawings themselves. Try opening your shared board as a viewer before sending it.",
-        url: "https://www.reddit.com/r/ObsidianMD/comments/1b4k5l7/tldraw_vs_excalidraw_are_they_both_similar/",
-      },
-    ],
+    voices: [],
     sources: [
       {
         label: "Excalidraw app and component features", // i18n-ignore: English editorial edition only.

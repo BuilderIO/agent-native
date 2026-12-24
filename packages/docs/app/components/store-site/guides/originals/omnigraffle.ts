@@ -15,22 +15,21 @@ export const omnigraffle: OriginalGuide = {
     {
       src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
       alt: "A large, color-coded process diagram in OmniGraffle, with rulers along the edges",
-      caption:
-        "A large process diagram in OmniGraffle, lined up in columns. Maker’s own illustration, courtesy of the Omni Group.",
+      caption: "A large process diagram in OmniGraffle, lined up in columns.",
       source: "https://www.omnigroup.com/omnigraffle",
     },
     {
       src: "/store-preview/guides/omnigraffle-alternatives/wireframe-omnigraffle.webp",
       alt: "Three phone screens drawn in OmniGraffle, with a list of canvases and layers on the left",
       caption:
-        "One OmniGraffle file can hold several canvases, each with its own layers. Maker’s own illustration, courtesy of the Omni Group.",
+        "One OmniGraffle file can hold several canvases, each with its own layers.",
       source: "https://www.omnigroup.com/omnigraffle",
     },
     {
       src: "/store-preview/guides/omnigraffle-alternatives/inspector-omnigraffle.webp",
       alt: "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo",
       caption:
-        "OmniGraffle’s side panel sets the units, the scale and the automatic layout. Maker’s own illustration, courtesy of the Omni Group.",
+        "OmniGraffle’s side panel sets the units, the scale and the automatic layout.",
       source: "https://www.omnigroup.com/omnigraffle",
     },
   ],

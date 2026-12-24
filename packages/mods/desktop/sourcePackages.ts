@@ -15,12 +15,14 @@ import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-gri
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
 import excalidrawPasteTable from "../../../mods/excalidraw/excalidraw-paste-table/mod.json" with { type: "json" };
+import excalidrawRunDiagram from "../../../mods/excalidraw/excalidraw-run-diagram/mod.json" with { type: "json" };
 import excalidrawSelectBranch from "../../../mods/excalidraw/excalidraw-select-branch/mod.json" with { type: "json" };
 import excalidrawSlides from "../../../mods/excalidraw/excalidraw-slides/mod.json" with { type: "json" };
 import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diagram/mod.json" with { type: "json" };
 import figcraftCheckTapZones from "../../../mods/figcraft/figcraft-check-tap-zones/mod.json" with { type: "json" };
 import figcraftClassic from "../../../mods/figcraft/figcraft-classic/mod.json" with { type: "json" };
 import figcraftCompareGaps from "../../../mods/figcraft/figcraft-compare-gaps/mod.json" with { type: "json" };
+import figcraftExplodeLayers from "../../../mods/figcraft/figcraft-explode-layers/mod.json" with { type: "json" };
 import figcraftExportPresets from "../../../mods/figcraft/figcraft-export-presets/mod.json" with { type: "json" };
 import figcraftMergeShades from "../../../mods/figcraft/figcraft-merge-shades/mod.json" with { type: "json" };
 import figcraftPdfPageOrder from "../../../mods/figcraft/figcraft-pdf-page-order/mod.json" with { type: "json" };
@@ -29,6 +31,7 @@ import figcraftStressTestText from "../../../mods/figcraft/figcraft-stress-test-
 import figcraftSwatchPinning from "../../../mods/figcraft/figcraft-swatch-pinning/mod.json" with { type: "json" };
 import filmcraftCopyChapters from "../../../mods/filmcraft/filmcraft-copy-chapters/mod.json" with { type: "json" };
 import filmcraftZoomClicks from "../../../mods/filmcraft/filmcraft-zoom-clicks/mod.json" with { type: "json" };
+import ghosttyTagAgent from "../../../mods/ghostty/ghostty-tag-agent/mod.json" with { type: "json" };
 import gridcraftCompareSheets from "../../../mods/gridcraft/gridcraft-compare-sheets/mod.json" with { type: "json" };
 import gridcraftUnpivotColumns from "../../../mods/gridcraft/gridcraft-unpivot-columns/mod.json" with { type: "json" };
 import hyperframesCopyChapters from "../../../mods/hyperframes/hyperframes-copy-chapters/mod.json" with { type: "json" };
@@ -37,6 +40,7 @@ import hyperframesZoomClicks from "../../../mods/hyperframes/hyperframes-zoom-cl
 import jspaintMirrorBrush from "../../../mods/jspaint/jspaint-mirror-brush/mod.json" with { type: "json" };
 import jspaintTilePreview from "../../../mods/jspaint/jspaint-tile-preview/mod.json" with { type: "json" };
 import lightcraftBlinkCompare from "../../../mods/lightcraft/lightcraft-blink-compare/mod.json" with { type: "json" };
+import lightcraftDarkroom from "../../../mods/lightcraft/lightcraft-darkroom/mod.json" with { type: "json" };
 import lightcraftFocusPeaking from "../../../mods/lightcraft/lightcraft-focus-peaking/mod.json" with { type: "json" };
 import mailcraftCheckAudience from "../../../mods/mailcraft/mailcraft-check-audience/mod.json" with { type: "json" };
 import mailcraftSplitInbox from "../../../mods/mailcraft/mailcraft-split-inbox/mod.json" with { type: "json" };
@@ -118,9 +122,13 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "ghostty-tag-agent": {
+    manifest: ghosttyTagAgent,
+    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+  },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "36478ad41d251bf83fe65263f370204e50fd19f985c50a337a57abd82350e0a5",
+    patchId: "f7fc91eea24591af28572ee6566c9cc74aa680ac1d1edc65050e08d61a47f4ce",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -346,7 +354,10 @@ export const sourcePackages = {
   },
   "figcraft-stress-test-text": {
     manifest: figcraftStressTestText,
-    patchId: "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    patchId: "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+    previousPatchIds: [
+      "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    ],
   },
   "figcraft-simulate-colorblindness": {
     manifest: figcraftSimulateColorblindness,
@@ -355,6 +366,10 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "figcraft-explode-layers": {
+    manifest: figcraftExplodeLayers,
+    patchId: "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -521,6 +536,10 @@ export const sourcePackages = {
     manifest: lightcraftBlinkCompare,
     patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
   },
+  "lightcraft-darkroom": {
+    manifest: lightcraftDarkroom,
+    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+  },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,
     patchId: "d06fc7e11a5db3d3593c2c4d9a4d5fa06bd8c8a43e8f5abe2d23905a3c123ee2",
@@ -569,7 +588,10 @@ export const sourcePackages = {
   },
   "squoosh-crop-freely": {
     manifest: squooshCropFreely,
-    patchId: "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    patchId: "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+    previousPatchIds: [
+      "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    ],
   },
   "squoosh-choose-background": {
     manifest: squooshChooseBackground,
@@ -652,6 +674,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
+  },
+  "excalidraw-run-diagram": {
+    manifest: excalidrawRunDiagram,
+    patchId: "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,

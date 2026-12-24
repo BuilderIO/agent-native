@@ -21,7 +21,7 @@ export const tldraw: GuideData = {
         id: "pen",
         name: "Pen that responds to pressure",
         values: ["verified", "verified"],
-        note: "Excalidraw’s pen starts with an even line. You can switch it to one that thickens as you press.",
+        note: "Excalidraw’s code includes a pressure setting for freehand lines.",
         sources: [
           "https://tldraw.dev/sdk-features/draw-shape",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/actions/actionProperties.tsx",
@@ -31,18 +31,17 @@ export const tldraw: GuideData = {
         id: "any-color",
         name: "Pick any color",
         values: ["missing", "verified"],
-        note: "tldraw offers twelve colors. Excalidraw takes any color code.",
+        note: "tldraw has a set palette. Excalidraw accepts a color code.",
         sources: [
           "https://tldraw.dev/sdk-features/styles",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ColorPicker/ColorInput.tsx",
         ],
-        tested: [0, 1],
       },
       {
         id: "arrows",
         name: "Arrows that stay attached",
         values: ["verified", "verified"],
-        note: "Move a box in either app and its arrows follow.",
+        note: "tldraw’s guide explains how to attach an arrow to a shape. In Excalidraw, the arrow follows the box when you move it.",
         sources: [
           "https://tldraw.dev/sdk-features/bindings",
           "https://github.com/excalidraw/excalidraw#readme",
@@ -58,7 +57,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/note-shape",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [1],
       },
       {
         id: "frames",
@@ -79,7 +77,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/pages",
           "https://github.com/excalidraw/excalidraw/issues/6460",
         ],
-        tested: [0],
       },
       {
         id: "rich-text",
@@ -100,7 +97,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/examples/local-images",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [1],
       },
       {
         id: "videos",
@@ -111,7 +107,6 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/sdk-features/assets",
           "https://github.com/excalidraw/excalidraw/issues/5757",
         ],
-        tested: [0],
       },
       {
         id: "web-embeds",
@@ -142,12 +137,13 @@ export const tldraw: GuideData = {
           "https://tldraw.dev/blog/turning-mermaid-code-into-shapes",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
+        tested: [1],
       },
       {
         id: "ai",
         name: "Draw from a written description",
-        values: ["partial", "verified"],
-        note: "Excalidraw has this built in, with ten free requests a day. tldraw does it through your own AI app, such as ChatGPT.",
+        values: ["partial", "partial"],
+        note: "Excalidraw has this built in, with ten free requests a day. Plus allows more. tldraw does it through your own AI app, such as ChatGPT.",
         sources: [
           "https://tldraw.dev/blog/introducing-tldraw-for-chatgpt-and-codex",
           "https://plus.excalidraw.com/pricing",
@@ -170,9 +166,8 @@ export const tldraw: GuideData = {
         note: "Guests don’t need an account in either app.",
         sources: [
           "https://tldraw.dev/blog/whats-new-2025",
-          "https://github.com/excalidraw/excalidraw#readme",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
         ],
-        tested: [1],
       },
       {
         id: "live-no-account",
@@ -181,9 +176,8 @@ export const tldraw: GuideData = {
         note: "tldraw’s website needs the owner to sign in. Its desktop app can share with people on the same network, no account needed.",
         sources: [
           "https://github.com/tldraw/tldraw-office/releases/tag/v1.13.0",
-          "https://github.com/excalidraw/excalidraw#readme",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
         ],
-        tested: [1],
       },
       {
         id: "encrypted",
@@ -208,7 +202,7 @@ export const tldraw: GuideData = {
       {
         id: "comments",
         name: "Comments",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Excalidraw keeps comments for Plus.",
         sources: [
           "https://tldraw.dev/blog/building-with-the-tldraw-mcp",
@@ -218,7 +212,7 @@ export const tldraw: GuideData = {
       {
         id: "board-list",
         name: "A saved list of your boards",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Free Excalidraw keeps one drawing in your browser. Plus adds unlimited drawings and folders.",
         sources: [
           "https://tldraw.dev/blog/whats-new-2025",
@@ -229,17 +223,17 @@ export const tldraw: GuideData = {
         id: "export-image",
         name: "Save as PNG or SVG",
         values: ["verified", "verified"],
-        note: "Both keep the handwriting font inside the SVG.",
+        note: "We saved an SVG in tldraw. Its menu also offered PNG. Excalidraw’s menu offered both formats.",
         sources: [
           "https://tldraw.dev/sdk-features/image-export",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
-        tested: [0, 1],
+        tested: [0],
       },
       {
         id: "export-pdf",
         name: "Save as PDF",
-        values: ["missing", "missing"],
+        values: ["missing", "partial"],
         note: "It’s an open request for tldraw. Excalidraw keeps it for Plus.",
         sources: [
           "https://github.com/tldraw/tldraw/issues/10545",
@@ -250,7 +244,7 @@ export const tldraw: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["verified", "verified"],
-        note: "tldraw’s website doesn’t reopen offline, but its free desktop app works without a connection. Excalidraw’s website does reopen, once you’ve visited it.",
+        note: "For offline work, tldraw offers a desktop app. Excalidraw’s makers say its web app works offline.",
         sources: [
           "https://tldraw.dev/blog/tldraw-office",
           "https://github.com/excalidraw/excalidraw#readme",
@@ -281,7 +275,7 @@ export const tldraw: GuideData = {
   feedback: [
     {
       name: "tldraw",
-      love: "**People like how quickly they can start drawing in tldraw**, and how well it works with a pen. Some recent fans draw alongside coding agents.",
+      love: "**People like how quickly they can start drawing in tldraw**, and how well it works with a pen. Two people describe sharing a canvas with coding agents.",
       miss: "**Finding and keeping old work is a sore spot.** Some people lost boards, including one who had just made an account.",
       quotes: [
         {
@@ -308,8 +302,8 @@ export const tldraw: GuideData = {
     },
     {
       name: "Excalidraw",
-      love: "**People love how little there is to think about in Excalidraw.** Many like its sketchy style.",
-      miss: "**Some outgrow it.** They find it hard to keep track of several drawings, or too casual for customers.",
+      love: "**People love how little there is to think about in Excalidraw.** Some like its sketchy style.",
+      miss: "**Some outgrow it.** Others struggle to keep track of drawings. One person switched to draw.io because the look felt too casual for customers.",
       quotes: [
         {
           text: "its small set of tools and default colors are perfect for me when I need to sketch a diagram",
@@ -356,13 +350,13 @@ export const tldraw: GuideData = {
     ],
     [
       "Who should stay with tldraw?",
-      "**Stay if you split boards into pages, comment on each other’s work, or often send links that people should only look at.** tldraw is free, so there’s no bill to escape. Switch to Excalidraw if you want to draw with people right now without accounts, need any color, or are adding a whiteboard to your own product.",
+      "**Stay if you need to keep editing your existing boards, use separate pages, comment on each other’s work, or often send links that people should only look at.** tldraw is free, so there’s no bill to escape. Switch to Excalidraw if you want to draw with people right now without accounts, need any color, or are adding a whiteboard to your own product.",
       "Open Excalidraw",
       "https://excalidraw.com",
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you draw with a pen, split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nUse both if you like. They’re each one click away.",
+    "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nYou can start new drawings in Excalidraw and keep editing your existing boards in tldraw.",
   method:
-    "We drew the same plan in both apps, in windows of the same size. The drawing is our own. Quotes link to the original posts. Prices come from each maker’s own page.",
+    "tldraw sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nOn December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG.\n\nWe used Excalidraw 0.18.1, the version Get builds on. Its Open command rejected the original tldraw board we tried, so we copied 20 boards from tldraw and pasted them into Excalidraw. We rebuilt the 20 boards ourselves in tldraw from published diagrams. For board 18, we used the spare we’d chosen in advance because we couldn’t create the original in tldraw. We saved and reopened all 20 in Excalidraw. We pasted 19 back into tldraw and checked them there. A menu blocked that step for board 11, which had already lost its shapes in Excalidraw. Excalidraw can’t open tldraw files, which holds back its Overall grade. Excalidraw’s Features grade went from a C to a B because we now give half a point each for comments, a saved list of boards and PDF export, which its maker sells in Plus. AI drawing dropped from a full point to half, because the free version limits it to ten requests a day. Together, these changes moved its Overall grade from a D to a C. The free version didn’t change.\n\nQuotes link to the original posts. Prices come from each maker’s own page.",
 };

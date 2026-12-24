@@ -50,8 +50,9 @@ import {
   parseSpaceIds,
   sameOwnerEmail,
 } from "../server/lib/recordings.js";
+import { uncutRecordingQuery } from "../server/lib/uncut-recording-query.js";
 import { hydrateCommentAuthorNames } from "../server/lib/user-identities.js";
-import { viewerCuts } from "../server/lib/viewer-cuts.js";
+import { playerCopy } from "../server/lib/viewer-cuts.js";
 import { getAgentClipReadiness } from "../shared/agent-context.js";
 import { parseBrowserDiagnosticsRow } from "../shared/browser-diagnostics.js";
 import { storedEarlierAudioMinutes } from "../shared/earlier-audio.js";
@@ -142,8 +143,10 @@ async function fetchTranscript(
   recordingId: string,
   editsJson: string | null,
   durationMs: number,
+  ownerEmail: string,
 ) {
-  if (viewerCuts(editsJson) === "invalid") return null;
+  if ((await playerCopy(recordingId, editsJson, false, ownerEmail)).blocked)
+    return null;
   const db = getDb();
   const [t] = await db
     .select()
@@ -278,7 +281,7 @@ async function fetchLibrary({
     const pattern = buildCaseInsensitiveSearchPattern(searchTerm);
     const transcriptMatch = sql`EXISTS (SELECT 1 FROM ${schema.recordingTranscripts} rt WHERE rt.recording_id = ${schema.recordings.id} AND lower(rt.full_text) LIKE ${pattern} ESCAPE '\\')`;
     const transcriptCondition = shared
-      ? sql`((${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '') AND ${schema.recordings.editsJson} !~ '"excluded"[[:space:]]*:[[:space:]]*true'  AND ${transcriptMatch})`
+      ? sql`((${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '') AND ${uncutRecordingQuery(schema.recordings.editsJson)} AND ${transcriptMatch})`
       : transcriptMatch;
     conditions.push(
       sql`(lower(${schema.recordings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.recordings.description}) LIKE ${pattern} ESCAPE '\\' OR ${transcriptCondition})`,
@@ -578,9 +581,10 @@ async function addRecordingContext(
         : fetchTranscript(
             recordingId,
             sameOwnerEmail(row.ownerEmail, getRequestUserEmail())
-              ? null
+              ? "{}"
               : row.editsJson,
             row.durationMs,
+            row.ownerEmail,
           ),
       passwordProtected
         ? null

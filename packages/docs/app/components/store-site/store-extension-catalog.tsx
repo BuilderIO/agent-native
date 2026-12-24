@@ -5,7 +5,7 @@ import { evidenceUrl } from "./store-photo-report-data";
 const copy = {
   heading: "Extension availability", // i18n-ignore: English benchmark edition.
   scope:
-    "VS Code uses Microsoft’s Marketplace. The Store edition of VS Code (OSS) runs in a browser through code-server and uses Open VSX by default.",
+    "VS Code uses Microsoft’s Marketplace. The Agent-Native version of VS Code (OSS) uses code-server with Open VSX.",
   listings: "VS Code extension listings",
   method: "How we counted",
   sample:

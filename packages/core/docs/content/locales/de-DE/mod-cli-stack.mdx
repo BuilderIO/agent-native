@@ -47,12 +47,12 @@ Führen Sie nach `add` den unter `next` angezeigten Befehl `git diff HEAD ...` a
 
 Erstellen Sie in einer Kopie mit Mods keine Commits und wechseln Sie dort nicht den Branch. Die CLI verknüpft Ihre Mods mit dem ursprünglichen Branch oder Commit.
 
-- Eine mit `install` erstellte Kopie befindet sich auf keinem Branch. Nach einem Commit dort finden `status` und `open` Ihre Mods nicht mehr. Führen Sie vor dem Commit `git switch -c my-changes` aus. Der neue Branch startet ohne Mods.
-- Erstellen Sie in Ihrem eigenen Klon nach dem Hinzufügen von Mods einen Commit, brechen spätere Befehle mit `Checkout changed since publication` ab.
+- Eine mit `install` erstellte Kopie befindet sich auf keinem Branch. Nach einem Commit dort sind Ihre Mods nicht mehr aktiv. `status` und `open` weisen darauf hin und zeigen einen Befehl, der Ihren Commit auf einem neuen Branch sichert und Ihre Mods zurückholt. Um beides von Anfang an zu trennen, führen Sie vor dem Commit `git switch -c my-changes` aus. Der neue Branch startet ohne Mods.
+- Erstellen Sie in Ihrem eigenen Klon nach dem Hinzufügen von Mods einen Commit, brechen spätere Befehle mit `Your saved mods are not active here` ab und zeigen einen ähnlichen Befehl.
 
 ## Mod über eine GitHub-URL installieren {#github}
 
-Ein Mod braucht keinen Store-Eintrag. Dieses Beispiel gilt für Ghostty unter macOS.
+Ein Mod braucht keinen Eintrag in Apps & Mods. Dieses Beispiel gilt für Ghostty unter macOS.
 
 ```bash
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json

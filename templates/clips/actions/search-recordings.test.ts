@@ -154,6 +154,16 @@ describe("recording search with PostgreSQL queries", () => {
 
   it.each([
     ["{", 0],
+    ['{"version":1,"trims":[],"blurs":[],"thumbnail":null}', 1],
+    [
+      '{"trims":[{"id":"split-100-100-0","startMs":100,"endMs":100,"excluded":false}]}',
+      1,
+    ],
+    ['{"trims":[{"startMs":500,"endMs":100,"excluded":false}]}', 0],
+    ['{"trims":[{"startMs":00,"endMs":10,"excluded":false}]}', 0],
+    ['{"trims":[],"thumbnail":{"kind":"frame","value":"0"}}', 0],
+    ['{"viewerCopyId":"stale"}', 0],
+    ['{"version":2}', 0],
     ['{"trims":"unreadable"}', 0],
     ['{"trims":[{"excluded":true}]}', 0],
     ['{"trims":[{"startMs":500,"endMs":500,"excluded":false}]}', 1],

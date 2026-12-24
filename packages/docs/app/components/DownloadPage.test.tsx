@@ -187,7 +187,13 @@ describe("DownloadPage", () => {
       "mod/excalidraw-code-window",
       "Open Code window",
       "mod/excalidraw-code-window",
-      "/apps/?tab=mods&mod=excalidraw-code-window",
+      "/apps/mods/excalidraw-code-window/",
+    ],
+    [
+      "mod/excalidraw-agent-mentions",
+      "Open Agent mentions",
+      "mod/excalidraw-agent-mentions",
+      "/apps/?tab=mods&mod=excalidraw-agent-mentions",
     ],
     [
       "mod/ghostty-toggle-tabs",
@@ -294,6 +300,26 @@ describe("DownloadPage", () => {
       ).toBeNull();
     },
   );
+
+  it.each([
+    ["Macintosh; Intel Mac OS X 14_0", "link", "Download for Apple Silicon"],
+    ["iPhone", "button", "siteContent.copyLink"],
+  ])("marks Linux-only listings on %s", async (ua, role, name) => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: ua,
+    });
+    for (const [target, count] of [
+      ["app/immich", 1],
+      ["mod/immich-compare-details", 1],
+      ["app/photocraft", 0],
+    ] as const) {
+      render(<DownloadPage hash={"#store=" + target} />);
+      await screen.findByRole(role, { name });
+      expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
+      cleanup();
+    }
+  });
 
   it("identifies the mod and host before copying the exact mobile handoff link", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -772,6 +798,41 @@ describe("DownloadPage", () => {
     expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
     expect(screen.getAllByText("downloadPage.notAvailable")).toHaveLength(1);
     expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  it("names the version of an older Intel installer and keeps it when offline", async () => {
+    const olderIntel = releases + "/download/v1.2.2/Agent-Native-1.2.2-x64.dmg";
+    const manifest = {
+      ...bothMacManifest,
+      assets: [
+        bothMacManifest.assets[0],
+        {
+          name: "Agent-Native-1.2.2-x64.dmg",
+          url: olderIntel,
+          size: 123,
+          kind: "mac-x64",
+          version: "1.2.2",
+        },
+      ],
+    };
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => manifest });
+    render(<DownloadPage />);
+    const intel = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(intel.getAttribute("href")).toBe(olderIntel);
+    expect(screen.getByText("Intel (1.2.2)")).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Download for Apple Silicon" }),
+    ).toBeTruthy();
+
+    cleanup();
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const saved = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(saved.getAttribute("href")).toBe(olderIntel);
   });
 
   it("offers no Mac download link when the release has no Mac installer", async () => {

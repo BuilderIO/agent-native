@@ -75,6 +75,7 @@ function Points({
   points: string[];
   level: "h2" | "h4";
 }) {
+  if (!points.length) return null;
   return (
     <div className={"mt-5 pt-4 " + rule}>
       <Heading
@@ -263,11 +264,15 @@ export function AppReview({
     both: true,
   };
   const quoted = quotes.quotes.length > 0;
+  const { clip } = text;
+  const gallery = clip
+    ? [{ ...clip, src: clip.poster, clip }, ...slides]
+    : slides;
   return (
     <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-11">
-      {slides.length > 0 && (
+      {gallery.length > 0 && (
         <div className="min-w-0 lg:col-start-1">
-          <InterfaceGallery slides={slides} />
+          <InterfaceGallery slides={gallery} />
         </div>
       )}
       {grades && (

@@ -47,12 +47,12 @@ Après `add`, exécutez la commande `git diff HEAD ...` indiquée dans `next`. P
 
 Ne faites pas de commit et ne changez pas de branche dans une copie avec des mods. La CLI associe vos mods à la branche ou au commit de départ.
 
-- Une copie créée par `install` n’est sur aucune branche. Si vous y faites un commit, `status` et `open` ne retrouveront plus vos mods. Exécutez `git switch -c my-changes` avant le commit. La nouvelle branche démarre sans mods.
-- Dans votre propre clone, si vous faites un commit après l’ajout de mods, les commandes suivantes s’arrêtent avec le message `Checkout changed since publication`.
+- Une copie créée par `install` n’est sur aucune branche. Si vous y faites un commit, vos mods ne seront plus actifs. `status` et `open` vous le signalent et affichent une commande qui enregistre votre commit sur une nouvelle branche et rétablit vos mods. Pour les séparer dès le départ, exécutez `git switch -c my-changes` avant le commit. La nouvelle branche démarre sans mods.
+- Dans votre propre clone, si vous faites un commit après l’ajout de mods, les commandes suivantes s’arrêtent avec le message `Your saved mods are not active here` et affichent une commande similaire.
 
 ## Installer un mod depuis une URL GitHub {#github}
 
-Un mod peut être absent de la Boutique. Cet exemple concerne Ghostty sous macOS.
+Un mod peut être absent d’Apps et mods. Cet exemple concerne Ghostty sous macOS.
 
 ```bash
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json

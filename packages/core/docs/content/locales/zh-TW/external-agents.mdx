@@ -421,7 +421,7 @@ MCP 伺服器預設為每個呼叫者提供一個**緊湊的目錄** — 託管�
 - **內建跨應用工具** - `list_apps`、`open_app`、`ask_app`、`create_embed_session`。
 - **`tool-search`** 始終用於探索。探索到的 action 必須獲得連線器目錄、已驗證讀取政策或明確的完整目錄選擇允許，`tools/call` 才能執行它。
 
-清單之外的工具（例如 `db-exec`、`seed-*`、擴充功能套件、瀏覽器工作階段工具和 context-xray 工具）不會公布，除非呼叫端選擇完整目錄，否則呼叫會以「未知工具」遭拒。這能縮小每個連線代理的脈絡視窗，並移除僅適合單一租戶本機開發的危險工具。
+清單以外的工具（如 `db-exec`、`seed-*`、瀏覽器工作階段工具及 Context X-Ray 工具）不會對外公布，呼叫時會回傳「Unknown tool」。完整目錄與 `connectorCatalog` 都不會公開這些工具。這樣可減少每個已連線代理占用的上下文空間，避免誤用僅適合單一租用戶本機開發的工具。
 
 `tool-search` 有兩種運作方式：以**無查詢**呼叫來取得工具名稱的完整選單與單行說明（成本低、無 schema），或使用查詢取得附參數摘要的排序結果。它協助精簡用戶端探索功能；需要應用程式代理進行更廣泛推理或寫入時，請使用 `ask_app`。
 
@@ -455,7 +455,7 @@ export default createAgentChatPlugin({
 
 Core `db-schema` 與 `db-query` 不會自動公開為外部讀取。它們仍可透過一般的範圍 SQL 路徑供應用程式內代理使用，但廣泛的結構描述/SQL 存取過於強大，不能只從唯讀中繼資料推斷。若應用程式需要直接外部查詢，請提供具有存取檢查與限制的應用程式自有 GET action，或明確的資料表/欄位允許清單，並限制資料列、位元組、逾時與稽核。`db-exec` 與 `db-patch` 仍不屬於自動公開範圍。
 
-這是一種以名稱為依據的硬性排除，而不只是中繼資料的遺漏：通用的資料庫、seed、瀏覽器工作階段、擴充功能與 context-xray 工具永遠不會自動公開，即使未來的變更意外為其中某個工具標註了完整的已驗證讀取旗標組合也一樣 — 它們一律需要在 `connectorCatalog` 中明確宣告。
+系統依名稱強制排除工具。即使日後誤加所有已驗證讀取旗標，通用資料庫、種子資料、瀏覽器工作階段和 Context X-Ray 工具也不會自動公開。將名稱加入 `connectorCatalog` 也無法公開這些工具。
 
 提供 `resolveExecutionContext` 的應用程式會明確取代這套預設身分判定流程。其解析器必須在傳回主體之前，自行拒絕未經驗證的呼叫者、訪客、外部成員以及未連結的工作區。
 
@@ -468,7 +468,7 @@ Core `db-schema` 與 `db-query` 不會自動公開為外部讀取。它們仍可
 - **每個代幣** — 使用 `--full-catalog` 鑄造，在 JWT 中嵌入 `catalog_scope: "full"` 聲明。後續請求繞過該權杖的緊湊過濾器：
 
   ```bash
-  npx @agent-native/core@latest 連線 https://plan.agent-native.com --client codex --full-catalog
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **每個部署** — 設定 `AGENT_NATIVE_MCP_FULL_CATALOG=1`（伺服器行程環境）以向所有呼叫者提供完整的表面。將其用於需要完整表面而無需按權杖選取的單租戶託管執行個體。
@@ -547,7 +547,7 @@ CSP 和沙箱權限等安全中繼資料存在於資源中
 
 `embedApp()` 從操作的 `link` 目標開始，建立一個短期嵌入工作階段，並啟動該簽名的應用程式路由。 Claude web采用單框架移植路徑； ChatGPT 透過 `window.openai` 主機 API 獲得受控路由 iframe。所有路徑均呈現正常的 React 路由。直接水合路由透過主橋呼叫`ui/update-model-context`、`ui/message`、`ui/open-link`、`ui/request-display-mode`； ChatGPT 路徑透過 `agentNative.mcpHost.*` postMessage 中繼相同的請求。 `embedApp({ height })` 預設為 `560px`，並鉗位為 `320-900px`。
 
-有關完整橋接詳細資訊，請參閱 [MCP Apps](/docs/mcp-apps) - 移植與受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 規則、擴充功能 `srcDoc` 嵌入、高度限制以及完整的主橋用戶端 API。
+有關完整橋接詳細資訊，請參閱 [MCP Apps](/docs/mcp-apps) - 移植與受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 規則、高度限制以及完整的主橋用戶端 API。
 
 ### 通用跨應用動詞 {#cross-app}
 
@@ -697,7 +697,7 @@ Resolves the browser session, writes a one-shot `navigate` application-state com
 </Endpoint>
 
 1. 透過 `getSession` 解析 **瀏覽器** 工作階段（驗證防護繞過確切路徑 `/_agent-native/open`）。
-2. 如果未經驗證，則在相同的 URL 處提供設定的登入 HTML \*\*；表單的成功處理常式重新載入 `window.location`，重新輸入經過驗證的路由 - 沒有 `?next=` 管道。
+2. 如果未經驗證，則**在相同的 URL 處**提供設定的登入 HTML；表單的成功處理常式重新載入 `window.location`，重新輸入經過驗證的路由 - 沒有 `?next=` 管道。
 3. 使用 `requestSource: "deep-link"` 寫入現有的一次性 `navigate` 應用程式狀態指令（有效負載 = 每個非保留查詢參數 + `view`），其範圍僅限於瀏覽器工作階段的電子郵件，並將 `compose` base64url 草稿解碼為 `compose-<id>` 金鑰。
 4. 302-重新導向到安全的同來源相對路徑（`to=`，或者每個範本的`resolveOpenPath`，或者`/<view>`），轉發`f_*`過濾器參數，以便在`navigate`指令耗盡之前開啟預先過濾的清單/儀表板。
 

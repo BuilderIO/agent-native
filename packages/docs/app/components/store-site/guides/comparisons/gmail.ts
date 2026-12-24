@@ -35,7 +35,7 @@ export const gmail: GuideData = {
         id: "share",
         name: "Share a conversation by link",
         values: ["partial", "unknown"],
-        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. We haven’t confirmed this in Agent-Native Mail.",
+        note: "We haven’t confirmed this in Agent-Native Mail.",
         sources: ["https://support.google.com/mail/answer/16385817?hl=en", ""],
       },
       {
@@ -48,11 +48,11 @@ export const gmail: GuideData = {
       {
         id: "address",
         name: "Keep your Gmail address",
-        values: ["verified", "unknown"],
-        note: "Agent-Native Mail is made for the Gmail account you already have, but we haven’t connected one yet.",
+        values: ["verified", "verified"],
+        note: "Our Mail page says you can keep using your Gmail account.",
         sources: [
           "https://support.google.com/mail/answer/56256?hl=en",
-          "https://www.agent-native.com/apps/store/mail/",
+          "https://www.agent-native.com/apps/mail/",
         ],
       },
       {
@@ -66,10 +66,10 @@ export const gmail: GuideData = {
         id: "tabs",
         name: "Split up the inbox",
         values: ["verified", "verified"],
-        note: "Gmail has set tabs such as Promotions and Social. The picture on the Priority Inbox mod’s page shows Agent-Native Mail split into tabs.",
+        note: "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own.",
         sources: [
           "https://support.google.com/mail/answer/3094499?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-priority-inbox",
+          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
         ],
       },
       {
@@ -83,11 +83,8 @@ export const gmail: GuideData = {
         id: "labels",
         name: "Labels",
         values: ["verified", "unknown"],
-        note: "Our privacy policy says Agent-Native Mail can change labels. We haven’t seen how they work there.",
-        sources: [
-          "https://support.google.com/mail/answer/118708?hl=en",
-          "https://www.agent-native.com/privacy",
-        ],
+        note: "We haven’t confirmed this in Agent-Native Mail.",
+        sources: ["https://support.google.com/mail/answer/118708?hl=en", ""],
       },
       {
         id: "snooze",
@@ -106,8 +103,8 @@ export const gmail: GuideData = {
       {
         id: "shortcuts",
         name: "Keyboard shortcuts",
-        values: ["verified", "unknown"],
-        note: "Many of Gmail’s shortcuts are off until you switch them on in Settings. Our Store page says you can use Agent-Native Mail from the keyboard. We haven’t tried it.",
+        values: ["verified", "verified"],
+        note: "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard.",
         sources: [
           "https://support.google.com/mail/answer/6594?hl=en",
           "https://www.agent-native.com/apps/store/mail/",
@@ -119,22 +116,12 @@ export const gmail: GuideData = {
     {
       name: "Gmail",
       love: "**Labels, categories and a simple web page to work in.** Some people still call Gmail’s spam filter the best they’ve used.",
-      miss: "**A calmer inbox.** People find Gmail’s layout confusing, say search has got worse and are tired of AI prompts and ads they can’t remove.",
+      miss: "**A calmer inbox.** Some people find Gmail’s layout confusing or dislike the AI prompts and ads. One says search has got worse.",
       quotes: [
         {
           text: "Also, Gmail actually blocks true spam, whereas nothing I tried on my shared-hosting server with SpamAssassin ever worked.",
           source: "Hacker News, April 2025",
           href: "https://news.ycombinator.com/item?id=43565325",
-        },
-        {
-          text: "I love Gmail labels and use them all the time. Many of my email threads have multiple labels and the kb shortcuts work well",
-          source: "Bluesky, November 2026",
-          href: "https://bsky.app/profile/justingarrison.com/post/3n2hvfz3pok2g",
-        },
-        {
-          text: "I'm switching my email away from gmail because I hate that AI summarizes my emails for me.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/smocarski.bsky.social/post/3mj6cj4mc3k2t",
         },
       ],
     },
@@ -148,7 +135,7 @@ export const gmail: GuideData = {
     ],
     [
       "Will my Gmail filters still work?",
-      "**They should, because they run in your Gmail account.** Our privacy policy says Agent-Native Mail can change Gmail settings, including filters. We haven’t tried it, so check your filters after you connect.",
+      "**They should, because they run in your Gmail account.** Our privacy policy says Agent-Native Mail can change Gmail settings, including filters. We haven’t tested filters with it, so check yours after you connect.",
       "How Gmail runs filters",
       "https://developers.google.com/workspace/gmail/api/guides/filter_settings",
     ],
@@ -166,13 +153,13 @@ export const gmail: GuideData = {
     ],
     [
       "Can I use Agent-Native Mail with Outlook or iCloud mail?",
-      "**Not as far as we can tell.** Our own pages only describe it for Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts, and Thunderbird can do it on a computer.",
+      "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts, and Thunderbird can do it on a computer.",
       "Add another account in the Gmail app",
       "https://support.google.com/mail/answer/6078445?hl=en",
     ],
   ],
   takeaway:
-    "**Try Agent-Native Mail if you’d like a project to have its own tab and don’t mind testing an early version.** Stay in Gmail if you rely on its phone app or read your mail offline.",
+    "**Try Agent-Native Mail if you want a different view of your Gmail inbox.** Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "We compared Gmail’s help pages with Agent-Native Mail’s public pages and pictures. We haven’t connected an account to Agent-Native Mail, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

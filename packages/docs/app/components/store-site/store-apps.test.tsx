@@ -105,6 +105,16 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("finds a mod for an app that has no listing of its own", () => {
+  const { container } = render(<StorePages at="/apps/?tab=apps&q=VS%20Code" />);
+  const hrefs = Array.from(container.querySelectorAll("a[href]"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(hrefs).toContain("/fr-fr/apps/store/code-server/");
+  expect(hrefs).toContain("/fr-fr/apps/mods/vscode-canvas/");
+  expect(hrefs).not.toContain("/fr-fr/apps/store/vscode/");
+});
+
 const appLinks = (root: Element) =>
   Array.from(
     root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),
@@ -343,6 +353,26 @@ it.each(["design", "clips"])(
   },
 );
 
+it("says which apps are built with Agent-Native", () => {
+  const labels = new Map<string, string>();
+  for (const app of apps) {
+    const { unmount } = render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const href = screen
+      .queryByRole("link", { name: "store.builtWith" })
+      ?.getAttribute("href");
+    if (href) labels.set(app.id, href);
+    unmount();
+  }
+  expect([...labels.keys()].sort()).toEqual(
+    Object.keys(firstPartyNames).sort(),
+  );
+  expect([...new Set(labels.values())]).toEqual(["/fr-fr/framework/"]);
+});
+
 it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
   async (enabled) => {
@@ -417,7 +447,7 @@ it("opens Desktop collection and search links", () => {
     target: { value: "excalidraw-slides" },
   });
   expect(
-    page.container.querySelector('[href*="mod=excalidraw-slides"]'),
+    page.container.querySelector('[href*="/apps/mods/excalidraw-slides/"]'),
   ).toBeTruthy();
   expect(
     page.container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),
@@ -755,11 +785,15 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
 
 it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
   // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
+  // oracle-change: A card that plays a clip links from its heading instead of being the link.
   const cards = (root: Element) =>
-    Array.from(root.querySelectorAll("a:has(h3)"), (link) => ({
-      href: link.getAttribute("href"),
-      gradient: link.getAttribute("style"),
-      finish: link.getAttribute("data-art"),
+    Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
+      href: (card.matches("a")
+        ? card
+        : card.querySelector("h3 a")
+      )?.getAttribute("href"),
+      gradient: card.getAttribute("style"),
+      finish: card.getAttribute("data-art"),
     }));
   const discover = render(<StorePages at="/apps/" />);
   const highlights = cards(discover.container);

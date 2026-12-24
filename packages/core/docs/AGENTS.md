@@ -77,7 +77,7 @@ preserve public action, state, auth, and agent-chat runtime contracts.
 | Compose apps or call sibling agents          | `content/a2a-protocol.mdx`, `content/multi-app-workspace.mdx`, `content/agent-resources.mdx`                 |
 | Expose tools to external agents              | `content/external-agents.mdx`, `content/mcp-protocol.mdx`, `content/mcp-apps.mdx`, `content/mcp-clients.mdx` |
 | Add integrations, setup, or secrets          | `content/onboarding.mdx`, `content/workspace-connections.mdx`, `content/security.mdx`                        |
-| Build extensions or custom widgets           | `content/extensions.mdx`, `content/agent-web-surfaces.mdx`                                                   |
+| Build custom widgets or mod an app           | `content/generative-ui.mdx`, `content/mod-your-app.mdx`                                                      |
 | Deploy or configure hosting                  | `content/deployment.mdx`, `content/server-overview.mdx`                                                      |
 | Write agent instructions or skills           | `content/skills-guide.mdx`, `content/writing-agent-instructions.mdx`                                         |
 | Plan a breaking package API change           | `migrations/README.md`                                                                                       |

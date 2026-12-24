@@ -93,7 +93,7 @@ export const datagrip: GuideData = {
       {
         id: "compare-data",
         name: "Compare the data in two tables",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/compare-data.html",
@@ -113,7 +113,7 @@ export const datagrip: GuideData = {
       {
         id: "result-charts",
         name: "Turn a result into a chart",
-        values: ["verified", "missing"],
+        values: ["verified", "partial"],
         note: "DBeaver’s charts for query results start with its paid Lite edition.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/tables-view-data.html",
@@ -133,8 +133,8 @@ export const datagrip: GuideData = {
       {
         id: "mongodb",
         name: "MongoDB",
-        values: ["verified", "missing"],
-        note: "DBeaver connects to MongoDB only in its paid editions.",
+        values: ["verified", "partial"],
+        note: "DBeaver connects to MongoDB in Lite and higher editions.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/mongodb.html",
           "https://github.com/dbeaver/dbeaver#readme",
@@ -144,7 +144,7 @@ export const datagrip: GuideData = {
         id: "less-common-databases",
         name: "Firebird and Teradata",
         values: ["partial", "verified"],
-        note: "DataGrip connects to both with basic support, and people have asked for more for years. Free DBeaver lists both.",
+        note: "DataGrip connects to both with basic support. Free DBeaver lists both.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/other-databases.html",
           "https://github.com/dbeaver/dbeaver#readme",
@@ -253,8 +253,8 @@ export const datagrip: GuideData = {
       {
         id: "visual-query-builder",
         name: "Build a query by dragging tables",
-        values: ["missing", "missing"],
-        note: "It’s a long-standing request for DataGrip. DBeaver has one in its paid editions.",
+        values: ["missing", "partial"],
+        note: "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-2638",
           "https://github.com/dbeaver/dbeaver/wiki/Visual-Query-Builder",
@@ -263,7 +263,7 @@ export const datagrip: GuideData = {
       {
         id: "scheduled-tasks",
         name: "Run a job on a schedule",
-        values: ["missing", "missing"],
+        values: ["missing", "partial"],
         note: "It’s an open request for DataGrip. DBeaver keeps its scheduler for Enterprise and Ultimate.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-6657",
@@ -274,7 +274,7 @@ export const datagrip: GuideData = {
         id: "postgres-debugger",
         name: "Step through PostgreSQL functions",
         values: ["missing", "partial"],
-        note: "It’s one of DataGrip’s most wanted additions. Free DBeaver needs an extension, and your server needs one too.",
+        note: "There’s a request for this in DataGrip. Free DBeaver needs an extension, and your server needs one too.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-4377",
           "https://github.com/dbeaver/dbeaver/wiki/PGDebugger",
@@ -285,14 +285,9 @@ export const datagrip: GuideData = {
   feedback: [
     {
       name: "DataGrip",
-      love: "**DataGrip’s fans talk about its suggestions more than anything else.** A few still rely on it after leaving JetBrains’ other apps.",
-      miss: "**They wish DataGrip were lighter.** Slow starts, memory use and the odd crash come up again and again.",
+      love: "**A welcome switch.** One person moved from DBeaver to DataGrip and “couldn’t be happier”.",
+      miss: "**A quicker start.** One person hates opening DataGrip, and compares it to starting a hand-cranked car.",
       quotes: [
-        {
-          text: "DataGrip is the one JetBrains IDE I can’t work without and continue to pay for.",
-          source: "Lemmy, 2023",
-          href: "https://lemmy.ca/comment/2149775",
-        },
         {
           text: "Switched from DBeaver to DataGrip and I couldn't be happier.",
           source: "Hacker News, 2026",
@@ -308,7 +303,7 @@ export const datagrip: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups, too many clicks and a dated look.",
+      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
       quotes: [
         {
           text: "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities.",
@@ -361,4 +356,6 @@ export const datagrip: GuideData = {
   ],
   takeaway:
     "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
+  method:
+    "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
 };

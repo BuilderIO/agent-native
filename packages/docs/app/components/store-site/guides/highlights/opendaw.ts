@@ -6,9 +6,9 @@ import type { ReviewQuote } from "../types";
 export const opendawHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Only played around for 10 minutes, but OMG!! It's so good! How is this possible in a browser?!",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/mikebrondbjerg.bsky.social/post/3mgrj75ikbk2f",
+    text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+    source: "GitHub, 2026",
+    url: "https://github.com/andremichelle/openDAW/issues/589",
   },
   {
     kind: "bad",

@@ -224,6 +224,7 @@ const { mockDb, schema, stored, written } = vi.hoisted(() => {
   return { mockDb, schema, stored, written };
 });
 
+vi.mock("../server/lib/viewer-copy.js", () => ({ discardCopies: vi.fn() }));
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (options: unknown) => options,
   fail: (message: string, options: { errorCode?: string }) => {

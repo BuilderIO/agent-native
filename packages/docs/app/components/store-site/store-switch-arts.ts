@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "If the next designer needs an **editable INDD file**, keep InDesign. DesignCraft exported a four-page magazine with selectable text. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
+    lead: "If the next designer needs an **editable INDD file**, keep InDesign. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
@@ -33,7 +33,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
         detail:
-          "In the Store edition, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
+          "In the Agent-Native version, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
       },
     },
     notes: [
@@ -59,7 +59,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       squoosh: {
         fit: "Compare a compressed image with the original.",
         detail:
-          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP. Our 200 KB example used a separate mod, Limit size.",
+          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP.",
       },
     },
     notes: [
@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Store edition can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
+    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Agent-Native version can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",
@@ -92,7 +92,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which DWG version?", // i18n-ignore: English editorial edition only.
         detail:
-          "The native CADCraft app supports DWG. The web edition in the Store requires DXF. Confirm which format your contractor accepts before you edit the plan.",
+          "The native CADCraft app supports DWG. The Agent-Native version is the web edition and requires DXF. Confirm which format your contractor accepts before you edit the plan.",
         label: "CADCraft’s file version table", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L66-L85",
       },
@@ -217,7 +217,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       "code-server": {
         fit: "The familiar VS Code interface with Open VSX extensions.",
         detail:
-          "This edition runs code-server, a browser-based editor built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
+          "This edition uses code-server, built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
       },
       zed: {
         fit: "Real-time collaboration and multi-file editing.",

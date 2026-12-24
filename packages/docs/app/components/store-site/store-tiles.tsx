@@ -4,7 +4,9 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { appClip } from "./store-app-clips";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
+import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
 import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
@@ -56,9 +58,9 @@ export function AppIcon({
       height={size}
       alt=""
       className={
-        app.id === "immich"
-          ? "shrink-0 rounded-[22%] object-contain"
-          : "shrink-0 object-contain"
+        "shrink-0 object-contain " +
+        (app.id === "immich" ? "rounded-[22%] " : "") +
+        iconEdge
       }
       style={{ width: size, height: size }}
     />
@@ -80,6 +82,7 @@ export function FeatureCard({
   name,
   summary,
   image,
+  imageAlt = "",
   video,
   dimensions,
   srcSet,
@@ -95,6 +98,7 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  imageAlt?: string;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
@@ -129,12 +133,14 @@ export function FeatureCard({
             src={image}
             width={dimensions?.width}
             height={dimensions?.height}
-            alt=""
+            alt={imageAlt}
           />
         </div>
       </Link>
     );
   }
+  // The tallest a picture or clip gets, in cqw. The width follows from its shape.
+  const tallest = carousel ? 30 : 40;
   const card = {
     "data-art": theme.finish,
     style: theme.style,
@@ -176,11 +182,17 @@ export function FeatureCard({
           <div
             className="mx-auto rounded-lg shadow-xl"
             style={{
-              maxWidth:
-                ((carousel ? 30 : 40) * video.width) / video.height + "cqw",
+              maxWidth: (tallest * video.width) / video.height + "cqw",
             }}
           >
-            <StoreVideo clip={video} poster={image} alt="" tile />
+            <StoreVideo
+              clip={video}
+              poster={image}
+              alt=""
+              tile
+              hero={eager}
+              zoom={false}
+            />
           </div>
         ) : (
           (closeUp ?? (
@@ -194,7 +206,12 @@ export function FeatureCard({
               src={image}
               width={dimensions?.width}
               height={dimensions?.height}
-              alt=""
+              alt={imageAlt}
+              style={
+                dimensions && {
+                  maxWidth: `min(100%, ${(tallest * dimensions.width) / dimensions.height}cqw)`,
+                }
+              }
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           ))
@@ -229,13 +246,15 @@ export function PromoTile({
   const t = useT();
   const path = useStorePath();
   const shot = appScreenshots(app).at(0);
+  const clip = hero ? undefined : appClip(app);
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
       theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
-      image={shot?.src ?? asset + app.icon}
+      image={clip?.poster ?? shot?.src ?? asset + app.icon}
+      video={clip}
       dimensions={shot}
       srcSet={
         shot && homeCatalog.includes(app)

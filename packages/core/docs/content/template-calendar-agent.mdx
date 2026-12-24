@@ -157,14 +157,9 @@ When a booking link has required co-hosts, the agent (and the UI) only offers a 
 
 The built-in actions (`list-events`, `search-events`, `find-a-time`, and so on) cover everyday scheduling. Some requests need an exact Google Calendar endpoint, filter, or pagination mode that the actions don't expose, like scanning every event across six months for a report, or an unusual calendar-list query. For those, the agent can call the real Google Calendar API directly instead of forcing the answer through a narrower action. For large scans, it stages the results into a scratch dataset and works from a compact summary rather than dumping thousands of events into the conversation. You'll typically notice this as "let me pull that directly from Google Calendar" on requests that go beyond a normal schedule question.
 
-## Extensions
-
-Calendar supports Extensions: small sandboxed widgets you or the agent can build and drop into the app. The event detail panel exposes a slot at the bottom where an extension can render, with the event's id, title, times, timezones, location, attendees, and account already available to it. See [Extensions](/docs/extensions) for how to build one.
-
 ## What's next
 
 - [**Calendar**](/docs/template-calendar) — the overview and getting-started steps
 - [**Features**](/docs/template-calendar-features) — views, availability, finding time, and booking links, with setup steps for each
 - [**Calendar in a Multi-App Workspace**](/docs/template-calendar-integrations) — integration strategies and connecting to Dispatch
 - [**Developer Guide**](/docs/template-calendar-developers) — every action, the data model, and how to extend the app
-- [**Extensions**](/docs/extensions) — building a widget for the event-detail slot

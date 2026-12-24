@@ -73,7 +73,7 @@ function shareMeetingLoaderData(
   privateAgentAccess = false,
   varyByQuery = false,
 ) {
-  return privateAgentAccess
+  return privateAgentAccess || payload.meeting?.transcript
     ? privateShareLoaderData(payload, 200, varyByQuery)
     : payload;
 }

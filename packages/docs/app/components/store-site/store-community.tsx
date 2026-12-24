@@ -12,12 +12,17 @@ import {
 import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
+import { countText } from "./store-scoring";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const labels = ["positive", "mixed", "negative"];
 
-function FeedbackBar({ reports }: { reports: Reports }) {
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+function FeedbackBar({
+  counts,
+  text,
+  plus,
+  phoneNote,
+}: ReturnType<typeof feedbackSummary>) {
   return (
     <div className="text-sm">
       <div className="flex items-center gap-3">
@@ -64,8 +69,10 @@ export function UserFeedback({
   level?: "h3" | "h4";
 }) {
   const { sources, love, miss, takeaway, quotes = [], href } = reports;
+  const { score, count, gap } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
+  const summary = feedbackSummary(reports);
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
@@ -87,10 +94,16 @@ export function UserFeedback({
         <Heading className="mt-0 mb-3 flex items-center gap-2.5 text-base font-medium">
           {icon}
           {article.people + name}
-          <Grade value={benchmarkFeedback(sources).score} />
+          <Grade value={score} />
         </Heading>
-        <FeedbackBar reports={reports} />
-        {sources.length > 0 && (
+        <FeedbackBar {...summary} />
+        {count && (
+          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+            {countText(count)}
+            {gap !== "split" && ". " + count.reason}
+          </p>
+        )}
+        {summary.counts && sources.length > 0 && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
             {article.from}
             {sources.map(({ label, href }, i) => (

@@ -30,7 +30,7 @@ import {
 } from "../../lib/public-agent-context.js";
 import { listRecordingComments } from "../../lib/recording-comments.js";
 import { hydrateCommentAuthorNames } from "../../lib/user-identities.js";
-import { viewerCuts } from "../../lib/viewer-cuts.js";
+import { playerCopy } from "../../lib/viewer-cuts.js";
 
 export default defineEventHandler(async (event: H3Event) => {
   applyAgentJsonHeaders(event);
@@ -51,7 +51,14 @@ export default defineEventHandler(async (event: H3Event) => {
   const recording = accessResult.access.recording;
   if (
     !accessResult.access.viewerIsOwner &&
-    viewerCuts(recording.editsJson) === "invalid"
+    (
+      await playerCopy(
+        recording.id,
+        recording.editsJson,
+        false,
+        recording.ownerEmail,
+      )
+    ).blocked
   ) {
     setResponseStatus(event, 409);
     return { error: "This clip is unavailable." };

@@ -2,8 +2,17 @@ import { Fragment } from "react";
 
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
+import { ClipCredit } from "../store-picture-credit";
+import { StoreVideo } from "../store-video";
 import { separateLinks } from "./markdown";
-import type { EditStudy, ImageStudy, Inline, StoryStudy, Study } from "./types";
+import type {
+  EditStudy,
+  ImageStudy,
+  Inline,
+  StoryStudy,
+  Study,
+  StudyClip,
+} from "./types";
 
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const paragraph =
@@ -33,6 +42,20 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
   );
 }
 
+export function ClipFigure({ clip }: { clip: StudyClip }) {
+  return (
+    <figure className="m-0 mt-2 grid w-full max-w-3xl min-w-0 gap-2">
+      <div className="rounded-lg">
+        <StoreVideo clip={clip} poster={clip.poster} alt={clip.alt} />
+      </div>
+      <figcaption className="leading-relaxed text-[var(--b-text-secondary)]">
+        {clip.caption}
+        <ClipCredit src={clip.src} className="mt-1" />
+      </figcaption>
+    </figure>
+  );
+}
+
 function StorySection({ study }: { study: StoryStudy }) {
   return (
     <section
@@ -57,6 +80,7 @@ function StorySection({ study }: { study: StoryStudy }) {
           <InlineText parts={study.credit} />
         </p>
       )}
+      {study.clip && <ClipFigure clip={study.clip} />}
     </section>
   );
 }
@@ -117,10 +141,13 @@ function ImageSection({ study }: { study: ImageStudy }) {
         <Highlights text={study.body} />
       </p>
       {study.models && <p className={paragraph}>{study.models}</p>}
-      <ImageRow images={study.images} />
+      {study.images.length > 0 && (
+        <ImageRow images={study.images} pairs={study.pairs} />
+      )}
       <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
         <InlineText parts={study.credit} />
       </p>
+      {study.clip && <ClipFigure clip={study.clip} />}
     </section>
   );
 }

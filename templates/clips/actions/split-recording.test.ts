@@ -69,6 +69,15 @@ beforeEach(() => {
 });
 
 describe("split-recording action contract", () => {
+  it("leaves an unreadable timeline intact", async () => {
+    state.recording = { id: "rec_1", editsJson: '{"trims":"bad"}' };
+    await expect(
+      splitRecording.run(
+        splitRecording.schema.parse({ recordingId: "rec_1", atMs: 1000 }),
+      ),
+    ).rejects.toThrow("Saved trims");
+    expect(state.writes).toHaveLength(0);
+  });
   it("persists a zero-width original-timeline marker without excluding playback", async () => {
     const args = splitRecording.schema.parse({
       recordingId: "rec_1",

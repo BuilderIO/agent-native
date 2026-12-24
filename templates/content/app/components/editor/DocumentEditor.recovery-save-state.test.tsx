@@ -2254,6 +2254,89 @@ describe("a retried save whose edit a peer's save already stored", () => {
   });
 });
 
+describe("a sent save whose answer finds another writer's text in the editor", () => {
+  const mine = "Saved body, mine";
+  const both = "Saved body, theirs, mine";
+
+  async function answerAfterPeerText(reply: (page: object) => object) {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let answer: (value: unknown) => void = () => {
+      throw new Error("The first save has not started.");
+    };
+    fixture.save.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    await act(async () => renderEditor());
+    act(() => mounted(fixture.editor).onChange(mine));
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(fixture.save).toHaveBeenCalledOnce();
+
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(both));
+    const page = {
+      ...mounted(fixture.page),
+      content: "Saved body, theirs",
+      revision: "r2",
+      updatedAt: "2026-10-19T12:00:01.000Z",
+    };
+    fixture.page = page;
+    await act(async () => renderEditor());
+    acknowledgeCurrentSaves();
+    await act(async () => answer(reply(page)));
+  }
+
+  it.each([
+    [
+      "was displaced by the other writer's",
+      (page: object) => ({
+        ...page,
+        bodyIntentOutcome: {
+          status: "displaced-preserved",
+          displacedCheckpointId: "checkpoint-1",
+        },
+      }),
+    ],
+    [
+      "conflicts with a newer page",
+      (page: object) => ({ conflict: true, document: page }),
+    ],
+  ])(
+    "saves both with the base they were written on when it %s",
+    async (_, reply) => {
+      await answerAfterPeerText(reply);
+      await act(async () => vi.advanceTimersByTimeAsync(5_000));
+
+      expect(fixture.save).toHaveBeenCalledTimes(2);
+      expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+        content: both,
+        authoredBaseContent: "Saved body",
+        authoredCandidateContent: both,
+        editorEditGeneration: 2,
+      });
+    },
+  );
+
+  it("keeps a discarded draft's generation, so the server still holds it back", async () => {
+    await answerAfterPeerText((page) => ({
+      superseded: true,
+      id: "recovery-page",
+      document: page,
+      editorSessionId: "recovery-session",
+      editGeneration: 1,
+      discardedGeneration: 1,
+    }));
+    await act(async () => vi.advanceTimersByTimeAsync(800));
+
+    expect(fixture.save).toHaveBeenCalledTimes(2);
+    expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+      editorEditGeneration: 1,
+    });
+  });
+});
+
 describe("an edit still waiting for its autosave", () => {
   function hideTab() {
     Object.defineProperty(document, "visibilityState", {
@@ -4029,6 +4112,45 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
       expect(fixture.editor?.suggesting).toBe(false);
     },
   );
+
+  it.each([
+    ["an agent's suggestion", { actorKind: "agent" as const }],
+    ["another person's suggestion", { authorEmail: "another@example.test" }],
+    ["the current user's stale suggestion", { baseRevision: "stale-r0" }],
+  ])("does not save the Page when opening %s", async (_, owner) => {
+    fixture.suggestions = {
+      ...mounted(fixture.suggestions),
+      data: {
+        suggestions: [
+          {
+            ...savedSuggestion(
+              "saved-0",
+              "r1",
+              markdownSuggestionOperations(opened, elsewhere),
+            ),
+            ...owner,
+          },
+        ],
+      },
+    };
+    fixture.save.mockImplementation(async () => ({
+      ...mounted(fixture.page),
+      preservationRequired: true,
+      reason: "provenance",
+    }));
+    await act(async () => renderEditor({ host: "page" }));
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    act(() => fixture.editor?.onChange(typed));
+    await act(async () => fixture.editor?.onActivateSuggestion?.("saved-0"));
+    // Short of the autosave delay, so any save here came from the click.
+    await advance(100);
+    expect(fixture.save).not.toHaveBeenCalled();
+    expect(toastError).not.toHaveBeenCalled();
+    expect(fixture.editor).toMatchObject({
+      activeSuggestionId: "saved-0",
+      suggesting: false,
+    });
+  });
 
   it("stays out of Suggesting when the words typed before it can't be saved", async () => {
     hashOnTestThread();

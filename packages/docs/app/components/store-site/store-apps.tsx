@@ -8,9 +8,11 @@ import { Fragment, useLayoutEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
+import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   showShelf,
@@ -20,10 +22,11 @@ import {
   storePanel,
   useSeeAll,
 } from "./store-browse";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type App,
   appGroups,
+  firstPartyNames,
   mixApps,
   groupForApp,
   relatedApps,
@@ -31,13 +34,20 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
+import {
+  listingCopy,
+  listingText,
+  screenshotAlt,
+  useListingCopy,
+} from "./store-listing-copy";
+import { unlistedHosts } from "./store-mod-hosts";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -56,6 +66,7 @@ import {
   StoreScreenshot,
   storeTitle,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const stars: Record<string, number> = snapshot.stars;
 function count(app: App) {
@@ -98,20 +109,25 @@ export function StoreApps() {
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
   const catalog = category ? appsInGroup(category.id) : storeApps;
+  const hosts = [
+    ...catalog,
+    ...unlistedHosts.filter((host) => !category || host.group === category.id),
+  ];
   const named = term
-    ? catalog.filter((app) => {
+    ? hosts.filter((app) => {
         const name = app.name.toLowerCase();
         return name === term || name.startsWith(term + " ");
       })
     : [];
-  const candidates = named.length ? named : catalog;
+  const candidates = named.length ? named : hosts;
   const matchingMods = term
     ? mods.filter(
         (mod) =>
           candidates.some((app) => app.id === mod.app) && matchesMod(mod),
       )
     : [];
-  const results = candidates
+  const results = catalog
+    .filter((app) => candidates.includes(app))
     .filter(
       (app) =>
         !term ||
@@ -178,11 +194,13 @@ export function StoreApps() {
             {term ? (
               <section className="flex flex-col gap-4">
                 <h2 aria-live="polite" className={storeTitle}>
-                  {t("store.results") + " · " + results.length}
+                  {t("store.results") +
+                    " · " +
+                    (results.length || matchingMods.length)}
                 </h2>
-                {results.length ? (
+                {results.length || matchingMods.length ? (
                   <>
-                    <AppRows list={results} />
+                    {results.length > 0 && <AppRows list={results} />}
                     {matchingMods.length > 0 && (
                       <Shelf title={t("guides.mods")}>
                         <ModRows list={matchingMods} showApp />
@@ -361,25 +379,43 @@ function customizationIntro(id: string, t: ReturnType<typeof useT>) {
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
+  const { locale } = useLocale();
+  const clip = appClip(app);
   const shots = appScreenshots(app);
   const screenshots = shots.map((shot, index) => (
     <div
       key={shot.src}
       className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
     >
-      <StoreScreenshot
-        hero={index === 0}
-        src={shot.src}
-        width={shot.width}
-        height={shot.height}
-        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-        alt={
-          shots.length > 1
-            ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name
-        }
-        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-      />
+      {clip && index === 0 ? (
+        <div
+          className="w-full rounded-lg shadow-xl"
+          style={{ maxWidth: (560 * clip.width) / clip.height }}
+        >
+          <StoreVideo
+            hero
+            zoom={false}
+            clip={clip}
+            poster={clip.poster}
+            alt={locale === "en-US" ? clip.alt : app.name}
+          />
+        </div>
+      ) : (
+        <StoreScreenshot
+          hero={index === 0}
+          src={shot.src}
+          width={shot.width}
+          height={shot.height}
+          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          alt={
+            screenshotAlt(shot.src, t) ??
+            (shots.length > 1
+              ? `${app.name} ${index + 1}/${shots.length}`
+              : app.name)
+          }
+          className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+        />
+      )}
     </div>
   ));
   const listing = useListingCopy(app.id);
@@ -388,7 +424,6 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const { locale } = useLocale();
   const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
     app.id,
     locale,
@@ -429,7 +464,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative && !withoutPublicSource.has(app.id)
+                    {alternative && !notPlainlyOpenSource.has(app.id)
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",
@@ -437,6 +472,16 @@ export function AppDetail({ app }: { app: App }) {
                         })
                       : tagline}
                   </p>
+                  {Object.hasOwn(firstPartyNames, app.id) && (
+                    <Link
+                      data-an-prefetch="viewport"
+                      to={storePath("/framework")}
+                      className="mt-2 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+                    >
+                      <LogoMark className="h-3 w-auto shrink-0" />
+                      {t("store.builtWith")}
+                    </Link>
+                  )}
                 </div>
               </div>
               {canOpenInDesktop && (
@@ -479,6 +524,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
+          {clip && <ClipCredit src={clip.src} />}
           {description.length > 0 && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
@@ -516,7 +562,13 @@ export function AppDetail({ app }: { app: App }) {
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (
-            <Shelf title={t("alternatives.hub")}>
+            <Shelf
+              title={
+                notPlainlyOpenSource.has(app.id)
+                  ? t("alternatives.compare")
+                  : t("alternatives.hub")
+              }
+            >
               <GuideLinks list={relatedGuides} />
             </Shelf>
           )}

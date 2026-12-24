@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "AutoCAD users often need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
+  lead: "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
   overview:
-    "**Start with DXF for LibreCAD and QCAD Community.** Neither opened the DWGs we tried on Linux, and both lost sheet content when saving DXF. CADCraft’s desktop app opened a DWG, but its makers warn that saving can drop objects.",
+    "**Ask for DXF before you switch.** The Agent-Native version of CADCraft can’t open DWG files or attach linked drawings. CADCraft’s documentation says the desktop app can do both. On Linux, neither LibreCAD nor QCAD Community opened the DWG files we tried. Both lost sheet content when we saved a DXF.",
   original: {
     intro: "AutoCAD lets you type commands below the drawing.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
@@ -15,7 +15,7 @@ export const autocadAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
         alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
         caption:
-          "Autodesk’s picture of AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
+          "AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
         source:
           "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
         width: 1186,
@@ -27,7 +27,7 @@ export const autocadAlternatives: AlternativesGuide = {
         "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
       good: [
         "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
-        "**Automate repeated work.** An AutoCAD drafter describes using AutoLISP to turn routine drafting tasks into scripts.",
+        "**Draw from the keyboard.** One user likes how AutoCAD lets them type commands as they draw.",
         "**Manage sheets across drawings.** Autodesk’s Sheet Set Manager groups the sheets for a whole project, even when they live in separate files.",
       ],
       bad: [
@@ -42,21 +42,9 @@ export const autocadAlternatives: AlternativesGuide = {
           kind: "good",
         },
         {
-          text: "I use it everyday and almost zero issues.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/f700es.bsky.social/post/3lbibcyxaqs23",
-          kind: "good",
-        },
-        {
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46338806",
-          kind: "bad",
-        },
-        {
-          text: "I wish they would make an AutoCAD that doesn't crash five times a day, and by they I mean Autodesk!",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/tigerinpearls.bsky.social/post/3lf6ik5gijk2r",
           kind: "bad",
         },
       ],
@@ -102,45 +90,30 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft puts the command line below the drawing and the layer list on the right.",
-      good: "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
-      bad: "**A saved DWG can lose objects.** CADCraft’s makers still call it pre-alpha and warn that some large or 3D files may fail to open. Keep the original and check the return copy in AutoCAD.",
+        "CADCraft puts the command line below the drawing and the Properties panel on the right.",
+      good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
+      bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF and save a copy before closing the browser tab. CADCraft’s notes say the web app has no autosave.",
       slides: [
         {
-          src: "/store-preview/guides/autocad/church-plan-cadcraft.webp",
-          alt: "The floor plan of a Roman church in CADCraft, with drawing tools on the left and layers and properties on the right",
+          src: "/store-preview/guides/cadcraft/twin-vent.png",
+          width: 1440,
+          height: 900,
+          alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
           caption:
-            "The floor plan of Sant’Andrea della Valle in Rome, open in CADCraft’s desktop app.",
-          credit: {
-            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
-            href: "https://doi.org/10.5281/zenodo.17508809",
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
-        },
-        {
-          src: "/store-preview/guides/autocad/church-sheet-cadcraft.webp",
-          alt: "The same church plan on a printable sheet in CADCraft, with a title and scale",
-          caption:
-            "The same plan on a sheet in CADCraft, with a title and scale.",
-          credit: {
-            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
-            href: "https://doi.org/10.5281/zenodo.17508809",
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
+            "We drew this plate with two vents for CADCraft 0.21.0 on the web. Select a circle to see its center and radius in Properties.",
         },
       ],
       review: {
         intro:
-          "The Store edition runs in a browser, so the first thing to ask for is a DXF.",
+          "Agent-Native installs CADCraft’s web edition, version 0.21.0. The comparison also uses CADCraft’s 0.22.1 documentation.",
         good: [
-          "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
-          "**You can hand over a PDF.** The browser edition plotted a sheet of colored layers in black. Check a known length on paper with page scaling off.",
-          "**You can open a DWG on the desktop.** CADCraft’s desktop app displayed the church plan and its layers without a separate conversion step.",
+          "**Show a plan at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet. You can keep the drawing itself at full size.",
+          "**Keep holes clear when you fill a panel.** In CADCraft web 0.21.0, the hatch left the holes clear. We could still edit the pattern after reopening the DXF. A monochrome plot turned the cyan hatch black on a single A4 page.",
         ],
         bad: [
-          "**A saved DWG can lose objects.** CADCraft’s makers still call it pre-alpha and warn that some large or 3D files may fail to open. Keep the original and check the return copy in AutoCAD.",
-          "**The Store edition can’t open or save DWG.** Its documentation also says there’s no browser autosave. Save a DXF before closing the tab.",
-          "**Office routines may need changes.** Our room-numbering routine ran in CADCraft’s browser edition, but a Visual LISP call failed.",
+          "**The Agent-Native version can’t open DWG.** Ask for a DXF and save often. CADCraft’s notes say the web app has no autosave.",
+          "**Ask for a self-contained drawing.** CADCraft’s web app rejected a DWG we tried to attach and suggested DXF. When we tried to link a DXF, it opened in a separate tab instead. CADCraft documents linked drawings and CSV tables on desktop (0.22.1).",
+          "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
         ],
         quotes: [
           {
@@ -185,7 +158,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my AutoLISP routines run in CADCraft?",
-            a: "**It depends on the routine.** We numbered rooms with a script in the browser edition. CADCraft’s notes list Visual LISP, custom dialogs written in DCL and reactors as unfinished, so try the routines your office depends on.",
+            a: "**Check which commands your routines use.** CADCraft’s roadmap lists Visual LISP, custom dialogs written in DCL and reactors as unfinished. Try the routines your office depends on before switching.",
             sources: [
               [
                 "CADCraft’s roadmap",
@@ -209,18 +182,19 @@ export const autocadAlternatives: AlternativesGuide = {
     librecad: {
       intro:
         "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
-      good: "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
+      good: "**You can work from a DXF.** In LibreCAD on Linux, we opened a three-bedroom house plan and found the glazing layer in the list on the right.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic. On Linux, even the older DWGs we tried failed to open.",
       slides: [
         {
-          src: "/store-preview/guides/autocad/church-plan-librecad.webp",
-          alt: "The church plan in LibreCAD, with drawing tools on the left and the drawing’s layers on the right",
+          src: "/store-preview/guides/librecad-review/house.webp",
+          alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
           caption:
-            "The church plan in LibreCAD, with drawing tools on the left and layers on the right.",
+            "The original DXF in LibreCAD. Zoom in on the room names to check how close they sit to walls and fixtures.",
           credit: {
-            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
-            href: "https://doi.org/10.5281/zenodo.17508809",
-            license: "https://creativecommons.org/licenses/by/4.0/",
+            text: "Drawing © 2026 floorplan-suite contributors, MIT license",
+            href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
+            license:
+              "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
           },
         },
       ],
@@ -228,7 +202,7 @@ export const autocadAlternatives: AlternativesGuide = {
         intro:
           "The drawing sits between the tools on the left and the layer list on the right.",
         good: [
-          "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
+          "**You can work from a DXF.** In LibreCAD on Linux, we opened a three-bedroom house plan and found the glazing layer in the list on the right.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it. The changes survived reopening.",
         ],
         bad: [
@@ -299,29 +273,29 @@ export const autocadAlternatives: AlternativesGuide = {
     qcad: {
       intro: "QCAD Community is the free 2D edition of QCAD.",
       good: "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
-      bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
+      bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open any of the DWGs we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
       slides: [
         {
-          src: "/store-preview/guides/autocad/church-plan-qcad.webp",
-          alt: "The church plan in QCAD Professional’s trial, with layers on the right and a trial panel",
+          src: "/store-preview/guides/qcad-review/01-plan.webp",
+          alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
           caption:
-            "The church plan in QCAD Professional’s trial, with layers on the right.",
+            "QCAD puts the layer list above the properties of the selected line.",
           credit: {
-            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
-            href: "https://doi.org/10.5281/zenodo.17508809",
-            license: "https://creativecommons.org/licenses/by/4.0/",
+            text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
+            href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
+            license: "https://creativecommons.org/licenses/by/3.0/",
           },
         },
       ],
       review: {
         intro:
-          "QCAD Community opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+          "QCAD Community is for 2D drawings you share as DXF. On Linux, it opened newer DXF drawings, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
           "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",
         ],
         bad: [
-          "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
+          "**Ask for DXF.** QCAD Community on Linux couldn’t open any of the DWGs we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
           "**Check every sheet after saving.** In QCAD Community on Linux, the two sheets we added a plan to reopened empty. QCAD lists sheet viewports and linked drawings as Professional features.",
         ],
         quotes: [
@@ -385,17 +359,10 @@ export const autocadAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
-    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. We haven’t verified a return in AutoCAD.\n\nCADCraft’s desktop app opened our church DWG. Its makers warn that saving can drop objects. A user reported a saved DWG that opened in AutoCAD but no longer let them switch layouts. The Store edition of CADCraft needs DXF. For LibreCAD and QCAD Community, ask for DXF and a PDF of each sheet. Both lost sheet content in our Linux checks. A drawing can look right in model space while its print layouts are empty.",
+    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. CADCraft’s web edition opened 18 of our 20 test drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.\n\nThe Agent-Native version of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in QCAD and AutoCAD, but each copy had gained an empty page tab and unused line types, which are spare line styles stored in the file. None passed in LibreCAD either. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right there too, but every copy LibreCAD saved had gained unused line types. It also changed the units in three of those 12 and lost page tabs in four copies, so check both.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",
     },
   },
-  credits: [
-    {
-      text: "Plan of Sant’Andrea della Valle by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani",
-      href: "https://doi.org/10.5281/zenodo.17508809",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-  ],
 };

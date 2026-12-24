@@ -38,6 +38,8 @@ export interface PageSaveResult {
     | "abandoned"
     | "pending_preservation"
     | "pending_collaboration_flush";
+  /** Superseded because the person discarded this draft. */
+  discarded?: true;
   writtenTitle?: string;
   titleRefused?: true;
   recoveryDraft?: {

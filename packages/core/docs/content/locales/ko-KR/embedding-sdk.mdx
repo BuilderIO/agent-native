@@ -26,7 +26,7 @@ description: "페이지 컨텍스트 및 호스트 명령을 사용하여 기존
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted">영구 채팅 · 앱 상태 · 확장</small>
+    ><small class="diagram-muted">영구 채팅 · 앱 상태 · 액션</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -66,14 +66,14 @@ description: "페이지 컨텍스트 및 호스트 명령을 사용하여 기존
 대부분의 SaaS 호스트의 경우 **전체 내장 런타임 사용** — 서버 플러그인
 `createAgentNativeEmbeddedPlugin` 및 `<AgentNativeEmbedded>` 클라이언트
 구성요소. 이는 권장 기본값입니다. 전체 프레임워크를 재사용합니다.
-(actions, SQL 지원 앱 상태, 확장 프로그램, 브라우저 세션 도구) 및 제공
+(actions, SQL 지원 앱 상태, 브라우저 세션 도구) 및 제공
 에이전트는 사용자가 이미 사용하고 있는 페이지를 보고 조작할 수 있는 능력입니다.
 
 호스트는 Agent-Native 서버 경로를 기존 앱에 마운트하고 해당 앱을 전달합니다.
 Agent-Native에 로그인한 사용자이며 UI 제품에서 React 사이드바를 렌더링합니다.
 Agent-Native는 호스트 배포, 호스트 세션 및 구성된
 자체 프레임워크 테이블을 관리하는 `DATABASE_URL`: 채팅 스레드, 설정,
-애플리케이션 상태, 확장 프로그램, 확장 데이터, 비밀, 브라우저 세션 및
+애플리케이션 상태, 비밀, 브라우저 세션 및
 작업 경로.
 
 ```bash
@@ -163,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-이 모드는 전체 프레임워크를 재사용하기 때문에 권장되는 기본값입니다. 백엔드 actions는 `/_agent-native/actions` 아래에 마운트되고, 에이전트는 UI와 동일한 actions를 호출할 수 있으며, 사용자가 만든 확장 프로그램은 SQL에 저장되고, `extensionData`는 내구성이 있고 사용자/조직 범위에 속하며, 브라우저 세션 도구를 사용하면 백엔드 에이전트가 현재 열려 있는 탭을 검사하거나 작동할 수 있습니다.
+이 모드는 전체 프레임워크를 재사용하기 때문에 권장되는 기본값입니다. 백엔드 actions는 `/_agent-native/actions` 아래에 마운트되고, 에이전트는 UI와 동일한 actions를 호출할 수 있으며, 브라우저 세션 도구를 사용하면 백엔드 에이전트가 현재 열려 있는 탭을 검사하거나 작동할 수 있습니다.
 
 호스트 인증은 서버 측입니다. 브라우저의 ID를 정보 소스로 전달하지 마세요. 호스트의 요청/세션 개체 또는 단기 서버 확인 토큰을 사용하세요. 호스트가 이메일을 노출하지 않는 경우 안정적인 `userId`를 반환하면 Agent-Native가 이를 소유자 키로 사용합니다.
 
@@ -188,11 +188,10 @@ export default createAgentNativeEmbeddedPlugin({
 위의 배터리 포함 플러그인이 가장 적합합니다. 다음 중 하나를 선택하세요
 귀하의 상황에 더 잘 맞는 경우에만:
 
-| 모드                              | 다음 경우에 사용                                                                                           | 패키지                                |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| **EmbeddedApp 선택기**            | 집중된 iframe(자산 선택기, 양식 작성기, 승인 패널)으로 전체 Agent-Native 앱을 실행합니다.                  | `@agent-native/embedding`             |
-| **`<AgentNative>` 호스트 브리지** | 페이지 컨텍스트와 클라이언트 actions를 수동으로 연결하는 독립형 사이드카 앱 또는 교차 출처 iframe.         | `@agent-native/core/client`           |
-| **이동식 확장 프로그램**          | SaaS가 이미 확장 저장소/승인을 소유한 경우 호스트 사용자가 샌드박스 미니 앱을 구축할 수 있도록 허용합니다. | `@agent-native/core/client` 확장 슬롯 |
+| 모드                              | 다음 경우에 사용                                                                                   | 패키지                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
+| **EmbeddedApp 선택기**            | 집중된 iframe(자산 선택기, 양식 작성기, 승인 패널)으로 전체 Agent-Native 앱을 실행합니다.          | `@agent-native/embedding`   |
+| **`<AgentNative>` 호스트 브리지** | 페이지 컨텍스트와 클라이언트 actions를 수동으로 연결하는 독립형 사이드카 앱 또는 교차 출처 iframe. | `@agent-native/core/client` |
 
 하위 수준 `@agent-native/embedding` 패키지는 다음을 공개합니다:
 
@@ -497,127 +496,6 @@ export function SidecarRuntime() {
 백엔드 actions는 새로 고침, 닫힌 브라우저, 재시도 또는 통합 트리거 실행 후에도 유지되어야 하는 모든 것에 대한 기본값이어야 합니다. 이는 사이드카 앱의 일반 Agent-Native 작업/도구 계층에 속하며, 에이전트는 채팅, 자동화, Slack/텔레그램/이메일 통합 및 백그라운드 작업에서 호출할 수 있습니다.
 
 클라이언트 actions는 하나의 브라우저 탭에 대한 라이브 브리지입니다. 호스트는 이를 `source: "client"` 및 `availability: "browser-session"`로 광고하고 사이드카는 해당 매니페스트를 임시로 처리해야 합니다. 경로 또는 선택 사항이 변경되면 actions를 다시 나열하고 탭이 사라지면 백엔드 actions로 대체됩니다.
-
-### 휴대용 확장 프로그램
-
-> Agent-Native를 관리하려는 경우 배터리 포함 플러그인을 선호하세요
-> 확장 정의, 승인, 저장 및 에이전트 생성 확장. 사용
-> 아래 휴대용 슬롯은 SaaS가 이미 해당 문제를 소유하고 있는 경우에만 해당됩니다.
-
-SDK는 또한 사용자 정의 확장, 즉 호스트 SaaS가 명명된 슬롯에서 렌더링할 수 있는 샌드박스 Alpine.js 미니 앱을 지원합니다. 고객이 상담원이 사용하는 것과 동일한 작업/컨텍스트 표면에 대해 자신만의 작은 패널, 계산기, 대시보드 또는 워크플로 도우미를 구축하기를 원할 때 이 기능을 사용하세요.
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-매니페스트는 설치 계약입니다. `requestedActions`, `requestedCommands` 또는 `storageScopes`가 있는 경우 SDK는 iframe 요청이 작업 브리지 또는 스토리지 어댑터에 도달하기 전에 호스트에서 이를 시행합니다. `slots`가 있는 경우 `AgentNativeExtensionSlot`는 일치하는 슬롯의 확장만 렌더링합니다. 호스트는 `allowedActions`, `allowedCommands` 및 `allowedStorageScopes`를 사용하여 슬롯당 정책을 계속 재정의할 수 있습니다.
-
-확장자는 일반 HTML입니다. iframe 런타임은 미니앱에 동일한 안전한 브리지 기본 요소를 제공합니다.
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-iframe 내에서 사용 가능한 전역 변수:
-
-| 도우미                         | 목적                                                            |
-| ------------------------------ | --------------------------------------------------------------- |
-| `appAction(name, args)`        | 호스트가 선언한 작업을 실행합니다.                              |
-| `agentNative.context()`        | 현재 호스트 페이지, 리소스, 슬롯 및 사용자 데이터를 읽습니다.   |
-| `agentNative.command(name, p)` | 호스트에게 탐색, 새로 고침, 다시 마운트 또는 열기를 요청하세요. |
-| `agentNative.refresh(payload)` | `refreshData`의 단축키.                                         |
-| `extensionData.*`              | 호스트 어댑터를 통해 확장 로컬 데이터를 유지합니다.             |
-
-기본적으로 `extensionData`는 프로토타입 및 로컬 위젯에 유용한 브라우저 `localStorage`를 사용합니다. 프로덕션 SaaS 호스트는 백엔드 지원 `storage` 어댑터를 전달해야 사용자 및 조직 범위의 확장 데이터가 지속적이고 감사 가능하며 앱 권한에 따라 관리됩니다. 일반 HTTP 어댑터는 `{ operation, extensionId, slotId, collection, id, data, options, context }`와 같은 POST 본문을 전송하고 `{ result }` 또는 결과 JSON를 직접 기대합니다.
-
-이 이식 가능한 SDK 레이어는 프레임워크에 내장된 SQL 지원 확장 저장소와 별개입니다. Agent-Native 앱에서는 기존 `ExtensionSlot`/`EmbeddedExtension` 구성 요소와 `create-extension` 작업을 사용합니다. 호스팅된 SaaS 임베딩 시나리오에서 Agent-Native가 확장 정의, 승인, 저장 및 에이전트 생성 확장을 즉시 관리하도록 하려면 `createAgentNativeEmbeddedPlugin()`와 `AgentNativeEmbedded`를 선호합니다. SaaS가 이미 확장 정의, 승인, 마켓플레이스, 스토리지 및 청구를 소유한 경우에만 `AgentNativeExtensionSlot`를 사용하십시오.
-
-보안 모델:
-
-- 확장 iframe은 `allow-same-origin` 없이 샌드박스 처리됩니다. 미니앱은 상위 DOM, 쿠키 또는 앱 런타임을 직접 읽을 수 없습니다.
-- 확장 프로그램은 호스트 및 확장 프로그램 매니페스트에서 허용하는 actions 및 명령만 호출할 수 있습니다.
-- 위험한 actions는 호스트가 승인 흐름을 표시할 수 있도록 `destructive` 또는 `requiresApproval`를 설정해야 합니다.
-- 사용자가 작성한 확장 HTML를 신뢰할 수 없는 것으로 처리합니다. 사용자/조직별로 마켓플레이스 설치, 로그 작업 사용 및 범위 백엔드 저장소를 검토하세요.
 
 ### 세션 및 탭
 

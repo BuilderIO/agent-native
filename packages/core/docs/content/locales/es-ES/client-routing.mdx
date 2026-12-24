@@ -63,7 +63,7 @@ En Chat, `rootAuth: true` puede servir el acceso en `/` antes de que React Route
 | -------------------------- | ---------------------- | --------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | Ruta de índice                                                                    |
 | `dashboard.tsx`            | `/dashboard`           | Página simple                                                                     |
-| `extensions.$id.tsx`       | `/extensions/:id`      | Se anida dentro del `<Outlet/>` de `extensions.tsx`. `$` es un parámetro dinámico |
+| `reports.$id.tsx`          | `/reports/:id`         | Se anida dentro del `<Outlet/>` de `reports.tsx`. `$` es un parámetro dinámico    |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | El `_` final evita la anidación bajo `dashboard.tsx`, así que es su propia página |
 | `_app.tsx`                 | (sin segmento de URL)  | Layout sin ruta. Prefijo con `_`                                                  |
 | `inbox/route.tsx`          | `/inbox`               | Forma de carpeta. `route.tsx` es el índice                                        |
