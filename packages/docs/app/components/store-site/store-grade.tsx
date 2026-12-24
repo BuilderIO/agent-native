@@ -40,7 +40,6 @@ export function display(value: number | null) {
 
 // i18n-ignore: English comparison guides.
 export const setsTheStandard = "Sets the standard";
-export const soFarLabel = "so far"; // i18n-ignore: English comparison guides.
 
 export const borderline = "borderline"; // i18n-ignore: English comparison guides.
 export const roundOmitted = "with one round left out"; // i18n-ignore: English comparison guides.
@@ -50,7 +49,7 @@ export function Grade({
   value,
   range,
   standard = false,
-  soFar = false,
+  bare = false,
   large = false,
 }: {
   value: number | null;
@@ -58,20 +57,11 @@ export function Grade({
   range?: ScoreRange | undefined;
   /** An A by definition, so there’s no measured number to show. */
   standard?: boolean;
-  /** A score that’s still missing a grade, so it has no letter. */
-  soFar?: boolean | undefined;
+  /** Only the letter and its score. The page explains the rest elsewhere. */
+  bare?: boolean;
   large?: boolean;
 }) {
   if (value === null) return null;
-  if (soFar)
-    return (
-      <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap tabular-nums">
-        <strong className="text-base font-medium">{display(value)}</strong>{" "}
-        <span className="text-xs text-[var(--b-text-secondary)] underline decoration-dotted underline-offset-4">
-          {soFarLabel}
-        </span>
-      </span>
-    );
   const letter = letterGrade(value);
   const tone = gradeColors[letter] ?? gradeColors.D;
   const grade = (
@@ -91,18 +81,20 @@ export function Grade({
       >
         {letter}
       </strong>
-      <span
-        className={
-          (large ? "text-base " : "text-xs ") +
-          (standard ? "max-w-14 leading-tight whitespace-normal " : "") +
-          "font-normal text-[var(--b-text-secondary)]"
-        }
-      >
-        {standard ? setsTheStandard : display(value)}
-      </span>
+      {!(standard && bare) && (
+        <span
+          className={
+            (large ? "text-base " : "text-xs ") +
+            (standard ? "max-w-14 leading-tight whitespace-normal " : "") +
+            "font-normal text-[var(--b-text-secondary)]"
+          }
+        >
+          {standard ? setsTheStandard : display(value)}
+        </span>
+      )}
     </span>
   );
-  if (!range) return grade;
+  if (!range || bare) return grade;
   return (
     <span className="inline-flex flex-col [&_strong]:leading-5">
       {grade}

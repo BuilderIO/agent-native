@@ -164,11 +164,11 @@ describe("docs agent web generation", () => {
       assert.isDefined(scores);
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
-        // oracle-change: A letter needs every grade that counts, and an unfinished score says “so far”.
-        guideScore(row).complete,
+        // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
+        guideScore(row).score !== null,
       );
       const { score, complete } = guideScore(row);
-      expect(/- Overall · [\d.]+\/100 so far\. /.test(scores)).toBe(
+      expect(/- Overall · [A-D] · [\d.]+\/100\. /.test(scores)).toBe(
         score !== null && !complete,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
@@ -221,8 +221,8 @@ describe("docs agent web generation", () => {
       // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · 72.2/100 so far"
-          : "- Overall · 38.9/100 so far",
+          ? "- Overall · C · 72.2/100. "
+          : "- Overall · D · 38.9/100. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

@@ -263,8 +263,8 @@ it.each(reviews)(
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
     for (const output of [html, md])
-      // oracle-change: Without a file grade, Overall is “so far”, or held when the count would move it too far.
-      expect(output?.includes("Scores marked “so far”")).toBe(true);
+      // oracle-change: Without a file grade, Overall can still change, or it’s held when the count would move it too far.
+      expect(output).toContain("score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
