@@ -244,13 +244,15 @@ it("shows only the grades that count for an app on hold", () => {
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
     // oracle-change: Memos is on hold until its file check is finished.
-    15,
+    // oracle-change: ChartDB and Scribus have a file count without a letter, so they’re on hold too.
+    17,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same apps, plus Memos.
+  // oracle-change: The same apps, plus Memos, ChartDB and Scribus.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
+    "ChartDB",
     "EffectCraft",
     "FilmCraft",
     "GenOffice Docs",
@@ -260,6 +262,7 @@ it("shows only the grades that count for an app on hold", () => {
     "Memos",
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
+    "Scribus",
     "TextureCraft",
     "WordCraft",
     "Zettlr",

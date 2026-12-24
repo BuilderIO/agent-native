@@ -62,14 +62,14 @@ export const googleCalendar: GuideData = {
         ],
       },
       {
-        id: "booking",
-        name: "Booking page",
-        values: ["verified", "verified", "missing"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
+        id: "search-events",
+        name: "Search your events",
+        values: ["verified", "unknown", "verified"],
+        note: "Google Calendar search finds past and future events by your search terms. We haven’t confirmed this in Agent-Native Calendar. Thunderbird’s Find Events pane searches your calendars.",
         sources: [
-          "https://support.google.com/calendar/answer/16287038?hl=en",
-          "https://www.agent-native.com/apps/store/calendar/",
-          "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
+          "https://support.google.com/calendar/answer/37176?hl=en",
+          "",
+          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-widgets.ftl",
         ],
       },
       {
@@ -95,14 +95,14 @@ export const googleCalendar: GuideData = {
         ],
       },
       {
-        id: "search-events",
-        name: "Search your events",
-        values: ["verified", "unknown", "verified"],
-        note: "Google Calendar search finds past and future events by your search terms. We haven’t confirmed this in Agent-Native Calendar. Thunderbird’s Find Events pane searches your calendars.",
+        id: "booking",
+        name: "Booking page",
+        values: ["verified", "verified", "missing"],
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
         sources: [
-          "https://support.google.com/calendar/answer/37176?hl=en",
-          "",
-          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-widgets.ftl",
+          "https://support.google.com/calendar/answer/16287038?hl=en",
+          "https://www.agent-native.com/apps/store/calendar/",
+          "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
         ],
       },
       {

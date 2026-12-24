@@ -172,7 +172,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves your cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Sending MusicXML out is experimental.** Frescobaldi imports MusicXML using the tools LilyPond provides, but its own export is experimental, so test a real score before you promise another app an editable copy.",
+          "**Expect to repair scores you move in.** We put 20 MusicXML scores through LilyPond 2.24.4’s converter. One came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [
