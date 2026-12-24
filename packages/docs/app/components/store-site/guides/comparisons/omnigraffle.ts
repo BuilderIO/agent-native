@@ -292,7 +292,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Can I open my OmniGraffle files in a free app?",
-      "Keep the original drawing. OmniGraffle lists PDF export and, in Pro, SVG. We haven’t verified that either app can return an editable OmniGraffle drawing.",
+      "Keep the original drawing. OmniGraffle lists PDF export and, in Pro, SVG. Excalidraw can’t open OmniGraffle files, and an SVG saved from OmniGraffle arrived there as one flat picture. We haven’t verified that Graphviz Online can return an editable OmniGraffle drawing.",
       "What OmniGraffle can export",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],

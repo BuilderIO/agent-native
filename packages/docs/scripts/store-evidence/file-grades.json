@@ -132,6 +132,16 @@
       "Open Slide": "No way to open PowerPoint files"
     }
   },
+  "omnigraffle": {
+    "label": "OmniGraffle files",
+    "total": 1,
+    "passed": {
+      "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open OmniGraffle files"
+    }
+  },
   "substance-3d-painter": {
     "label": "Substance 3D Painter projects (.spp)",
     "total": 1,
