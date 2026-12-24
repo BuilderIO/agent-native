@@ -174,10 +174,10 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
   expect(speedRatios(["A", "B"], two)).toEqual([null, null]);
   // Another trial’s tasks count only when it’s marked as graded.
   expect(speedRatios(["A", "B"], two, [extra])).toEqual([null, null]);
+  // oracle-change: A second graded test no longer pools its tasks with the first test's, and neither test alone has three shared tasks.
   expect(speedRatios(["A", "B"], two, [{ ...extra, graded: true }])).toEqual([
-    // oracle-change: Full credit now ends a tenth of a second after the fastest.
-    expect.closeTo((8 / 1.1) ** (1 / 3), 10),
-    1,
+    null,
+    null,
   ]);
   // Timing the same task again doesn’t make it a third task.
   expect(speedRatios(["A", "B"], two, [{ ...again, graded: true }])).toEqual([

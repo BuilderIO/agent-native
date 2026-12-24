@@ -134,6 +134,26 @@ const compatibility: Partial<Record<string, string>> = {
     templateMethod,
 };
 
+function separateTestWarning(fieldwork?: {
+  trial?: Trial;
+  additionalTrials?: Trial[];
+}) {
+  const trial = fieldwork?.trial;
+  const extras = (fieldwork?.additionalTrials ?? []).filter((t) => t.graded);
+  if (!trial || extras.length === 0) return null;
+  const names = trial.runs.map((r) => r.app);
+  const shared = names.find((name) =>
+    extras.some((t) => t.runs.some((r) => r.app === name)),
+  );
+  const other = names.find((name) => name !== shared);
+  const extra = extras
+    .flatMap((t) => t.runs.map((r) => r.app))
+    .find((name) => !names.includes(name));
+  return shared && other && extra
+    ? `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`
+    : null;
+}
+
 function performance(slug: string, names: readonly string[], trial?: Trial) {
   const lines: string[] = [];
   const methods: string[] = [];
@@ -866,6 +886,10 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
+                ...(() => {
+                  const warning = separateTestWarning(fieldwork);
+                  return warning ? [warning, ""] : [];
+                })(),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(

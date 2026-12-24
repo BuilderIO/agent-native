@@ -315,7 +315,9 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   gradedTrials(trial, extras).forEach(checkRounds);
-  const scored = (rows: GradedTask[]) => {
+  const scored = (
+    rows: ReturnType<typeof gradedTasks>,
+  ): (SpeedScore | null)[] => {
     const checks = everyRound(rows.flatMap(({ series }) => series)).map(
       (left) =>
         ratiosFor(
@@ -344,8 +346,8 @@ export function speedScores(
   };
   // Each graded test scores its own apps; an app takes the first test that grades it,
   // so a second test against another app never changes the first test's scores.
-  const perTrial = gradedTrials(trial, extras).map((item) =>
-    scored(gradedTasks(names, item)),
+  const perTrial: (SpeedScore | null)[][] = gradedTrials(trial, extras).map(
+    (item) => scored(gradedTasks(names, item)),
   );
   return names.map(
     (_, i) =>

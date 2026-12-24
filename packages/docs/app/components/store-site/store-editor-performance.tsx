@@ -39,13 +39,26 @@ export function EditorPerformance({
   ];
   // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
-  const rows = [trial, ...extras].flatMap((t) => {
+  const rowsFor = (t: Trial) => {
     const participants = t.runs.map((r) => r.app);
     return matchedTasks(participants, t).map((row) => ({
       ...row,
       names: participants,
     }));
-  });
+  };
+  const gradedExtras = extras.filter((t) => t.graded);
+  const sharedApp = names.find((name) =>
+    gradedExtras.some((t) => t.runs.some((r) => r.app === name)),
+  );
+  const otherApp = names.find((name) => name !== sharedApp);
+  const extraApp = gradedExtras
+    .flatMap((t) => t.runs.map((r) => r.app))
+    .find((name) => !names.includes(name));
+  const separateTests =
+    sharedApp && otherApp && extraApp
+      ? `We tested ${sharedApp} twice. Its grade comes from the ${otherApp} test. ${extraApp}’s grade comes from a separate test against ${sharedApp}.`
+      : null;
+  const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
       id="performance"
@@ -70,6 +83,11 @@ export function EditorPerformance({
           </li>
         ))}
       </ul>
+      {separateTests && (
+        <p className="mt-0 mb-5 max-w-[74ch] text-sm font-medium">
+          {separateTests}
+        </p>
+      )}
       {notes.map((note) => (
         <p
           key={note}
@@ -131,10 +149,27 @@ export function EditorPerformance({
             />
           </span>
         </summary>
-        <TimingChart names={names} rows={rows} showAll />
+        <p className="pt-4 text-sm font-medium">
+          {names.join(" and ")} · {roundsOf(trial)}{" "}
+          {roundsOf(trial) === 1 ? "round" : "rounds"}
+        </p>
+        <TimingChart names={names} rows={rowsFor(trial)} showAll />
         <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.method}</p>
           <p>{text.limits}</p>
+          {gradedExtras.map((extra) => {
+            const extraNames = extra.runs.map((r) => r.app);
+            return (
+              <div key={extra.source} className="space-y-3">
+                <p className="font-medium text-[var(--b-text-primary)]">
+                  {extraNames.join(" and ")} · {roundsOf(extra)}{" "}
+                  {roundsOf(extra) === 1 ? "round" : "rounds"}
+                </p>
+                <TimingChart names={extraNames} rows={rowsFor(extra)} showAll />
+                <p>{extra.method}</p>
+              </div>
+            );
+          })}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
             <a href={trial.source}>{text.evidence}</a>
