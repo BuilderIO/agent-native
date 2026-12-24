@@ -220,6 +220,8 @@ export function createModComposer<App extends string>({
     modId: string;
     message: string;
     cause: unknown;
+    /** The place isn't certain. An agent must not retry this on its own. */
+    unclearPlace?: boolean;
   }) => Error;
   extractPatchFiles: (app: App, patch: string) => readonly string[] | undefined;
 }) {
@@ -281,6 +283,7 @@ export function createModComposer<App extends string>({
               modId: id,
               message: unclearPlace(name, removing ? "remove" : "update"),
               cause: undefined,
+              unclearPlace: true,
             });
         }
         if (updating && /^deleted file mode /m.test(delta))
