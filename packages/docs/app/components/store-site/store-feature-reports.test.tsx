@@ -933,7 +933,8 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
     // oracle-change: The checked Word guide compares 24 features.
-    name: "Show all 24 features · 17 more",
+    // oracle-change: The button only says how many there are in all.
+    name: "Show all 24 features",
   });
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(24);
@@ -960,7 +961,8 @@ it("keeps performance observations in the page when readers collapse longer char
     <TimingChart rows={rows} names={["WordCraft", "Microsoft Word"]} />,
   );
   const toggle = view.getByRole("button", {
-    name: "Show all 5 tasks · 2 more",
+    // oracle-change: The button only says how many there are in all.
+    name: "Show all 5 tasks",
   });
   const last = view.getByText("Task 5").parentElement;
   expect(last?.hidden).toBe(true);
