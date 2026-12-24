@@ -48,7 +48,8 @@ const jaJP = {
         "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
       "google-chrome":
         "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
-      onenote: "NoteCraftのノートは、お使いのコンピューターのアプリ内に保存されます。",
+      onenote:
+        "NoteCraftのノートは、お使いのコンピューターのアプリ内に保存されます。",
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":

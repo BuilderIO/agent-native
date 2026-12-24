@@ -51,8 +51,7 @@ const deDE = {
         "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
       "google-chrome":
         "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
-      onenote:
-        "NoteCraft behält deine Notizen in der App auf deinem Computer.",
+      onenote: "NoteCraft behält deine Notizen in der App auf deinem Computer.",
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":

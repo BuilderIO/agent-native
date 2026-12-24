@@ -1241,8 +1241,7 @@ const koKR = {
       texturecraft: "3D 모델에 텍스처 그리기.",
       materialcraft: "절차적 3D 재질 제작.",
       solidcraft: "파라메트릭 3D 부품 설계.",
-      notecraft:
-        "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
+      notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",

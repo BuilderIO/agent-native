@@ -51,7 +51,8 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      onenote: "NoteCraft guarda tus notas dentro de la aplicación, en tu ordenador.",
+      onenote:
+        "NoteCraft guarda tus notas dentro de la aplicación, en tu ordenador.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":

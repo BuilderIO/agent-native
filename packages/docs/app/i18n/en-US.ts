@@ -1247,8 +1247,7 @@ const enUS = {
       texturecraft: "Paint textures directly onto 3D models.",
       materialcraft: "Build procedural materials for 3D surfaces.",
       solidcraft: "Model 3D parts with parametric constraints.",
-      notecraft:
-        "Take notes and sketch. Your pages stay inside the app.",
+      notecraft: "Take notes and sketch. Your pages stay inside the app.",
       mailcraft: "Explore a sample inbox, calendars and contacts offline.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
