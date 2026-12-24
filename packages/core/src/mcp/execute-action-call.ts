@@ -1585,7 +1585,7 @@ async function createApprovalGrant(
 /** The longest `approvalNotice` a grant stores and a review shows whole. */
 export const MCP_APPROVAL_NOTICE_MAX_CHARS = 2_000;
 
-async function approvalNoticeFor(
+export async function approvalNoticeFor(
   entry: ActionEntry,
   prepared: PreparedActionCall,
   context: ActionApprovalNoticeContext,

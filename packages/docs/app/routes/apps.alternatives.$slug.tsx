@@ -40,10 +40,14 @@ export async function loader({
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
+<<<<<<< HEAD
     fieldwork:
       report?.fieldwork && locale !== "en-US"
         ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
         : report?.fieldwork,
+=======
+    fieldwork: report?.fieldwork,
+>>>>>>> origin/main
     scores: report?.rows,
     originalScores: report?.originalScores,
   };

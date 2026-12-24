@@ -1695,6 +1695,18 @@ interface DefineActionWithSchema<
    * time as when the person was asked. Returning nothing shows the
    * arguments alone; a throw, or text over 2,000 characters, fails the call
    * rather than ask without it.
+   *
+   * The approval page of a paused A2A task shows it too. There it is computed
+   * each time the signed-in owner opens the page and stored nowhere, so it may
+   * show content they can already open, such as an email's subject. When it
+   * throws or takes too long, the page says the details couldn't be loaded and
+   * the action can't be approved until they can.
+   * It is computed again when they approve, and a different text asks them to
+   * look again, so leave out anything that changes by itself. An action that
+   * acts on data which can still change checks `matchesApprovedNotice` when it
+   * runs.
+   * Over MCP the text is stored and sent to the client, so return such content
+   * only when `ctx.networkProtocol` is `"a2a"`.
    */
   approvalNotice?: (
     args: StandardSchemaV1.InferOutput<TSchema>,
