@@ -12,7 +12,7 @@ const EMAIL_NOT_READABLE =
 
 /** Which of the person's scheduled emails an approval is about. */
 export async function scheduledEmailNotice(
-  doing: string,
+  doing: "Sends" | "Cancels",
   id: string,
   ctx: ActionApprovalNoticeContext,
 ): Promise<string | undefined> {
@@ -27,10 +27,13 @@ export async function scheduledEmailNotice(
   if (job.type === "snooze") {
     const { snapshot }: Partial<SnoozeJobPayload> = JSON.parse(job.payload);
     if (!snapshot) return EMAIL_NOT_READABLE;
-    return emailApprovalNotice(
-      `${doing} the reminder for this snoozed email:`,
-      [{ subject: snapshot.subject, from: snapshot.from.email }],
-    );
+    const heading =
+      doing === "Sends"
+        ? "This is a snoozed email, not a scheduled one, so nothing will be sent:"
+        : "Cancels the reminder for this snoozed email:";
+    return emailApprovalNotice(heading, [
+      { subject: snapshot.subject, from: snapshot.from.email },
+    ]);
   }
   const email: SendLaterPayload = JSON.parse(job.payload);
   return emailApprovalNotice(`${doing} this scheduled email:`, [

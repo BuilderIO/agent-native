@@ -58,7 +58,10 @@ export default defineAction({
   approvalNotice: async ({ id }, ctx) => {
     if (!mayShowEmail(ctx)) return undefined;
     const { draft } = await requireQueuedDraft(id);
-    return emailApprovalNotice("Changes this queued draft:", [draft]);
+    return emailApprovalNotice(
+      "Changes this queued draft. Before the change it reads:",
+      [draft],
+    );
   },
   mcpTool: "search",
   run: async (args) => {

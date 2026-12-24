@@ -123,7 +123,13 @@ export default defineAction({
     }
     if (!id) return undefined;
     const { draft } = await requireQueuedDraft(id);
-    return emailApprovalNotice("Sends this queued draft:", [draft]);
+    const inactive = draft.status === "sent" || draft.status === "dismissed";
+    return emailApprovalNotice(
+      inactive
+        ? `This draft is already ${draft.status}, so nothing will be sent:`
+        : "Sends this queued draft:",
+      [draft],
+    );
   },
   mcpTool: "search",
   run: async (args, ctx) => {

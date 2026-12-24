@@ -780,7 +780,7 @@ describe("mountA2A auth", () => {
     };
 
     expect(await open({})).toContain(
-      "Deletes this email:\n“&lt;b&gt;Lunch&lt;/b&gt;”",
+      "<div>Deletes this email:</div><div>“&lt;b&gt;Lunch&lt;/b&gt;”</div>",
     );
     // A personal task's notice reads in its own scope, not the open workspace.
     expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
@@ -793,9 +793,67 @@ describe("mountA2A auth", () => {
 
     approvalNotice.mockRejectedValue(new Error("Lunch"));
     const unread = await open({});
-    expect(unread).toContain("Details about this action couldn't be loaded.");
+    expect(unread).toContain(
+      "Details about this action couldn&#39;t be loaded.",
+    );
     expect(unread).toContain("Approve and run");
     expect(unread).not.toContain("Lunch");
+  });
+
+  it("runs an approval only while its notice is the one the owner read", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      tool: "send-draft",
+      input: { id: "draft-1" },
+      approvalKey: "server-private-key",
+      callId: "call-1",
+      status: "pending" as const,
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    getApprovalMock.mockResolvedValue(approval);
+    claimApprovalMock.mockResolvedValue({ ...approval, status: "processing" });
+    const executeApproval = vi.fn(async () => ({
+      status: "completed" as const,
+      output: "Sent",
+    }));
+    let recipient = "bob@example.com";
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      executeApproval,
+      approvalNotice: async () => `To: ${recipient}`,
+    });
+    const request = {
+      path: "/approval-1",
+      context: {},
+      headers: {
+        cookie: "an_session=test-browser-session",
+        "sec-fetch-site": "same-origin",
+      },
+    };
+    const page: string = await handler({ ...request, method: "GET" });
+    const noticeId = /noticeId="([0-9a-f]{64})"/.exec(page)?.[1];
+    const approve = { ...request, method: "POST", body: { noticeId } };
+
+    recipient = "other@example.com";
+    const refused = { ...approve };
+    await expect(handler(refused)).resolves.toMatchObject({ changed: true });
+    expect(refused).toMatchObject({ _status: 409 });
+    expect(claimApprovalMock).not.toHaveBeenCalled();
+
+    recipient = "bob@example.com";
+    await expect(handler({ ...approve })).resolves.toMatchObject({
+      status: "completed",
+    });
+    expect(executeApproval).toHaveBeenCalledOnce();
   });
 
   it("makes an interrupted processing approval available for safe recovery", async () => {

@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   listQueuedDrafts: vi.fn(),
   markQueuedDraftSent: vi.fn(),
   releaseQueuedDraftClaim: vi.fn(),
+  requireQueuedDraft: vi.fn(),
   requiresEmailSendApproval: vi.fn(),
   sendEmail: vi.fn(),
 }));
@@ -18,6 +19,7 @@ vi.mock("../server/lib/queued-drafts.js", () => ({
   listQueuedDrafts: mocks.listQueuedDrafts,
   markQueuedDraftSent: mocks.markQueuedDraftSent,
   releaseQueuedDraftClaim: mocks.releaseQueuedDraftClaim,
+  requireQueuedDraft: mocks.requireQueuedDraft,
 }));
 
 vi.mock("./send-email.js", () => ({
@@ -58,6 +60,26 @@ beforeEach(() => {
 });
 
 describe("send-queued-drafts action", () => {
+  it("names the drafts on an A2A approval page and counts the rest", async () => {
+    const notice = (args: { id?: string; all?: boolean }) =>
+      action.approvalNotice?.(args, {
+        caller: "tool",
+        networkProtocol: "a2a",
+        askedAt: 0,
+      });
+    mocks.listQueuedDrafts.mockResolvedValue(
+      Array.from({ length: 40 }, (_, index) => queuedDraft(`draft-${index}`)),
+    );
+    const all = await notice({ all: true });
+    expect(all).toContain("(40 now):");
+    expect(all).toContain("To: draft-0@example.com");
+    const shown = all?.match(/^To: /gm)?.length ?? 0;
+    expect(all).toMatch(new RegExp(`And ${40 - shown} more, not shown here`));
+
+    mocks.requireQueuedDraft.mockRejectedValue(new Error("no access"));
+    await expect(notice({ id: "draft-1" })).rejects.toThrow("no access");
+  });
+
   it("reports a failed send as an action error", async () => {
     mocks.claimQueuedDraftForSending.mockResolvedValueOnce(sendClaim("qd-1"));
     mocks.sendEmail.mockRejectedValueOnce(new Error("Gmail send failed"));

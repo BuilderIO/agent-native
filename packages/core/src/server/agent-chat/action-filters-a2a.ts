@@ -683,19 +683,20 @@ export async function a2aApprovalNotice(
   approval: A2AApprovalExecution & { createdAt: number },
   options: {
     actions: Record<string, ActionEntry>;
-    appId?: string;
+    appId?: string | undefined;
     signal: AbortSignal;
   },
 ): Promise<string | undefined> {
+  if (!Object.hasOwn(options.actions, approval.tool)) return undefined;
   const entry = options.actions[approval.tool];
-  if (!entry?.approvalNotice) return undefined;
+  if (!entry.approvalNotice) return undefined;
   const intent = await actionCallIntent(entry, approval.input);
   if (!intent.valid) throw intent.error;
   return approvalNoticeFor(entry, intent, {
     caller: "tool",
     userEmail: approval.ownerEmail,
     orgId: approval.orgId ?? null,
-    appId: options.appId,
+    ...(options.appId ? { appId: options.appId } : {}),
     actionName: approval.tool,
     networkProtocol: "a2a",
     networkId: approval.taskId,
