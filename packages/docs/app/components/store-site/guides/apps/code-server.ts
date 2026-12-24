@@ -245,7 +245,7 @@ export const codeServer: AppGuide = {
     "We checked the projects’ documentation, public code and Open VSX listings. The picture shows the Vertical Tabs mod from Apps & Mods. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
-      "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
+      "We withdrew the Features grade for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
