@@ -777,8 +777,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We left Agent-Native Design out of the speed test, because its picture export failed when we checked it earlier.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -799,8 +799,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -811,8 +811,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
     },
     OpenPencil: {
@@ -823,8 +823,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3220,8 +3220,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3232,8 +3232,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
     },
   },
@@ -4058,8 +4058,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
     },
     OpenPencil: {
@@ -4070,8 +4070,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
