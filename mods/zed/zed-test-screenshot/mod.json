@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "zed-test-screenshot",
+  "app": "zed",
+  "title": "Screenshot under the test",
+  "summary": "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
+  "description": "Run a Playwright screenshot test from the editor. When it fails, drag across the picture under the failing line to compare the expected and actual page, or show only the changed pixels. The picture goes away when you run the test again.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "3b41dc26161f439597e42a189131869c46775d8c",
+  "target": {
+    "repo": "zed-industries/zed",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Show local Playwright screenshot failures as an editor block below the reported source line.",
+    "checks": [
+      {
+        "file": "crates/editor/src/runnables.rs",
+        "includes": "mod screenshot;"
+      },
+      {
+        "file": "crates/editor/src/code_actions.rs",
+        "includes": "editor.finish_runnable("
+      },
+      {
+        "file": "crates/editor/src/runnables/screenshot.rs",
+        "includes": "BlockPlacement::Below(anchor)"
+      },
+      {
+        "file": "crates/editor/src/runnables/screenshot/report.rs",
+        "includes": "errorLocation"
+      }
+    ]
+  }
+}
