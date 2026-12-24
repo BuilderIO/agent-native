@@ -620,7 +620,7 @@ const deDE = {
       "effectcraft-find-busy-frames": "Spitzen finden",
       "notecraft-show-backlinks": "Rückverweise anzeigen",
       "notecraft-find-broken-links": "Defekte Links finden",
-      "mailcraft-split-inbox": "Geteilter Posteingang",
+      "mailcraft-split-inbox": "Posteingang aufteilen",
       "mailcraft-check-audience": "Empfänger prüfen",
       "figcraft-explode-layers": "Ebenen auseinanderziehen",
       "vectorcraft-compare-gaps": "Abstände vergleichen",
@@ -662,7 +662,7 @@ const deDE = {
       "stackedit-check-anchors":
         "Klicke in der Vorschau mit der rechten Maustaste auf einen Überschriftenlink, um defekte Links zu finden und zum Markdown-Text zu springen.",
       "mermaid-rename-node":
-        "Prüfen Sie vor dem Umbenennen einer Knoten-ID alle betroffenen Zeilen.",
+        "Prüfe vor dem Umbenennen einer Knoten-ID alle betroffenen Zeilen.",
       "mermaid-number-edges":
         "Sieh linkStyle-Nummern und springe von einer Kante zu ihrem Code.",
       "plannotator-check-overlaps":
@@ -754,13 +754,13 @@ const deDE = {
       "lightcraft-blink-compare":
         "Wechsle zwischen zwei Aufnahmen mit exakt gleichem Ausschnitt und Zoom, damit kleine Schärfe- und Belichtungsunterschiede auffallen.",
       "solidcraft-check-bed-fit":
-        "Prüfen Sie einen Körper in allen sechs Achsausrichtungen gegen das Druckervolumen und den Randabstand.",
+        "Prüfe einen Körper in allen sechs Achsausrichtungen gegen das Druckervolumen und den Randabstand.",
       "solidcraft-compare-blanks":
-        "Vergleichen Sie Rechteckblock und Rundmaterial mit Aufmaß, Abtragvolumen und Materialausbeute pro Körper.",
+        "Vergleiche Rechteckblock und Rundmaterial mit Aufmaß, Abtragvolumen und Materialausbeute pro Körper.",
       "texturecraft-check-seams":
-        "Vergleichen Sie gegenüberliegende Kanten eines Kanals mit nahen Verläufen und markieren Sie die stärksten Kachelnähte.",
+        "Vergleiche gegenüberliegende Kanten eines Kanals mit nahen Verläufen und markiere die stärksten Kachelnähte.",
       "texturecraft-budget-maps":
-        "Schätzen Sie den Grafikspeicher pro Set und Kanal inklusive Mip-Stufen im Vergleich von voller und halber Auflösung.",
+        "Schätze den Grafikspeicher pro Set und Kanal inklusive Mip-Stufen im Vergleich von voller und halber Auflösung.",
       "photocraft-check-fringes":
         "Helle und dunkle Randsäume in Auswählen und maskieren erkennen.",
       "posthog-rotate-dashboards":

@@ -266,7 +266,7 @@ export function ModRows({
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
         </span>
-        <span className="block text-sm text-[var(--b-text-secondary)]">
+        <span className="block text-sm text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase]">
           {showApp && (
             <>
               <span className="font-medium text-[var(--b-text-primary)]">
