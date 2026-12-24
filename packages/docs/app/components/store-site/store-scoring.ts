@@ -689,8 +689,8 @@ function bySentence(
 }
 
 const gradeReasons = (products: ProductGrades[]) =>
-  bySentence(products, ({ value, gap, count, reason }) =>
-    value == null ? [gap === "split" ? count?.reason : reason?.sentence] : [],
+  bySentence(products, ({ value, reason }) =>
+    value == null ? [reason?.sentence] : [],
   );
 
 export const borderlineNote = (range: ScoreRange) =>
