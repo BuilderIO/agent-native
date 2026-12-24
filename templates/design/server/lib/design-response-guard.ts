@@ -286,7 +286,10 @@ function hasSuccessfulMutation(
     }
     if (name === "build-frame-changes") {
       // A timed-out or failed run also reports sentCount, but proves no edit.
-      return parsed.outcome === "finished";
+      // `changedFiles: null` means unknown; only an empty list proves a no-op.
+      const noOp =
+        Array.isArray(parsed.changedFiles) && parsed.changedFiles.length === 0;
+      return parsed.outcome === "finished" && !noOp;
     }
 
     if (name === "generate-design") {
