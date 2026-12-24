@@ -453,7 +453,7 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                items.length === 1 && items.at(0)
+                !words && items.length === 1 && items.at(0)
                   ? "## " + items.at(0)?.name
                   : "## Top alternatives",
                 "",
@@ -461,7 +461,6 @@ export function buildAlternativesPages(
             : []),
           ...(slug && words
             ? [
-                { id: "original", name: guide?.name ?? "", href: undefined },
                 ...inPageOrder(slug, [
                   ...(guide?.apps ?? []).map(({ id, name }) => ({
                     id,
@@ -470,6 +469,7 @@ export function buildAlternativesPages(
                   })),
                   ...(words.outside ?? []),
                 ]),
+                { id: "original", name: guide?.name ?? "", href: undefined },
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);
                 const review = id === "original" ? undefined : reviewFor(id);
