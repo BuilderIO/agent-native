@@ -419,17 +419,9 @@ export function project(dir: string) {
       );
   }
   const held = (dir: string) => dir + "-removing";
-  function moveWorkspace(from: string, to: string) {
-    try {
-      git(root, ["worktree", "move", from, to]);
-      return true;
-    } catch {
-      return false;
-    }
-  }
   function restoreWorkspace(dir: string) {
-    if (!existsSync(dir) && existsSync(held(dir)))
-      moveWorkspace(held(dir), dir);
+    if (existsSync(dir) || !existsSync(held(dir))) return;
+    git(root, ["worktree", "move", held(dir), dir]);
   }
   // Returns the folder that still holds edits, or nothing once it is removed.
   function removeWorkspace(dir: string): string | undefined {
@@ -454,9 +446,12 @@ export function project(dir: string) {
     // folder away from its known path first, so a late save cannot land in it,
     // and check it again there.
     const away = held(dir);
-    if (existsSync(away) || !moveWorkspace(dir, away)) return dir;
-    if (files(away).edits.length)
-      return !existsSync(dir) && moveWorkspace(away, dir) ? dir : away;
+    if (existsSync(away)) return away;
+    git(root, ["worktree", "move", dir, away]);
+    if (files(away).edits.length) {
+      restoreWorkspace(dir);
+      return existsSync(away) ? away : dir;
+    }
     git(root, ["worktree", "remove", "--force", away]);
     return existsSync(dir) ? dir : undefined;
   }
