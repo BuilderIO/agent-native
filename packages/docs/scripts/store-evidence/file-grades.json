@@ -162,7 +162,21 @@
     "passed": {
       "GridCraft": 6,
       "LibreOffice Calc": 7,
-      "GenOffice Sheets": 8
+      "GenOffice Sheets": 8,
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    }
+  },
+  "google-sheets": {
+    "label": "Excel files",
+    "total": 1,
+    "passed": {
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     }
   },
   "illustrator": {

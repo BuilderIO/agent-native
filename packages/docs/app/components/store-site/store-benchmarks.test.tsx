@@ -137,8 +137,8 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: GenOffice Sheets has a new Excel file result and is back in the ranking.
-  expect(text()).toContain("Showing 12 of 52 ranked apps");
+  // oracle-change: Univer Sheets has a file grade now and is back in the ranking.
+  expect(text()).toContain("Showing 12 of 53 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +177,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 52 ranked apps.
+  // oracle-change: Changing weights still uses the same 53 ranked apps.
   expect(view.container.textContent).toContain(
-    `${scored} of 52 apps have a score with these weights.`,
+    `${scored} of 53 apps have a score with these weights.`,
   );
 });
 
@@ -205,8 +205,8 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: GenOffice Sheets has a new Excel file result and is back in the ranking.
-    15,
+    // oracle-change: Univer Sheets has a file grade now and is back in the ranking.
+    14,
   );
   const { testing } = rankApps(rows.map(guideScore));
   // oracle-change: The same apps.
@@ -222,7 +222,6 @@ it("shows only the grades that count for an app on hold", () => {
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
     "TextureCraft",
-    "Univer Sheets",
     "WordCraft",
     "Zettlr",
     "drawDB",

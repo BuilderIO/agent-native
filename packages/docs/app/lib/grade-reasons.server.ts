@@ -746,16 +746,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -1218,16 +1208,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
@@ -4630,16 +4610,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Compatibility: {
-        sentence:
-          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
