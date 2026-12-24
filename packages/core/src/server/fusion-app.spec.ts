@@ -520,6 +520,49 @@ describe("sendFusionBranchMessage", () => {
       }),
     ).resolves.toEqual({ sent: true, unconfirmed: true, error: "terminated" });
   });
+
+  it("is sent when a fire-and-forget connection drops after sending", async () => {
+    let pulls = 0;
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(
+        new ReadableStream({
+          pull(controller) {
+            if (pulls++) return controller.error(new Error("terminated"));
+            controller.enqueue(
+              new TextEncoder().encode('{"type":"sending-message"}\n'),
+            );
+          },
+        }),
+        { status: 200 },
+      ),
+    );
+
+    await expect(
+      sendFusionBranchMessage({
+        projectId: "project-1",
+        branchName: "main",
+        prompt: "Make the header blue",
+        fireAndForget: true,
+      }),
+    ).resolves.toEqual({ sent: true });
+  });
+
+  it("is unsent when the connection fails before sending", async () => {
+    vi.mocked(fetch).mockRejectedValue(new Error("ECONNREFUSED"));
+
+    await expect(
+      sendFusionBranchMessage({
+        projectId: "project-1",
+        branchName: "main",
+        prompt: "Make the header blue",
+        fireAndForget: false,
+      }),
+    ).resolves.toEqual({
+      sent: false,
+      error: "ECONNREFUSED",
+      errorCode: "builder_unreachable",
+    });
+  });
 });
 
 describe("isFusionDevServerServing", () => {
