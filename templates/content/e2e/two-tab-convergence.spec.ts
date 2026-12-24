@@ -768,45 +768,78 @@ test.describe(
       );
     });
 
-    test("deleting another tab's word before that tab's save lands keeps it deleted", async ({
-      context,
-    }, testInfo) => {
-      await runScenario(
-        "delete-before-peer-save",
-        testInfo,
+    for (const bothVisible of [false, true])
+      test(`deleting another tab's word before that tab's save lands keeps it deleted${bothVisible ? ", with both tabs visible" : ""}`, async ({
         context,
-        async (s) => {
-          const { first, second, gates } = await openPair(s);
-          // B's word reaches A only through the live copy: B's save is held, so
-          // no stored body holds the word when A deletes it. On a switched page
-          // that live copy is the save, so B's tab instead never hears that the
-          // word landed, and keeps sending it.
-          await s.tabs.showOnly(second);
-          if (BODY_SAVES === "collab-update") gates.second.holdAnswers();
-          else gates.second.holdArrivals();
-          const fromSecond = s.markers.next("B");
-          await typeAtParagraphEnd(second, "Alpha paragraph", ` ${fromSecond}`);
-          await gates.second.waitForHeld();
+      }, testInfo) => {
+        await runScenario(
+          `delete-before-peer-save${bothVisible ? "-visible" : ""}`,
+          testInfo,
+          context,
+          async (s) => {
+            const { first, second, gates } = await openPair(s);
+            const show = (tab: Page) =>
+              bothVisible ? s.tabs.showAll() : s.tabs.showOnly(tab);
+            const firstReads = await RequestGate.action(first, "get-document");
+            // B's word reaches A only through the live copy: B's save is held, so
+            // no stored body holds the word when A deletes it. On a switched page
+            // that live copy is the save, so B's tab instead never hears that the
+            // word landed, and keeps sending it.
+            await show(second);
+            if (BODY_SAVES === "collab-update") gates.second.holdAnswers();
+            else gates.second.holdArrivals();
+            const fromSecond = s.markers.next("B");
+            await typeAtParagraphEnd(
+              second,
+              "Alpha paragraph",
+              ` ${fromSecond}`,
+            );
+            await gates.second.waitForHeld();
 
-          await s.tabs.showOnly(first);
-          await s.tabs.waitForText(first, fromSecond);
-          await deleteEditorText(first, ` ${fromSecond}`);
-          s.markers.remove(fromSecond);
-          await typeAtParagraphEnd(
-            first,
-            "Charlie paragraph",
-            ` ${s.markers.next("A")}`,
-          );
-          await s.tabs.waitForSaveAnswers(first, 1);
+            await show(first);
+            await s.tabs.waitForText(first, fromSecond);
+            await deleteEditorText(first, ` ${fromSecond}`);
+            s.markers.remove(fromSecond);
+            const fromFirst = s.markers.next("A");
+            // A visible B reads A's saved deletion while its own save is held,
+            // so that body is its base when the answer comes.
+            const secondReadsDeletion =
+              bothVisible && BODY_SAVES !== "collab-update"
+                ? second.waitForResponse(
+                    async (response) =>
+                      response.url().includes("/actions/get-document?") &&
+                      response.ok() &&
+                      (await response.text()).includes(fromFirst),
+                    { timeout: 60_000 },
+                  )
+                : null;
+            await typeAtParagraphEnd(
+              first,
+              "Charlie paragraph",
+              ` ${fromFirst}`,
+            );
+            await s.tabs.waitForSaveAnswers(first, 1);
+            await secondReadsDeletion;
 
-          await s.tabs.showOnly(second);
-          gates.second.pass();
-          await gates.second.release();
-          await s.tabs.waitForSaveAnswers(second, 1);
-          s.notes.heldSaves = gates.second.heldCount;
-        },
-      );
-    });
+            await show(second);
+            // B, which sent the word, hears of the stored word before A does. A
+            // tab that reads it first can't tell it from a new one.
+            if (bothVisible) firstReads.hold();
+            gates.second.pass();
+            await gates.second.release();
+            await s.tabs.waitForSaveAnswers(second, 1);
+            if (bothVisible)
+              await expect
+                .poll(async () => (await getDocument(s.reader, s.id)).content, {
+                  message: "the stored page without the deleted word",
+                  timeout: 30_000,
+                })
+                .not.toContain(fromSecond);
+            await firstReads.release();
+            s.notes.heldSaves = gates.second.heldCount;
+          },
+        );
+      });
 
     test(
       "leaving with a save pending and returning before the session is known keeps the text",
