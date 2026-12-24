@@ -334,6 +334,7 @@ const messages = {
         beforeAlt:
           "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
         alt: "提出修改後，PORT=3002 npm run dev 已執行，伺服器已在連接埠 3002 上就緒。",
+        clipNote: "輸入和等待過程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",
@@ -379,7 +380,7 @@ const messages = {
         intro:
           "在程式碼旁聊天，並在獨立視窗中瀏覽代理程式的工作階段。這套外觀專為深色主題設計。使用淺色或高對比主題時，會顯示 VS Code 的標準外觀。",
         requires:
-          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。聊天需要使用你自己的代理程式，其中大多數需要登入。",
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。聊天需要使用你自己的代理程式，其中大多數需要登入。已知問題：在 Agents 視窗中，只有關閉此模組的外觀後，進行中的聊天才會顯示權限和代理程式模式按鈕。使用 Start Over 或編輯先前的訊息前，請先用 Git 提交你的工作：VS Code 可能會復原代理程式對檔案的變更，你之後在這些檔案中所做的變更也會一併遺失。",
         task: "詢問正在閱讀的程式碼",
         workflow:
           "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
@@ -591,6 +592,8 @@ const messages = {
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "actual-budget-check-balances": "核對餘額",
+      "actual-budget-find-repeats": "尋找可能重複的交易",
       "stackedit-paste-table": "貼上表格",
       "stackedit-check-anchors": "檢查錨點",
       "mermaid-rename-node": "預覽重命名",
@@ -674,6 +677,10 @@ const messages = {
         "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "actual-budget-check-balances":
+        "匯入前，將 YNAB 檔案中的餘額與交易總額進行比較。",
+      "actual-budget-find-repeats":
+        "列出帳戶、收款人、日期和金額都相同的交易。",
       "stackedit-paste-table":
         "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -1123,7 +1130,7 @@ const messages = {
       photocraft: "編輯相片、遮色片和 PSD 圖層。",
       vectorcraft: "繪製向量圖並調整路徑。",
       filmcraft: "剪輯影片並調整顏色和聲音。",
-      lightcraft: "處理 RAW 相片並調整光線和色彩。",
+      lightcraft: "處理相片並調整光線和色彩。",
       pdfcraft: "閱讀、整理和保護 PDF。",
       effectcraft: "製作動態圖形和視覺特效。",
       designcraft: "為印刷出版排版。",
@@ -1148,6 +1155,7 @@ const messages = {
       mermaid: "將文字轉換成流程圖和循序圖。",
       squoosh: "壓縮圖片並比較畫質。",
       jsoncrack: "以互動圖形式檢視 JSON。",
+      "actual-budget": "規劃每月預算，資料只留在你的電腦上。",
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",

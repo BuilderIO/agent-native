@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
-index a8d737cea..cf6b4b697 100644
+index 9795c4f36cbaeaeb09992a26ded0c614f5b17efc..6624e2571e37ec733bcbafb8bdc1643c7d99fac9 100644
 --- a/crates/ui-egui/src/menus.rs
 +++ b/crates/ui-egui/src/menus.rs
-@@ -77,7 +77,7 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
+@@ -78,7 +78,7 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
          "app.openLogFolder" => app.services.reveal.is_some() && app.services.log_file.is_some(),
          "file.restoreLibrary" => app.services.restore_library.is_some(),
          "app.clearRecentLibraries" => !app.ui.settings.recent_libraries.is_empty(),
@@ -12,10 +12,10 @@ index a8d737cea..cf6b4b697 100644
          s if s.starts_with("dialog.merge") || (s.starts_with("merge.") && s.ends_with("Last")) => {
              app.session.selected().len() >= 2 && app.merge.final_task.is_none()
 diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
-index 7ea62910b..652d08b64 100644
+index 50f5a837afcf33655439eb8d11b6e9878b8a8f18..414c502021c9e60aa57f6dcd61afecc7d86f1f07 100644
 --- a/crates/ui-egui/src/menus/menubar.rs
 +++ b/crates/ui-egui/src/menus/menubar.rs
-@@ -361,6 +361,8 @@ const SUBMENUS: &[(&str, &str, &[&str])] = &[
+@@ -370,6 +370,8 @@ const SUBMENUS: &[(&str, &str, &[&str])] = &[
              "beforeAfter.copyBeforeToAfter",
              "beforeAfter.swap",
              "beforeAfter.resetBefore",
@@ -24,7 +24,7 @@ index 7ea62910b..652d08b64 100644
          ],
      ),
      ("View", "Mask Overlay", &["view.maskOverlay", "view.maskOverlayAll", "view.maskPins", "---", "*"]),
-@@ -487,6 +489,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
+@@ -564,6 +566,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
          "view.beforeAfter" => Some(u.before_after == crate::state::BeforeAfter::SideBySide),
          "view.beforeAfterSplit" => Some(u.before_after == crate::state::BeforeAfter::Split),
          "view.autoAdvance" => Some(u.auto_advance),
@@ -33,10 +33,10 @@ index 7ea62910b..652d08b64 100644
          "library.toggleFilters" => Some(!app.session.filters_off()),
          "view.soloSections" => Some(u.single_panel),
 diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
-index f0a19797e..3988a29cc 100644
+index 14e15591d460718dd7094cd3585407ca2ecb58af..175a8dbc0d38a6e1b8606a5355c27ce87086e6a0 100644
 --- a/crates/ui-egui/src/menus/run.rs
 +++ b/crates/ui-egui/src/menus/run.rs
-@@ -535,6 +535,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
+@@ -738,6 +738,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
              crate::panels::compare::set_photo(app, lightcraft_catalog::PhotoId(id), p.get("side").and_then(Value::as_str))
          }
          "compare.makeSelect" => crate::panels::compare::make_select(app),
@@ -44,7 +44,7 @@ index f0a19797e..3988a29cc 100644
          "view.autoAdvance" => {
              app.ui.auto_advance = !app.ui.auto_advance;
              app.toast(ctx, crate::i18n::tr(if app.ui.auto_advance { "Auto Advance On" } else { "Auto Advance Off" }));
-@@ -1703,6 +1704,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
+@@ -2027,6 +2028,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
          panel(app, ctx, RightPanel::Crop, "Crop, Rotate, Geometry");
      } else if app.ui.view == ViewMode::People && app.ui.person_page.is_some() {
          app.ui.person_page = None;
@@ -54,10 +54,10 @@ index f0a19797e..3988a29cc 100644
          app.ui.view = ViewMode::Detail;
      } else if app.ui.view == ViewMode::Detail {
 diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
-index cf2b75bb3..6a5639a43 100644
+index 905df6edf0c789fec2ac14656c308b177c53f8b9..91d1fa0dadc986fde52b08f44ce52d076c81fddf 100644
 --- a/crates/ui-egui/src/menus/ui_commands.rs
 +++ b/crates/ui-egui/src/menus/ui_commands.rs
-@@ -81,6 +81,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
+@@ -106,6 +106,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
      ("compare.swap", "Swap Compare Photos", None, "View"),
      ("compare.set", "Show in Compare", None, ""),
      ("compare.makeSelect", "Make Candidate the Select", None, "View"),
@@ -66,18 +66,18 @@ index cf2b75bb3..6a5639a43 100644
      ("view.filmstrip", "Filmstrip", Some("/"), "Window"),
      ("view.leftPanel", "My Photos Panel", Some("Cmd+Shift+L"), "Window"),
 diff --git a/crates/ui-egui/src/panels/compare.rs b/crates/ui-egui/src/panels/compare.rs
-index 4e2537648..a7debb827 100644
+index d52cd57b62c13e839301342e75edf305c2f27f92..ea15351b3d04bfb57e979725f62126f90da6ee85 100644
 --- a/crates/ui-egui/src/panels/compare.rs
 +++ b/crates/ui-egui/src/panels/compare.rs
-@@ -13,6 +13,7 @@ use crate::state::{ViewMode, Zoom};
+@@ -15,6 +15,7 @@ use crate::state::{ViewMode, Zoom};
  use crate::theme::Tokens;
  use crate::widgets::register;
  
 +pub mod blink;
  pub mod survey;
  
- /// Most photos a survey shows.
-@@ -489,6 +490,9 @@ fn draw_window(p: &egui::Painter, app: &LightcraftApp, pane: u8, id: PhotoId, lo
+ #[cfg(test)]
+@@ -529,6 +530,9 @@ fn draw_window(p: &egui::Painter, app: &LightcraftApp, pane: u8, id: PhotoId, lo
  /// The Detail view's photo keeps its original even over the memory budget (a zoomed 64 MP raw);
  /// other views free the Detail view's windows (while one is shown the GPU copy of its original stays).
  pub fn prepare(app: &mut LightcraftApp) {
@@ -87,7 +87,7 @@ index 4e2537648..a7debb827 100644
      let shown = if app.ui.view == ViewMode::Detail { app.session.active() } else { None };
      app.session.media.set_on_screen(shown);
      if app.ui.view != ViewMode::Detail {
-@@ -532,6 +536,10 @@ pub fn show_compare(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+@@ -583,6 +587,10 @@ pub fn show_compare(app: &mut LightcraftApp, ui: &mut egui::Ui) {
          return;
      };
      let area = canvas.shrink(18.0);
@@ -100,7 +100,7 @@ index 4e2537648..a7debb827 100644
          (sel, Rect::from_min_size(area.min, vec2(half, area.height())), "Select", 0u8),
 diff --git a/crates/ui-egui/src/panels/compare/blink.rs b/crates/ui-egui/src/panels/compare/blink.rs
 new file mode 100644
-index 000000000..c383785ad
+index 0000000000000000000000000000000000000000..c383785ad7c5bcaff837d9615d52cecb050083d8
 --- /dev/null
 +++ b/crates/ui-egui/src/panels/compare/blink.rs
 @@ -0,0 +1,115 @@
@@ -220,10 +220,10 @@ index 000000000..c383785ad
 +    }
 +}
 diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
-index a72d39c8c..a4179bfca 100644
+index c6c4fceedf60a3f1e61939a5a5a6a065c1d0f275..1f95488d045900d347bcc142ba97b91710e64b5d 100644
 --- a/crates/ui-egui/src/state.rs
 +++ b/crates/ui-egui/src/state.rs
-@@ -387,6 +387,9 @@ pub struct UiState {
+@@ -687,6 +687,9 @@ pub struct UiState {
      /// Compare view: (select, candidate) photo ids.
      #[serde(skip)]
      pub compare: Option<(u64, u64)>,
@@ -233,7 +233,7 @@ index a72d39c8c..a4179bfca 100644
      /// Reference view: the reference photo.
      #[serde(skip)]
      pub reference: Option<u64>,
-@@ -684,6 +687,7 @@ impl Default for UiState {
+@@ -1002,6 +1005,7 @@ impl Default for UiState {
              local_roots: Vec::new(),
              local_browse_root: None,
              compare: None,

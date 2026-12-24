@@ -40,6 +40,7 @@ import {
   appGroups,
   canPromote,
   groupForApp,
+  isListed,
   isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
@@ -113,7 +114,13 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { FeatureCard, Shelf, StoreScreenshot, rowGrid } from "./store-tiles";
+import {
+  FeatureCard,
+  rowGrid,
+  Shelf,
+  smallerCopies,
+  StoreScreenshot,
+} from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -195,7 +202,7 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
         <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
           <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">
+            <span className="block text-[15px] font-semibold [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
               {titleFor(guide)}
             </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
@@ -226,27 +233,32 @@ function GuideCards({
   const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => (
-        <FeatureCard
-          key={item.slug}
-          name={titleFor(item)}
-          badge={<GuideIcon guide={item} />}
-          theme={theme}
-          action={t("alternatives.compare")}
-          image={item.shot.src}
-          dimensions={item.shot}
-          eager={eager}
-          summary={item.apps.map((app) => app.name).join(", ")}
-          to={path(item.path)}
-        />
-      ))}
+      {themedTiles(promos).map(({ item, theme }) => {
+        const clip = appClip(item.cover);
+        return (
+          <FeatureCard
+            key={item.slug}
+            name={titleFor(item)}
+            badge={<GuideIcon guide={item} />}
+            theme={theme}
+            action={t("alternatives.compare")}
+            image={clip?.poster ?? item.shot.src}
+            video={clip}
+            dimensions={item.shot}
+            srcSet={clip && smallerCopies(clip.poster, clip.width)}
+            eager={eager}
+            summary={item.apps.map((app) => app.name).join(", ")}
+            to={path(item.path)}
+          />
+        );
+      })}
     </div>
   );
 }
 
 // A card shows its first Store app, so a guide without one stays in the rows.
 const canFeature = ({ apps, cover }: Comparison) =>
-  apps.length > 0 && isReleased(cover.id) && canPromote(cover.id);
+  apps.length > 0 && isListed(cover.id) && canPromote(cover.id);
 
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();

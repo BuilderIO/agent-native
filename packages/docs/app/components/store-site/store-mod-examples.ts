@@ -12,6 +12,20 @@ export type ModExample = {
 };
 
 const examples: Partial<Record<Mod["id"], ModExample>> = {
+  "actual-budget-check-balances": {
+    intro:
+      "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
+    heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Choose Import my budget, then nYNAB, then Check balances without importing, and pick your YNAB export. In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. Totals include future entries, so an account can differ just because of the export date.",
+  },
+  "actual-budget-find-repeats": {
+    intro:
+      "Filter an account down to payments and deposits that may have been entered twice.",
+    heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open an account, clear any search or filters, and choose Find possible duplicates in its menu. Two cinema payments of 32.00 on the same day could be a repeat or two real visits, and the notes can help you tell. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+  },
   "appflowy-export-markdown": {
     intro:
       "Export a page, space or workspace as editable Markdown files that preserve the nesting of your notes.",

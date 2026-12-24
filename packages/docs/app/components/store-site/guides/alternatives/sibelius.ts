@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
-  lead: "Sibelius and MuseScore Studio both turn a full score into parts for each player. MuseScore Studio does it for free, but **can you move your score and still turn the page during a rest?**",
+  lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
   overview:
-    "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves without wanting to pay for it. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",
+    "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves and want to click or tap notes onto the page. Choose LilyPond with the Frescobaldi editor if you are happy to **type the music as text** and care most about how the printed page looks. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",
   original: {
     intro:
       "Sibelius is Avid’s notation software. **You can change the full score and keep the players’ parts linked to it.** Which parts you can edit depends on your edition.",
@@ -151,5 +151,66 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
       },
     },
+    lilypond: {
+      intro:
+        "LilyPond is a free, open-source program that engraves music from **text you type**, and Frescobaldi is an editor made for typing that text. **There is no clicking notes onto a staff.**",
+      slides: [
+        {
+          src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
+          alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
+          caption:
+            "You type the notes as text on the left, and LilyPond draws the printed page on the right. The music is Bach’s “Aus meines Herzens Grunde”.",
+        },
+      ],
+      review: {
+        intro:
+          "This is the big difference from Sibelius and MuseScore Studio. You write notes as letters and words in a text file, then LilyPond turns that text into the printed page. Frescobaldi shows you the page beside your text, and clicking a note in the page takes you back to the words for it.",
+        good: [
+          "**One text file feeds the score and every part.** LilyPond’s makers say score and parts can be made from a single input file, so changing a note always affects the score and parts.",
+          "**The printed page is the main job.** LilyPond’s makers say it creates beautiful sheet music following the best traditions of classical music engraving, and if you turn on its page-turn breaking, page breaks are allowed only where you mark a suitable place or where a long section without notes is found.",
+          "**Nothing is held back for a paid edition.** Both parts are free software with no stave limit, and Frescobaldi is designed to run on Linux, macOS and Windows.",
+        ],
+        bad: [
+          "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves your cursor to its text. People who sketch by ear with the mouse will feel this every day.",
+          "**Sending MusicXML out is experimental.** Frescobaldi imports MusicXML using the tools LilyPond provides, but its own export is experimental, so test a real score before you promise another app an editable copy.",
+          "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
+        ],
+        questions: [
+          {
+            q: "Can someone using Sibelius or MuseScore Studio edit my LilyPond score?",
+            a: "**Send a PDF or a MIDI file if they only need to read or hear it. Test MusicXML first if they need to edit it.** Frescobaldi calls its MusicXML export experimental. LilyPond itself makes a MIDI file from a score, which has no sound in it until another program plays it.",
+            sources: [
+              [
+                "Frescobaldi on GitHub",
+                "https://github.com/frescobaldi/frescobaldi/blob/v4.0.8/README.md",
+              ],
+              [
+                "LilyPond’s Notation Reference, Creating MIDI output",
+                "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/input.itely",
+              ],
+            ],
+          },
+          {
+            q: "Who is typed notation actually for?",
+            a: "**It suits people who revise the same file many times and want the printed page to stay put.** The same named music can feed the full score and a transposed part, which helps when a change has to reach every part. If you start a piece by clicking notes to hear if they work, MuseScore Studio is the closer move from Sibelius.",
+            sources: [
+              [
+                "LilyPond’s Introduction, Orchestral parts",
+                "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/web/introduction.itexi",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "lilypond",
+      name: "LilyPond and Frescobaldi",
+      icon: "lilypond.png",
+      href: "https://lilypond.org/",
+      action: "Visit LilyPond",
+    },
+  ],
 };

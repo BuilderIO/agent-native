@@ -323,7 +323,7 @@ const tables: Partial<Record<string, Reading["comparison"]>> = {
         "Starting point",
         "An 8-bit RGB PSD. Check the conversion report for layers turned into pixels.",
         "A layered PSD exported from Pixelmator Pro.",
-        "A folder of RAW files",
+        "A folder of photos. For RAW files, use LightCraft’s Mac app.",
       ],
       [
         "Check before switching",

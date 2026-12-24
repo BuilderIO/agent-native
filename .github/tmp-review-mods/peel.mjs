@@ -179,6 +179,7 @@ export async function peelLocal(app) {
   await step("stack: after a restart", async () => {
     const tabs = (await page.locator(".tabs-container .tab").allInnerTexts()).map((t) => t.trim());
     const tab = page.locator(".tabs-container .tab").filter({ hasText: "parser.ts" }).first();
+    if (await page.locator(".part.panel:visible").count()) await page.keyboard.press("Meta+j");
     await tab.click();
     await sleep(1500);
     await s.shot("peel-restart");
@@ -264,14 +265,24 @@ export async function peelPublic(app) {
   const { page } = s;
   const p = parts(page);
   await step("stack: open a public stack of 21 pull requests", async () => {
-    const begin = Date.now();
+    let begin = Date.now();
     await s.ask(open, pull);
-    await p.list.waitFor({ timeout: 180000 });
+    const slow = page.locator(".notification-toast:visible").filter({ hasText: "Couldn't download" });
+    const first = await Promise.race([
+      p.list.waitFor({ timeout: 180000 }).then(() => ""),
+      slow.waitFor({ timeout: 180000 }).then(() => "The first download stopped. ", () => new Promise(() => {})),
+    ]);
+    if (first) {
+      await s.clear();
+      begin = Date.now();
+      await s.ask(open, pull);
+      await p.list.waitFor({ timeout: 180000 });
+    }
     const seconds = ((Date.now() - begin) / 1000).toFixed(1);
     const ids = await p.numbers.allInnerTexts();
     assert.equal(ids.length, 21);
     assert(ids.includes("#210511"));
-    return seconds + " s until the list";
+    return first + seconds + " s until the list";
   });
   await step("stack: the big combined diff", async () => {
     await p.rail.focus();

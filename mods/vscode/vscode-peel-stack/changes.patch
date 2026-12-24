@@ -372,10 +372,10 @@ index 0000000000000000000000000000000000000000..18f3121b4466cffa40c5d287cfd5b87c
 +}
 diff --git a/extensions/git/src/peelSource.ts b/extensions/git/src/peelSource.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..b110614e36f547bc892c8c0cc6a5bc77fa620194
+index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c4fa24438
 --- /dev/null
 +++ b/extensions/git/src/peelSource.ts
-@@ -0,0 +1,244 @@
+@@ -0,0 +1,248 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -544,8 +544,12 @@ index 0000000000000000000000000000000000000000..b110614e36f547bc892c8c0cc6a5bc77
 +			log: false, input,
 +			env: github ? {
 +				GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_COUNT: '0',
-+				GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GIT_ALLOW_PROTOCOL: 'https', GIT_NO_LAZY_FETCH: '1'
++				GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GIT_ALLOW_PROTOCOL: 'https', GIT_NO_LAZY_FETCH: '1',
++				// Give up when nothing arrives for a minute.
++				GIT_HTTP_LOW_SPEED_LIMIT: '1', GIT_HTTP_LOW_SPEED_TIME: '60'
 +			} : { GIT_NO_LAZY_FETCH: '1' }
++		}).catch(error => {
++			throw token.isCancellationRequested || args[0] !== 'fetch' ? error : new Error(l10n.t('Couldn\'t download the commits from GitHub. Try again.'));
 +		});
 +		return result.stdout;
 +	};

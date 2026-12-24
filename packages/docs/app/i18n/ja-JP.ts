@@ -369,6 +369,7 @@ const jaJP = {
         beforeAlt:
           "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
         alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+        clipNote: "入力と待ち時間は早送りしています。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -417,7 +418,7 @@ const jaJP = {
         intro:
           "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。既知の問題：Agentsウィンドウで進行中のチャットに権限とエージェントモードのボタンが表示されるのは、このModの表示をオフにしているときだけです。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。",
         task: "読んでいるコードについて質問する",
         workflow:
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
@@ -634,6 +635,8 @@ const jaJP = {
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "actual-budget-check-balances": "残高を確認",
+      "actual-budget-find-repeats": "重複の候補を検索",
       "stackedit-paste-table": "表を貼り付け",
       "stackedit-check-anchors": "アンカーを確認",
       "mermaid-rename-node": "名前の変更をプレビュー",
@@ -719,6 +722,10 @@ const jaJP = {
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
+      "actual-budget-check-balances":
+        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+      "actual-budget-find-repeats":
+        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -1225,7 +1232,7 @@ const jaJP = {
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
       filmcraft: "動画を編集して色と音を調整。",
-      lightcraft: "RAW写真を現像して光と色を調整。",
+      lightcraft: "写真を現像して光と色を調整。",
       pdfcraft: "PDFの閲覧、整理、保護。",
       effectcraft: "モーショングラフィックスと映像効果を制作。",
       designcraft: "印刷用ページをレイアウト。",
@@ -1251,6 +1258,7 @@ const jaJP = {
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
       jsoncrack: "JSONをグラフで操作。",
+      "actual-budget": "毎月の予算をパソコン上だけで管理。",
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",

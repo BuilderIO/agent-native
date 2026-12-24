@@ -163,6 +163,13 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             poster={modImage(mod) ?? detail.screenshot}
             alt={name}
           />
+          {"id" in detail && detail.clipNote && (
+            <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
+              {t(`store.modGuides.${detail.id}.clipNote`, {
+                defaultValue: detail.clipNote,
+              })}
+            </p>
+          )}
         </div>
       )}
       {"id" in detail ? (

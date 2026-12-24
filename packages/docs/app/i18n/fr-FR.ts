@@ -382,6 +382,7 @@ const frFR = {
         beforeAlt:
           "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
         alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
+        clipNote: "La saisie et l’attente sont accélérées.",
       },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",
@@ -430,7 +431,7 @@ const frFR = {
         intro:
           "Gardez le chat à côté du code et parcourez les sessions de vos agents dans leur propre fenêtre. Cette apparence est conçue pour les thèmes sombres. Avec un thème clair ou à contraste élevé, vous retrouvez l’apparence standard de VS Code.",
         requires:
-          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter.",
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter. Problème connu : dans la fenêtre Agents, un chat en cours n’affiche les boutons d’autorisations et de mode de l’agent que lorsque l’apparence du mod est désactivée. Avant d’utiliser Start Over ou de modifier un message précédent, faites un commit de votre travail : VS Code peut annuler les modifications apportées aux fichiers par l’agent, ainsi que tout ce que vous avez changé ensuite dans ces fichiers.",
         task: "Poser une question sur le code que vous lisez",
         workflow:
           "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le projet affiché est fictif.",
@@ -647,6 +648,8 @@ const frFR = {
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
+      "actual-budget-check-balances": "Vérifier les soldes",
+      "actual-budget-find-repeats": "Trouver les doublons possibles",
       "stackedit-paste-table": "Coller un tableau",
       "stackedit-check-anchors": "Vérifier les ancres",
       "mermaid-rename-node": "Aperçu du renommage",
@@ -733,6 +736,10 @@ const frFR = {
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":
         "Trouvez les clés étrangères sans index correspondant.",
+      "actual-budget-check-balances":
+        "Comparez les soldes d’un fichier YNAB avec ses opérations avant de l’importer.",
+      "actual-budget-find-repeats":
+        "Affichez les opérations ayant le même compte, le même bénéficiaire, la même date et le même montant.",
       "stackedit-paste-table":
         "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
       "stackedit-check-anchors":
@@ -1258,7 +1265,7 @@ const frFR = {
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
       filmcraft: "Montez des vidéos et réglez couleurs et son.",
-      lightcraft: "Développez vos photos RAW et ajustez la lumière.",
+      lightcraft: "Retouchez vos photos et ajustez la lumière.",
       pdfcraft: "Lisez, classez et protégez vos PDF.",
       effectcraft: "Créez des animations et des effets visuels.",
       designcraft: "Composez des pages pour l’impression.",
@@ -1288,6 +1295,7 @@ const frFR = {
         "Transformez du texte en organigrammes et diagrammes de séquence.",
       squoosh: "Compressez et comparez des images.",
       jsoncrack: "Explorez le JSON sous forme de graphe interactif.",
+      "actual-budget": "Planifiez votre budget mensuel sur votre ordinateur.",
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",

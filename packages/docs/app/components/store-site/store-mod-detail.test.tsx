@@ -289,6 +289,20 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
 });
 
+it("says under the Tag your agent clip that it is sped up", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("ghostty-tag-agent")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  const note = screen.getByText("Typing and waiting are sped up.");
+  expect(note.parentElement?.querySelector("video")).toBe(
+    container.querySelector("article video"),
+  );
+});
+
 const galleries = mods.flatMap((mod) => {
   const detail = modDetail(mod);
   // oracle-change: a clip that plays alone takes the place of the thumbnails.
@@ -569,13 +583,20 @@ it.each(withPage.map((mod) => mod.id))(
     const clip = modVideo(mod);
     if (!detail || !("id" in detail) || !clip?.alone) throw new Error(id);
     const { container } = render(
-      <MemoryRouter>
-        <StoreModDetail mod={mod} />
-      </MemoryRouter>,
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </SnackbarProvider>,
     );
     expect(container.querySelectorAll("article video")).toHaveLength(1);
     expect(container.querySelector("figcaption")).toBeNull();
-    expect(container.querySelector('[role="group"]')).toBeNull();
+    // oracle-change: a mod installed by command has its install box in the header, which is a group too.
+    expect(
+      [...container.querySelectorAll('[role="group"]')].filter(
+        (group) => !group.closest("header"),
+      ),
+    ).toEqual([]);
     const pictures = [detail.before, detail.secondary, detail].flatMap(
       (frame) => (frame ? [frame.screenshot] : []),
     );

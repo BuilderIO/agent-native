@@ -378,6 +378,7 @@ const esES = {
         beforeAlt:
           "El terminal indica que el puerto 3000 está reservado. Claude ha escrito PORT=3001 npm run dev en la línea de comandos, con una breve explicación debajo.",
         alt: "Tras pedir un cambio, se ha ejecutado PORT=3002 npm run dev y el servidor está listo en el puerto 3002.",
+        clipNote: "La escritura y la espera están aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Vuelve a la última pestaña activa del terminal",
@@ -426,7 +427,7 @@ const esES = {
         intro:
           "Ten el chat junto al código y consulta las sesiones de tus agentes en su propia ventana. El aspecto está pensado para temas oscuros. Con temas claros o de alto contraste, verás el aspecto estándar de VS Code.",
         requires:
-          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión.",
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Problema conocido: un chat en curso en la ventana Agents solo muestra los botones de permisos y de modo del agente con el aspecto del mod desactivado. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos.",
         task: "Preguntar por el código que estás leyendo",
         workflow:
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
@@ -643,6 +644,8 @@ const esES = {
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
+      "actual-budget-check-balances": "Comprobar saldos",
+      "actual-budget-find-repeats": "Buscar posibles duplicados",
       "stackedit-paste-table": "Pegar tabla",
       "stackedit-check-anchors": "Revisar anclas",
       "mermaid-rename-node": "Vista previa del cambio",
@@ -728,6 +731,10 @@ const esES = {
       "drawdb-copy-join": "Copia el JOIN SQL más corto entre dos tablas.",
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
+      "actual-budget-check-balances":
+        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+      "actual-budget-find-repeats":
+        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -1248,7 +1255,7 @@ const esES = {
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
       filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      lightcraft: "Edita fotos y ajusta luz y color.",
       pdfcraft: "Lee, organiza y protege PDF.",
       effectcraft: "Crea gráficos animados y efectos visuales.",
       designcraft: "Maqueta páginas para impresión.",
@@ -1276,6 +1283,7 @@ const esES = {
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",
       squoosh: "Comprime imágenes y compara la calidad.",
       jsoncrack: "Explora JSON como gráfico interactivo.",
+      "actual-budget": "Planifica tu presupuesto mensual en tu ordenador.",
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",

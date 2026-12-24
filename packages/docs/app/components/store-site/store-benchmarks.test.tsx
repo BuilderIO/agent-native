@@ -137,8 +137,12 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Memos is on hold until its file check is finished.
-  expect(text()).toContain("Showing 12 of 52 ranked apps");
+  // oracle-change: Comparison pages keep adding apps, so the expected count comes from the ranking itself.
+  const { ranked } = rankApps(benchmarkRows().map(guideScore));
+  expect(ranked.length).toBeGreaterThan(12);
+  // An app outside the Store, on two pages, ranked against its fixed original.
+  expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
+  expect(text()).toContain(`Showing 12 of ${ranked.length} ranked apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +181,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 52 ranked apps.
+  // oracle-change: Changing weights still uses the same ranked apps, however many pages add.
   expect(view.container.textContent).toContain(
-    `${scored} of 52 apps have a score with these weights.`,
+    `${scored} of ${rankApps(rows).ranked.length} apps have a score with these weights.`,
   );
 });
 
@@ -422,6 +426,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(cells?.item(feedback).textContent).toBe("");
   }
   for (const name of result.ungraded) expect(text).toContain(name);
+  // After the rank, a missing grade says why in words.
+  for (const row of view.getAllByRole("row"))
+    for (const cell of [...row.querySelectorAll("td")].slice(1))
+      expect(cell.textContent).not.toContain("—");
   const placed = result.ranked.map((row, i) => {
     const shown = listed.at(i);
     if (!shown) throw new Error("The table has no row for " + row.app);
@@ -451,13 +459,15 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   expect(text).toContain(
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores could still change.`,
   );
-  expect(view.getAllByText("Can't test yet")).toHaveLength(
+  // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+  expect(view.getAllByText("Can’t test yet")).toHaveLength(
     compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
       .length,
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length +
+      // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+      view.getAllByText("Can’t test yet").length +
       view.queryAllByText("Not graded").length,
     // oracle-change: An app on hold can show a count without a letter too.
   ).toBe(
@@ -555,6 +565,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zed", "89.7"],
     // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
     ["Ghostty", "100.0"],
+    // oracle-change: DBeaver has been timed against DataGrip.
+    ["DBeaver", "61.9"],
     ["Brave", "49.3"],
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.

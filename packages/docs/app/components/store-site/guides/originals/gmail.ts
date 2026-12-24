@@ -22,11 +22,6 @@ export const gmail: OriginalGuide = {
       "for encrypted mail at a new address",
     ],
     ["Fastmail", "https://www.fastmail.com/", "for paid mail without ads"],
-    [
-      "Thunderbird",
-      "https://www.thunderbird.net/",
-      "for several accounts together in a desktop app",
-    ],
   ],
   guideLink: "See free Gmail alternatives",
   studies: [],

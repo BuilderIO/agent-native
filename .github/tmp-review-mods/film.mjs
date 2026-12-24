@@ -4,8 +4,13 @@ import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { out, run, sleep, start, tmp, windowTool } from "./lib.mjs";
+import { out, run, sleep as wait, start, tmp, windowTool } from "./lib.mjs";
 import { tileOf } from "./map.mjs";
+
+// The runner draws too few pictures a second. The takes are played and filmed eight times
+// slower, animations included, and put back to normal speed afterwards.
+let slow = 1;
+const sleep = (ms) => wait(ms * slow);
 
 const pulls = {
   "vscode-pr-map": ["https://github.com/microsoft/vscode/pull/348496", "VS Code #348496"],
@@ -60,11 +65,11 @@ export async function film(mod, app) {
     const begin = performance.now();
     const bend = Math.min(24, Math.hypot(x - from.x, y - from.y) * 0.08);
     for (;;) {
-      const t = Math.min(1, (performance.now() - begin) / ms);
+      const t = Math.min(1, (performance.now() - begin) / (ms * slow));
       const e = t * t * t * (t * (6 * t - 15) + 10);
       await put(from.x + (x - from.x) * e, from.y + (y - from.y) * e - Math.sin(Math.PI * e) * bend);
       if (t === 1) return;
-      await sleep(8);
+      await wait(8);
     }
   }
   const press = async () => {
@@ -85,13 +90,25 @@ export async function film(mod, app) {
   still("preview-1");
   // One take for practice, so that everything it loads is ready, then the takes to choose from.
   await play();
-  for (const take of [1, 2, 3]) {
+  slow = 8;
+  const session = await page.context().newCDPSession(page);
+  await session.send("Animation.enable");
+  await session.send("Animation.setPlaybackRate", { playbackRate: 1 / slow });
+  await page.evaluate((slow) => {
+    const now = performance.now.bind(performance);
+    const frame = requestAnimationFrame.bind(window);
+    const start = now();
+    const slower = (t) => start + (t - start) / slow;
+    performance.now = () => slower(now());
+    window.requestAnimationFrame = (work) => frame((t) => work(slower(t)));
+  }, slow);
+  for (const take of [1, 2]) {
     const ready = join(tmp, "ready-" + take);
-    const child = spawn(join(tmp, "record"), [id, join(out, `take-${take}.mp4`), ready, "13", String(pid)], { stdio: "inherit" });
+    const child = spawn(join(tmp, "record"), [id, join(out, `take-${take}.mp4`), ready, "90", String(pid)], { stdio: "inherit" });
     const done = once(child, "close");
-    for (let i = 0; i < 400 && !existsSync(ready) && child.exitCode === null; i++) await sleep(50);
+    for (let i = 0; i < 400 && !existsSync(ready) && child.exitCode === null; i++) await wait(50);
     assert(existsSync(ready), "The recorder did not start");
-    await sleep(700);
+    await wait(1500);
     const begin = performance.now();
     await play();
     console.log("take", take, ((performance.now() - begin) / 1000).toFixed(2), "s");

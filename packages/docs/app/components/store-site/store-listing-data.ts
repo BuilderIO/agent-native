@@ -253,6 +253,16 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Pin three priorities or reschedule overdue tasks",
     ],
   },
+  "actual-budget": {
+    overview:
+      "Plan each month in a budget that stays on your computer. Import a YNAB file or start fresh. This edition works without an account and blocks bank connections and sync.",
+    features: [
+      "Plan each month with envelope budgeting",
+      "Import a budget from YNAB",
+      "See where your money goes in reports",
+      "Schedule bills and other regular payments",
+    ],
+  },
   stackedit: {
     alternative: "Typora",
     overview:
@@ -699,7 +709,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: [
       "Import a whole shoot into one collection",
       "Choose the strongest frames from a series",
-      "Develop RAW photos while preserving the originals",
+      "Develop photos while preserving the originals",
       "Give a series a consistent look",
       "Fine-tune individual photos after applying a look",
     ],

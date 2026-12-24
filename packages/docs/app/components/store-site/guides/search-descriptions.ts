@@ -9,11 +9,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "ableton-live":
     "openDAW suits arranging audio and MIDI in a browser. Helio suits writing melodies. Keep Ableton Live if you build a performance from several takes.",
   acrobat:
-    "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat if you need trusted timestamps. Don’t use PdfCraft for sensitive redactions.",
+    "PdfCraft suits plain PDF work on your computer. ONLYOFFICE suits people who also live in Word files. Keep Acrobat for trusted timestamps.",
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
-    "PostHog suits engineers who want the source code and error tracking too. Amplitude suits product and marketing teams, and its free plan covers more events.",
+    "PostHog is closest to Amplitude, with flags and error tracking. Umami suits a lighter tool on your own server. Keep Amplitude for product teams.",
   "apple-notes":
     "Memos suits a private stream of notes on your own server. AFFiNE suits people with Windows or Android too. Most people with an iPhone and a Mac can stay.",
   arc: "Arc has stopped working, but keep it installed so Zen can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",
@@ -32,11 +32,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   cursor:
     "Zed suits Claude Code or Codex users who want a free editor. VS Code (OSS) gets its extensions from Open VSX. Keep Cursor if you’d miss Tab autocomplete.",
   datagrip:
-    "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
+    "DBeaver Community suits queries, edits and CSV work. DbGate Community adds free MongoDB. Keep DataGrip to rename across queries or compare databases.",
   "dbdiagram-io":
-    "drawDB suits designing a database on your own, with no account. Keep dbdiagram.io to edit with colleagues or keep DBML files in VS Code.",
+    "drawDB suits typing DBML, with no account. ChartDB turns the SQL you have into a diagram. Keep dbdiagram.io to edit with colleagues or in VS Code.",
   dropbox:
-    "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
+    "Nextcloud suits shared links on a server you run or pay for. Syncthing suits your own computers for free. Keep Dropbox to send links daily.",
   excel:
     "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:
@@ -46,9 +46,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
-    "Agent-Native Mail lets you group Gmail into project tabs in an early version. Stay in Gmail if you rely on its phone app or read your mail offline.",
+    "Thunderbird puts Gmail accounts in one free desktop inbox that works offline. Agent-Native Mail is a free web view of Gmail. Keep Gmail for phone apps.",
   "google-calendar":
-    "Try Agent-Native Calendar for its mods on a test Google account. Stay with Google Calendar if clients book time with you or you plan on a phone.",
+    "Thunderbird is a free desktop calendar that can show Google events. Agent-Native Calendar suits its mods. Keep Google Calendar for bookings or phone use.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
@@ -60,9 +60,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
-    "DesignCraft suits new layouts you finish yourself and send as a PDF. Keep InDesign if the next designer needs an editable INDD file.",
+    "Scribus suits new print work. DesignCraft can open old InDesign files, but check every page. Keep InDesign if someone needs an editable .indd file.",
   lightroom:
-    "LightCraft suits sorting and editing RAW photos on one computer. Keep Lightroom if you also edit on your phone or rely on a Classic catalog.",
+    "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
   loom: "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay to trim. Keep Loom if you record on your phone or don’t want to set up storage.",
   lucidchart:
     "Excalidraw suits sketches, Mermaid suits docs diagrams and drawDB suits databases. Keep Lucidchart for formal team diagrams or paid Visio editing.",
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Try MailCraft’s desktop app for classic Outlook layout or old .pst files. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
+    "Thunderbird suits several mail accounts in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -90,7 +90,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "premiere-pro":
     "Kdenlive suits new interviews, Shotcut suits mixed footage and FilmCraft mirrors Premiere’s layout. Keep Premiere Pro if clients need editable project files.",
   sibelius:
-    "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
+    "MuseScore Studio suits clicking notes in for free. LilyPond suits typing music as text for the printed page. Keep Sibelius for scores in rehearsal.",
   solidworks:
     "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
@@ -98,13 +98,13 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-painter":
     "TextureCraft suits new 3D props; ArmorPaint is a paid one-time option past 1.0. Keep Substance Painter for existing SPP files, which none of them open.",
   superhuman:
-    "Agent-Native Mail suits Gmail users who want split tabs and shortcuts free. Keep Superhuman for Microsoft 365 mail or its Business plan’s auto-drafts.",
+    "Thunderbird is a free desktop inbox for Gmail and other mail. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
   tableplus:
-    "DBeaver suits people who outgrow free TablePlus’s two-tab limit and need more depth. Keep TablePlus if you already paid, use its iPhone app or dashboards.",
+    "DBeaver Community suits depth past TablePlus’s two tabs. DbGate Community adds free MongoDB and Redis. Keep TablePlus for charts, dashboards or iPhone.",
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
-    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
+    "Excalidraw suits instant sketching with people, no account needed. AFFiNE suits boards kept with notes in a workspace. Keep tldraw for pages and comments.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:

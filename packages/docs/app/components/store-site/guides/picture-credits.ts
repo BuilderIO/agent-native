@@ -683,6 +683,11 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   suffix:
     ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
 });
+credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
+  prefix: "",
+  maker:
+    "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
+});
 credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
   prefix: "",
   maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
