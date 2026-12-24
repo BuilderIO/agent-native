@@ -1400,6 +1400,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatear números y celdas"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar filas y columnas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabajar con varias hojas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorear celdas según su valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir una hoja"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Buscar un valor en otra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Sumar solo filas coincidentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir un archivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tablas con fila de totales"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir una columna en dos"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas desplegables en celdas"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nombrar celdas y usar sus nombres"
       }
     },
     "figma": {
@@ -6314,6 +6362,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formater nombres et cellules"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Figer lignes et colonnes"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Travailler sur plusieurs feuilles"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorer les cellules selon leur valeur"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimer une feuille"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Rechercher une valeur dans une autre liste"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Totaliser uniquement les lignes correspondantes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Ouvrir un fichier CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tableaux avec une ligne de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Diviser une colonne en deux"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listes déroulantes dans les cellules"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nommer les cellules et utiliser les noms"
       }
     },
     "figma": {
@@ -11288,6 +11384,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Zahlen und Zellen formatieren"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Zeilen und Spalten einfrieren"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Mit mehreren Tabellenblättern arbeiten"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Zellen nach ihrem Wert einfärben"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Blatt drucken"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Wert in einer anderen Liste suchen"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Nur passende Zeilen summieren"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV-Datei öffnen"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabellen mit Ergebniszeile"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Spalte in zwei teilen"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Dropdown-Listen in Zellen"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Zellen benennen und Namen verwenden"
       }
     },
     "figma": {
@@ -16258,6 +16402,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatar números e células"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar linhas e colunas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabalhar com várias planilhas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorir células pelo valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir uma planilha"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Procurar um valor em outra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Somar apenas linhas correspondentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir um arquivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabelas com linha de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir uma coluna em duas"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas suspensas em células"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nomear células e usar os nomes"
       }
     },
     "figma": {
@@ -21168,6 +21360,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "格式化数字和单元格"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "冻结行和列"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多个工作表操作"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "按值给单元格着色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "打印表格"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在另一个列表中查找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只汇总匹配的行"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "打开 CSV 文件"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "带合计行的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "将一列分成两列"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "单元格下拉列表"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "命名单元格并使用名称"
       }
     },
     "figma": {
@@ -26222,6 +26462,54 @@
       "tracker:Image sequence export": {
         "english": "Image sequence export",
         "name": "影像序列匯出"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "格式化數字與儲存格"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "凍結列與欄"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多個工作表作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "依數值為儲存格著色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "列印工作表"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在其他清單中查找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只加總符合條件的列"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "開啟 CSV 檔案"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "含總計列的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "將一欄拆成兩欄"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "儲存格下拉式清單"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "為儲存格命名並使用名稱"
       }
     },
     "figma": {
@@ -31028,6 +31316,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "数値とセルの書式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "行と列を固定"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "複数のシートで作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "値に応じてセルの色を変える"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "シートを印刷"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "別のリストで値を検索"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "条件に一致する行のみ合計"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSVファイルを開く"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "合計行付きテーブル"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "列を2つに分割"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "セルにドロップダウンリスト"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "セルに名前を付けて使用"
       }
     },
     "figma": {
@@ -35938,6 +36274,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "숫자와 셀 서식"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "행과 열 고정"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "여러 시트에서 작업"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "값에 따라 셀 색상 지정"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "시트 인쇄"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "다른 목록에서 값 찾기"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "일치하는 행만 합산하기"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV 파일 열기"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "합계 행이 있는 표"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "열을 두 개로 나누기"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "셀에 드롭다운 목록"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "셀에 이름을 지정하고 그 이름을 사용하기"
       }
     },
     "figma": {
@@ -40852,6 +41236,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "संख्याएँ और सेल फ़ॉर्मेट करना"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "पंक्तियाँ और स्तंभ फ़्रीज़ करें"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "कई शीटों के साथ काम करें"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "मान के अनुसार सेल रंगें"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "शीट छापना"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "दूसरी सूची में मान खोजें"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "केवल मेल खाने वाली पंक्तियाँ जोड़ें"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV फ़ाइल खोलें"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "कुल पंक्ति वाली तालिकाएँ"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "स्तंभ को दो भागों में विभाजित करें"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "कक्षों में ड्रॉप-डाउन सूचियाँ"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "कक्षों को नाम दें और नामों का उपयोग करें"
       }
     },
     "figma": {
@@ -45826,6 +46258,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "تنسيق الأرقام والخلايا"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "تجميد الصفوف والأعمدة"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "العمل عبر عدة أوراق"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "تلوين الخلايا حسب قيمتها"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "طباعة ورقة"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "البحث عن قيمة في قائمة أخرى"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "جمع الصفوف المطابقة فقط"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "فتح ملف CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "جداول مع صف إجمالي"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "تقسيم عمود إلى عمودين"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "قوائم منسدلة في الخلايا"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "تسمية الخلايا واستخدام الأسماء"
       }
     },
     "figma": {
