@@ -121,7 +121,7 @@ export function EditorWindows({
         </div>
       )}
       {credited.length > 0 && (
-        <div className="mt-2 grid text-center text-sm text-[var(--b-text-secondary)]">
+        <div className="mt-2 grid grid-cols-1 text-center text-sm text-[var(--b-text-secondary)]">
           {credited.map(({ name, src, front }) => (
             <span
               key={name}

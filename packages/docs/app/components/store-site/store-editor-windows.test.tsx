@@ -55,7 +55,7 @@ async function guideWindows(slug: string) {
 }
 
 const makerOf = ({ shot, clip }: Props["windows"][number]) =>
-  pictureCredit(clip ? (clip.src.split("?")[0] ?? "") : shot.src)?.maker;
+  pictureCredit(clip ? (clip.src.split("?").at(0) ?? "") : shot.src)?.maker;
 
 const creditsIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("span.row-start-1"),
