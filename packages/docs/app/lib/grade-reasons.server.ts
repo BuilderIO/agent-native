@@ -2236,12 +2236,12 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Compatibility: {
         sentence:
-          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t opened any Sibelius scores in them yet.",
-        status: "Not tested",
+          "We couldn’t activate the Sibelius trial to check scores going back. On the way in, one of 20 MusicXML scores came out right.",
+        status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t timed them yet.",
+          "LilyPond builds a score from typed text, so it can’t open, change and export one step by step as Sibelius does.",
         status: "Not tested",
       },
       "User feedback": {
