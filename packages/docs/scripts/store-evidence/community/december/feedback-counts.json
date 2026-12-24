@@ -25,7 +25,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [20, 3, 17]
+        "counts": [19, 2, 16]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [1, 0, 1]
       }
     ],
     "bugReports": {
@@ -221,7 +225,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 4, 14]
+        "counts": [21, 4, 11]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 0, 0]
       }
     ]
   },
@@ -390,7 +398,15 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [27, 3, 10]
+        "counts": [21, 2, 8]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [5, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 0]
       }
     ]
   },
@@ -768,7 +784,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 28]
+        "counts": [9, 5, 26]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -804,7 +824,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 3, 22]
+        "counts": [17, 4, 20]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -814,7 +838,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 4, 14]
+        "counts": [25, 5, 11]
       },
       {
         "label": "Linux app store reviews",
@@ -887,7 +911,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 2, 8]
+        "counts": [30, 1, 8]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 1]
       }
     ]
   },
@@ -910,7 +938,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 0, 22]
+        "counts": [19, 1, 19]
       }
     ]
   },
@@ -1105,11 +1133,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [32, 0, 3]
+        "counts": [30, 1, 3]
       },
       {
         "label": "Linux app store reviews",
         "counts": [7, 0, 0]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 1, 0]
       }
     ],
     "bugReports": {
@@ -1220,7 +1256,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [35, 0, 7]
+        "counts": [33, 1, 6]
       }
     ],
     "bugReports": {
@@ -1233,7 +1269,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 3, 7]
+        "counts": [29, 2, 7]
       }
     ]
   },
@@ -1262,7 +1298,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [28, 6, 8]
+        "counts": [24, 6, 7]
       }
     ],
     "bugReports": {

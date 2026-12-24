@@ -756,11 +756,12 @@ it("gives every English comparison a table and sourced questions that start clos
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
-      // oracle-change: User feedback shows with any app’s grade or plain count, the original included.
+      // oracle-change: User feedback shows with any app’s grade or 20 reports, the original included.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) => cells[3]?.value != null || Boolean(cells[3]?.count),
+          ({ cells }) =>
+            cells[3]?.value != null || (cells[3]?.count ?? 0) >= 20,
         ),
       ],
       ["Development", true],

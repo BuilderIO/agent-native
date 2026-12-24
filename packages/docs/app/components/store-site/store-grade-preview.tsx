@@ -4,7 +4,6 @@ import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
   feedbackSummary,
-  type FeedbackCount,
   type FeedbackGap,
   type Reports,
 } from "./store-community-data";
@@ -462,13 +461,11 @@ function FeedbackPanel({
   product,
   graded,
   gap = "few",
-  count,
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
   gap?: FeedbackGap | undefined;
-  count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
   const explanation = product.cells
@@ -519,7 +516,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{explanation ?? count?.reason ?? gapText[gap]}</p>
+          <p className={line}>{explanation ?? gapText[gap]}</p>
         )}
       </div>
     </>
@@ -728,7 +725,6 @@ export function gradePanels({
                   product={product}
                   graded={value !== null}
                   gap={feedback?.gap}
-                  count={count}
                   reports={reports}
                 />
               ) : (
@@ -780,7 +776,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               <span className="mt-0.5 flex min-h-7 items-center">
                 {value === null ? (
                   <span className={"text-xs " + muted}>
-                    {gradeText({ value, count, reason })}
+                    {gradeText({ value, reason })}
                   </span>
                 ) : (
                   <Grade

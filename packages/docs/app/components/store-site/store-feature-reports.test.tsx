@@ -179,8 +179,12 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
       // oracle-change: Below 20 reports we show neither a total nor a bar.
-      // oracle-change: The card now says how many reports a grade needs.
-      within(card).getByText("A grade needs 40 reports."),
+      // oracle-change: The card says how many people’s reports we counted, and how many a grade needs.
+      within(card).getByText(
+        totalFor(name)
+          ? /^We’ve counted .+ A grade needs 40\.$/
+          : "A grade needs 40 reports.",
+      ),
     ).toBeTruthy();
   },
 );

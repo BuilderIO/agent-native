@@ -1,6 +1,9 @@
 import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
-import type { FeedbackCount, FeedbackGap } from "./store-community-data";
+import {
+  minimumVisibleReports,
+  type FeedbackGap,
+} from "./store-community-data";
 import { development, releaseGradeNotes } from "./store-development";
 import {
   borderline,
@@ -63,9 +66,6 @@ export function overallWeights(left = notCounted): Weights {
 }
 export const defaults = overallWeights();
 export const notGraded = "Not yet graded";
-/** Stands in for a User feedback grade when enough reports earn no letter. */
-export const countText = ({ positive, total }: FeedbackCount) =>
-  `${positive} of ${total} positive`; // i18n-ignore: English comparison guides.
 export const discontinued = "No longer available";
 type FeatureRow = {
   id?: string;
@@ -290,7 +290,8 @@ export const rankingFields = ({
     (field, i) =>
       !notCounted.includes(field) ||
       ranked.some(
-        ({ feedbackCount }) => field === "User feedback" && feedbackCount,
+        ({ feedbackCount = 0 }) =>
+          field === "User feedback" && feedbackCount >= minimumVisibleReports,
       ) ||
       [...ranked, ...testing].filter(({ values }) => values[i] != null)
         .length >= (field === "Performance" ? speedColumnMinimum : 1),
@@ -301,7 +302,7 @@ export type OriginalScores = {
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
   feedbackSource?: string | undefined;
-  feedbackCount?: FeedbackCount | undefined;
+  feedbackCount?: number | undefined;
   features: number | null;
   performance: number | null;
   /** Set when the speed grade is borderline. */
@@ -324,8 +325,8 @@ export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
-  /** How many reports are positive, when they earn no letter. */
-  count?: FeedbackCount | undefined;
+  /** How many reports there are, when they’re too few for a grade. */
+  count?: number | undefined;
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
@@ -643,11 +644,11 @@ const everyGrade = (product: ProductGrades): GradeValue[] => [
   ...product.cells,
 ];
 
-/** A letter, or a count of reports in its place. */
+/** A letter, or enough reports to read without one. */
 const hasResult = (cell?: {
   value?: GradeValue["value"];
   count?: GradeValue["count"];
-}) => cell?.value != null || cell?.count !== undefined;
+}) => cell?.value != null || (cell?.count ?? 0) >= minimumVisibleReports;
 
 /** Name the affected apps within each grade, then share the sentence across grades. */
 function bySentence(
@@ -704,7 +705,7 @@ const gradeDetails = (
 ) =>
   bySentence(products, (item, { cells }, i) => {
     if (!shown[i]) return [];
-    if (item.value == null) return [item.count && countText(item.count) + "."];
+    if (item.value == null) return [];
     const counted = gradeColumns.filter(
       (label, at) =>
         at > 0 && cells[at - 1]?.value != null && !left.includes(label),
@@ -873,12 +874,8 @@ export function gradeText({
   standard,
   testing,
   range,
-  count,
 }: GradeValue) {
-  if (value == null && reason)
-    return [gradeStatusLabel(reason.status), count && countText(count)]
-      .filter(Boolean)
-      .join(" · ");
+  if (value == null && reason) return gradeStatusLabel(reason.status);
   return value == null
     ? gone
       ? discontinued
@@ -886,9 +883,7 @@ export function gradeText({
         ? doesNotApply
         : testing
           ? inTest
-          : count
-            ? countText(count)
-            : notGraded
+          : notGraded
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +

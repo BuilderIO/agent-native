@@ -83,7 +83,7 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out. For hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind. If you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility. User feedback for SOLIDWORKS comes from Hacker News, and for SolidCraft from Hacker News and Linux app store reviews. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
+    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   notes: {

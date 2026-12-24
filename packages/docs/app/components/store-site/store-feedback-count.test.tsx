@@ -50,22 +50,30 @@ const scores = (item: Reports): OriginalScores => {
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
-const few = "A grade needs 40 reports.";
+const counted = (n: number) =>
+  `We’ve counted ${n} people’s reports. A grade needs 40.`;
 
-// oracle-change: Ungraded feedback keeps the count beside the reason label.
+// oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 it.each([
-  { counts: [[12, 2, 5]], cell: "Too few reports" },
+  {
+    counts: [[1, 0, 0]],
+    cell: "Too few reports",
+    reason: "We’ve counted one person’s report. A grade needs 40.",
+  },
+  { counts: [[12, 2, 5]], cell: "Too few reports", reason: counted(19) },
   {
     counts: [[12, 2, 6]],
-    cell: "Too few reports · 12 of 20 positive",
-    reason: few,
+    cell: "Too few reports",
+    reason: counted(20),
+    column: true,
   },
   {
     counts: [[20, 9, 10]],
-    cell: "Too few reports · 20 of 39 positive",
-    reason: few,
+    cell: "Too few reports",
+    reason: counted(39),
+    column: true,
   },
-  { counts: [[20, 10, 10]], cell: "C · 62.5/100" },
+  { counts: [[20, 10, 10]], cell: "C · 62.5/100", column: true },
   {
     // oracle-change: Sources that disagree no longer withhold the letter.
     counts: [
@@ -73,21 +81,24 @@ it.each([
       [20, 0, 0],
     ],
     cell: "C · 67.6/100",
+    column: true,
   },
-] satisfies { counts: Counts[]; cell: string; reason?: string }[])(
-  "shows $cell for $counts",
-  ({ counts, cell, reason }) => {
-    const item = reports(true, ...counts);
-    const values = originalValues(scores(item));
-    expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
-    expect(values.cells.at(3)?.count?.reason).toBe(reason);
-    const { shown } = gradeCoverage([values]);
-    expect(shown[4]).toBe(cell !== "Too few reports");
-    expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
-      "- User feedback · " + cell,
-    );
-  },
-);
+] satisfies {
+  counts: Counts[];
+  cell: string;
+  reason?: string;
+  column?: boolean;
+}[])("shows $cell for $counts", ({ counts, cell, reason, column = false }) => {
+  const item = reports(true, ...counts);
+  const values = originalValues(scores(item));
+  expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
+  expect(values.cells.at(3)?.reason?.sentence).toBe(reason);
+  const { shown } = gradeCoverage([values]);
+  expect(shown[4]).toBe(column);
+  expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
+    "- User feedback · " + cell,
+  );
+});
 
 it("shows the column, cell and reason on a page where no app has a letter", () => {
   const item = reports(true, [12, 2, 6]);
@@ -95,9 +106,9 @@ it("shows the column, cell and reason on a page where no app has a letter", () =
   expect(container.textContent).toContain("User feedback");
   // oracle-change: The count is under the table, and the cell says only that there’s no grade.
   expect(container.querySelector("details")?.textContent).toContain(
-    "User feedback: 12 of 20 positive.",
+    "User feedback: " + counted(20),
   );
-  expect(container.querySelector("table")?.textContent).not.toContain("of 20");
+  expect(container.querySelector("table")?.textContent).not.toContain("20");
   // It isn’t a grade, so it has no letter and no color.
   const cell = [...container.querySelectorAll("td")].find((td) =>
     td.textContent.includes("Too few reports"),
@@ -113,14 +124,15 @@ it("shows the column, cell and reason on a page where no app has a letter", () =
       reports={item}
     />,
   );
-  expect(row.container.textContent).toContain("12 of 20 positive");
+  expect(row.container.textContent).toContain("Too few reports");
+  expect(row.container.textContent).toContain(counted(20));
   cleanup();
   const card = render(
     <UserFeedback id="reports" name="Example" reports={item} />,
   );
-  expect(card.container.textContent).toContain("12 of 20 positive. " + few);
+  expect(card.container.textContent).toContain(counted(20));
   expect(feedbackMarkdown(item)).toContain(
-    "12 of 20 positive · 20 reports · Sources: Source 0\n\n" + few,
+    "Not yet graded · 20 reports · Sources: Source 0\n\n" + counted(20),
   );
 });
 
@@ -171,7 +183,7 @@ it("gives the ranking a column for a count", () => {
   assert(guide);
   const { rows } = guideScores(guide);
   const { count } = benchmarkFeedback(reports(true, [12, 2, 6]).sources);
-  expect(count).toMatchObject({ positive: 12, total: 20 });
+  expect(count).toBe(20);
   const ranked = rankApps(
     rows.map((row) => ({ ...row, feedback: null, feedbackCount: count })),
   );
