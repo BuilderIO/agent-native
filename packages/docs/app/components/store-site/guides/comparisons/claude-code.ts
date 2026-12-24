@@ -12,7 +12,7 @@ export const claudeCode: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Claude Code reads CLAUDE.md, or AGENTS.md in a project without a CLAUDE.md. OpenCode reads both kinds, and uses AGENTS.md if a folder has both. Codex CLI reads AGENTS.md by default. Add CLAUDE.md to its fallback filenames setting if you want it read when AGENTS.md is missing.",
         sources: [
-          "https://code.claude.com/docs/en/memory",
+          "https://github.com/anthropics/claude-code/blob/ff48a07d3757af172f872b73df0d97143f0330d9/CHANGELOG.md",
           "https://opencode.ai/docs/instructions/",
           "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/src/agents_md.rs",
         ],
