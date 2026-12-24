@@ -50,7 +50,7 @@ export const helio: AppGuide = {
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in Helio?",
-    body: "**Helio can open a MIDI file, but it can’t open a Live Set.** Export a melody from Live as MIDI if you want to work on its notes in Helio. Keep the Live Set for the recordings, instruments and effects. Our earlier Mac exercise used a separate MIDI file.",
+    body: "**Helio can open a MIDI file. We haven’t confirmed whether it can open a Live Set.** Export a melody from Live as MIDI if you want to work on its notes in Helio. Keep the Live Set for the recordings, instruments and effects. Our earlier Mac exercise used a separate MIDI file.",
     evidence: {
       label: "The separate MIDI exercise in Helio for Mac",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#editing-a-midi-note-in-opendaw-and-helio",
