@@ -987,13 +987,10 @@ export function buildAlternativesPages(
           ...(slug && results.length && method
             ? ["## " + reviewCopy.methodology, "", method, ""]
             : []),
-          ...(slug && guideData(slug)?.links?.length
-            ? [
-                ...guideData(slug).links.map(
-                  ({ label, href }) => "- " + link(label, href),
-                ),
-                "",
-              ]
+          ...(slug
+            ? (guideData(slug)?.links ?? []).map(
+                ({ label, href }) => "- " + link(label, href),
+              )
             : []),
           ...(words?.credits
             ? [
