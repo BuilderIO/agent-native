@@ -667,7 +667,7 @@ export const sourcePackages = {
   },
   "excalidraw-run-diagram": {
     manifest: excalidrawRunDiagram,
-    patchId: "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
+    patchId: "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,
