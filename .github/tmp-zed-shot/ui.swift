@@ -178,10 +178,12 @@ final class Film: NSObject, SCStreamOutput {
         writer.add(input)
         guard writer.startWriting() else { fail("no encoder") }
         writer.startSession(atSourceTime: .zero)
-        for (seen, buffer) in frames {
-            let time = CMTime(value: CMTimeValue(max(0, ((seen.seconds - start) / step).rounded(.down))), timescale: 30)
+        var pictures: [Int: CVPixelBuffer] = [:]
+        for (seen, buffer) in frames { pictures[max(0, Int(((seen.seconds - start) / step + 0.001).rounded(.down)))] = buffer }
+        for (slot, buffer) in pictures.sorted(by: { $0.key < $1.key }) {
+            let time = CMTime(value: CMTimeValue(slot), timescale: 30)
             while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 5_000_000) }
-            guard pixels.append(buffer, withPresentationTime: time) else { fail("frame refused") }
+            guard pixels.append(buffer, withPresentationTime: time) else { fail("frame \(slot) refused: \(writer.error?.localizedDescription ?? "")") }
         }
         writer.endSession(atSourceTime: CMTime(value: CMTimeValue(((end.seconds - start) / step).rounded(.down)), timescale: 30))
         input.markAsFinished()
