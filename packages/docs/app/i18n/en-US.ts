@@ -1187,7 +1187,7 @@ const enUS = {
       materialcraft: "Build procedural materials for 3D surfaces.",
       solidcraft: "Model 3D parts with parametric constraints.",
       notecraft:
-        "Import OneNote files. Edits last only while this tab stays open.",
+        "Take notes and sketch. Edits last only while this tab stays open.",
       mailcraft: "Explore a sample inbox, calendars and contacts offline.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",

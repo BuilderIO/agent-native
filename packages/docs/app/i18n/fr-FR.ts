@@ -54,7 +54,7 @@ const frFR = {
       "google-chrome":
         "Testez la connexion et le paiement avec le blocage des traqueurs activé.",
       onenote:
-        "Importez une copie. Les modifications de NoteCraft disparaissent à la fermeture de l’onglet.",
+        "Les modifications de NoteCraft disparaissent à la fermeture de l’onglet.",
       "google-sheets":
         "Recréez une feuille avec formules et filtres. Cette version d’Univer ne lit ni n’exporte les fichiers Excel.",
       "vs-code":
@@ -1218,7 +1218,7 @@ const frFR = {
       materialcraft: "Créez des matériaux procéduraux en 3D.",
       solidcraft: "Modélisez des pièces 3D paramétriques.",
       notecraft:
-        "Importez des fichiers OneNote. Fermer l’onglet efface les modifications.",
+        "Écrivez et dessinez vos notes. Fermer l’onglet efface les modifications.",
       mailcraft:
         "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
       artcraft: "Créez des images et des vidéos par IA.",

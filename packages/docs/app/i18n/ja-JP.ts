@@ -48,8 +48,7 @@ const jaJP = {
         "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
       "google-chrome":
         "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
-      onenote:
-        "コピーを読み込んでください。NoteCraftの編集内容はタブを閉じると失われます。",
+      onenote: "NoteCraftの編集内容はタブを閉じると失われます。",
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":
@@ -1184,7 +1183,8 @@ const jaJP = {
       texturecraft: "3Dモデルにテクスチャを描画。",
       materialcraft: "3D用のプロシージャル素材を作成。",
       solidcraft: "パラメトリックな3D部品を設計。",
-      notecraft: "OneNoteを読み込み。タブを閉じると変更は失われます。",
+      notecraft:
+        "ノートを書いて、スケッチも描けます。タブを閉じると変更は失われます。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",
       artcraft: "AIで画像と動画を生成。",
       anicraft: "2Dベクターをアニメーション化。",
