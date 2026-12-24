@@ -68,7 +68,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           caption:
             "Five photos after one run in MAZANOKE, with the new size and the saving beside each one.",
           credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees. Fox: Jonatan Pie. Bus: Pablo Garcia Saldaña, all three CC0",
+            text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
             license: "https://creativecommons.org/licenses/by/2.0/",
           },
@@ -83,7 +83,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           "**Ask for a target.** Set a quality number, a largest file size, or a limit in pixels for the longer side, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
         ],
         bad: [
-          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished smaller copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
+          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
           "**No AVIF or JPEG XL save option.** MAZANOKE saves JPG, PNG, WebP or ICO. A picture in AVIF or JPEG XL can go in, but there is no choice to save it back in that format.",
           "**A logo drawing does not stay a drawing.** MAZANOKE turns an SVG file into a PNG picture, so it cannot be enlarged forever without losing sharpness. Keep the original SVG for logos.",
         ],
@@ -94,7 +94,7 @@ export const tinypngAlternatives: AlternativesGuide = {
             sources: [
               [
                 "The MAZANOKE version we tried",
-                "https://github.com/civilblur/mazanoke/tree/v1.1.7",
+                "https://github.com/civilblur/mazanoke/blob/v1.1.7/README.md",
               ],
             ],
           },

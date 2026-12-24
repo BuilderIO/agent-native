@@ -592,7 +592,7 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -604,7 +604,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -616,12 +616,12 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "All of these apps work directly on your Git repositories, so there is no project file to convert when you switch.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "We added Emdash on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2891,21 +2891,21 @@ export const gradeReasons: Partial<
     Ghostty: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
     },
     Warp: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
     },
     iTerm2: {
       Compatibility: {
         sentence:
-          "All of these terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
       Performance: {
