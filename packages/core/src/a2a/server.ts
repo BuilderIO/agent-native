@@ -935,7 +935,10 @@ export function mountA2A(
           setResponseStatus(event, 404);
           return { error: "Approval not found" };
         }
-        const safeInput = redactArgsToJson(approval.input) ?? "{}";
+        const safeInput =
+          redactArgsToJson(approval.input, {
+            redactGenericOpaqueStrings: "except-ids",
+          }) ?? "{}";
         const esc = (value: string) =>
           value.replace(
             /[&<>"']/g,
