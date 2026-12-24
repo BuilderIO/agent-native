@@ -144,7 +144,7 @@ export const arcAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Archive idle tabs",
-                "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
+                "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
               ],
             ],
           },

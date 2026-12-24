@@ -1136,6 +1136,7 @@ const frFR = {
       },
     },
     freeAlternative: "Alternative gratuite et open source à {{product}}",
+    terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
     excalidrawIntro:

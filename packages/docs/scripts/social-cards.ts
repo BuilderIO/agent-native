@@ -175,7 +175,8 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
   }
   for (const mod of mods) {
     if (!publicMod(mod.id)) continue;
-    const { app, name, path } = storeModPage(mod);
+    const { app, name, path, detail } = storeModPage(mod);
+    if (!detail) continue;
     const src = textOnlyKeys.has("mods/" + mod.id) ? null : modImage(mod);
     if (src === undefined) throw new Error("Missing picture for " + path);
     yield {

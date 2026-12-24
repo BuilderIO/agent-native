@@ -1,6 +1,6 @@
 import { isReleased, storeApps } from "./store-content";
 import { hasPublicModPage } from "./store-mod-details";
-import { installCommand } from "./store-mod-hosts";
+import { needsTerminal } from "./store-mod-hosts";
 import { isReleasedMod, mods } from "./store-mods-data";
 
 export type StoreTarget = { type: "app" | "mod"; id: string };
@@ -10,7 +10,7 @@ export type StoreTarget = { type: "app" | "mod"; id: string };
 export function storeDestination({ type, id }: StoreTarget) {
   const mod =
     type === "mod" ? mods.find((entry) => entry.id === id) : undefined;
-  if (type === "mod" && !(mod && isReleasedMod(mod) && !installCommand(mod)))
+  if (type === "mod" && !(mod && isReleasedMod(mod) && !needsTerminal(mod)))
     return;
   const app = storeApps.find((entry) => entry.id === (mod?.app ?? id));
   if (!app || !isReleased(app.id)) return;

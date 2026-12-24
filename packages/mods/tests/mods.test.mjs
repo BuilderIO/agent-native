@@ -721,7 +721,7 @@ test("the singular alias and VS Code search lead to the published listing", (t) 
     );
     assert.equal(
       result.mods[0].url,
-      "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+      "https://www.agent-native.com/apps/mods/code-server-route-comments/",
     );
   }
 });

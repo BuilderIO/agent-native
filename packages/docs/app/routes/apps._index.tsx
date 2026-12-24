@@ -1,6 +1,4 @@
-import { withSsrHtmlContentType } from "@agent-native/core/shared";
 import {
-  redirect,
   useSearchParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
@@ -9,7 +7,7 @@ import {
 import { StoreApps } from "../components/store-site/store-apps";
 import { storeHubMeta } from "../components/store-site/store-meta";
 import { StoreModsPage } from "../components/store-site/store-mods-page";
-import { storeSharePath } from "../components/store-site/store-pages";
+import { redirectStoreShare } from "../components/store-site/store-share-redirect";
 import {
   STORE_SITE_ENABLED,
   isPreview,
@@ -22,13 +20,6 @@ import TemplatesPage, {
   loader as loadTemplates,
   meta as templatesMeta,
 } from "./templates._index";
-
-function redirectStoreShare(request: Request) {
-  if (!STORE_SITE_ENABLED) return;
-  const target = storeSharePath(new URL(request.url));
-  if (target)
-    return withSsrHtmlContentType(redirect(target, 301), { varyByQuery: true });
-}
 
 export function loader({ request }: LoaderFunctionArgs) {
   if (!storeRequestEnabled(request)) return loadTemplates();
@@ -64,6 +55,6 @@ export default function AppsIndex() {
   const store = useStoreSite();
   const [params] = useSearchParams();
   if (!store) return <TemplatesPage />;
-  // Direct links to a mod without its own page still use ?tab=mods&mod=.
+  // The Store preview keeps its query, so this tab isn't redirected there.
   return params.get("tab") === "mods" ? <StoreModsPage /> : <StoreApps />;
 }

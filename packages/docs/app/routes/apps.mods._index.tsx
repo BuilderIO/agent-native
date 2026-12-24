@@ -1,7 +1,12 @@
-import { useLoaderData, type MetaFunction } from "react-router";
+import {
+  useLoaderData,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "react-router";
 
 import { storeHubMeta } from "../components/store-site/store-meta";
 import { StoreModsPage } from "../components/store-site/store-mods-page";
+import { redirectStoreShare } from "../components/store-site/store-share-redirect";
 import {
   STORE_SITE_ENABLED,
   storePageLoader,
@@ -9,8 +14,11 @@ import {
 import type enUS from "../i18n/en-US";
 import type { loader as rootLoader } from "../root";
 
-export const loader = storePageLoader;
-export const clientLoader = storePageLoader;
+function modsLoader({ request }: Pick<LoaderFunctionArgs, "request">) {
+  return redirectStoreShare(request) ?? storePageLoader({ request });
+}
+export const loader = modsLoader;
+export const clientLoader = modsLoader;
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,
   location,

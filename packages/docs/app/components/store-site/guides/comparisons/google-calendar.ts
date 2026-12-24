@@ -134,7 +134,7 @@ export const googleCalendar: GuideData = {
         note: "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. Our published picture shows the Focus Blocks mod suggesting free slots in Agent-Native Calendar. We haven’t tried the mod. We found no focus time in Thunderbird that turns meetings down for you.",
         sources: [
           "https://support.google.com/calendar/answer/11190973?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=calendar-focus-blocks",
+          "https://www.agent-native.com/apps/mods/calendar-focus-blocks/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/preferences.ftl",
         ],
         mod: "Focus Blocks",

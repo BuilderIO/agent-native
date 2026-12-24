@@ -1131,6 +1131,7 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
     excalidrawIntro:

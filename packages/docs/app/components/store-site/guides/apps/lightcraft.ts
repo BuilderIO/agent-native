@@ -133,7 +133,7 @@ export const lightcraft: AppGuide = {
         " (left). The flower is LightCraft's own sample picture. Mod: ",
         {
           text: "Blink Compare",
-          href: "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-blink-compare",
+          href: "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
         },
       ],
     },

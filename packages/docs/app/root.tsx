@@ -47,6 +47,7 @@ import {
   useNavigate,
   useRouteError,
   useLocation,
+  useNavigationType,
   useRevalidator,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
@@ -78,6 +79,7 @@ import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
+import { rememberedScroll, rememberScroll } from "./scroll-memory";
 import {
   AssistantLoadingProvider,
   AssistantReadyProvider,
@@ -469,13 +471,16 @@ function scrollElementIntoContainerView(target: HTMLElement) {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash, key } = location;
+  const returning = useNavigationType() === "POP";
   const ref = useRef<HTMLSpanElement>(null);
   const isInitialEffectRef = useRef(true);
 
   useBrowserLayoutEffect(() => {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
+    if (returning && rememberedScroll(location) !== undefined) return;
 
     // A Store handoff is navigation state, not an anchor. Reset the shell
     // scroll when Download was reached from the bottom of a listing.
@@ -514,6 +519,24 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // Back and Forward return to the place the page was left at.
+  useBrowserLayoutEffect(() => {
+    const top = rememberedScroll(location);
+    if (returning && top !== undefined && ref.current)
+      findScrollContainerFrom(ref.current).scrollTo({
+        top,
+        behavior: "instant",
+      });
+    const remember = (event: Event) => {
+      const container = ref.current && findScrollContainerFrom(ref.current);
+      if (container instanceof HTMLElement && event.target === container)
+        rememberScroll(location, container.scrollTop);
+    };
+    const options = { capture: true, passive: true };
+    document.addEventListener("scroll", remember, options);
+    return () => document.removeEventListener("scroll", remember, options);
+  }, [key]);
   return (
     <span
       ref={ref}

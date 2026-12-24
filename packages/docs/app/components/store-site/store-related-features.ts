@@ -32,7 +32,7 @@ export const relatedFeatures: Record<
     divider: [
       "mod",
       "Compare edits adds a divider between two saved previews in Compositor.",
-      "/apps/?tab=mods&mod=compositor-compare-edits",
+      "/apps/mods/compositor-compare-edits/",
     ],
     "psd-handoff": [
       "partial",

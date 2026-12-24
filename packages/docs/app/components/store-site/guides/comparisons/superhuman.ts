@@ -23,7 +23,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail has an Add Split button for making your own tabs. Thunderbird has no automatic groups. Its saved search folders and tags split mail into groups you set up.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/virtualFolderProperties.ftl",
         ],
       },

@@ -126,6 +126,7 @@ vi.mock("react-router", () => ({
   useHref: () => routerRootHref.value,
   useNavigate: () => navigateMock,
   useNavigation: () => ({ state: "idle" }),
+  useNavigationType: () => "PUSH",
   useMatches: () => [],
   useRevalidator: () => ({ revalidate: revalidateMock }),
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
