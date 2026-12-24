@@ -1241,6 +1241,12 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "إعادة إنشاء الرد",
   "message.restoreFailed": "فشلت الاستعادة ({{status}}).",
   "message.restoreQuestion": "هل تريد الاستعادة إلى هنا؟",
+  "message.revertChanged": "ستتغير",
+  "message.revertAdded": "ستعود",
+  "message.revertRemoved": "ستتم إزالتها",
+  "message.revertByAgent": "تعديل الوكيل",
+  "message.revertByUser": "تعديل يدوي",
+  "message.revertPreviewFailed": "تعذّر عرض قائمة التغييرات.",
   "message.revertQuestion":
     "هل تريد الرجوع إلى هذه النقطة؟ ستفقد التغييرات التي أُجريت بعدها.",
   "message.restoreRequestFailed": "فشل طلب الاستعادة.",

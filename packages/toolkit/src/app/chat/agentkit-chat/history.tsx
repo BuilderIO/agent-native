@@ -52,6 +52,7 @@ import {
   useAgentThreadSelector,
   type AgentKitRenderProps,
 } from "../../agentkit/react/index.js";
+import type { AssistantChatRestorePreview } from "../chat/history-types.js";
 
 export type AgentKitHistoryVersion = AssistantChatHistoryVersion;
 
@@ -90,6 +91,8 @@ export interface AgentKitHistoryConfig<
       version: TVersion,
     ) => Record<string, unknown> | Promise<Record<string, unknown>>;
     beforeRestore?: () => void | Promise<void>;
+    /** Lists what restoring would do, shown in the confirmation. */
+    preview?(version: TVersion): Promise<AssistantChatRestorePreview>;
     onRestored?: (
       result: TRestoreResult,
       version: TVersion,
@@ -128,6 +131,9 @@ export interface AgentKitHistoryContextValue {
   ) => AgentKitHistoryVersion | null;
   toHistoryMessage: (message: AgentMessage) => AgentKitHistoryMessage | null;
   restoreVersion: (version: AgentKitHistoryVersion) => Promise<void>;
+  previewRestore?(
+    version: AgentKitHistoryVersion,
+  ): Promise<AssistantChatRestorePreview>;
 }
 
 export function updateAgentKitSubmissionCounts(
@@ -365,10 +371,57 @@ export function AgentKitDevCheckpointRestore({
   );
 }
 
+function RestorePreviewList({
+  preview,
+}: {
+  preview: AssistantChatRestorePreview | null | undefined;
+}) {
+  const t = useT();
+  if (preview === undefined) return <Spinner />;
+  if (preview === null) {
+    return (
+      <p role="alert" className="text-xs text-fg-muted">
+        {t("agentChat.message.revertPreviewFailed")}
+      </p>
+    );
+  }
+  const groups = [
+    [t("agentChat.message.revertChanged"), preview.changed],
+    [t("agentChat.message.revertAdded"), preview.added],
+    [t("agentChat.message.revertRemoved"), preview.removed],
+  ] as const;
+  return (
+    <div className="grid max-h-48 gap-2 overflow-y-auto text-xs">
+      {groups.map(([title, items]) =>
+        items.length === 0 ? null : (
+          <div key={title} className="grid gap-0.5">
+            <p className="font-medium text-fg-muted">{title}</p>
+            <ul>
+              {items.map((item) => (
+                <li key={item.name} className="flex justify-between gap-2">
+                  <span className="truncate text-fg">{item.name}</span>
+                  {item.lastWriter ? (
+                    <span className="shrink-0 text-fg-muted">
+                      {item.lastWriter === "agent"
+                        ? t("agentChat.message.revertByAgent")
+                        : t("agentChat.message.revertByUser")}
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
 /** The revert affordance shared by dev checkpoints and saved history versions. */
 function RevertConfirmPopover({
   label,
   question,
+  details,
   open,
   onOpenChange,
   phase,
@@ -380,6 +433,7 @@ function RevertConfirmPopover({
 }: {
   label: string;
   question: string;
+  details?: ReactNode;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   phase: "confirming" | "restoring" | "error";
@@ -419,6 +473,7 @@ function RevertConfirmPopover({
         {phase === "confirming" ? (
           <div className="grid gap-2">
             <p className="text-xs font-medium text-fg">{question}</p>
+            {details}
             <div className="flex justify-end gap-1.5">
               <Button
                 type="button"
@@ -1025,6 +1080,7 @@ export function AgentKitHistoryProvider<
       findVersion,
       toHistoryMessage,
       restoreVersion,
+      previewRestore: history.restore.preview,
       retryHistory,
     }),
     [
@@ -1039,6 +1095,7 @@ export function AgentKitHistoryProvider<
       loadedVersions,
       isRestoring,
       restoreVersion,
+      history.restore.preview,
       retryHistory,
       submissionsInFlight,
       submissionCountsByThread,
@@ -1084,12 +1141,38 @@ function AgentKitHistoryRevertButton({
     "confirming",
   );
   const [error, setError] = useState<string | null>(null);
+  // null means the list could not be read, which is not "nothing changes".
+  const [preview, setPreview] = useState<
+    AssistantChatRestorePreview | null | undefined
+  >(undefined);
+  const previewRestore = history?.previewRestore;
   const isRestoring = Boolean(history?.isRestoring);
   const isBusy = Boolean(history?.isBusy);
 
   useEffect(() => {
     if (isBusy && state !== "restoring") setOpen(false);
   }, [isBusy, state]);
+
+  useEffect(() => {
+    if (!open || !previewRestore) return;
+    let stale = false;
+    setPreview(undefined);
+    previewRestore(version).then(
+      (next) => !stale && setPreview(next),
+      (previewError) => {
+        captureError(previewError, {
+          tags: {
+            source: "agentkit-chat-client",
+            phase: "chat-history-restore-preview",
+          },
+        });
+        if (!stale) setPreview(null);
+      },
+    );
+    return () => {
+      stale = true;
+    };
+  }, [open, previewRestore, version.id]);
 
   const restore = useCallback(async () => {
     if (!history || isBusy) return;
@@ -1114,6 +1197,7 @@ function AgentKitHistoryRevertButton({
     <RevertConfirmPopover
       label={label}
       question={t("agentChat.message.revertQuestion")}
+      details={previewRestore ? <RestorePreviewList preview={preview} /> : null}
       open={open}
       onOpenChange={(nextOpen) => {
         if (nextOpen && isBusy) return;

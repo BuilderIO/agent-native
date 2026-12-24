@@ -31,9 +31,9 @@ import {
   inArray,
   isNull,
   like,
-  notLike,
   ne,
   notInArray,
+  notLike,
   or,
   sql,
 } from "drizzle-orm";
@@ -1833,10 +1833,132 @@ async function writeRestoredText(fileId: string, text: string): Promise<void> {
   }
 }
 
+async function loadRestoreTarget(
+  designId: string,
+  versionId: string,
+): Promise<ParsedDesignVersionSnapshot> {
+  const version = firstRow(
+    await getDb()
+      .select({ snapshot: schema.designVersions.snapshot })
+      .from(schema.designVersions)
+      .where(
+        and(
+          eq(schema.designVersions.id, versionId),
+          eq(schema.designVersions.designId, designId),
+        ),
+      )
+      .limit(1),
+  );
+  if (!version) {
+    throw new Error(`Design version not found: ${versionId}`);
+  }
+  try {
+    return await readDesignVersionSnapshot(version.snapshot, designId);
+  } catch (error) {
+    throw new Error(
+      `Design version ${versionId} cannot be restored: ${error instanceof Error ? error.message : "invalid snapshot"}`,
+    );
+  }
+}
+
+function matchRestoreFiles<T extends { id: string; filename: string }>(
+  targetFiles: DesignVersionFile[],
+  currentFiles: T[],
+): { targetFile: DesignVersionFile; existing: T | undefined }[] {
+  const byId = new Map(currentFiles.map((file) => [file.id, file]));
+  const byFilename = new Map(currentFiles.map((file) => [file.filename, file]));
+  return targetFiles.map((targetFile) => ({
+    targetFile,
+    existing: targetFile.id
+      ? byId.get(targetFile.id)
+      : byFilename.get(targetFile.filename),
+  }));
+}
+
+export interface RestorePreviewFrame {
+  name: string;
+  lastWriter: "user" | "agent" | null;
+}
+
+/** What restoring would do to each frame, without writing anything. */
+export async function previewRestoreDesignVersion(args: {
+  designId: string;
+  versionId: string;
+}): Promise<{
+  changed: RestorePreviewFrame[];
+  added: RestorePreviewFrame[];
+  removed: RestorePreviewFrame[];
+}> {
+  await assertAccess("design", args.designId, "editor");
+  const db = getDb();
+  const target = await loadRestoreTarget(args.designId, args.versionId);
+  const currentFiles = await db
+    .select({
+      id: schema.designFiles.id,
+      filename: schema.designFiles.filename,
+      fileType: schema.designFiles.fileType,
+      content: schema.designFiles.content,
+    })
+    .from(schema.designFiles)
+    .where(eq(schema.designFiles.designId, args.designId));
+  const matches = matchRestoreFiles(target.files, currentFiles);
+  const kept = new Set(matches.map(({ existing }) => existing?.id));
+
+  const frameIds = [
+    ...currentFiles.map((file) => file.id),
+    ...matches.flatMap(({ targetFile, existing }) =>
+      !existing && targetFile.id ? [targetFile.id] : [],
+    ),
+  ];
+  const lastEdits = frameIds.length
+    ? await db
+        .selectDistinctOn([schema.designFrameElementEdits.frameId], {
+          frameId: schema.designFrameElementEdits.frameId,
+          editedBy: schema.designFrameElementEdits.editedBy,
+        })
+        .from(schema.designFrameElementEdits)
+        .where(
+          and(
+            eq(schema.designFrameElementEdits.designId, args.designId),
+            inArray(schema.designFrameElementEdits.frameId, frameIds),
+          ),
+        )
+        .orderBy(
+          schema.designFrameElementEdits.frameId,
+          desc(schema.designFrameElementEdits.editedAt),
+        )
+    : [];
+  const editedBy = new Map(lastEdits.map((e) => [e.frameId, e.editedBy]));
+  const frame = (id: string | undefined, name: string): RestorePreviewFrame => {
+    const by = id ? editedBy.get(id) : undefined;
+    return {
+      name,
+      lastWriter: by ? (by === "user" ? "user" : "agent") : null,
+    };
+  };
+
+  return {
+    changed: matches.flatMap(({ targetFile, existing }) =>
+      existing &&
+      (existing.content !== targetFile.content ||
+        existing.filename !== targetFile.filename ||
+        existing.fileType !== targetFile.fileType)
+        ? [frame(existing.id, existing.filename)]
+        : [],
+    ),
+    added: matches.flatMap(({ targetFile, existing }) =>
+      existing ? [] : [frame(targetFile.id, targetFile.filename)],
+    ),
+    removed: currentFiles
+      .filter((file) => !kept.has(file.id))
+      .map((file) => frame(file.id, file.filename)),
+  };
+}
+
 export async function restoreDesignVersion(args: {
   designId: string;
   versionId: string;
-  context?: ActionRunContext;
+  context?: ActionRunContext | undefined;
 }): Promise<{
   id: string;
   restoredVersionId: string;
@@ -1849,31 +1971,7 @@ export async function restoreDesignVersion(args: {
   return withDesignVersionLock(args.designId, async () => {
     await assertAccess("design", args.designId, "editor");
     const db = getDb();
-    const [version] = await db
-      .select({
-        id: schema.designVersions.id,
-        snapshot: schema.designVersions.snapshot,
-      })
-      .from(schema.designVersions)
-      .where(
-        and(
-          eq(schema.designVersions.id, args.versionId),
-          eq(schema.designVersions.designId, args.designId),
-        ),
-      )
-      .limit(1);
-    if (!version) {
-      throw new Error(`Design version not found: ${args.versionId}`);
-    }
-
-    let target: ParsedDesignVersionSnapshot;
-    try {
-      target = await readDesignVersionSnapshot(version.snapshot, args.designId);
-    } catch (error) {
-      throw new Error(
-        `Design version ${args.versionId} cannot be restored: ${error instanceof Error ? error.message : "invalid snapshot"}`,
-      );
-    }
+    const target = await loadRestoreTarget(args.designId, args.versionId);
 
     const currentFiles = await db
       .select()
@@ -1929,20 +2027,9 @@ export async function restoreDesignVersion(args: {
           });
           const now = new Date();
           const updatedAt = nextUpdatedAt(currentDesign.updatedAt ?? null, now);
-          const currentById = new Map(
-            lockedFiles.map((file) => [file.id, file]),
-          );
-          const currentByFilename = new Map(
-            lockedFiles.map((file) => [file.filename, file]),
-          );
           const claimedIds = new Set<string>();
           const restoreFiles: RestoreFile[] = [];
-          const matches = target.files.map((targetFile) => ({
-            targetFile,
-            existing: targetFile.id
-              ? currentById.get(targetFile.id)
-              : currentByFilename.get(targetFile.filename),
-          }));
+          const matches = matchRestoreFiles(target.files, lockedFiles);
           const matchedIds = new Set(
             matches.flatMap(({ existing }) => (existing ? [existing.id] : [])),
           );

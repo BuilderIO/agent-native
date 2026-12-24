@@ -1229,6 +1229,12 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "응답 다시 생성",
   "message.restoreFailed": "복원 실패({{status}}).",
   "message.restoreQuestion": "여기로 복원하시겠습니까?",
+  "message.revertChanged": "변경됨",
+  "message.revertAdded": "복원됨",
+  "message.revertRemoved": "삭제됨",
+  "message.revertByAgent": "에이전트 편집",
+  "message.revertByUser": "직접 편집",
+  "message.revertPreviewFailed": "변경 사항을 불러올 수 없습니다.",
   "message.revertQuestion":
     "이 지점으로 되돌릴까요? 이후 변경 사항은 사라집니다.",
   "message.restoreRequestFailed": "복원 요청에 실패했습니다.",
