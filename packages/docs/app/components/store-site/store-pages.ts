@@ -28,6 +28,7 @@ import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
 import {
   type HostApp,
   installCommand,
+  needsTerminal,
   publicHost,
   unlistedHosts,
 } from "./store-mod-hosts";
@@ -161,6 +162,12 @@ function modMarkdown(
           "",
         ]
       : []),
+    ...(isReleasedMod(mod) && !needsTerminal(mod)
+      ? [
+          `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+          "",
+        ]
+      : []),
     ...(command
       ? [
           "~~~sh\n" +
@@ -169,12 +176,7 @@ function modMarkdown(
             ("id" in detail && detail.requires ? "\n\n" + detail.requires : ""),
           "",
         ]
-      : isReleasedMod(mod)
-        ? [
-            `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
-            "",
-          ]
-        : []),
+      : []),
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
       : []),

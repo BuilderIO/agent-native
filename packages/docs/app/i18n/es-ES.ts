@@ -1102,6 +1102,7 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
     excalidrawIntro:

@@ -1081,6 +1081,7 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:

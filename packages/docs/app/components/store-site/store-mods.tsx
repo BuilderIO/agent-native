@@ -27,7 +27,7 @@ import {
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
-import { hostApp, installCommand } from "./store-mod-hosts";
+import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -830,7 +830,7 @@ export function StoreMods({
       )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} thumbnails />}
-      {!(current && installCommand(current)) && <MakeModAction appId={appId} />}
+      {!(current && needsTerminal(current)) && <MakeModAction appId={appId} />}
     </section>
   );
 }

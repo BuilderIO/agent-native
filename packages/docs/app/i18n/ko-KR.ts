@@ -1077,6 +1077,7 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:

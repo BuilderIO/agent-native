@@ -15,7 +15,7 @@ import {
   stepsSample,
   type ModExample,
 } from "./store-mod-examples";
-import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
+import { type HostApp, hostApp } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -112,12 +112,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header
-        className={
-          "flex flex-wrap justify-between gap-5 " +
-          (installCommand(mod) ? "items-start" : "items-center")
-        }
-      >
+      <header className="flex flex-wrap items-center justify-between gap-5">
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
