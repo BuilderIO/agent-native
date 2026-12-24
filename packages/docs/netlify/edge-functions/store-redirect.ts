@@ -6,9 +6,12 @@ export default async function storeRedirect(
   context: { next(): Promise<Response> },
 ) {
   const source = new URL(request.url);
+  const moved = /\/mods\/?$/.test(source.pathname)
+    ? source.searchParams.has("mod")
+    : source.searchParams.get("tab") === "mods";
   if (
-    source.searchParams.get("tab") !== "mods" ||
-    !/^\/(?:[a-z]{2}-[a-z]{2}\/)?apps\/?$/i.test(source.pathname)
+    !moved ||
+    !/^\/(?:[a-z]{2}-[a-z]{2}\/)?apps\/?(?:mods\/?)?$/i.test(source.pathname)
   )
     return;
 
@@ -16,7 +19,7 @@ export default async function storeRedirect(
   const location = response.headers.get("location");
   if (response.status !== 301 || !location) return response;
   const target = new URL(location, source);
-  const hub = source.pathname.replace(/\/?$/, "/mods/");
+  const hub = source.pathname.replace(/\/?(?:mods\/?)?$/, "/mods/");
   if (
     target.origin !== source.origin ||
     !target.pathname.startsWith(hub) ||
@@ -30,5 +33,14 @@ export default async function storeRedirect(
 }
 
 export const config = {
-  path: ["/apps", "/apps/", "/:locale/apps", "/:locale/apps/"],
+  path: [
+    "/apps",
+    "/apps/",
+    "/apps/mods",
+    "/apps/mods/",
+    "/:locale/apps",
+    "/:locale/apps/",
+    "/:locale/apps/mods",
+    "/:locale/apps/mods/",
+  ],
 };

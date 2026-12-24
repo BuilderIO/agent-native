@@ -110,7 +110,7 @@ export const clips: AppGuide = {
       "Can I change how Agent-Native Clips works?",
       "**Yes.** For example, the Copy chapters mod puts chapter times and names on your clipboard.",
       "Copy chapters for Clips",
-      "https://www.agent-native.com/apps/?tab=mods&mod=clips-copy-chapters",
+      "https://www.agent-native.com/apps/mods/clips-copy-chapters/",
     ],
   ],
 };

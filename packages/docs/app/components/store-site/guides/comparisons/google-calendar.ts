@@ -94,7 +94,7 @@ export const googleCalendar: GuideData = {
         note: "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. Our published picture shows the Focus Blocks mod suggesting free slots in Agent-Native Calendar. We haven’t tried the mod.",
         sources: [
           "https://support.google.com/calendar/answer/11190973?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=calendar-focus-blocks",
+          "https://www.agent-native.com/apps/mods/calendar-focus-blocks/",
         ],
         mod: "Focus Blocks",
       },

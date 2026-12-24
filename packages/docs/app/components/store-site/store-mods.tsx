@@ -19,14 +19,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type AppGroupId,
+  appGroups,
   apps,
   isLinuxOnly,
   isReleased,
   supportsLargeCards,
 } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
-import { ModCloseUp } from "./store-mod-detail";
-import { modArtwork, modDetail } from "./store-mod-details";
+import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -34,25 +34,21 @@ import {
   type ModAppId,
   modAppIds,
   everydayMods,
-  featuredMods,
   illustratedMods,
   isReleasedMod,
   modImage,
   modCardPoster,
-  modPoster,
   modVideo,
   modIcon,
-  mods,
   modsForApp,
+  modsInGroup,
+  publicMods,
 } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles, tint, type TileTheme } from "./store-palettes";
-import { ClipCredit } from "./store-picture-credit";
-import { Rail } from "./store-rail";
+import { themedTiles, type TileTheme } from "./store-palettes";
 import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { highlightMod } from "./store-section-nav";
-import { useModShelf, useModShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -95,7 +91,6 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const copy = useModCopy();
   const t = useT();
   const image = modCardPoster(mod);
-  const detail = modArtwork(mod);
   return image ? (
     <FeatureCard
       to={modHref(path, mod)}
@@ -106,34 +101,89 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
       image={image}
       video={modVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
-      closeUp={detail && <ModCloseUp detail={detail} />}
       badge={<AppBadge app={mod.app} size={36} />}
     />
   ) : null;
 }
 
+/** A short row of everyday mods for the Apps page. */
 export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
-  const { picks, rows } = useModShelf(mods, everydayMods, true);
+  const ranked = rankPromos(everydayMods.filter(isPromoMod));
+  const lead = ranked.at(0);
+  const partner = ranked.find((mod) => mod.app !== lead?.app);
+  const picks = [lead, partner].filter((mod) => mod !== undefined);
+  const rows = everydayMods.filter((mod) => !picks.includes(mod)).slice(0, 6);
   return (
     <>
-      {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
-      {rows.length > 0 && <ModRows list={rows} showApp scroll />}
+      <ModPromoGrid list={picks} previous={previous} />
+      <ModRows list={rows} showApp />
     </>
   );
 }
 
 // Mods that ship a visual promo tile: curated picks, mods with rich artwork,
 // and packaged mods with a real capture. Everything else stays a compact row.
-const extraPromos: ReadonlySet<string> = new Set(["dbeaver-copy-mermaid"]);
+const extraPromos: ReadonlySet<string> = new Set([
+  "dbeaver-copy-mermaid",
+  "opencode-review",
+  "super-productivity-focus3",
+]);
 export function isPromoMod(mod: Mod) {
   if (!supportsLargeCards(mod.app) || !modImage(mod)) return false;
   return (
     illustratedMods.includes(mod) ||
     extraPromos.has(mod.id) ||
     "openApp" in mod ||
-    !!modArtwork(mod) ||
     !!modDetail(mod)
   );
+}
+
+// Lead with visually distinct tools on hosts that have many illustrated mods.
+const detailPicks = new Set([
+  "excalidraw-tidy-diagram",
+  "excalidraw-paste-table",
+  "excalidraw-export-grid",
+  "excalidraw-code-window",
+  "openpencil-remap-fonts",
+  "openpencil-spacing-guides",
+  "openpencil-preview-breakpoints",
+  "openpencil-simulate-colorblindness",
+  "figcraft-explode-layers",
+  "figcraft-merge-shades",
+  "figcraft-classic-tools",
+  "figcraft-check-tap-zones",
+  "figcraft-stress-test-text",
+  "photocraft-history-wipe",
+  "photocraft-darkroom",
+  "photocraft-separate-texture",
+  "photocraft-check-fringes",
+]);
+
+const hasManyMods = (appId: string) => modsForApp(appId).length >= 4;
+
+/** The large cards for an app's mods. One alone would leave half the row empty. */
+function leadMods(list: readonly Mod[], limit: number) {
+  const [first] = list;
+  const large = !!first && hasManyMods(first.app);
+  const picks = rankPromos(
+    list.filter(large ? (mod) => modImage(mod) : isPromoMod),
+  ).slice(0, limit);
+  return picks.slice(0, picks.length - (picks.length % 2));
+}
+
+/** Clips come first, then mods people can get, then the picks above. */
+function rankPromos(list: readonly Mod[]) {
+  const checks: ((mod: Mod) => boolean)[] = [
+    (mod) => !!modVideo(mod),
+    isReleasedMod,
+    (mod) => everydayMods.includes(mod),
+    (mod) => detailPicks.has(mod.id),
+    (mod) => !!modDetail(mod),
+  ];
+  return [...list].sort((a, b) => {
+    const decisive = checks.find((check) => check(a) !== check(b));
+    return decisive ? Number(decisive(b)) - Number(decisive(a)) : 0;
+  });
 }
 
 export function ModPromoGrid({
@@ -143,13 +193,9 @@ export function ModPromoGrid({
   list: readonly Mod[];
   previous?: readonly TileTheme[] | undefined;
 }) {
-  return <ModTileGrid tiles={themedTiles(list, previous)} />;
-}
-
-function ModTileGrid({ tiles }: { tiles: { item: Mod; theme: TileTheme }[] }) {
   return (
     <div className={promoGrid}>
-      {tiles.map(({ item: mod, theme }) => (
+      {themedTiles(list, previous).map(({ item: mod, theme }) => (
         <div
           key={mod.id}
           id={"mod-" + mod.id}
@@ -219,13 +265,13 @@ export function ModRows({
   summaries,
   thumbnails,
   showApp,
-  scroll,
+  stack,
 }: {
   list: readonly Mod[];
   summaries?: Record<string, string>;
   thumbnails?: boolean;
   showApp?: boolean;
-  scroll?: boolean;
+  stack?: boolean;
 }) {
   const path = useStorePath();
   const copy = useModCopy();
@@ -290,11 +336,7 @@ export function ModRows({
       />
     </ModPreviewLink>
   ));
-  return scroll ? (
-    <Rail compact>{rows}</Rail>
-  ) : (
-    <div className={rowGrid}>{rows}</div>
-  );
+  return <div className={stack ? "grid gap-y-1" : rowGrid}>{rows}</div>;
 }
 
 function ModAppFilter({
@@ -380,107 +422,99 @@ function ModAppFilter({
   );
 }
 
-function ModShelves({
-  previous,
-  category,
-  action,
-}: {
-  previous?: readonly TileTheme[] | undefined;
-  category?: AppGroupId | undefined;
-  action: (id: AppGroupId) => ReactNode;
-}) {
-  const t = useT();
-  return useModShelves(previous, category).map(({ id, tiles, rows }) => (
-    <Shelf
-      key={id}
-      title={t(`store.${id}`)}
-      headingId={"category-" + id}
-      action={action(id)}
-    >
-      {tiles.length > 0 && <ModTileGrid tiles={tiles} />}
-      {rows.length > 0 && <ModRows list={rows} showApp scroll={!category} />}
-    </Shelf>
-  ));
-}
-
-function ModResults({
-  previous,
-  term,
-  list,
-}: {
-  previous?: readonly TileTheme[] | undefined;
-  term: string;
-  list: readonly Mod[];
-}) {
-  const copy = useModCopy();
+function AppMods({ appId, list }: { appId: ModAppId; list: readonly Mod[] }) {
+  const path = useStorePath();
   const appName = useAppName();
-  const { picks, rows } = useModShelf(list, term ? [] : featuredMods);
-  const exact = new Set(
-    term
-      ? rows.filter((mod) => isModNameMatch(term, mod, copy.name(mod.id)))
-      : [],
-  );
-  const hosts = new Set([...Array.from(exact, (mod) => mod.app), ...modAppIds]);
-  return (
+  const promos = hasManyMods(appId) ? leadMods(list, 2) : [];
+  const rows = list.filter((mod) => !promos.includes(mod));
+  const listed = apps.some((app) => app.id === appId);
+  const heading = (
     <>
-      {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
-      {Array.from(hosts).map((id) => {
-        const items = rows.filter((mod) => mod.app === id);
-        return items.length ? (
-          <section key={id} className="mt-3 flex flex-col gap-2">
-            <h3 className="m-0 text-xl font-medium">{appName(id)}</h3>
-            <ModRows
-              list={items.sort(
-                (a, b) => Number(exact.has(b)) - Number(exact.has(a)),
-              )}
-            />
-          </section>
-        ) : null;
-      })}
+      <AppBadge app={appId} size={24} />
+      {appName(appId)}
     </>
   );
+  const headingStyle = "inline-flex items-center gap-2.5";
+  return (
+    <section className="flex min-w-0 flex-col gap-3">
+      <h3 className="m-0 text-xl font-medium">
+        {listed ? (
+          <Link
+            to={path("/apps/store/" + appId)}
+            className={`${headingStyle} text-[var(--b-text-primary)] no-underline hover:underline`}
+          >
+            {heading}
+          </Link>
+        ) : (
+          <span className={headingStyle}>{heading}</span>
+        )}
+      </h3>
+      {promos.length > 0 && <ModPromoGrid list={promos} />}
+      {rows.length > 0 && <ModRows list={rows} stack={!hasManyMods(appId)} />}
+    </section>
+  );
+}
+
+/** Every mod once: categories, then apps, with the largest groups first. */
+function ModCatalog({ list }: { list: readonly Mod[] }) {
+  const t = useT();
+  return appGroups.map(({ id }) => {
+    const group = modsInGroup(id).filter((mod) => list.includes(mod));
+    if (!group.length) return null;
+    const hosts = modAppIds
+      .map((appId) => ({
+        appId,
+        items: group.filter((mod) => mod.app === appId),
+      }))
+      .filter(({ items }) => items.length)
+      .sort((a, b) => b.items.length - a.items.length);
+    return (
+      <Shelf key={id} title={t(`store.${id}`)} headingId={"category-" + id}>
+        {/* Apps with a few mods sit side by side under the ones with cards. */}
+        <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {hosts.map(({ appId, items }) => (
+            <div
+              key={appId}
+              className={hasManyMods(appId) ? "col-span-full" : "min-w-0"}
+            >
+              <AppMods appId={appId} list={items} />
+            </div>
+          ))}
+        </div>
+      </Shelf>
+    );
+  });
 }
 
 export function ModsBrowser({
-  previous,
   term,
-  selected,
   appId,
   category,
-  action,
   filters,
 }: {
-  previous?: readonly TileTheme[] | undefined;
   term: string;
-  selected: Mod | undefined;
   appId: ModAppId | "all";
   category?: AppGroupId | undefined;
-  action: (id: AppGroupId) => ReactNode;
   filters?: ReactNode;
 }) {
   const t = useT();
-  const path = useStorePath();
   const copy = useModCopy();
-  const appName = useAppName();
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const settled = useShellSettled();
-  const art = selected && modArtwork(selected);
-  const preview = selected && modPoster(selected);
-  const video = selected && modVideo(selected);
-  const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
     next.delete("category");
-    if (selected) next.delete("q");
     if (id === "all") next.delete("app");
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
   }
   const matches = useModSearch(term);
-  const list = (appId === "all" ? mods : modsForApp(appId)).filter(matches);
-  const browsing = appId === "all" && !term && !selected;
+  const list = (category ? modsInGroup(category) : publicMods).filter(
+    (mod) => (appId === "all" || mod.app === appId) && matches(mod),
+  );
+  const exact = (mod: Mod) => isModNameMatch(term, mod, copy.name(mod.id));
   useEffect(() => {
     if (!hash.startsWith("#mod-")) return;
     const id = hash.slice(1);
@@ -488,7 +522,7 @@ export function ModsBrowser({
     return highlightMod(id);
   }, [hash, settled]);
   return (
-    <section className={"flex flex-col " + (browsing ? "gap-10" : "gap-4")}>
+    <section className={"flex flex-col " + (term ? "gap-4" : "gap-10")}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
@@ -496,116 +530,17 @@ export function ModsBrowser({
         <ModAppFilter appId={appId} onSelect={setAppId} />
         {filters && <div className="w-full min-w-0">{filters}</div>}
       </div>
-      {selected && (
-        <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
-          {video && preview ? (
-            <div className="min-w-0 self-center rounded-xl">
-              <StoreVideo
-                clip={video}
-                poster={preview}
-                alt={copy.name(selected.id)}
-              />
-              <ClipCredit src={video.src} className="mt-2" />
-            </div>
-          ) : art && frame ? (
-            <a
-              href={frame.screenshot}
-              className="grid min-w-0 cursor-zoom-in content-center gap-3 rounded-xl"
-            >
-              {!art.listing && <ModCloseUp detail={art} />}
-              <picture>
-                {art.listing && (
-                  <source
-                    media="(width < 48rem)"
-                    srcSet={art.listing.narrow.screenshot}
-                    width={art.listing.narrow.width}
-                    height={art.listing.narrow.height}
-                  />
-                )}
-                <img
-                  src={frame.screenshot}
-                  width={frame.width}
-                  height={frame.height}
-                  loading="lazy"
-                  decoding="async"
-                  alt={copy.name(selected.id)}
-                  className="block h-auto w-full rounded-xl"
-                />
-              </picture>
-            </a>
-          ) : (
-            <div
-              className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-linear-to-br ${tint(2)}`}
-            >
-              {preview ? (
-                <a href={preview} className="absolute inset-0 cursor-zoom-in">
-                  <img
-                    src={preview}
-                    width={"width" in selected ? selected.width : undefined}
-                    height={"height" in selected ? selected.height : undefined}
-                    alt={copy.name(selected.id)}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-contain"
-                  />
-                </a>
-              ) : (
-                <div className="absolute inset-0 grid place-items-center">
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    width={96}
-                    height={96}
-                    className="rounded-2xl"
-                    src={modIcon(selected)}
-                    alt=""
-                  />
-                </div>
-              )}
-            </div>
-          )}
-          <div className="flex flex-col items-start justify-center gap-4">
-            {apps.some((app) => app.id === selected.app) ? (
-              <Link
-                className="flex items-center gap-3 hover:underline"
-                to={path("/apps/store/" + selected.app + "/")}
-              >
-                <AppBadge app={selected.app} size={36} />
-                {appName(selected.app)}
-              </Link>
-            ) : (
-              <span className="flex items-center gap-3">
-                <AppBadge app={selected.app} size={36} />
-                {appName(selected.app)}
-              </span>
-            )}
-            <h3 className="m-0 text-2xl font-semibold">
-              {copy.name(selected.id)}
-            </h3>
-            <p className="m-0 text-[var(--b-text-secondary)]">
-              {copy.summary(selected.id)}
-            </p>
-            <button
-              type="button"
-              className="cursor-pointer bg-transparent text-sm text-[var(--b-text-primary)]"
-              onClick={() => setAppId("all")}
-            >
-              {t("store.seeAllMods")}
-            </button>
-          </div>
-        </article>
-      )}
-      {!selected && !list.length && (
+      {!list.length ? (
         <p role="status">{t("store.results")} · 0</p>
-      )}
-      {selected ? (
-        <ModHost mod={selected} />
-      ) : browsing ? (
-        <ModShelves previous={previous} category={category} action={action} />
+      ) : term ? (
+        <ModRows
+          list={list.sort((a, b) => Number(exact(b)) - Number(exact(a)))}
+          showApp
+        />
       ) : (
-        <ModResults previous={previous} term={term} list={list} />
+        <ModCatalog list={list} />
       )}
-      {!selected && list.length > 0 && <MakeModAction appId={appId} />}
+      {list.length > 0 && <MakeModAction appId={appId} />}
     </section>
   );
 }
@@ -657,27 +592,6 @@ export function ModHost({ mod }: { mod: Mod }) {
     </div>
   );
 }
-
-// Lead with visually distinct tools on hosts that have many illustrated mods.
-const detailPicks = new Set([
-  "excalidraw-tidy-diagram",
-  "excalidraw-paste-table",
-  "excalidraw-export-grid",
-  "excalidraw-code-window",
-  "openpencil-remap-fonts",
-  "openpencil-spacing-guides",
-  "openpencil-preview-breakpoints",
-  "openpencil-simulate-colorblindness",
-  "figcraft-explode-layers",
-  "figcraft-merge-shades",
-  "figcraft-classic-tools",
-  "figcraft-check-tap-zones",
-  "figcraft-stress-test-text",
-  "photocraft-history-wipe",
-  "photocraft-darkroom",
-  "photocraft-separate-texture",
-  "photocraft-check-fringes",
-]);
 
 // i18n-ignore: English reviews only.
 const reviewMods = {
@@ -746,15 +660,27 @@ export function ReviewMods({ appId }: { appId: string }) {
           >
             <div className="relative rounded-[10px]">
               <ModPreview mod={mod}>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  width={570}
-                  height={400}
-                  src={modImage(mod) ?? modIcon(mod)}
-                  alt=""
-                  className={`aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] ${modImage(mod) ? "object-cover object-left-top" : "object-contain p-[15%]"}`}
-                />
+                {modImage(mod) && "width" in mod ? (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={mod.width}
+                    height={mod.height}
+                    src={modImage(mod)}
+                    alt=""
+                    className="block h-auto w-full rounded-[10px]"
+                  />
+                ) : (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={96}
+                    height={96}
+                    src={modIcon(mod)}
+                    alt=""
+                    className="mx-auto rounded-2xl"
+                  />
+                )}
               </ModPreview>
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />
@@ -800,12 +726,7 @@ export function StoreMods({
     .filter((mod) => mod.id !== current?.id)
     .sort((a, b) => Number(!!modDetail(b)) - Number(!!modDetail(a)));
   if (!list.length) return null;
-  const candidates = list
-    .filter(isPromoMod)
-    .sort(
-      (a, b) => Number(detailPicks.has(b.id)) - Number(detailPicks.has(a.id)),
-    );
-  const promos = candidates.slice(0, current ? 4 : 2);
+  const promos = leadMods(list, current ? 4 : 2);
   const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">

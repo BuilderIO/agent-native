@@ -53,7 +53,7 @@ export const tinypng: GuideData = {
         note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
         sources: [
           "https://tinypng.com/pricing/web",
-          "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+          "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
         ],
         mod: "Compress multiple images",
       },
@@ -212,7 +212,7 @@ export const tinypng: GuideData = {
       "Can Squoosh shrink many pictures at once?",
       "Not by itself. The free Compress multiple images mod in Apps & Mods adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
       "Compress multiple images",
-      "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+      "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
     ],
     [
       "Is it safe to upload pictures to TinyPNG?",

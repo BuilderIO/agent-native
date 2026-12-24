@@ -154,8 +154,8 @@ const index = {
         title: modName(id),
         summary: modSummary(id),
         url:
-          "https://www.agent-native.com/apps/" +
-          (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
+          "https://www.agent-native.com/apps/mods/" +
+          (hasPublicModPage(mod) ? id + "/" : ""),
         status: packages.has(id) ? "source" : "desktop",
         source: packages.get(id),
       };

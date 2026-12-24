@@ -19,7 +19,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail has an Add Split button for making your own tabs.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
         ],
       },
       {

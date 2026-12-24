@@ -127,7 +127,8 @@ it("keeps app links and visible switching advice in the generated guides", async
     expect(position).toBeGreaterThan(html.indexOf('id="matrix"'));
     expect(position).toBeLessThan(html.indexOf('id="file-compatibility"'));
   }
-  expect(html).toContain("mod=photocraft-history-wipe");
+  // oracle-change: Mods link to their own pages.
+  expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
@@ -497,9 +498,12 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    // oracle-change: A card with a clip has its logo after the title's link, so
-    // read on to the next link.
-    const card = html.split('href="' + guide.path + '"')[1]?.split('href="')[0];
+    // oracle-change: A card with a clip has its logo before the title's link, so
+    // read from the link before it to the link after it.
+    const [before, after] = html.split('href="' + guide.path + '"');
+    const card = [before?.split('href="').at(-1), after?.split('href="')[0]]
+      .filter(Boolean)
+      .join("");
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;

@@ -20,7 +20,7 @@ export const gmail: GuideData = {
         note: "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it.",
         sources: [
           "https://support.google.com/mail/answer/9499937?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
         ],
         mod: "Split Reading Pane",
       },
@@ -38,7 +38,7 @@ export const gmail: GuideData = {
         note: "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own.",
         sources: [
           "https://support.google.com/mail/answer/3094499?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
         ],
       },
       {

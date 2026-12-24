@@ -1,6 +1,6 @@
 # Store website
 
-The Store is the default in production and development. Share `/`, `/apps/`, `/apps/?tab=mods` or a direct link such as `/apps/store/figcraft/`. Older links containing `?preview=store` still work.
+The Store is the default in production and development. Share `/`, `/apps/`, `/apps/mods/` or a direct link such as `/apps/store/figcraft/`. Older links containing `?preview=store` still work.
 
 The desktop and mobile headers start with Apps, Download, Framework and Docs. Framework reuses the original homepage. Docs opens the desktop Apps guide. The Mods guide covers reviewing, previewing, keeping and rolling back a change. The Framework tab keeps the original docs sidebar and all existing URLs, including `/docs/` for Getting Started. The same routes work with locale prefixes.
 
