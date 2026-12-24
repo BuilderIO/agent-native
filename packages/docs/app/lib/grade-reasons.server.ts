@@ -1525,8 +1525,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Compatibility: {
         sentence:
-          "We couldn't check Miro's files because our test account could only join an existing team.",
-        status: "Can't test yet",
+          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        status: "Not tested",
       },
       Development: {
         sentence:

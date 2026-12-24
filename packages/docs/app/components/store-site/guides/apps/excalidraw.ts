@@ -41,7 +41,7 @@ export const excalidraw: AppGuide = {
     "**Excalidraw covers the drawing part of a meeting.** Its project page lists shared drawing and sticky notes. Miro lists templates, task boards and slides as well, with voting and a timer from Starter up.",
   compatibility: {
     heading: "Can a teammate pick up your Excalidraw drawing?",
-    body: "**Keep the drawing file for your teammate.** The export menu offered PNG and SVG, with an option to include drawing data in the PNG. We didn’t check whether the picture would reopen for editing.\n\nWe couldn't check Miro's files because our test account could only join an existing team.",
+    body: "**Keep the drawing file for your teammate.** The export menu offered PNG and SVG, with an option to include drawing data in the PNG. We didn’t check whether the picture would reopen for editing.\n\nWe haven’t tested Miro’s own files in Excalidraw, because our test account could only join an existing Miro team.",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
