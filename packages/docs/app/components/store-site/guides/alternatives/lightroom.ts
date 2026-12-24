@@ -142,6 +142,16 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
         },
         {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
+          caption:
+            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
           alt: "Seven photos in darktable’s grid with star ratings under each one",
           caption:
