@@ -150,8 +150,8 @@ const zhCN = {
       "actual-budget-find-repeats": {
         task: "找出可能重复录入的付款",
         workflow:
-          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前请先查看备注。修改交易后，请重新检查。",
-        alt: "Everyday Card 筛选出三组相同的付款，分别来自电影院、加油站和食品店。",
+          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
+        alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
       },
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",

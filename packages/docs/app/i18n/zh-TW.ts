@@ -150,8 +150,8 @@ const messages = {
       "actual-budget-find-repeats": {
         task: "找出可能重複輸入的付款",
         workflow:
-          "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前請先查看備註。修改交易後，請重新檢查。",
-        alt: "Everyday Card 篩選出三組相同的付款，分別來自電影院、加油站和食品店。",
+          "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前先查看備註。修改交易後，重新檢查。",
+        alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
       },
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
