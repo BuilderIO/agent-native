@@ -155,8 +155,10 @@ export function GradeTable({
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
         <table
-          className="my-0 w-full border-separate border-spacing-0 text-sm"
-          style={{ minWidth: 204 + 102 * labels.length }}
+          className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
+          style={{
+            minWidth: `calc(${204 + 102 * labels.length}px - var(--narrower, 0px))`,
+          }}
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
@@ -166,7 +168,7 @@ export function GradeTable({
                   scope="col"
                   className={
                     "py-3 text-start font-medium " +
-                    (i ? "px-3" : "px-4 " + first) +
+                    (i ? "px-3" : first) +
                     (i > 1 ? line : "") +
                     (phoneWidths[i] ?? "")
                   }
@@ -213,10 +215,14 @@ export function GradeTable({
 }
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
-const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
+// From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
+const phoneWidths = [
+  " max-sm:w-[200px] min-[360px]:max-[400px]:w-[160px]",
+  " max-sm:w-[102px]",
+];
 // Below 360px there is no room beside it, so the app column scrolls along.
 const first =
-  "min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
+  "px-4 min-[360px]:max-[400px]:px-3 min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
@@ -254,17 +260,15 @@ function Row({
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
-  const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
+  const label =
+    "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
   const extras = [
     [price && <Price label={price.label} />, "#prices"],
     [custom && copy.levels[custom], "#customization"],
   ] as const;
   return (
     <tr id={id && "score-" + id} className="scroll-mt-32">
-      <th
-        scope="row"
-        className={"px-4 text-start font-medium " + first + above}
-      >
+      <th scope="row" className={"text-start font-medium " + first + above}>
         {href ? (
           <a href={href} className={label + " group/app no-underline!"}>
             {icon}
@@ -274,7 +278,7 @@ function Row({
             <IconArrowDown
               size={15}
               aria-hidden
-              className="-ms-1.5 shrink-0 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+              className="-ms-1.5 shrink-0 min-[360px]:max-[400px]:hidden text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
             />
           </a>
         ) : (
