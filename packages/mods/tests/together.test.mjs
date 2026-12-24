@@ -663,6 +663,45 @@ describe("Sharing a place", { concurrency: 6 }, () => {
     assert.equal(treeOf(state), own);
   });
 
+  it("Entries and declarations with different names share a place", async (t) => {
+    for (const [path, before, after, one, two] of [
+      ["a.ts", "x = {\n", "};\n", "  save: a,\n", '  "open": b,\n'],
+      ["a.ts", "x = {\n", "};\n", "  save() {},\n", "  open,\n"],
+      ["a.json", "{\n", "}\n", '  "save": 1,\n', '  "open": 2,\n'],
+      ["a.ts", "x = [\n", "];\n", '  ["save", a],\n', '  ["open", b],\n'],
+      [
+        "a.ts",
+        "x = [\n",
+        "];\n",
+        '  { id: "save", run: a },\n',
+        '  { id: "open", run: b },\n',
+      ],
+      [
+        "a.ts",
+        "a();\n",
+        "b();\n",
+        "const one = () => { a(); b(); };\n",
+        "function two() { a(); b(); }\n",
+      ],
+      ["a.rs", "use a;\n", "go();\n", "struct A(u8);\n", "fn b() { c(); }\n"],
+      ["a.css", "a {}\n", "b {}\n", ".a { top: 0; }\n", ".b { top: 0; }\n"],
+    ]) {
+      const { base, run, read, treeOf, mod } = await editor(t, {
+        [path]: before + after,
+      });
+      const mods = [
+        await mod("one", { [path]: before + one + after }),
+        await mod("two", { [path]: before + two + after }),
+      ];
+      let state = {};
+      for (const item of mods) state = await run(state, "install", item);
+      const text = await read(state, path);
+      assert.ok(text.includes(one) && text.includes(two), text);
+      for (const item of mods) state = await run(state, "remove", item);
+      assert.equal(treeOf(state), base);
+    }
+  });
+
   it("Additions that need each other's context are refused", async (t) => {
     const { run, mod } = await editor(t, { "a.ts": menu });
     const add = (id, text) =>
@@ -759,6 +798,76 @@ describe("Sharing a place", { concurrency: 6 }, () => {
         "go();\n",
         "use std::fmt;\n",
         "use std::fmt::{self, Display};\n",
+      ],
+      // Two declarations on one line hide the second name.
+      [
+        "a.ts",
+        "a();\n",
+        "b();\n",
+        "const a1 = 1; const size = a1;\n",
+        "const b1 = 2; const size = b1;\n",
+      ],
+      [
+        "a.ts",
+        "a();\n",
+        "b();\n",
+        "class A {} function size() {}\n",
+        "class B {} function size() {}\n",
+      ],
+      [
+        "a.rs",
+        "use a;\n",
+        "go();\n",
+        "const A: u8 = 1; const SIZE: u8 = A;\n",
+        "const B: u8 = 2; const SIZE: u8 = B;\n",
+      ],
+      [
+        "a.css",
+        "a {}\n",
+        "b {}\n",
+        ".a { top: 0 } .size { top: 1px }\n",
+        ".b { top: 0 } .size { top: 2px }\n",
+      ],
+      [
+        "a.css",
+        "a {}\n",
+        "b {}\n",
+        ".a, .size { top: 1px }\n",
+        ".size { top: 2px }\n",
+      ],
+      // The same key, or one that only running the code would tell.
+      [
+        "a.ts",
+        "x = {\n",
+        "};\n",
+        "  [Action.Save]: runA,\n",
+        "  [Action.Save]: runB,\n",
+      ],
+      [
+        "a.ts",
+        "x = {\n",
+        "};\n",
+        "  [Action.Save]: runA,\n",
+        "  [Action.Open]: runB,\n",
+      ],
+      ["a.ts", "x = {\n", "};\n", "  ...one,\n", "  ...two,\n"],
+      ["a.ts", "x = {\n", "};\n", "  size: 1,\n", '  "si\\x7ae": 2,\n'],
+      ["a.ts", "x = {\n", "};\n", "  1: a,\n", "  0x1: b,\n"],
+      ["a.py", "x = {\n", "}\n", "  SAVE: 1,\n", "  STORE: 2,\n"],
+      ["a.ts", "x = [\n", "];\n", '  ["save", runA],\n', '  ["save", runB],\n'],
+      [
+        "a.ts",
+        "x = [\n",
+        "];\n",
+        "  [Action.Save, runA],\n",
+        "  [Action.Open, runB],\n",
+      ],
+      [
+        "a.ts",
+        "x = [\n",
+        "];\n",
+        '  { id: "save", run: a },\n',
+        "  { id: 'save', run: b },\n",
       ],
       // Read by position, so the second one would get another meaning.
       ["a.ts", "function f([\n  a,\n", "]) {}\n", "  b,\n", "  c,\n"],

@@ -85,11 +85,14 @@ function nesting(text: string) {
   return { depth, top };
 }
 
-/** Whether a new entry fits here: a list or an object, not arguments or a pattern read by position. */
-function takesEntries(path: string, before: string, after: string) {
+/** The list or object a new entry goes into, if it isn't arguments or a pattern read by position. */
+function takesEntries(
+  path: string,
+  before: string,
+  after: string,
+): "[" | "{" | undefined {
   const text = bare(path, before).trimEnd();
-  if (!/[,[{]$/.test(text) || /(?:\/\/|\/\*).*$/.test(before.trimEnd()))
-    return false;
+  if (!/[,[{]$/.test(text) || /(?:\/\/|\/\*).*$/.test(before.trimEnd())) return;
   let depth = 0;
   for (let at = text.length - 1; at >= 0; at--) {
     const char = text[at] ?? "";
@@ -97,9 +100,9 @@ function takesEntries(path: string, before: string, after: string) {
     if (!"([{".includes(char) || depth-- > 0) continue;
     // The entries of a plain enum are numbered by their position.
     if (char !== "[")
-      return (
-        char === "{" && !/\benum [\w$]+$/.test(text.slice(0, at).trimEnd())
-      );
+      return char === "{" && !/\benum [\w$]+$/.test(text.slice(0, at).trimEnd())
+        ? "{"
+        : undefined;
     const rest = bare(path, after);
     let open = 1;
     let end = 0;
@@ -108,24 +111,63 @@ function takesEntries(path: string, before: string, after: string) {
       if (")]}".includes(rest[end] ?? "")) open--;
       end++;
     }
-    return (
-      !open &&
+    return !open &&
       /(?:[=:([,?]|=>|\breturn|\bdefault)$|^$/.test(
         text.slice(0, at).trimEnd(),
       ) &&
       !/^\s*(?:=(?!=)|(?::[^,;]*)?[,\s\w}\])]*(?:=(?![=>])|\)\s*(?::[^=]*)?(?:=>|\{))|\sof\b)/.test(
         rest.slice(end),
       )
-    );
+      ? "["
+      : undefined;
   }
-  return false;
+  return;
+}
+
+/** Whether code is one declaration, by its text outside brackets. A second one would hide its name. */
+const isSingle = (kind: string, top: string) =>
+  /^(?:const|let|type|static)$/.test(kind)
+    ? /^[^;]*;?$/.test(top)
+    : /^[^{};]*(?:\{\};?|;)$/.test(top);
+
+/** What identifies one entry of a list or object. Nothing when only running the code would tell. */
+function entryNames(path: string, piece: string, into: "[" | "{") {
+  if (into === "{") {
+    // A computed key or a spread can stand for any name. Outside these two languages a bare
+    // word is a variable too.
+    const key =
+      /^(?:"([^"\\]*)"|'([^'\\]*)'|([A-Za-z_$][\w$]*|[1-9]\d*|0))(?=\s*[:(,])/.exec(
+        piece,
+      );
+    const bareKey = script.test(path) || /\.(?:[jt]sx|rs)$/.test(path);
+    const name = key?.[1] ?? key?.[2] ?? (bareKey ? key?.[3] : undefined);
+    return name === undefined ? undefined : [name];
+  }
+  // A pair, as a Map takes them. The first value is its key.
+  if (piece.startsWith("[")) {
+    const key = /^\[\s*(?:"([^"\\]*)"|'([^'\\]*)')\s*,/.exec(piece);
+    const name = key?.[1] ?? key?.[2];
+    return name === undefined ? undefined : [name];
+  }
+  if (piece.startsWith("{")) {
+    const names = [piece];
+    for (const [, field, value = ""] of piece.matchAll(
+      /["']?\b(id|key|name|path|command)\b["']?\s*:\s*("[^"\\]*"|'[^'\\]*'|\d+\b|)/g,
+    )) {
+      if (!value) return;
+      names.push(`${field} ${value.replace(/["']/g, "")}`);
+    }
+    return names;
+  }
+  const word = /^(?:"[^"\\]*"|'[^'\\]*'|[\w$.-]+)(?=\s*[:(!,]|$)/.exec(piece);
+  return word ? [word[0].replace(/["']/g, "")] : undefined;
 }
 
 /**
  * The names one complete piece of code introduces. Only kinds that mean the same with
  * another one beside them are known. Everything else gives nothing, and stays refused.
  */
-function introduces(path: string, piece: string, isEntry: boolean) {
+function introduces(path: string, piece: string, into: "[" | "{" | undefined) {
   const top = nesting(bare(path, piece))?.top;
   if (top === undefined) return;
   if (script.test(path)) {
@@ -144,6 +186,7 @@ function introduces(path: string, piece: string, isEntry: boolean) {
       );
     if (declared?.[2])
       return /[;})\]\w"'`]$/.test(piece) &&
+        isSingle(declared[1] ?? "", top) &&
         !(/^(?:const|let)$/.test(declared[1] ?? "") && top.includes(","))
         ? [declared[2]]
         : undefined;
@@ -166,26 +209,24 @@ function introduces(path: string, piece: string, isEntry: boolean) {
       : [];
     if (leaves && !use?.[1]?.includes("*")) return [...leaves, ...parents];
     const item =
-      /^(?:pub(?:\([\w: ]+\))? )?(?:mod|(?:async )?fn|struct|enum|const|static) (\w+)/.exec(
+      /^(?:pub(?:\([\w: ]+\))? )?(mod|(?:async )?fn|struct|enum|const|static) (\w+)/.exec(
         piece,
       );
-    if (item?.[1]) return /[;}]$/.test(piece) ? [item[1]] : undefined;
+    if (item?.[2])
+      return /[;}]$/.test(piece) && isSingle(item[1] ?? "", top)
+        ? [item[2]]
+        : undefined;
   }
   if (/\.s?css$/.test(path)) {
     const rule = /^([.#:][^{};]*) \{[^]*\}$/.exec(piece);
-    return rule?.[1] ? [rule[1]] : undefined;
+    return rule?.[1] && isSingle("rule", top)
+      ? rule[1].split(",").map((selector) => selector.trim())
+      : undefined;
   }
   // One entry of a list or object. The comma keeps it apart from the next one.
-  if (isEntry && /^[^,]*,$/.test(top)) {
-    const key =
-      /^(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([\w$.-]+))(?=\s*[:(!,]|$)/.exec(
-        piece,
-      );
-    const name = key?.[1] ?? key?.[2] ?? key?.[3];
-    if (name) return [name];
-    if (/^[{["']/.test(piece)) return [piece];
-  }
-  return;
+  return into && /^[^,;]*,$/.test(top)
+    ? entryNames(path, piece, into)
+    : undefined;
 }
 
 /** What an addition introduces, and how deep it sits, when all of it is complete pieces. */
@@ -197,7 +238,7 @@ function pieces(
 ) {
   const found: string[] = [];
   const indents = new Set<number>();
-  const isEntry = takesEntries(path, before, after);
+  const into = takesEntries(path, before, after);
   let piece = "";
   for (const raw of added) {
     const line = raw.trim();
@@ -207,7 +248,7 @@ function pieces(
     const depth = nesting(bare(path, piece))?.depth;
     if (depth === undefined) return;
     if (depth) continue;
-    const names = introduces(path, piece, isEntry);
+    const names = introduces(path, piece, into);
     if (!names) return;
     found.push(...names);
     piece = "";
