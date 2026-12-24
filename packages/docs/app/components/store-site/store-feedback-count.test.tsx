@@ -14,7 +14,6 @@ import { PreviewGrades } from "./store-grade-preview";
 import { GradeTable, originalGrades } from "./store-grade-table";
 import {
   gradeCoverage,
-  gradeNotesMarkdown,
   gradesMarkdown,
   gradeText,
   originalValues,
