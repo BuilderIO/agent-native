@@ -1239,6 +1239,8 @@ const messages = {
   "message.revertChanged": "Will change",
   "message.revertAdded": "Will come back",
   "message.revertRemoved": "Will be removed",
+  "message.revertBoard": "Canvas shapes and notes will change",
+  "message.revertSettings": "Design settings will change",
   "message.revertByAgent": "Agent edit",
   "message.revertByUser": "Manual edit",
   "message.revertPreviewFailed": "Couldn't list the changes.",

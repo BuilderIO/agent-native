@@ -1888,6 +1888,8 @@ export async function previewRestoreDesignVersion(args: {
   changed: RestorePreviewFrame[];
   added: RestorePreviewFrame[];
   removed: RestorePreviewFrame[];
+  board: boolean;
+  settings: boolean;
 }> {
   await assertAccess("design", args.designId, "editor");
   const db = getDb();
@@ -1955,7 +1957,39 @@ export async function previewRestoreDesignVersion(args: {
   };
   const frames = (list: RestorePreviewFrame[]) =>
     list.filter(({ name }) => !isBoardFile(name));
+  const design = firstRow(
+    await db
+      .select({
+        data: schema.designs.data,
+        title: schema.designs.title,
+        description: schema.designs.description,
+        projectType: schema.designs.projectType,
+      })
+      .from(schema.designs)
+      .where(eq(schema.designs.id, args.designId))
+      .limit(1),
+  );
+  if (!design) throw new Error(`Design not found: ${args.designId}`);
+  const settings =
+    (target.designData !== undefined &&
+      parseDesignData(
+        args.designId,
+        withServerOwnedTweakSelectionsRevisionJson(
+          args.designId,
+          design.data,
+          target.designData,
+        ),
+      ) !== parseDesignData(args.designId, design.data)) ||
+    (target.designTitle !== undefined && target.designTitle !== design.title) ||
+    (target.designDescription !== undefined &&
+      target.designDescription !== (design.description ?? null)) ||
+    (target.projectType !== undefined &&
+      target.projectType !== design.projectType);
   return {
+    board: Object.values(listed).some((list) =>
+      list.some(({ name }) => isBoardFile(name)),
+    ),
+    settings,
     changed: frames(listed.changed),
     added: frames(listed.added),
     removed: frames(listed.removed),

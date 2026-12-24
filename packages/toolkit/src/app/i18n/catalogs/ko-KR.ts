@@ -1232,6 +1232,8 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "변경됨",
   "message.revertAdded": "복원됨",
   "message.revertRemoved": "삭제됨",
+  "message.revertBoard": "캔버스의 도형과 메모가 변경됩니다",
+  "message.revertSettings": "디자인 설정이 변경됩니다",
   "message.revertByAgent": "에이전트 편집",
   "message.revertByUser": "직접 편집",
   "message.revertPreviewFailed": "변경 사항을 불러올 수 없습니다.",

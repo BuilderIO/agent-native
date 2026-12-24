@@ -1216,6 +1216,8 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "बदलेंगे",
   "message.revertAdded": "वापस आएँगे",
   "message.revertRemoved": "हटाए जाएँगे",
+  "message.revertBoard": "कैनवस के आकार और नोट्स बदल जाएँगे",
+  "message.revertSettings": "डिज़ाइन सेटिंग बदल जाएँगी",
   "message.revertByAgent": "एजेंट का बदलाव",
   "message.revertByUser": "मैन्युअल बदलाव",
   "message.revertPreviewFailed": "बदलावों की सूची नहीं दिखाई जा सकी।",

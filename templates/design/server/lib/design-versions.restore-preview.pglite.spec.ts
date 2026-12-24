@@ -56,6 +56,10 @@ it("lists what a restore would change, add back and remove", async () => {
       .insert(schema.designFiles)
       .values({ ...old, id: "board", filename: "__board__.html" });
     await getDb()
+      .update(schema.designs)
+      .set({ title: "Renamed" })
+      .where(eq(schema.designs.id, "design-preview"));
+    await getDb()
       .insert(schema.designFrameElementEdits)
       .values([
         {
@@ -85,6 +89,8 @@ it("lists what a restore would change, add back and remove", async () => {
       changed: [{ name: "home.html", lastWriter: "agent" }],
       added: [{ name: "old.html", lastWriter: null }],
       removed: [{ name: "new.html", lastWriter: null }],
+      board: true,
+      settings: true,
     });
   });
 });

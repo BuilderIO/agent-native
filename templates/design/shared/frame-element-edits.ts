@@ -1,4 +1,8 @@
-import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
+import {
+  parseFragment,
+  serialize,
+  type DefaultTreeAdapterTypes as Tree,
+} from "parse5";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
 const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
@@ -61,6 +65,10 @@ function stripNodeIds(html: string): string {
   return html.replace(/\s+data-agent-native-node-id="[^"]*"/g, "");
 }
 
+function normalized(tree: Tree.DocumentFragment): string {
+  return stripNodeIds(serialize(tree)).replace(/\s+/g, " ");
+}
+
 /** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
 export function changedFrameTargets(before: string, after: string): string[] {
   // The editor stamps node ids on first open; that is not an edit by anyone.
@@ -78,6 +86,14 @@ export function changedFrameTargets(before: string, after: string): string[] {
     for (const key of before_.keys()) {
       if (!after_.has(key)) targets.push(key);
     }
+  }
+  // Elements added without node ids match nothing above, yet the save still needs
+  // an author. The "|" keeps this out of the per-element protection.
+  if (
+    targets.length === 0 &&
+    normalized(beforeTree) !== normalized(afterTree)
+  ) {
+    targets.push("|content");
   }
   return targets;
 }

@@ -3,6 +3,12 @@ import { describe, expect, it } from "vitest";
 import { changedFrameTargets } from "./frame-element-edits.js";
 
 describe("changedFrameTargets", () => {
+  it("reports a save that only added elements without node ids", () => {
+    const before = '<main data-agent-native-node-id="m"></main>';
+    const after = before.replace("</main>", "<section>New</section></main>");
+    expect(changedFrameTargets(before, after)).toEqual(["|content"]);
+  });
+
   it("lists the edited element and style rule but not an untouched sibling", () => {
     const before =
       '<style>.a{color:red}</style><p data-agent-native-node-id="a">Hi</p><p data-agent-native-node-id="b">Yo</p>';
