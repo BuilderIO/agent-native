@@ -679,5 +679,36 @@ credits.set(
     suffix: ", Prints and Photographs Division. Cropped.",
   },
 );
+credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
+  prefix: "Photo: Yosemite Valley, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634720/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
+  prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1965.233",
+  suffix: ", CC0 (1965.233). Cropped.",
+});
+credits.set("/store-preview/guides/indesign/designcraft-sun-clip.mp4", {
+  prefix: "Print: Katsushika Hokusai, South Wind, Clear Sky, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1930.189",
+  suffix: ", CC0 (1930.189). Cropped. We added the red sun.",
+});
+credits.set(
+  "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4",
+  {
+    prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+    maker: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1915.723",
+    suffix: ", CC0 (1915.723).",
+  },
+);
 
 export const pictureCredit = (src: string) => credits.get(src);

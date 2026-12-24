@@ -1,3 +1,4 @@
+import { clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,14 +38,16 @@ export const designcraft: AppGuide = {
     ],
   },
   slides: [
-    {
-      src: "/store-preview/guides/designcraft/coastal-light.png",
-      width: 1440,
-      height: 900,
-      alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
+    clipSlide({
+      src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4?v=6ef99ecf91",
+      poster:
+        "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp?v=7a93ccd7be",
+      width: 1280,
+      height: 800,
+      alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
       caption:
-        "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
-    },
+        "Drag the painting across the page in DesignCraft 0.22.0 on the web, and the text moves around it.",
+    }),
   ],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",

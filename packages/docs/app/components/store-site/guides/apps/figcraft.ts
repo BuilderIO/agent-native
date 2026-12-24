@@ -1,3 +1,4 @@
+import { clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -32,18 +33,16 @@ export const figcraft: AppGuide = {
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [
-    {
-      src: "/store-preview/guides/figma-alternatives/mountain-weather-figcraft.webp",
-      width: 2880,
-      height: 1800,
-      alt: "FigCraft with a poster, a programme cover and a ticket on the canvas, all showing Hokusai's print of Mount Fuji. The poster is selected, with layers on the left and its size and colors on the right.",
+    clipSlide({
+      src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=5ac47b5c8b",
+      poster:
+        "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=ff5a0aab64",
+      width: 1280,
+      height: 800,
+      alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer pulls a corner of the painting until it sits behind the headline, then pulls it back.",
       caption:
-        "FigCraft in the browser with a poster selected. This is our own build with nine mods in it and Classic tools switched off, not an untouched download.",
-      credit: {
-        text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
-    },
+        "Pull one corner in FigCraft, and the painting grows until it sits behind the headline.",
+    }),
   ],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",

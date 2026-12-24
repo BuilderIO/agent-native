@@ -129,6 +129,8 @@ export type GuideSlide = {
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
+  /** Plays in place of the picture. `src` is then its poster. */
+  clip?: StudyClip;
 };
 
 /** How each app did with the same test files. */
