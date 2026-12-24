@@ -231,7 +231,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             </ModGallery>
           )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+            <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
               {t(`store.modGuides.${detail.id}.task`, {
                 defaultValue: detail.task,
               })}
@@ -281,7 +281,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
         </>
       ) : (
         <>
-          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight">
+          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
             {copy.summary(mod.id)}
           </h2>
           <ModComparison key={mod.id} detail={detail} name={name} app={app} />

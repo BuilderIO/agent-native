@@ -181,11 +181,13 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
     expect(rows).toHaveLength(67);
-    // oracle-change: Two Excel apps have a speed grade, too few to show the field.
-    expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
+    // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
+    const { ranked } = rankApps(benchmarkRows().map(guideScore));
+    const timed = ranked.filter(({ performance }) => performance !== null);
+    expect(timed).not.toHaveLength(0);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(0);
+    ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );

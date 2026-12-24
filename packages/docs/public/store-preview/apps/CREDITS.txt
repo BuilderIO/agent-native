@@ -32,8 +32,20 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   Artwork by the VectorCraft contributors, MIT OR Apache-2.0.
   https://github.com/storytold/vectorcraft
 
-Clips on the DeckCraft and PdfCraft app pages, recorded by us on Dec 24, 2026. Each poster is the clip's first frame.
+Clip on the DeckCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/deckcraft-clip.mp4, deckcraft-clip.webp
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630359/
+  Photo: Point Arena Lighthouse in California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2013632217/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
+Clip on the PdfCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/

@@ -1,4 +1,5 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+import { Fragment } from "react";
 
 import { pictureCredit, picturePrefix } from "./guides/picture-credits";
 
@@ -19,6 +20,15 @@ export function ClipCredit({
   );
 }
 
+function SourceLink({ maker, href }: { maker: string; href?: string }) {
+  if (!href) return maker;
+  return (
+    <a href={href} className="underline! underline-offset-4">
+      {maker}
+    </a>
+  );
+}
+
 export function PictureCredit({ src }: { src: string }) {
   const locale = useOptionalLocale()?.locale;
   const t = useT();
@@ -35,14 +45,15 @@ export function PictureCredit({ src }: { src: string }) {
       {translated && t("templateLanding.assets.imageCredits") + " · "}
       <bdi>
         {!translated && credit.prefix}
-        {credit.href ? (
-          <a href={credit.href} className="underline! underline-offset-4">
-            {credit.maker}
-          </a>
-        ) : (
-          credit.maker
-        )}
+        <SourceLink {...credit} />
         {!credit.suffixKey && credit.suffix}
+        {credit.more?.map((source) => (
+          <Fragment key={source.maker}>
+            {source.prefix}
+            <SourceLink {...source} />
+            {source.suffix}
+          </Fragment>
+        ))}
       </bdi>
       {credit.suffixKey && t(credit.suffixKey)}
     </span>
