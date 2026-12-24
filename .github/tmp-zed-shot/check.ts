@@ -111,7 +111,7 @@ const ui = (name: string, ...lines: string[]) => {
   const r = spawnSync(
     join(tmp, "ui"),
     [String(app.pid), app.launch[0]!, file],
-    { encoding: "utf8", env: { ...process.env }, timeout: 300_000 },
+    { encoding: "utf8", env: { ...process.env }, timeout: 600_000 },
   );
   console.log(`== ${name}\n` + r.stdout + r.stderr);
   assert.equal(r.status, 0, name);

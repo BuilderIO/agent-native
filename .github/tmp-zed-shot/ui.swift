@@ -53,7 +53,31 @@ func mouse(_ type: CGEventType, _ p: CGPoint) {
 }
 var at = CGPoint(x: 600, y: 400)
 func ease(_ t: Double) -> Double { t * t * (3 - 2 * t) }
+// While filming, everything happens 4 times slower: one step for each picture of the finished clip.
+let slow = 4.0, step = slow / 30
+var began: Double? = nil
+func now() -> Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
+func tick() {
+    guard let began else { return }
+    let next = began + (((now() - began) / step).rounded(.down) + 1) * step
+    while now() < next { spin(0.004) }
+}
+// Speeds up in the first tenth, slows down in the last tenth, and stays even in between.
+func even(_ t: Double) -> Double {
+    let r = 0.1, v = 1 / (1 - r)
+    return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2)
+}
 func glide(_ to: CGPoint, _ seconds: Double, _ type: CGEventType = .mouseMoved) {
+    if began != nil {
+        let from = at, steps = max(1, Int((seconds * 30).rounded()))
+        for i in 1...steps {
+            tick()
+            let k = type == .leftMouseDragged ? even(Double(i) / Double(steps)) : ease(Double(i) / Double(steps))
+            at = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
+            mouse(type, at)
+        }
+        return
+    }
     let from = at, start = Date()
     while true {
         let t = min(1, Date().timeIntervalSince(start) / max(seconds, 0.001)), k = ease(t)
@@ -112,7 +136,12 @@ final class Film: NSObject, SCStreamOutput {
         }
         CVPixelBufferUnlockBaseAddress(to, [])
         CVPixelBufferUnlockBaseAddress(from, .readOnly)
-        frames.append((sample.presentationTimeStamp, to))
+        // One picture for each step is enough: the last one before the next step begins.
+        let time = sample.presentationTimeStamp
+        if let began, let last = frames.last, ((last.0.seconds - began) / step).rounded(.down) == ((time.seconds - began) / step).rounded(.down) {
+            frames.removeLast()
+        }
+        frames.append((time, to))
     }
     func start(_ to: String) async throws {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
@@ -131,12 +160,14 @@ final class Film: NSObject, SCStreamOutput {
         try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
         try await stream.startCapture()
         for _ in 0..<200 where queue.sync(execute: { frames.isEmpty }) { try await Task.sleep(nanoseconds: 25_000_000) }
+        queue.sync { began = frames.first?.0.seconds }
     }
     func stop() async throws {
         end = CMClockGetTime(CMClockGetHostTimeClock())
         try await stream.stopCapture()
         queue.sync {}
-        guard let first = frames.first else { fail("no frames") }
+        guard let first = frames.first, let start = began else { fail("no frames") }
+        began = nil
         try? FileManager.default.removeItem(atPath: path)
         let writer = try AVAssetWriter(outputURL: URL(fileURLWithPath: path), fileType: .mp4)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
@@ -146,12 +177,13 @@ final class Film: NSObject, SCStreamOutput {
         let pixels = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
         writer.add(input)
         guard writer.startWriting() else { fail("no encoder") }
-        writer.startSession(atSourceTime: first.0)
-        for (time, buffer) in frames {
+        writer.startSession(atSourceTime: .zero)
+        for (seen, buffer) in frames {
+            let time = CMTime(value: CMTimeValue(max(0, ((seen.seconds - start) / step).rounded(.down))), timescale: 30)
             while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 5_000_000) }
             guard pixels.append(buffer, withPresentationTime: time) else { fail("frame refused") }
         }
-        writer.endSession(atSourceTime: end)
+        writer.endSession(atSourceTime: CMTime(value: CMTimeValue(((end.seconds - start) / step).rounded(.down)), timescale: 30))
         input.markAsFinished()
         await writer.finishWriting()
         guard writer.status == .completed else { fail("clip not written") }
@@ -181,7 +213,7 @@ for line in script.split(separator: "\n").map(String.init) {
     case "windows":
         print("screen", NSScreen.main?.frame ?? .zero, NSScreen.main?.backingScaleFactor ?? 0)
         for x in list() where frame(x).width > 60 { print(x[kCGWindowOwnerName as String] ?? "", x[kCGWindowLayer as String] ?? "", frame(x)) }
-    case "wait": spin(Double(rest)! / 1000)
+    case "wait": spin(Double(rest)! / 1000 * (began == nil ? 1 : slow))
     case "key":
         var flags: CGEventFlags = []
         if p.contains("cmd") { flags.insert(.maskCommand) }
@@ -199,7 +231,7 @@ for line in script.split(separator: "\n").map(String.init) {
     case "click":
         glide(point(p[0], p[1]), 0.35); spin(0.1); calm()
         mouse(.leftMouseDown, at); spin(0.06); mouse(.leftMouseUp, at)
-    case "tap": calm(); mouse(.leftMouseDown, at); spin(0.06); mouse(.leftMouseUp, at)
+    case "tap": calm(); tick(); mouse(.leftMouseDown, at); spin(0.06); tick(); mouse(.leftMouseUp, at)
     case "down": calm(); mouse(.leftMouseDown, at); spin(0.05)
     case "drag": glide(point(p[0], p[1]), Double(p[2])! / 1000, .leftMouseDragged)
     case "up": mouse(.leftMouseUp, at)
