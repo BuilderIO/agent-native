@@ -221,6 +221,8 @@ it("counts missing recording and backup features against each alternative", () =
   // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
     { app: "Immich", supported: 5, missing: 2 },
+    // oracle-change: Ente Photos is the page’s new second alternative.
+    { app: "Ente Photos", supported: 9, missing: 0 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;

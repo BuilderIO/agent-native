@@ -144,6 +144,18 @@ nextcloud.png
 GPL-2.0-or-later, resized. Identifies Nextcloud in our comparison.
 https://github.com/nextcloud/desktop/blob/a101630b0672497c97dd21c8ae4b88f50f4687e8/theme/colored/AppIcon.icon/Assets/Nextcloud-logo-white.svg
 
+emdash.png
+Apache-2.0, resized. Identifies Emdash in our comparison.
+apps/emdash-desktop/src/assets/images/emdash/emdash.icns
+
+ente.png
+AGPL-3.0, resized. Identifies Ente Photos in our comparison.
+https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/desktop/build/icon.png
+
+iterm2.png
+GPL v2 or later, effectively GPL v3 (repo COPYING at 156c65f7cf6bbf9cda886673313d3c14214c5777), resized. Identifies iTerm2 in our comparison.
+images/AppIcon.png
+
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
 trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:

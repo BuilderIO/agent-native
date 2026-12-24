@@ -28,11 +28,6 @@ export const warp: OriginalGuide = {
     "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
   choices: [
     [
-      "iTerm2",
-      "https://iterm2.com/",
-      "for a long-established Mac terminal with settings you can click through",
-    ],
-    [
       "kitty",
       "https://sw.kovidgoyal.net/kitty/",
       "for people who live in the terminal on Mac or Linux",

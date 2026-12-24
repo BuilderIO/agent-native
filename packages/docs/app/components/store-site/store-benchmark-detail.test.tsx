@@ -271,11 +271,16 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
 });
 
 // oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.
-it("compares only Conductor and T3 Code in the Conductor guide", async () => {
+// oracle-change: Emdash is the guide’s new second alternative.
+it("compares Conductor, T3 Code and Emdash in the Conductor guide", async () => {
   const { html, page } = await renderGuide("conductor");
   expect(html).not.toContain("opencode-vs-t3-code");
   expect(html).not.toContain("OpenCode vs. T3 Code");
-  expect(page.fieldwork?.grid?.apps).toEqual(["Conductor", "T3 Code"]);
+  expect(page.fieldwork?.grid?.apps).toEqual([
+    "Conductor",
+    "T3 Code",
+    "Emdash",
+  ]);
 });
 
 it("permanently redirects the former overall report to the rankings", () => {

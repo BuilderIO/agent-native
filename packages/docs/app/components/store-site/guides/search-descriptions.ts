@@ -28,7 +28,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "claude-code":
     "OpenCode suits people who switch between AI models or want to start without paying. Keep Claude Code if Claude is the model you want anyway.",
   conductor:
-    "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
+    "T3 Code suits Windows, Linux, Android and several repositories. Emdash suits automatic separate copies, free. Keep Conductor for its cloud.",
   cursor:
     "Zed suits Claude Code or Codex users who want a free editor. VS Code (OSS) gets its extensions from Open VSX. Keep Cursor if you’d miss Tab autocomplete.",
   datagrip:
@@ -54,7 +54,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-docs":
     "LibreOffice Writer suits solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing online. Keep Google Docs if your team writes together daily.",
   "google-photos":
-    "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
+    "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
     "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
   illustrator:
@@ -111,6 +111,6 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "MarkText suits Typora users who want open source. Zettlr suits theses and writing with sources. Stay with Typora if you already own and like it.",
   "vs-code":
     "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
-  warp: "Ghostty suits people who want a quiet terminal with no account. Keep Warp if you work on Windows, use its command blocks or want AI close by.",
+  warp: "Ghostty suits a quiet terminal with no account. iTerm2 suits Mac users who want clickable settings and suggestions. Keep Warp for blocks and shared links.",
   word: "LibreOffice Writer suits solo documents; WordCraft and ONLYOFFICE feel familiar. Keep Word if people edit together daily, need macros or exact page breaks.",
 };
