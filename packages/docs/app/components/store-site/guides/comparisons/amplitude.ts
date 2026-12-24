@@ -7,6 +7,28 @@ export const amplitude: GuideData = {
     apps: ["Amplitude", "PostHog", "Umami"],
     rows: [
       {
+        id: "event-charts",
+        name: "Chart what people do",
+        values: ["verified", "verified", "verified"],
+        note: "Amplitude and PostHog chart how often an event happens over time and break it down by a property. Umami charts recorded events on the Events page and breaks custom properties down by value. Amplitude's free plan saves up to ten charts.",
+        sources: [
+          "https://amplitude.com/docs/analytics/charts/find-the-right-chart",
+          "https://posthog.com/docs/product-analytics/trends/overview",
+          "https://docs.umami.is/docs/track-events",
+        ],
+      },
+      {
+        id: "dashboards",
+        name: "Dashboards",
+        values: ["verified", "verified", "verified"],
+        note: "Amplitude and PostHog keep several charts together on one page you can share with teammates. In Amplitude, public links for people without an account need a Startups, Growth or Enterprise plan. Umami boards keep several widgets together on one page and can be shared with the team or by public link.",
+        sources: [
+          "https://amplitude.com/docs/analytics/share-dashboards",
+          "https://posthog.com/docs/product-analytics/dashboards",
+          "https://docs.umami.is/docs/using-boards",
+        ],
+      },
+      {
         id: "conversion-funnels",
         name: "Conversion funnels",
         values: ["verified", "verified", "verified"],

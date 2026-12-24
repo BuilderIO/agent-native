@@ -74,6 +74,17 @@ export const illustrator: GuideData = {
         ],
       },
       {
+        id: "export-artwork",
+        name: "Export for web and print",
+        values: ["unknown", "verified", "verified"],
+        note: "VectorCraft and SVG-Edit save artwork as SVG, PNG and PDF. SVG-Edit’s PDF is a flat picture. We haven’t confirmed PNG export in Adobe Illustrator.",
+        sources: [
+          "",
+          "https://github.com/storytold/vectorcraft/blob/v0.25.3/README.md?plain=1#L163-L164",
+          "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js#L63-L64",
+        ],
+      },
+      {
         id: "turn-a-picture-into-vector-shapes",
         name: "Turn a picture into vector shapes",
         values: ["verified", "verified", "missing"],

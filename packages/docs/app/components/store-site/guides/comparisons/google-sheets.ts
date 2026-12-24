@@ -22,6 +22,17 @@ export const googleSheets: GuideData = {
         ],
       },
       {
+        id: "format-cells",
+        name: "Format numbers and cells",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Sheets and GridCraft format numbers, dates and currencies, and set cell colors and borders. We haven’t confirmed this in Univer Sheets.",
+        sources: [
+          "https://support.google.com/docs/answer/46973?hl=en",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md?plain=1#L296-L313",
+          "",
+        ],
+      },
+      {
         id: "sorting-and-filtering",
         name: "Sorting and filtering",
         values: ["verified", "verified", "verified"],
@@ -75,6 +86,17 @@ export const googleSheets: GuideData = {
           "https://support.google.com/drive/answer/2494822?hl=en",
           `${GRIDCRAFT}gaps.md`,
           PRICES,
+        ],
+      },
+      {
+        id: "print-sheet",
+        name: "Print a sheet",
+        values: ["unknown", "verified", "partial"],
+        note: "GridCraft lets you choose the print area, orientation and scaling. Univer Sheets has printing only in its paid version. In Google Sheets, you can choose the area and orientation. We haven’t confirmed scaling there.",
+        sources: [
+          "",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://univer.ai/pricing/",
         ],
       },
       {
@@ -135,7 +157,7 @@ export const googleSheets: GuideData = {
     ],
   },
   gridIntro:
-    "The everyday tools are in all three. What sets Google Sheets apart is mostly working with other people.",
+    "Formulas, sorting, filtering and cell comments are in all three. What sets Google Sheets apart is mostly working with other people.",
   feedback: [
     {
       name: "Google Sheets",

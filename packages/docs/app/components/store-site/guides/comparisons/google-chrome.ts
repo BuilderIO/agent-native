@@ -44,6 +44,17 @@ export const googleChrome: GuideData = {
         note: "",
       },
       {
+        id: "tab-groups",
+        name: "Tab groups",
+        values: ["verified", "verified", "verified"],
+        note: "Chrome and Brave call them tab groups. Zen calls them folders and pins the tabs you put in them.",
+        sources: [
+          "https://github.com/chromium/chromium/blob/main/chrome/browser/ui/views/tabs/tab_group_header.cc",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/folders/ZenFolders.mjs#L455-L478",
+        ],
+      },
+      {
         id: "ads-blocked-from-the-start",
         name: "Ads blocked from the start",
         values: ["partial", "verified", "verified"],
