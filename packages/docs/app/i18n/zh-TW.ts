@@ -4112,6 +4112,10 @@ const messages = {
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免費且開源",
   },
+  speed: {
+    separateTests:
+      "我們測試了 {{shared}} 兩次。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+  },
   grades: {
     app: "應用程式",
     tableLabel: "各應用程式的評分",

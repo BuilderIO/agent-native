@@ -4321,6 +4321,10 @@ const jaJP = {
     source: "Agent-Native Desktop は{{link}}です。",
     sourceLink: "無料のオープンソース",
   },
+  speed: {
+    separateTests:
+      "{{shared}}を2回テストしました。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+  },
   grades: {
     app: "アプリ",
     tableLabel: "アプリごとのグレード",

@@ -63,6 +63,7 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -182,7 +183,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -470,6 +480,15 @@ export function buildAlternativesPages(
                   ];
                 }),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,

@@ -4373,6 +4373,10 @@ const esES = {
     source: "Agent-Native Desktop es {{link}}.",
     sourceLink: "gratuito y de código abierto",
   },
+  speed: {
+    separateTests:
+      "Probamos {{shared}} dos veces. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Notas de cada app",

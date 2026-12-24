@@ -184,6 +184,7 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     null,
     null,
   ]);
+
   // Two valid runs of one task aren’t enough, so only two tasks are left.
   const short = {
     ...trial,
@@ -195,6 +196,36 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     })),
   };
   expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
+});
+it("scores a test with a new app apart, and pools one without", () => {
+  const run = (app: string, ...times: number[]) => ({
+    app,
+    tasks: times.map((s, i) => ({
+      task: "Task " + i,
+      ms: [s * 1000, s * 1000, s * 1000],
+    })),
+  });
+  const first = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    graded: true,
+    runs: [run("A", 1, 1, 1), run("B", 2, 2, 2)],
+  };
+  const second = {
+    ...first,
+    runs: [run("A", 2, 2, 2), run("B", 1, 1, 1), run("C", 1, 1, 1)],
+  };
+  // oracle-change: A graded test with an app the main test lacks is scored apart, so the first test keeps A’s and B’s grades. As the main test it pools the smaller test instead, so the grades follow it.
+  expect(speedRatios(["A", "B"], first, [second])).toEqual([
+    1,
+    expect.closeTo(2 / 1.1, 10),
+  ]);
+  expect(speedRatios(["A", "B"], second, [first])).toEqual([
+    expect.closeTo(2 / 1.1, 10),
+    1,
+  ]);
 });
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {

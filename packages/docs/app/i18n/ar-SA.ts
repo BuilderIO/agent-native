@@ -4267,6 +4267,10 @@ const arSA = {
     source: "Agent-Native Desktop {{link}}.",
     sourceLink: "مجاني ومفتوح المصدر",
   },
+  speed: {
+    separateTests:
+      "اختبرنا {{shared}} مرتين. تأتي درجته من الاختبار مع {{other}}، بينما تأتي درجة {{extra}} من اختبار منفصل مقابل {{shared}}.",
+  },
   grades: {
     app: "التطبيق",
     tableLabel: "درجات كل تطبيق",

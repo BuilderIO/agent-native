@@ -4251,6 +4251,10 @@ const hiIN = {
     source: "Agent-Native Desktop {{link}} है।",
     sourceLink: "मुफ़्त और ओपन सोर्स",
   },
+  speed: {
+    separateTests:
+      "हमने {{shared}} का दो बार परीक्षण किया। इसका ग्रेड {{other}} के साथ हुए परीक्षण से आता है। {{extra}} का ग्रेड {{shared}} के विरुद्ध एक अलग परीक्षण से आता है।",
+  },
   grades: {
     app: "ऐप",
     tableLabel: "प्रत्येक ऐप के ग्रेड",

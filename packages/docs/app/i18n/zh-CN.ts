@@ -4094,6 +4094,10 @@ const zhCN = {
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免费且开源",
   },
+  speed: {
+    separateTests:
+      "我们对 {{shared}} 测试了两次。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+  },
   grades: {
     app: "应用",
     tableLabel: "各应用评分",

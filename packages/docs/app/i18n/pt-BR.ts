@@ -4357,6 +4357,10 @@ const ptBR = {
     source: "O Agent-Native Desktop é {{link}}.",
     sourceLink: "gratuito e de código aberto",
   },
+  speed: {
+    separateTests:
+      "Testamos {{shared}} duas vezes. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Notas de cada app",
