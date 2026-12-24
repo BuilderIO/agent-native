@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
@@ -70,7 +70,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
   }
 });
 
-it("shows Hands-on as plain text for a tested app without a link", () => {
+it("shows Hands-on as plain text for a tested app without a link", async () => {
   const grid: FeatureGrid = {
     apps: ["Photoshop", "PhotoCraft", "Compositor"],
     rows: [
@@ -84,11 +84,13 @@ it("shows Hands-on as plain text for a tested app without a link", () => {
       },
     ],
   };
-  const render = (initialLocale: string) =>
-    renderToStaticMarkup(
+  const render = async (initialLocale: "en-US" | "de-DE") => {
+    const messages = await loadDocsMessages(initialLocale);
+    return renderToStaticMarkup(
       <AgentNativeI18nProvider
         catalog={docsI18nCatalog}
         initialLocale={initialLocale}
+        initialMessages={messages}
       >
         <MemoryRouter>
           <FeatureReport
@@ -100,27 +102,33 @@ it("shows Hands-on as plain text for a tested app without a link", () => {
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
-  const notesRow = (html: string) =>
-    html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
-  const english = render("en-US");
+  };
+  // The static markup renders the opened row's content; assert inside that row only.
+  const notesRow = (html: string) => {
+    const row =
+      html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
+    expect(row).not.toBe("");
+    return row;
+  };
+  const englishRow = notesRow(await render("en-US"));
   // A tested app with a link keeps its link.
-  expect(english).toMatch(
+  expect(englishRow).toMatch(
     /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
   );
   // A tested app without a link shows plain Hands-on text, not a link.
-  expect(english).toContain("PhotoCraft · Hands-on");
-  expect(english).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(englishRow).toContain("PhotoCraft · Hands-on");
+  expect(englishRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
   // An untested app without a link shows nothing.
-  expect(notesRow(english)).not.toContain("Compositor ·");
+  expect(englishRow).not.toContain("Compositor ·");
   // The opened row still carries its note.
-  expect(english).toContain("A row note.");
-  const german = render("de-DE");
-  expect(german).toMatch(
+  expect(englishRow).toContain("A row note.");
+  const germanRow = notesRow(await render("de-DE"));
+  expect(germanRow).toMatch(
     /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
   );
-  expect(german).toContain("PhotoCraft · Selbst getestet");
-  expect(german).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
-  expect(notesRow(german)).not.toContain("Compositor ·");
+  expect(germanRow).toContain("PhotoCraft · Selbst getestet");
+  expect(germanRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(germanRow).not.toContain("Compositor ·");
 });
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
