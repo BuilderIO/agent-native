@@ -2,7 +2,7 @@ name: Temporary public install, use and removal, one page command per Mac
 
 on:
   push:
-    branches: [steve8708/tmp-install-each-3]
+    branches: [steve8708/tmp-install-each-4]
 
 permissions:
   contents: read
@@ -12,12 +12,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  live:
+  canvas:
     if: >-
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-install-each-3'
+      github.ref == 'refs/heads/steve8708/tmp-install-each-4'
     uses: ./.github/workflows/tmp-install-one.yml
     with:
-      mod: vscode-live-component
+      mod: vscode-canvas
