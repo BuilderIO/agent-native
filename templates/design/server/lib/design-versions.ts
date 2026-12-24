@@ -1972,9 +1972,17 @@ export async function previewRestoreDesignVersion(args: {
   if (!design) throw new Error(`Design not found: ${args.designId}`);
   // Per-frame layout is canvas state, and added or removed frames are already listed.
   const splitLayout = (serialized: string) => {
-    const { canvasFrames, screenMetadata, ...rest } = JSON.parse(
-      parseDesignData(args.designId, serialized),
-    );
+    // The rest of the discards are bookkeeping the user never set.
+    const {
+      canvasFrames,
+      screenMetadata,
+      visualEditBoard,
+      tweakSourceBaseline,
+      tweakSelectionsRevision,
+      boardFileId,
+      boardFileMigrationId,
+      ...rest
+    } = JSON.parse(parseDesignData(args.designId, serialized));
     return {
       layout: stableStringify(
         [...kept].map((id) =>

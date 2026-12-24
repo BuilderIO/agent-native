@@ -114,6 +114,8 @@ it("reports a moved frame as a canvas change, not a settings change", async () =
           canvasFrames: Object.fromEntries(
             files.map((file) => [file.id, { x: 40, y: 0 }]),
           ),
+          visualEditBoard: true,
+          tweakSourceBaseline: { accent: "#fff" },
         }),
       })
       .where(eq(schema.designs.id, "design-moved"));
