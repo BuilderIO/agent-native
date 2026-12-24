@@ -4170,6 +4170,7 @@ const arSA = {
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
     credits: "الاعتمادات",
+    relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
     title: "تطبيقاتك يجب أن {{word}} معك.",

@@ -142,6 +142,13 @@ function filesAnchor({ slug }: RankingRows[number]) {
   return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
+const deadOnTranslatedPages = new Set([
+  "matrix",
+  "performance",
+  "development",
+  "extension-catalog",
+  "file-compatibility",
+]);
 const cell =
   "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain =
@@ -160,6 +167,7 @@ export function GradeTable({
   const english = locale === "en-US";
   const textCopy: GradeTextCopy = {
     notGraded: t("status.notGraded"),
+    notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
     inTest: t("grades.waitingForFileGrade"),
@@ -418,6 +426,10 @@ function Row({
                 >
                   {text}
                 </span>
+              ) : !english &&
+                !item.performanceHref &&
+                deadOnTranslatedPages.has(href) ? (
+                <span className={cell}>{grade}</span>
               ) : (
                 <a
                   href={item.performanceHref ?? "#" + href}
@@ -431,25 +443,27 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target, grade]) => (
-        <td key={target} className={"p-0" + above + line}>
-          {text && (
-            <a
-              href={target}
-              className={
-                cell +
-                " " +
-                (grade
-                  ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
-                    gradeColors[grade]
-                  : plain)
-              }
-            >
-              {text}
-            </a>
-          )}
-        </td>
-      ))}
+      {extras.map(([text, target, grade]) => {
+        const cls =
+          cell +
+          " " +
+          (grade
+            ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+              gradeColors[grade]
+            : plain);
+        return (
+          <td key={target} className={"p-0" + above + line}>
+            {text &&
+              (!english && target === "#customization" ? (
+                <span className={cls}>{text}</span>
+              ) : (
+                <a href={target} className={cls}>
+                  {text}
+                </a>
+              ))}
+          </td>
+        );
+      })}
     </tr>
   );
 }

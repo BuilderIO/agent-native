@@ -4288,6 +4288,7 @@ const deDE = {
     sourcesAndGrading: "Quellen und Bewertung",
     license: "Lizenz",
     credits: "Credits",
+    relatedLinks: "Verwandte Links",
   },
   desktopHome: {
     title: "Deine Apps sollten sich dir {{word}}.",

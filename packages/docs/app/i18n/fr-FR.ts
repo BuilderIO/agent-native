@@ -4309,6 +4309,7 @@ const frFR = {
     sourcesAndGrading: "Sources et notation",
     license: "Licence",
     credits: "Crédits",
+    relatedLinks: "Liens connexes",
   },
   desktopHome: {
     title: "Vos applis devraient s’{{word}} à vous.",

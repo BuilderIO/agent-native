@@ -868,6 +868,7 @@ export const missingFileNote =
 /** Localized wording for grade cells. Omitted, every string stays English. */
 export type GradeTextCopy = {
   notGraded: string;
+  notYetGraded?: string;
   discontinued: string;
   doesNotApply: string;
   inTest: string;
@@ -902,7 +903,7 @@ export function gradeText(
         ? (copy?.doesNotApply ?? doesNotApply)
         : testing
           ? (copy?.inTest ?? inTest)
-          : (counted ?? copy?.notGraded ?? notGraded)
+          : (counted ?? copy?.notYetGraded ?? notGraded)
     : letterGrade(value) +
         " · " +
         (standard

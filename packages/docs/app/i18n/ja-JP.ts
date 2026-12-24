@@ -4226,6 +4226,7 @@ const jaJP = {
     sourcesAndGrading: "出典と評価方法",
     license: "ライセンス",
     credits: "クレジット",
+    relatedLinks: "関連リンク",
   },
   desktopHome: {
     title: "アプリは、あなたに{{word}}べきだ。",

@@ -4008,6 +4008,7 @@ const zhCN = {
     sourcesAndGrading: "来源与评分依据",
     license: "许可证",
     credits: "致谢",
+    relatedLinks: "相关链接",
   },
   desktopHome: {
     title: "你的应用应当{{word}}你。",

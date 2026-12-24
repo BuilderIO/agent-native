@@ -4263,6 +4263,7 @@ const ptBR = {
     sourcesAndGrading: "Fontes e avaliação",
     license: "Licença",
     credits: "Créditos",
+    relatedLinks: "Links relacionados",
   },
   desktopHome: {
     title: "Seus apps deveriam se {{word}} a você.",

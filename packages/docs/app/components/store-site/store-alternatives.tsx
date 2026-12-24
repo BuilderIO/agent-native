@@ -1434,22 +1434,34 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         )}
       </div>
       {scores.length > 0 && <GradeTable products={products} />}
-      {scores.length > 0 && (
+      {(english || scores.length > 0) && (
         <SectionNav
           apps={[...options, graded]}
-          sections={{
-            interface: true,
-            matrix: english,
-            [files ?? "file-compatibility"]: Boolean(files),
-            performance: desktopEditors || hasPrimary || Boolean(extra),
-            prices: Boolean(scoreGrid),
-            development:
-              english && Boolean(scoreGrid) && named.some(development),
-            customization: english && Boolean(scoreGrid),
-            "editor-mods": english && modApps.length > 0,
-            recommendation: Boolean(verdict),
-            questions: english,
-          }}
+          sections={
+            english
+              ? {
+                  interface: true,
+                  matrix: true,
+                  [files ?? "file-compatibility"]: Boolean(files),
+                  performance: desktopEditors || hasPrimary || Boolean(extra),
+                  prices: true,
+                  development: Boolean(scoreGrid) && named.some(development),
+                  customization: true,
+                  "editor-mods": modApps.length > 0,
+                }
+              : {
+                  interface: true,
+                  matrix: false,
+                  [files ?? "file-compatibility"]: Boolean(files),
+                  performance: false,
+                  prices: Boolean(scoreGrid),
+                  development: false,
+                  customization: false,
+                  "editor-mods": false,
+                  recommendation: Boolean(verdict),
+                  questions: false,
+                }
+          }
         />
       )}
       <AppSections
@@ -1788,7 +1800,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <IconArrowUpRight size={16} aria-hidden />
         </a>
       )}
-      {verdict && <Recommendation heading={article.verdict} text={verdict} />}
+      {verdict && (
+        <Recommendation
+          heading={english ? article.verdict : t("section.recommendation")}
+          text={verdict}
+        />
+      )}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {!decision && page.choice && primary && first && (
         <>
@@ -1813,7 +1830,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {scores.length > 0 && (
         <HowWeGrade>
-          <nav aria-label={article.related} className={researchLinks}>
+          <nav
+            aria-label={english ? article.related : t("nav.relatedLinks")}
+            className={researchLinks}
+          >
             {page.fieldwork && (
               <MeasurementsDownload
                 slug={guide.slug}

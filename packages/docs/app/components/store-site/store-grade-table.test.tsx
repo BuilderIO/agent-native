@@ -1516,6 +1516,11 @@ it("shows localized grade labels with the original first", async () => {
   expect(table!.textContent).toContain("Fonctionnalités");
   expect(table!.textContent).toContain("Personnalisation");
   expect(table!.textContent).not.toContain("Overall");
+  // Sections that stay English-only must not be linked from translated pages.
+  expect(view.container.innerHTML).not.toContain('href="#matrix"');
+  expect(view.container.innerHTML).not.toContain('href="#performance"');
+  expect(view.container.innerHTML).not.toContain('href="#development"');
+  expect(view.container.innerHTML).not.toContain('href="#customization"');
   const rows = table!.querySelectorAll("tbody tr");
   expect(rows[0]?.textContent).toContain("Lightroom");
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");

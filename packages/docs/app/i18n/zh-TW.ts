@@ -4024,6 +4024,7 @@ const messages = {
     sourcesAndGrading: "來源與評分方式",
     license: "授權",
     credits: "致謝",
+    relatedLinks: "相關連結",
   },
   desktopHome: {
     title: "你的應用程式應該{{word}}你。",

@@ -4207,6 +4207,7 @@ const enUS = {
     sourcesAndGrading: "Sources and grading",
     license: "License",
     credits: "Credits",
+    relatedLinks: "Related links",
   },
   desktopHome: {
     title: "Your apps should {{word}} to you.",

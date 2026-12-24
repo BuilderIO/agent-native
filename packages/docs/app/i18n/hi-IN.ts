@@ -4154,6 +4154,7 @@ const hiIN = {
     sourcesAndGrading: "स्रोत और ग्रेडिंग",
     license: "लाइसेंस",
     credits: "श्रेय",
+    relatedLinks: "संबंधित लिंक",
   },
   desktopHome: {
     title: "आपके ऐप आपके हिसाब से {{word}} चाहिए।",

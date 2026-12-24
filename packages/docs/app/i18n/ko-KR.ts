@@ -4185,6 +4185,7 @@ const koKR = {
     sourcesAndGrading: "출처 및 등급 산정",
     license: "라이선스",
     credits: "크레딧",
+    relatedLinks: "관련 링크",
   },
   desktopHome: {
     title: "앱이 나에게 {{word}}야 합니다.",

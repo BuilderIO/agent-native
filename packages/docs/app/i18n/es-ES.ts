@@ -4281,6 +4281,7 @@ const esES = {
     sourcesAndGrading: "Fuentes y notas",
     license: "Licencia",
     credits: "Créditos",
+    relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
     title: "Tus apps deberían {{word}} a ti.",
