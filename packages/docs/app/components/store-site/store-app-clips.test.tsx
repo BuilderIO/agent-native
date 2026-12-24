@@ -2,7 +2,7 @@
 
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import { pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
@@ -11,13 +11,15 @@ import { apps, appScreenshots, featuredApps } from "./store-content";
 import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 
-const { appClip } = vi.hoisted(() => ({
+const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<() => AppClip | undefined>(),
+  page: { locale: "en-US" },
 }));
 vi.mock("./store-app-clips", () => ({ appClip }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
-  useLocale: () => ({ locale: "en-US" }),
+  useLocale: () => ({ locale: page.locale }),
+  useOptionalLocale: () => ({ locale: page.locale }),
   useT: () => (key: string) => key,
 }));
 
@@ -102,6 +104,33 @@ it("shows the credit for each app clip’s sample under the pictures", async () 
     expect([app.id, link?.getAttribute("href")]).toEqual([app.id, credit.href]);
     cleanup();
   }
+});
+
+it("keeps the whole PhotoCraft sample credit on German pages", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const app = apps.find(({ id }) => id === "photocraft");
+  if (!app) throw new Error("PhotoCraft is missing from the Store apps");
+  page.locale = "de-DE";
+  onTestFinished(() => {
+    page.locale = "en-US";
+  });
+  appClip.mockReturnValue(real.appClip(app));
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  for (const part of [
+    "Katsushika Hokusai",
+    "Under the Wave off Kanagawa",
+    "Public domain",
+    "Metropolitan Museum of Art",
+    "Wikimedia Commons",
+  ])
+    expect([part, container.textContent.includes(part)]).toEqual([part, true]);
 });
 
 it("keeps the pictures of an app without a clip", () => {

@@ -23,7 +23,7 @@ export function PictureCredit({ src }: { src: string }) {
       {locale &&
       locale !== "en-US" &&
       (credit.prefix === picturePrefix ||
-        src.startsWith("/store-preview/apps/"))
+        (src.startsWith("/store-preview/apps/") && !src.endsWith(".mp4")))
         ? t("templateLanding.assets.imageCredits") + " · "
         : credit.prefix}
       {credit.href ? (
