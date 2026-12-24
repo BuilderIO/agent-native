@@ -494,8 +494,8 @@
         "name": "Fundidos de entrada y salida y fundidos cruzados"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "Igualar la sonoridad entre grabaciones"
+        "english": "Match loudness or peak level across clips",
+        "name": "Igualar la sonoridad o el nivel de pico entre clips"
       }
     },
     "autocad": {
@@ -5488,8 +5488,8 @@
         "name": "Fondus progressifs et fondus enchaînés"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "Aligner le niveau sonore des enregistrements"
+        "english": "Match loudness or peak level across clips",
+        "name": "Égaliser le niveau sonore perçu ou le niveau de crête entre clips"
       }
     },
     "autocad": {
@@ -10542,8 +10542,8 @@
         "name": "Fades und Überblendungen"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "Aufnahmen lautheitlich angleichen"
+        "english": "Match loudness or peak level across clips",
+        "name": "Lautheit oder Spitzenpegel angleichen"
       }
     },
     "autocad": {
@@ -15592,8 +15592,8 @@
         "name": "Fade e crossfade"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "Igualar a loudness entre gravações"
+        "english": "Match loudness or peak level across clips",
+        "name": "Igualar loudness ou nível de pico entre clipes"
       }
     },
     "autocad": {
@@ -20582,8 +20582,8 @@
         "name": "淡入淡出和交叉淡化"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "使各录音响度一致"
+        "english": "Match loudness or peak level across clips",
+        "name": "匹配各片段响度或峰值电平"
       }
     },
     "autocad": {
@@ -25632,8 +25632,8 @@
         "name": "淡入淡出與交叉淡化"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "讓不同錄音的響度一致"
+        "english": "Match loudness or peak level across clips",
+        "name": "跨片段匹配響度或峰值電平"
       }
     },
     "autocad": {
@@ -30602,8 +30602,8 @@
         "name": "フェードとクロスフェード"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "録音間の音量を統一"
+        "english": "Match loudness or peak level across clips",
+        "name": "クリップ間でラウドネスまたはピークレベルを揃える"
       }
     },
     "autocad": {
@@ -35592,8 +35592,8 @@
         "name": "페이드와 크로스페이드"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "녹음끼리 음량 맞추기"
+        "english": "Match loudness or peak level across clips",
+        "name": "클립 간 라우드니스 또는 피크 레벨 일치"
       }
     },
     "autocad": {
@@ -40586,8 +40586,8 @@
         "name": "फ़ेड और क्रॉसफ़ेड"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "रिकॉर्डिंग्स के बीच ध्वनि-प्रबलता बराबर करें"
+        "english": "Match loudness or peak level across clips",
+        "name": "क्लिपों में ध्वनि-प्रबलता या शिखर स्तर का मिलान करें"
       }
     },
     "autocad": {
@@ -45640,8 +45640,8 @@
         "name": "التلاشي والتلاشي المتقاطع"
       },
       "loudness": {
-        "english": "Match loudness between recordings",
-        "name": "مطابقة مستوى الصوت بين التسجيلات"
+        "english": "Match loudness or peak level across clips",
+        "name": "مطابقة جهارة الصوت أو مستوى الذروة عبر المقاطع"
       }
     },
     "autocad": {
