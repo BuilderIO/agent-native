@@ -1244,6 +1244,8 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "ستتغير",
   "message.revertAdded": "ستعود",
   "message.revertRemoved": "ستتم إزالتها",
+  "message.revertBoard": "ستتغير اللوحة",
+  "message.revertSettings": "ستتغير إعدادات التصميم",
   "message.revertByAgent": "تعديل الوكيل",
   "message.revertByUser": "تعديل يدوي",
   "message.revertPreviewFailed": "تعذّر عرض قائمة التغييرات.",

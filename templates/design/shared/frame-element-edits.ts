@@ -1,4 +1,8 @@
-import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
+import {
+  parseFragment,
+  serialize,
+  type DefaultTreeAdapterTypes as Tree,
+} from "parse5";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
 const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
@@ -78,6 +82,15 @@ export function changedFrameTargets(before: string, after: string): string[] {
     for (const key of before_.keys()) {
       if (!after_.has(key)) targets.push(key);
     }
+  }
+  // Elements added without node ids match nothing above, yet the save still needs
+  // an author. The "|" keeps this out of the per-element protection.
+  // Whitespace counts: CSS can make any of it visible.
+  if (
+    targets.length === 0 &&
+    stripNodeIds(serialize(beforeTree)) !== stripNodeIds(serialize(afterTree))
+  ) {
+    targets.push("|content");
   }
   return targets;
 }

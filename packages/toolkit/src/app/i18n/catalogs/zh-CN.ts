@@ -1155,6 +1155,8 @@ const messages: ToolkitAgentChatTranslation = {
   "message.revertChanged": "将更改",
   "message.revertAdded": "将恢复",
   "message.revertRemoved": "将移除",
+  "message.revertBoard": "画布将会更改",
+  "message.revertSettings": "设计设置将会更改",
   "message.revertByAgent": "代理编辑",
   "message.revertByUser": "手动编辑",
   "message.revertPreviewFailed": "无法列出更改。",

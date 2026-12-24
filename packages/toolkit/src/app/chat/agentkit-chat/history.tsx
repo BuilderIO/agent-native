@@ -413,6 +413,12 @@ function RestorePreviewList({
           </div>
         ),
       )}
+      {preview.board ? (
+        <p className="text-fg-muted">{t("agentChat.message.revertBoard")}</p>
+      ) : null}
+      {preview.settings ? (
+        <p className="text-fg-muted">{t("agentChat.message.revertSettings")}</p>
+      ) : null}
     </div>
   );
 }

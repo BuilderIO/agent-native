@@ -1888,6 +1888,8 @@ export async function previewRestoreDesignVersion(args: {
   changed: RestorePreviewFrame[];
   added: RestorePreviewFrame[];
   removed: RestorePreviewFrame[];
+  board: boolean;
+  settings: boolean;
 }> {
   await assertAccess("design", args.designId, "editor");
   const db = getDb();
@@ -1955,7 +1957,73 @@ export async function previewRestoreDesignVersion(args: {
   };
   const frames = (list: RestorePreviewFrame[]) =>
     list.filter(({ name }) => !isBoardFile(name));
+  const design = firstRow(
+    await db
+      .select({
+        data: schema.designs.data,
+        title: schema.designs.title,
+        description: schema.designs.description,
+        projectType: schema.designs.projectType,
+      })
+      .from(schema.designs)
+      .where(eq(schema.designs.id, args.designId))
+      .limit(1),
+  );
+  if (!design) throw new Error(`Design not found: ${args.designId}`);
+  // Per-frame layout is canvas state, and added or removed frames are already listed.
+  const splitLayout = (serialized: string) => {
+    // The rest of the discards are bookkeeping the user never set.
+    const {
+      canvasFrames,
+      screenMetadata,
+      visualEditBoard,
+      tweakSourceBaseline,
+      tweakSelectionsRevision,
+      boardFileId,
+      boardFileMigrationId,
+      lastPrompt,
+      generatedAt,
+      fileCount,
+      breakpointSetUpdatedAt,
+      updatedAt,
+      ...rest
+    } = JSON.parse(parseDesignData(args.designId, serialized));
+    return {
+      layout: stableStringify(
+        [...kept].map((id) =>
+          id ? [canvasFrames?.[id], screenMetadata?.[id]] : null,
+        ),
+      ),
+      rest: stableStringify(rest),
+    };
+  };
+  const data =
+    target.designData === undefined
+      ? undefined
+      : {
+          next: splitLayout(
+            withServerOwnedTweakSelectionsRevisionJson(
+              args.designId,
+              design.data,
+              target.designData,
+            ),
+          ),
+          current: splitLayout(parseDesignData(args.designId, design.data)),
+        };
+  const settings =
+    (data !== undefined && data.next.rest !== data.current.rest) ||
+    (target.designTitle !== undefined && target.designTitle !== design.title) ||
+    (target.designDescription !== undefined &&
+      target.designDescription !== (design.description ?? null)) ||
+    (target.projectType !== undefined &&
+      target.projectType !== design.projectType);
   return {
+    board:
+      (data !== undefined && data.next.layout !== data.current.layout) ||
+      Object.values(listed).some((list) =>
+        list.some(({ name }) => isBoardFile(name)),
+      ),
+    settings,
     changed: frames(listed.changed),
     added: frames(listed.added),
     removed: frames(listed.removed),

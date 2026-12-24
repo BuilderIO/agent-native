@@ -56,6 +56,10 @@ it("lists what a restore would change, add back and remove", async () => {
       .insert(schema.designFiles)
       .values({ ...old, id: "board", filename: "__board__.html" });
     await getDb()
+      .update(schema.designs)
+      .set({ title: "Renamed" })
+      .where(eq(schema.designs.id, "design-preview"));
+    await getDb()
       .insert(schema.designFrameElementEdits)
       .values([
         {
@@ -85,6 +89,47 @@ it("lists what a restore would change, add back and remove", async () => {
       changed: [{ name: "home.html", lastWriter: "agent" }],
       added: [{ name: "old.html", lastWriter: null }],
       removed: [{ name: "new.html", lastWriter: null }],
+      board: true,
+      settings: true,
     });
+  });
+});
+
+it("reports a moved frame as a canvas change, not a settings change", async () => {
+  await seedDesign(exec, "design-moved", [
+    { filename: "home.html", content: "<main>One</main>" },
+  ]);
+  await runWithRequestContext({ userEmail: "owner@example.com" }, async () => {
+    const version = await createDesignVersionSnapshot("design-moved", {
+      label: "v1",
+    });
+    const files = await getDb()
+      .select()
+      .from(schema.designFiles)
+      .where(eq(schema.designFiles.designId, "design-moved"));
+    await getDb()
+      .update(schema.designs)
+      .set({
+        data: JSON.stringify({
+          canvasFrames: Object.fromEntries(
+            files.map((file) => [file.id, { x: 40, y: 0 }]),
+          ),
+          visualEditBoard: true,
+          tweakSourceBaseline: { accent: "#fff" },
+          lastPrompt: "add a hero",
+          generatedAt: "2026-01-01T00:00:00.000Z",
+          fileCount: 2,
+          breakpointSetUpdatedAt: "2026-01-01T00:00:00.000Z",
+          updatedAt: "2026-01-01T00:00:00.000Z",
+        }),
+      })
+      .where(eq(schema.designs.id, "design-moved"));
+
+    await expect(
+      previewRestoreDesignVersion({
+        designId: "design-moved",
+        versionId: version.id,
+      }),
+    ).resolves.toMatchObject({ board: true, settings: false });
   });
 });

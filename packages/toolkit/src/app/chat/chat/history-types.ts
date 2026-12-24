@@ -35,6 +35,9 @@ export interface AssistantChatRestorePreview {
   changed: readonly AssistantChatRestorePreviewItem[];
   added: readonly AssistantChatRestorePreviewItem[];
   removed: readonly AssistantChatRestorePreviewItem[];
+  /** Restore also overwrites things the frame lists cannot name. */
+  board?: boolean;
+  settings?: boolean;
 }
 
 export interface AssistantChatHistoryConfig<
