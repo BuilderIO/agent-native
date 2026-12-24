@@ -15,9 +15,11 @@ import {
   type AskAgentToolbarControl,
 } from "./AskAgentBar";
 
+const running = vi.hoisted(() => ({ ids: new Set<string>() }));
 const chat = vi.hoisted(() => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
+  useAgentChatRunningThreads: () => ({ runningThreadIds: running.ids }),
 }));
 const toastError = vi.hoisted(() => vi.fn());
 const promptBarProps = vi.hoisted(() => ({
@@ -74,6 +76,7 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
   promptBarProps.current = null;
+  running.ids = new Set();
 });
 
 afterEach(async () => {
@@ -382,6 +385,24 @@ describe("AskAgentDock", () => {
     expect(chat.requestAgentChatThreadOpen).toHaveBeenCalledWith({
       threadId: "tab-1",
     });
+  });
+
+  it("clears the status once its run has started and finished", async () => {
+    chat.getAgentChatSubmitTarget.mockReturnValue({
+      tabId: "tab-1",
+      threadId: "thread-1",
+    });
+    const { onSubmit } = await mount();
+    await clickButton();
+    await act(async () => promptBarProps.current?.onSubmit("Hello"));
+    const status = () => container.querySelector("[data-ask-agent-status]");
+    running.ids = new Set(["thread-1"]);
+    await mount({ onSubmit });
+    expect(status()).not.toBeNull();
+
+    running.ids = new Set();
+    await mount({ onSubmit });
+    expect(status()).toBeNull();
   });
 
   it("says so when the prompt is not delivered", async () => {
