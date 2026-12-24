@@ -1508,8 +1508,8 @@ export const gradeReasons: Partial<
     Excalidraw: {
       Compatibility: {
         sentence:
-          "We couldn't check Miro's files because our test account could only join an existing team.",
-        status: "Can't test yet",
+          "We haven’t tested Miro boards in Excalidraw, because our test account could only join an existing Miro team.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1518,7 +1518,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We can’t finish timing these apps without a private Miro workspace for testing.",
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
     },
@@ -1535,7 +1535,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We can’t finish timing these apps without a private Miro workspace for testing.",
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1547,8 +1547,8 @@ export const gradeReasons: Partial<
     Miro: {
       Compatibility: {
         sentence:
-          "We couldn't check Miro's files because our test account could only join an existing team.",
-        status: "Can't test yet",
+          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1567,7 +1567,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We can’t finish timing these apps without a private Miro workspace for testing.",
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
     },
@@ -1610,7 +1610,7 @@ export const gradeReasons: Partial<
     Notion: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Notion's own exports keep edits, tables and images when they're imported again.",
+          "We haven’t graded this, because we don’t have 20 pages by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Performance: {
@@ -1955,7 +1955,7 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Compatibility: {
         sentence:
-          "We only tried timelines we made ourselves, so FilmCraft has no Compatibility grade.",
+          "We haven’t graded this, because we don’t have 20 files by other people that we’re allowed to use.",
         status: "Not graded",
       },
       Development: {
@@ -2148,7 +2148,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+        sentence:
+          "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2610,7 +2611,7 @@ export const gradeReasons: Partial<
     Notion: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Notion's own exports keep edits, tables and images when they're imported again.",
+          "We haven’t graded this, because we don’t have 20 pages by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Performance: {
@@ -3102,8 +3103,8 @@ export const gradeReasons: Partial<
     Excalidraw: {
       Compatibility: {
         sentence:
-          "We couldn't check Miro's files because our test account could only join an existing team.",
-        status: "Can't test yet",
+          "We haven’t tested Miro boards in Excalidraw, because our test account could only join an existing Miro team.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3112,15 +3113,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We can’t finish timing these apps without a private Miro workspace for testing.",
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
     },
     Miro: {
       Compatibility: {
         sentence:
-          "We couldn't check Miro's files because our test account could only join an existing team.",
-        status: "Can't test yet",
+          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3139,7 +3140,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We can’t finish timing these apps without a private Miro workspace for testing.",
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
     },
