@@ -3,9 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ActionRunContext } from "@agent-native/core/action";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect exact rows.
 
@@ -28,10 +29,9 @@ let listBlocks: typeof import("./list-content-database-blocks.js").default;
 let listSpaces: typeof import("./list-content-spaces.js").default;
 let spaceId: string;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: owner }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(owner, run);
 const asOutsider = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: outsider }, run);
+  runAsPersonalUser(outsider, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${path}`;
@@ -48,7 +48,7 @@ beforeAll(async () => {
   listBlocks = (await import("./list-content-database-blocks.js")).default;
   listSpaces = (await import("./list-content-spaces.js")).default;
   for (const email of [owner, outsider]) {
-    await runWithRequestContext({ userEmail: email }, () =>
+    await runAsPersonalUser(email, () =>
       import("./_content-spaces.js").then((module) =>
         module.provisionContentSpaces(getDb(), email),
       ),

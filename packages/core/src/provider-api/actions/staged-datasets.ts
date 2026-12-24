@@ -1,7 +1,10 @@
 import { z, type ZodTypeAny } from "zod";
 
 import { defineAction, fail, type ActionHttpConfig } from "../../action.js";
-import { getCredentialContext } from "../../server/request-context.js";
+import {
+  getCredentialContext,
+  requireRequestStorageScope,
+} from "../../server/request-context.js";
 import { runAggregateQuery } from "../staged-datasets-aggregate.js";
 import {
   deleteStagedDataset,
@@ -191,12 +194,13 @@ function resolveScope(
 ) {
   const appId = options.appId ?? args.appId;
   if (!appId) throw new Error(`No app id for ${actionName}.`);
+  const credentialContext = getCredentialContext();
   const ownerEmail = options.getOwnerEmail
     ? options.getOwnerEmail()
-    : (getCredentialContext()?.userEmail ?? null);
+    : (credentialContext?.userEmail ?? null);
   if (!ownerEmail)
     throw new Error(`No authenticated context for ${actionName}.`);
-  return { appId, ownerEmail };
+  return { appId, ownerEmail, orgId: requireRequestStorageScope() };
 }
 
 export type CreateQueryStagedDatasetActionOptions<

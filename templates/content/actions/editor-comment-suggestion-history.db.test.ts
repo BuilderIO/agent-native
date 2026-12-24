@@ -2,8 +2,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("../server/lib/comment-notifications.js", () => ({
   notifyDocumentComment: vi.fn(async () => ({ status: "no-recipients" })),
@@ -60,7 +61,7 @@ afterAll(() => {
 });
 
 async function asOwner<T>(run: () => Promise<T>): Promise<T> {
-  return runWithRequestContext({ userEmail: owner, orgId: null }, run);
+  return runAsPersonalUser(owner, run);
 }
 
 async function createPage(content: string) {

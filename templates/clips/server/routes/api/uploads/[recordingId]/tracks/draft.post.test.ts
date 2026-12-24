@@ -192,7 +192,7 @@ beforeEach(async () => {
   mocks.afterSave = null;
   await client.exec("TRUNCATE recordings");
   await client.query(
-    "INSERT INTO recordings (id, owner_email, status, storage_mode, edits_json, media_format, rich_bytes) VALUES ('rec-1', 'Owner@example.com', 'uploading', 'own', '{}', 'flat', 0)",
+    "INSERT INTO recordings (id, owner_email, org_id, status, storage_mode, edits_json, media_format, rich_bytes) VALUES ('rec-1', 'Owner@example.com', 'org-1', 'uploading', 'own', '{}', 'flat', 0)",
   );
 });
 
@@ -201,6 +201,11 @@ afterAll(async () => {
 });
 
 describe("POST /api/uploads/:recordingId/tracks/draft", () => {
+  it("rejects a matching owner in a different organization before saving the draft", async () => {
+    await client.query("UPDATE recordings SET org_id='org-other'");
+    await expect(send(draft())).rejects.toMatchObject({ statusCode: 404 });
+    expect(mocks.state.size).toBe(0);
+  });
   it("keeps the recorder's latest draft, with only the track fields Clips reads", async () => {
     await expect(send(draft())).resolves.toEqual({
       status: 200,

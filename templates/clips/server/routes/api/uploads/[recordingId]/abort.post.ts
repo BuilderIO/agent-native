@@ -24,6 +24,8 @@ import {
   trackRecordingFailure,
 } from "../../../../lib/recording-failures.js";
 import { deleteStoredMediaUrl } from "../../../../lib/recording-media-cleanup.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { discardTrackUploads } from "../../../../lib/recording-tracks.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
 import {
@@ -79,7 +81,7 @@ export async function handleAbortRecordingUpload(
   override?: {
     recordingId?: string;
     ownerEmail?: string;
-    orgId?: string;
+    orgId?: string | null;
     authUserId?: string;
     /** The abort request, from a caller that reads its own body. */
     body?: Record<string, unknown>;
@@ -100,7 +102,11 @@ export async function handleAbortRecordingUpload(
     return { error: "Missing recordingId" };
   }
 
-  const { ownerEmail, orgId, authUserId } = override?.ownerEmail
+  const {
+    ownerEmail,
+    orgId: requestOrgId,
+    authUserId,
+  } = override?.ownerEmail
     ? {
         ownerEmail: override.ownerEmail,
         orgId: override.orgId,
@@ -111,6 +117,11 @@ export async function handleAbortRecordingUpload(
         orgId: context.orgId,
         authUserId: context.authUserId,
       }));
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
   const body = (override?.body ??
     // coercion-ok: an unreadable abort report still aborts, with its reason recorded as unknown.
     (await readBody(event).catch(() => null))) as {
@@ -192,7 +203,11 @@ export async function handleAbortRecordingUpload(
       ? body.uploadGenerationId
       : null;
 
-  const requestContext = { userEmail: ownerEmail, orgId, authUserId };
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+    authUserId,
+  };
   return runWithRequestContext(requestContext, async () => {
     const db = getDb();
 
@@ -604,7 +619,7 @@ export async function handleAbortRecordingUpload(
     const cleared = preserveRecoveryState
       ? 0
       : await deleteRecordingChunks(
-          ownerEmail,
+          { ownerEmail, orgId },
           recordingId,
           abortedGenerationId,
         );
@@ -653,6 +668,7 @@ export async function handleAbortRecordingUpload(
         tracksLeft = await discardTrackUploads({
           id: recordingId,
           ownerEmail,
+          orgId,
           storageMode: existing.storageMode,
         });
       } catch (err) {

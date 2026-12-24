@@ -119,7 +119,6 @@ async function autosaveDocumentAtChatBoundary(
   if (phase === "start") {
     await flushOpenDocumentEditorToSql({
       documentId: scope.id,
-      ownerEmail: document.ownerEmail,
     });
     access = await assertAccess("document", scope.id, "editor");
     document = access.resource as typeof document;

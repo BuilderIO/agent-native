@@ -289,6 +289,7 @@ async function ensureRecordingSeekableInternal(params: {
       videoUrl: schema.recordings.videoUrl,
       videoFormat: schema.recordings.videoFormat,
       storageMode: schema.recordings.storageMode,
+      orgId: schema.recordings.orgId,
       sourceAppName: schema.recordings.sourceAppName,
       durationMs: schema.recordings.durationMs,
       width: schema.recordings.width,
@@ -507,6 +508,7 @@ async function ensureRecordingSeekableInternal(params: {
   await noteCompressedCopyRewritten({
     recordingId,
     ownerEmail,
+    orgId: rec.orgId,
     fromUrl: rec.videoUrl,
     toUrl: upload.url,
   }).catch((err) => {
@@ -558,7 +560,22 @@ export async function ensureRecordingSeekable(params: {
 }): Promise<EnsureSeekableResult> {
   const result = await ensureRecordingSeekableInternal(params);
   if (result.changed || result.status === "already-optimized") {
-    await clearSeekableRepairPending(params.recordingId).catch((err) => {
+    const ownedRows = await getDb()
+      .select({ orgId: schema.recordings.orgId })
+      .from(schema.recordings)
+      .where(
+        and(
+          eq(schema.recordings.id, params.recordingId),
+          ownerEmailMatches(schema.recordings.ownerEmail, params.ownerEmail),
+        ),
+      );
+    const owned = ownedRows.length > 0 ? ownedRows[0] : undefined;
+    if (!owned) return result;
+    await clearSeekableRepairPending({
+      ownerEmail: params.ownerEmail,
+      orgId: owned.orgId,
+      recordingId: params.recordingId,
+    }).catch((err) => {
       console.warn("[ensure-seekable-video] failed to clear pending marker", {
         recordingId: params.recordingId,
         error: err instanceof Error ? err.message : String(err),

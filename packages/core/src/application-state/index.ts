@@ -28,6 +28,7 @@ export {
 
 export {
   getState,
+  resolveAppStateOrgId,
   getStateMany,
   MAX_APP_STATE_BATCH_KEYS,
   MAX_APP_STATE_BATCH_WRITES,
@@ -52,6 +53,7 @@ export {
   readAppStateForCurrentTab,
   writeAppStateForCurrentTab,
   appStateKeyForBrowserTab,
+  appStateSessionIdForUser,
   getCurrentRequestBrowserTabId,
   resolveCurrentRequestStateTab,
 } from "./script-helpers.js";

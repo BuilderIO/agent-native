@@ -7,7 +7,6 @@ import {
   readAppSecret,
   writeAppSecret,
 } from "@agent-native/core/secrets";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import {
   afterAll,
@@ -21,6 +20,7 @@ import {
 
 import { verifyContentWebhook } from "../server/lib/content-webhook-signature.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
 
@@ -172,9 +172,9 @@ let restoreDatabase: typeof import("./restore-content-database.js").default;
 let deleteDocumentRecursive: typeof import("./delete-document.js").deleteDocumentRecursive;
 
 const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run) as Promise<T>;
+  runAsPersonalUser(OWNER, run) as Promise<T>;
 const asStranger = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: STRANGER }, run) as Promise<T>;
+  runAsPersonalUser(STRANGER, run) as Promise<T>;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

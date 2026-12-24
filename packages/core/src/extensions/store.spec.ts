@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
+
 describe("extensions/store", () => {
   afterEach(() => {
     vi.resetModules();
@@ -179,6 +181,12 @@ describe("extensions/store", () => {
       await import("../server/request-context.js");
     const { createExtension } = await import("./store.js");
 
+    await expect(
+      runWithRequestContext({ userEmail: "owner@example.com" }, () =>
+        createExtension({ name: "Unresolved", content: "<div>Test</div>" }),
+      ),
+    ).rejects.toThrow(/scope/);
+    expect(insertedRows).toHaveLength(0);
     const extension = await runWithRequestContext(
       { userEmail: "owner@example.com", orgId: "org-123" },
       () =>
@@ -244,17 +252,19 @@ describe("extensions/store", () => {
     const { createExtension } = await import("./store.js");
 
     await expect(
-      runWithRequestContext({ userEmail: "owner@example.com" }, () =>
-        createExtension({
-          name: "Foobar",
-          content: "<div>Foobar</div>",
-        }),
+      runWithRequestContext(
+        { userEmail: "owner@example.com", orgScope: "personal" },
+        () =>
+          createExtension({
+            name: "Foobar",
+            content: "<div>Foobar</div>",
+          }),
       ),
     ).rejects.toThrow("marker unavailable");
 
     expect(insertedRows).toHaveLength(1);
     expect(appStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      scopeAppStateSessionId("owner@example.com", null),
       "__extensions_change__",
       expect.objectContaining({ owner: "owner@example.com" }),
     );
@@ -400,11 +410,13 @@ describe("extensions/store", () => {
     const { findRecentDuplicateExtension } = await import("./store.js");
 
     await expect(
-      runWithRequestContext({ userEmail: "owner@example.com" }, () =>
-        findRecentDuplicateExtension({
-          name: "Foobar",
-          content: "<div>Foobar</div>",
-        }),
+      runWithRequestContext(
+        { userEmail: "owner@example.com", orgScope: "personal" },
+        () =>
+          findRecentDuplicateExtension({
+            name: "Foobar",
+            content: "<div>Foobar</div>",
+          }),
       ),
     ).resolves.toBeNull();
 
@@ -422,7 +434,12 @@ describe("extensions/store", () => {
       select: vi.fn(() => ({
         from: vi.fn(() => ({
           where: vi.fn(async () => [
-            { id: "ext-1", ownerEmail: "owner@example.com", visibility: "org" },
+            {
+              id: "ext-1",
+              ownerEmail: "owner@example.com",
+              orgId: "org-123",
+              visibility: "org",
+            },
           ]),
         })),
       })),

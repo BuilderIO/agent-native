@@ -35,7 +35,7 @@ const ctxFor = (userEmail: string) => ({
   userEmail,
 });
 const as = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runWithRequestContext({ userEmail, orgScope: "personal" }, run);
 
 async function createPage(commenters: readonly string[] = []) {
   const id = `mirror-lock-page-${crypto.randomUUID()}`;

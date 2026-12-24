@@ -1,4 +1,3 @@
-import { runWithRequestContext } from "@agent-native/core/server";
 import { putSetting } from "@agent-native/core/settings";
 import { and, eq, sql, type SQL } from "drizzle-orm";
 import {
@@ -13,6 +12,7 @@ import {
 
 import { documentRevisionToken } from "../lib/document-revision.js";
 import { firstRow } from "../lib/first-row.js";
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -428,7 +428,7 @@ describe.skipIf(!POSTGRES_URL)(
     it.each(["conversion", "attachment"] as const)(
       "serializes direct conversion and source attachment when %s locks first",
       async (first) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource({
             switched: false,
             source: false,
@@ -519,7 +519,7 @@ describe.skipIf(!POSTGRES_URL)(
     it(
       "lets unrelated pages in one collection reach their own page locks together",
       async () =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const first = await switchedRowOwnedBySource();
           const second = await switchedRowOwnedBySource();
           await unbind(first).promise;
@@ -575,7 +575,7 @@ describe.skipIf(!POSTGRES_URL)(
     it(
       "locks both containing collections in order before the page",
       async () =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource();
           await unbind(row).promise;
           const secondCollection = `zz-${row.databaseId}`;
@@ -640,7 +640,7 @@ describe.skipIf(!POSTGRES_URL)(
     it.each([false, true])(
       "a body writer without a target collection holds its membership collection (changed: %s)",
       async (changed) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource();
           await unbind(row).promise;
           const before = await storedBody(row);
@@ -684,7 +684,7 @@ describe.skipIf(!POSTGRES_URL)(
     it(
       "the write waits for a policy change that locked the collection first, and commits under the new policy",
       () =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource();
           const before = await storedBody(row);
           // Stops the unbind after it locked the collection, before it
@@ -720,7 +720,7 @@ describe.skipIf(!POSTGRES_URL)(
     it(
       "a policy change waits for a write that locked the collection first, and the write is refused under the policy it read",
       () =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource();
           const before = await storedBody(row);
           // Stops the write's commit after the collection and memberships,
@@ -758,7 +758,7 @@ describe.skipIf(!POSTGRES_URL)(
     ])(
       "refuses %s field-revision write to a field that becomes the main field while the write waits",
       (_writer, writerCtx) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource({
             switched: false,
             source: false,
@@ -842,7 +842,7 @@ describe.skipIf(!POSTGRES_URL)(
     );
 
     it("refuses an old read after the field identity is reset and the body changes", async () =>
-      runWithRequestContext({ userEmail: OWNER }, async () => {
+      runAsPersonalUser(OWNER, async () => {
         const a = "Original first.\nOriginal second.";
         const b = "Peer changed first.\nOriginal second.";
         const row = await switchedRowOwnedBySource({
@@ -901,7 +901,7 @@ describe.skipIf(!POSTGRES_URL)(
     )(
       "refuses a write read before a peer's commit that a late Files membership joined (switched=$switched, stored identity=$storedIdentity, A-B-A=$aba)",
       async ({ switched, storedIdentity, aba }) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const db = getDb();
           const { canonicalizeNfm } = await import("../../shared/nfm.js");
           const a = canonicalizeNfm("Original first.\n\nOriginal second.");
@@ -1091,7 +1091,7 @@ describe.skipIf(!POSTGRES_URL)(
     ])(
       "refuses a body that went $change between the check and the live-copy commit, with its current revision",
       async ({ steps }) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const { canonicalizeNfm } = await import("../../shared/nfm.js");
           const a = canonicalizeNfm("Original first.\n\nOriginal second.");
           const b = canonicalizeNfm("Peer changed first.\n\nOriginal second.");
@@ -1146,7 +1146,7 @@ describe.skipIf(!POSTGRES_URL)(
     it.each(["browser-binary", "agent", "primary", "explicit", "open"])(
       "keeps the %s save that a Files repair joins mid-save",
       async (surface) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const converting = surface === "explicit" || surface === "open";
           const row = await switchedRowOwnedBySource({
             switched: !converting,
@@ -1317,7 +1317,7 @@ describe.skipIf(!POSTGRES_URL)(
     it(
       "keeps the sweep conversion that a Files repair joins mid-conversion",
       async () =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource({
             switched: false,
             source: false,
@@ -1414,7 +1414,7 @@ describe.skipIf(!POSTGRES_URL)(
     ])(
       "keeps the page's text when a Files repair and a source attachment meet with %s",
       async (schedule) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const row = await switchedRowOwnedBySource({
             source: false,
             content: "",
@@ -1659,7 +1659,7 @@ describe.skipIf(!POSTGRES_URL)(
     );
 
     it("allows the supported switch action on an existing page missing its Files alias", async () =>
-      runWithRequestContext({ userEmail: OWNER }, async () => {
+      runAsPersonalUser(OWNER, async () => {
         const row = await switchedRowOwnedBySource({
           switched: false,
           source: false,
@@ -1699,7 +1699,7 @@ describe.skipIf(!POSTGRES_URL)(
     )(
       "preserves Files outcomes with $first first and stored identity $storedIdentity for $shape",
       async ({ first, storedIdentity, shape }) =>
-        runWithRequestContext({ userEmail: OWNER }, async () => {
+        runAsPersonalUser(OWNER, async () => {
           const { canonicalizeNfm, nfmToDoc } =
             await import("../../shared/nfm.js");
           const rich = shape !== "paragraph";

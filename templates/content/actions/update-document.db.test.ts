@@ -4,12 +4,12 @@ import { join } from "node:path";
 
 import { parseIconValue } from "@agent-native/core/icons";
 import { registerLabs } from "@agent-native/core/labs/registry";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { createAuthoredContentBase } from "../app/components/editor/authored-content-base";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const { outcomeCounter } = vi.hoisted(() => ({ outcomeCounter: vi.fn() }));
 vi.mock("@agent-native/core/tracking", async (importOriginal) => ({
@@ -135,7 +135,7 @@ describe("update-document compare-and-swap", () => {
       const mutateSetting = settings.mutateContentUserSettingTransaction;
       const id = await createDocument({ title: "Unpin race" });
       const db = getDb();
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({
           id,
           isFavorite: changeKind === "membership",
@@ -175,7 +175,7 @@ describe("update-document compare-and-swap", () => {
         });
       try {
         const save = () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run({ id, isFavorite: false }),
           );
         if (changeKind === "no-op") {
@@ -215,7 +215,7 @@ describe("update-document compare-and-swap", () => {
         browserSaveAttemptId: nextId("receipt-race-attempt"),
       };
       const save = () =>
-        runWithRequestContext({ userEmail: EDITOR }, () =>
+        runAsPersonalUser(EDITOR, () =>
           updateDocumentAction.run(args, {
             caller: "frontend",
             userEmail: EDITOR,
@@ -340,7 +340,7 @@ describe("update-document compare-and-swap", () => {
         });
       try {
         const save = () =>
-          runWithRequestContext({ userEmail: EDITOR }, () =>
+          runAsPersonalUser(EDITOR, () =>
             updateDocumentAction.run(
               responseKind === "saved"
                 ? { id, title: "Saved title" }
@@ -461,7 +461,7 @@ describe("update-document compare-and-swap", () => {
         baseRevision: documentRevisionToken(0, "Stale base"),
         browserSaveAttemptId: nextId("preservation-replay-attempt"),
       };
-      const preserved = await runWithRequestContext({ userEmail: EDITOR }, () =>
+      const preserved = await runAsPersonalUser(EDITOR, () =>
         updateDocumentAction.run(args, {
           caller: "frontend",
           userEmail: EDITOR,
@@ -498,14 +498,12 @@ describe("update-document compare-and-swap", () => {
           return result;
         });
       try {
-        const replayed = await runWithRequestContext(
-          { userEmail: EDITOR },
-          () =>
-            updateDocumentAction.run(args, {
-              caller: "frontend",
-              actionName: "update-document",
-              userEmail: EDITOR,
-            }),
+        const replayed = await runAsPersonalUser(EDITOR, () =>
+          updateDocumentAction.run(args, {
+            caller: "frontend",
+            actionName: "update-document",
+            userEmail: EDITOR,
+          }),
         );
         expect(replayed).toMatchObject({
           preservationRequired: true,
@@ -558,7 +556,7 @@ describe("update-document compare-and-swap", () => {
       });
     try {
       await expect(
-        runWithRequestContext({ userEmail: EDITOR }, () =>
+        runAsPersonalUser(EDITOR, () =>
           updateDocumentAction.run(
             {
               id,
@@ -589,7 +587,7 @@ describe("update-document compare-and-swap", () => {
       expect(race).toHaveBeenCalledOnce();
       const listVersions = (await import("./list-document-versions.js"))
         .default;
-      const versions = await runWithRequestContext({ userEmail: EDITOR }, () =>
+      const versions = await runAsPersonalUser(EDITOR, () =>
         listVersions.run({ documentId: id, includeContent: true, limit: 100 }),
       );
       expect(
@@ -671,7 +669,7 @@ describe("update-document compare-and-swap", () => {
         });
       try {
         await expect(
-          runWithRequestContext({ userEmail: EDITOR }, () =>
+          runAsPersonalUser(EDITOR, () =>
             updateDocumentAction.run(
               { id, title: "Must not apply", description: "Must not apply" },
               { caller: "frontend", userEmail: EDITOR },
@@ -702,7 +700,7 @@ describe("update-document compare-and-swap", () => {
     const revision = documentRevisionToken(0, "Body before");
     const saved = await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -742,7 +740,7 @@ describe("update-document compare-and-swap", () => {
       })
       .where(eq(schema.documents.id, id));
     const revision = documentRevisionToken(0, "# Page\nBody before");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -769,7 +767,7 @@ describe("update-document compare-and-swap", () => {
     const base = "First passage\nSecond passage";
     const id = await createDocument({ content: base });
     const before = await documentRow(id);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -783,7 +781,7 @@ describe("update-document compare-and-swap", () => {
     );
     const saved = await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -813,7 +811,7 @@ describe("update-document compare-and-swap", () => {
     const id = await createDocument({ content: base });
     const revision = documentRevisionToken(0, base);
     const browserSave = (session: string, content: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           {
             id,
@@ -849,7 +847,7 @@ describe("update-document compare-and-swap", () => {
     const base = "First passage\nSecond passage";
     const id = await createDocument({ content: base });
     const revision = documentRevisionToken(0, base);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -877,7 +875,7 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: attemptId,
     };
     const invoke = (input: typeof args) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(input, {
           caller: "frontend",
           userEmail: OWNER,
@@ -909,7 +907,7 @@ describe("update-document compare-and-swap", () => {
       content: candidate,
     });
     expect((await documentRow(id)).title).toBe("Untitled");
-    const lookup = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const lookup = await runAsPersonalUser(OWNER, () =>
       getDocumentSaveAttemptAction.run({ id, browserSaveAttemptId: attemptId }),
     );
     expect(lookup).toMatchObject({
@@ -954,7 +952,7 @@ describe("update-document compare-and-swap", () => {
         editorSessionId: session,
         editGeneration: 1,
       });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -966,7 +964,7 @@ describe("update-document compare-and-swap", () => {
         { caller: "mcp", userEmail: OWNER },
       ),
     );
-    const saved = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const saved = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -1002,7 +1000,7 @@ describe("update-document compare-and-swap", () => {
     const observed = "Alpha beta peer gamma";
     const id = await createDocument({ content: base });
     const session = nextId("browser-session");
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -1037,7 +1035,7 @@ describe("update-document compare-and-swap", () => {
       editorSnapshotContent: observed,
       browserSaveAttemptId: observationAttemptId,
     };
-    const replay = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const replay = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(observationArgs, {
         caller: "frontend",
         userEmail: OWNER,
@@ -1066,13 +1064,11 @@ describe("update-document compare-and-swap", () => {
         .from(schema.documentVersions)
         .where(eq(schema.documentVersions.id, checkpointId)),
     ).toMatchObject([{ content: observed }]);
-    const receiptReplay = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        updateDocumentAction.run(observationArgs, {
-          caller: "frontend",
-          userEmail: OWNER,
-        }),
+    const receiptReplay = await runAsPersonalUser(OWNER, () =>
+      updateDocumentAction.run(observationArgs, {
+        caller: "frontend",
+        userEmail: OWNER,
+      }),
     );
     expect(receiptReplay).toMatchObject({
       preservationRequired: true,
@@ -1080,7 +1076,7 @@ describe("update-document compare-and-swap", () => {
       checkpointId,
     });
 
-    const peer = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const peer = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -1101,7 +1097,7 @@ describe("update-document compare-and-swap", () => {
       bodyRevision: 2,
       bodyIntentOutcome: { status: "applied" },
     });
-    const independent = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const independent = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -1141,7 +1137,7 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: nextId("settled-replay-attempt"),
     };
     const save = () =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(args, {
           caller: "frontend",
           userEmail: OWNER,
@@ -1189,7 +1185,7 @@ describe("update-document compare-and-swap", () => {
     const parsed =
       await updateDocumentAction.schema["~standard"].validate(args);
     expect(parsed.issues).toBeUndefined();
-    const saved = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const saved = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(args, {
         caller: "frontend",
         userEmail: OWNER,
@@ -1205,7 +1201,7 @@ describe("update-document compare-and-swap", () => {
 
   it("allows a frontend metadata save that echoes the unchanged body", async () => {
     const id = await createDocument({ title: "Before", content: "Body" });
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -1243,7 +1239,7 @@ describe("update-document compare-and-swap", () => {
       const id = await createDocument({ content: base });
       for (const session of order) {
         const candidate = `${session} passage\nUnrelated passage`;
-        await runWithRequestContext({ userEmail: OWNER }, () =>
+        await runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -1287,7 +1283,7 @@ describe("update-document compare-and-swap", () => {
         authoredBaseContent: string;
         editorEditGeneration: number;
       }) =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -1349,7 +1345,7 @@ describe("update-document compare-and-swap", () => {
     const base = "Shared passage\nOther passage";
     const id = await createDocument({ content: base });
     const revision = documentRevisionToken(0, base);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -1373,7 +1369,7 @@ describe("update-document compare-and-swap", () => {
       editorEditGeneration: 1,
     };
     const save = (attemptId: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           { ...identity, browserSaveAttemptId: attemptId },
           { caller: "frontend", userEmail: OWNER },
@@ -1407,7 +1403,7 @@ describe("update-document compare-and-swap", () => {
         .where(eq(schema.documentVersions.documentId, id)),
     ).toHaveLength(3);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           {
             ...identity,
@@ -1421,7 +1417,7 @@ describe("update-document compare-and-swap", () => {
       ),
     ).rejects.toMatchObject({ errorCode: "EDITOR_BODY_INTENT_REUSED" });
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           {
             ...identity,
@@ -1451,7 +1447,7 @@ describe("update-document compare-and-swap", () => {
       editorEditGeneration: 1,
     };
     const save = (browserSaveAttemptId: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           { ...args, browserSaveAttemptId },
           { caller: "frontend", userEmail: OWNER },
@@ -1459,7 +1455,7 @@ describe("update-document compare-and-swap", () => {
       );
     await save(nextId("first-applied"));
     const afterBrowser = await documentRow(id);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -1495,7 +1491,7 @@ describe("update-document compare-and-swap", () => {
       const id = await createDocument({ content: base });
       const revision = documentRevisionToken(0, base);
       const browser = () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -1512,7 +1508,7 @@ describe("update-document compare-and-swap", () => {
           ),
         );
       const mcp = () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           editDocumentAction.run(
             {
               id,
@@ -1558,7 +1554,7 @@ describe("update-document compare-and-swap", () => {
       sessionId: string;
       generation: number;
     }) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           {
             id,
@@ -1678,7 +1674,7 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: nextId("save"),
     };
     const invoke = (input: typeof args) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(input, {
           caller: "frontend",
           userEmail: OWNER,
@@ -1713,7 +1709,7 @@ describe("update-document compare-and-swap", () => {
       errorCode: "BROWSER_SAVE_ATTEMPT_REUSED",
     });
     expect((await documentRow(id)).content).toBe("After");
-    const lookup = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const lookup = await runAsPersonalUser(OWNER, () =>
       getDocumentSaveAttemptAction.run({
         id,
         browserSaveAttemptId: args.browserSaveAttemptId,
@@ -1758,9 +1754,7 @@ describe("update-document compare-and-swap", () => {
       context: typeof widgetContext,
       input: typeof args = args,
     ) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
-        updateDocumentAction.run(input, context),
-      );
+      runAsPersonalUser(OWNER, () => updateDocumentAction.run(input, context));
 
     const first = await deliver(widgetContext);
     expect(first).toMatchObject({
@@ -1810,7 +1804,7 @@ describe("update-document compare-and-swap", () => {
       errorCode: "mcp_widget_write_scope_mismatch",
     });
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(args, {
           caller: "mcp",
           userEmail: OWNER,
@@ -1830,7 +1824,7 @@ describe("update-document compare-and-swap", () => {
       args: Record<string, unknown>,
       mcpDirectoryWidgetWrite = grant,
     ) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           { id, ...args },
           {
@@ -1920,7 +1914,7 @@ describe("update-document compare-and-swap", () => {
                 };
 
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run({ id, isFavorite: true }, context),
         ),
       ).rejects.toMatchObject({
@@ -1936,7 +1930,7 @@ describe("update-document compare-and-swap", () => {
   it("preserves newer body content when a widget save omits its base", async () => {
     const id = await createDocument({ content: "Before" });
     const initial = await documentRow(id);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -1953,7 +1947,7 @@ describe("update-document compare-and-swap", () => {
     );
 
     const browserSaveAttemptId = nextId("widget-stale-save");
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         { id, content: "Stale browser body", browserSaveAttemptId },
         {
@@ -1977,7 +1971,7 @@ describe("update-document compare-and-swap", () => {
       bodyRevision: initial.bodyRevision + 1,
     });
     expect(
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         getDocumentSaveAttemptAction.run({ id, browserSaveAttemptId }),
       ),
     ).toEqual({ found: false });
@@ -1991,7 +1985,7 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: nextId("title-save"),
     };
     const deliver = () =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(args, {
           caller: "frontend",
           userEmail: OWNER,
@@ -2002,7 +1996,7 @@ describe("update-document compare-and-swap", () => {
       attemptId: args.browserSaveAttemptId,
       result: "applied",
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id, title: "Newer title" }),
     );
     const replay = await deliver();
@@ -2037,7 +2031,7 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: nextId("lifecycle-attempt"),
     };
     const deliver = () =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(args, {
           caller: "frontend",
           userEmail: OWNER,
@@ -2089,14 +2083,14 @@ describe("update-document compare-and-swap", () => {
       browserSaveAttemptId: nextId("lost-response"),
     };
     const deliver = (input: typeof args) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(input, {
           caller: "frontend",
           userEmail: OWNER,
         }),
       );
     await deliver(args);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -2132,7 +2126,7 @@ describe("update-document compare-and-swap", () => {
   it("does not confirm a conflicted browser save and keeps lookup actor scoped", async () => {
     const id = await createDocument({ content: "Before" });
     const attemptId = nextId("save");
-    const conflict = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const conflict = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -2152,7 +2146,7 @@ describe("update-document compare-and-swap", () => {
     );
     expect(conflict).toMatchObject({ conflict: true });
     expect(
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         getDocumentSaveAttemptAction.run({
           id,
           browserSaveAttemptId: attemptId,
@@ -2176,14 +2170,14 @@ describe("update-document compare-and-swap", () => {
         createdAt: new Date().toISOString(),
       });
     const browserSaveAttemptId = nextId("save");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         { id, content: "After", browserSaveAttemptId },
         { caller: "frontend", userEmail: OWNER },
       ),
     );
     expect(
-      await runWithRequestContext({ userEmail: EDITOR }, () =>
+      await runAsPersonalUser(EDITOR, () =>
         getDocumentSaveAttemptAction.run({ id, browserSaveAttemptId }),
       ),
     ).toEqual({ found: false });
@@ -2192,7 +2186,7 @@ describe("update-document compare-and-swap", () => {
   it("does not confirm a browser payload suppressed by stale empty-body protection", async () => {
     const id = await createDocument({ content: "Hydrated body" });
     const attemptId = nextId("save");
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run(
         {
           id,
@@ -2209,7 +2203,7 @@ describe("update-document compare-and-swap", () => {
       document: { content: "Hydrated body" },
     });
     expect(
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         getDocumentSaveAttemptAction.run({
           id,
           browserSaveAttemptId: attemptId,
@@ -2225,11 +2219,11 @@ describe("update-document compare-and-swap", () => {
     const first = await createDocument({ title: "First" });
     const second = await createDocument({ title: "Second" });
     for (const id of [first, second]) {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id, isFavorite: true }),
       );
     }
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: second, isFavorite: true }),
     );
     const databaseId = favoritesSystemIds(OWNER).databaseId;
@@ -2258,7 +2252,7 @@ describe("update-document compare-and-swap", () => {
       ],
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: second, isFavorite: false }),
     );
     expect(await getUserSetting(OWNER, settingKey)).toMatchObject({
@@ -2273,7 +2267,7 @@ describe("update-document compare-and-swap", () => {
       await import("./_content-database-personal-view.js");
     const documentId = await createDocument({ title: "Concurrent favorite" });
     const invoke = (isFavorite: boolean) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: documentId, isFavorite }),
       );
 
@@ -2318,7 +2312,7 @@ describe("update-document compare-and-swap", () => {
     const second = await createDocument({ title: "Reorder second" });
     const concurrent = await createDocument({ title: "Concurrent pin" });
     for (const id of [first, second]) {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id, isFavorite: true }),
       );
     }
@@ -2339,7 +2333,7 @@ describe("update-document compare-and-swap", () => {
     ];
 
     await Promise.all([
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updatePersonalViewAction.run(
           {
             databaseId,
@@ -2354,7 +2348,7 @@ describe("update-document compare-and-swap", () => {
           { userEmail: OWNER },
         ),
       ),
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: concurrent, isFavorite: true }),
       ),
     ]);
@@ -2419,7 +2413,7 @@ describe("update-document compare-and-swap", () => {
     try {
       results = await Promise.allSettled(
         [failedCandidate, successfulCandidate].map((id) =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run({ id, isFavorite: true }),
           ),
         ),
@@ -2465,7 +2459,7 @@ describe("update-document compare-and-swap", () => {
     const before = await documentRow(documentId);
     const content = "# Keep this title\n\nExact body 🌿\n";
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id: documentId,
@@ -2497,7 +2491,7 @@ describe("update-document compare-and-swap", () => {
     const documentId = await createDocument({ content: "" });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         editDocumentAction.run(
           {
             id: documentId,
@@ -2527,7 +2521,7 @@ describe("update-document compare-and-swap", () => {
     const documentId = await createDocument({ content: "original" });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         editDocumentAction.run(
           {
             id: documentId,
@@ -2548,7 +2542,7 @@ describe("update-document compare-and-swap", () => {
     const documentId = await createDocument({ content: "original" });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           { id: documentId, content: "blind external rewrite" },
           { caller: "mcp", userEmail: OWNER },
@@ -2570,7 +2564,7 @@ describe("update-document compare-and-swap", () => {
         loadedUpdatedAt?: string;
         content?: string;
       }) =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             { id: documentId, content: "scripted rewrite", ...fields },
             { caller, userEmail: OWNER },
@@ -2654,7 +2648,7 @@ describe("update-document compare-and-swap", () => {
       });
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           setImageAltText.run(
             {
               documentId,
@@ -2689,7 +2683,7 @@ describe("update-document compare-and-swap", () => {
       imageOccurrence?: number;
       expectedAltText: string;
     }) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         setImageAltText.run(
           { documentId, altText: "A bar chart", ...args },
           { caller: "mcp", userEmail: OWNER },
@@ -2742,7 +2736,7 @@ describe("update-document compare-and-swap", () => {
       ].join("\n\n"),
     });
     const set = (imageUrl: string, expectedAltText: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         setImageAltText.run(
           {
             documentId,
@@ -2774,7 +2768,7 @@ describe("update-document compare-and-swap", () => {
   it("uses a canonical Files database rename as the workspace name", async () => {
     const { provisionContentSpaces, systemIdsForContentSpace } =
       await import("./_content-spaces.js");
-    const provisioned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const provisioned = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     const filesDocumentId = systemIdsForContentSpace(
@@ -2782,7 +2776,7 @@ describe("update-document compare-and-swap", () => {
       "files",
     ).documentId;
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: filesDocumentId, title: "Research" }),
     );
 
@@ -2817,7 +2811,7 @@ describe("update-document compare-and-swap", () => {
   it("applies a content save with no baseUpdatedAt exactly like today (no CAS)", async () => {
     const documentId = await createDocument({ content: "original" });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: documentId, content: "rewritten" }),
     );
 
@@ -2848,7 +2842,7 @@ describe("update-document compare-and-swap", () => {
         return originalTransaction(callback, config);
       });
     try {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({
           id: documentId,
           content: "requested body",
@@ -2898,7 +2892,7 @@ describe("update-document compare-and-swap", () => {
         return originalTransaction(callback, config);
       });
     try {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({
           id: documentId,
           title: "Initial title",
@@ -2937,7 +2931,7 @@ describe("update-document compare-and-swap", () => {
       });
     let result: Awaited<ReturnType<typeof updateDocumentAction.run>>;
     try {
-      result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      result = await runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({
           id: documentId,
           title: "Requested title",
@@ -2961,7 +2955,7 @@ describe("update-document compare-and-swap", () => {
     const documentId = await createDocument({ content: "original" });
     const before = await documentRow(documentId);
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "updated by matching snapshot",
@@ -2986,14 +2980,14 @@ describe("update-document compare-and-swap", () => {
       .update(before.content)
       .digest("hex")}`;
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: documentId, icon: "📌" }),
     );
     const afterMetadata = await documentRow(documentId);
     expect(afterMetadata.updatedAt).not.toBe(before.updatedAt);
     expect(afterMetadata.bodyRevision).toBe(before.bodyRevision);
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "local body edit",
@@ -3018,7 +3012,7 @@ describe("update-document compare-and-swap", () => {
   it("rejects a stale opaque body revision even when its counter is forged", async () => {
     const documentId = await createDocument({ content: "original" });
     const before = await documentRow(documentId);
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         title: "Must not apply",
@@ -3046,7 +3040,7 @@ describe("update-document compare-and-swap", () => {
       await import("./_document-edit-mutation.js");
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({
           id: documentId,
           title: "Local title",
@@ -3072,11 +3066,11 @@ describe("update-document compare-and-swap", () => {
     const before = await documentRow(documentId);
     const { documentRevisionToken } =
       await import("./_document-edit-mutation.js");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: documentId, title: "Concurrent title" }),
     );
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         title: "Local title",
@@ -3101,11 +3095,11 @@ describe("update-document compare-and-swap", () => {
       title: "Original title",
       content: "original",
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: documentId, title: "Concurrent title" }),
     );
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         title: "Local title",
@@ -3135,7 +3129,7 @@ describe("update-document compare-and-swap", () => {
 
     const result = await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run({
             id: documentId,
             title: "New title from the stale editor",
@@ -3174,7 +3168,7 @@ describe("update-document compare-and-swap", () => {
       .update(schema.documents)
       .set({ title: "Newer title", updatedAt: newer })
       .where(eq(schema.documents.id, documentId));
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         title: "Stale draft title",
@@ -3199,7 +3193,7 @@ describe("update-document compare-and-swap", () => {
       .set({ content: "pulled from notion", updatedAt: remoteUpdatedAt })
       .where(eq(schema.documents.id, documentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         title: "Renamed",
@@ -3216,13 +3210,13 @@ describe("update-document compare-and-swap", () => {
   it("always snapshots the last nonempty body before an intentional clear", async () => {
     const documentId = await createDocument({ content: "original body" });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "second body within the snapshot interval",
       }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "<empty-block/>",
@@ -3256,7 +3250,7 @@ describe("update-document compare-and-swap", () => {
         createdAt: new Date().toISOString(),
       });
 
-    const result = await runWithRequestContext({ userEmail: EDITOR }, () =>
+    const result = await runAsPersonalUser(EDITOR, () =>
       updateDocumentAction.run(
         {
           id: documentId,
@@ -3314,7 +3308,7 @@ describe("update-document compare-and-swap", () => {
         createdAt: new Date().toISOString(),
       });
 
-    await runWithRequestContext({ userEmail: VIEWER }, () =>
+    await runAsPersonalUser(VIEWER, () =>
       updateDocumentAction.run(
         { id: documentId, isFavorite: true },
         {
@@ -3367,7 +3361,7 @@ describe("update-document compare-and-swap", () => {
         createdAt: new Date().toISOString(),
       });
 
-    await runWithRequestContext({ userEmail: EDITOR }, () =>
+    await runAsPersonalUser(EDITOR, () =>
       updateDocumentAction.run(
         {
           id: documentId,
@@ -3386,7 +3380,7 @@ describe("update-document compare-and-swap", () => {
         },
       ),
     );
-    await runWithRequestContext({ userEmail: EDITOR }, () =>
+    await runAsPersonalUser(EDITOR, () =>
       updateDocumentAction.run(
         { id: documentId, isFavorite: true },
         {
@@ -3423,7 +3417,7 @@ describe("update-document save outcome counts", () => {
     async (outcome) => {
       const id = await createDocument({ content: "Body" });
       const invoke = (documentId: string) =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             { id: documentId, isFavorite: true },
             { caller: "frontend", userEmail: OWNER },
@@ -3459,7 +3453,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       const result = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run({
               id,
               content: "Changed body",
@@ -3484,7 +3478,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       const result = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               {
                 id,
@@ -3553,7 +3547,7 @@ describe("update-document save outcome counts", () => {
       expect(Date.parse(timestamp)).toBe(Date.parse(before.updatedAt));
       const result = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run({
               id,
               content: "Changed body",
@@ -3609,7 +3603,7 @@ describe("update-document save outcome counts", () => {
                 : "2020-01-01T00:00:00.000Z";
       await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               { id, content: "Body", [field]: timestamp },
               { caller: "frontend", userEmail: OWNER },
@@ -3645,7 +3639,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               {
                 id,
@@ -3681,7 +3675,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       const result = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               {
                 id,
@@ -3724,7 +3718,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       await measuredSave(
         async () => {
-          const saved = runWithRequestContext({ userEmail: OWNER }, () =>
+          const saved = runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               {
                 id,
@@ -3770,7 +3764,7 @@ describe("update-document save outcome counts", () => {
         actionName: "update-document",
       };
       try {
-        await runWithRequestContext({ userEmail: OWNER }, async () => {
+        await runAsPersonalUser(OWNER, async () => {
           const saved = updateDocumentAction.run(
             { id, title: "After", baseTitle: "Before" },
             ctx,
@@ -3838,7 +3832,7 @@ describe("update-document save outcome counts", () => {
         expectedDocumentUpdatedAt: before.updatedAt,
       };
       const invoke = () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           resolveDraft.run(request, { caller, userEmail: OWNER }),
         );
       const first = await invoke();
@@ -3880,7 +3874,7 @@ describe("update-document save outcome counts", () => {
     const revision = documentRevisionToken(0, "Body");
     await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -3917,7 +3911,7 @@ describe("update-document save outcome counts", () => {
       await measuredSave(
         async () => {
           await expect(
-            runWithRequestContext({ userEmail: OWNER }, () =>
+            runAsPersonalUser(OWNER, () =>
               updateDocumentAction.run(
                 {
                   id,
@@ -3961,7 +3955,7 @@ describe("update-document save outcome counts", () => {
     const base = "Shared passage\nOther passage";
     const id = await createDocument({ content: base });
     const revision = documentRevisionToken(0, base);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id,
@@ -3976,7 +3970,7 @@ describe("update-document save outcome counts", () => {
     const candidate = "Browser passage\nBrowser other passage";
     const saved = await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -4045,7 +4039,7 @@ describe("update-document save outcome counts", () => {
       expectedDocumentUpdatedAt: before.updatedAt,
     };
     const invoke = () =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         resolveDraft.run(request, { caller: "frontend", userEmail: OWNER }),
       );
     expect(await invoke()).toMatchObject({ status: "resolved" });
@@ -4108,7 +4102,7 @@ describe("update-document save outcome counts", () => {
     try {
       const replay = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(args, {
               caller: "frontend",
               userEmail: OWNER,
@@ -4144,7 +4138,7 @@ describe("update-document save outcome counts", () => {
       const before = await documentRow(id);
       const saved = await measuredSave(
         () =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               {
                 id,
@@ -4184,7 +4178,7 @@ describe("update-document save outcome counts", () => {
     const before = await documentRow(id);
     const saved = await measuredSave(
       () =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             {
               id,
@@ -4218,9 +4212,7 @@ describe("update-document save outcome counts", () => {
     const id = await createDocument({ title: "Page", content: "Body" });
     const frontend = { caller: "frontend" as const, userEmail: OWNER };
     const invoke = (args: Parameters<typeof updateDocumentAction.run>[0]) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
-        updateDocumentAction.run(args, frontend),
-      );
+      runAsPersonalUser(OWNER, () => updateDocumentAction.run(args, frontend));
     await measuredSave(() => invoke({ id, title: "Page" }), {
       outcome: "unchanged",
       history_effect: "none",
@@ -4281,7 +4273,7 @@ describe("update-document save outcome counts", () => {
       browserSaveAttemptId: nextId("recovery-attempt"),
     };
     const invoke = (recovery: boolean) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(args, {
           caller: "frontend",
           userEmail: OWNER,
@@ -4334,7 +4326,7 @@ describe("update-document save outcome counts", () => {
       try {
         const id = await createDocument({ title: "Before", content: "Body" });
         const invoke = (title: string, baseTitle: string) =>
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             updateDocumentAction.run(
               { id, title, baseTitle },
               { caller: "frontend", userEmail: OWNER },

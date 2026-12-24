@@ -1,4 +1,3 @@
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq, inArray, sql } from "drizzle-orm";
 import {
   afterAll,
@@ -9,6 +8,8 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const flushOpenDocumentEditorToSql = vi.hoisted(() => vi.fn());
 
@@ -95,7 +96,7 @@ beforeEach(() => {
 });
 
 const planPermanentDeletion = (id: string) =>
-  runWithRequestContext({ userEmail: OWNER }, () =>
+  runAsPersonalUser(OWNER, () =>
     planContentTrashPurge.run({ mode: "selection", documentIds: [id] }),
   );
 
@@ -384,7 +385,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
     try {
       seed.plan.rows[0]!.expectedUpdatedAt = "2025-12-31T00:00:00.000Z";
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           action.run({ phase: "apply", plan: seed.plan }),
         ),
       ).rejects.toThrow("Stale row");
@@ -409,7 +410,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         },
       );
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           action.run({ phase: "apply", plan: seed.plan }),
         ),
       ).rejects.toThrow("Stale row");
@@ -439,7 +440,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       try {
         const applied =
           phase === "rollback"
-            ? await runWithRequestContext({ userEmail: OWNER }, () =>
+            ? await runAsPersonalUser(OWNER, () =>
                 action.run({ phase: "apply", plan: seed.plan }),
               )
             : null;
@@ -461,7 +462,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
           },
         );
 
-        operation = runWithRequestContext({ userEmail: OWNER }, () =>
+        operation = runAsPersonalUser(OWNER, () =>
           phase === "apply"
             ? action.run({ phase: "apply", plan: seed.plan })
             : terminalAction.run({
@@ -543,11 +544,11 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         await flushReleased;
       });
 
-      migration = runWithRequestContext({ userEmail: OWNER }, () =>
+      migration = runAsPersonalUser(OWNER, () =>
         action.run({ phase: "apply", plan: seed.plan }),
       );
       await flushStarted;
-      restore = runWithRequestContext({ userEmail: OWNER }, () =>
+      restore = runAsPersonalUser(OWNER, () =>
         restoreDocument.run({ id: restoredDocumentId }),
       );
       await waitForPostgresLockWait(1, restore);
@@ -564,7 +565,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       const applied = await migration;
       await restore;
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           action.run({
             phase: "verify",
             databaseId: seed.databaseId,
@@ -594,7 +595,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       const stamp = "2026-01-01T00:00:00.000Z";
       const extraDocumentId = `postgres_delete_row_${seed.databaseId}`;
       const extraItemId = `postgres_delete_item_${seed.databaseId}`;
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         deleteContentDatabase.run({ databaseId: seed.databaseId }),
       );
       const purgePlan = await planPermanentDeletion(seed.databaseDocumentId);
@@ -651,7 +652,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         });
         await holderStarted;
 
-        deletion = runWithRequestContext({ userEmail: OWNER }, () =>
+        deletion = runAsPersonalUser(OWNER, () =>
           permanentlyDeleteDocument.run({
             id: seed.databaseDocumentId,
             planId: purgePlan.planId,
@@ -722,7 +723,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       createdAt: stamp,
       updatedAt: stamp,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocument.run({ id: seed.documentId }),
     );
     const purgePlan = await planPermanentDeletion(seed.documentId);
@@ -745,7 +746,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       });
       await holderStarted;
 
-      deletion = runWithRequestContext({ userEmail: OWNER }, () =>
+      deletion = runAsPersonalUser(OWNER, () =>
         permanentlyDeleteDocument.run({
           id: seed.documentId,
           planId: purgePlan.planId,
@@ -811,7 +812,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
 
   it("refuses permanent deletion when restore wins the lifecycle locks", async () => {
     const seed = await fixture();
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteContentDatabase.run({ databaseId: seed.databaseId }),
     );
     const purgePlan = await planPermanentDeletion(seed.databaseDocumentId);
@@ -842,11 +843,11 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       });
       await holderStarted;
 
-      restore = runWithRequestContext({ userEmail: OWNER }, () =>
+      restore = runAsPersonalUser(OWNER, () =>
         restoreContentDatabase.run({ databaseId: seed.databaseId }),
       );
       await waitForPostgresLockWait(1, restore);
-      deletion = runWithRequestContext({ userEmail: OWNER }, () =>
+      deletion = runAsPersonalUser(OWNER, () =>
         permanentlyDeleteDocument.run({
           id: seed.databaseDocumentId,
           planId: purgePlan.planId,
@@ -926,11 +927,11 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         await flushReleased;
       });
 
-      migration = runWithRequestContext({ userEmail: OWNER }, () =>
+      migration = runAsPersonalUser(OWNER, () =>
         action.run({ phase: "apply", plan: seed.plan }),
       );
       await flushStarted;
-      trash = runWithRequestContext({ userEmail: OWNER }, () =>
+      trash = runAsPersonalUser(OWNER, () =>
         deleteDocument.run({ id: rootId }),
       );
       await waitForPostgresLockWait(1, trash);
@@ -939,7 +940,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       await migration;
       await trash;
       const purgePlan = await planPermanentDeletion(rootId);
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         permanentlyDeleteDocument.run({
           id: rootId,
           planId: purgePlan.planId,
@@ -1018,12 +1019,12 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         await gateReleased;
       });
       await gateAcquired;
-      trash = runWithRequestContext({ userEmail: OWNER }, () =>
+      trash = runAsPersonalUser(OWNER, () =>
         deleteContentDatabase.run({ databaseId: seed.databaseId }),
       );
       await waitForPostgresLockWait(1, trash);
 
-      const migration = runWithRequestContext({ userEmail: OWNER }, () =>
+      const migration = runAsPersonalUser(OWNER, () =>
         action.run({ phase: "apply", plan: seed.plan }),
       );
       migrationExpectation = Promise.resolve(
@@ -1034,7 +1035,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
       await gateHolder;
       await trash;
       const purgePlan = await planPermanentDeletion(seed.databaseDocumentId);
-      permanentDelete = runWithRequestContext({ userEmail: OWNER }, () =>
+      permanentDelete = runAsPersonalUser(OWNER, () =>
         permanentlyDeleteDocument.run({
           id: seed.databaseDocumentId,
           planId: purgePlan.planId,
@@ -1117,7 +1118,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
           await gateReleased;
         });
         await gateAcquired;
-        concurrentWriter = runWithRequestContext({ userEmail: OWNER }, () =>
+        concurrentWriter = runAsPersonalUser(OWNER, () =>
           writer === "value"
             ? setDocumentProperty.run({
                 documentId: seed.documentId,
@@ -1134,7 +1135,7 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
               }),
         );
         await waitForPostgresLockWait(1, concurrentWriter);
-        const migration = runWithRequestContext({ userEmail: OWNER }, () =>
+        const migration = runAsPersonalUser(OWNER, () =>
           action.run({ phase: "apply", plan: seed.plan }),
         );
         migrationExpectation = Promise.resolve(
@@ -1202,11 +1203,11 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
           flushEntered();
           await flushReleased;
         });
-        migration = runWithRequestContext({ userEmail: OWNER }, () =>
+        migration = runAsPersonalUser(OWNER, () =>
           action.run({ phase: "apply", plan: seed.plan }),
         );
         await flushStarted;
-        conversion = runWithRequestContext({ userEmail: OWNER }, () =>
+        conversion = runAsPersonalUser(OWNER, () =>
           switchPageToLiveCopy(pageId, {
             ctx: { caller: "cli", userEmail: OWNER },
           }),

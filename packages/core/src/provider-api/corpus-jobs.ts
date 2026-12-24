@@ -3,7 +3,10 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
 import { defineAction } from "../action.js";
-import { getCredentialContext } from "../server/request-context.js";
+import {
+  getCredentialContext,
+  requireRequestStorageScope,
+} from "../server/request-context.js";
 import { assertAgentProviderRequestAllowed } from "./agent-request-policy.js";
 import {
   appendProviderCorpusJobHits,
@@ -327,21 +330,26 @@ async function runProviderCorpusJobAction(
   args: ProviderCorpusJobArgs,
   options: CreateProviderCorpusJobActionOptions,
 ) {
-  const ctx = getCredentialContext();
-  if (!ctx)
+  const identity = getCredentialContext();
+  if (!identity)
     throw new Error("No authenticated context for provider-corpus-job.");
 
+  const ctx = {
+    userEmail: identity.userEmail,
+    orgId: requireRequestStorageScope(),
+  };
   if (args.operation === "list") {
     const jobs = await listProviderCorpusJobs({
       appId: options.appId,
       ownerEmail: ctx.userEmail,
+      orgId: ctx.orgId,
       limit: args.limit,
     });
     return { jobs: jobs.map(jobSummary), total: jobs.length };
   }
 
   if (args.operation === "start") {
-    const job = await startJob(args, options.appId, ctx.userEmail);
+    const job = await startJob(args, options.appId, ctx.userEmail, ctx.orgId);
     return continueJob(job, args.limits, options.getRuntime());
   }
 
@@ -353,6 +361,7 @@ async function runProviderCorpusJobAction(
       id: jobId,
       appId: options.appId,
       ownerEmail: ctx.userEmail,
+      orgId: ctx.orgId,
     });
     if (!deleted) {
       throw new Error(
@@ -366,6 +375,7 @@ async function runProviderCorpusJobAction(
     id: jobId,
     appId: options.appId,
     ownerEmail: ctx.userEmail,
+    orgId: ctx.orgId,
   });
   if (!job) {
     throw new Error(
@@ -379,6 +389,7 @@ async function runProviderCorpusJobAction(
       jobId,
       appId: options.appId,
       ownerEmail: ctx.userEmail,
+      orgId: ctx.orgId,
       offset: args.offset,
       limit: args.limit,
     });
@@ -400,14 +411,19 @@ async function runProviderCorpusJobReadAction(
   args: ProviderCorpusJobReadArgs,
   options: Pick<CreateProviderCorpusJobActionOptions, "appId">,
 ) {
-  const ctx = getCredentialContext();
-  if (!ctx)
+  const identity = getCredentialContext();
+  if (!identity)
     throw new Error("No authenticated context for provider corpus jobs.");
 
+  const ctx = {
+    userEmail: identity.userEmail,
+    orgId: requireRequestStorageScope(),
+  };
   if (args.operation === "list") {
     const jobs = await listProviderCorpusJobs({
       appId: options.appId,
       ownerEmail: ctx.userEmail,
+      orgId: ctx.orgId,
       limit: args.limit,
     });
     return { jobs: jobs.map(jobStatus), total: jobs.length };
@@ -420,6 +436,7 @@ async function runProviderCorpusJobReadAction(
     id: jobId,
     appId: options.appId,
     ownerEmail: ctx.userEmail,
+    orgId: ctx.orgId,
   });
   if (!job) {
     throw new Error(
@@ -432,6 +449,7 @@ async function runProviderCorpusJobReadAction(
     jobId,
     appId: options.appId,
     ownerEmail: ctx.userEmail,
+    orgId: ctx.orgId,
     offset: args.offset,
     limit: args.limit,
   });
@@ -447,6 +465,7 @@ async function startJob(
   args: ProviderCorpusJobArgs,
   appId: string,
   ownerEmail: string,
+  orgId: string | null,
 ): Promise<ProviderCorpusJobRecord> {
   if (!args.mode) throw new Error("start requires mode.");
   if (!args.request) throw new Error("start requires request.");
@@ -490,6 +509,7 @@ async function startJob(
     id,
     appId,
     ownerEmail,
+    orgId,
     name: args.name?.trim() || id,
     mode: args.mode,
     status: "paused",
@@ -519,6 +539,7 @@ async function continueJob(
     id: job.id,
     appId: job.appId,
     ownerEmail: job.ownerEmail,
+    orgId: job.orgId,
     status: "running",
     error: null,
     nextResumeAt: null,
@@ -529,6 +550,7 @@ async function continueJob(
       id: job.id,
       appId: job.appId,
       ownerEmail: job.ownerEmail,
+      orgId: job.orgId,
     });
     if (!refreshed)
       throw new Error(`Provider corpus job ${job.id} disappeared.`);
@@ -540,6 +562,7 @@ async function continueJob(
       jobId: next.id,
       appId: next.appId,
       ownerEmail: next.ownerEmail,
+      orgId: next.orgId,
       limit: 25,
     });
     return {
@@ -554,6 +577,7 @@ async function continueJob(
         id: job.id,
         appId: job.appId,
         ownerEmail: job.ownerEmail,
+        orgId: job.orgId,
         status: "failed",
         error: message,
       })) ?? job;
@@ -623,6 +647,9 @@ async function runPaginatedSearch(
     const storedHits = searchResult.storedHits.map((hit) => hitToRecord(hit));
     await appendProviderCorpusJobHits({
       jobId: job.id,
+      appId: job.appId,
+      ownerEmail: job.ownerEmail,
+      orgId: job.orgId,
       startIndex: current.storedHits,
       hits: storedHits,
     });
@@ -681,6 +708,7 @@ async function runPaginatedSearch(
         id: job.id,
         appId: job.appId,
         ownerEmail: job.ownerEmail,
+        orgId: job.orgId,
         status,
         checkpoint: nextCheckpoint,
         pagesProcessed: current.pagesProcessed + 1,
@@ -784,6 +812,9 @@ async function runBatchSearch(
     const storedHits = searchResult.storedHits.map((hit) => hitToRecord(hit));
     await appendProviderCorpusJobHits({
       jobId: job.id,
+      appId: job.appId,
+      ownerEmail: job.ownerEmail,
+      orgId: job.orgId,
       startIndex: current.storedHits,
       hits: storedHits,
     });
@@ -799,6 +830,7 @@ async function runBatchSearch(
         id: job.id,
         appId: job.appId,
         ownerEmail: job.ownerEmail,
+        orgId: job.orgId,
         status,
         checkpoint: {
           ...job.checkpoint,
@@ -838,6 +870,7 @@ async function pauseForQuota(
       id: job.id,
       appId: job.appId,
       ownerEmail: job.ownerEmail,
+      orgId: job.orgId,
       status: "quota_wait",
       checkpoint,
       error: `Provider quota exhausted. Retry after ${quota.retryAt}.`,
@@ -855,6 +888,7 @@ async function pauseForBudget(
       id: job.id,
       appId: job.appId,
       ownerEmail: job.ownerEmail,
+      orgId: job.orgId,
       status: "paused",
       checkpoint,
       error: null,
@@ -910,6 +944,7 @@ async function loadBatchSourceItems(
     id: batch.inputDatasetId,
     appId: job.appId,
     ownerEmail: job.ownerEmail,
+    orgId: job.orgId,
   };
   const notFound = () =>
     new Error(

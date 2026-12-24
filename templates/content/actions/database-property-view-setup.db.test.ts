@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -10,6 +9,7 @@ import {
   executeAgentToolCall,
   type ActionEntry,
 } from "../../../packages/core/src/agent/production-agent.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { CONTENT_DATABASE_PERSONAL_VIEW_OVERRIDES_VERSION } from "../shared/api.js";
 
 const path = join(
@@ -28,8 +28,7 @@ let addItem: typeof import("./add-database-item.js").default;
 let listSpaces: typeof import("./list-content-spaces.js").default;
 let spaceId: string;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: owner }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(owner, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${path}`;

@@ -423,7 +423,7 @@ describe("poll event SSE handler", () => {
           ...options,
           owner: "writer@example.com",
         });
-        const session = actionChangeMarkerSession(target);
+        const session = actionChangeMarkerSession(target, "org-a");
         if (!session) throw new Error("Missing marker session");
         const marker = await appStateGet(session, "__action_change__");
         expect(marker).toMatchObject({

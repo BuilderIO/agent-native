@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { ActionContractError } from "../action.js";
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import type {
   ProviderWriteHandler,
   ProviderWriteProgress,
@@ -2617,7 +2618,7 @@ it("retries a failed completion marker durably without replaying the accepted pr
     }>("SELECT session_id, key, value FROM application_state");
     expect(persisted.rows).toHaveLength(1);
     expect(persisted.rows[0]).toMatchObject({
-      session_id: scope.principalId,
+      session_id: scopeAppStateSessionId(scope.principalId, scope.tenantId),
       key: "__action_change__",
     });
     const persistedMarker = persisted.rows.at(0);
@@ -2629,7 +2630,9 @@ it("retries a failed completion marker durably without replaying the accepted pr
       owner: scope.principalId,
       requestSource: "provider-write-worker",
     });
+    expect(JSON.parse(persistedMarker.value)).not.toHaveProperty("orgId");
     expect(completionMarker).toHaveBeenLastCalledWith({
+      orgId: scope.tenantId,
       actionName: `${scope.appId}:provider-write-completed`,
       owner: scope.principalId,
       requestSource: "provider-write-worker",

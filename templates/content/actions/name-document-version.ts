@@ -79,7 +79,6 @@ export default defineAction({
     }
     const editorFlush = await flushOpenDocumentEditorToSql({
       documentId: args.documentId,
-      ownerEmail,
     });
     const fresh = await assertAccess("document", args.documentId, "editor");
     if (fresh.resource.trashedAt) documentNotFound(args.documentId);

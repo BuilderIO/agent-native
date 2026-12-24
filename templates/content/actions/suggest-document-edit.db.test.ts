@@ -107,7 +107,7 @@ let sequence = 0;
 
 async function createPage(content: string) {
   return runWithRequestContext(
-    { userEmail: ctx.userEmail, orgId: null },
+    { userEmail: ctx.userEmail, orgScope: "personal" },
     async () => {
       sequence += 1;
       const result = (await createDocument.run(
@@ -128,7 +128,7 @@ async function createPage(content: string) {
 describe("suggest-document-edit", () => {
   it("keeps one proposal when racing calls get different answers from a model", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const before =
           "We recieved three invoices and payed two of them yesterday.";
@@ -177,7 +177,7 @@ describe("suggest-document-edit", () => {
 
   it("creates independent edits under one proposal and replays its membership", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const before = "We shipped quickly, and the results were good.";
         const after = "We shipped quickly and the results were excellent.";
@@ -258,7 +258,7 @@ describe("suggest-document-edit", () => {
 
   it("creates no suggestion for a no-op replacement", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("No change here.");
         await expect(
@@ -284,7 +284,7 @@ describe("suggest-document-edit", () => {
 
   it("refuses a suggestion that would give two videos one id, as it refuses any change to a video", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const video = (id: string, caption: string) =>
           `<video src="https://example.com/a.mp4" id="${id}">${caption}</video>`;
@@ -321,7 +321,7 @@ describe("suggest-document-edit", () => {
 
   it("appends another agent edit to an explicit proposal", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const before =
           "We shipped quickly, and the results were good.\nA second note is ready.";
@@ -373,7 +373,7 @@ describe("suggest-document-edit", () => {
 
   it("returns the review's summary, so an edit can join a review whose summary Content wrote", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage(
           "The team will meets on thursday.\nWe will discus the plan.",
@@ -425,7 +425,7 @@ describe("suggest-document-edit", () => {
 
   it("says why an edit can't join a review when its summary was re-worded", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage(
           "The team will meets on thursday.\nWe will discus the plan.",
@@ -481,7 +481,7 @@ describe("suggest-document-edit", () => {
 
   it("returns a summary that still matches once saved when an emoji sits where Content cuts the find text", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const longLine = `${"a".repeat(79)}\u{1F642} and the rest.`;
         const { id, revision } = await createPage(
@@ -526,7 +526,7 @@ describe("suggest-document-edit", () => {
 
   it("names the proposal when a suggestion ID is passed as the proposal ID", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage(
           "The launch is next week.\nThe team is ready.",
@@ -596,7 +596,7 @@ describe("suggest-document-edit", () => {
             createdAt: Date.now(),
           });
         await runWithRequestContext(
-          { userEmail: collaborator, orgId: null },
+          { userEmail: collaborator, orgScope: "personal" },
           () =>
             expect(
               suggestDocumentEdit.run(
@@ -621,7 +621,7 @@ describe("suggest-document-edit", () => {
 
   it("creates a pending suggestion and leaves the page unchanged", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Hello suggestion probe.");
         const result = (await suggestDocumentEdit.run(
@@ -695,7 +695,7 @@ describe("suggest-document-edit", () => {
 
   it("round-trips an action suggestion through canonical preview coordinates", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const content =
           "# Review notes\n\nEditors publish carefully.\n\n- Verify preview\n- Verify highlight";
@@ -755,7 +755,7 @@ describe("suggest-document-edit", () => {
 
   it("replays the same idempotency key instead of duplicating", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Repeatable body text.");
         const args = {
@@ -778,7 +778,7 @@ describe("suggest-document-edit", () => {
 
   it("replays the same logical edit after the document changed", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Original body line.");
         const args = {
@@ -808,7 +808,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects key reuse for a different edit", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Two possible edits here.");
         await suggestDocumentEdit.run(
@@ -839,7 +839,7 @@ describe("suggest-document-edit", () => {
 
   it("links every piece of an edit to the comment it answers, and replays that link", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const before = "We shipped quickly, and the results were good.";
         const { id, revision } = await createPage(before);
@@ -909,7 +909,7 @@ describe("suggest-document-edit", () => {
 
   it("refuses a comment that isn't open on the page's body, and suggests nothing", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("A line to answer.");
         const other = await createPage("Another page.");
@@ -1004,7 +1004,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects key reuse across documents", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const first = await createPage("Identical body text.");
         const second = await createPage("Identical body text.");
@@ -1036,7 +1036,7 @@ describe("suggest-document-edit", () => {
 
   it("replays a legacy human receipt for an external agent retry", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Shared inbox body.");
         const args = {
@@ -1085,7 +1085,7 @@ describe("suggest-document-edit", () => {
 
   it("suggests an owner-org document shared to another organization", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id } = await createPage("Shared across orgs body.");
         const db = getDb();
@@ -1225,7 +1225,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects a current human receipt replayed by an external agent", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Current human body.");
         const args = {
@@ -1248,7 +1248,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects an agent receipt replayed by a human caller", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Agent receipt body.");
         const args = {
@@ -1271,7 +1271,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects receipt replay with a changed summary", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Summarized body line.");
         await suggestDocumentEdit.run(
@@ -1304,7 +1304,7 @@ describe("suggest-document-edit", () => {
 
   it("records external agent attribution for mcp callers", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Attribution body text.");
         const result = (await suggestDocumentEdit.run(
@@ -1331,7 +1331,7 @@ describe("suggest-document-edit", () => {
 
   it("links the inline review card for every edit the call made", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Link contract body.");
         const action = (await import("./suggest-document-edit.js")).default;
@@ -1365,7 +1365,7 @@ describe("suggest-document-edit", () => {
 
   it("reports a missing find with the fix in the message", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage("Unique body text.");
         await expect(
@@ -1442,7 +1442,7 @@ describe("suggest-document-edit", () => {
     "suggests and accepts an edit inside %s",
     async (_block, content, find, replace) => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const { id, revision } = await createPage(content);
           const before = (await getDocument.run({ id }, ctx)) as {
@@ -1490,7 +1490,7 @@ describe("suggest-document-edit", () => {
     "accepts an edit inside %s after someone opens a toggle on the page",
     async (_block, find, replace) => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const content = [TABLE_PAGE, CALLOUT_PAGE, TOGGLE_PAGE].join("\n\n");
           const { id, revision } = await createPage(content);
@@ -1544,7 +1544,7 @@ describe("suggest-document-edit", () => {
     "accepts a cell edit in its own row after someone edits that row on a page %s",
     async (_form, form) => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const row = (service: string) =>
             `| Owned by Alice in the platform group | TBD | Waiting on the platform team to confirm | ${service} |`;
@@ -1632,7 +1632,7 @@ describe("suggest-document-edit", () => {
     "refuses a suggestion that %s with a typed error",
     async (_change, content, find, replace) => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const { id, revision } = await createPage(content);
           await expect(
@@ -1686,7 +1686,7 @@ describe("suggest-document-edit", () => {
     "refuses one operation that %s",
     async (change, content, find, replace) => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const { id, revision } = await createPage(content);
           const createResourceSuggestion = (
@@ -1735,7 +1735,7 @@ describe("suggest-document-edit", () => {
       caller: "cli" | "frontend",
     ) {
       return runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const createResourceSuggestion = (
             await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion")
@@ -1770,7 +1770,7 @@ describe("suggest-document-edit", () => {
         '<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>',
       );
       const created = await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         () => createPage(content),
       );
       const refused = { errorCode: "INTERACTIVE_HTML_BLOCK_REFUSED" };
@@ -1785,17 +1785,19 @@ describe("suggest-document-edit", () => {
         ),
       ).rejects.toMatchObject(refused);
       await expect(
-        runWithRequestContext({ userEmail: ctx.userEmail, orgId: null }, () =>
-          suggestDocumentEdit.run(
-            {
-              id: created.id,
-              baseRevision: created.revision,
-              idempotencyKey: `interactive-edit-${created.id}`,
-              find: "cdn.jsdelivr.net/npm",
-              replace: "unpkg.com",
-            },
-            ctx,
-          ),
+        runWithRequestContext(
+          { userEmail: ctx.userEmail, orgScope: "personal" },
+          () =>
+            suggestDocumentEdit.run(
+              {
+                id: created.id,
+                baseRevision: created.revision,
+                idempotencyKey: `interactive-edit-${created.id}`,
+                find: "cdn.jsdelivr.net/npm",
+                replace: "unpkg.com",
+              },
+              ctx,
+            ),
         ),
       ).rejects.toMatchObject(refused);
       await expect(
@@ -1812,23 +1814,25 @@ describe("suggest-document-edit", () => {
     it("is checked as the whole edit, not piece by piece", async () => {
       const content = page("<p>one</p>", "<p>kept</p>", "<p>two</p>");
       const created = await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         () => createPage(content),
       );
 
       await expect(
-        runWithRequestContext({ userEmail: ctx.userEmail, orgId: null }, () =>
-          suggestDocumentEdit.run(
-            {
-              id: created.id,
-              baseRevision: created.revision,
-              idempotencyKey: `interactive-whole-${created.id}`,
-              find: "<p>one</p>\n<p>kept</p>\n<p>two</p>",
-              replace:
-                '<!--\n<p>kept</p>\n<script src="https://unpkg.com/d3"></script>-->',
-            },
-            ctx,
-          ),
+        runWithRequestContext(
+          { userEmail: ctx.userEmail, orgScope: "personal" },
+          () =>
+            suggestDocumentEdit.run(
+              {
+                id: created.id,
+                baseRevision: created.revision,
+                idempotencyKey: `interactive-whole-${created.id}`,
+                find: "<p>one</p>\n<p>kept</p>\n<p>two</p>",
+                replace:
+                  '<!--\n<p>kept</p>\n<script src="https://unpkg.com/d3"></script>-->',
+              },
+              ctx,
+            ),
         ),
       ).resolves.toMatchObject({ suggestionId: expect.any(String) });
     });
@@ -1836,7 +1840,7 @@ describe("suggest-document-edit", () => {
 
   it("rejects an ambiguous find", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id } = await createPage(
           "Same text.\n\nSame text.\n\nSame text.",
@@ -1911,7 +1915,7 @@ describe("suggest-document-edit", () => {
       updatedAt: now,
     });
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const result = (await suggestDocumentEdit.run(
           {
@@ -1943,7 +1947,7 @@ describe("suggest-document-edit", () => {
     });
     const collaboratorContext = { ...ctx, userEmail: collaborator };
     await runWithRequestContext(
-      { userEmail: collaborator, orgId: null },
+      { userEmail: collaborator, orgScope: "personal" },
       async () => {
         await expect(
           suggestDocumentEdit.run(
@@ -1969,7 +1973,7 @@ describe("suggest-document-edit", () => {
       createdAt: now,
     });
     await runWithRequestContext(
-      { userEmail: collaborator, orgId: null },
+      { userEmail: collaborator, orgScope: "personal" },
       async () => {
         await expect(
           suggestDocumentEdit.run(
@@ -2045,7 +2049,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("places an agent's spelling of the stored text, and accepting stores the change", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage(AGENT_BODY);
         expect(page.content).toBe(canonicalizeNfm(AGENT_BODY));
@@ -2087,7 +2091,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("reports a stored-form find that matches more than once as ambiguous", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage(
           "Seats cost $60 now and desks cost $60 later.",
@@ -2121,7 +2125,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("refuses a spelling that reads as other text in its place", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         // On its own `+ x` is a list item, spelled `- x`; mid-line it is text.
         const page = await switchedPage("Now - x costs $60.");
@@ -2134,7 +2138,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("reads the replacement in its place on the page", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage(AGENT_BODY);
         const { suggestionId } = await suggestOwnSpelling(
@@ -2151,7 +2155,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("never starts a match inside an escape", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage(AGENT_BODY);
         // `$60 per` is a substring of the stored `\$60 per`.
@@ -2169,7 +2173,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("never ends a match on a backslash that escapes the next character", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage(AGENT_BODY);
         await expect(
@@ -2181,7 +2185,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("refuses to split an escape in a link's destination", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage("[a](https://example.com/foo\\(bar)");
         expect(page.content).toContain("foo\\(bar");
@@ -2194,7 +2198,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("is not misled by a private-use character already on the page", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const page = await switchedPage("Cost \\`foo then `\uE000` here.");
         expect(page.content).toContain("\\`foo");
@@ -2207,7 +2211,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("refuses a replacement that changes how a backslash beside it reads", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         // The backtick the edit adds closes the code span early, so the kept
         // backslash at its end would escape the backtick after it.
@@ -2227,7 +2231,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
   ])
     it(`refuses to strand the backslash that escapes ${name}`, async () => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const page = await switchedPage(content);
           expect(page.content).toContain(content);
@@ -2256,7 +2260,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
   ])
     it(`edits the text after ${name} its line escapes`, async () => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const page = await switchedPage(content);
           expect(page.content).toContain(content);
@@ -2317,7 +2321,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
   ])
     it(`edits text beside a backslash in ${name}`, async () => {
       await runWithRequestContext(
-        { userEmail: ctx.userEmail, orgId: null },
+        { userEmail: ctx.userEmail, orgScope: "personal" },
         async () => {
           const page = await switchedPage(content);
           expect(page.content).toContain(find);
@@ -2335,7 +2339,7 @@ describe("suggest-document-edit on a Page written through its live copy", () => 
 
   it("keeps the exact match on a Page that isn't switched", async () => {
     await runWithRequestContext(
-      { userEmail: ctx.userEmail, orgId: null },
+      { userEmail: ctx.userEmail, orgScope: "personal" },
       async () => {
         const { id, revision } = await createPage(canonicalizeNfm(AGENT_BODY));
         await expect(

@@ -2,9 +2,9 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { SUB_ITEM_LOOP_MESSAGE } from "../shared/properties.js";
 
 const labs = vi.hoisted(() => ({ on: true }));
@@ -39,8 +39,7 @@ let updateView: typeof import("./update-content-database-view.js").default;
 let deleteDocument: typeof import("./delete-document.js").default;
 let restoreDocument: typeof import("./restore-document.js").default;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: owner }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(owner, run);
 
 let spaceId: string;
 let tasks: { id: string; documentId: string };

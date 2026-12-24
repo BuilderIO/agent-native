@@ -4,10 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { registerLabs } from "@agent-native/core/labs/registry";
-import {
-  loadActionsFromStaticRegistry,
-  runWithRequestContext,
-} from "@agent-native/core/server";
+import { loadActionsFromStaticRegistry } from "@agent-native/core/server";
 import { setupCreativeContext } from "@agent-native/creative-context/server";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -16,6 +13,7 @@ import {
   createMCPServerForRequest,
   type MCPConfig,
 } from "../../../packages/core/src/mcp/build-server.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { CONTENT_CREATIVE_CONTEXT, CONTENT_LABS } from "../shared/labs.js";
 
 const requireFromCore = createRequire(
@@ -142,7 +140,7 @@ beforeAll(async () => {
   }
   const { provisionContentSpaces } = await import("./_content-spaces.js");
   for (const userEmail of [owner, outsider, viewer, editor]) {
-    await runWithRequestContext({ userEmail }, () =>
+    await runAsPersonalUser(userEmail, () =>
       provisionContentSpaces(getDb(), userEmail),
     );
   }
@@ -712,7 +710,7 @@ describe("document descriptions through external MCP", () => {
         .where(eq(schema.contentDatabases.id, databaseId));
       const before = await readRow(documentId);
       const moveDocument = (await import("./move-document.js")).default;
-      const moved = await runWithRequestContext({ userEmail: owner }, () =>
+      const moved = await runAsPersonalUser(owner, () =>
         moveDocument.run({
           id: documentId,
           parentId: mode === "inline-retained" ? host.id : destination.id,
@@ -783,7 +781,7 @@ describe("document descriptions through external MCP", () => {
     try {
       const moveDocument = (await import("./move-document.js")).default;
       await expect(
-        runWithRequestContext({ userEmail: owner }, () =>
+        runAsPersonalUser(owner, () =>
           moveDocument.run({ id: documentId, parentId: null }),
         ),
       ).rejects.toThrow("ownerDocumentId");
@@ -853,7 +851,7 @@ describe("document descriptions through external MCP", () => {
         releaseMetadata();
         await update;
       }
-      move = runWithRequestContext({ userEmail: owner }, () =>
+      move = runAsPersonalUser(owner, () =>
         moveDocument.run({ id: documentId, parentId: null }),
       );
       await Promise.race([
@@ -932,7 +930,7 @@ describe("document descriptions through external MCP", () => {
         await update;
       }
       let settled = false;
-      conversion = runWithRequestContext({ userEmail: owner }, () =>
+      conversion = runAsPersonalUser(owner, () =>
         createContentDatabaseCore({ documentId: page.id }),
       );
       void conversion.then(

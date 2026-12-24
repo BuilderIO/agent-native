@@ -8,6 +8,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 const TEST_DB_PATH = join(
   tmpdir(),
   `content-spaces-${process.pid}-${Date.now()}.pglite`,
@@ -152,32 +154,25 @@ describe("Content space provisioning", () => {
   it("reports a newly granted organization until its space is reconciled", async () => {
     const email = "late-membership@example.com";
     const orgId = "org-late-membership";
-    await runWithRequestContext({ userEmail: email }, () =>
-      ensureContentSpacesAction.run({}),
-    );
-    const personalOnly = await runWithRequestContext({ userEmail: email }, () =>
+    await runAsPersonalUser(email, () => ensureContentSpacesAction.run({}));
+    const personalOnly = await runAsPersonalUser(email, () =>
       listContentSpacesAction.run({}),
     );
     expect(personalOnly).toMatchObject({ needsReconciliation: false });
 
     await addOrganization(orgId, "Late Membership", email);
     await addMember("member-late-membership", orgId, email, "owner");
-    const membershipPending = await runWithRequestContext(
-      { userEmail: email },
-      () => listContentSpacesAction.run({}),
+    const membershipPending = await runAsPersonalUser(email, () =>
+      listContentSpacesAction.run({}),
     );
     expect(membershipPending).toMatchObject({ needsReconciliation: true });
     expect(membershipPending.reconciliationKey).not.toBe(
       personalOnly.reconciliationKey,
     );
 
-    await runWithRequestContext({ userEmail: email }, () =>
-      ensureContentSpacesAction.run({}),
-    );
+    await runAsPersonalUser(email, () => ensureContentSpacesAction.run({}));
     await expect(
-      runWithRequestContext({ userEmail: email }, () =>
-        listContentSpacesAction.run({}),
-      ),
+      runAsPersonalUser(email, () => listContentSpacesAction.run({})),
     ).resolves.toMatchObject({
       needsReconciliation: false,
       spaces: expect.arrayContaining([
@@ -190,9 +185,8 @@ describe("Content space provisioning", () => {
   });
 
   it("batches Files reconciliation for databases with 5,000 row documents", async () => {
-    const provisioned = await runWithRequestContext(
-      { userEmail: LARGE_DATABASE_OWNER },
-      () => provisionContentSpaces(getDb(), LARGE_DATABASE_OWNER),
+    const provisioned = await runAsPersonalUser(LARGE_DATABASE_OWNER, () =>
+      provisionContentSpaces(getDb(), LARGE_DATABASE_OWNER),
     );
     const now = new Date().toISOString();
     const documents = Array.from({ length: 5_000 }, (_, index) => ({
@@ -215,7 +209,7 @@ describe("Content space provisioning", () => {
     }
 
     await expect(
-      runWithRequestContext({ userEmail: LARGE_DATABASE_OWNER }, () =>
+      runAsPersonalUser(LARGE_DATABASE_OWNER, () =>
         ensureContentSpacesAction.run({}),
       ),
     ).resolves.toBeDefined();
@@ -233,9 +227,8 @@ describe("Content space provisioning", () => {
   });
 
   it("creates an idempotent private named workspace with canonical Files", async () => {
-    const provisioned = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () => provisionContentSpaces(getDb(), WORKSPACE_OWNER),
+    const provisioned = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      provisionContentSpaces(getDb(), WORKSPACE_OWNER),
     );
     const now = new Date().toISOString();
     await getDb().insert(schema.documentPropertyDefinitions).values({
@@ -250,7 +243,7 @@ describe("Content space provisioning", () => {
       updatedAt: now,
     });
     const create = () =>
-      runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+      runAsPersonalUser(WORKSPACE_OWNER, () =>
         createContentSpaceAction.run({
           name: "Writing",
           requestId: "named-workspace-writing",
@@ -261,7 +254,7 @@ describe("Content space provisioning", () => {
     const second = await create();
     expect(second).toEqual(first);
     await expect(
-      runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+      runAsPersonalUser(WORKSPACE_OWNER, () =>
         createContentSpaceAction.run({
           name: "Different name",
           requestId: "named-workspace-writing",
@@ -283,7 +276,7 @@ describe("Content space provisioning", () => {
         ),
       );
     expect(JSON.parse(focusValue.valueJson)).toBe("Editorial");
-    await runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+    await runAsPersonalUser(WORKSPACE_OWNER, () =>
       createContentSpaceAction.run({
         name: "Writing",
         requestId: "named-workspace-writing",
@@ -338,9 +331,8 @@ describe("Content space provisioning", () => {
       ownerEmail: WORKSPACE_OWNER,
     });
 
-    const ownerSpaces = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () => listContentSpacesAction.run({}),
+    const ownerSpaces = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      listContentSpacesAction.run({}),
     );
     expect(ownerSpaces.spaces).toEqual(
       expect.arrayContaining([
@@ -351,22 +343,19 @@ describe("Content space provisioning", () => {
         }),
       ]),
     );
-    const outsiderSpaces = await runWithRequestContext(
-      { userEmail: OUTSIDER },
-      () => listContentSpacesAction.run({}),
+    const outsiderSpaces = await runAsPersonalUser(OUTSIDER, () =>
+      listContentSpacesAction.run({}),
     );
     expect(outsiderSpaces.spaces).not.toEqual(
       expect.arrayContaining([expect.objectContaining({ id: first.spaceId })]),
     );
-    const workspacePage = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () =>
-        createDocumentAction.run({
-          title: "Workspace draft",
-          spaceId: first.spaceId,
-        }),
+    const workspacePage = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      createDocumentAction.run({
+        title: "Workspace draft",
+        spaceId: first.spaceId,
+      }),
     );
-    await runWithRequestContext({ userEmail: WORKSPACE_OWNER }, async () => {
+    await runAsPersonalUser(WORKSPACE_OWNER, async () => {
       const deleteReference = deleteDocumentAction.run({
         id: first.catalogDocumentId,
       });
@@ -433,12 +422,11 @@ describe("Content space provisioning", () => {
   });
 
   it("only lets owners delete user-created workspaces", async () => {
-    const provisioned = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () => provisionContentSpaces(getDb(), WORKSPACE_OWNER),
+    const provisioned = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      provisionContentSpaces(getDb(), WORKSPACE_OWNER),
     );
     await expect(
-      runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+      runAsPersonalUser(WORKSPACE_OWNER, () =>
         deleteContentSpaceAction.run({
           spaceId: provisioned.personalSpaceId,
         }),
@@ -449,20 +437,18 @@ describe("Content space provisioning", () => {
       statusCode: 409,
     });
 
-    const workspace = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () =>
-        createContentSpaceAction.run({
-          name: "Private planning",
-          requestId: "delete-owner-only",
-        }),
+    const workspace = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      createContentSpaceAction.run({
+        name: "Private planning",
+        requestId: "delete-owner-only",
+      }),
     );
     await expect(
-      runWithRequestContext({ userEmail: OUTSIDER }, () =>
+      runAsPersonalUser(OUTSIDER, () =>
         deleteContentSpaceAction.run({ spaceId: workspace.spaceId }),
       ),
     ).rejects.toThrow("Content space not found.");
-    await runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+    await runAsPersonalUser(WORKSPACE_OWNER, () =>
       deleteContentSpaceAction.run({ spaceId: workspace.spaceId }),
     );
     const [remaining] = await getDb()
@@ -476,7 +462,7 @@ describe("Content space provisioning", () => {
     const outcomes = await Promise.allSettled(
       ["Alpha", "Beta"].map((name) =>
         Promise.resolve(
-          runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+          runAsPersonalUser(WORKSPACE_OWNER, () =>
             createContentSpaceAction.run({
               name,
               requestId: "concurrent-name-binding",
@@ -503,10 +489,10 @@ describe("Content space provisioning", () => {
   });
 
   it("is idempotent, opaque, and creates exactly one Files, Workspaces, and Favorites database", async () => {
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     expect(first.personalSpaceId).toBe(second.personalSpaceId);
@@ -559,7 +545,7 @@ describe("Content space provisioning", () => {
       .from(schema.contentDatabaseItems)
       .where(eq(schema.contentDatabaseItems.databaseId, files.id));
     expect(filesItems).toHaveLength(0);
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       await expect(listContentSpacesAction.run({})).resolves.toMatchObject({
         catalogDatabaseId: workspaces.id,
         catalogDocumentId: workspaces.documentId,
@@ -612,7 +598,7 @@ describe("Content space provisioning", () => {
       createdAt: now,
       updatedAt: now,
     });
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       ensureContentSpacesAction.run({}),
     );
     const [document] = await getDb()
@@ -641,7 +627,7 @@ describe("Content space provisioning", () => {
     await addOrganization("org-beta", "Beta");
     await addMember("owner-alpha", "org-alpha", OWNER, "owner");
     await addMember("owner-beta", "org-beta", OWNER, "admin");
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     expect(result.spaceIds).toEqual(
@@ -685,9 +671,8 @@ describe("Content space provisioning", () => {
   });
 
   it("uses Favorites membership as a per-user state without replacing Files membership", async () => {
-    const provisioned = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () => provisionContentSpaces(getDb(), WORKSPACE_OWNER),
+    const provisioned = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      provisionContentSpaces(getDb(), WORKSPACE_OWNER),
     );
     const now = new Date().toISOString();
     await getDb().insert(schema.documents).values({
@@ -700,18 +685,16 @@ describe("Content space provisioning", () => {
       createdAt: now,
       updatedAt: now,
     });
-    await runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+    await runAsPersonalUser(WORKSPACE_OWNER, () =>
       ensureContentSpacesAction.run({}),
     );
 
-    const favorite = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () =>
-        updateDocumentAction.run({
-          id: "favorite-membership-page",
-          isFavorite: true,
-          reuseLabels: [],
-        }),
+    const favorite = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      updateDocumentAction.run({
+        id: "favorite-membership-page",
+        isFavorite: true,
+        reuseLabels: [],
+      }),
     );
     expect(favorite.isFavorite).toBe(true);
     const memberships = await getDb()
@@ -727,14 +710,12 @@ describe("Content space provisioning", () => {
       ]),
     );
 
-    const unfavorite = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () =>
-        updateDocumentAction.run({
-          id: "favorite-membership-page",
-          isFavorite: false,
-          reuseLabels: [],
-        }),
+    const unfavorite = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      updateDocumentAction.run({
+        id: "favorite-membership-page",
+        isFavorite: false,
+        reuseLabels: [],
+      }),
     );
     expect(unfavorite.isFavorite).toBe(false);
     const remainingMemberships = await getDb()
@@ -750,20 +731,18 @@ describe("Content space provisioning", () => {
       provisioned.favoritesDatabaseId,
     );
 
-    await runWithRequestContext({ userEmail: WORKSPACE_OWNER }, () =>
+    await runAsPersonalUser(WORKSPACE_OWNER, () =>
       updateDocumentAction.run({
         id: "favorite-membership-page",
         isFavorite: true,
         reuseLabels: [],
       }),
     );
-    const removed = await runWithRequestContext(
-      { userEmail: WORKSPACE_OWNER },
-      () =>
-        deleteDocumentAction.run({
-          id: "favorite-membership-page",
-          databaseDocumentId: provisioned.favoritesDocumentId,
-        }),
+    const removed = await runAsPersonalUser(WORKSPACE_OWNER, () =>
+      deleteDocumentAction.run({
+        id: "favorite-membership-page",
+        databaseDocumentId: provisioned.favoritesDocumentId,
+      }),
     );
     expect(removed).toEqual({ success: true, deleted: 0, removed: 1 });
     await expect(
@@ -779,7 +758,7 @@ describe("Content space provisioning", () => {
     const spaceId = organizationContentSpaceId(orgId);
     await addOrganization(orgId, "Before rename");
     await addMember("owner-renamed", orgId, OWNER, "owner");
-    const provisioned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const provisioned = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
 
@@ -787,7 +766,7 @@ describe("Content space provisioning", () => {
       sql: "UPDATE organizations SET name = $1 WHERE id = $2",
       args: ["After rename", orgId],
     });
-    const rerun = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const rerun = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     expect(rerun.created).toEqual({
@@ -828,9 +807,8 @@ describe("Content space provisioning", () => {
     await addOrganization(orgId, "Viewer Provisioning");
     await addMember("viewer-provisioning", orgId, MEMBER);
 
-    const viewerResult = await runWithRequestContext(
-      { userEmail: MEMBER },
-      () => provisionContentSpaces(getDb(), MEMBER),
+    const viewerResult = await runAsPersonalUser(MEMBER, () =>
+      provisionContentSpaces(getDb(), MEMBER),
     );
     expect(viewerResult.spaceIds).toContain(spaceId);
     const [organizationSpace] = await getDb()
@@ -868,7 +846,7 @@ describe("Content space provisioning", () => {
     expect(filesProperties.map((property) => property.systemRole)).toEqual(
       expect.arrayContaining([null, "files_parent", "files_source"]),
     );
-    await runWithRequestContext({ userEmail: MEMBER }, async () => {
+    await runAsPersonalUser(MEMBER, async () => {
       await expect(resolveContentSpaceAccess(spaceId)).resolves.toMatchObject({
         role: "viewer",
       });
@@ -891,10 +869,10 @@ describe("Content space provisioning", () => {
     await addOrganization("org-shared", "Shared");
     await addMember("owner-shared", "org-shared", OWNER, "owner");
     await addMember("member-shared", "org-shared", MEMBER);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
-    await runWithRequestContext({ userEmail: MEMBER }, () =>
+    await runAsPersonalUser(MEMBER, () =>
       provisionContentSpaces(getDb(), MEMBER),
     );
     const spaceId = organizationContentSpaceId("org-shared");
@@ -902,7 +880,7 @@ describe("Content space provisioning", () => {
       sql: "DELETE FROM org_members WHERE id = $1",
       args: ["member-shared"],
     });
-    await runWithRequestContext({ userEmail: MEMBER }, async () => {
+    await runAsPersonalUser(MEMBER, async () => {
       await expect(resolveContentSpaceAccess(spaceId)).rejects.toThrow(
         "Content space not found.",
       );
@@ -957,7 +935,7 @@ describe("Content space provisioning", () => {
         "owner",
       ],
     });
-    await runWithRequestContext({ userEmail: email }, () =>
+    await runAsPersonalUser(email, () =>
       provisionContentSpaces(getDb(), email),
     );
 
@@ -1005,7 +983,7 @@ describe("Content space provisioning", () => {
     await addOrganization(orgId, "Channel Member Org");
     await addOrganization(otherOrgId, "Other Channel Member Org");
     await addMember("channel-member-org-owner", orgId, OWNER, "owner");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     const now = new Date().toISOString();
@@ -1135,7 +1113,7 @@ describe("Content space provisioning", () => {
       );
       await addMember("member-favorites-a", "org-favorites-a", favoritesMember);
       await addMember("member-favorites-b", "org-favorites-b", favoritesMember);
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         provisionContentSpaces(getDb(), OWNER),
       );
       const now = new Date().toISOString();
@@ -1267,7 +1245,7 @@ describe("Content space provisioning", () => {
     await addOrganization(orgId, "Favorites Admin", admin);
     await addMember("favorites-admin-admin", orgId, admin, "admin");
     await addMember("favorites-admin-member", orgId, member);
-    await runWithRequestContext({ userEmail: member }, () =>
+    await runAsPersonalUser(member, () =>
       provisionContentSpaces(getDb(), member),
     );
     const now = new Date().toISOString();
@@ -1296,9 +1274,8 @@ describe("Content space provisioning", () => {
       createdAt: now,
     });
 
-    const adminProvisioned = await runWithRequestContext(
-      { userEmail: admin },
-      () => provisionContentSpaces(getDb(), admin),
+    const adminProvisioned = await runAsPersonalUser(admin, () =>
+      provisionContentSpaces(getDb(), admin),
     );
 
     const pinned = await getDb()
@@ -1387,7 +1364,7 @@ describe("Content space provisioning", () => {
 
   it("denies an unrelated authenticated user from a personal space", async () => {
     const spaceId = personalContentSpaceId(OWNER);
-    await runWithRequestContext({ userEmail: OUTSIDER }, () =>
+    await runAsPersonalUser(OUTSIDER, () =>
       expect(resolveContentSpaceAccess(spaceId)).rejects.toThrow(
         "Content space not found.",
       ),

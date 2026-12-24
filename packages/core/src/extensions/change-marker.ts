@@ -1,15 +1,26 @@
+import {
+  parseScopedAppStateSessionId,
+  scopeAppStateSessionId,
+} from "../application-state/session-id.js";
+
 export const EXTENSION_CHANGE_MARKER_KEY = "__extensions_change__";
 export const EXTENSION_CHANGE_MARKER_ORG_PREFIX = "__org__:";
 
 export interface ExtensionChangeTarget {
   owner?: string;
+  /** Storage scope only. It never adds an organization to the audience. */
+  ownerOrgId?: string | null;
   orgId?: string;
 }
 
 export function extensionChangeMarkerSession(
   target: ExtensionChangeTarget,
 ): string | null {
-  if (target.owner) return target.owner;
+  if (target.owner)
+    return scopeAppStateSessionId(
+      target.owner.trim().toLowerCase(),
+      target.ownerOrgId,
+    );
   if (target.orgId)
     return `${EXTENSION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`;
   return null;
@@ -50,5 +61,7 @@ export function parseExtensionChangeMarker(
     const orgId = sessionId.slice(EXTENSION_CHANGE_MARKER_ORG_PREFIX.length);
     return orgId ? { orgId } : null;
   }
-  return { owner: sessionId };
+  return {
+    owner: parseScopedAppStateSessionId(sessionId)?.identity ?? sessionId,
+  };
 }

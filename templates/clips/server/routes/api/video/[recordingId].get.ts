@@ -38,7 +38,10 @@
  *
  * Route: GET /api/video/:recordingId
  */
-import { readAppState } from "@agent-native/core/application-state";
+import {
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 import { getOrgContext } from "@agent-native/core/org";
 import {
   captureRouteError,
@@ -117,6 +120,7 @@ interface RecordingRow {
   expiresAt?: string | null;
   organizationId?: string | null;
   ownerEmail?: string | null;
+  orgId?: string | null;
   password?: string | null;
   sharePasswordVersion?: string | null;
   trashedAt?: string | null;
@@ -519,22 +523,17 @@ export default defineEventHandler(async (event: H3Event) => {
         return loomEmbedResponse(embedUrl);
       }
 
-      // Without an upload provider the file sits in the owner's application
-      // state, which a download link (no session) has to read as the owner.
-      const readBlob = () =>
-        // coercion-ok: unchanged playback fallback; an unreadable blob is treated like a missing one and served from videoUrl below
-        readAppState(`recording-blob-${recordingId}`).catch(() => null);
-      const blob = copy
-        ? null
-        : download
-          ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
-              {
-                userEmail: download.recording.ownerEmail,
-                orgId: download.recording.organizationId,
-              },
-              readBlob,
+      // A prepared viewer copy must never fall through to the original blob.
+      // Read original media only under the authorized recording's owner and scope.
+      const blob =
+        !copy && rec.ownerEmail && rec.orgId !== undefined
+          ? await appStateGet(
+              appStateSessionIdForUser(rec.ownerEmail, rec.orgId),
+              `recording-blob-${recordingId}`,
             )
-          : await readBlob();
+              // coercion-ok: preserve playback from this recording's videoUrl when local state is unavailable.
+              .catch(() => null)
+          : null;
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 

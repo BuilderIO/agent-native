@@ -70,10 +70,10 @@ describe("action change markers", () => {
     };
     const a = { ...target, resourceOrgId: "org-a" };
     const b = { ...target, resourceOrgId: "org-b" };
-    const slot = actionChangeMarkerSession(a);
+    const slot = actionChangeMarkerSession(a, "org-a");
     expect(slot).toBeTruthy();
-    expect(slot).not.toBe(actionChangeMarkerSession(b));
-    expect(slot).not.toBe(actionChangeMarkerSession(target));
+    expect(slot).not.toBe(actionChangeMarkerSession(b, "org-a"));
+    expect(slot).not.toBe(actionChangeMarkerSession(target, "org-a"));
     expect(actionChangeDedupeKey(a, "shared")).not.toBe(
       actionChangeDedupeKey(b, "shared"),
     );
@@ -103,15 +103,20 @@ describe("action change markers", () => {
       resourceType: "document",
       resourceId: "doc-1",
     };
-    const session = actionChangeMarkerSession(target);
+    const session = actionChangeMarkerSession(target, "org-a");
 
+    expect(session).not.toBe(actionChangeMarkerSession(target, "org-b"));
+    expect(session).not.toBe(actionChangeMarkerSession(target, null));
     expect(session).not.toBe(
-      actionChangeMarkerSession({ ...target, resourceId: "doc-2" }),
+      actionChangeMarkerSession({ ...target, resourceId: "doc-2" }, "org-a"),
     );
     expect(session).not.toBe(
-      actionChangeMarkerSession({ ...target, requestSource: "browser-tab-2" }),
+      actionChangeMarkerSession(
+        { ...target, requestSource: "browser-tab-2" },
+        "org-a",
+      ),
     );
-    expect(actionChangeMarkerSession(target)).toBe(session);
+    expect(actionChangeMarkerSession(target, "org-a")).toBe(session);
     expect(
       parseActionChangeMarker(session, { actionName: "update-document" }),
     ).toEqual(

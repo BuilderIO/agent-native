@@ -2,8 +2,9 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -62,7 +63,7 @@ afterAll(() => {
 });
 
 function as<T>(userEmail: string, run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail }, run);
+  return runAsPersonalUser(userEmail, run);
 }
 
 /**

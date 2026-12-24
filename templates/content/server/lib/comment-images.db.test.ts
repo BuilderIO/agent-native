@@ -134,7 +134,7 @@ async function page() {
 
 async function as<T>(userEmail: string, run: () => T | Promise<T>): Promise<T> {
   return runWithRequestContext(
-    { userEmail, requestOrigin: "https://content.test" },
+    { userEmail, orgScope: "personal", requestOrigin: "https://content.test" },
     run,
   );
 }

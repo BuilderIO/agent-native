@@ -128,6 +128,7 @@ async function thumbnail() {
 beforeAll(async () => {
   vi.stubEnv("DATABASE_URL", "pglite:memory");
   vi.stubEnv("AGENT_USER_EMAIL", OWNER);
+  vi.stubEnv("AGENT_ORG_ID", "org-clips-test");
   await getDbExec().execute(createTable(schema.recordings));
   await readAppState(ASSET_KEY);
   await getDbExec().execute(

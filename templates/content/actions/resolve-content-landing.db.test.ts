@@ -9,6 +9,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import {
   CONTENT_LAST_LOCATION_STATE_KEY,
   CONTENT_WELCOME_PAGE_STATE_KEY,
@@ -71,7 +72,7 @@ afterAll(() => {
 });
 
 async function createPersonalCollection(userEmail: string) {
-  return runWithRequestContext({ userEmail }, async () => {
+  return runAsPersonalUser(userEmail, async () => {
     await provisionContentSpaces(getDb(), userEmail);
     const created = await createContentDatabaseAction.run({
       title: "Saved collection",
@@ -95,7 +96,7 @@ async function createPersonalCollection(userEmail: string) {
 }
 
 async function createPersonalDocument(userEmail: string, id: string) {
-  const provisioned = await runWithRequestContext({ userEmail }, () =>
+  const provisioned = await runAsPersonalUser(userEmail, () =>
     provisionContentSpaces(getDb(), userEmail),
   );
   const now = new Date().toISOString();
@@ -117,7 +118,7 @@ async function createPersonalDocument(userEmail: string, id: string) {
 describe("resolve-content-landing", () => {
   it("creates and reuses a real welcome page in a user workspace", async () => {
     const userEmail = "workspace-welcome@example.com";
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       const workspace = await createContentSpaceAction.run({
         name: "Workspace welcome",
         requestId: "workspace-welcome",
@@ -190,17 +191,16 @@ describe("resolve-content-landing", () => {
       });
     }
 
-    const provisioned = await runWithRequestContext(
-      { userEmail: ownerEmail },
-      () => provisionContentSpaces(getDb(), ownerEmail),
+    const provisioned = await runAsPersonalUser(ownerEmail, () =>
+      provisionContentSpaces(getDb(), ownerEmail),
     );
     const spaceId = provisioned.spaceIds.find(
       (candidate) => candidate !== provisioned.personalSpaceId,
     )!;
-    const created = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    const created = await runAsPersonalUser(ownerEmail, () =>
       resolveContentLandingAction.run({ spaceId }),
     );
-    const reused = await runWithRequestContext({ userEmail: memberEmail }, () =>
+    const reused = await runAsPersonalUser(memberEmail, () =>
       resolveContentLandingAction.run({ spaceId }),
     );
 
@@ -221,7 +221,7 @@ describe("resolve-content-landing", () => {
 
   it("restores each workspace's exact saved page independently", async () => {
     const userEmail = "workspace-restore@example.com";
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       const firstWorkspace = await createContentSpaceAction.run({
         name: "First workspace",
         requestId: "workspace-restore-first",
@@ -267,7 +267,7 @@ describe("resolve-content-landing", () => {
 
   it("falls back when a saved database identity is no longer available", async () => {
     const userEmail = "workspace-missing-database@example.com";
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       const workspace = await createContentSpaceAction.run({
         name: "Missing database workspace",
         requestId: "workspace-missing-database",
@@ -301,7 +301,7 @@ describe("resolve-content-landing", () => {
     const documentId = "landing-restored-document";
     await createPersonalDocument(userEmail, documentId);
 
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, { documentId });
       return resolveContentLandingAction.run({});
     });
@@ -317,7 +317,7 @@ describe("resolve-content-landing", () => {
     const userEmail = "landing-saved-view@example.com";
     const collection = await createPersonalCollection(userEmail);
 
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
         documentId: collection.documentId,
         databaseId: collection.databaseId,
@@ -339,7 +339,7 @@ describe("resolve-content-landing", () => {
     const userEmail = "landing-deleted-view@example.com";
     const collection = await createPersonalCollection(userEmail);
 
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
         documentId: collection.documentId,
         databaseId: collection.databaseId,
@@ -361,7 +361,7 @@ describe("resolve-content-landing", () => {
     const documentId = "landing-missing-collection-document";
     await createPersonalDocument(userEmail, documentId);
 
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
         documentId,
         databaseId: "missing-database",
@@ -386,6 +386,14 @@ describe("resolve-content-landing", () => {
     );
 
     expect(result.account).toEqual({ email: userEmail, orgId });
+    expect(result.resolution).toBe("welcome-created");
+    const next = await runWithRequestContext({ userEmail, orgId }, () =>
+      resolveContentLandingAction.run({}),
+    );
+    expect(next).toMatchObject({
+      documentId: result.documentId,
+      resolution: "welcome-reused",
+    });
   });
 
   it("falls back without exposing an inaccessible saved document", async () => {
@@ -394,15 +402,12 @@ describe("resolve-content-landing", () => {
     const inaccessibleDocumentId = "landing-owner-private-document";
     await createPersonalDocument(ownerEmail, inaccessibleDocumentId);
 
-    const result = await runWithRequestContext(
-      { userEmail: outsiderEmail },
-      async () => {
-        await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
-          documentId: inaccessibleDocumentId,
-        });
-        return resolveContentLandingAction.run({});
-      },
-    );
+    const result = await runAsPersonalUser(outsiderEmail, async () => {
+      await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
+        documentId: inaccessibleDocumentId,
+      });
+      return resolveContentLandingAction.run({});
+    });
 
     expect(result).toMatchObject({
       resolution: "fallback",
@@ -427,18 +432,15 @@ describe("resolve-content-landing", () => {
       .set({ trashedAt: new Date().toISOString() })
       .where(eq(schema.documents.id, deletedDocumentId));
 
-    const [first, second] = await runWithRequestContext(
-      { userEmail },
-      async () => {
-        await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
-          documentId: deletedDocumentId,
-        });
-        return [
-          await resolveContentLandingAction.run({}),
-          await resolveContentLandingAction.run({}),
-        ];
-      },
-    );
+    const [first, second] = await runAsPersonalUser(userEmail, async () => {
+      await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
+        documentId: deletedDocumentId,
+      });
+      return [
+        await resolveContentLandingAction.run({}),
+        await resolveContentLandingAction.run({}),
+      ];
+    });
 
     expect(first).toMatchObject({
       resolution: "fallback",
@@ -461,7 +463,7 @@ describe("resolve-content-landing", () => {
       .set({ trashedAt: new Date().toISOString() })
       .where(eq(schema.documents.id, deletedDocumentId));
 
-    const result = await runWithRequestContext({ userEmail }, async () => {
+    const result = await runAsPersonalUser(userEmail, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
         documentId: deletedDocumentId,
       });
@@ -480,7 +482,7 @@ describe("resolve-content-landing", () => {
     const existingDocumentId = "landing-existing-page";
     await createPersonalDocument(userEmail, existingDocumentId);
 
-    const result = await runWithRequestContext({ userEmail }, () =>
+    const result = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
 
@@ -491,10 +493,10 @@ describe("resolve-content-landing", () => {
   it("reuses the welcome page when the request email is not canonical", async () => {
     const userEmail = "  Landing.MixedCase@Example.com ";
 
-    const first = await runWithRequestContext({ userEmail }, () =>
+    const first = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
-    const second = await runWithRequestContext({ userEmail }, () =>
+    const second = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
 
@@ -508,7 +510,7 @@ describe("resolve-content-landing", () => {
 
   it("keeps a renamed welcome page as the user's landing page", async () => {
     const userEmail = "landing-renamed@example.com";
-    const first = await runWithRequestContext({ userEmail }, () =>
+    const first = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
     await getDb()
@@ -516,7 +518,7 @@ describe("resolve-content-landing", () => {
       .set({ title: "My renamed start page" })
       .where(eq(schema.documents.id, first.documentId));
 
-    const second = await runWithRequestContext({ userEmail }, () =>
+    const second = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
 
@@ -529,7 +531,7 @@ describe("resolve-content-landing", () => {
 
   it("replaces a trashed welcome page without restoring it", async () => {
     const userEmail = "landing-trashed-welcome@example.com";
-    const first = await runWithRequestContext({ userEmail }, () =>
+    const first = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
     const trashedAt = new Date().toISOString();
@@ -539,12 +541,8 @@ describe("resolve-content-landing", () => {
       .where(eq(schema.documents.id, first.documentId));
 
     const [second, concurrent] = await Promise.all([
-      runWithRequestContext({ userEmail }, () =>
-        resolveContentLandingAction.run({}),
-      ),
-      runWithRequestContext({ userEmail }, () =>
-        resolveContentLandingAction.run({}),
-      ),
+      runAsPersonalUser(userEmail, () => resolveContentLandingAction.run({})),
+      runAsPersonalUser(userEmail, () => resolveContentLandingAction.run({})),
     ]);
 
     expect(second.documentId).not.toBe(first.documentId);
@@ -568,29 +566,26 @@ describe("resolve-content-landing", () => {
       "landing-next-collision-owner@example.com",
       nextPredictableDocumentId,
     );
-    await runWithRequestContext({ userEmail }, () =>
+    await runAsPersonalUser(userEmail, () =>
       writeAppState(CONTENT_WELCOME_PAGE_STATE_KEY, {
         generation: 0,
         futureField: "preserved for CAS",
       }),
     );
 
-    const result = await runWithRequestContext({ userEmail }, () =>
+    const result = await runAsPersonalUser(userEmail, () =>
       resolveContentLandingAction.run({}),
     );
 
     expect(result).toMatchObject({ resolution: "welcome-created" });
     expect(result.documentId).not.toBe(collidingDocumentId);
     expect(result.documentId).not.toBe(nextPredictableDocumentId);
-    const welcomeState = await runWithRequestContext(
-      { userEmail },
-      async () => {
-        const [{ value }] = await (
-          await import("@agent-native/core/application-state")
-        ).listAppState(CONTENT_WELCOME_PAGE_STATE_KEY);
-        return value;
-      },
-    );
+    const welcomeState = await runAsPersonalUser(userEmail, async () => {
+      const [{ value }] = await (
+        await import("@agent-native/core/application-state")
+      ).listAppState(CONTENT_WELCOME_PAGE_STATE_KEY);
+      return value;
+    });
     expect(welcomeState).toMatchObject({
       generation: 1,
       documentId: result.documentId,
@@ -600,23 +595,19 @@ describe("resolve-content-landing", () => {
 
   it("fails loudly for a stored null welcome state", async () => {
     const userEmail = "landing-null-state@example.com";
-    await runWithRequestContext({ userEmail }, () =>
+    await runAsPersonalUser(userEmail, () =>
       writeAppState(CONTENT_WELCOME_PAGE_STATE_KEY, null as never),
     );
 
     await expect(
-      runWithRequestContext({ userEmail }, () =>
-        resolveContentLandingAction.run({}),
-      ),
+      runAsPersonalUser(userEmail, () => resolveContentLandingAction.run({})),
     ).rejects.toThrow("Content welcome page state must be an object");
   });
 
   it("converges concurrent root invocations on one private welcome page", async () => {
     const userEmail = "landing-concurrent@example.com";
     const resolve = () =>
-      runWithRequestContext({ userEmail }, () =>
-        resolveContentLandingAction.run({}),
-      );
+      runAsPersonalUser(userEmail, () => resolveContentLandingAction.run({}));
 
     const results = await Promise.all([resolve(), resolve(), resolve()]);
     expect(new Set(results.map((result) => result.documentId)).size).toBe(1);

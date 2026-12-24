@@ -6,10 +6,11 @@ import { getDbExec } from "@agent-native/core/db";
 import { mirrorReviewComments } from "@agent-native/core/review";
 import createReviewComment from "@agent-native/core/review/actions/create-review-comment";
 import listReviewComments from "@agent-native/core/review/actions/list-review-comments";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { getSetting, putSetting } from "@agent-native/core/settings";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const addNotionComment = vi.hoisted(() => vi.fn());
 const listNotionComments = vi.hoisted(() => vi.fn());
@@ -81,7 +82,7 @@ const ctxFor = (userEmail: string) => ({
   userEmail,
 });
 const as = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runAsPersonalUser(userEmail, run);
 
 let pages = 0;
 

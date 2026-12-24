@@ -3,9 +3,13 @@ import { EventEmitter } from "node:events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GATEWAY_UNAVAILABLE_VISITOR_MESSAGE } from "../agent/engine/credential-errors.js";
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import { sessionResolutionFailure } from "./session-resolution-errors.js";
 
 const getOrgContext = vi.hoisted(() => vi.fn());
+const hasForbiddenOrgScope = vi.hoisted(() => vi.fn(() => false));
+const hasOrgScopeResolutionUnavailable = vi.hoisted(() => vi.fn(() => false));
+const appStateGet = vi.hoisted(() => vi.fn(async () => null));
 
 const state = vi.hoisted(() => ({
   hasGatewayCredential: false,
@@ -43,10 +47,12 @@ vi.mock("h3", () => ({
 }));
 
 vi.mock("./auth.js", () => ({ getSession }));
-vi.mock("../org/context.js", () => ({ getOrgContext }));
-vi.mock("../application-state/store.js", () => ({
-  appStateGet: async () => null,
+vi.mock("../org/context.js", () => ({
+  getOrgContext,
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
 }));
+vi.mock("../application-state/store.js", () => ({ appStateGet }));
 vi.mock("../agent/engine/builder-engine.js", () => ({
   createBuilderEngine: () => ({ stream: () => [] }),
 }));
@@ -100,6 +106,9 @@ async function post(event: unknown = { node: {} }) {
 describe("transcribe-voice Builder provider gate", () => {
   beforeEach(() => {
     getOrgContext.mockReset().mockResolvedValue(null);
+    hasForbiddenOrgScope.mockReset().mockReturnValue(false);
+    hasOrgScopeResolutionUnavailable.mockReset().mockReturnValue(false);
+    appStateGet.mockClear();
     getSession.mockResolvedValue(null);
     state.status = 0;
     state.provider = "builder";
@@ -133,6 +142,46 @@ describe("transcribe-voice Builder provider gate", () => {
       expect(error).toMatchObject({ statusCode: status, cause });
       expect(transcribeWithBuilder).not.toHaveBeenCalled();
       expect(readServiceProviderChoice).not.toHaveBeenCalled();
+    },
+  );
+
+  it("reads voice prefs from the active org's app-state session", async () => {
+    state.hasGatewayCredential = true;
+    state.parts = [{ name: "text", data: Buffer.from("hello") }];
+    getSession.mockResolvedValue({ email: "Member@Example.test" });
+    getOrgContext.mockResolvedValue({ orgId: "org-a" });
+
+    try {
+      await post();
+    } finally {
+      state.parts = null;
+    }
+
+    expect(appStateGet).toHaveBeenCalledWith(
+      scopeAppStateSessionId("member@example.test", "org-a"),
+      "voice-transcription-prefs",
+    );
+  });
+
+  it.each([
+    ["forbidden", hasForbiddenOrgScope],
+    ["unavailable", hasOrgScopeResolutionUnavailable],
+  ])(
+    "does not read personal voice prefs when org scope is %s",
+    async (_label, predicate) => {
+      state.hasGatewayCredential = true;
+      state.parts = [{ name: "text", data: Buffer.from("hello") }];
+      getSession.mockResolvedValue({ email: "member@example.test" });
+      getOrgContext.mockResolvedValue({ orgId: null });
+      predicate.mockReturnValue(true);
+
+      try {
+        await post();
+      } finally {
+        state.parts = null;
+      }
+
+      expect(appStateGet).not.toHaveBeenCalled();
     },
   );
 

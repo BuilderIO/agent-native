@@ -52,6 +52,14 @@ const mockDb = vi.hoisted(() => ({
   }),
 }));
 
+vi.mock("../../../../lib/recording-state-org.js", () => ({
+  recordingStateOrgId: async (
+    _recordingId: string,
+    _ownerEmail: string,
+    requestOrgId: string | undefined,
+  ) => requestOrgId,
+}));
+
 vi.mock("@agent-native/core/application-state", () => ({
   compareAndSetAppState: (...args: unknown[]) =>
     mockCompareAndSetAppState(...args),
@@ -510,7 +518,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
       "generation-current",
     );
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       "generation-current",
     );
@@ -690,7 +698,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
     });
 
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       null,
     );
@@ -791,6 +799,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
     expect(mockDiscardTrackUploads).toHaveBeenCalledWith({
       id: "rec-1",
       ownerEmail: "owner@example.com",
+      orgId: "org-1",
       storageMode: "hosted",
     });
     expect(mockReleaseHostedClipRecording).toHaveBeenCalled();
@@ -1282,7 +1291,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
       "generation-1",
     ]);
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       "generation-1",
     );
@@ -1336,7 +1345,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
       }),
     ]);
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       "generation-2",
     );
@@ -1396,7 +1405,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
       "generation-2",
     );
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       "generation-2",
     );
@@ -1555,7 +1564,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
 
     expect(mockCompareAndSetManyAppState).toHaveBeenCalledTimes(2);
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       null,
     );

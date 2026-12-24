@@ -63,6 +63,9 @@ vi.mock("@agent-native/core/a2a", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateGet: (...args: unknown[]) => mockReadAppState(...args),
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
 }));
 
@@ -121,6 +124,8 @@ vi.mock("../../../db/index.js", () => ({
   schema: {
     recordings: {
       id: "recordings.id",
+      ownerEmail: "recordings.ownerEmail",
+      orgId: "recordings.orgId",
       visibility: "recordings.visibility",
       videoUrl: "recordings.videoUrl",
       editsJson: "recordings.editsJson",
@@ -318,7 +323,9 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
-          ownerEmail: "owner@example.com",
+          ownerEmail: "owner@example.test",
+          orgId: "storage-org",
+          organizationId: "clips-workspace",
           editsJson: cutEdits,
           visibility: "public",
           videoUrl: "https://cdn.example.com/original.webm",
@@ -338,7 +345,9 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role,
         resource: {
-          ownerEmail: "owner@example.com",
+          ownerEmail: "owner@example.test",
+          orgId: "storage-org",
+          organizationId: "clips-workspace",
           editsJson: cutEdits,
           visibility: "private",
           videoUrl: "https://cdn.example.com/original.webm",
@@ -349,9 +358,79 @@ describe("/api/video/:recordingId route", () => {
         makeEvent() as unknown as Parameters<typeof handler>[0],
       );
       expect(result).toEqual(Buffer.from("source"));
+      expect(mockReadAppState).toHaveBeenCalledExactlyOnceWith(
+        "scope:storage-org:owner@example.test",
+        "recording-blob-rec-1",
+      );
       expect(viewerCopy).not.toHaveBeenCalled();
     },
   );
+  it.each([
+    ["disabled", "0", cutEdits],
+    [
+      "legacy",
+      "1",
+      JSON.stringify({
+        trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+      }),
+    ],
+  ] as const)(
+    "uses recording scope for uncut playback and holds %s cuts",
+    async (_mode, enabled, editsJson) => {
+      vi.stubEnv("CLIPS_VIEWER_COPIES", enabled);
+      vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "0");
+      mockGetSession.mockResolvedValue({
+        email: "viewer@example.test",
+        orgId: "viewer-org",
+      });
+      const recording = {
+        visibility: "public",
+        ownerEmail: "owner@example.test",
+        orgId: "storage-org",
+        organizationId: "clips-workspace",
+      };
+      mockResolveAccess.mockResolvedValueOnce({
+        role: "viewer",
+        resource: { ...recording, editsJson },
+      });
+      const held = makeEvent();
+      await handler(held as unknown as Parameters<typeof handler>[0]);
+      expect(held.status).toBe(409);
+      expect(mockReadAppState).not.toHaveBeenCalled();
+
+      mockResolveAccess.mockResolvedValueOnce({
+        role: "viewer",
+        resource: { ...recording, editsJson: "{}" },
+      });
+      mockReadAppState.mockResolvedValue({ data: "c291cmNl" });
+      const result = await handler(
+        makeEvent() as unknown as Parameters<typeof handler>[0],
+      );
+      expect(result).toEqual(Buffer.from("source"));
+      expect(mockReadAppState).toHaveBeenCalledExactlyOnceWith(
+        "scope:storage-org:owner@example.test",
+        "recording-blob-rec-1",
+      );
+      expect(viewerCopy).not.toHaveBeenCalled();
+    },
+  );
+  it("skips the blob when the authorized row lacks a storage scope", async () => {
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        visibility: "public",
+        ownerEmail: "owner@example.test",
+        organizationId: "clips-workspace",
+        editsJson: "{}",
+        videoUrl: "/api/video/rec-1",
+      },
+    });
+    const event = makeEvent();
+    await handler(event as unknown as Parameters<typeof handler>[0]);
+    expect(event.status).toBe(404);
+    expect(mockReadAppState).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it.each([true, false])(
     "serves ranges from the viewer copy with downloads=%s",
     async (enableDownloads) => {
@@ -359,8 +438,10 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
-          ownerEmail: "owner@example.com",
           enableDownloads,
+          ownerEmail: "owner@example.test",
+          orgId: "storage-org",
+          organizationId: "clips-workspace",
           editsJson: cutEdits,
           visibility: "public",
           videoUrl: "https://cdn.example.com/original.webm",
@@ -1087,7 +1168,8 @@ describe("/api/video/:recordingId route", () => {
       role: "viewer",
       resource: {
         editsJson: "{}",
-        ownerEmail: "owner@example.com",
+        ownerEmail: "owner@example.test",
+        orgId: null,
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -1112,6 +1194,10 @@ describe("/api/video/:recordingId route", () => {
 
     expect(result).toBeInstanceOf(Response);
     expect(event.status).not.toBe(500);
+    expect(mockReadAppState).toHaveBeenCalledExactlyOnceWith(
+      "scope:personal:owner@example.test",
+      "recording-blob-rec-1",
+    );
     expect(fetch).toHaveBeenCalled();
   });
   describe("earlier-screen-time footage", () => {
@@ -1437,6 +1523,7 @@ describe("/api/video/:recordingId route", () => {
       id: "rec-1",
       ownerEmail: "owner@example.com",
       organizationId: "org-1",
+      orgId: "org-1",
       visibility: "private",
       password: "hashed-secret",
       sharePasswordVersion: "initial",
@@ -1596,20 +1683,24 @@ describe("/api/video/:recordingId route", () => {
           }
         },
       );
-      const readAs: Array<[string, string | undefined]> = [];
-      mockReadAppState.mockImplementation(async (key: string) => {
-        readAs.push([key, currentUser]);
-        return {
-          data: Buffer.from("local media").toString("base64"),
-          mimeType: "video/webm",
-        };
-      });
+      const readAs: Array<[string, string]> = [];
+      mockReadAppState.mockImplementation(
+        async (sessionId: string, key: string) => {
+          readAs.push([sessionId, key]);
+          return {
+            data: Buffer.from("local media").toString("base64"),
+            mimeType: "video/webm",
+          };
+        },
+      );
 
       const event = makeEvent();
       event.query = { download_access: "download-token" };
       const result = await handler(event as never);
 
-      expect(readAs).toEqual([["recording-blob-rec-1", "owner@example.com"]]);
+      expect(readAs).toEqual([
+        ["scope:org-1:owner@example.com", "recording-blob-rec-1"],
+      ]);
       expect(Buffer.from(result as Uint8Array).toString()).toBe("local media");
     });
 

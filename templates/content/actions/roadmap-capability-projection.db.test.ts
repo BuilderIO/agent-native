@@ -3,9 +3,10 @@ import { tmpdir } from "node:os";
 import path, { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -39,7 +40,7 @@ let searchDocuments: typeof import("./search-documents.js").default;
 let upsert: typeof import("./upsert-database-item-by-key.js").default;
 
 const asUser = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runAsPersonalUser(userEmail, run);
 
 function frontmatterValue(source: string, key: string) {
   const frontmatter = source.split("---", 3)[1] ?? "";

@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import type { FileUploadResult } from "@agent-native/core/file-upload";
 import type { PrivateBlobHandle } from "@agent-native/core/private-blob";
 import {
@@ -279,6 +280,7 @@ export async function captureRecordingMediaCleanup(
 ): Promise<void> {
   const now = new Date().toISOString();
   const ownerEmail = recording.ownerEmail.toLowerCase();
+  const stateSessionId = appStateSessionIdForUser(ownerEmail, recording.orgId);
   const allowance =
     recording.storageMode === "hosted"
       ? (
@@ -307,7 +309,7 @@ export async function captureRecordingMediaCleanup(
     .from(stateTable)
     .where(
       and(
-        eq(stateTable.sessionId, ownerEmail),
+        eq(stateTable.sessionId, stateSessionId),
         or(
           inArray(stateTable.key, keys),
           sql`${stateTable.key} LIKE ${`resumable-session-${escapedId}%`} ESCAPE '!'`,
@@ -382,7 +384,7 @@ export async function captureRecordingMediaCleanup(
   await tx.insert(schema.recordingMediaCleanups).values({
     id: recording.id,
     ownerEmail,
-    orgId: recording.orgId ?? recording.organizationId,
+    orgId: recording.orgId,
     storageMode: recording.storageMode,
     allowanceUserId: allowance?.userId,
     manifest: sealCleanupPayload(manifest),
@@ -424,7 +426,7 @@ export async function captureRecordingMediaCleanup(
     .where(eq(schema.recordingTracks.recordingId, recording.id));
   await tx.delete(stateTable).where(
     and(
-      eq(stateTable.sessionId, ownerEmail),
+      eq(stateTable.sessionId, stateSessionId),
       inArray(
         stateTable.key,
         keys.filter(
@@ -440,7 +442,7 @@ export async function captureRecordingMediaCleanup(
     .delete(stateTable)
     .where(
       and(
-        eq(stateTable.sessionId, ownerEmail),
+        eq(stateTable.sessionId, stateSessionId),
         sql`${stateTable.key} LIKE ${`recording-chunks-${escapedId}-%`} ESCAPE '!'`,
       ),
     );
@@ -602,23 +604,21 @@ export async function withRecordingMediaProduction<
 export async function removeCapturedAppState(
   tx: CleanupTransaction,
   recordingId: string,
-  ownerEmail: string,
+  owner: { ownerEmail: string; orgId: string | null | undefined },
   keys: string[],
 ): Promise<void> {
+  const sessionId = appStateSessionIdForUser(owner.ownerEmail, owner.orgId);
   if (keys.length)
     await tx
       .delete(stateTable)
       .where(
-        and(
-          eq(stateTable.sessionId, ownerEmail),
-          inArray(stateTable.key, keys),
-        ),
+        and(eq(stateTable.sessionId, sessionId), inArray(stateTable.key, keys)),
       );
   await tx
     .delete(stateTable)
     .where(
       and(
-        eq(stateTable.sessionId, ownerEmail),
+        eq(stateTable.sessionId, sessionId),
         eq(stateTable.key, `resumable-session-${recordingId}`),
       ),
     );

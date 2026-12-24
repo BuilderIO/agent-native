@@ -2,6 +2,10 @@ import { randomUUID } from "node:crypto";
 
 import { jwtVerify } from "jose";
 
+import {
+  parseScopedAppStateSessionId,
+  scopeAppStateSessionId,
+} from "../application-state/session-id.js";
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
 import { defineCache } from "../cache/index.js";
 import { sql } from "../db/sql.js";
@@ -1443,6 +1447,56 @@ export async function rekeyIdentity(
       continue;
     }
 
+    if (entry.mode === "state-session") {
+      const stateRows = await db.unsafe(
+        `SELECT session_id, COUNT(*)::int AS count
+           FROM application_state
+          WHERE session_id LIKE 'scope:v1:%'
+          GROUP BY session_id`,
+      );
+      const mappings = stateRows.flatMap((row) => {
+        const sessionId = String(row.session_id);
+        const scoped = parseScopedAppStateSessionId(sessionId);
+        if (scoped) {
+          return scoped.identity.toLowerCase() === oldEmail
+            ? [
+                {
+                  source: sessionId,
+                  target: scopeAppStateSessionId(newEmail, scoped.orgId),
+                  count: Number(row.count ?? 0),
+                },
+              ]
+            : [];
+        }
+        return [];
+      });
+      counts[`${entry.table}.${entry.column}`] = mappings.reduce(
+        (total, mapping) => total + mapping.count,
+        0,
+      );
+      for (const mapping of mappings) {
+        const collisionRows = await db.unsafe(
+          `SELECT 1 FROM application_state source
+            JOIN application_state target
+              ON target.key = source.key AND target.session_id = $2
+           WHERE source.session_id = $1 LIMIT 1`,
+          [mapping.source, mapping.target],
+        );
+        if (collisionRows.length)
+          throw new Error(
+            "Application-state key collision detected; no identity data was changed.",
+          );
+      }
+      if (!options.dryRun) {
+        for (const mapping of mappings)
+          await db.unsafe(
+            `UPDATE application_state SET session_id = $2 WHERE session_id = $1`,
+            [mapping.source, mapping.target],
+          );
+      }
+      continue;
+    }
+
     const { sql, args } = predicate(entry, oldEmail);
     const where = `(${sql})`;
     const rows = await db.unsafe(
@@ -1562,20 +1616,6 @@ export async function rekeyIdentity(
       if (!options.dryRun)
         await db.unsafe(
           `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = $2 WHERE ${where}`,
-          [...args, newEmail],
-        );
-    } else if (entry.mode === "state-session") {
-      const collisionRows = await db.unsafe(
-        `SELECT 1 FROM application_state source JOIN application_state target ON target.key = source.key AND LOWER(target.session_id) = LOWER($2) WHERE LOWER(source.session_id) = LOWER($1) LIMIT 1`,
-        [...args, newEmail],
-      );
-      if (collisionRows.length)
-        throw new Error(
-          "Application-state key collision detected; no identity data was changed.",
-        );
-      if (!options.dryRun)
-        await db.unsafe(
-          `UPDATE application_state SET session_id = $2 WHERE ${where}`,
           [...args, newEmail],
         );
     } else if (entry.mode === "owner") {

@@ -175,7 +175,10 @@ function caller(ip = "203.0.113.9"): ActionRunContext {
 
 function as<T>(userEmail: string | null, run: () => Promise<T>): Promise<T> {
   return Promise.resolve(
-    runWithRequestContext(userEmail ? { userEmail } : {}, run),
+    runWithRequestContext(
+      userEmail ? { userEmail, orgScope: "personal" } : {},
+      run,
+    ),
   );
 }
 

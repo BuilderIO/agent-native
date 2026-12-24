@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const dbMock = vi.hoisted(() => ({
@@ -121,7 +122,10 @@ describe("recording upload state helpers", () => {
     });
 
     await expect(
-      listRecordingChunkKeys("owner@example.com", "rec_1"),
+      listRecordingChunkKeys(
+        { ownerEmail: "owner@example.com", orgId: "org-a" },
+        "rec_1",
+      ),
     ).resolves.toEqual([
       "recording-chunks-rec_1-000000",
       "recording-chunks-rec_1-000001",
@@ -131,7 +135,7 @@ describe("recording upload state helpers", () => {
     expect(query.sql).toContain("SELECT key FROM application_state");
     expect(query.sql).not.toContain("value");
     expect(query.args).toEqual([
-      "owner@example.com",
+      appStateSessionIdForUser("owner@example.com", "org-a"),
       "recording-chunks-rec!_1-%",
       "recording-chunks-rec_1-".length + 6,
       "recording-chunks-rec_1-000000",
@@ -146,7 +150,10 @@ describe("recording upload state helpers", () => {
     });
 
     await expect(
-      sumRecordingChunkBytes("owner@example.com", "rec-1"),
+      sumRecordingChunkBytes(
+        { ownerEmail: "owner@example.com", orgId: "org-a" },
+        "rec-1",
+      ),
     ).resolves.toBe(7_340_032);
 
     const query = dbMock.execute.mock.calls[0]?.[0];
@@ -159,13 +166,16 @@ describe("recording upload state helpers", () => {
     dbMock.execute.mockResolvedValue({ rows: [], rowsAffected: 1 });
 
     await expect(
-      deleteRecordingChunks("owner@example.com", "rec_1"),
+      deleteRecordingChunks(
+        { ownerEmail: "owner@example.com", orgId: "org-a" },
+        "rec_1",
+      ),
     ).resolves.toBe(1);
 
     expect(dbMock.execute).toHaveBeenCalledWith({
       sql: expect.stringContaining("DELETE FROM application_state"),
       args: [
-        "owner@example.com",
+        appStateSessionIdForUser("owner@example.com", "org-a"),
         "recording-chunks-rec!_1-%",
         "recording-chunks-rec_1-".length + 6,
         "recording-chunks-rec_1-000000",
@@ -222,5 +232,31 @@ describe("recording upload state helpers", () => {
     expect(() =>
       validateRecordingChunkKeys(["recording-chunks-rec-final"]),
     ).toThrow("invalid chunk key");
+  });
+
+  it("addresses scratch chunks only in the recording's own org session", async () => {
+    dbMock.execute.mockResolvedValue({ rows: [], rowsAffected: 0 });
+
+    await listRecordingChunkKeys(
+      { ownerEmail: "owner@example.com", orgId: "org-a" },
+      "rec_1",
+    );
+    await sumRecordingChunkBytes(
+      { ownerEmail: "owner@example.com", orgId: "org-b" },
+      "rec_1",
+    );
+    await deleteRecordingChunks(
+      { ownerEmail: "owner@example.com", orgId: null },
+      "rec_1",
+    );
+
+    expect(dbMock.execute.mock.calls.map(([query]) => query.args[0])).toEqual([
+      appStateSessionIdForUser("owner@example.com", "org-a"),
+      appStateSessionIdForUser("owner@example.com", "org-b"),
+      appStateSessionIdForUser("owner@example.com", null),
+    ]);
+    for (const [query] of dbMock.execute.mock.calls) {
+      expect(query.sql).toContain("session_id = $1");
+    }
   });
 });

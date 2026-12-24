@@ -753,6 +753,25 @@ export function getRequestOrgId(): string | undefined {
   return processEnv("AGENT_ORG_ID");
 }
 
+/** Storage must not interpret an unresolved tenant as a personal account. */
+export function requireRequestStorageScope(): string | null {
+  const orgId = getRequestOrgId();
+  if (getRequestContext()?.orgScope === "personal" && orgId === undefined)
+    return null;
+  if (
+    !orgId ||
+    orgId.trim() !== orgId ||
+    getRequestContext()?.orgScope === "personal" ||
+    orgId === "__personal__" ||
+    orgId === "__legacy__"
+  ) {
+    throw new Error(
+      "Storage requires a resolved organization or explicit personal scope.",
+    );
+  }
+  return orgId;
+}
+
 export function getRequestBuilderStorageCredentialOrgId():
   | string
   | null

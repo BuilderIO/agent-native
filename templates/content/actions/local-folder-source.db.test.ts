@@ -14,6 +14,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/creative-context/server")
@@ -142,7 +144,7 @@ async function folderSourceState(connection: {
 }
 
 async function connectSourcePrimaryFolder(connectionId: string) {
-  return runWithRequestContext({ userEmail: OWNER }, () =>
+  return runAsPersonalUser(OWNER, () =>
     connectLocalFolder.run({
       connectionId,
       label: connectionId,
@@ -160,7 +162,7 @@ async function syncFolder(
     fileIdentities?: Record<string, string>;
   } = {},
 ) {
-  return runWithRequestContext({ userEmail: OWNER }, () =>
+  return runAsPersonalUser(OWNER, () =>
     syncLocalFolder.run({ sourceId, files, ...read }),
   );
 }
@@ -192,12 +194,12 @@ describe("local-folder Content source", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: "another-user@example.com" }, () =>
+      runAsPersonalUser("another-user@example.com", () =>
         shareLocalFileDocument.run({ id }),
       ),
     ).rejects.toThrow("Only local file documents");
 
-    const copy = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const copy = await runAsPersonalUser(OWNER, () =>
       shareLocalFileDocument.run({ id }),
     );
     expect(copy).toMatchObject({
@@ -217,7 +219,7 @@ describe("local-folder Content source", () => {
       .update(schema.documents)
       .set({ content: "Updated body" })
       .where(eq(schema.documents.id, id));
-    const refreshed = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const refreshed = await runAsPersonalUser(OWNER, () =>
       shareLocalFileDocument.run({ id }),
     );
     expect(refreshed.id).toBe(copy.id);
@@ -286,7 +288,7 @@ describe("local-folder Content source", () => {
     const beforeSources = await getDb()
       .select()
       .from(schema.contentDatabaseSources);
-    const preview = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const preview = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-preview-only",
         label: "Preview only",
@@ -305,7 +307,7 @@ describe("local-folder Content source", () => {
   });
 
   it("creates an opaque source-backed space and materializes files in canonical Files", async () => {
-    const provisioned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const provisioned = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     const now = new Date().toISOString();
@@ -320,7 +322,7 @@ describe("local-folder Content source", () => {
       createdAt: now,
       updatedAt: now,
     });
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-1",
         label: "Product docs",
@@ -377,7 +379,7 @@ describe("local-folder Content source", () => {
         },
       },
     });
-    const sourceStatus = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const sourceStatus = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseSource.run({ databaseId: connection.filesDatabaseId }),
     );
     expect(sourceStatus.source).toMatchObject({
@@ -416,7 +418,7 @@ describe("local-folder Content source", () => {
       );
     expect(JSON.parse(workspacePropertyValue.valueJson)).toBe("Imported");
 
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "guide.md": "# Guide\n\nFirst body." },
@@ -447,12 +449,10 @@ describe("local-folder Content source", () => {
         ),
       );
     expect(memberships).toHaveLength(1);
-    const filesDatabase = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        getContentDatabase.run({
-          databaseId: connection.filesDatabaseId,
-        }),
+    const filesDatabase = await runAsPersonalUser(OWNER, () =>
+      getContentDatabase.run({
+        databaseId: connection.filesDatabaseId,
+      }),
     );
     expect(filesDatabase.items).toHaveLength(1);
     expect(filesDatabase.items[0]!.document.source).toMatchObject({
@@ -478,7 +478,7 @@ describe("local-folder Content source", () => {
       },
     });
 
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "guide.md": "# Guide\n\nFirst body." },
@@ -513,7 +513,7 @@ describe("local-folder Content source", () => {
 
   it("rejects raw paths and refuses temporary working copies", async () => {
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         connectLocalFolder.run({
           connectionId: "desktop-folder-invalid-path",
           label: "Unsafe folder",
@@ -532,7 +532,7 @@ describe("local-folder Content source", () => {
 
     for (const dryRun of [true, false]) {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           connectLocalFolder.run({
             connectionId: "desktop-folder-temporary",
             label: "Fix local sync",
@@ -572,7 +572,7 @@ describe("local-folder Content source", () => {
       databaseId: string,
       files: Record<string, string>,
     ) {
-      const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const connection = await runAsPersonalUser(OWNER, () =>
         connectLocalFolder.run({
           connectionId,
           label: "Fix Content sync",
@@ -838,7 +838,7 @@ describe("local-folder Content source", () => {
       })
       .where(eq(schema.documents.id, row.documentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: source.id,
         files: { "guide.md": "# Guide\n\nFolder-side edit." },
@@ -860,7 +860,7 @@ describe("local-folder Content source", () => {
       state: "proposed",
     });
     expect(changeSet.bodyChangeJson).not.toContain("Folder-side edit.");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       resolveLocalFolderConflict.run({
         changeSetId: changeSet.id,
         decision: "accept_source",
@@ -880,7 +880,7 @@ describe("local-folder Content source", () => {
   });
 
   it("keeps a page and its file in step when they spell the same text differently", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-file-spelling",
         label: "File spelling",
@@ -889,7 +889,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const sync = (text: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           files: { "notes.md": text },
@@ -963,7 +963,7 @@ describe("local-folder Content source", () => {
         ),
       );
     expect(changeSet.kind).toBe("body_update");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       resolveLocalFolderConflict.run({
         changeSetId: changeSet.id,
         decision: "accept_source",
@@ -980,7 +980,7 @@ describe("local-folder Content source", () => {
   });
 
   it("reviews a metadata conflict on a page that spells its file differently", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-spelled-metadata",
         label: "Spelled metadata",
@@ -990,7 +990,7 @@ describe("local-folder Content source", () => {
     );
     const body = "* one\n* two\n";
     const sync = (title: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           files: {
@@ -1019,7 +1019,7 @@ describe("local-folder Content source", () => {
         ),
       );
     expect(changeSet.kind).toBe("metadata_update");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       resolveLocalFolderConflict.run({
         changeSetId: changeSet.id,
         decision: "accept_source",
@@ -1035,7 +1035,7 @@ describe("local-folder Content source", () => {
   });
 
   it("records concurrent metadata-only edits as a conflict", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-metadata-conflict",
         label: "Metadata conflict docs",
@@ -1044,7 +1044,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const baseline = `---\ntitle: Baseline title\ndescription: Baseline description\n---\nBody.`;
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "metadata.md": baseline },
@@ -1060,7 +1060,7 @@ describe("local-folder Content source", () => {
       })
       .where(eq(schema.documents.id, documentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -1112,7 +1112,7 @@ describe("local-folder Content source", () => {
       ]),
     );
 
-    const nextResult = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const nextResult = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -1150,7 +1150,7 @@ describe("local-folder Content source", () => {
   });
 
   it("replans inside the write transaction so a just-committed edit is not overwritten", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-transaction-race",
         label: "Transaction race docs",
@@ -1158,7 +1158,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "race.md": "Baseline body." },
@@ -1183,7 +1183,7 @@ describe("local-folder Content source", () => {
     };
 
     try {
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           files: { "race.md": "Incoming folder edit." },
@@ -1209,7 +1209,7 @@ describe("local-folder Content source", () => {
   });
 
   it("rechecks explicit ids inside the transaction before updating a document", async () => {
-    const target = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const target = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-explicit-id-race-target",
         label: "Explicit ID race target",
@@ -1217,7 +1217,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const other = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const other = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-explicit-id-race-other",
         label: "Explicit ID race other",
@@ -1250,7 +1250,7 @@ describe("local-folder Content source", () => {
 
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           syncLocalFolder.run({
             sourceId: target.sourceId,
             files: {
@@ -1288,7 +1288,7 @@ describe("local-folder Content source", () => {
   });
 
   it("rejects a malformed linked row that points into another Content space", async () => {
-    const target = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const target = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-linked-cross-space-target",
         label: "Linked cross-space target",
@@ -1296,7 +1296,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const other = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const other = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-linked-cross-space-other",
         label: "Linked cross-space other",
@@ -1336,7 +1336,7 @@ describe("local-folder Content source", () => {
       });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: target.sourceId,
           files: { "linked.md": "Incoming body." },
@@ -1357,7 +1357,7 @@ describe("local-folder Content source", () => {
   });
 
   it("aborts sync if the source is disconnected after planning", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-sync-disconnect-race",
         label: "Sync disconnect race",
@@ -1380,7 +1380,7 @@ describe("local-folder Content source", () => {
 
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           syncLocalFolder.run({
             sourceId: connection.sourceId,
             files: {
@@ -1410,7 +1410,7 @@ describe("local-folder Content source", () => {
   });
 
   it("refuses to accept a staged folder revision after Content changes again", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-resolution-race",
         label: "Resolution race docs",
@@ -1418,7 +1418,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve-race.md": "Baseline body." },
@@ -1433,7 +1433,7 @@ describe("local-folder Content source", () => {
         updatedAt: new Date().toISOString(),
       })
       .where(eq(schema.documents.id, documentId));
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve-race.md": "Folder body under review." },
@@ -1472,7 +1472,7 @@ describe("local-folder Content source", () => {
 
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           resolveLocalFolderConflict.run({
             changeSetId: changeSet.id,
             decision: "accept_source",
@@ -1502,7 +1502,7 @@ describe("local-folder Content source", () => {
       db.transaction = originalTransaction;
     }
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve-race.md": "Folder body under review." },
@@ -1526,7 +1526,7 @@ describe("local-folder Content source", () => {
       (candidate) => candidate.id !== changeSet.id,
     );
     expect(refreshed).toBeDefined();
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       resolveLocalFolderConflict.run({
         changeSetId: refreshed!.id,
         decision: "accept_source",
@@ -1544,7 +1544,7 @@ describe("local-folder Content source", () => {
   });
 
   it("aborts resolution if the source is disconnected after review", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-resolve-disconnect-race",
         label: "Resolve disconnect race",
@@ -1552,7 +1552,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Baseline." },
@@ -1563,7 +1563,7 @@ describe("local-folder Content source", () => {
       .update(schema.documents)
       .set({ content: "Content edit.", updatedAt: new Date().toISOString() })
       .where(eq(schema.documents.id, documentId));
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Folder edit." },
@@ -1596,7 +1596,7 @@ describe("local-folder Content source", () => {
 
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           resolveLocalFolderConflict.run({
             changeSetId: changeSet.id,
             decision: "accept_source",
@@ -1619,7 +1619,7 @@ describe("local-folder Content source", () => {
   });
 
   it("allows only one decision to claim an open folder conflict", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-resolve-decision-race",
         label: "Resolve decision race",
@@ -1627,7 +1627,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Baseline." },
@@ -1638,7 +1638,7 @@ describe("local-folder Content source", () => {
       .update(schema.documents)
       .set({ content: "Content edit.", updatedAt: new Date().toISOString() })
       .where(eq(schema.documents.id, documentId));
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Folder edit." },
@@ -1672,7 +1672,7 @@ describe("local-folder Content source", () => {
 
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           resolveLocalFolderConflict.run({
             changeSetId: changeSet.id,
             decision: "accept_source",
@@ -1695,7 +1695,7 @@ describe("local-folder Content source", () => {
   });
 
   it("retires a file deletion once the folder has the file again, so accepting it can't unlink the page", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-deletion-superseded",
         label: "Deletion superseded",
@@ -1704,7 +1704,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const sync = (files: Record<string, string>) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({ sourceId: connection.sourceId, files }),
       );
     const first = await sync({ "back.md": "Body." });
@@ -1730,7 +1730,7 @@ describe("local-folder Content source", () => {
     await sync({ "back.md": "Body." });
     await expect(openDeletions()).resolves.toEqual([]);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         resolveLocalFolderConflict.run({
           changeSetId: deletion!.id,
           decision: "accept_source",
@@ -1763,7 +1763,7 @@ describe("local-folder Content source", () => {
   });
 
   it("tracks stable-id renames, moves a source-primary deletion to Trash, and brings the page back with its file", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-rename",
         label: "Renamed docs",
@@ -1773,13 +1773,13 @@ describe("local-folder Content source", () => {
     );
     const source = `---\nid: stable-local-page\n---\n# Stable page\n\nBody.`;
     const kept = { "other.md": "# Other\n\nStays." };
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { ...kept, "old-name.md": source },
       }),
     );
-    const renamed = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const renamed = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { ...kept, "new-name.md": source },
@@ -1801,13 +1801,13 @@ describe("local-folder Content source", () => {
     const searchDocuments = (await import("./search-documents.js")).default;
     const searchedIds = async () =>
       (
-        (await runWithRequestContext({ userEmail: OWNER }, () =>
+        (await runAsPersonalUser(OWNER, () =>
           searchDocuments.run({ query: "Stable page", mode: "words" }),
         )) as { documents: Array<{ id: string }> }
       ).documents.map((document) => document.id);
     expect(await searchedIds()).toEqual(["stable-local-page"]);
 
-    const deletion = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const deletion = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: connection.sourceId, files: kept }),
     );
     expect(deletion.conflicts).toHaveLength(0);
@@ -1844,12 +1844,12 @@ describe("local-folder Content source", () => {
     ).resolves.toHaveLength(0);
     expect(await searchedIds()).toEqual([]);
 
-    const again = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const again = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: connection.sourceId, files: kept }),
     );
     expect(again.removed).toEqual([]);
 
-    const returned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const returned = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -1882,7 +1882,7 @@ describe("local-folder Content source", () => {
   });
 
   it("moves a deleted path-named file's page to Trash and gives the same path back its page", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-path-delete",
         label: "Path docs",
@@ -1890,7 +1890,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -1909,7 +1909,7 @@ describe("local-folder Content source", () => {
       )[0];
     const keptId = first.idByPath["drafts/kept.md"];
 
-    const deletion = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const deletion = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "drafts/kept.md": "# Kept\n\nStays." },
@@ -1926,7 +1926,7 @@ describe("local-folder Content source", () => {
     );
     expect((await page(keptId)).trashedAt).toBeNull();
 
-    const restored = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const restored = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -1944,7 +1944,7 @@ describe("local-folder Content source", () => {
         content: "# Second note\n\nDraft.",
       }),
     );
-    const files = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const files = await runAsPersonalUser(OWNER, () =>
       getContentDatabase.run({ databaseId: connection.filesDatabaseId }),
     );
     expect(files.items.map((item) => item.document.id).sort()).toEqual(
@@ -1954,7 +1954,7 @@ describe("local-folder Content source", () => {
 
   it("restores a page whose file was deleted as an ordinary page outside the folder", async () => {
     const restoreDocument = (await import("./restore-document.js")).default;
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-restore-deleted",
         label: "Restore docs",
@@ -1963,7 +1963,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const kept = { "drafts/kept.md": "# Kept\n\nStays." };
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { ...kept, "drafts/gone.md": "# Gone\n\nOnly copy." },
@@ -1971,13 +1971,11 @@ describe("local-folder Content source", () => {
     );
     const pageId = first.idByPath["drafts/gone.md"];
     const keptId = first.idByPath["drafts/kept.md"];
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: connection.sourceId, files: kept }),
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
-      restoreDocument.run({ id: pageId }),
-    );
+    await runAsPersonalUser(OWNER, () => restoreDocument.run({ id: pageId }));
 
     const [restored] = await getDb()
       .select()
@@ -1992,12 +1990,12 @@ describe("local-folder Content source", () => {
         content: "# Gone\n\nOnly copy.",
       }),
     );
-    const files = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const files = await runAsPersonalUser(OWNER, () =>
       getContentDatabase.run({ databaseId: connection.filesDatabaseId }),
     );
     expect(files.items.map((item) => item.document.id)).toEqual([keptId]);
 
-    const later = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const later = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: connection.sourceId, files: kept }),
     );
     expect(later.removed).toEqual([]);
@@ -2128,7 +2126,7 @@ describe("local-folder Content source", () => {
     const first = await syncFolder(connection.sourceId, files);
     const id = (path: string) => first.idByPath[path];
     const createDocument = (await import("./create-document.js")).default;
-    const child = (await runWithRequestContext({ userEmail: OWNER }, () =>
+    const child = (await runAsPersonalUser(OWNER, () =>
       createDocument.run({
         title: "Notes under parent",
         parentId: id("parent.md"),
@@ -2238,7 +2236,7 @@ describe("local-folder Content source", () => {
     const first = await connectSourcePrimaryFolder(
       "desktop-folder-trash-owner-a",
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-trash-owner-b",
         label: "Trash owner B",
@@ -2282,7 +2280,7 @@ describe("local-folder Content source", () => {
     const first = await connectSourcePrimaryFolder(
       "desktop-folder-restore-own-a",
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-restore-own-b",
         label: "Restore own B",
@@ -2300,9 +2298,7 @@ describe("local-folder Content source", () => {
       .set({ trashedAt: new Date().toISOString(), trashRootId: pageId })
       .where(eq(schema.documents.id, pageId));
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
-      restoreDocument.run({ id: pageId }),
-    );
+    await runAsPersonalUser(OWNER, () => restoreDocument.run({ id: pageId }));
 
     expect(await pageRow(pageId)).toEqual(
       expect.objectContaining({
@@ -2318,14 +2314,14 @@ describe("local-folder Content source", () => {
         .from(schema.contentDatabaseSourceRows)
         .where(eq(schema.contentDatabaseSourceRows.documentId, pageId)),
     ).resolves.toEqual([expect.objectContaining({ sourceId: first.sourceId })]);
-    const files = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const files = await runAsPersonalUser(OWNER, () =>
       getContentDatabase.run({ databaseId: first.filesDatabaseId }),
     );
     expect(files.items.map((item) => item.document.id)).toContain(pageId);
   });
 
   it("recognizes an unchanged path-only file move without creating a deletion conflict", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-path-move",
         label: "Moved docs",
@@ -2334,7 +2330,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const source = "# Moved page\n\nUnchanged body.";
-    const initial = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const initial = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "temporary/only/new.md": source },
@@ -2342,7 +2338,7 @@ describe("local-folder Content source", () => {
     );
     const documentId = initial.created[0]?.id;
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "temporary/only/new.md": source },
@@ -2350,14 +2346,14 @@ describe("local-folder Content source", () => {
       }),
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "temporary/only/new.md": source },
       }),
     );
 
-    const moved = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const moved = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "notes/new.md": source },
@@ -2381,7 +2377,7 @@ describe("local-folder Content source", () => {
   });
 
   it("does not infer a rename from byte-identical files with different bridge identities", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-identical-files",
         label: "Identical docs",
@@ -2390,7 +2386,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const source = "# Same bytes";
-    const initial = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const initial = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "old.md": source },
@@ -2398,7 +2394,7 @@ describe("local-folder Content source", () => {
       }),
     );
 
-    const replaced = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const replaced = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "new.md": source },
@@ -2412,7 +2408,7 @@ describe("local-folder Content source", () => {
   });
 
   it("follows a file that is renamed before the folder syncs a save", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-save-then-rename",
         label: "Saved docs",
@@ -2421,7 +2417,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const sync = (files: Record<string, { text: string; identity: string }>) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           files: Object.fromEntries(
@@ -2467,7 +2463,7 @@ describe("local-folder Content source", () => {
   });
 
   it("follows a renamed file that has no identity only when its page was saved since the last sync and one file reads the same", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "browser-folder-rename",
         label: "Browser docs",
@@ -2476,7 +2472,7 @@ describe("local-folder Content source", () => {
       }),
     );
     const sync = (files: Record<string, string>) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({ sourceId: connection.sourceId, files }),
       );
     const initial = await sync({
@@ -2519,7 +2515,7 @@ describe("local-folder Content source", () => {
   });
 
   it("keeps a remaining folder link when another source deletes the same page", async () => {
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-delete-shared-a",
         label: "Delete shared A",
@@ -2527,7 +2523,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-delete-shared-b",
         label: "Delete shared B",
@@ -2536,19 +2532,19 @@ describe("local-folder Content source", () => {
       }),
     );
     const source = `---\nid: shared-delete-page\n---\nBody.`;
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: first.sourceId,
         files: { "from-a.md": source },
       }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: second.sourceId,
         files: { "from-b.md": source },
       }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: first.sourceId, files: {} }),
     );
     await expect(
@@ -2581,7 +2577,7 @@ describe("local-folder Content source", () => {
   });
 
   it("keeps database-primary edits and stages them for export", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-database-primary",
         label: "Database-owned docs",
@@ -2589,7 +2585,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "database_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "owned.md": "# Owned\n\nFolder revision." },
@@ -2603,7 +2599,7 @@ describe("local-folder Content source", () => {
         content: "# Owned\n\nContent revision.",
       })
       .where(eq(schema.documents.id, documentId));
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "owned.md": "# Owned\n\nFolder revision." },
@@ -2672,7 +2668,7 @@ describe("local-folder Content source", () => {
     const previousManifest = process.env.AGENT_NATIVE_MANIFEST_PATH;
     process.env.AGENT_NATIVE_MANIFEST_PATH = manifestPath;
     try {
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         syncManifestLocalFolder.run({
           connectionId: "local-folder:cli-test",
           file: "docs/hello.md",
@@ -2730,8 +2726,7 @@ describe("local-folder Content source", () => {
     process.env.AGENT_NATIVE_MANIFEST_PATH = manifestPath;
     process.env.AGENT_NATIVE_MODE = "local-files";
     process.env.AGENT_NATIVE_DATA_MODE = "local-files";
-    const asOwner = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: OWNER }, run);
+    const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
     const pageRow = async (id: string) => {
       const [page] = await getDb()
         .select()
@@ -2858,7 +2853,7 @@ describe("local-folder Content source", () => {
       .select()
       .from(schema.contentDatabaseSourceRows)
       .where(eq(schema.contentDatabaseSourceRows.sourceId, source.id));
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       disconnectLocalFolder.run({ sourceId: source.id }),
     );
     expect(result).toMatchObject({
@@ -2896,7 +2891,7 @@ describe("local-folder Content source", () => {
     expect((await folderSourceState(connection)).pageIds).toContain(pageId);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         deleteContentSpace.run({ spaceId: connection.spaceId }),
       ),
     ).rejects.toMatchObject({
@@ -2927,7 +2922,7 @@ describe("local-folder Content source", () => {
     });
     const pageId = synced.idByPath["keep.md"];
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       disconnectLocalFolder.run({ sourceId: connection.sourceId }),
     );
     expect(await pageRow(pageId)).toMatchObject({
@@ -2937,7 +2932,7 @@ describe("local-folder Content source", () => {
     expect((await folderSourceState(connection)).pageIds).toContain(pageId);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         deleteContentSpace.run({ spaceId: connection.spaceId }),
       ),
     ).resolves.toMatchObject({ success: true, spaceId: connection.spaceId });
@@ -2947,7 +2942,7 @@ describe("local-folder Content source", () => {
   });
 
   it("preserves document source metadata when another folder source remains", async () => {
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-shared-a",
         label: "Shared folder A",
@@ -2955,7 +2950,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-shared-b",
         label: "Shared folder B",
@@ -2964,20 +2959,20 @@ describe("local-folder Content source", () => {
       }),
     );
     const sharedDocument = `---\nid: shared-folder-page\n---\n# Shared page\n\nBody.`;
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: first.sourceId,
         files: { "from-a.md": sharedDocument },
       }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: second.sourceId,
         files: { "from-b.md": sharedDocument },
       }),
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       disconnectLocalFolder.run({ sourceId: first.sourceId }),
     );
 
@@ -3013,7 +3008,7 @@ describe("local-folder Content source", () => {
   it("relinks a page two remaining folders name to the first by id, as conflict resolution does", async () => {
     const connect = async (connectionId: string, spaceId?: string) => ({
       connectionId,
-      ...(await runWithRequestContext({ userEmail: OWNER }, () =>
+      ...(await runAsPersonalUser(OWNER, () =>
         connectLocalFolder.run({
           connectionId,
           label: connectionId,
@@ -3037,7 +3032,7 @@ describe("local-folder Content source", () => {
       [firstById!, "from-first.md"],
       [secondById!, "from-second.md"],
     ] as const) {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           files: { [path]: sharedDocument },
@@ -3045,7 +3040,7 @@ describe("local-folder Content source", () => {
       );
     }
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       disconnectLocalFolder.run({ sourceId: disconnected.sourceId }),
     );
 
@@ -3064,7 +3059,7 @@ describe("local-folder Content source", () => {
   });
 
   it("rechecks remaining folder links inside the disconnect transaction", async () => {
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-disconnect-race-a",
         label: "Disconnect race A",
@@ -3072,7 +3067,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-disconnect-race-b",
         label: "Disconnect race B",
@@ -3085,7 +3080,7 @@ describe("local-folder Content source", () => {
       [first.sourceId, "a.md"],
       [second.sourceId, "b.md"],
     ] as const) {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId,
           files: { [path]: sharedDocument },
@@ -3111,7 +3106,7 @@ describe("local-folder Content source", () => {
       return originalTransaction.apply(this, args);
     };
     try {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         disconnectLocalFolder.run({ sourceId: first.sourceId }),
       );
     } finally {
@@ -3135,7 +3130,7 @@ describe("local-folder Content source", () => {
   });
 
   it("takes a sync's body write to a switched page on main's path, since the page is linked to its file", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-live-copy-sync",
         label: "Live copy sync",
@@ -3143,7 +3138,7 @@ describe("local-folder Content source", () => {
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "live.md": "Baseline body." },
@@ -3154,14 +3149,14 @@ describe("local-folder Content source", () => {
     const before = await pageBodyState(documentId);
     const files = { "live.md": "Incoming folder edit." };
 
-    const preview = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const preview = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         dryRun: true,
         files,
       }),
     );
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({ sourceId: connection.sourceId, files }),
     );
 
@@ -3181,7 +3176,7 @@ describe("local-folder Content source", () => {
   });
 
   it("refuses to link a page switched to its live copy to a file that names it, until the page is switched back", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-link-switched-page",
         label: "Link switched page",
@@ -3206,7 +3201,7 @@ describe("local-folder Content source", () => {
     const before = await pageBodyState(documentId);
     const sourceBefore = await folderSourceState(connection);
     const sync = (dryRun: boolean) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({
           sourceId: connection.sourceId,
           dryRun,
@@ -3230,7 +3225,7 @@ describe("local-folder Content source", () => {
     expect(before.page.sourceMode).toBeNull();
     expect(await folderSourceState(connection)).toEqual(sourceBefore);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       setLiveBodySwitch.run(
         { id: documentId, switched: false },
         { caller: "frontend", userEmail: OWNER },
@@ -3252,7 +3247,7 @@ describe("local-folder Content source", () => {
     // A Builder pull sets the page's source mode and leaves both folders'
     // rows, so a remaining row no longer means the page is linked.
     async function switchedPageNamedByTwoFolders(name: string) {
-      const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const first = await runAsPersonalUser(OWNER, () =>
         connectLocalFolder.run({
           connectionId: `desktop-folder-${name}-a`,
           label: `${name} A`,
@@ -3260,7 +3255,7 @@ describe("local-folder Content source", () => {
           truthPolicy: "reviewed_bidirectional",
         }),
       );
-      const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const second = await runAsPersonalUser(OWNER, () =>
         connectLocalFolder.run({
           connectionId: `desktop-folder-${name}-b`,
           label: `${name} B`,
@@ -3277,7 +3272,7 @@ Body.`;
         [first.sourceId, "a.md"],
         [second.sourceId, "b.md"],
       ] as const) {
-        await runWithRequestContext({ userEmail: OWNER }, () =>
+        await runAsPersonalUser(OWNER, () =>
           syncLocalFolder.run({ sourceId, files: { [path]: file } }),
         );
       }
@@ -3301,7 +3296,7 @@ Body.`;
       const sourceBefore = await folderSourceState(first);
 
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           disconnectLocalFolder.run({ sourceId: first.sourceId }),
         ),
       ).rejects.toMatchObject({
@@ -3318,7 +3313,7 @@ Body.`;
       const { first, documentId } = await switchedPageNamedByTwoFolders(
         "relink-accept-deletion",
       );
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         syncLocalFolder.run({ sourceId: first.sourceId, files: {} }),
       );
       const [changeSet] = await getDb()
@@ -3335,7 +3330,7 @@ Body.`;
       const sourceBefore = await folderSourceState(first);
 
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           resolveLocalFolderConflict.run({
             changeSetId: changeSet.id,
             decision: "accept_source",
@@ -3352,7 +3347,7 @@ Body.`;
   });
 
   it("links a switched page to a file that names it, as main does, while the live-copy flags are off (SF-11)", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-link-switched-flags-off",
         label: "Link switched page, flags off",
@@ -3376,7 +3371,7 @@ Body.`;
     await putPageOnLiveCopy(documentId);
     await turnLiveCopyFlagsOff();
 
-    const linked = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const linked = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: {
@@ -3398,7 +3393,7 @@ Folder body.`,
   });
 
   it("takes a sync's body write to a switched page as before while the live-copy flags are off (SF-11)", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-live-copy-flags-off",
         label: "Live copy flags off",
@@ -3406,7 +3401,7 @@ Folder body.`,
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "live.md": "Baseline body." },
@@ -3417,7 +3412,7 @@ Folder body.`,
     await turnLiveCopyFlagsOff();
     const before = await pageBodyState(documentId);
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "live.md": "Incoming folder edit." },
@@ -3438,7 +3433,7 @@ Folder body.`,
   });
 
   it("accepts a folder revision onto a switched page on main's path, since the page is linked to its file", async () => {
-    const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const connection = await runAsPersonalUser(OWNER, () =>
       connectLocalFolder.run({
         connectionId: "desktop-folder-live-copy-resolve",
         label: "Live copy resolve",
@@ -3446,7 +3441,7 @@ Folder body.`,
         truthPolicy: "source_primary",
       }),
     );
-    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const first = await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Baseline." },
@@ -3457,7 +3452,7 @@ Folder body.`,
       .update(schema.documents)
       .set({ content: "Content edit.", updatedAt: new Date().toISOString() })
       .where(eq(schema.documents.id, documentId));
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       syncLocalFolder.run({
         sourceId: connection.sourceId,
         files: { "resolve.md": "Folder edit." },
@@ -3478,7 +3473,7 @@ Folder body.`,
     await putPageOnLiveCopy(documentId);
     const before = await pageBodyState(documentId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       resolveLocalFolderConflict.run({
         changeSetId: changeSet.id,
         decision: "accept_source",
@@ -3513,7 +3508,7 @@ Folder body.`,
       createdAt: now,
       updatedAt: now,
     });
-    const copy = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const copy = await runAsPersonalUser(OWNER, () =>
       shareLocalFileDocument.run({ id }),
     );
     await putPageOnLiveCopy(copy.id);
@@ -3524,9 +3519,7 @@ Folder body.`,
     const before = await pageBodyState(copy.id);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
-        shareLocalFileDocument.run({ id }),
-      ),
+      runAsPersonalUser(OWNER, () => shareLocalFileDocument.run({ id })),
     ).rejects.toMatchObject({
       errorCode: "LIVE_BODY_WRITER_UNSUPPORTED",
       statusCode: 409,
@@ -3552,7 +3545,7 @@ Folder body.`,
       createdAt: now,
       updatedAt: now,
     });
-    const copy = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const copy = await runAsPersonalUser(OWNER, () =>
       shareLocalFileDocument.run({ id }),
     );
     await putPageOnLiveCopy(copy.id);
@@ -3562,9 +3555,7 @@ Folder body.`,
       .where(eq(schema.documents.id, id));
     const before = await pageBodyState(copy.id);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
-      shareLocalFileDocument.run({ id }),
-    );
+    await runAsPersonalUser(OWNER, () => shareLocalFileDocument.run({ id }));
 
     const after = await pageBodyState(copy.id);
     expect(after.page).toMatchObject({
@@ -3594,7 +3585,7 @@ Folder body.`,
         });
     }
     const edit = (id: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         editDocument.run(
           { id, find: "alpha", replace: "omega", reuseLabels: [] },
           { caller: "frontend", userEmail: OWNER },

@@ -25,6 +25,7 @@ const clack = vi.hoisted(() => ({
 
 vi.mock("@clack/prompts", () => clack);
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import { addAppToWorkspace } from "./create.js";
 import { coreTemplates } from "./templates-meta.js";
 
@@ -177,17 +178,18 @@ describe("workspace chat starter", () => {
     }>(path.join(appDir, "actions/navigate.ts"), { default: true });
 
     const userEmail = "starter@example.test";
+    const sessionId = scopeAppStateSessionId(userEmail, null);
     const tabId = "active-tab";
     const navigation = {
       view: "chat",
       path: "/chat/thread-7",
       threadId: "thread-7",
     };
-    await appStatePut(userEmail, `navigation:${tabId}`, navigation);
-    await appStatePut(userEmail, `selection:${tabId}`, { ids: ["thread-7"] });
-    await appStatePut(userEmail, "editor:other-tab", { dirty: true });
+    await appStatePut(sessionId, `navigation:${tabId}`, navigation);
+    await appStatePut(sessionId, `selection:${tabId}`, { ids: ["thread-7"] });
+    await appStatePut(sessionId, "editor:other-tab", { dirty: true });
     await runWithRequestContext(
-      { userEmail, run: { browserTabId: tabId } },
+      { userEmail, orgScope: "personal", run: { browserTabId: tabId } },
       async () => {
         await expect(view.run({})).resolves.toEqual({
           navigation,
@@ -198,7 +200,7 @@ describe("workspace chat starter", () => {
           selection: ["thread-7"],
           visibleItems: [{ type: "thread", id: "thread-7" }],
         });
-        await appStatePut(userEmail, `editor:${tabId}`, {
+        await appStatePut(sessionId, `editor:${tabId}`, {
           dirty: true,
           userEditedSince: 17,
         });
@@ -213,7 +215,7 @@ describe("workspace chat starter", () => {
           kept: true,
           navigated: false,
         });
-        expect(await appStateGet(userEmail, `navigate:${tabId}`)).toBeNull();
+        expect(await appStateGet(sessionId, `navigate:${tabId}`)).toBeNull();
 
         await expect(
           navigate.run({ ...target, intent: "open" }, { caller: "mcp" }),
@@ -226,7 +228,7 @@ describe("workspace chat starter", () => {
           message:
             "Queued navigation to /chat/thread-8. Use view-screen to confirm it opened.",
         });
-        expect(await appStateGet(userEmail, `navigate:${tabId}`)).toMatchObject(
+        expect(await appStateGet(sessionId, `navigate:${tabId}`)).toMatchObject(
           {
             path: "/chat/thread-8",
           },

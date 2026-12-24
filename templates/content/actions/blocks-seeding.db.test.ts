@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { registerLabs } from "@agent-native/core/labs/registry";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { blocksFieldId } from "../shared/blocks-field-identity.js";
 import {
   countWords,
@@ -140,7 +140,7 @@ async function blocksDefinitions(databaseId: string) {
 
 describe("seedDefaultBlocksField — single-primary invariant (findings 1, 2)", () => {
   it("revalidates space access through the database transaction", async () => {
-    let transactionDb: any;
+    let transactionDb: unknown;
     let resolvedSpaceAccess: any;
     const resolveInsideTransaction = vi.fn(
       async (_spaceId: string, _role: string, options?: { db?: any }) => {
@@ -149,42 +149,33 @@ describe("seedDefaultBlocksField — single-primary invariant (findings 1, 2)", 
       },
     );
 
-    const databaseId = await runWithRequestContext(
-      { userEmail: OWNER },
-      async () => {
-        const db = getDb();
-        const args = { title: "Hosted transaction boundary" };
-        const spaceId =
-          await createContentDatabaseModule.resolveContentDatabaseSpace(
-            args,
-            db,
-          );
-        resolvedSpaceAccess = await (
-          await import("./_content-space-access.js")
-        ).resolveContentSpaceAccess(spaceId, "editor");
-        let createdId: string | null = null;
-        await db.transaction(async (tx: any) => {
-          transactionDb = tx;
-          createdId =
-            await createContentDatabaseModule.createContentDatabaseRecord(
-              args,
-              {
-                db: tx,
-                spaceId,
-                resolveSpaceAccess: resolveInsideTransaction,
-              },
-            );
-        });
-        return createdId;
-      },
-    );
+    const databaseId = await runAsPersonalUser(OWNER, async () => {
+      const db = getDb();
+      const args = { title: "Hosted transaction boundary" };
+      const spaceId =
+        await createContentDatabaseModule.resolveContentDatabaseSpace(args, db);
+      resolvedSpaceAccess = await (
+        await import("./_content-space-access.js")
+      ).resolveContentSpaceAccess(spaceId, "editor");
+      let createdId: string | null = null;
+      await db.transaction(async (tx: unknown) => {
+        transactionDb = tx;
+        createdId =
+          await createContentDatabaseModule.createContentDatabaseRecord(args, {
+            db: tx,
+            spaceId,
+            resolveSpaceAccess: resolveInsideTransaction,
+          });
+      });
+      return createdId;
+    });
 
     expect(databaseId).toEqual(expect.any(String));
     expect(resolveInsideTransaction).toHaveBeenCalledOnce();
   });
 
   it("rejects document access revoked after preflight", async () => {
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       const db = getDb();
       const spaceId =
         await createContentDatabaseModule.resolveContentDatabaseSpace({}, db);
@@ -254,68 +245,66 @@ describe("seedDefaultBlocksField — single-primary invariant (findings 1, 2)", 
         createdAt: now,
         updatedAt: now,
       });
-    const result = await runWithRequestContext(
-      { userEmail: OWNER },
-      async () => {
-        await updateDocumentAction.run({
-          id: rootId,
-          description: "Updated root guidance",
-        });
-        const database = await createContentDatabaseAction.run({
-          parentId: rootId,
-          title: `Tasks ${suffix}`,
-          description: "Only actionable tasks belong here",
-        });
-        const propertyResult = await configureDocumentPropertyAction.run({
-          documentId: database.database.documentId,
-          databaseId: database.database.id,
-          name: "Status",
-          description: "The current workflow state",
-          type: "status",
-          options: {
-            options: [
-              {
-                id: "doing",
-                name: "Doing",
-                color: "blue",
-                description: "Choose while active work is underway",
-              },
-            ],
-          },
-        });
-        const mutationRead = await getContentDatabaseAction.run({
-          databaseId: database.database.id,
-        });
-        if (!("database" in mutationRead) || !mutationRead.mutationContract)
-          throw new Error("Fixture database has no mutation contract.");
-        const row = await addDatabaseItemAction.run({
-          target: mutationRead.mutationContract.target,
-          expectedSchemaRevision: mutationRead.mutationContract.schemaRevision,
-          idempotencyKey: `blocks-seeding-${suffix}`,
-          title: `Row ${suffix}`,
-        });
-        const page = await getDocumentAction.run({ id: rootId });
-        const databasePage = await getDocumentAction.run({
-          id: database.database.documentId,
-        });
-        const databaseRead = await getContentDatabaseAction.run({
-          databaseId: database.database.id,
-        });
-        const databaseHelperRead =
-          await databaseUtils.getContentDatabaseResponse(database.database.id);
-        const rowPage = await getDocumentAction.run({
-          id: row.receipt.row.documentId,
-        });
-        return {
-          page,
-          databasePage,
-          databaseRead,
-          databaseHelperRead,
-          rowPage,
-          propertyResult,
-        };
-      },
-    );
+    const result = await runAsPersonalUser(OWNER, async () => {
+      await updateDocumentAction.run({
+        id: rootId,
+        description: "Updated root guidance",
+      });
+      const database = await createContentDatabaseAction.run({
+        parentId: rootId,
+        title: `Tasks ${suffix}`,
+        description: "Only actionable tasks belong here",
+      });
+      const propertyResult = await configureDocumentPropertyAction.run({
+        documentId: database.database.documentId,
+        databaseId: database.database.id,
+        name: "Status",
+        description: "The current workflow state",
+        type: "status",
+        options: {
+          options: [
+            {
+              id: "doing",
+              name: "Doing",
+              color: "blue",
+              description: "Choose while active work is underway",
+            },
+          ],
+        },
+      });
+      const mutationRead = await getContentDatabaseAction.run({
+        databaseId: database.database.id,
+      });
+      if (!("database" in mutationRead) || !mutationRead.mutationContract)
+        throw new Error("Fixture database has no mutation contract.");
+      const row = await addDatabaseItemAction.run({
+        target: mutationRead.mutationContract.target,
+        expectedSchemaRevision: mutationRead.mutationContract.schemaRevision,
+        idempotencyKey: `blocks-seeding-${suffix}`,
+        title: `Row ${suffix}`,
+      });
+      const page = await getDocumentAction.run({ id: rootId });
+      const databasePage = await getDocumentAction.run({
+        id: database.database.documentId,
+      });
+      const databaseRead = await getContentDatabaseAction.run({
+        databaseId: database.database.id,
+      });
+      const databaseHelperRead = await databaseUtils.getContentDatabaseResponse(
+        database.database.id,
+      );
+      const rowPage = await getDocumentAction.run({
+        id: row.receipt.row.documentId,
+      });
+      return {
+        page,
+        databasePage,
+        databaseRead,
+        databaseHelperRead,
+        rowPage,
+        propertyResult,
+      };
+    });
 
     expect(result.page.description).toBe("Updated root guidance");
     expect(result.databasePage.description).toBe(
@@ -421,7 +410,7 @@ describe("create-inline-content-database", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       createInlineContentDatabaseAction.run({
         hostDocumentId,
         title: "Inline tasks",
@@ -449,7 +438,7 @@ describe("create-inline-content-database", () => {
       .where(eq(schema.documents.id, result.database.documentId));
     expect(databaseDocument.parentId).toBe(hostDocumentId);
 
-    const rolledBack = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const rolledBack = await runAsPersonalUser(OWNER, () =>
       rollbackCreatedSlashDocumentAction.run({
         id: newDocumentId,
         parentId: hostDocumentId,
@@ -462,7 +451,7 @@ describe("create-inline-content-database", () => {
       .where(eq(schema.documents.id, newDocumentId));
     expect(trashedDocument.trashedAt).not.toBeNull();
 
-    const absent = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const absent = await runAsPersonalUser(OWNER, () =>
       rollbackCreatedSlashDocumentAction.run({
         id: `missing_inline_${counter}`,
         parentId: hostDocumentId,
@@ -754,7 +743,7 @@ describe("database Blocks field identity sidecar", () => {
       updatedAt: now,
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run(
         {
           id: rowDocumentId,
@@ -1083,7 +1072,7 @@ describe("database Blocks field identity sidecar", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         setDocumentPropertyAction.run({
           documentId: rowDocumentId,
           databaseId,
@@ -1147,17 +1136,17 @@ describe("database Blocks field identity sidecar", () => {
       },
     ]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: rowDocumentId, content: "After" }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run({
         id: rowDocumentId,
         find: "After",
         replace: "After edited",
       }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       setDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId: first.databaseId,
@@ -1185,9 +1174,8 @@ describe("database Blocks field identity sidecar", () => {
       .select()
       .from(schema.documents)
       .where(eq(schema.documents.id, rowDocumentId));
-    const exportedProperties = await runWithRequestContext(
-      { userEmail: OWNER },
-      () => propertyUtils.listPropertiesForAllDocumentDatabases(rowDocument),
+    const exportedProperties = await runAsPersonalUser(OWNER, () =>
+      propertyUtils.listPropertiesForAllDocumentDatabases(rowDocument),
     );
     expect(
       new Set(
@@ -1199,7 +1187,7 @@ describe("database Blocks field identity sidecar", () => {
       ),
     ).toEqual(new Set([first.databaseId, second.databaseId]));
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       removeDatabaseItemsAction.run({
         databaseId: first.databaseId,
         itemIds: [firstItemId],
@@ -1260,11 +1248,11 @@ describe("database Blocks field identity sidecar", () => {
         updatedAt: now,
       },
     ]);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: rowDocumentId, content: "Shared body" }),
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId: first.databaseId,
@@ -1439,7 +1427,7 @@ describe("primary Blocks value reflects the body, never the title (finding: word
         updatedAt: now,
       });
     const count = (await import("./get-blocks-field-word-count.js")).default;
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       const notes = await configureDocumentPropertyAction.run({
         documentId,
         databaseId,
@@ -1511,7 +1499,7 @@ describe("primary Blocks value reflects the body, never the title (finding: word
         createdAt: now,
         updatedAt: now,
       });
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       const notes = await configureDocumentPropertyAction.run({
         documentId,
         databaseId,
@@ -1624,7 +1612,7 @@ describe("primary Blocks value reflects the body, never the title (finding: word
       if (!page) throw new Error(`Page ${documentId} is gone.`);
       return page;
     };
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       const agent = { caller: "mcp", userEmail: OWNER } as const;
       const write = (
         fields: { baseRevision?: string; expectedBlocksFieldRevision?: number },
@@ -1803,7 +1791,7 @@ describe("primary Blocks value reflects the body, never the title (finding: word
       updatedAt: now,
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       await propertyUtils.writePrimaryBlocksContent({
         documentId: rowDocumentId,
         content: "one two three",
@@ -1836,7 +1824,7 @@ describe("renaming a Blocks field from its tab", () => {
       orgId: null,
       now: new Date().toISOString(),
     });
-    await runWithRequestContext({ userEmail: OWNER }, async () => {
+    await runAsPersonalUser(OWNER, async () => {
       await configureDocumentPropertyAction.run({
         id: primaryId,
         documentId,
@@ -1963,7 +1951,7 @@ describe("rollups resolve Blocks fields from their backing stores", () => {
       .select()
       .from(schema.documents)
       .where(eq(schema.documents.id, sourceDocumentId));
-    const properties = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const properties = await runAsPersonalUser(OWNER, () =>
       propertyUtils.listPropertiesForDatabase(databaseId, sourceDocument),
     );
 
@@ -2069,7 +2057,7 @@ describe("rollups resolve Blocks fields from their backing stores", () => {
       .select()
       .from(schema.documents)
       .where(eq(schema.documents.id, sourceDocumentId));
-    const properties = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const properties = await runAsPersonalUser(OWNER, () =>
       propertyUtils.listPropertiesForDatabase(databaseId, sourceDocument),
     );
 
@@ -2155,7 +2143,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     await liveCopy.putPageOnLiveCopy(rowDocumentId, { seeded: true });
     const before = await pageState(rowDocumentId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       setDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId,
@@ -2183,7 +2171,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     await liveCopy.turnLiveCopyFlagsOff();
     const before = await pageState(rowDocumentId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       setDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId,
@@ -2209,7 +2197,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     const before = await Promise.all(rowDocumentIds.map(pageState));
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         deleteDocumentPropertyAction.run({
           documentId: legacyRowId,
           databaseId,
@@ -2244,7 +2232,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     expect(storedBefore).toHaveLength(1);
     const before = await pageState(rowDocumentId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       setDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId,
@@ -2273,7 +2261,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     const { CONTENT_LIVE_COPY_EDITS } =
       await import("../server/live-copy/binding.js");
     const edit = (revision: number) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         editContentLiveCopy(rowDocumentId, {
           cause: {
             operation: "set-document-property",
@@ -2303,7 +2291,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     await liveCopy.putPageOnLiveCopy(liveRowId);
     const live = await pageState(liveRowId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentPropertyAction.run({
         documentId: legacyRowId,
         databaseId,
@@ -2325,7 +2313,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
       .insert(schema.analyticsChartCitations)
       .values({ documentId: rowDocumentId, dashboardId: "dash-cited" });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId,
@@ -2349,7 +2337,7 @@ describe("primary Blocks body writers on a page that takes body writes through i
     const before = await pageState(rowDocumentId);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         propertyUtils.writePrimaryBlocksContent({
           documentId: rowDocumentId,
           content: "one two three",

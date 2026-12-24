@@ -6,6 +6,7 @@ import { defineAction } from "@agent-native/core/action";
 import {
   AgentNavigationRefusedError,
   appStateDelete,
+  appStateSessionIdForUser,
   appStateGet,
 } from "@agent-native/core/application-state";
 import { createNavigateAction } from "@agent-native/core/command-navigation";
@@ -17,6 +18,7 @@ import { z } from "zod";
 import navigate from "./navigate.js";
 
 const USER_EMAIL = "person@example.com";
+const SESSION_ID = appStateSessionIdForUser(USER_EMAIL, null);
 const TAB_ID = "tasks-tab-1";
 const TEMP_DB_DIR = mkdtempSync(join(tmpdir(), "tasks-navigate-keepview-"));
 const PREVIOUS_DB_URL = process.env.DATABASE_URL;
@@ -26,6 +28,7 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
   return await runWithRequestContext(
     {
       userEmail: USER_EMAIL,
+      orgScope: "personal",
       run: { browserTabId: TAB_ID },
     },
     fn,
@@ -34,8 +37,8 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
 
 describe("Tasks navigate keeps the user's view for MCP callers by default", () => {
   beforeEach(async () => {
-    await appStateDelete(USER_EMAIL, `navigate:${TAB_ID}`);
-    await appStateDelete(USER_EMAIL, "navigate");
+    await appStateDelete(SESSION_ID, `navigate:${TAB_ID}`);
+    await appStateDelete(SESSION_ID, "navigate");
   });
 
   afterAll(async () => {
@@ -62,8 +65,8 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
       inTab(() => editTask.run({ taskId: "task-42" }, { caller: "mcp" })),
     ).rejects.toBeInstanceOf(AgentNavigationRefusedError);
 
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
-    expect(await appStateGet(USER_EMAIL, "navigate")).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, "navigate")).toBeNull();
   });
 
   it("refuses even a list-view navigate during an MCP edit without open intent", async () => {
@@ -79,7 +82,7 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
       inTab(() => editTask.run({}, { caller: "mcp" })),
     ).rejects.toBeInstanceOf(AgentNavigationRefusedError);
 
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
   });
 
   it("keeps the current view and returns a typed result for a standalone detail open without intent, and allows it with intent open", async () => {
@@ -95,7 +98,7 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
       reason: "detail-requires-open-intent",
       message: expect.stringContaining('intent: "open"'),
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
 
     await inTab(() =>
       navigate.run(
@@ -103,7 +106,7 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
         { caller: "mcp", actionName: "navigate" },
       ),
     );
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toMatchObject({
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toMatchObject({
       view: "tasks",
       taskId: "task-42",
     });
@@ -121,7 +124,7 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
       reason: "detail-requires-open-intent",
       message: expect.stringContaining('intent: "open"'),
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
 
     await inTab(() =>
       defaultNavigate.run(
@@ -129,7 +132,7 @@ describe("Tasks navigate keeps the user's view for MCP callers by default", () =
         { caller: "mcp" },
       ),
     );
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toMatchObject({
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toMatchObject({
       path: "/items/123",
     });
   });

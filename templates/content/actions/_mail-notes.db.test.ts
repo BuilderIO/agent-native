@@ -2,10 +2,11 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures read exact rows.
 
@@ -23,7 +24,7 @@ let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/schema.js");
 
 const as = <T>(email: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: email }, run);
+  runAsPersonalUser(email, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

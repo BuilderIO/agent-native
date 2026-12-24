@@ -135,7 +135,7 @@ vi.mock("@agent-native/core/db", () => ({
 }));
 vi.mock("@agent-native/core/sharing", async (original) => ({
   ...(await original<typeof import("@agent-native/core/sharing")>()),
-  resolveAccess: async () => ({ resource: fixture.page }),
+  resolveAccess: async () => ({ resource: { ...fixture.page, orgId: "org" } }),
 }));
 vi.mock("@agent-native/core/server", async (original) => ({
   ...(await original<typeof import("@agent-native/core/server")>()),
@@ -150,7 +150,10 @@ vi.mock("../../../server/db/index.js", () => ({
   },
   schema: {},
 }));
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
   appStateGet: barrierStore.get,
   appStateGetManyEntries: barrierStore.many,
   appStateCompareAndSet: barrierStore.compare,
@@ -718,6 +721,7 @@ function connectBarrierStore(propertyId?: string) {
   barrierStore.awareness.mockImplementation(async () => [
     {
       clientId: fixture.awareness!.clientID,
+      actorEmail: "writer@example.test",
       state: JSON.stringify(fixture.awareness!.getLocalState()),
       lastSeen: Date.now(),
     },

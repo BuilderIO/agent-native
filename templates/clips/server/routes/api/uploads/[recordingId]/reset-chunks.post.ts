@@ -22,6 +22,8 @@ import { isMediaVerificationPending } from "../../../../lib/media-verification-s
 import { reconcileMeetingOnRecordingFailed } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import { trackRecordingFailure } from "../../../../lib/recording-failures.js";
 import { snapshotUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
 import {
   getEventOwnerContext,
@@ -142,7 +144,7 @@ export async function handleResetRecordingChunks(
   override?: {
     recordingId?: string;
     ownerEmail?: string;
-    orgId?: string;
+    orgId?: string | null;
   },
 ) {
   const recordingId =
@@ -152,7 +154,11 @@ export async function handleResetRecordingChunks(
     return { error: "Missing recordingId" };
   }
 
-  const { ownerEmail, orgId, authUserId } = override?.ownerEmail
+  const {
+    ownerEmail,
+    orgId: requestOrgId,
+    authUserId,
+  } = override?.ownerEmail
     ? {
         ownerEmail: override.ownerEmail,
         orgId: override.orgId,
@@ -165,6 +171,11 @@ export async function handleResetRecordingChunks(
           authUserId,
         }),
       );
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
   const body = (await readBody(event).catch(() => null)) as {
     compression?: CompressionMeta | null;
     requestStreaming?: boolean;
@@ -191,7 +202,11 @@ export async function handleResetRecordingChunks(
       }
     : null;
 
-  const requestContext = { userEmail: ownerEmail, orgId, authUserId };
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+    authUserId,
+  };
   return runWithRequestContext(requestContext, async () => {
     const db = getDb();
 
@@ -205,6 +220,7 @@ export async function handleResetRecordingChunks(
         uploadAttemptId: schema.recordings.uploadAttemptId,
         uploadGenerationId: schema.recordings.uploadGenerationId,
         recordingPlatform: schema.recordings.recordingPlatform,
+        orgId: schema.recordings.orgId,
       })
       .from(schema.recordings)
       .where(
@@ -286,6 +302,7 @@ export async function handleResetRecordingChunks(
     if (
       await isMediaVerificationPending({
         ownerEmail,
+        orgId: existing.orgId,
         recordingId,
         recordingStatus: existing.status,
       })
@@ -438,7 +455,7 @@ export async function handleResetRecordingChunks(
       }
     }
     const cleared = await deleteRecordingChunks(
-      ownerEmail,
+      { ownerEmail, orgId },
       recordingId,
       discardedGenerationId,
     );

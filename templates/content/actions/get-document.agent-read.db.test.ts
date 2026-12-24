@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ActionRunContext } from "@agent-native/core/action";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { readBlockLink } from "../shared/block-link.js";
 
 const TEST_DB_PATH = join(
@@ -46,7 +46,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 /** The item a lookup found, failing the test when it found none. */

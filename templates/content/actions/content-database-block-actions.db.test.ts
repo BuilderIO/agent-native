@@ -7,10 +7,7 @@ import {
   privateMedia,
   privateMediaStore,
 } from "@agent-native/core/private-media";
-import {
-  runFrameworkReleaseMigrations,
-  runWithRequestContext,
-} from "@agent-native/core/server";
+import { runFrameworkReleaseMigrations } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import {
   afterAll,
@@ -24,6 +21,7 @@ import {
 
 import { knownLossTest } from "../acceptance/known-loss";
 import { documentRevisionToken } from "../server/lib/document-revision.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const NESTED_TRANSACTION_LOSS = {
   lane: "unowned",
@@ -60,7 +58,7 @@ let liveCopyVersionOf: typeof import("../server/test-support/live-copy-page.js")
 let turnLiveCopyFlagsOff: typeof import("../server/test-support/live-copy-page.js").turnLiveCopyFlagsOff;
 
 const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: ownerEmail }, run);
+  runAsPersonalUser(ownerEmail, run);
 
 function required<T>(value: T | undefined | null): T {
   if (value === undefined || value === null)
@@ -599,7 +597,7 @@ describe("exact Content database block actions", () => {
       ),
     ).rejects.toMatchObject({ errorCode: "TARGET_MISMATCH" });
     await expect(
-      runWithRequestContext({ userEmail: OUTSIDER }, () =>
+      runAsPersonalUser(OUTSIDER, () =>
         listBlocks.run({ target: state.target, limit: 100 }),
       ),
     ).rejects.toThrow();

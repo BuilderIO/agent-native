@@ -21,6 +21,7 @@ import { getDb, schema } from "../db/index.js";
 import type { RecordingLease } from "./recording-leases.js";
 import { deleteStoredMediaUrl } from "./recording-media-cleanup.js";
 import { withRecordingMediaProduction } from "./recording-media-lifecycle.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 import { ownerEmailMatches } from "./recordings.js";
 import type { StoredResumableSession } from "./resumable-session.js";
 import { abortResumableUploadSession } from "./resumable-upload-cleanup.js";
@@ -342,6 +343,7 @@ export async function discardTrackUploads(
   recording: {
     id: string;
     ownerEmail: string;
+    orgId?: string | null;
     storageMode: "own" | "hosted" | null;
   },
   options: { lease?: RecordingLease; stillHeld?: () => Promise<boolean> } = {},
@@ -350,7 +352,10 @@ export async function discardTrackUploads(
   // and an editor can run a burn.
   const asOwner = async <T>(run: () => Promise<T>): Promise<T> =>
     runWithRequestContext(
-      { userEmail: recording.ownerEmail.trim().toLowerCase() },
+      {
+        userEmail: recording.ownerEmail.trim().toLowerCase(),
+        ...recordingRequestScope(recording.orgId),
+      },
       run,
     );
   const sessions = await asOwner(() => listTrackSessions(recording.id));
@@ -401,6 +406,7 @@ export async function discardTrackUploads(
 export async function deleteStoredRecordingTracks(recording: {
   id: string;
   ownerEmail: string;
+  orgId?: string | null;
   storageMode: "own" | "hosted" | null;
 }): Promise<string[]> {
   const db = getDb();

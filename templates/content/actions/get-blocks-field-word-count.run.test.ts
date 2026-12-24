@@ -80,7 +80,6 @@ describe("get-blocks-field-word-count action", () => {
     ).rejects.toThrow(/no visible primary Content field/i);
     expect(mocks.flush).toHaveBeenCalledWith({
       documentId: "doc-1",
-      ownerEmail: "owner@example.com",
     });
   });
   it("counts the captured exact additional field rather than a later field or primary body", async () => {
@@ -108,7 +107,6 @@ describe("get-blocks-field-word-count action", () => {
     ).toMatchObject({ propertyId: "notes", primary: false, wordCount: 2 });
     expect(mocks.flush).toHaveBeenCalledWith({
       documentId: "doc-1",
-      ownerEmail: "owner@example.com",
       propertyId: "notes",
     });
   });

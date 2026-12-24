@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import {
   afterAll,
@@ -14,6 +13,7 @@ import {
   vi,
 } from "vitest";
 
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 import { firstRow } from "./first-row.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
@@ -94,7 +94,7 @@ let createRuleAction: typeof import("../../actions/create-content-rule.js").defa
 let patchRows: typeof import("../../actions/patch-database-items.js").default;
 
 const as = async <T>(email: string, run: () => T): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: email }, async () => await run());
+  await runAsPersonalUser(email, async () => await run());
 const asOwner = <T>(run: () => T) => as(OWNER, run);
 
 beforeAll(async () => {

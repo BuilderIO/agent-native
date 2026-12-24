@@ -47,6 +47,8 @@ import {
   isHeldForRedaction,
 } from "../../../../../lib/pending-redactions.js";
 import { snapshotRichRecordingPolicy } from "../../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../../lib/recording-request-scope.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   compareAndSetTrackSession,
   deleteTrackSessionIf,
@@ -120,22 +122,21 @@ export async function handleTrackChunk(event: H3Event) {
     return { ok: false, error: "Chunk too large" };
   }
 
-  let ownerEmail: string;
-  let orgId: string | undefined;
-  let authUserId: string | undefined;
-  try {
-    const context = await getEventOwnerContext(event);
-    ownerEmail = context.userEmail;
-    orgId = context.orgId;
-    authUserId = context.authUserId;
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
+  const {
+    userEmail: ownerEmail,
+    orgId: requestOrgId,
+    authUserId,
+  } = await getEventOwnerContext(event);
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
 
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
-      ...(orgId === undefined ? {} : { orgId }),
+      ...recordingRequestScope(orgId),
       ...(authUserId === undefined ? {} : { authUserId }),
     },
     async () => {

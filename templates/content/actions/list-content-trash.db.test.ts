@@ -4,9 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -22,8 +23,7 @@ let listTrash: typeof import("./list-content-trash.js").default;
 let listFilterOptions: typeof import("./list-content-trash-filter-options.js").default;
 let restoreCollection: typeof import("./restore-content-database.js").default;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

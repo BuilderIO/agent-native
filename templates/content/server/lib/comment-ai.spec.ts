@@ -25,7 +25,7 @@ let commentAi: typeof import("./comment-ai.js");
 let commentIdForIdempotency: typeof import("../../actions/add-comment.js").commentIdForIdempotency;
 
 const asUser = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runWithRequestContext({ userEmail, orgScope: "personal" }, run);
 
 const asClassifier = <T>(
   requestId: string,
@@ -35,6 +35,7 @@ const asClassifier = <T>(
   runWithRequestContext(
     {
       userEmail: OWNER,
+      orgScope: "personal",
       run: {
         threadId,
         allowedActionNames: ["submit-comment-ai-classification"],

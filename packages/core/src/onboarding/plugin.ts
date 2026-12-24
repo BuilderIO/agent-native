@@ -1,4 +1,5 @@
 import {
+  createError,
   deleteCookie,
   defineEventHandler,
   getCookie,
@@ -11,8 +12,14 @@ import {
 } from "h3";
 
 import { getAppConfig } from "../app-config/index.js";
+import { appStateSessionIdForUser } from "../application-state/script-helpers.js";
 import { appStateGet, appStatePut } from "../application-state/store.js";
-import { getOrgContext } from "../org/context.js";
+import {
+  getOrgContext,
+  getOrgScopeResolutionError,
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
+} from "../org/context.js";
 import { readBrowserSessionIdHeader } from "../server/agent-run-context.js";
 import { readBuildFirstRunOnboardingMode } from "../server/first-run-onboarding-build-mode.js";
 import {
@@ -74,10 +81,29 @@ async function resolveOnboardingContext(
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
   if (!session) return { sessionId: "local" };
+  const orgContext = await getOrgContext(event);
+  if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Workspace membership required",
+    });
+  }
+  if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+    throw (
+      getOrgScopeResolutionError(event) ??
+      createError({
+        statusCode: 503,
+        statusMessage: "Organization scope is unavailable. Please retry.",
+      })
+    );
+  }
   return {
-    sessionId: session.email,
+    sessionId: appStateSessionIdForUser(
+      session.email,
+      orgContext.orgId ?? null,
+    ),
     userEmail: session.email,
-    orgId: session.orgId ?? null,
+    orgId: orgContext.orgId ?? null,
   };
 }
 
@@ -356,13 +382,12 @@ export function createOnboardingPlugin(
           // first so invite/domain members cannot race this check before their
           // existing membership is visible, while a true first user causes the
           // default org to be created and marked eligible.
-          const orgContext = await getOrgContext(event);
+          const orgId = context.orgId ?? null;
           const eligible = await appStateGet(
             context.sessionId,
             FIRST_RUN_ONBOARDING_ELIGIBLE_KEY,
           );
-          const firstRun =
-            orgContext.orgId !== null && eligible?.orgId === orgContext.orgId;
+          const firstRun = orgId !== null && eligible?.orgId === orgId;
           if (!firstRun) {
             deleteCookie(event, FIRST_RUN_ONBOARDING_COOKIE, {
               ...crossSiteCookieAttrs(event),
@@ -495,7 +520,7 @@ export function createOnboardingPlugin(
         if (readBuildFirstRunOnboardingMode() === "app") {
           const input: unknown = await readBody(event);
           const expected = input && typeof input === "object" ? input : {};
-          const orgContext = await getOrgContext(event);
+          const orgId = context.orgId ?? null;
           const eligible = await appStateGet(
             context.sessionId,
             FIRST_RUN_ONBOARDING_ELIGIBLE_KEY,
@@ -506,9 +531,9 @@ export function createOnboardingPlugin(
             typeof expected.expectedUserEmail !== "string" ||
             expected.expectedUserEmail.trim().toLowerCase() !==
               context.userEmail.trim().toLowerCase() ||
-            expected.expectedOrgId !== orgContext.orgId ||
-            !orgContext.orgId ||
-            eligible?.orgId !== orgContext.orgId
+            expected.expectedOrgId !== orgId ||
+            !orgId ||
+            eligible?.orgId !== orgId
           ) {
             setResponseStatus(event, 409);
             return { error: "Workspace context changed. Reload setup." };

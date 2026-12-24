@@ -2,9 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -60,7 +61,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 // As the editor sends them, which can quote text its save doesn't have yet.

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getDb: vi.fn(),
   getSession: vi.fn(),
+  resolveAppStateOrgId: vi.fn(),
   getUserSetting: vi.fn(),
   getRequestUserEmail: vi.fn(),
   implicitServiceOrgRole: vi.fn(),
@@ -53,6 +54,7 @@ vi.mock("h3", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  resolveAppStateOrgId: mocks.resolveAppStateOrgId,
   readAppState: (...args: unknown[]) => mocks.readAppState(...args),
 }));
 
@@ -96,6 +98,54 @@ import {
 } from "./recordings.js";
 
 describe("getEventOwnerContext", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("refuses a conflicting personal and organization session", async () => {
+    mocks.getSession.mockResolvedValueOnce({
+      email: "owner@example.test",
+      orgScope: "personal",
+      orgId: "org-b",
+    });
+    await expect(
+      getEventOwnerContext({} as Parameters<typeof getEventOwnerContext>[0]),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    expect(mocks.resolveAppStateOrgId).not.toHaveBeenCalled();
+  });
+
+  it("preserves a verified personal session without choosing a default organization", async () => {
+    mocks.getSession.mockResolvedValueOnce({
+      email: "owner@example.test",
+      orgScope: "personal",
+    });
+    await expect(
+      getEventOwnerContext({} as Parameters<typeof getEventOwnerContext>[0]),
+    ).resolves.toEqual({
+      userEmail: "owner@example.test",
+      orgId: null,
+    });
+    expect(mocks.resolveAppStateOrgId).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes a personal answer from a failed organization lookup", async () => {
+    const event = {} as Parameters<typeof getEventOwnerContext>[0];
+    mocks.getSession.mockResolvedValue({ email: "owner@example.test" });
+    mocks.resolveAppStateOrgId.mockResolvedValueOnce(null);
+    await expect(getEventOwnerContext(event)).resolves.toMatchObject({
+      orgId: null,
+    });
+    expect(mocks.resolveAppStateOrgId).toHaveBeenCalledWith(
+      event,
+      "owner@example.test",
+    );
+    const unavailable = Object.assign(new Error("Lookup failed"), {
+      statusCode: 503,
+    });
+    mocks.resolveAppStateOrgId.mockRejectedValueOnce(unavailable);
+    await expect(getEventOwnerContext(event)).rejects.toBe(unavailable);
+  });
+
   it("returns the canonical auth id from the verified session", async () => {
     mocks.getSession.mockResolvedValue({
       email: "Owner@Example.test",

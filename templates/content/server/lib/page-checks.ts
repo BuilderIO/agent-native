@@ -93,10 +93,9 @@ async function savedBody(
   },
 ) {
   if (!options.editorSaved) {
-    const access = await pageCheckAccess(documentId, options.minRole);
+    await pageCheckAccess(documentId, options.minRole);
     await flushOpenDocumentEditorToSql({
       documentId,
-      ownerEmail: (access.resource.ownerEmail as string | undefined) || null,
     });
   }
   const access = await pageCheckAccess(documentId, options.minRole);

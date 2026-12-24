@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import { registerObservabilityProvider } from "../observability/otel-provider.js";
 import { BACKGROUND_DEADLINE_MS } from "./background-work.js";
 
@@ -31,6 +32,7 @@ vi.mock("./poll.js", async () => {
 
 vi.mock("./request-context.js", () => ({
   getRequestOrgId: () => mockGetRequestOrgId(),
+  requireRequestStorageScope: () => mockGetRequestOrgId() ?? null,
   getRequestRunContext: () => mockGetRequestRunContext(),
   getRequestUserEmail: () => mockGetRequestUserEmail(),
 }));
@@ -59,7 +61,7 @@ describe("notifyActionChange", () => {
       owner: "owner@example.com",
     });
     expect(mockAppStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      scopeAppStateSessionId("owner@example.com", null),
       "__action_change__",
       expect.objectContaining({
         source: "action",
@@ -83,6 +85,9 @@ describe("notifyActionChange", () => {
       key: "update-project",
       owner: "owner@example.com",
     });
+    expect(mockAppStatePut.mock.calls[0][0]).toBe(
+      scopeAppStateSessionId("owner@example.com", "org-1"),
+    );
     expect(mockAppStatePut.mock.calls[0][2]).not.toHaveProperty("orgId");
   });
 
@@ -103,7 +108,7 @@ describe("notifyActionChange", () => {
     });
     expect(mockRecordChange.mock.calls[0][0]).not.toHaveProperty("orgId");
     expect(mockAppStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      scopeAppStateSessionId("owner@example.com", "org-1"),
       "__action_change__",
       expect.objectContaining({
         source: "action",
@@ -128,7 +133,7 @@ describe("notifyActionChange", () => {
       expect.objectContaining({ requestSource: "tab-123" }),
     );
     expect(mockAppStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      scopeAppStateSessionId("owner@example.com", null),
       "__action_change__",
       expect.objectContaining({ requestSource: "tab-123" }),
       { requestSource: "tab-123" },

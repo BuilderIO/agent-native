@@ -21,7 +21,10 @@ import {
 } from "../shared/app-state-routes.js";
 import { browserTabUsedKey } from "./last-used-tab.js";
 import { appStateSaveIfCurrent } from "./save-if-current.js";
-import { appStateKeyForBrowserTab } from "./script-helpers.js";
+import {
+  appStateKeyForBrowserTab,
+  appStateSessionIdForUser,
+} from "./script-helpers.js";
 import {
   appStateGet,
   appStateGetManyEntries,
@@ -44,24 +47,76 @@ export const APP_STATE_READ_FILTER_CONTEXT_KEY =
   "agentNativeAppStateReadFilter";
 
 export type AppStateReadFilter = (
-  sessionId: string,
+  identity: string,
   storageKey: string,
   value: unknown,
 ) => boolean | Promise<boolean>;
 
-async function getSessionId(event: H3Event): Promise<string> {
+async function getStateSession(event: H3Event) {
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
-  if (session?.email) return session.email;
   const anonymousOwner = event.context?.[
     APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY
   ] as AppStateAnonymousOwnerResolver | undefined;
-  const owner = await anonymousOwner?.(event);
-  if (owner) return owner;
-  throw createError({
-    statusCode: 401,
-    statusMessage: "Unauthenticated",
-  });
+  const identity = session?.email || (await anonymousOwner?.(event));
+  if (!identity) {
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Unauthenticated",
+    });
+  }
+  return {
+    identity,
+    sessionId: appStateSessionIdForUser(
+      identity,
+      await resolveAppStateOrgId(event),
+    ),
+  };
+}
+
+async function getSessionId(event: H3Event): Promise<string> {
+  return (await getStateSession(event)).sessionId;
+}
+
+/** Resolve the authenticated request's storage scope before entering a nested context. */
+export async function resolveAppStateOrgId(
+  event: H3Event,
+  expectedEmail?: string,
+): Promise<string | null> {
+  const {
+    getOrgContext,
+    getOrgScopeResolutionError,
+    hasForbiddenOrgScope,
+    hasOrgScopeResolutionUnavailable,
+  } = await import("../org/context.js");
+  const orgContext = await getOrgContext(event);
+  if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Workspace membership required",
+    });
+  }
+  if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+    throw (
+      getOrgScopeResolutionError(event) ??
+      createError({
+        statusCode: 503,
+        statusMessage: "Organization scope is unavailable. Please retry.",
+      })
+    );
+  }
+  if (
+    expectedEmail !== undefined &&
+    (!orgContext.email ||
+      orgContext.email.trim().toLowerCase() !==
+        expectedEmail.trim().toLowerCase())
+  ) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Storage identity mismatch",
+    });
+  }
+  return orgContext.orgId;
 }
 
 function safeKey(key: string): string {
@@ -123,14 +178,14 @@ function stateReadFilter(
 }
 
 export const getState = defineEventHandler(async (event: H3Event) => {
-  const sessionId = await getSessionId(event);
+  const { identity, sessionId } = await getStateSession(event);
   const key = requestScopedKey(
     safeKey(String(getRouterParam(event, "key"))),
     event,
   );
   const value = await appStateGet(sessionId, key);
   const filter = stateReadFilter(event.context);
-  if (filter && value != null && !(await filter(sessionId, key, value)))
+  if (filter && value != null && !(await filter(identity, key, value)))
     return null;
   return value ?? null;
 });
@@ -138,7 +193,7 @@ export const getState = defineEventHandler(async (event: H3Event) => {
 export const MAX_APP_STATE_BATCH_KEYS = 100;
 
 export const getStateMany = defineEventHandler(async (event: H3Event) => {
-  const sessionId = await getSessionId(event);
+  const { identity, sessionId } = await getStateSession(event);
   const raw = getQuery(event).keys;
   const requested = [
     ...new Set(
@@ -168,7 +223,7 @@ export const getStateMany = defineEventHandler(async (event: H3Event) => {
   const filter = stateReadFilter(event.context);
   const entriesByKey = new Map<string, unknown>();
   for (const entry of entries) {
-    if (!filter || (await filter(sessionId, entry.key, entry.value))) {
+    if (!filter || (await filter(identity, entry.key, entry.value))) {
       entriesByKey.set(entry.key, entry.value);
     }
   }

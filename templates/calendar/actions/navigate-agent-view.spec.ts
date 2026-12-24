@@ -6,6 +6,7 @@ import { defineAction, noteExternalWrite } from "@agent-native/core/action";
 import {
   AgentNavigationRefusedError,
   appStateDelete,
+  appStateSessionIdForUser,
   appStateGet,
   appStatePut,
   writeAppStateForCurrentTab,
@@ -18,6 +19,7 @@ import { z } from "zod";
 import navigate from "./navigate.js";
 
 const USER_EMAIL = "person@example.com";
+const SESSION_ID = appStateSessionIdForUser(USER_EMAIL, null);
 const TAB_ID = "calendar-tab-1";
 const TEMP_DB_DIR = mkdtempSync(join(tmpdir(), "calendar-navigate-keepview-"));
 const PREVIOUS_DB_URL = process.env.DATABASE_URL;
@@ -35,6 +37,7 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
   return await runWithRequestContext(
     {
       userEmail: USER_EMAIL,
+      orgScope: "personal",
       run: { browserTabId: TAB_ID },
     },
     fn,
@@ -43,9 +46,9 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
 
 describe("Calendar navigate keeps Week view and returns a typed result without intent open", () => {
   beforeEach(async () => {
-    await appStateDelete(USER_EMAIL, `navigate:${TAB_ID}`);
-    await appStateDelete(USER_EMAIL, "navigate");
-    await appStatePut(USER_EMAIL, `navigation:${TAB_ID}`, WEEK_VIEW);
+    await appStateDelete(SESSION_ID, `navigate:${TAB_ID}`);
+    await appStateDelete(SESSION_ID, "navigate");
+    await appStatePut(SESSION_ID, `navigation:${TAB_ID}`, WEEK_VIEW);
   });
 
   afterAll(async () => {
@@ -79,8 +82,8 @@ describe("Calendar navigate keeps Week view and returns a typed result without i
         currentView: WEEK_VIEW,
         message: expect.stringContaining("week"),
       });
-      expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
-      expect(await appStateGet(USER_EMAIL, "navigate")).toBeNull();
+      expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
+      expect(await appStateGet(SESSION_ID, "navigate")).toBeNull();
     },
   );
 
@@ -115,7 +118,7 @@ describe("Calendar navigate keeps Week view and returns a typed result without i
       currentView: WEEK_VIEW,
       message: expect.stringContaining('intent: "open"'),
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
   });
 
   it("keeps Week view and returns a typed kept-view result when navigate runs inside a write action without intent", async () => {
@@ -147,7 +150,7 @@ describe("Calendar navigate keeps Week view and returns a typed result without i
         currentView: WEEK_VIEW,
       },
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
   });
 
   it("navigates when intent open is set, and still blocks direct navigate writes from non-navigate writes", async () => {
@@ -162,13 +165,13 @@ describe("Calendar navigate keeps Week view and returns a typed result without i
         { caller: "mcp", actionName: "navigate" },
       ),
     );
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toMatchObject({
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toMatchObject({
       eventId: "ev-1",
       date: "2026-11-21",
       calendarViewMode: "day",
     });
 
-    await appStateDelete(USER_EMAIL, `navigate:${TAB_ID}`);
+    await appStateDelete(SESSION_ID, `navigate:${TAB_ID}`);
 
     const directWriteAction = defineAction({
       description: "Write action trying to move the view directly.",
@@ -188,6 +191,6 @@ describe("Calendar navigate keeps Week view and returns a typed result without i
         ),
       ),
     ).rejects.toBeInstanceOf(AgentNavigationRefusedError);
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(SESSION_ID, `navigate:${TAB_ID}`)).toBeNull();
   });
 });

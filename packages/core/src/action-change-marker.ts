@@ -1,3 +1,8 @@
+import {
+  parseScopedAppStateSessionId,
+  scopeAppStateSessionId,
+} from "./application-state/session-id.js";
+
 export const ACTION_CHANGE_MARKER_KEY = "__action_change__";
 export const ACTION_CHANGE_MARKER_ORG_PREFIX = "__org__:";
 const ACTION_CHANGE_MARKER_RESOURCE_SCOPE_SUFFIX = "|resource:";
@@ -28,9 +33,10 @@ export function actionChangeDedupeKey(
 
 export function actionChangeMarkerSession(
   target: ActionChangeTarget,
+  ownerOrgId?: string | null,
 ): string | null {
   const actorSession = target.owner
-    ? target.owner
+    ? scopeAppStateSessionId(target.owner.trim().toLowerCase(), ownerOrgId)
     : target.orgId
       ? `${ACTION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`
       : null;
@@ -129,7 +135,8 @@ export function parseActionChangeMarker(
       );
       if (parsedOrgId) orgId = parsedOrgId;
     } else {
-      owner = actorSession;
+      owner =
+        parseScopedAppStateSessionId(actorSession)?.identity ?? actorSession;
     }
   }
 

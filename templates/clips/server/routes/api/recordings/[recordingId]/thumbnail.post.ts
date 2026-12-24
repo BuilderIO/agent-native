@@ -14,6 +14,7 @@ import {
 import { parseEdits } from "../../../../../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../../../../db/index.js";
 import { ensureRecordingThumbnail } from "../../../../lib/ensure-recording-thumbnail.js";
+import { recordingRequestScope } from "../../../../lib/recording-request-scope.js";
 import {
   getEventOwnerContext,
   ownerEmailMatches,
@@ -53,19 +54,12 @@ export default defineEventHandler(async (event: H3Event) => {
     return { error: "Missing recordingId" };
   }
 
-  let ownerEmail: string;
-  let orgId: string | undefined;
-  try {
-    const context = await getEventOwnerContext(event);
-    ownerEmail = context.userEmail;
-    orgId = context.orgId;
-  } catch (err) {
-    console.error("[thumbnail] getEventOwnerContext threw:", err);
-    setResponseStatus(event, 401);
-    return { error: "Unauthorized" };
-  }
-
-  return runWithRequestContext({ userEmail: ownerEmail, orgId }, async () => {
+  const { userEmail: ownerEmail, orgId } = await getEventOwnerContext(event);
+  const requestContext = {
+    userEmail: ownerEmail,
+    ...recordingRequestScope(orgId),
+  };
+  return runWithRequestContext(requestContext, async () => {
     const db = getDb();
 
     const [existing] = await db

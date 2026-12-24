@@ -479,6 +479,7 @@ async function publishCompletedWrites(
     await writeActionChangeMarker({
       actionName: `${scope.appId}:provider-write-completed`,
       owner: scope.principalId,
+      orgId: scope.tenantId,
       requestSource: "provider-write-worker",
     });
 

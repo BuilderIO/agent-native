@@ -61,7 +61,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   vi.clearAllMocks();
-  await runWithRequestContext({ userEmail }, async () => {
+  await runWithRequestContext({ orgScope: "personal", userEmail }, async () => {
     await deleteAppState("navigate");
     await deleteAppState("visual-edit");
   });
@@ -74,23 +74,29 @@ afterAll(async () => {
 
 describe("open-visual-edit navigation guard", () => {
   it("opens the overview for an MCP caller", async () => {
-    await runWithRequestContext({ userEmail }, async () => {
-      const result = await action.run(args, context);
-      expect(result.designId).toBe("design_1");
-      expect(await readAppState("navigate")).toEqual({
-        view: "editor",
-        designId: "design_1",
-        editorView: "overview",
-        path: "/visual-edit/design_1?editorView=overview&embedChrome=1",
-      });
-    });
+    await runWithRequestContext(
+      { orgScope: "personal", userEmail },
+      async () => {
+        const result = await action.run(args, context);
+        expect(result.designId).toBe("design_1");
+        expect(await readAppState("navigate")).toEqual({
+          view: "editor",
+          designId: "design_1",
+          editorView: "overview",
+          path: "/visual-edit/design_1?editorView=overview&embedChrome=1",
+        });
+      },
+    );
   });
 
   it("leaves the current view alone when navigation is disabled", async () => {
-    await runWithRequestContext({ userEmail }, async () => {
-      await action.run({ ...args, navigate: false }, context);
-      expect(await readAppState("navigate")).toBeNull();
-    });
+    await runWithRequestContext(
+      { orgScope: "personal", userEmail },
+      async () => {
+        await action.run({ ...args, navigate: false }, context);
+        expect(await readAppState("navigate")).toBeNull();
+      },
+    );
   });
 
   it.each([
@@ -102,24 +108,27 @@ describe("open-visual-edit navigation guard", () => {
       "background-viewport-locked",
     ],
   ] as const)("respects %s navigation", async (_label, extra, run, reason) => {
-    await runWithRequestContext({ userEmail, run }, async () => {
-      await expect(
-        action.run({ ...args, ...extra }, context),
-      ).rejects.toMatchObject({
-        code: "agent_navigation_refused",
-        reason,
-      });
-      await expect(
-        action.run(
-          { devServerUrl: args.devServerUrl, newDesign: true, ...extra },
-          context,
-        ),
-      ).rejects.toMatchObject({ code: "agent_navigation_refused", reason });
-      expect(await readAppState("navigate")).toBeNull();
-      expect(await readAppState("visual-edit")).toBeNull();
-      expect(connectLocalhostAction.run).not.toHaveBeenCalled();
-      expect(createDesignAction.run).not.toHaveBeenCalled();
-      expect(linkVisualEditBoardConnections).not.toHaveBeenCalled();
-    });
+    await runWithRequestContext(
+      { orgScope: "personal", userEmail, run },
+      async () => {
+        await expect(
+          action.run({ ...args, ...extra }, context),
+        ).rejects.toMatchObject({
+          code: "agent_navigation_refused",
+          reason,
+        });
+        await expect(
+          action.run(
+            { devServerUrl: args.devServerUrl, newDesign: true, ...extra },
+            context,
+          ),
+        ).rejects.toMatchObject({ code: "agent_navigation_refused", reason });
+        expect(await readAppState("navigate")).toBeNull();
+        expect(await readAppState("visual-edit")).toBeNull();
+        expect(connectLocalhostAction.run).not.toHaveBeenCalled();
+        expect(createDesignAction.run).not.toHaveBeenCalled();
+        expect(linkVisualEditBoardConnections).not.toHaveBeenCalled();
+      },
+    );
   });
 });

@@ -11,6 +11,8 @@ import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 const TEST_DB_PATH = join(
   tmpdir(),
   `content-comment-ai-follow-ups-${process.pid}-${Date.now()}.pglite`,
@@ -27,8 +29,7 @@ let schema: typeof import("../server/db/schema.js");
 let commentAi: typeof import("../server/lib/comment-ai.js");
 let replyRequest: typeof import("./reply-to-comment-ai-request.js").default;
 
-const asUser = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run);
+const asUser = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 function startArgs(requestId: string, rootCommentId: string) {
   return {
@@ -49,6 +50,7 @@ function runOperation<T>(
   return runWithRequestContext(
     {
       userEmail: OWNER,
+      orgScope: "personal",
       run: {
         actionScope: { kind: "content-comment-ai", requestId: operationId },
         threadId: agentThreadId,
@@ -350,6 +352,7 @@ describe("comment AI follow-ups and Retry", () => {
     const classified = await runWithRequestContext(
       {
         userEmail: OWNER,
+        orgScope: "personal",
         run: {
           threadId: restarted.backgroundSession.threadId,
           actionScope: {
@@ -473,6 +476,7 @@ describe("comment AI follow-ups and Retry", () => {
       runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: {
             threadId,
             actionScope: {

@@ -1,9 +1,11 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import { RETRYABLE_UPLOAD_INTERRUPTION_REASON } from "../../shared/upload-interruption.js";
 import { finalizeRecordingTracks } from "../routes/api/uploads/[recordingId]/tracks/finalize.post.js";
 import { claimLease, releaseLease, renewLease } from "./recording-leases.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 import {
   deleteRichDraft,
   discardTrackUploads,
@@ -38,7 +40,7 @@ function errorMessage(error: unknown): string {
 async function selectIdleTrackRecordings(params: {
   cutoff: number;
   limit: number;
-  recordingId?: string;
+  recording?: IdleTrackRecording;
 }): Promise<IdleTrackRecording[]> {
   // guard:allow-unscoped — system sweep over every owner's unfinished track uploads.
   const { rows } = await getDbExec().execute({
@@ -53,12 +55,11 @@ async function selectIdleTrackRecordings(params: {
                    OR key LIKE 'recording-rich-draft-%')
               AND updated_at < $1
           )
-          SELECT DISTINCT r.id, r.owner_email, r.org_id, r.status,
+          SELECT DISTINCT idle.session_id, r.id, r.owner_email, r.org_id, r.status,
                  r.media_format, r.storage_mode, r.upload_generation_id
           FROM idle
           JOIN recordings r
             ON r.id = idle.recording_id
-           AND LOWER(r.owner_email) = LOWER(idle.session_id)
           WHERE r.trashed_at IS NULL
             AND COALESCE(r.failure_code, '') <> 'taken_down'
             AND (
@@ -88,6 +89,7 @@ async function selectIdleTrackRecordings(params: {
                 AND held.expires_at > $4
             )
             AND ($5::text IS NULL OR r.id = $5::text)
+            AND ($7::text IS NULL OR idle.session_id = $7::text)
           ORDER BY r.id
           LIMIT $6`,
     args: [
@@ -95,37 +97,58 @@ async function selectIdleTrackRecordings(params: {
       RETRYABLE_UPLOAD_INTERRUPTION_REASON,
       `${RETRYABLE_UPLOAD_INTERRUPTION_REASON} Last error:%`,
       Date.now(),
-      params.recordingId ?? null,
+      params.recording?.id ?? null,
       params.limit,
+      params.recording
+        ? appStateSessionIdForUser(
+            params.recording.ownerEmail,
+            params.recording.orgId,
+          )
+        : null,
     ],
   });
-  return (rows as Array<Record<string, unknown>>).map((row) => ({
-    id: String(row.id),
-    ownerEmail: String(row.owner_email).trim().toLowerCase(),
-    orgId: typeof row.org_id === "string" ? row.org_id : null,
-    status: String(row.status),
-    mediaFormat: String(row.media_format),
-    storageMode:
-      row.storage_mode === "own" || row.storage_mode === "hosted"
-        ? row.storage_mode
-        : null,
-    uploadGenerationId:
-      typeof row.upload_generation_id === "string"
-        ? row.upload_generation_id
-        : null,
-  }));
+  return (rows as Array<Record<string, unknown>>)
+    .filter(
+      (row): row is Record<string, unknown> & { org_id: string | null } =>
+        (row.org_id === null || typeof row.org_id === "string") &&
+        typeof row.owner_email === "string" &&
+        row.session_id ===
+          appStateSessionIdForUser(String(row.owner_email), row.org_id),
+    )
+    .map((row) => ({
+      id: String(row.id),
+      ownerEmail: String(row.owner_email).trim().toLowerCase(),
+      orgId: row.org_id,
+      status: String(row.status),
+      mediaFormat: String(row.media_format),
+      storageMode:
+        row.storage_mode === "own" || row.storage_mode === "hosted"
+          ? row.storage_mode
+          : null,
+      uploadGenerationId:
+        typeof row.upload_generation_id === "string"
+          ? row.upload_generation_id
+          : null,
+    }));
 }
 
 async function selectIdleTrackRecording(
   cutoff: number,
-  recordingId: string,
+  recording: IdleTrackRecording,
 ): Promise<IdleTrackRecording | null> {
   const found = await selectIdleTrackRecordings({
     cutoff,
     limit: 1,
-    recordingId,
+    recording,
   });
-  return found.find((row) => row.id === recordingId) ?? null;
+  return (
+    found.find(
+      (row) =>
+        row.id === recording.id &&
+        row.ownerEmail === recording.ownerEmail &&
+        row.orgId === recording.orgId,
+    ) ?? null
+  );
 }
 
 async function discardIdleTracks(
@@ -138,7 +161,7 @@ async function discardIdleTracks(
   );
   if (!lease) return "failed";
   try {
-    const current = await selectIdleTrackRecording(cutoff, recording.id);
+    const current = await selectIdleTrackRecording(cutoff, recording);
     if (
       !current ||
       current.uploadGenerationId !== recording.uploadGenerationId
@@ -150,6 +173,7 @@ async function discardIdleTracks(
       {
         id: current.id,
         ownerEmail: current.ownerEmail,
+        orgId: current.orgId,
         storageMode: current.storageMode,
       },
       { lease, stillHeld: () => renewLease(lease, DISCARD_LEASE_MS) },
@@ -168,10 +192,10 @@ async function discardIdleTracks(
 }
 
 async function settleIdleTracks(
-  recordingId: string,
+  candidate: IdleTrackRecording,
   cutoff: number,
 ): Promise<keyof TrackRecoveryResult | null> {
-  const recording = await selectIdleTrackRecording(cutoff, recordingId);
+  const recording = await selectIdleTrackRecording(cutoff, candidate);
   if (!recording) return null;
   if (recording.mediaFormat === "flat" && recording.status === "ready") {
     const draft = await readRichDraft(recording.id);
@@ -183,7 +207,7 @@ async function settleIdleTracks(
         recordingId: recording.id,
         input: draft,
         ownerEmail: recording.ownerEmail,
-        ...(recording.orgId ? { orgId: recording.orgId } : {}),
+        orgId: recording.orgId,
         setStatus: () => {},
       });
       if ("mediaFormat" in finalized && finalized.mediaFormat === "rich") {
@@ -221,8 +245,11 @@ export async function recoverIdleTrackUploads(
     let outcome: keyof TrackRecoveryResult | null;
     try {
       outcome = await runWithRequestContext(
-        { userEmail: candidate.ownerEmail },
-        () => settleIdleTracks(candidate.id, cutoff),
+        {
+          userEmail: candidate.ownerEmail,
+          ...recordingRequestScope(candidate.orgId),
+        },
+        () => settleIdleTracks(candidate, cutoff),
       );
     } catch (error) {
       outcome = "failed";

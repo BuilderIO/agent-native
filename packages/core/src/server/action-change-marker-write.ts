@@ -11,6 +11,7 @@ import { recordActionChangeMarkerFailure } from "../observability/metrics.js";
 import { runAfterWriteDrains } from "../resource-changes/store.js";
 import {
   getRequestOrgId,
+  requireRequestStorageScope,
   getRequestRunContext,
   getRequestUserEmail,
 } from "./request-context.js";
@@ -59,7 +60,11 @@ async function writeMarker(options: NotifyActionChangeOptions): Promise<void> {
     ...actionChangeTarget(options),
     nonce: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
   };
-  const sessionId = actionChangeMarkerSession(target);
+  // Tenant storage is separate from the owner-only notification audience.
+  const sessionId = actionChangeMarkerSession(
+    target,
+    target.owner ? (options.orgId ?? requireRequestStorageScope()) : undefined,
+  );
   // The action changed data, so the database is awake: let change-feed
   // consumers such as the search index catch up without delaying the caller.
   runAfterWriteDrains(getRequestRunContext()?.waitUntil);

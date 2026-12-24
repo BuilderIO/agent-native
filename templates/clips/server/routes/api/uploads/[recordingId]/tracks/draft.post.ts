@@ -14,6 +14,8 @@ import { isRetryableUploadInterruption } from "../../../../../../shared/upload-i
 import { getDb, schema } from "../../../../../db/index.js";
 import { hasBurnedRedactions } from "../../../../../lib/pending-redactions.js";
 import { snapshotRichRecordingPolicy } from "../../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../../lib/recording-request-scope.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   readSavedRichDraft,
   saveRichDraft,
@@ -79,7 +81,7 @@ async function refuseDraft(
   params: {
     recordingId: string;
     ownerEmail: string;
-    orgId: string | undefined;
+    orgId: string | null | undefined;
     input: FinalizeRichRecordingInput;
   },
 ) {
@@ -177,18 +179,18 @@ export async function handleTrackDraft(event: H3Event) {
     })),
   };
 
-  let context: Awaited<ReturnType<typeof getEventOwnerContext>>;
-  try {
-    context = await getEventOwnerContext(event);
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
+  const context = await getEventOwnerContext(event);
   const ownerEmail = context.userEmail;
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    context.orgId,
+  );
 
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
-      ...(context.orgId === undefined ? {} : { orgId: context.orgId }),
+      ...recordingRequestScope(orgId),
       ...(context.authUserId === undefined
         ? {}
         : { authUserId: context.authUserId }),
@@ -213,7 +215,7 @@ export async function handleTrackDraft(event: H3Event) {
         const refusal = await refuseDraft(event, {
           recordingId,
           ownerEmail,
-          orgId: context.orgId,
+          orgId,
           input,
         });
         if (refusal) return refusal;

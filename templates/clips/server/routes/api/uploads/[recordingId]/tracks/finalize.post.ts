@@ -47,6 +47,8 @@ import {
   richRecordingStopped,
   snapshotRichRecordingPolicy,
 } from "../../../../../lib/recording-policy.js";
+import { recordingRequestScope } from "../../../../../lib/recording-request-scope.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   compareAndSetTrackSession,
   completeClosedTrackUpload,
@@ -217,12 +219,7 @@ export async function handleFinalizeTracks(event: H3Event) {
       })),
     };
   }
-  let context: Awaited<ReturnType<typeof getEventOwnerContext>>;
-  try {
-    context = await getEventOwnerContext(event);
-  } catch {
-    throw createError({ statusCode: 401, message: "Unauthorized" });
-  }
+  const context = await getEventOwnerContext(event);
   return finalizeRecordingTracks({
     recordingId,
     input: parsed.data,
@@ -237,16 +234,20 @@ export async function finalizeRecordingTracks(params: {
   recordingId: string;
   input: FinalizeRichRecordingInput;
   ownerEmail: string;
-  orgId?: string | undefined;
+  orgId?: string | null | undefined;
   authUserId?: string | undefined;
   setStatus: (status: number) => void;
 }) {
-  const { recordingId, input, ownerEmail, orgId, authUserId, setStatus } =
-    params;
+  const { recordingId, input, ownerEmail, authUserId, setStatus } = params;
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    params.orgId,
+  );
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
-      ...(orgId === undefined ? {} : { orgId }),
+      ...recordingRequestScope(orgId),
       ...(authUserId === undefined ? {} : { authUserId }),
     },
     async () => {
@@ -262,6 +263,7 @@ export async function finalizeRecordingTracks(params: {
           status: schema.recordings.status,
           storageMode: schema.recordings.storageMode,
           uploadGenerationId: schema.recordings.uploadGenerationId,
+          orgId: schema.recordings.orgId,
           mediaFormat: schema.recordings.mediaFormat,
           richBytes: schema.recordings.richBytes,
           editsJson: schema.recordings.editsJson,
@@ -363,7 +365,11 @@ export async function finalizeRecordingTracks(params: {
         };
       };
       if (
-        !(await snapshotRichRecordingPolicy(ownerEmail, orgId, recordingId))
+        !(await snapshotRichRecordingPolicy(
+          ownerEmail,
+          existing.orgId,
+          recordingId,
+        ))
       ) {
         return tracksOff();
       }
@@ -639,7 +645,14 @@ export async function finalizeRecordingTracks(params: {
             if (!unchanged.length) return "changed" as const;
             // A burn saves its stop before it changes this row, so the stop
             // shows here even once the owner clears the marks again.
-            if (await richRecordingStopped(tx, ownerKey, recordingId)) {
+            if (
+              await richRecordingStopped(
+                tx,
+                ownerKey,
+                existing.orgId,
+                recordingId,
+              )
+            ) {
               return "stopped" as const;
             }
             // A row another finalize wrote first is left alone, file and all.
@@ -751,7 +764,14 @@ export async function finalizeRecordingTracks(params: {
             .for("update")
             .limit(1);
           if (!unchanged.length) return "changed" as const;
-          if (await richRecordingStopped(tx, ownerKey, recordingId)) {
+          if (
+            await richRecordingStopped(
+              tx,
+              ownerKey,
+              existing.orgId,
+              recordingId,
+            )
+          ) {
             return "stopped" as const;
           }
           await tx

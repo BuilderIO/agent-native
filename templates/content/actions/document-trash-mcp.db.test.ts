@@ -6,7 +6,6 @@ import { join } from "node:path";
 import {
   loadActionsFromStaticRegistry,
   runFrameworkReleaseMigrations,
-  runWithRequestContext,
 } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -16,6 +15,7 @@ import {
   type MCPCallerIdentity,
   type MCPConfig,
 } from "../../../packages/core/src/mcp/build-server.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const requireFromCore = createRequire(
   new URL("../../../packages/core/package.json", import.meta.url),
@@ -175,7 +175,7 @@ beforeAll(async () => {
   await (await import("../server/plugins/db.js")).default(undefined as never);
   const { provisionContentSpaces } = await import("./_content-spaces.js");
   for (const userEmail of [owner, outsider]) {
-    await runWithRequestContext({ userEmail }, () =>
+    await runAsPersonalUser(userEmail, () =>
       provisionContentSpaces(getDb(), userEmail),
     );
   }
@@ -462,7 +462,7 @@ describe("page Trash through external MCP", () => {
     const created = await createPage("UI trash page");
     const deleteDocument = (await import("./delete-document.js")).default;
     const restoreDocument = (await import("./restore-document.js")).default;
-    const deleted = await runWithRequestContext({ userEmail: owner }, () =>
+    const deleted = await runAsPersonalUser(owner, () =>
       deleteDocument.run(
         { id: created.id, activeDocumentId: created.id },
         { caller: "frontend" },
@@ -474,7 +474,7 @@ describe("page Trash through external MCP", () => {
       activeTargetDeleted: true,
       navigationPath: "/home",
     });
-    const restored = await runWithRequestContext({ userEmail: owner }, () =>
+    const restored = await runAsPersonalUser(owner, () =>
       restoreDocument.run({ id: created.id }, { caller: "frontend" }),
     );
     expect(restored).toMatchObject({ success: true, restored: 1 });

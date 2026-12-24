@@ -162,7 +162,12 @@ const payload = (content: string) => ({
 });
 
 function asUser<T>(userEmail: string, fn: () => Promise<T>, orgId?: string) {
-  return runWithRequestContext({ userEmail, orgId }, fn);
+  return runWithRequestContext(
+    orgId === undefined
+      ? { userEmail, orgScope: "personal" }
+      : { userEmail, orgId },
+    fn,
+  );
 }
 
 function stopSettlingEditor(editorSessionId: string) {

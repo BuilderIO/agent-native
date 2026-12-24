@@ -3,9 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -55,10 +56,8 @@ afterAll(() => {
 });
 
 async function foobarSpaceId() {
-  await runWithRequestContext({ userEmail: USER }, () =>
-    ensureContentSpacesAction.run({}),
-  );
-  const created = await runWithRequestContext({ userEmail: USER }, () =>
+  await runAsPersonalUser(USER, () => ensureContentSpacesAction.run({}));
+  const created = await runAsPersonalUser(USER, () =>
     createContentSpaceAction.run({
       name: "Foobar",
       requestId: "space-target-foobar",
@@ -75,7 +74,7 @@ describe("named workspace create targets", () => {
 
     const created = await Promise.all(
       ["Placeholder 1", "Placeholder 2", "Placeholder 3"].map((title) =>
-        runWithRequestContext({ userEmail: USER }, () =>
+        runAsPersonalUser(USER, () =>
           createDocumentAction.run({
             title,
             spaceName: "Foobar",
@@ -128,7 +127,7 @@ describe("named workspace create targets", () => {
           eq(schema.contentDatabases.spaceId, spaceId),
         ),
       );
-    const filesTable = await runWithRequestContext({ userEmail: USER }, () =>
+    const filesTable = await runAsPersonalUser(USER, () =>
       getContentDatabaseAction.run({ databaseId: files.id } as any),
     );
     const titles = filesTable.items.map(
@@ -146,7 +145,7 @@ describe("named workspace create targets", () => {
   it("rejects an unknown workspace name instead of falling back to Personal", async () => {
     await foobarSpaceId();
     await expect(
-      runWithRequestContext({ userEmail: USER }, () =>
+      runAsPersonalUser(USER, () =>
         createDocumentAction.run({
           title: "Should not exist",
           spaceName: "Nope",
@@ -179,7 +178,7 @@ describe("named workspace create targets", () => {
     const target = catalog[0];
 
     await expect(
-      runWithRequestContext({ userEmail: USER }, () =>
+      runAsPersonalUser(USER, () =>
         addDatabaseItemAction.run({
           target: {
             spaceId: target.spaceId,

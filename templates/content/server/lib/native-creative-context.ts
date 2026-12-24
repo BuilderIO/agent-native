@@ -108,7 +108,6 @@ export const nativeDocumentCreativeContextAdapter: NativeResourceCaptureAdapter 
         );
       await flushOpenDocumentEditorToSql({
         documentId: initial.id,
-        ownerEmail: initial.ownerEmail ?? null,
       });
       const refreshed = await resolveAccess("document", initial.id);
       if (!refreshed) throw new Error("Document not found");

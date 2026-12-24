@@ -2,10 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { serializePropertyOptions } from "../shared/properties.js";
 
 const TEST_DB_PATH = join(
@@ -145,7 +145,7 @@ async function seedDesignAsksDatabase() {
 describe("Content identity supporting Slack Design Ask corrections", () => {
   it("updates the original renamed row sparsely without minting a duplicate", async () => {
     const seeded = await seedDesignAsksDatabase();
-    const created = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const created = await runAsPersonalUser(OWNER, () =>
       submitContentDatabaseForm.run({
         databaseId: seeded.databaseId,
         viewId: "slack-request-form",
@@ -159,7 +159,7 @@ describe("Content identity supporting Slack Design Ask corrections", () => {
     const originalDocumentId = created.createdDocumentId;
     const originalItemId = created.createdItemId;
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocument.run({
         id: originalDocumentId,
         title: "Human-renamed design ask",
@@ -167,7 +167,7 @@ describe("Content identity supporting Slack Design Ask corrections", () => {
       }),
     );
 
-    const corrected = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const corrected = await runAsPersonalUser(OWNER, () =>
       setDocumentProperty.run({
         documentId: originalDocumentId,
         databaseId: seeded.databaseId,

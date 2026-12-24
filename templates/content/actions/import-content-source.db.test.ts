@@ -7,6 +7,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { serializeContentSourceDocument } from "../shared/content-source.js";
 
 const TEST_DB_PATH = join(
@@ -153,7 +154,7 @@ describe("import-content-source descriptions", () => {
       });
 
     for (const content of ["state A", "state B", "state C"]) {
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         importContentSourceAction.run({
           files: { [path]: source(content) },
           dryRun: false,
@@ -199,7 +200,7 @@ describe("import-content-source descriptions", () => {
         visibility: "private",
       });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source("state A") },
         dryRun: false,
@@ -212,7 +213,7 @@ describe("import-content-source descriptions", () => {
 
     const results = await Promise.all(
       ["state B", "state C"].map((content) =>
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           importContentSourceAction.run({
             files: { [path]: source(content) },
             dryRun: false,
@@ -264,7 +265,7 @@ describe("import-content-source descriptions", () => {
         visibility: "private",
       });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source("stable state") },
         dryRun: false,
@@ -290,7 +291,7 @@ describe("import-content-source descriptions", () => {
     );
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           importContentSourceAction.run({
             files: { [path]: source("rejected state") },
             dryRun: false,
@@ -321,7 +322,7 @@ describe("import-content-source descriptions", () => {
   it("takes an import's body change to a switched page on main's path, since the page is linked to its file", async () => {
     const id = "doc_import_live_copy";
     const path = `content/import-live-copy--${id}.mdx`;
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: liveCopySource(id, "state A") },
         dryRun: false,
@@ -330,7 +331,7 @@ describe("import-content-source descriptions", () => {
     await putPageOnLiveCopy(id);
     const before = await pageBodyState(id);
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: liveCopySource(id, "state B") },
         dryRun: false,
@@ -363,7 +364,7 @@ describe("import-content-source descriptions", () => {
     };
 
     for (const dryRun of [true, false]) {
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         importContentSourceAction.run({ files, dryRun }),
       );
 
@@ -391,7 +392,7 @@ describe("import-content-source descriptions", () => {
       });
 
     try {
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         importContentSourceAction.run({
           files: { [path]: liveCopySource(id, "state B") },
           dryRun: false,
@@ -418,7 +419,7 @@ describe("import-content-source descriptions", () => {
     await putPageOnLiveCopy(id);
     await turnLiveCopyFlagsOff();
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: liveCopySource(id, "state B") },
         dryRun: false,
@@ -436,7 +437,7 @@ describe("import-content-source descriptions", () => {
   it("takes an import's body change to a switched page as before while the live-copy flags are off (SF-11)", async () => {
     const id = "doc_import_live_copy_flags_off";
     const path = `content/import-live-copy-flags-off--${id}.mdx`;
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: liveCopySource(id, "state A") },
         dryRun: false,
@@ -446,7 +447,7 @@ describe("import-content-source descriptions", () => {
     await turnLiveCopyFlagsOff();
     const before = await pageBodyState(id);
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: liveCopySource(id, "state B") },
         dryRun: false,
@@ -477,7 +478,7 @@ describe("import-content-source descriptions", () => {
         "Body",
       ].join("\n");
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source("public") },
         dryRun: false,
@@ -490,7 +491,7 @@ describe("import-content-source descriptions", () => {
         .where(eq(schema.documents.id, "doc_visibility_roundtrip")),
     ).resolves.toEqual([{ visibility: "public" }]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source() },
         dryRun: false,
@@ -503,7 +504,7 @@ describe("import-content-source descriptions", () => {
         .where(eq(schema.documents.id, "doc_visibility_roundtrip")),
     ).resolves.toEqual([{ visibility: "public" }]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source("private") },
         dryRun: false,
@@ -533,7 +534,7 @@ describe("import-content-source descriptions", () => {
         visibility,
       });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: source("private", "Owner body") },
         dryRun: false,
@@ -549,7 +550,7 @@ describe("import-content-source descriptions", () => {
       createdAt: new Date().toISOString(),
     });
 
-    const result = await runWithRequestContext({ userEmail: EDITOR }, () =>
+    const result = await runAsPersonalUser(EDITOR, () =>
       importContentSourceAction.run({
         files: { [path]: source("public", "Editor body") },
         dryRun: false,
@@ -575,7 +576,7 @@ describe("import-content-source descriptions", () => {
 
   it("reports structural MDX transformations during a dry-run import", async () => {
     const path = "content/mixed-mdx.mdx";
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: {
           [path]: [
@@ -657,7 +658,7 @@ describe("import-content-source descriptions", () => {
     const path =
       "content/description-round-trip--doc_description_roundtrip.mdx";
 
-    const created = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const created = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: sourceWithDescription("Initial stable guidance") },
         dryRun: false,
@@ -682,7 +683,7 @@ describe("import-content-source descriptions", () => {
       },
     ]);
 
-    const updated = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const updated = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: sourceWithDescription("Revised stable guidance") },
         dryRun: false,
@@ -699,7 +700,7 @@ describe("import-content-source descriptions", () => {
         .where(eq(schema.documents.id, "doc_description_roundtrip")),
     ).resolves.toEqual([{ description: "Revised stable guidance" }]);
 
-    const unchanged = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const unchanged = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: sourceWithDescription("Revised stable guidance") },
         dryRun: false,
@@ -713,11 +714,11 @@ describe("import-content-source descriptions", () => {
 
   it("uses Favorites membership rather than the legacy document flag", async () => {
     const path = "content/favorite-round-trip--doc_favorite_roundtrip.mdx";
-    const provisioned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const provisioned = await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: sourceWithFavorite(true) },
         dryRun: false,
@@ -745,7 +746,7 @@ describe("import-content-source descriptions", () => {
       .update(schema.documents)
       .set({ isFavorite: 0 })
       .where(eq(schema.documents.id, "doc_favorite_roundtrip"));
-    const removed = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const removed = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: { [path]: sourceWithFavorite(false) },
         dryRun: false,
@@ -776,7 +777,7 @@ describe("import-content-source descriptions", () => {
 
   it("rejects oversized document bodies before writing them", async () => {
     const path = "content/oversized-import.mdx";
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       importContentSourceAction.run({
         files: {
           [path]: serializeContentSourceDocument({

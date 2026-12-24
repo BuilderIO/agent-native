@@ -3,8 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { closeDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -22,7 +23,7 @@ let deleteDocument: typeof import("./delete-document.js").default;
 let restoreDocument: typeof import("./restore-document.js").default;
 
 const asUser = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runAsPersonalUser(userEmail, run);
 
 const ids = (result: { documents: Array<{ id: string }> }) =>
   result.documents.map((document) => document.id);

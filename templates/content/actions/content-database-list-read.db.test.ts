@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import {
   afterAll,
@@ -13,6 +12,8 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -84,7 +85,7 @@ beforeEach(() => {
 });
 
 function asOwner<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 async function seedDatabase(suffix: string) {
@@ -155,7 +156,7 @@ async function seedDatabase(suffix: string) {
 }
 
 async function readPage(databaseId: string, limit?: number, userEmail = OWNER) {
-  const response = await runWithRequestContext({ userEmail }, () =>
+  const response = await runAsPersonalUser(userEmail, () =>
     getContentDatabaseAction.run(
       { databaseId, limit },
       { caller: "frontend", userEmail },
@@ -454,7 +455,7 @@ describe("content database list reads", () => {
         })),
       );
     const pageText = async (includePageText?: boolean, userEmail = OWNER) => {
-      const response = await runWithRequestContext({ userEmail }, () =>
+      const response = await runAsPersonalUser(userEmail, () =>
         getContentDatabaseAction.run(
           { databaseId: fixture.databaseId, limit: 100, includePageText },
           { caller: "mcp", userEmail },
@@ -492,7 +493,7 @@ describe("content database list reads", () => {
       includePageText: "true",
     });
     if (query.issues) throw new Error("The query string didn't parse.");
-    const queried = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const queried = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run(query.value, {
         caller: "http",
         userEmail: OWNER,

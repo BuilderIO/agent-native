@@ -7,6 +7,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/creative-context/server")
@@ -71,7 +73,7 @@ afterAll(() => {
 
 // Each read runs as the browser's own request for that reader.
 function as<T>(userEmail: string, run: (ctx: ActionRunContext) => Promise<T>) {
-  return runWithRequestContext({ userEmail }, () =>
+  return runAsPersonalUser(userEmail, () =>
     run({ caller: "frontend", userEmail }),
   );
 }

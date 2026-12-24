@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { ActionContractError } from "@agent-native/core";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { formPageQuestionBlocks } from "../shared/form-canvas.js";
 import { formQuestionBlockRaw } from "../shared/form-question-block.js";
 import {
@@ -215,7 +215,7 @@ afterAll(() => {
 });
 
 function as<T>(userEmail: string, run: () => Promise<T>): Promise<T> {
-  return Promise.resolve(runWithRequestContext({ userEmail }, run));
+  return Promise.resolve(runAsPersonalUser(userEmail, run));
 }
 
 type Seeded = Awaited<ReturnType<typeof seedStudy>>;

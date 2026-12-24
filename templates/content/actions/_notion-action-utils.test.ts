@@ -111,14 +111,13 @@ describe("getNotionDocumentOwner", () => {
 });
 
 describe("flushNotionDocumentEditor", () => {
-  it("flushes the open editor under the document owner's session", async () => {
+  it("flushes the open editors of the document", async () => {
     mocks.flushOpenDocumentEditorToSql.mockResolvedValue(undefined);
 
-    await flushNotionDocumentEditor("doc-1", "owner@example.com");
+    await flushNotionDocumentEditor("doc-1");
 
     expect(mocks.flushOpenDocumentEditorToSql).toHaveBeenCalledWith({
       documentId: "doc-1",
-      ownerEmail: "owner@example.com",
     });
   });
 });

@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import {
   afterAll,
@@ -13,6 +12,8 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
 
@@ -69,7 +70,7 @@ let submitForm: typeof import("./submit-content-database-form.js").default;
 let createWebhook: typeof import("./create-content-webhook.js").default;
 
 const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run) as Promise<T>;
+  runAsPersonalUser(OWNER, run) as Promise<T>;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

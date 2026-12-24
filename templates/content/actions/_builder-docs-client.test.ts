@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { resolveBuilderCredential } from "@agent-native/core/server";
 import {
   afterEach,
@@ -44,7 +45,12 @@ const collabStateMock = vi.hoisted(() => ({
   hasCollabState: vi.fn(async () => false),
   loadAwarenessRowsStrict: vi.fn(
     async () =>
-      [] as Array<{ clientId: number; state: string; lastSeen: number }>,
+      [] as Array<{
+        clientId: number;
+        actorEmail: string;
+        state: string;
+        lastSeen: number;
+      }>,
   ),
 }));
 
@@ -184,7 +190,10 @@ vi.mock("@agent-native/core/collab", () => ({
   loadAwarenessRowsStrict: collabStateMock.loadAwarenessRowsStrict,
 }));
 
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
   appStateCompareAndSet: appStateMock.appStateCompareAndSet,
   appStateDelete: appStateMock.appStateDelete,
   appStateGet: appStateMock.appStateGet,
@@ -528,6 +537,7 @@ describe("Builder docs DB-backed source", () => {
     documentResource = {
       id: bundle.mdx.documentId,
       ownerEmail: "owner@example.com",
+      orgId: null,
       title: bundle.mdx.title,
       content: bundle.mdx.body,
       bodyRevision: 1,
@@ -546,10 +556,12 @@ describe("Builder docs DB-backed source", () => {
     collabStateMock.loadAwarenessRowsStrict.mockResolvedValue([
       {
         clientId: 123,
+        actorEmail: "owner@example.com",
         state: JSON.stringify({
           canFlushDocument: true,
           documentFlushProtocol: DOCUMENT_FLUSH_PROTOCOL,
           editorSessionId: "builder-editor-session",
+          activeOrgId: null,
           visible: true,
           user: { email: "owner@example.com" },
         }),
@@ -652,7 +664,7 @@ describe("Builder docs DB-backed source", () => {
     expect(stored.size).toBe(0);
 
     expect(appStateMock.appStateCompareAndSet).toHaveBeenCalledWith(
-      "owner@example.com",
+      appStateSessionIdForUser("owner@example.com", null),
       `flush-request-${bundle.mdx.documentId}`,
       null,
       expect.objectContaining({ id: bundle.mdx.documentId }),

@@ -61,13 +61,16 @@ vi.mock("../db/client.js", () => ({
         const owner = args[2] as string;
         const entry = _metaStore.get(id);
         const found =
-          entry && entry.app_id === appId && entry.owner_email === owner
+          entry &&
+          entry.app_id === appId &&
+          entry.owner_email === owner &&
+          entry.org_id === args[3]
             ? [entry]
             : [];
         return { rows: found, rowsAffected: 0 };
       }
       if (
-        /SELECT id, app_id, owner_email, name, columns, row_count, byte_size, created_at, updated_at FROM staged_datasets WHERE id/i.test(
+        /SELECT id, app_id, owner_email, org_id, name, columns, row_count, byte_size, created_at, updated_at, source_complete, removed_at, removed_reason FROM staged_datasets WHERE id/i.test(
           rawSql,
         )
       ) {
@@ -76,7 +79,10 @@ vi.mock("../db/client.js", () => ({
         const owner = args[2] as string;
         const entry = _metaStore.get(id);
         const found =
-          entry && entry.app_id === appId && entry.owner_email === owner
+          entry &&
+          entry.app_id === appId &&
+          entry.owner_email === owner &&
+          entry.org_id === args[3]
             ? [entry]
             : [];
         return { rows: found, rowsAffected: 0 };
@@ -89,7 +95,10 @@ vi.mock("../db/client.js", () => ({
         const appId = args[0] as string;
         const owner = args[1] as string;
         const entries = Array.from(_metaStore.values()).filter(
-          (e) => e.app_id === appId && e.owner_email === owner,
+          (e) =>
+            e.app_id === appId &&
+            e.owner_email === owner &&
+            e.org_id === args[2],
         );
         return { rows: entries, rowsAffected: 0 };
       }
@@ -146,10 +155,12 @@ vi.mock("../db/client.js", () => ({
           id,
           appId,
           owner,
+          orgId,
           name,
           columns,
           rowCount,
           byteSize,
+          ,
           createdAt,
           updatedAt,
         ] = args;
@@ -157,6 +168,7 @@ vi.mock("../db/client.js", () => ({
           id,
           app_id: appId,
           owner_email: owner,
+          org_id: orgId,
           name,
           columns,
           row_count: rowCount,
@@ -194,6 +206,7 @@ vi.mock("../db/client.js", () => ({
 }));
 
 vi.mock("../server/request-context.js", () => ({
+  requireRequestStorageScope: () => "org-1",
   getCredentialContext: () => ({
     userEmail: "ada@example.com",
     orgId: "org-1",
@@ -322,6 +335,7 @@ describe("staging caps", () => {
         id: "ds_huge",
         appId: "cappedapp",
         ownerEmail: "ada@example.com",
+        orgId: "org-1",
         name: "huge",
         rows: Array.from({ length: MAX_ROWS_PER_OWNER + 1 }, (_, i) => ({
           id: i,
@@ -346,6 +360,7 @@ describe("staged dataset DDL", () => {
       id: "ds_postgres_ddl",
       appId: "analytics",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
       name: "postgres-ddl",
       rows: [{ id: "row-1" }],
       columns: ["id"],
@@ -515,7 +530,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
         },
       },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
 
     expect(result.dataset.rowCount).toBe(3);
@@ -547,7 +562,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
           pagination: { maxPages: 2 },
         },
         makeExecutor(),
-        { appId: "testapp", ownerEmail: "ada@example.com" },
+        { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
       ),
     ).rejects.toThrow(/cut at the response size limit/);
   });
@@ -565,7 +580,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
     const result = await stagingExecuteRequest(
       { provider: "stripe", path: "/charges", stageAs: "stripe_charges" },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
 
     expect(result.dataset.rowCount).toBe(MAX_ROWS_PER_OWNER);
@@ -612,7 +627,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
         },
       },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
 
     expect(result.dataset.rowCount).toBe(2);
@@ -656,7 +671,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
         },
       },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
 
     expect(JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body))).toEqual({
@@ -691,7 +706,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
           },
         },
         makeExecutor(),
-        { appId: "testapp", ownerEmail: "ada@example.com" },
+        { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
       ),
     ).rejects.toThrow(/requires a JSON object request body/);
   });
@@ -726,7 +741,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
         stageAs: "stripe_charges_429",
       },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
 
     await vi.runAllTimersAsync();
@@ -756,7 +771,7 @@ describe("stagingExecuteRequest — cursor pagination + 429", () => {
         stageAs: "stripe_charges_forever429",
       },
       makeExecutor(),
-      { appId: "testapp", ownerEmail: "ada@example.com" },
+      { appId: "testapp", ownerEmail: "ada@example.com", orgId: "org-1" },
     ).catch((e: Error) => {
       caughtError = e;
     });
@@ -787,6 +802,7 @@ describe("staged dataset scoping", () => {
       id: "ds_scope_test",
       appId: "app_a",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
       name: "app_a_data",
       rows: [{ val: 1 }],
       columns: ["val"],
@@ -796,6 +812,7 @@ describe("staged dataset scoping", () => {
       id: "ds_scope_test",
       appId: "app_b",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
     });
     expect(rows).toEqual([]);
   });
@@ -805,6 +822,7 @@ describe("staged dataset scoping", () => {
       id: "ds_owner_test",
       appId: "analytics",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
       name: "ada_data",
       rows: [{ val: 42 }],
       columns: ["val"],
@@ -814,6 +832,7 @@ describe("staged dataset scoping", () => {
       id: "ds_owner_test",
       appId: "analytics",
       ownerEmail: "bob@example.com",
+      orgId: "org-1",
     });
     expect(rows).toEqual([]);
   });
@@ -823,6 +842,7 @@ describe("staged dataset scoping", () => {
       id: "ds_correct_owner",
       appId: "analytics",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
       name: "ada_correct",
       rows: [{ val: 99 }],
       columns: ["val"],
@@ -832,6 +852,7 @@ describe("staged dataset scoping", () => {
       id: "ds_correct_owner",
       appId: "analytics",
       ownerEmail: "ada@example.com",
+      orgId: "org-1",
     });
     expect(rows).toEqual([{ val: 99 }]);
   });

@@ -10,7 +10,10 @@ import {
   credentialUseLedgerReadsOnly,
   recordCredentialUse,
 } from "../../credentials/use-ledger.js";
-import { getCredentialContext } from "../../server/request-context.js";
+import {
+  getCredentialContext,
+  requireRequestStorageScope,
+} from "../../server/request-context.js";
 import { assertAgentProviderRequestAllowed } from "../agent-request-policy.js";
 import { registerProviderApiActionRuntime } from "../index.js";
 import type {
@@ -450,9 +453,10 @@ export function createProviderApiRequestAction<
             "createProviderApiRequestAction requires appId when stageAs is used.",
           );
         }
+        const credentialContext = getCredentialContext();
         const ownerEmail = options.getOwnerEmail
           ? options.getOwnerEmail()
-          : (getCredentialContext()?.userEmail ?? null);
+          : (credentialContext?.userEmail ?? null);
         if (!ownerEmail) {
           throw new Error("No authenticated context for provider API staging.");
         }
@@ -460,6 +464,7 @@ export function createProviderApiRequestAction<
           return await stagingExecuteRequest(args, runtime.executeRequest, {
             appId: options.appId,
             ownerEmail,
+            orgId: requireRequestStorageScope(),
           });
         } catch (error) {
           rethrowStagingError(error);

@@ -5,6 +5,7 @@ import {
   noteObservedWrite,
   type ActionExecutionFrame,
 } from "../action-frame.js";
+import { runWithRequestContext } from "./request-context.js";
 
 vi.mock("../application-state/store.js", () => ({
   appStatePut: vi.fn(async () => {
@@ -22,6 +23,15 @@ describe("writeActionChangeMarker inside an action call", () => {
   it("is not a write of the call it runs inside", async () => {
     const { writeActionChangeMarker } =
       await import("./action-change-marker-write.js");
+    const writeMarker = () =>
+      runWithRequestContext(
+        { userEmail: "owner@example.com", orgScope: "personal" },
+        () =>
+          writeActionChangeMarker({
+            actionName: "create-file",
+            owner: "owner@example.com",
+          }),
+      );
     const frame: ActionExecutionFrame = {
       key: {},
       run: async () => undefined,
@@ -34,10 +44,7 @@ describe("writeActionChangeMarker inside an action call", () => {
     await actionExecutionStorage.run(
       { frame, failures: new WeakMap() },
       async () => {
-        await writeActionChangeMarker({
-          actionName: "create-file",
-          owner: "owner@example.com",
-        });
+        await writeMarker();
         noteObservedWrite("db");
       },
     );
@@ -47,11 +54,7 @@ describe("writeActionChangeMarker inside an action call", () => {
     const quiet = { ...frame, writeObserved: false };
     await actionExecutionStorage.run(
       { frame: quiet, failures: new WeakMap() },
-      () =>
-        writeActionChangeMarker({
-          actionName: "create-file",
-          owner: "owner@example.com",
-        }),
+      () => writeMarker(),
     );
     expect(quiet.writeObserved).toBe(false);
   });

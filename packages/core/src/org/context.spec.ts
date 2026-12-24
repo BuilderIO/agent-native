@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
+
 const mockExecute = vi.fn();
 const mockGetSession = vi.fn();
 const mockGetUserSetting = vi.fn();
@@ -1082,7 +1084,7 @@ describe("getOrgContext", () => {
         { orgId: ctx.orgId },
       );
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "jane@startup.dev",
+        scopeAppStateSessionId("jane@startup.dev", ctx.orgId),
         "onboarding:first-run-eligible",
         { orgId: ctx.orgId, at: expect.any(String) },
         { requestSource: "org-auto-create" },
@@ -1502,7 +1504,7 @@ describe("getOrgContext", () => {
         queueSelect([], [], [], [], [], [], []);
         const ctx = await getOrgContext(EVENT);
         expect(mockAppStatePut).toHaveBeenCalledWith(
-          "clips-user@startup.dev",
+          scopeAppStateSessionId("clips-user@startup.dev", ctx.orgId),
           "onboarding:first-run-eligible",
           { orgId: ctx.orgId, at: expect.any(String) },
           { requestSource: "org-auto-create" },
@@ -1519,7 +1521,7 @@ describe("getOrgContext", () => {
         queueSelect([], [], [], [], [], [], []);
         const ctx = await getOrgContext(EVENT);
         expect(mockAppStatePut).toHaveBeenCalledWith(
-          "unknown-build-user@startup.dev",
+          scopeAppStateSessionId("unknown-build-user@startup.dev", ctx.orgId),
           "onboarding:first-run-eligible",
           { orgId: ctx.orgId, at: expect.any(String) },
           { requestSource: "org-auto-create" },

@@ -14,7 +14,7 @@ import { defineStore } from "../db/store-registry.js";
 import { recordChange } from "../server/poll.js";
 import {
   getRequestUserEmail,
-  getRequestOrgId,
+  requireRequestStorageScope,
 } from "../server/request-context.js";
 import {
   accessFilter,
@@ -323,7 +323,7 @@ interface RawExtensionHistoryRow {
 }
 
 function targetKey(target: ExtensionChangeTarget): string | null {
-  if (target.owner) return `owner:${target.owner}`;
+  if (target.owner) return JSON.stringify([target.ownerOrgId, target.owner]);
   if (target.orgId) return `org:${target.orgId}`;
   return null;
 }
@@ -340,7 +340,10 @@ async function extensionChangeTargetsForRow(
   row: ExtensionRow,
 ): Promise<ExtensionChangeTarget[]> {
   const targets = new Map<string, ExtensionChangeTarget>();
-  addExtensionChangeTarget(targets, { owner: row.ownerEmail });
+  addExtensionChangeTarget(targets, {
+    owner: row.ownerEmail,
+    ownerOrgId: row.orgId,
+  });
   if (row.visibility === "org" && row.orgId) {
     addExtensionChangeTarget(targets, { orgId: row.orgId });
   }
@@ -359,7 +362,10 @@ async function extensionChangeTargetsForRow(
 
   for (const share of shares) {
     if (share.principalType === "user") {
-      addExtensionChangeTarget(targets, { owner: share.principalId });
+      addExtensionChangeTarget(targets, {
+        owner: share.principalId,
+        ownerOrgId: row.orgId,
+      });
     } else if (share.principalType === "org") {
       addExtensionChangeTarget(targets, { orgId: share.principalId });
     } else if (share.principalType === "group" && row.orgId) {
@@ -939,7 +945,7 @@ export async function createExtension(
   const db = getDb();
   const userEmail = getRequestUserEmail();
   if (!userEmail) throw new Error("no authenticated user");
-  const orgId = getRequestOrgId();
+  const orgId = requireRequestStorageScope();
   const id = randomUUID();
   const now = new Date().toISOString();
   const row: ExtensionRow = {
@@ -954,12 +960,14 @@ export async function createExtension(
     hiddenAt: null,
     hiddenBy: null,
     ownerEmail: userEmail,
-    orgId: orgId ?? null,
+    orgId,
     visibility: "private",
   };
   await db.insert(extensions).values(row);
   await recordExtensionHistorySnapshot(row, "create", "Created extension");
-  await notifyExtensionChanged([{ owner: row.ownerEmail }]);
+  await notifyExtensionChanged([
+    { owner: row.ownerEmail, ownerOrgId: row.orgId },
+  ]);
   return row;
 }
 
@@ -973,7 +981,7 @@ export async function findRecentDuplicateExtension(data: {
   const db = getDb();
   const userEmail = getRequestUserEmail();
   if (!userEmail) return null;
-  const orgId = getRequestOrgId() ?? null;
+  const orgId = requireRequestStorageScope();
   const description = data.description ?? "";
   const icon = data.icon ?? null;
   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
@@ -1150,6 +1158,7 @@ export async function hideExtension(id: string): Promise<boolean> {
   await assertAccess("extension", id, "viewer");
   const userEmail = getRequestUserEmail();
   if (!userEmail) throw new Error("no authenticated user");
+  const ownerOrgId = requireRequestStorageScope();
 
   const now = new Date().toISOString();
   await getDbExec().execute({
@@ -1158,7 +1167,7 @@ export async function hideExtension(id: string): Promise<boolean> {
       ON CONFLICT (owner_email, tool_id) DO NOTHING`,
     args: [randomUUID(), id, userEmail, now],
   });
-  await notifyExtensionChanged([{ owner: userEmail }]);
+  await notifyExtensionChanged([{ owner: userEmail, ownerOrgId }]);
   return true;
 }
 
@@ -1166,12 +1175,13 @@ export async function unhideExtension(id: string): Promise<boolean> {
   await ensureExtensionsTables();
   const userEmail = getRequestUserEmail();
   if (!userEmail) throw new Error("no authenticated user");
+  const ownerOrgId = requireRequestStorageScope();
 
   await getDbExec().execute({
     sql: `DELETE FROM tool_hidden_extensions WHERE tool_id = ? AND owner_email = ?`,
     args: [id, userEmail],
   });
-  await notifyExtensionChanged([{ owner: userEmail }]);
+  await notifyExtensionChanged([{ owner: userEmail, ownerOrgId }]);
   return true;
 }
 

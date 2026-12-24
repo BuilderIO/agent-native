@@ -10,6 +10,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestUserEmail,
+  requireRequestStorageScope,
 } from "@agent-native/core/server/request-context";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -337,14 +338,20 @@ async function resolveWelcome(
       continue;
     }
 
+    const orgId = requireRequestStorageScope();
     try {
-      await runWithRequestContext({ userEmail: normalizedEmail }, () =>
-        createDocumentAction.run({
-          id: documentId,
-          spaceId,
-          title: WELCOME_TITLE,
-          content: WELCOME_CONTENT,
-        }),
+      await runWithRequestContext(
+        {
+          userEmail: normalizedEmail,
+          ...(orgId === null ? { orgScope: "personal" as const } : { orgId }),
+        },
+        () =>
+          createDocumentAction.run({
+            id: documentId,
+            spaceId,
+            title: WELCOME_TITLE,
+            content: WELCOME_CONTENT,
+          }),
       );
       return { documentId, resolution: "welcome-created" };
     } catch (error) {

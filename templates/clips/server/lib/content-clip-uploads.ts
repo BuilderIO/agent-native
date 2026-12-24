@@ -58,6 +58,7 @@ import {
   type UploadStanding,
 } from "./final-chunk-claim.js";
 import { personStartedContext } from "./recording-made-by.js";
+import { recordingRequestScope } from "./recording-request-scope.js";
 import {
   reissueRecordingUpload,
   startRecordingUpload,
@@ -796,7 +797,7 @@ async function takeFinalChunk(
     runWithRequestContext(
       {
         userEmail: owner.ownerEmail,
-        orgId: owner.orgId,
+        ...recordingRequestScope(owner.orgId),
         ...(owner.authUserId === undefined
           ? {}
           : { authUserId: owner.authUserId }),
@@ -914,7 +915,7 @@ async function giveUp(
 ): Promise<Response> {
   const [recording = null] = await getDb()
     .select({
-      organizationId: schema.recordings.organizationId,
+      orgId: schema.recordings.orgId,
       uploadAttemptId: schema.recordings.uploadAttemptId,
       uploadGenerationId: schema.recordings.uploadGenerationId,
     })
@@ -930,7 +931,7 @@ async function giveUp(
     runWithRequestContext(
       {
         userEmail: ownerEmail,
-        orgId: recording.organizationId,
+        ...recordingRequestScope(recording.orgId),
         ...(authUserId === undefined ? {} : { authUserId }),
       },
       () => readUploadPhase(recordingId, ownerEmail),
@@ -941,7 +942,7 @@ async function giveUp(
   const result = (await handleAbortRecordingUpload(event, {
     recordingId,
     ownerEmail,
-    orgId: recording.organizationId,
+    orgId: recording.orgId,
     ...(authUserId === undefined ? {} : { authUserId }),
     onlyWhileUploading: true,
     body: {

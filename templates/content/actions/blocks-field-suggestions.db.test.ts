@@ -2,11 +2,11 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { firstRow } from "../server/lib/first-row.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import {
   blocksFieldSuggestionRevision,
   CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER,
@@ -83,7 +83,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER, orgId: null }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 /** A Collection with its body field and a "Notes" field, and one row. */
@@ -631,19 +631,17 @@ describe("suggestions on a Blocks field tab", () => {
     const suggestion = present(created.suggestions[0], "the suggestion");
 
     const asRowEditor = { caller: "frontend" as const, userEmail: rowEditor };
-    const refused = await runWithRequestContext(
-      { userEmail: rowEditor, orgId: null },
-      () =>
-        decideSuggestion.run(
-          {
-            id: suggestion.id,
-            decision: "accepted",
-            idempotencyKey: `row-editor-accept-${suggestion.id}`,
-            observedBase: suggestion.baseRevision,
-            observedRevision: suggestion.revision,
-          },
-          asRowEditor,
-        ),
+    const refused = await runAsPersonalUser(rowEditor, () =>
+      decideSuggestion.run(
+        {
+          id: suggestion.id,
+          decision: "accepted",
+          idempotencyKey: `row-editor-accept-${suggestion.id}`,
+          observedBase: suggestion.baseRevision,
+          observedRevision: suggestion.revision,
+        },
+        asRowEditor,
+      ),
     ).catch((error) => error);
     // The row editor gets past the row's own check; the Collection's refuses.
     expect(refused).toMatchObject({
@@ -675,19 +673,17 @@ describe("suggestions on a Blocks field tab", () => {
       ).suggestions[0],
       "the second suggestion",
     );
-    const rejected = await runWithRequestContext(
-      { userEmail: rowEditor, orgId: null },
-      () =>
-        decideSuggestion.run(
-          {
-            id: second.id,
-            decision: "rejected",
-            idempotencyKey: `row-editor-reject-${second.id}`,
-            observedBase: second.baseRevision,
-            observedRevision: second.revision,
-          },
-          asRowEditor,
-        ),
+    const rejected = await runAsPersonalUser(rowEditor, () =>
+      decideSuggestion.run(
+        {
+          id: second.id,
+          decision: "rejected",
+          idempotencyKey: `row-editor-reject-${second.id}`,
+          observedBase: second.baseRevision,
+          observedRevision: second.revision,
+        },
+        asRowEditor,
+      ),
     );
     expect(rejected.suggestion.status).toBe("rejected");
     expect(

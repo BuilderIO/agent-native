@@ -27,6 +27,7 @@ import { loadRecordingMediaBytes } from "../server/lib/public-agent-context.js";
 import { deleteStoredMediaUrl } from "../server/lib/recording-media-cleanup.js";
 import { stopRichRecording } from "../server/lib/recording-policy.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { recordingRequestScope } from "../server/lib/recording-request-scope.js";
 import { deleteStoredRecordingTracks } from "../server/lib/recording-tracks.js";
 import { getCurrentOwnerEmail } from "../server/lib/recordings.js";
 import {
@@ -324,7 +325,11 @@ export async function burnRedactionsFor(args: {
     );
     // Before the swap, so a track this burn can't delete below can't be
     // finalized again once the owner clears the marks that hold the clip.
-    await stopRichRecording(existing.ownerEmail, args.recordingId);
+    await stopRichRecording(
+      existing.ownerEmail,
+      existing.orgId,
+      args.recordingId,
+    );
   } catch (error) {
     await discardUpload();
     throw error;
@@ -558,25 +563,34 @@ export default defineAction({
     console.log(
       `[burn] started ${args.recordingId}: ${pending.length} redaction(s)`,
     );
-    void runWithRequestContext({ userEmail: ownerEmail }, async () => {
-      try {
-        await burnRedactionsFor({ recordingId: args.recordingId, ownerEmail });
-        finishBurn(args.recordingId);
-        console.log(`[burn] finished ${args.recordingId}`);
-      } catch (err: any) {
-        const message =
-          err instanceof Error ? err.message : String(err ?? "Burn failed");
-        console.warn(
-          `[burn-recording-redactions] ${args.recordingId} failed:`,
-          message,
-        );
-        failBurn(
-          args.recordingId,
-          message,
-          isActionContractError(err) ? err.errorCode : undefined,
-        );
-      }
-    });
+    void runWithRequestContext(
+      {
+        userEmail: ownerEmail,
+        ...recordingRequestScope(existing.orgId),
+      },
+      async () => {
+        try {
+          await burnRedactionsFor({
+            recordingId: args.recordingId,
+            ownerEmail,
+          });
+          finishBurn(args.recordingId);
+          console.log(`[burn] finished ${args.recordingId}`);
+        } catch (err: unknown) {
+          const message =
+            err instanceof Error ? err.message : String(err ?? "Burn failed");
+          console.warn(
+            `[burn-recording-redactions] ${args.recordingId} failed:`,
+            message,
+          );
+          failBurn(
+            args.recordingId,
+            message,
+            isActionContractError(err) ? err.errorCode : undefined,
+          );
+        }
+      },
+    );
 
     return {
       id: args.recordingId,

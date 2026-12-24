@@ -3,7 +3,10 @@ import type { FileHandle } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { appStateGet } from "@agent-native/core/application-state";
+import {
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 import { isOrgMember } from "@agent-native/core/org";
 import {
@@ -1502,7 +1505,7 @@ export async function loadRecordingMediaBytes(
 
   if (isLocalBlob) {
     const stash = await appStateGet(
-      recording.ownerEmail,
+      appStateSessionIdForUser(recording.ownerEmail, recording.orgId),
       `recording-blob-${recording.id}`,
     );
     const b64 = typeof stash?.data === "string" ? stash.data : null;
