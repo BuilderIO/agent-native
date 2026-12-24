@@ -4,6 +4,9 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChrome: GuideData = {
   slug: "google-chrome",
+  links: [
+    { label: "Brave's feature list", href: "https://brave.com/features/" },
+  ],
   trial: browserTrial,
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
@@ -298,5 +301,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
   method:
-    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, not from our own tests. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.\n\nAdditional sources: https://brave.com/features/.",
+    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, not from our own tests. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
