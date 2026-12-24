@@ -215,7 +215,7 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
 });
 test("apps can commit files that their own filter rules would rewrite", (t) => {
   const { home, call, mod, base } = setup(t, false, {
-    ".gitattributes": "*.bin filter=media -text\n",
+    ".gitattributes": "*.bin filter=media -text\nitem.txt filter=media\n",
     "clip.bin": "raw\n",
   });
   const { root } = call([
@@ -229,11 +229,47 @@ test("apps can commit files that their own filter rules would rewrite", (t) => {
   const run = (args, code) => call(args, code, root);
   const one = run(["add", mod("first")]);
   const clash = run(["add", mod("second")], 4);
-  writeFileSync(join(clash.candidate, "item.txt"), "first and second\n");
+  writeFileSync(join(clash.candidate, "item.txt"), "first and second raw\n");
   run(["resolve", clash.operation, "--verify"]);
   const two = run(["resolve", clash.operation, "--commit"]);
   assert.equal(git(root, "show", two.commit + ":clip.bin"), "raw");
+  // Files the mod changes still go through the app's own filters.
+  assert.equal(
+    git(root, "show", two.commit + ":item.txt"),
+    "first and second pointer",
+  );
+  assert.ok(!existsSync(clash.candidate));
   assert.equal(run(["remove", "second"]).payload, one.payload);
+});
+test("an app's own merge rules still ask for a manual resolution", (t) => {
+  const text = (changes = {}) =>
+    [..."abcdefghij"].map((l) => (changes[l] ?? l) + "\n").join("");
+  const { home, repo, call, mod, base } = setup(t, false, {
+    ".gitattributes": "manual.txt merge=binary\n",
+    "manual.txt": text(),
+    "merged.txt": text(),
+  });
+  const { root } = call([
+    "install",
+    "example/fixture@" + base,
+    "--dir",
+    join(home, "my apps"),
+  ]);
+  const edit = (id, target, line) => {
+    const dir = mod(id, target);
+    writeFileSync(join(repo, target), text({ [line]: id }));
+    writeFileSync(
+      join(dir, "changes.patch"),
+      git(repo, "diff", "--full-index") + "\n",
+    );
+    git(repo, "checkout", "--", target);
+    return dir;
+  };
+  // Neighboring edits need a three-way merge. Only one file allows it.
+  call(["add", edit("merged-one", "merged.txt", "c")], 0, root);
+  call(["add", edit("merged-two", "merged.txt", "e")], 0, root);
+  call(["add", edit("manual-one", "manual.txt", "c")], 0, root);
+  call(["add", edit("manual-two", "manual.txt", "e")], 4, root);
 });
 test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
   const { repo, call, mod, home, env } = setup(t);

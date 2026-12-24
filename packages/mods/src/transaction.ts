@@ -373,6 +373,66 @@ export function project(dir: string) {
       to,
     ]);
   }
+  // Some apps commit files that their own filters would rewrite, such as media
+  // that skipped Git LFS. Git then reports them as changed although their bytes
+  // still match the commit.
+  function sameBytes(dir: string, against: string[], index?: string) {
+    const fields = git(
+      dir,
+      [
+        "diff",
+        "--raw",
+        "-z",
+        "--no-abbrev",
+        "--no-renames",
+        "--diff-filter=M",
+        ...against,
+      ],
+      undefined,
+      index,
+    ).split("\0");
+    const files: { mode: string; blob: string; path: string }[] = [];
+    for (let i = 0; i + 1 < fields.length; i += 2) {
+      const [from = "", mode = "", blob = ""] = (fields[i] ?? "").split(" ");
+      const path = fields[i + 1] ?? "";
+      if (from === ":" + mode && mode.startsWith("100"))
+        files.push({ mode, blob, path });
+    }
+    if (!files.length) return [];
+    const raw = git(dir, [
+      "hash-object",
+      "--no-filters",
+      "--",
+      ...files.map((f) => f.path),
+    ]).split("\n");
+    return files.filter((f, i) => raw[i] === f.blob);
+  }
+  function stage(dir: string, base: string, index?: string) {
+    git(dir, ["add", "-A", "--", "."], undefined, index);
+    const same = sameBytes(dir, ["--cached", base], index);
+    if (same.length)
+      git(
+        dir,
+        ["update-index", "-z", "--index-info"],
+        same.map((f) => f.mode + " " + f.blob + "\t" + f.path + "\0").join(""),
+        index,
+      );
+  }
+  function removeWorkspace(dir: string) {
+    const same = sameBytes(dir, []).map((f) => " M " + f.path);
+    const edits = git(dir, [
+      "status",
+      "--porcelain",
+      "-z",
+      "--ignored",
+      "--untracked-files=all",
+    ])
+      .split("\0")
+      .filter((entry) => entry && !same.includes(entry));
+    if (edits.length) return false;
+    git(root, ["worktree", "remove", ...(same.length ? ["--force"] : []), dir]);
+    return true;
+  }
   function verify(
     o: Operation,
     step: Change,
@@ -384,7 +444,7 @@ export function project(dir: string) {
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
     if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
-    git(dir, ["add", "-A", "--", "."], undefined, staging);
+    stage(dir, o.cursor, staging);
     const tree = git(dir, ["write-tree"], undefined, staging);
     const patch = delta(o.cursor, tree);
     check(
@@ -611,7 +671,7 @@ export function project(dir: string) {
         // stats so same-size edits within one clock tick are read again.
         rmSync(scratch);
         staged(["read-tree", o.cursor]);
-        staged(["add", "-A", "--", "."]);
+        stage(dir, o.cursor, scratch);
         check(
           staged(["write-tree"]) === after,
           "Candidate changed. Verify it again.",
@@ -723,18 +783,12 @@ export function project(dir: string) {
     if (current !== o.cursor)
       git(dir, ["update-ref", "--no-deref", "HEAD", o.cursor, current]);
     check(
-      !git(dir, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ]),
+      removeWorkspace(dir),
       "Mods already published. Save the remaining edits in " +
         dir +
         " before retrying.",
       3,
     );
-    git(root, ["worktree", "remove", dir]);
   }
   function discardInterrupted(id: string, base: string) {
     const workspace = join(common, "agent-native", "candidates", id);
@@ -746,16 +800,9 @@ export function project(dir: string) {
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
         .includes(entry) &&
-      !git(workspace, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ])
-    ) {
-      git(root, ["worktree", "remove", workspace]);
+      removeWorkspace(workspace)
+    )
       rmSync(join(common, "agent-native", id + ".index"), { force: true });
-    }
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
     return withLease(common, (id, directory) => {
