@@ -1,0 +1,2152 @@
+diff --git a/extensions/git/package.json b/extensions/git/package.json
+index 54beaad8e6be60de6d36213cb728dc8d8844bbdc..3b6e9a27c6aa71f038e81e362289c0fa40544da2 100644
+--- a/extensions/git/package.json
++++ b/extensions/git/package.json
+@@ -99,6 +99,12 @@
+         "icon": "$(add)",
+         "enablement": "!operationInProgress"
+       },
++      {
++        "command": "git.peelStack",
++        "title": "%command.peelStack%",
++        "category": "Git",
++        "enablement": "config.git.enabled && !git.missing"
++      },
+       {
+         "command": "git.openRepository",
+         "title": "%command.openRepository%",
+diff --git a/extensions/git/package.nls.json b/extensions/git/package.nls.json
+index 40fbbeacb699505b155f5e0fdf4febe254070c92..9f99b616d2a5eaf9af171a3137dd23f020934995 100644
+--- a/extensions/git/package.nls.json
++++ b/extensions/git/package.nls.json
+@@ -6,6 +6,7 @@
+ 	"command.clone": "Clone",
+ 	"command.cloneRecursive": "Clone (Recursive)",
+ 	"command.init": "Initialize Repository",
++	"command.peelStack": "Peel the Stack...",
+ 	"command.openRepository": "Open Repository",
+ 	"command.reopenClosedRepositories": "Reopen Closed Repositories...",
+ 	"command.close": "Close Repository",
+diff --git a/extensions/git/src/main.ts b/extensions/git/src/main.ts
+index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027aeff5fe5 100644
+--- a/extensions/git/src/main.ts
++++ b/extensions/git/src/main.ts
+@@ -28,6 +28,7 @@ import { GitEditSessionIdentityProvider } from './editSessionIdentityProvider';
+ import { GitCommitInputBoxCodeActionsProvider, GitCommitInputBoxDiagnosticsManager } from './diagnostics';
+ import { GitBlameController } from './blame';
+ import { CloneManager } from './cloneManager';
++import { registerPeelStack } from './peelStack';
+ import { getAskpassPaths } from './askpassManager';
+ 
+ const deactivateTasks: { (): Promise<void> }[] = [];
+@@ -92,7 +93,7 @@ async function createModel(context: ExtensionContext, logger: LogOutputChannel,
+ 		env: environment,
+ 	});
+ 	const model = new Model(git, askpass, context.globalState, context.workspaceState, logger, telemetryReporter);
+-	disposables.push(model);
++	disposables.push(model, registerPeelStack(context, git, model));
+ 	const cloneManager = new CloneManager(model, telemetryReporter, model.repositoryCache);
+ 
+ 	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
+diff --git a/extensions/git/src/peelGitHub.ts b/extensions/git/src/peelGitHub.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd01e148b9af9211bf84b1fec305881020a03ed4
+--- /dev/null
++++ b/extensions/git/src/peelGitHub.ts
+@@ -0,0 +1,163 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { parseStack, StackLayer } from './peelHistory';
++
++interface Pull {
++	number: number;
++	title: string;
++	body?: string | null;
++	user?: { login: string };
++	base: { ref: string; sha: string; repo?: { default_branch?: string; owner: { login: string } } };
++	head: { ref: string; sha: string };
++}
++
++export class GitHubLimit extends Error {
++	constructor(readonly reset: Date | undefined) {
++		super('GitHub rate limit');
++	}
++}
++
++export async function sessionToken(getSession: (scopes: string[]) => PromiseLike<{ accessToken: string } | undefined>): Promise<string | undefined> {
++	// Match the built-in GitHub extension, then a public-only session. Never request an additional grant.
++	try {
++		for (const scopes of [['repo', 'workflow', 'user:email', 'read:user'], ['read:user'], []]) {
++			const session = await getSession(scopes);
++			if (session) {
++				return session.accessToken;
++			}
++		}
++	} catch {
++		// Code - OSS may not have an authentication provider.
++	}
++	return undefined;
++}
++
++export async function readResponse(response: Response): Promise<unknown> {
++	if (response.status === 403 || response.status === 429) {
++		const retry = response.headers.get('retry-after');
++		const reset = Number(response.headers.get('x-ratelimit-reset'));
++		const message = await response.text();
++		if (response.status === 429 || response.headers.get('x-ratelimit-remaining') === '0' || retry || /rate limit/i.test(message)) {
++			const at = retry ? Date.now() + Number(retry) * 1000 : reset * 1000;
++			throw new GitHubLimit(Number.isFinite(at) && at > 0 ? new Date(at) : undefined);
++		}
++	}
++	if (response.status === 404) {
++		throw new Error('GitHub found no public pull request at this address.');
++	}
++	if (!response.ok) {
++		throw new Error('GitHub returned ' + response.status + '. Try again later.');
++	}
++	return response.json();
++}
++
++export async function withSavedStack(load: () => Promise<StackLayer[]>, saved: () => Promise<StackLayer[] | undefined>, notify: (reset: Date | undefined, cached: boolean) => void): Promise<StackLayer[] | undefined> {
++	try {
++		return await load();
++	} catch (error) {
++		if (!(error instanceof GitHubLimit)) {
++			throw error;
++		}
++		const layers = await saved();
++		notify(error.reset, !!layers);
++		// The command already reported the limit. Rejecting here would open a second modal.
++		return layers;
++	}
++}
++
++export function fromPull(pr: Pull): StackLayer {
++	return { id: '#' + pr.number, title: pr.title, base: pr.base.sha, head: pr.head.sha };
++}
++
++// The named pull refs are partial clones. Negotiating them as "have" can make
++// upload-pack omit explicitly requested blobs that are reachable but absent locally.
++// Use this only for object IDs already checked as missing, never for branch refs.
++export async function fetchMissingObjects(exec: (args: string[], input: string) => Promise<string>, ids: string[], kind: 'commit' | 'blob'): Promise<void> {
++	if (!ids.length) {
++		return;
++	}
++	const depth = kind === 'commit' ? ['--depth=1'] : [];
++	await exec(['fetch', '--no-tags', '--no-write-fetch-head', '--refetch', ...depth, '--filter=blob:none', '--no-auto-maintenance', '--stdin', 'origin'], ids.join('\n') + '\n');
++}
++
++interface Head {
++	sha: string;
++	tree: string;
++}
++interface Source {
++	request(path: string): Promise<unknown>;
++	heads(ids: number[]): Promise<Head[]>;
++	originals(ref: string, count: number): Promise<(Head & { title: string })[]>;
++}
++
++/** GitHub exposes upstream pull refs even when the head belongs to a fork. Only the metadata uses REST. */
++export async function discover(repo: string, number: number, source: Source): Promise<StackLayer[]> {
++	const tip = await source.request('/pulls/' + number) as Pull;
++	const ids = parseStack(tip.body ?? '');
++	if (ids.length === 0) {
++		const chain = [tip];
++		while (true) {
++			const base = chain[0].base;
++			if (base.ref === base.repo?.default_branch) {
++				break;
++			}
++			const owner = base.repo?.owner.login ?? repo.split('/')[0];
++			const parents = await source.request('/pulls?state=open&head=' + encodeURIComponent(owner + ':' + base.ref)) as Pull[];
++			const parent = parents.find(pr => pr.head.sha === base.sha && pr.head.ref === base.ref);
++			if (!parent || chain.some(pr => pr.number === parent.number)) {
++				break;
++			}
++			chain.unshift(parent);
++		}
++		const heads = await source.heads(chain.map(pr => pr.number));
++		if (chain.some((pr, i) => pr.head.sha !== heads[i]?.sha)) {
++			throw new Error('The pull requests changed while loading. Try again.');
++		}
++		return chain.map(fromPull);
++	}
++	if (!ids.includes(number) || ids.length !== new Set(ids).size || ids.some(id => !Number.isSafeInteger(id) || id < 1)) {
++		throw new Error('Couldn\'t read the list of pull requests in this stack.');
++	}
++	const heads = await source.heads(ids);
++	if (heads.length !== ids.length || heads[ids.indexOf(number)].sha !== tip.head.sha) {
++		throw new Error('The stack changed while loading. Try again.');
++	}
++
++	// ghstack publishes the original subjects on its linear orig branch. Match every tree before trusting
++	// that history. Synthetic head commits can have generic subjects and more than one parent.
++	const top = ids.at(-1) === number ? tip : await source.request('/pulls/' + ids.at(-1)) as Pull;
++	if (top.head.sha !== heads.at(-1)!.sha) {
++		throw new Error('The stack changed while loading. Try again.');
++	}
++	if (/^gh\/[\w.-]+\/\d+\/head$/.test(top.head.ref)) {
++		const originals = await source.originals(top.head.ref.replace(/head$/, 'orig'), ids.length + 1);
++		if (originals.length === ids.length + 1 && heads.every((head, i) => head.tree === originals[i + 1].tree)) {
++			return ids.map((id, i) => ({
++				id: '#' + id, title: id === number ? tip.title : id === top.number ? top.title : originals[i + 1].title,
++				base: i ? heads[i - 1].sha : originals[0].sha, head: heads[i].sha
++			}));
++		}
++	}
++
++	// A deleted orig branch can still use one batch of titles from the author's PRs.
++	const first = ids[0] === number ? tip : await source.request('/pulls/' + ids[0]) as Pull;
++	if (first.head.sha !== heads[0].sha) {
++		throw new Error('The stack changed while loading. Try again.');
++	}
++	const titles = new Map([[number, tip.title], [first.number, first.title], [top.number, top.title]]);
++	if (tip.user && ids.length > titles.size) {
++		const issues = await source.request('/issues?state=all&sort=updated&per_page=100&creator=' + encodeURIComponent(tip.user.login)) as { number: number; title: string }[];
++		for (const issue of issues) {
++			titles.set(issue.number, issue.title);
++		}
++	}
++	const layers: StackLayer[] = [];
++	for (const [i, id] of ids.entries()) {
++		const title = titles.get(id) ?? (await source.request('/pulls/' + id) as Pull).title;
++		layers.push({ id: '#' + id, title, base: i ? heads[i - 1].sha : first.base.sha, head: heads[i].sha });
++	}
++	return layers;
++}
+diff --git a/extensions/git/src/peelHistory.ts b/extensions/git/src/peelHistory.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..18f3121b4466cffa40c5d287cfd5b87cb8314715
+--- /dev/null
++++ b/extensions/git/src/peelHistory.ts
+@@ -0,0 +1,147 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++export interface StackLayer {
++	id: string;
++	title: string;
++	base: string;
++	head: string;
++}
++
++export interface OwnedRange {
++	start: number;
++	end: number;
++	layer: number;
++}
++
++export interface Revision {
++	path: string;
++	before: string | undefined;
++	after: string | undefined;
++	removed: OwnedRange[];
++	added: OwnedRange[];
++}
++
++interface TrackedFile {
++	base: string | undefined;
++	current: string | undefined;
++	/** A negative index points back to a line in the stack base. Non-negative indices identify a layer. */
++	owners: number[];
++	deleted: number[];
++}
++
++function runs(owners: number[]): OwnedRange[] {
++	const ranges: OwnedRange[] = [];
++	owners.forEach((layer, index) => {
++		if (layer < 0) {
++			return;
++		}
++		const previous = ranges.at(-1);
++		if (previous?.layer === layer && previous.end === index) {
++			previous.end++;
++		} else {
++			ranges.push({ start: index + 1, end: index + 1, layer });
++		}
++	});
++	return ranges;
++}
++
++/** Read Git's full-context --patch-with-raw -z output. Raw paths are NUL-delimited even for quoted and non-ASCII names. */
++export class PeelHistory {
++	private readonly files = new Map<string, TrackedFile>();
++	readonly layers: Revision[][] = [];
++	readonly skipped = new Set<string>();
++
++	append(diff: string): void {
++		const layer = this.layers.length;
++		const revisions: Revision[] = [];
++		this.layers.push(revisions);
++		if (!diff) {
++			return;
++		}
++		const split = diff.indexOf('\0\0');
++		const entries = diff.slice(0, split).split('\0');
++		const patches = diff.slice(split + 2).split(/^diff --git /m).slice(1);
++		if (split === -1 || entries.length !== patches.length * 2) {
++			throw new Error('Incomplete Git patch');
++		}
++		patches.forEach((patch, index) => {
++			const status = entries[index * 2].slice(-1);
++			const path = entries[index * 2 + 1];
++			const lines = patch.split('\n');
++			const hunk = lines.findIndex(line => line.startsWith('@@ '));
++			// A permission-only change must not erase earlier ownership for this path.
++			if (hunk === -1 && status === 'M' && lines.some(line => line.startsWith('old mode ')) && !patch.includes('Binary files ')) {
++				return;
++			}
++			// An empty file has no hunk, but a later layer may add its first line.
++			const empty = hunk === -1 && (status === 'A' || status === 'D') && !lines.some(line => line.startsWith('Binary files ') || line === 'GIT binary patch');
++			if ((hunk === -1 && !empty) || patch.includes('\uFFFD') || entries[index * 2].includes('160000 ')) {
++				this.skipped.add(path);
++				return;
++			}
++
++			const before: string[] = [];
++			const after: string[] = [];
++			const removed: number[] = [];
++			const added: number[] = [];
++			const previous = this.files.get(path);
++			const owners: number[] = [];
++			const deleted = previous?.deleted ?? [];
++			for (let i = empty ? lines.length : hunk + 1; i < lines.length - 1; i++) {
++				const line = lines[i];
++				const marker = line[0];
++				if (marker === '\\') {
++					continue;
++				}
++				if (marker !== ' ' && marker !== '-' && marker !== '+') {
++					throw new Error('Expected a single full-file Git hunk');
++				}
++				const content = line.slice(1) + (lines[i + 1].startsWith('\\') ? '' : '\n');
++				const owner = previous?.owners[before.length] ?? -before.length - 1;
++				if (marker !== '+') {
++					if (marker === '-') {
++						removed[before.length] = layer;
++						if (owner < 0) {
++							deleted[-owner - 1] = layer;
++						}
++					}
++					before.push(content);
++				}
++				if (marker !== '-') {
++					if (marker === '+') {
++						added[after.length] = layer;
++					}
++					owners.push(marker === '+' ? layer : owner);
++					after.push(content);
++				}
++			}
++			const original = status === 'A' ? undefined : before.join('');
++			const modified = status === 'D' ? undefined : after.join('');
++			if (previous && previous.current !== original) {
++				throw new Error('Stack revisions do not meet at ' + path);
++			}
++			this.files.set(path, { base: previous ? previous.base : original, current: modified, owners, deleted });
++			revisions.push({ path, before: original, after: modified, removed: runs(removed), added: runs(added) });
++		});
++	}
++
++	combined(): Revision[] {
++		const files: Revision[] = [];
++		for (const [path, file] of this.files) {
++			if (file.base !== file.current && !this.skipped.has(path)) {
++				files.push({ path, before: file.base, after: file.current, removed: runs(file.deleted), added: runs(file.owners) });
++			}
++		}
++		return files;
++	}
++}
++
++/** Don't sort by pull request number. ghstack explicitly lists its newest layer first. */
++export function parseStack(body: string): number[] {
++	const block = /^Stack from .*?ghstack.*?oldest at bottom.*\r?\n((?:[ \t]*[-*][^\n]+(?:\n|$))+)/im.exec(body);
++	return Array.from(block?.[1].matchAll(/#(\d+)\b/g) ?? [], match => Number(match[1])).reverse();
++}
+diff --git a/extensions/git/src/peelSource.ts b/extensions/git/src/peelSource.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c4fa24438
+--- /dev/null
++++ b/extensions/git/src/peelSource.ts
+@@ -0,0 +1,248 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import { promises as fs } from 'fs';
++import { join, basename } from 'path';
++import { devNull } from 'os';
++import { authentication, CancellationError, CancellationToken, l10n, Progress, window } from 'vscode';
++import { discover, fetchMissingObjects, fromPull, readResponse, sessionToken, withSavedStack } from './peelGitHub';
++import type { Git } from './git';
++import { parseStack, PeelHistory, StackLayer } from './peelHistory';
++
++type Report = Progress<{ message: string }>;
++type RunGit = (...args: string[]) => Promise<string>;
++type Exec = (args: string[], input?: string) => Promise<string>;
++
++async function publicLayers(repo: string, number: number, folder: string, token: CancellationToken, exec: Exec): Promise<{ layers: StackLayer[]; fresh: boolean } | undefined> {
++	const file = join(folder, 'stack-' + number + '.json');
++	const saved = async (): Promise<StackLayer[] | undefined> => {
++		try {
++			return JSON.parse(await fs.readFile(file, 'utf8'));
++		} catch {
++			// Compatibility with the earlier per-PR cache. Never combine half a saved stack with live pins.
++			try {
++				const read = async (id: number) => JSON.parse(await fs.readFile(join(folder, id + '.json'), 'utf8'));
++				const tip = await read(number);
++				const ids = parseStack(tip.body ?? '');
++				if (ids.includes(number)) {
++					return (await Promise.all(ids.map(read))).map(fromPull);
++				}
++			} catch { /* no complete saved stack */ }
++			return undefined;
++		}
++	};
++	const last = await fs.stat(file).catch(() => undefined);
++	if (last && Date.now() - last.mtimeMs < 3600000) {
++		const cached = await saved();
++		if (cached) {
++			return { layers: cached, fresh: false };
++		}
++	}
++
++	const access = await sessionToken(scopes => authentication.getSession('github', scopes, { silent: true }));
++	const request = async (path: string) => {
++		if (token.isCancellationRequested) {
++			throw new CancellationError();
++		}
++		const controller = new AbortController();
++		const listener = token.onCancellationRequested(() => controller.abort());
++		try {
++			const headers: Record<string, string> = { 'User-Agent': 'VSCode-Git', 'Accept': 'application/vnd.github+json' };
++			const send = () => fetch('https://api.github.com/repos/' + repo + path, {
++				signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
++				credentials: 'omit', headers
++			}).catch(error => {
++				throw token.isCancellationRequested ? error : new Error(l10n.t('Couldn\'t reach GitHub. Check your connection and try again.'));
++			});
++			if (access) {
++				headers.Authorization = 'Bearer ' + access;
++			}
++			let response = await send();
++			if (access && response.status === 401) {
++				delete headers.Authorization;
++				response = await send();
++			}
++			return await readResponse(response);
++		} finally {
++			listener.dispose();
++		}
++	};
++
++	const fetchRefs = async (refs: string[], depth: number) => {
++		await exec(['fetch', '--no-tags', '--no-write-fetch-head', '--depth=' + depth, '--filter=blob:none', '--no-auto-maintenance', '--stdin', 'origin'], refs.join('\n') + '\n');
++	};
++	let fresh = true;
++	const layers = await withSavedStack(() => discover(repo, number, {
++		request,
++		async heads(ids) {
++			const refs = ids.map(id => 'refs/peel/pull/' + id);
++			await fetchRefs(ids.map((id, i) => '+refs/pull/' + id + '/head:' + refs[i]), 1);
++			const pins = (await exec(['rev-parse', ...refs.flatMap(ref => [ref, ref + '^{tree}'])])).trim().split('\n');
++			return ids.map((_, i) => ({ sha: pins[2 * i], tree: pins[2 * i + 1] }));
++		},
++		async originals(ref, count) {
++			const dest = 'refs/peel/orig/' + number;
++			try {
++				await fetchRefs(['+refs/heads/' + ref + ':' + dest], count);
++			} catch (error) {
++				if (token.isCancellationRequested) {
++					throw error;
++				}
++				return [];
++			}
++			const log = await exec(['log', '--first-parent', '--reverse', '-n', String(count), '--format=%H%x09%T%x09%s', dest]);
++			return log.trim().split('\n').map(line => {
++				const [sha, tree, ...title] = line.split('\t');
++				return { sha, tree, title: title.join(' ') };
++			});
++		}
++	}), saved, (reset, cached) => {
++		fresh = false;
++		const time = reset?.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
++		const message = time ? localizeLimit(time, cached) : cached
++			? l10n.t('GitHub rate limit reached. Showing the saved stack.')
++			: l10n.t('GitHub rate limit reached. Try again later.');
++		if (!cached) {
++			void window.showWarningMessage(message);
++		} else {
++			void window.showInformationMessage(message);
++		}
++	});
++	return layers && { layers, fresh };
++}
++
++function localizeLimit(time: string, cached: boolean): string {
++	return cached ? l10n.t('GitHub rate limit resets at {0}. Showing the saved stack.', time)
++		: l10n.t('GitHub rate limit reached. Try again at {0}.', time);
++}
++
++async function localLayers(spec: string, run: RunGit): Promise<StackLayer[]> {
++	const range = spec.includes('..');
++	const names = spec.split(range ? '..' : ',').map(s => s.trim());
++	if (names.length < 2 || names.some(s => !s || s.startsWith('-')) || (range && names.length !== 2)) {
++		throw new Error(l10n.t('Enter a commit range or a comma-separated chain of branches, starting with the base.'));
++	}
++	const pins: string[] = [];
++	for (const name of names) {
++		pins.push((await run('rev-parse', '--verify', '--end-of-options', name + '^{commit}').catch(() => {
++			throw new Error(l10n.t('{0} isn\'t a revision in this repository.', name));
++		})).trim());
++	}
++	if (range) {
++		const commits = (await run('rev-list', '--reverse', '--first-parent', pins[0] + '..' + pins[1])).trim();
++		if (!commits || (await run('rev-parse', commits.split('\n')[0] + '^1')).trim() !== pins[0]) {
++			throw new Error(l10n.t('Choose a non-empty first-parent range.'));
++		}
++		pins.splice(1, 1, ...commits.split('\n'));
++	}
++	const layers: StackLayer[] = [];
++	for (let i = 1; i < pins.length; i++) {
++		const base = pins[i - 1];
++		const head = pins[i];
++		if (!range && (await run('merge-base', base, head)).trim() !== base) {
++			throw new Error(l10n.t('{0} does not descend from {1}.', names[i], names[i - 1]));
++		}
++		const title = (await run('show', '--no-patch', '--format=%s', head)).trim();
++		layers.push({ id: range ? head.slice(0, 7) : names[i], title, base, head });
++	}
++	return layers;
++}
++
++export const githubStack = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/([1-9]\d*)(?:\/[^?#]*)?(?:[?#].*)?$/i;
++
++export async function readStack(git: Git, spec: string, root: string, storage: string, report: Report, token: CancellationToken) {
++	const github = githubStack.exec(spec);
++	const repo = github?.[1] ?? basename(root);
++	const folder = github ? join(storage, 'peel', encodeURIComponent(repo)) : root;
++	const exec = async (args: string[], input?: string) => {
++		if (token.isCancellationRequested) {
++			throw new CancellationError();
++		}
++		const result = await git.exec(folder, args, {
++			cancellationToken: token,
++			log: false, input,
++			env: github ? {
++				GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_COUNT: '0',
++				GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GIT_ALLOW_PROTOCOL: 'https', GIT_NO_LAZY_FETCH: '1',
++				// Give up when nothing arrives for a minute.
++				GIT_HTTP_LOW_SPEED_LIMIT: '1', GIT_HTTP_LOW_SPEED_TIME: '60'
++			} : { GIT_NO_LAZY_FETCH: '1' }
++		}).catch(error => {
++			throw token.isCancellationRequested || args[0] !== 'fetch' ? error : new Error(l10n.t('Couldn\'t download the commits from GitHub. Try again.'));
++		});
++		return result.stdout;
++	};
++
++	const run: RunGit = (...args) => exec(args);
++	let layers: StackLayer[];
++	let fresh = false;
++	if (github) {
++		if (repo.split('/').some(part => /^\.+$/.test(part))) {
++			throw new Error(l10n.t('Invalid repository name.'));
++		}
++		await fs.mkdir(folder, { recursive: true });
++		report.report({ message: l10n.t('Reading pinned commits from {0}', repo) });
++		await run('init', '--bare', '--quiet');
++		if (!(await run('remote')).split('\n').includes('origin')) {
++			await run('remote', 'add', 'origin', 'https://github.com/' + repo + '.git');
++		}
++		const result = await publicLayers(repo, Number(github[2]), folder, token, exec);
++		if (!result) {
++			return;
++		}
++		({ layers, fresh } = result);
++		if (!layers.length || !layers.every(layer => [layer.base, layer.head].every(sha => /^[0-9a-f]{40}$/.test(sha)))) {
++			throw new Error(l10n.t('Invalid GitHub revision.'));
++		}
++		const missing = async (ids: string[]) => {
++			if (!ids.length) {
++				return [];
++			}
++			const info = await exec(['cat-file', '--batch-check=%(objectname)'], ids.join('\n') + '\n');
++			return info.trim().split('\n').filter(line => line.endsWith(' missing')).map(line => line.split(' ')[0]);
++		};
++		const pending = await missing([...new Set(layers.flatMap(layer => [layer.base, layer.head]))]);
++		await fetchMissingObjects(exec, pending, 'commit');
++		// Also resume after an interrupted blob fetch without requesting objects already on disk.
++		const blobs = new Set<string>();
++		for (const { base, head } of layers) {
++			const raw = await run('diff', '--raw', '--no-abbrev', '--no-renames', '-z', base, head, '--');
++			const entries = raw.split('\0');
++			for (let i = 0; i < entries.length - 1; i += 2) {
++				const [oldMode, newMode, before, after] = entries[i].split(' ');
++				if (oldMode !== ':160000' && newMode !== '160000') {
++					blobs.add(before);
++					blobs.add(after);
++				}
++			}
++		}
++		blobs.delete('0'.repeat(40));
++		const needed = await missing([...blobs]);
++		await fetchMissingObjects(exec, needed, 'blob');
++	} else {
++		layers = await localLayers(spec, run);
++	}
++
++	const history = new PeelHistory();
++	let previousTree: string | undefined;
++	for (const [index, layer] of layers.entries()) {
++		report.report({ message: l10n.t('Comparing {0} ({1}/{2})', layer.id, index + 1, layers.length) });
++		if (github) {
++			// ghstack synthesizes separate commits. Equal trees, not equal commit IDs, connect adjacent patches.
++			const [base, head] = (await run('rev-parse', layer.base + '^{tree}', layer.head + '^{tree}')).trim().split('\n');
++			if (previousTree && previousTree !== base) {
++				throw new Error(l10n.t('The tree before {0} differs from the previous layer. Refresh the stack after it is restacked.', layer.id));
++			}
++			previousTree = head;
++		}
++		history.append(await run('diff', '--no-color', '--no-renames', '--no-ext-diff', '--no-textconv', '--patch-with-raw', '-z', '--unified=100000000', layer.base, layer.head, '--'));
++	}
++	if (github && fresh) {
++		const file = join(folder, 'stack-' + Number(github[2]) + '.json');
++		await fs.writeFile(file, JSON.stringify(layers));
++	}
++	return { repo, layers, history };
++}
+diff --git a/extensions/git/src/peelStack.ts b/extensions/git/src/peelStack.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590f82a5ecb
+--- /dev/null
++++ b/extensions/git/src/peelStack.ts
+@@ -0,0 +1,221 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import { createHash } from 'crypto';
++import { promises as fs } from 'fs';
++import { join } from 'path';
++import { Comment, CommentMode, CommentReply, CommentThread, commands, comments, Disposable, EventEmitter, ExtensionContext, FileChangeEvent, FileChangeType, FilePermission, FileSystemError, FileType, l10n, ProgressLocation, Range, Uri, window, workspace } from 'vscode';
++import type { Git } from './git';
++import type { Model } from './model';
++import type { OwnedRange, Revision } from './peelHistory';
++import { githubStack, readStack } from './peelSource';
++
++interface Note {
++	uri: string;
++	start: number;
++	end: number;
++	messages: string[];
++}
++
++/** Saved edits are private to this profile. Never write through to a historical object or the current checkout. */
++export function registerPeelStack(context: ExtensionContext, git: Git, model: Model): Disposable {
++	const scheme = 'peel-stack';
++	const baseScheme = 'peel-original';
++	const storage = context.globalStorageUri.fsPath;
++	const edits = join(storage, 'peel-edits');
++	const files = new Map<string, { data: Uint8Array; writable: boolean; mtime: number }>();
++	const changes = new EventEmitter<FileChangeEvent[]>();
++	const readEdit = async (id: string) => {
++		const path = join(edits, id);
++		return { data: await fs.readFile(path), writable: true, mtime: Math.floor((await fs.stat(path)).mtimeMs) };
++	};
++	const writeEdit = async (id: string, data: Uint8Array, mtime: number, flag = 'w') => {
++		const path = join(edits, id);
++		await fs.mkdir(edits, { recursive: true });
++		await fs.writeFile(path, data, { flag });
++		await fs.utimes(path, mtime / 1000, mtime / 1000);
++	};
++	const lookup = async (uri: Uri) => {
++		// After a restart, a tab with unsaved edits comes back before its stack is open.
++		const file = files.get(uri.toString()) ??
++			(uri.scheme === scheme && /^[\da-f]{64}$/.test(uri.query) ? await readEdit(uri.query).catch(() => undefined) : undefined);
++		if (!file) {
++			throw FileSystemError.FileNotFound(uri);
++		}
++		return file;
++	};
++	// Keep the text below an unsaved edit, so that its tab can open again after a restart.
++	const kept = new Map<string, Promise<void>>();
++	const keep = workspace.onDidChangeTextDocument(({ document: { uri, isDirty } }) => {
++		const file = uri.scheme === scheme && isDirty ? files.get(uri.toString()) : undefined;
++		if (file && !kept.has(uri.query)) {
++			kept.set(uri.query, writeEdit(uri.query, file.data, file.mtime, 'wx').catch(() => { /* a saved edit is already there */ }));
++		}
++	});
++
++	// Immutable sides need no file watchers, dirty tracking or backup working copies.
++	const originals = workspace.registerTextDocumentContentProvider(baseScheme, {
++		provideTextDocumentContent: async uri => Buffer.from((await lookup(uri)).data).toString('utf8')
++	});
++	const provider = workspace.registerFileSystemProvider(scheme, {
++		onDidChangeFile: changes.event,
++		watch: () => new Disposable(() => { }),
++		stat: async uri => {
++			if (!uri.query) {
++				return { type: FileType.Directory, ctime: 0, mtime: 0, size: 0 };
++			}
++			const file = await lookup(uri);
++			return { type: FileType.File, ctime: 0, mtime: file.mtime, size: file.data.length, permissions: file.writable ? undefined : FilePermission.Readonly };
++		},
++		readFile: async uri => (await lookup(uri)).data,
++		writeFile: async (uri, data) => {
++			await kept.get(uri.query);
++			const file = await lookup(uri);
++			if (!file.writable) {
++				throw FileSystemError.NoPermissions(uri);
++			}
++			const mtime = Date.now();
++			await writeEdit(uri.query, data, mtime);
++			file.data = data;
++			file.mtime = mtime;
++			changes.fire([{ type: FileChangeType.Changed, uri }]);
++		},
++		readDirectory: () => [],
++		createDirectory: () => { throw FileSystemError.NoPermissions(); },
++		delete: () => { throw FileSystemError.NoPermissions(); },
++		rename: () => { throw FileSystemError.NoPermissions(); }
++	}, { isCaseSensitive: true });
++
++	const controller = comments.createCommentController('git-peel', l10n.t('Local Stack Notes'));
++	controller.options = { placeHolder: l10n.t('Write a local note') };
++	controller.commentingRangeProvider = {
++		provideCommentingRanges: document => (document.uri.scheme === scheme || document.uri.scheme === baseScheme) ? [new Range(0, 0, document.lineCount - 1, 0)] : undefined
++	};
++	const notes = context.workspaceState.get<Note[]>('peel.notes', []);
++	const makeComment = (body: string): Comment => ({ author: { name: l10n.t('You') }, body, mode: CommentMode.Preview });
++	const threads = new Map<CommentThread, Note>();
++	const reply = commands.registerCommand('git.peelNote', async ({ thread, text }: CommentReply) => {
++		if (!text.trim() || (thread.uri.scheme !== scheme && thread.uri.scheme !== baseScheme)) {
++			return;
++		}
++		let note = threads.get(thread);
++		if (!note) {
++			note = { uri: thread.uri.toString(), start: thread.range?.start.line ?? 0, end: thread.range?.end.line ?? 0, messages: [] };
++			threads.set(thread, note);
++			notes.push(note);
++		}
++		note.messages.push(text);
++		thread.comments = note.messages.map(makeComment);
++		await context.workspaceState.update('peel.notes', notes);
++	});
++	const remove = commands.registerCommand('git.removePeelNote', async (thread: CommentThread) => {
++		const note = threads.get(thread);
++		if (note) {
++			threads.delete(thread);
++			notes.splice(notes.indexOf(note), 1);
++			await context.workspaceState.update('peel.notes', notes);
++		}
++		thread.dispose();
++	});
++
++	const open = commands.registerCommand('git.peelStack', async () => {
++		const spec = (await window.showInputBox({
++			title: l10n.t('Peel the Stack'),
++			placeHolder: l10n.t('GitHub pull request URL, main..HEAD or main, branch-one, branch-two'),
++			value: context.workspaceState.get<string>('peel.last')
++		}))?.trim();
++		if (!spec) {
++			return;
++		}
++		let root = '';
++		if (!githubStack.test(spec)) {
++			const roots = model.repositories.map(repo => repo.root);
++			if (!roots.length) {
++				void window.showWarningMessage(l10n.t('Open a Git repository or enter a public GitHub pull request URL.'));
++				return;
++			}
++			root = roots.length === 1 ? roots[0] : (await window.showQuickPick(roots)) ?? '';
++			if (!root) {
++				return;
++			}
++		}
++		const result = await window.withProgress({ location: ProgressLocation.Notification, title: l10n.t('Peel the Stack'), cancellable: true }, async (progress, token) => {
++			const stack = await readStack(git, spec, root, storage, progress, token).catch(error => {
++				// Rejecting the command would open a modal dialog instead.
++				if (!token.isCancellationRequested) {
++					void window.showErrorMessage(error.message);
++				}
++				return undefined;
++			});
++			if (!stack) {
++				return;
++			}
++			const { repo, layers, history } = stack;
++			const saved = new Set(await fs.readdir(edits).catch(() => []));
++			const fileUri = async (path: string, text: string | undefined, key: string, writable: boolean) => {
++				if (text === undefined) {
++					return undefined;
++				}
++				const query = createHash('sha256').update(JSON.stringify([root || repo, path, key, writable])).digest('hex');
++				const uri = Uri.from({ scheme: writable ? scheme : baseScheme, path: '/' + path, query });
++				const name = uri.toString();
++				if (!files.has(name)) {
++					files.set(name, writable && saved.has(query) ? await readEdit(query) : { data: Buffer.from(text), writable, mtime: Date.now() });
++					for (const note of notes.filter(n => n.uri === name)) {
++						threads.set(controller.createCommentThread(uri, new Range(note.start, 0, note.end, 0), note.messages.map(makeComment)), note);
++					}
++				}
++				return name;
++			};
++			const pairs = new Map<string, number>();
++			const revisions: { original?: string; modified?: string; added: OwnedRange[]; removed: OwnedRange[] }[] = [];
++			const group = async (files: Revision[], key: string) => {
++				const indices: number[] = [];
++				for (const file of files) {
++					const original = await fileUri(file.path, file.before, key, false);
++					const modified = await fileUri(file.path, file.after, key, true);
++					const pair = JSON.stringify([original, modified]);
++					let index = pairs.get(pair);
++					if (index === undefined) {
++						index = pairs.size;
++						pairs.set(pair, index);
++						revisions.push({ original, modified, added: file.added, removed: file.removed });
++					}
++					indices.push(index);
++				}
++				return indices;
++			};
++			const combined = history.combined();
++			const unique = new Map<string, string>();
++			for (const [i, changes] of history.layers.entries()) {
++				for (const change of changes) {
++					unique.set(change.path, unique.has(change.path) ? '' : layers[i].base + layers[i].head);
++				}
++			}
++			// Reuse a single model and undo stack when the layer and combined file are identical.
++			const all: number[] = [];
++			for (const file of combined) {
++				all.push(...await group([file], unique.get(file.path) || layers[0].base + ':' + layers.at(-1)!.head));
++			}
++			const groups = [];
++			for (const [i, layer] of layers.entries()) {
++				groups.push({ ...layer, files: await group(history.layers[i], layer.base + layer.head) });
++			}
++			if (token.isCancellationRequested) {
++				return;
++			}
++			if (history.skipped.size) {
++				void window.showWarningMessage(l10n.t('Skipped {0} binary, non-UTF-8 or metadata-only files.', history.skipped.size));
++			}
++			await context.workspaceState.update('peel.last', spec);
++			return { repo, layers: groups, revisions, all };
++		});
++		if (result) {
++			await commands.executeCommand('_workbench.openPeelStack', result);
++		}
++	});
++	return Disposable.from(open, originals, provider, keep, changes, controller, reply, remove);
++}
+diff --git a/extensions/git/src/test/peelGitHub.test.ts b/extensions/git/src/test/peelGitHub.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6a77f1230085d4de42896a05f5160edaf358344
+--- /dev/null
++++ b/extensions/git/src/test/peelGitHub.test.ts
+@@ -0,0 +1,121 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import * as assert from 'assert';
++import { discover, fetchMissingObjects, GitHubLimit, readResponse, sessionToken, withSavedStack } from '../peelGitHub';
++
++suite('Peel the Stack • GitHub', () => {
++	const parent = {
++		number: 8, title: 'First', base: { ref: 'main', sha: 'a' }, head: { ref: 'feature', sha: 'b' }
++	};
++	const tip = {
++		number: 3, title: 'Second', base: { ref: 'feature', sha: 'b', repo: { owner: { login: 'upstream' } } },
++		head: { ref: 'detail', sha: 'c', repo: { full_name: 'contributor/demo' } }
++	};
++	const heads = async (ids: number[]) => ids.map(id => ({ sha: id === 8 ? 'b' : 'c', tree: String(id) }));
++	const originals = async () => [];
++
++	test('missing blobs bypass negotiation with partial pull heads in one fetch', async () => {
++		const calls: string[][] = [];
++		const ids = ['a'.repeat(40), 'b'.repeat(40)];
++		const exec = async (args: string[], input: string) => {
++			calls.push(args);
++			assert.strictEqual(input, ids.join('\n') + '\n');
++			return '';
++		};
++		await fetchMissingObjects(exec, [], 'blob');
++		await fetchMissingObjects(exec, ids, 'blob');
++		assert.strictEqual(calls.length, 1);
++		assert.ok(calls[0].includes('--refetch') && calls[0].includes('--stdin'));
++		await fetchMissingObjects(exec, ids, 'commit');
++		assert.ok(calls[1].includes('--depth=1') && calls[1].includes('--filter=blob:none'));
++	});
++
++	test('a missing provider or a signed-out profile allows anonymous access', async () => {
++		assert.strictEqual(await sessionToken(async () => { throw new Error('Provider missing'); }), undefined);
++		assert.strictEqual(await sessionToken(async () => undefined), undefined);
++	});
++
++	test('a rate limit reports the supplied reset time and uses the saved stack', async () => {
++		const cached = [{ id: '#8', title: 'First', base: 'a', head: 'b' }];
++		const load = async () => {
++			await readResponse(new Response('{"message":"API rate limit exceeded"}', {
++				status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1800000000' }
++			}));
++			return [];
++		};
++		let called = false;
++		const result = await withSavedStack(load, async () => cached, (date, saved) => {
++			called = true;
++			assert.strictEqual(date?.getTime(), 1800000000000);
++			assert.strictEqual(saved, true);
++		});
++		assert.ok(called);
++		assert.deepStrictEqual(result, cached);
++		let warnings = 0;
++		const uncached = await withSavedStack(load, async () => undefined, (date, saved) => {
++			assert.strictEqual(saved, false);
++			assert.strictEqual(date?.getTime(), 1800000000000);
++			warnings++;
++		});
++		assert.strictEqual(warnings, 1);
++		assert.strictEqual(uncached, undefined);
++		await assert.rejects(readResponse(new Response('Forbidden', { status: 403 })), /returned 403/);
++		await assert.rejects(readResponse(new Response('', { status: 429, headers: { 'retry-after': '60' } })), GitHubLimit);
++	});
++
++	test('a pull into the default branch needs no parent lookup', async () => {
++		const layers = await discover('upstream/demo', 8, {
++			async request(path) {
++				assert.strictEqual(path, '/pulls/8');
++				return { ...parent, base: { ...parent.base, repo: { owner: { login: 'upstream' }, default_branch: 'main' } } };
++			},
++			heads, originals
++		});
++		assert.deepStrictEqual(layers.map(layer => layer.id), ['#8']);
++	});
++
++	test('a fork follows the upstream base and still fetches the pull ref by number', async () => {
++		const calls: string[] = [];
++		const layers = await discover('upstream/demo', 3, {
++			async request(path) {
++				calls.push(path);
++				return path === '/pulls/3' ? tip : [];
++			},
++			async heads(ids) { assert.deepStrictEqual(ids, [3]); return heads(ids); }, originals
++		});
++		assert.deepStrictEqual(calls, ['/pulls/3', '/pulls?state=open&head=upstream%3Afeature']);
++		assert.strictEqual(layers[0].head, 'c');
++	});
++
++	test('a linked chain matches both branch and SHA and stops at the root', async () => {
++		const responses = new Map<string, unknown>([
++			['/pulls/3', { ...tip, head: { sha: 'c', ref: 'detail' } }],
++			['/pulls?state=open&head=upstream%3Afeature', [{ ...parent, head: { ref: 'feature', sha: 'old' } }, parent]],
++			['/pulls?state=open&head=upstream%3Amain', []]
++		]);
++		const layers = await discover('upstream/demo', 3, { request: async path => responses.get(path), heads, originals });
++		assert.deepStrictEqual(layers.map(layer => [layer.id, layer.base, layer.head]), [['#8', 'a', 'b'], ['#3', 'b', 'c']]);
++	});
++
++	test('a matching orig timeline needs only the pasted PR body', async () => {
++		let requests = 0;
++		const layers = await discover('upstream/demo', 3, {
++			async request(path) {
++				assert.strictEqual(path, '/pulls/3');
++				requests++;
++				return { ...tip, body: 'Stack from ghstack (oldest at bottom):\n* __->__ #3\n* #8', head: { sha: 'c', ref: 'gh/dev/42/head' } };
++			},
++			heads,
++			async originals(ref, count) {
++				assert.strictEqual(ref, 'gh/dev/42/orig');
++				assert.strictEqual(count, 3);
++				return [{ sha: 'a', tree: '0', title: 'Base' }, { sha: 'x', tree: '8', title: 'First' }, { sha: 'y', tree: '3', title: 'Second' }];
++			}
++		});
++		assert.strictEqual(requests, 1);
++		assert.deepStrictEqual(layers.map(layer => [layer.title, layer.base, layer.head]), [['First', 'a', 'b'], ['Second', 'b', 'c']]);
++	});
++});
+diff --git a/extensions/git/src/test/peelHistory.test.ts b/extensions/git/src/test/peelHistory.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e38d05b5ab7a3e5fa4b92c804c21903ecc7042f
+--- /dev/null
++++ b/extensions/git/src/test/peelHistory.test.ts
+@@ -0,0 +1,75 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import * as assert from 'assert';
++import { parseStack, PeelHistory } from '../peelHistory';
++
++suite('Peel the Stack', () => {
++	function file(body: string, status = 'M', path = 'file name.ts') {
++		return ':100644 100644 abc def ' + status + '\0' + path + '\0\0diff --git a/' + path + ' b/' + path + '\n@@ -1 +1 @@\n' + body;
++	}
++
++	test('reads the explicit order instead of sorting PRs or including links from prose', () => {
++		assert.deepStrictEqual(parseStack('Stack from [ghstack](url) (oldest at bottom):\r\n* __->__ #19\r\n* #3\r\n* #24\r\n\r\nSee #99'), [24, 3, 19]);
++		assert.deepStrictEqual(parseStack('Fixes #1'), []);
++	});
++
++	test('carries surviving lines, distinguishes repeated text, and retains a replaced layer', () => {
++		const history = new PeelHistory();
++		history.append(file(' one\n-two\n+early\n+repeat\n repeat\n'));
++		history.append(file(' one\n-early\n+late\n repeat\n-repeat\n'));
++		const [combined] = history.combined();
++		assert.strictEqual(combined.before, 'one\ntwo\nrepeat\n');
++		assert.strictEqual(combined.after, 'one\nlate\nrepeat\n');
++		assert.deepStrictEqual(combined.added, [{ layer: 1, start: 2, end: 2 }, { layer: 0, start: 3, end: 3 }]);
++		assert.deepStrictEqual(combined.removed, [{ layer: 0, start: 2, end: 2 }, { layer: 1, start: 3, end: 3 }]);
++		assert.strictEqual(history.layers[0][0].after, 'one\nearly\nrepeat\nrepeat\n');
++	});
++
++	test('keeps the first line added to a file created empty in an earlier layer', () => {
++		const h = new PeelHistory();
++		h.append(':000000 100644 0000000 e69de29 A\0a.ts\0\0diff --git a/a.ts b/a.ts\nnew file mode 100644\nindex 0000000..e69de29\n');
++		h.append(file('+first\n', 'M', 'a.ts'));
++		assert.strictEqual(h.combined()[0].before, undefined);
++		assert.strictEqual(h.combined()[0].after, 'first\n');
++		assert.deepStrictEqual(h.combined()[0].added, [{ start: 1, end: 1, layer: 1 }]);
++	});
++
++	test('retains the patch when a file disappears completely', () => {
++		const h = new PeelHistory();
++		h.append(file('+hello\n\\ No newline at end of file\n', 'A'));
++		h.append(file('-hello\n\\ No newline at end of file\n', 'D'));
++		assert.deepStrictEqual(h.combined(), []);
++		assert.strictEqual(h.layers[0][0].before, undefined);
++		assert.strictEqual(h.layers[1][0].before, 'hello');
++		assert.strictEqual(h.layers[1][0].after, undefined);
++	});
++
++	test('rejects disconnected changes and preserves CRLF', () => {
++		const h = new PeelHistory();
++		h.append(file('-one\r\n+two\r\n'));
++		assert.strictEqual(h.combined()[0].after, 'two\r\n');
++		assert.throws(() => h.append(file('-three\n+four\n')), /do not meet/);
++	});
++
++	test('keeps content through a chmod and a later empty commit', () => {
++		const h = new PeelHistory();
++		h.append(file('-before\n+after\n', 'M', 'a.ts'));
++		h.append(':100644 100755 abc abc M\0a.ts\0\0diff --git a/a.ts b/a.ts\nold mode 100644\nnew mode 100755\n');
++		h.append('');
++		assert.deepStrictEqual(h.layers.map(layer => layer.length), [1, 0, 0]);
++		assert.deepStrictEqual(h.combined()[0].added, [{ start: 1, end: 1, layer: 0 }]);
++	});
++
++	test('retains both sides when an edit is reverted completely', () => {
++		const h = new PeelHistory();
++		h.append(file('-base\n+temporary\n'));
++		h.append(file('-temporary\n+base\n'));
++		assert.deepStrictEqual(h.combined(), []);
++		assert.strictEqual(h.layers[1][0].before, h.layers[0][0].after);
++		assert.deepStrictEqual(h.layers[1][0].removed, [{ start: 1, end: 1, layer: 1 }]);
++	});
++});
+diff --git a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
+index 300ed95f4a10746862f5e56ca0ef5e1d2502b534..b2e500d57e7c8ecdb8f204610328dbcddf69f664 100644
+--- a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
++++ b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
+@@ -47,6 +47,24 @@ export class MultiDiffEditorViewModel extends Disposable {
+ 		await this._waitForNewDiffs.get().promise;
+ 	}
+ 
++	public readonly allItems: IObservable<readonly DocumentDiffItemViewModel[]>;
++	private readonly _itemFilter = observableValue<{ matches: (item: DocumentDiffItemViewModel) => boolean; recent: readonly DocumentDiffItemViewModel[] } | undefined>(this, undefined);
++	public isRetained(item: DocumentDiffItemViewModel): boolean { return this._itemFilter.get()?.recent.includes(item) ?? false; }
++	public readonly pooledItems = derived(this, reader => {
++		const active = this.items.read(reader);
++		const filter = this._itemFilter.read(reader);
++		if (!filter?.recent.length) {
++			return active;
++		}
++		const extra = filter.recent.filter(item => !filter.matches(item) && this.allItems.read(reader).includes(item));
++		return [...active, ...extra];
++	});
++
++	/** Keep the underlying models, edits and undo histories alive when only a subset is visible. */
++	public setItemFilter(filter: ((item: DocumentDiffItemViewModel) => boolean) | undefined, recent: readonly DocumentDiffItemViewModel[] = []): void {
++		this._itemFilter.set(filter && { matches: filter, recent }, undefined);
++	}
++
+ 	public collapseAll(): void {
+ 		transaction(tx => {
+ 			for (const d of this.items.get()) {
+@@ -104,7 +122,7 @@ export class MultiDiffEditorViewModel extends Disposable {
+ 
+ 		const resolved = new ObservableResolvedPromise(this._waitForNewDiffs, [] as readonly RefCounted<DocumentDiffItemViewModel>[], this._store);
+ 
+-		this.items = derived(this, reader => {
++		this.allItems = derived(this, reader => {
+ 			const resolvedItems = resolved.lastResolved.read(reader);
+ 			return resolvedItems.map(i => {
+ 				const ref = reader.store.add(i.createNewRef(i));
+@@ -112,6 +130,12 @@ export class MultiDiffEditorViewModel extends Disposable {
+ 			});
+ 		});
+ 
++		this.items = derived(this, reader => {
++			const filter = this._itemFilter.read(reader);
++			const items = this.allItems.read(reader);
++			return filter ? items.filter(filter.matches) : items;
++		});
++
+ 		this.isLoading = derived(this, reader =>
+ 			this._documents.read(reader) === 'loading' || resolved.isResolving.read(reader)
+ 		);
+@@ -167,6 +191,8 @@ export class DocumentDiffItemViewModel extends Disposable {
+ 	}
+ 
+ 	public readonly isActive: IObservable<boolean> = derived(this, reader => this._editorViewModel.activeDiffItem.read(reader) === this);
++	// A retained layer can also be part of the combined diff, outside the viewport.
++	public get isRetained(): boolean { return this._editorViewModel.isRetained(this); }
+ 	public readonly isFirst: IObservable<boolean> = derived(this, reader => this._editorViewModel.items.read(reader)[0] === this);
+ 
+ 	public setActive(tx: ITransaction | undefined): void {
+diff --git a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
+index bc8c3cbf22d27d7c99dc4847c4d7d3c5af80e69b..d9a7a5409c3560d903836843f103e30fa63f20b8 100644
+--- a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
++++ b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
+@@ -119,7 +119,7 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+ 			this._dimension,
+ 			this._spaceBetweenPx,
+ 			context => {
+-				const sourceItems = derived(this, reader => this._viewModel.read(reader)?.items.read(reader) ?? []);
++				const sourceItems = derived(this, reader => this._viewModel.read(reader)?.pooledItems.read(reader) ?? []);
+ 				const manager = renderedItemsStore.add(new VirtualizedItemManager<DocumentDiffItemViewModel, DiffEditorItemBinding, DiffEditorItemTemplate>(sourceItems, context, {
+ 					getId: item => item,
+ 					getTemplateId: () => 'diffEditor',
+@@ -168,7 +168,20 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+ 						}, tx);
+ 					},
+ 				}));
+-				const adaptedItems = mapObservableArrayCached(this, manager.virtualizedItems, (item, store) => {
++				// Recently visible stack editors can stay bound outside the scroll layout.
++				// Only the active prefix participates in focus, navigation and view state.
++				const activeItems = derived(this, reader => {
++					const items = manager.virtualizedItems.read(reader);
++					const count = this._viewModel.read(reader)?.items.read(reader).length ?? 0;
++					return count === items.length ? items : items.slice(0, count);
++				});
++				renderedItemsStore.add(autorun(reader => {
++					const items = manager.virtualizedItems.read(reader);
++					for (let i = activeItems.read(reader).length; i < items.length; i++) {
++						items[i].binding.get()?.hide();
++					}
++				}));
++				const adaptedItems = mapObservableArrayCached(this, activeItems, (item, store) => {
+ 					const adaptedItem = store.add(new VirtualizedViewItem(item, context.scrollLeft, this._logger));
+ 					const data = this._lastDocStates?.[adaptedItem.getKey()];
+ 					if (data) {
+@@ -1096,7 +1109,11 @@ class VirtualizedViewItem extends Disposable implements ILoggedDiffItem, ICompre
+ 	}
+ 
+ 	public hide(): void {
+-		this._managedItem.hide();
++		if (this.viewModel.isRetained) {
++			this.binding.get()?.hide();
++		} else {
++			this._managedItem.hide();
++		}
+ 	}
+ 
+ 	public render(verticalSpace: OffsetRange, offset: number, width: number, viewPort: OffsetRange, context: ICompressedVirtualizedScrollItemContext): void {
+diff --git a/src/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.ts b/src/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.ts
+index 1f805dff0b8c83a4cc274691d9a3345377ae96a9..895a30d55584e0f249f83f385111cacde9bb08c0 100644
+--- a/src/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.ts
++++ b/src/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.ts
+@@ -244,8 +244,10 @@ export class ManagedVirtualizedItem<TItem, TBinding extends IVirtualizedItemBind
+ 	}
+ 
+ 	override dispose(): void {
+-		this._clearBinding();
++		// Stop observing focus before unbinding. Detaching a hidden, focused editor can
++		// synchronously change shouldKeepAlive and otherwise clear the same binding twice.
+ 		super.dispose();
++		this._clearBinding();
+ 	}
+ }
+ 
+diff --git a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
+index 27c333ca1b43bf8a8d88845c9cd8633487bfdc02..4bac44780245137bd36325ec80ce892df011147e 100644
+--- a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
++++ b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
+@@ -448,7 +448,7 @@ suite('MultiDiffEditorWidget', () => {
+ 		const resource = { original: models[1][0].uri, modified: models[1][1].uri };
+ 		widget.reveal(resource, { highlight: false });
+ 		await waitForState(widget.getLayoutDebugState(), state => state.items[1]?.hasTemplate === true);
+-		return { widget, resource, computeDiffs, documents };
++		return { widget, resource, computeDiffs, documents, viewModel };
+ 	}
+ 
+ 	/** Returns whether a position is in the visible part of an editor's content. */
+@@ -463,6 +463,31 @@ suite('MultiDiffEditorWidget', () => {
+ 		return editor.getModel()!.getAllDecorations().filter(decoration => decoration.options.description === 'symbol-navigate-action-highlight').map(decoration => decoration.range);
+ 	}
+ 
++	test('a retained editor leaves the layout and returns with its binding intact', async () => {
++		const { widget, resource, viewModel } = await showFileBelowAnother('a', 'b');
++		try {
++			const [first, second] = viewModel.items.get();
++			const editor = widget.tryGetCodeEditor(resource.modified)!.editor;
++			viewModel.setItemFilter(item => item === first, [second]);
++			assert.strictEqual(widget.getLayoutDebugState().get().items.length, 1);
++			assert.ok(!widget.visibleDiffItems.get().includes(second));
++			assert.strictEqual(widget.tryGetCodeEditor(resource.modified), undefined);
++			viewModel.setItemFilter(item => item === second, [first]);
++			assert.strictEqual(widget.tryGetCodeEditor(resource.modified)!.editor, editor);
++			// In the combined view the retained item can scroll off screen.
++			widget.layout(new Dimension(800, 60));
++			viewModel.setItemFilter(() => true, [second]);
++			widget.setViewState({ scrollState: { top: 0, left: 0 } });
++			assert.ok(!widget.visibleDiffItems.get().includes(second));
++			viewModel.setItemFilter(item => item === second, [first]);
++			assert.strictEqual(widget.tryGetCodeEditor(resource.modified)!.editor, editor);
++			viewModel.setItemFilter(undefined);
++			assert.strictEqual(widget.getLayoutDebugState().get().items.length, 2);
++		} finally {
++			widget.setViewModel(undefined);
++		}
++	});
++
+ 	test('reveals a range far into a file by scrolling the list, so that later layouts keep it visible', async () => {
+ 		// Every third line changes, so that no unchanged region is hidden and the file is much taller than the viewport.
+ 		const lines = Array.from({ length: 400 }, (_, index) => `line ${index + 1}`);
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..086cf5d7ac8cafbea49abb27fb1db59f5da31dbc
+--- /dev/null
++++ b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
+@@ -0,0 +1,296 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++.peel-host {
++	position: relative;
++	> .multi-diff-editor-with-file-list {
++		position: absolute;
++		inset: var(--peel-header) 0 0 var(--peel-width);
++		width: calc(100% - var(--peel-width));
++		height: calc(100% - var(--peel-header));
++	}
++
++	&.peel-isolated .multiDiffEditor {
++		.view-lines:not(.line-delete) .view-line:not(:has(.peel-change, .inline-deleted-text)) {
++			opacity: .42;
++			transition: opacity 130ms ease-out;
++		}
++
++		.monaco-editor.focused .view-lines .view-line,
++		.view-lines .view-line:hover {
++			opacity: 1;
++		}
++
++		.view-line:has(.peel-change), .line-delete .view-line {
++			filter: saturate(1.18) contrast(1.14);
++			color: var(--vscode-editor-foreground);
++		}
++	}
++
++	.peel-stack {
++		position: absolute;
++		inset: 0;
++		pointer-events: none;
++		color: var(--vscode-editor-foreground);
++		overflow: hidden;
++		container-type: inline-size;
++	}
++
++	.peel-header {
++		display: flex;
++		align-items: center;
++		gap: var(--vscode-spacing-size120);
++		height: var(--peel-header);
++		padding: 0 var(--vscode-spacing-size160);
++		border-bottom: 1px solid var(--vscode-panel-border);
++		box-sizing: border-box;
++		background: var(--vscode-editor-background);
++		pointer-events: auto;
++
++		> .codicon {
++			color: var(--vscode-textLink-foreground);
++		}
++
++		.monaco-button {
++			width: auto;
++			white-space: nowrap;
++			flex: none;
++			padding: var(--vscode-spacing-size40) var(--vscode-spacing-size120);
++		}
++	}
++
++	.peel-heading, .peel-detail, .peel-title, .peel-number {
++		overflow: hidden;
++		white-space: nowrap;
++		text-overflow: ellipsis;
++		line-height: 1.4;
++	}
++
++	.peel-heading {
++		font-size: var(--vscode-fontSize-heading2);
++		font-weight: var(--vscode-fontWeight-semiBold);
++		max-width: 40%;
++	}
++
++	.peel-detail {
++		color: var(--vscode-descriptionForeground);
++		flex: 1;
++	}
++
++	&.peel-isolated {
++		.peel-heading {
++			color: var(--vscode-textLink-foreground);
++		}
++
++		.peel-detail {
++			color: var(--vscode-editor-foreground);
++			font-size: var(--vscode-fontSize-heading2);
++			font-weight: var(--vscode-fontWeight-semiBold);
++		}
++	}
++
++	.peel-rail {
++		position: absolute;
++		inset: var(--peel-header) 0 0 0;
++		padding: var(--vscode-spacing-size80) 0;
++		overflow-y: auto;
++		overflow-x: hidden;
++		scrollbar-width: thin;
++		pointer-events: none;
++		user-select: none;
++		touch-action: none;
++		background: linear-gradient(to right, var(--vscode-editor-background) calc(var(--peel-width) - 1px), var(--vscode-panel-border) calc(var(--peel-width) - 1px) var(--peel-width), transparent var(--peel-width));
++		outline: none !important;
++	}
++
++	.peel-row {
++		position: relative;
++		height: var(--peel-row);
++		font-variant-numeric: tabular-nums;
++		/* Many layers make low rows. The text has to fit in them. */
++		--peel-text: calc(var(--peel-row) * .6);
++		--peel-inset: clamp(16px, 4cqw, 52px);
++		--peel-surface: var(--vscode-editor-background);
++		--peel-time: 320ms;
++		--peel-ease: cubic-bezier(.32, .05, .48, 1);
++	}
++
++	.peel-tab, .peel-body {
++		position: absolute;
++		inset: 0 auto 0 0;
++		box-sizing: border-box;
++		display: grid;
++		align-items: center;
++		background: var(--peel-surface);
++	}
++
++	.peel-tab {
++		grid-template-columns: 32px minmax(0, 1fr);
++		padding-left: var(--vscode-spacing-size40);
++		width: var(--peel-width);
++		pointer-events: auto;
++		cursor: grab;
++		z-index: 1;
++		box-shadow: inset -1px 0 var(--vscode-panel-border);
++	}
++
++	.peel-mask {
++		position: absolute;
++		inset: 0 0 0 var(--peel-width);
++		overflow: clip;
++		pointer-events: none;
++	}
++
++	.peel-body {
++		right: 0;
++		grid-template-columns: minmax(0, 1fr) 56px 56px 64px;
++		padding-right: calc(var(--peel-inset) + var(--vscode-spacing-size80));
++		font-size: min(var(--peel-text), clamp(14px, 2.8cqw, 20px));
++		pointer-events: none;
++		transform: translateX(-100%);
++		opacity: 0;
++	}
++
++	.peel-row:hover {
++		--peel-surface: var(--vscode-list-hoverBackground);
++		color: var(--vscode-list-hoverForeground);
++	}
++
++	.peel-row[aria-selected="true"] .peel-tab {
++		background: var(--vscode-button-background);
++		color: var(--vscode-button-foreground);
++		border-radius: 0 var(--vscode-cornerRadius-small) var(--vscode-cornerRadius-small) 0;
++		transform: translateX(max(10px, var(--peel-pull, 0px)));
++		.peel-node, .peel-node .codicon, .peel-number {
++			color: inherit;
++			font-weight: var(--vscode-fontWeight-semiBold);
++		}
++	}
++
++	&.peel-list .peel-rail:focus-visible .cursor::after {
++		content: '';
++		position: absolute;
++		inset: 0;
++		z-index: 2;
++		pointer-events: none;
++		outline: 1px solid var(--vscode-focusBorder);
++		outline-offset: -1px;
++	}
++
++	.peel-node {
++		position: relative;
++		color: var(--vscode-textLink-foreground);
++		display: grid;
++		place-items: center;
++		height: 100%;
++
++		&::before, &::after {
++			content: '';
++			position: absolute;
++			left: 50%;
++			width: 1px;
++			height: calc(50% - 9px);
++			background: var(--vscode-tree-indentGuidesStroke);
++		}
++		&::before { top: 0; }
++		&::after { bottom: 0; }
++	}
++
++	.peel-row:first-child .peel-node::before,
++	.peel-row:last-child .peel-node::after {
++		display: none;
++	}
++
++	.peel-number {
++		color: var(--vscode-editor-foreground);
++		font-size: min(var(--peel-text), 20px);
++	}
++
++	.peel-added, .peel-removed {
++		text-align: right;
++		font-size: min(var(--peel-text), 14px);
++	}
++	.peel-added { color: var(--vscode-gitDecoration-addedResourceForeground); }
++	.peel-removed { color: var(--vscode-gitDecoration-deletedResourceForeground); }
++
++	.peel-bars {
++		display: flex;
++		justify-content: flex-end;
++		gap: 2px;
++
++		span {
++			width: 8px;
++			height: 8px;
++			background: var(--vscode-editorWidget-border);
++		}
++		.added { background: var(--vscode-editorGutter-addedBackground); }
++		.removed { background: var(--vscode-editorGutter-deletedBackground); }
++	}
++
++	&.peel-list {
++		> .multi-diff-editor-with-file-list {
++			opacity: 0;
++			transform: translateX(16px);
++		}
++		.peel-rail { pointer-events: auto; background: none; }
++		.peel-row, .peel-tab { cursor: pointer; }
++		.peel-tab, .peel-body {
++			transform: translateX(var(--peel-inset));
++			opacity: 1;
++			box-shadow: none;
++		}
++		.peel-number { color: var(--vscode-textLink-foreground); }
++	}
++
++	/* Each title passes under its matching number. Only the two composited surfaces
++	   move. Reversing the cascade never recomputes the diff layout or swaps out the list. */
++	&.peel-motion {
++		> .multi-diff-editor-with-file-list {
++			transition: opacity 210ms ease-out, transform 400ms cubic-bezier(.2,.75,.2,1);
++		}
++		.peel-body {
++			transition: transform var(--peel-time) var(--peel-ease) var(--peel-delay), opacity var(--peel-time) steps(1, end) var(--peel-delay);
++		}
++		.peel-tab {
++			transition: transform 260ms var(--peel-ease) var(--peel-delay);
++		}
++		&.peel-list .peel-body, &.peel-list .peel-tab {
++			transition-delay: calc(90ms - var(--peel-delay));
++		}
++		&.peel-list .peel-body {
++			transition-timing-function: var(--peel-ease), steps(1, start);
++		}
++		&.peel-list > .multi-diff-editor-with-file-list {
++			transition-delay: 190ms, 0ms;
++		}
++		&.peel-isolated .peel-tab {
++			transition: transform 100ms ease-out;
++		}
++	}
++
++	@container (max-width: 980px) {
++		.peel-row { --peel-inset: clamp(16px, 3cqw, 32px); }
++		.peel-body {
++			grid-template-columns: minmax(0, 1fr);
++			font-size: min(var(--peel-text), clamp(14px, 2.3cqw, 20px));
++		}
++		.peel-added, .peel-removed, .peel-bars { display: none; }
++	}
++	@container (max-width: 619px) {
++		.peel-tab { grid-template-columns: 20px minmax(0, 1fr); }
++		.peel-number { font-size: 12px; }
++		.peel-heading { font-size: var(--vscode-fontSize-heading3); }
++		.peel-header { gap: var(--vscode-spacing-size80); padding: 0 var(--vscode-spacing-size80); }
++	}
++}
++
++@media (prefers-reduced-motion: reduce) {
++	.peel-host.peel-motion {
++		.peel-body, .peel-tab, > .multi-diff-editor-with-file-list {
++			transition: none !important;
++		}
++	}
++}
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.ts
+index 1be88a0fef529cbebe7174ff4d613564e48d99c5..40fd6c2375f38b9b22e79b69327aa8938749343b 100644
+--- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.ts
++++ b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.ts
+@@ -41,6 +41,7 @@ import { FloatingEditorToolbarWidget } from '../../../../editor/contrib/floating
+ import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
+ import { bindMultiDiffEditorFileListContextKeys, MULTI_DIFF_EDITOR_ID, MultiDiffEditorFileListEnabledContext, MultiDiffEditorFileListViewMode, observableMultiDiffEditorFileListPosition, observableMultiDiffEditorFileListViewMode, observableMultiDiffEditorFileListVisible, observableWorkbenchMultiDiffEditorVariant, sortMultiDiffEditorFileListItems, toggleMultiDiffEditorFileList } from '../common/multiDiffEditor.js';
+ import { MultiDiffEditorWithFileListWidget } from './multiDiffEditorWithFileListWidget.js';
++import { PeelStack, stacks } from './peelStack.js';
+ 
+ type ResourceOrder = (resources: readonly MultiDiffEditorItem[]) => readonly MultiDiffEditorItem[];
+ 
+@@ -70,6 +71,9 @@ export class MultiDiffEditor extends AbstractEditorWithViewState<IMultiDiffEdito
+ 	/** Whether the pane is visible, as the active editor of its group. */
+ 	private readonly _paneVisible = observableValue(this, false);
+ 
++	private readonly _peel = this._register(new MutableDisposable<PeelStack>());
++	private _size: DOM.Dimension | undefined;
++
+ 	public get viewModel(): MultiDiffEditorViewModel | undefined {
+ 		return this._viewModel;
+ 	}
+@@ -170,7 +174,17 @@ export class MultiDiffEditor extends AbstractEditorWithViewState<IMultiDiffEdito
+ 		this._inputResourceOrder.value = fileListResourceOrder && input.showFileList
+ 			? autorun(reader => input.setResourceOrder(fileListResourceOrder.read(reader)))
+ 			: undefined;
+-		this._viewModel = await input.getViewModel();
++		const viewModel = await input.getViewModel();
++		if (token.isCancellationRequested) {
++			return;
++		}
++		this._viewModel = viewModel;
++		const stack = stacks.get(input);
++		this._peel.clear();
++		this._peel.value = stack ? this.instantiationService.createInstance(PeelStack, this.getContainer()!, stack, viewModel, this._multiDiffEditorWidget!) : undefined;
++		if (this._size) {
++			this.layout(this._size);
++		}
+ 		this._contentOverlay.value?.updateResource(input.resource);
+ 
+ 		// Apply the view model and any restored view state together so the widget's
+@@ -183,7 +197,7 @@ export class MultiDiffEditor extends AbstractEditorWithViewState<IMultiDiffEdito
+ 			hasPersistedViewState: !!viewState,
+ 			reveal: options?.viewState?.revealData?.resource.modified ?? options?.viewState?.revealData?.resource.original,
+ 		});
+-		this._multiDiffEditorWidget!.setViewModel(this._viewModel, { preserveFocus: options?.preserveFocus, viewState });
++		this._multiDiffEditorWidget!.setViewModel(this._viewModel, { preserveFocus: !!stack || options?.preserveFocus, viewState });
+ 
+ 		this._applyOptions(options);
+ 	}
+@@ -212,13 +226,15 @@ export class MultiDiffEditor extends AbstractEditorWithViewState<IMultiDiffEdito
+ 	override async clearInput(): Promise<void> {
+ 		this._logger.log('editor clear input');
+ 		this._inputResourceOrder.clear();
++		this._peel.clear();
+ 		await super.clearInput();
+ 		this._contentOverlay.value?.updateResource(undefined);
+ 		this._multiDiffEditorWidget!.setViewModel(undefined);
+ 	}
+ 
+ 	layout(dimension: DOM.Dimension): void {
+-		this._multiDiffEditorWithFileListWidget!.layout(dimension);
++		this._size = dimension;
++		this._multiDiffEditorWithFileListWidget!.layout(this._peel.value?.layout(dimension) ?? dimension);
+ 	}
+ 
+ 	/** Moves focus into the changed files list, showing it first when the user has hidden it. Does nothing unless the input offers the list. */
+@@ -247,7 +263,11 @@ export class MultiDiffEditor extends AbstractEditorWithViewState<IMultiDiffEdito
+ 	override focus(): void {
+ 		super.focus();
+ 
+-		this._multiDiffEditorWidget?.focus();
++		if (this._peel.value) {
++			this._peel.value.focus();
++		} else {
++			this._multiDiffEditorWidget?.focus();
++		}
+ 	}
+ 
+ 	override hasFocus(): boolean {
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
+index 7edc0f40116e22e8a1541695ba01bdcf90f0ded7..754d482970070e43603ef6a7fb3066e97f73a48c 100644
+--- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
++++ b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
+@@ -171,7 +171,9 @@ export class MultiDiffEditorInput extends EditorInput implements ILanguageSuppor
+ 			const resources = this.resources.read(reader);
+ 			const resolvedSource = this._resolvedSource.cachedPromiseResult.read(reader)?.data;
+ 			const label = resolvedSource?.label?.read(reader) ?? this.label ?? localize('name', "Multi Diff Editor");
+-			if (resources && resources.length === 1) {
++			if (this.multiDiffSource.scheme === 'peel-review') {
++				this._name = label;
++			} else if (resources && resources.length === 1) {
+ 				this._name = localize({ key: 'nameWithOneFile', comment: ['{0} is the name of the editor'] }, "{0} (1 file)", label);
+ 			} else if (resources) {
+ 				this._name = localize({ key: 'nameWithFiles', comment: ['{0} is the name of the editor', '{1} is the number of files being shown'] }, "{0} ({1} files)", label, resources.length);
+@@ -377,13 +379,16 @@ export class MultiDiffEditorInput extends EditorInput implements ILanguageSuppor
+ 	private async doSaveOrRevert(mode: 'save', group: GroupIdentifier, options?: ISaveOptions): Promise<void>;
+ 	private async doSaveOrRevert(mode: 'revert', group: GroupIdentifier, options?: IRevertOptions): Promise<void>;
+ 	private async doSaveOrRevert(mode: 'save' | 'revert', group: GroupIdentifier, options?: ISaveOptions | IRevertOptions): Promise<void> {
+-		const items = this._viewModel.currentValue?.items.get();
++		const items = this._viewModel.currentValue?.allItems.get();
+ 		if (items) {
+ 			await Promise.all(items.map(async item => {
+ 				if (item.isBinary) {
+ 					return;
+ 				}
+ 				const model = item.diffEditorViewModel.model;
++				if (this.multiDiffSource.scheme === 'peel-review' && !this._textFileService.isDirty(model.modified.uri)) {
++					return;
++				}
+ 				const handleOriginal = model.original.uri.scheme !== Schemas.untitled && this._textFileService.isDirty(model.original.uri); // match diff editor behaviour
+ 
+ 				await Promise.all([
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/peelStack.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/peelStack.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..270ba67f899a9409186c50a3e8bafd9ff04b562d
+--- /dev/null
++++ b/src/vs/workbench/contrib/multiDiffEditor/browser/peelStack.ts
+@@ -0,0 +1,397 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import { $, addDisposableListener, append, Dimension, getWindow } from '../../../../base/browser/dom.js';
++import { Button } from '../../../../base/browser/ui/button/button.js';
++import { renderIcon } from '../../../../base/browser/ui/iconLabel/iconLabels.js';
++import { Codicon } from '../../../../base/common/codicons.js';
++import { MarkdownString } from '../../../../base/common/htmlContent.js';
++import { Disposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { autorun } from '../../../../base/common/observable.js';
++import { URI } from '../../../../base/common/uri.js';
++import { generateUuid } from '../../../../base/common/uuid.js';
++import { isCodeEditor } from '../../../../editor/browser/editorBrowser.js';
++import { IDiffEditor } from '../../../../editor/common/editorCommon.js';
++import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
++import { MultiDiffEditorWidget } from '../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
++import { IMultiDiffEditorViewState } from '../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
++import { Range } from '../../../../editor/common/core/range.js';
++import { ITextModel, TrackedRangeStickiness } from '../../../../editor/common/model.js';
++import { localize } from '../../../../nls.js';
++import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
++import { MenuId, MenuRegistry } from '../../../../platform/actions/common/actions.js';
++import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
++import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';
++import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
++import { defaultButtonStyles } from '../../../../platform/theme/browser/defaultStyles.js';
++import { IEditorService } from '../../../services/editor/common/editorService.js';
++import { MultiDiffEditorInput } from './multiDiffEditorInput.js';
++import './media/peelStack.css';
++
++interface OwnedRange {
++	start: number;
++	end: number;
++	layer: number;
++}
++interface Revision {
++	original?: string;
++	modified?: string;
++	removed: OwnedRange[];
++	added: OwnedRange[];
++}
++interface Stack {
++	repo: string;
++	revisions: Revision[];
++	all: number[];
++	layers: { id: string; title: string; files: number[] }[];
++	selected?: number;
++}
++
++// Contribute to the shared menus without claiming their keys in the Git extension manifest.
++const localNotes = ContextKeyExpr.equals('commentController', 'git-peel');
++MenuRegistry.appendMenuItem(MenuId.CommentThreadActions, {
++	command: { id: 'git.peelNote', title: localize('saveNote', "Save Local Note") },
++	when: ContextKeyExpr.and(localNotes, ContextKeyExpr.not('commentIsEmpty')), group: 'inline'
++});
++MenuRegistry.appendMenuItem(MenuId.CommentThreadTitle, {
++	command: { id: 'git.removePeelNote', title: localize('deleteNote', "Delete Local Thread"), icon: Codicon.trash },
++	when: ContextKeyExpr.and(localNotes, ContextKeyExpr.not('commentThreadIsEmpty')), group: 'inline'
++});
++
++export const stacks = new WeakMap<MultiDiffEditorInput, Stack>();
++
++CommandsRegistry.registerCommand('_workbench.openPeelStack', async (accessor, stack: Stack) => {
++	const editorService = accessor.get(IEditorService);
++	const resource = (value: string | undefined) => {
++		const uri = value ? URI.parse(value) : undefined;
++		if (uri && uri.scheme !== 'peel-stack' && uri.scheme !== 'peel-original') {
++			throw new Error('Invalid stack resource');
++		}
++		return uri;
++	};
++	const input = MultiDiffEditorInput.fromResourceMultiDiffEditorInput({
++		multiDiffSource: URI.from({ scheme: 'peel-review', path: '/' + generateUuid() }),
++		label: stack.repo,
++		isTransient: true,
++		showFileList: false,
++		resources: stack.revisions.map(file => ({
++			original: { resource: resource(file.original) },
++			modified: { resource: resource(file.modified) }
++		}))
++	}, accessor.get(IInstantiationService));
++	stacks.set(input, stack);
++	await editorService.openEditor(input, { pinned: true });
++});
++
++export function renderStackDiff(diff: IDiffEditor): void {
++	for (const side of [diff.getModifiedEditor(), diff.getOriginalEditor()]) {
++		if (isCodeEditor(side)) {
++			side.render();
++		}
++	}
++}
++
++/** Bound native editors are expensive. Keep only the most recently displayed viewport items. */
++export function recentEditors<T>(visible: readonly T[], previous: readonly T[]): T[] {
++	return [...new Set([...visible, ...previous])].slice(0, 12);
++}
++
++const list = -2;
++const combined = -1;
++const headerHeight = 44;
++
++/** The strip is a single listbox. Its rows stay mounted as it folds into the edge of the native diff. */
++export class PeelStack extends Disposable {
++	private readonly surface = $('.peel-stack');
++	private readonly header = append(this.surface, $('.peel-header'));
++	private readonly heading = append(this.header, $('.peel-heading'));
++	private readonly detail = append(this.header, $('.peel-detail'));
++	private readonly action = this._register(new Button(this.header, defaultButtonStyles));
++	private readonly rail = append(this.surface, $('.peel-rail'));
++	private readonly rows: HTMLElement[] = [];
++	private readonly states = new Map<number, IMultiDiffEditorViewState>();
++	private readonly editor: HTMLElement;
++	private recent: DocumentDiffItemViewModel[] = [];
++	private readonly id = generateUuid();
++	private cursor = 0;
++	private frame: number | undefined;
++	private next = 0;
++	private dragStart: { x: number; y: number; index: number } | undefined;
++	private moved = false;
++	private animation: Animation | undefined;
++	private get selected() { return this.stack.selected ?? list; }
++
++	constructor(
++		private readonly host: HTMLElement,
++		private readonly stack: Stack,
++		private readonly model: MultiDiffEditorViewModel,
++		private readonly widget: MultiDiffEditorWidget,
++		@IAccessibilityService private readonly accessibility: IAccessibilityService
++	) {
++		super();
++		this.editor = host.querySelector<HTMLElement>('.multi-diff-editor-with-file-list')!;
++		this.host.classList.add('peel-host');
++		this.host.append(this.surface);
++		this.heading.before(renderIcon(Codicon.layers));
++		this.detail.setAttribute('aria-live', 'polite');
++		this.rail.tabIndex = 0;
++		this.rail.setAttribute('role', 'listbox');
++		this.rail.setAttribute('aria-label', localize('layers', "Stack layers"));
++		this.stack.layers.forEach((layer, i) => {
++			const row = append(this.rail, $('.peel-row'));
++			row.id = this.id + '-' + i;
++			row.setAttribute('role', 'option');
++			row.setAttribute('aria-label', layer.id + ' ' + layer.title);
++			row.dataset.index = String(i);
++			row.style.setProperty('--peel-delay', (i * 90 / Math.max(1, this.stack.layers.length - 1)) + 'ms');
++			const tab = append(row, $('.peel-tab'));
++			const body = append(append(row, $('.peel-mask')), $('.peel-body'));
++			append(tab, $('.peel-node')).append(renderIcon(layer.id.startsWith('#') ? Codicon.gitPullRequest : Codicon.gitCommit));
++			append(tab, $('.peel-number')).textContent = layer.id;
++			append(body, $('.peel-title')).textContent = layer.title;
++			const count = (side: 'added' | 'removed') => layer.files.reduce((sum, index) => sum + stack.revisions[index][side].reduce((total, r) => total + r.end - r.start + 1, 0), 0);
++			const plus = count('added');
++			const minus = count('removed');
++			append(body, $('.peel-added')).textContent = '+' + plus;
++			append(body, $('.peel-removed')).textContent = '−' + minus;
++			const bars = append(body, $('.peel-bars'));
++			const cells = Math.min(5, Math.ceil(Math.log2(1 + plus + minus)));
++			for (let j = 0; j < 5; j++) {
++				append(bars, $(j >= cells ? 'span' : j < Math.round(cells * plus / (plus + minus)) ? 'span.added' : 'span.removed'));
++			}
++			this.rows.push(row);
++		});
++		this._register(this.action.onDidClick(() => this.select(this.selected === combined ? list : combined)));
++		this._register(addDisposableListener(this.rail, 'keydown', e => this.key(e)));
++		this._register(addDisposableListener(this.rail, 'pointerdown', e => this.begin(e)));
++		this._register(addDisposableListener(this.rail, 'pointermove', e => this.move(e)));
++		this._register(addDisposableListener(this.rail, 'pointerup', e => this.end(e)));
++		this._register(addDisposableListener(this.rail, 'lostpointercapture', () => this.cancel()));
++		this._register(addDisposableListener(this.rail, 'click', e => {
++			if (e.detail === 0) {
++				const index = this.index(e);
++				if (index !== undefined) {
++					this.select(index);
++				}
++			}
++		}));
++
++		const files = new Map(stack.revisions.map(file => [URI.parse((file.modified ?? file.original)!).toString(), file]));
++		this._register(autorun(reader => {
++			for (const item of this.model.allItems.read(reader)) {
++				const file = files.get((item.modifiedUri ?? item.originalUri)!.toString());
++				if (!file) {
++					continue;
++				}
++				const { original, modified } = item.diffEditorViewModel.model;
++				reader.store.add(this.mark(original, file.removed));
++				reader.store.add(this.mark(modified, file.added));
++			}
++		}));
++		this._register(toDisposable(() => {
++			this.cancel();
++			this.animation?.cancel();
++			this.surface.remove();
++			this.editor.inert = false;
++			this.host.classList.remove('peel-host', 'peel-motion', 'peel-isolated', 'peel-list');
++			this.host.style.removeProperty('--peel-width');
++			this.host.style.removeProperty('--peel-header');
++		}));
++		this.cursor = Math.max(0, this.selected);
++		this.render();
++		this.filter();
++	}
++
++	private mark(model: ITextModel, ranges: OwnedRange[]) {
++		const ids = model.deltaDecorations([], ranges.filter(r => r.start <= model.getLineCount()).map(r => {
++			const end = Math.min(r.end, model.getLineCount());
++			const layer = this.stack.layers[r.layer];
++			const hover = new MarkdownString().appendText(layer.id + '  ' + layer.title);
++			return {
++				range: new Range(r.start, 1, end, model.getLineMaxColumn(end)),
++				options: {
++					description: 'peel-stack-layer',
++					hoverMessage: hover,
++					lineNumberHoverMessage: hover,
++					inlineClassName: 'peel-change',
++					stickiness: TrackedRangeStickiness.NeverGrowsWhenTypingAtEdges
++				}
++			};
++		}));
++		return toDisposable(() => {
++			if (!model.isDisposed()) {
++				model.deltaDecorations(ids, []);
++			}
++		});
++	}
++
++	layout(size: Dimension): Dimension {
++		const width = size.width < 620 ? 88 : 126;
++		const height = Math.max(0, size.height - headerHeight);
++		this.host.style.setProperty('--peel-width', width + 'px');
++		this.host.style.setProperty('--peel-header', headerHeight + 'px');
++		this.surface.style.setProperty('--peel-row', Math.max(23, Math.min(40, Math.floor((height - 16) / this.rows.length))) + 'px');
++		return new Dimension(Math.max(0, size.width - width), height);
++	}
++
++	focus(): void {
++		this.rail.focus({ preventScroll: true });
++	}
++
++	private index(e: MouseEvent): number | undefined {
++		const row = (e.target as HTMLElement).closest<HTMLElement>('.peel-row');
++		return row ? Number(row.dataset.index) : undefined;
++	}
++
++	private begin(e: PointerEvent): void {
++		const index = this.index(e);
++		if (index === undefined || e.button !== 0 || !e.isPrimary) {
++			return;
++		}
++		e.preventDefault();
++		this.focus();
++		this.rail.setPointerCapture(e.pointerId);
++		this.dragStart = { x: e.clientX, y: e.clientY, index };
++		this.moved = false;
++	}
++
++	private move(e: PointerEvent): void {
++		const start = this.dragStart;
++		if (!start || !this.rail.hasPointerCapture(e.pointerId)) {
++			return;
++		}
++		if (!this.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4) {
++			return;
++		}
++		this.moved = true;
++		const first = this.rows[0].getBoundingClientRect();
++		this.next = Math.max(0, Math.min(this.rows.length - 1, Math.floor((e.clientY - first.top) / first.height)));
++		this.rows[this.next].style.setProperty('--peel-pull', Math.min(36, Math.max(0, e.clientX - start.x)) + 'px');
++		if (this.frame === undefined) {
++			this.frame = getWindow(this.rail).requestAnimationFrame(() => {
++				this.frame = undefined;
++				this.select(this.next);
++			});
++		}
++	}
++
++	private end(e: PointerEvent): void {
++		if (this.dragStart && this.rail.hasPointerCapture(e.pointerId)) {
++			const target = this.moved ? this.next : this.dragStart.index;
++			this.select(!this.moved && this.selected === target ? combined : target);
++			this.cancel();
++		}
++	}
++
++	private cancel(): void {
++		this.dragStart = undefined;
++		for (const row of this.rows) {
++			row.style.removeProperty('--peel-pull');
++		}
++		if (this.frame !== undefined) {
++			getWindow(this.rail).cancelAnimationFrame(this.frame);
++			this.frame = undefined;
++		}
++	}
++
++	private key(e: KeyboardEvent): void {
++		if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) {
++			return;
++		}
++		let index = this.cursor;
++		switch (e.key) {
++			case 'ArrowUp': index = this.selected === combined ? this.rows.length - 1 : Math.max(0, index - 1); break;
++			case 'ArrowDown': index = this.selected === combined ? 0 : Math.min(this.rows.length - 1, index + 1); break;
++			case 'Home': index = 0; break;
++			case 'End': index = this.rows.length - 1; break;
++			case 'ArrowRight': break;
++			case 'ArrowLeft':
++			case 'Escape': index = this.selected >= 0 ? combined : list; break;
++			case ' ':
++			case 'Enter': index = this.selected === combined ? this.cursor : combined; break;
++			default: return;
++		}
++		e.preventDefault();
++		e.stopPropagation();
++		if (this.selected === list && ['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
++			this.cursor = index;
++			this.render();
++		} else {
++			this.select(index);
++		}
++		if (e.key !== 'Enter' && e.key !== 'Escape') {
++			this.rows[this.cursor].scrollIntoView({ block: 'nearest' });
++		}
++	}
++
++	private filter(): void {
++		const selected = this.stack.layers[this.selected]?.files ?? this.stack.all;
++		const keys = new Set(selected.map(i => {
++			const file = this.stack.revisions[i];
++			return URI.parse((file.modified ?? file.original)!).toString();
++		}));
++		this.model.setItemFilter(item => keys.has((item.modifiedUri ?? item.originalUri)!.toString()), this.recent);
++	}
++
++	private select(index: number): void {
++		const previous = this.selected;
++		if (previous === index) {
++			return;
++		}
++		this.focus();
++		if (previous !== list) {
++			this.states.set(previous, this.widget.getViewState());
++		}
++		// CSS transitions reverse from the current position on interruption. The editor layout
++		// and the actual hit targets are already in their final state on the first frame.
++		this.host.classList.toggle('peel-motion', !this.accessibility.isMotionReduced());
++		this.stack.selected = index;
++		if (index >= 0) {
++			this.cursor = index;
++		}
++		this.render();
++		if (index !== list && !(previous === list && index === combined)) {
++			this.recent = recentEditors(this.widget.visibleDiffItems.get(), this.recent);
++			this.filter();
++			this.widget.setViewState(this.states.get(index) ?? { scrollState: { top: 0, left: 0 } });
++			// Recycled rows normally paint on the next frame. Flush just the visible
++			// editors now so the new title never appears over an empty viewport.
++			for (const item of this.widget.visibleDiffItems.get()) {
++				const uri = item.modifiedUri ?? item.originalUri;
++				const diff = uri && this.widget.tryGetCodeEditor(uri)?.diffEditor;
++				if (diff) {
++					renderStackDiff(diff);
++				}
++			}
++		}
++		this.animation?.cancel();
++		if (previous !== list && index !== list && !this.accessibility.isMotionReduced()) {
++			const offset = index > previous ? 9 : -9;
++			this.animation = this.editor.animate([
++				{ opacity: 0.77, transform: 'translateY(' + offset + 'px)' },
++				{ opacity: 1, transform: 'translateY(0)' }
++			], { duration: 125, easing: 'cubic-bezier(.2,.8,.2,1)' });
++		}
++	}
++
++	private render(): void {
++		const layer = this.stack.layers[this.selected];
++		const expanded = this.selected === list;
++		this.host.classList.toggle('peel-list', expanded);
++		this.host.classList.toggle('peel-isolated', !!layer);
++		this.editor.inert = expanded;
++		this.heading.textContent = layer ? layer.id : this.stack.layers[0]?.id.startsWith('#')
++			? this.rows.length === 1 ? localize('onePR', "1 pull request") : localize('prCount', "{0} pull requests", this.rows.length)
++			: this.rows.length === 1 ? localize('oneLayer', "1 layer") : localize('count', "{0} layers", this.rows.length);
++		this.detail.textContent = layer?.title ?? (expanded ? this.stack.repo : this.stack.all.length === 1 ? localize('oneFile', "1 file") : localize('fileCount', "{0} files", this.stack.all.length));
++		this.action.label = expanded ? localize('combine', "Combine  ↵") : layer ? localize('all', "Show All") : localize('list', "Show Stack");
++		this.rows.forEach((row, i) => {
++			row.classList.toggle('cursor', i === this.cursor);
++			row.setAttribute('aria-selected', String(i === this.selected));
++		});
++		this.rail.setAttribute('aria-activedescendant', this.rows[this.cursor].id);
++	}
++}
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/test/browser/peelStack.test.ts b/src/vs/workbench/contrib/multiDiffEditor/test/browser/peelStack.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe3e2b08c811fc361296dec84d59655f7e9c4747
+--- /dev/null
++++ b/src/vs/workbench/contrib/multiDiffEditor/test/browser/peelStack.test.ts
+@@ -0,0 +1,98 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { $, append, Dimension, getWindow } from '../../../../../base/browser/dom.js';
++import { timeout } from '../../../../../base/common/async.js';
++import { constObservable } from '../../../../../base/common/observable.js';
++import { mock } from '../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { MultiDiffEditorViewModel } from '../../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
++import { MultiDiffEditorWidget } from '../../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
++import { TestAccessibilityService } from '../../../../../platform/accessibility/test/common/testAccessibilityService.js';
++import { ICodeEditor } from '../../../../../editor/browser/editorBrowser.js';
++import { IDiffEditor, IEditor, EditorType } from '../../../../../editor/common/editorCommon.js';
++import { PeelStack, recentEditors, renderStackDiff } from '../../browser/peelStack.js';
++
++suite('Peel the Stack', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('scrubbing keeps recent editors in order without duplicates or unbounded growth', () => {
++		const previous = Array.from({ length: 12 }, (_, i) => i);
++		const recent = recentEditors([12, 4, 13], previous);
++		assert.deepStrictEqual(recent, [12, 4, 13, 0, 1, 2, 3, 5, 6, 7, 8, 9]);
++		assert.deepStrictEqual(recentEditors([5, 6], recent).slice(0, 5), [5, 6, 12, 4, 13]);
++	});
++
++	test('only flushes code editor sides of a recycled diff', () => {
++		let paints = 0;
++		const code = new class extends mock<ICodeEditor>() {
++			override getEditorType() { return EditorType.ICodeEditor; }
++			override render() { paints++; }
++		}();
++		const other = new class extends mock<IEditor>() {
++			override getEditorType() { return EditorType.IDiffEditor; }
++		}();
++		renderStackDiff(new class extends mock<IDiffEditor>() {
++			override getModifiedEditor() { return code; }
++			override getOriginalEditor() { return other; }
++		}());
++		assert.strictEqual(paints, 1);
++	});
++
++	test('single PR heading and interrupted folds in both directions', async () => {
++		const host = $('.test-peel');
++		const editor = append(host, $('.multi-diff-editor-with-file-list'));
++		const win = getWindow(host);
++		win.document.body.append(host);
++		try {
++			const model = new class extends mock<MultiDiffEditorViewModel>() {
++				override readonly allItems = constObservable([]);
++				override setItemFilter() { }
++			}();
++			const widget = new class extends mock<MultiDiffEditorWidget>() {
++				override getViewState() { return { scrollState: { top: 0, left: 0 } }; }
++			}();
++			const accessibility = new class extends TestAccessibilityService {
++				override isMotionReduced() { return false; }
++			}();
++			const peel = store.add(new PeelStack(host, {
++				repo: 'example/demo', layers: [{ id: '#4', title: 'First', files: [] }], revisions: [], all: []
++			}, model, widget, accessibility));
++			peel.layout(new Dimension(840, 780));
++			const rail = host.querySelector<HTMLElement>('.peel-rail')!;
++			const key = (key: string) => rail.dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
++			assert.strictEqual(win.getComputedStyle(editor).opacity, '0');
++			const mask = host.querySelector('.peel-mask')!;
++			assert.strictEqual(win.getComputedStyle(mask).overflow, 'clip');
++			assert.strictEqual(mask.getBoundingClientRect().left, editor.getBoundingClientRect().left - 16);
++			assert.strictEqual(host.querySelector('.peel-heading')!.textContent, '1 pull request');
++			key('Enter');
++			assert.ok(!host.classList.contains('peel-list'));
++			assert.ok(!editor.inert);
++			editor.getBoundingClientRect();
++			key('Escape');
++			assert.ok(host.classList.contains('peel-list'));
++			assert.ok(editor.inert);
++			await timeout(520);
++			assert.strictEqual(win.getComputedStyle(editor).opacity, '0');
++			assert.strictEqual(win.getComputedStyle(host.querySelector('.peel-body')!).opacity, '1');
++			assert.strictEqual(win.document.activeElement, rail);
++			assert.strictEqual(rail.querySelector('[aria-selected="true"]'), null);
++			key('Enter');
++			await timeout(520);
++			key('Escape');
++			editor.getBoundingClientRect();
++			key('Enter');
++			await timeout(520);
++			assert.ok(!host.classList.contains('peel-list'));
++			assert.ok(!editor.inert);
++			assert.strictEqual(win.getComputedStyle(editor).opacity, '1');
++			assert.strictEqual(win.getComputedStyle(host.querySelector('.peel-body')!).opacity, '0');
++		} finally {
++			host.remove();
++		}
++	});
++});

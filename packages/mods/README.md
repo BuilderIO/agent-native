@@ -60,7 +60,7 @@ npx an-mod@latest zed zed-test-screenshot
 
 The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
 
-### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
+### Install VS Code mods on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
@@ -68,6 +68,8 @@ The first build takes about 5 minutes. Each command fetches the pinned Code - OS
 npx an-mod@latest vscode vscode-agent-workbench
 npx an-mod@latest vscode vscode-canvas
 npx an-mod@latest vscode vscode-live-component
+npx an-mod@latest vscode vscode-peel-stack
+npx an-mod@latest vscode vscode-pr-map
 ```
 
 [Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
@@ -75,6 +77,10 @@ npx an-mod@latest vscode vscode-live-component
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
+
+[Pull Request Map](../../mods/vscode/vscode-pr-map/README.md) shows every changed file as a tile. Choose **Pull Request Map: Open Comparison** and enter the address of a public GitHub pull request or two revisions such as `main..HEAD`.
+
+[Peel the Stack](../../mods/vscode/vscode-peel-stack/README.md) shows a stack of pull requests as one diff. Choose **Git: Peel the Stack**, enter one of the pull requests or `main..HEAD`, then pull a number out of the strip to see its own changes.
 
 You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod@latest open vscode` reopens the current mod stack without fetching the package again.
 

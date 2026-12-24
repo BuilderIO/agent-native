@@ -273,7 +273,12 @@
       "name": "EffectCraft",
       "repo": "storytold/effectcraft",
       "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-wasm-h264.patch",
+          "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
+        }
+      ]
     },
     {
       "id": "designcraft",
@@ -1179,6 +1184,38 @@
         "manifest": "df70a36d04e259261f5a11ad5c09ce94da706978ead0548c6e58bb3003c9adad",
         "patch": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
         "identity": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9"
+      }
+    },
+    {
+      "id": "vscode-pr-map",
+      "app": "vscode",
+      "title": "Pull Request Map",
+      "summary": "See every file in a pull request as a tile and zoom into its diff.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-pr-map/",
+      "status": "source",
+      "source": {
+        "id": "vscode-pr-map",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "6176f4e84ab0861ab3fb5edfdc7ef737b6b7772fdebde40520d531253c0d69e1",
+        "patch": "6da9d5b591d5777b54a823a23fe663e5d6d9f95080463be4f782087833921e53",
+        "identity": "6da9d5b591d5777b54a823a23fe663e5d6d9f95080463be4f782087833921e53"
+      }
+    },
+    {
+      "id": "vscode-peel-stack",
+      "app": "vscode",
+      "title": "Peel the Stack",
+      "summary": "Read a stack of pull requests as one diff, then pull out any one of them.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-peel-stack/",
+      "status": "source",
+      "source": {
+        "id": "vscode-peel-stack",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "6232e21a9b7d255f7a800c74be864d6a507e6ade58beb811fec57d353e6b20cd",
+        "patch": "9a92c72140c1caa9f1c19801b0d03565779a6810c9bff6741c34ae7b317da777",
+        "identity": "9a92c72140c1caa9f1c19801b0d03565779a6810c9bff6741c34ae7b317da777"
       }
     },
     {

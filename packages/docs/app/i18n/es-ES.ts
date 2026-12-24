@@ -456,6 +456,26 @@ const esES = {
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
         alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Abre una pull request y mira cada archivo modificado como un recuadro, agrupado por carpeta. Cuanto mayor es el cambio, mayor es el recuadro.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Instalar los dos mods de revisión llevó 5 minutos. La compilación ocupó 5,8 GiB además del código fuente y las descargas. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Orientarte en una pull request grande",
+        workflow:
+          "Elige Pull Request Map: Open Comparison en la paleta de comandos y pega la dirección de una pull request pública. Pulsa Control-Comando-M para ver el mapa. Haz clic en un recuadro para abrir su diff y pulsa Opción-Comando-R para marcar el archivo como revisado.",
+        alt: "Un mapa de los 192 archivos modificados en una pull request de VS Code, agrupados por carpeta. Está elegido el nombre throwIfCanceled y los archivos que lo usan siguen iluminados. Uno de ellos se abre como diff y después vuelve el mapa.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "Mira una pila de pull requests como un solo diff y después lo que cambió cada una por separado.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Instalar los dos mods de revisión llevó 5 minutos. La compilación ocupó 5,8 GiB además del código fuente y las descargas. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Revisar pull requests que dependen unas de otras",
+        workflow:
+          "Elige Git: Peel the Stack en la paleta de comandos y pega la dirección de una pull request pública de la pila. Pulsa Intro para ver el diff combinado. Tira de un número hacia la derecha y arrastra hacia abajo para recorrer las pull requests una a una.",
+        alt: "Una lista de 21 pull requests de PyTorch se pliega en un solo diff combinado. El puntero saca el primer número y baja, y el diff muestra una pull request cada vez. Después vuelve a abrirse la lista.",
+      },
       "vscode-canvas": {
         requires:
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
@@ -679,6 +699,8 @@ const esES = {
       "wordcraft-check-acronyms": "Revisar siglas",
       "vscode-live-component": "Componente en vivo",
       "vscode-agent-workbench": "Espacio de trabajo de agentes",
+      "vscode-pr-map": "Mapa de pull requests",
+      "vscode-peel-stack": "Desplegar la pila",
       "designcraft-size-cover": "Calcular cubierta",
       "designcraft-weigh-copies": "Pesar ejemplares",
       "cadcraft-total-paths": "Sumar trazados",
@@ -797,6 +819,10 @@ const esES = {
         "Arrastra un número en el código de React y observa cómo cambia el componente justo debajo.",
       "vscode-agent-workbench":
         "Ten el chat junto al código y cambia a la ventana independiente Agents con un diseño oscuro y compacto.",
+      "vscode-pr-map":
+        "Mira cada archivo de una pull request como un recuadro y amplía su diff.",
+      "vscode-peel-stack":
+        "Lee una pila de pull requests como un solo diff y luego saca una cualquiera.",
       "designcraft-size-cover":
         "Calcula el lomo, los pliegues y el tamaño total de la cubierta para un libro encuadernado con cola.",
       "designcraft-weigh-copies":

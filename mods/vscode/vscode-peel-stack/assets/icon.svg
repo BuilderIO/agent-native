@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="plum" x2=".6" y2="1">
+      <stop stop-color="#462d58"/><stop offset="1" stop-color="#19172e"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2="1" y2=".6">
+      <stop stop-color="#fff3ba"/><stop offset="1" stop-color="#ffae62"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#plum)"/>
+  <g stroke="#241d39" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="#9384f6" d="m6 43 22-11 23 11-23 12z"/>
+    <path fill="#ed7fa5" d="m6 33 22-11 23 11-23 12z"/>
+    <path fill="url(#sheet)" d="m13 21 22-12 23 11-23 13z"/>
+  </g>
+  <path d="m27 20 9-5m-4 8 6-3" stroke="#8b4829" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,2024 @@
+diff --git a/build/lib/i18n.resources.json b/build/lib/i18n.resources.json
+index 8238d8415742ab0f5bd3cc10c31f0597d186dbbc..899162b0c2a974a98bfc49b2b760d28cf318f6ef 100644
+--- a/build/lib/i18n.resources.json
++++ b/build/lib/i18n.resources.json
+@@ -222,6 +222,10 @@
+ 			"name": "vs/workbench/contrib/remote",
+ 			"project": "vscode-workbench"
+ 		},
++		{
++			"name": "vs/workbench/contrib/reviewMap",
++			"project": "vscode-workbench"
++		},
+ 		{
+ 			"name": "vs/workbench/contrib/relauncher",
+ 			"project": "vscode-workbench"
+diff --git a/extensions/git/package.json b/extensions/git/package.json
+index 54beaad8e6be60de6d36213cb728dc8d8844bbdc..77c12954314b0faa027455d564312ac26169e8ad 100644
+--- a/extensions/git/package.json
++++ b/extensions/git/package.json
+@@ -73,6 +73,15 @@
+   },
+   "contributes": {
+     "commands": [
++      {
++        "command": "git.addReviewNote",
++        "title": "%command.addReviewNote%"
++      },
++      {
++        "command": "git.deleteReviewNote",
++        "title": "%command.deleteReviewNote%",
++        "icon": "$(trash)"
++      },
+       {
+         "command": "git.continueInLocalClone",
+         "title": "%command.continueInLocalClone%",
+@@ -1219,7 +1228,23 @@
+       }
+     ],
+     "menus": {
++      "comments/commentThread/context": [
++        {
++          "command": "git.addReviewNote",
++          "when": "commentController == git-review-map && !commentIsEmpty",
++          "group": "inline"
++        }
++      ],
++      "comments/commentThread/title": [
++        {
++          "command": "git.deleteReviewNote",
++          "when": "commentController == git-review-map && !commentThreadIsEmpty",
++          "group": "inline"
++        }
++      ],
+       "commandPalette": [
++        { "command": "git.addReviewNote", "when": "false" },
++        { "command": "git.deleteReviewNote", "when": "false" },
+         {
+           "command": "git.continueInLocalClone",
+           "when": "false"
+diff --git a/extensions/git/package.nls.json b/extensions/git/package.nls.json
+index 40fbbeacb699505b155f5e0fdf4febe254070c92..164e35e963f86fb25e2004d4fe8a7394d206cb74 100644
+--- a/extensions/git/package.nls.json
++++ b/extensions/git/package.nls.json
+@@ -1,4 +1,6 @@
+ {
++	"command.addReviewNote": "Save Local Note",
++	"command.deleteReviewNote": "Delete Local Thread",
+ 	"displayName": "Git",
+ 	"description": "Git SCM Integration",
+ 	"command.continueInLocalClone": "Clone Repository Locally and Open on Desktop...",
+diff --git a/extensions/git/src/main.ts b/extensions/git/src/main.ts
+index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..b1f4023ac062b7046c7d82c42faf9d5969c50336 100644
+--- a/extensions/git/src/main.ts
++++ b/extensions/git/src/main.ts
+@@ -5,6 +5,7 @@
+ 
+ import { env, ExtensionContext, workspace, window, Disposable, commands, Uri, version as vscodeVersion, WorkspaceFolder, LogOutputChannel, l10n, LogLevel, languages } from 'vscode';
+ import { findGit, Git, IGit } from './git';
++import { registerReviewMap } from './reviewMap';
+ import { Model } from './model';
+ import { CommandCenter } from './commands';
+ import { GitFileSystemProvider } from './fileSystemProvider';
+@@ -115,6 +116,7 @@ async function createModel(context: ExtensionContext, logger: LogOutputChannel,
+ 	const cc = new CommandCenter(git, model, context.globalState, logger, telemetryReporter, cloneManager);
+ 	disposables.push(
+ 		cc,
++		registerReviewMap(git, model, context),
+ 		new GitFileSystemProvider(model, logger),
+ 		new GitDecorations(model),
+ 		new GitBlameController(model),
+diff --git a/extensions/git/src/reviewMap.ts b/extensions/git/src/reviewMap.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..8098cdf4e0cce13e1021d817471deba6e5e7cbd7
+--- /dev/null
++++ b/extensions/git/src/reviewMap.ts
+@@ -0,0 +1,143 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { commands, comments, CommentMode, CommentReply, CommentThread, Disposable, ExtensionContext, FileType, l10n, Range, Uri, workspace } from 'vscode';
++import type { Git } from './git';
++import type { Model } from './model';
++
++const repositoryName = /^[\w.-]+\/[\w.-]+$/;
++const revision = /^(?:[\da-f]{40}|[\da-f]{64})$/;
++
++async function download(url: string): Promise<Response> {
++	const response = await fetch(url, { signal: AbortSignal.timeout(45000) }).catch(() => {
++		throw new Error(l10n.t('Couldn\'t reach GitHub. Check your connection and try again.'));
++	});
++	if (response.status === 429 || response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
++		const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000;
++		throw new Error(reset ? l10n.t('GitHub\'s limit for signed-out requests is used up. Try again at {0} or compare local revisions.', new Date(reset).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }))
++			: l10n.t('GitHub\'s limit for signed-out requests is used up. Try again later or compare local revisions.'));
++	}
++	if (response.status === 404) {
++		throw new Error(l10n.t('GitHub found no public pull request or file at this address.'));
++	}
++	if (!response.ok) {
++		throw new Error(l10n.t('GitHub returned {0}. Check the public pull request or compare local revisions.', response.status));
++	}
++	return response;
++}
++
++async function pullRequest(repo: string, number: string) {
++	const api = 'https://api.github.com/repos/' + repo;
++	const pr = await (await download(api + '/pulls/' + number)).json() as { base: { sha: string }; head: { sha: string }; changed_files: number };
++	const head = pr.head.sha;
++	const range = pr.base.sha + '...' + head;
++	// Pin both requests even if the author pushes again while the map opens.
++	const [metadata, patch] = await Promise.all([
++		download(api + '/compare/' + range + '?per_page=1').then(r => r.json()) as Promise<{ merge_base_commit: { sha: string } }>,
++		download('https://github.com/' + repo + '/compare/' + range + '.diff').then(r => r.text())
++	]);
++	return { label: repo + ' #' + number, repo, head, base: metadata.merge_base_commit.sha, expectedFiles: pr.changed_files, patch };
++}
++
++export function registerReviewMap(git: Git, model: Model, context: ExtensionContext): Disposable {
++	const compare = commands.registerCommand('_git.reviewChanges', async (input: string) => {
++		const url = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)(?:\/files)?\/?(?:[?#].*)?$/i.exec(input);
++		if (url) {
++			return pullRequest(url[1], url[2]);
++		}
++		const refs = /^(.+?)\.\.(\.?)(.+)$/.exec(input);
++		if (!refs) {
++			throw new Error(l10n.t('Enter two revisions such as main..HEAD or a public GitHub pull request URL.'));
++		}
++		await model.isInitialized;
++		const repository = await model.pickRepository();
++		if (!repository) {
++			return;
++		}
++		const root = repository.root;
++		const run = async (...args: string[]) => (await git.exec(root, args, { log: false })).stdout;
++		const resolve = async (ref: string) => (await run('rev-parse', '--verify', '--end-of-options', ref.trim() + '^{commit}').catch(() => {
++			throw new Error(l10n.t('{0} isn\'t a revision in this repository.', ref.trim()));
++		})).trim();
++		const [left, head] = await Promise.all([resolve(refs[1]), resolve(refs[3])]);
++		const base = refs[2] ? (await run('merge-base', left, head)).trim() : left;
++		const patch = await run('-c', 'core.quotePath=false', 'diff', '--no-ext-diff', '--no-textconv', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', '--find-renames', base, head, '--');
++		return { label: input, root, base, head, patch };
++	});
++
++	const snapshot = commands.registerCommand('_git.reviewSnapshot', async (root: string | undefined, repo: string | undefined, sha: string, path: string) => {
++		if (!revision.test(sha) || !path || path.split(/[\\/]/).some(part => !part || part === '..' || part === '.')) {
++			throw new Error(l10n.t('Invalid revision or file path.'));
++		}
++		if (repo && repositoryName.test(repo)) {
++			const url = 'https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + path.split('/').map(encodeURIComponent).join('/');
++			return { text: await (await download(url)).text() };
++		}
++		const repository = model.repositories.find(r => r.root === root);
++		if (!repository) {
++			throw new Error(l10n.t('Reopen the repository to read this revision.'));
++		}
++		const text = (await git.exec(repository.root, ['cat-file', 'blob', sha + ':' + path], { log: false })).stdout;
++		let working: Uri | undefined;
++		if (repository.HEAD?.commit === sha && workspace.isTrusted) {
++			const uri = Uri.joinPath(Uri.file(repository.root), path);
++			try {
++				// Never substitute a dirty checkout, symlink or missing file for a commit.
++				const entry = await workspace.fs.stat(uri);
++				if (entry.type === FileType.File && Buffer.from(await workspace.fs.readFile(uri)).toString('utf8') === text) {
++					working = uri;
++				}
++			} catch { /* The revision is still readable. */ }
++		}
++		return { text, working };
++	});
++
++	return Disposable.from(compare, snapshot, reviewComments(context));
++}
++
++// Private notes use the built-in comment gutter and thread widget. The controller
++// only offers ranges on the active comparison, never on unrelated editors.
++function reviewComments(context: ExtensionContext): Disposable {
++	let controller: ReturnType<typeof comments.createCommentController> | undefined;
++	let key = '';
++	const threads = new Set<CommentThread>();
++	type Note = { line: number; bodies: string[] };
++	const comment = (body: string) => ({ body, mode: CommentMode.Preview, author: { name: l10n.t('You') } });
++	const clear = () => {
++		controller?.dispose();
++		controller = undefined;
++		threads.clear();
++	};
++	const save = () => context.workspaceState.update(key, [...threads].map(t => ({
++		line: t.range?.start.line ?? 0, bodies: t.comments.map(c => c.body.toString())
++	})));
++	return Disposable.from(
++		new Disposable(clear),
++		commands.registerCommand('_git.reviewComments', (uri?: Uri, id?: string) => {
++			clear();
++			if (!uri || !id) {
++				return;
++			}
++			key = 'reviewMap.notes.' + id;
++			controller = comments.createCommentController('git-review-map', l10n.t('Local Review Notes'));
++			controller.commentingRangeProvider = {
++				provideCommentingRanges: document => document.uri.toString() === uri.toString() ? [new Range(0, 0, document.lineCount - 1, 0)] : []
++			};
++			for (const note of context.workspaceState.get<Note[]>(key, [])) {
++				threads.add(controller.createCommentThread(uri, new Range(note.line, 0, note.line, 0), note.bodies.map(comment)));
++			}
++		}),
++		commands.registerCommand('git.addReviewNote', ({ thread, text }: CommentReply) => {
++			thread.comments = [...thread.comments, comment(text)];
++			threads.add(thread);
++			return save();
++		}),
++		commands.registerCommand('git.deleteReviewNote', (thread: CommentThread) => {
++			threads.delete(thread);
++			thread.dispose();
++			return save();
++		})
++	);
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts b/src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..bfa7f5ca4eb33be052e3dd1592cdcba7d4d8acf1
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts
+@@ -0,0 +1,183 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import './review.css';
++import { KeyCode, KeyMod } from '../../../../base/common/keyCodes.js';
++import { Disposable, MutableDisposable } from '../../../../base/common/lifecycle.js';
++import { Schemas } from '../../../../base/common/network.js';
++import { URI } from '../../../../base/common/uri.js';
++import { generateUuid } from '../../../../base/common/uuid.js';
++import { EditorContextKeys } from '../../../../editor/common/editorContextKeys.js';
++import { ILanguageService } from '../../../../editor/common/languages/language.js';
++import { IModelService } from '../../../../editor/common/services/model.js';
++import { CONTEXT_FIND_WIDGET_FOCUSED, CONTEXT_FIND_WIDGET_NOT_VISIBLE } from '../../../../editor/contrib/find/browser/findModel.js';
++import { Context as SuggestContext } from '../../../../editor/contrib/suggest/browser/suggest.js';
++import { localize, localize2 } from '../../../../nls.js';
++import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
++import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
++import { ContextKeyExpr, IContextKeyService, RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
++import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
++import { KeybindingWeight } from '../../../../platform/keybinding/common/keybindingsRegistry.js';
++import { INotificationService } from '../../../../platform/notification/common/notification.js';
++import { IProgressService, ProgressLocation } from '../../../../platform/progress/common/progress.js';
++import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
++import { IStorageService, StorageScope } from '../../../../platform/storage/common/storage.js';
++import { EditorGroupView } from '../../../browser/parts/editor/editorGroupView.js';
++import { getWorkbenchContribution, registerWorkbenchContribution2 } from '../../../common/contributions.js';
++import { EditorInput } from '../../../common/editor/editorInput.js';
++import { IEditorService } from '../../../services/editor/common/editorService.js';
++import { TerminalContextKeys } from '../../terminal/common/terminalContextKey.js';
++import { changedSymbols, Comparison, readPatch, ReviewFile } from '../common/review.js';
++import { ReviewSession, ReviewView } from './reviewView.js';
++
++const active = new RawContextKey<boolean>('reviewMapAvailable', false);
++const visible = new RawContextKey<boolean>('reviewMapVisible', false);
++// The Canvas mod can be installed next to this one. Leave the tabs to it while it's open.
++const outsideCanvas = ContextKeyExpr.not('editorCanvasActive');
++const category = localize2('category', "Pull Request Map");
++
++class Reviews extends Disposable {
++	static readonly id = 'workbench.contrib.reviewMap';
++	private readonly sessions = new WeakMap<EditorInput, { session: ReviewSession; file?: ReviewFile; testedText?: string }>();
++	readonly view = this._register(new MutableDisposable<ReviewView>());
++	private readonly available = active.bindTo(this.context);
++	private readonly mapped = visible.bindTo(this.context);
++
++	constructor(
++		@IContextKeyService private readonly context: IContextKeyService,
++		@IEditorService private readonly editors: IEditorService,
++		@IModelService private readonly models: IModelService,
++		@ILanguageService private readonly languages: ILanguageService,
++		@IInstantiationService private readonly instantiation: IInstantiationService,
++		@IQuickInputService private readonly quick: IQuickInputService,
++		@ICommandService private readonly commands: ICommandService,
++		@IProgressService private readonly progress: IProgressService,
++		@IStorageService private readonly storage: IStorageService,
++		@INotificationService private readonly notifications: INotificationService
++	) {
++		super();
++		this._register(this.editors.onDidActiveEditorChange(() => this.attach()));
++	}
++
++	private attach(): void {
++		this.view.clear();
++		this.mapped.reset();
++		this.available.reset();
++		const pane = this.editors.activeEditorPane;
++		const binding = pane?.input && this.sessions.get(pane.input);
++		if (!binding || !(pane?.group instanceof EditorGroupView)) {
++			return;
++		}
++		this.available.set(true);
++		const { session, file, testedText } = binding;
++		this.view.value = this.instantiation.createInstance(ReviewView, pane.group, session, file, testedText, this.mapped, (input, next, text) => {
++			this.sessions.set(input, { session, file: next, testedText: text });
++			if (this.editors.activeEditor === input) {
++				this.attach();
++			}
++		});
++	}
++
++	async open(): Promise<void> {
++		const query = await this.quick.input({
++			title: localize('compare', "Compare Revisions or Open a Pull Request"),
++			placeHolder: localize('example', "main..HEAD or https://github.com/owner/repo/pull/123")
++		});
++		if (!query?.trim()) {
++			return;
++		}
++		let comparison: Comparison | undefined;
++		try {
++			comparison = await this.progress.withProgress({
++				location: ProgressLocation.Window, title: localize('loading', "Reading Changes")
++			}, () => this.commands.executeCommand<Comparison | undefined>('_git.reviewChanges', query.trim()));
++		} catch (error) {
++			this.notifications.error(CommandsRegistry.getCommand('_git.reviewChanges') ? error
++				: localize('git', "Trust this folder and turn on the built-in Git extension to compare changes."));
++			return;
++		}
++		if (!comparison) {
++			return;
++		}
++		const files = readPatch(comparison.patch);
++		if (!files.length || comparison.expectedFiles !== undefined && files.length !== comparison.expectedFiles) {
++			this.notifications.warn(files.length || comparison.expectedFiles
++				? localize('truncated', "GitHub returned an incomplete diff. Compare the commits locally.")
++				: localize('identical', "No files changed between these revisions."));
++			return;
++		}
++		const key = 'reviewMap.' + comparison.base + '.' + comparison.head;
++		const reviewed = new Set(this.storage.getObject<string[]>(key, StorageScope.WORKSPACE, []));
++		const resource = URI.from({ scheme: Schemas.inMemory, authority: generateUuid(), path: '/changes.diff' });
++		const model = this.models.createModel(comparison.patch, this.languages.createById('diff'), resource);
++		const label = localize('files', "{0} ({1} files)", comparison.label, files.length);
++		const session: ReviewSession = { comparison, files, key, reviewed, symbols: changedSymbols(files), resource, label };
++		const pane = await this.editors.openEditor({ resource, label, options: { pinned: true } });
++		if (!pane?.input) {
++			model.dispose();
++			return;
++		}
++		this.sessions.set(pane.input, { session });
++		if (pane.input === this.editors.activeEditor) {
++			this.attach();
++		}
++	}
++}
++
++registerWorkbenchContribution2(Reviews.id, Reviews, { lazy: true });
++const reviews = () => getWorkbenchContribution<Reviews>(Reviews.id);
++
++registerAction2(class extends Action2 {
++	constructor() {
++		super({
++			id: 'workbench.action.reviewMap.open', category, title: localize2('open', "Open Comparison"), f1: true,
++			precondition: outsideCanvas
++		});
++	}
++	run(): Promise<void> {
++		return reviews().open();
++	}
++});
++
++const weight = KeybindingWeight.WorkbenchContrib + 5;
++const mod = KeyMod.CtrlCmd | KeyMod.Alt;
++// Never take Ctrl+Alt+Space from suggestions or the terminal.
++const outsideSuggestionsAndTerminal = ContextKeyExpr.and(SuggestContext.Visible.negate(), TerminalContextKeys.notFocus, TerminalContextKeys.suggestWidgetVisible.negate());
++const toggle = [
++	{ weight, primary: mod | KeyCode.Space, mac: { primary: 0 }, when: outsideSuggestionsAndTerminal },
++	{ weight, mac: { primary: KeyMod.WinCtrl | KeyMod.CtrlCmd | KeyCode.KeyM } }
++];
++const reviewKey = (primary: number) => ({
++	weight, primary,
++	when: ContextKeyExpr.and(outsideSuggestionsAndTerminal, CONTEXT_FIND_WIDGET_FOCUSED.negate(),
++		ContextKeyExpr.or(CONTEXT_FIND_WIDGET_NOT_VISIBLE, EditorContextKeys.focus.negate()))
++});
++
++for (const action of [
++	{ id: 'toggle', title: localize2('toggle', "Toggle Map"), keybinding: toggle, run: (view: ReviewView) => view.toggle() },
++	{ id: 'fit', title: localize2('fit', "Show All Files"), keybinding: reviewKey(KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.Digit1), map: true, run: (view: ReviewView) => view.fit() },
++	{ id: 'next', title: localize2('next', "Next Unreviewed File"), keybinding: reviewKey(KeyMod.Alt | KeyCode.BracketRight), run: (view: ReviewView) => view.next(1) },
++	{ id: 'previous', title: localize2('previous', "Previous Unreviewed File"), keybinding: reviewKey(KeyMod.Alt | KeyCode.BracketLeft), run: (view: ReviewView) => view.next(-1) },
++	{ id: 'mark', title: localize2('mark', "Toggle Reviewed"), keybinding: reviewKey(mod | KeyCode.KeyR), run: (view: ReviewView) => view.mark() },
++	{ id: 'load', title: localize2('load', "Load Coverage Report"), run: (view: ReviewView) => view.loadCoverage() },
++	{ id: 'find', title: localize2('find', "Find Changed Symbol"), run: (view: ReviewView) => view.pickSymbol() },
++	{ id: 'file', title: localize2('file', "Go to Changed File"), run: (view: ReviewView) => view.pickFile() }
++]) {
++	registerAction2(class extends Action2 {
++		constructor() {
++			super({
++				id: 'workbench.action.reviewMap.' + action.id, category, title: action.title, f1: true,
++				precondition: ContextKeyExpr.and(active, outsideCanvas, action.map ? visible : undefined),
++				keybinding: action.keybinding
++			});
++		}
++		run(): void | Promise<void> {
++			const view = reviews().view.value;
++			if (view) {
++				return action.run(view);
++			}
++		}
++	});
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/browser/review.css b/src/vs/workbench/contrib/reviewMap/browser/review.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7ae82ba92d16426d9d314b9d556fb85ebb59236
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/browser/review.css
+@@ -0,0 +1,155 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++.has-review-bar {
++	position: relative;
++	container-type: inline-size;
++}
++
++.review-bar {
++	position: absolute;
++	inset: -40px 0 auto;
++	height: 39px;
++	display: flex;
++	align-items: center;
++	gap: 4px;
++	padding: 0 8px;
++	white-space: nowrap;
++	overflow-x: auto;
++	scrollbar-width: none;
++	border-bottom: 1px solid var(--vscode-panel-border);
++	color: var(--vscode-foreground);
++	background: var(--vscode-editor-background);
++}
++
++.review-bar .monaco-button.monaco-text-button {
++	border-color: transparent;
++	padding: 4px 8px;
++	gap: 5px;
++	width: auto;
++	flex-shrink: 0;
++	font-size: 13px;
++	color: var(--vscode-foreground);
++}
++
++.review-bar .monaco-button:hover {
++	background-color: var(--vscode-toolbar-hoverBackground);
++}
++
++.review-bar .monaco-button.checked {
++	background-color: var(--vscode-inputOption-activeBackground);
++	border-color: var(--vscode-inputOption-activeBorder);
++	color: var(--vscode-inputOption-activeForeground);
++}
++
++.review-bar .monaco-button.review-count {
++	font-weight: var(--vscode-fontWeight-semiBold);
++	font-size: 16px;
++}
++
++.review-bar .review-symbol {
++	font-family: var(--monaco-monospace-font);
++	max-width: 28cqw;
++	overflow: hidden;
++	justify-content: flex-start;
++}
++
++.review-space {
++	flex: 1;
++}
++
++.review-left,
++.review-legend {
++	color: var(--vscode-descriptionForeground);
++	font-size: 12px;
++	font-variant-numeric: tabular-nums;
++	padding: 0 4px;
++}
++
++.review-legend {
++	display: flex;
++	gap: 12px;
++}
++
++.review-legend span::before {
++	content: '';
++	display: inline-block;
++	background: var(--review-ink);
++	width: 8px;
++	height: 8px;
++	border-radius: 2px;
++	margin-right: 4px;
++}
++
++.review-bar [hidden],
++.review-map [hidden] {
++	display: none;
++}
++
++@container (max-width: 900px) {
++	.review-legend {
++		display: none;
++	}
++}
++
++.review-map {
++	position: absolute;
++	inset: 0;
++	z-index: 30;
++	overflow: clip;
++	touch-action: none;
++	background: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background));
++}
++
++.review-map canvas {
++	display: block;
++	width: 100%;
++	height: 100%;
++	cursor: grab;
++	outline-offset: -2px;
++}
++
++.review-tip {
++	position: absolute;
++	z-index: 1;
++	max-width: calc(100% - 24px);
++	overflow: hidden;
++	text-overflow: ellipsis;
++	white-space: pre;
++	pointer-events: none;
++	padding: 6px 8px;
++	border-radius: var(--vscode-cornerRadius-small);
++	font-size: 12px;
++	background: var(--vscode-editorHoverWidget-background);
++	color: var(--vscode-editorHoverWidget-foreground);
++	border: 1px solid var(--vscode-editorHoverWidget-border);
++	box-shadow: var(--vscode-shadow-md);
++}
++
++:is(.review-line, .review-gutter).add { --review-ink: var(--vscode-charts-green); }
++:is(.review-line, .review-gutter).remove { --review-ink: var(--vscode-charts-red); }
++:is(.review-line, .review-gutter, .review-legend span).hit { --review-ink: var(--vscode-charts-blue); }
++:is(.review-line, .review-gutter, .review-legend span).miss { --review-ink: var(--vscode-charts-orange); }
++:is(.review-line, .review-gutter, .review-legend span).unknown { --review-ink: var(--vscode-descriptionForeground); }
++
++.review-line {
++	background: color-mix(in srgb, var(--review-ink) 17%, transparent);
++}
++
++.review-gutter {
++	box-shadow: inset 3px 0 var(--review-ink);
++}
++
++.review-testing .monaco-diff-editor :is(.line-insert, .char-insert) {
++	background-color: transparent;
++}
++
++.review-testing .monaco-diff-editor .review-line.miss {
++	background: color-mix(in srgb, var(--review-ink) 24%, transparent);
++}
++
++.review-testing .monaco-diff-editor .review-line.unknown {
++	background: color-mix(in srgb, var(--review-ink) 6%, transparent);
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab09e472cc
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
+@@ -0,0 +1,476 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { $, addDisposableListener, append, EventType, getWindow } from '../../../../base/browser/dom.js';
++import { Disposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { localize } from '../../../../nls.js';
++import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
++import { IThemeService } from '../../../../platform/theme/common/themeService.js';
++import { Area, layout, Rect, Tile } from '../common/layout.js';
++import { Coverage, nameOf, ReviewFile, reviewTarget } from '../common/review.js';
++
++export interface MapState {
++	readonly files: ReviewFile[];
++	readonly reviewed: Set<string>;
++	readonly symbol?: string;
++	readonly coverage?: Coverage;
++	readonly current?: ReviewFile;
++}
++
++function contains(rect: Rect, x: number, y: number): boolean {
++	return x >= rect.x && y >= rect.y && x <= rect.x + rect.width && y <= rect.y + rect.height;
++}
++
++function box(ctx: CanvasRenderingContext2D, rect: Rect, radius: number): void {
++	ctx.beginPath();
++	ctx.roundRect(rect.x, rect.y, rect.width, rect.height, radius);
++}
++
++interface Camera { x: number; y: number; scale: number }
++
++const home: Camera = { x: 0, y: 0, scale: 1 };
++
++/** The complete overview uses two bitmap surfaces, regardless of file count.
++ * The atlas stores the patch strokes. Panning and filtering only composite tiles.
++ */
++export class ReviewMap extends Disposable {
++	readonly element = $('.review-map');
++	private readonly canvas = append(this.element, $<HTMLCanvasElement>('canvas', { tabIndex: 0, role: 'img', 'aria-label': localize('map', "Changed files by folder") }));
++	private readonly tip = append(this.element, $('.review-tip'));
++	private readonly atlas = this.canvas.ownerDocument.createElement('canvas');
++	private readonly win = getWindow(this.canvas);
++	private readonly ctx = this.canvas.getContext('2d')!;
++	private camera = home;
++	private areas: Area[] = [];
++	private hover?: Tile;
++	private opening?: Tile;
++	private drag?: { x: number; y: number; start: Camera; moved: boolean };
++	private ratio = 1;
++	private frame = 0;
++	private tween?: { start: number; from: Camera; to: Camera; duration: number; entering: boolean; resolve: () => void };
++	private colors = this.palette();
++
++	constructor(
++		private readonly state: MapState,
++		private readonly open: (file: ReviewFile) => void,
++		exit: () => void,
++		@IThemeService private readonly themeService: IThemeService,
++		@IAccessibilityService private readonly accessibility: IAccessibilityService
++	) {
++		super();
++		this.tip.hidden = true;
++		this._register(addDisposableListener(this.canvas, EventType.KEY_DOWN, e => {
++			if (e.key === 'Escape') {
++				e.stopPropagation();
++				exit();
++			}
++		}));
++		const observer = new this.win.ResizeObserver(() => this.resize());
++		observer.observe(this.canvas);
++		this._register(toDisposable(() => {
++			observer.disconnect();
++			this.win.cancelAnimationFrame(this.frame);
++			this.stop();
++			this.element.remove();
++		}));
++		this._register(themeService.onDidColorThemeChange(() => {
++			this.colors = this.palette();
++			this.refresh();
++		}));
++		this._register(addDisposableListener(this.canvas, EventType.POINTER_DOWN, e => {
++			if (e.button !== 0) {
++				return;
++			}
++			this.stop();
++			this.canvas.setPointerCapture(e.pointerId);
++			this.drag = { x: e.offsetX, y: e.offsetY, start: this.camera, moved: false };
++		}));
++		this._register(addDisposableListener(this.canvas, EventType.POINTER_MOVE, e => {
++			if (this.drag) {
++				const { x, y, start } = this.drag;
++				if (Math.hypot(e.offsetX - x, e.offsetY - y) > 4 || this.drag.moved) {
++					this.drag.moved = true;
++					this.camera = { ...start, x: start.x + e.offsetX - x, y: start.y + e.offsetY - y };
++					this.point();
++					this.draw();
++				}
++			} else {
++				this.point(this.hit(e.offsetX, e.offsetY));
++			}
++		}));
++		this._register(addDisposableListener(this.canvas, EventType.POINTER_UP, e => {
++			const click = this.drag && !this.drag.moved;
++			this.drag = undefined;
++			if (click) {
++				const tile = this.hit(e.offsetX, e.offsetY);
++				if (tile) {
++					this.open(tile.file);
++				} else {
++					this.fit();
++				}
++			}
++		}));
++		this._register(addDisposableListener(this.canvas, 'pointercancel', () => this.drag = undefined));
++		this._register(addDisposableListener(this.canvas, EventType.POINTER_LEAVE, () => this.point()));
++		this._register(addDisposableListener(this.canvas, EventType.WHEEL, e => {
++			e.preventDefault();
++			e.stopPropagation();
++			this.stop();
++			this.point();
++			const { x, y, scale } = this.camera;
++			if (e.ctrlKey || e.metaKey || !e.deltaX && scale === 1) {
++				const tile = this.hit(e.offsetX, e.offsetY);
++				const next = Math.max(1, Math.min(20, scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.004))));
++				this.camera = next === 1 ? home : { scale: next, x: e.offsetX - (e.offsetX - x) * next / scale, y: e.offsetY - (e.offsetY - y) * next / scale };
++				if (tile && next > scale && (tile.width * next > this.canvas.clientWidth * 0.55 || next >= 20)) {
++					this.open(tile.file);
++				}
++			} else {
++				this.camera = { scale, x: x - e.deltaX, y: y - e.deltaY };
++			}
++			this.draw();
++		}, { passive: false }));
++	}
++
++	private palette() {
++		const theme = this.themeService.getColorTheme();
++		const color = (id: string) => theme.getColor(id)?.toString() ?? theme.getColor('foreground')!.toString();
++		return {
++			foreground: color('foreground'), muted: color('descriptionForeground'), background: color('editor.background'),
++			add: color('charts.green'), remove: color('charts.red'), hit: color('charts.blue'), miss: color('charts.orange'), focus: color('focusBorder')
++		};
++	}
++
++	private resize(): void {
++		// Breadcrumbs can resize the pane while the native diff is resolving.
++		// Keep the last zoom frame in place until that editor takes over.
++		if (this.opening) {
++			return;
++		}
++		const width = this.canvas.clientWidth;
++		const height = this.canvas.clientHeight;
++		if (!width || !height) {
++			return;
++		}
++		this.ratio = Math.min(2, this.win.devicePixelRatio);
++		if (this.canvas.width === Math.round(width * this.ratio) && this.canvas.height === Math.round(height * this.ratio) && this.areas.length) {
++			return;
++		}
++		this.canvas.width = this.atlas.width = Math.round(width * this.ratio);
++		this.canvas.height = this.atlas.height = Math.round(height * this.ratio);
++		this.areas = layout(this.state.files, width, height);
++		this.camera = home;
++		this.refresh();
++	}
++
++	show(entering: boolean): void {
++		this.element.hidden = false;
++		this.resize();
++		this.canvas.focus();
++		if (entering && !this.accessibility.isMotionReduced()) {
++			this.element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 155, easing: 'ease-out' });
++		}
++		this.point();
++		this.camera = home;
++		void this.move(home, entering ? 570 : 0, entering);
++	}
++
++	fit(): void {
++		this.opening = undefined;
++		this.point();
++		this.resize();
++		void this.move(home, 300);
++	}
++
++	async zoom(file: ReviewFile): Promise<void> {
++		const tile = this.areas.flatMap(a => a.tiles).find(t => t.file === file);
++		if (!tile) {
++			return;
++		}
++		this.point();
++		this.opening = tile;
++		const width = this.canvas.clientWidth;
++		const height = this.canvas.clientHeight;
++		const scale = Math.max(width / tile.width, height / tile.height);
++		await this.move({ scale, x: width / 2 - (tile.x + tile.width / 2) * scale, y: height / 2 - (tile.y + tile.height / 2) * scale }, 390);
++	}
++
++	private stop(): void {
++		this.tween?.resolve();
++		this.tween = undefined;
++	}
++
++	private move(to: Camera, duration: number, entering = false): Promise<void> {
++		this.stop();
++		if (!duration || this.accessibility.isMotionReduced()) {
++			this.camera = to;
++			this.draw();
++			return Promise.resolve();
++		}
++		return new Promise(resolve => {
++			this.tween = { start: this.win.performance.now(), from: this.camera, to, duration, entering, resolve };
++			this.draw();
++		});
++	}
++
++	private hit(x: number, y: number): Tile | undefined {
++		const worldX = (x - this.camera.x) / this.camera.scale;
++		const worldY = (y - this.camera.y) / this.camera.scale;
++		return this.areas.find(area => contains(area, worldX, worldY))?.tiles.find(tile => contains(tile, worldX, worldY));
++	}
++
++	private point(tile?: Tile): void {
++		if (tile === this.hover) {
++			return;
++		}
++		this.hover = tile;
++		this.canvas.style.cursor = tile ? 'zoom-in' : 'grab';
++		this.tip.hidden = !tile;
++		if (tile) {
++			const { file } = tile;
++			const hits = this.state.coverage?.hits.get(file.path);
++			const misses = file.lines.filter(l => l.kind === '+' && hits?.get(l.line) === 0).length;
++			this.tip.textContent = nameOf(file) + '    +' + file.added + '  −' + file.removed + (misses ? localize('missed', "    {0} missed", misses) : '');
++			const left = this.camera.x + (tile.x + tile.width / 2) * this.camera.scale;
++			const top = this.camera.y + tile.y * this.camera.scale;
++			this.tip.style.left = Math.max(4, Math.min(this.canvas.clientWidth - this.tip.offsetWidth - 4, left - this.tip.offsetWidth / 2)) + 'px';
++			this.tip.style.top = Math.max(4, top - this.tip.offsetHeight - 5) + 'px';
++		}
++		this.draw();
++	}
++
++	refresh(): void {
++		const ctx = this.atlas.getContext('2d')!;
++		ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
++		ctx.clearRect(0, 0, this.atlas.width, this.atlas.height);
++		for (const area of this.areas) {
++			for (const tile of area.tiles) {
++				this.miniature(ctx, tile);
++			}
++		}
++		this.draw();
++	}
++
++	private miniature(ctx: CanvasRenderingContext2D, tile: Tile): void {
++		const { x, y, width, height, file } = tile;
++		const { coverage } = this.state;
++		const hits = coverage?.hits.get(file.path);
++		const colors = this.colors;
++		ctx.save();
++		box(ctx, tile, 3);
++		ctx.clip();
++		ctx.fillStyle = colors.background;
++		ctx.fillRect(x, y, width, height);
++		const pad = Math.min(5, width / 9, height / 8);
++		const title = width > 118 && height > 76 ? 18 : 0;
++		if (title) {
++			ctx.fillStyle = colors.foreground;
++			ctx.font = '11px system-ui';
++			ctx.fillText(nameOf(file).split('/').pop()!, x + pad, y + 14, width - 2 * pad);
++		}
++
++		// Keep the old and new sides separate even at subpixel densities.
++		// Within each vertical bin retain the longest changed line of each ink.
++		let ran = false;
++		const split = file.added && file.removed && !coverage;
++		const sides = split ? ['-', '+'] : [''];
++		const body = (width - pad * (1 + sides.length)) / sides.length;
++		const available = height - title - 2 * pad;
++		for (const [side, kind] of sides.entries()) {
++			const lines = kind ? file.lines.filter(l => l.kind === kind || l.kind === ' ') : file.lines;
++			const rows = Math.max(1, Math.min(lines.length, Math.floor(available / 3.6)));
++			const pitch = available / rows;
++			const left = x + pad + side * (body + pad);
++			for (let i = 0; i < rows; i++) {
++				const strokes = new Map<string, string>();
++				for (let j = Math.floor(i * lines.length / rows); j < Math.floor((i + 1) * lines.length / rows); j++) {
++					const line = lines[j];
++					if (line.kind === ' ') {
++						continue;
++					}
++					const count = line.kind === '+' ? hits?.get(line.line) : undefined;
++					ran ||= !!count;
++					const ink = coverage ? count === undefined ? colors.muted : count ? colors.hit : colors.miss : line.kind === '+' ? colors.add : colors.remove;
++					if (!strokes.has(ink) || strokes.get(ink)!.length < line.text.length) {
++						strokes.set(ink, line.text);
++					}
++				}
++				if (strokes.size > 1) {
++					strokes.delete(colors.muted);
++				}
++				let top = y + title + pad + i * pitch;
++				const step = pitch / strokes.size;
++				for (const [ink, text] of strokes) {
++					const indent = Math.min(body * 0.25, (text.length - text.trimStart().length) * body / 48);
++					const length = Math.min(body - indent, body * (0.18 + text.trim().length / 105));
++					const thickness = Math.min(4, step * 0.56);
++					ctx.fillStyle = ink;
++					ctx.globalAlpha = ink === colors.muted ? 0.08 : 0.16;
++					ctx.fillRect(left - pad / 2, top, body + pad, step);
++					ctx.globalAlpha = ink === colors.muted ? 0.42 : coverage ? 0.98 : 0.78;
++					ctx.fillRect(left + indent, Math.round(top + (step - thickness) / 2), length, Math.max(1, Math.round(thickness)));
++					top += step;
++				}
++			}
++		}
++		if (ran) {
++			ctx.globalAlpha = 1;
++			ctx.strokeStyle = colors.hit;
++			ctx.lineWidth = 4;
++			box(ctx, tile, 3);
++			ctx.stroke();
++		}
++		if (!file.lines.length) {
++			ctx.fillStyle = colors.muted;
++			ctx.font = '12px system-ui';
++			ctx.fillText(file.binary ? '01' : '↗', x + pad, y + title + height / 2);
++		}
++		ctx.restore();
++	}
++
++	draw(): void {
++		if (!this.frame && !this._store.isDisposed) {
++			this.frame = this.win.requestAnimationFrame(now => {
++				this.frame = 0;
++				this.paint(now);
++			});
++		}
++	}
++
++	// At reading distance replace the enlarged bitmap with actual hunk text.
++	// Only the selected tile needs text shaping during the handoff.
++	private detail(ctx: CanvasRenderingContext2D, tile: Tile, scale: number): void {
++		const width = tile.width * scale;
++		const height = tile.height * scale;
++		const { file } = tile;
++		const { coverage, symbol } = this.state;
++		const hits = coverage?.hits.get(file.path);
++		const target = reviewTarget(file, symbol, coverage);
++		const index = target ? file.lines.indexOf(target) : 0;
++		const top = Math.max(0, Math.min(this.canvas.clientHeight, height) / 2 - 42);
++		const first = Math.max(0, index - Math.floor(top / 20));
++		const left = Math.max(0, (width - this.canvas.clientWidth) / 2);
++		const offset = Math.max(0, (height - this.canvas.clientHeight) / 2);
++		ctx.save();
++		ctx.translate(tile.x, tile.y);
++		ctx.scale(1 / scale, 1 / scale);
++		ctx.beginPath();
++		ctx.rect(0, 0, width, height);
++		ctx.clip();
++		ctx.globalAlpha = 1;
++		ctx.fillStyle = this.colors.background;
++		ctx.fillRect(0, 0, width, height);
++		ctx.font = '600 14px system-ui';
++		ctx.fillStyle = this.colors.foreground;
++		ctx.fillText(nameOf(file).split('/').pop()!, left + 18, offset + 24);
++		ctx.font = '14px monospace';
++		for (let i = first; i < file.lines.length; i++) {
++			const y = offset + 38 + (i - first) * 20;
++			if (y > height || y > offset + this.canvas.clientHeight) {
++				break;
++			}
++			const line = file.lines[i];
++			if (line.kind !== ' ') {
++				const count = line.kind === '+' ? hits?.get(line.line) : undefined;
++				ctx.fillStyle = coverage ? count === undefined ? this.colors.muted : count ? this.colors.hit : this.colors.miss : line.kind === '+' ? this.colors.add : this.colors.remove;
++				ctx.globalAlpha = coverage && count === undefined ? 0.06 : 0.24;
++				ctx.fillRect(0, y, width, 20);
++				ctx.globalAlpha = 1;
++			}
++			ctx.fillStyle = this.colors.muted;
++			ctx.fillText(String(line.line).padStart(4) + ' ' + line.kind, left + 8, y + 15);
++			ctx.fillStyle = this.colors.foreground;
++			ctx.fillText(line.text.replace(/\t/g, '    '), left + 76, y + 15);
++		}
++		ctx.restore();
++	}
++
++	private paint(now: number): void {
++		const ctx = this.ctx;
++		const tween = this.tween;
++		let arrival = 1;
++		if (tween) {
++			const t = Math.min(1, Math.max(0, (now - tween.start) / tween.duration));
++			const { from, to } = tween;
++			// Interpolate distance logarithmically so the first frame stays near the map.
++			const ratio = to.scale / from.scale;
++			const ease = ratio === 1 ? 1 - (1 - t) ** 3 : (ratio ** (t * t * (3 - 2 * t)) - 1) / (ratio - 1);
++			this.camera = { x: from.x + (to.x - from.x) * ease, y: from.y + (to.y - from.y) * ease, scale: from.scale + (to.scale - from.scale) * ease };
++			if (tween.entering) {
++				arrival = t;
++			}
++			if (t === 1) {
++				this.stop();
++			} else {
++				this.draw();
++			}
++		}
++		const { scale, x, y } = this.camera;
++		const { foreground, background, focus } = this.colors;
++		const { symbol, reviewed, current } = this.state;
++		const d = this.ratio;
++		const width = this.canvas.width / d;
++		const height = this.canvas.height / d;
++		ctx.setTransform(d, 0, 0, d, 0, 0);
++		ctx.clearRect(0, 0, width, height);
++		ctx.translate(x, y);
++		ctx.scale(scale, scale);
++		ctx.imageSmoothingEnabled = scale < 2;
++		for (const area of this.areas) {
++			const fade = Math.min(1, arrival * 2);
++			ctx.globalAlpha = fade * 0.88;
++			ctx.fillStyle = background;
++			box(ctx, area, 7);
++			ctx.fill();
++			ctx.fillStyle = foreground;
++			ctx.globalAlpha = fade * 0.085;
++			ctx.fill();
++			ctx.globalAlpha = fade;
++			if (area.width > 38 && area.header > 12) {
++				ctx.font = '600 ' + Math.min(area.width < 125 ? 14 : 17, area.header * 0.55) + 'px -apple-system, system-ui, sans-serif';
++				const count = String(symbol ? area.tiles.filter(t => t.file.symbols.has(symbol)).length : area.tiles.length);
++				const room = Math.max(16, area.width - ctx.measureText(String(area.tiles.length)).width - 30);
++				let name = area.name;
++				while (name.includes('/') && ctx.measureText(name).width > room) {
++					name = name.slice(name.indexOf('/') + 1);
++				}
++				ctx.fillText(name, area.x + 10, area.y + area.header * 0.72, room);
++				ctx.globalAlpha = fade * 0.65;
++				ctx.fillText(count, area.x + area.width - ctx.measureText(count).width - 10, area.y + area.header * 0.72);
++			}
++		}
++		for (const area of this.areas) {
++			for (const tile of area.tiles) {
++				const { file } = tile;
++				const active = tile === this.hover || file === current;
++				const matches = !symbol || file.symbols.has(symbol);
++				const opacity = tile === this.hover ? 1 : !matches ? 0.1 : reviewed.has(nameOf(file)) ? 0.23 : 1;
++				const delay = 0.16 * tile.y / height;
++				const progress = Math.max(0, Math.min(1, (arrival - delay) / 0.84));
++				const remaining = (1 - progress) ** 2 * (1 + 1.5 * progress);
++				const w = tile.width + (width * 0.23 - tile.width) * remaining;
++				const h = tile.height + (height * 0.022 - tile.height) * remaining;
++				const left = tile.x + (width * 0.09 - tile.x) * remaining;
++				const top = tile.y + (height * file.patchLine / this.state.files[this.state.files.length - 1].patchLine - tile.y) * remaining;
++				if (left * scale + x > width || top * scale + y > height || (left + w) * scale + x < 0 || (top + h) * scale + y < 0) {
++					continue;
++				}
++				ctx.globalAlpha = opacity * Math.min(1, progress * 5);
++				ctx.drawImage(this.atlas, tile.x * d, tile.y * d, tile.width * d, tile.height * d, left, top, w, h);
++				if (tile === this.opening && w * scale > 180 && h * scale > 100) {
++					this.detail(ctx, tile, scale);
++				}
++				if (active && arrival === 1) {
++					ctx.globalAlpha = 1;
++					ctx.strokeStyle = focus;
++					ctx.lineWidth = 2 / scale;
++					box(ctx, tile, 3);
++					ctx.stroke();
++				}
++			}
++		}
++		ctx.globalAlpha = 1;
++	}
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904ff8f8941b
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
+@@ -0,0 +1,390 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { $, append } from '../../../../base/browser/dom.js';
++import { Button } from '../../../../base/browser/ui/button/button.js';
++import { Disposable, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { Schemas } from '../../../../base/common/network.js';
++import { URI } from '../../../../base/common/uri.js';
++import { generateUuid } from '../../../../base/common/uuid.js';
++import { getCodeEditor, isDiffEditor } from '../../../../editor/browser/editorBrowser.js';
++import { Range } from '../../../../editor/common/core/range.js';
++import { ILanguageService } from '../../../../editor/common/languages/language.js';
++import { IModelDeltaDecoration } from '../../../../editor/common/model.js';
++import { IModelService } from '../../../../editor/common/services/model.js';
++import { localize } from '../../../../nls.js';
++import { ICommandService } from '../../../../platform/commands/common/commands.js';
++import { IContextKey } from '../../../../platform/contextkey/common/contextkey.js';
++import { IFileDialogService } from '../../../../platform/dialogs/common/dialogs.js';
++import { IFileService } from '../../../../platform/files/common/files.js';
++import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
++import { INotificationService } from '../../../../platform/notification/common/notification.js';
++import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
++import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
++import { EditorGroupView } from '../../../browser/parts/editor/editorGroupView.js';
++import { EditorInput } from '../../../common/editor/editorInput.js';
++import { IEditorService } from '../../../services/editor/common/editorService.js';
++import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
++import { Comparison, Coverage, nameOf, nextUnreviewed, readCoverage, ReviewFile, reviewTarget } from '../common/review.js';
++import { ReviewMap } from './reviewMap.js';
++
++export interface ReviewSession {
++	readonly comparison: Comparison;
++	readonly key: string;
++	readonly label: string;
++	readonly resource: URI;
++	readonly files: ReviewFile[];
++	readonly symbols: [string, number][];
++	readonly reviewed: Set<string>;
++	current?: ReviewFile;
++	symbol?: string;
++	report?: Coverage;
++	coverage?: Coverage;
++}
++
++interface Snapshot { text: string; working?: URI }
++
++export class ReviewView extends Disposable {
++	private readonly map = this._register(new MutableDisposable<ReviewMap>());
++	private readonly bar = $('.review-bar');
++	private readonly mapButton: Button;
++	private readonly count: Button;
++	private readonly symbolButton: Button;
++	private readonly coverageButton: Button;
++	private readonly markButton: Button;
++	private readonly legend: HTMLElement;
++	private readonly left: HTMLElement;
++	private readonly editor = getCodeEditor(this.group.activeEditorPane?.getControl());
++	private readonly decorations = this.editor?.createDecorationsCollection();
++	private readonly container = this.group.editorPaneContainer;
++	private opening = false;
++	private changed = false;
++	private decorated: Coverage | null | undefined = null;
++
++	constructor(
++		private readonly group: EditorGroupView,
++		private readonly session: ReviewSession,
++		private readonly file: ReviewFile | undefined,
++		testedText: string | undefined,
++		private readonly mapped: IContextKey<boolean>,
++		private readonly bind: (editor: EditorInput, file: ReviewFile, text: string) => void,
++		@IInstantiationService private readonly instantiation: IInstantiationService,
++		@IEditorService private readonly editors: IEditorService,
++		@IModelService private readonly models: IModelService,
++		@ILanguageService private readonly languages: ILanguageService,
++		@ICommandService private readonly commands: ICommandService,
++		@IQuickInputService private readonly quick: IQuickInputService,
++		@IFileDialogService private readonly dialogs: IFileDialogService,
++		@IFileService private readonly fileService: IFileService,
++		@IStorageService private readonly storage: IStorageService,
++		@INotificationService private readonly notifications: INotificationService,
++		@IWorkingCopyService private readonly copies: IWorkingCopyService
++	) {
++		super();
++		this.container.classList.add('has-review-bar');
++		group.setContentVerticalInsets(40, 0);
++		this.container.appendChild(this.bar);
++		this._register(toDisposable(() => {
++			this.bar.remove();
++			this.container.classList.remove('has-review-bar', 'review-testing');
++			this.group.setContentVerticalInsets(0, 0);
++			this.decorations?.clear();
++			if (file) {
++				void this.commands.executeCommand('_git.reviewComments');
++			}
++		}));
++
++		this.mapButton = this.button(localize('map', "Toggle Map"), () => this.toggle());
++		this.count = this.button(localize('goTo', "Go to Changed File"), () => this.pickFile());
++		this.count.element.classList.add('review-count');
++		this.symbolButton = this.button(localize('symbol', "Highlight Added Symbol"), () => this.filter(this.session.symbol ? undefined : session.symbols[0]?.[0]));
++		this.symbolButton.element.classList.add('review-symbol');
++		this.button(localize('find', "Find Changed Symbol"), () => this.pickSymbol()).label = '$(search)';
++		this.coverageButton = this.button(localize('coverage', "Toggle Test Coverage"), () => this.toggleCoverage());
++		this.legend = append(this.bar, $('.review-legend'));
++		append(this.legend, $('span.hit', {}, localize('ran', "Ran")));
++		append(this.legend, $('span.miss', {}, localize('miss', "Missed")));
++		append(this.legend, $('span.unknown', {}, localize('unknown', "No data")));
++		append(this.bar, $('.review-space'));
++		if (file && file.path && this.editor?.getModel()?.uri.scheme === Schemas.inMemory) {
++			this.button(localize('edit', "Edit a Copy"), () => this.open(file, true)).label = '$(edit)';
++		}
++		this.markButton = this.button(localize('mark', "Toggle Reviewed"), () => this.mark());
++		this.left = append(this.bar, $('.review-left', { 'aria-live': 'polite' }));
++		this.button(localize('previous', "Previous Unreviewed File"), () => this.next(-1)).label = '$(chevron-up)';
++		this.button(localize('next', "Next Unreviewed File"), () => this.next(1)).label = '$(chevron-down)';
++		if (file) {
++			session.current = file;
++			const control = group.activeEditorPane?.getControl();
++			if (isDiffEditor(control)) {
++				if (!file.before && control.renderSideBySide) {
++					control.updateOptions({ renderSideBySide: false });
++					this._register(toDisposable(() => control.updateOptions({ renderSideBySide: true })));
++				}
++				const model = (file.path ? control.getModifiedEditor() : control.getOriginalEditor()).getModel();
++				if (model) {
++					this.changed = !!file.path && model.getValue() !== testedText;
++					void this.commands.executeCommand('_git.reviewComments', model.uri, session.key + ':' + nameOf(file));
++				}
++			}
++		}
++		if (this.editor) {
++			// Clicking an identifier in the read-only patch focuses its additions.
++			// Preserve normal selection and multi-cursor gestures in editable diffs.
++			if (!file) {
++				this._register(this.editor.onMouseUp(e => {
++					const pos = e.target.position;
++					if (!pos || !e.event.leftButton || e.event.ctrlKey || e.event.altKey || e.event.shiftKey || e.event.metaKey || !this.editor?.getSelection()?.isEmpty()) {
++						return;
++					}
++					const word = this.editor.getModel()?.getWordAtPosition(pos)?.word;
++					if (word && session.files.some(f => f.symbols.has(word) && f.lines.some(l => l.patchLine === pos.lineNumber && l.kind === '+'))) {
++						this.filter(word);
++					}
++				}));
++			} else {
++				this._register(this.editor.onDidChangeModelContent(() => {
++					const changed = this.editor?.getModel()?.getValue() !== testedText;
++					if (changed !== this.changed) {
++						this.changed = changed;
++						this.decorated = null;
++						this.update();
++					}
++				}));
++			}
++		}
++		this.update();
++	}
++
++	private button(title: string, run: () => void | Promise<void>): Button {
++		const button = this._register(new Button(this.bar, { title, ariaLabel: title, supportIcons: true, small: true }));
++		this._register(button.onDidClick(() => {
++			Promise.resolve(run()).catch(error => this.notifications.error(error));
++		}));
++		return button;
++	}
++
++	private update(): void {
++		const { symbol, symbols, files, reviewed, coverage, current } = this.session;
++		const n = symbol ? files.filter(f => f.symbols.has(symbol)).length : files.length;
++		const map = !!this.map.value;
++		this.mapButton.label = map ? localize('back', "$(arrow-left) Back") : localize('view', "$(layout) Map");
++		this.count.label = n === 1 ? localize('single', "1 file") : localize('count', "{0} files", n);
++		this.symbolButton.element.hidden = !symbols.length;
++		this.symbolButton.label = symbol ? '$(symbol-method) ' + symbol + ' $(close)' : '$(symbol-method) ' + (symbols[0]?.[0] ?? '');
++		this.symbolButton.checked = !!symbol;
++		this.container.classList.toggle('review-testing', !!coverage && !this.changed);
++		this.coverageButton.checked = !!coverage;
++		this.coverageButton.label = this.changed && !map && coverage ? localize('edited', "$(warning) Edited") : localize('coverageLabel', "$(coverage) Coverage");
++		this.coverageButton.setTitle(this.session.report?.test || localize('toggleCoverage', "Toggle Test Coverage"));
++		this.legend.hidden = !coverage || this.changed && !map;
++		if (coverage) {
++			const totals = [0, 0, 0];
++			for (const file of this.file && !map ? [this.file] : files) {
++				if (symbol && (map || !this.file) && !file.symbols.has(symbol)) {
++					continue;
++				}
++				const hits = coverage.hits.get(file.path);
++				for (const line of file.lines) {
++					if (line.kind === '+') {
++						const count = hits?.get(line.line);
++						totals[count === undefined ? 2 : count ? 0 : 1]++;
++					}
++				}
++			}
++			this.legend.children[0].textContent = localize('hits', "{0} ran", totals[0]);
++			this.legend.children[1].textContent = localize('missedLines', "{0} missed", totals[1]);
++			this.legend.children[2].textContent = localize('noData', "{0} no data", totals[2]);
++		}
++		const selected = map ? current : this.file;
++		this.markButton.element.hidden = !selected;
++		this.markButton.checked = !!selected && reviewed.has(nameOf(selected));
++		this.markButton.label = this.markButton.checked ? localize('reviewed', "$(check) Reviewed") : localize('review', "$(circle-outline) Reviewed");
++		this.left.textContent = localize('left', "{0} left", files.length - reviewed.size);
++		this.map.value?.draw();
++		this.decorate();
++	}
++
++	private decorate(): void {
++		const { coverage, files } = this.session;
++		if (this.decorated === coverage) {
++			return;
++		}
++		this.decorated = coverage;
++		const decorations: IModelDeltaDecoration[] = [];
++		if (!this.changed) {
++			for (const file of this.file ? [this.file] : files) {
++				const hits = coverage?.hits.get(file.path);
++				for (const line of file.lines) {
++					if (line.kind === ' ' || this.file && (line.kind === '-' || !coverage)) {
++						continue;
++					}
++					const number = this.file ? line.line : line.patchLine;
++					const count = line.kind === '+' ? hits?.get(line.line) : undefined;
++					const color = !coverage ? line.kind === '+' ? 'add' : 'remove' : count === undefined ? 'unknown' : count ? 'hit' : 'miss';
++					decorations.push({
++						range: new Range(number, 1, number, 1),
++						options: { description: 'review-map-line', isWholeLine: true, className: 'review-line ' + color, linesDecorationsClassName: 'review-gutter ' + color }
++					});
++				}
++			}
++		}
++		this.decorations?.set(decorations);
++	}
++
++	toggle(): void {
++		if (this.map.value) {
++			this.map.clear();
++			this.mapped.reset();
++			this.editor?.focus();
++		} else {
++			const map = this.map.value = this.instantiation.createInstance(ReviewMap, this.session, file => void this.open(file), () => this.toggle());
++			this.container.appendChild(map.element);
++			this.mapped.set(true);
++			map.show(true);
++		}
++		this.update();
++	}
++
++	fit(): void {
++		this.map.value?.fit();
++	}
++
++	private filter(symbol: string | undefined): void {
++		this.session.symbol = symbol;
++		if (symbol && !this.map.value) {
++			this.toggle();
++		} else {
++			this.update();
++		}
++	}
++
++	async pickSymbol(): Promise<void> {
++		const selection = await this.quick.pick(this.session.symbols.map(([label, count]) => ({ label, description: localize('files', "{0} files", count) })), {
++			placeHolder: localize('search', "Find an identifier on added lines")
++		});
++		if (selection && !this._store.isDisposed) {
++			this.filter(selection.label);
++		}
++	}
++
++	async pickFile(): Promise<void> {
++		const { symbol, files, reviewed, coverage } = this.session;
++		const selection = await this.quick.pick(files.filter(f => !symbol || f.symbols.has(symbol)).map(file => {
++			const missed = file.lines.filter(l => l.kind === '+' && coverage?.hits.get(file.path)?.get(l.line) === 0).length;
++			return {
++				file, label: nameOf(file), description: (reviewed.has(nameOf(file)) ? '$(check) ' : '') + '+' + file.added + ' −' + file.removed + (missed ? localize('misses', "   {0} missed", missed) : '')
++			};
++		}), { placeHolder: localize('pick', "Go to Changed File") });
++		if (selection && !this._store.isDisposed) {
++			await this.open(selection.file);
++		}
++	}
++
++	mark(): void {
++		const { reviewed, key } = this.session;
++		const file = this.map.value ? this.session.current : this.file;
++		if (file) {
++			const path = nameOf(file);
++			if (!reviewed.delete(path)) {
++				reviewed.add(path);
++			}
++			this.storage.store(key, [...reviewed], StorageScope.WORKSPACE, StorageTarget.MACHINE);
++			this.update();
++		}
++	}
++
++	async next(direction: 1 | -1): Promise<void> {
++		const { files, reviewed, current, symbol } = this.session;
++		const file = nextUnreviewed(files, reviewed, current, direction, symbol);
++		if (file) {
++			await this.open(file);
++		}
++	}
++
++	private async toggleCoverage(): Promise<void> {
++		if (!this.session.report) {
++			return this.loadCoverage();
++		}
++		this.session.coverage = this.session.coverage ? undefined : this.session.report;
++		this.map.value?.refresh();
++		this.update();
++	}
++
++	async loadCoverage(): Promise<void> {
++		const result = await this.dialogs.showOpenDialog({ canSelectMany: false, canSelectFiles: true, canSelectFolders: false,
++			title: localize('lcov', "Open LCOV Report"), filters: [{ name: 'LCOV', extensions: ['info', 'lcov'] }] });
++		if (!result?.length) {
++			return;
++		}
++		const report = (await this.fileService.readFile(result[0])).value.toString();
++		const { head, root } = this.session.comparison;
++		const coverage = readCoverage(report, head, this.session.files, root);
++		if (!coverage) {
++			this.notifications.warn(localize('mismatch', "Choose LCOV for one test with matching source paths and a # commit: {0} header.", head));
++			return;
++		}
++		if (!this._store.isDisposed) {
++			this.session.report = this.session.coverage = coverage;
++			this.map.value?.refresh();
++			this.update();
++		}
++	}
++
++	private async snapshot(sha: string, path: string): Promise<Snapshot> {
++		const { root, repo } = this.session.comparison;
++		const snapshot = path ? await this.commands.executeCommand<Snapshot>('_git.reviewSnapshot', root, repo, sha, path) : { text: '' };
++		if (!snapshot) {
++			throw new Error(localize('missing', "Unable to read {0} at {1}", path, sha));
++		}
++		return snapshot;
++	}
++
++	private async open(file: ReviewFile, copy = false): Promise<void> {
++		if (this.opening || this._store.isDisposed) {
++			return;
++		}
++		this.opening = true;
++		const { comparison, symbol, coverage } = this.session;
++		try {
++			if (file.binary) {
++				this.notifications.info(localize('binary', "Binary or submodule change in {0}", nameOf(file)));
++				this.session.current = file;
++				this.update();
++				return;
++			}
++			const map = this.map.value;
++			const [before, after] = await Promise.all([this.snapshot(comparison.base, file.before), this.snapshot(comparison.head, file.path), map?.zoom(file)]);
++			if (this._store.isDisposed || map !== this.map.value) {
++				return;
++			}
++			const make = (path: string, text: string) => {
++				const uri = URI.from({ scheme: Schemas.inMemory, authority: generateUuid(), path: '/' + (path || nameOf(file)) });
++				this.models.createModel(text, this.languages.createByFilepathOrFirstLine(uri), uri);
++				return uri;
++			};
++			const original = make(file.before, before.text);
++			const working = after.working && URI.revive(after.working);
++			const modified = copy ? { resource: undefined, contents: after.text, languageId: this.models.getModel(original)?.getLanguageId() }
++				: { resource: working && !this.copies.isDirty(working) ? working : make(file.path, after.text) };
++			const target = reviewTarget(file, symbol, coverage);
++			const line = Math.max(1, target?.line ?? 1);
++			const pane = await this.editors.openEditor({
++				original: { resource: original }, modified, label: nameOf(file).split('/').pop(),
++				options: { pinned: copy, selection: new Range(line, 1, line, 1) }
++			}, this.group);
++			if (pane?.input) {
++				this.bind(pane.input, file, after.text);
++			} else {
++				map?.fit();
++			}
++		} catch (error) {
++			this.map.value?.fit();
++			this.notifications.error(error);
++		} finally {
++			this.opening = false;
++		}
++	}
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/common/layout.ts b/src/vs/workbench/contrib/reviewMap/common/layout.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..390779eb873859f1d6233f34c5b3caff18c8893a
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/common/layout.ts
+@@ -0,0 +1,120 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { nameOf, ReviewFile } from './review.js';
++
++export interface Rect { x: number; y: number; width: number; height: number }
++export interface Tile extends Rect { file: ReviewFile }
++export interface Area extends Rect { name: string; tiles: Tile[]; header: number }
++
++interface Folder {
++	path: string;
++	files: ReviewFile[];
++}
++
++function folderOf(file: ReviewFile): string {
++	const path = nameOf(file);
++	return path.slice(0, path.lastIndexOf('/') + 1);
++}
++
++function commonPath(files: ReviewFile[]): string {
++	let prefix = folderOf(files[0]);
++	for (const file of files) {
++		const folder = folderOf(file);
++		while (!folder.startsWith(prefix)) {
++			prefix = prefix.slice(0, prefix.lastIndexOf('/', prefix.length - 2) + 1);
++		}
++	}
++	return prefix;
++}
++
++// Split the widest branch first. Small siblings stay together under their
++// actual parent, so the map never needs hundreds of one-file headings.
++function folders(files: ReviewFile[], limit: number): Folder[] {
++	const areas: Folder[] = [{ path: commonPath(files), files }];
++	const done = new Set<Folder>();
++	while (areas.length < limit) {
++		const area = areas.filter(f => !done.has(f)).sort((a, b) => b.files.length - a.files.length)[0];
++		if (!area || area.files.length < 4) {
++			break;
++		}
++		const groups = new Map<string, ReviewFile[]>();
++		for (const file of area.files) {
++			const suffix = folderOf(file).slice(area.path.length);
++			const key = area.path + suffix.slice(0, suffix.indexOf('/') + 1);
++			const list = groups.get(key) ?? [];
++			list.push(file);
++			groups.set(key, list);
++		}
++		const children = [...groups.entries()].filter(([key]) => key !== area.path).map(([, entries]) => entries).sort((a, b) => b.length - a.length);
++		const selected = children.filter(g => g.length >= Math.max(2, files.length / 80)).slice(0, limit - areas.length);
++		if (!selected.length) {
++			done.add(area);
++			continue;
++		}
++		const split = new Set(selected.flat());
++		const rest = area.files.filter(f => !split.has(f));
++		const replacements = selected.map(group => ({ path: commonPath(group), files: group }));
++		if (rest.length) {
++			const remainder = { path: area.path, files: rest };
++			replacements.push(remainder);
++			done.add(remainder);
++		}
++		areas.splice(areas.indexOf(area), 1, ...replacements);
++	}
++	return areas;
++}
++
++// Recursive bisection puts similar weights next to each other and avoids thin
++// strips even with a large generated file among many one-line edits.
++function partition<T>(items: T[], rect: Rect, weight: (item: T) => number, place: (item: T, rect: Rect) => void): void {
++	if (items.length === 1) {
++		place(items[0], rect);
++		return;
++	}
++	const total = items.reduce((sum, item) => sum + weight(item), 0);
++	let left = weight(items[0]);
++	let index = 1;
++	while (index < items.length - 1 && left + weight(items[index]) / 2 <= total / 2) {
++		left += weight(items[index++]);
++	}
++	const { x, y, width, height } = rect;
++	const horizontal = width >= height;
++	const w = horizontal ? width * left / total : width;
++	const h = horizontal ? height : height * left / total;
++	partition(items.slice(0, index), { x, y, width: w, height: h }, weight, place);
++	partition(items.slice(index), horizontal ? { x: x + w, y, width: width - w, height } : { x, y: y + h, width, height: height - h }, weight, place);
++}
++
++function inset({ x, y, width, height }: Rect, gap: number): Rect {
++	const padding = Math.min(width / 6, height / 6, gap);
++	return { x: x + padding, y: y + padding, width: width - padding * 2, height: height - padding * 2 };
++}
++
++function size(file: ReviewFile): number {
++	return 2 + Math.min(16, Math.sqrt(file.added + file.removed));
++}
++
++export function layout(files: ReviewFile[], width: number, height: number): Area[] {
++	if (!files.length || width <= 0 || height <= 0) {
++		return [];
++	}
++	const result: Area[] = [];
++	const limit = Math.max(3, Math.min(8, Math.round(width * height / 100000)));
++	const groups = folders(files, limit);
++	const prefix = groups.length > 1 ? commonPath(files) : '';
++	const weight = (group: Folder) => 9 + group.files.reduce((sum, file) => sum + size(file), 0);
++	partition(groups.sort((a, b) => weight(b) - weight(a)), inset({ x: 0, y: 0, width, height }, 5), weight, (group, bounds) => {
++		const area = inset(bounds, 4);
++		const header = Math.min(area.height * 0.28, 32);
++		const tiles: Tile[] = [];
++		const field = inset({ ...area, y: area.y + header, height: area.height - header }, 5);
++		partition([...group.files].sort((a, b) => size(b) - size(a)), field, size, (file, box) => {
++			tiles.push({ ...inset(box, 2), file });
++		});
++		result.push({ ...area, header, name: (group.path.slice(prefix.length) || group.path).replace(/\/$/, '') || '/', tiles });
++	});
++	return result;
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/common/review.ts b/src/vs/workbench/contrib/reviewMap/common/review.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e8f4909080fe3ac7d2134397f6bf042de6fd8583
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/common/review.ts
+@@ -0,0 +1,216 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++export interface ReviewLine {
++	readonly kind: '+' | '-' | ' ';
++	readonly line: number;
++	readonly text: string;
++	readonly patchLine: number;
++}
++
++export interface ReviewFile {
++	path: string;
++	before: string;
++	added: number;
++	removed: number;
++	readonly lines: ReviewLine[];
++	readonly symbols: Set<string>;
++	readonly patchLine: number;
++	binary: boolean;
++}
++
++export interface Comparison {
++	readonly label: string;
++	readonly base: string;
++	readonly head: string;
++	readonly patch: string;
++	readonly root?: string;
++	readonly repo?: string;
++	readonly expectedFiles?: number;
++}
++
++// With core.quotePath=false Git still quotes tabs, double quotes and control characters.
++// GitHub can also encode the bytes of a UTF-8 file name as octal escapes.
++function unquote(value: string): string {
++	if (!value.startsWith('"')) {
++		return value;
++	}
++	return value.slice(1, -1).replace(/(?:\\[0-7]{3})+|\\./g, part => {
++		if (part.length === 2) {
++			return ({ a: '\x07', b: '\b', t: '\t', n: '\n', v: '\v', f: '\f', r: '\r' } as Record<string, string>)[part[1]] ?? part[1];
++		}
++		return new TextDecoder().decode(Uint8Array.from(part.split('\\').slice(1), byte => parseInt(byte, 8)));
++	});
++}
++
++function pathFromHeader(value: string): string {
++	const path = unquote(value.split('\t')[0]);
++	return path === '/dev/null' ? '' : path.slice(2);
++}
++
++const identifiers = /[$_\p{ID_Start}][$\p{ID_Continue}]*/gu;
++
++export function readPatch(patch: string): ReviewFile[] {
++	const files: ReviewFile[] = [];
++	let file: ReviewFile | undefined;
++	let oldLine = 0;
++	let newLine = 0;
++	let hunk = false;
++	let patchLine = 0;
++	for (const row of patch.split(/\r?\n/)) {
++		patchLine++;
++		if (row.startsWith('diff --git ')) {
++			const pair = /^diff --git ("(?:[^"\\]|\\.)*"|a\/.*?) ("(?:[^"\\]|\\.)*"|b\/.*)$/.exec(row);
++			if (!pair) {
++				throw new Error('Invalid git diff header');
++			}
++			file = { before: pathFromHeader(pair[1]), path: pathFromHeader(pair[2]), lines: [], symbols: new Set(), added: 0, removed: 0, patchLine, binary: false };
++			files.push(file);
++			hunk = false;
++		} else if (file) {
++			const start = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(row);
++			if (start) {
++				oldLine = Number(start[1]);
++				newLine = Number(start[2]);
++				hunk = true;
++			} else if (hunk) {
++				const kind = row[0];
++				if (kind === '+' || kind === '-' || kind === ' ') {
++					const text = row.slice(1);
++					const line = kind === '-' ? oldLine : newLine++;
++					if (kind !== '+') {
++						oldLine++;
++					}
++					file.lines.push({ kind, text, line, patchLine });
++					if (kind === '+') {
++						file.added++;
++						for (const match of text.matchAll(identifiers)) {
++							file.symbols.add(match[0]);
++						}
++					} else if (kind === '-') {
++						file.removed++;
++					}
++				}
++			} else if (row.startsWith('--- ')) {
++				file.before = pathFromHeader(row.slice(4));
++			} else if (row.startsWith('+++ ')) {
++				file.path = pathFromHeader(row.slice(4));
++			} else if (row.startsWith('rename from ') || row.startsWith('copy from ')) {
++				file.before = unquote(row.slice(row.indexOf('from ') + 5));
++			} else if (row.startsWith('rename to ') || row.startsWith('copy to ')) {
++				file.path = unquote(row.slice(row.indexOf('to ') + 3));
++			} else if (row.startsWith('new file mode ')) {
++				file.before = '';
++				file.binary = row === 'new file mode 160000';
++			} else if (row.startsWith('deleted file mode ')) {
++				file.path = '';
++				file.binary = row === 'deleted file mode 160000';
++			} else if (/^(Binary files |GIT binary patch|index .* 160000)/.test(row)) {
++				file.binary = true;
++			}
++		}
++	}
++	return files;
++}
++
++export function nameOf(file: ReviewFile): string {
++	return file.path || file.before;
++}
++
++export function changedSymbols(files: readonly ReviewFile[]): [string, number][] {
++	const counts = new Map<string, number>();
++	const calls = new Map<string, number>();
++	const removed = new Map<string, number>();
++	for (const file of files) {
++		for (const word of file.symbols) {
++			counts.set(word, (counts.get(word) ?? 0) + 1);
++		}
++		for (const kind of ['+', '-']) {
++			const found = new Set<string>();
++			const frequencies = kind === '+' ? calls : removed;
++			for (const line of file.lines) {
++				if (line.kind === kind) {
++					for (const match of line.text.matchAll(/([$_\p{ID_Start}][$\p{ID_Continue}]*)\s*(?:\?\.)?\(/gu)) {
++						found.add(match[1]);
++					}
++				}
++			}
++			for (const name of found) {
++				frequencies.set(name, (frequencies.get(name) ?? 0) + 1);
++			}
++		}
++	}
++	// Rank call sites ahead of ubiquitous keywords. Every identifier stays searchable.
++	const priority = (name: string) => /^(if|while|for|switch|catch|return|function|typeof|super|from|import|await|async)$/.test(name)
++		? 0 : (calls.get(name) ?? 0) / (1 + (removed.get(name) ?? 0));
++	return [...counts].sort(([a, ac], [b, bc]) => priority(b) - priority(a) || bc - ac || a.localeCompare(b));
++}
++
++export interface Coverage {
++	readonly test: string;
++	readonly hits: Map<string, Map<number, number>>;
++}
++
++// LCOV does not carry a commit by default. Require a full revision stamped by the
++// producer, plus one test name, and never treat an absent DA record as a miss.
++export function readCoverage(report: string, head: string, files: readonly ReviewFile[], root?: string): Coverage | undefined {
++	const revisions = new Set<string>();
++	const names = new Set<string>();
++	const hits = new Map<string, Map<number, number>>();
++	const paths = new Set(files.map(file => file.path).filter(Boolean));
++	const prefix = root?.replace(/\\/g, '/').replace(/\/$/, '') + '/';
++	let source: Map<number, number> | undefined;
++	for (const row of report.split(/\r?\n/)) {
++		if (row.startsWith('# commit:')) {
++			revisions.add(row.slice(9).trim().toLowerCase());
++		} else if (row.startsWith('TN:') && row.slice(3).trim()) {
++			names.add(row.slice(3).trim());
++		} else if (row.startsWith('SF:')) {
++			let path = row.slice(3).replace(/\\/g, '/').replace(/^\.\//, '');
++			if (root && path.startsWith(prefix)) {
++				path = path.slice(prefix.length);
++			}
++			source = undefined;
++			if (paths.has(path)) {
++				source = hits.get(path) ?? new Map();
++				hits.set(path, source);
++			}
++		} else if (source && row.startsWith('DA:')) {
++			const entry = /^DA:([1-9]\d*),(\d+)(?:,.*)?$/.exec(row);
++			if (!entry) {
++				return undefined;
++			}
++			const line = Number(entry[1]);
++			source.set(line, (source.get(line) ?? 0) + Number(entry[2]));
++		} else if (row === 'end_of_record') {
++			source = undefined;
++		}
++	}
++	if (revisions.size !== 1 || !revisions.has(head) || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(head) || names.size !== 1 || ![...hits.values()].some(lines => lines.size)) {
++		return undefined;
++	}
++	return { test: [...names][0] ?? '', hits };
++}
++
++// Keep the last zoom frame and the native editor on the same patch row.
++export function reviewTarget(file: ReviewFile, symbol?: string, coverage?: Coverage): ReviewLine | undefined {
++	const added = file.lines.filter(line => line.kind === '+');
++	const hits = coverage?.hits.get(file.path);
++	const matches = (line: ReviewLine) => !!symbol && line.text.match(identifiers)?.includes(symbol);
++	const missed = (line: ReviewLine) => hits?.get(line.line) === 0;
++	return added.find(line => missed(line) && matches(line))
++		?? added.find(missed) ?? added.find(matches) ?? added[0] ?? file.lines.find(line => line.kind === '-');
++}
++
++export function nextUnreviewed(files: readonly ReviewFile[], reviewed: ReadonlySet<string>, current: ReviewFile | undefined, direction: 1 | -1, symbol?: string): ReviewFile | undefined {
++	const start = current ? files.indexOf(current) : direction === 1 ? -1 : 0;
++	for (let i = 1; i <= files.length; i++) {
++		const file = files[(start + i * direction + files.length) % files.length];
++		if (!reviewed.has(nameOf(file)) && (!symbol || file.symbols.has(symbol))) {
++			return file;
++		}
++	}
++	return undefined;
++}
+diff --git a/src/vs/workbench/contrib/reviewMap/test/browser/reviewShortcut.test.ts b/src/vs/workbench/contrib/reviewMap/test/browser/reviewShortcut.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..609446653f8bf58cb0334af5c49f52cad7356cb5
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/test/browser/reviewShortcut.test.ts
+@@ -0,0 +1,62 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { KeyCodeChord } from '../../../../../base/common/keybindings.js';
++import { KeyCode } from '../../../../../base/common/keyCodes.js';
++import { OperatingSystem } from '../../../../../base/common/platform.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { Context } from '../../../../../platform/contextkey/browser/contextKeyService.js';
++import { KeybindingsRegistry } from '../../../../../platform/keybinding/common/keybindingsRegistry.js';
++import '../../browser/review.contribution.js';
++
++suite('Pull Request Map shortcuts', () => {
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('the map uses Control+Command+M on Mac and Ctrl+Alt+Space elsewhere', () => {
++		for (const os of [OperatingSystem.Macintosh, OperatingSystem.Windows, OperatingSystem.Linux]) {
++			const bindings = KeybindingsRegistry.getDefaultKeybindingsForOS(os);
++			const expected = os === OperatingSystem.Macintosh
++				? new KeyCodeChord(true, false, false, true, KeyCode.KeyM)
++				: new KeyCodeChord(true, false, true, false, KeyCode.Space);
++			assert.deepStrictEqual(bindings.filter(b => b.command === 'workbench.action.reviewMap.toggle').map(b => b.keybinding?.chords), [[expected]]);
++		}
++	});
++
++	function enabled(os: OperatingSystem, action: string, ...keys: string[]): boolean {
++		const context = new Context(1, null);
++		for (const key of keys) {
++			context.setValue(key, true);
++		}
++		const bindings = KeybindingsRegistry.getDefaultKeybindingsForOS(os).filter(item => item.command === 'workbench.action.reviewMap.' + action);
++		assert.strictEqual(bindings.length, 1, action);
++		return bindings[0].when?.evaluate(context) ?? true;
++	}
++
++	for (const os of [OperatingSystem.Macintosh, OperatingSystem.Windows, OperatingSystem.Linux]) {
++		test(`toggle yields to an open canvas, suggestions and the terminal on OS ${os}`, () => {
++			assert.strictEqual(enabled(os, 'toggle'), false);
++			assert.strictEqual(enabled(os, 'toggle', 'reviewMapAvailable'), true);
++			assert.strictEqual(enabled(os, 'toggle', 'reviewMapAvailable', 'editorCanvasActive'), false);
++			for (const key of ['suggestWidgetVisible', 'terminalSuggestWidgetVisible', 'terminalFocus']) {
++				assert.strictEqual(enabled(os, 'toggle', 'reviewMapAvailable', key), os === OperatingSystem.Macintosh, key);
++			}
++		});
++
++		test(`fit, review and navigation yield to Find, suggestions and the terminal on OS ${os}`, () => {
++			for (const action of ['fit', 'mark', 'next', 'previous']) {
++				const active = (...keys: string[]) => enabled(os, action, 'reviewMapAvailable', 'reviewMapVisible', ...keys);
++				assert.strictEqual(enabled(os, action), false);
++				assert.strictEqual(enabled(os, action, 'reviewMapAvailable'), action !== 'fit');
++				assert.strictEqual(active('editorFocus'), true);
++				assert.strictEqual(active('findWidgetVisible'), true);
++				assert.strictEqual(active('findWidgetVisible', 'editorFocus'), false);
++				for (const key of ['findWidgetFocused', 'suggestWidgetVisible', 'terminalSuggestWidgetVisible', 'terminalFocus', 'editorCanvasActive']) {
++					assert.strictEqual(active(key), false, action + ' ' + key);
++				}
++			}
++		});
++	}
++});
+diff --git a/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts b/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..90a4dadd519994a7c0693017c8b99e07a4657616
+--- /dev/null
++++ b/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts
+@@ -0,0 +1,121 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { layout } from '../../common/layout.js';
++import { changedSymbols, nameOf, nextUnreviewed, readCoverage, readPatch, reviewTarget } from '../../common/review.js';
++
++suite('Pull Request Map', () => {
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	const patch = [
++		'diff --git a/a.ts b/a.ts',
++		'--- a/a.ts',
++		'+++ b/a.ts',
++		'@@ -1,3 +1,3 @@',
++		' function test() {',
++		'-  oldCall();',
++		'+  newCall(); newCall();',
++		' }',
++		'@@ -11 +11,2 @@',
++		'---counter;',
++		'+++counter;',
++		'+newCallLater();',
++		'\\ No newline at end of file',
++		'diff --git a/a folder/b.ts b/a folder/b.ts',
++		'new file mode 100644',
++		'--- /dev/null',
++		'+++ b/a folder/b.ts\t',
++		'@@ -0,0 +1 @@',
++		'+newCall();',
++		'diff --git a/c.ts b/c.ts',
++		'--- a/c.ts',
++		'+++ /dev/null',
++		'@@ -1 +0,0 @@',
++		'-newCall();'
++	].join('\n');
++	const files = readPatch(patch);
++	const head = '1'.repeat(40);
++
++	test('separates headers from +/- in hunk bodies and tracks both coordinates', () => {
++		assert.deepStrictEqual(files.map(f => [f.before, f.path, f.added, f.removed]), [
++			['a.ts', 'a.ts', 3, 2], ['', 'a folder/b.ts', 1, 0], ['c.ts', '', 0, 1]
++		]);
++		assert.deepStrictEqual(files[0].lines.map(l => l.line), [1, 2, 2, 3, 11, 11, 12]);
++		assert.strictEqual(files[0].lines[2].patchLine, 7);
++	});
++
++	test('recognizes added and deleted submodules when the index line omits the mode', () => {
++		const parsed = readPatch('diff --git a/sub b/sub\nnew file mode 160000\nindex 0000000..abcdef0\ndiff --git a/lib b/lib\ndeleted file mode 160000\nindex abcdef0..0000000\n');
++		assert.deepStrictEqual(parsed.map(f => [f.before, f.path, f.binary]), [['', 'sub', true], ['lib', '', true]]);
++	});
++
++	test('resolves renames, binary changes, UTF-8 octal escapes and spaces', () => {
++		const parsed = readPatch('diff --git a/old b/new name\nrename from old\nrename to new name\ndiff --git "a/\\303\\251" "b/\\303\\251"\nBinary files differ');
++		assert.strictEqual(parsed[0].before, 'old');
++		assert.strictEqual(parsed[0].path, 'new name');
++		assert.strictEqual(parsed[1].path, 'é');
++		assert.ok(parsed[1].binary);
++	});
++
++	test('counts each identifier once per added file and never matches a substring or a removal', () => {
++		assert.deepStrictEqual(changedSymbols(files)[0], ['newCall', 2]);
++		assert.strictEqual(files[2].symbols.size, 0);
++		assert.ok(!files[0].symbols.has('oldCall'));
++		assert.ok(!files[0].symbols.has('test'));
++		assert.ok(!files[1].symbols.has('newCallLater'));
++	});
++
++	test('targets a missed exact identifier before other misses and skips substrings', () => {
++		const coverage = { test: 'one', hits: new Map([['a.ts', new Map([[2, 1], [11, 0], [12, 0]])]]) };
++		assert.strictEqual(reviewTarget(files[0], 'newCallLater', coverage)?.line, 12);
++		assert.strictEqual(reviewTarget(files[0], 'newCall', coverage)?.line, 11);
++		assert.strictEqual(reviewTarget(files[0], 'newCall')?.line, 2);
++		assert.strictEqual(reviewTarget(files[2])?.kind, '-');
++	});
++
++	test('review navigation wraps, skips reviewed paths and respects the symbol', () => {
++		const reviewed = new Set(['a folder/b.ts']);
++		assert.strictEqual(nextUnreviewed(files, reviewed, undefined, -1), files[2]);
++		assert.strictEqual(nextUnreviewed(files, reviewed, files[0], 1), files[2]);
++		assert.strictEqual(nextUnreviewed(files, reviewed, files[2], 1), files[0]);
++		reviewed.add('a.ts');
++		assert.strictEqual(nextUnreviewed(files, reviewed, files[0], -1, 'newCall'), undefined);
++	});
++
++	test('keeps unknown lines distinct, requires provenance and rejects mixed runs', () => {
++		const report = 'TN:one\nSF:/repo/a.ts\nDA:2,7\nDA:11,0\nend_of_record';
++		const stamped = '# commit: ' + head + '\n' + report;
++		assert.strictEqual(readCoverage(report, head, files, '/repo'), undefined);
++		assert.strictEqual(readCoverage(stamped, '2'.repeat(40), files, '/repo'), undefined);
++		assert.strictEqual(readCoverage(stamped + '\nTN:two', head, files, '/repo'), undefined);
++		assert.strictEqual(readCoverage(stamped + '\n# commit: bad', head, files, '/repo'), undefined);
++		assert.strictEqual(readCoverage(stamped, head, files, '/other'), undefined);
++		assert.strictEqual(readCoverage(stamped.replace('TN:one', ''), head, files, '/repo'), undefined);
++		const coverage = readCoverage(stamped, head, files, '/repo')!;
++		assert.strictEqual(coverage.test, 'one');
++		assert.strictEqual(coverage.hits.get('a.ts')!.get(2), 7);
++		assert.strictEqual(coverage.hits.get('a.ts')!.get(11), 0);
++		assert.strictEqual(coverage.hits.get('a.ts')!.get(12), undefined);
++		assert.ok(!coverage.hits.has('a folder/b.ts'));
++	});
++
++	test('fits disjoint file rectangles in named areas at multiple aspect ratios', () => {
++		const changes = Array.from({ length: 192 }, (_, i) => ({ ...files[0], path: 'src/pkg' + (i % 14) + '/' + i + '.ts', added: i === 0 ? 8000 : i % 17 }));
++		for (const [w, h] of [[360, 680], [1340, 760], [784, 420]]) {
++			const areas = layout(changes, w, h);
++			assert.ok(areas.length > 1 && areas.length <= 10);
++			const tiles = areas.flatMap(a => a.tiles);
++			assert.strictEqual(new Set(tiles.map(t => nameOf(t.file))).size, changes.length);
++			for (const tile of tiles) {
++				assert.ok(tile.width > 0 && tile.height > 0 && tile.x >= 0 && tile.y >= 0);
++				assert.ok(tile.x + tile.width <= w && tile.y + tile.height <= h);
++				assert.ok(tiles.every(t => t === tile || t.x + t.width <= tile.x || t.y + t.height <= tile.y || tile.x + tile.width <= t.x || tile.y + tile.height <= t.y));
++			}
++			assert.ok(tiles[0].width * tiles[0].height > tiles.at(-1)!.width * tiles.at(-1)!.height);
++		}
++	});
++});
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+index 9eaae1fd87ba0a028c39bc5007ea6fa8f53def79..92942960ae502c957d3bcede8cf7cac0b936a16d 100644
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -311,6 +311,9 @@ import './contrib/scm/browser/scm.contribution.js';
+ import './contrib/scm/browser/quickDiff.contribution.js';
+ import './contrib/scm/browser/scm.service.contribution.js';
+ 
++// Pull Request Map
++import './contrib/reviewMap/browser/review.contribution.js';
++
+ // Debug
+ import './contrib/debug/browser/debug.contribution.js';
+ import './contrib/debug/browser/debugEditorContribution.js';

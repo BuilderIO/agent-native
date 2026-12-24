@@ -117,6 +117,8 @@ import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraf
 import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
+import vscodePeelStack from "../../../mods/vscode/vscode-peel-stack/mod.json" with { type: "json" };
+import vscodePrMap from "../../../mods/vscode/vscode-pr-map/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
 import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" with { type: "json" };
@@ -142,6 +144,14 @@ export const sourcePackages = {
   "vscode-live-component": {
     manifest: vscodeLiveComponent,
     patchId: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+  },
+  "vscode-pr-map": {
+    manifest: vscodePrMap,
+    patchId: "6da9d5b591d5777b54a823a23fe663e5d6d9f95080463be4f782087833921e53",
+  },
+  "vscode-peel-stack": {
+    manifest: vscodePeelStack,
+    patchId: "9a92c72140c1caa9f1c19801b0d03565779a6810c9bff6741c34ae7b317da777",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

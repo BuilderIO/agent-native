@@ -3085,6 +3085,8 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["vscode", "vscode-peel-stack", "microsoft/vscode"],
+    ["vscode", "vscode-pr-map", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
     ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
