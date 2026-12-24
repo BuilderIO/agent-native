@@ -2644,9 +2644,23 @@ test("Ghostty Tag starts with its own settings file and never the person's", (t)
     "ghostty-org/ghostty@" + git(repo, "rev-parse", "HEAD"),
   ]);
   const args = ["open", "ghostty", "--foreground"];
-  // Stop before Xcode, then stand in for the finished build.
   env.PATH = home + ":" + env.PATH;
-  writeFileSync(join(home, "zig"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  for (const name of ["xcodebuild", "xcrun", "msgfmt"]) tool(name, "exit 1");
+  tool("zig", "echo 0.16.0");
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "exit 0");
+  assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
+  for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
+  assert.deepEqual(missing(), ["Zig"]);
+  // Stop in the first build step, then stand in for the finished build.
+  tool("zig", '[ "$1" = version ] && echo 0.17.0');
   assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
   const profile = join(app.root, ".git/agent-native/ghostty");
   const commit = git(app.root, "rev-parse", "HEAD");

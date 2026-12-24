@@ -40,7 +40,7 @@ You need an Apple silicon Mac and:
 npx an-mod@latest ghostty ghostty-tag-agent
 ```
 
-Press Return when it asks where to install. The first run builds **Ghostty Tag** from [Ghostty 1.4.0](https://github.com/ghostty-org/ghostty/tree/83fb95624b0439ee660c2679b43b38c8b63769cd) and opens it. On a standard GitHub Mac that took about 10 minutes. The build uses about 2 GB.
+Press Return when it asks where to install. The first run builds **Ghostty Tag** from [Ghostty 1.4.0](https://github.com/ghostty-org/ghostty/tree/83fb95624b0439ee660c2679b43b38c8b63769cd) and opens it. That takes several minutes. If a tool is missing, the command names it before the build starts.
 
 Ghostty Tag is a separate app. It doesn't read or change the settings of a Ghostty you already have. Its own settings file is `~/.agent-native/apps/ghostty/.git/agent-native/ghostty/config.ghostty`. It starts empty and takes the usual [Ghostty options](https://ghostty.org/docs/config). Edit that file directly, because **Settings…** in the app's menu opens a different file that this copy ignores. Then quit Ghostty Tag and open it again:
 
