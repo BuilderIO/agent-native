@@ -51,6 +51,13 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
+  soundcraft: {
+    src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
+    poster: "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
+    width: 1280,
+    height: 744,
+    alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
+  },
   vectorcraft: {
     src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
     poster: "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",

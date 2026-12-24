@@ -221,7 +221,7 @@ const koKR = {
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:
-          "Select and Mask에서 View Mode 아래의 Check fringes를 체크합니다. 이 카메라 누끼에는 “4 light · 3 dark halo regions”라고 표시됩니다. “Dark halo · 1426 px”를 클릭하면 밝은 매트 위에서 해당 가장자리가 확대되며, 그 부분은 마젠타색으로 칠해집니다. Check fringes의 체크를 해제하면 이전 보기로 돌아갑니다. 이 검사는 픽셀을 편집하지 않습니다.",
+          "Select and Mask에서 View Mode 아래의 Check fringes를 체크합니다. 이 해안 누끼에는 “24 light · 0 dark halo regions”라고 표시됩니다. 목록에서 “Light halo · 1140 px”를 클릭하면 해당 가장자리가 확대됩니다. Check fringes의 체크를 해제하면 이전 보기로 돌아갑니다. 이 검사는 픽셀을 편집하지 않습니다.",
         alt: "PhotoCraft의 Select and Mask에서 Check fringes를 켠 화면입니다. 어두운 매트 위에 카메라 누끼가 있고, 헤일로 영역이 시안색과 마젠타색 상자로 표시되며 영역 목록이 보입니다.",
       },
       "lightcraft-focus-peaking": {
@@ -237,9 +237,9 @@ const koKR = {
         alt: "LightCraft의 단일 화면에 Candidate · LC01249.JPG 라벨이 붙은 보라색 꽃 사진 한 장이 있고, 아래 필름스트립에는 그 사진의 두 버전이 있습니다.",
       },
       "vectorcraft-compare-gaps": {
-        task: "한 줄에서 간격이 벌어진 타일 찾기",
+        task: "한 줄에서 간격이 벌어진 배지 찾기",
         workflow:
-          "타일 여섯 개를 모두 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 72 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
+          "가운데 줄의 배지 여섯 개를 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 48 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
         alt: "VectorCraft에서 색색의 타일 여섯 개가 한 줄로 선택되어 있고, 넓은 간격 한 곳에 Gap 72 px, typical 24 px 라벨이 붙은 주황색 띠가 있습니다.",
       },
       "vectorcraft-flag-fractional-edges": {

@@ -231,7 +231,7 @@ const enUS = {
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:
-          "In Select and Mask, tick Check fringes under View Mode. This camera cutout reports “4 light · 3 dark halo regions”. Click “Dark halo · 1426 px” to zoom to that edge on a light matte, where it is tinted magenta. Untick Check fringes to return to your earlier view. The check edits no pixels.",
+          "In Select and Mask, tick Check fringes under View Mode. This coastline cutout reports “24 light · 0 dark halo regions”. Click “Light halo · 1140 px” in the list to zoom to that edge. Untick Check fringes to return to your earlier view. The check edits no pixels.",
         alt: "Select and Mask in PhotoCraft with Check fringes on: a camera cutout on a dark matte, halo areas boxed in cyan and magenta, and regions listed.",
       },
       "lightcraft-focus-peaking": {
@@ -247,9 +247,9 @@ const enUS = {
         alt: "LightCraft showing one purple flower photo in a single pane, labeled Candidate · LC01249.JPG, above a filmstrip with two versions of that shot.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Find the one loose tile in a row",
+        task: "Find the one loose badge in a row",
         workflow:
-          "Select all six tiles and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 72 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
+          "Select the six badges in the middle row and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 48 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
         alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {

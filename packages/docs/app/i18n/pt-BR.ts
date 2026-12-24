@@ -230,7 +230,7 @@ const ptBR = {
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
         workflow:
-          "Em Select and Mask, marque Check fringes em View Mode. Este recorte de uma câmera informa “4 light · 3 dark halo regions”. Clique em “Dark halo · 1426 px” para ampliar essa borda sobre um fundo claro, onde ela aparece tingida de magenta. Desmarque Check fringes para voltar à visualização anterior. A verificação não altera nenhum pixel.",
+          "Em Select and Mask, marque Check fringes em View Mode. Este recorte de uma costa informa “24 light · 0 dark halo regions”. Clique em “Light halo · 1140 px” na lista para ampliar essa borda. Desmarque Check fringes para voltar à visualização anterior. A verificação não altera nenhum pixel.",
         alt: "Select and Mask no PhotoCraft com Check fringes ativado: o recorte de uma câmera sobre um fundo escuro, áreas com halo contornadas em ciano e magenta e a lista de regiões.",
       },
       "lightcraft-focus-peaking": {
@@ -246,9 +246,9 @@ const ptBR = {
         alt: "O LightCraft mostra a foto de uma flor roxa em um único painel, com o rótulo Candidate · LC01249.JPG, acima de uma tira de miniaturas com duas versões dessa foto.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Encontre o único bloco fora do lugar em uma linha",
+        task: "Encontre o único emblema fora do lugar em uma linha",
         workflow:
-          "Selecione os seis blocos e escolha Object → Align → Compare Gaps. Uma faixa laranja preenche o espaço largo, com o rótulo “Gap 72 px, typical 24 px”, e a barra de status o localiza no intervalo 4 de 5. Pressione Esc para remover a faixa. Suas formas e a seleção continuam como estavam.",
+          "Selecione os seis emblemas da linha do meio e escolha Object → Align → Compare Gaps. Uma faixa laranja preenche o espaço largo, com o rótulo “Gap 48 px, typical 24 px”, e a barra de status o localiza no intervalo 4 de 5. Pressione Esc para remover a faixa. Suas formas e a seleção continuam como estavam.",
         alt: "Seis blocos coloridos selecionados em linha no VectorCraft, com uma faixa laranja em um espaço largo e o rótulo Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {

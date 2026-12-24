@@ -231,7 +231,7 @@ const esES = {
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:
-          "En Select and Mask, marca Check fringes en View Mode. Este recorte de una cámara indica «4 light · 3 dark halo regions». Haz clic en «Dark halo · 1426 px» para ampliar ese borde sobre un fondo claro, donde aparece teñido de magenta. Desmarca Check fringes para volver a la vista anterior. La comprobación no modifica ningún píxel.",
+          "En Select and Mask, marca Check fringes en View Mode. Este recorte de una costa indica «24 light · 0 dark halo regions». Haz clic en «Light halo · 1140 px» en la lista para ampliar ese borde. Desmarca Check fringes para volver a la vista anterior. La comprobación no modifica ningún píxel.",
         alt: "Select and Mask en PhotoCraft con Check fringes activado: el recorte de una cámara sobre un fondo oscuro, las zonas con halo enmarcadas en cian y magenta, y la lista de regiones.",
       },
       "lightcraft-focus-peaking": {
@@ -247,9 +247,9 @@ const esES = {
         alt: "LightCraft muestra una foto de una flor morada en un único panel, con la etiqueta Candidate · LC01249.JPG, sobre una tira de miniaturas con dos versiones de esa foto.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Encuentra la única ficha descolocada de una fila",
+        task: "Encuentra la única insignia descolocada de una fila",
         workflow:
-          "Selecciona las seis fichas y elige Object → Align → Compare Gaps. Una banda naranja rellena el espacio ancho, con la etiqueta «Gap 72 px, typical 24 px», y la barra de estado lo sitúa en el hueco 4 de 5. Pulsa Esc para quitar la banda. Tus formas y la selección se quedan como estaban.",
+          "Selecciona las seis insignias de la fila central y elige Object → Align → Compare Gaps. Una banda naranja rellena el espacio ancho, con la etiqueta «Gap 48 px, typical 24 px», y la barra de estado lo sitúa en el hueco 4 de 5. Pulsa Esc para quitar la banda. Tus formas y la selección se quedan como estaban.",
         alt: "Seis fichas de colores seleccionadas en fila en VectorCraft, con una banda naranja en un espacio ancho y la etiqueta Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {

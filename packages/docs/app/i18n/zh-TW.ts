@@ -186,7 +186,7 @@ const messages = {
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
-          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張相機去背圖顯示「4 light · 3 dark halo regions」。點選「Dark halo · 1426 px」，即可在淺色襯底上放大檢視該處邊緣，邊緣會染成洋紅色。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
+          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張海岸去背圖顯示「24 light · 0 dark halo regions」。點選清單中的「Light halo · 1140 px」，即可放大檢視該處邊緣。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
         alt: "PhotoCraft 的 Select and Mask 中開啟了 Check fringes：深色襯底上的相機去背圖，光暈區域以青色和洋紅色框出，並列出各個區域。",
       },
       "lightcraft-focus-peaking": {
@@ -202,9 +202,9 @@ const messages = {
         alt: "LightCraft 在單一窗格中顯示一張紫色花朵照片，標示 Candidate · LC01249.JPG，下方的底片列中有這張照片的兩個版本。",
       },
       "vectorcraft-compare-gaps": {
-        task: "找出一列中間距過寬的色塊",
+        task: "找出一列中間距過寬的徽章",
         workflow:
-          "選取全部六個色塊，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 72 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
+          "選取中間一列的六個徽章，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 48 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
         alt: "VectorCraft 中一列六個選取的彩色色塊，一處較寬的間距中有橘色色帶，標籤為 Gap 72 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {

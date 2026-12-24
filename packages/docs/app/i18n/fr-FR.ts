@@ -234,7 +234,7 @@ const frFR = {
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
-          "Dans Select and Mask, coche Check fringes sous View Mode. Ce détourage d’appareil photo indique « 4 light · 3 dark halo regions ». Clique sur « Dark halo · 1426 px » pour zoomer sur ce bord sur un cache clair, où il est teinté en magenta. Décoche Check fringes pour revenir à ta vue précédente. La vérification ne modifie aucun pixel.",
+          "Dans Select and Mask, coche Check fringes sous View Mode. Ce détourage d’un littoral indique « 24 light · 0 dark halo regions ». Clique sur « Light halo · 1140 px » dans la liste pour zoomer sur ce bord. Décoche Check fringes pour revenir à ta vue précédente. La vérification ne modifie aucun pixel.",
         alt: "Select and Mask dans PhotoCraft avec Check fringes activé : un appareil photo détouré sur un cache sombre, des zones de halo encadrées en cyan et magenta, et la liste des zones.",
       },
       "lightcraft-focus-peaking": {
@@ -250,9 +250,9 @@ const frFR = {
         alt: "LightCraft affiche une photo de fleur violette dans un seul volet, étiquetée Candidate · LC01249.JPG, au-dessus d’une pellicule avec deux versions de cette photo.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Trouve la tuile décalée dans une rangée",
+        task: "Trouve le badge décalé dans une rangée",
         workflow:
-          "Sélectionne les six tuiles et choisis Object → Align → Compare Gaps. Une bande orange remplit le grand espace, avec l’étiquette « Gap 72 px, typical 24 px », et la barre d’état le situe à l’écart 4 sur 5. Appuie sur Échap pour effacer la bande. Tes formes et ta sélection restent telles quelles.",
+          "Sélectionne les six badges de la rangée du milieu et choisis Object → Align → Compare Gaps. Une bande orange remplit le grand espace, avec l’étiquette « Gap 48 px, typical 24 px », et la barre d’état le situe à l’écart 4 sur 5. Appuie sur Échap pour effacer la bande. Tes formes et ta sélection restent telles quelles.",
         alt: "Six tuiles colorées sélectionnées en rangée dans VectorCraft, avec une bande orange dans un grand espace, étiquetée Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {

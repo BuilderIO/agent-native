@@ -231,7 +231,7 @@ const deDE = {
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
-          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Kamera meldet „4 light · 3 dark halo regions“. Klicke auf „Dark halo · 1426 px“, um auf einer hellen Matte zu dieser Kante zu zoomen, wo sie magenta eingefärbt ist. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
+          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Küste meldet „24 light · 0 dark halo regions“. Klicke in der Liste auf „Light halo · 1140 px“, um zu dieser Kante zu zoomen. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
         alt: "Select and Mask in PhotoCraft mit aktiviertem Check fringes: ein Kamera-Freisteller auf dunkler Matte, Halo-Bereiche in Cyan und Magenta umrahmt und eine Liste der Bereiche.",
       },
       "lightcraft-focus-peaking": {
@@ -247,9 +247,9 @@ const deDE = {
         alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Die eine verrutschte Kachel in einer Reihe finden",
+        task: "Das eine verrutschte Abzeichen in einer Reihe finden",
         workflow:
-          "Wähle alle sechs Kacheln aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 72 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
+          "Wähle die sechs Abzeichen in der mittleren Reihe aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 48 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
         alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {

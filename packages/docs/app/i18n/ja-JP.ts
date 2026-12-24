@@ -222,7 +222,7 @@ const jaJP = {
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
-          "Select and Mask の View Mode で Check fringes にチェックを入れます。このカメラの切り抜きでは「4 light · 3 dark halo regions」と表示されます。「Dark halo · 1426 px」をクリックすると、明るいマット上でその縁がズーム表示され、該当部分はマゼンタに色づきます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
+          "Select and Mask の View Mode で Check fringes にチェックを入れます。この海岸の切り抜きでは「24 light · 0 dark halo regions」と表示されます。一覧で「Light halo · 1140 px」をクリックすると、その縁がズーム表示されます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
         alt: "PhotoCraft の Select and Mask で Check fringes をオンにした画面です。暗いマット上にカメラの切り抜きがあり、ハローの領域がシアンとマゼンタの枠で囲まれ、領域の一覧が表示されています。",
       },
       "lightcraft-focus-peaking": {
@@ -238,9 +238,9 @@ const jaJP = {
         alt: "LightCraft の 1 つの画面に紫の花の写真が 1 枚表示され、Candidate · LC01249.JPG というラベルが付いています。下のフィルムストリップには、その写真の 2 つのバージョンが並んでいます。",
       },
       "vectorcraft-compare-gaps": {
-        task: "1 列の中で間隔がずれたタイルを見つける",
+        task: "1 列の中で間隔がずれたバッジを見つける",
         workflow:
-          "6 枚のタイルをすべて選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 72 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
+          "中央の列にある 6 個のバッジを選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 48 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
         alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 72 px, typical 24 px というラベルの付いたオレンジの帯があります。",
       },
       "vectorcraft-flag-fractional-edges": {
