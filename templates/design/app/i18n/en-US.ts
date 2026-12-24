@@ -2227,6 +2227,12 @@ export default {
       "agent-structural-edit": "Agent needed for structural move",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Can't reload: you deleted elements on this screen, so your edits stay as they are.",
+      reloadBlockedByLocalDuplicate:
+        "Can't reload: you duplicated or added elements on this screen, so your edits stay as they are.",
+      reloadBlockedByPageConflict:
+        "Can't reload: you and the newer change both edited page-wide content, such as styles, so your edits stay as they are.",
       reloadNeedsManualMerge:
         "Can't reload: the newer change adds or removes elements, so your edits stay as they are.",
       reloadReplacedAgentChanges:

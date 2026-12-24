@@ -103,7 +103,6 @@ function DesignEditor() {
     editorFilesAndSaving,
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
-    outOfDateFileId,
     setOutOfDateFileId,
   });
   const editorContentAndComponents = useEditorContentAndComponents({
@@ -114,6 +113,8 @@ function DesignEditor() {
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
     editorLiveEditsAndPresence,
+    outOfDateFileId,
+    setOutOfDateFileId,
   });
   // Built here, not in a provider component, because the card menu's handler
   // (inside `useEditorToolsAndVectors`) starts runs too.

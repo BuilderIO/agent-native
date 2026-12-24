@@ -2228,6 +2228,12 @@ export default {
       "agent-structural-edit": "结构移动需要代理",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "无法重新加载：你删除了此屏幕上的元素，因此你的编辑保持原样。",
+      reloadBlockedByLocalDuplicate:
+        "无法重新加载：你在此屏幕上复制或添加了元素，因此你的编辑保持原样。",
+      reloadBlockedByPageConflict:
+        "无法重新加载：你和较新的更改都编辑了页面级内容（例如样式），因此你的编辑保持原样。",
       reloadNeedsManualMerge:
         "无法重新加载：较新的更改添加或删除了元素，因此你的编辑保持不变。",
       reloadReplacedAgentChanges:

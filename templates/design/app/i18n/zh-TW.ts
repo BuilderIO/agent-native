@@ -2228,6 +2228,12 @@ export default {
       "agent-structural-edit": "結構移動需要代理",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "無法重新載入：你刪除了此畫面上的元素，因此你的編輯維持原狀。",
+      reloadBlockedByLocalDuplicate:
+        "無法重新載入：你在此畫面上複製或新增了元素，因此你的編輯維持原狀。",
+      reloadBlockedByPageConflict:
+        "無法重新載入：你和較新的變更都編輯了整頁層級的內容（例如樣式），因此你的編輯維持原狀。",
       reloadNeedsManualMerge:
         "無法重新載入：較新的變更新增或刪除了元素，因此你的編輯保持不變。",
       reloadReplacedAgentChanges:

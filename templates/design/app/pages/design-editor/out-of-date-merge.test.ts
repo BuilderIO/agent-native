@@ -18,4 +18,19 @@ describe("mergeLocalEditOverNewerFrame", () => {
       replaced: [{ id: "a", label: "p" }],
     });
   });
+
+  it("counts only the edited element, keeping the agent's change beside it", () => {
+    const section = (heading: string, copy: string) =>
+      `<!DOCTYPE html>\n<html><head></head><body><section data-agent-native-node-id="s"><h1 data-agent-native-node-id="h">${heading}</h1><p data-agent-native-node-id="p">${copy}</p></section></body></html>`;
+    expect(
+      mergeLocalEditOverNewerFrame({
+        base: section("Title", "copy"),
+        local: section("Mine", "copy"),
+        newer: section("Agent", "agent copy"),
+      }),
+    ).toEqual({
+      content: section("Mine", "agent copy"),
+      replaced: [{ id: "h", label: "h1" }],
+    });
+  });
 });

@@ -2334,6 +2334,12 @@ export default {
       "agent-structural-edit": "Agente necesario para mover estructura",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "No se puede recargar: has eliminado elementos en esta pantalla, así que tus cambios se quedan como están.",
+      reloadBlockedByLocalDuplicate:
+        "No se puede recargar: has duplicado o añadido elementos en esta pantalla, así que tus cambios se quedan como están.",
+      reloadBlockedByPageConflict:
+        "No se puede recargar: tanto tú como el cambio más reciente habéis editado contenido de toda la página, como los estilos, así que tus cambios se quedan como están.",
       reloadNeedsManualMerge:
         "No se puede recargar: el cambio más reciente agrega o quita elementos, así que tus ediciones se mantienen.",
       reloadReplacedAgentChanges:

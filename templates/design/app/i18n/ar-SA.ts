@@ -2306,6 +2306,12 @@ export default {
       "agent-structural-edit": "يلزم الوكيل لتحريك البنية",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "تعذرت إعادة التحميل: لقد حذفت عناصر في هذه الشاشة، لذا تبقى تعديلاتك كما هي.",
+      reloadBlockedByLocalDuplicate:
+        "تعذرت إعادة التحميل: لقد كررت عناصر أو أضفتها في هذه الشاشة، لذا تبقى تعديلاتك كما هي.",
+      reloadBlockedByPageConflict:
+        "تعذرت إعادة التحميل: لقد عدّلت أنت والتغيير الأحدث محتوى على مستوى الصفحة، مثل الأنماط، لذا تبقى تعديلاتك كما هي.",
       reloadNeedsManualMerge:
         "تعذّر إعادة التحميل: التغيير الأحدث يضيف عناصر أو يحذفها، لذا تبقى تعديلاتك كما هي.",
       reloadReplacedAgentChanges: "استبدل تعديلك تغيير الوكيل في: {{elements}}",

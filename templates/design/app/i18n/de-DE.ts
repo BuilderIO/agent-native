@@ -2336,6 +2336,12 @@ export default {
       "agent-structural-edit": "Agent für Strukturbewegung nötig",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Neuladen nicht möglich: Du hast Elemente auf diesem Bildschirm gelöscht, daher bleiben deine Änderungen unverändert.",
+      reloadBlockedByLocalDuplicate:
+        "Neuladen nicht möglich: Du hast Elemente auf diesem Bildschirm dupliziert oder hinzugefügt, daher bleiben deine Änderungen unverändert.",
+      reloadBlockedByPageConflict:
+        "Neuladen nicht möglich: Du und die neuere Änderung habt beide seitenweite Inhalte wie Stile bearbeitet, daher bleiben deine Änderungen unverändert.",
       reloadNeedsManualMerge:
         "Neu laden nicht möglich: Die neuere Änderung fügt Elemente hinzu oder entfernt sie, daher bleiben deine Bearbeitungen unverändert.",
       reloadReplacedAgentChanges:

@@ -14,7 +14,14 @@ import {
 import { readLiteralJsxPropsAtAnchor } from "@shared/local-jsx-visual-edit";
 import { sourcePositionPrecision } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
-import { useState, useCallback, useRef, useMemo } from "react";
+import {
+  useState,
+  useCallback,
+  useRef,
+  useMemo,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { flushSync } from "react-dom";
 
 import { inspectCodeDataForElement } from "@/components/design/edit-panel/inspect-code-source";
@@ -30,6 +37,7 @@ import {
   acknowledgeClipboardContentMutation,
   type ClipboardContentMutationPublication,
 } from "@/lib/clipboard-content-lineage";
+import { designSaveErrorMessage } from "@/pages/design-editor/save-failure";
 
 import { getElementOuterHtml } from "../clone-and-pen-edit";
 import {
@@ -58,6 +66,7 @@ import { runOverviewPrimitiveReparent } from "../commands/overview-primitive-rep
 import { runShaderSourceEdit } from "../commands/shader-source-edit";
 import { runtimeMultiplicityForElementProvenance } from "../editor-helpers";
 import { createPersistedContentHostSyncHandler } from "../editor-state";
+import { reloadOutOfDateFrame } from "../effects/observe-collab-text";
 import {
   type ContentHistorySelectionAfterMap,
   reserveLinkedComponentContentHistory,
@@ -96,6 +105,13 @@ type LinkedComponentQueueRuntime = Omit<
 
 class LinkedSourceSizeLimitError extends Error {}
 
+const RELOAD_BLOCKED_MESSAGE_KEYS = {
+  "local-delete": "designEditor.toasts.reloadBlockedByLocalDelete",
+  "local-duplicate": "designEditor.toasts.reloadBlockedByLocalDuplicate",
+  "page-conflict": "designEditor.toasts.reloadBlockedByPageConflict",
+  "newer-change": "designEditor.toasts.reloadNeedsManualMerge",
+} as const;
+
 export function useEditorContentAndComponents({
   editorCore,
   editorHistory,
@@ -104,6 +120,8 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
   editorLiveEditsAndPresence,
+  outOfDateFileId,
+  setOutOfDateFileId,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -112,6 +130,8 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
   editorLiveEditsAndPresence: EditorLiveEditsAndPresence;
+  outOfDateFileId: string | null;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
     t,
@@ -166,6 +186,7 @@ export function useEditorContentAndComponents({
     latestFileSaveForUnloadRef,
     fileSaveTimersRef,
     cancelQueuedFileContentSave,
+    readLiveFileContent,
     queueFileContentSave,
     flushPendingFileContentSavesForBackground,
     files,
@@ -810,6 +831,55 @@ export function useEditorContentAndComponents({
     ],
   );
 
+  const reloadOutOfDateScreen = useCallback(async () => {
+    if (!outOfDateFileId) return;
+    let merged: Awaited<ReturnType<typeof reloadOutOfDateFrame>>;
+    try {
+      merged = await reloadOutOfDateFrame({
+        fileId: outOfDateFileId,
+        activeFileId,
+        ydoc,
+        readLiveFileContent,
+        pendingLocalFileContentsRef,
+        cancelQueuedFileContentSave,
+        applyFileContentUpdate,
+        setOutOfDateFileId,
+      });
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title: designSaveErrorMessage(error) ?? t("common.genericError"),
+      });
+      return;
+    }
+    if (!merged) return;
+    if (merged.blocked) {
+      toast.add({
+        type: "error",
+        title: t(RELOAD_BLOCKED_MESSAGE_KEYS[merged.blocked]),
+        timeout: 5000,
+      });
+      return;
+    }
+    if (merged.replaced.length === 0) return;
+    toast.add({
+      type: "info",
+      title: t("designEditor.toasts.reloadReplacedAgentChanges", {
+        elements: merged.replaced.map((node) => node.label).join(", "),
+      }),
+      timeout: 8000,
+    });
+  }, [
+    outOfDateFileId,
+    activeFileId,
+    ydoc,
+    readLiveFileContent,
+    cancelQueuedFileContentSave,
+    applyFileContentUpdate,
+    setOutOfDateFileId,
+    t,
+  ]);
+
   const applyFileContentUpdateRef = useRef(applyFileContentUpdate);
   applyFileContentUpdateRef.current = applyFileContentUpdate;
   const getScreenContentRef = useRef(getScreenContent);
@@ -1277,6 +1347,8 @@ export function useEditorContentAndComponents({
   }, []);
 
   return {
+    reloadOutOfDateScreen,
+    outOfDateFileId,
     requestLocalhostWriteRef,
     uiHidden,
     setUiHidden,

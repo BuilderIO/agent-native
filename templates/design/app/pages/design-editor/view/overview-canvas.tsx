@@ -184,13 +184,13 @@ export function renderOverviewCanvas({
     canvasContainerRef,
     overviewRecentEditsForOverlays,
     resolveOverviewRecentEditRect,
-    outOfDateFileId,
-    reloadOutOfDateFrame,
   } = editorLiveEditsAndPresence;
   const {
     handleOverviewPrimitiveReparent,
     hoveredCanvasSelector,
     hoveredCanvasSelectorCandidates,
+    reloadOutOfDateScreen,
+    outOfDateFileId,
   } = editorContentAndComponents;
   const {
     reviewFocusRequest,
@@ -341,7 +341,7 @@ export function renderOverviewCanvas({
           appFramePreview,
         )}
         outOfDateScreenId={outOfDateFileId}
-        onReloadOutOfDateScreen={reloadOutOfDateFrame}
+        onReloadOutOfDateScreen={() => void reloadOutOfDateScreen()}
         liveBuilding={editorModes.liveBuilding}
         liveFrameId={editorModes.appScreenId}
         onEditLiveFrame={editorModes.editLiveFrame}

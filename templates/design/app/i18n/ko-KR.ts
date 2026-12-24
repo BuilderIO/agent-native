@@ -2281,6 +2281,12 @@ export default {
       "agent-structural-edit": "구조 이동에는 에이전트 필요",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 삭제했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByLocalDuplicate:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 복제하거나 추가했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByPageConflict:
+        "다시 불러올 수 없습니다. 스타일 같은 페이지 전체 콘텐츠를 사용자와 최신 변경이 모두 편집했으므로 편집 내용은 그대로 유지됩니다.",
       reloadNeedsManualMerge:
         "다시 로드할 수 없습니다. 새 변경에서 요소가 추가되거나 제거되어 편집 내용은 그대로 유지됩니다.",
       reloadReplacedAgentChanges:

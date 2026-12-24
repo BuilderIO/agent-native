@@ -187,59 +187,69 @@ export function runObserveCollabText({
   };
 }
 
-export interface ReloadOutOfDateCollabTextArgs {
+export interface ReloadOutOfDateFrameArgs {
+  fileId: string;
   activeFileId: string | null;
-  latestActiveContentRef: RefObject<string | null>;
-  lastLocalContentRef: RefObject<string | null>;
-  pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
-  replacePreviewContent: ObserveCollabTextArgs["replacePreviewContent"];
-  setCollabContent: Dispatch<SetStateAction<string | null>>;
-  setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
-  setContentRenderRevision: Dispatch<SetStateAction<number>>;
   ydoc: Y.Doc | null;
+  readLiveFileContent: (fileId: string) => Promise<string>;
+  pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
+  cancelQueuedFileContentSave: (fileId: string) => void;
+  applyFileContentUpdate: (
+    fileId: string,
+    content: string,
+    options: {
+      historyBeforeContent: string;
+      sourceBaseContent: string;
+      forcePreviewFullDocument: boolean;
+      immediateSave: boolean;
+    },
+  ) => { status: string };
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }
 
-// Keeps the local edit on top of the newer agent frame. ytext stays on the
-// newer frame so the observer still sees the local edit as pending.
-export function reloadOutOfDateCollabText({
+// Returns null when the save path refused the frame; it reports why itself.
+export async function reloadOutOfDateFrame({
+  fileId,
   activeFileId,
-  latestActiveContentRef,
-  lastLocalContentRef,
-  pendingLocalFileContentsRef,
-  replacePreviewContent,
-  setCollabContent,
-  setCollabContentFileId,
-  setOutOfDateFileId,
-  setContentRenderRevision,
   ydoc,
-}: ReloadOutOfDateCollabTextArgs): OutOfDateMerge | null {
-  if (!ydoc || !activeFileId) return null;
-  const pending = pendingLocalFileContentsRef.current.get(activeFileId);
-  if (!pending || pending.baseContent === undefined) return null;
-  const newer = ydoc.getText("content").toJSON();
+  readLiveFileContent,
+  pendingLocalFileContentsRef,
+  cancelQueuedFileContentSave,
+  applyFileContentUpdate,
+  setOutOfDateFileId,
+}: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
+  // The collab doc only holds the active file.
+  const newer =
+    fileId === activeFileId && ydoc
+      ? ydoc.getText("content").toJSON()
+      : await readLiveFileContent(fileId);
+  const pending = pendingLocalFileContentsRef.current.get(fileId);
+  if (!pending || pending.baseContent === undefined) {
+    return { blocked: "newer-change" };
+  }
   const merged = mergeLocalEditOverNewerFrame({
     base: pending.baseContent,
     local: pending.content,
     newer,
   });
-  if (!merged) return null;
-  pendingLocalFileContentsRef.current.set(activeFileId, {
+  if (merged.blocked) return merged;
+  // A queued save would lend the merged one its outdated expected version.
+  cancelQueuedFileContentSave(fileId);
+  // A later merge must diff against this frame, not the one before it.
+  pendingLocalFileContentsRef.current.set(fileId, {
     ...pending,
-    content: merged.content,
     baseContent: newer,
   });
-  setCollabContent(merged.content);
-  setCollabContentFileId(activeFileId);
-  setOutOfDateFileId((current) => (current === activeFileId ? null : current));
-  lastLocalContentRef.current = merged.content;
-  latestActiveContentRef.current = merged.content;
-  if (
-    previewContentReplaceNeedsRenderFallback(
-      replacePreviewContent(merged.content, null, { forceFullDocument: true }),
-    )
-  ) {
-    setContentRenderRevision((revision) => revision + 1);
+  const { status } = applyFileContentUpdate(fileId, merged.content, {
+    historyBeforeContent: newer,
+    sourceBaseContent: newer,
+    forcePreviewFullDocument: true,
+    immediateSave: true,
+  });
+  if (status !== "accepted") {
+    pendingLocalFileContentsRef.current.set(fileId, pending);
+    return null;
   }
+  setOutOfDateFileId((current) => (current === fileId ? null : current));
   return merged;
 }

@@ -57,10 +57,7 @@ import {
   type PreviewContentReplaceResult,
 } from "../editor-state";
 import { runAdoptDbFileContent } from "../effects/adopt-db-file-content";
-import {
-  reloadOutOfDateCollabText,
-  runObserveCollabText,
-} from "../effects/observe-collab-text";
+import { runObserveCollabText } from "../effects/observe-collab-text";
 import { usePublishActiveSourceContent } from "../effects/publish-active-source-content";
 import { runSeedCollabContent } from "../effects/seed-collab-content";
 import { useSyncLatestActiveContent } from "../effects/sync-latest-active-content";
@@ -93,7 +90,6 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
-  outOfDateFileId,
   setOutOfDateFileId,
 }: {
   editorCore: EditorCore;
@@ -102,7 +98,6 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
-  outOfDateFileId: string | null;
   setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
@@ -1175,53 +1170,9 @@ export function useEditorLiveEditsAndPresence({
     [zoom, viewMode],
   );
 
-  const reloadOutOfDateFrame = useCallback(() => {
-    const merged = reloadOutOfDateCollabText({
-      activeFileId,
-      latestActiveContentRef,
-      lastLocalContentRef,
-      pendingLocalFileContentsRef,
-      replacePreviewContent,
-      setCollabContent,
-      setCollabContentFileId,
-      setOutOfDateFileId,
-      setContentRenderRevision,
-      ydoc,
-    });
-    if (!merged) {
-      toast.add({
-        type: "error",
-        title: t("designEditor.toasts.reloadNeedsManualMerge"),
-        timeout: 5000,
-      });
-      return;
-    }
-    if (merged.replaced.length === 0) return;
-    toast.add({
-      type: "info",
-      title: t("designEditor.toasts.reloadReplacedAgentChanges", {
-        elements: merged.replaced.map((node) => node.label).join(", "),
-      }),
-      timeout: 8000,
-    });
-  }, [
-    activeFileId,
-    latestActiveContentRef,
-    lastLocalContentRef,
-    pendingLocalFileContentsRef,
-    replacePreviewContent,
-    setCollabContent,
-    setCollabContentFileId,
-    setOutOfDateFileId,
-    setContentRenderRevision,
-    ydoc,
-  ]);
-
   return {
     contentRenderRevision,
-    reloadOutOfDateFrame,
     setContentRenderRevision,
-    outOfDateFileId,
     selectedStateId,
     saveTemplateOpen,
     setSaveTemplateOpen,

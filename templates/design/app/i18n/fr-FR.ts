@@ -2340,6 +2340,12 @@ export default {
       "agent-structural-edit": "Agent requis pour déplacer la structure",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Rechargement impossible : vous avez supprimé des éléments sur cet écran, vos modifications restent donc telles quelles.",
+      reloadBlockedByLocalDuplicate:
+        "Rechargement impossible : vous avez dupliqué ou ajouté des éléments sur cet écran, vos modifications restent donc telles quelles.",
+      reloadBlockedByPageConflict:
+        "Rechargement impossible : vous et la modification plus récente avez tous deux modifié du contenu global de la page, comme les styles, vos modifications restent donc telles quelles.",
       reloadNeedsManualMerge:
         "Impossible de recharger : la modification plus récente ajoute ou supprime des éléments, vos modifications restent donc en place.",
       reloadReplacedAgentChanges:

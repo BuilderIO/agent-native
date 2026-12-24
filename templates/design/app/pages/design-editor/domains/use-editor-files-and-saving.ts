@@ -2028,6 +2028,7 @@ export function useEditorFilesAndSaving({
     acknowledgeOutboxEntry,
     retryDesignSaveOutbox,
     noteSaveLeftQueued,
+    readLiveFileContent,
     cancelQueuedFileContentSave,
     queueFileContentSave,
     publishCanonicalContent,
