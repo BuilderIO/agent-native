@@ -23,8 +23,6 @@ export const deckcraft: AppGuide = {
     {
       src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
       alt: "The NASA cover slide in DeckCraft.",
-      caption:
-        "DeckCraft keeps the tabs, thumbnails and notes where PowerPoint users expect them.",
     },
   ],
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",

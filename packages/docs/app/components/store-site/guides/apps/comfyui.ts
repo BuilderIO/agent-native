@@ -22,8 +22,7 @@ export const comfyui: AppGuide = {
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
       alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption:
-        "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+      caption: "No model is used.",
       width: 2880,
       height: 1800,
     },

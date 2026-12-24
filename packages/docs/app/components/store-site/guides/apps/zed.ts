@@ -38,8 +38,6 @@ export const zed: AppGuide = {
     {
       src: "/store-preview/guides/zed-review/c-zed-main.webp",
       alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
-      caption:
-        "Zed keeps the code in front and puts the project’s folders on the right.",
       width: 1760,
       height: 1100,
     },

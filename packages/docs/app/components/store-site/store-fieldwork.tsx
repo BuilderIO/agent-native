@@ -37,7 +37,7 @@ export type Trial = {
       actions?: 1 | 4 | 7 | 8 | 20;
     }[];
   }[];
-  images: { app?: string; src: string; caption: string }[];
+  images: { app?: string; src: string; alt: string; caption?: string }[];
 };
 export type Feedback = {
   name: string;

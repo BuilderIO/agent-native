@@ -28,8 +28,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
         alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption:
-          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+        caption: "Dennis Sylvester Hurd shared this finished Midjourney image.",
         credit: {
           text: "Dennis Sylvester Hurd, CC0",
           href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
@@ -216,8 +215,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/comfyui-butterfly-2.webp",
           alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-          caption:
-            "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+          caption: "No model is used.",
           width: 2880,
           height: 1800,
         },

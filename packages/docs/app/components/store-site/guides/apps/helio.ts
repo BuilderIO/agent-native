@@ -22,8 +22,7 @@ export const helio: AppGuide = {
     {
       src: "/store-preview/guides/ableton-live/helio-main.webp",
       alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-      caption:
-        "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+      caption: "This short tune comes with Helio.",
     },
   ],
   verdict: {

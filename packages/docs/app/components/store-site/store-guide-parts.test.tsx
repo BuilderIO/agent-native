@@ -7,9 +7,10 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import { alternativesGuide } from "./guides";
 import {
   fileTableMarkdown,
   galleryMarkdown,
@@ -118,6 +119,34 @@ it("credits a picture’s author instead of calling it a publisher image", () =>
     view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
   ).toBe("/photo");
   expect(view.getByRole("link", { name: "License" })).toBeTruthy();
+});
+
+it("shows a caption only for pictures that have one of their own", () => {
+  const view = render(
+    <InterfaceGallery
+      slides={[
+        { src: "/plan.webp", alt: "A plan", caption: "The plan is made up." },
+        { src: "/menu.webp", alt: "A menu" },
+      ]}
+    />,
+  );
+  const words = () => view.container.querySelector("figcaption")?.textContent;
+  expect(words()).toBe("The plan is made up.");
+  fireEvent.click(view.getByRole("button", { name: "A menu" }));
+  expect(words()).toBe("");
+  expect(view.container.querySelector("a img")?.getAttribute("alt")).toBe(
+    "A menu",
+  );
+});
+
+it("says on the page and in the text version that AFFiNE’s plan is made up", () => {
+  const slide = alternativesGuide("notion")?.apps.affine?.slides?.find(
+    ({ src }) => src.includes("board-affine"),
+  );
+  assert.isDefined(slide);
+  const view = render(<InterfaceGallery slides={[slide]} />);
+  for (const text of [view.container.textContent, galleryMarkdown([slide])[0]])
+    expect(text).toContain("The launch plan is made up.");
 });
 
 it("uses the Omni Group’s attribution once in each gallery caption", () => {

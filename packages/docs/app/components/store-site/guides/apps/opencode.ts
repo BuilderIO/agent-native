@@ -40,8 +40,6 @@ export const opencode: AppGuide = {
     {
       src: "/store-preview/guides/claude-code/opencode-desktop.webp",
       alt: "OpenCode’s desktop app, with passing tests and a summary on the left and two changed files on the right",
-      caption:
-        "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
       source:
         "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
       width: 1540,

@@ -58,6 +58,10 @@ export const creditText = (src: string) => {
   return " · " + sources.join("");
 };
 
+/** A picture’s link, with its caption when it has one. */
+export const captioned = (picture: string, caption?: string) =>
+  caption ? picture + " · " + caption : picture;
+
 export function galleryMarkdown(
   pictures: (
     | {
@@ -81,7 +85,7 @@ export function galleryMarkdown(
     }
     const maker = pictureCredit(src);
     if (!maker) continue;
-    let line = link(caption || alt, src);
+    let line = captioned(link(alt, src), caption);
     if (credit) {
       line +=
         " · " + (credit.href ? link(credit.text, credit.href) : credit.text);
@@ -93,8 +97,8 @@ export function galleryMarkdown(
   return Array.from(entries.values());
 }
 
-export const clipMarkdown = ({ caption, src }: StudyClip) =>
-  link(caption, src) + creditText(src.split("?")[0] ?? src);
+export const clipMarkdown = ({ alt, caption, src }: StudyClip) =>
+  captioned(link(alt, src), caption) + creditText(src.split("?")[0] ?? src);
 
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")

@@ -14,7 +14,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
@@ -81,14 +81,11 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-          caption:
-            "Beethoven’s Grosse Fuge in MuseScore Studio, on the page as it will print. Score from OpenScore, free to reuse under CC0.",
+          caption: "Score from OpenScore, free to reuse under CC0.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
           alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-          caption:
-            "MuseScore Studio made all four players’ parts from the same score. Each one opens in its own tab, and this is the cello’s.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
@@ -158,8 +155,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
           alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
-          caption:
-            "You type the notes as text on the left, and LilyPond draws the printed page on the right. The music is Bach’s “Aus meines Herzens Grunde”.",
+          caption: "The music is Bach’s “Aus meines Herzens Grunde”.",
         },
       ],
       review: {

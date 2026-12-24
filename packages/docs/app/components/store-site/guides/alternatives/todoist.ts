@@ -152,22 +152,18 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
-          caption: "Vikunja, the exhibition tasks on a board.",
         },
         {
           src: "/store-preview/guides/todoist/list-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as a list",
-          caption: "Vikunja, the same tasks as a list.",
         },
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-          caption: "Vikunja, the same tasks on a timeline.",
         },
         {
           src: "/store-preview/guides/todoist/table-vikunja.webp",
           alt: "Vikunja with the exhibition tasks in a table",
-          caption: "Vikunja, the same tasks in a table.",
         },
       ],
       review: {

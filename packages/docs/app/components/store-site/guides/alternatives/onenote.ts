@@ -13,7 +13,6 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
@@ -100,22 +99,18 @@ export const onenoteAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
-          caption: "NoteCraft, two prints on one page with a handwritten note.",
         },
         {
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",
-          caption: "NoteCraft, typing in an empty part of the page.",
         },
         {
           src: "/store-preview/guides/onenote/checklist-notecraft.webp",
           alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
-          caption: "NoteCraft, a checklist, a picture and a table.",
         },
         {
           src: "/store-preview/guides/onenote/search-notecraft.webp",
           alt: "NoteCraft with five search results for “mountain” beside a page",
-          caption: "NoteCraft, searching every notebook for “mountain”.",
         },
       ],
       review: {
@@ -204,8 +199,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption:
-            "AFFiNE’s open canvas holds notes, a checklist, a photo and boxes joined by arrows. The launch plan is made up.",
+          caption: "The launch plan is made up.",
           credit: {
             text: "Photo: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",

@@ -15,7 +15,6 @@ export const arcAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/arc/arc-library.webp",
         alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-        caption: "Arc’s Library with Downloads selected.",
         source: "https://arc.net/",
         width: 2568,
         height: 1824,
