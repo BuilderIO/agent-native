@@ -21,9 +21,9 @@ description: "app/ 用来读取、写入数据，并与代理调用的同一批 
 
 ## 获取和修改数据 {#fetching-mutating}
 
-典型的应用会构建自己的 API 层，并用手写的 `fetch` 请求调用它。代理本机应用则跳过这一层：`app/` 通过下面这些钩子，调用代理已经拥有的同一批 actions 作为工具。
+典型的应用会构建自己的 API 层，并用手写的 `fetch` 请求调用它。Agent-Native 应用则跳过这一层：`app/` 通过下面这些钩子，调用代理已经拥有的同一批 actions 作为工具。
 
-<Diagram id="doc-block-client-data-fm-1" title="典型的 fetch 与 action 钩子对比" summary="典型组件调用一个只有它自己能访问的路由。代理本机组件调用的是一个代理也能调用的 action。">
+<Diagram id="doc-block-client-data-fm-1" title="典型的 fetch 与 action 钩子对比" summary="典型组件调用一个只有它自己能访问的路由。Agent-Native 组件调用的是一个代理也能调用的 action。">
 
 ```html
 <div class="diagram-fmcmp">

@@ -80,12 +80,12 @@ track(
 
 设置环境变量，提供程序会在服务器启动时自动注册。无需更改代码。
 
-| 提供商   | 环境变量                                                                             |
-| -------- | ------------------------------------------------------------------------------------ |
-| PostHog  | `POSTHOG_API_KEY`（必填）、`POSTHOG_HOST`（可选，默认为`https://us.i.posthog.com`）  |
-| 混合面板 | `MIXPANEL_TOKEN`                                                                     |
-| 振幅     | `AMPLITUDE_API_KEY`                                                                  |
-| Webhook  | `TRACKING_WEBHOOK_URL`（必需）、`TRACKING_WEBHOOK_AUTH`（可选 `Authorization` 标头） |
+| 提供商    | 环境变量                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| PostHog   | `POSTHOG_API_KEY`（必填）、`POSTHOG_HOST`（可选，默认为`https://us.i.posthog.com`）  |
+| Mixpanel  | `MIXPANEL_TOKEN`                                                                     |
+| Amplitude | `AMPLITUDE_API_KEY`                                                                  |
+| Webhook   | `TRACKING_WEBHOOK_URL`（必需）、`TRACKING_WEBHOOK_AUTH`（可选 `Authorization` 标头） |
 
 多个提供程序可以同时处于活动状态。每个事件都会发生在他们所有人身上。
 

@@ -5,7 +5,7 @@ description: "Claude - 每个用户的代码级自定义 - skills、内存、指
 
 # 代理资源
 
-每个代理本机应用程序都附带**代理资源**：使代理成为您的自定义层。它包含团队指令 (`AGENTS.md`)、共享学习内容 (`LEARNINGS.md`)、个人结构化内存 (`memory/MEMORY.md`)、代理按需拉入的 skills、自定义子代理、计划作业和连接的 MCP 服务器 — 您期望从 Claude 代码 / Codex 设置获得的一切。
+每个 Agent-Native 应用程序都附带**代理资源**：使代理成为您的自定义层。它包含团队指令 (`AGENTS.md`)、共享学习内容 (`LEARNINGS.md`)、个人结构化内存 (`memory/MEMORY.md`)、代理按需拉入的 skills、自定义子代理、计划作业和连接的 MCP 服务器 — 您期望从 Claude Code / Codex 设置获得的一切。
 
 变化：**它是 PostgreSQL/PGlite 行，而不是文件系统文件。** 每个用户都将自己的一套代理资源存储在数据库中。没有要启动的开发盒，没有每个用户的容器，没有要安装的文件。多租户 SaaS 可以为每个用户提供基本上免费的完全可定制的代理，因为所有这些都是行——个人内存、个人 MCP 服务器、个人 skills、个人子代理——并且共享代码库同时托管所有这些。
 
@@ -70,7 +70,7 @@ description: "Claude - 每个用户的代码级自定义 - skills、内存、指
 
 </Diagram>
 
-| Claude代码/Codex              | 代理本机资源                            |
+| Claude Code/Codex             | Agent-Native 资源                       |
 | ----------------------------- | --------------------------------------- |
 | 本地磁盘上的文件              | 共享 PostgreSQL/PGlite 数据库中的行     |
 | 每个开发人员一个代码库        | 一个代码库，多个用户                    |

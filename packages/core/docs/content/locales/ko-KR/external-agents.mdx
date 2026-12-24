@@ -1,7 +1,7 @@
 ---
-title: "외부 에이전트: Claude, ChatGPT, Codex, 커서, Cowork, Grok"
-description: "Claude, ChatGPT, Codex, Cursor, Claude Cowork, Grok 또는 MCP 호환 호스트를 호스팅된 에이전트 기본 앱에 연결한 다음 MCP 앱 및 딥 링크를 사용하여 아티팩트를 실행 중인 UI로 다시 왕복합니다."
-search: "Claude Anthropic ChatGPT OpenAI Claude 코드 Codex 커서 Claude Cowork Grok xAI MCP 앱 에이전트 기본 연결 로컬 에이전트 도구 외부 에이전트"
+title: "외부 에이전트: Claude, ChatGPT, Codex, Cursor, Cowork, Grok"
+description: "Claude, ChatGPT, Codex, Cursor, Claude Cowork, Grok 또는 MCP 호환 호스트를 호스팅된 Agent-Native 앱에 연결한 다음 MCP 앱 및 딥 링크를 사용하여 아티팩트를 실행 중인 UI로 다시 왕복합니다."
+search: "Claude Anthropic ChatGPT OpenAI Claude Code Codex Cursor Claude Cowork Grok xAI MCP 앱 Agent-Native 연결 로컬 에이전트 도구 외부 에이전트"
 ---
 
 # 외부 에이전트
@@ -88,8 +88,8 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 코드 Codex 커서 Claude Cowor
 - **외부 MCP 호스트:** Claude, ChatGPT, Codex, Cursor, OpenCode, GitHub Copilot/VS Code 또는 다른 MCP 호환 호스트가 호스팅된 에이전트 네이티브 앱을 호출해야 하는 경우 이 페이지를 사용하세요.
 - **Agent-Native 채팅 뒤에 숨은 자체 런타임:** 다른 프레임워크로 구축된 에이전트가 `<AssistantChat runtime={...}>`를 구동해야 하는 경우 [Agent Surfaces](/docs/agent-surfaces#byo-agent) 및 [Native 채팅 UI](/docs/native-chat-ui#byo-agent-runtimes)를 참조하세요.
 - **MCP 도구를 사용하는 앱:** 에이전트 네이티브 앱이 다른 MCP 서버에 의해 노출된 도구를 호출해야 하는 경우 [MCP Clients](/docs/mcp-clients)를 참조하세요.
-- **A2A를 통한 다른 앱 또는 에이전트:** 에이전트 기본 앱이 서로를 검색하고 위임해야 하는 경우 [Agent Mentions](/docs/agent-mentions) 및 [A2A](/docs/a2a-protocol)를 사용합니다.
-- **로컬 사용자 지정 하위 에이전트:** 에이전트 기본 작업 영역 자체 내에서 사용자 지정 에이전트 프로필을 원할 경우 [에이전트 리소스](/docs/agent-resources)를 사용하세요.
+- **A2A를 통한 다른 앱 또는 에이전트:** Agent-Native 앱이 서로를 검색하고 위임해야 하는 경우 [Agent Mentions](/docs/agent-mentions) 및 [A2A](/docs/a2a-protocol)를 사용합니다.
+- **로컬 사용자 지정 하위 에이전트:** Agent-Native 작업 영역 자체 내에서 사용자 지정 에이전트 프로필을 원할 경우 [에이전트 리소스](/docs/agent-resources)를 사용하세요.
 
 ## 간편한 설정 {#easy-setup}
 
@@ -219,7 +219,7 @@ MCP 앱을 지원하는 호스트에서 Analytics는 실제 대시보드 및 분
 
 ## 고급 설정: 현지 에이전트 {#connect}
 
-Claude Code, Claude Code CLI, Codex, Claude Cowork, Cursor, OpenCode 및 GitHub Copilot/VS Code와 같은 컴퓨터의 로컬 에이전트 클라이언트에 이 흐름을 사용하세요. 커서 및 기타 OAuth 기본 클라이언트는 UI가 원격 MCP OAuth를 지원하는 경우 위의 붙여넣기-URL 흐름을 사용할 수도 있습니다.
+Claude Code, Claude Code CLI, Codex, Claude Cowork, Cursor, OpenCode 및 GitHub Copilot/VS Code와 같은 컴퓨터의 로컬 에이전트 클라이언트에 이 흐름을 사용하세요. Cursor 및 기타 OAuth 기본 클라이언트는 UI가 원격 MCP OAuth를 지원하는 경우 위의 붙여넣기-URL 흐름을 사용할 수도 있습니다.
 
 npm를 통해 연결 명령을 실행하세요:
 
@@ -229,22 +229,22 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 이 명령은 어떤 로컬 에이전트 클라이언트가 MCP 구성을 받아야 하는지 묻습니다. 모든 클라이언트는 처음에 미리 선택됩니다. 선택한 후에는 선택 항목이 `~/.agent-native/connect.json`에 저장되므로 다음 실행에서 Enter 키를 눌러 다시 사용할 수 있거나 선택한 항목을 편집할 수 있습니다.
 
-Claude 코드, Claude 코드 CLI, 커서, OpenCode 및 GitHub Copilot/VS 코드의 경우 `connect`는 정적 헤더 없이 표준 원격 HTTP MCP 항목을 작성합니다. 클라이언트를 다시 시작하고 메시지가 표시되면 MCP UI에서 인증합니다. Codex 및 Claude Cowork의 경우 `connect`는 ​​호환 장치 코드 흐름을 사용합니다. 즉, 앱에서 브라우저를 열고 **승인**을 한 번 클릭하면 명령이 범위가 지정된 전달자 토큰 항목을 작성합니다. 클라이언트 혼합을 선택하면 두 가지가 모두 수행됩니다.
+Claude Code, Claude Code CLI, Cursor, OpenCode 및 GitHub Copilot/VS Code의 경우 `connect`는 정적 헤더 없이 표준 원격 HTTP MCP 항목을 작성합니다. 클라이언트를 다시 시작하고 메시지가 표시되면 MCP UI에서 인증합니다. Codex 및 Claude Cowork의 경우 `connect`는 ​​호환 장치 코드 흐름을 사용합니다. 즉, 앱에서 브라우저를 열고 **승인**을 한 번 클릭하면 명령이 범위가 지정된 전달자 토큰 항목을 작성합니다. 클라이언트 혼합을 선택하면 두 가지가 모두 수행됩니다.
 
 브라우저 승인이 완료될 때까지 `connect` 명령을 계속 실행하세요. 만약
 대기 프로세스가 조기에 중지되어 브라우저에서는 승인이 성공할 수 있지만
 로컬 클라이언트 구성은 토큰을 수신하지 않습니다.
 
-이전에 이전 베어러 토큰 흐름을 통해 Claude 코드를 연결한 경우 동일한 `npx @agent-native/core@latest connect ... --client claude-code` 명령을 다시 실행하세요. CLI는 레거시 `Authorization` 헤더를 URL 전용 OAuth 항목으로 대체하고 `/mcp`에서 재인증하라고 알려줍니다.
+이전에 이전 베어러 토큰 흐름을 통해 Claude Code를 연결한 경우 동일한 `npx @agent-native/core@latest connect ... --client claude-code` 명령을 다시 실행하세요. CLI는 레거시 `Authorization` 헤더를 URL 전용 OAuth 항목으로 대체하고 `/mcp`에서 재인증하라고 알려줍니다.
 
-| 로컬 클라이언트               | `connect`가 작성한 구성                                 | 인증 흐름                                  |
-| ----------------------------- | ------------------------------------------------------- | ------------------------------------------ |
-| Claude 코드 / Claude 코드 CLI | `--scope`에 따라 `.mcp.json` 또는 `~/.claude.json`      | Claude의 `/mcp` UI의 표준 원격 MCP OAuth   |
-| 커서                          | `.cursor/mcp.json` 또는 `~/.cursor/mcp.json`            | 커서의 MCP UI에 있는 표준 리모컨 MCP OAuth |
-| 오픈코드                      | `opencode.json` 또는 `~/.config/opencode/opencode.json` | OpenCode의 MCP UI의 표준 원격 MCP OAuth    |
-| GitHub 부조종사/VS 코드       | `.vscode/mcp.json` 또는 VS Code 사용자 MCP 구성         | VS Code의 MCP UI의 표준 원격 MCP OAuth     |
-| Codex                         | `$CODEX_HOME/config.toml` 또는 `~/.codex/config.toml`   | 브라우저 승인 전달자 대체                  |
-| Claude 코워크                 | Claude 코드 MCP 모양을 사용하는 `~/.cowork/mcp.json`    | 브라우저 승인 전달자 대체                  |
+| 로컬 클라이언트               | `connect`가 작성한 구성                                 | 인증 흐름                                    |
+| ----------------------------- | ------------------------------------------------------- | -------------------------------------------- |
+| Claude Code / Claude Code CLI | `--scope`에 따라 `.mcp.json` 또는 `~/.claude.json`      | Claude의 `/mcp` UI의 표준 원격 MCP OAuth     |
+| Cursor                        | `.cursor/mcp.json` 또는 `~/.cursor/mcp.json`            | Cursor의 MCP UI에 있는 표준 리모컨 MCP OAuth |
+| OpenCode                      | `opencode.json` 또는 `~/.config/opencode/opencode.json` | OpenCode의 MCP UI의 표준 원격 MCP OAuth      |
+| GitHub Copilot/VS Code        | `.vscode/mcp.json` 또는 VS Code 사용자 MCP 구성         | VS Code의 MCP UI의 표준 원격 MCP OAuth       |
+| Codex                         | `$CODEX_HOME/config.toml` 또는 `~/.codex/config.toml`   | 브라우저 승인 전달자 대체                    |
+| Claude Cowork                 | Claude Code MCP 모양을 사용하는 `~/.cowork/mcp.json`    | 브라우저 승인 전달자 대체                    |
 
 연결 후 에이전트 클라이언트를 다시 시작하여 새 MCP 서버를 선택합니다. 그러면 OAuth 기본 클라이언트가 MCP UI에서 인증하라는 메시지를 표시할 수 있습니다.
 
@@ -301,7 +301,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 `reconnect`는 지정된 호스트 및 선택한 클라이언트(커넥터 이름에 관계없이 URL와 일치)에 대해 URL가 `/mcp`로 끝나는 MCP 구성 항목을 찾은 다음 설치된 skills를 건드리거나 전체 설치 흐름을 다시 실행하지 않고 인증 자료를 새로 고치거나 교체합니다. 기본 앱 URL(예: `https://plan.agent-native.com`)를 전달하면 `/mcp` 접미사가 유추됩니다. 인증 및 도구 로드는 클라이언트별로 이루어지므로 나중에 해당 클라이언트를 다시 시작하거나 다시 로드하세요. 새로 로드된 도구가 나타나려면 Codex에 새 세션이 필요합니다.
 
-Claude 코드에서 동등한 UI 경로는 다음과 같습니다. `/mcp`를 실행하고 관련 커넥터에 대해 **인증**(또는 **다시 연결**)을 선택합니다.
+Claude Code에서 동등한 UI 경로는 다음과 같습니다. `/mcp`를 실행하고 관련 커넥터에 대해 **인증**(또는 **다시 연결**)을 선택합니다.
 
 단순히 401을 고치기 위해 스킬을 처음부터 다시 설치하지 마세요. `reconnect`가 올바른 도구입니다.
 
@@ -328,14 +328,14 @@ Claude 코드에서 동등한 UI 경로는 다음과 같습니다. `/mcp`를 실
 
 ### 표준 리모컨 MCP OAuth {#standard-oauth}
 
-호스팅된 에이전트 기본 앱은 표준 원격 MCP OAuth 흐름도 지원합니다. MCP OAuth를 구현하는 클라이언트의 경우 정적 헤더 없이 원격 HTTP 서버 URL를 추가하세요.
+호스팅된 Agent-Native 앱은 표준 원격 MCP OAuth 흐름도 지원합니다. MCP OAuth를 구현하는 클라이언트의 경우 정적 헤더 없이 원격 HTTP 서버 URL를 추가하세요.
 
 ```bash
 claude mcp add --transport http agent-native \
   https://dispatch.agent-native.com/mcp
 ```
 
-이는 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code`가 귀하를 위해 작성하는 것과 동일한 URL 전용 항목입니다. 그런 다음 Claude 코드에서 `/mcp`를 실행하고 **인증**을 선택합니다. 클라이언트는 MCP 서버의 `401 WWW-Authenticate` 챌린지에서 인증을 검색하고, `/.well-known/oauth-protected-resource` 및 `/.well-known/oauth-authorization-server`를 가져오고, 공개 OAuth 클라이언트를 동적으로 등록하고, 앱의 인증 페이지를 열고, 결과 토큰을 안전하게 저장합니다. ChatGPT 개발자 모드 커넥터는 동일한 서버 URL를 사용합니다.
+이는 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code`가 귀하를 위해 작성하는 것과 동일한 URL 전용 항목입니다. 그런 다음 Claude Code에서 `/mcp`를 실행하고 **인증**을 선택합니다. 클라이언트는 MCP 서버의 `401 WWW-Authenticate` 챌린지에서 인증을 검색하고, `/.well-known/oauth-protected-resource` 및 `/.well-known/oauth-authorization-server`를 가져오고, 공개 OAuth 클라이언트를 동적으로 등록하고, 앱의 인증 페이지를 열고, 결과 토큰을 안전하게 저장합니다. ChatGPT 개발자 모드 커넥터는 동일한 서버 URL를 사용합니다.
 
 ```text
 https://dispatch.agent-native.com/mcp
@@ -358,7 +358,7 @@ OAuth 흐름은 새로 고침 토큰이 포함된 인증 코드 + PKCE이며, �
 
 이것은 MCP 카탈로그 계층에 대한 표준 설명입니다. 다른 페이지는 여기에 링크되어 있습니다.
 
-MCP 서버는 호스팅된 커넥터(ChatGPT, Claude), 코드 클라이언트(Claude 코드, 커서, Codex) 및 로컬 CLI/stdio 프록시 등 **기본적으로 모든 호출자에게 컴팩트 카탈로그**를 제공합니다. 전체 작업 화면은 명시적으로 동의한 경우에만 제공됩니다. 카탈로그는 클라이언트 이름이나 사용자 에이전트에서 추론되지 않습니다.
+MCP 서버는 호스팅된 커넥터(ChatGPT, Claude), 코드 클라이언트(Claude Code, Cursor, Codex) 및 로컬 CLI/stdio 프록시 등 **기본적으로 모든 호출자에게 컴팩트 카탈로그**를 제공합니다. 전체 작업 화면은 명시적으로 동의한 경우에만 제공됩니다. 카탈로그는 클라이언트 이름이나 사용자 에이전트에서 추론되지 않습니다.
 
 <Diagram id="doc-block-1v0t9nn" title={"두 개의 카탈로그 계층"} summary={"모든 호출자는 기본적으로 컴팩트 계층을 얻습니다. 전체 ~105개 도구 표면은 선택적으로만 제공됩니다. 도구 검색은 격차를 해소하므로 실제로 숨겨진 것은 없습니다."}>
 
@@ -538,7 +538,7 @@ Claude Code calls: manage-draft(to: "john@example.com", subject: "Q3 Report", bo
 
 ### MCP 앱 호환성 {#mcp-apps-compatibility}
 
-에이전트 기본 앱도 공식 MCP 앱 확장을 사용합니다. 어떤 행동을 할 때
+Agent-Native 앱도 공식 MCP 앱 확장을 사용합니다. 어떤 행동을 할 때
 `mcpApp` 선언, 서버 광고
 `extensions["io.modelcontextprotocol/ui"]`, `_meta.ui.resourceUri` 포함 /
 `tools/list`의 `_meta["ui/resourceUri"]` 및 HTML UI를 통해
@@ -550,7 +550,7 @@ ChatGPT/Claude 스타일 OAuth 앱 호스트의 경우 검색 표면은 기본�
 
 이를 통해 클라이언트별 shim을 구축하는 대신 모든 호환 호스트에서 동일한 앱 표면을 사용할 수 있습니다. MCP 앱을 인라인으로 렌더링하는 호스트(및 메타데이터 변경 후 커넥터 캐시 정보)는 [MCP Apps → Client support and caching](/docs/mcp-apps#client-support)에 있습니다. 해당 페이지는 클라이언트 매트릭스의 단일 홈입니다.
 
-실제로 모든 에이전트 기반 앱은 지원 호스트에서 인라인 검토/편집을 위한 MCP 앱과 전체 앱으로의 범용 왕복을 위한 `link`를 모두 사용하여 작성되어야 합니다. iframe을 렌더링하지 않는 CLI/code-editor 클라이언트는 딥 링크로 대체됩니다. 인간 선택 도구는 해당 대체에 붙여넣기 단계를 추가할 수 있습니다. 예를 들어 자산 선택기가 대체 링크에서 열리고 사용자가 브라우저에서 미디어를 선택할 수 있도록 한 다음 사용자가 채팅에 다시 붙여넣는 핸드오프 요약을 복사합니다.
+실제로 모든 Agent-Native 앱은 지원 호스트에서 인라인 검토/편집을 위한 MCP 앱과 전체 앱으로의 범용 왕복을 위한 `link`를 모두 사용하여 작성되어야 합니다. iframe을 렌더링하지 않는 CLI/code-editor 클라이언트는 딥 링크로 대체됩니다. 인간 선택 도구는 해당 대체에 붙여넣기 단계를 추가할 수 있습니다. 예를 들어 자산 선택기가 대체 링크에서 열리고 사용자가 브라우저에서 미디어를 선택할 수 있도록 한 다음 사용자가 채팅에 다시 붙여넣는 핸드오프 요약을 복사합니다.
 
 외부 에이전트는 앱 내 에이전트가 호출하는 것과 동일한 이름의 실제 생성/수정 도구에 접근할 수 있습니다. 따라서 사용자가 새로운 콘텐츠(디자인, 덱, 폼, 문서 등)를 요청하면, 작업을 `ask_app`으로 위임하지 말고 직접 작성한 뒤 해당 도구로 저장하세요. `endsTurn: true`로 표시된 액션 ― 예를 들어 사용자의 답변을 해당 앱 자체의 채팅에서 기다리는 앱 내 질문 폼 ― 은 `mcpTool: true`가 아닌 한 MCP, WebMCP, A2A에서 숨겨집니다 ― [Actions 정의하기의 endsTurn](/docs/actions-defining)을 참고하세요. 도구 입력과 결과는 WebMCP에서 최대 500,000자까지 지원하므로, 화면, 덱, 문서 전체가 한 번의 쓰기에 담깁니다 ― [WebMCP](/docs/webmcp)를 참고하세요. 페이지 로컬 WebMCP 호출은 브라우저 탭 ID(UI가 사용하는 것과 동일한 `getBrowserTabId()` 값 ― [상황 인식](/docs/context-awareness) 참고)도 함께 전달하므로, 탭별 내비게이션과 선택 항목은 숨겨져 있더라도 에이전트가 조작 중인 탭으로 해석됩니다.
 
@@ -763,7 +763,7 @@ npx @agent-native/core@latest mcp install --client claude-code|claude-code-cli|c
 토큰(로컬 개발을 위한 작업 공간 `.env`에 임의의 `ACCESS_TOKEN`, 호스팅 원본을 감지한 경우 서명된 JWT)을 프로비저닝하고 멱등성 stdio 서버 항목을 작성합니다.
 
 - **claude-code / claude-code-cli** — `.mcp.json`(프로젝트 범위, 기본값) 또는 `~/.claude.json`(`--scope user`)의 `mcpServers` 항목입니다.
-- **동료** — `~/.cowork/mcp.json`의 동일한 Claude 코드 JSON 모양.
+- **cowork** — `~/.cowork/mcp.json`의 동일한 Claude Code JSON 모양.
 - **codex** — `~/.codex/config.toml`의 `[mcp_servers.<name>]` 블록.
 
 항목은 기본적으로 실행 중인 로컬 앱의 `/mcp`에 대한 **얇은 stdio 프록시**인 `npx @agent-native/core@latest mcp serve --app <id>`를 실행합니다. 따라서 라이브 액션 레지스트리, HMR 및 올바른 딥 링크는 단일 정보 소스로 유지됩니다. 대신 프로세스 내에서 레지스트리를 빌드하려면 `--standalone`를 전달하세요. `npx @agent-native/core@latest mcp install`가 호스팅된 원본(작업 공간 `.env`의 로컬 호스트가 아닌 `APP_URL` / `BETTER_AUTH_URL` / `AGENT_NATIVE_MCP_URL`)을 감지하면 stdio 항목 대신 `Bearer` JWT를 사용하여 `<origin>/mcp`를 가리키는 `http` 클라이언트 항목을 작성합니다.

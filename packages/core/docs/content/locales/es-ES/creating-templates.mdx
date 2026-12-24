@@ -1,11 +1,11 @@
 ---
 title: "Crear plantillas"
-description: "Cómo crear y publicar sus propias plantillas de aplicaciones nativas del agente."
+description: "Cómo crear y publicar sus propias plantillas de aplicaciones Agent-Native."
 ---
 
 # Creación de plantillas
 
-Las plantillas son aplicaciones nativas del agente completas y bifurcables que resuelven un flujo de trabajo real. Las plantillas propias se crean con la misma superficie de marco que usted utiliza: rutas React para UI, datos de PostgreSQL mediante Drizzle, actions para operaciones, recursos del espacio de trabajo para el comportamiento del agente y sincronización de sondeos para que el agente y UI permanezcan alineados.
+Las plantillas son aplicaciones Agent-Native completas y bifurcables que resuelven un flujo de trabajo real. Las plantillas propias se crean con la misma superficie de marco que usted utiliza: rutas React para UI, datos de PostgreSQL mediante Drizzle, actions para operaciones, recursos del espacio de trabajo para el comportamiento del agente y sincronización de sondeos para que el agente y UI permanezcan alineados.
 
 Use `@agent-native/core` para el contrato de runtime: actions, plugins de servidor, helpers de base de datos, estado de aplicación, helpers de rutas y chat del agente. Use `@agent-native/toolkit` para UI reutilizable y helpers de construcción de apps, como primitivas compartidas, hooks de toast/móvil, selectores de fecha y slots simples de shell de aplicación. Mantenga locales las variantes específicas de una plantilla cuando codifiquen comportamiento de producto o identidad visual.
 
@@ -317,7 +317,7 @@ export function AppSync() {
 }
 ```
 
-**La promesa nativa del agente: las escrituras del agente aparecen en el UI sin una actualización manual.** `useActionQuery` es el camino fácil: cada gancho se recupera cuando una acción mutante emite `source: "action"`. Si busca `useQuery` sin procesar con una clave personalizada (por ejemplo, un asistente de cliente de bajo nivel que lee el estado de la integración), doble el contador por fuente en queryKey para actualizaciones específicas:
+**La promesa Agent-Native: las escrituras del agente aparecen en el UI sin una actualización manual.** `useActionQuery` es el camino fácil: cada gancho se recupera cuando una acción mutante emite `source: "action"`. Si busca `useQuery` sin procesar con una clave personalizada (por ejemplo, un asistente de cliente de bajo nivel que lee el estado de la integración), doble el contador por fuente en queryKey para actualizaciones específicas:
 
 ```tsx
 import { useChangeVersions } from "@agent-native/core/client/hooks";

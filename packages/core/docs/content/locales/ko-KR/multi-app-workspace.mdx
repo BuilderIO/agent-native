@@ -1,6 +1,6 @@
 ---
 title: "다중 앱 작업 공간"
-description: "공유 인증, RBAC, 지침, skills, 구성 요소 및 자격 증명을 사용하여 하나의 단일 저장소에서 여러 에이전트 기본 앱을 호스팅합니다."
+description: "공유 인증, RBAC, 지침, skills, 구성 요소 및 자격 증명을 사용하여 하나의 단일 저장소에서 여러 Agent-Native 앱을 호스팅합니다."
 ---
 
 # 다중 앱 작업 공간
@@ -138,7 +138,7 @@ pnpm dev
 
 ## 무엇을 재정의하는지 {#layering}
 
-작업 영역 내의 에이전트 기반 앱은 다음 순서로 세 위치에서 교차 동작을 해결합니다.
+작업 영역 내의 Agent-Native 앱은 다음 순서로 세 위치에서 교차 동작을 해결합니다.
 
 1. **앱 로컬** — `apps/<name>/` 내부 파일(가장 높은 우선순위)
 2. **작업 공간 공유** — `packages/shared/` 내부 파일(공유 중간 계층)
@@ -226,7 +226,7 @@ pnpm dev
 
 ## 인증 및 RBAC {#auth-and-rbac}
 
-모든 에이전트 기반 앱에는 이미 [Better Auth](/docs/authentication)와 프레임워크의 내장 조직 시스템이 함께 제공됩니다. 작업 공간에서는 동일한 데이터베이스가 지원되는 모든 앱에서 무료로 얻을 수 있습니다. 전체 다중 테넌시 모델(조직, 역할, 데이터 격리)은 [Multi-Tenancy](/docs/multi-tenancy)를 참조하세요.
+모든 Agent-Native 앱에는 이미 [Better Auth](/docs/authentication)와 프레임워크의 내장 조직 시스템이 함께 제공됩니다. 작업 공간에서는 동일한 데이터베이스가 지원되는 모든 앱에서 무료로 얻을 수 있습니다. 전체 다중 테넌시 모델(조직, 역할, 데이터 격리)은 [Multi-Tenancy](/docs/multi-tenancy)를 참조하세요.
 
 기업별 규칙(허용 목록 도메인, SSO 시행, 추가 역할 확인)의 경우 `packages/shared/src/server/index.ts`에서 `authPlugin`를 내보냅니다. 이제 작업 공간의 모든 앱이 이러한 규칙을 시행합니다.
 

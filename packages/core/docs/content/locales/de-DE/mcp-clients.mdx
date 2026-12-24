@@ -1,6 +1,6 @@
 ---
 title: "MCP-Clients"
-description: "Verbinden Sie Ihre agentennative App mit lokalen MCP-Servern (Claude-in-Chrome, Dateisystem, Dramatiker usw.), damit der Agent seine Tools erhält."
+description: "Verbinden Sie Ihre agentennative App mit lokalen MCP-Servern (Claude-in-Chrome, Dateisystem, Playwright usw.), damit der Agent seine Tools erhält."
 ---
 
 # MCP-Clients
@@ -109,7 +109,7 @@ Baum zeigt sie nicht als Standard-`mcp-servers/*.json`-Ressourcen an.
 | Fähigkeit          | Server-ID         | Befehl                                                                  |
 | ------------------ | ----------------- | ----------------------------------------------------------------------- |
 | Chrome DevTools    | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| Dramatiker-Browser | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| Playwright-Browser | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
 | Computernutzung    | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 In einem Bereich kann jeweils nur eine Browserfunktion aktiviert sein. Durch die Aktivierung von Chrome DevTools wird Playwright für denselben Benutzer oder dieselbe Organisation deaktiviert, und durch die Aktivierung von Playwright werden Chrome DevTools deaktiviert.

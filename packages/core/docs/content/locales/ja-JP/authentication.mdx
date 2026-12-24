@@ -12,7 +12,7 @@ description: "電子メール/パスワード、ソーシャル プロバイダ�
 認証は、認証サーバー プラグインの `autoMountAuth(app)` を介して自動的に構成されます。 3 つのモードがあります:
 
 - **デフォルト:** 送信メールの準備ができている場合は Better Auth の magic link を優先し、電子メール/パスワードをフォールバックとしてソーシャルプロバイダーとともに使用します。フォールバックを強制するには `AUTH_MAGIC_LINK=0` を設定します。
-- **リモート MCP OAuth:** Claude コードや ChatGPT コネクタなどの MCP ホスト用の標準 OAuth 2.1。
+- **リモート MCP OAuth:** Claude Code や ChatGPT コネクタなどの MCP ホスト用の標準 OAuth 2.1。
 - **カスタム:** `getSession` コールバック経由で独自の認証を取得します。
 
 <Diagram id="doc-block-76smlp" title={"1 回のセッションで 3 つの方法で"} summary={"ブラウザーの訪問者、MCP ホスト、およびカスタム プロバイダーはすべて、ダウンストリーム スコーピングが読み取る同じ AuthSession に解決されます。"}>

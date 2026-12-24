@@ -8,7 +8,7 @@ description: "Agent-Native add imprime una receta de integración Markdown selec
 > **Para quién es:** autores e integradores de hosts que agregan un proveedor y un canal
 > backend sandbox o acción en un repositorio canalizando una receta a su agente de codificación.
 
-`agent-native add` **no** es un andamio tonto que escribe archivos por usted. Emite un _plan de integración_ Markdown seleccionado para la salida estándar. Canalizas ese plano en tu propio agente de codificación (Código Claude, Codex,...), que aplica los cambios en el repositorio en vivo con contexto completo.
+`agent-native add` **no** es un andamio tonto que escribe archivos por usted. Emite un _plan de integración_ Markdown seleccionado para la salida estándar. Canalizas ese plano en tu propio agente de codificación (Claude Code, Codex,...), que aplica los cambios en el repositorio en vivo con contexto completo.
 
 Esto encaja con el estilo interno de agente-aplica-cambios, sistema de archivos primero: el marco proporciona la receta (los archivos canónicos que tocar, las reglas que respetar, el paso de verificación) y el agente codificador hace la edición.
 
@@ -105,7 +105,7 @@ Los archivos Blueprint `.md` se envían en el paquete publicado a través de la 
 
 Escriba cada plano como un conjunto de instrucciones para un agente de codificación sin otro contexto. Un buen plano tiene:
 
-1. **Un objetivo de una línea** y un encuadre "usted es un agente de codificación en una aplicación nativa del agente, aplíquelos como cambios de fuente reales".
+1. **Un objetivo de una línea** y un encuadre "usted es un agente de codificación en una aplicación Agent-Native, aplíquelos como cambios de fuente reales".
 2. **Lea primero**: los archivos exactos que _son_ el contrato.
 3. **Archivos para tocar**: rutas concretas y lo que hace cada cambio.
 4. **Reglas marco que hay que respetar**: actions: primero, sin secretos codificados, alcance de los datos de propiedad, agregue un conjunto de cambios para la fuente del paquete publicable.

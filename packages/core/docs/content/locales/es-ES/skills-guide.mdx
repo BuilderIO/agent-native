@@ -1,6 +1,6 @@
 ---
 title: "Guía Skills"
-description: "Cómo funciona skills en el agente nativo: marco skills, dominio skills y creación de skills personalizado."
+description: "Cómo funciona skills en Agent-Native: marco skills, dominio skills y creación de skills personalizado."
 ---
 
 # Guía Skills
@@ -208,7 +208,7 @@ Un campo frontal opcional `scope` controla para qué agente es una habilidad:
 | --------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `both`    | Sí (predeterminado)                            | Skills útil para el agente en la aplicación. Este es el valor predeterminado cuando se omite `scope`. |
 | `runtime` | Sí                                             | Skills está destinado únicamente al agente de tiempo de ejecución en la aplicación.                   |
-| `dev`     | No                                             | Skills está destinado únicamente al agente codificador del ser humano (por ejemplo, código Claude).   |
+| `dev`     | No                                             | Skills está destinado únicamente al agente codificador del ser humano (por ejemplo, Claude Code).     |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Los valores booleanos aceptan `true`/`false`, `yes`/`no`, `on`/`off` o `1`/`0`. 
 
 ### Exponer una habilidad exclusiva para desarrolladores a su agente de codificación {#dev-only-skills}
 
-El tiempo de ejecución nativo del agente lee skills de `.agents/skills/`. El código Claude lee skills de `.claude/skills/` de forma independiente. Para que una habilidad esté disponible para su agente de codificación pero oculta para el agente en tiempo de ejecución:
+El tiempo de ejecución Agent-Native lee skills de `.agents/skills/`. Claude Code lee skills de `.claude/skills/` de forma independiente. Para que una habilidad esté disponible para su agente de codificación pero oculta para el agente en tiempo de ejecución:
 
 - Márquelo como `scope: dev` en `.agents/skills/<name>/SKILL.md` para que el agente de ejecución nunca lo cargue, y/o
-- Coloque o refleje la habilidad debajo de `.claude/skills/<name>/SKILL.md` para que el código Claude la recoja.
+- Coloque o refleje la habilidad debajo de `.claude/skills/<name>/SKILL.md` para que Claude Code la recoja.
 
-Esto reemplaza el antiguo truco de confiar en el código Claude que solo lee `.claude/skills`: `scope: dev` hace que la división entre desarrollo y tiempo de ejecución sea una opción explícita de primera clase.
+Esto reemplaza el antiguo truco de confiar en Claude Code que solo lee `.claude/skills`: `scope: dev` hace que la división entre desarrollo y tiempo de ejecución sea una opción explícita de primera clase.
 
 <Diagram id="doc-block-14cc1e" title={"¿Qué agente carga qué habilidad?"} summary={"El alcance decide si el agente de tiempo de ejecución en la aplicación ve una habilidad. Las habilidades de desarrollo son visibles solo para su agente de codificación."}>
 
@@ -433,13 +433,13 @@ también registra el conector MCP. `BuilderIO/agent-native` es un auténtico Git
 fuente del repositorio para Vercel/open Skills CLI; `skills.sh` es un descubrimiento y
 directorio de clasificación, no un espacio de nombres de paquete estilo npm.
 
-El adaptador del mercado de códigos Claude escribe
+El adaptador del mercado de Claude Code escribe
 `adapters/claude-marketplace/.claude-plugin/marketplace.json` más un anidado
 directorio de complementos que contiene `skills/<name>/SKILL.md` y `.mcp.json`. En Claude
 Codifique, agregue el mercado, instale `agent-native-assets@agent-native-apps`,
 Vuelva a cargar los complementos y luego autentique el conector MCP exclusivo de URL desde `/mcp`.
 
-Los manifiestos de complementos generados están configurados para actualizarse automáticamente: el código Claude
+Los manifiestos de complementos generados están configurados para actualizarse automáticamente: Claude Code
 conjuntos de entradas del mercado `autoUpdate: true` (con control de versiones commit-SHA) y
 El complemento Codex `version` incorpora un hash de contenido de los paquetes skills y MCP
 punto final, por lo que los complementos instalados recogen los cambios de habilidades sin volver a empaquetarlos. El
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` y `.agents/skills` siguen siendo canónicos. El comando de actualización también repara
-Enlaces de compatibilidad Claude (`CLAUDE.md` y `.claude/skills`) para que vea el código Claude
+Enlaces de compatibilidad Claude (`CLAUDE.md` y `.claude/skills`) para que Claude Code vea
 las mismas instrucciones sin mantener una segunda copia.
 
 ## Qué sigue {#whats-next}

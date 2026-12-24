@@ -490,7 +490,7 @@ E-mail é a integração mais poderosa: seu agente obtém seu próprio endereço
 
 ## Use o Dispatch como caixa de entrada central do seu agente {#dispatch}
 
-Se você estiver executando vários aplicativos nativos de agente (e-mail, calendário, análise etc.), o padrão recomendado é configurar mensagens em **[Dispatch](/docs/dispatch)** (veja também [template reference](/docs/template-dispatch)) e deixá-lo encaminhar o trabalho para seus aplicativos de domínio por meio de [A2A](/docs/a2a-protocol).
+Se você estiver executando vários aplicativos Agent-Native (e-mail, calendário, análise etc.), o padrão recomendado é configurar mensagens em **[Dispatch](/docs/dispatch)** (veja também [template reference](/docs/template-dispatch)) e deixá-lo encaminhar o trabalho para seus aplicativos de domínio por meio de [A2A](/docs/a2a-protocol).
 
 Por que isso é legal:
 
@@ -700,7 +700,7 @@ Os adaptadores de runtime integrados são **Slack**, **Telegram**, **WhatsApp Cl
 
 ### Rodeamento e identidade {#threading-and-identity}
 
-Cada conversa externa é mapeada para um thread persistente no banco de dados nativo do agente:
+Cada conversa externa é mapeada para um thread persistente no banco de dados Agent-Native:
 
 - **DM do Slack** → um thread por usuário Slack.
 - **Canal Slack @menção** → um thread por canal.

@@ -12,7 +12,7 @@ Agent-Native 應用程式使用 [Better Auth](https://better-auth.com) 進行帳
 Auth 是透過 auth 伺服器外掛中的 `autoMountAuth(app)` 自動設定的。共有三種模式：
 
 - **預設**：當外寄電子郵件已準備就緒時，Better Auth 優先使用 magic link，並以電子郵件/密碼作為備用方式，同時支援社交提供者。設定 `AUTH_MAGIC_LINK=0` 可強制使用備用方式。
-- **遠端 MCP OAuth：** 適用於 MCP 主機的標準 OAuth 2.1，例如 Claude 程式碼和 ChatGPT 連線器。
+- **遠端 MCP OAuth：** 適用於 MCP 主機的標準 OAuth 2.1，例如 Claude Code 和 ChatGPT 連線器。
 - **自訂**：透過 `getSession` 回調帶來您自己的驗證。
 
 <Diagram id="doc-block-4yfl8j" title={"三種方式，一次會議"} summary={"瀏覽器訪客、MCP 主機和自訂提供者都解析為下游作用域讀取的同一 AuthSession。"}>

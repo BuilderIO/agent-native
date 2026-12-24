@@ -481,7 +481,7 @@ export default defineAction({
 
 ## Dispatch를 에이전트의 중앙 받은편지함으로 사용 {#dispatch}
 
-여러 에이전트 기반 앱(메일, 캘린더, 분석 등)을 실행하는 경우 권장 패턴은 **[Dispatch](/docs/dispatch)**([template reference](/docs/template-dispatch) 참조)에서 메시징을 설정하고 [A2A](/docs/a2a-protocol)를 통해 도메인 앱으로 작업을 라우팅하도록 하는 것입니다.
+여러 Agent-Native 앱(메일, 캘린더, 분석 등)을 실행하는 경우 권장 패턴은 **[Dispatch](/docs/dispatch)**([template reference](/docs/template-dispatch) 참조)에서 메시징을 설정하고 [A2A](/docs/a2a-protocol)를 통해 도메인 앱으로 작업을 라우팅하도록 하는 것입니다.
 
 이것이 좋은 이유:
 
@@ -691,7 +691,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### 스레딩 및 ID {#threading-and-identity}
 
-각 외부 대화는 에이전트 기본 데이터베이스의 영구 스레드에 매핑됩니다.
+각 외부 대화는 Agent-Native 데이터베이스의 영구 스레드에 매핑됩니다.
 
 - **Slack DM 메시지** → Slack 사용자당 하나의 스레드.
 - **Slack 채널 @멘션** → 채널당 하나의 스레드.

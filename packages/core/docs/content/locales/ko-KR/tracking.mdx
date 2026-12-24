@@ -80,12 +80,12 @@ track(
 
 env var를 설정하면 공급자가 서버 시작 시 자동 등록됩니다. 코드 변경이 필요하지 않습니다.
 
-| 제공자     | 환경 변수                                                                              |
-| ---------- | -------------------------------------------------------------------------------------- |
-| 포스트호그 | `POSTHOG_API_KEY`(필수), `POSTHOG_HOST`(선택사항, 기본값은 `https://us.i.posthog.com`) |
-| 믹스패널   | `MIXPANEL_TOKEN`                                                                       |
-| 진폭       | `AMPLITUDE_API_KEY`                                                                    |
-| 웹훅       | `TRACKING_WEBHOOK_URL`(필수), `TRACKING_WEBHOOK_AUTH`(선택적 `Authorization` 헤더)     |
+| 제공자    | 환경 변수                                                                              |
+| --------- | -------------------------------------------------------------------------------------- |
+| PostHog   | `POSTHOG_API_KEY`(필수), `POSTHOG_HOST`(선택사항, 기본값은 `https://us.i.posthog.com`) |
+| Mixpanel  | `MIXPANEL_TOKEN`                                                                       |
+| Amplitude | `AMPLITUDE_API_KEY`                                                                    |
+| 웹훅      | `TRACKING_WEBHOOK_URL`(필수), `TRACKING_WEBHOOK_AUTH`(선택적 `Authorization` 헤더)     |
 
 여러 공급자가 동시에 활성화될 수 있습니다. 모든 이벤트는 그들 모두에게 전달됩니다.
 
@@ -341,7 +341,7 @@ interface TrackingEvent {
 ### 작동 방식 {#internals}
 
 - **일괄 HTTP** — 내장 공급자는 이벤트를 대기열에 추가하고 10초마다 또는 50개의 이벤트가 누적될 때(둘 중 먼저 도래하는 시점) 플러시합니다. 이렇게 하면 데이터 손실 없이 아웃바운드 요청이 최소화됩니다.
-- **SDK 종속성 없음** — 모든 내장 공급자는 원시 `fetch()`를 사용합니다. PostHog SDK 없음, Mixpanel SDK 없음, 진폭 SDK 없음. 프레임워크를 가볍게 유지합니다.
+- **SDK 종속성 없음** — 모든 내장 공급자는 원시 `fetch()`를 사용합니다. PostHog SDK 없음, Mixpanel SDK 없음, Amplitude SDK 없음. 프레임워크를 가볍게 유지합니다.
 - **최선을 다한 전달** — 공급자 오류가 포착되어 기록됩니다. 실패한 분석 통합은 호출자와 충돌하거나 요청 처리를 차단하지 않습니다.
 - **글로벌 싱글톤** — 레지스트리는 `globalThis`에서 `Symbol.for` 키를 사용하므로 여러 ESM 그래프 인스턴스(개발 모드 Vite + Nitro, 심볼릭 링크)가 하나의 공급자 세트를 공유합니다.
 

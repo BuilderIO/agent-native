@@ -1,11 +1,11 @@
 ---
 title: "Ativos"
-description: "Um gerenciador de ativos digitais nativo do agente e serviço de geração entre agentes para mídia consistente com a marca."
+description: "Um gerenciador de ativos digitais Agent-Native e serviço de geração entre agentes para mídia consistente com a marca."
 ---
 
 # Recursos
 
-Assets é um espaço de trabalho nativo do agente para criar e gerenciar mídia consistente com a marca, especialmente quando os modelos de imagem ou vídeo têm uma vantagem clara. Ele organiza uploads e resultados gerados em bibliotecas e pastas, permite que as equipes coletem referências aprovadas de fotos de produtos, logotipos, imagens para redes sociais, cenas fotorrealistas e outras mídias para usar em uma composição do Design ou em outro lugar e, em seguida, roteia a geração por meio do chat do agente para que cada ativo possa ser revisado e refinado.
+Assets é um espaço de trabalho Agent-Native para criar e gerenciar mídia consistente com a marca, especialmente quando os modelos de imagem ou vídeo têm uma vantagem clara. Ele organiza uploads e resultados gerados em bibliotecas e pastas, permite que as equipes coletem referências aprovadas de fotos de produtos, logotipos, imagens para redes sociais, cenas fotorrealistas e outras mídias para usar em uma composição do Design ou em outro lugar e, em seguida, roteia a geração por meio do chat do agente para que cada ativo possa ser revisado e refinado.
 
 <WireframeBlock id="doc-block-1op1oht">
   <Screen
@@ -136,7 +136,7 @@ Demonstração ao vivo: [assets.agent-native.com](https://assets.agent-native.co
 
 ## Usando-o do seu agente de codificação
 
-Gere e escolha mídia de marca sem sair do código Codex, Claude, Claude ou ChatGPT.
+Gere e escolha mídia de marca sem sair do Codex, Claude Code, Claude ou ChatGPT.
 
 1. **Instale uma vez.** Isso adiciona as instruções de habilidade e registra o conector MCP hospedado em conjunto:
 
@@ -157,7 +157,7 @@ Gere e escolha mídia de marca sem sair do código Codex, Claude, Claude ou Chat
    a configuração com um comando.
 
 2. **Peça imagens.** No chat do seu agente: "Gere três opções de heróis do blog a partir das fotos dos produtos Acme." O agente abre o seletor com imagens candidatas que você pode regenerar, reajustar (prompt, aspecto, contagem) e escolher.
-3. **Escolha.** Em hosts inline (bate-papo principal ChatGPT, Claude.ai, Claude Desktop), o seletor é renderizado diretamente no bate-papo - clique em um candidato e a escolha retorna automaticamente. Em hosts CLI/somente link (Codex, Claude Code, guia "Código" do Claude Desktop), você obtém um link **"Abrir em Ativos →"**; abra-o, escolha no navegador e cole o resumo da transferência copiado de volta no seu bate-papo ou apenas diga "use a imagem A".
+3. **Escolha.** Em hosts inline (ChatGPT, Claude.ai, bate-papo principal do Claude Desktop), o seletor é renderizado diretamente no bate-papo - clique em um candidato e a escolha retorna automaticamente. Em hosts CLI/somente link (Codex, Claude Code, guia "Code" do Claude Desktop), você obtém um link **"Abrir em Ativos →"**; abra-o, escolha no navegador e cole o resumo da transferência copiado de volta no seu bate-papo ou apenas diga "use a imagem A".
 
    ```text
    Cole esta seleção novamente em seu chat para que o agente possa usá-la.
@@ -533,7 +533,7 @@ links quando os aplicativos MCP inline não estão disponíveis.
 
 O adaptador de mercado Claude contém um `.claude-plugin/marketplace.json`
 catálogo e um plugin `agent-native-assets` com `skills/assets/SKILL.md` plus
-o `.mcp.json` hospedado. No código Claude interativo, o mesmo fluxo está disponível
+o `.mcp.json` hospedado. No Claude Code interativo, o mesmo fluxo está disponível
 como `/plugin marketplace add ./dist/assets-skill/adapters/claude-marketplace`,
 `/plugin install agent-native-assets@agent-native-apps`, `/reload-plugins` e
 `/mcp` para autenticação MCP.
