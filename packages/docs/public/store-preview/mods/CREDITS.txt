@@ -196,6 +196,11 @@ squoosh-batch-compression-result.webp
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
   Butterfly drawn by us.
 
+super-productivity-focus3.mp4
+super-productivity-focus3-result.webp
+  Super Productivity with Today three. The poster is the clip's first frame.
+  Sample tasks made up by us.
+
 squoosh-presets.mp4
 squoosh-presets-result.webp
   Squoosh with the Presets mod. The poster is the first frame of the clip, with Web hero selected.
