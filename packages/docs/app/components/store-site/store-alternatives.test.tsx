@@ -969,6 +969,8 @@ it("shows the alternatives first and the original app last", async () => {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  // The front picture is darktable’s first slide, so its clip plays there too.
+  expect(html.split("<table")[0]).toContain("<video");
   const order = [
     ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
     "original",
