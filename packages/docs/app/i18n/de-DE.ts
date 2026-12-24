@@ -358,7 +358,7 @@ const deDE = {
       "figcraft-simulate-colorblindness": {
         task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Balken links mit den Balken rechts. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die vier Diagrammfelder. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
         alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
         beforeAlt:
           "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
@@ -983,7 +983,7 @@ const deDE = {
       "photocraft-agent-mentions":
         "Erwähne Claude oder Codex in einem Fotokommentar.",
       "brave-ask-my-tabs":
-        "Prüfe Quellen und Wortlaut, bevor du eine Frage teilst.",
+        "Fasse ausgewählte Tabs in einer Frage zusammen und prüfe Quellen und Wortlaut, bevor du sie teilst.",
       "compositor-compare-edits":
         "Vergleiche zwei gespeicherte Projekte oder Bilder über die Menüleiste, indem du eine Trennlinie darüberziehst.",
       "helio-arpeggio-patterns":
@@ -997,7 +997,7 @@ const deDE = {
       "squoosh-crop-freely":
         "Ziehe den Ausschnitt um den gewünschten Bereich und vergleiche beide Encoder an genau diesem Bild.",
       "squoosh-limit-size":
-        "Bring ein JPEG unter 200 KB, ohne am Qualitätsregler herumzuprobieren.",
+        "Bring ein JPEG unter eine Größenbegrenzung, etwa 50 KB, ohne am Qualitätsregler herumzuprobieren.",
       "squoosh-presets":
         "Wähle ein Rezept für Webbilder, Avatare oder Social-Media-Beiträge und stelle dann die Qualität fein ein.",
       "zen-agent-split-view":
@@ -1069,7 +1069,7 @@ const deDE = {
       "opencode-diff-bookmarks":
         "Hefte Diff-Abschnitte an, um später darauf zurückzukommen, und behalte geprüfte Dateien im gesamten Arbeitsbereich im Blick.",
       "zed-agent-tasks":
-        "Speichere ausgewählten Code mit Dateiname und Zeilennummer über den Task-Runner von Zed.",
+        "Speichere ausgewählten Code mit Dateiname und Zeilennummer, damit du einen Assistenten dazu befragen kannst.",
       "code-server-ask-selection":
         "Kopiere ausgewählten Code mit seinem Dateinamen für den Chat.",
       "code-server-modern-workbench":

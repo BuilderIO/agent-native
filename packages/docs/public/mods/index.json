@@ -842,14 +842,14 @@
       "id": "excalidraw-dark",
       "app": "excalidraw",
       "title": "Fixed Dark Mode",
-      "summary": "Keep ink and photo colors true.",
+      "summary": "Work on a true black canvas in dark mode while your photos keep their colors.",
       "url": "https://www.agent-native.com/apps/mods/excalidraw-dark/",
       "status": "source",
       "source": {
         "id": "excalidraw-dark",
         "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "a671894ac54e344f684a8c5b1b371d6b53e12325c7bc2bf096af5e31e58b4c54",
+        "manifest": "8c56bac858895459f515a8cfa7343b89635095f1efcc328f88bd965fe9029a7e",
         "patch": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
         "identity": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05"
       }
@@ -938,7 +938,7 @@
       "id": "brave-ask-my-tabs",
       "app": "brave",
       "title": "Compare selected tabs",
-      "summary": "Check the sources and wording before sharing a question.",
+      "summary": "Put the tabs you choose into one question, and check the sources and wording before you share it.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=brave-ask-my-tabs",
       "status": "desktop"
     },
@@ -946,7 +946,7 @@
       "id": "chrome-devtools-quick-ports",
       "app": "chrome-devtools",
       "title": "Quick Dev Server Presets",
-      "summary": "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
+      "summary": "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=chrome-devtools-quick-ports",
       "status": "desktop"
     },
@@ -1647,14 +1647,14 @@
       "id": "squoosh-limit-size",
       "app": "squoosh",
       "title": "Limit size",
-      "summary": "Fit a JPEG under 200 KB without guessing at the quality slider.",
+      "summary": "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
       "url": "https://www.agent-native.com/apps/mods/squoosh-limit-size/",
       "status": "source",
       "source": {
         "id": "squoosh-limit-size",
         "version": 1,
         "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
-        "manifest": "8280564f228c1ca74b4bd26179b4c021ff04628b6e11026932783296592ea31d",
+        "manifest": "cc682be3429c9aa948d149ea8b29f3ffe84ddd179454695ada51cd6e1dbec7ec",
         "patch": "c98050fb1ff106efef1b5f13412b41390b1b0cdf0a002770d609b301a7bab24b",
         "identity": "c98050fb1ff106efef1b5f13412b41390b1b0cdf0a002770d609b301a7bab24b"
       }
@@ -1799,7 +1799,7 @@
       "id": "zed-agent-tasks",
       "app": "zed",
       "title": "Ask from Zed",
-      "summary": "Save selected code with its file name and line number from Zed’s task runner.",
+      "summary": "Save selected code with its file name and line number, so you can ask an assistant about it.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=zed-agent-tasks",
       "status": "desktop"
     },
@@ -1847,7 +1847,7 @@
       "id": "zen-smart-history",
       "app": "zen",
       "title": "Find a past visit",
-      "summary": "Search a site within a date range from your keyboard.",
+      "summary": "Search your history for one site within a date range, from the keyboard.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-smart-history",
       "status": "desktop"
     },

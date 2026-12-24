@@ -355,7 +355,7 @@ const ptBR = {
       "figcraft-simulate-colorblindness": {
         task: "Verifique se as cores do gráfico continuam distinguíveis",
         workflow:
-          "Abra View → Color vision e escolha Deuteranopia. Compare as barras da esquerda com as da direita. Se elas parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
+          "Abra View → Color vision e escolha Deuteranopia. Compare os quatro painéis. Se eles parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
         alt: "Um gráfico de receita diária sob a pré-visualização Deuteranopia, em que as barras verdes parecem cinzas.",
         beforeAlt:
           "O gráfico original de receita diária no modo Normal, com barras cinzas antes e verdes depois.",
@@ -977,7 +977,7 @@ const ptBR = {
       "photocraft-agent-mentions":
         "Marque Claude ou Codex em um comentário na foto.",
       "brave-ask-my-tabs":
-        "Verifique as fontes e a redação antes de compartilhar uma pergunta.",
+        "Reúna as abas que você escolher em uma só pergunta e verifique as fontes e a redação antes de compartilhá-la.",
       "compositor-compare-edits":
         "Pela barra de menus, compare dois projetos ou imagens salvos arrastando uma divisória.",
       "helio-arpeggio-patterns":
@@ -991,7 +991,7 @@ const ptBR = {
       "squoosh-crop-freely":
         "Desenhe um corte ao redor da parte que você quer manter e compare os dois codificadores nessa mesma imagem.",
       "squoosh-limit-size":
-        "Deixe um JPEG com menos de 200 KB sem ficar testando o controle deslizante de qualidade.",
+        "Deixe um JPEG dentro de um limite de tamanho, como 50 KB, sem ficar testando o controle deslizante de qualidade.",
       "squoosh-presets":
         "Escolha uma receita para imagens da web, avatares ou posts para redes sociais e depois ajuste a qualidade.",
       "zen-agent-split-view":
@@ -1062,7 +1062,7 @@ const ptBR = {
       "opencode-diff-bookmarks":
         "Fixe trechos de diff para revisitar e acompanhe os arquivos revisados em todo o seu espaço de trabalho.",
       "zed-agent-tasks":
-        "Salve o código selecionado com o nome do arquivo e o número da linha a partir do executor de tarefas do Zed.",
+        "Salve o código selecionado com o nome do arquivo e o número da linha para poder perguntar sobre ele a um assistente.",
       "code-server-ask-selection":
         "Copie o código selecionado com o nome do arquivo para o chat.",
       "code-server-modern-workbench":

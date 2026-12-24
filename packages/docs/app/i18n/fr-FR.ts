@@ -360,7 +360,7 @@ const frFR = {
       "figcraft-simulate-colorblindness": {
         task: "Vérifie si les couleurs du graphique restent distinctes",
         workflow:
-          "Ouvre View → Color vision et choisis Deuteranopia. Compare les barres de gauche avec celles de droite. Si elles se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
+          "Ouvre View → Color vision et choisis Deuteranopia. Compare les quatre panneaux. S'ils se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
         alt: "Un graphique du chiffre d'affaires quotidien sous l'aperçu Deuteranopia, où les barres vertes paraissent grises.",
         beforeAlt:
           "Le graphique d'origine du chiffre d'affaires quotidien en mode Normal, avec des barres grises avant et vertes après.",
@@ -988,7 +988,7 @@ const frFR = {
       "photocraft-agent-mentions":
         "Mentionnez Claude ou Codex dans un commentaire photo.",
       "brave-ask-my-tabs":
-        "Vérifiez les sources et la formulation avant de partager une question.",
+        "Réunissez les onglets de votre choix dans une seule question, puis vérifiez les sources et la formulation avant de la partager.",
       "compositor-compare-edits":
         "Depuis la barre de menus, comparez deux projets ou images enregistrés en faisant glisser un séparateur.",
       "helio-arpeggio-patterns":
@@ -1002,7 +1002,7 @@ const frFR = {
       "squoosh-crop-freely":
         "Tracez un recadrage autour de la partie à conserver et comparez les deux encodeurs sur cette même image.",
       "squoosh-limit-size":
-        "Faites passer un JPEG sous 200 KB sans tâtonner avec le curseur de qualité.",
+        "Faites tenir un JPEG sous une limite de taille, par exemple 50 KB, sans tâtonner avec le curseur de qualité.",
       "squoosh-presets":
         "Choisissez une recette pour des images web, des avatars ou des publications sur les réseaux sociaux, puis affinez la qualité.",
       "zen-agent-split-view":
@@ -1075,7 +1075,7 @@ const frFR = {
       "opencode-diff-bookmarks":
         "Épinglez des extraits de diff pour y revenir et suivez les fichiers vérifiés dans tout votre espace de travail.",
       "zed-agent-tasks":
-        "Enregistrez le code sélectionné avec son nom de fichier et son numéro de ligne depuis le lanceur de tâches de Zed.",
+        "Enregistrez le code sélectionné avec son nom de fichier et son numéro de ligne pour pouvoir interroger un assistant à son sujet.",
       "code-server-ask-selection":
         "Copiez le code sélectionné avec son nom de fichier pour l’utiliser dans une discussion.",
       "code-server-modern-workbench":

@@ -357,7 +357,7 @@ const enUS = {
       "figcraft-simulate-colorblindness": {
         task: "Check whether chart colors stay distinguishable",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Compare the bars on the left with the bars on the right. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
+          "Open View → Color vision and choose Deuteranopia. Compare the four panels. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
         alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
         beforeAlt:
           "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
@@ -970,7 +970,7 @@ const enUS = {
       "photocraft-darkroom": "Edit edge to edge in PhotoCraft.",
       "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
       "brave-ask-my-tabs":
-        "Check the sources and wording before sharing a question.",
+        "Put the tabs you choose into one question, and check the sources and wording before you share it.",
       "compositor-compare-edits":
         "Drag a divider across two saved projects or images from the menu bar.",
       "helio-arpeggio-patterns":
@@ -984,7 +984,7 @@ const enUS = {
       "squoosh-crop-freely":
         "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
       "squoosh-limit-size":
-        "Fit a JPEG under 200 KB without guessing at the quality slider.",
+        "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
       "squoosh-presets":
         "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
       "zen-agent-split-view":
@@ -1051,7 +1051,7 @@ const enUS = {
       "opencode-diff-bookmarks":
         "Pin diff hunks to revisit and track reviewed files across your workspace.",
       "zed-agent-tasks":
-        "Save selected code with its file name and line number from Zed’s task runner.",
+        "Save selected code with its file name and line number, so you can ask an assistant about it.",
       "code-server-ask-selection":
         "Copy selected code and its file name for chat.",
       "code-server-modern-workbench":
