@@ -139,7 +139,10 @@ export function StoreReview({
     const creditsClip =
       clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
     const alt = clip?.alt ?? shot.alt;
-    return [{ name, icon, shot, alt, galleryCreditHref, creditsClip, clip }];
+    const caption = clip ? undefined : shot.caption;
+    return [
+      { name, icon, shot, alt, caption, galleryCreditHref, creditsClip, clip },
+    ];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;

@@ -749,6 +749,7 @@ function heroWindows({
           icon: appIcon(app),
           clip: loop(app) ?? slide?.clip,
           slide: opening ?? slide,
+          caption: opening?.caption,
         };
       }),
       {
@@ -756,15 +757,19 @@ function heroWindows({
         icon: brandIcon(slug),
         clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        caption: undefined,
       },
     ];
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, ...item }) =>
         slide
           ? [
               {
                 ...item,
+                // A caption describes the still, so a clip leaves it out.
+                caption: item.clip ? undefined : caption,
+                creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
                 alt: item.clip?.alt ?? slide.alt,
               },
