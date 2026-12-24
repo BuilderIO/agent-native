@@ -72,10 +72,10 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ~/.agent-native/apps
+            ~/.agent-native
             ${{ runner.temp }}/opened.json
             ${{ runner.temp }}/evidence/facts.json
-          key: tmp-zed-shot-${{ hashFiles('mods/zed/zed-test-screenshot/changes.patch', 'packages/mods/src/native.ts') }}
+          key: tmp-zed-shot-b-${{ hashFiles('mods/zed/zed-test-screenshot/changes.patch', 'packages/mods/src/native.ts') }}
       - name: Stop with a list of missing tools
         if: steps.cache.outputs.cache-hit != 'true'
         run: node "$CHECK/check.ts" missing
@@ -92,13 +92,10 @@ jobs:
         if: success() && steps.cache.outputs.cache-hit != 'true'
         with:
           path: |
-            ~/.agent-native/apps
+            ~/.agent-native
             ${{ runner.temp }}/opened.json
             ${{ runner.temp }}/evidence/facts.json
           key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Install again with the cached build
-        if: steps.cache.outputs.cache-hit == 'true'
-        run: node "$CHECK/check.ts" again
       - name: Make a project with a screenshot test
         run: node "$CHECK/check.ts" project
       - name: Reopen without a rebuild and open the project
