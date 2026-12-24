@@ -21,7 +21,7 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
   https://github.com/storytold/figcraft
   /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
-  Photo by Tingwei Zhang on Unsplash. Cropped.
+  Photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
   /store-preview/apps/photocraft-clip.mp4, photocraft-clip.webp
   Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via Wikimedia Commons.
