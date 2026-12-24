@@ -250,13 +250,13 @@ const esES = {
         task: "Encuentra la única insignia descolocada de una fila",
         workflow:
           "Selecciona las seis insignias de la fila central y elige Object → Align → Compare Gaps. Una banda naranja rellena el espacio ancho, con la etiqueta «Gap 48 px, typical 24 px», y la barra de estado lo sitúa en el hueco 4 de 5. Pulsa Esc para quitar la banda. Tus formas y la selección se quedan como estaban.",
-        alt: "Seis fichas de colores seleccionadas en fila en VectorCraft, con una banda naranja en un espacio ancho y la etiqueta Gap 72 px, typical 24 px.",
+        alt: "Seis fichas de colores seleccionadas en fila en VectorCraft, con una banda naranja en un espacio ancho y la etiqueta Gap 48 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "Detecta bordes de medio píxel antes de exportar un PNG",
         workflow:
-          "Sin nada seleccionado, elige File → Export → Flag Fractional Edges para revisar todo el dibujo. Aquí la barra de estado indica «7 objects have fractional edges at 1x». Pasa el cursor por encima para ver la lista. Las etiquetas describen cada problema, como «Button: right 0.25 px». Nada se mueve. Pulsa Esc para borrar las marcas.",
-        alt: "Formas en VectorCraft con contornos naranjas discontinuos y etiquetas que indican los bordes fraccionarios, y una lista de siete objetos encima de la barra de estado.",
+          "Sin nada seleccionado, elige File → Export → Flag Fractional Edges para revisar todo el dibujo. Aquí la barra de estado indica «3 objects have fractional edges at 1x». Pasa el cursor por encima para ver la lista. Las etiquetas describen cada problema, como «Cafe: left, right 0.5 px». Nada se mueve. Pulsa Esc para borrar las marcas.",
+        alt: "Tres filas de insignias de iconos de colores en VectorCraft, tres de ellas con contornos naranjas discontinuos y etiquetas que indican los bordes fraccionarios.",
       },
       "squoosh-presets": {
         task: "Reduce el peso de una foto para el banner de una web",

@@ -874,7 +874,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800, "f7006a73aa4a"],
   ],
   musescore: [
-    [1600, 1000],
+    [1920, 960, "eb82334ccf3a"],
     [1600, 1000],
   ],
   notecraft: [
