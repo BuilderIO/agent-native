@@ -464,6 +464,11 @@
     "counted": 12,
     "released": 7
   },
+  "Nextcloud": {
+    "source": "https://github.com/nextcloud/server/releases",
+    "counted": 12,
+    "released": 12
+  },
   "NoteCraft": {
     "source": "https://github.com/AlienTechSoftware/notecraft/releases",
     "first": "2026-10-23",

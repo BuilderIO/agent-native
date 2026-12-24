@@ -735,6 +735,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Nextcloud: {
+      Compatibility: {
+        sentence:
+          "All three sync your existing files, so switching doesn’t require converting them.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Nextcloud on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Nextcloud.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/excel": {
     "GenOffice Sheets": {

@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. If all you need is the same folder on your own laptop and desktop, could **Syncthing** do that for free?",
+  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but you run the server yourself or pay a company to run it. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
   overview:
-    "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Syncthing’s documentation says your devices exchange files with each other. For a photo to be available elsewhere, another device needs to get a copy before you shut down.",
+    "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
   original: {
     intro:
       "Dropbox keeps a copy online so you can reach your files even when your computers are off.",
@@ -121,6 +121,79 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    nextcloud: {
+      intro:
+        "Nextcloud is free, open-source software for your own online storage, with apps for your computer and phone. You run the server yourself or pay a company to run it.",
+      slides: [
+        {
+          src: "/store-preview/guides/dropbox/files-nextcloud.webp",
+          alt: "A folder called Portfolio in Nextcloud’s web page, with two folders and a PDF, and links to recent files, shares and deleted files on the left",
+          caption:
+            "This is Nextcloud in a browser. Your files are on a server you choose, not with Nextcloud.",
+        },
+      ],
+      review: {
+        intro:
+          "Nextcloud is two parts. The server program holds your files and their earlier versions. The desktop app on your computer keeps a matching folder, or, on a Mac, shows your files online and downloads them when you open them. People you share with can open a public link in a browser, with no account. We ran the server once and opened our files in a browser. The rest comes from Nextcloud’s manuals. Everything here is in the free version, not the paid Enterprise edition.",
+        good: [
+          "**You can send people a link.** A client can view and download without an account, and can’t change your copy unless you allow it.",
+          "**Your computers can be off.** The server holds the online copy, and deleted files wait in a trash bin you can restore from.",
+          "**You choose where the files live.** Keep the server at home, or pay a hosting company to run it for you.",
+        ],
+        bad: [
+          "**You need a server, and that costs money.** The software is free, but an always-on computer at home or a hosting company’s monthly bill is not.",
+          "**Setting it up is more work than Dropbox.** Someone has to install the server, keep it updated and back it up. That is you, or the hosting company you pay.",
+          "**Android two-way sync is not finished.** Nextcloud’s manual says its Android app can’t yet fully keep a folder matched in both directions.",
+        ],
+        questions: [
+          {
+            q: "Can I put a password and an end date on a public link?",
+            a: "Yes. When you make a public link, you can password-protect it and set an expiration date, after which the link stops working. The person opening the link still needs no account on your server.",
+            sources: [
+              [
+                "Nextcloud on file sharing",
+                "https://docs.nextcloud.com/server/latest/user_manual/en/files/sharing.html",
+              ],
+            ],
+          },
+          {
+            q: "Can I use Nextcloud in a web browser, without installing anything?",
+            a: "Yes. You can open, create and search your files there. Your account lives on your server, or on the hosting company’s server if you pay one to run it.",
+            sources: [
+              [
+                "Nextcloud on using the web interface",
+                "https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webgui.html",
+              ],
+              ["Nextcloud’s download page", "https://nextcloud.com/install/"],
+            ],
+          },
+          {
+            q: "Can several people add files to the same shared folder?",
+            a: "Yes. Besides a read-only link for viewing and downloading, a public folder link can allow upload and editing, so several people can add and change files in that one folder.",
+            sources: [
+              [
+                "Nextcloud on file sharing",
+                "https://docs.nextcloud.com/server/latest/user_manual/en/files/sharing.html",
+              ],
+            ],
+          },
+          {
+            q: "Can I get a deleted file back?",
+            a: "Yes, while it is still in the trash bin. The server also keeps earlier versions of changed files, which you can restore or download from the Versions tab.",
+            sources: [
+              [
+                "Nextcloud on deleted files",
+                "https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html",
+              ],
+              [
+                "Nextcloud on version control",
+                "https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     syncthing: {
       intro:
         "Syncthing is a free, open-source app that keeps folders in sync on devices you choose.",
@@ -209,4 +282,13 @@ export const dropboxAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "nextcloud",
+      name: "Nextcloud",
+      icon: "nextcloud.png",
+      href: "https://nextcloud.com/",
+      action: "Visit Nextcloud",
+    },
+  ],
 };

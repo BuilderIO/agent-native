@@ -364,6 +364,11 @@
     "note": "The desktop notation editor is free under GPLv3. No score subscription is required.",
     "url": "https://github.com/musescore/MuseScore"
   },
+  "Nextcloud": {
+    "label": "Free software, server extra",
+    "note": "The server and desktop app are free to download. You pay for the server itself: an always-on computer at home, or a hosting company by the month. Nextcloud Enterprise support starts at 71.29 euros per user per year for 100 users.",
+    "url": "https://nextcloud.com/pricing/"
+  },
   "NoteCraft": {
     "label": "Free",
     "note": "Free and open source. No subscription is required to sketch or type notes.",

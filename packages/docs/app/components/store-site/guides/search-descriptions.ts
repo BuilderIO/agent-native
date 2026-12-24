@@ -36,7 +36,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "dbdiagram-io":
     "drawDB suits typing DBML, with no account. ChartDB turns the SQL you have into a diagram. Keep dbdiagram.io to edit with colleagues or in VS Code.",
   dropbox:
-    "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
+    "Nextcloud suits shared links on a server you run or pay for. Syncthing suits your own computers for free. Keep Dropbox to send links daily.",
   excel:
     "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:

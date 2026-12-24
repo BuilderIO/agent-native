@@ -369,6 +369,11 @@
     "note": "Modify the desktop editor’s source to change how it lays out musical notation.",
     "url": "https://github.com/musescore/MuseScore"
   },
+  "Nextcloud": {
+    "level": "source",
+    "note": "Change the open-source server or desktop code, or add apps from the Nextcloud app store.",
+    "url": "https://github.com/nextcloud/server"
+  },
   "NoteCraft": {
     "level": "source",
     "note": "Build NoteCraft from source with the voice feature enabled to add dictation.",
