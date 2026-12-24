@@ -14,6 +14,7 @@ import {
   missingFileNote,
   notCounted,
   notCountedText,
+  outsideOverall,
   pendingText,
   rankApps,
   rankingFields,
@@ -427,6 +428,7 @@ function Row({
                 `${files.label}: ${files.passed} of ${files.total}.`,
               files.detail,
               files.note,
+              value === null && r.score !== null && outsideOverall,
             ]
           : field === "Performance" && value !== null && r.performanceRange
             ? [borderlineNote(r.performanceRange)]

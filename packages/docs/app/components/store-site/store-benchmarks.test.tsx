@@ -16,7 +16,7 @@ import { StoreBenchmarks } from "./store-benchmarks";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
-import { rankApps, speedColumnMinimum } from "./store-scoring";
+import { outsideOverall, rankApps, speedColumnMinimum } from "./store-scoring";
 
 afterEach(() => {
   cleanup();
@@ -235,6 +235,29 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   expect(page).toContain(
     "We’ve counted 20 people’s reports. A grade needs 40.",
   );
+});
+
+it("says a file count without a letter is not part of the Overall", () => {
+  const view = show(
+    <Ranking rows={benchmarkRows().map(guideScore)} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const line = (app: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(app + " Compared with"),
+      })
+      .closest("tr")?.textContent;
+  expect(line("WordCraft")).toContain(
+    "An app needs 20 different files for a letter, so we show only the count. " +
+      outsideOverall,
+  );
+  expect(line("AFFiNE")).toContain(
+    "A letter needs files made by other people. " + outsideOverall,
+  );
+  // GridCraft’s file grade has a letter, so it does count.
+  expect(line("GridCraft")).not.toContain(outsideOverall);
 });
 
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
