@@ -166,6 +166,78 @@ describe("Select", () => {
     expect(screen.queryByRole("option")).toBeNull();
   });
 
+  // The popup itself holds focus once the pointer leaves an option.
+  it.each(["option", "popup"])(
+    "moves focus from the %s to the trigger before hiding the list on Escape",
+    async (target) => {
+      render(
+        <Select
+          items={ITEMS}
+          defaultValue="banana"
+          onOpenChange={(_, details) => details.preventUnmountOnClose()}
+        >
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectPopup>
+            <SelectItem value="apple">Apple</SelectItem>
+          </SelectPopup>
+        </Select>,
+      );
+      const trigger = screen.getByRole("combobox", { name: "Fruit" });
+      await act(async () => press(trigger));
+      const apple = await screen.findByRole("option", { name: "Apple" });
+      const focused =
+        target === "option"
+          ? apple
+          : apple.closest<HTMLElement>(".select-popup")!;
+      await act(async () => focused.focus());
+      expect(document.activeElement).toBe(focused);
+      // Chrome refuses aria-hidden around the focused element, so focus can't move later.
+      fireEvent.keyDown(focused, { key: "Escape" });
+      expect(document.activeElement).toBe(trigger);
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+      expect(apple.isConnected).toBe(true);
+      expect(screen.queryByRole("listbox")).toBeNull();
+      expect(screen.queryByRole("option")).toBeNull();
+    },
+  );
+
+  it("reports one Escape close when the list is aligned with the trigger", async () => {
+    // jsdom has no layout, and Base UI drops the alignment without room around the trigger.
+    const rect = vi
+      .spyOn(Element.prototype, "getBoundingClientRect")
+      .mockReturnValue(new DOMRect(100, 100, 100, 24));
+    const height = vi
+      .spyOn(document.documentElement, "clientHeight", "get")
+      .mockReturnValue(800);
+    const onOpenChange = vi.fn();
+    render(
+      <Select items={ITEMS} defaultValue="banana" onOpenChange={onOpenChange}>
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectPopup alignItemWithTrigger>
+          <SelectItem value="apple">Apple</SelectItem>
+        </SelectPopup>
+      </Select>,
+    );
+    const trigger = screen.getByRole("combobox", { name: "Fruit" });
+    await act(async () => press(trigger));
+    const apple = await screen.findByRole("option", { name: "Apple" });
+    await act(async () => apple.focus());
+    onOpenChange.mockClear();
+    await act(async () => {
+      fireEvent.keyDown(apple, { key: "Escape" });
+    });
+    expect(
+      onOpenChange.mock.calls.map(([, details]) => details.reason),
+    ).toEqual(["escape-key"]);
+    expect(document.activeElement).toBe(trigger);
+    rect.mockRestore();
+    height.mockRestore();
+  });
+
   it("writes the trigger's variant, color and radius", () => {
     render(
       <Sample trigger={{ variant: "ghost", color: "gray", radius: "full" }} />,

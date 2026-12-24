@@ -113,7 +113,6 @@ export const FormatSelect: Story = {
     );
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(await page.findByRole("option", { name: "OKLCH" }));
-    // The list stays mounted while it fades out, but takes no pointer input.
     await expect(page.queryByRole("option", { name: "RGB" })).toBeNull();
     await expect(canvas.getByRole("textbox", { name: "Chroma" })).toHaveValue(
       "0.183",

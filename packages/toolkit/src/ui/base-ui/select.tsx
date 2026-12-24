@@ -52,6 +52,7 @@ function Select<Value, Multiple extends boolean | undefined = false>(
   const size = attributes["data-size"];
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const listRef = React.useRef<HTMLDivElement>(null);
+  const escapingRef = React.useRef(false);
   const [returnFocus, requestReturnFocus] = React.useReducer(
     (n: number) => n + 1,
     0,
@@ -85,14 +86,22 @@ function Select<Value, Multiple extends boolean | undefined = false>(
       <BaseSelect.Root<Value, Multiple>
         {...rest}
         onOpenChange={(open, details) => {
+          // Focusing the trigger makes Base UI close an item-aligned list again.
+          if (escapingRef.current) return details.cancel();
           rest.onOpenChange?.(open, details);
+          const list = listRef.current;
+          if (open || details.isCanceled || !list) return;
+          if (details.reason === "item-press") requestReturnFocus();
+          // Chrome refuses aria-hidden around the focused element, so this can't wait.
+          // The popup, not only the list, holds focus once the pointer leaves an item.
           if (
-            !open &&
-            !details.isCanceled &&
-            details.reason === "item-press" &&
-            listRef.current
-          )
-            requestReturnFocus();
+            details.reason === "escape-key" &&
+            list.parentElement?.contains(activeElementInRoot(list))
+          ) {
+            escapingRef.current = true;
+            triggerRef.current?.focus({ preventScroll: true });
+            escapingRef.current = false;
+          }
         }}
       />
     </SelectContext.Provider>
