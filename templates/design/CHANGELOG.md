@@ -9,6 +9,12 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - The chat Revert confirmation now lists which frames will change, come back or be removed, and who last edited each.
 
+### Fixed
+
+- Build now shows its toast as soon as it finishes, and a built copy keeps its edited text on the canvas.
+- Built toast now shows and the composer clears after a Build run ends
+- Fixed the message after a timed-out Build not appearing, and timed-out or failed Builds no longer count as saved changes.
+
 ## 2026-12-23
 
 ### Improved

@@ -1,5 +1,29 @@
 # an-mod
 
+## 0.2.5
+
+### Patch Changes
+
+- c586e81: Show a full household budget in the Actual Budget mod previews.
+- d384b48: Show a new clip of the Agents window for the `vscode-agent-workbench` mod.
+- c1966f3: Bring back the permission and agent mode buttons and the box for editing earlier messages in Agent Workbench for VS Code.
+- 63f9cbf: When a mod doesn't fit your copy, say that nothing changed and what to type in your coding agent
+- e9c2c2d: Fix the preset row layout, singular wording, and marked row in the FigCraft Check tap zones mod.
+- 8f40488: Move the LightCraft mods Focus peaking, Blink compare and Darkroom theme to LightCraft 0.23.0. Raw photos no longer stop the editor there.
+- Release all public npm packages with a patch version bump.
+- 915a248: Say what six Store mods do in plainer words
+- 1303748: Install VS Code mods without downloading over 250 MB of test browsers. Installs no longer fail where that download is refused.
+- Updated dependencies [c586e81]
+- Updated dependencies [d384b48]
+- Updated dependencies [c1966f3]
+- Updated dependencies [63f9cbf]
+- Updated dependencies [e9c2c2d]
+- Updated dependencies [8f40488]
+- Updated dependencies
+- Updated dependencies [915a248]
+- Updated dependencies [1303748]
+  - @agent-native/mod@0.2.5
+
 ## 0.2.4
 
 ### Patch Changes
