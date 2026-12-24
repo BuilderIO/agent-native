@@ -122,6 +122,8 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
+    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:

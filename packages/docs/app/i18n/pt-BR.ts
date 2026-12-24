@@ -160,6 +160,9 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    macApp: "Este é o {{app}} para Mac. A loja instala a versão web.",
+    ownBuild:
+      "Esta é a nossa própria versão do {{app}} com mods, não um download sem alterações.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
