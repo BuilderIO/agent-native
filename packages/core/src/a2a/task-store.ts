@@ -228,6 +228,7 @@ export async function createA2AApproval(input: {
     status: a2aApprovalMachine.initial,
     result: null,
     expiresAt,
+    createdAt: now,
   };
 }
 

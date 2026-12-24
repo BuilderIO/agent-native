@@ -3,7 +3,6 @@ import { z, type ZodTypeAny } from "zod";
 import {
   defineAction,
   fail,
-  type ActionApprovalNoticeContext,
   type ActionHttpConfig,
   type ActionRunContext,
 } from "../../action.js";
@@ -379,11 +378,6 @@ export interface CreateProviderApiRequestActionOptions<
    * `needsApproval` decision, for gates that decide per request.
    */
   allowPersistentApproval?: boolean;
-  /** See `ActionDefinition.approvalNotice`. */
-  approvalNotice?: (
-    args: z.output<TSchema>,
-    ctx: ActionApprovalNoticeContext,
-  ) => string | undefined | Promise<string | undefined>;
 }
 
 export function createProviderApiRequestAction<
@@ -419,14 +413,6 @@ export function createProviderApiRequestAction<
     ...(options.allowPersistentApproval === undefined
       ? {}
       : { allowPersistentApproval: options.allowPersistentApproval }),
-    ...(options.approvalNotice === undefined
-      ? {}
-      : {
-          approvalNotice: options.approvalNotice as (
-            args: unknown,
-            ctx: ActionApprovalNoticeContext,
-          ) => string | undefined | Promise<string | undefined>,
-        }),
     planMode: {
       effect: (args) => requestEffect(args as ProviderRequestActionArgs),
       allowedValues: { method: ["GET", "HEAD"] },

@@ -3,7 +3,13 @@ import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";
 
 import {
+  EMAIL_NOT_READABLE,
+  emailApprovalNotice,
+  mayShowEmail,
+} from "../server/lib/email-approval-notice.js";
+import {
   getQueuedDraft,
+  requireQueuedDraft,
   updateQueuedDraft,
 } from "../server/lib/queued-drafts.js";
 
@@ -49,6 +55,13 @@ export default defineAction({
     return (
       draft !== null && (draft.ownerEmail !== me || draft.requesterEmail !== me)
     );
+  },
+  approvalNotice: async ({ id }, ctx) => {
+    if (!mayShowEmail(ctx)) return undefined;
+    const found = await requireQueuedDraft(id).catch(() => null);
+    return found
+      ? emailApprovalNotice("Changes this queued draft:", [found.draft])
+      : EMAIL_NOT_READABLE;
   },
   mcpTool: "search",
   run: async (args) => {

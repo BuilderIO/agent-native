@@ -1700,6 +1700,8 @@ interface DefineActionWithSchema<
    * each time the signed-in owner opens the page and stored nowhere, so it may
    * show content they can already open, such as an email's subject. When it
    * throws or takes too long, the page says the details couldn't be loaded.
+   * Over MCP the text is stored and sent to the client, so return such content
+   * only when `ctx.networkProtocol` is `"a2a"`.
    */
   approvalNotice?: (
     args: StandardSchemaV1.InferOutput<TSchema>,
