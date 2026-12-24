@@ -1,5 +1,67 @@
 # @agent-native/skills
 
+## 0.4.37
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [08a524e]
+- Updated dependencies [93824c8]
+- Updated dependencies [b6117c2]
+- Updated dependencies [2efd788]
+- Updated dependencies [40a807f]
+- Updated dependencies [fe7534f]
+- Updated dependencies [8d62a87]
+- Updated dependencies [b3effd7]
+- Updated dependencies [4f61eaf]
+- Updated dependencies [9d852e1]
+- Updated dependencies [68972cc]
+- Updated dependencies [07b96c9]
+- Updated dependencies [d2f0942]
+- Updated dependencies [d3a9951]
+- Updated dependencies [c6857c3]
+- Updated dependencies [9b8f399]
+- Updated dependencies [d02d451]
+- Updated dependencies [8e1471a]
+- Updated dependencies [7ba7435]
+- Updated dependencies [73f58d6]
+- Updated dependencies [47d9abe]
+- Updated dependencies [6126809]
+- Updated dependencies [14f1de6]
+- Updated dependencies [ac3ef5a]
+- Updated dependencies [2ac3222]
+- Updated dependencies [896cb12]
+- Updated dependencies [853f3dd]
+- Updated dependencies [eca2d3d]
+- Updated dependencies [2083071]
+- Updated dependencies [7a6ef67]
+- Updated dependencies [e94a459]
+- Updated dependencies [6a5621d]
+- Updated dependencies [8029a9d]
+- Updated dependencies [0d0566b]
+- Updated dependencies
+- Updated dependencies [de35b2b]
+- Updated dependencies [9c8c1ed]
+- Updated dependencies [3d2c478]
+- Updated dependencies [1978d6e]
+- Updated dependencies [28ae227]
+- Updated dependencies [f44b834]
+- Updated dependencies [95557dd]
+- Updated dependencies [e229841]
+- Updated dependencies [80cdb1f]
+- Updated dependencies [94e4a0a]
+- Updated dependencies [1ae8268]
+- Updated dependencies [6cfc848]
+- Updated dependencies [93bbddd]
+- Updated dependencies [604a90f]
+- Updated dependencies [918fa05]
+- Updated dependencies [586b094]
+- Updated dependencies [2b2f169]
+- Updated dependencies [0b65797]
+- Updated dependencies [1c71422]
+- Updated dependencies [35f9136]
+  - @agent-native/core@0.246.1
+
 ## 0.4.36
 
 ### Patch Changes
@@ -2998,21 +3060,5 @@
 - Updated dependencies [2b387a1]
 - Updated dependencies [c503f47]
   - @agent-native/core@0.182.1
-
-## 0.2.728
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [0b6c132]
-- Updated dependencies [9e54751]
-- Updated dependencies [04d0b20]
-- Updated dependencies [421910f]
-- Updated dependencies [116c315]
-- Updated dependencies
-- Updated dependencies [edd959b]
-- Updated dependencies [280a620]
-- Updated dependencies [8f24597]
-  - @agent-native/core@0.182.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

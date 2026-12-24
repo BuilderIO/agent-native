@@ -1,5 +1,43 @@
 # @agent-native/dispatch
 
+## 0.43.26
+
+### Patch Changes
+
+- 47d9abe: Keep Dispatch admin pages and shared key details away from organization members. Approvals, Audit and Operations show members an admin-access notice instead of admin controls. The approval policy and audit log actions refuse members with a 403, and the Dispatch overview and the agent's screen summary leave the approval policy out for members. The registered secrets list still tells a member that a workspace or Vault key is set, but no longer returns its last four characters or update time, and no longer offers them Rotate or Delete. The ad-hoc secrets list now shows members only their own keys, not workspace or Vault rows. Metrics hides the Workspace toggle from members and explains a workspace 403 instead of showing a generic error.
+- 6126809: Start Builder agent runs as the connected credential's owner instead of naming the signed-in user, so organization members can create apps and request code changes over the workspace's shared Builder connection; the requester is recorded in the run's `context.requestedBy`. Dispatch reports a Builder 4xx with Builder's own reason (never ids or internal errors) instead of calling it temporary, and suggested app ids are a few words cut at word boundaries, never a reserved route.
+- Release all public npm packages with a patch version bump.
+- 95557dd: Point people who need to connect a provider to Settings > Agent > Model.
+- 35f9136: Report workspace app authorization lookup failures as retryable errors instead of incomplete lists or denials.
+- 2f8f4d7: Retry app chat reads (`mode`, `threads`, `runs/list`) briefly when a freshly deployed or cold app answers with a 502, 503, or 504 or drops the connection, so opening an app right after a deploy no longer shows chat errors. Chat turns and other writes are never replayed. The app chat rail also re-checks once before showing its "unavailable" message.
+- Updated dependencies [d5e4778]
+- Updated dependencies [40a807f]
+- Updated dependencies [8eac0d9]
+- Updated dependencies [0b3c0fb]
+- Updated dependencies [c6857c3]
+- Updated dependencies [74b77af]
+- Updated dependencies [6ff379e]
+- Updated dependencies [6126809]
+- Updated dependencies [6ee471b]
+- Updated dependencies [7a6ef67]
+- Updated dependencies [e94a459]
+- Updated dependencies
+- Updated dependencies [4311b23]
+- Updated dependencies [95557dd]
+- Updated dependencies [acb3615]
+- Updated dependencies [94e4a0a]
+- Updated dependencies [f0c8f2e]
+- Updated dependencies [604a90f]
+- Updated dependencies [c635ec1]
+- Updated dependencies [0b65797]
+- Updated dependencies [a4a143b]
+- Updated dependencies [ad18825]
+- Updated dependencies [64b4388]
+- Updated dependencies [3fda38c]
+  - @agent-native/toolkit@0.246.1
+  - @agent-native/agentkit@0.246.1
+  - @agent-native/design-system@0.246.1
+
 ## 0.43.25
 
 ### Patch Changes
@@ -1873,17 +1911,5 @@
 - Updated dependencies [ffafd84]
 - Updated dependencies [424d0cd]
   - @agent-native/toolkit@0.20.4
-
-## 0.38.1
-
-### Patch Changes
-
-- c9e5889: Fix `import-agent-pack`, `import-agent`, and `connect-external-agent` throwing an unhandled 500 when given invalid input (a non-agent-pack file, malformed JSON, a malformed endpoint URL, or a duplicate destination). These now return a clean, actionable validation error instead.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [901376b]
-- Updated dependencies [b35949b]
-- Updated dependencies [116c315]
-- Updated dependencies
-  - @agent-native/toolkit@0.20.3
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
