@@ -1,6 +1,6 @@
 import { z, type ZodTypeAny } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { getCredentialContext } from "../../server/request-context.js";
 import {
   validateAllowedHostSuffixes,
@@ -97,9 +97,12 @@ const OPERATIONS_WITHOUT_APPROVAL: readonly string[] = [
 
 /** Throws only where saving would, so an unclear address is never asked about. */
 function registrationApprovalLabel(args: RegistrationArgs): string {
-  if (!args.baseUrl)
-    throw new Error("baseUrl is required for upsert operation.");
-  if (!args.auth) throw new Error("auth is required for upsert operation.");
+  if (!args.baseUrl || !args.auth) {
+    fail(
+      `${args.baseUrl ? "auth" : "baseUrl"} is required for upsert operation.`,
+      { errorCode: "invalid_input", statusCode: 400 },
+    );
+  }
   validateAuth(args.auth);
   const origin = new URL(args.baseUrl).origin;
   const suffixes = validateAllowedHostSuffixes(args.allowedHostSuffixes ?? []);
