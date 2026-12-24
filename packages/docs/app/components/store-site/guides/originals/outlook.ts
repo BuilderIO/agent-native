@@ -20,11 +20,6 @@ export const outlook: OriginalGuide = {
     "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026.",
   choices: [
     [
-      "Thunderbird",
-      "https://www.thunderbird.net/",
-      "for free desktop mail with a longer track record",
-    ],
-    [
       "eM Client",
       "https://www.emclient.com/",
       "for mail and calendar with its own phone apps",

@@ -188,6 +188,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Umami: {
+      Compatibility: {
+        sentence:
+          "These tools read activity from a website or app, so there’s no project file to move between them.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Umami on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Umami.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/apple-notes": {
     AFFiNE: {
@@ -962,7 +979,7 @@ export const gradeReasons: Partial<
     "Agent-Native Mail": {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Development: {
@@ -994,7 +1011,7 @@ export const gradeReasons: Partial<
     Gmail: {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Development: {
@@ -1006,6 +1023,23 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
         status: "Not tested",
+      },
+    },
+    Thunderbird: {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox, so there’s no mail file to convert.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+        status: "Too few reports",
       },
     },
   },
@@ -1055,6 +1089,23 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
+      },
+    },
+    Thunderbird: {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a move to Thunderbird.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+        status: "Too few reports",
       },
     },
   },
@@ -1878,6 +1929,23 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    Thunderbird: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/photoshop": {
     "Adobe Photoshop": {
@@ -2346,7 +2414,7 @@ export const gradeReasons: Partial<
     "Agent-Native Mail": {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Development: {
@@ -2378,7 +2446,7 @@ export const gradeReasons: Partial<
     Superhuman: {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Development: {
@@ -2404,6 +2472,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Superhuman email app, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
+    },
+    Thunderbird: {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox, so there’s no mail file to convert.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
         status: "Too few reports",
       },
     },
