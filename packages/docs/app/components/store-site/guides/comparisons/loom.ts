@@ -242,5 +242,5 @@ export const loom: GuideData = {
   takeaway:
     "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos. Cap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro.",
   method:
-    "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.\n\nWe compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips and for Cap, including Cap’s pricing code and docs. We haven’t used a Loom or Cap account. We make Agent-Native Clips.",
+    "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.\n\nWe compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips and for Cap, including Cap’s pricing code and docs. We haven’t used a Loom or Cap account. We left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
 };
