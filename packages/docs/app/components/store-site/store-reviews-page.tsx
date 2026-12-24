@@ -3,16 +3,10 @@ import { reviews } from "./guides";
 import { reviewsDirectory } from "./reviews-directory";
 import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
-import { appIcon } from "./store-even-icon";
 import { StoreDisclaimer } from "./store-parts";
 import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
-import {
-  AppIcon,
-  CornerBadge,
-  FeatureCard,
-  smallerCopies,
-} from "./store-tiles";
+import { AppIcon, FeatureCard, smallerCopies } from "./store-tiles";
 
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
@@ -35,6 +29,8 @@ export function StoreReviewsPage() {
               const listed = storeApps.find((entry) => entry.id === review.id);
               const clip = listed ? appClip(listed) : undefined;
               const shot = review.pairs?.windows[0] ?? review.window;
+              const image =
+                clip?.poster ?? shot?.src ?? review.slides.at(0)?.src;
               return (
                 <FeatureCard
                   key={review.id}
@@ -42,12 +38,8 @@ export function StoreReviewsPage() {
                   name={review.name}
                   summary={review.choice}
                   action={reviewLinkLabel(review.name)}
-                  image={
-                    clip?.poster ??
-                    shot?.src ??
-                    review.slides.at(0)?.src ??
-                    (listed ? appIcon(listed) : "")
-                  }
+                  image={image}
+                  icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}
                   srcSet={
@@ -55,10 +47,8 @@ export function StoreReviewsPage() {
                   }
                   eager={index < 2}
                   badge={
-                    listed ? (
-                      <CornerBadge>
-                        <AppIcon app={listed} size={36} />
-                      </CornerBadge>
+                    listed && image ? (
+                      <AppIcon app={listed} size={36} />
                     ) : undefined
                   }
                 />
