@@ -2444,9 +2444,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence:
-          "We haven’t graded Typora and Zettlr for speed. We tried to time them on a rented Mac, but our keystrokes reached it too unevenly for a fair comparison. We stopped before any counted round.",
-        status: "Not graded",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -2461,9 +2460,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven’t graded Typora and Zettlr for speed. We tried to time them on a rented Mac, but our keystrokes reached it too unevenly for a fair comparison. We stopped before any counted round.",
-        status: "Not graded",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3635,9 +3633,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence:
-          "We haven’t graded Typora and Zettlr for speed. We tried to time them on a rented Mac, but our keystrokes reached it too unevenly for a fair comparison. We stopped before any counted round.",
-        status: "Not graded",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -4683,9 +4680,8 @@ export const gradeReasons: Partial<
   "reviews/zettlr": {
     Typora: {
       Performance: {
-        sentence:
-          "We haven’t graded Typora and Zettlr for speed. We tried to time them on a rented Mac, but our keystrokes reached it too unevenly for a fair comparison. We stopped before any counted round.",
-        status: "Not graded",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -4700,9 +4696,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven’t graded Typora and Zettlr for speed. We tried to time them on a rented Mac, but our keystrokes reached it too unevenly for a fair comparison. We stopped before any counted round.",
-        status: "Not graded",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
