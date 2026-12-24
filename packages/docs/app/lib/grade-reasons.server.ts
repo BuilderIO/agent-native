@@ -875,16 +875,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Finder has no overall grade yet because we couldn't grade its features or development.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
@@ -4208,16 +4198,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Finder has no overall grade yet because we couldn't grade its features or development.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
