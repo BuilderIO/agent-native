@@ -1,6 +1,11 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
-import { alternativesGuide, withoutPictures } from "./guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  type PageOrders,
+  withoutPictures,
+} from "./guides";
 import { guideData } from "./guides/comparisons";
 import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
@@ -52,6 +57,7 @@ export function comparisonPage(
   locale: DocsLocale,
   messages: Pick<typeof en, "store" | "alternatives">,
   guide?: Comparison,
+  orders: PageOrders = {},
 ) {
   const { alternatives: copy, store } = messages;
   const path = guide?.path ?? alternativesPath;
@@ -130,7 +136,7 @@ export function comparisonPage(
       : available;
   });
   const items = guide
-    ? apps.map((app) => ({
+    ? inPageOrder(guide.slug, apps, orders).map((app) => ({
         name: app.name,
         path: "/apps/store/" + app.id + "/",
         description:
@@ -145,7 +151,7 @@ export function comparisonPage(
     : alternatives.map((entry) => ({
         name: titleFor(entry, copy.linkTitle),
         path: entry.path,
-        description: guideAppNames(entry, locale),
+        description: guideAppNames(entry, locale, orders),
         features: undefined,
         image:
           (guideApps(entry, locale).length
@@ -170,6 +176,7 @@ export function comparisonPage(
     path,
 
     items,
+    orders,
     tasks,
     locale,
     choice,

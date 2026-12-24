@@ -2,6 +2,7 @@ import ranking from "../../scripts/store-evidence/ranking.json";
 import {
   alternativesGuide,
   originalGuide,
+  type PageOrders,
   reviews,
 } from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
@@ -26,14 +27,21 @@ import {
 import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
+  type Fieldwork,
   speedScores,
   trialNames,
 } from "../components/store-site/store-fieldwork";
-import { fileGrade } from "../components/store-site/store-file-results";
+import {
+  fileGrade,
+  guideScore,
+} from "../components/store-site/store-file-results";
+import { display } from "../components/store-site/store-grade";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
+  appValues,
   featureScore,
+  type RankingRows,
 } from "../components/store-site/store-scoring";
 import { gradeReasons } from "./grade-reasons.server";
 import { ownReports, storeFieldwork } from "./store-fieldwork.server";
@@ -352,7 +360,108 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
-  return { rows, fieldwork, grid, original, originalScores };
+  if (review) return { rows, fieldwork, grid, original, originalScores };
+  // These types are written out because RankingRows comes from this function.
+  const order: string[] = scoreOrder(guide.slug, rows);
+  const arranged: Fieldwork | undefined =
+    fieldwork && inOrder(fieldwork, rows, order);
+  return {
+    rows,
+    fieldwork: arranged,
+    grid,
+    original,
+    originalScores,
+    order,
+  };
+}
+
+/**
+ * Turn this on when the last tests are done. Apps without an Overall then go
+ * after the graded ones. Until then they keep their place.
+ */
+const ungradedLast = false;
+
+/** Sorts the items that have a place. The others stay exactly where they are. */
+function arrange<T>(
+  items: readonly T[],
+  place: (item: T) => number | undefined,
+) {
+  const sorted = items
+    .filter((item) => place(item) !== undefined)
+    .sort((a, b) => (place(a) ?? 0) - (place(b) ?? 0));
+  return items.map((item) =>
+    place(item) === undefined ? item : (sorted.shift() ?? item),
+  );
+}
+
+/** A page’s app ids, best Overall first. Equal scores keep the guide’s order. */
+export function scoreOrder(
+  slug: string,
+  rows: RankingRows,
+  last = ungradedLast,
+): string[] {
+  return arrange(Object.keys(alternativesGuide(slug)?.apps ?? {}), (id) => {
+    const row = rows.find((item) => item.id === id);
+    const overall = row ? appValues(guideScore(row)).overall : null;
+    // The score readers see, so two that look the same count as equal.
+    if (overall !== null) return -Number(display(overall));
+    return last ? 1 : undefined;
+  });
+}
+
+/** Puts the table columns and the feedback in the page’s order. */
+function inOrder(
+  fieldwork: Fieldwork,
+  rows: { app: string; id: string }[],
+  order: readonly string[],
+): Fieldwork {
+  const place = (name: string) => {
+    const row = rows.find(
+      ({ app }) => name === app || name === app + " Browser",
+    );
+    const index = row ? order.indexOf(row.id) : -1;
+    return index < 0 ? undefined : index;
+  };
+  const { grid, feedback } = fieldwork;
+  const columns = arrange([...(grid?.apps.keys() ?? [])], (i) =>
+    place(grid?.apps[i] ?? ""),
+  );
+  const move = <T>(cells: T[]) =>
+    cells.length === columns.length
+      ? columns.flatMap((i) => cells.slice(i, i + 1))
+      : cells;
+  return {
+    ...fieldwork,
+    ...(grid && {
+      grid: {
+        apps: move(grid.apps),
+        rows: grid.rows.map((row) => ({
+          ...row,
+          values: move(row.values),
+          sources: move(row.sources),
+          ...(row.tested && {
+            tested: row.tested.map((i) => columns.indexOf(i)),
+          }),
+        })),
+      },
+    }),
+    ...(feedback && {
+      feedback: arrange(feedback, ({ name }) => place(name)),
+    }),
+  };
+}
+
+let orders: PageOrders | undefined;
+/** The pages where the scores change the guide’s own order. */
+export function pageOrders() {
+  orders ??= Object.fromEntries(
+    alternatives.flatMap((guide) => {
+      const { order = [] } = guideScores(guide);
+      const own = Object.keys(alternativesGuide(guide.slug)?.apps ?? {});
+      return order.join() === own.join() ? [] : [[guide.slug, order]];
+    }),
+  );
+  return orders;
 }
 
 /**
