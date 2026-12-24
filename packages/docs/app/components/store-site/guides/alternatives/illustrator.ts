@@ -160,6 +160,17 @@ export const illustratorAlternatives: AlternativesGuide = {
             text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
           },
         },
+        {
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
+          caption: "We changed the tent colors in SVG-Edit.",
+          width: 2388,
+          height: 1648,
+          credit: {
+            text: "Icon: U.S. National Park Service, public domain",
+            href: "https://github.com/nationalparkservice/symbol-library",
+          },
+        },
       ],
       review: {
         intro:

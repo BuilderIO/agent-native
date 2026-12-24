@@ -8,6 +8,7 @@ import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativesGuide, withoutPictures } from "./guides";
+import { excalidrawPlan } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
@@ -589,11 +590,13 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Only Mermaid has pictures in this guide.
+  // oracle-change: Excalidraw shows our own clip and no Store screenshot.
   const apps:
     | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
     | undefined = alternativesGuide("miro")?.apps;
-  expect(apps?.excalidraw?.slides).toEqual([]);
+  expect(apps?.excalidraw?.slides?.map(({ src }) => src)).toEqual([
+    excalidrawPlan.poster,
+  ]);
   const first = apps?.mermaid?.slides?.at(0)?.src;
   assert.isDefined(first);
   expect(html).toContain(first);

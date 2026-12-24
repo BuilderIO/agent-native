@@ -87,7 +87,22 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   apps: {
     drawdb: {
       intro: "drawDB is a free, open source editor for database diagrams.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
+          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
+          alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Each card in drawDB is a table. The lines show how the tables connect. **You can add a table with the mouse or type it out.** In a made-up database, we typed a crew table and linked it to the flights table.",

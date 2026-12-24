@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -101,7 +102,7 @@ export const miroAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard where you can start drawing without signing up.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens with a short row of tools and room to draw. **You can move one step without redrawing the plan.** In our three-box flowchart, both arrows followed the middle box.",
