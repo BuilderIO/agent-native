@@ -41,6 +41,7 @@ export interface AdoptDbFileContentArgs {
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  pendingLocalFileContentsRef: RefObject<ReadonlyMap<string, unknown>>;
   staleAgentCollabRecoveryTimerRef: RefObject<number | null>;
 }
 
@@ -66,6 +67,7 @@ export function runAdoptDbFileContent({
   setCollabContentFileId,
   setContentRenderRevision,
   setFileOutOfDate,
+  pendingLocalFileContentsRef,
   staleAgentCollabRecoveryTimerRef,
 }: AdoptDbFileContentArgs) {
   if (!activeFile || !isSynced) return;
@@ -81,8 +83,11 @@ export function runAdoptDbFileContent({
       activeFile.fileType,
     );
   const dbUpdatedAt = activeFile.updatedAt ?? null;
-  // Drawing the stored source leaves no newer version held back.
-  const clearOutOfDate = () => setFileOutOfDate(activeFile.id, false);
+  // An unsaved local edit still holds the newer version back until Reload or a save.
+  const clearOutOfDate = () => {
+    if (pendingLocalFileContentsRef.current.has(activeFile.id)) return;
+    setFileOutOfDate(activeFile.id, false);
+  };
   const activeScopedCollabContent =
     collabContentFileId === activeFile.id ? collabContent : null;
   if (

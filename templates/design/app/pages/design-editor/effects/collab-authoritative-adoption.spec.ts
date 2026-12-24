@@ -119,6 +119,7 @@ it.each([
   "stored seed",
   "pending observer",
   "SQL adoption",
+  "SQL held edit",
   "SQL malformed",
   "SQL recovery",
 ])(
@@ -136,7 +137,7 @@ it.each([
     let painted: string | null = before;
     const ref = <T>(current: T) => ({ current });
     const pending = new Map();
-    if (path.startsWith("pending")) {
+    if (path.startsWith("pending") || path === "SQL held edit") {
       pending.set(fileId, { content: next, startedAt: 1 });
     }
     const args = {
@@ -218,7 +219,7 @@ it.each([
     }
     expect(painted).toBe(next);
     expect(args.setFileOutOfDate.mock.calls.length > 0).toBe(
-      path !== "pending seed",
+      path !== "pending seed" && path !== "SQL held edit",
     );
     cleanup?.();
     Y.applyUpdate(client, serverUpdate, "remote");

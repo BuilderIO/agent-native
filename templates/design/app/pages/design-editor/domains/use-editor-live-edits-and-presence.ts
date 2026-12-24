@@ -420,6 +420,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContentFileId,
       setContentRenderRevision,
       setFileOutOfDate,
+      pendingLocalFileContentsRef,
       staleAgentCollabRecoveryTimerRef,
     });
   }, [
