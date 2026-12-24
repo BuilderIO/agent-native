@@ -135,12 +135,15 @@ it("puts the app with the best Overall first on every comparison page", async ()
         return overall === null ? null : Number(display(overall));
       });
     const graded = shown(order).filter((score) => score !== null);
-    expect(graded, slug).toEqual([...graded].sort((a, b) => b - a));
-    // An app without an Overall keeps its place.
-    expect(
-      order.filter((id, i) => shown([id])[0] === null && own[i] !== id),
+    expect({ slug, graded }).toEqual({
       slug,
-    ).toEqual([]);
+      graded: [...graded].sort((a, b) => b - a),
+    });
+    // An app without an Overall keeps its place.
+    const moved = order.filter(
+      (id, i) => shown([id])[0] === null && own[i] !== id,
+    );
+    expect({ slug, moved }).toEqual({ slug, moved: [] });
     // When the tests are over, those apps go after the graded ones.
     const last = shown(scoreOrder(slug, rows, true));
     expect(last.slice(graded.length).every((score) => score === null)).toBe(
@@ -148,14 +151,20 @@ it("puts the app with the best Overall first on every comparison page", async ()
     );
     const { page, html } = await renderGuide(slug);
     const sections = [...html.matchAll(/id="option-([^"]+)"/g)]
-      .map(([, id]) => id ?? "")
+      .map((match) => match.at(1) ?? "")
       .filter((id) => order.includes(id));
-    expect(sections, slug).toEqual(order.filter((id) => sections.includes(id)));
+    expect({ slug, sections }).toEqual({
+      slug,
+      sections: order.filter((id) => sections.includes(id)),
+    });
     // The feature table has the same order, with the original in its own column.
     const columns = (page.fieldwork?.grid?.apps ?? []).flatMap(
       (app) => rows.find((row) => row.app === app)?.id ?? [],
     );
-    expect(columns, slug).toEqual(order.filter((id) => columns.includes(id)));
+    expect({ slug, columns }).toEqual({
+      slug,
+      columns: order.filter((id) => columns.includes(id)),
+    });
   }
 }, 60_000);
 
