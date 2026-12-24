@@ -78,8 +78,8 @@ it.each(reviews)(
     const pair = review.pairs?.windows ?? [review.window, original.window];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
-    // These two reviews say their pictures show the desktop app.
-    const clip = ["filmcraft", "pdfcraft"].includes(review.id)
+    // These three reviews say their pictures show the desktop app.
+    const clip = ["filmcraft", "pdfcraft", "wordcraft"].includes(review.id)
       ? undefined
       : appClip(review);
     const windows = pair[0]
