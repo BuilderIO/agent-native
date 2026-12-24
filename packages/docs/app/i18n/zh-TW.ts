@@ -121,6 +121,8 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
+    macApp: "圖中為 Mac 版 {{app}}。商店安裝的是網頁版。",
+    ownBuild: "這是我們自行建置並加入模組的 {{app}}，並非未經修改的下載版本。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -141,6 +143,18 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "匯入前檢查 YNAB 匯出檔案",
+        workflow:
+          "選擇 Import my budget → nYNAB → Check balances without importing，然後選取預算計畫的 JSON 匯出檔案。記錄餘額與交易總額不一致的帳戶會排在最前面，並標為 Different。總額包含未來日期的交易，因此差異可能與匯出日期有關。返回並重新選擇檔案之前，不會匯入任何內容。",
+        alt: "Check balances 視窗列出三個帳戶，Everyday Card 標為 Different，另外兩個標為 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重複輸入的付款",
+        workflow:
+          "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前先查看備註。修改交易後，重新檢查。",
+        alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
@@ -325,6 +339,17 @@ const messages = {
         alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
       },
+      "zed-test-screenshot": {
+        requires:
+          "僅適用於搭載 Apple 晶片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更新版本，以及 16 GB 可用空間。首次安裝可能需要 20 分鐘。登入資訊和 AI 金鑰會以未加密的形式儲存。以 Zed 原始碼建置，與 Zed 無關聯。",
+        task: "查看截圖測試發現了什麼",
+        workflow:
+          "在裝有 Playwright 並儲存了參考截圖的專案中，按一下測試旁的三角形。如果頁面有變化，圖片會出現在失敗的那一行下方。拖曳即可比較，也可以只顯示有變化的像素。修好頁面後重新執行測試，圖片就會消失。",
+        beforeAlt:
+          "Zed 中的測試檔案，失敗的那一行下方顯示一家燈具店的圖片。預期的一側有 Buy now 按鈕，實際的一側沒有。",
+        alt: "同一個測試，只顯示有變化的像素。缺少的 Buy now 按鈕以紅色輪廓突顯。",
+        clipNote: "影片已加速播放。",
+      },
       "ghostty-tag-agent": {
         requires:
           "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26（含 Metal 工具鏈）、Zig 0.17.0、gettext、Node.js 22.18 或更新版本、3 GB 可用空間，以及已登入的 Claude Code 或 Codex。",
@@ -380,7 +405,7 @@ const messages = {
         intro:
           "在程式碼旁聊天，並在獨立視窗中瀏覽代理程式的工作階段。這套外觀專為深色主題設計。使用淺色或高對比主題時，會顯示 VS Code 的標準外觀。",
         requires:
-          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。聊天需要使用你自己的代理程式，其中大多數需要登入。已知問題：在 Agents 視窗中，只有關閉此模組的外觀後，進行中的聊天才會顯示權限和代理程式模式按鈕。使用 Start Over 或編輯先前的訊息前，請先用 Git 提交你的工作：VS Code 可能會復原代理程式對檔案的變更，你之後在這些檔案中所做的變更也會一併遺失。",
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。聊天需要使用你自己的代理程式，其中大多數需要登入。使用 Start Over 或編輯先前的訊息前，請先用 Git 提交你的工作：VS Code 可能會復原代理程式對檔案的變更，你之後在這些檔案中所做的變更也會一併遺失。若要更新，請結束 My Code，執行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然後再次執行安裝命令。",
         task: "詢問正在閱讀的程式碼",
         workflow:
           "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
@@ -632,6 +657,7 @@ const messages = {
       "cadcraft-group-circles": "分組圓形",
       "filmcraft-copy-chapters": "複製章節",
       "filmcraft-zoom-clicks": "點選縮放",
+      "zed-test-screenshot": "測試下方的截圖",
       "ghostty-tag-agent": "標註代理程式",
       "soundcraft-select-alternates": "隔一個音符選擇一次",
       "soundcraft-strum-chords": "和弦掃弦",
@@ -743,6 +769,8 @@ const messages = {
         "將時間線標記預覽為 YouTube 章節並複製時間戳。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
+      "zed-test-screenshot":
+        "在 Playwright 測試下方直接查看未通過的截圖，拖曳即可比較。",
       "ghostty-tag-agent":
         "向 @claude 或 @codex 詢問終端機錯誤，還可以繼續要求修改建議的指令。",
       "soundcraft-select-alternates":
@@ -1008,6 +1036,8 @@ const messages = {
       },
     },
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    terminalInstall: "從終端機安裝",
+    getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1063,7 +1093,7 @@ const messages = {
     utilities: "瀏覽器與公用程式",
     develop: "開發工具",
     modsShelf: "免費模組",
-    title: "用你的 AI 代理自訂開源應用程式。",
+    title: "適應每個人的應用程式。",
     tagline:
       "免費開源應用程式，打造成你自己的樣子。告訴你的 AI 代理要改什麼，或安裝社群模組。可搭配你現有的 Claude 或 ChatGPT 方案。",
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
@@ -1271,6 +1301,23 @@ const messages = {
   feedback: {
     label: "意見回饋",
     placeholder: "告訴我們怎樣能讓這些檔案更好。",
+    title: "使用者對以下應用程式的看法： {{name}}",
+    quotes: "使用者原話",
+    from: "來源： {{sources}}",
+    sourcesMethod: "方法與來源",
+    evidence: "閱讀回饋報告",
+    love: "使用者喜愛之處",
+    miss: "使用者覺得缺少之處",
+    barPositive: "正面",
+    barMixed: "正面與負面混合",
+    barNegative: "負面",
+    countedOne: "我們已計算一人的報告。評級需要 {{reportsNeeded}} 份報告。",
+    countedMany:
+      "我們已計算 {{count}} 人的意見。評級需要 {{reportsNeeded}} 則意見。",
+    reportsCount: "{{total}} 則意見",
+    reportsCountOne: "{{total}} 則意見",
+    noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者意見。",
+    fewReports: "需要 {{reportsNeeded}} 則意見才能給予評級。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -1755,7 +1802,7 @@ const messages = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
-      tagline: "你的應用程式應該適應你。",
+      tagline: "適應每個人的應用程式。",
       framework: "框架",
       resources: "資源",
       community: "社群",
@@ -4019,9 +4066,16 @@ const messages = {
     formsIntegrations: "跨應用使用",
     docsComponents: "Docs Components",
     formsDevelopers: "開發者指南",
+    onThisPage: "本頁面內容",
+    apps: "應用程式",
+    sections: "章節",
+    sourcesAndGrading: "來源與評分方式",
+    license: "授權",
+    credits: "致謝",
+    relatedLinks: "相關連結",
   },
   desktopHome: {
-    title: "你的應用程式應該{{word}}你。",
+    title: "{{word}}每個人的應用程式。",
     word: "適應",
     intro: "安裝免費的開源應用程式，再用你自己的 AI 代理或社群模組修改它們。",
     explore: "探索應用程式",
@@ -4064,6 +4118,86 @@ const messages = {
     endBody: "因為沒有兩個人使用應用程式的方式完全相同。",
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免費且開源",
+  },
+  grades: {
+    app: "應用程式",
+    tableLabel: "各應用程式的評分",
+    about: "關於這些評分",
+    notGraded: "未評分",
+    howWeGrade: "我們的評分方式",
+    price: "價格",
+    customization: "自訂",
+    levelFullSource: "完整原始碼",
+    levelExtensions: "擴充功能",
+    levelSettings: "設定",
+    notYetGraded: "尚未評分",
+    noLongerAvailable: "不再提供",
+    doesNotApply: "不適用",
+    setsTheStandard: "樹立標準",
+    borderline: "臨界",
+    roundOmitted: "略去一輪",
+    rangeTo: "至",
+  },
+  col: {
+    overall: "整體",
+    features: "功能",
+    compatibility: "相容性",
+    performance: "效能",
+    userFeedback: "使用者回饋",
+    development: "開發",
+  },
+  status: {
+    notTested: "未測試",
+    notGraded: "未評分",
+    cantTestYet: "目前無法測試",
+    tooFewReports: "回饋數量不足",
+    new: "新推出",
+    noDatedReleases: "無附日期的發布版本",
+    couldntCheck: "無法核查",
+    doesNotApply: "不適用",
+    noLongerAvailable: "不再提供",
+  },
+  section: {
+    interface: "各應用程式",
+    matrix: "功能",
+    fileCompatibility: "相容性",
+    extensionCatalog: "相容性",
+    performance: "效能",
+    prices: "價格",
+    reports: "使用者回饋",
+    development: "開發",
+    customization: "自訂",
+    editorMods: "模組",
+    mods: "模組",
+    recommendation: "我們會換嗎？",
+    questions: "常見問題",
+    scoring: "我們的評分方式",
+  },
+  prices: {
+    heading: "價格如何？",
+  },
+  features: {
+    showAllFeatures: "顯示全部 {{count}} 個功能",
+    showAllTasks: "顯示全部 {{count}} 項任務",
+    heading: "功能比較",
+    feature: "功能",
+    supported: "支援",
+    partial: "部分支援",
+    unavailable: "不支援",
+    unverified: "未驗證",
+    withMod: "可透過模組",
+    showSummary: "顯示摘要",
+    seeFullReport: "查看完整報告",
+    permalink: "連結至此功能",
+    scroll: "左右滑動表格以查看所有應用程式。",
+    method: "我們如何驗證功能",
+    diagramTests: "圖表庫測試",
+    handsOn: "親自實測",
+    source: "來源",
+    mod: "模組",
+    additionalHeading: "額外功能",
+    showFirstFeatures: "顯示前 {{limit}} 個功能",
+    showFirstTasks: "顯示前 {{limit}} 個任務",
   },
 };
 

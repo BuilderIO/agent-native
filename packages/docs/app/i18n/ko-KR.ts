@@ -151,6 +151,9 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    macApp: "Mac용 {{app}} 화면입니다. 스토어에서는 웹 버전이 설치됩니다.",
+    ownBuild:
+      "모드를 추가해 직접 빌드한 {{app}}이며, 배포판 그대로가 아닙니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -175,6 +178,18 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing을 선택한 다음 플랜의 JSON 내보내기 파일을 고릅니다. 기록된 잔액과 거래 합계가 다른 계좌는 Different로 표시되어 맨 위에 나옵니다. 합계에는 미래 날짜의 거래도 포함되므로 내보낸 날짜 때문에 차이가 날 수 있습니다. 이전 화면으로 돌아가 파일을 다시 선택하기 전에는 아무것도 가져오지 않습니다.",
+        alt: "Check balances 창에 계좌 세 개가 있습니다. Everyday Card는 Different, 나머지 두 개는 Matches로 표시됩니다.",
+      },
+      "actual-budget-find-repeats": {
+        task: "두 번 입력했을 수 있는 결제 찾기",
+        workflow:
+          "계좌를 열고 검색과 필터를 지운 뒤 계좌 메뉴에서 Find possible duplicates를 선택합니다. 거래처, 날짜, 금액이 같은 출금이나 입금이 위아래로 나란히 표시됩니다. 똑같은 거래가 둘 다 맞을 수도 있으니 삭제하기 전에 메모를 확인합니다. 거래를 수정한 뒤에는 다시 실행합니다.",
+        alt: "Everyday Card에 영화관, 주유소, 식료품점에서 결제한 같은 거래가 세 쌍 표시되어 있습니다.",
+      },
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
@@ -359,6 +374,17 @@ const koKR = {
         alt: "커피 주문 화면과 제목과 버튼 텍스트가 더 이상 맞지 않는 더 긴 악센트 버전.",
         link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다. 로그인 정보와 AI 키는 암호화되지 않은 상태로 저장됩니다. Zed의 소스 코드로 빌드했으며 Zed와 제휴 관계가 없습니다.",
+        task: "스크린샷 테스트가 찾은 변화 보기",
+        workflow:
+          "Playwright와 저장된 기준 스크린샷이 있는 프로젝트에서 테스트 옆의 삼각형을 클릭하세요. 페이지가 바뀌었다면 실패한 줄 아래에 그림이 나타납니다. 드래그해서 비교하거나 바뀐 픽셀만 표시하세요. 페이지를 고치고 테스트를 다시 실행하면 그림이 사라집니다.",
+        beforeAlt:
+          "Zed의 테스트 파일에서 실패한 줄 아래에 조명 가게 그림이 보입니다. 예상 쪽에는 Buy now 버튼이 있고 실제 쪽에는 없습니다.",
+        alt: "같은 테스트에서 바뀐 픽셀만 표시했습니다. 사라진 Buy now 버튼의 모양이 빨간색으로 두드러집니다.",
+        clipNote: "영상은 빠르게 재생됩니다.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Apple Silicon Mac 전용입니다. Metal 툴체인이 포함된 Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상, 3GB의 여유 공간과 로그인된 Claude Code 또는 Codex가 필요합니다.",
@@ -416,7 +442,7 @@ const koKR = {
         intro:
           "코드 옆에 채팅을 두고 에이전트 세션은 별도 창에서 살펴보세요. 이 디자인은 어두운 테마용입니다. 밝은 테마와 고대비 테마에서는 VS Code의 기본 디자인이 표시됩니다.",
         requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다. 알려진 문제: Agents 창에서 진행 중인 채팅의 권한 및 에이전트 모드 버튼은 Agent Workbench 디자인을 꺼야만 표시됩니다. Start Over를 사용하거나 이전 메시지를 편집하기 전에 작업 내용을 커밋하세요. VS Code가 에이전트의 파일 변경 사항을 되돌리면서 그 후 같은 파일에서 직접 변경한 내용까지 없앨 수 있습니다.",
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다. Start Over를 사용하거나 이전 메시지를 편집하기 전에 작업 내용을 커밋하세요. VS Code가 에이전트의 파일 변경 사항을 되돌리면서 그 후 같은 파일에서 직접 변경한 내용까지 없앨 수 있습니다. 업데이트하려면 My Code를 종료하고 npx an-mod@latest remove vscode-agent-workbench --repo vscode 명령을 실행한 다음 설치 명령을 다시 실행하세요.",
         task: "읽고 있는 코드에 관해 질문하기",
         workflow:
           "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
@@ -672,6 +698,7 @@ const koKR = {
       "cadcraft-group-circles": "원 그룹화",
       "filmcraft-copy-chapters": "챕터 복사",
       "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "zed-test-screenshot": "테스트 아래 스크린샷",
       "ghostty-tag-agent": "에이전트 호출",
       "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
       "soundcraft-strum-chords": "코드 스트럼",
@@ -798,6 +825,8 @@ const koKR = {
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "zed-test-screenshot":
+        "실패한 스크린샷을 Playwright 테스트 바로 아래에서 보고 드래그해 비교하세요.",
       "ghostty-tag-agent":
         "터미널 오류를 @claude 또는 @codex에게 물어보고 제안된 명령어를 바꿔 달라고 요청하세요.",
       "soundcraft-select-alternates":
@@ -1103,6 +1132,9 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    terminalInstall: "터미널에서 설치",
+    getPaused:
+      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1159,7 +1191,7 @@ const koKR = {
     utilities: "브라우저 및 유틸리티",
     develop: "개발 도구",
     modsShelf: "무료 모드",
-    title: "AI 에이전트로 오픈 소스 앱을 맞춤 설정하세요.",
+    title: "한 사람 한 사람에게 맞춰지는 앱.",
     tagline:
       "내 것으로 만들 수 있는 무료 오픈 소스 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
@@ -1370,6 +1402,25 @@ const koKR = {
   feedback: {
     label: "피드백",
     placeholder: "이 문서를 더 좋게 만들 방법을 알려주세요.",
+    barPositive: "긍정적",
+    barMixed: "혼합",
+    barNegative: "부정적",
+    title: "{{name}}에 대해 사용자가 말하는 것",
+    quotes: "사용자들의 말",
+    from: "출처: {{sources}}",
+    sourcesMethod: "방법론 및 출처",
+    evidence: "보고서 읽기",
+    love: "사용자가 좋아하는 점",
+    miss: "사용자가 아쉬워하는 점",
+    countedOne:
+      "한 사람의 후기 1건을 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+    countedMany:
+      "{{count}}명의 후기를 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+    reportsCount: "후기 {{total}}개",
+    reportsCountOne: "후기 {{total}}개",
+    noReports:
+      "저희가 확인한 공개 포럼에서 집계할 수 있는 사용자 후기를 찾지 못했습니다.",
+    fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 시각적 계획 데모",
@@ -1864,7 +1915,7 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "앱이 나에게 맞춰져야 합니다.",
+      tagline: "한 사람 한 사람에게 맞춰지는 앱.",
       framework: "프레임워크",
       resources: "리소스",
       community: "커뮤니티",
@@ -4181,10 +4232,17 @@ const koKR = {
     formsIntegrations: "앱 간 사용",
     docsComponents: "Docs Components",
     formsDevelopers: "개발자 가이드",
+    onThisPage: "이 페이지",
+    apps: "앱",
+    sections: "섹션",
+    sourcesAndGrading: "출처 및 등급 산정",
+    license: "라이선스",
+    credits: "크레딧",
+    relatedLinks: "관련 링크",
   },
   desktopHome: {
-    title: "앱이 나에게 {{word}}야 합니다.",
-    word: "맞춰져",
+    title: "한 사람 한 사람에게 {{word}} 앱.",
+    word: "맞춰지는",
     intro:
       "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",
@@ -4231,6 +4289,86 @@ const koKR = {
     endBody: "앱을 쓰는 방식은 사람마다 다르니까요.",
     source: "Agent-Native Desktop은 {{link}}입니다.",
     sourceLink: "무료 오픈 소스",
+  },
+  grades: {
+    app: "앱",
+    tableLabel: "앱별 등급",
+    about: "이 등급에 대해",
+    notGraded: "등급 없음",
+    howWeGrade: "등급 산정 방식",
+    price: "가격",
+    customization: "맞춤화",
+    levelFullSource: "전체 소스",
+    levelExtensions: "확장 프로그램",
+    levelSettings: "설정",
+    notYetGraded: "아직 등급 없음",
+    noLongerAvailable: "더 이상 사용할 수 없음",
+    doesNotApply: "해당 없음",
+    setsTheStandard: "표준을 제시함",
+    borderline: "경계선상",
+    roundOmitted: "한 회차를 제외함",
+    rangeTo: "~",
+  },
+  col: {
+    overall: "종합",
+    features: "기능",
+    compatibility: "호환성",
+    performance: "성능",
+    userFeedback: "사용자 피드백",
+    development: "개발",
+  },
+  status: {
+    notTested: "테스트하지 않음",
+    notGraded: "등급 없음",
+    cantTestYet: "아직 테스트할 수 없음",
+    tooFewReports: "보고서가 너무 적음",
+    new: "신규",
+    noDatedReleases: "날짜가 있는 릴리스 없음",
+    couldntCheck: "확인할 수 없음",
+    doesNotApply: "해당 없음",
+    noLongerAvailable: "더 이상 사용할 수 없음",
+  },
+  section: {
+    interface: "앱",
+    matrix: "기능",
+    fileCompatibility: "호환성",
+    extensionCatalog: "호환성",
+    performance: "성능",
+    prices: "가격",
+    reports: "사용자 피드백",
+    development: "개발",
+    customization: "맞춤화",
+    editorMods: "Mods",
+    mods: "Mods",
+    recommendation: "전환할까요?",
+    questions: "자주 묻는 질문",
+    scoring: "등급 산정 방식",
+  },
+  prices: {
+    heading: "가격은 얼마인가요?",
+  },
+  features: {
+    showAllFeatures: "모든 기능 {{count}}개 표시",
+    showAllTasks: "모든 작업 {{count}}개 표시",
+    heading: "기능 비교",
+    feature: "기능",
+    supported: "지원됨",
+    partial: "부분 지원",
+    unavailable: "사용할 수 없음",
+    unverified: "확인되지 않음",
+    withMod: "mod 적용 시",
+    showSummary: "요약 보기",
+    seeFullReport: "전체 보고서 보기",
+    permalink: "이 기능 링크",
+    scroll: "모든 앱을 보려면 표를 옆으로 밀어 보세요.",
+    method: "기능 검증 방식",
+    diagramTests: "다이어그램 라이브러리 테스트",
+    handsOn: "직접 테스트",
+    source: "출처",
+    mod: "Mod",
+    additionalHeading: "추가 기능",
+    showFirstFeatures: "처음 {{limit}}개 기능 표시",
+    showFirstTasks: "처음 {{limit}}개 작업 표시",
   },
 } satisfies PluralLocaleMessages;
 

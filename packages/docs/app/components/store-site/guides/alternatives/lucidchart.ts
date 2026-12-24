@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -88,7 +89,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for sketching a process together.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens to a blank canvas with a short row of tools. **You decide where every step goes.** Select a box to change its color, lines or font.",
@@ -167,25 +168,19 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/board-mermaid.webp",
           alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
-          caption:
-            "Mermaid Live Editor gives each team a lane when you ask for one.",
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/sequence-mermaid.webp",
           alt: "A Mermaid Live Editor diagram of who tells whom when a flight is late, in order",
-          caption:
-            "Mermaid Live Editor is at its best when things happen in order.",
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption:
-            "Mermaid Live Editor also draws database tables. These come from Postgres Professional’s Airlines demo.",
+          caption: "The data is Postgres Professional’s Airlines demo.",
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",
           alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-          caption: "The export menu lists PNG, SVG and Mermaid text.",
         },
       ],
       review: {
@@ -258,7 +253,22 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawdb: {
       intro: "drawDB is a free editor for database diagrams.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
+          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
+          alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "In drawDB, each card is a table and the lines show how the tables connect. **You can add a table with the mouse or type it out.** In a made-up database, we typed a crew table and linked it to the flights table.",

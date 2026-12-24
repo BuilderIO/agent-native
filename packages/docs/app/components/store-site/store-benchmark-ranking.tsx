@@ -5,16 +5,16 @@ import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
+import { missingReason } from "./store-grade-reasons";
 import {
   benchmarkFields,
   borderlineNote,
-  countText,
   defaults,
   doesNotApply,
-  inTest,
   missingFileNote,
   notCounted,
   notCountedText,
+  outsideOverall,
   pendingText,
   rankApps,
   rankingFields,
@@ -37,7 +37,6 @@ const text = {
   untested: "Not tested",
   blocked: "Can’t test yet",
   counted: "Not graded",
-  started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
@@ -126,7 +125,6 @@ export function Ranking({
     return { ...row, icon, href: benchmarkHref(row, path) };
   };
   const ranked = result.ranked.map(listed);
-  const testing = result.testing.map((row) => listed({ ...row, rank: null }));
   const fields = rankingFields(result);
   const columns = everyColumn.filter(({ field }) => fields.includes(field));
   const scored = ranked.filter(({ rank }) => rank !== null);
@@ -277,7 +275,7 @@ export function Ranking({
           </div>
         )}
       </div>
-      {ranked.length + testing.length > 0 && (
+      {ranked.length > 0 && (
         <table className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums">
           <thead>
             <tr className={fine}>
@@ -306,31 +304,21 @@ export function Ranking({
             {ranked.map((item) => (
               <Row key={item.id} columns={columns} item={item} />
             ))}
-            {testing.map((item) => (
-              <Row key={item.id} columns={columns} item={item} testing />
-            ))}
           </tbody>
         </table>
       )}
-      {columns.length > 0 && ranked.length + testing.length > 0 && (
+      {columns.length > 0 && ranked.length > 0 && (
         <p
           className={
             rule +
-            " mt-0 mb-0 py-4 text-sm leading-relaxed lg:block " +
-            // Smaller screens show a Development grade only while an app is in testing.
-            (testing.length ? "" : "hidden ") +
+            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
             muted
           }
         >
-          {text.months}{" "}
-          <span className="hidden lg:inline">
-            {notCountedText(columns.map(({ field }) => field))}
-          </span>
+          {text.months} {notCountedText(columns.map(({ field }) => field))}
         </p>
       )}
-      {[...ranked, ...testing].some(
-        ({ compatibility }) => compatibility?.note,
-      ) && (
+      {ranked.some(({ compatibility }) => compatibility?.note) && (
         <p
           className={
             rule +
@@ -364,22 +352,17 @@ const box = rule + " py-3";
 function Row({
   item: r,
   columns,
-  testing = false,
 }: {
   item: Listed;
   columns: typeof everyColumn;
-  /** Its file test could still move it a long way, so it has no score. */
-  testing?: boolean;
 }) {
   const fileStatus = r.reasons?.Compatibility?.status;
   const missingFileLabel =
     fileStatus === "Not graded"
       ? fileStatus
-      : testing
-        ? text.started
-        : r.whyMissing.Compatibility
-          ? text.blocked
-          : text.untested;
+      : r.whyMissing.Compatibility
+        ? text.blocked
+        : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -394,27 +377,6 @@ function Row({
             <span className={"block font-normal " + fine}>
               {text.compared + r.original}
             </span>
-            {testing && (
-              <span
-                className={
-                  "mt-1 flex flex-wrap items-baseline gap-x-4 font-normal lg:hidden " +
-                  fine
-                }
-              >
-                {columns.map(({ field, i, apart }) => {
-                  const value = r.values[i] ?? null;
-                  return apart || value === null ? null : (
-                    <span
-                      key={field}
-                      className="flex flex-wrap items-baseline gap-x-1.5 whitespace-nowrap"
-                    >
-                      <span>{field}</span>
-                      <Grade value={value} />
-                    </span>
-                  );
-                })}
-              </span>
-            )}
             {connections[r.id] && (
               <span className={"block font-normal " + fine}>
                 {connections[r.id]}
@@ -424,15 +386,7 @@ function Row({
         </a>
       </th>
       <td className={box + " ps-3 text-end whitespace-nowrap"}>
-        {testing ? (
-          <span
-            className={
-              "inline-block max-w-24 leading-tight whitespace-normal " + fine
-            }
-          >
-            {inTest}
-          </span>
-        ) : r.score === null ? (
+        {r.score === null ? (
           <span className={fine}>{text.noScore}</span>
         ) : r.complete ? (
           <Grade value={r.score} />
@@ -446,7 +400,7 @@ function Row({
             className="relative z-10 inline-flex items-baseline gap-1.5 rounded py-1"
             panel={
               <p className={"m-0 text-sm " + muted}>
-                {pendingText({ waiting: r.waiting, why: r.whyMissing }, r.app)}
+                {pendingText({ ...r, why: r.whyMissing }, r.app)}
               </p>
             }
           >
@@ -454,34 +408,39 @@ function Row({
           </GradeLink>
         )}
       </td>
-      {columns.map(({ field, i, apart }) => {
+      {columns.map(({ field, i }) => {
         const value = r.values[i] ?? null;
         const files = field === "Compatibility" ? r.compatibility : undefined;
         const reason =
-          field === "User feedback" || field === "Performance"
-            ? r.reasons?.[field]
-            : undefined;
+          field === "User feedback"
+            ? missingReason(
+                field,
+                { value, gap: r.feedbackGap, count: r.feedbackCount },
+                { overall: r.score, cells: [] },
+                r.reasons ?? {},
+              )
+            : field === "Performance"
+              ? r.reasons?.[field]
+              : undefined;
         const details = files?.note
           ? [
               files.total > 0 &&
                 `${files.label}: ${files.passed} of ${files.total}.`,
               files.detail,
               files.note,
+              value === null && r.score !== null && outsideOverall,
             ]
           : field === "Performance" && value !== null && r.performanceRange
             ? [borderlineNote(r.performanceRange)]
             : field === "User feedback" && value === null && r.feedbackCount
-              ? [
-                  countText(r.feedbackCount) + ".",
-                  reason?.sentence ?? r.feedbackCount.reason,
-                ]
+              ? [reason?.sentence]
               : undefined;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : details ? (
+            {details ? (
               <GradeLink
                 name={r.app}
                 label={field}

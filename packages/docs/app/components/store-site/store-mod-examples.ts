@@ -17,14 +17,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
     heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose Import my budget, then nYNAB, then Check balances without importing, and pick your YNAB export. In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. Totals include future entries, so an account can differ just because of the export date.",
+      "In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. The gap is 32.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
   },
   "actual-budget-find-repeats": {
     intro:
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open an account, clear any search or filters, and choose Find possible duplicates in its menu. Two cinema payments of 32.00 on the same day could be a repeat or two real visits, and the notes can help you tell. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "Two cinema payments of 32.00 on the same day could be a repeat or two real visits. In the picture, only one has a note, so check your receipts or bank statement before you delete the other. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
   "appflowy-export-markdown": {
     intro:
@@ -195,6 +195,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Leave room for a second button", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
+  },
+  "zed-test-screenshot": {
+    intro: "See what changed on the page without leaving the test.",
+    heading: "Find a missing button", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A test compares your shop’s product page with a saved picture. Remove the Buy now button and run the test. Drag across the picture under the failing line until you find the gap, then put the button back and run the test again.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",

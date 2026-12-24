@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
-  lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**. When signups drop, which one helps you find out whether a bug got in the way?",
+  lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:
-    "Both companies show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people.** PostHog groups errors into issues your engineers can pick up.",
+    "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
   original: {
     intro:
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",
@@ -120,11 +120,15 @@ export const amplitudeAlternatives: AlternativesGuide = {
           },
           {
             q: "Is PostHog too much for a small website?",
-            a: "**Yes, if you only want visitor numbers.** Plausible or another simple counter is easier to live with. PostHog makes sense once you want to know why people leave.",
+            a: "**Yes, if you only want visitor numbers.** Umami on your own server is lighter for basic product questions, or Plausible is easier still for a simple counter. PostHog makes sense once you want to know why people leave.",
             sources: [
               [
                 "A user on PostHog for small sites",
                 "https://news.ycombinator.com/item?id=40437019",
+              ],
+              [
+                "Umami’s cloud and self-hosted comparison",
+                "https://docs.umami.is/docs/cloud",
               ],
               ["Plausible", "https://plausible.io/"],
             ],
@@ -154,5 +158,93 @@ export const amplitudeAlternatives: AlternativesGuide = {
         ],
       },
     },
+    umami: {
+      intro:
+        "Umami is a free, open-source analytics tool that works without cookies. Run it on your own server or use the hosted service.",
+      slides: [
+        {
+          src: "/store-preview/guides/amplitude/dashboard-umami.webp",
+          alt: "A week of visitors and page views in Umami for an invented furniture shop",
+          caption: "The shop and its numbers are made up.",
+        },
+        {
+          src: "/store-preview/guides/amplitude/funnel-umami.webp",
+          alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
+          caption: "The shop is made up.",
+        },
+        {
+          src: "/store-preview/guides/amplitude/sources-umami.webp",
+          width: 1600,
+          height: 821,
+          alt: "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right",
+          caption: "The visits are made up.",
+        },
+      ],
+      review: {
+        intro:
+          "Umami starts from your website’s traffic and grows into product questions. Add events for steps like “Started signup”, then open a funnel, a saved cohort or a recording when numbers fall.",
+        good: [
+          "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
+          "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",
+          "**It’s simpler to run.** Umami needs one database, and it counts visits without cookies.",
+        ],
+        bad: [
+          "**Retention only counts daily returns.** Umami groups people by the day they first visited. You can’t start a retention chart from a chosen event or switch it to weeks or months.",
+          "**Journeys show the top paths only.** Umami’s journey report uses 3 to 7 steps you choose first, so it shows less of what people did before a signup than Amplitude’s Journeys.",
+          "**We found no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
+        ],
+        questions: [
+          {
+            q: "Does Umami group errors into issues?",
+            a: "**Yes, once you turn on error collection.** Umami groups errors into issues you can mark resolved or ignored, with a count of how often each one happened. We haven’t tried its error collection, so this comes from its code at version 3.5.1.",
+            sources: [
+              [
+                "Umami’s error issues page in its code",
+                "https://github.com/umami-software/umami/blob/v3.5.1/src/app/(main)/websites/%5BwebsiteId%5D/errors/ErrorsPage.tsx",
+              ],
+            ],
+          },
+          {
+            q: "Can Umami’s retention chart start from a signup event?",
+            a: "**No.** Umami groups visitors by the day of their first visit and shows returns on following days. Pick a month, and the chart fills in from there.",
+            sources: [
+              [
+                "Umami’s retention guide",
+                "https://docs.umami.is/docs/retention",
+              ],
+            ],
+          },
+          {
+            q: "Can Umami show where people click on a page?",
+            a: "**Yes, on your own server.** Umami’s comparison lists heatmaps as included in the self-hosted version since version 3.2, and on Business and Enterprise plans on Umami Cloud. On your own server you pay only for the server and database.",
+            sources: [
+              [
+                "Umami’s cloud and self-hosted comparison",
+                "https://docs.umami.is/docs/cloud",
+              ],
+            ],
+          },
+          {
+            q: "Can I ask Umami questions from Claude or Cursor?",
+            a: "**Yes, if you turn it on.** Umami’s guide explains how to connect Claude, ChatGPT and Cursor, AI tools that can read your traffic, events and funnels and answer in plain words. On your own server, this connection is off until you turn it on.",
+            sources: [
+              [
+                "Umami’s guide to connecting AI tools",
+                "https://docs.umami.is/docs/mcp",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "umami",
+      name: "Umami",
+      icon: "umami.png",
+      href: "https://umami.is/",
+      action: "Visit Umami",
+    },
+  ],
 };

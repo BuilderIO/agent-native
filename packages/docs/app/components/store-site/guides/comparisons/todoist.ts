@@ -31,6 +31,17 @@ export const todoist: GuideData = {
         tested: [2],
       },
       {
+        id: "projects",
+        name: "Sort tasks into projects",
+        values: ["verified", "verified", "verified"],
+        note: "Tasks live in separate projects. Todoist's free plan includes personal projects and team projects.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/introduction-to-projects-TLTjNftLM",
+          "https://super-productivity.com/docs/explanation/project-view/",
+          "https://vikunja.io/help/projects/",
+        ],
+      },
+      {
         id: "subtasks",
         name: "Subtasks",
         values: ["verified", "verified", "verified"],
@@ -50,6 +61,17 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/dates-and-reminders/",
         ],
         note: "On Todoist’s free plan, every task with a time gets a reminder, and one setting decides how far ahead they all come. A separate reminder for one task needs Pro. Vikunja reminds you inside the app or by email.",
+      },
+      {
+        id: "priorities",
+        name: "Mark what matters most",
+        values: ["verified", "verified", "verified"],
+        note: "Each app gives a task a priority level. Todoist has four levels, Super Productivity has High, Medium and Low, and Vikunja runs from Unset to Do Now.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/set-a-priority-in-todoist-Wy82Jp",
+          "https://super-productivity.com/docs/explanation/tags-ordinal-priorities/",
+          "https://vikunja.io/help/tasks/",
+        ],
       },
       {
         id: "calendar",
@@ -83,6 +105,17 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/views",
         ],
         tested: [2],
+      },
+      {
+        id: "search-tasks",
+        name: "Search your tasks",
+        values: ["verified", "verified", "verified"],
+        note: "Search finds tasks by words in them across all projects, not only the project you have open.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/introduction-to-search-fAfiDSAp",
+          "https://super-productivity.com/docs/reference/keyboard-shortcuts/",
+          "https://vikunja.io/help/search-and-navigation/",
+        ],
       },
       {
         id: "deadlines",
@@ -302,5 +335,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "Our description of Super Productivity comes from its guides. We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with made-up tasks. What we say about its sharing, paid hosting, email reminders and phone apps comes from its maker’s pages. What we say about importing a CSV file comes from two rows we made in Todoist’s layout, not a file saved by Todoist. The exhibition in our Vikunja pictures is a sample plan. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.",
+    "Our description of Super Productivity comes from its guides. We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with made-up tasks. What we say about its sharing, paid hosting, email reminders and phone apps comes from its maker’s pages. What we say about importing a CSV file comes from two rows we made in Todoist’s layout, not a file saved by Todoist. The exhibition in our Vikunja pictures is a sample plan. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.",
 };

@@ -162,6 +162,9 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
+    macApp: "Das ist {{app}} für Mac. Der Store installiert die Web-Version.",
+    ownBuild:
+      "Das ist unsere eigene Version von {{app}} mit Mods, kein unveränderter Download.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -186,6 +189,18 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Einen YNAB-Export vor dem Import prüfen",
+        workflow:
+          "Wähle Import my budget → nYNAB → Check balances without importing und dann den JSON-Export deines Plans. Konten, deren gemeldeter Stand von den Buchungen abweicht, stehen oben und sind mit Different markiert. Die Summen enthalten auch künftige Buchungen, daher kann eine Abweichung am Exportdatum liegen. Importiert wird erst, wenn du zurückgehst und die Datei erneut auswählst.",
+        alt: "Das Fenster Check balances zeigt drei Konten. Everyday Card ist mit Different markiert, die beiden anderen mit Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Möglicherweise doppelt erfasste Zahlungen finden",
+        workflow:
+          "Öffne ein Konto, entferne Suche und Filter und wähle im Kontomenü Find possible duplicates. Zahlungen oder Eingänge mit gleichem Empfänger, Datum und Betrag stehen direkt untereinander. Lies die Notizen, bevor du etwas löschst, denn auch zwei gleiche Einträge können beide stimmen. Starte die Prüfung nach einer Änderung erneut.",
+        alt: "Everyday Card, gefiltert auf drei Paare gleicher Zahlungen an ein Kino, eine Tankstelle und ein Lebensmittelgeschäft.",
+      },
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
@@ -371,6 +386,17 @@ const deDE = {
         alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Nur für Macs mit Apple-Chip. Benötigt Apples Command Line Tools, Rust, CMake, Node.js 22.18 oder neuer und 16 GB freien Speicher. Die erste Installation kann 20 Minuten dauern. Anmeldungen und KI-Schlüssel werden unverschlüsselt gespeichert. Aus dem Quellcode von Zed gebaut. Nicht mit Zed verbunden.",
+        task: "Sehen, was ein Screenshot-Test gefunden hat",
+        workflow:
+          "Klick in einem Projekt mit Playwright und gespeicherten Referenz-Screenshots auf das Dreieck neben einem Test. Hat sich die Seite geändert, erscheint das Bild unter der fehlgeschlagenen Zeile. Zieh darüber, um zu vergleichen, oder zeig nur die geänderten Pixel. Korrigiere die Seite und starte den Test erneut, dann verschwindet das Bild.",
+        beforeAlt:
+          "Eine Testdatei in Zed mit dem Bild eines Lampen-Shops unter der fehlgeschlagenen Zeile. Auf der erwarteten Seite ist die Schaltfläche „Buy now“ zu sehen, auf der tatsächlichen fehlt sie.",
+        alt: "Derselbe Test nur mit den geänderten Pixeln. Die Form der fehlenden Schaltfläche „Buy now“ ist rot hervorgehoben.",
+        clipNote: "Das Video ist beschleunigt.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Nur für Macs mit Apple-Chip. Benötigt Xcode 26 mit der Metal-Toolchain, Zig 0.17.0, gettext, Node.js 22.18 oder neuer, 3 GB freien Speicher und ein angemeldetes Claude Code oder Codex.",
@@ -429,7 +455,7 @@ const deDE = {
         intro:
           "Der Chat bleibt neben deinem Code, und die Sitzungen deiner Agenten findest du in einem eigenen Fenster. Das Aussehen ist für dunkle Themes gemacht. Bei hellen Themes und Themes mit hohem Kontrast siehst du das Standardaussehen von VS Code.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Bekanntes Problem: Ein laufender Chat im Fenster „Agents“ zeigt die Schaltflächen für Berechtigungen und Agentenmodus nur, wenn das Aussehen des Mods ausgeschaltet ist. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast. Zum Aktualisieren beendest du My Code, führst npx an-mod@latest remove vscode-agent-workbench --repo vscode aus und danach noch einmal den Installationsbefehl.",
         task: "Fragen zum Code stellen, den du gerade liest",
         workflow:
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
@@ -686,6 +712,7 @@ const deDE = {
       "cadcraft-group-circles": "Kreise gruppieren",
       "filmcraft-copy-chapters": "Kapitel kopieren",
       "filmcraft-zoom-clicks": "Klicks heranzoomen",
+      "zed-test-screenshot": "Screenshot unter dem Test",
       "ghostty-tag-agent": "Agenten ansprechen",
       "soundcraft-select-alternates": "Jede n-te Note auswählen",
       "soundcraft-strum-chords": "Akkorde anschlagen",
@@ -814,6 +841,8 @@ const deDE = {
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
+      "zed-test-screenshot":
+        "Sieh den fehlgeschlagenen Screenshot direkt unter dem Playwright-Test und vergleiche ihn durch Ziehen.",
       "ghostty-tag-agent":
         "Frag @claude oder @codex nach einem Fehler im Terminal und lass den vorgeschlagenen Befehl bei Bedarf ändern.",
       "soundcraft-select-alternates":
@@ -1131,6 +1160,9 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    terminalInstall: "Über das Terminal installieren",
+    getPaused:
+      "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1188,7 +1220,7 @@ const deDE = {
     utilities: "Browser und Hilfsprogramme",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
-    title: "Passe Open-Source-Apps mit deinem KI-Agenten an.",
+    title: "Apps, die sich jedem Menschen anpassen.",
     tagline:
       "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
@@ -1420,6 +1452,25 @@ const deDE = {
   feedback: {
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
+    title: "Was Nutzer über {{name}}",
+    quotes: "In ihren Worten",
+    from: "Von {{sources}}",
+    sourcesMethod: "Methodik und Quellen",
+    evidence: "Berichte lesen",
+    love: "Nutzer lieben",
+    miss: "Nutzer vermissen",
+    barPositive: "positiv",
+    barMixed: "gemischt",
+    barNegative: "negativ",
+    countedOne:
+      "Wir haben den Bericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+    countedMany:
+      "Wir haben die Berichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+    reportsCount: "{{total}} Berichte",
+    reportsCountOne: "{{total}} Bericht",
+    noReports:
+      "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
+    fewReports: "Eine Benotung braucht {{reportsNeeded}} Berichte.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",
@@ -1915,7 +1966,7 @@ const deDE = {
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
-      tagline: "Deine Apps sollten sich dir anpassen.",
+      tagline: "Apps, die sich jedem Menschen anpassen.",
       framework: "Framework",
       resources: "Ressourcen",
       community: "Community",
@@ -4284,9 +4335,16 @@ const deDE = {
     formsIntegrations: "Cross-App-Nutzung",
     docsComponents: "Docs Components",
     formsDevelopers: "Entwicklerhandbuch",
+    onThisPage: "Auf dieser Seite",
+    apps: "Apps",
+    sections: "Abschnitte",
+    sourcesAndGrading: "Quellen und Bewertung",
+    license: "Lizenz",
+    credits: "Credits",
+    relatedLinks: "Verwandte Links",
   },
   desktopHome: {
-    title: "Deine Apps sollten sich dir {{word}}.",
+    title: "Apps, die sich jedem Menschen {{word}}.",
     word: "anpassen",
     intro:
       "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
@@ -4334,6 +4392,86 @@ const deDE = {
     endBody: "Weil keine zwei Menschen eine App gleich nutzen.",
     source: "Agent-Native Desktop ist {{link}}.",
     sourceLink: "kostenlos und Open Source",
+  },
+  grades: {
+    app: "App",
+    tableLabel: "Bewertungen je App",
+    about: "Zu diesen Bewertungen",
+    notGraded: "Nicht bewertet",
+    howWeGrade: "Wie wir bewerten",
+    price: "Preis",
+    customization: "Anpassung",
+    levelFullSource: "Voller Quellcode",
+    levelExtensions: "Erweiterungen",
+    levelSettings: "Einstellungen",
+    notYetGraded: "Noch nicht bewertet",
+    noLongerAvailable: "Nicht mehr verfügbar",
+    doesNotApply: "Entfällt",
+    setsTheStandard: "Setzt den Standard",
+    borderline: "Grenzfall",
+    roundOmitted: "mit einer ausgelassenen Runde",
+    rangeTo: "bis",
+  },
+  col: {
+    overall: "Gesamt",
+    features: "Funktionen",
+    compatibility: "Kompatibilität",
+    performance: "Leistung",
+    userFeedback: "Nutzer-Feedback",
+    development: "Entwicklung",
+  },
+  status: {
+    notTested: "Nicht getestet",
+    notGraded: "Nicht bewertet",
+    cantTestYet: "Noch nicht testbar",
+    tooFewReports: "Zu wenige Berichte",
+    new: "Neu",
+    noDatedReleases: "Keine datierten Releases",
+    couldntCheck: "Nicht prüfbar",
+    doesNotApply: "Entfällt",
+    noLongerAvailable: "Nicht mehr verfügbar",
+  },
+  section: {
+    interface: "Die Apps",
+    matrix: "Funktionen",
+    fileCompatibility: "Kompatibilität",
+    extensionCatalog: "Kompatibilität",
+    performance: "Leistung",
+    prices: "Preis",
+    reports: "Nutzer-Feedback",
+    development: "Entwicklung",
+    customization: "Anpassung",
+    editorMods: "Mods",
+    mods: "Mods",
+    recommendation: "Würden wir wechseln?",
+    questions: "FAQs",
+    scoring: "Wie wir bewerten",
+  },
+  prices: {
+    heading: "Was kostet es?",
+  },
+  features: {
+    showAllFeatures: "Alle {{count}} Funktionen anzeigen",
+    showAllTasks: "Alle {{count}} Aufgaben anzeigen",
+    heading: "Funktionsvergleich",
+    feature: "Funktion",
+    supported: "Unterstützt",
+    partial: "Teilweise",
+    unavailable: "Nicht verfügbar",
+    unverified: "Nicht geprüft",
+    withMod: "Mit Mod",
+    showSummary: "Zusammenfassung zeigen",
+    seeFullReport: "Vollständigen Bericht ansehen",
+    permalink: "Link zu dieser Funktion",
+    scroll: "Wische über die Tabelle, um alle Apps zu sehen.",
+    method: "So prüfen wir Funktionen",
+    diagramTests: "Tests der Diagrammbibliothek",
+    handsOn: "Selbst getestet",
+    source: "Quelle",
+    mod: "Mod",
+    additionalHeading: "Weitere Funktionen",
+    showFirstFeatures: "Erste {{limit}} Funktionen anzeigen",
+    showFirstTasks: "Erste {{limit}} Aufgaben anzeigen",
   },
 } satisfies typeof enUS;
 

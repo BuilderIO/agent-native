@@ -6,7 +6,7 @@ export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
-    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
+    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. In version 1.6.3, 19 of the 20 layouts we tried in InDesign’s exchange format arrived with mistakes or empty. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -16,8 +16,6 @@ export const indesignAlternatives: AlternativesGuide = {
         width: 2804,
         height: 2156,
         alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
-        caption:
-          "The center square is selected in InDesign. Its settings are on the right.",
       },
     ],
     review: {
@@ -96,8 +94,16 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption:
-            "The arrows show how a story runs from frame to frame in Scribus. This is version 1.6.3, not the newest.",
+          caption: "This is Scribus 1.6.3, not the newest version.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/indesign/export-scribus.webp",
+          alt: "Scribus’s Save as PDF window beside the newsletter, with crop marks, registration marks, color bars and page information switched on",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
@@ -107,21 +113,21 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We’ve only made the newsletter in the picture with it. The rest comes from its makers’ manual and feature list.**",
+          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We made the newsletter in the pictures with it and opened 20 InDesign layouts. The rest comes from its makers’ manual and feature list.**",
         good: [
           "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
           "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
           "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
         ],
         bad: [
-          "**It can’t open your .indd files.** Export IDML from InDesign first. Its makers call their IDML import basic, so check every page.",
+          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 20 IDML layouts in Scribus 1.6.3 with their fonts installed, and only a one-page book cover came in without mistakes. Fifteen showed text in the wrong font, four had shapes turned red, and one was empty.",
           "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
         ],
         questions: [
           {
             q: "Can Scribus open my InDesign files?",
-            a: "Not .indd files. In InDesign, export the layout as IDML, open that in Scribus, and compare it with a PDF from InDesign before you change anything.",
+            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: only one of the 20 layouts we tried in version 1.6.3 came in without mistakes. Compare every page with a PDF from InDesign before you change anything.",
             sources: [
               [
                 "Scribus’s manual on InDesign files",
@@ -178,8 +184,7 @@ export const indesignAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
-          caption:
-            "Drag the sun up from behind the mountain in DesignCraft 0.22.0 on the web.",
+          caption: "This is DesignCraft 0.22.0 on the web.",
         }),
       ],
       review: {

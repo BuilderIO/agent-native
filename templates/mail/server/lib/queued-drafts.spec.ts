@@ -110,6 +110,7 @@ vi.mock("../db/index.js", () => ({
       sendClaimId: "queuedEmailDrafts.sendClaimId",
       sendClaimedAt: "queuedEmailDrafts.sendClaimedAt",
       status: "queuedEmailDrafts.status",
+      updatedAt: "queuedEmailDrafts.updatedAt",
     },
   },
 }));
@@ -121,7 +122,7 @@ updateSet.mockImplementation((values: Record<string, unknown>) => ({
         dbState.draft.sendClaimId = values.sendClaimId as string;
         dbState.draft.sendClaimedAt = values.sendClaimedAt as number;
         dbState.draft.updatedAt = values.updatedAt as number;
-        return [{ sendClaimId: dbState.draft.sendClaimId }];
+        return [{ ...dbState.draft }];
       }
       return [];
     }),
@@ -154,6 +155,21 @@ describe("queued draft send claims", () => {
       expect.objectContaining({ status: "sending" }),
     );
     expect(dbState.draft.status).toBe("queued");
+  });
+
+  it("claims only the version that was approved", async () => {
+    const { claimQueuedDraftForSending } = await import("./queued-drafts.js");
+    updateReturning.mockResolvedValueOnce([]);
+    updateWhere.mockReturnValueOnce({ returning: updateReturning });
+
+    await expect(claimQueuedDraftForSending("qd_1", 100)).resolves.toEqual({
+      claimed: false,
+      reason: "changed",
+    });
+    expect(updateWhere.mock.calls[0]?.flat()).toContainEqual({
+      column: "queuedEmailDrafts.updatedAt",
+      value: 100,
+    });
   });
 
   it("reports an active claim as already sending", async () => {

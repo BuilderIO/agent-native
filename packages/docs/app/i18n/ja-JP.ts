@@ -152,6 +152,10 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    macApp:
+      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
+    ownBuild:
+      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -176,6 +180,18 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB の書き出しファイルを読み込む前に確認する",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing を選び、プランの JSON ファイルを指定します。記録された残高と取引の合計が違う口座は、Different と表示されて先頭に並びます。合計には未来の日付の取引も含まれるため、書き出した日が原因で差が出ることもあります。前の画面に戻ってファイルを選び直すまで、何も読み込まれません。",
+        alt: "Check balances の画面に3つの口座が並び、Everyday Card は Different、ほかの2つは Matches と表示されています。",
+      },
+      "actual-budget-find-repeats": {
+        task: "二重に入力したかもしれない支払いを探す",
+        workflow:
+          "口座を開いて検索とフィルターを解除し、口座のメニューから Find possible duplicates を選びます。支払先、日付、金額が同じ支払いや入金が上下に並びます。同じ内容の取引が両方とも正しい場合もあるので、削除する前にメモを確認します。編集した後は、もう一度実行します。",
+        alt: "Everyday Card で、映画館、ガソリンスタンド、食料品店への同じ支払いが3組表示されています。",
+      },
       "figcraft-swatch-pinning": {
         task: "ブランドカラーをワンクリックで使えるようにする",
         workflow:
@@ -360,6 +376,17 @@ const jaJP = {
         alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Appleシリコン搭載Mac専用です。AppleのCommand Line Tools、Rust、CMake、Node.js 22.18以降と、16 GBの空き容量が必要です。初回のインストールには20分ほどかかることがあります。サインイン情報とAIキーは暗号化されずに保存されます。Zedのソースコードからビルドしたもので、Zedとは提携していません。",
+        task: "スクリーンショットテストが見つけた変化を見る",
+        workflow:
+          "Playwright と保存済みの基準スクリーンショットがあるプロジェクトで、テストの横の三角をクリックします。ページが変わっていると、失敗した行の下に画像が表示されます。ドラッグして比較するか、変わったピクセルだけを表示します。ページを直してテストをもう一度実行すると、画像は消えます。",
+        beforeAlt:
+          "Zed のテストファイルで、失敗した行の下に照明ショップの画像が表示されています。期待される側には Buy now ボタンがあり、実際の側にはありません。",
+        alt: "同じテストで、変わったピクセルだけを表示しています。消えた Buy now ボタンの形が赤く目立ちます。",
+        clipNote: "動画は早送りしています。",
+      },
       "ghostty-tag-agent": {
         requires:
           "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
@@ -418,7 +445,7 @@ const jaJP = {
         intro:
           "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。既知の問題：Agentsウィンドウで進行中のチャットに権限とエージェントモードのボタンが表示されるのは、このModの表示をオフにしているときだけです。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。更新するには、My Codeを終了して npx an-mod@latest remove vscode-agent-workbench --repo vscode を実行し、その後もう一度インストールコマンドを実行してください。",
         task: "読んでいるコードについて質問する",
         workflow:
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
@@ -675,6 +702,7 @@ const jaJP = {
       "cadcraft-group-circles": "円をグループ化",
       "filmcraft-copy-chapters": "チャプターをコピー",
       "filmcraft-zoom-clicks": "クリックを拡大",
+      "zed-test-screenshot": "テストの下にスクリーンショット",
       "ghostty-tag-agent": "エージェントを呼び出す",
       "soundcraft-select-alternates": "1つおきに選択",
       "soundcraft-strum-chords": "コードをストラム",
@@ -801,6 +829,8 @@ const jaJP = {
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "zed-test-screenshot":
+        "失敗したスクリーンショットを Playwright テストのすぐ下に表示し、ドラッグして比較できます。",
       "ghostty-tag-agent":
         "ターミナルのエラーを @claude や @codex に質問し、提案されたコマンドの変更も頼めます。",
       "soundcraft-select-alternates":
@@ -1107,6 +1137,9 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    terminalInstall: "ターミナルからインストール",
+    getPaused:
+      "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1163,7 +1196,7 @@ const jaJP = {
     utilities: "ブラウザとユーティリティ",
     develop: "開発ツール",
     modsShelf: "無料のMod",
-    title: "AI エージェントでオープンソースアプリをカスタマイズ。",
+    title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
       "自分仕様にできる、無料のオープンソースアプリ。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
@@ -1386,6 +1419,25 @@ const jaJP = {
   feedback: {
     label: "フィードバック",
     placeholder: "このドキュメントをより良くする方法を教えてください。",
+    barPositive: "肯定的",
+    barMixed: "混合",
+    barNegative: "否定的",
+    title: "{{name}}について人々が語ること",
+    quotes: "本人の言葉で",
+    from: "出典: {{sources}}",
+    sourcesMethod: "方法と出典",
+    evidence: "レポートを読む",
+    love: "ユーザーが評価する点",
+    miss: "ユーザーが惜しむ点",
+    countedOne:
+      "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    countedMany:
+      "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    reportsCount: "{{total}} 件のレポート",
+    reportsCountOne: "{{total}} 件のレポート",
+    noReports:
+      "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
+    fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",
@@ -1880,7 +1932,7 @@ const jaJP = {
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "アプリは、あなたに合わせるべきだ。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
       resources: "リソース",
       community: "コミュニティ",
@@ -4222,10 +4274,17 @@ const jaJP = {
     formsIntegrations: "クロスアプリ利用",
     docsComponents: "Docs Components",
     formsDevelopers: "開発者ガイド",
+    onThisPage: "このページの内容",
+    apps: "アプリ",
+    sections: "セクション",
+    sourcesAndGrading: "出典と評価方法",
+    license: "ライセンス",
+    credits: "クレジット",
+    relatedLinks: "関連リンク",
   },
   desktopHome: {
-    title: "アプリは、あなたに{{word}}べきだ。",
-    word: "合わせる",
+    title: "一人ひとりに{{word}}アプリ。",
+    word: "合わせて変わる",
     intro:
       "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",
@@ -4273,6 +4332,86 @@ const jaJP = {
     endBody: "アプリの使い方は、人それぞれだから。",
     source: "Agent-Native Desktop は{{link}}です。",
     sourceLink: "無料のオープンソース",
+  },
+  grades: {
+    app: "アプリ",
+    tableLabel: "アプリごとのグレード",
+    about: "これらのグレードについて",
+    notGraded: "未評価",
+    howWeGrade: "評価方法",
+    price: "料金",
+    customization: "カスタマイズ",
+    levelFullSource: "フルソース",
+    levelExtensions: "拡張機能",
+    levelSettings: "設定",
+    notYetGraded: "まだ評価されていません",
+    noLongerAvailable: "提供終了",
+    doesNotApply: "該当なし",
+    setsTheStandard: "基準となります",
+    borderline: "境界上",
+    roundOmitted: "1ラウンドを除く",
+    rangeTo: "〜",
+  },
+  col: {
+    overall: "総合",
+    features: "機能",
+    compatibility: "互換性",
+    performance: "パフォーマンス",
+    userFeedback: "ユーザーからの評価",
+    development: "開発",
+  },
+  status: {
+    notTested: "未テスト",
+    notGraded: "未評価",
+    cantTestYet: "まだテストできません",
+    tooFewReports: "レポート数が不足",
+    new: "新規",
+    noDatedReleases: "日付付きリリースなし",
+    couldntCheck: "確認できませんでした",
+    doesNotApply: "該当なし",
+    noLongerAvailable: "提供終了",
+  },
+  section: {
+    interface: "アプリ",
+    matrix: "機能",
+    fileCompatibility: "互換性",
+    extensionCatalog: "互換性",
+    performance: "パフォーマンス",
+    prices: "料金",
+    reports: "ユーザーからの評価",
+    development: "開発",
+    customization: "カスタマイズ",
+    editorMods: "Mod",
+    mods: "Mod",
+    recommendation: "乗り換えるか？",
+    questions: "よくある質問",
+    scoring: "評価方法",
+  },
+  prices: {
+    heading: "料金はいくらですか？",
+  },
+  features: {
+    showAllFeatures: "{{count}} 件の機能をすべて表示",
+    showAllTasks: "{{count}} 件のタスクをすべて表示",
+    heading: "機能比較",
+    feature: "機能",
+    supported: "対応済み",
+    partial: "部分対応",
+    unavailable: "非対応",
+    unverified: "未検証",
+    withMod: "Mod 付き",
+    showSummary: "概要を表示",
+    seeFullReport: "全レポートを表示",
+    permalink: "この機能へのリンク",
+    scroll: "すべてのアプリを表示するには表を横にスワイプしてください。",
+    method: "機能の検証方法",
+    diagramTests: "図表ライブラリのテスト",
+    handsOn: "実機確認済み",
+    source: "出典",
+    mod: "Mod",
+    additionalHeading: "追加機能",
+    showFirstFeatures: "最初の {{limit}} 件の機能を表示",
+    showFirstTasks: "最初の {{limit}} 件のタスクを表示",
   },
 } satisfies PluralLocaleMessages;
 

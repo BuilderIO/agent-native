@@ -3,7 +3,7 @@
 Moving code between files shows up as one big red block and one big green block. Press **⌥F7** and watch the block travel from its old place to its new one. Then the lines that didn't change fold away, and only the real edits stay.
 
 ![The same class in its old and new file, side by side](assets/preview-1.webp)
-![The moved lines folded into one row, with the edits still showing](assets/preview-2.webp)
+![The moved lines folded into one row above the other edits](assets/preview-2.webp)
 
 ## Install on macOS
 

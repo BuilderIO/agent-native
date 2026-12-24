@@ -33,11 +33,11 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
-      /** How many repeated actions each time adds up. One unless it says eight. */
-      actions?: 1 | 8;
+      /** How many repeated actions each time adds up. One unless the job repeats. */
+      actions?: 1 | 4 | 7 | 8 | 20;
     }[];
   }[];
-  images: { app?: string; src: string; caption: string }[];
+  images: { app?: string; src: string; alt: string; caption?: string }[];
 };
 export type Feedback = {
   name: string;
@@ -46,10 +46,7 @@ export type Feedback = {
     label: string;
     counts: [number, number, number];
     reviewYears?: string;
-    graded?: boolean;
-    /** Collected and labeled again under the final grade rule. */
-    rechecked?: boolean;
-    /** Passed the last check too, so a page can show its count without a grade. */
+    /** Passed the last check, so a page can show its count without a grade. */
     finalCheck?: boolean;
   }[];
   bugReports?: Record<string, number>;
@@ -61,7 +58,7 @@ export type Feedback = {
 };
 export type Fieldwork = {
   grid?: FeatureGrid;
-  trial?: Trial;
+  trial?: Trial | undefined;
   additionalTrials?: Trial[];
   feedback?: Feedback[];
 };

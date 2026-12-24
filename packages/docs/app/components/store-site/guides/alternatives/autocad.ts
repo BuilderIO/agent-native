@@ -14,8 +14,6 @@ export const autocadAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
         alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
-        caption:
-          "AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
         source:
           "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
         width: 1186,
@@ -100,7 +98,7 @@ export const autocadAlternatives: AlternativesGuide = {
           height: 900,
           alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
           caption:
-            "We drew this plate with two vents for CADCraft 0.21.0 on the web. Select a circle to see its center and radius in Properties.",
+            "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
         },
       ],
       review: {
@@ -188,14 +186,22 @@ export const autocadAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/librecad-review/house.webp",
           alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
-          caption:
-            "The original DXF in LibreCAD. Zoom in on the room names to check how close they sit to walls and fixtures.",
           credit: {
             text: "Drawing © 2026 floorplan-suite contributors, MIT license",
             href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
             license:
               "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
           },
+        },
+        {
+          src: "/store-preview/guides/librecad-review/library.webp",
+          alt: "The Library Browser in LibreCAD beside a plan with three round planting symbols down the right margin",
+          caption: "Drawing by us, CC0.",
+        },
+        {
+          src: "/store-preview/guides/librecad-review/sheet.webp",
+          alt: "LibreCAD’s monochrome preview shows the furnished River House plan on one sheet",
+          caption: "Drawing by us, CC0.",
         },
       ],
       review: {
@@ -278,8 +284,24 @@ export const autocadAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
           alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-          caption:
-            "QCAD puts the layer list above the properties of the selected line.",
+          credit: {
+            text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
+            href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/qcad-review/02-keyboard.webp",
+          alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
+          credit: {
+            text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
+            href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
+            license: "https://creativecommons.org/licenses/by-sa/4.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/qcad-review/05-sheet.webp",
+          alt: "QCAD shows the Garden House plan in black on an A3 sheet marked 1:50",
           credit: {
             text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
             href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
@@ -359,7 +381,7 @@ export const autocadAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
-    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. CADCraft’s web edition opened 18 of our 20 test drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.\n\nThe Agent-Native version of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in QCAD and AutoCAD, but each copy had gained an empty page tab and unused line types, which are spare line styles stored in the file. None passed in LibreCAD either. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right there too, but every copy LibreCAD saved had gained unused line types. It also changed the units in three of those 12 and lost page tabs in four copies, so check both.",
+    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. CADCraft’s web edition opened 18 of our 20 test drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.\n\nThe Agent-Native version of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in QCAD and AutoCAD. QCAD had added an empty page tab to 14 copies, and unused line types, which are spare line styles stored in the file, to 17 of the 18 it saved. None passed in LibreCAD either. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right there too, but every copy LibreCAD saved had gained unused line types. It also changed the units in three of those 12 and lost page tabs in four copies, so check both.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",

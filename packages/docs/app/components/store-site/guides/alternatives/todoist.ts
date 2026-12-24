@@ -19,7 +19,7 @@ export const todoistAlternatives: AlternativesGuide = {
         "**You can say your list out loud.** Todoist’s Ramble mode listens while you talk and splits what you say into separate tasks. The free plan includes ten sessions a month, shared with Todoist’s other capture tool.",
       ],
       bad: [
-        "**You can run out of projects quickly.** The free plan stops at five of your own, and a project inside another project counts too.",
+        "**You can run out of projects quickly.** The free plan stops at five personal projects and five team projects, and a project inside another project counts too.",
         "**You can’t hide a task until it’s time to start.** Todoist has no start dates. Its own advice is to add a second “start” task with an earlier date, which gets old if you plan months ahead.",
         "**Big projects hit a ceiling that paying won’t lift.** On every plan, a project holds 300 open tasks and 20 sections. After that you have to split it up.",
       ],
@@ -79,7 +79,23 @@ export const todoistAlternatives: AlternativesGuide = {
     "super-productivity": {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/super-productivity.webp",
+          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
+          caption:
+            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/apps/super-productivity-2.webp",
+          alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
+          caption: "These tasks are made up, too.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
@@ -152,22 +168,18 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
-          caption: "Vikunja, the exhibition tasks on a board.",
         },
         {
           src: "/store-preview/guides/todoist/list-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as a list",
-          caption: "Vikunja, the same tasks as a list.",
         },
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-          caption: "Vikunja, the same tasks on a timeline.",
         },
         {
           src: "/store-preview/guides/todoist/table-vikunja.webp",
           alt: "Vikunja with the exhibition tasks in a table",
-          caption: "Vikunja, the same tasks in a table.",
         },
       ],
       review: {

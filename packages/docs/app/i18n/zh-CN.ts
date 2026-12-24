@@ -122,6 +122,8 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
+    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -141,6 +143,18 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "导入前检查 YNAB 导出文件",
+        workflow:
+          "选择 Import my budget → nYNAB → Check balances without importing，然后选中预算计划的 JSON 导出文件。记录余额与交易总额不一致的账户会排在最前面，并标为 Different。总额包含未来日期的交易，因此差异可能与导出日期有关。返回并重新选择文件之前，不会导入任何内容。",
+        alt: "Check balances 窗口列出三个账户，Everyday Card 标为 Different，另外两个标为 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重复录入的付款",
+        workflow:
+          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
+        alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
@@ -325,6 +339,17 @@ const zhCN = {
         alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
+      "zed-test-screenshot": {
+        requires:
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。登录信息和 AI 密钥以未加密形式保存。基于 Zed 源代码构建，与 Zed 无关联。",
+        task: "查看截图测试发现了什么",
+        workflow:
+          "在装有 Playwright 并保存了参考截图的项目中，点击测试旁的三角形。如果页面有变化，图片会出现在失败的那一行下方。拖动即可对比，也可以只显示有变化的像素。修好页面后重新运行测试，图片就会消失。",
+        beforeAlt:
+          "Zed 中的测试文件，失败的那一行下方显示一家灯具店的图片。预期一侧有 Buy now 按钮，实际一侧没有。",
+        alt: "同一个测试，只显示有变化的像素。缺失的 Buy now 按钮以红色轮廓突出显示。",
+        clipNote: "视频已加速播放。",
+      },
       "ghostty-tag-agent": {
         requires:
           "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26（含 Metal 工具链）、Zig 0.17.0、gettext、Node.js 22.18 或更高版本、3 GB 可用空间，以及已登录的 Claude Code 或 Codex。",
@@ -380,7 +405,7 @@ const zhCN = {
         intro:
           "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
         requires:
-          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。已知问题：在 Agents 窗口中，只有关闭此模组的外观后，正在进行的聊天才会显示权限和智能体模式按钮。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。",
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。要更新，请退出 My Code，运行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然后再次运行安装命令。",
         task: "就正在阅读的代码提问",
         workflow:
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
@@ -628,6 +653,7 @@ const zhCN = {
       "cadcraft-group-circles": "分组圆形",
       "filmcraft-copy-chapters": "复制章节",
       "filmcraft-zoom-clicks": "点击缩放",
+      "zed-test-screenshot": "测试下方的截图",
       "ghostty-tag-agent": "提及智能体",
       "soundcraft-select-alternates": "隔一个音符选择一次",
       "soundcraft-strum-chords": "和弦扫弦",
@@ -738,6 +764,8 @@ const zhCN = {
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
+      "zed-test-screenshot":
+        "在 Playwright 测试下方直接查看未通过的截图，拖动即可对比。",
       "ghostty-tag-agent":
         "向 @claude 或 @codex 询问终端报错，还可以继续要求修改建议的命令。",
       "soundcraft-select-alternates":
@@ -994,6 +1022,8 @@ const zhCN = {
       },
     },
     freeAlternative: "{{product}} 的免费开源替代方案",
+    terminalInstall: "从终端安装",
+    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1049,7 +1079,7 @@ const zhCN = {
     utilities: "浏览器和实用工具",
     develop: "开发工具",
     modsShelf: "免费模组",
-    title: "用你的 AI 智能体定制开源应用。",
+    title: "适应每个人的应用。",
     tagline:
       "免费开源应用，打造成你自己的样子。告诉你的 AI 智能体要改什么，或安装社区模组。可用你现有的 Claude 或 ChatGPT 套餐。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
@@ -1257,6 +1287,23 @@ const zhCN = {
   feedback: {
     label: "反馈",
     placeholder: "告诉我们怎样能让这些文档更好。",
+    love: "用户喜欢",
+    miss: "用户希望有",
+    title: "用户对 {{name}} 的评价",
+    quotes: "用户原话",
+    from: "来源： {{sources}}",
+    sourcesMethod: "方法与来源",
+    evidence: "查看报告",
+    barPositive: "正面",
+    barMixed: "中立",
+    barNegative: "负面",
+    countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    countedMany:
+      "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    reportsCount: "{{total}} 条反馈",
+    reportsCountOne: "{{total}} 条反馈",
+    noReports: "在我们查看的公开论坛中，没有找到可以计入的用户反馈。",
+    fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",
@@ -1741,7 +1788,7 @@ const zhCN = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
-      tagline: "你的应用应当适应你。",
+      tagline: "适应每个人的应用。",
       framework: "框架",
       resources: "资源",
       community: "社区",
@@ -4003,9 +4050,16 @@ const zhCN = {
     formsIntegrations: "跨应用使用",
     docsComponents: "Docs Components",
     formsDevelopers: "开发者指南",
+    onThisPage: "本页内容",
+    apps: "应用",
+    sections: "章节",
+    sourcesAndGrading: "来源与评分依据",
+    license: "许可证",
+    credits: "致谢",
+    relatedLinks: "相关链接",
   },
   desktopHome: {
-    title: "你的应用应当{{word}}你。",
+    title: "{{word}}每个人的应用。",
     word: "适应",
     intro: "安装免费的开源应用，再用你自己的 AI 智能体或社区模组修改它们。",
     explore: "探索应用",
@@ -4048,6 +4102,86 @@ const zhCN = {
     endBody: "因为没有两个人用应用的方式完全相同。",
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免费且开源",
+  },
+  grades: {
+    app: "应用",
+    tableLabel: "各应用评分",
+    about: "关于这些评分",
+    notGraded: "未评分",
+    howWeGrade: "我们如何评分",
+    price: "价格",
+    customization: "自定义",
+    levelFullSource: "完整源代码",
+    levelExtensions: "扩展",
+    levelSettings: "设置",
+    notYetGraded: "尚未评分",
+    noLongerAvailable: "不再提供",
+    doesNotApply: "不适用",
+    setsTheStandard: "树立标准",
+    borderline: "处于临界",
+    roundOmitted: "省略一轮计时",
+    rangeTo: "至",
+  },
+  col: {
+    overall: "总体",
+    features: "功能",
+    compatibility: "兼容性",
+    performance: "性能",
+    userFeedback: "用户反馈",
+    development: "开发",
+  },
+  status: {
+    notTested: "未测试",
+    notGraded: "未评分",
+    cantTestYet: "尚无法测试",
+    tooFewReports: "报告太少",
+    new: "新应用",
+    noDatedReleases: "无带日期的发布记录",
+    couldntCheck: "无法核查",
+    doesNotApply: "不适用",
+    noLongerAvailable: "不再提供",
+  },
+  section: {
+    interface: "各应用",
+    editorMods: "模组",
+    mods: "模组",
+    recommendation: "我们会切换吗？",
+    questions: "常见问题",
+    matrix: "功能",
+    fileCompatibility: "兼容性",
+    extensionCatalog: "兼容性",
+    performance: "性能",
+    prices: "价格",
+    reports: "用户反馈",
+    development: "开发",
+    customization: "自定义",
+    scoring: "我们如何评分",
+  },
+  prices: {
+    heading: "价格如何？",
+  },
+  features: {
+    showAllFeatures: "显示全部 {{count}} 个功能",
+    showAllTasks: "显示全部 {{count}} 项任务",
+    heading: "功能对比",
+    feature: "功能",
+    supported: "支持",
+    partial: "部分支持",
+    unavailable: "不支持",
+    unverified: "未验证",
+    withMod: "可用模组实现",
+    showSummary: "显示摘要",
+    seeFullReport: "查看完整报告",
+    permalink: "链接到此功能",
+    scroll: "左右滑动表格查看所有应用。",
+    method: "我们如何核实功能支持情况",
+    diagramTests: "图表库测试",
+    handsOn: "实际试用",
+    source: "来源",
+    mod: "模组",
+    additionalHeading: "额外功能",
+    showFirstFeatures: "显示前 {{limit}} 个功能",
+    showFirstTasks: "显示前 {{limit}} 个任务",
   },
 } satisfies PluralLocaleMessages;
 

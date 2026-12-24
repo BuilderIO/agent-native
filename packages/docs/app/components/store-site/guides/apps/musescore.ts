@@ -23,8 +23,6 @@ export const musescore: AppGuide = {
     {
       src: "/store-preview/guides/musescore/score-musescore.webp",
       alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio",
-      caption:
-        "Beethoven’s Grosse Fuge in MuseScore Studio. Note values run along the top, and the palettes of symbols are on the left.",
     },
     {
       src: "/store-preview/guides/musescore/page-turns-musescore.webp",

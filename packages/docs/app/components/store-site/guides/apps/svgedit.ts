@@ -22,8 +22,6 @@ export const svgedit: AppGuide = {
     {
       src: "/store-preview/apps/svgedit.webp",
       alt: "A poster of a sailboat at sunset in SVG-Edit",
-      caption:
-        "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
       width: 2560,
       height: 1600,
       credit: {
@@ -89,7 +87,7 @@ export const svgedit: AppGuide = {
   takeaway:
     "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print.",
   feedback:
-    "Opinions of SVG-Edit run from 2010 to 2024, and most are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
+    "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
   method: [
     [
       "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.",

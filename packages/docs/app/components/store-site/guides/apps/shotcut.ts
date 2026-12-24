@@ -24,7 +24,6 @@ export const shotcut: AppGuide = {
     {
       src: "/store-preview/guides/capcut/color-shotcut.webp",
       alt: "Shotcut with its color tools beside a frozen waterfall",
-      caption: "Shotcut. Color controls and scopes beside the shot.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -43,7 +42,7 @@ export const shotcut: AppGuide = {
       "**It helps you balance the sound.** Two tools added in late 2026 do some of the work, according to Shotcut’s makers. One lowers the music when the tracks above it get loud, such as when someone speaks. The other suggests levels for each track, and you choose which suggestions to accept.",
     ],
     bad: [
-      "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. That’s why Shotcut gets a D overall. Finish the work you’ve started in Premiere before you move.",
+      "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. Finish the work you’ve started in Premiere before you move.",
       "**Some editors report crashes.** One reviewer reported frequent freezes and crashes. Another described a stable edit at 1080p and 60 frames per second. Save often.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for. One reviewer suggested looking up a tutorial for the task at hand. Ready-made titles are thin too. In 2024, before Shotcut added its small library, someone who came from Final Cut Pro was making theirs elsewhere.",
     ],

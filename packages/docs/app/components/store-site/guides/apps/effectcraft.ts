@@ -14,6 +14,7 @@ export const effectcraft: AppGuide = {
     "A free, open-source After Effects alternative for Mac, Windows, Linux and the browser",
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
+  opensWithClip: true,
   slides: [],
   headline: "Can EffectCraft replace After Effects?",
   body: "**Yes, for titles and layered graphics.** EffectCraft’s guide describes a familiar way to animate them. Put each title on a layer, set keyframes and adjust the timing in the Graph Editor.",
@@ -107,7 +108,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "How do I spot gaps in a composition?",
-      "**Add the Find gaps mod to EffectCraft.** It jumps to every frame with no visible layer, which beats scrubbing for a flash of black. A second mod, Find busy frames, shows where too many layers overlap.",
+      "**Add the Find gaps mod to EffectCraft.** It jumps to the frames in your work area where no layer is switched on, which beats scrubbing for a flash of black. It doesn’t look at the picture itself, so it can miss a layer that’s black or fully transparent. A second mod, Find busy frames, shows where too many layers overlap.",
       "Mods for EffectCraft",
       "https://www.agent-native.com/apps/store/effectcraft/",
     ],

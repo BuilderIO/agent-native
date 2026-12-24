@@ -51,7 +51,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
       alt: "FilmCraft with its color tools beside a frozen waterfall",
-      caption: "FilmCraft for Mac. Scopes beside the waterfall shot.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -63,7 +63,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
       alt: "FilmCraft with captions on a scene from Tears of Steel",
-      caption: "FilmCraft for Mac. The film’s own subtitles on the timeline.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
         href: "https://mango.blender.org/",
@@ -75,7 +75,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
       alt: "FilmCraft with its audio mixer open",
-      caption: "FilmCraft for Mac. The mixer and the sound on the timeline.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -102,7 +102,7 @@ export const filmcraft: AppGuide = {
   headline: "What will feel familiar from Premiere Pro?",
   body: "**The project bin, source monitor and program monitor are where a Premiere editor would look for them.** Switch to Color and the scopes sit beside the shot. For a phone video, the Vertical workspace gives the tall picture more room.",
   result:
-    "In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones.",
+    "In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones. FilmCraft’s web edition stopped twice in our tests while we worked with 4K video: once while we jumped along the timeline, and once at the very end of an export, which left no file. Other tries with the same settings worked. That was version 0.21.1.",
   snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:

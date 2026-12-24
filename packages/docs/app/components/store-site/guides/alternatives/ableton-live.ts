@@ -11,14 +11,14 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
     unique:
       "Ableton Live lets you write, perform and record in the same place. **Play with the grid until something clicks, then record the performance straight into a finished arrangement.**",
-    good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you buy it once instead of renting it**. You can use VST plug-ins too.",
+    good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you can buy it once instead of renting it**. You can use VST plug-ins too.",
     bad: "**Live Intro stops at 16 tracks.** Count the drums, backing vocals and other parts you want to mix separately before you buy it.",
     slides: [
       {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         source: "https://www.ableton.com/en/press/",
       },
     ],
@@ -157,14 +157,11 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/ableton-live/helio-main.webp",
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-          caption:
-            "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+          caption: "This short tune comes with Helio.",
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",
           alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
-          caption:
-            "Helio’s Versions page, with the changed tracks on the left and the start of the project on the right.",
         },
       ],
       review: {

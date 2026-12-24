@@ -148,7 +148,7 @@ export const photocraft: AppGuide = {
       ". We haven’t reproduced them ourselves.",
     ],
     [
-      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. We wait for six full months before grading. ",
+      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. ",
       {
         text: "PhotoCraft releases",
         href: "https://github.com/storytold/photocraft/releases",
@@ -423,8 +423,7 @@ export const photocraft: AppGuide = {
         width: 1280,
         height: 800,
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
-        caption:
-          "In PhotoCraft’s web edition, moving Hue to -90 turns the snapdragons violet and pink and the green leaves brown. Moving it back to 0 brings back the original colors.",
+        caption: "This is PhotoCraft’s web edition.",
       },
     },
     "template-test": {

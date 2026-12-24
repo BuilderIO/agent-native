@@ -8,7 +8,7 @@ import {
   isReleased,
   groupForApp,
 } from "./store-content";
-import { unlistedHosts } from "./store-mod-hosts";
+import { publicHost, unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -592,6 +592,7 @@ export const mods = [
   { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
   { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
+  { id: "zed-test-screenshot", app: "zed", width: 1280, height: 800 },
   {
     id: "zed-agent-tasks",
     app: "zed",
@@ -1094,7 +1095,7 @@ export const pictureRevisions: Record<string, string> = {
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "220730f9da",
+  "figcraft-check-tap-zones": "e41b92ecad",
   "figcraft-classic-tools": "b55497cfde",
   "figcraft-compare-gaps": "36da55f0eb",
   "figcraft-simulate-colorblindness": "aec3ab0e8c",
@@ -1175,6 +1176,7 @@ export const illustratedMods = [
   "vscode-fold-repeats",
   "vscode-code-move",
   "ghostty-tag-agent",
+  "zed-test-screenshot",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",
@@ -1334,8 +1336,11 @@ export const everydayMods = [
   "super-productivity-freshstart",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
-// Apps that have at least one mod, in catalog order.
-export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
+/** Leaves out the mods of retired apps, which have no page. */
+export const publicMods = mods.filter((mod) => publicHost(mod.app));
+
+// Apps that have at least one public mod, in catalog order.
+export const modAppIds = [...new Set(publicMods.map((mod) => mod.app))];
 
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
@@ -1345,7 +1350,7 @@ const groups = new Map([
   ...unlistedHosts.map((host) => [host.id, host.group] as const),
 ]);
 export const modsInGroup = (id: AppGroupId) =>
-  mods.filter((mod) => groups.get(mod.app) === id);
+  publicMods.filter((mod) => groups.get(mod.app) === id);
 
 export function modIcon(mod: Mod) {
   const id =

@@ -25,7 +25,6 @@ export const notecraft: AppGuide = {
     {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
-      caption: "NoteCraft puts checklists, pictures and tables on one page.",
     },
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
@@ -72,7 +71,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like.",
+      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like. NoteCraft felt buggy in our tests. In the Agent-Native version, which is the 0.0.34 web edition, pasting text stopped the app, and so did clicking File. Anything typed after pasting was lost.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
@@ -157,7 +156,7 @@ export const notecraft: AppGuide = {
     "open-onenote":
       "On a Mac, NoteCraft’s import tool converted all five notebooks. Pen marks sat about two lines too high on both pages we checked in the Mac app.",
     "take-out":
-      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder.",
+      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder. In Agent-Native, clicking File stopped the app in our tests.",
     "ink-to-text":
       "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
     "search-pictures":

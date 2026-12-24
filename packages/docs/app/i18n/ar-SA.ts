@@ -143,6 +143,9 @@ const arSA = {
     cliSetup: "اقرأ دليل المهارة وسطر الأوامر",
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
+    macApp: "هذا هو {{app}} لنظام Mac. يثبّت المتجر إصدار الويب.",
+    ownBuild:
+      "هذه نسختنا الخاصة من {{app}} مع تعديلات مضافة، وليست النسخة الأصلية كما تُنزَّل.",
     fullComparison: "اقرأ المقارنة الكاملة",
     modsIntro:
       "تتيح لك التعديلات إضافة ميزات أو تغيير مظهر التطبيق وطريقة عمله.",
@@ -166,6 +169,18 @@ const arSA = {
     },
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "افحص ملف YNAB المُصدَّر قبل استيراده",
+        workflow:
+          "اختر Import my budget → nYNAB → Check balances without importing ثم حدد ملف JSON المُصدَّر من خطتك. تظهر أولًا الحسابات التي يختلف رصيدها المسجل عن معاملاتها، وبجانبها كلمة Different. تشمل المجاميع المعاملات المستقبلية، لذلك قد يعود الفرق إلى تاريخ التصدير. لا يُستورد أي شيء حتى تعود وتختار الملف مرة أخرى.",
+        alt: "تعرض نافذة Check balances ثلاثة حسابات. يحمل Everyday Card علامة Different ويحمل الحسابان الآخران علامة Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "اعثر على مدفوعات ربما أدخلتها مرتين",
+        workflow:
+          "افتح حسابًا وامسح البحث وعوامل التصفية، ثم اختر Find possible duplicates من قائمة الحساب. تظهر المدفوعات أو الإيداعات التي لها المستفيد والتاريخ والمبلغ نفسه بعضها تحت بعض. اقرأ الملاحظات قبل حذف أي شيء، فقد يكون الإدخالان المتطابقان صحيحين. أعد الفحص بعد أي تعديل.",
+        alt: "حساب Everyday Card بعد تصفيته لعرض ثلاثة أزواج من المدفوعات المتطابقة لسينما ومحطة وقود ومتجر بقالة.",
+      },
       "figcraft-swatch-pinning": {
         task: "اجعل ألوان علامتك التجارية على بعد نقرة واحدة",
         workflow:
@@ -350,6 +365,17 @@ const arSA = {
         alt: "شاشة طلب قهوة بجانب نسخة أطول بحروف مشكولة لم يعد عنوانها ونص زرها يتسعان.",
         link: "كيف تتحقق فرق التصميم من التخطيطات عبر اللغات",
       },
+      "zed-test-screenshot": {
+        requires:
+          "لأجهزة Mac المزوّدة بشريحة Apple فقط. يتطلب Command Line Tools من Apple وRust وCMake وNode.js 22.18 أو أحدث ومساحة خالية قدرها 16 غيغابايت. قد يستغرق التثبيت الأول 20 دقيقة. تُحفظ بيانات تسجيل الدخول ومفاتيح الذكاء الاصطناعي دون تشفير. مبني من الشيفرة المصدرية لـ Zed وغير تابع لـ Zed.",
+        task: "معرفة ما اكتشفه اختبار لقطة الشاشة",
+        workflow:
+          "في مشروع يستخدم Playwright وفيه لقطات مرجعية محفوظة، انقر على المثلث بجانب الاختبار. إذا تغيّرت الصفحة، تظهر الصورة أسفل السطر الذي فشل. اسحب فوقها للمقارنة أو اعرض وحدات البكسل المتغيّرة فقط. أصلح الصفحة وشغّل الاختبار مجددًا فتختفي الصورة.",
+        beforeAlt:
+          "ملف اختبار في Zed وأسفل السطر الذي فشل صورة لمتجر مصابيح. يظهر زر Buy now في الجانب المتوقّع ويغيب عن الجانب الفعلي.",
+        alt: "الاختبار نفسه مع وحدات البكسل المتغيّرة فقط. يبرز شكل زر Buy now المفقود باللون الأحمر.",
+        clipNote: "جرى تسريع الفيديو.",
+      },
       "ghostty-tag-agent": {
         requires:
           "لأجهزة Mac المزوّدة بشريحة Apple فقط. يتطلب Xcode 26 مع Metal toolchain وZig 0.17.0 وgettext وNode.js 22.18 أو أحدث ومساحة خالية قدرها 3 غيغابايت، مع تسجيل الدخول إلى Claude Code أو Codex.",
@@ -407,7 +433,7 @@ const arSA = {
         intro:
           "أبقِ الدردشة بجوار الشفرة وتصفّح جلسات الوكلاء في نافذة خاصة بها. صُمّم هذا المظهر للسمات الداكنة. أما مع السمات الفاتحة وعالية التباين، فيظهر مظهر VS Code المعتاد.",
         requires:
-          "لأجهزة Mac فقط. يتطلب Xcode Command Line Tools وNode.js 22.18 أو أحدث وGit ومساحة خالية قدرها 12 غيغابايت. تتطلب الدردشة وكيلًا خاصًا بك، ومعظم الوكلاء يتطلبون تسجيل الدخول. مشكلة معروفة: لا تعرض الدردشة الجارية في نافذة Agents أزرار الأذونات ووضع الوكيل إلا عند إيقاف تشغيل مظهر Agent Workbench. قبل استخدام Start Over أو تعديل رسالة سابقة، احفظ عملك في commit: قد يتراجع VS Code عن تغييرات الوكيل في الملفات، ومعها كل ما غيّرته أنت في تلك الملفات بعد ذلك.",
+          "لأجهزة Mac فقط. يتطلب Xcode Command Line Tools وNode.js 22.18 أو أحدث وGit ومساحة خالية قدرها 12 غيغابايت. تتطلب الدردشة وكيلًا خاصًا بك، ومعظم الوكلاء يتطلبون تسجيل الدخول. قبل استخدام Start Over أو تعديل رسالة سابقة، احفظ عملك في commit: قد يتراجع VS Code عن تغييرات الوكيل في الملفات، ومعها كل ما غيّرته أنت في تلك الملفات بعد ذلك. للتحديث، أغلق My Code وشغّل npx an-mod@latest remove vscode-agent-workbench --repo vscode ثم شغّل أمر التثبيت مرة أخرى.",
         task: "السؤال عن الشفرة التي تقرؤها",
         workflow:
           "اضغط على Command-I لفتح الدردشة. حدّد شفرة واضغط على Command-L لإرفاقها. اضغط على Command-E للتبديل بين المحرر ونافذة Agents. المشروع المعروض خيالي.",
@@ -663,6 +689,7 @@ const arSA = {
       "cadcraft-group-circles": "تجميع الدوائر",
       "filmcraft-copy-chapters": "نسخ الفصول",
       "filmcraft-zoom-clicks": "تكبير مواضع النقر",
+      "zed-test-screenshot": "لقطة الشاشة أسفل الاختبار",
       "ghostty-tag-agent": "اذكر وكيلك",
       "soundcraft-select-alternates": "تحديد بالتناوب",
       "soundcraft-strum-chords": "عزف التآلفات بالتتابع",
@@ -788,6 +815,8 @@ const arSA = {
         "عاين علامات الخط الزمني كفصول على YouTube وانسخ التوقيتات.",
       "filmcraft-zoom-clicks":
         "حوّل النقرات المسجّلة إلى إطارات مفتاحية قابلة للتعديل لتكبير الفيديو.",
+      "zed-test-screenshot":
+        "شاهد لقطة الشاشة التي فشلت أسفل اختبار Playwright مباشرة، واسحب للمقارنة.",
       "ghostty-tag-agent":
         "اسأل @claude أو @codex عن خطأ في الطرفية، ثم اطلب تغيير الأمر المقترح.",
       "soundcraft-select-alternates":
@@ -1084,6 +1113,8 @@ const arSA = {
       },
     },
     freeAlternative: "بديل مجاني ومفتوح المصدر لـ {{product}}",
+    terminalInstall: "التثبيت من الطرفية",
+    getPaused: "التنزيل متوقف مؤقتًا إلى أن نصلح عطلًا يحدث مع صور RAW.",
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
     otherAlternatives: "بدائل أخرى لـ {{product}}",
@@ -1139,7 +1170,7 @@ const arSA = {
     utilities: "المتصفحات والأدوات",
     develop: "أدوات التطوير",
     modsShelf: "تعديلات مجانية",
-    title: "خصّص التطبيقات مفتوحة المصدر باستخدام وكيل الذكاء الاصطناعي.",
+    title: "تطبيقات تتكيّف مع كل شخص.",
     tagline:
       "تطبيقات مجانية مفتوحة المصدر يمكنك جعلها خاصة بك. أخبر وكيل الذكاء الاصطناعي بما تريد تغييره، أو ثبّت تعديلات المجتمع. يعمل مع خطة Claude أو ChatGPT لديك.",
     demo: "ثبّت تعديلين في FigCraft واطلب من Claude أداة لتعديل النص فقط.",
@@ -1361,6 +1392,25 @@ const arSA = {
   feedback: {
     label: "ملاحظات",
     placeholder: "أخبرنا بما يجعل هذه الوثائق أفضل.",
+    barPositive: "إيجابي",
+    barMixed: "مختلط",
+    barNegative: "سلبي",
+    title: "ما يقوله الناس عن {{name}}",
+    quotes: "بكلماتهم",
+    from: "من {{sources}}",
+    sourcesMethod: "المنهجية والمصادر",
+    evidence: "اقرأ التقارير",
+    love: "يحبّ المستخدمون",
+    miss: "يفتقده المستخدمون",
+    countedOne:
+      "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    countedMany:
+      "لقد احتسبنا {{count}} من التعليقات. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    reportsCount: "{{total}} من التعليقات",
+    reportsCountOne: "{{total}} تعليق",
+    noReports:
+      "لم نجد أي تعليقات من المستخدمين يمكن احتسابها في المنتديات العامة التي راجعناها.",
+    fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
   },
   demoVideo: {
     visualPlanningAria: "عرض Agent-Native للتخطيط المرئي",
@@ -1852,7 +1902,7 @@ const arSA = {
       body: "يشترك الوكيل وواجهة المستخدم في القدرات نفسها. استخدم LLM الخاص بك وانشر في أي مكان.",
     },
     footer: {
-      tagline: "تطبيقاتك يجب أن تتكيّف معك.",
+      tagline: "تطبيقات تتكيّف مع كل شخص.",
       framework: "الإطار",
       resources: "الموارد",
       community: "المجتمع",
@@ -4166,9 +4216,16 @@ const arSA = {
     formsIntegrations: "الاستخدام عبر التطبيقات",
     docsComponents: "Docs Components",
     formsDevelopers: "دليل المطور",
+    onThisPage: "في هذه الصفحة",
+    apps: "التطبيقات",
+    sections: "الأقسام",
+    sourcesAndGrading: "المصادر والتقييم",
+    license: "الترخيص",
+    credits: "الاعتمادات",
+    relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
-    title: "تطبيقاتك يجب أن {{word}} معك.",
+    title: "تطبيقات {{word}} مع كل شخص.",
     word: "تتكيّف",
     intro:
       "ثبّت تطبيقات مجانية ومفتوحة المصدر، وغيّرها بوكيل الذكاء الاصطناعي الخاص بك أو بتعديلات من المجتمع.",
@@ -4215,6 +4272,86 @@ const arSA = {
     endBody: "لأنه لا يوجد شخصان يستخدمان التطبيق بالطريقة نفسها.",
     source: "Agent-Native Desktop {{link}}.",
     sourceLink: "مجاني ومفتوح المصدر",
+  },
+  grades: {
+    app: "التطبيق",
+    tableLabel: "درجات كل تطبيق",
+    about: "حول هذه الدرجات",
+    notGraded: "غير مُقيَّم",
+    howWeGrade: "كيف نقيّم",
+    price: "السعر",
+    customization: "التخصيص",
+    levelFullSource: "المصدر الكامل",
+    levelExtensions: "الإضافات",
+    levelSettings: "الإعدادات",
+    notYetGraded: "لم يُقيَّم بعد",
+    noLongerAvailable: "لم يعد متاحًا",
+    doesNotApply: "لا ينطبق",
+    setsTheStandard: "يضع المعيار",
+    borderline: "حدّي",
+    roundOmitted: "مع حذف جولة واحدة",
+    rangeTo: "إلى",
+  },
+  col: {
+    overall: "الإجمالي",
+    features: "الميزات",
+    compatibility: "التوافق",
+    performance: "الأداء",
+    userFeedback: "آراء المستخدمين",
+    development: "التطوير",
+  },
+  status: {
+    notTested: "لم يُختبر",
+    notGraded: "غير مُقيَّم",
+    cantTestYet: "لم يُمكن اختباره بعد",
+    tooFewReports: "تقارير قليلة جدًا",
+    new: "جديد",
+    noDatedReleases: "لا إصدارات مؤرّخة",
+    couldntCheck: "تعذّر التحقق",
+    doesNotApply: "لا ينطبق",
+    noLongerAvailable: "لم يعد متاحًا",
+  },
+  section: {
+    interface: "التطبيقات",
+    matrix: "الميزات",
+    fileCompatibility: "التوافق",
+    extensionCatalog: "التوافق",
+    performance: "الأداء",
+    prices: "السعر",
+    reports: "آراء المستخدمين",
+    development: "التطوير",
+    customization: "التخصيص",
+    editorMods: "التعديلات",
+    mods: "التعديلات",
+    recommendation: "هل ننتقل؟",
+    questions: "الأسئلة الشائعة",
+    scoring: "كيف نقيّم",
+  },
+  prices: {
+    heading: "كم تكلفته؟",
+  },
+  features: {
+    showAllFeatures: "إظهار جميع الميزات ({{count}})",
+    showAllTasks: "إظهار جميع المهام ({{count}})",
+    heading: "مقارنة الميزات",
+    feature: "الميزة",
+    supported: "مدعوم",
+    partial: "جزئي",
+    unavailable: "غير متاح",
+    unverified: "غير مُتحقّق منه",
+    withMod: "مع تعديل",
+    showSummary: "إظهار الملخص",
+    seeFullReport: "عرض التقرير الكامل",
+    permalink: "رابط لهذه الميزة",
+    scroll: "اسحب عبر الجدول لرؤية كل التطبيقات.",
+    method: "كيف نتحقق من الميزات",
+    diagramTests: "اختبارات مكتبة المخططات",
+    handsOn: "تجربة عملية",
+    source: "مصدر",
+    mod: "تعديل",
+    additionalHeading: "ميزات إضافية",
+    showFirstFeatures: "إظهار أول {{limit}} من الميزات",
+    showFirstTasks: "إظهار أول {{limit}} من المهام",
   },
 } satisfies PluralLocaleMessages;
 

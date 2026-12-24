@@ -20,7 +20,7 @@ export const ghostty: AppGuide = {
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11. Warp can do this too.",
     ],
     bad: [
-      "**You’re on your own with commands.** Ghostty doesn’t suggest the rest as you type, though some shells, such as fish, do. It can’t write a command from a description without a Mac mod that takes some work to install. Warp does both, and lets you edit a long command like a paragraph.",
+      "**You’re on your own with commands.** Some shells, such as fish, suggest the rest as you type, but we haven’t confirmed whether Ghostty does it by itself. It can’t write a command from a description without a Mac mod that takes some work to install. Warp does both, and lets you edit a long command like a paragraph.",
       "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
       "**You can’t restore your layout on Linux.** Ghostty’s settings let you reopen tabs and panes on a Mac. On Linux you’ll have to arrange them again, and there’s no Windows version.",
     ],
@@ -39,8 +39,6 @@ export const ghostty: AppGuide = {
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
       alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",
-      caption:
-        "Type part of a word in Ghostty’s command palette to find an action and learn its shortcut.",
       width: 2600,
       height: 1600,
     },

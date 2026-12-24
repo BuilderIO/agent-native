@@ -13,26 +13,19 @@ export const acrobatAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/acrobat/document-acrobat.webp",
         alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
-        caption:
-          "Acrobat Pro for Mac shows Naples across two pages of NASA’s Earth at Night. The bookmarks on the right take you to another chapter.",
+        caption: "The page comes from NASA’s Earth at Night.",
       },
       {
         src: "/store-preview/guides/acrobat/cover-acrobat.webp",
         alt: "The cover of Earth at Night in Acrobat Pro for Mac.",
-        caption:
-          "Acrobat Pro keeps the cover in view while you browse the book’s chapters.",
       },
       {
         src: "/store-preview/guides/acrobat/edit-acrobat.webp",
         alt: "Acrobat Pro in editing mode with boxes around the text and labels on a page about Mount Etna.",
-        caption:
-          "In Edit mode, Acrobat Pro draws boxes around the text, even on top of the Mount Etna photo.",
       },
       {
         src: "/store-preview/guides/acrobat/organize-acrobat.webp",
         alt: "Page thumbnails of Earth at Night in Acrobat Pro’s Organize pages view.",
-        caption:
-          "Acrobat Pro’s Organize pages lets you insert, replace, split, turn or delete pages.",
       },
     ],
     review: {
@@ -108,25 +101,22 @@ export const acrobatAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
           alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
           caption:
-            "PdfCraft for Mac shows the same Naples spread from NASA’s Earth at Night, with more pages below it.",
+            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
         },
         {
           src: "/store-preview/guides/acrobat/organize-pdfcraft.webp",
           alt: "Page thumbnails of Earth at Night in PdfCraft’s Organize pages view.",
-          caption:
-            "In PdfCraft for Mac, select a thumbnail to turn a page or remove it.",
+          caption: "PdfCraft for Mac.",
         },
         {
           src: "/store-preview/guides/acrobat/edit-pdfcraft.webp",
           alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
-          caption:
-            "PdfCraft for Mac outlines the blocks of text on the Mount Etna page.",
+          caption: "PdfCraft for Mac.",
         },
         {
           src: "/store-preview/guides/acrobat/cover-pdfcraft.webp",
           alt: "The cover of Earth at Night in PdfCraft.",
-          caption:
-            "PdfCraft for Mac shows the cover and title page beside the list of bookmarks.",
+          caption: "PdfCraft for Mac.",
         },
       ],
       review: {
@@ -165,7 +155,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does printing work in PdfCraft?",
-            a: "**It depends on your setup.** One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
+            a: "**It depends on your setup.** In Agent-Native Desktop, nothing happened when we pressed Print. The same web edition opened the print window in Chrome. One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
             sources: [
               [
                 "A bug report about grayscale printing",
@@ -213,16 +203,14 @@ export const acrobatAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A page about Mount Etna in ONLYOFFICE with boxes around the text, ready to edit, and page thumbnails on the left",
-          caption:
-            "ONLYOFFICE puts a box around each line you can edit. This page comes from NASA’s Earth at Night.",
+          caption: "The page comes from NASA’s Earth at Night.",
         },
         {
           src: "/store-preview/guides/acrobat/form-onlyoffice.webp",
           width: 1920,
           height: 1080,
           alt: "A sign-up form in ONLYOFFICE with a name, an email address, a market day and a ticked box, and buttons for new form fields along the top",
-          caption:
-            "You can make your own fillable form in ONLYOFFICE. The answers here are invented.",
+          caption: "The answers here are invented.",
         },
       ],
       review: {
@@ -236,6 +224,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
           "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
+          "**A deleted page can be brought back.** We deleted a page from each of 23 PDFs, and every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
           "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
         ],
         questions: [

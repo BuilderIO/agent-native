@@ -19,6 +19,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  captioned,
   clipMarkdown,
   creditText,
   fileTableMarkdown,
@@ -33,7 +34,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
-  minimumVisibleReports,
+  feedbackFor,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -96,7 +97,10 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendationFor } from "../components/store-site/store-recommendations";
-import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewLinkLabel,
+} from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
@@ -110,8 +114,9 @@ import {
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
+import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, pageOrders } from "./store-report.server";
 
 export { guideScore };
 
@@ -316,7 +321,7 @@ export function buildAlternativesPages(
         decision,
         reading,
         reverse,
-      } = comparisonPage(locale, messages[locale], guide);
+      } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
@@ -338,8 +343,32 @@ export function buildAlternativesPages(
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const localizedGrid =
+        guide && locale !== "en-US"
+          ? (guideScores(guide).fieldwork?.grid ?? featureReport(guide.slug))
+          : undefined;
+      const localizedRows =
+        guide && locale !== "en-US"
+          ? localizedFeatureRows(locale, guide.slug, localizedGrid)
+          : {};
       const names = grid?.apps ?? [];
-      const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const written = fieldwork?.feedback ?? pilotFeedback(names);
+      // The page also shows the counts of apps without a text of their own.
+      const feedback = [
+        ...written,
+        ...names.flatMap((name) => {
+          const known = [
+            name,
+            name + " Browser",
+            "Adobe " + name,
+            "Microsoft " + name,
+          ];
+          const counted = written.some((item) => known.includes(item.name))
+            ? undefined
+            : feedbackFor(undefined, ...known);
+          return counted ? [{ period: "", ...counted }] : [];
+        }),
+      ];
       const reviewQuotes = words
         ? [words.original, ...Object.values(words.apps)].flatMap(
             ({ review }) => review?.quotes ?? [],
@@ -434,7 +463,7 @@ export function buildAlternativesPages(
                               : ""),
                         ]
                       : []),
-                    ...(row.reports >= minimumVisibleReports
+                    ...(row.reports > 0
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",
@@ -453,7 +482,7 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                items.length === 1 && items.at(0)
+                !words && items.length === 1 && items.at(0)
                   ? "## " + items.at(0)?.name
                   : "## Top alternatives",
                 "",
@@ -461,15 +490,19 @@ export function buildAlternativesPages(
             : []),
           ...(slug && words
             ? [
+                ...inPageOrder(
+                  slug,
+                  [
+                    ...(guide?.apps ?? []).map(({ id, name }) => ({
+                      id,
+                      name,
+                      href: url("/apps/store/" + id + "/"),
+                    })),
+                    ...(words.outside ?? []),
+                  ],
+                  pageOrders(),
+                ),
                 { id: "original", name: guide?.name ?? "", href: undefined },
-                ...inPageOrder(slug, [
-                  ...(guide?.apps ?? []).map(({ id, name }) => ({
-                    id,
-                    name,
-                    href: url("/apps/store/" + id + "/"),
-                  })),
-                  ...(words.outside ?? []),
-                ]),
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);
                 const review = id === "original" ? undefined : reviewFor(id);
@@ -496,6 +529,9 @@ export function buildAlternativesPages(
                       ]
                     : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
                 ];
               })
             : []),
@@ -548,30 +584,40 @@ export function buildAlternativesPages(
                       "",
                       ...(shot
                         ? [
-                            capture(
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
                               decision.canvas,
-                              decision.galleryPair?.app.src ?? shot.src,
                             ),
                             "",
                           ]
                         : []),
-                      capture(
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
                         decision.originalCanvas,
-                        decision.galleryPair?.original.src ??
-                          decision.editor.src,
                       ),
                       "",
                       link(decision.reference.name, decision.reference.url) +
                         " · " +
-                        decision.reference.caption,
+                        decision.reference.alt,
                       "",
                     ]
                   : [
                       ...(publisher
                         ? [
-                            capture(
-                              publisher.app + " · " + publisher.caption,
-                              publisher.src,
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
                             ),
                             "",
                           ]
@@ -584,7 +630,10 @@ export function buildAlternativesPages(
                           (image) => image.app && image.app !== "PDF output",
                         )
                         .flatMap((image) => [
-                          capture(image.app + " · " + image.caption, image.src),
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
                           "",
                         ]) ?? []),
                       ...items
@@ -596,9 +645,10 @@ export function buildAlternativesPages(
                             ),
                         )
                         .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
                           "",
                         ]),
                     ]),
@@ -703,6 +753,18 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+              ]
+            : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
               ]
             : []),
           ...(guide?.slug === "tldraw" && !guideData(slug)

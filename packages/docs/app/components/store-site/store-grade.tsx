@@ -43,7 +43,8 @@ export const setsTheStandard = "Sets the standard";
 
 export const borderline = "borderline"; // i18n-ignore: English comparison guides.
 export const roundOmitted = "with one round left out"; // i18n-ignore: English comparison guides.
-export const rangeText = (range: ScoreRange) => range.map(display).join(" to "); // i18n-ignore: English comparison guides.
+export const rangeText = (range: ScoreRange, joiner = "to") =>
+  range.map(display).join(" " + joiner + " "); // i18n-ignore: English comparison guides.
 
 export function Grade({
   value,

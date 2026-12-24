@@ -13,7 +13,6 @@ export const notionAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/notion/official-notion.webp",
         alt: "Notion with a marketing calendar and a campaign page open beside it",
-        caption: "Notion, a campaign page open beside a shared calendar.",
         source:
           "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
         width: 1800,
@@ -86,33 +85,26 @@ export const notionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/notion/plan-appflowy.webp",
           alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
-          caption:
-            "AppFlowy keeps the checklist and the table beside the exhibition notes.",
         },
         {
           src: "/store-preview/guides/notion/grid-appflowy.webp",
           alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
-          caption: "AppFlowy shows each print’s room and status in the table.",
         },
         {
           src: "/store-preview/guides/notion/board-appflowy.webp",
           alt: "AppFlowy with the same prints as cards, grouped by framed, at conservation and to frame",
-          caption: "AppFlowy groups the same prints into columns by status.",
         },
         {
           src: "/store-preview/guides/notion/calendar-appflowy.webp",
           alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
-          caption: "AppFlowy puts dated tasks on the calendar.",
         },
         {
           src: "/store-preview/guides/notion/print-appflowy.webp",
           alt: "AppFlowy with the exhibition plan’s title above Hokusai’s Great Wave",
-          caption: "AppFlowy, the top of the exhibition plan.",
         },
         {
           src: "/store-preview/guides/notion/export-appflowy.webp",
           alt: "AppFlowy’s export menu with PDF, HTML, Markdown and Copy to clipboard",
-          caption: "AppFlowy, saving a page as PDF, web page or Markdown.",
         },
       ],
       review: {
@@ -171,7 +163,31 @@ export const notionAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "AFFiNE lets you switch between a document and a whiteboard on the same page. If you use Notion for writing and Miro for planning, AFFiNE puts both jobs in one window.",

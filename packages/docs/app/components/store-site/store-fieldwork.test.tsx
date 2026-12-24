@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
-import { render, cleanup, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, it, expect } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import {
   recordedFieldwork,
   storeFieldwork,
@@ -19,6 +26,14 @@ import {
 } from "./store-fieldwork";
 
 afterEach(cleanup);
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
@@ -38,9 +53,10 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
 });
 
-it("shows feedback sources, accessible counts and support totals starting at 20", async () => {
+// oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
+it("shows feedback sources, accessible counts and support totals from the first report on", async () => {
   const { feedbackMarkdown } = await import("./store-community-data");
-  function show(total: number) {
+  for (const total of [3, 19, 20]) {
     const reports = {
       name: "Example",
       sources: [
@@ -54,23 +70,18 @@ it("shows feedback sources, accessible counts and support totals starting at 20"
     const view = render(
       <UserFeedback id="reports" name={reports.name} reports={reports} />,
     );
-    return { view, markdown: feedbackMarkdown(reports) };
-  }
-  const small = show(19);
-  expect(small.view.queryByRole("img")).toBeNull();
-  for (const text of [small.view.container.textContent, small.markdown])
-    expect(text).not.toMatch(
-      /Hacker News|GitHub|19 reports|positive|mixed|negative/,
+    expect(view.getByRole("img").getAttribute("aria-label")).toBe(
+      total - 3 + " positive, 1 mixed, 2 negative",
     );
-  cleanup();
-  const visible = show(20);
-  expect(visible.view.getByRole("img").getAttribute("aria-label")).toBe(
-    "17 positive, 1 mixed, 2 negative",
-  );
-  for (const text of [visible.view.container.textContent, visible.markdown]) {
-    expect(text).toContain("20 reports");
-    expect(text).toContain("Hacker News");
-    expect(text).toContain("7 bug reports on GitHub");
+    for (const text of [
+      view.container.textContent,
+      feedbackMarkdown(reports),
+    ]) {
+      expect(text).toContain(total + " reports");
+      expect(text).toContain("Hacker News");
+      expect(text).toContain("7 bug reports on GitHub");
+    }
+    cleanup();
   }
 });
 
@@ -203,6 +214,8 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
         // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
+        // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
+        // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
         else if (
           [
             "premiere-pro",
@@ -210,6 +223,9 @@ it("keeps sources and feature cells aligned with the products in each English gu
             "apple-notes",
             "powerpoint",
             "finder",
+            "google-sheets",
+            "notion",
+            "word",
           ].includes(guide.slug) &&
           url.startsWith("#")
         )

@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { vsCodePerformance } from "../vs-code-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const zed: AppGuide = {
@@ -37,8 +38,6 @@ export const zed: AppGuide = {
     {
       src: "/store-preview/guides/zed-review/c-zed-main.webp",
       alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
-      caption:
-        "Zed keeps the code in front and puts the project’s folders on the right.",
       width: 1760,
       height: 1100,
     },
@@ -263,8 +262,7 @@ export const zed: AppGuide = {
       ],
     },
   ],
-  performance:
-    "In our test with a file of 520,000 lines, Zed sorted the lines almost eight times as fast as VS Code and changed 10,000 matches at once in about two thirds of the time. VS Code replaced 260,000 matches faster.",
+  performance: vsCodePerformance.summary,
   compatibility: {
     heading: "Does your VS Code setup work in Zed?",
     body: "Partly. Zed’s documentation says it can import your VS Code settings, such as fonts, tabs, autosave and the terminal, and use VS Code’s standard shortcuts. It also reads the debug setups saved in your project. **It doesn’t bring over your extensions or your own shortcuts.** Cursor’s documentation says it does, in one click, though not every VS Code extension is in the catalog it uses. Your code needs no changes, so you can open the same folder in both editors while you decide.",

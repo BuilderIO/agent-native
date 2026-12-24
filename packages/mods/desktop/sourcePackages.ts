@@ -121,16 +121,21 @@ import vscodeFoldRepeats from "../../../mods/vscode/vscode-fold-repeats/mod.json
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
+import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" with { type: "json" };
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "zed-test-screenshot": {
+    manifest: zedTestScreenshot,
+    patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
+  },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
     patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
+    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -212,7 +217,10 @@ export const sourcePackages = {
   },
   "openpencil-remap-fonts": {
     manifest: openpencilRemapFonts,
-    patchId: "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    patchId: "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+    previousPatchIds: [
+      "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    ],
   },
   "openpencil-stress-test-text": {
     manifest: openpencilStressTestText,
@@ -375,7 +383,10 @@ export const sourcePackages = {
   },
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
-    patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    patchId: "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1",
+    previousPatchIds: [
+      "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    ],
   },
   "figcraft-explode-layers": {
     manifest: figcraftExplodeLayers,

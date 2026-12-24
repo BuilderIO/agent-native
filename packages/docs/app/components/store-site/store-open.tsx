@@ -2,8 +2,8 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
-import { InstallCommand } from "./store-command";
-import { isLinuxOnly, isReleased } from "./store-content";
+import { TerminalInstall } from "./store-command";
+import { isLinuxOnly, isPaused, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
@@ -17,8 +17,9 @@ import {
 
 export function StoreActions({
   align,
+  hidePublisherLink,
   ...target
-}: StoreTarget & { align?: "start" | "end" }) {
+}: StoreTarget & { align?: "start" | "end"; hidePublisherLink?: boolean }) {
   const t = useT();
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
@@ -28,20 +29,26 @@ export function StoreActions({
       ? mods.find((entry) => entry.id === target.id)
       : undefined;
   const command = listed && installCommand(listed);
-  if (command) {
-    const detail = modDetail(listed);
-    const requires = detail && "id" in detail ? detail.requires : undefined;
-    return (
-      <InstallCommand
-        command={command}
-        requires={
-          requires &&
-          t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
-        }
-      />
-    );
-  }
-  if (!destination) return null;
+  const detail = command ? modDetail(listed) : undefined;
+  const requires = detail && "id" in detail ? detail.requires : undefined;
+  const terminal = command && (
+    <TerminalInstall
+      command={command}
+      beside={!!destination}
+      requires={
+        requires &&
+        t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
+      }
+    />
+  );
+  if (!destination)
+    return terminal ? (
+      terminal
+    ) : isPaused(listed?.app ?? target.id) ? (
+      <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
+        {t("store.getPaused")}
+      </p>
+    ) : null;
   const { app, mod, directMod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">
@@ -49,18 +56,22 @@ export function StoreActions({
     </span>
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
+  const beside = "flex max-w-full items-center gap-1";
   if (mobile)
     return (
       <div className={row}>
-        <DesktopLinkDialog
-          key={destination.hash}
-          hash={destination.hash}
-          label={
-            mod
-              ? t("store.modDetail.get")
-              : t("downloadPage.getApp", { app: app.name })
-          }
-        />
+        <div className={beside}>
+          <DesktopLinkDialog
+            key={destination.hash}
+            hash={destination.hash}
+            label={
+              mod
+                ? t("store.modDetail.get")
+                : t("downloadPage.getApp", { app: app.name })
+            }
+          />
+          {terminal}
+        </div>
         {note}
       </div>
     );
@@ -77,17 +88,21 @@ export function StoreActions({
     </a>
   );
   const primary = mod ? (
-    <Button
-      variant="cta"
-      href={download}
-      className="max-w-full whitespace-normal! text-center"
-    >
-      {t("store.modDetail.get")}
-    </Button>
+    <div className={beside}>
+      <Button
+        variant="cta"
+        href={download}
+        className="max-w-full whitespace-normal! text-center"
+      >
+        {t("store.modDetail.get")}
+      </Button>
+      {terminal}
+    </div>
   ) : (
     <StoreSetup
       key={destination.hash}
       app={app}
+      hidePublisherLink={hidePublisherLink}
       search={search}
       desktop={destination.desktop}
       download={download}

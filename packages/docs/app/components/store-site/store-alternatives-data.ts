@@ -1,4 +1,4 @@
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, inPageOrder, type PageOrders } from "./guides";
 import { guideData } from "./guides/comparisons";
 import {
   appScreenshots,
@@ -137,10 +137,29 @@ export function guideApps(guide: Comparison, locale: string) {
   return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
 }
 
+/** A page’s Store apps, in the page’s order. */
+export function orderedApps(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  return inPageOrder(guide.slug, guideApps(guide, locale), orders);
+}
+
 /** The names under a guide's title. */
-export function guideAppNames(guide: Comparison, locale: string) {
-  const apps = guideApps(guide, locale);
-  return (apps.length ? apps : (alternativesGuide(guide.slug)?.outside ?? []))
+export function guideAppNames(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  // Only the English guides cover apps from outside the Store.
+  const outside =
+    locale === "en-US" ? (alternativesGuide(guide.slug)?.outside ?? []) : [];
+  return inPageOrder(
+    guide.slug,
+    [...guideApps(guide, locale), ...outside],
+    orders,
+  )
     .map((app) => app.name)
     .join(", ");
 }

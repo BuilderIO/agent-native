@@ -5,11 +5,11 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
-    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. 4 of the 12 files we tried didn’t open in the drawDB edition Get installs, and we haven’t tested a round trip in ChartDB. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. Of the 12 files we tried, 4 didn’t open in the drawDB edition Get installs and 6 didn’t open in ChartDB. None came back complete from either app. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams in drawDB, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes. ChartDB’s makers list DBML as an import method and show the DBML for the diagram you are editing. We haven’t tested a round trip in ChartDB.",
+    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams in drawDB, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes. We tried the same 12 diagrams in ChartDB, and none came back complete there either. Six didn’t open. The other six lost the same setting for empty text fields.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -87,7 +87,22 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   apps: {
     drawdb: {
       intro: "drawDB is a free, open source editor for database diagrams.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
+          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
+          alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
+          caption: "The database is made up.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Each card in drawDB is a table. The lines show how the tables connect. **You can add a table with the mouse or type it out.** In a made-up database, we typed a crew table and linked it to the flights table.",
@@ -161,13 +176,10 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",
           alt: "An airline booking database drawn in ChartDB, with tables grouped by color",
-          caption:
-            "Color each part of the database and see how the tables connect.",
         },
         {
           src: "/store-preview/guides/dbdiagram-io/export-chartdb.webp",
           alt: "The Export SQL window in ChartDB with PostgreSQL code",
-          caption: "Copy the finished design as SQL, with no account.",
         },
       ],
       review: {

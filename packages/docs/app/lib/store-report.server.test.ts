@@ -41,9 +41,9 @@ it("counts each alternative separately and locates the original on either side o
   // oracle-change: Each app has its own counts, and every row in the list counts.
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
-    { app: "OpenPencil" },
-    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    // oracle-change: Agent-Native Design has a score now, so it’s in order with the others.
     { app: "Agent-Native Design" },
+    { app: "OpenPencil" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
@@ -140,8 +140,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
       (r) => r.id === "schedules",
     )?.values,
-    // oracle-change: The OpenClaw edition Get installs has schedules turned off.
-  ).toEqual(["verified", "partial"]);
+    // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
+  ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
     "with schedules and chat apps turned off",
@@ -218,9 +218,11 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown.
+  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 4, missing: 2 },
+    // oracle-change: The app with the better Overall comes first. The counts are the same.
+    { app: "Ente Photos", supported: 9, missing: 0 },
+    { app: "Immich", supported: 5, missing: 2 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;

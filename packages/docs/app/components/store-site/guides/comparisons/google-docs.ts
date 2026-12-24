@@ -314,7 +314,7 @@ export const googleDocs: GuideData = {
         sources: [
           "https://support.google.com/docs/answer/160749",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
-          "https://help.libreoffice.org/latest/en-US/text/smath/main0000.html",
+          "https://help.libreoffice.org/latest/en-US/text/shared/01/04160300.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/insert-equation",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
         ],

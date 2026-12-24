@@ -152,8 +152,7 @@ describe("docs agent web generation", () => {
       expect(reviewed && !byPath.has(review)).toBe(false);
       const destination = reviewed ? review : path + "#score-" + id;
       // oracle-change: Apps without a place yet are listed by name.
-      const { ranked, testing } = rankApps([guideScore(row)]);
-      const placed = ranked.length + testing.length > 0;
+      const placed = rankApps([guideScore(row)]).ranked.length > 0;
       expect(index?.includes("(" + destination + ")")).toBe(placed);
       expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
         true,
@@ -175,30 +174,28 @@ describe("docs agent web generation", () => {
         performance !== null,
       );
     }
-    // A grade nobody has yet has no field. An app on hold lists only the grades it has.
+    // A grade nobody has yet has no field.
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked and waiting ones.
-    const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
+    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked ones.
+    const { ranked } = rankApps(benchmarkRows().map(guideScore));
     expect(ranked).not.toHaveLength(0);
-    expect(testing).not.toHaveLength(0);
-    expect(rows).toHaveLength(ranked.length + testing.length);
+    expect(rows).toHaveLength(ranked.length);
     // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
     const timed = ranked.filter(({ performance }) => performance !== null);
     expect(timed).not.toHaveLength(0);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
     ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
-    const held = rows?.filter((line) =>
-      line.includes("Waiting for a file grade"),
-    );
-    expect(held).toHaveLength(testing.length);
-    expect(held?.join()).not.toMatch(
-      /; (Performance|User feedback|Compatibility) · /,
-    );
-    // oracle-change: A single full month no longer earns a Development grade.
+    // oracle-change: No app is on hold any more, so every line has a letter and a place.
+    for (const line of rows ?? [])
+      expect(line).toMatch(/^- #\d+ · .*; Overall · [A-D] · /);
+    // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
     expect(index).toContain("Development · New");
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 1 of 1 full month)",
+    );
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
@@ -219,7 +216,7 @@ describe("docs agent web generation", () => {
       expect(review).toContain(filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
+      // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
       expect(review).toContain(
         editor === "photocraft"
           ? "- Overall · C · 72.2/100. "

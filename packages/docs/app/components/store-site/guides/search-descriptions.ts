@@ -13,7 +13,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
-    "PostHog suits engineers who want the source code and error tracking too. Amplitude suits product and marketing teams, and its free plan covers more events.",
+    "PostHog is closest to Amplitude, with flags and error tracking. Umami suits a lighter tool on your own server. Keep Amplitude for product teams.",
   "apple-notes":
     "Memos suits a private stream of notes on your own server. AFFiNE suits people with Windows or Android too. Most people with an iPhone and a Mac can stay.",
   arc: "Arc has stopped working, but keep it installed so Zen can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",
@@ -24,11 +24,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   capcut:
     "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
-    "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
+    "Open WebUI suits people who want most tools on their own setup. Jan is the easy start, an app you download and open. Keep ChatGPT for a phone app.",
   "claude-code":
-    "OpenCode suits people who switch between AI models or want to start without paying. Keep Claude Code if Claude is the model you want anyway.",
+    "OpenCode suits people who switch models or start free. Codex CLI suits OpenAI users and local models. Keep Claude Code if Claude is the model you want.",
   conductor:
-    "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
+    "T3 Code suits Windows, Linux, Android and several repositories. Emdash suits automatic separate copies, free. Keep Conductor for its cloud.",
   cursor:
     "Zed suits Claude Code or Codex users who want a free editor. VS Code (OSS) gets its extensions from Open VSX. Keep Cursor if you’d miss Tab autocomplete.",
   datagrip:
@@ -44,17 +44,17 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "final-cut-pro":
     "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
   finder:
-    "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
+    "RustyFiles suits sorting photos between two folders. muCommander suits servers and comparing folders. Keep Finder for iCloud, AirDrop and Smart Folders.",
   gmail:
-    "Agent-Native Mail lets you group Gmail into project tabs in an early version. Stay in Gmail if you rely on its phone app or read your mail offline.",
+    "Thunderbird puts Gmail accounts in one free desktop inbox that works offline. Agent-Native Mail is a free web view of Gmail. Keep Gmail for phone apps.",
   "google-calendar":
-    "Try Agent-Native Calendar for its mods on a test Google account. Stay with Google Calendar if clients book time with you or you plan on a phone.",
+    "Thunderbird is a free desktop calendar that can show Google events. Agent-Native Calendar suits its mods. Keep Google Calendar for bookings or phone use.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
     "LibreOffice Writer suits solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing online. Keep Google Docs if your team writes together daily.",
   "google-photos":
-    "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
+    "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
     "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
   illustrator:
@@ -63,13 +63,13 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "Scribus suits new print work. DesignCraft can open old InDesign files, but check every page. Keep InDesign if someone needs an editable .indd file.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
-  loom: "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay to trim. Keep Loom if you record on your phone or don’t want to set up storage.",
+  loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
   lucidchart:
     "Excalidraw suits sketches, Mermaid suits docs diagrams and drawDB suits databases. Keep Lucidchart for formal team diagrams or paid Visio editing.",
   manus:
-    "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
+    "Hermes Agent has schedules and chat apps built in. OpenClaw suits setting up software yourself. Keep Manus for finished work with no setup.",
   midjourney:
-    "ComfyUI suits people who want to choose the model and reuse the same steps on many images. Midjourney suits people who’d rather just type a prompt.",
+    "InvokeAI suits beginners making pictures on their own computer. ComfyUI suits repeatable recipes. Keep Midjourney to start with just a sentence.",
   miro: "Excalidraw suits live sketching. Mermaid suits diagrams beside docs. Keep Miro for team workshops, ready-made boards and connections to other work apps.",
   notion:
     "AppFlowy suits pages and databases you use alone on your own computer. AFFiNE suits people who sketch as well as write. Keep Notion for a busy team.",
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Try MailCraft’s desktop app for classic Outlook layout or old .pst files. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
+    "Thunderbird suits several mail accounts in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -98,11 +98,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-painter":
     "TextureCraft suits new 3D props; ArmorPaint is a paid one-time option past 1.0. Keep Substance Painter for existing SPP files, which none of them open.",
   superhuman:
-    "Agent-Native Mail suits Gmail users who want split tabs and shortcuts free. Keep Superhuman for Microsoft 365 mail or its Business plan’s auto-drafts.",
+    "Thunderbird is a free desktop inbox for Gmail and other mail. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
   tableplus:
     "DBeaver Community suits depth past TablePlus’s two tabs. DbGate Community adds free MongoDB and Redis. Keep TablePlus for charts, dashboards or iPhone.",
   tinypng:
-    "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
+    "MAZANOKE shrinks a whole batch on your device for free. Squoosh suits one photo you compare first. Keep TinyPNG for background removal or WordPress.",
   tldraw:
     "Excalidraw suits instant sketching with people, no account needed. AFFiNE suits boards kept with notes in a workspace. Keep tldraw for pages and comments.",
   todoist:
@@ -111,6 +111,6 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "MarkText suits Typora users who want open source. Zettlr suits theses and writing with sources. Stay with Typora if you already own and like it.",
   "vs-code":
     "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
-  warp: "Ghostty suits people who want a quiet terminal with no account. Keep Warp if you work on Windows, use its command blocks or want AI close by.",
+  warp: "Ghostty suits a quiet terminal with no account. iTerm2 suits Mac users who want clickable settings and suggestions. Keep Warp for blocks and shared links.",
   word: "LibreOffice Writer suits solo documents; WordCraft and ONLYOFFICE feel familiar. Keep Word if people edit together daily, need macros or exact page breaks.",
 };

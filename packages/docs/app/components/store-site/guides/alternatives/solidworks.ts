@@ -1,3 +1,4 @@
+import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -13,8 +14,6 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
         alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
-        caption:
-          "SOLIDWORKS 2026 highlights small components in a control panel.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -23,8 +22,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
         alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-        caption:
-          "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year.",
+        caption: "This needs the Premium plan, $4,716 a year.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -93,7 +91,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     solidcraft: {
       intro:
         "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
-      slides: [],
+      slides: [clipSlide(solidcraftPlate)],
       review: {
         intro:
           "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
@@ -158,32 +156,23 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/solidworks/carrier-freecad.webp",
           alt: "A FreeCAD carrier with rounded corners, a recessed pocket and two threaded holes",
-          caption:
-            "A carrier plate in FreeCAD on Linux, with a recessed pocket and two threaded holes.",
         },
         {
           src: "/store-preview/guides/solidworks/toolpath-freecad.webp",
           alt: "FreeCAD cutting paths inside the pocket and around the carrier",
-          caption:
-            "FreeCAD on Linux shows where the cutter will clear the pocket and follow the outside edge.",
         },
         {
           src: "/store-preview/guides/solidworks/exploded-freecad.webp",
           alt: "Four guide pins pulled out of a bracket in FreeCAD’s exploded view",
-          caption:
-            "An exploded view in FreeCAD on Linux pulls the pins out of a bracket to show how it fits together.",
         },
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
-          caption:
-            "A bent bracket beside its flat pattern in FreeCAD on Linux. This uses the free SheetMetal add-on.",
+          caption: "This uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
-          caption:
-            "The robotic hand in FreeCAD on a Mac, with its named parts listed on the left.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",

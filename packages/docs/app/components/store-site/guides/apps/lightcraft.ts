@@ -46,14 +46,12 @@ export const lightcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "A dark still life of fruit and wine in LightCraft. A bright oval moves from the glass and cut apple across to the grapes, then back.",
-      caption:
-        "In LightCraft’s web edition, drag an oval mask to move the light across the picture.",
+      caption: "This is LightCraft’s web edition.",
     }),
     {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-      caption:
-        "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+      caption: "LightCraft for Mac.",
       credit: {
         text: "Photo: Kees, CC0",
         href: "https://discuss.pixls.us/t/13804",
@@ -68,8 +66,7 @@ export const lightcraft: AppGuide = {
     width: 1280,
     height: 800,
     alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
-    caption:
-      "In LightCraft’s web edition, a photo opens large with thumbnails along the bottom, then the grid comes back.",
+    caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
   body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
@@ -81,7 +78,7 @@ export const lightcraft: AppGuide = {
     "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "**Use the Mac app for RAW photos.** We ran the 0.22.0 web edition with RAW photos in Chrome nine times. It crashed every time, during the import or by the time we changed the exposure. The photos in Chrome came from Canon, Nikon, Sony and Fujifilm cameras. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
+    body: "**Use the Mac app for RAW photos.** We ran the 0.22.0 web edition with RAW photos in Chrome nine times. It crashed every time, during the import or by the time we changed the exposure. The photos in Chrome came from Canon, Nikon, Sony and Fujifilm cameras. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -133,7 +130,7 @@ export const lightcraft: AppGuide = {
         " (left). The flower is LightCraft's own sample picture. Mod: ",
         {
           text: "Blink Compare",
-          href: "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-blink-compare",
+          href: "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
         },
       ],
     },
@@ -240,7 +237,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Can LightCraft replace Pixelmator Pro?",
-      "Only for sorting and developing photos. LightCraft has no layers and no text you can edit later, and it opens a Photoshop file as one flat picture. **For posters, collages or cutouts, stay with Pixelmator Pro.**",
+      "Only for sorting and developing photos. LightCraft has no layers and no text you can edit later, and its documentation says it opens a Photoshop file as one flat picture. **For posters, collages or cutouts, stay with Pixelmator Pro.**",
       "LightCraft next to Pixelmator Pro",
       "https://www.agent-native.com/apps/alternatives/pixelmator/",
     ],

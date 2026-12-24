@@ -98,8 +98,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "VectorCraft with a flat, colorful poster of a sailboat in front of a pale sun. The pointer drags one point of the green sail to the right, the sail fills out over the sun, and then it goes back to its first shape.",
-          caption:
-            "In VectorCraft, drag one point and the sail fills with wind.",
         },
         quotes: [
           {
@@ -156,12 +154,21 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/svgedit.webp",
           alt: "A poster of a sailboat at sunset in SVG-Edit",
-          caption:
-            "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
           width: 2560,
           height: 1600,
           credit: {
             text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
+          },
+        },
+        {
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
+          caption: "We changed the tent colors in SVG-Edit.",
+          width: 2388,
+          height: 1648,
+          credit: {
+            text: "Icon: U.S. National Park Service, public domain",
+            href: "https://github.com/nationalparkservice/symbol-library",
           },
         },
       ],

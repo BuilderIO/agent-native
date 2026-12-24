@@ -116,7 +116,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Sketch during a call",
-        "Draw beside a paragraph copied into the tab.",
+        "Draw beside a paragraph you’ve typed.",
         "Draw directly on the meeting page.",
       ],
       [

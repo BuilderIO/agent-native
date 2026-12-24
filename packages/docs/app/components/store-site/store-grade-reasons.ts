@@ -1,3 +1,4 @@
+import { countedReports } from "./store-community-data";
 import { development } from "./store-development";
 import type { GradeValue, ProductGrades } from "./store-scoring";
 
@@ -34,17 +35,20 @@ export function missingReason(
   reasons: GradeReasons,
 ): GradeReason | undefined {
   if (cell.value != null) return;
-  if (grade === "User feedback" && cell.gap === "split") return;
   // The table already shows this count in the open, so it isn’t repeated here.
   if (grade === "Compatibility" && cell.note) return { status: "Not graded" };
+  if (grade === "User feedback" && cell.count)
+    return {
+      status: "Too few reports",
+      sentence: countedReports(cell.count),
+    };
   if (reasons[grade]) return reasons[grade];
   if (cell.gone) return { status: "No longer available" };
   if (cell.applies === false) return { status: "Doesn't apply" };
   if (grade === "Compatibility" && product.pending?.why?.Compatibility)
     return { status: "Can't test yet" };
-  if (grade === "User feedback") {
-    if (cell.gap === "few" || cell.count) return { status: "Too few reports" };
-  }
+  if (grade === "User feedback" && cell.gap === "few")
+    return { status: "Too few reports" };
   if (grade === "Development")
     return {
       status: development(product.name ?? "")?.status ?? "No public record",

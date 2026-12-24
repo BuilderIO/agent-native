@@ -37,8 +37,6 @@ export const qcad: AppGuide = {
     {
       src: "/store-preview/guides/qcad-review/01-plan.webp",
       alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-      caption:
-        "QCAD puts the layer list above the properties of the selected line.",
       credit: {
         text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
         href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
@@ -48,8 +46,6 @@ export const qcad: AppGuide = {
     {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
-      caption:
-        "Select a line in QCAD and the panel on the right gives its exact start point, length and angle.",
       credit: {
         text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
         href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
@@ -68,7 +64,7 @@ export const qcad: AppGuide = {
     "**The free edition covers a single drawing best.** We could trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
-    body: "**Agree on DXF 2000 first.** Our free build opened some drawings saved as DXF 2018, but Save As offered only DXF 2000, also called R15. None of the older R14 DWGs opened, even on a second attempt.\n\n**Check the page tabs, too.** We tested 20 public drawings. In 12, the drawing itself looked right in both QCAD and AutoCAD. But none of the 20 passed our exact-copy check. AutoCAD couldn’t open one of the copies QCAD saved. Each of those 12 had gained an empty page tab and unused line types, which are spare line styles stored in the file.\n\nAn orange mark we put on a keyboard plate stayed in place after we reopened the DXF in QCAD. On another drawing, a script found a subtler change. Five labels were now separate from the block they described. The same thing happened on a second save from the original.\n\nSend one edited DXF with a PDF of each sheet. **Ask the recipient to switch layouts, check the block attributes and edit the changed object** before you send the rest of the job.",
+    body: "**Agree on DXF 2000 first.** Our free build opened some drawings saved as DXF 2018, but Save As offered only DXF 2000, also called R15. None of the older R14 DWGs opened, even on a second attempt.\n\n**Check the page tabs, too.** We tested 20 public drawings. In 12, the drawing itself looked right in both QCAD and AutoCAD. But none of the 20 passed our exact-copy check. AutoCAD couldn’t open one of the copies QCAD saved. QCAD had added an empty page tab to 14 copies, including those 12, and unused line types, which are spare line styles stored in the file, to 17 of the 18 it saved.\n\nAn orange mark we put on a keyboard plate stayed in place after we reopened the DXF in QCAD. On another drawing, a script found a subtler change. Five labels were now separate from the block they described. The same thing happened on a second save from the original.\n\nSend one edited DXF with a PDF of each sheet. **Ask the recipient to switch layouts, check the block attributes and edit the changed object** before you send the rest of the job.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",

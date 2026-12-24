@@ -11,6 +11,7 @@ import {
   docsLocaleFromSegment,
   sitePathForLocale,
 } from "../components/docs-locale";
+import { searchTitles } from "../components/store-site/search-titles";
 import { StoreAlternatives } from "../components/store-site/store-alternatives";
 import {
   alternatives,
@@ -19,9 +20,10 @@ import {
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
-import { guideScores } from "../lib/store-report.server";
+import { guideScores, pageOrders } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -36,13 +38,22 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
-  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
+  const report = guide ? guideScores(guide) : undefined;
+  const localized =
+    guide && locale !== "en-US"
+      ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
+      : {};
   return {
     card: socialCard(guide?.path ?? alternativesPath),
-    ...comparisonPage(locale, messages, guide),
-    fieldwork: report?.fieldwork,
+    ...comparisonPage(locale, messages, guide, pageOrders()),
+    fieldwork:
+      report?.fieldwork && locale !== "en-US"
+        ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
+        : report?.fieldwork,
     scores: report?.rows,
     originalScores: report?.originalScores,
+    featureNames: localized.featureNames,
+    appendixNames: localized.appendixNames,
   };
 }
 
@@ -52,12 +63,14 @@ export const meta: MetaFunction<typeof loader> = ({
 }) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
   const { title, searchDescription: description, path, locale, items } = page;
-  // The search title is the page's heading. Only the ending may differ.
+  const searchTitle = locale === "en-US" ? searchTitles[path] : undefined;
+  // Without its own search title, a page uses its heading and an ending.
   const ending =
     locale === "en-US" && params.slug === "photoshop"
       ? "PhotoCraft vs. Compositor"
       : "Agent-Native";
-  const documentTitle = title + " | " + ending;
+  const documentTitle = searchTitle ?? title + " | " + ending;
+  const sharedTitle = searchTitle ?? title;
   const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
@@ -95,7 +108,7 @@ export const meta: MetaFunction<typeof loader> = ({
     { title: documentTitle },
     { name: "description", content: description },
     { name: "robots", content: "max-image-preview:large" },
-    { property: "og:title", content: title },
+    { property: "og:title", content: sharedTitle },
     { property: "og:type", content: params.slug ? "article" : "website" },
     { property: "og:locale", content: locale.replace("-", "_") },
     ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
@@ -103,7 +116,7 @@ export const meta: MetaFunction<typeof loader> = ({
       content: other.replace("-", "_"),
     })),
     ...storeSocialImageMeta(page.card, title),
-    { name: "twitter:title", content: title },
+    { name: "twitter:title", content: sharedTitle },
     { name: "twitter:description", content: description },
     {
       tagName: "link",

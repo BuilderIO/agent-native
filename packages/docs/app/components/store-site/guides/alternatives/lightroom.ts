@@ -15,7 +15,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
         alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
         caption:
-          "Lightroom keeps the sliders on the right and the rest of the shoot below. **This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          "**This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -24,8 +24,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/compare-lightroom.webp",
         alt: "Two sunrise photos of a heath side by side in Lightroom",
-        caption:
-          "Two shots from the same morning, side by side in Lightroom. **Rate each one without leaving the view.**",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -34,8 +32,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/mask-lightroom.webp",
         alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
-        caption:
-          "The red shows the part Lightroom will darken. **It fades out before the flowers,** so they keep their light.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -44,16 +40,12 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/culling-lightroom.webp",
         alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
-        caption:
-          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       },
       {
         src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
         alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
-        caption:
-          "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
         width: 2000,
@@ -132,17 +124,45 @@ export const lightroomAlternatives: AlternativesGuide = {
         "darktable is a free, open-source photo organizer and RAW editor for Mac, Windows and Linux. **Expect deep controls and a slow first week.**",
       slides: [
         {
-          src: "/store-preview/guides/lightroom/edit-darktable.webp",
-          alt: "darktable’s darkroom with a photo of a squirrel, a histogram and a list of editing tools",
+          ...clipSlide({
+            src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
+            poster:
+              "/store-preview/guides/lightroom/darktable-compare-clip.webp?v=8bbe2adadb",
+            width: 1280,
+            height: 800,
+            alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
+          }),
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
           caption:
-            "darktable’s darkroom, with editing tools on the right and your other photos below. The picture is from darktable’s manual and shows an older version.",
+            "Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/grid-darktable.webp",
+          alt: "Seven photos in darktable’s grid with star ratings under each one",
+          caption:
+            "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
         },
       ],
       review: {
         intro:
           "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
         good: [
-          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras.",
+          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 we tried opened and exported at full size.",
           "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
           "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
@@ -161,6 +181,13 @@ export const lightroomAlternatives: AlternativesGuide = {
                 "darktable’s manual on importing sidecar files from other apps",
                 "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
               ],
+            ],
+          },
+          {
+            q: "Will my RAW photos look the same in darktable?",
+            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            sources: [
+              ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
           },
           {
@@ -212,7 +239,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "LightCraft for Mac shows **light and color sliders on the right and the rest of the shoot below**. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -221,8 +248,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
           alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-          caption:
-            "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+          caption: "LightCraft for Mac.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -251,8 +277,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
-          caption:
-            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+          caption: "This is LightCraft’s web edition.",
         },
         quotes: [
           {
@@ -265,7 +290,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",

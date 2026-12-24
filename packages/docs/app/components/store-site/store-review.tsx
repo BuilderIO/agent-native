@@ -6,12 +6,12 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
-import { appClip } from "./store-app-clips";
+import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -97,7 +97,7 @@ export function StoreReview({
       { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
     ];
   });
-  const windows = pairs?.windows ?? [review.window, original.window];
+  const windows = pairs?.windows ?? [openingWindow(review), original.window];
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -184,7 +184,10 @@ export function StoreReview({
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
-                {listed && <StoreActions type="app" id={listed.id} />}
+                {/* The review already says why Get is paused. */}
+                {listed && isReleased(listed.id) && (
+                  <StoreActions type="app" id={listed.id} />
+                )}
                 {outside && (
                   <Button variant="cta" href={outside.href}>
                     {outside.action}

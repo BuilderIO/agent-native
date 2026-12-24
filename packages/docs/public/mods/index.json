@@ -516,7 +516,9 @@
     {
       "id": "zed",
       "name": "Zed",
-      "repo": "zed-industries/zed"
+      "repo": "zed-industries/zed",
+      "base": "3b41dc26161f439597e42a189131869c46775d8c",
+      "recipe": []
     },
     {
       "id": "ghostty",
@@ -587,7 +589,7 @@
       "app": "t3",
       "title": "Simple Sidebar",
       "summary": "Pin your chats and spot replies at a glance.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=simple-sidebar",
+      "url": "https://www.agent-native.com/apps/mods/simple-sidebar/",
       "status": "source",
       "source": {
         "id": "simple-sidebar",
@@ -603,7 +605,7 @@
       "app": "mail",
       "title": "Priority Inbox",
       "summary": "Show important conversations first.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mail-priority-inbox",
+      "url": "https://www.agent-native.com/apps/mods/mail-priority-inbox/",
       "status": "desktop"
     },
     {
@@ -627,7 +629,7 @@
       "app": "calendar",
       "title": "Conflict Preview",
       "summary": "Check overlaps and try a different time.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=calendar-conflict-preview",
+      "url": "https://www.agent-native.com/apps/mods/calendar-conflict-preview/",
       "status": "desktop"
     },
     {
@@ -635,7 +637,7 @@
       "app": "t3",
       "title": "Browser Element Picker",
       "summary": "Point to a page element to show your agent what to change.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=browser-element-picker",
+      "url": "https://www.agent-native.com/apps/mods/browser-element-picker/",
       "status": "source",
       "source": {
         "id": "browser-element-picker",
@@ -651,7 +653,7 @@
       "app": "mail",
       "title": "Split Reading Pane",
       "summary": "Read mail beside your inbox.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+      "url": "https://www.agent-native.com/apps/mods/mail-split-pane/",
       "status": "desktop"
     },
     {
@@ -675,7 +677,7 @@
       "app": "t3",
       "title": "Inbox",
       "summary": "Find chats that need a response.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=inbox",
+      "url": "https://www.agent-native.com/apps/mods/inbox/",
       "status": "source",
       "source": {
         "id": "agent-inbox",
@@ -707,7 +709,7 @@
       "app": "calendar",
       "title": "Focus Blocks",
       "summary": "Block focus time",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=calendar-focus-blocks",
+      "url": "https://www.agent-native.com/apps/mods/calendar-focus-blocks/",
       "status": "desktop"
     },
     {
@@ -715,7 +717,7 @@
       "app": "mail",
       "title": "Docked Compose",
       "summary": "Write a draft while browsing your inbox.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mail-compose-dock",
+      "url": "https://www.agent-native.com/apps/mods/mail-compose-dock/",
       "status": "desktop"
     },
     {
@@ -723,7 +725,7 @@
       "app": "mail",
       "title": "Unanswered questions",
       "summary": "Spot questions your draft hasn’t answered.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mail-unanswered-questions",
+      "url": "https://www.agent-native.com/apps/mods/mail-unanswered-questions/",
       "status": "desktop"
     },
     {
@@ -731,7 +733,7 @@
       "app": "calendar",
       "title": "Pre-Meeting Briefs",
       "summary": "Prepare a private brief from an event.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=calendar-meeting-briefs",
+      "url": "https://www.agent-native.com/apps/mods/calendar-meeting-briefs/",
       "status": "desktop"
     },
     {
@@ -771,7 +773,7 @@
       "app": "squoosh",
       "title": "Compress multiple images",
       "summary": "Compare file sizes and save the JPEGs individually or together in a ZIP file.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
       "status": "source",
       "source": {
         "id": "squoosh-batch",
@@ -787,7 +789,7 @@
       "app": "super-productivity",
       "title": "Reschedule overdue tasks",
       "summary": "Move missed plans together without changing deadlines.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=super-productivity-freshstart",
+      "url": "https://www.agent-native.com/apps/mods/super-productivity-freshstart/",
       "status": "source",
       "source": {
         "id": "super-productivity-freshstart",
@@ -803,7 +805,7 @@
       "app": "super-productivity",
       "title": "Today three",
       "summary": "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=super-productivity-focus3",
+      "url": "https://www.agent-native.com/apps/mods/super-productivity-focus3/",
       "status": "source",
       "source": {
         "id": "super-productivity-focus3",
@@ -819,7 +821,7 @@
       "app": "dbeaver",
       "title": "Ask an assistant about SQL",
       "summary": "Ask about selected SQL without running it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=dbeaver-assistant",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-assistant/",
       "status": "desktop"
     },
     {
@@ -859,7 +861,7 @@
       "app": "t3",
       "title": "New Chat in Last Project",
       "summary": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=last-project",
+      "url": "https://www.agent-native.com/apps/mods/last-project/",
       "status": "source",
       "source": {
         "id": "last-project",
@@ -875,7 +877,7 @@
       "app": "opencode",
       "title": "Review progress",
       "summary": "Mark a file as reviewed and jump to the next diff.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opencode-review",
+      "url": "https://www.agent-native.com/apps/mods/opencode-review/",
       "status": "source",
       "source": {
         "id": "opencode-review",
@@ -899,7 +901,7 @@
       "app": "figcraft",
       "title": "Original tabs",
       "summary": "Open each design file in its own tab.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-original-tabs",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-original-tabs/",
       "status": "desktop"
     },
     {
@@ -907,7 +909,7 @@
       "app": "appflowy",
       "title": "Ask an assistant about selected text",
       "summary": "Ask about selected text on a page.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=appflowy-assistant",
+      "url": "https://www.agent-native.com/apps/mods/appflowy-assistant/",
       "status": "desktop"
     },
     {
@@ -915,7 +917,7 @@
       "app": "figcraft",
       "title": "Agent mentions",
       "summary": "Tag Claude or Codex in a design comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-agent-mentions/",
       "status": "desktop"
     },
     {
@@ -923,7 +925,7 @@
       "app": "photocraft",
       "title": "Agent mentions",
       "summary": "Tag Claude or Codex in a photo comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=photocraft-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-agent-mentions/",
       "status": "desktop"
     },
     {
@@ -939,7 +941,7 @@
       "app": "brave",
       "title": "Compare selected tabs",
       "summary": "Put the tabs you choose into one question, and check the sources and wording before you share it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=brave-ask-my-tabs",
+      "url": "https://www.agent-native.com/apps/mods/brave-ask-my-tabs/",
       "status": "desktop"
     },
     {
@@ -947,7 +949,7 @@
       "app": "chrome-devtools",
       "title": "Quick Dev Server Presets",
       "summary": "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=chrome-devtools-quick-ports",
+      "url": "https://www.agent-native.com/apps/mods/chrome-devtools-quick-ports/",
       "status": "desktop"
     },
     {
@@ -955,7 +957,7 @@
       "app": "chrome-devtools",
       "title": "Responsive Viewport Bar",
       "summary": "Find elements that push a local page past the edge of the viewport.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=chrome-devtools-responsive-bar",
+      "url": "https://www.agent-native.com/apps/mods/chrome-devtools-responsive-bar/",
       "status": "desktop"
     },
     {
@@ -963,7 +965,7 @@
       "app": "compositor",
       "title": "Compare edits",
       "summary": "Drag a divider across two saved projects or images from the menu bar.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=compositor-compare-edits",
+      "url": "https://www.agent-native.com/apps/mods/compositor-compare-edits/",
       "status": "desktop"
     },
     {
@@ -971,7 +973,7 @@
       "app": "codeedit",
       "title": "Review changes",
       "summary": "Step through code changes from the menu bar and mark what you’ve checked.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=codeedit-review-changes",
+      "url": "https://www.agent-native.com/apps/mods/codeedit-review-changes/",
       "status": "desktop"
     },
     {
@@ -987,7 +989,7 @@
       "app": "excalidraw",
       "title": "Agent mentions",
       "summary": "Tag @Claude or @ChatGPT on a diagram.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-agent-mentions/",
       "status": "source",
       "source": {
         "id": "excalidraw-agent-mentions",
@@ -1172,11 +1174,11 @@
       "status": "source",
       "source": {
         "id": "vscode-agent-workbench",
-        "version": 1,
+        "version": 2,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "9116f3e6ea0144ac85672d48604e6b701a7e1c71dd472a8d2eeaad95e3afcbef",
-        "patch": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
-        "identity": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658"
+        "manifest": "df70a36d04e259261f5a11ad5c09ce94da706978ead0548c6e58bb3003c9adad",
+        "patch": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+        "identity": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9"
       }
     },
     {
@@ -1190,7 +1192,7 @@
         "id": "vscode-fold-repeats",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "9c1852b92ff42724e7ab3cac08dad8dfaa9816634ef9ed242ad2c3a535efd3a9",
+        "manifest": "5daa062bd1b31898440792094d756de11e0cc7010cf4712c0b219a77bcaeeaea",
         "patch": "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91",
         "identity": "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91"
       }
@@ -1206,7 +1208,7 @@
         "id": "vscode-code-move",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "3c9a3b590e1f5ad6d19b0e637df60bc00d16f29a770c95753312c0386f71a775",
+        "manifest": "67ddae73141f8e1907bfa4163045cec34c51dc4eebe942bc65055684fcf86d08",
         "patch": "0d8aa92fc8fd1c74697c362ab9a10ee26e15b0afcfee8b94dfc451b8c688b1d9",
         "identity": "0d8aa92fc8fd1c74697c362ab9a10ee26e15b0afcfee8b94dfc451b8c688b1d9"
       }
@@ -1264,7 +1266,7 @@
       "app": "ghostty",
       "title": "Assistant scrollback & screen handoff",
       "summary": "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=ghostty-assistant-handoff",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-assistant-handoff/",
       "status": "desktop"
     },
     {
@@ -1272,7 +1274,7 @@
       "app": "ghostty",
       "title": "Fix errors",
       "summary": "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=ghostty-fix-this-error",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-fix-this-error/",
       "status": "desktop"
     },
     {
@@ -1280,7 +1282,7 @@
       "app": "ghostty",
       "title": "Suggest commands",
       "summary": "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=ghostty-natural-language-terminal",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-natural-language-terminal/",
       "status": "desktop"
     },
     {
@@ -1312,7 +1314,7 @@
       "app": "helio",
       "title": "Arpeggio patterns",
       "summary": "Try five arpeggio patterns on selected chords.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=helio-arpeggio-patterns",
+      "url": "https://www.agent-native.com/apps/mods/helio-arpeggio-patterns/",
       "status": "desktop"
     },
     {
@@ -1320,7 +1322,7 @@
       "app": "helio",
       "title": "Custom scale",
       "summary": "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=helio-custom-scale",
+      "url": "https://www.agent-native.com/apps/mods/helio-custom-scale/",
       "status": "desktop"
     },
     {
@@ -1328,7 +1330,7 @@
       "app": "lapce",
       "title": "Review changes",
       "summary": "Step through code changes from the menu bar and mark what you’ve checked.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lapce-review-changes",
+      "url": "https://www.agent-native.com/apps/mods/lapce-review-changes/",
       "status": "desktop"
     },
     {
@@ -1336,7 +1338,7 @@
       "app": "mailspring",
       "title": "Check recipients",
       "summary": "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailspring-check-recipients",
+      "url": "https://www.agent-native.com/apps/mods/",
       "status": "desktop"
     },
     {
@@ -1344,7 +1346,7 @@
       "app": "mailspring",
       "title": "Mail commands",
       "summary": "For existing Mailspring installs. Type an action and apply it to the selected message.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailspring-palette",
+      "url": "https://www.agent-native.com/apps/mods/",
       "status": "desktop"
     },
     {
@@ -1352,7 +1354,7 @@
       "app": "mailspring",
       "title": "Follow-up nudges",
       "summary": "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailspring-smart-followups",
+      "url": "https://www.agent-native.com/apps/mods/",
       "status": "desktop"
     },
     {
@@ -1360,7 +1362,7 @@
       "app": "openclaw",
       "title": "Check before sending",
       "summary": "Spot a risky action in your prompt before it runs.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openclaw-prompt-preflight",
+      "url": "https://www.agent-native.com/apps/mods/openclaw-prompt-preflight/",
       "status": "desktop"
     },
     {
@@ -1368,7 +1370,7 @@
       "app": "openclaw",
       "title": "Copy a handoff",
       "summary": "Take a clean summary of this session into another workspace.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openclaw-session-brief-export",
+      "url": "https://www.agent-native.com/apps/mods/openclaw-session-brief-export/",
       "status": "desktop"
     },
     {
@@ -1376,7 +1378,7 @@
       "app": "opencode",
       "title": "Diff bookmarks",
       "summary": "Pin diff hunks to revisit and track reviewed files across your workspace.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opencode-diff-bookmarks",
+      "url": "https://www.agent-native.com/apps/mods/opencode-diff-bookmarks/",
       "status": "source",
       "source": {
         "id": "opencode-diff-bookmarks",
@@ -1392,7 +1394,7 @@
       "app": "opendaw",
       "title": "Select alternates",
       "summary": "Select every second hi-hat in one move and soften the offbeats together.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opendaw-select-alternates",
+      "url": "https://www.agent-native.com/apps/mods/opendaw-select-alternates/",
       "status": "source",
       "source": {
         "id": "opendaw-select-alternates",
@@ -1424,7 +1426,7 @@
       "app": "openpencil",
       "title": "Agent mentions",
       "summary": "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openpencil-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-agent-mentions/",
       "status": "source",
       "source": {
         "id": "openpencil-agent-mentions",
@@ -1460,11 +1462,11 @@
       "status": "source",
       "source": {
         "id": "openpencil-remap-fonts",
-        "version": 1,
+        "version": 2,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "3e3394b6695ef79add815ecc12dc5a578a9f99cb9dec8cd620b642be8f6344d4",
-        "patch": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
-        "identity": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264"
+        "manifest": "6a08b88da1b1059531725813b69a8fd63a9b23a18d3bcbf2d49eaa3ecd332129",
+        "patch": "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+        "identity": "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1"
       }
     },
     {
@@ -1520,7 +1522,7 @@
       "app": "openslide",
       "title": "Agent mentions",
       "summary": "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/openslide-agent-mentions/",
       "status": "source",
       "source": {
         "id": "openslide-agent-mentions",
@@ -1536,7 +1538,7 @@
       "app": "openslide",
       "title": "Loop slides",
       "summary": "Let a product demo repeat on a booth screen while the opening slides play only once.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-loop-slides",
+      "url": "https://www.agent-native.com/apps/mods/openslide-loop-slides/",
       "status": "source",
       "source": {
         "id": "openslide-loop-slides",
@@ -1568,7 +1570,7 @@
       "app": "openslide",
       "title": "Skip slides",
       "summary": "Give the short version of a talk without deleting the technical slides from your deck.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-skip-slides",
+      "url": "https://www.agent-native.com/apps/mods/openslide-skip-slides/",
       "status": "source",
       "source": {
         "id": "openslide-skip-slides",
@@ -1584,7 +1586,7 @@
       "app": "openslide",
       "title": "Rehearse slide timing",
       "summary": "See which slides run long before you present.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-speaker-notes",
+      "url": "https://www.agent-native.com/apps/mods/openslide-speaker-notes/",
       "status": "source",
       "source": {
         "id": "openslide-speaker-notes",
@@ -1600,7 +1602,7 @@
       "app": "pdfcraft",
       "title": "Agent mentions",
       "summary": "Ask @Claude or @ChatGPT about a clause in a PDF comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pdfcraft-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-agent-mentions/",
       "status": "source",
       "source": {
         "id": "pdfcraft-agent-mentions",
@@ -1648,7 +1650,7 @@
       "app": "squoosh",
       "title": "Choose background",
       "summary": "Put a transparent logo on the exact brand color before exporting a JPEG.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-choose-background",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-choose-background/",
       "status": "source",
       "source": {
         "id": "squoosh-choose-background",
@@ -1712,7 +1714,7 @@
       "app": "storybook",
       "title": "Quick Story Jump",
       "summary": "Jump straight to any story from your local Storybook index directly from the top bar.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=storybook-story-jump",
+      "url": "https://www.agent-native.com/apps/mods/storybook-story-jump/",
       "status": "desktop"
     },
     {
@@ -1720,7 +1722,7 @@
       "app": "rustyfiles",
       "title": "Compare folders",
       "summary": "Find missing and changed files in two folders from the menu bar.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-compare-folders",
+      "url": "https://www.agent-native.com/apps/mods/rustyfiles-compare-folders/",
       "status": "desktop"
     },
     {
@@ -1728,7 +1730,7 @@
       "app": "storybook",
       "title": "Responsive Viewport Bar",
       "summary": "Check whether a story spills past the selected width.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=storybook-viewport-bar",
+      "url": "https://www.agent-native.com/apps/mods/storybook-viewport-bar/",
       "status": "desktop"
     },
     {
@@ -1736,7 +1738,7 @@
       "app": "univer",
       "title": "Agent mentions",
       "summary": "Tag @Claude or @ChatGPT in a cell comment and reply in the same thread.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=univer-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/univer-agent-mentions/",
       "status": "source",
       "source": {
         "id": "univer-agent-mentions",
@@ -1828,11 +1830,27 @@
       }
     },
     {
+      "id": "zed-test-screenshot",
+      "app": "zed",
+      "title": "Screenshot under the test",
+      "summary": "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
+      "url": "https://www.agent-native.com/apps/mods/zed-test-screenshot/",
+      "status": "source",
+      "source": {
+        "id": "zed-test-screenshot",
+        "version": 1,
+        "base": "3b41dc26161f439597e42a189131869c46775d8c",
+        "manifest": "b399073be5554fd970191a1c57584a4e8695532142aef42d94ade0cd188ae000",
+        "patch": "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
+        "identity": "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178"
+      }
+    },
+    {
       "id": "zed-agent-tasks",
       "app": "zed",
       "title": "Ask from Zed",
       "summary": "Save selected code with its file name and line number, so you can ask an assistant about it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zed-agent-tasks",
+      "url": "https://www.agent-native.com/apps/mods/zed-agent-tasks/",
       "status": "desktop"
     },
     {
@@ -1856,7 +1874,7 @@
       "app": "zen",
       "title": "Agent Split View",
       "summary": "Tile Zen beside your full Agent-Native chat window.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-agent-split-view",
+      "url": "https://www.agent-native.com/apps/mods/zen-agent-split-view/",
       "status": "desktop"
     },
     {
@@ -1864,7 +1882,7 @@
       "app": "zen",
       "title": "Ask across tabs",
       "summary": "Choose pages and edit exactly what goes to your assistant.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-ask-my-tabs",
+      "url": "https://www.agent-native.com/apps/mods/zen-ask-my-tabs/",
       "status": "desktop"
     },
     {
@@ -1872,7 +1890,7 @@
       "app": "zen",
       "title": "Link scrolling",
       "summary": "Scroll two versions of a document together in split view.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-link-scrolling",
+      "url": "https://www.agent-native.com/apps/mods/zen-link-scrolling/",
       "status": "desktop"
     },
     {
@@ -1880,7 +1898,7 @@
       "app": "zen",
       "title": "Find a past visit",
       "summary": "Search your history for one site within a date range, from the keyboard.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-smart-history",
+      "url": "https://www.agent-native.com/apps/mods/zen-smart-history/",
       "status": "desktop"
     },
     {
@@ -1896,7 +1914,7 @@
       "app": "zen",
       "title": "Archive idle tabs",
       "summary": "Close duplicate and idle tabs in one pass and restore them later.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
+      "url": "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
       "status": "desktop"
     },
     {
@@ -1904,7 +1922,7 @@
       "app": "zen",
       "title": "Site reading styles",
       "summary": "Save a type size and contrast setting for one site.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-website-redesign",
+      "url": "https://www.agent-native.com/apps/mods/zen-website-redesign/",
       "status": "desktop"
     },
     {
@@ -1912,7 +1930,7 @@
       "app": "code-server",
       "title": "Ask about selected code",
       "summary": "Copy selected code and its file name for chat.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=code-server-ask-selection",
+      "url": "https://www.agent-native.com/apps/mods/code-server-ask-selection/",
       "status": "desktop"
     },
     {
@@ -1936,7 +1954,7 @@
       "app": "immich",
       "title": "Library shortcuts",
       "summary": "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=immich-library-shortcuts",
+      "url": "https://www.agent-native.com/apps/mods/immich-library-shortcuts/",
       "status": "desktop"
     },
     {
@@ -1944,7 +1962,7 @@
       "app": "immich",
       "title": "Selection focus",
       "summary": "Dim unselected thumbnails while you choose photos.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=immich-selection-focus",
+      "url": "https://www.agent-native.com/apps/mods/immich-selection-focus/",
       "status": "desktop"
     },
     {
@@ -1952,7 +1970,7 @@
       "app": "immich",
       "title": "Blur thumbnails",
       "summary": "Reveal each photo on hover or keyboard focus.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=immich-thumbnail-privacy",
+      "url": "https://www.agent-native.com/apps/mods/immich-thumbnail-privacy/",
       "status": "desktop"
     },
     {
@@ -1960,7 +1978,7 @@
       "app": "dbeaver",
       "title": "Query studio",
       "summary": "See more SQL and results with a smaller toolbar and compact, striped rows.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=dbeaver-query-studio",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-query-studio/",
       "status": "desktop"
     },
     {
@@ -1968,7 +1986,7 @@
       "app": "syncthing",
       "title": "Copy a sync report",
       "summary": "Review a report that omits folder names, paths and device IDs.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=syncthing-sync-help",
+      "url": "https://www.agent-native.com/apps/mods/syncthing-sync-help/",
       "status": "desktop"
     },
     {
@@ -1976,7 +1994,7 @@
       "app": "appflowy",
       "title": "Mention agents",
       "summary": "Ask @Claude or @ChatGPT about a note or selected text in a comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=appflowy-agent-mentions",
+      "url": "https://www.agent-native.com/apps/mods/appflowy-agent-mentions/",
       "status": "desktop"
     },
     {
@@ -1984,7 +2002,7 @@
       "app": "comfyui",
       "title": "Compare workflows",
       "summary": "Open Workflow to compare seeds, steps, samplers and links with another JSON file.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=comfyui-compare-workflows",
+      "url": "https://www.agent-native.com/apps/mods/comfyui-compare-workflows/",
       "status": "desktop"
     },
     {
@@ -1992,7 +2010,7 @@
       "app": "comfyui",
       "title": "Trace inputs",
       "summary": "Right-click a node to select everything that feeds it. Press Esc to clear.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=comfyui-trace-inputs",
+      "url": "https://www.agent-native.com/apps/mods/comfyui-trace-inputs/",
       "status": "desktop"
     },
     {
@@ -2048,7 +2066,7 @@
       "app": "gridcraft",
       "title": "Compare sheets",
       "summary": "Highlight changed, added and removed values across two sheets.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=gridcraft-compare-sheets",
+      "url": "https://www.agent-native.com/apps/mods/gridcraft-compare-sheets/",
       "status": "source",
       "source": {
         "id": "gridcraft-compare-sheets",
@@ -2064,7 +2082,7 @@
       "app": "gridcraft",
       "title": "Unpivot columns",
       "summary": "Turn monthly columns into rows on a new sheet and keep the original intact.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=gridcraft-unpivot-columns",
+      "url": "https://www.agent-native.com/apps/mods/gridcraft-unpivot-columns/",
       "status": "source",
       "source": {
         "id": "gridcraft-unpivot-columns",
@@ -2080,7 +2098,7 @@
       "app": "hyperframes",
       "title": "Copy chapters",
       "summary": "Paste a finished list of chapter titles and timestamps straight into a video description.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=hyperframes-copy-chapters",
+      "url": "https://www.agent-native.com/apps/mods/hyperframes-copy-chapters/",
       "status": "source",
       "source": {
         "id": "hyperframes-copy-chapters",
@@ -2096,7 +2114,7 @@
       "app": "mailspring",
       "title": "Split inbox",
       "summary": "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailspring-split-inbox",
+      "url": "https://www.agent-native.com/apps/mods/",
       "status": "desktop"
     },
     {
@@ -2104,7 +2122,7 @@
       "app": "memos",
       "title": "Carry unfinished",
       "summary": "Start a linked draft with only the unchecked tasks from a memo.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=memos-carry-unfinished",
+      "url": "https://www.agent-native.com/apps/mods/memos-carry-unfinished/",
       "status": "desktop"
     },
     {
@@ -2112,7 +2130,7 @@
       "app": "memos",
       "title": "Split headings",
       "summary": "Review and create a linked memo for each Markdown heading.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=memos-split-headings",
+      "url": "https://www.agent-native.com/apps/mods/memos-split-headings/",
       "status": "desktop"
     },
     {
@@ -2120,7 +2138,7 @@
       "app": "openpencil",
       "title": "Export sets",
       "summary": "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openpencil-export-sets",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-export-sets/",
       "status": "source",
       "source": {
         "id": "openpencil-export-sets",
@@ -2136,7 +2154,7 @@
       "app": "super-productivity",
       "title": "Quick capture",
       "summary": "Type a task, date, #project and duration in one line. Press Enter to save.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=super-productivity-quick-capture",
+      "url": "https://www.agent-native.com/apps/mods/super-productivity-quick-capture/",
       "status": "source",
       "source": {
         "id": "super-productivity-quick-capture",
@@ -2152,7 +2170,7 @@
       "app": "univer",
       "title": "Highlight duplicates",
       "summary": "Spot repeated values or rows and copy clean data to a new sheet.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=univer-highlight-duplicates",
+      "url": "https://www.agent-native.com/apps/mods/univer-highlight-duplicates/",
       "status": "source",
       "source": {
         "id": "univer-highlight-duplicates",
@@ -2168,7 +2186,7 @@
       "app": "univer",
       "title": "Quick pivot",
       "summary": "Turn a sales sheet into totals by region and month in one click.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=univer-quick-pivot",
+      "url": "https://www.agent-native.com/apps/mods/univer-quick-pivot/",
       "status": "source",
       "source": {
         "id": "univer-quick-pivot",
@@ -2184,7 +2202,7 @@
       "app": "zed",
       "title": "Cursor mode",
       "summary": "Use Cursor light and dark themes with familiar VS Code and Cursor shortcuts.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zed-cursor-mode",
+      "url": "https://www.agent-native.com/apps/mods/zed-cursor-mode/",
       "status": "desktop"
     },
     {
@@ -2192,7 +2210,7 @@
       "app": "syncthing",
       "title": "Test ignores",
       "summary": "Paste relative paths in Ignore Patterns to see the first matching rule before saving.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=syncthing-test-ignores",
+      "url": "https://www.agent-native.com/apps/mods/syncthing-test-ignores/",
       "status": "desktop"
     },
     {
@@ -2200,7 +2218,7 @@
       "app": "code-server",
       "title": "Route comments",
       "summary": "Turn a // @Claude or // @ChatGPT review note into a targeted edit you can inspect before applying.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+      "url": "https://www.agent-native.com/apps/mods/code-server-route-comments/",
       "status": "desktop"
     },
     {
@@ -2208,7 +2226,7 @@
       "app": "immich",
       "title": "Compare details",
       "summary": "Zoom into the same face in two photos at once and pick the better expression.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=immich-compare-details",
+      "url": "https://www.agent-native.com/apps/mods/immich-compare-details/",
       "status": "desktop"
     },
     {
@@ -2216,7 +2234,7 @@
       "app": "immich",
       "title": "Rank sharpness",
       "summary": "See which near-duplicate has the clearest detail before choosing what to keep.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=immich-rank-sharpness",
+      "url": "https://www.agent-native.com/apps/mods/immich-rank-sharpness/",
       "status": "desktop"
     },
     {
@@ -2224,7 +2242,7 @@
       "app": "posthog",
       "title": "Pin baseline",
       "summary": "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=posthog-pin-baseline",
+      "url": "https://www.agent-native.com/apps/mods/posthog-pin-baseline/",
       "status": "source",
       "source": {
         "id": "posthog-pin-baseline",
@@ -2240,7 +2258,7 @@
       "app": "univer",
       "title": "Keep latest",
       "summary": "Keep the newest row for each ID and save older rows for reference.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=univer-keep-latest",
+      "url": "https://www.agent-native.com/apps/mods/univer-keep-latest/",
       "status": "source",
       "source": {
         "id": "univer-keep-latest",
@@ -2256,7 +2274,7 @@
       "app": "actual-budget",
       "title": "Check balances",
       "summary": "Compare the balances in a YNAB file with its transactions before you import it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-check-balances",
+      "url": "https://www.agent-native.com/apps/mods/actual-budget-check-balances/",
       "status": "source",
       "source": {
         "id": "actual-budget-check-balances",
@@ -2272,7 +2290,7 @@
       "app": "actual-budget",
       "title": "Find possible duplicates",
       "summary": "List transactions with the same account, payee, date and amount.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-find-repeats",
+      "url": "https://www.agent-native.com/apps/mods/actual-budget-find-repeats/",
       "status": "source",
       "source": {
         "id": "actual-budget-find-repeats",
@@ -2288,7 +2306,7 @@
       "app": "clips",
       "title": "Copy chapters",
       "summary": "Preview and copy edited chapters as YouTube timestamps.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=clips-copy-chapters",
+      "url": "https://www.agent-native.com/apps/mods/clips-copy-chapters/",
       "status": "desktop"
     },
     {
@@ -2296,7 +2314,7 @@
       "app": "clips",
       "title": "Loop selection",
       "summary": "Replay a selected transcript passage until you press Escape.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=clips-loop-selection",
+      "url": "https://www.agent-native.com/apps/mods/clips-loop-selection/",
       "status": "desktop"
     },
     {
@@ -2304,7 +2322,7 @@
       "app": "design",
       "title": "Check tap zones",
       "summary": "Highlight small or overlapping touch targets.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=design-check-tap-zones",
+      "url": "https://www.agent-native.com/apps/mods/design-check-tap-zones/",
       "status": "desktop"
     },
     {
@@ -2312,7 +2330,7 @@
       "app": "design",
       "title": "Stress text",
       "summary": "Expand labels by 35% without changing the design.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=design-stress-text",
+      "url": "https://www.agent-native.com/apps/mods/design-stress-text/",
       "status": "desktop"
     },
     {
@@ -2320,7 +2338,7 @@
       "app": "drawdb",
       "title": "Copy join",
       "summary": "Copy the shortest SQL join between two tables.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=drawdb-copy-join",
+      "url": "https://www.agent-native.com/apps/mods/drawdb-copy-join/",
       "status": "desktop"
     },
     {
@@ -2328,7 +2346,7 @@
       "app": "drawdb",
       "title": "Find unindexed keys",
       "summary": "Find foreign keys without a matching index.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=drawdb-find-unindexed-keys",
+      "url": "https://www.agent-native.com/apps/mods/drawdb-find-unindexed-keys/",
       "status": "desktop"
     },
     {
@@ -2336,7 +2354,7 @@
       "app": "stackedit",
       "title": "Paste table",
       "summary": "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=stackedit-paste-table",
+      "url": "https://www.agent-native.com/apps/mods/stackedit-paste-table/",
       "status": "desktop"
     },
     {
@@ -2344,7 +2362,7 @@
       "app": "stackedit",
       "title": "Check anchors",
       "summary": "Right-click a heading link in the preview to find broken links and jump to their Markdown.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=stackedit-check-anchors",
+      "url": "https://www.agent-native.com/apps/mods/stackedit-check-anchors/",
       "status": "desktop"
     },
     {
@@ -2352,7 +2370,7 @@
       "app": "mermaid",
       "title": "Preview rename",
       "summary": "See every affected line before renaming a node ID.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mermaid-rename-node",
+      "url": "https://www.agent-native.com/apps/mods/mermaid-rename-node/",
       "status": "desktop"
     },
     {
@@ -2360,7 +2378,7 @@
       "app": "mermaid",
       "title": "Number edges",
       "summary": "See linkStyle numbers and jump from an edge to its code.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mermaid-number-edges",
+      "url": "https://www.agent-native.com/apps/mods/mermaid-number-edges/",
       "status": "desktop"
     },
     {
@@ -2368,7 +2386,7 @@
       "app": "plannotator",
       "title": "Check overlaps",
       "summary": "Jump between edits that touch the same words before you send feedback.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=plannotator-check-overlaps",
+      "url": "https://www.agent-native.com/apps/mods/plannotator-check-overlaps/",
       "status": "desktop"
     },
     {
@@ -2376,7 +2394,7 @@
       "app": "plannotator",
       "title": "Check anchors",
       "summary": "Jump from a link that goes nowhere to its place in the Markdown.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=plannotator-check-anchors",
+      "url": "https://www.agent-native.com/apps/mods/plannotator-check-anchors/",
       "status": "desktop"
     },
     {
@@ -2384,7 +2402,7 @@
       "app": "open-webui",
       "title": "Compare answers",
       "summary": "See which words or lines changed between two replies to the same prompt.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=open-webui-compare-answers",
+      "url": "https://www.agent-native.com/apps/mods/open-webui-compare-answers/",
       "status": "desktop"
     },
     {
@@ -2392,7 +2410,7 @@
       "app": "open-webui",
       "title": "Collect code",
       "summary": "Download every code block in a reply as one Markdown file, in order.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=open-webui-collect-code",
+      "url": "https://www.agent-native.com/apps/mods/open-webui-collect-code/",
       "status": "desktop"
     },
     {
@@ -2400,7 +2418,7 @@
       "app": "svgedit",
       "title": "Select matching paint",
       "summary": "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=svgedit-select-matching-paint",
+      "url": "https://www.agent-native.com/apps/mods/svgedit-select-matching-paint/",
       "status": "desktop"
     },
     {
@@ -2416,7 +2434,7 @@
       "app": "graphviz",
       "title": "Trace branch",
       "summary": "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=graphviz-trace-branch",
+      "url": "https://www.agent-native.com/apps/mods/graphviz-trace-branch/",
       "status": "desktop"
     },
     {
@@ -2424,7 +2442,7 @@
       "app": "graphviz",
       "title": "Shortest route",
       "summary": "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=graphviz-shortest-route",
+      "url": "https://www.agent-native.com/apps/mods/graphviz-shortest-route/",
       "status": "desktop"
     },
     {
@@ -2432,7 +2450,7 @@
       "app": "jsoncrack",
       "title": "Create patch",
       "summary": "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jsoncrack-create-patch",
+      "url": "https://www.agent-native.com/apps/mods/jsoncrack-create-patch/",
       "status": "desktop"
     },
     {
@@ -2440,7 +2458,7 @@
       "app": "jsoncrack",
       "title": "Find outliers",
       "summary": "Right-click an array to jump to objects with missing keys or inconsistent value types. Press Escape to clear.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jsoncrack-find-outliers",
+      "url": "https://www.agent-native.com/apps/mods/jsoncrack-find-outliers/",
       "status": "desktop"
     },
     {
@@ -2448,7 +2466,7 @@
       "app": "dbeaver",
       "title": "Compare results",
       "summary": "Find added, removed and changed cells across two open SQL results.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=dbeaver-compare-results",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-compare-results/",
       "status": "desktop"
     },
     {
@@ -2456,15 +2474,15 @@
       "app": "figcraft",
       "title": "Check tap zones",
       "summary": "Audit tap target sizes and hit-area overlaps in Dev Mode.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-check-tap-zones",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-check-tap-zones/",
       "status": "source",
       "source": {
         "id": "figcraft-check-tap-zones",
-        "version": 1,
+        "version": 2,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "092afaa7e8634bdc11ee50f1fb535c738ad66d82f8cc5e1ee5ae751229c988b3",
-        "patch": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
-        "identity": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7"
+        "manifest": "15b9b723e182dc6179a2f20d10a1331dabf88616d258028b657bd193638377aa",
+        "patch": "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1",
+        "identity": "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1"
       }
     },
     {
@@ -2488,7 +2506,7 @@
       "app": "openslide",
       "title": "Speaker teleprompter",
       "summary": "Read scrolling speaker notes while keeping the next slide and elapsed time in view.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-speaker-teleprompter",
+      "url": "https://www.agent-native.com/apps/mods/openslide-speaker-teleprompter/",
       "status": "source",
       "source": {
         "id": "openslide-speaker-teleprompter",
@@ -2504,7 +2522,7 @@
       "app": "hyperframes",
       "title": "Zoom clicks",
       "summary": "Zoom in on clicked controls using a recording’s click log.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=hyperframes-zoom-clicks",
+      "url": "https://www.agent-native.com/apps/mods/hyperframes-zoom-clicks/",
       "status": "source",
       "source": {
         "id": "hyperframes-zoom-clicks",
@@ -2520,7 +2538,7 @@
       "app": "pdfcraft",
       "title": "Interleave scans",
       "summary": "Combine a stack of fronts and a reversed stack of backs into one correctly ordered PDF.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pdfcraft-interleave-scans",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-interleave-scans/",
       "status": "source",
       "source": {
         "id": "pdfcraft-interleave-scans",
@@ -2536,7 +2554,7 @@
       "app": "pdfcraft",
       "title": "Split spreads",
       "summary": "Turn a scan with two book pages per image into individually readable pages in order.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pdfcraft-split-spreads",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-split-spreads/",
       "status": "source",
       "source": {
         "id": "pdfcraft-split-spreads",
@@ -2552,7 +2570,7 @@
       "app": "jspaint",
       "title": "Mirror brush",
       "summary": "Paint symmetrical shapes in one stroke with horizontal or vertical brush mirroring.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jspaint-mirror-brush",
+      "url": "https://www.agent-native.com/apps/mods/jspaint-mirror-brush/",
       "status": "source",
       "source": {
         "id": "jspaint-mirror-brush",
@@ -2568,7 +2586,7 @@
       "app": "jspaint",
       "title": "Tile preview",
       "summary": "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jspaint-tile-preview",
+      "url": "https://www.agent-native.com/apps/mods/jspaint-tile-preview/",
       "status": "source",
       "source": {
         "id": "jspaint-tile-preview",
@@ -2584,7 +2602,7 @@
       "app": "deckcraft",
       "title": "Estimate pacing",
       "summary": "Spot slides whose speaker notes take longer to read than the time you set.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=deckcraft-estimate-pacing",
+      "url": "https://www.agent-native.com/apps/mods/deckcraft-estimate-pacing/",
       "status": "source",
       "source": {
         "id": "deckcraft-estimate-pacing",
@@ -2600,7 +2618,7 @@
       "app": "deckcraft",
       "title": "Flag overflow",
       "summary": "Jump to text boxes that still spill past their edges after auto-fit.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=deckcraft-flag-overflow",
+      "url": "https://www.agent-native.com/apps/mods/deckcraft-flag-overflow/",
       "status": "source",
       "source": {
         "id": "deckcraft-flag-overflow",
@@ -2616,7 +2634,7 @@
       "app": "wordcraft",
       "title": "Find repeats",
       "summary": "Jump between copies of the same paragraph in your document.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=wordcraft-find-repeats",
+      "url": "https://www.agent-native.com/apps/mods/wordcraft-find-repeats/",
       "status": "source",
       "source": {
         "id": "wordcraft-find-repeats",
@@ -2632,7 +2650,7 @@
       "app": "wordcraft",
       "title": "Check acronyms",
       "summary": "Find acronyms used before you spell them out.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=wordcraft-check-acronyms",
+      "url": "https://www.agent-native.com/apps/mods/wordcraft-check-acronyms/",
       "status": "source",
       "source": {
         "id": "wordcraft-check-acronyms",
@@ -2648,7 +2666,7 @@
       "app": "designcraft",
       "title": "Size cover",
       "summary": "Calculate the spine, folds and full cover size for a perfect-bound book.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=designcraft-size-cover",
+      "url": "https://www.agent-native.com/apps/mods/designcraft-size-cover/",
       "status": "source",
       "source": {
         "id": "designcraft-size-cover",
@@ -2664,7 +2682,7 @@
       "app": "designcraft",
       "title": "Weigh copies",
       "summary": "Estimate the paper weight of one copy or a whole print run.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=designcraft-weigh-copies",
+      "url": "https://www.agent-native.com/apps/mods/designcraft-weigh-copies/",
       "status": "source",
       "source": {
         "id": "designcraft-weigh-copies",
@@ -2680,7 +2698,7 @@
       "app": "cadcraft",
       "title": "Total paths",
       "summary": "Add up path lengths by layer and copy the totals for a cutting estimate.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=cadcraft-total-paths",
+      "url": "https://www.agent-native.com/apps/mods/cadcraft-total-paths/",
       "status": "source",
       "source": {
         "id": "cadcraft-total-paths",
@@ -2696,7 +2714,7 @@
       "app": "cadcraft",
       "title": "Group circles",
       "summary": "Compare circle diameters and copy center coordinates by layer.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=cadcraft-group-circles",
+      "url": "https://www.agent-native.com/apps/mods/cadcraft-group-circles/",
       "status": "source",
       "source": {
         "id": "cadcraft-group-circles",
@@ -2712,7 +2730,7 @@
       "app": "filmcraft",
       "title": "Copy chapters",
       "summary": "Preview timeline markers as YouTube chapters and copy the timestamps.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=filmcraft-copy-chapters",
+      "url": "https://www.agent-native.com/apps/mods/filmcraft-copy-chapters/",
       "status": "source",
       "source": {
         "id": "filmcraft-copy-chapters",
@@ -2728,7 +2746,7 @@
       "app": "filmcraft",
       "title": "Zoom clicks",
       "summary": "Turn recorded clicks into editable zoom keyframes on a video clip.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=filmcraft-zoom-clicks",
+      "url": "https://www.agent-native.com/apps/mods/filmcraft-zoom-clicks/",
       "status": "source",
       "source": {
         "id": "filmcraft-zoom-clicks",
@@ -2744,7 +2762,7 @@
       "app": "soundcraft",
       "title": "Select alternates",
       "summary": "Select every other hit of each MIDI pitch to adjust its velocity.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=soundcraft-select-alternates",
+      "url": "https://www.agent-native.com/apps/mods/soundcraft-select-alternates/",
       "status": "source",
       "source": {
         "id": "soundcraft-select-alternates",
@@ -2760,7 +2778,7 @@
       "app": "soundcraft",
       "title": "Strum chords",
       "summary": "Stagger MIDI chord notes from low to high or high to low in one edit.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=soundcraft-strum-chords",
+      "url": "https://www.agent-native.com/apps/mods/soundcraft-strum-chords/",
       "status": "source",
       "source": {
         "id": "soundcraft-strum-chords",
@@ -2776,7 +2794,7 @@
       "app": "materialcraft",
       "title": "Find dead ends",
       "summary": "Jump to branches that never reach a material output.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=materialcraft-find-dead-ends",
+      "url": "https://www.agent-native.com/apps/mods/materialcraft-find-dead-ends/",
       "status": "source",
       "source": {
         "id": "materialcraft-find-dead-ends",
@@ -2792,7 +2810,7 @@
       "app": "materialcraft",
       "title": "Trace impact",
       "summary": "See the shortest path from a selected node to each output it affects.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=materialcraft-trace-impact",
+      "url": "https://www.agent-native.com/apps/mods/materialcraft-trace-impact/",
       "status": "source",
       "source": {
         "id": "materialcraft-trace-impact",
@@ -2808,7 +2826,7 @@
       "app": "effectcraft",
       "title": "Find gaps",
       "summary": "Jump to frames in the work area with no enabled visual layer.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=effectcraft-find-gaps",
+      "url": "https://www.agent-native.com/apps/mods/effectcraft-find-gaps/",
       "status": "source",
       "source": {
         "id": "effectcraft-find-gaps",
@@ -2824,7 +2842,7 @@
       "app": "effectcraft",
       "title": "Find busy frames",
       "summary": "Jump to the busiest spans and see which visible layers overlap.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=effectcraft-find-busy-frames",
+      "url": "https://www.agent-native.com/apps/mods/effectcraft-find-busy-frames/",
       "status": "source",
       "source": {
         "id": "effectcraft-find-busy-frames",
@@ -2840,7 +2858,7 @@
       "app": "notecraft",
       "title": "Show backlinks",
       "summary": "Open referring paragraphs from other pages in your notebooks that link to the current page.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=notecraft-show-backlinks",
+      "url": "https://www.agent-native.com/apps/mods/notecraft-show-backlinks/",
       "status": "source",
       "source": {
         "id": "notecraft-show-backlinks",
@@ -2856,7 +2874,7 @@
       "app": "notecraft",
       "title": "Find broken links",
       "summary": "Scan your notebooks from search and list unresolved local link targets without creating new pages.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=notecraft-find-broken-links",
+      "url": "https://www.agent-native.com/apps/mods/notecraft-find-broken-links/",
       "status": "source",
       "source": {
         "id": "notecraft-find-broken-links",
@@ -2872,7 +2890,7 @@
       "app": "mailcraft",
       "title": "Split inbox",
       "summary": "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailcraft-split-inbox",
+      "url": "https://www.agent-native.com/apps/mods/mailcraft-split-inbox/",
       "status": "source",
       "source": {
         "id": "mailcraft-split-inbox",
@@ -2888,7 +2906,7 @@
       "app": "mailcraft",
       "title": "Check audience",
       "summary": "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailcraft-check-audience",
+      "url": "https://www.agent-native.com/apps/mods/mailcraft-check-audience/",
       "status": "source",
       "source": {
         "id": "mailcraft-check-audience",
@@ -2968,7 +2986,7 @@
       "app": "solidcraft",
       "title": "Check bed fit",
       "summary": "Test a solid in all six axis orientations against your printer volume and edge clearance.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=solidcraft-check-bed-fit",
+      "url": "https://www.agent-native.com/apps/mods/solidcraft-check-bed-fit/",
       "status": "source",
       "source": {
         "id": "solidcraft-check-bed-fit",
@@ -2984,7 +3002,7 @@
       "app": "solidcraft",
       "title": "Compare blanks",
       "summary": "Compare rectangular billet and round bar stock, allowance, volume removed, and yield per solid.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=solidcraft-compare-blanks",
+      "url": "https://www.agent-native.com/apps/mods/solidcraft-compare-blanks/",
       "status": "source",
       "source": {
         "id": "solidcraft-compare-blanks",
@@ -3000,7 +3018,7 @@
       "app": "texturecraft",
       "title": "Check seams",
       "summary": "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=texturecraft-check-seams",
+      "url": "https://www.agent-native.com/apps/mods/texturecraft-check-seams/",
       "status": "source",
       "source": {
         "id": "texturecraft-check-seams",
@@ -3016,7 +3034,7 @@
       "app": "texturecraft",
       "title": "Budget maps",
       "summary": "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=texturecraft-budget-maps",
+      "url": "https://www.agent-native.com/apps/mods/texturecraft-budget-maps/",
       "status": "source",
       "source": {
         "id": "texturecraft-budget-maps",
@@ -3048,7 +3066,7 @@
       "app": "posthog",
       "title": "Rotate dashboards",
       "summary": "Cycle through product, revenue and reliability dashboards on one fullscreen team display.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=posthog-rotate-dashboards",
+      "url": "https://www.agent-native.com/apps/mods/posthog-rotate-dashboards/",
       "status": "source",
       "source": {
         "id": "posthog-rotate-dashboards",
@@ -3064,7 +3082,7 @@
       "app": "opendesign",
       "title": "Design feedback",
       "summary": "Mention @Claude in an OpenDesign comment.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opendesign-comments",
+      "url": "https://www.agent-native.com/apps/mods/opendesign-comments/",
       "status": "source",
       "source": {
         "id": "opendesign-comments",
@@ -3080,7 +3098,7 @@
       "app": "opendesign",
       "title": "Check tap targets",
       "summary": "Find small buttons and links at the current preview size.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opendesign-check-tap-targets",
+      "url": "https://www.agent-native.com/apps/mods/opendesign-check-tap-targets/",
       "status": "source",
       "source": {
         "id": "opendesign-check-tap-targets",
@@ -3096,7 +3114,7 @@
       "app": "presenton",
       "title": "Deck feedback",
       "summary": "Ask @Claude to refine a slide.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=presenton-comments",
+      "url": "https://www.agent-native.com/apps/mods/presenton-comments/",
       "status": "source",
       "source": {
         "id": "presenton-comments",
@@ -3112,7 +3130,7 @@
       "app": "presenton",
       "title": "Flag overflow",
       "summary": "Jump to slides with clipped text.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=presenton-flag-overflow",
+      "url": "https://www.agent-native.com/apps/mods/presenton-flag-overflow/",
       "status": "source",
       "source": {
         "id": "presenton-flag-overflow",
@@ -3128,7 +3146,7 @@
       "app": "pireel",
       "title": "Import captions",
       "summary": "Bring an SRT file onto the timeline as editable captions.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pireel-import-captions",
+      "url": "https://www.agent-native.com/apps/mods/pireel-import-captions/",
       "status": "source",
       "source": {
         "id": "pireel-import-captions",
@@ -3144,7 +3162,7 @@
       "app": "pireel",
       "title": "Find and replace",
       "summary": "Correct a name or phrase across captions without changing their timing.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pireel-correct-all",
+      "url": "https://www.agent-native.com/apps/mods/pireel-correct-all/",
       "status": "source",
       "source": {
         "id": "pireel-correct-all",
@@ -3160,7 +3178,7 @@
       "app": "musescore",
       "title": "Find parallels",
       "summary": "Step through parallel 5ths and octaves between two parts using native selection.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=musescore-find-parallels",
+      "url": "https://www.agent-native.com/apps/mods/musescore-find-parallels/",
       "status": "desktop"
     },
     {
@@ -3168,7 +3186,7 @@
       "app": "musescore",
       "title": "Check page turns",
       "summary": "Jump to part page breaks with too little rest to turn the page.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=musescore-check-page-turns",
+      "url": "https://www.agent-native.com/apps/mods/musescore-check-page-turns/",
       "status": "desktop"
     },
     {
@@ -3176,7 +3194,7 @@
       "app": "audacity",
       "title": "Detect plosives",
       "summary": "Label the pops and thumps in a voice recording so you can fix each one.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=audacity-detect-plosives",
+      "url": "https://www.agent-native.com/apps/mods/audacity-detect-plosives/",
       "status": "desktop"
     },
     {
@@ -3184,7 +3202,7 @@
       "app": "audacity",
       "title": "Tame sibilance",
       "summary": "Soften harsh S and SH sounds in a voice recording.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=audacity-tame-sibilance",
+      "url": "https://www.agent-native.com/apps/mods/audacity-tame-sibilance/",
       "status": "desktop"
     },
     {

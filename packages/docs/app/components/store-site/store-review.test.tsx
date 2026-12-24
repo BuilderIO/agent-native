@@ -18,7 +18,7 @@ import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
-import { appClip } from "./store-app-clips";
+import { appClip, openingWindow } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -75,7 +75,11 @@ it.each(reviews)(
       listed && isReleased(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
-    const pair = review.pairs?.windows ?? [review.window, original.window];
+    // oracle-change: A review without a window can open with its app's clip instead.
+    const pair = review.pairs?.windows ?? [
+      openingWindow(review),
+      original.window,
+    ];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: Every review with a window plays its app's loop there.
@@ -272,12 +276,17 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    // oracle-change: Both apps are new and have no file grade, so only Features is left.
+    // oracle-change: Both apps are new and have no file grade, so only Features counts.
     expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");
-    expect(html.includes("New: first released October 2026")).toBe(photo);
+    // oracle-change: The page gives the full release date and says how short the record is.
+    expect(
+      html.includes(
+        "First released on October 2, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
+      ),
+    ).toBe(photo);
     expect(timed).toBe(false);
     expect(html + md).not.toMatch(
       /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
@@ -352,6 +361,7 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   );
   assert(study?.kind === "images" && study.clip);
   const { clip } = study;
+  assert.isDefined(clip.caption);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <GuideStudies studies={[study]} />
@@ -373,6 +383,7 @@ it("shows a review’s own clip under its pictures, with its caption and credit"
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
+  assert.isDefined(clip.caption);
   const report = loader({
     params: { slug: review.id },
     request: new Request(siteUrl + path),

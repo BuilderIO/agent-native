@@ -10,8 +10,7 @@ import {
 } from "../../seo";
 import { DOCS_LOCALES, sitePathForLocale } from "../docs-locale";
 import { isModIndexable } from "./store-mod-details";
-import { modName, modSummary } from "./store-mods-copy";
-import { mods, type Mod } from "./store-mods-data";
+import type { Mod } from "./store-mods-data";
 import { modsHub, modsHubPage, storeModPage } from "./store-pages";
 
 const { title, tagline, apps } = enUS.store;
@@ -38,15 +37,6 @@ export const STORE_META = {
   home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), null),
   apps: pageMeta(apps + " · Agent-Native"),
 };
-
-export function storeAppsMeta(search: string) {
-  const params = new URLSearchParams(search);
-  if (params.get("tab") !== "mods") return STORE_META.apps;
-  const mod = mods.find(({ id }) => id === params.get("mod"));
-  if (!mod) return STORE_META.apps;
-  const name = modName(mod.id);
-  return pageMeta(name + " · Agent-Native", name, modSummary(mod.id));
-}
 
 export function markdownAlternate(path: string) {
   return {
@@ -78,7 +68,7 @@ export function storeHubMeta(
           socialImageTitle(messages.store.apps, apps),
           messages.store.intro,
         )
-      : storeAppsMeta(search);
+      : STORE_META.apps;
   if (
     locale ||
     ["q", "app", "category", "mod", "tab"].some((key) => params.has(key))
@@ -112,11 +102,11 @@ export function storeModMeta(
     copy,
   );
   const url = SITE_URL + sitePathForLocale(path, locale);
-  const image = SITE_URL + detail.screenshot;
   const tags = pageMeta(title, name, description, card);
-  if (!enabled || !isModIndexable(mod)) {
+  if (!enabled || !detail || !isModIndexable(mod)) {
     return [...tags, { name: "robots", content: "noindex" }];
   }
+  const image = SITE_URL + detail.screenshot;
   return [
     ...tags,
     markdownAlternate(sitePathForLocale(path, locale)),

@@ -26,6 +26,22 @@ it.each(["", "/fr-fr"])(
   },
 );
 
+it.each(["/apps/", "/apps/mods/", "/fr-fr/apps/mods/"])(
+  "drops the copied query when %s leads to a mod",
+  async (path) => {
+    const query = "?tab=mods&mod=simple-sidebar";
+    const target = path.replace(/(mods\/)?$/, "mods/simple-sidebar/");
+    const response = await storeRedirect(new Request(origin + path + query), {
+      next: async () =>
+        new Response(null, {
+          status: 301,
+          headers: { location: origin + target + query },
+        }),
+    });
+    expect(response?.headers.get("location")).toBe(target);
+  },
+);
+
 it("passes through supported filters, other destinations and a disabled Store", async () => {
   const source = new Request(origin + "/apps/?tab=mods&app=t3&q=sidebar");
   for (const response of [

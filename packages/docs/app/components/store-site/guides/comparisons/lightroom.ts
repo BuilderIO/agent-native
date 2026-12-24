@@ -10,11 +10,34 @@ export const lightroom: GuideData = {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial", "verified"],
-        note: "In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files. Compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras. Check yours on their list before you move a shoot.",
+        note: "In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files. Compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras. All 20 RAW photos we tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers’ list before you move a shoot.",
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
           "https://docs.darktable.org/usermanual/5.8/en/overview/supported-file-formats/",
+        ],
+      },
+      {
+        id: "light-and-color",
+        name: "Adjust light and color",
+        values: ["verified", "partial", "verified"],
+        note: "In Lightroom and LightCraft, you can change exposure, contrast, highlights, shadows and saturation for the whole photo. We set exposure, highlights, shadows and vibrance in both of their Mac apps. In the web edition in Agent-Native Desktop, 0.22.0, we brightened five JPEGs, but RAW photos crashed it. In darktable, exposure, contrast and saturation sit in separate modules.",
+        sources: [
+          "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
+          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L187",
+          "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/",
+        ],
+        tested: [0, 1],
+      },
+      {
+        id: "white-balance",
+        name: "Fix white balance",
+        values: ["verified", "partial", "verified"],
+        note: "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The web edition in Agent-Native Desktop, 0.22.0, crashed with RAW photos, and we haven’t tried white balance there. darktable has sliders for both, plus presets.",
+        sources: [
+          "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
+          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L200",
+          "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/",
         ],
       },
       {
@@ -30,6 +53,17 @@ export const lightroom: GuideData = {
         tested: [0, 1],
       },
       {
+        id: "straighten",
+        name: "Crop and straighten leaning buildings",
+        values: ["verified", "partial", "verified"],
+        note: "Adobe Lightroom and LightCraft both have cropping and sliders for tilted walls. LightCraft's makers say its automatic straightening can miss on real buildings, so you may need the sliders. darktable can find converging vertical and horizontal lines by itself and straighten them, or you draw the lines and set the sliders by hand.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L227",
+          "https://docs.darktable.org/usermanual/5.8/en/module-reference/processing-modules/rotate-perspective/",
+        ],
+      },
+      {
         id: "bring-lightroom-presets",
         name: "Use your Lightroom presets",
         values: ["verified", "partial", "partial"],
@@ -41,14 +75,14 @@ export const lightroom: GuideData = {
         ],
       },
       {
-        id: "straighten",
-        name: "Crop and straighten leaning buildings",
+        id: "export-photo",
+        name: "Export a finished photo",
         values: ["verified", "partial", "verified"],
-        note: "Adobe Lightroom and LightCraft both have cropping and sliders for tilted walls. LightCraft's makers say its automatic straightening can miss on real buildings, so you may need the sliders. darktable can find converging vertical and horizontal lines by itself and straighten them, or you draw the lines and set the sliders by hand.",
+        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. The web edition in Agent-Native Desktop, 0.22.0, exported five JPEGs in our test. With RAW photos it crashed before we got that far. darktable lets you choose the size and quality too.",
         sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L227",
-          "https://docs.darktable.org/usermanual/5.8/en/module-reference/processing-modules/rotate-perspective/",
+          "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
+          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",
+          "https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/export/",
         ],
       },
       {
@@ -365,5 +399,5 @@ export const lightroom: GuideData = {
   takeaway:
     "**Yes, for sorting and editing on one computer.** darktable brings years of steady development and deep controls, and LightCraft feels familiar straight away. Both cost nothing and keep your photos with you. Start with a copy of a shoot you've already finished, keep a backup, and leave your old library where it is until you trust the results. If you shoot RAW, use LightCraft’s Mac app: the web edition in Agent-Native Desktop crashed every time we used RAW photos.\n\n**Stay with Lightroom if your photos need to follow you.** Neither free app has a phone app or hosted shared albums. Stay too if you rely on one-click selections of people, or have years of edits that must keep looking the same.\n\n**Compare the color before you cancel.** The same settings can look different in each app, and LightCraft is still alpha software. Edit that shoot in the app you like better, then decide.",
   method:
-    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested most of those rows. We tried three rows ourselves in Lightroom and LightCraft: adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. Agent-Native Desktop has a different edition, LightCraft 0.22.0 for the web. It runs in the browser. We tried it with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. We only grade apps with at least six full months of release history.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We haven't tested the app. We only checked its Mac download, version 5.8.0, and found no developer signature. The darktable picture is from the same manual and shows a version from 2022, so a few details look different today.\n\nWe count Hacker News comments for Lightroom and LightCraft. We also count Linux app store reviews for LightCraft. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
+    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested most of those rows. We tried four rows ourselves in Lightroom and LightCraft: adjusting light and color; adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. For white balance and export, Lightroom’s answers come from our own pictures of its settings, taken on December 22, 2026. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. Agent-Native Desktop has a different edition, LightCraft 0.22.0 for the web. It runs in the browser. We tried it with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. An app with fewer than six full months of release history also needs two public updates after its first release, at least two weeks apart.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We opened version 5.8.0 on Linux for our pictures of it, with the same photos. We also tested 20 RAW photos in that version, five each from Canon, Nikon, Sony and Fujifilm cameras. We set the exposure to +0.5, exported full-size JPEGs, and checked after a restart that the setting was still there. We did four by hand and used a script for the rest. All 20 opened, kept the setting and exported. We compared the JPEGs with the previews the cameras store in the files. All 20 were landscape shots, so we didn’t check portrait ones. We haven't tested its other features. We also checked its Mac download, version 5.8.0, and found no developer signature.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
 };

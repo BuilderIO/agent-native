@@ -1,13 +1,17 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, render as testingRender } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { guideScores } from "../../lib/store-report.server";
+import { docsI18nCatalog } from "../../i18n";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
   benchmarkFeedback,
-  countReasons,
+  feedbackFor,
   feedbackMarkdown,
   type Reports,
 } from "./store-community-data";
@@ -15,7 +19,6 @@ import { PreviewGrades } from "./store-grade-preview";
 import { GradeTable, originalGrades } from "./store-grade-table";
 import {
   gradeCoverage,
-  gradeNotesMarkdown,
   gradesMarkdown,
   gradeText,
   originalValues,
@@ -23,6 +26,14 @@ import {
   rankingFields,
   type OriginalScores,
 } from "./store-scoring";
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 afterEach(cleanup);
 
@@ -33,7 +44,6 @@ const reports = (finalCheck: boolean, ...counts: Counts[]): Reports => ({
   sources: counts.map((item, i) => ({
     label: "Source " + i,
     counts: item,
-    rechecked: true,
     finalCheck,
   })),
 });
@@ -52,84 +62,66 @@ const scores = (item: Reports): OriginalScores => {
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
-const split: Counts[] = [
-  // oracle-change: Each side needs at least 20 reports for a split to withhold the letter.
-  [26, 8, 20],
-  [20, 0, 0],
-];
-const few = "A grade needs 40 reports.";
+const counted = (n: number) =>
+  `We’ve counted ${n} people’s reports. A grade needs 40.`;
 
-// oracle-change: Ungraded feedback keeps the count beside the reason label.
+// oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
+// oracle-change: Fewer than 40 reports no longer bring the column. The counts are in the details further down.
 it.each([
-  { counts: [[12, 2, 5]], cell: "Too few reports" },
+  {
+    counts: [[1, 0, 0]],
+    cell: "Too few reports",
+    reason: "We’ve counted one person’s report. A grade needs 40.",
+  },
+  { counts: [[12, 2, 5]], cell: "Too few reports", reason: counted(19) },
   {
     counts: [[12, 2, 6]],
-    cell: "Too few reports · 12 of 20 positive",
-    reason: few,
+    cell: "Too few reports",
+    reason: counted(20),
   },
   {
     counts: [[20, 9, 10]],
-    cell: "Too few reports · 20 of 39 positive",
-    reason: few,
+    cell: "Too few reports",
+    reason: counted(39),
   },
-  { counts: [[20, 10, 10]], cell: "C · 62.5/100" },
+  { counts: [[20, 10, 10]], cell: "C · 62.5/100", column: true },
   {
-    counts: split,
-    // oracle-change: A checked disagreement shows the count alone and explains it below the table.
-    cell: "46 of 74 positive",
-    // oracle-change: Describe the leave-one-source-out check.
-    reason:
-      "The grade changes too much when we leave out one source, so we show only the count.",
+    // oracle-change: Sources that disagree no longer withhold the letter.
+    counts: [
+      [26, 8, 20],
+      [20, 0, 0],
+    ],
+    cell: "C · 67.6/100",
+    column: true,
   },
-] satisfies { counts: Counts[]; cell: string; reason?: string }[])(
-  "shows $cell for $counts",
-  ({ counts, cell, reason }) => {
-    const item = reports(true, ...counts);
-    const values = originalValues(scores(item));
-    expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
-    expect(values.cells.at(3)?.count?.reason).toBe(reason);
-    const { shown } = gradeCoverage([values]);
-    expect(shown[4]).toBe(cell !== "Too few reports");
-    expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
-      "- User feedback · " + cell,
-    );
-  },
-);
-
-// oracle-change: Explain the split once below the table, including in Markdown.
-it("explains a split between sources once", () => {
-  const item = reports(true, ...split);
+] satisfies {
+  counts: Counts[];
+  cell: string;
+  reason?: string;
+  column?: boolean;
+}[])("shows $cell for $counts", ({ counts, cell, reason, column = false }) => {
+  const item = reports(true, ...counts);
   const values = originalValues(scores(item));
-  expect(values.cells.at(3)?.reason).toBeUndefined();
-  expect(feedbackMarkdown(item)).not.toContain(countReasons.split);
-  const page = render(
-    <>
-      <GradeTable products={[product(item)]} />
-      <UserFeedback id="reports" name="Example" reports={item} />
-    </>,
-  );
-  expect(page.container.textContent.split(countReasons.split)).toHaveLength(2);
-  expect(gradeNotesMarkdown(gradeCoverage([values]))).toContain(
-    "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
+  expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
+  expect(values.cells.at(3)?.reason?.sentence).toBe(reason);
+  const { shown } = gradeCoverage([values]);
+  expect(shown[4]).toBe(column);
+  expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
+    "- User feedback · " + cell,
   );
 });
 
-it("shows the column, cell and reason on a page where no app has a letter", () => {
+it("shows the counts and the reason on a page where no app has a letter", () => {
   const item = reports(true, [12, 2, 6]);
   const { container } = render(<GradeTable products={[product(item)]} />);
-  expect(container.textContent).toContain("User feedback");
   // oracle-change: The count is under the table, and the cell says only that there’s no grade.
   expect(container.querySelector("details")?.textContent).toContain(
-    "User feedback: 12 of 20 positive.",
+    "User feedback: " + counted(20),
   );
-  expect(container.querySelector("table")?.textContent).not.toContain("of 20");
-  // It isn’t a grade, so it has no letter and no color.
-  const cell = [...container.querySelectorAll("td")].find((td) =>
-    td.textContent.includes("Too few reports"),
+  // oracle-change: The grade table leaves User feedback out until an app has a letter.
+  expect(container.querySelector("table")?.textContent).not.toMatch(
+    /20|User feedback|Too few reports/,
   );
-  expect(cell).toBeDefined();
-  expect(cell?.querySelector("strong")).toBeNull();
-  expect(cell?.innerHTML).not.toMatch(/emerald|amber|rose/);
   cleanup();
   const row = render(
     <PreviewGrades
@@ -138,14 +130,16 @@ it("shows the column, cell and reason on a page where no app has a letter", () =
       reports={item}
     />,
   );
-  expect(row.container.textContent).toContain("12 of 20 positive");
+  expect(row.container.textContent).toContain("Too few reports");
+  expect(row.container.textContent).toContain(counted(20));
   cleanup();
   const card = render(
     <UserFeedback id="reports" name="Example" reports={item} />,
   );
-  expect(card.container.textContent).toContain("12 of 20 positive. " + few);
+  expect(card.container.textContent).toContain(counted(20));
   expect(feedbackMarkdown(item)).toContain(
-    "12 of 20 positive · 20 reports · Sources: Source 0\n\n" + few,
+    "Not yet graded · 20 reports · 12 positive, 2 mixed, 6 negative · Sources: Source 0\n\n" +
+      counted(20),
   );
 });
 
@@ -155,8 +149,9 @@ it("keeps a count back until the reports pass the last check", () => {
     score: null,
     gap: "few",
   });
-  expect(feedbackMarkdown(reports(false, ...split))).toContain(
-    "Not yet graded · 74 reports",
+  // oracle-change: Only an app with too few reports can still wait for the check.
+  expect(feedbackMarkdown(reports(false, [12, 2, 6]))).toContain(
+    "Not yet graded · 20 reports",
   );
 });
 
@@ -179,33 +174,131 @@ it("leaves the overall grade alone", () => {
   expect(pending).toBeUndefined();
 });
 
-it("shows Photoshop’s checked positive count without a letter", () => {
+// oracle-change: Three TidBITS Talk reports went out, so 107 from 12 sources remain.
+it("grades Photoshop on every checked source", () => {
   const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert(guide);
   const { originalScores } = guideScores(guide);
-  expect(originalScores.feedback).toBeNull();
-  expect(originalScores.feedbackCount).toMatchObject({
-    positive: 9,
-    total: 29,
-  });
+  expect(originalScores.feedbackCount).toBeUndefined();
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
-  expect(gradeText(cell)).toContain("9 of 29 positive");
+  expect(gradeText(cell)).toBe("C · 50.9/100");
 });
 
-it("gives the ranking a column for a count", () => {
+it("counts the reports of an app that has no feedback text of its own", () => {
+  const row = benchmarkRows().find(({ app }) => app === "LibreCAD");
+  assert(row);
+  expect(row.feedback).toBeNull();
+  expect(row.feedbackCount).toBeGreaterThan(0);
+});
+
+// oracle-change: The ranking’s User feedback column comes with the first letter.
+it("gives the ranking no column for a count alone", () => {
   const guide = alternatives.find(({ slug }) => slug === "arc");
   assert(guide);
   const { rows } = guideScores(guide);
   const { count } = benchmarkFeedback(reports(true, [12, 2, 6]).sources);
-  expect(count).toMatchObject({ positive: 12, total: 20 });
+  expect(count).toBe(20);
   const ranked = rankApps(
     rows.map((row) => ({ ...row, feedback: null, feedbackCount: count })),
   );
   expect(ranked.ranked.length).toBeGreaterThan(0);
-  expect(rankingFields(ranked)).toContain("User feedback");
-  const without = rankApps(
-    rows.map((row) => ({ ...row, feedback: null, feedbackCount: undefined })),
-  );
-  expect(rankingFields(without)).not.toContain("User feedback");
+  expect(rankingFields(ranked)).not.toContain("User feedback");
+  const letter = rankApps(rows.map((row) => ({ ...row, feedback: 75 })));
+  expect(rankingFields(letter)).toContain("User feedback");
 });
+
+it.each([
+  [
+    0,
+    "We found no user reports we could count in the public forums we checked.",
+  ],
+  [1, "1 report"],
+  [39, "39 reports"],
+  [40, "40 reports"],
+  [41, "41 reports"],
+])("shows the details for %i reports", (total, text) => {
+  const mixed = total > 2 ? 1 : 0;
+  const negative = total > 2 ? 2 : 0;
+  const item: Reports = {
+    name: "Example",
+    searched: true,
+    sources: total
+      ? [
+          {
+            label: "Hacker News",
+            counts: [total - mixed - negative, mixed, negative],
+            finalCheck: true,
+            href: "https://example.com/reports.md#hacker-news",
+          },
+          { label: "A forum", counts: [0, 0, 0], finalCheck: true },
+        ]
+      : [],
+  };
+  const { container } = render(
+    <UserFeedback id="reports" name="Example" reports={item} />,
+  );
+  const page = container.textContent;
+  const bar = container.querySelector('[role="img"]');
+  const kinds = `${total - mixed - negative} positive, ${mixed} mixed, ${negative} negative`;
+  expect(page).toContain(text);
+  expect(feedbackMarkdown(item)).toContain(text);
+  expect(bar?.getAttribute("aria-label")).toBe(total ? kinds : undefined);
+  // The words are on the page too, not only in the bar’s colors.
+  expect(
+    [...container.querySelectorAll("li")].map((li) => li.textContent),
+  ).toEqual(total ? kinds.split(", ") : []);
+  expect(container.querySelectorAll("strong")).toHaveLength(total < 40 ? 0 : 1);
+  expect(page.includes("A grade needs 40.")).toBe(total > 0 && total < 40);
+  // Only a source with an address is a link.
+  expect(
+    [...container.querySelectorAll("a")].map((a) => a.textContent),
+  ).toEqual(total ? ["Hacker News"] : []);
+  expect(page.includes("A forum")).toBe(total > 0);
+});
+
+it("shows every counted app’s reports on its comparison page", async () => {
+  const { loader } = await import("../../routes/apps.alternatives.$slug");
+  const { StoreAlternatives } = await import("./store-alternatives");
+  for (const [slug, locale] of [
+    ["autocad", "en-US"],
+    ["autocad", "fr-FR"],
+    ["photoshop", "en-US"],
+  ] as const) {
+    const params =
+      locale === "en-US" ? { slug } : { slug, locale: locale.toLowerCase() };
+    const page = await loader({
+      params,
+      request: new Request(
+        "https://www.agent-native.com/apps/alternatives/" + slug + "/",
+      ),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const { container } = testingRender(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const guide = alternatives.find((item) => item.slug === slug);
+    assert(guide);
+    let shown = 0;
+    for (const { id, name } of guide.apps) {
+      const reports = feedbackFor(page.fieldwork, name);
+      if (!reports) continue;
+      const total = reports.sources
+        .flatMap(({ counts }) => counts)
+        .reduce((a, b) => a + b, 0);
+      const positive = reports.sources.reduce((n, s) => n + s.counts[0], 0);
+      // The section can have a release chart too.
+      const bar = container.querySelector(
+        `#option-${id} [role="img"][aria-label^="${positive} "]`,
+      );
+      expect([name, Boolean(bar)]).toEqual([name, total > 0]);
+      shown++;
+    }
+    expect(shown).toBeGreaterThan(0);
+    cleanup();
+  }
+}, 60_000);

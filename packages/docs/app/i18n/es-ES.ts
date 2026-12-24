@@ -161,6 +161,9 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
+    macApp: "Es {{app}} para Mac. La tienda instala la versión web.",
+    ownBuild:
+      "Es nuestra propia versión de {{app}} con mods, no una descarga sin modificar.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -185,6 +188,18 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Revisa una exportación de YNAB antes de importarla",
+        workflow:
+          "Elige Import my budget → nYNAB → Check balances without importing y selecciona la exportación JSON de tu plan. Las cuentas cuyo saldo indicado no coincide con sus movimientos aparecen primero, marcadas como Different. Los totales incluyen movimientos futuros, así que una diferencia puede deberse a la fecha de exportación. No se importa nada hasta que vuelvas atrás y elijas de nuevo el archivo.",
+        alt: "La ventana Check balances muestra tres cuentas. Everyday Card está marcada como Different y las otras dos como Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Encuentra pagos que quizá anotaste dos veces",
+        workflow:
+          "Abre una cuenta, quita las búsquedas y los filtros y elige Find possible duplicates en el menú de la cuenta. Los pagos o ingresos con el mismo beneficiario, fecha e importe aparecen uno debajo del otro. Lee las notas antes de borrar nada, porque dos entradas idénticas pueden ser reales. Repite la comprobación después de un cambio.",
+        alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
+      },
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:
@@ -369,6 +384,17 @@ const esES = {
         alt: "Una pantalla de pedido de café junto a una versión más larga con acentos cuyo título y texto del botón ya no caben.",
         link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Solo para Mac con chip de Apple. Necesita las Command Line Tools de Apple, Rust, CMake, Node.js 22.18 o posterior y 16 GB libres. La primera instalación puede tardar 20 minutos. Los inicios de sesión y las claves de IA se guardan sin cifrar. Creado a partir del código fuente de Zed. Sin relación con Zed.",
+        task: "Ver qué detectó una prueba de captura",
+        workflow:
+          "En un proyecto con Playwright y capturas de referencia guardadas, haz clic en el triángulo junto a una prueba. Si la página ha cambiado, la imagen aparece debajo de la línea que falló. Arrastra sobre ella para comparar o muestra solo los píxeles cambiados. Corrige la página y repite la prueba para que la imagen desaparezca.",
+        beforeAlt:
+          "Un archivo de prueba en Zed con la imagen de una tienda de lámparas debajo de la línea que falló. El botón Buy now aparece en el lado esperado y falta en el lado real.",
+        alt: "La misma prueba solo con los píxeles cambiados. La forma del botón Buy now que falta destaca en rojo.",
+        clipNote: "El vídeo está acelerado.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Solo para Mac con chip de Apple. Necesita Xcode 26 con la toolchain de Metal, Zig 0.17.0, gettext, Node.js 22.18 o posterior, 3 GB libres y Claude Code o Codex con la sesión iniciada.",
@@ -427,7 +453,7 @@ const esES = {
         intro:
           "Ten el chat junto al código y consulta las sesiones de tus agentes en su propia ventana. El aspecto está pensado para temas oscuros. Con temas claros o de alto contraste, verás el aspecto estándar de VS Code.",
         requires:
-          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Problema conocido: un chat en curso en la ventana Agents solo muestra los botones de permisos y de modo del agente con el aspecto del mod desactivado. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos.",
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos. Para actualizar, cierra My Code, ejecuta npx an-mod@latest remove vscode-agent-workbench --repo vscode y después vuelve a ejecutar el comando de instalación.",
         task: "Preguntar por el código que estás leyendo",
         workflow:
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
@@ -684,6 +710,7 @@ const esES = {
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Acercar clics",
+      "zed-test-screenshot": "Captura bajo la prueba",
       "ghostty-tag-agent": "Menciona a tu agente",
       "soundcraft-select-alternates": "Seleccionar notas alternas",
       "soundcraft-strum-chords": "Rasguear acordes",
@@ -811,6 +838,8 @@ const esES = {
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
         "Convierte los clics grabados en fotogramas clave de zoom editables en un clip de vídeo.",
+      "zed-test-screenshot":
+        "Mira la captura que falló justo debajo de la prueba de Playwright y arrastra para compararla.",
       "ghostty-tag-agent":
         "Pregunta a @claude o @codex por un error del terminal y pide cambios en el comando sugerido.",
       "soundcraft-select-alternates":
@@ -1128,6 +1157,9 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    terminalInstall: "Instalar desde el terminal",
+    getPaused:
+      "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
@@ -1184,7 +1216,7 @@ const esES = {
     utilities: "Navegadores y utilidades",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
-    title: "Personaliza apps de código abierto con tu agente de IA.",
+    title: "Apps que se adaptan a cada persona.",
     tagline:
       "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
@@ -1418,6 +1450,25 @@ const esES = {
   feedback: {
     label: "Comentarios",
     placeholder: "Cuéntanos qué mejoraría esta documentación.",
+    title: "Lo que dicen los usuarios sobre {{name}}",
+    quotes: "En sus palabras",
+    from: "De {{sources}}",
+    sourcesMethod: "Metodología y fuentes",
+    evidence: "Leer los informes",
+    love: "A los usuarios les encanta",
+    miss: "Lo que echan en falta los usuarios",
+    barPositive: "positivos",
+    barMixed: "mixtos",
+    barNegative: "negativos",
+    countedOne:
+      "Hemos contado la publicación de una persona. Una calificación necesita {{reportsNeeded}} publicaciones.",
+    countedMany:
+      "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
+    reportsCount: "{{total}} publicaciones",
+    reportsCountOne: "{{total}} publicación",
+    noReports:
+      "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
+    fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
@@ -1913,7 +1964,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "Tus apps deberían adaptarse a ti.",
+      tagline: "Apps que se adaptan a cada persona.",
       framework: "Framework",
       resources: "Recursos",
       community: "Comunidad",
@@ -4277,10 +4328,17 @@ const esES = {
     formsIntegrations: "Uso entre apps",
     docsComponents: "Docs Components",
     formsDevelopers: "Guía para desarrolladores",
+    onThisPage: "En esta página",
+    apps: "Apps",
+    sections: "Secciones",
+    sourcesAndGrading: "Fuentes y notas",
+    license: "Licencia",
+    credits: "Créditos",
+    relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
-    title: "Tus apps deberían {{word}} a ti.",
-    word: "adaptarse",
+    title: "Apps que se {{word}} a cada persona.",
+    word: "adaptan",
     intro:
       "Instala apps gratuitas y de código abierto, y cámbialas con tu propio agente de IA o con mods de la comunidad.",
     explore: "Explorar apps",
@@ -4327,6 +4385,86 @@ const esES = {
     endBody: "Porque no hay dos personas que usen una app de la misma forma.",
     source: "Agent-Native Desktop es {{link}}.",
     sourceLink: "gratuito y de código abierto",
+  },
+  grades: {
+    app: "App",
+    tableLabel: "Notas de cada app",
+    about: "Sobre estas notas",
+    notGraded: "Sin nota",
+    howWeGrade: "Cómo ponemos las notas",
+    price: "Precio",
+    customization: "Personalización",
+    levelFullSource: "Código fuente completo",
+    levelExtensions: "Extensiones",
+    levelSettings: "Ajustes",
+    notYetGraded: "Aún sin nota",
+    noLongerAvailable: "Ya no está disponible",
+    doesNotApply: "No se aplica",
+    setsTheStandard: "Marca el estándar",
+    borderline: "en el límite",
+    roundOmitted: "con una ronda omitida",
+    rangeTo: "a",
+  },
+  col: {
+    overall: "General",
+    features: "Funciones",
+    compatibility: "Compatibilidad",
+    performance: "Rendimiento",
+    userFeedback: "Comentarios de los usuarios",
+    development: "Desarrollo",
+  },
+  status: {
+    notTested: "Sin probar",
+    notGraded: "Sin nota",
+    cantTestYet: "Aún no se puede probar",
+    tooFewReports: "Muy pocos informes",
+    new: "Nuevo",
+    noDatedReleases: "Sin lanzamientos con fecha",
+    couldntCheck: "No se pudo comprobar",
+    doesNotApply: "No se aplica",
+    noLongerAvailable: "Ya no está disponible",
+  },
+  section: {
+    interface: "Las apps",
+    recommendation: "¿Cambiaríamos?",
+    questions: "Preguntas frecuentes",
+    matrix: "Funciones",
+    fileCompatibility: "Compatibilidad",
+    extensionCatalog: "Compatibilidad",
+    performance: "Rendimiento",
+    prices: "Precio",
+    reports: "Opiniones de los usuarios",
+    development: "Desarrollo",
+    customization: "Personalización",
+    editorMods: "Mods",
+    mods: "Mods",
+    scoring: "Cómo puntuamos",
+  },
+  prices: {
+    heading: "¿Cuánto cuesta?",
+  },
+  features: {
+    showAllFeatures: "Mostrar todas las {{count}} funciones",
+    showAllTasks: "Mostrar todas las {{count}} tareas",
+    heading: "Comparativa de funciones",
+    feature: "Función",
+    supported: "Compatible",
+    partial: "Parcial",
+    unavailable: "No disponible",
+    unverified: "Sin verificar",
+    withMod: "Con mod",
+    showSummary: "Mostrar resumen",
+    seeFullReport: "Ver el informe completo",
+    permalink: "Enlace a esta función",
+    scroll: "Desliza la tabla para ver todas las apps.",
+    method: "Cómo verificamos las funciones",
+    diagramTests: "Pruebas de la biblioteca de diagramas",
+    handsOn: "Prueba práctica",
+    source: "Fuente",
+    mod: "Mod",
+    additionalHeading: "Funciones adicionales",
+    showFirstFeatures: "Mostrar las primeras {{limit}} funciones",
+    showFirstTasks: "Mostrar las primeras {{limit}} tareas",
   },
 } satisfies PluralLocaleMessages;
 

@@ -14,7 +14,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
@@ -81,14 +81,11 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-          caption:
-            "Beethoven’s Grosse Fuge in MuseScore Studio, on the page as it will print. Score from OpenScore, free to reuse under CC0.",
+          caption: "Score from OpenScore, free to reuse under CC0.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
           alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-          caption:
-            "MuseScore Studio made all four players’ parts from the same score. Each one opens in its own tab, and this is the cello’s.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
@@ -158,8 +155,15 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
           alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
-          caption:
-            "You type the notes as text on the left, and LilyPond draws the printed page on the right. The music is Bach’s “Aus meines Herzens Grunde”.",
+          caption: "The music is Bach’s “Aus meines Herzens Grunde”.",
+        },
+        {
+          src: "/store-preview/guides/sibelius/prelude-frescobaldi.webp",
+          alt: "Chopin’s Prelude in C minor as LilyPond text on the left in Frescobaldi, with the finished one-page piano score on the right",
+          credit: {
+            text: "Notes: Magnus Lewis-Smith, Mutopia Project, CC0",
+            href: "https://github.com/MutopiaProject/MutopiaProject",
+          },
         },
       ],
       review: {
@@ -172,7 +176,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves your cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Sending MusicXML out is experimental.** Frescobaldi imports MusicXML using the tools LilyPond provides, but its own export is experimental, so test a real score before you promise another app an editable copy.",
+          "**Expect to repair scores you move in.** We put 20 MusicXML scores through LilyPond 2.24.4’s converter. One came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [

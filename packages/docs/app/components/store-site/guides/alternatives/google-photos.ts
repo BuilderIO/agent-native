@@ -3,11 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "Google Photos can find an old picture of a friend even if you never sorted your albums. Immich offers face search and phone backup too, but **you decide where the originals live and you look after the server.**",
+  lead: "Google Photos can find an old picture of a friend even if you never sorted your albums. **Ente Photos** and **Immich** can do that too. Ente encrypts your library and can store it for you. Immich keeps everything on a server you look after.",
   heroNote:
     "This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version.",
   overview:
-    "Google Photos puts memories above your recent pictures on your phone. Immich’s guides explain how to find photos by face or subject on your own server.",
+    "Google Photos puts memories above your recent pictures on your phone. **Ente gives you 10 GB free on its service, or you can run your own server.** Immich always needs your own server, and its guides explain how to find photos there by face or subject.",
   original: {
     intro:
       "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
@@ -15,8 +15,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
         alt: "The Google Photos home screen on a phone, with memories above recent photos",
-        caption:
-          "Google Photos puts **memories at the top and your newest photos below**.",
         source: "https://www.google.com/photos/about/",
         width: 1800,
         height: 993,
@@ -24,8 +22,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/documents-google-photos.webp",
         alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
-        caption:
-          "Google Photos groups **screenshots, receipts and recipes** under Documents.",
         source: "https://www.google.com/photos/about/",
         width: 1168,
         height: 1000,
@@ -118,6 +114,86 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    ente: {
+      intro:
+        "An encrypted photo library with phone backup, face groups and shared albums, hosted by Ente or run on your own server.",
+      slides: [
+        {
+          src: "/store-preview/guides/google-photos/timeline-ente.webp",
+          width: 1440,
+          height: 900,
+          alt: "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. All other photos: CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "Ente Photos asks your phone to send selected albums to your library in the background, in original quality. **You can start on Ente’s hosted service with 10 GB free, or run the same server on your own computer.** The app and server code are open source under a license called AGPL, which lets anyone use and change them.",
+        good: [
+          "**Day to day, your phone backs up on its own.** Ente’s guides say new photos in the albums you choose are uploaded automatically in the background, in original quality. On iPhone, background sync is not yet consistent, and a large first backup may need the app kept open.",
+          "**Finding photos stays familiar.** Magic search looks for objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app.",
+          "**Sharing works with or without an account.** Anyone can open a public album link in a browser, and people with Ente accounts can add their own photos to a shared album as collaborators.",
+        ],
+        bad: [
+          "**Hosted space fills up.** The free plan holds 10 GB in total. A bigger library needs a paid plan, or your own server and drive.",
+          "**Some help is missing on the web.** Face groups and Magic search run in the phone and desktop apps, not on the hosted web app.",
+          "**Editing stays basic.** You can crop, straighten, rotate, flip and filter a photo, adjust its light and color, and add drawings, text or stickers. The edit is saved as a copy. There is no tool to blur just part of a photo.",
+        ],
+        questions: [
+          {
+            q: "Can I share a photo with someone who has no Ente account?",
+            a: "Yes. Ente lets you share photos by a link that anyone can open in a browser, with no app and no account. You can also add a password to the link and set an end date, after which the link stops working.",
+            sources: [
+              [
+                "Ente Photos on public links",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/sharing-and-collaboration/public-links.md",
+              ],
+            ],
+          },
+          {
+            q: "Can I search Ente by description in a web browser?",
+            a: "No. Magic search by description and face groups run in the phone and desktop apps, not in the hosted web app. Both are off until you turn them on in the app’s settings and let them finish going through your photos on the device.",
+            sources: [
+              [
+                "Ente Photos on Magic search",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/magic-search.md",
+              ],
+              [
+                "Ente Photos on face recognition",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/face-recognition.md",
+              ],
+            ],
+          },
+          {
+            q: "Who sees what I search for, or my face groups?",
+            a: "Magic search and face recognition run on your device after you turn on the recognition features in the phone or desktop app and let them finish going through your photos on the device. They are not in the web app. Ente’s guides say your photos and search words never leave your device in unencrypted form.",
+            sources: [
+              [
+                "Ente Photos on Magic search",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/magic-search.md",
+              ],
+              [
+                "Ente Photos on face recognition",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/face-recognition.md",
+              ],
+            ],
+          },
+          {
+            q: "Can I move my Google Photos library into Ente Photos?",
+            a: "Yes, in Ente’s desktop app or on its website, but not in its phone apps. Unzip every part of your Google Takeout download into one folder and keep the subfolders as they are. Ente needs each photo beside the detail file Google made for it. Keep your Google copy until you have checked dates and albums in Ente.",
+            sources: [
+              [
+                "Ente Photos on Google Takeout metadata",
+                "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/metadata-and-editing.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     immich: {
       intro:
         "A free photo library you run on your own server, with phone apps, face search and shared albums.",
@@ -200,9 +276,18 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "ente",
+      name: "Ente Photos",
+      icon: "ente.png",
+      href: "https://ente.com",
+      action: "Visit Ente Photos",
+    },
+  ],
   compatibility: {
     heading: "Can you bring your Google Photos library with you?",
-    body: "Google Takeout can put details like comments in separate files beside your pictures. **Keep the whole download together.** Immich’s guides recommend a community tool called immich-go that can read those extra files.\n\n**Check more than the photo count.** Pick a few pictures with captions, dates you changed and albums you share. Find them in Immich and check the details before deleting anything in Google Photos.\n\n**Keep a backup of Immich’s database, too.** Your original photos live on your drive, but the albums and names you give people in Immich live in the database.",
+    body: "Google Takeout can put details like comments in separate files beside your pictures. **Keep the whole download together.** Immich’s guides recommend a community tool called immich-go that can read those extra files.\n\n**Check more than the photo count.** Pick a few pictures with captions, dates you changed and albums you share. Find them in Immich and check the details before deleting anything in Google Photos.\n\n**Keep a backup of Immich’s database, too.** Your original photos live on your drive, but the albums and names you give people in Immich live in the database. Ente Photos can also import a Google Takeout download. Its desktop app exports albums as folders, with photo details in separate files, while the web app cannot export.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",

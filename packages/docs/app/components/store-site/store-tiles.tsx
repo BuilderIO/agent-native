@@ -8,7 +8,6 @@ import { appClip } from "./store-app-clips";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
-import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -42,8 +41,8 @@ export function smallerCopies(src: string, width: number) {
   return copies.join(", ");
 }
 
-const heroSizes = "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw";
-const cardSizes = "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw";
+const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
+const cardSizes = "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
 
 export function AppIcon({
   app,
@@ -81,7 +80,6 @@ export function CornerBadge({ children }: { children: ReactNode }) {
 
 export function FeatureCard({
   to,
-  theme,
   name,
   summary,
   image,
@@ -90,14 +88,11 @@ export function FeatureCard({
   dimensions,
   srcSet,
   eager = false,
-  carousel,
   hero = false,
-  closeUp,
   badge,
   action,
 }: {
   to: string;
-  theme: TileTheme;
   name: string;
   summary: string;
   image: string;
@@ -106,9 +101,7 @@ export function FeatureCard({
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
   eager?: boolean;
-  carousel?: boolean;
   hero?: boolean;
-  closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
@@ -125,150 +118,78 @@ export function FeatureCard({
   ) : (
     name
   );
-  if (hero) {
-    const poster = {
-      "data-art": theme.finish,
-      style: theme.style,
-      className:
-        "store-poster group @container block h-full overflow-hidden rounded-[14px] no-underline hover:no-underline",
-    };
-    const content = (
-      <div className="store-hero">
-        <h3 className="[&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-          {title}
-        </h3>
-        <p className="[&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-          {summary}
-        </p>
-        <span className="store-hero-action">{action}</span>
-        {video ? (
-          <div className="store-hero-picture pointer-events-none">
-            <StoreVideo
-              clip={video}
-              poster={image}
-              alt=""
-              tile
-              hero={eager}
-              zoom={false}
-              fill
-              srcSet={srcSet}
-              sizes={srcSet && heroSizes}
-            />
-          </div>
-        ) : (
-          <StoreScreenshot
-            hero={eager}
-            fetchPriority={eager ? "high" : undefined}
-            srcSet={srcSet}
-            sizes={srcSet && heroSizes}
-            src={image}
-            width={dimensions?.width}
-            height={dimensions?.height}
-            alt={imageAlt}
-            className="store-hero-picture"
-          />
-        )}
-      </div>
-    );
-    return video ? (
-      <div {...poster}>{content}</div>
-    ) : (
-      <Link data-an-prefetch="viewport" to={to} {...poster}>
-        {content}
-      </Link>
-    );
-  }
-  // The tallest a picture or clip gets, in cqw. The width follows from its shape.
-  const tallest = carousel ? 30 : 40;
-  const card = {
-    "data-art": theme.finish,
-    style: theme.style,
-    className:
-      "store-poster group @container block h-full overflow-hidden rounded-2xl no-underline hover:no-underline",
-  };
+  const clip = video && (
+    <StoreVideo
+      clip={video}
+      poster={image}
+      alt=""
+      tile
+      hero={eager}
+      zoom={false}
+      srcSet={srcSet}
+      sizes={srcSet && (hero ? heroSizes : cardSizes)}
+    />
+  );
+  const still = !video && (
+    <StoreScreenshot
+      hero={eager}
+      fetchPriority={hero && eager ? "high" : undefined}
+      srcSet={srcSet}
+      sizes={srcSet && (hero ? heroSizes : cardSizes)}
+      src={image}
+      width={dimensions?.width}
+      height={dimensions?.height}
+      alt={imageAlt}
+      className="block h-auto w-full rounded-[inherit]"
+    />
+  );
+  // Pictures keep their own shape, with no color around them.
   const content = (
-    <div
-      className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
-    >
+    <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
-        className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+        className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
       >
-        <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase]">
-          {closeUp && badge}
+        {clip}
+        {still}
+        {badge && <div className="absolute -bottom-3 start-4">{badge}</div>}
+      </div>
+      <div
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
+      >
+        <h3
+          className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+        >
           {title}
         </h3>
-        <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
           {summary}
         </p>
-        <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit">
+        <span
+          className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
+        >
           {action}
         </span>
       </div>
-      <div
-        className={`relative w-[53%] min-w-0 ${video ? "pointer-events-none" : "motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]"} ${closeUp ? "@max-[500px]:w-full" : ""}`}
-      >
-        {video ? (
-          <div
-            className="mx-auto rounded-lg shadow-xl"
-            style={{
-              maxWidth: (tallest * video.width) / video.height + "cqw",
-            }}
-          >
-            <StoreVideo
-              clip={video}
-              poster={image}
-              alt=""
-              tile
-              hero={eager}
-              zoom={false}
-              srcSet={srcSet}
-              sizes={srcSet && cardSizes}
-            />
-          </div>
-        ) : (
-          (closeUp ?? (
-            <StoreScreenshot
-              hero={eager}
-              srcSet={srcSet}
-              sizes={srcSet && cardSizes}
-              src={image}
-              width={dimensions?.width}
-              height={dimensions?.height}
-              alt={imageAlt}
-              style={
-                dimensions && {
-                  maxWidth: `min(100%, ${(tallest * dimensions.width) / dimensions.height}cqw)`,
-                }
-              }
-              className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
-            />
-          ))
-        )}
-        {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
-      </div>
     </div>
   );
+  const card =
+    "group @container relative h-full rounded-2xl text-inherit no-underline hover:no-underline " +
+    (hero ? "grid items-center" : "block");
   return video ? (
-    <div {...card} className={card.className + " relative"}>
-      {content}
-    </div>
+    <div className={card}>{content}</div>
   ) : (
-    <Link data-an-prefetch="viewport" to={to} {...card}>
+    <Link data-an-prefetch="viewport" to={to} className={card}>
       {content}
     </Link>
   );
 }
 export function PromoTile({
   app,
-  theme,
   eager,
-  carousel,
   hero,
 }: {
   app: App;
-  theme: TileTheme;
   eager?: boolean;
-  carousel?: boolean;
   hero?: boolean;
 }) {
   const t = useT();
@@ -278,7 +199,6 @@ export function PromoTile({
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
       image={clip?.poster ?? shot?.src ?? asset + app.icon}
@@ -292,7 +212,6 @@ export function PromoTile({
             : undefined
       }
       eager={eager}
-      carousel={carousel}
       hero={hero}
       action={t("store.view")}
     />
@@ -359,15 +278,13 @@ export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { tiles, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf();
   const t = useT();
   const id = useId();
-  const cards = tiles.map(({ item: app, theme }, index) => (
+  const cards = picks.map((app, index) => (
     <PromoTile
       key={app.id}
       app={app}
-      theme={theme}
-      carousel
       hero={!!action}
       eager={!!action && index === 0}
     />

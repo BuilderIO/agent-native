@@ -15,16 +15,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
         width: 2032,
         height: 1072,
         alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
-        caption:
-          "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
         src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
         width: 2032,
         height: 1072,
         alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
-        caption:
-          "Choosing both #coast and #packing narrows our four notes to the two that have both tags.",
       },
     ],
     review: {
@@ -68,6 +64,72 @@ export const appleNotesAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    affine: {
+      intro:
+        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
+        good: [
+          "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
+          "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
+        ],
+        bad: [
+          "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
+          "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
+        ],
+        questions: [
+          {
+            q: "Can I bring my Apple Notes into AFFiNE?",
+            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
+            sources: [
+              [
+                "Apple’s guide",
+                "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
+              ],
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+          {
+            q: "Can my family share a list in AFFiNE?",
+            a: "Yes, once you’ve turned on AFFiNE’s cloud. Three people can share a workspace for free. Everyone will need an account. If they all use Apple devices, an Apple Notes invite is less fuss.",
+            sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
+          },
+          {
+            q: "Will AFFiNE work without the internet?",
+            a: "Yes. The desktop app works offline without an account.",
+            sources: [
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+        ],
+      },
+    },
     memos: {
       intro:
         "Memos is a free, private place for quick notes that reads like a personal feed.",
@@ -144,48 +206,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
             a: "It depends on who runs it. The person who runs a Memos server can read private notes on it.",
             sources: [
               ["Memos documentation", "https://usememos.com/docs/usage/spaces"],
-            ],
-          },
-        ],
-      },
-    },
-    affine: {
-      intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
-      review: {
-        intro:
-          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
-        good: [
-          "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
-          "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-        ],
-        bad: [
-          "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
-          "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
-        ],
-        questions: [
-          {
-            q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
-            sources: [
-              [
-                "Apple’s guide",
-                "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-              ],
-              ["AFFiNE’s download page", "https://affine.pro/download"],
-            ],
-          },
-          {
-            q: "Can my family share a list in AFFiNE?",
-            a: "Yes, once you’ve turned on AFFiNE’s cloud. Three people can share a workspace for free. Everyone will need an account. If they all use Apple devices, an Apple Notes invite is less fuss.",
-            sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
-          },
-          {
-            q: "Will AFFiNE work without the internet?",
-            a: "Yes. The desktop app works offline without an account.",
-            sources: [
-              ["AFFiNE’s download page", "https://affine.pro/download"],
             ],
           },
         ],

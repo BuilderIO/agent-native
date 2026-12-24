@@ -50,6 +50,16 @@ npx an-mod@latest ghostty ghostty-tag-agent
 
 The CLI builds **Ghostty Tag** as a separate app with its own settings. At an empty prompt, type `@claude fix this` or `@codex fix this` with a signed-in CLI. Press ⌘R to follow up. [Setup steps and what gets shared](../../mods/ghostty/ghostty-tag-agent/README.md). Reopen it with `npx an-mod@latest open ghostty`.
 
+### See failed screenshot tests in Zed on macOS
+
+On an Apple silicon Mac with Apple's Command Line Tools, [Rust](https://rustup.rs) and CMake, run:
+
+```sh
+npx an-mod@latest zed zed-test-screenshot
+```
+
+The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
+
 ### Install VS Code mods on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
@@ -130,7 +140,7 @@ npx an-mod remove my-mod --repo .
 npx an-mod rollback --repo .
 ```
 
-All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
+All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. Exit 4 leaves the app as it was and prints the line to type in your coding agent. With `--json`, it returns the files to edit. Read its fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
 ## Install a mod from a GitHub URL
 

@@ -36,8 +36,6 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
-      caption:
-        "FreeCAD lists the parts of an assembly in a tree on the left. Pick one there to select it in the model.",
       credit: {
         text: "Stealthburner CW2.5 by Voron Design contributors, GPL v3",
         href: "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
@@ -47,14 +45,10 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/carrier.webp",
       alt: "A gray carrier plate with a central pocket and two threaded holes in FreeCAD",
-      caption:
-        "On our own carrier, the tree records each operation. We can reopen the hole settings to change the thread.",
     },
     {
       src: "/store-preview/guides/freecad-review/drawing.webp",
       alt: "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions",
-      caption:
-        "A drawing sheet in FreeCAD, with four views of the carrier and six dimensions.",
       credit: {
         text: "A3 template by Benjamin May, CC0",
         href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
@@ -166,7 +160,7 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. FreeCAD’s user feedback comes from Hacker News and Linux app store reviews. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
   method: [
     [
       "SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility.",

@@ -15,9 +15,6 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
-  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
-  Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
-  https://github.com/storytold/figcraft
   /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
   Photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
@@ -62,6 +59,17 @@ Clip on the Compositor app page, recorded by us on Dec 23, 2026. The poster is t
   /store-preview/apps/compositor-clip.mp4, compositor-clip.webp
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
+
+Clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build with mods in it. The poster is the clip's first frame.
+  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
 
 Clip on the HyperFrames app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/hyperframes-clip.mp4, hyperframes-clip.webp
@@ -140,6 +148,11 @@ Clip in the LightCraft review and on the Lightroom comparison page, recorded by 
   /store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4, lightcraft-nightfall-clip.webp
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
+
+Clip on the Lightroom comparison page, recorded by us in darktable 5.8.0 on Linux on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/guides/lightroom/darktable-compare-clip.mp4, darktable-compare-clip.webp
+  Photo: IMG_8994 by Kees, CC0. The small photo in the filmstrip is IMG_9010, CC0.
+  https://discuss.pixls.us/t/13804
 
 Clip on the Photoshop comparison page, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-blend-clip.mp4, photocraft-blend-clip.webp

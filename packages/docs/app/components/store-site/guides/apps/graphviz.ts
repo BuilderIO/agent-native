@@ -38,14 +38,10 @@ export const graphviz: AppGuide = {
     {
       src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
       alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
-      caption:
-        "The same list in Graphviz Online as a network, which pulls linked cities together.",
     },
     {
       src: "/store-preview/guides/graphviz-review/spread-graphviz.webp",
       alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
-      caption:
-        "Graphviz Online can also space things out so labels are easy to read.",
     },
     {
       src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
@@ -56,8 +52,6 @@ export const graphviz: AppGuide = {
     {
       src: "/store-preview/guides/graphviz-review/picture-graphviz.webp",
       alt: "Graphviz Online with its text hidden, so a circle of cities and their airline routes fills the window",
-      caption:
-        "Hide the text in Graphviz Online and the map gets the whole window.",
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
@@ -79,7 +73,7 @@ export const graphviz: AppGuide = {
   takeaway:
     "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
   feedback:
-    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News.",
+    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
   method: [
     [
       "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",

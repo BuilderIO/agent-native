@@ -25,7 +25,6 @@ export const kdenlive: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
       alt: "Kdenlive with its color tools beside a frozen waterfall",
-      caption: "Kdenlive. Color controls and scopes beside the shot.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -37,7 +36,6 @@ export const kdenlive: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
       alt: "Kdenlive with captions on a scene from Tears of Steel",
-      caption: "Kdenlive. The film’s own subtitles on the timeline.",
       credit: {
         text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
         href: "https://mango.blender.org/",
@@ -49,7 +47,6 @@ export const kdenlive: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
       alt: "Kdenlive with its audio mixer open",
-      caption: "Kdenlive. The mixer and the sound on the timeline.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -110,8 +107,7 @@ export const kdenlive: AppGuide = {
   },
   takeaway:
     "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small. Make one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. **Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it. **Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
-  feedback:
-    "Kdenlive’s user feedback comes from Hacker News and Linux app store reviews.",
+  feedback: "Each app’s user feedback sources are listed with its reports.",
   original: "premiere-pro",
   studies: {},
   method: [

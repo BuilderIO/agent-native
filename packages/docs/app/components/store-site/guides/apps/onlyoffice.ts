@@ -37,8 +37,7 @@ export const onlyoffice: AppGuide = {
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
       alt: "A newsletter with a wide nebula photo in ONLYOFFICE.",
-      caption:
-        "ONLYOFFICE keeps margins, columns and spacing together on its Layout tab. Photo by NASA, ESA, CSA and STScI.",
+      caption: "Photo by NASA, ESA, CSA and STScI.",
     },
   ],
   originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",
@@ -61,7 +60,7 @@ export const onlyoffice: AppGuide = {
   takeaway:
     "**Choose ONLYOFFICE if Word files come to you all the time** and you want to read and edit them for free. Before sending an edited file back, ask the recipient to check a copy in Word. **Stay with Microsoft Word if you need mail merge or macros on your computer**, or if your team already shares files in OneDrive or SharePoint. **For a novel or a thesis, try LibreOffice Writer first.** Before you switch, open three files you’ve already finished in Word and compare the page counts. That tells you more than any review.",
   feedback:
-    "For ONLYOFFICE Document Editor, we counted reports from Hacker News and Linux app store reviews. We left out reviews of the phone and tablet apps. Every report we counted for Microsoft Word came from Hacker News.",
+    "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps.",
   original: "word",
   method: [
     [
@@ -77,7 +76,7 @@ export const onlyoffice: AppGuide = {
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
     ],
     [
-      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",
     ],
   ],
   studies: {},

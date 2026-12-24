@@ -163,6 +163,9 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    macApp: "This is {{app}} for Mac. The Store installs the web edition.",
+    ownBuild:
+      "This is our own build of {{app}} with mods in it, not an untouched download.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",
@@ -186,6 +189,18 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Check a YNAB export before you import it",
+        workflow:
+          "Choose Import my budget → nYNAB → Check balances without importing, then select the JSON export of your plan. Accounts whose reported balance differs from their transactions come first, marked Different. Totals include future transactions, so a difference can come from the export date. Nothing is imported until you go back and choose the file again.",
+        alt: "A Check balances window lists three accounts. Everyday Card is marked Different and the other two are marked Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Find payments you may have entered twice",
+        workflow:
+          "Open an account, clear any search or filters and choose Find possible duplicates in the account menu. Payments or deposits with the same payee, date and amount appear one below the other. Read the notes before you delete anything, because two identical entries can both be real. Run the check again after an edit.",
+        alt: "Everyday Card filtered to three pairs of matching payments for a cinema, a fuel station and a grocer.",
+      },
       "figcraft-swatch-pinning": {
         task: "Keep your brand colors one click away",
         workflow:
@@ -370,6 +385,17 @@ const enUS = {
         alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Apple silicon Mac only. Needs Apple’s Command Line Tools, Rust, CMake, Node.js 22.18 or newer and 16 GB free. The first install can take 20 minutes. Sign-ins and AI keys are saved unencrypted. Built from Zed’s source. Not affiliated with Zed.",
+        task: "See what a failed screenshot test caught",
+        workflow:
+          "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line. Drag across it to compare, or show only the changed pixels. Fix the page and run the test again, and the picture goes away.",
+        beforeAlt:
+          "A test file in Zed with a picture of a lamp shop under the failing line. The Buy now button shows on the expected side and is missing on the actual side.",
+        alt: "The same test with only the changed pixels. The shape of the missing Buy now button stands out in red.",
+        clipNote: "The clip is sped up.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
@@ -428,7 +454,7 @@ const enUS = {
         intro:
           "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Known problem: a running chat in the Agents window shows its permission and agent mode buttons only with the mod’s look off. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards. To update, quit My Code, run npx an-mod@latest remove vscode-agent-workbench --repo vscode and then the install command again.",
         task: "Ask about the code you’re reading",
         workflow:
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
@@ -685,6 +711,7 @@ const enUS = {
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "zed-test-screenshot": "Screenshot under the test",
       "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
@@ -811,6 +838,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "zed-test-screenshot":
+        "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
       "ghostty-tag-agent":
         "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":
@@ -1111,6 +1140,8 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    terminalInstall: "Install from the terminal",
+    getPaused: "Get is paused while we fix a crash with RAW photos.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1166,7 +1197,7 @@ const enUS = {
     utilities: "Browsers and utilities",
     develop: "Developer tools",
     modsShelf: "Free mods",
-    title: "Customize open-source apps with your AI agent.",
+    title: "Apps that adapt to every person.",
     tagline:
       "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
@@ -1380,6 +1411,25 @@ const enUS = {
   feedback: {
     label: "Feedback",
     placeholder: "Tell us what would make these docs better.",
+    evidence: "Read the reports",
+    love: "Users love",
+    miss: "Users miss",
+    quotes: "In their words",
+    barPositive: "positive",
+    barMixed: "mixed",
+    barNegative: "negative",
+    sourcesMethod: "Methodology and sources",
+    title: "What people say about {{name}}",
+    from: "From {{sources}}",
+    countedOne:
+      "We’ve counted one person’s report. A grade needs {{reportsNeeded}}.",
+    countedMany:
+      "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
+    reportsCount: "{{total}} reports",
+    reportsCountOne: "{{total}} report",
+    noReports:
+      "We found no user reports we could count in the public forums we checked.",
+    fewReports: "A grade needs {{reportsNeeded}} reports.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native visual planning demo",
@@ -1874,7 +1924,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "Your apps should adapt to you.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       resources: "Resources",
       community: "Community",
@@ -4204,9 +4254,16 @@ const enUS = {
     formsAgent: "Talk to the Agent",
     formsIntegrations: "Cross-App Use",
     formsDevelopers: "Developer Guide",
+    onThisPage: "On this page",
+    apps: "Apps",
+    sections: "Sections",
+    sourcesAndGrading: "Sources and grading",
+    license: "License",
+    credits: "Credits",
+    relatedLinks: "Related links",
   },
   desktopHome: {
-    title: "Your apps should {{word}} to you.",
+    title: "Apps that {{word}} to every person.",
     word: "adapt",
     intro:
       "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
@@ -4254,6 +4311,86 @@ const enUS = {
     endBody: "Because no two people use an app the same way.",
     source: "Agent-Native Desktop is {{link}}.",
     sourceLink: "free and open source",
+  },
+  grades: {
+    app: "App",
+    tableLabel: "Grades for each app",
+    about: "About these grades",
+    notGraded: "Not graded",
+    howWeGrade: "How we grade",
+    price: "Price",
+    customization: "Customization",
+    levelFullSource: "Full source",
+    levelExtensions: "Extensions",
+    levelSettings: "Settings",
+    notYetGraded: "Not yet graded",
+    noLongerAvailable: "No longer available",
+    doesNotApply: "Doesn’t apply",
+    setsTheStandard: "Sets the standard",
+    borderline: "borderline",
+    roundOmitted: "with one round left out",
+    rangeTo: "to",
+  },
+  col: {
+    overall: "Overall",
+    features: "Features",
+    compatibility: "Compatibility",
+    performance: "Performance",
+    userFeedback: "User feedback",
+    development: "Development",
+  },
+  status: {
+    notTested: "Not tested",
+    notGraded: "Not graded",
+    cantTestYet: "Can’t test yet",
+    tooFewReports: "Too few reports",
+    new: "New",
+    noDatedReleases: "No dated releases",
+    couldntCheck: "Couldn’t check",
+    doesNotApply: "Doesn’t apply",
+    noLongerAvailable: "No longer available",
+  },
+  section: {
+    interface: "The apps",
+    matrix: "Features",
+    fileCompatibility: "Compatibility",
+    extensionCatalog: "Compatibility",
+    performance: "Performance",
+    prices: "Price",
+    reports: "User feedback",
+    development: "Development",
+    customization: "Customization",
+    editorMods: "Mods",
+    mods: "Mods",
+    recommendation: "Would we switch?",
+    questions: "FAQs",
+    scoring: "How we grade",
+  },
+  prices: {
+    heading: "What does it cost?",
+  },
+  features: {
+    showAllFeatures: "Show all {{count}} features",
+    showAllTasks: "Show all {{count}} tasks",
+    heading: "Feature comparison",
+    feature: "Feature",
+    supported: "Supported",
+    partial: "Partial",
+    unavailable: "Unavailable",
+    unverified: "Unverified",
+    withMod: "With mod",
+    showSummary: "Show summary",
+    seeFullReport: "See the full report",
+    permalink: "Link to this feature",
+    scroll: "Swipe across the table to see all the apps.",
+    method: "How we verify features",
+    diagramTests: "Diagram library tests",
+    handsOn: "Hands-on",
+    source: "Source",
+    mod: "Mod",
+    additionalHeading: "Additional features",
+    showFirstFeatures: "Show first {{limit}} features",
+    showFirstTasks: "Show first {{limit}} tasks",
   },
 };
 
