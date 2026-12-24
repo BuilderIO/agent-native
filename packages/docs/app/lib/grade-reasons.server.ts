@@ -2442,8 +2442,8 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4411,8 +4411,8 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Can't test yet",
+          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
