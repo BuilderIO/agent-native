@@ -43,7 +43,7 @@ export const conductor: GuideData = {
         id: "agent-finished",
         name: "See when an agent finishes",
         values: ["unknown", "verified", "verified"],
-        note: "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. We haven’t confirmed this in Conductor. Emdash shows each agent’s state in its sidebar and can send a notice when one finishes or needs you.",
+        note: "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. We haven’t confirmed this in Conductor. Emdash shows each agent’s state next to its task in the sidebar.",
         sources: [
           "",
           "https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md",
@@ -54,7 +54,7 @@ export const conductor: GuideData = {
         id: "pull-requests",
         name: "Open and merge pull requests",
         values: ["verified", "verified", "verified"],
-        note: "Conductor adds a Checks page that shows what still blocks a merge. Emdash creates pull requests, shows CI checks, and merges from one place.",
+        note: "Conductor adds a Checks page that shows what still blocks a merge. Emdash creates pull requests, shows their automatic checks and merges them in one place.",
         sources: [
           "https://www.conductor.build/docs/reference/checks",
           "https://github.com/pingdotgg/t3code/blob/main/docs/user/source-control.md",

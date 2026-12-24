@@ -21,11 +21,11 @@ export const googlePhotos: GuideData = {
         id: "timeline",
         name: "Find photos by date",
         values: ["unknown", "verified", "verified"],
-        note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. We haven’t confirmed that you can jump to a month or year in Google Photos. Ente Photos shows the newest photos first, by the date each was taken. Type a month or year in its search to jump there.",
+        note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. We haven’t confirmed that you can jump to a month or year in Google Photos. In Ente Photos, type a date, month or year in the search bar.",
         sources: [
           "",
           "https://github.com/immich-app/immich/blob/v3.4.3/web/src/lib/components/timeline/Scrubber.svelte#L336-L341",
-          "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/albums-and-organization.md",
+          "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/index.md",
         ],
       },
       {
