@@ -173,8 +173,8 @@ export const capcut: GuideData = {
       {
         id: "exchange",
         name: "Timelines to and from other editors",
-        values: ["unknown", "partial", "verified", "partial", "partial"],
-        note: "On Linux, Concat opened one unencrypted project in CapCut’s format. We created it outside CapCut and never opened it there. A title edit survived reopening in Concat. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive supports OpenTimelineIO in both directions. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Separately, FilmCraft’s command-line tool opened one Kdenlive export, but the titles were empty and the color was missing. We didn’t try the reverse.",
+        values: ["unknown", "partial", "partial", "partial", "partial"],
+        note: "On Linux, Concat opened one unencrypted project in CapCut’s format. We created it outside CapCut and never opened it there. A title edit survived reopening in Concat. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Separately, FilmCraft’s command-line tool opened one Kdenlive export, but the titles were empty and the color was missing. We didn’t try the reverse.",
         sources: [
           "https://www.capcut.com/help/export-videos-in-capcut",
           "#scoring",
