@@ -54,13 +54,14 @@ export const omnigraffle: GuideData = {
       {
         id: "arrange",
         name: "Arrange a diagram for you",
-        values: ["verified", "missing", "verified"],
-        note: "OmniGraffle and Graphviz Online use the same layout engine. OmniGraffle also lets you adjust the result by hand.",
+        values: ["verified", "mod", "verified"],
+        note: "OmniGraffle and Graphviz Online use the same layout engine. OmniGraffle also lets you adjust the result by hand. In the Agent-Native version of Excalidraw, the Tidy diagram mod turns a tangled flowchart into readable rows and keeps its arrows attached.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/features/",
-          "https://github.com/excalidraw/excalidraw",
+          "https://www.agent-native.com/apps/mods/excalidraw-tidy-diagram/",
           "https://dreampuf.github.io/GraphvizOnline/",
         ],
+        mod: "Tidy diagram",
         tested: [2],
       },
       {

@@ -177,13 +177,14 @@ export const miro: GuideData = {
       {
         id: "tables",
         name: "Put a table on the board",
-        values: ["verified", "missing", "missing"],
-        note: "Excalidraw lists tables on its roadmap. Mermaid Live Editor can draw database tables, but not a plain one.",
+        values: ["verified", "mod", "missing"],
+        note: "In the Agent-Native version of Excalidraw, the Paste table mod turns copied spreadsheet cells into an editable table. Mermaid Live Editor can draw database tables, but not a plain one.",
         sources: [
           "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/roadmap",
+          "https://www.agent-native.com/apps/mods/excalidraw-paste-table/",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
+        mod: "Paste table",
       },
       {
         id: "sharp-export",
