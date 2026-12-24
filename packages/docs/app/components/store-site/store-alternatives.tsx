@@ -130,6 +130,8 @@ type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
   originalScores?: OriginalScores | undefined;
+  featureNames?: string[] | undefined;
+  appendixNames?: string[] | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -1453,7 +1455,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <EditorWindows key={guide.slug} {...hero} />
         )}
       </div>
-      {scores.length > 0 && <GradeTable products={products} />}
+      {scores.length > 0 && (
+        <GradeTable
+          products={products}
+          {...(page.featureNames ? { matrixLive: true } : {})}
+        />
+      )}
       {(english || scores.length > 0) && (
         <SectionNav
           apps={[...options, graded]}
@@ -1471,7 +1478,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 }
               : {
                   interface: true,
-                  matrix: false,
+                  matrix: Boolean(page.featureNames),
                   [files ?? "file-compatibility"]: Boolean(files),
                   performance: false,
                   prices: Boolean(scoreGrid),
@@ -1493,7 +1500,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         grid={scoreGrid}
       />
 
-      {page.locale === "en-US" && (
+      {page.locale === "en-US" ? (
         <FeatureReport
           slug={guide.slug}
           guide={guide}
@@ -1502,6 +1509,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             : {})}
           {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
         />
+      ) : (
+        page.featureNames && (
+          <FeatureReport
+            slug={guide.slug}
+            guide={guide}
+            resolvedNames={page.featureNames}
+            appendixNames={page.appendixNames}
+            {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
+          />
+        )
       )}
       {!original && page.choice && (
         <Differences

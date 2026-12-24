@@ -157,10 +157,13 @@ const plain =
 export function GradeTable({
   products,
   panels,
+  matrixLive,
 }: {
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
+  /** The feature table renders on this translated page, so its links are live. */
+  matrixLive?: boolean;
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
@@ -244,6 +247,7 @@ export function GradeTable({
                   settings: t("grades.levelSettings"),
                 }}
                 columnLabels={columnLabels}
+                matrixLive={matrixLive}
               />
             ))}
           </tbody>
@@ -317,6 +321,7 @@ function Row({
   methodLabel,
   levelLabels,
   columnLabels,
+  matrixLive,
 }: {
   product: GradedProduct;
   shown: boolean[];
@@ -326,6 +331,7 @@ function Row({
   methodLabel: string;
   levelLabels: Record<string, string>;
   columnLabels: string[];
+  matrixLive?: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
@@ -419,7 +425,8 @@ function Row({
                 </span>
               ) : !english &&
                 !item.performanceHref &&
-                deadOnTranslatedPages.has(href) ? (
+                deadOnTranslatedPages.has(href) &&
+                !(href === "matrix" && matrixLive) ? (
                 <span className={cell}>{grade}</span>
               ) : (
                 <a

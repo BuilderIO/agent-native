@@ -110,6 +110,7 @@ import {
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
+import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
 
@@ -338,6 +339,14 @@ export function buildAlternativesPages(
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const localizedGrid =
+        guide && locale !== "en-US"
+          ? (guideScores(guide)?.fieldwork?.grid ?? featureReport(guide.slug))
+          : undefined;
+      const localizedRows =
+        guide && locale !== "en-US"
+          ? localizedFeatureRows(locale, guide.slug, localizedGrid)
+          : {};
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
       const reviewQuotes = words
@@ -707,6 +716,18 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+              ]
+            : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
               ]
             : []),
           ...(guide?.slug === "tldraw" && !guideData(slug)

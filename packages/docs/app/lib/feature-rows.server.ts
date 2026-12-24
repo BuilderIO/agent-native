@@ -1,0 +1,49 @@
+import { featureRowRegistry } from "../components/store-site/store-feature-row-registry";
+import {
+  assembleFeatureRows,
+  resolveLocalizedFeatureRows,
+  warnMissingFeatureTranslations,
+  type FeatureGrid,
+  type FeatureRowRegistry,
+} from "../components/store-site/store-photo-report-data";
+
+/**
+ * Server-only resolution of translated feature-row names for one guide.
+ * Returns {} when any rendered row lacks a valid translation, so the page
+ * omits the whole feature table for that locale (grades still show).
+ */
+export function localizedFeatureRows(
+  locale: string,
+  slug: string,
+  grid?: FeatureGrid,
+): { featureNames?: string[]; appendixNames?: string[] } {
+  if (locale === "en-US") return {};
+  const assembled = assembleFeatureRows(slug, grid);
+  if (!assembled) return {};
+  const registry = (featureRowRegistry[locale] ?? {}) as FeatureRowRegistry;
+  warnMissingFeatureTranslations(locale, slug, assembled.rows, registry);
+  const featureNames = resolveLocalizedFeatureRows(
+    locale,
+    slug,
+    assembled.rows,
+    registry,
+  );
+  if (!featureNames) return {};
+  let appendixNames: string[] | undefined;
+  if (assembled.appendix) {
+    const appendixRows = assembled.appendix.rows.map((row) => ({
+      id: row.feature,
+      name: row.feature,
+      tracker: true,
+    }));
+    warnMissingFeatureTranslations(locale, slug, appendixRows, registry);
+    appendixNames = resolveLocalizedFeatureRows(
+      locale,
+      slug,
+      appendixRows,
+      registry,
+    );
+    if (!appendixNames) return {};
+  }
+  return { featureNames, appendixNames };
+}
