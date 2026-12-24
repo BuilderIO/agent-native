@@ -999,7 +999,7 @@ it.each([
     const poster = appClip({ id })?.poster;
     assert.isDefined(poster);
     expect(html.split("<table")[0]).toContain(poster);
-    const section = html.split(`id="option-${id}"`)[1];
-    expect(section.split("</section>")[0]).toContain(poster);
+    const section = html.split(`id="option-${id}"`).at(1);
+    expect(section?.split("</section>")[0]).toContain(poster);
   },
 );
