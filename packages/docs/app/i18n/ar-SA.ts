@@ -1364,7 +1364,7 @@ const arSA = {
     countedMany:
       "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
     reportsCount: "{{total}} تقارير",
-    reportsCountOne: "رأي واحد",
+    reportsCountOne: "رأي {{total}}",
     noReports:
       "لم نجد أي آراء للمستخدمين يمكننا احتسابها في المنتديات العامة التي راجعناها.",
     fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تقارير.",

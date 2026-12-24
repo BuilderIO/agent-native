@@ -454,15 +454,12 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     .getAllByRole("columnheader")
     .findIndex((header) => header.textContent === "Compatibility");
   expect(
-    listed.filter((_, i) =>
-      ["Not tested", "Can’t test yet", "Not graded"].includes(
-        view
-          .getAllByRole("rowheader")
-          .at(i)
-          ?.closest("tr")
-          ?.cells.item(column)?.textContent ?? "",
+    view
+      .getAllByRole("rowheader")
+      .map((header) => header.closest("tr")?.cells.item(column)?.textContent)
+      .filter((text) =>
+        ["Not tested", "Can’t test yet", "Not graded"].includes(text ?? ""),
       ),
-    ),
   ).toHaveLength(missing);
   const one = rows.filter(({ id }) =>
     // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.

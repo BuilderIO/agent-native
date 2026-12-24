@@ -433,8 +433,11 @@ it("shows an Overall from the first grade that counts", () => {
   expect(overallLine(releases)).toContain(
     "This score comes from its development grade alone.",
   );
-  expect(gradeCoverage([own, releases]).details).toContain(
-    "Only development counts for now, so the score can still change.",
+  expect(gradeCoverage([own, releases]).details).toContainEqual(
+    expect.objectContaining({
+      sentence:
+        "Only development counts for now, so the score can still change.",
+    }),
   );
   // MaterialCraft came out too recently for its releases to count.
   const none = graded({ ...page, app: "MaterialCraft", features: null });
@@ -793,10 +796,10 @@ it("can leave categories out of the overall grade with one setting", () => {
   );
   expect(weightsText([])).toMatch(
     // oracle-change: Extension support counts under Features, so only files are named here.
-    // oracle-change: It names the two kinds of app whose score waits, which the old sentence denied.
+    // oracle-change: Any one grade that counts is enough for a score now.
     // oracle-change: An unfinished score has a letter, and the text says it can change.
     // oracle-change: A Development grade from a short record shows, but doesn’t count yet.
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets a score as soon as it has one grade that counts\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
   );
 });
 

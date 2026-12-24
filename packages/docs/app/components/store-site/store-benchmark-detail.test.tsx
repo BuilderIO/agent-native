@@ -341,7 +341,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
   // oracle-change: A missing Features grade no longer withholds Overall.
-  expect(code).toContain('aria-label="VS Code (OSS) · Overall');
+  expect(ossRow?.replace(/<[^>]+>/g, "")).toContain("A100");
   const guideText = code?.replace(/<[^>]+>/g, "");
   // oracle-change: The guide names the features we could not verify in the installed edition.
   expect(guideText).toContain(
