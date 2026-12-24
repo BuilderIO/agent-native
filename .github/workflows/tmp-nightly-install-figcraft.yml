@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           # npx uses registry integrity. The test also pins manifest and patch SHA-256 independently.
           # Automatic install and post-removal launches are online. Only the design exercise runs offline.
-          version=UNSET
+          version=0.2.3
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-nightly-[0-9]+)?$ ]]; then
             echo '{"code":"EXACT_VERSION_REQUIRED"}'
             exit 1

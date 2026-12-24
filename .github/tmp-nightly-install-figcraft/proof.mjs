@@ -8,7 +8,7 @@ export const mod = "figcraft-explode-layers";
 const patch =
   "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b";
 const manifest =
-  "c754d15adcfe15ad07652783d26f41256f6f5de40ddd814901a63f9d9aa29c62";
+  "7886fa84269c9bc9e3e99227925cf2e1278f5b83239b1bd8c685bc180f8f956c";
 
 // Check the published bytes before rustup, Git or a mod command can start.
 export function bundled(dist) {
