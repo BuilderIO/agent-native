@@ -584,21 +584,37 @@ function sharedFoldedRootMatch(
     if (root.role !== "assistant" || typeof root.id !== "string") continue;
     if (takenRootIds.has(root.id)) continue;
     const folded = foldedRunIds(root);
+    if (folded.length < 2) continue;
+    const sameFoldedRuns =
+      folded.length === claimedRunIds.size &&
+      folded.every((runId) => claimedRunIds.has(runId));
+    const rootText = text(root);
+    const snapshotText = text(snapshot);
+    // Approval resumes can use a protocol run ID that differs from the saved
+    // continuation. The shared run, full text, and tool calls identify the reply.
     if (
-      folded.length < 2 ||
-      folded.length !== claimedRunIds.size ||
-      !folded.every((runId) => claimedRunIds.has(runId))
+      !sameFoldedRuns &&
+      (!isTerminalAssistant(root) ||
+        !rootText ||
+        rootText !== snapshotText ||
+        !folded.some((runId) => claimedRunIds.has(runId)))
     ) {
       continue;
     }
     const toolMessageIds = representedToolCallMessageIds(root, toolCalls);
+    if (
+      !sameFoldedRuns &&
+      (toolMessageIds?.size !== 1 ||
+        typeof snapshot.id !== "string" ||
+        !toolMessageIds.has(snapshot.id))
+    ) {
+      continue;
+    }
     const rootContentRepresented = contentMatches(
       root,
       snapshot,
       toolMessageIds,
     );
-    const rootText = text(root);
-    const snapshotText = text(snapshot);
     const duplicateTextOnly = Boolean(
       rootText &&
       (snapshotText === rootText ||
