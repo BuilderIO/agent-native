@@ -29,10 +29,14 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Keeps existing cell formatting (such as fill color) on an empty row below the
   table when Total Row is turned on, instead of removing empty formatted cells
   in columns without a label or subtotal.
-- When turning Total Row off, removes only the labels and `SUBTOTAL` formulas
-  that the table wrote itself, leaving any user-typed values or formulas in
-  place below the smaller table; changing one column's total function only
-  touches that column's cell. Undo restores everything in one step.
+- When turning Total Row off, removes cells that match the labels or `SUBTOTAL`
+  formulas the table itself writes, leaving other user-typed values or formulas
+  in place below the smaller table (a user-typed cell whose text or formula
+  matches the table's own generated total is removed too, and Undo restores it
+  in one step). Changing one column's total function only touches that column's
+  cell. Resizing a table with a Total Row moves its own total cells to the new
+  bottom row and refuses without mutating if the new total row is occupied or
+  has merged cells.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.

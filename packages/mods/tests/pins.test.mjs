@@ -62,7 +62,7 @@ test("mods/build.sh patch header guard fails on a patch with an introduction und
       "/bin/bash",
       [
         "-c",
-        `set -euo pipefail\nmods="$1"\napp=demo\n${match[0]}\n`,
+        `set -euo pipefail\nmods="$1"\napp=demo\n${match[0]}\necho PASSED_GUARD\n`,
         "_",
         temp,
       ],
@@ -73,11 +73,15 @@ test("mods/build.sh patch header guard fails on a patch with an introduction und
     join(appDir, "001-good.patch"),
     "diff --git a/a.rs b/a.rs\n--- a/a.rs\n+++ b/a.rs\n",
   );
-  assert.equal(runGuard().status, 0);
+  const ok = runGuard();
+  assert.equal(ok.status, 0);
+  assert.equal(ok.stdout.trim(), "PASSED_GUARD");
 
   writeFileSync(
     join(appDir, "002-intro.patch"),
     "Credit before diff\n\ndiff --git a/a.rs b/a.rs\n",
   );
-  assert.notEqual(runGuard().status, 0);
+  const bad = runGuard();
+  assert.notEqual(bad.status, 0);
+  assert.equal(bad.stdout.trim(), "");
 });
