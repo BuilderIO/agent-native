@@ -47,6 +47,7 @@ type Step =
   | "settings"
   | "no-rebuild"
   | "personal-settings"
+  | "pack"
   | "remove"
   | "stock-refused";
 const failed: Step[] = [];
@@ -390,6 +391,47 @@ try {
     assert(facts.unchangedDate, "A date changed");
     assert(facts.unchangedText, "A text changed");
     assert(facts.readsShow, "This Mac doesn't show reads");
+  });
+
+  // The app exactly as the public command built it. Runs after the last quit.
+  step("pack", () => {
+    const folder = dirname(dirname(dirname(dirname(binary))));
+    const name = "GhosttyTag.app";
+    const file = join(out, name + ".tgz");
+    const verify = (app: string) =>
+      run(home, "/usr/bin/codesign", "--verify", "--deep", "--strict", app);
+    const list = (at: string) =>
+      execFileSync(
+        "/bin/bash",
+        [
+          "-euo",
+          "pipefail",
+          "-c",
+          `cd "$1"; find "$2" -type f -print0 | sort -z | xargs -0 shasum -a 256
+           find "$2" -type l -print0 | sort -z | xargs -0 stat -f '%N -> %Y'`,
+          "list",
+          at,
+          name,
+        ],
+        { encoding: "utf8", maxBuffer: 16 * 1024 ** 2 },
+      );
+    verify(join(folder, name));
+    execFileSync("/usr/bin/tar", ["-czf", file, "-C", folder, name], {
+      env: { ...process.env, COPYFILE_DISABLE: "1" },
+    });
+    const again = join(tmp, "unpacked");
+    mkdirSync(again);
+    run(home, "/usr/bin/tar", "-xzf", file, "-C", again);
+    verify(join(again, name));
+    const files = list(folder);
+    assert.equal(list(again), files);
+    assert.deepEqual(readdirSync(again), [name]);
+    writeFileSync(join(out, "files.txt"), files);
+    facts.app = {
+      sha256: createHash("sha256").update(readFileSync(file)).digest("hex"),
+      bytes: statSync(file).size,
+      commit: own!.commit,
+    };
   });
 
   step("remove", () => {
