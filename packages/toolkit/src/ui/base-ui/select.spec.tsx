@@ -159,8 +159,11 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox", { name: "Fruit" });
     await act(async () => press(trigger));
     const apple = await screen.findByRole("option", { name: "Apple" });
-    const popup = apple.closest<HTMLElement>(".select-popup")!;
-    return { trigger, apple, popup, positioner: popup.parentElement! };
+    const popup = apple.closest<HTMLElement>(".select-popup");
+    if (!popup) throw new Error("option is not inside a .select-popup");
+    const positioner = popup.parentElement;
+    if (!positioner) throw new Error(".select-popup has no parent element");
+    return { trigger, apple, popup, positioner };
   }
 
   it("returns focus on item press and hides the still mounted list from role queries", async () => {
