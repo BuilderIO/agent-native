@@ -2,8 +2,7 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviews } from "./guides";
 import { reviewsDirectory } from "./reviews-directory";
 import { appClip } from "./store-app-clips";
-import { appScreenshots, storeApps } from "./store-content";
-import { appIcon } from "./store-even-icon";
+import { storeApps } from "./store-content";
 import { StoreDisclaimer } from "./store-parts";
 import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
@@ -29,11 +28,9 @@ export function StoreReviewsPage() {
             {reviews.map((review, index) => {
               const listed = storeApps.find((entry) => entry.id === review.id);
               const clip = listed ? appClip(listed) : undefined;
-              const slide = review.slides.at(0);
-              const shot =
-                review.pairs?.windows[0] ??
-                review.window ??
-                (listed && !slide ? appScreenshots(listed).at(0) : undefined);
+              const shot = review.pairs?.windows[0] ?? review.window;
+              const image =
+                clip?.poster ?? shot?.src ?? review.slides.at(0)?.src;
               return (
                 <FeatureCard
                   key={review.id}
@@ -41,12 +38,8 @@ export function StoreReviewsPage() {
                   name={review.name}
                   summary={review.choice}
                   action={reviewLinkLabel(review.name)}
-                  image={
-                    clip?.poster ??
-                    shot?.src ??
-                    slide?.src ??
-                    (listed ? appIcon(listed) : "")
-                  }
+                  image={image}
+                  icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}
                   srcSet={
@@ -54,7 +47,9 @@ export function StoreReviewsPage() {
                   }
                   eager={index < 2}
                   badge={
-                    listed ? <AppIcon app={listed} size={36} /> : undefined
+                    listed && image ? (
+                      <AppIcon app={listed} size={36} />
+                    ) : undefined
                   }
                 />
               );

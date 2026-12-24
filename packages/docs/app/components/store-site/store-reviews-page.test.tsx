@@ -61,16 +61,31 @@ it("lists every published review, each card leading to its review", () => {
   }
 });
 
-it("shows a picture on every card, with the app icon only as its badge", () => {
+it("shows each app icon at its own size, never stretched over the picture area", () => {
   const { container } = wrap(<StoreReviewsPage />);
   const icons = [...container.querySelectorAll('[src*="/icons/"]')];
-  expect(icons.length).toBeGreaterThan(0);
-  for (const icon of icons) {
-    expect(icon.getAttribute("width")).toBe("36");
+  const badges = icons.filter((icon) => icon.getAttribute("width") === "36");
+  const plain = icons.filter((icon) => icon.getAttribute("width") === "96");
+  expect(badges.length).toBeGreaterThan(0);
+  expect(badges.length + plain.length).toBe(icons.length);
+  for (const icon of badges) {
     // A second positioned box around the badge squeezes the icon.
-    expect(icon.parentElement?.parentElement?.className).toContain("relative");
+    const badge = icon.closest(".absolute");
+    ok(badge);
+    expect(badge.parentElement?.closest(".absolute")).toBeNull();
   }
-  expect(container.querySelector('[poster*="/icons/"]')).toBeNull();
+  for (const icon of plain) {
+    expect(icon.closest(".absolute")).toBeNull();
+    expect(icon.parentElement?.className).toContain("aspect-[16/10]");
+  }
+  // Every card has a clip, a picture or the plain icon.
+  for (const heading of container.querySelectorAll("h3")) {
+    ok(
+      heading
+        .closest(".group")
+        ?.querySelector('video, img:not([width="36"]), [width="96"]'),
+    );
+  }
 });
 
 it.each(["figcraft", "zen"])(
