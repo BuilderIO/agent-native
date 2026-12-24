@@ -1085,7 +1085,7 @@ const zhCN = {
       photocraft: "编辑照片、蒙版和 PSD 图层。",
       vectorcraft: "绘制矢量图并调整路径。",
       filmcraft: "剪辑视频并调整颜色和声音。",
-      lightcraft: "处理 RAW 照片并调整光线和颜色。",
+      lightcraft: "处理照片并调整光线和颜色。",
       pdfcraft: "阅读、整理和保护 PDF。",
       effectcraft: "制作动态图形和视觉特效。",
       designcraft: "为印刷出版排版。",

@@ -342,7 +342,8 @@ it("excludes incomplete Office release histories on guides and their reviews", (
   const expected = new Map([
     ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
-    ["Microsoft PowerPoint", "93.9"],
+    // oracle-change: Pictures and charts are a new confirmed feature, so Features is 11 of 12 and Overall 94.4.
+    ["Microsoft PowerPoint", "94.4"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);

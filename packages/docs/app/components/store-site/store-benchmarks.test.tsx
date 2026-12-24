@@ -427,6 +427,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(cells?.item(feedback).textContent).toBe("");
   }
   for (const name of result.ungraded) expect(text).toContain(name);
+  // After the rank, a missing grade says why in words.
+  for (const row of view.getAllByRole("row"))
+    for (const cell of [...row.querySelectorAll("td")].slice(1))
+      expect(cell.textContent).not.toContain("—");
   const placed = result.ranked.map((row, i) => {
     const shown = listed.at(i);
     if (!shown) throw new Error("The table has no row for " + row.app);
@@ -456,13 +460,15 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   expect(text).toContain(
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores could still change.`,
   );
-  expect(view.getAllByText("Can't test yet")).toHaveLength(
+  // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+  expect(view.getAllByText("Can’t test yet")).toHaveLength(
     compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
       .length,
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length +
+      // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+      view.getAllByText("Can’t test yet").length +
       view.queryAllByText("Not graded").length,
     // oracle-change: An app on hold can show a count without a letter too.
   ).toBe(

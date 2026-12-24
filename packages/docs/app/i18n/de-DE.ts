@@ -1226,7 +1226,7 @@ const deDE = {
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",
       vectorcraft: "Zeichne Vektoren und passe Pfade an.",
       filmcraft: "Schneide Videos und passe Ton und Farben an.",
-      lightcraft: "Entwickle RAW-Fotos und korrigiere Licht und Farbe.",
+      lightcraft: "Bearbeite Fotos und korrigiere Licht und Farbe.",
       pdfcraft: "Lies, ordne und schütze PDFs.",
       effectcraft: "Erstelle Animationen und visuelle Effekte.",
       designcraft: "Gestalte Druckseiten.",

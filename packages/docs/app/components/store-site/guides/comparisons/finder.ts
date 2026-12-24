@@ -9,6 +9,28 @@ export const finder: GuideData = {
     apps: ["Finder", "RustyFiles"],
     rows: [
       {
+        id: "copy-move-delete",
+        name: "Copy, move and delete files",
+        values: ["verified", "verified"],
+        note: "Both copy, move, rename and delete files, and deleted files go to the Trash.",
+        sources: [
+          "#scoring",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/macos/Sources/RustyFiles/FileOps.swift#L62-L97",
+        ],
+        tested: [0],
+      },
+      {
+        id: "search-files",
+        name: "Search for files",
+        values: ["verified", "partial"],
+        note: "Finder finds files by name and by words inside them. RustyFiles searches file names, not the words inside files.",
+        sources: [
+          "#scoring",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/crates/rf-mac/src/search.rs#L1-L3",
+        ],
+        tested: [0],
+      },
+      {
         id: "columns",
         name: "Columns",
         values: ["verified", "verified"],
@@ -99,9 +121,13 @@ export const finder: GuideData = {
       {
         id: "connect-to-a-server",
         name: "Connect to a server",
-        values: ["unknown", "verified"],
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
-        note: "Finder: We couldn’t confirm it yet.",
+        values: ["verified", "verified"],
+        sources: [
+          "#scoring",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
+        note: "In Finder, Connect to Server in the Go menu takes a server’s address. We didn’t connect to one. RustyFiles’ yes comes from its documentation. We didn’t try it there either.",
+        tested: [0],
       },
       {
         id: "look-inside-a-zip-without-unpacking-it",
@@ -238,7 +264,7 @@ export const finder: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
+    "In our grades, Finder and RustyFiles share first place, each with a B. What you need decides between them.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
   method:
-    "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1. We turned on Calculate all sizes and sorted folders by size, and we opened nested folders in columns. We also gave a file a green tag. The Green tag in the sidebar showed nothing at first, and listed the file after we had copied it to the desktop. On the desktop, we previewed a file and moved it into a new folder, but we didn’t rearrange icons. We couldn’t confirm connecting to a server. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s.",
+    "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1. We turned on Calculate all sizes and sorted folders by size, and we opened nested folders in columns. We also gave a file a green tag. The Green tag in the sidebar showed nothing at first, and listed the file after we had copied it to the desktop. On the desktop, we previewed a file and moved it into a new folder, but we didn’t rearrange icons. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s.",
 };

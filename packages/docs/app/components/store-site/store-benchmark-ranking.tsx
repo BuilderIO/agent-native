@@ -15,7 +15,6 @@ import {
   missingFileNote,
   notCounted,
   notCountedText,
-  notGraded,
   pendingText,
   rankApps,
   rankingFields,
@@ -36,7 +35,7 @@ export {
 const text = {
   heading: "Rankings",
   untested: "Not tested",
-  blocked: "Can't test yet",
+  blocked: "Can’t test yet",
   counted: "Not graded",
   started: "In progress",
   adjust: "Score weights",
@@ -459,7 +458,9 @@ function Row({
         const value = r.values[i] ?? null;
         const files = field === "Compatibility" ? r.compatibility : undefined;
         const reason =
-          field === "User feedback" ? r.reasons?.[field] : undefined;
+          field === "User feedback" || field === "Performance"
+            ? r.reasons?.[field]
+            : undefined;
         const details = files?.note
           ? [
               files.total > 0 &&
@@ -516,8 +517,7 @@ function Row({
               <span className={fine}>{doesNotApply}</span>
             ) : (
               <span className={fine}>
-                <span aria-hidden>—</span>
-                <span className="sr-only">{notGraded}</span>
+                {gradeStatusLabel(reason?.status ?? text.counted)}
               </span>
             )}
           </td>
