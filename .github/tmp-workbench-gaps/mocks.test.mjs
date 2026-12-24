@@ -7,14 +7,14 @@ import test from "node:test";
 
 import { armButton, barButtons, layout, panelButton } from "./layout.mjs";
 import { published } from "./media.mjs";
-import { disarmPress, pressEvents } from "./page.mjs";
-import { clickButton, clickButtons } from "./press.mjs";
+import { armPress, disarmPress, dragMarks, pressEvents } from "./page.mjs";
+import { clickButton, clickButtons, moveAndReturn } from "./press.mjs";
 import { read } from "./report.mjs";
 import { Programs } from "./rules.mjs";
 import { runCases } from "./runner.mjs";
 import { Session } from "./session.mjs";
 import { stage } from "./stage.mjs";
-import { compareFailures, contrastRules, hasCase, heights, judge, panelCases, panelTest, sameLayout } from "./verdict.mjs";
+import { compareFailures, contrastRules, edges, hasCase, heights, judge, likePlain, panelCases, panelTest, sameLayout } from "./verdict.mjs";
 
 const code = panelCases.map((name) => `${name}: { ...base },\n${name}: [],`).join("\n");
 const right = { placement: { lookShows: [], lookInHighContrast: ["titleBar"], docked: ["titleBar"] } };
@@ -96,13 +96,16 @@ for (const [name, now, other, rule] of [
   ["something of the look left over", {}, { leftovers: 1 }, "look_gone"],
   ["a bar without a row", { bar: [0, 0, 1440, 0] }, {}, "bar_height_as_known"],
   ["another height", { bar: [0, 0, 1440, 36] }, {}, "bar_height_as_known"],
-  ["a bar that isn't at the top", { bar: [0, 4, 1440, 35] }, {}, "bar_at_top"],
+  ["a bar that isn't at the top", { bar: [0, 4, 1440, 35] }, {}, "bar_in_place"],
+  ["two pixels around the bar", { bar: [2, 2, 1436, 35] }, {}, "bar_in_place"],
+  ["a border only at the top", { bar: [0, 1, 1440, 35] }, {}, "bar_in_place"],
+  ["a bar that is too narrow", { bar: [1, 1, 1437, 35] }, {}, "bar_in_place"],
+  ["a part one pixel under a lower bar", { bar: [1, 1, 1438, 35], parts: { a: [1, 34, 300, 9], b: [300, 36, 9, 9] } }, {}, "nothing_under_bar"],
   ["a part under the bar", { parts: { a: [0, 0, 300, 900], b: [300, 35, 9, 9] } }, {}, "nothing_under_bar"],
   ["no parts", { parts: {} }, {}, "nothing_under_bar"],
   ["a part outside the window", { parts: { a: [0, 35, 300, 900], b: [300, 35, 9, 9] } }, {}, "all_in_window"],
-  ["a button that is cut off", { buttons: [button("a"), button("b", { whole: false })] }, {}, "buttons_whole"],
   ["a covered button", { buttons: [button("a"), button("b", { reached: false })] }, {}, "buttons_reached"],
-  ["no buttons", { buttons: [] }, {}, "buttons_whole"],
+  ["no buttons", { buttons: [] }, {}, "buttons_there"],
   ["only disabled buttons", { buttons: [button("a", { usable: false, reached: false })] }, {}, "buttons_reached"],
   ["no panel button", { panel: { count: 0 } }, {}, "panel_button"],
   ["two panel buttons", { panel: { ...good().panel, count: 2 } }, {}, "panel_button"],
@@ -112,6 +115,28 @@ for (const [name, now, other, rule] of [
   ["Run at the look's place", {}, { run: "right" }, "run_button"],
 ])
   test("not passed with " + name, () => assert.ok(broken({ ...good(), ...now }, other).includes(rule)));
+
+const bordered = () => ({ ...good(), bar: [1, 1, 1438, 35], parts: { a: [1, 36, 300, 863], b: [301, 36, 1138, 863] } });
+const cut = (...names) => ({ ...good(), buttons: [button("a"), ...names.map((name) => button(name, { whole: false }))] });
+test("a border of one pixel only counts when plain VS Code has the same one", () => {
+  assert.deepEqual(broken(bordered()), []);
+  assert.deepEqual([edges(bordered()), edges(good())], [[1, 1, 1], [0, 0, 0]]);
+  assert.equal(likePlain(bordered(), bordered()).bar_edges, true);
+  assert.equal(likePlain(good(), good()).bar_edges, true);
+  assert.equal(likePlain(bordered(), good()).bar_edges, false);
+  assert.equal(likePlain(good(), bordered()).bar_edges, false);
+});
+test("a button may only be cut off where plain VS Code cuts off the same one", () => {
+  assert.equal(likePlain(cut("x"), cut("x")).cut_off, true);
+  assert.equal(likePlain(cut(), cut("x")).cut_off, true);
+  assert.equal(likePlain(cut("x"), cut()).cut_off, false);
+  assert.equal(likePlain(cut("x"), cut("y")).cut_off, false);
+  assert.equal(likePlain(cut("x", "x"), cut("x")).cut_off, false);
+  assert.equal(likePlain({ ...good(), buttons: [] }, cut()).cut_off, false);
+});
+test("nothing is like plain VS Code when a side is missing", () => {
+  for (const pair of [[undefined, good()], [good(), undefined]]) assert.deepEqual(likePlain(...pair), { bar_edges: false, cut_off: false });
+});
 
 test("two layouts", () => {
   assert.equal(sameLayout(good(), good()).same, true);
@@ -242,6 +267,154 @@ test("the panel's click must reach its own button", async () => {
   assert.deepEqual(asked, [panelButton]);
   await assert.rejects(clickButton(tools(false), [1311, 16], { act: panelButton }), { code: "WRONG_BUTTON" });
 });
+test("a click on the wrong button says which event missed, and only in fixed fields", async () => {
+  const place = { x: 0, y: 30, width: 1440, height: 900 };
+  const event = (type, inside) => ({ type, inside, there: inside, moved: [0, 0], twin: !inside, text: "private" });
+  let presses = 0;
+  const tools = {
+    arm: async () => true,
+    bounds: async () => place,
+    press: async () => (presses++, { code: "OK", movedX: 0, movedY: 0 }),
+    events: async () => [event("mousedown", true), event("mouseup", false), event("click", false)],
+  };
+  const error = await clickButton(tools, [1311, 16], { act: panelButton }).catch((e) => e);
+  assert.deepEqual([error.code, presses], ["WRONG_BUTTON", 1]);
+  assert.deepEqual(error.seen[1], { type: "mouseup", inside: false, there: false, moved: [0, 0], twin: true });
+  assert.deepEqual(error.seen.map((one) => Object.keys(one).join()), Array(3).fill("type,inside,there,moved,twin"));
+});
+test("notices when the button was replaced or moved during the press, and holds back what missed it", (t) => {
+  const listeners = new Map();
+  const names = ["document", "addEventListener", "removeEventListener", "__press"];
+  const before = names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  t.after(() => {
+    for (const [name, old] of before) {
+      if (old) Object.defineProperty(globalThis, name, old);
+      else delete globalThis[name];
+    }
+  });
+  const make = (panel) => ({
+    x: 1300,
+    isConnected: true,
+    getBoundingClientRect() { return { x: this.isConnected ? this.x : 0, y: this.isConnected ? 5 : 0 }; },
+    matches: () => panel,
+    closest(selector) { return selector.startsWith(".disabled") ? null : selector !== panelButton || panel ? this : null; },
+  });
+  const old = make(true), fresh = make(true), other = make(false);
+  Object.assign(globalThis, {
+    document: { elementFromPoint: () => old },
+    addEventListener: (type, f) => listeners.set(type, f),
+    removeEventListener: (type) => listeners.delete(type),
+  });
+  assert.equal(armPress({ point: [1311, 16], act: panelButton }), true);
+  let held = 0;
+  const send = (type, target) =>
+    listeners.get(type)({ type, composedPath: () => [target], stopImmediatePropagation: () => held++, preventDefault() {} });
+  send("mousedown", old);
+  assert.equal(held, 0);
+  old.x = 1280;
+  send("mouseup", other);
+  old.isConnected = false;
+  send("click", fresh);
+  assert.equal(held, 2);
+  assert.deepEqual(pressEvents(), [
+    { type: "mousedown", inside: true, there: true, moved: [0, 0], twin: false },
+    { type: "mouseup", inside: false, there: true, moved: [-20, 0], twin: false },
+    { type: "click", inside: false, there: false, moved: [-1300, -5], twin: true },
+  ]);
+  disarmPress();
+  assert.equal(listeners.size, 0);
+});
+
+/** A window that follows the mouse the way `move` says. `mac` and `app` are the two places that are read afterwards. */
+function madeUpDrag(answers, { area = { x: 0, y: 30, width: 1600, height: 1100 }, late } = {}) {
+  let place = { x: 0, y: 30, width: 1440, height: 900 };
+  const seen = { presses: 0, notes: [], waits: [] };
+  let before;
+  const tools = {
+    bounds: async () => before ?? place,
+    wait: async (ms) => void (seen.waits.push(ms), (before = undefined)),
+    press: async (from, point, by) => {
+      assert.deepEqual(from, place);
+      const { code = "OK", mac = by, app = mac, grown = 0 } = answers[seen.presses++](by);
+      if (late) before = place;
+      place = { ...place, x: place.x + app[0], y: place.y + app[1], width: place.width + grown };
+      return code === "OK" ? { code, movedX: mac[0], movedY: mac[1] } : { code };
+    },
+  };
+  seen.go = (like) => moveAndReturn(tools, [290, 16], { area, like, note: (one) => seen.notes.push(one) });
+  return seen;
+}
+const exact = () => ({});
+const short = ([dx, dy]) => ({ mac: [dx - Math.sign(dx) * 4, dy - Math.sign(dy) * 3] });
+test("a window that follows goes out and back, with every number written down", async () => {
+  const drag = madeUpDrag([exact, exact]);
+  assert.deepEqual([await drag.go(), drag.presses, drag.waits], [[60, 40], 2, [500, 800, 500, 800]]);
+  assert.deepEqual(drag.notes, [
+    { direction: "out", asked: [60, 40], from: [0, 30], area: [0, 30, 1600, 1100], room: true, helper: "OK", mac: [60, 40], appAtOnce: [60, 40], app: [60, 40], grown: [0, 0], agree: true },
+    { direction: "back", asked: [-60, -40], from: [60, 70], area: [0, 30, 1600, 1100], room: true, helper: "OK", mac: [-60, -40], appAtOnce: [-60, -40], app: [-60, -40], grown: [0, 0], agree: true },
+  ]);
+});
+test("ours has to move as far as VS Code's own look, and one pixel is the most it may differ", async () => {
+  const standard = await madeUpDrag([short, short]).go();
+  assert.deepEqual(standard, [56, 37]);
+  assert.deepEqual(await madeUpDrag([short, short]).go(standard), standard);
+  const pixel = () => madeUpDrag([() => ({ mac: [57, 36] }), () => ({ mac: [-57, -36] })]).go(standard);
+  assert.deepEqual(await pixel(), [57, 36]);
+  await assert.rejects(madeUpDrag([exact]).go(standard), { code: "WINDOW_DID_NOT_FOLLOW" });
+});
+test("the app may hear of the new place a moment later, and both answers are written down", async () => {
+  const drag = madeUpDrag([exact, exact], { late: true });
+  await drag.go();
+  assert.deepEqual(drag.notes.map(({ appAtOnce, app }) => [appAtOnce, app]), [[[0, 0], [60, 40]], [[0, 0], [-60, -40]]]);
+});
+for (const [name, answers, code, presses, options, like] of [
+  ["a window that stays", [() => ({ mac: [0, 0] })], "WINDOW_DID_NOT_FOLLOW", 1],
+  ["ours staying where the standard look moved", [() => ({ mac: [0, 0] })], "WINDOW_DID_NOT_FOLLOW", 1, {}, [60, 40]],
+  ["a window that moves in one direction only", [() => ({ mac: [60, 0] })], "WINDOW_DID_NOT_FOLLOW", 1],
+  ["a window that goes the wrong way", [() => ({ mac: [-60, 40] })], "WINDOW_DID_NOT_FOLLOW", 1],
+  ["a window that hardly moves", [() => ({ mac: [20, 12] })], "WINDOW_DID_NOT_FOLLOW", 1],
+  ["two different answers", [() => ({ mac: [60, 40], app: [60, 0] })], "MAC_AND_APP_DISAGREE", 1],
+  ["another size", [() => ({ grown: 8 })], "WINDOW_RESIZED", 1],
+  ["a drag that was cut short", [() => ({ code: "LOST_DURING_DRAG", app: [10, 7] })], "LOST_DURING_DRAG", 1],
+  ["a helper that didn't answer", [() => ({ code: "TIMEOUT", app: [0, 0] })], "TIMEOUT", 1],
+  ["a way back that fails", [exact, () => ({ mac: [0, 0] })], "WINDOW_DID_NOT_FOLLOW", 2],
+  ["a screen without room", [], "NO_ROOM", 0, { area: { x: 0, y: 30, width: 1440, height: 900 } }],
+])
+  test("no further drag after " + name, async () => {
+    const drag = madeUpDrag(answers, options);
+    await assert.rejects(drag.go(like), { code });
+    assert.deepEqual([drag.presses, drag.notes.length], [presses, Math.max(1, presses)]);
+    assert.equal(drag.notes.at(-1).room, code !== "NO_ROOM");
+  });
+test("says whether a point drags the window and what lies there", (t) => {
+  const names = ["document", "getComputedStyle", "DOMRect"];
+  const before = names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  t.after(() => {
+    for (const [name, old] of before) {
+      if (old) Object.defineProperty(globalThis, name, old);
+      else delete globalThis[name];
+    }
+  });
+  const el = (mark, selector, left, right) => ({
+    mark,
+    closest: (list) => (selector && list.split(", ").includes(selector) ? {} : null),
+    getBoundingClientRect: () => ({ x: left, y: 0, left, top: 0, right, bottom: 35, width: right - left, height: 35 }),
+  });
+  const bar = el("drag", ".titlebar-drag-region", 0, 1440);
+  const search = el("no-drag", ".command-center", 470, 1020);
+  const all = [bar, search];
+  Object.assign(globalThis, {
+    document: {
+      querySelectorAll: (list) => (list === "*" ? all : []),
+      elementFromPoint: (x) => all.findLast((one) => x >= one.getBoundingClientRect().left && x < one.getBoundingClientRect().right),
+    },
+    DOMRect: class {},
+    getComputedStyle: ({ mark }, part) => ({ content: "none", visibility: "visible", getPropertyValue: () => (part ? "none" : mark) }),
+  });
+  assert.deepEqual(dragMarks({ from: 180, to: 400, height: 32 }).spot, { point: [290, 16], dragArea: true, under: "drag_region" });
+  assert.deepEqual(dragMarks({ at: [660, 20] }).spot, { point: [660, 20], dragArea: false, under: "command_center" });
+  assert.equal(dragMarks({ from: 500, to: 900 }).spot, undefined);
+});
 
 test("nothing starts after an app that may still be open", async () => {
   const ran = [];
@@ -258,7 +431,7 @@ test("nothing starts after an app that may still be open", async () => {
  * Two cases that each click two buttons, with small programs in place of the mouse helper. `helper` is what the first press
  * runs. Every later one would answer OK, so a press after a stop is counted.
  */
-async function twoCases({ helper, ms = 5000, events, closeApp = async () => true, programs = () => new Programs() }) {
+async function twoCases({ helper, ms = 5000, events, inside = true, move, closeApp = async () => true, programs = () => new Programs() }) {
   const place = { x: 0, y: 30, width: 1440, height: 900 };
   const good = `console.log('{"code":"OK","movedX":0,"movedY":0}')`;
   const seen = { presses: 0, opened: [], appCloses: 0, cleaned: 0, logs: [], late: [] };
@@ -273,7 +446,7 @@ async function twoCases({ helper, ms = 5000, events, closeApp = async () => true
     bounds: async () => place,
     arm: async () => true,
     disarm: async () => {},
-    events: async () => (events?.(seen.presses) ?? ["mousedown", "mouseup", "click"]).map((type) => ({ type, inside: true })),
+    events: async () => (events?.(seen.presses) ?? ["mousedown", "mouseup", "click"]).map((type) => ({ type, inside })),
     press,
   };
   seen.ok = await runCases(["dark", "light"], {
@@ -282,6 +455,7 @@ async function twoCases({ helper, ms = 5000, events, closeApp = async () => true
       seen.opened.push(name);
       session.begin();
       try {
+        if (move) await moveAndReturn(tools, [290, 16], { area: { x: 0, y: 30, width: 1600, height: 1100 }, note() {} });
         seen.missed = await clickButtons(tools, [{ point: [10, 16], number: 1 }, { point: [40, 16], number: 2 }]);
       } catch (error) {
         // The way byHand does it. A press that comes anyway must fail by itself.
@@ -297,6 +471,7 @@ async function twoCases({ helper, ms = 5000, events, closeApp = async () => true
 }
 const says = (code) => `console.log('{"code":"${code}"}')`;
 for (const [name, options] of [
+  ["a drag that the window didn't follow", { helper: `console.log('{"code":"OK","movedX":0,"movedY":0}')`, move: true }],
   ["a denial", { helper: says("NOT_ALLOWED") }],
   ["a system prompt", { helper: says("SYSTEM_PROMPT") }],
   ["a prompt during the click", { helper: says("LOST_DURING_DRAG") }],
@@ -304,6 +479,7 @@ for (const [name, options] of [
   ["an answer that isn't one", { helper: "console.log('{}')" }],
   ["a helper that hangs", { helper: "setInterval(() => {}, 1000)", ms: 400 }],
   ["a helper that has to be killed", { helper: "process.on('SIGTERM', () => {}); setInterval(() => {}, 1000)", ms: 400 }],
+  ["a click on the wrong button", { helper: says("OK").replace("}'", ',"movedX":0,"movedY":0}\''), inside: false }],
   ["half a click", { helper: says("OK").replace("}'", ',"movedX":0,"movedY":0}\''), events: () => ["mousedown"] }],
 ])
   test("no second press and no second case after " + name, async () => {

@@ -53,16 +53,37 @@ export function contrastRules(window, theme, now, { leftovers, run }) {
   return {
     theme: now.theme === theme,
     look_gone: now.look === false && leftovers === 0,
-    bar_at_top: left === 0 && top === 0 && width === now.page[0],
+    // VS Code may draw a border of one pixel around the window. Whether it does so here too is compared with plain VS Code.
+    bar_in_place: [0, 1].includes(top) && left === top && width === now.page[0] - 2 * top,
     bar_height_as_known: height === heights[window].setting,
-    nothing_under_bar: Object.keys(now.parts).length >= 2 && Object.values(now.parts).every(([, y]) => y >= height - 1),
+    nothing_under_bar: Object.keys(now.parts).length >= 2 && Object.values(now.parts).every(([, y]) => y >= top + height - 1),
     all_in_window: Object.values(now.parts).every(([x, y, w, h]) => x >= -1 && y >= -1 && x + w <= now.page[0] + 1 && y + h <= now.page[1] + 1),
-    buttons_whole: now.buttons.length > 0 && now.buttons.every((one) => one.whole),
+    // Which of them are cut off is compared with plain VS Code.
+    buttons_there: now.buttons.length > 0,
     buttons_reached: now.buttons.some((one) => one.usable) && now.buttons.every((one) => one.reached || !one.usable),
     panel_button: now.panel.count === 1 && now.panel.inside && now.panel.reached && now.panel.usable,
     // The editor's title bar has no Run in VS Code either. `run` says where the button with its menu arrow is.
     ...(window === "agents" && { run_button: run === "center" && now.run.count > 0 && now.run.inside && now.run.reached }),
   };
+}
+
+/** The bar's distance from the left, the top and the right edge of the window. */
+export const edges = ({ bar: [left, top, width], page }) => [left, top, page[0] - left - width];
+
+/**
+ * What only counts next to plain VS Code in the same theme: the same edges around the bar, and no button cut off that
+ * isn't cut off there too. A side that wasn't measured is never right.
+ */
+export function likePlain(ours, plain) {
+  if (!ours || !plain) return { bar_edges: false, cut_off: false };
+  const cut = (one) => one.buttons.filter(({ whole }) => !whole).map(({ name }) => name);
+  const known = cut(plain);
+  const more = cut(ours).filter((name) => {
+    const at = known.indexOf(name);
+    if (at >= 0) known.splice(at, 1);
+    return at < 0;
+  });
+  return { bar_edges: same(edges(ours), edges(plain)), cut_off: ours.buttons.length > 0 && plain.buttons.length > 0 && !more.length };
 }
 
 /**

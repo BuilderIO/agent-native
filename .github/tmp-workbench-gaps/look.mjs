@@ -2,11 +2,16 @@
 // Runs only inside the offline firewall group on a disposable GitHub Mac. Sends no message and signs in nowhere.
 // The public log gets fixed names, numbers and yes or no. Everything written here stays on the runner: stage.mjs later
 // picks the named pictures of a phase that passed. The parts that start the app, click and close it are the look check's.
-//   unit:     VS Code's test of the panel's button, on the code with the mod
-//   contrast: both high contrast themes in both windows, and the change from the look and back
-//   plain:    the same test and the same measures without the mod
+// Two Macs each run two phases. A stop on one says nothing about the other.
+//   contrast:    the change from the look to high contrast and back, a start in both high contrast themes, and real
+//                clicks in the light theme
+//   plain:       after contrast: the same measures and the clicks on the panel's button without the mod
+//   moves:       the real mouse moves both windows, first in VS Code's own look, and clicks the Agents window's buttons
+//   moves-plain: after moves: the same two drags without the mod
+// After the first gesture that isn't clearly right, nothing is pressed anymore on that Mac, in no phase.
+// This second run leaves out the unit test and the real clicks in the dark theme. Both passed on the same patch.
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
@@ -16,14 +21,13 @@ import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { armButton, barButtons, layout, panelButton } from "./layout.mjs";
 import { size } from "./media.mjs";
-import { armPress, describe, disarmPress, facts, notices, pressEvents } from "./page.mjs";
-import { Stopped, clickButton, clickButtons } from "./press.mjs";
+import { armPress, describe, disarmPress, dragMarks, facts, notices, pressEvents } from "./page.mjs";
+import { Stopped, clickButton, clickButtons, moveAndReturn } from "./press.mjs";
 import { makeProject } from "./project.mjs";
-import { read } from "./report.mjs";
 import { Programs, Unsafe, answer, fixed } from "./rules.mjs";
 import { lineOf, runCases, until } from "./runner.mjs";
 import { Session } from "./session.mjs";
-import { compareFailures, contrastRules, heights, judge, sameLayout } from "./verdict.mjs";
+import { contrastRules, edges, heights, likePlain, sameLayout } from "./verdict.mjs";
 
 const [phase, srcArg, outArg, patchArg, , mouse] = process.argv.slice(2);
 const src = fs.realpathSync(srcArg);
@@ -93,82 +97,6 @@ const saved = (name) => {
     return JSON.parse(fs.readFileSync(join(out, name + ".json"), "utf8"));
   } catch {}
 };
-
-/** VS Code's test file about the buttons at the top, whole. Without the mod it is VS Code's own version of that file. */
-function unitTest() {
-  stage = "UNIT_TEST";
-  const file = "vs/sessions/test/browser/layoutActions.test";
-  const home = fs.realpathSync(fs.mkdtempSync("/tmp/cs-"));
-  const tests = spawnSync(
-    program,
-    [
-      "test/unit/electron/index.js",
-      "--use-mock-keychain",
-      "--password-store=basic",
-      "--reporter",
-      "full-json-stream",
-      "--run",
-      `src/${file}.ts`,
-    ],
-    {
-      cwd: src,
-      env: {
-        HOME: home,
-        CFFIXED_USER_HOME: home,
-        TMPDIR: home,
-        PATH: dirname(process.execPath) + ":/usr/bin:/bin:/usr/sbin:/sbin",
-        LANG: "en_US.UTF-8",
-      },
-      encoding: "utf8",
-      timeout: 4 * 60_000,
-      killSignal: "SIGKILL",
-      maxBuffer: 512 * 1024 ** 2,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
-  fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
-  let report;
-  try {
-    report = read(tests.stdout ?? "");
-  } catch (error) {
-    check("unit_report", false, { result: fixed(error.message), status: tests.status });
-    return;
-  }
-  const verdict = judge(
-    report,
-    fs.readFileSync(join(src, "src", file + ".ts"), "utf8"),
-    fs.readFileSync(join(src, "out", file + ".js"), "utf8"),
-  );
-  log(phase === "unit" ? "UNIT_WITH_MOD" : "UNIT_WITHOUT_MOD", {
-    status: tests.status,
-    passed: report.passed.length,
-    failed: report.failed.length,
-    failures: verdict.failures,
-  });
-  // Zero only without failures, or the report and the program disagree.
-  check("unit_report", (tests.status === 0) === (report.failed.length === 0));
-  return verdict;
-}
-function unitWithMod() {
-  const verdict = unitTest();
-  if (!verdict) return;
-  // One test of VS Code's. Our two cases are two rows in it.
-  for (const { case: row, result } of verdict.cases) check("panel_test_row_" + row, result === "PASSED", { result });
-  log("PANEL_TEST", { tests: 1, rows: verdict.cases.length, passedRows: verdict.cases.filter((one) => one.result === "PASSED").length });
-  check("unit_file_green", !verdict.failures.length);
-  save("unit", verdict.failures);
-}
-/**
- * A failure with the mod stays a failure. This says for each one whether VS Code's own code has it too. Failures of
- * VS Code's own code are reported here and don't turn the run red.
- */
-function unitWithoutMod() {
-  const verdict = unitTest();
-  const before = saved("unit");
-  check("unit_compared", !!verdict && !!before);
-  if (!verdict || !before) return;
-  log("UNIT_COMPARISON", { required: false, ...compareFailures(before, verdict.failures) });
-}
 
 function removeMod() {
   stage = "REMOVE_MOD";
@@ -275,10 +203,40 @@ async function byHand(name, fields, part) {
   } catch (error) {
     const known = error instanceof Stopped || error instanceof Unsafe;
     check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button, seen: error.seen });
-    await session.halt();
+    try {
+      await session.halt();
+    } finally {
+      save("no-more-input", true); // For the phase without the mod too.
+    }
     throw error;
   }
   check(name, true, fields);
+}
+/** Input ended when something unclear happened before, in this phase or the one before it. */
+const mouseAllowed = () => check("mouse_still_allowed", !saved("no-more-input"));
+/** Drags the window at the point `at` or by a free point of its strip, and back. `like` is how far it has to go. */
+async function moveBy(page, id, name, where, like) {
+  await settle(page);
+  const tools = await hand(page, id);
+  const area = await app.evaluate(({ screen }) => screen.getPrimaryDisplay().workArea);
+  const { spot } = await page.evaluate(dragMarks, where);
+  log("SPOT", { case: caseName, name, ...spot });
+  let moved;
+  await byHand(name + "_moves_window", {}, async () => {
+    if (!spot) throw new Stopped("NO_STRIP");
+    if (!spot.dragArea) throw new Stopped("NOT_A_DRAG_AREA");
+    moved = await moveAndReturn(tools, spot.point, { area, like, note: (one) => log("DRAG", { case: caseName, name, ...one }) });
+  });
+  return { at: spot.point, moved };
+}
+/** A real click on every button at the top of the Agents window in the look. None of them acts. */
+async function clickTop(page, id, name) {
+  const { buttons, disabled, covered } = await page.evaluate(dragMarks, { height: 40 });
+  const tools = await hand(page, id);
+  await byHand(name + "_buttons_pressed", { buttons: buttons.length, disabled, covered }, async () => {
+    const missed = await clickButtons(tools, buttons);
+    check(name + "_buttons_get_clicks", !missed.length, { missed });
+  });
 }
 
 /** Changes a setting the way the Settings editor does: in the file, while the app runs. */
@@ -494,6 +452,7 @@ async function checkContrast(page, view, theme, now) {
     case: caseName,
     view,
     bar: now.bar[3],
+    edges: edges(now),
     leftovers,
     run,
     runButtons: now.run.count,
@@ -526,11 +485,13 @@ async function clickBar(page, id, view) {
 async function clickPanel(page, id, view) {
   const tools = await hand(page, id);
   const shown = async () => "workbench.parts.panel" in (await look(page)).parts;
-  await byHand(view + "_panel_click", {}, async () => {
+  const fields = { clicks: 0 }; // How many were begun. The first opens the panel, the second closes it.
+  const part = async () => {
     if (await shown()) throw new Stopped("PANEL_ALREADY_OPEN");
     for (const open of [true, false]) {
       const { panel } = await look(page);
       if (panel.count !== 1 || !panel.reached || !panel.usable) throw new Stopped("NO_PANEL_BUTTON");
+      fields.clicks++;
       await clickButton(tools, panel.point, { act: panelButton });
       await until(async () => (await shown()) === open, 8000).catch(() => {
         throw new Stopped(open ? "PANEL_NOT_OPENED" : "PANEL_NOT_CLOSED");
@@ -538,33 +499,113 @@ async function clickPanel(page, id, view) {
       await tools.disarm();
       await delay(1500); // Not a double-click.
     }
-  });
+  };
+  await byHand(view + "_panel_click", fields, () =>
+    part().catch(async (error) => {
+      fields.shown = await shown().catch(() => null); // Only looks. No press follows.
+      throw error;
+    }),
+  );
 }
 
-/** A start in one high contrast theme with the look's setting on. */
-const contrast = (theme) => async () => {
-  const { page, id } = await launch({ look: true, theme });
+/** A start in one high contrast theme with the look's setting on. Nothing is pressed with the real mouse. */
+const contrast = (theme, after) => async () => {
+  const { page } = await launch({ look: true, theme });
   await themeIs(page, themes[theme].name);
   const editor = await measure(page, "editor");
   save(caseName + "-editor", editor);
   await checkContrast(page, "editor", theme, editor);
   await shot(page, "editor");
-  const { agents, id: agentsId } = await openAgents(page, false);
+  const { agents } = await openAgents(page, false);
   await themeIs(agents, themes[theme].name);
   const other = await measure(agents, "agents");
   save(caseName + "-agents", other);
   await checkContrast(agents, "agents", theme, other);
   await shot(agents, "agents");
-  for (const [view, one, windowId] of [["agents", agents, agentsId], ["editor", page, id]]) {
-    await clickBar(one, windowId, view);
-    await clickPanel(one, windowId, view);
+  for (const [view, now] of after ? [["editor", editor], ["agents", other]] : []) {
+    const { same, ...fields } = sameLayout(saved(`${after}-${view}`), now);
+    check(`${view}_as_after_${after}`, same, fields);
   }
 };
 const cases = {
-  dark: contrast("dark"),
   light: contrast("light"),
+  dark: contrast("dark", "switched"),
 
-  /** From the look to high contrast and back while both windows are open. */
+  /** The windows are moved by their title bars: first in VS Code's own look, then in ours at the same point. */
+  async moves() {
+    const { page, id } = await launch({ look: false });
+    await lookIs(page, false);
+    const setLook = async (on, ...windows) => {
+      stage = on ? "LOOK_ON" : "LOOK_OFF";
+      setSetting("workbench.skin", on);
+      for (const one of windows) await lookIs(one, on);
+    };
+    // Left of VS Code's search field, where both looks have only the empty bar.
+    const editor = await moveBy(page, id, "editor_standard", { from: 180, to: 400, height: 32 });
+    save("standard-editor", editor); // VS Code without the mod is dragged at the same points later.
+    await setLook(true, page);
+    await moveBy(page, id, "editor_look", { at: editor.at }, editor.moved);
+    await moveBy(page, id, "editor_look_middle", { from: 90, to: 1440 }, editor.moved);
+
+    await setLook(false, page);
+    const { agents, id: agentsId } = await openAgents(page, false);
+    await lookIs(agents, false);
+    const chat = await moveBy(agents, agentsId, "agents_standard", { from: 290, to: 430, height: 32 });
+    save("standard-agents", chat);
+    await setLook(true, page, agents);
+    await moveBy(agents, agentsId, "agents_look", { at: chat.at }, chat.moved);
+    await moveBy(agents, agentsId, "agents_look_side_bar", { from: 90, to: 260 }, chat.moved);
+    await moveBy(agents, agentsId, "agents_look_chat", { from: 300, to: 1440 }, chat.moved);
+    await clickTop(agents, agentsId, "agents_look");
+    // One of them for real: the search button at the top left opens its list.
+    const searchButton = ".part.titlebar .left-toolbar-container .action-label.codicon-search";
+    const search = await agents.locator(searchButton).boundingBox();
+    const list = agents.locator(".quick-input-widget:visible");
+    const tools = await hand(agents, agentsId);
+    await byHand("agents_search_opens", {}, async () => {
+      const middle = [search.x + search.width / 2, search.y + search.height / 2];
+      await clickButton(tools, middle.map(Math.round), { act: searchButton });
+      await list.waitFor({ timeout: 5000 });
+      await tools.disarm();
+    });
+    await agents.keyboard.press("Escape");
+    await list.waitFor({ state: "hidden", timeout: 5000 });
+    // Without the side bar, the chat column alone has to move the window.
+    stage = "HIDE_SIDE_BAR";
+    await agents.keyboard.press("Meta+b");
+    const hidden = await until(async () => !(await agents.evaluate(facts)).sidebar, 5000).then(() => true, () => false);
+    check("agents_side_bar_hidden", hidden);
+    assert(hidden);
+    await moveBy(agents, agentsId, "agents_no_side_bar", { from: 300, to: 1440 }, chat.moved);
+    await clickTop(agents, agentsId, "agents_no_side_bar");
+  },
+
+  /** VS Code without the mod moves as far as our build did with the look off, at the same two points. */
+  async plainMoves() {
+    if (!mouseAllowed()) return;
+    const standard = { editor: saved("standard-editor"), agents: saved("standard-agents") };
+    const known = check("standard_drags_known", standard.editor && standard.agents);
+    assert(known);
+    const { page, id } = await launch({});
+    await moveBy(page, id, "editor_plain", { at: standard.editor.at }, standard.editor.moved);
+    const { agents, id: agentsId } = await openAgents(page, false);
+    await moveBy(agents, agentsId, "agents_plain", { at: standard.agents.at }, standard.agents.moved);
+  },
+
+  /** The real clicks in the light high contrast theme. The panel's button of the Agents window comes last. */
+  async clicks() {
+    const { page, id } = await launch({ look: true, theme: "light" });
+    await themeIs(page, themes.light.name);
+    const { agents, id: agentsId } = await openAgents(page, false);
+    await themeIs(agents, themes.light.name);
+    for (const [view, one, windowId] of [["editor", page, id], ["agents", agents, agentsId]]) {
+      await settle(one);
+      await clickBar(one, windowId, view);
+      await clickPanel(one, windowId, view);
+    }
+  },
+
+  /** From the look to high contrast and back while both windows are open. Nothing is pressed with the real mouse. */
   async switched() {
     const { page } = await launch({ look: true });
     await lookIs(page, true);
@@ -580,8 +621,7 @@ const cases = {
     for (const [view, one] of Object.entries(windows)) {
       const now = await measure(one, view);
       await checkContrast(one, view, "dark", now);
-      const { same, ...fields } = sameLayout(now, saved("dark-" + view));
-      check(view + "_as_after_a_start", same, fields);
+      save("switched-" + view, now); // The dark start compares itself with this.
       await shot(one, view);
     }
 
@@ -596,24 +636,36 @@ const cases = {
     }
   },
 
-  /** VS Code without the mod in both themes: the numbers to compare with, and one picture. */
+  /** VS Code without the mod in both themes: the numbers to compare with, one picture, and the same clicks on its button. */
   async plain() {
-    const { page } = await launch({ theme: "dark" });
+    const { page, id } = await launch({ theme: "dark" });
     await themeIs(page, themes.dark.name);
-    const { agents } = await openAgents(page, false);
+    const { agents, id: agentsId } = await openAgents(page, false);
     for (const theme of ["dark", "light"]) {
       setSetting("workbench.colorTheme", themes[theme].setting);
       for (const [view, one] of [["editor", page], ["agents", agents]]) {
         await themeIs(one, themes[theme].name);
         const now = await measure(one, view);
         const plain = now.bar[3];
-        const setting = saved(`${theme}-${view}`)?.bar[3];
+        const ours = saved(`${theme}-${view}`);
+        const setting = ours?.bar[3];
         check(`${view}_${theme}_heights_as_known`, plain === heights[view].plain && setting === heights[view].setting);
         // Never "same" without two numbers. The known difference is written down here on every run.
         log("TITLE_BAR_HEIGHT", { view, theme, plain, setting: setting ?? null, same: setting === plain });
-        log("PLAIN_BAR", { view, theme, ...barFacts(now) });
+        log("PLAIN_BAR", { view, theme, edges: edges(now), ...barFacts(now) });
+        for (const [name, ok] of Object.entries(likePlain(ours, now))) check(`${view}_${theme}_${name}_as_in_plain`, ok);
       }
       if (theme === "dark") await shot(agents, "agents");
+    }
+    if (!mouseAllowed()) return;
+    // Last, so that a stop here can't take away any of the numbers above.
+    for (const theme of ["light", "dark"]) {
+      setSetting("workbench.colorTheme", themes[theme].setting);
+      for (const [view, one, windowId] of [["editor", page, id], ["agents", agents, agentsId]]) {
+        await themeIs(one, themes[theme].name);
+        await settle(one);
+        await clickPanel(one, windowId, `${view}_${theme}`);
+      }
     }
   },
 };
@@ -661,25 +713,26 @@ const runAll = (names) =>
       profile = undefined;
     },
   });
+/** `after` is the phase that has to be over, with the mod, before this one takes the mod out. */
+const phases = {
+  contrast: { names: ["switched", "dark", "light", "clicks"] },
+  plain: { names: ["plain"], after: "contrast" },
+  moves: { names: ["moves"] },
+  "moves-plain": { names: ["plainMoves"], after: "moves" },
+};
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.getegid(), 4321);
   assert(!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN);
-  assert(["unit", "contrast", "plain"].includes(phase));
-  if (phase === "unit") {
-    verifyBuild(true);
-    unitWithMod();
-  } else if (phase === "contrast") {
-    verifyBuild(true);
-    if (!(await runAll(["dark", "light", "switched"]))) failed = true;
-  } else {
+  assert(Object.hasOwn(phases, phase));
+  const { names, after } = phases[phase];
+  if (after) {
     // Written only when the helpers and the app of the phase before had certainly ended.
-    if (!check("contrast_ended", fs.existsSync(join(out, "contrast.ended")))) throw Error("contrast");
+    if (!check(after + "_ended", fs.existsSync(join(out, after + ".ended")))) throw Error("still there");
     removeMod();
-    verifyBuild(false);
-    unitWithoutMod();
-    if (!(await runAll(["plain"]))) failed = true;
   }
+  verifyBuild(!after);
+  if (!(await runAll(names))) failed = true;
   if (!failed) {
     fs.writeFileSync(join(out, phase + ".ok"), phase, { flag: "wx" });
     log("PHASE_OK", { phase });
@@ -690,6 +743,6 @@ try {
     log("IDENTITY", { phase, result: error.code, ...error.fields });
   log("FAILED", { phase, stage, line: lineOf(error) });
 }
-if (phase !== "unit" && !session.ended) failed = true;
-if (phase === "contrast" && session.ended) fs.writeFileSync(join(out, "contrast.ended"), phase, { flag: "wx" });
+if (!session.ended) failed = true;
+else fs.writeFileSync(join(out, phase + ".ended"), phase, { flag: "wx" });
 process.exitCode = failed ? 1 : 0;

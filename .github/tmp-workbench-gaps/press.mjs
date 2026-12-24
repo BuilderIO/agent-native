@@ -15,22 +15,15 @@ const need = (ok, code) => {
 const same = (a, b) =>
   ["x", "y", "width", "height"].every((key) => a[key] === b[key]);
 
-const shifted = (from, [dx, dy]) => ({ ...from, x: from.x + dx, y: from.y + dy });
+/** What the log says about one event: its kind, yes or no, and two numbers. */
+const facts = ({ type, inside, there, moved, twin }) => ({ type, inside, there, moved, twin });
 
-/**
- * One gesture that must work, from exactly `before`. The window may only have moved by `by`, for macOS and for the app
- * itself. The mouse helper compares `before` with macOS once more right before it presses.
- */
-async function gesture({ press, bounds }, before, point, by = [0, 0]) {
+/** One click that must leave the window exactly where it was, for macOS and for the app itself. */
+async function gesture({ press, bounds }, before, point) {
   need(same(await bounds(), before), "WINDOW_NOT_IN_PLACE");
-  const moves = by.some(Boolean);
-  const { code, movedX, movedY } = await press(before, point, moves ? by : []);
+  const { code, movedX, movedY } = await press(before, point, []);
   need(code === "OK", fixed(code));
-  const ok =
-    movedX === by[0] &&
-    movedY === by[1] &&
-    same(await bounds(), shifted(before, by));
-  need(ok, moves ? "WINDOW_DID_NOT_FOLLOW" : "CLICK_MOVED_WINDOW");
+  need(movedX === 0 && movedY === 0 && same(await bounds(), before), "CLICK_MOVED_WINDOW");
 }
 
 /**
@@ -56,7 +49,7 @@ export async function clickButton(tools, point, { act } = {}) {
     const seen = events.filter((e) => e.type === type);
     if (!seen.length) throw Object.assign(new Stopped("CLICK_MISSING"), { seen: events.map((e) => e.type) });
     need(seen.length === 1, "PRESSED_TWICE");
-    need(seen[0].inside, "WRONG_BUTTON");
+    if (!seen[0].inside) throw Object.assign(new Stopped("WRONG_BUTTON"), { seen: events.map(facts) });
   }
 }
 /** Clicks every button. Returns those that got no click at all, and stops at anything else. */
@@ -78,13 +71,58 @@ export async function clickButtons(tools, buttons) {
   return missed;
 }
 
-/** Moves the window by a free point of its strip, and back to exactly where it was. */
-export async function moveAndReturn(tools, point, [dx, dy] = [60, 40]) {
-  need(point, "NO_STRIP");
+const near = (a, b) => a.every((value, i) => Math.abs(value - b[i]) <= 1);
+/** At least half of the way that was asked for, in the right direction, and not further. */
+const followed = (moved, by) => moved.every((value, i) => value * by[i] > 0 && Math.abs(value) >= Math.abs(by[i]) / 2 && Math.abs(value) <= Math.abs(by[i]) + 1);
+const inside = (b, area) =>
+  b.x >= area.x && b.y >= area.y && b.x + b.width <= area.x + area.width && b.y + b.height <= area.y + area.height;
+
+/**
+ * One drag of the window. `like` is the movement it must have, give or take one pixel. Without it, any clear movement
+ * that way counts and becomes what later drags are compared with. `note` gets the numbers, also when it goes wrong.
+ */
+async function drag(tools, point, by, { direction, area, like, note }) {
+  const before = await tools.bounds();
+  const [dx, dy] = like ?? by; // Where it will end. A window that went out a little less comes back a little less too.
+  const facts = {
+    direction,
+    asked: by,
+    from: [before.x, before.y],
+    area: [area.x, area.y, area.width, area.height],
+    room: inside({ ...before, x: before.x + dx, y: before.y + dy }, area),
+  };
+  try {
+    need(facts.room, "NO_ROOM");
+    const { code, movedX, movedY } = await tools.press(before, point, by);
+    facts.helper = fixed(code);
+    facts.mac = code === "OK" ? [movedX, movedY] : null;
+    const read = async () => {
+      const now = await tools.bounds();
+      return { app: [now.x - before.x, now.y - before.y], grown: [now.width - before.width, now.height - before.height] };
+    };
+    // The app may hear of the new place a moment later. Both answers are written down, and the one at rest counts.
+    facts.appAtOnce = (await read()).app;
+    await tools.wait(500);
+    Object.assign(facts, await read());
+    facts.agree = !!facts.mac && facts.mac.every((value, i) => value === facts.app[i]);
+    need(code === "OK", facts.helper);
+    need(!facts.grown.some(Boolean), "WINDOW_RESIZED");
+    need(facts.agree, "MAC_AND_APP_DISAGREE");
+    need(like ? near(facts.mac, like) : followed(facts.mac, by), "WINDOW_DID_NOT_FOLLOW");
+    return facts.mac;
+  } finally {
+    note(facts);
+  }
+}
+/** Moves the window by a free point of its strip, and back to where it was. Says how far it went. */
+export async function moveAndReturn(tools, point, { by = [60, 40], area, like, note }) {
   const start = await tools.bounds();
-  await gesture(tools, start, point, [dx, dy]);
+  const out = await drag(tools, point, by, { direction: "out", area, like, note });
   await tools.wait(800); // Not a double-click, which would zoom the window.
-  await gesture(tools, shifted(start, [dx, dy]), point, [-dx, -dy]);
+  const back = (all) => all.map((value) => -value);
+  await drag(tools, point, back(by), { direction: "back", area, like: back(out), note });
   await tools.wait(800);
-  need(same(await tools.bounds(), start), "WINDOW_NOT_BACK");
+  const end = await tools.bounds();
+  need(near([end.x, end.y], [start.x, start.y]) && end.width === start.width && end.height === start.height, "WINDOW_NOT_BACK");
+  return out;
 }

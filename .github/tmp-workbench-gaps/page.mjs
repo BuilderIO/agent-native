@@ -381,9 +381,10 @@ export function titleBar(expected) {
  * visible buttons up there that can be used, and `clear` says that a click on each belongs to the button. Each has its
  * number from the left, among all visible ones, and the fixed name of its icon in the code. `disabled` counts the buttons
  * that can't be used right now, and `covered` lists those that something else lies over.
+ * `spot` is the point `at`, or else the strip: whether the window can be dragged there, and the fixed name of what lies there.
  * It reads the marks and moves nothing.
  */
-export function dragMarks({ from, to, height }) {
+export function dragMarks({ from = 0, to = 0, height = 40, at }) {
   const marks = [...document.querySelectorAll("*")]
     .flatMap((el) => {
       const r = el.getBoundingClientRect();
@@ -442,8 +443,27 @@ export function dragMarks({ from, to, height }) {
   const buttons = usable
     .filter((b) => b.free)
     .map(({ point, number, name }) => ({ point, number, name }));
+  const strip = free.length ? [free[free.length >> 1], y] : undefined;
+  const under = (point) => {
+    const el = document.elementFromPoint(...point);
+    const names = {
+      button: ".frame-button, .action-label, button",
+      command_center: ".command-center",
+      title: ".window-title",
+      drag_region: ".titlebar-drag-region, .sidebar-window-drag-region",
+      bar_left: ".titlebar-left",
+      bar_center: ".titlebar-center",
+      bar_right: ".titlebar-right",
+      title_bar: ".part.titlebar",
+      side_bar: ".part.sidebar",
+      chat: ".part.sessionspart",
+    };
+    return Object.keys(names).find((name) => el?.closest(names[name])) ?? "other";
+  };
+  const point = at ?? strip;
   return {
-    strip: free.length ? [free[free.length >> 1], y] : undefined,
+    strip,
+    spot: point && { point, dragArea: drags(...point), under: under(point) },
     buttons,
     disabled: shown.length - usable.length,
     covered: usable.filter((b) => !b.free).map(({ number, name }) => ({ number, name })),
@@ -465,9 +485,18 @@ export function armPress({ point, act }) {
   if (act && !button.matches(act)) return false;
   const types = ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dblclick"];
   const events = [];
+  const place = button.getBoundingClientRect();
   const note = (e) => {
     const inside = e.composedPath().includes(button);
-    events.push({ type: e.type, inside });
+    const now = button.getBoundingClientRect();
+    events.push({
+      type: e.type,
+      inside,
+      // For a press that missed: is the button still in the page, how far did it move, and did a new one take its place?
+      there: button.isConnected,
+      moved: [now.x - place.x, now.y - place.y].map(Math.round),
+      twin: !inside && !!act && !!e.composedPath()[0]?.closest?.(act),
+    });
     if (act && inside) return;
     e.stopImmediatePropagation();
     // Without its pointerdown, the browser would leave out mousedown and mouseup too.
