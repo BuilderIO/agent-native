@@ -174,7 +174,7 @@ it("leaves the overall grade alone", () => {
   expect(pending).toBeUndefined();
 });
 
-// oracle-change: Three TidBITS Talk reports went out, so 107 from 12 sources remain.
+// oracle-change: Photoshop now has 125 checked reports from 20 sources.
 it("grades Photoshop on every checked source", () => {
   const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert(guide);
@@ -182,7 +182,7 @@ it("grades Photoshop on every checked source", () => {
   expect(originalScores.feedbackCount).toBeUndefined();
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
-  expect(gradeText(cell)).toBe("C · 50.9/100");
+  expect(gradeText(cell)).toBe("C · 52.4/100");
 });
 
 it("counts the reports of an app that has no feedback text of its own", () => {
