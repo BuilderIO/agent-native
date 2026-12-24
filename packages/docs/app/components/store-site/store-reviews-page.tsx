@@ -5,7 +5,7 @@ import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
 import { appIcon } from "./store-even-icon";
 import { StoreDisclaimer } from "./store-parts";
-import { reviewCopy } from "./store-review-data";
+import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -41,7 +41,7 @@ export function StoreReviewsPage() {
                   to={path(review.path)}
                   name={review.name}
                   summary={review.choice}
-                  action={reviewCopy.link}
+                  action={reviewLinkLabel(review.name)}
                   image={
                     clip?.poster ??
                     shot?.src ??
