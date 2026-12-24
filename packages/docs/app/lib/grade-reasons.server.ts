@@ -3276,11 +3276,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Overall: {
-        sentence:
-          "We couldn’t check whether SOLIDWORKS reopens edited STEP files from FreeCAD, so we can’t give FreeCAD an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
@@ -4593,11 +4588,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Overall: {
-        sentence:
-          "We can’t give Todoist an overall grade because we haven’t graded how it handles files or timed it.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
@@ -4608,11 +4598,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We can’t give Vikunja an overall grade because we haven’t graded how it handles files or timed it.",
-        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
