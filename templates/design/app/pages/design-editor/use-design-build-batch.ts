@@ -22,6 +22,10 @@ function subscribeBuildRequests(listener: () => void) {
 // Chat run events don't always reach this tab, so a Build click starts polling on its own.
 export function noteBuildRequested(designId: string) {
   buildRequests.set(designId, { at: Date.now() });
+  notifyBuildRequests();
+}
+
+function notifyBuildRequests() {
   for (const listener of buildRequestListeners) listener();
 }
 
@@ -56,11 +60,22 @@ export function useDesignBuildBatch(designId: string, enabled: boolean) {
   }, [request, hasData, currentBatchId]);
   const { refetch } = query;
   const wasAgentRunning = useRef(agentRunning);
+  const runStartedAt = useRef(0);
   useEffect(() => {
-    // The last poll can land just before the run marks its batch sent.
-    if (wasAgentRunning.current && !agentRunning && enabled) void refetch();
+    if (!wasAgentRunning.current && agentRunning)
+      runStartedAt.current = Date.now();
+    if (wasAgentRunning.current && !agentRunning && enabled) {
+      // The last poll can land just before the run marks its batch sent.
+      void refetch();
+      // A run that saw the Build click has ended, so stop waiting even if it made no batch.
+      const pending = buildRequests.get(designId);
+      if (pending && pending.at <= runStartedAt.current) {
+        buildRequests.delete(designId);
+        notifyBuildRequests();
+      }
+    }
     wasAgentRunning.current = agentRunning;
-  }, [agentRunning, enabled, refetch]);
+  }, [agentRunning, designId, enabled, refetch]);
   const running = query.data?.running ?? false;
   const batchId = query.data ? (query.data.batch?.batchId ?? null) : undefined;
   const changes = query.data?.batch?.changes;
