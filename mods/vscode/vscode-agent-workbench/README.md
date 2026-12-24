@@ -21,6 +21,15 @@ To stay compact, the look hides some standard buttons and rows. Most stay availa
 
 The look is made for dark themes. In light and high contrast themes, both windows show VS Code's standard look and shortcuts, so shortcuts change with the theme too. Only Automations and workspaces stay on in the Agents window, and pane sizes can stay as they are. The look comes back with the next dark theme. With a light theme from an extension, the look can show briefly on the very first start. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
 
+## Before you edit an earlier message
+
+Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards.
+
+- **Edited messages.** In the Agents window with the look off, sending an edited message puts those files back without asking. VS Code does this without the mod too.
+- **Start Over.** With the look on or off, VS Code asks once. It then puts those files back and deletes the files the agent created. Your other files stay as they are.
+
+**Known problem.** In the Agents window with the look on, clicking an earlier message opens the box without a text field. Send a new message instead, or commit your work and turn the look off to edit the old one.
+
 ## What goes to the agent
 
 - **New chats.** Until you pick an agent yourself, a new chat in the editor starts with Codex, or with Claude if Codex isn't available. The agent has to be in the agent picker, work without a Copilot sign-in and not be blocked by a policy. If neither qualifies, VS Code's own default applies. Agents on remote hosts that are set for the workspace come before the local ones, and Copilot comes first when a setting makes it the default or a policy requires it.
