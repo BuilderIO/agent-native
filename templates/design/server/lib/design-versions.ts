@@ -39,7 +39,7 @@ import {
 } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
-import { BOARD_FILENAME } from "../../shared/board-file.js";
+import { BOARD_FILENAME, isBoardFile } from "../../shared/board-file.js";
 import {
   componentDeletionGeometrySchema,
   type ComponentDeletionGeometry,
@@ -1937,7 +1937,7 @@ export async function previewRestoreDesignVersion(args: {
     };
   };
 
-  return {
+  const listed = {
     changed: matches.flatMap(({ targetFile, existing }) =>
       existing &&
       (existing.content !== targetFile.content ||
@@ -1952,6 +1952,13 @@ export async function previewRestoreDesignVersion(args: {
     removed: currentFiles
       .filter((file) => !kept.has(file.id))
       .map((file) => frame(file.id, file.filename)),
+  };
+  const frames = (list: RestorePreviewFrame[]) =>
+    list.filter(({ name }) => !isBoardFile(name));
+  return {
+    changed: frames(listed.changed),
+    added: frames(listed.added),
+    removed: frames(listed.removed),
   };
 }
 

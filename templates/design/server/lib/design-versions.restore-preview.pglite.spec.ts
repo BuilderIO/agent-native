@@ -53,6 +53,9 @@ it("lists what a restore would change, add back and remove", async () => {
       .insert(schema.designFiles)
       .values({ ...old, id: "new-frame", filename: "new.html" });
     await getDb()
+      .insert(schema.designFiles)
+      .values({ ...old, id: "board", filename: "__board__.html" });
+    await getDb()
       .insert(schema.designFrameElementEdits)
       .values([
         {
