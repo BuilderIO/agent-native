@@ -367,8 +367,10 @@ try {
   step("quit", quit);
   note("second-quit");
 
-  // Three separate facts: nothing changed them, a read would have shown, and
-  // nobody read them. The dates alone never say who read a file.
+  // Ghostty Tag never used them: own-app and reopen already saw that no window
+  // shows their title. Here, nothing changed them either. Read dates are only
+  // recorded, because something on this Mac reads the control file too, and a
+  // date never says who read a file.
   step("personal-settings", () => {
     const dates = names.map(
       (name) => statSync(files[name], { throwIfNoEntry: false })?.mtimeMs,
@@ -386,9 +388,6 @@ try {
     assert(facts.unchangedDate, "A date changed");
     assert(facts.unchangedText, "A text changed");
     assert(facts.readsShow, "This Mac doesn't show reads");
-    for (const name of Object.keys(personal))
-      for (const moment of Object.values(reads))
-        assert.equal(moment[name], false);
   });
 
   step("remove", () => {
