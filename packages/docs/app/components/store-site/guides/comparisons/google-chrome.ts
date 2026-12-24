@@ -49,8 +49,8 @@ export const googleChrome: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Chrome and Brave call them tab groups. Zen calls them folders and pins the tabs you put in them.",
         sources: [
-          "https://github.com/chromium/chromium/blob/main/chrome/browser/ui/views/tabs/tab_group_header.cc",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/chromium/chromium/blob/ed314cdfeffb12f31d1c58212da593393b58576e/chrome/browser/ui/views/tabs/tab_group_header.cc",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/folders/ZenFolders.mjs#L455-L478",
         ],
       },
@@ -116,7 +116,7 @@ export const googleChrome: GuideData = {
         note: "Zen: It’s the only layout.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://docs.zen-browser.app/",
         ],
       },
@@ -127,7 +127,7 @@ export const googleChrome: GuideData = {
         note: "Zen: up to four.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://docs.zen-browser.app/user-manual/split-view",
         ],
       },
