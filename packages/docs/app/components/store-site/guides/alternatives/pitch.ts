@@ -115,7 +115,7 @@ export const pitchAlternatives: AlternativesGuide = {
           "**There’s nothing to sign up for, and no AI built in.** The desktop app works on your own computer. You can connect an AI agent if you want one.",
         ],
         bad: [
-          "**There’s no hosted link and no visit history.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
+          "**There’s no hosted link, and we found no visit history in its documentation.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
           "**Teammates take turns with the file.** DeckCraft 0.20.0 has no live editing. Its makers are working on it.",
           "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported video that won’t start and private notes visible in a shared screen.",
         ],
