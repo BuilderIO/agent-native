@@ -1,10 +1,18 @@
 import type { LivePatchState } from "./live-patch.js";
 import { changeKey, type PendingChange } from "./pending-changes.js";
 
+export const BUILD_STATUSES = [
+  "unconfirmed",
+  "sent",
+  "landed",
+  "missed",
+  "error",
+] as const;
+
 export type BuildRow = {
   key: string;
   frameId: string;
-  status: "unconfirmed" | "sent" | "landed" | "missed" | "error";
+  status: (typeof BUILD_STATUSES)[number];
 };
 
 export const BUILD_FRAME_CHANGES_KEY = ["build-frame-changes"] as const;
