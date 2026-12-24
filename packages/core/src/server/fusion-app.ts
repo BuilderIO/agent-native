@@ -533,14 +533,13 @@ export async function sendFusionBranchMessage(
         timedOut: true,
       };
     }
-    // Once dispatched, a dropped stream is an unconfirmed run, not an unreachable Builder.
-    return {
-      sent: false,
-      error: error instanceof Error ? error.message : String(error),
-      ...(stream.dispatched
-        ? {}
-        : { errorCode: "builder_unreachable" as const }),
-    };
+    const message = error instanceof Error ? error.message : String(error);
+    // Once dispatched, the agent may still apply it: reporting it unsent invites a second apply.
+    if (stream.dispatched) {
+      if (fireAndForget) return { sent: true };
+      return { sent: true, unconfirmed: true, error: message };
+    }
+    return { sent: false, error: message, errorCode: "builder_unreachable" };
   } finally {
     clearTimeout(timer);
   }

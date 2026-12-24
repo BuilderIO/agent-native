@@ -32,9 +32,36 @@ export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
   );
 }
 
-// Only read once a build has ended: while running, unconfirmed rows are still in flight.
-export function hasTimedOutBuild(rows: readonly BuildRow[]) {
-  return rows.some((row) => row.status === "unconfirmed");
+type RunOutcome =
+  | "running"
+  | "completed"
+  | "failed"
+  | "unconfirmed"
+  | "stopped"
+  | null;
+
+// Rows are also unconfirmed before the run is recorded and until they are marked
+// after it, so only the run's own outcome says a build timed out.
+export function hasTimedOutBuild(
+  outcome: RunOutcome,
+  rows: readonly BuildRow[],
+) {
+  return (
+    outcome === "unconfirmed" &&
+    rows.some((row) => row.status === "unconfirmed")
+  );
+}
+
+export function isBuildSettled(
+  running: boolean,
+  outcome: RunOutcome,
+  rows: readonly BuildRow[],
+) {
+  if (running) return false;
+  return (
+    hasTimedOutBuild(outcome, rows) ||
+    !rows.some((row) => row.status === "unconfirmed")
+  );
 }
 
 // The app holds a slot's newest build, so a value sent before a later build of that slot is pending again.
