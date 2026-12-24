@@ -7,7 +7,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/actual-budget/":
     "Actual Budget - Monthly budgeting on your own computer",
   "/apps/store/appflowy/": "AppFlowy - Notes, databases and project plans",
-  "/apps/store/audacity/": "Audacity - Record and edit audio offline",
+  "/apps/store/audacity/": "Audacity - Record and edit audio",
   "/apps/store/brave/": "Brave Browser - Block ads and trackers",
   "/apps/store/calendar/":
     "Agent-Native Calendar - Works with your Google Calendar",
@@ -17,11 +17,11 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/codeedit/": "CodeEdit - Native code editor",
   "/apps/store/comfyui/": "ComfyUI - Build image workflows from nodes",
   "/apps/store/compositor/": "Compositor - Free image editor with layers",
-  "/apps/store/dbeaver/": "DBeaver - Free tool for almost any database",
+  "/apps/store/dbeaver/": "DBeaver - SQL tool for hundreds of databases",
   "/apps/store/design/":
     "Agent-Native Design - Build apps on an infinite canvas",
   "/apps/store/drawdb/": "drawDB - Design database tables and generate SQL",
-  "/apps/store/ghostty/": "Ghostty - Fast, GPU-accelerated terminal",
+  "/apps/store/ghostty/": "Ghostty - GPU-accelerated terminal",
   "/apps/store/graphviz/": "Graphviz Online - Turn DOT code into diagrams",
   "/apps/store/helio/": "Helio - Open-source music sequencer",
   "/apps/store/hyperframes/":
@@ -30,9 +30,9 @@ export const searchTitles: Partial<Record<string, string>> = {
     "Immich - Organize photos and videos locally on Linux x64",
   "/apps/store/jsoncrack/": "JSON Crack - See JSON as an interactive graph",
   "/apps/store/jspaint/": "JS Paint - Classic painting with pixel brushes",
-  "/apps/store/lapce/": "Lapce - Fast code editor written in Rust",
+  "/apps/store/lapce/": "Lapce - Code editor written in Rust",
   "/apps/store/mail/": "Agent-Native Mail - Read and answer your Gmail",
-  "/apps/store/memos/": "Memos - Quick notes in a private notebook",
+  "/apps/store/memos/": "Memos - Quick notes in a personal timeline",
   "/apps/store/mermaid/": "Mermaid Live Editor - Turn text into flowcharts",
   "/apps/store/musescore/": "MuseScore Studio - Free sheet music software",
   "/apps/store/open-webui/": "Open WebUI - Chat with the AI models you connect",
@@ -42,23 +42,23 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/opendesign/": "OpenDesign - Pin feedback to a prototype",
   "/apps/store/openpencil/": "OpenPencil - Design screens and edit .fig files",
   "/apps/store/openslide/": "Open Slide - Build and present decks in React",
-  "/apps/store/pireel/": "Pireel - Edit video and captions on a Mac",
+  "/apps/store/pireel/": "Pireel - Edit video and captions",
   "/apps/store/plannotator/":
     "Plannotator - Comment on plans and review changes",
   "/apps/store/posthog/": "PostHog - Explore your project dashboards",
   "/apps/store/presenton/": "Presenton - Build and edit slide decks",
-  "/apps/store/rustyfiles/": "RustyFiles - Fast file manager written in Rust",
+  "/apps/store/rustyfiles/": "RustyFiles - File manager written in Rust",
   "/apps/store/squoosh/": "Squoosh - Compress images and compare quality",
   "/apps/store/stackedit/": "StackEdit - Write Markdown with a live preview",
   "/apps/store/storybook/": "Storybook - Preview local UI components",
   "/apps/store/super-productivity/":
     "Super Productivity - Tasks and time tracking, no account needed",
   "/apps/store/svgedit/": "SVG-Edit - Draw vector icons and edit SVG files",
-  "/apps/store/syncthing/": "Syncthing - Keep folders in sync, privately",
+  "/apps/store/syncthing/": "Syncthing - Keep folders in sync between devices",
   "/apps/store/t3/": "T3 Code - Manage your coding agents in one place",
   "/apps/store/univer/":
     "Univer Sheets - Edit spreadsheets with an open-source engine",
-  "/apps/store/zed/": "Zed - Fast, open-source code editor",
+  "/apps/store/zed/": "Zed - Open-source multiplayer code editor",
   "/apps/store/zen/": "Zen Browser - Make it your own with mods",
   "/apps/reviews/figcraft/":
     "FigCraft review - Is the free Figma alternative worth it?",
