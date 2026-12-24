@@ -1218,7 +1218,7 @@ const ptBR = {
       photocraft: "Edite fotos, máscaras e camadas PSD.",
       vectorcraft: "Desenhe vetores e ajuste caminhos.",
       filmcraft: "Edite vídeos, cores e áudio.",
-      lightcraft: "Revele fotos RAW e ajuste luz e cor.",
+      lightcraft: "Edite fotos e ajuste luz e cor.",
       pdfcraft: "Leia, organize e proteja PDFs.",
       effectcraft: "Crie animações e efeitos visuais.",
       designcraft: "Diagrame páginas para impressão.",
