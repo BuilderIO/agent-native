@@ -418,20 +418,47 @@ export function project(dir: string) {
         index,
       );
   }
-  function removeWorkspace(dir: string) {
-    const same = sameBytes(dir, []).map((f) => " M " + f.path);
-    const edits = git(dir, [
-      "status",
-      "--porcelain",
-      "-z",
-      "--ignored",
-      "--untracked-files=all",
-    ])
-      .split("\0")
-      .filter((entry) => entry && !same.includes(entry));
-    if (edits.length) return false;
-    git(root, ["worktree", "remove", ...(same.length ? ["--force"] : []), dir]);
-    return true;
+  const held = (dir: string) => dir + "-removing";
+  function moveWorkspace(from: string, to: string) {
+    try {
+      git(root, ["worktree", "move", from, to]);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function restoreWorkspace(dir: string) {
+    if (!existsSync(dir) && existsSync(held(dir)))
+      moveWorkspace(held(dir), dir);
+  }
+  // Returns the folder that still holds edits, or nothing once it is removed.
+  function removeWorkspace(dir: string): string | undefined {
+    const files = (at: string) => {
+      const entries = git(at, [
+        "status",
+        "--porcelain",
+        "-z",
+        "--ignored",
+        "--untracked-files=all",
+      ]).split("\0");
+      const same = sameBytes(at, []).map((f) => " M " + f.path);
+      return { same, edits: entries.filter((e) => e && !same.includes(e)) };
+    };
+    const { same, edits } = files(dir);
+    if (edits.length) return dir;
+    if (!same.length) {
+      git(root, ["worktree", "remove", dir]);
+      return undefined;
+    }
+    // Git calls those files modified and only removes them by force. Take the
+    // folder away from its known path first, so a late save cannot land in it,
+    // and check it again there.
+    const away = held(dir);
+    if (existsSync(away) || !moveWorkspace(dir, away)) return dir;
+    if (files(away).edits.length)
+      return !existsSync(dir) && moveWorkspace(away, dir) ? dir : away;
+    git(root, ["worktree", "remove", "--force", away]);
+    return existsSync(dir) ? dir : undefined;
   }
   function verify(
     o: Operation,
@@ -776,22 +803,25 @@ export function project(dir: string) {
   }
   function finishPublished(o: Operation) {
     const dir = o.workspace;
+    restoreWorkspace(dir);
     if (!existsSync(dir)) return;
     const current = checkCandidate(o, true);
     // The detached checkout still points at the original base. Move only
     // its HEAD to the checked payload so Git can remove it without force.
     if (current !== o.cursor)
       git(dir, ["update-ref", "--no-deref", "HEAD", o.cursor, current]);
+    const left = removeWorkspace(dir);
     check(
-      removeWorkspace(dir),
+      !left,
       "Mods already published. Save the remaining edits in " +
-        dir +
+        left +
         " before retrying.",
       3,
     );
   }
   function discardInterrupted(id: string, base: string) {
     const workspace = join(common, "agent-native", "candidates", id);
+    restoreWorkspace(workspace);
     // A journal may belong to a resolution the user is still editing.
     if (existsSync(journal(id)) || !existsSync(workspace)) return;
     const entry = "worktree " + workspace + "\0HEAD " + base + "\0detached";
@@ -800,7 +830,7 @@ export function project(dir: string) {
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
         .includes(entry) &&
-      removeWorkspace(workspace)
+      !removeWorkspace(workspace)
     )
       rmSync(join(common, "agent-native", id + ".index"), { force: true });
   }
@@ -890,7 +920,10 @@ export function project(dir: string) {
       guard(op);
       mkdirSync(candidates, { recursive: true });
       // A plan or an update check can reclaim the lease before the retry.
-      for (const abandoned of readdirSync(candidates))
+      const found = readdirSync(candidates).map((name) =>
+        name.replace(/-removing$/, ""),
+      );
+      for (const abandoned of new Set(found))
         if (
           /^[\da-f-]{36}$/.test(abandoned) &&
           existsSync(join(common, "agent-native", "dead-" + abandoned))

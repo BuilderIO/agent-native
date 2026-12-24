@@ -242,6 +242,48 @@ test("apps can commit files that their own filter rules would rewrite", (t) => {
   assert.ok(!existsSync(clash.candidate));
   assert.equal(run(["remove", "second"]).payload, one.payload);
 });
+test("a save during cleanup survives in apps with files their filters would rewrite", (t) => {
+  for (const place of ["path", "folder"]) {
+    const { home, repo, call, mod, env } = setup(t, false, {
+      ".gitattributes": "*.bin filter=media -text\n",
+      "clip.bin": "raw\n",
+    });
+    git(repo, "config", "filter.media.clean", "sed s/raw/pointer/");
+    git(repo, "config", "filter.media.smudge", "cat");
+    call(["add", mod("first")], 0, repo);
+    const clash = call(["add", mod("second")], 4, repo);
+    writeFileSync(join(clash.candidate, "item.txt"), "first and second\n");
+    call(["resolve", clash.operation, "--verify"], 0, repo);
+    utimesSync(join(clash.candidate, "clip.bin"), 1e9, 1e9);
+    // Save the filtered file after the cleanup has read its bytes: into the
+    // checkout before it moves, or to its old path right after.
+    const wrapper = join(home, "git");
+    writeFileSync(
+      wrapper,
+      `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "worktree move" ] && [ ! -e "$HOME/moved" ]; then
+  touch "$HOME/moved"
+  if [ "$PLACE" = folder ]; then echo late edit > "$3/clip.bin"; exec git "$@"; fi
+  git "$@" || exit 1
+  mkdir -p "$3" && echo late edit > "$3/clip.bin"
+  exit 0
+fi
+exec git "$@"
+`,
+      { mode: 0o755 },
+    );
+    env.ORIGINAL_PATH = env.PATH;
+    env.PATH = home + ":" + env.PATH;
+    env.PLACE = place;
+    const { error } = call(["resolve", clash.operation, "--commit"], 3, repo);
+    assert.match(error, /Save the remaining edits/);
+    assert.equal(
+      readFileSync(join(clash.candidate, "clip.bin"), "utf8"),
+      "late edit\n",
+    );
+  }
+});
 test("an app's own merge rules still ask for a manual resolution", (t) => {
   const text = (changes = {}) =>
     [..."abcdefghij"].map((l) => (changes[l] ?? l) + "\n").join("");
