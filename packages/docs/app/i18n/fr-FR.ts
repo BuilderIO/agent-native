@@ -1436,6 +1436,8 @@ const frFR = {
       "Nous avons pris en compte le signalement d’une personne. Une note nécessite {{reportsNeeded}}.",
     countedMany:
       "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+    reportsCount: "{{total}} signalements",
+    fewReports: "Une note requiert {{reportsNeeded}} signalements.",
   },
   demoVideo: {
     visualPlanningAria: "Démo de planification visuelle Agent-Native",

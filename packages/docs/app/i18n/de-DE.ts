@@ -1422,6 +1422,8 @@ const deDE = {
       "Wir haben den Bericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
       "Wir haben die Berichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+    reportsCount: "{{total}} Berichte",
+    fewReports: "Eine Benotung braucht {{reportsNeeded}} Berichte.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",

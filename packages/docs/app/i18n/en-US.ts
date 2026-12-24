@@ -1381,6 +1381,8 @@ const enUS = {
       "We’ve counted one person’s report. A grade needs {{reportsNeeded}}.",
     countedMany:
       "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
+    reportsCount: "{{total}} reports",
+    fewReports: "A grade needs {{reportsNeeded}} reports.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native visual planning demo",

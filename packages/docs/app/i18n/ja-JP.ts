@@ -1388,6 +1388,8 @@ const jaJP = {
       "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
       "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    reportsCount: "{{total}} 件のレポート",
+    fewReports: "A評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",

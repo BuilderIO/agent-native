@@ -1344,6 +1344,8 @@ const hiIN = {
       "हमने एक व्यक्ति की रिपोर्ट गिन ली है। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
     countedMany:
       "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
+    reportsCount: "{{total}} रिपोर्ट",
+    fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्ट चाहिए।",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native विज़ुअल प्लानिंग डेमो",

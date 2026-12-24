@@ -1413,6 +1413,8 @@ const ptBR = {
       "Contamos o relatório de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
       "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
+    reportsCount: "{{total}} relatórios",
+    fewReports: "Uma nota precisa de {{reportsNeeded}} relatórios.",
   },
   demoVideo: {
     visualPlanningAria: "Demonstração de planejamento visual do Agent-Native",

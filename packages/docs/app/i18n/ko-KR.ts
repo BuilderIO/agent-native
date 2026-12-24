@@ -1372,6 +1372,8 @@ const koKR = {
       "한 사람의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
     countedMany:
       "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
+    reportsCount: "{{total}}개 신고",
+    fewReports: "등급을 받으려면 신고 {{reportsNeeded}}개가 필요합니다.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 시각적 계획 데모",

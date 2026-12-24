@@ -1420,6 +1420,8 @@ const esES = {
       "Hemos contado el informe de una persona. Una calificación necesita {{reportsNeeded}}.",
     countedMany:
       "Hemos contado los informes de {{count}} personas. Una calificación necesita {{reportsNeeded}}.",
+    reportsCount: "{{total}} informes",
+    fewReports: "Una nota necesita {{reportsNeeded}} informes.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",

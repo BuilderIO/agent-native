@@ -1273,6 +1273,8 @@ const messages = {
     countedOne: "我們已計算一人的報告。評級需要 {{reportsNeeded}} 份報告。",
     countedMany:
       "我們已計算 {{count}} 人的報告。評級需要 {{reportsNeeded}} 份報告。",
+    reportsCount: "{{total}} 份報告",
+    fewReports: "需要 {{reportsNeeded}} 份報告才能給予評級。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",

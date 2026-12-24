@@ -1259,6 +1259,8 @@ const zhCN = {
     countedOne: "我们已计入一人的举报。评分需要 {{reportsNeeded}} 人举报。",
     countedMany:
       "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
+    reportsCount: "{{total}} 份报告",
+    fewReports: "评级需要 {{reportsNeeded}} 份报告。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",
