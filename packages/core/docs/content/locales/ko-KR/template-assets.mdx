@@ -138,28 +138,24 @@ Codex, Claude 코드, Claude 또는 ChatGPT를 떠나지 않고 브랜드 미디
 
 1. **한 번 설치합니다.** 기술 지침이 추가되고 호스팅된 MCP 커넥터가 함께 등록됩니다.
 
-   `````배시
-   npx @agent-native/core@latest skills 자산 # 별칭 추가: 이미지 생성
+   ```bash
+   npx @agent-native/core@latest skills add assets # 별칭: image-generation
    ```
 
-   기본 클라이언트는 `codex`입니다. 다른 사용자에게는 `--client claude-code` 또는 `--client all`를 추가하세요.
-   Vercel/open을 통한 휴대용 스킬 지시만 원하는 경우
-   Skills CLI, 사용:
+   기본 클라이언트는 `codex`입니다. 다른 클라이언트에는 `--client claude-code` 또는 `--client all`을 추가하세요.
+   Vercel/open Skills CLI를 통해 이식 가능한 스킬 지침만 설치하려면 다음을 사용하세요.
 
-   ````배쉬
-   npx skills@latest BuilderIO/agent-native --skill 자산 추가
+   ```bash
+   npx skills@latest add BuilderIO/agent-native --skill assets
    ```
 
-   Vercel/open Skills CLI는 지침 파일만 설치합니다. 그렇지 않습니다
-   MCP 커넥터 설정을 실행하세요. 원하는 경우 위의 Agent-Native CLI 경로를 사용하세요
-   단일 명령 설정
-
-   `````
+   Vercel/open Skills CLI는 지침 파일만 설치하며 MCP 커넥터 설정은 실행하지 않습니다.
+   명령 하나로 모두 설정하려면 위의 Agent-Native CLI 명령을 사용하세요.
 
 2. **이미지를 요청하세요.** 에이전트 채팅에서 "Acme 제품 사진에서 세 가지 블로그 히어로 옵션을 생성하세요." 에이전트는 재생성, 재조정(프롬프트, 측면, 개수) 및 선택할 수 있는 후보 이미지가 포함된 선택기를 엽니다.
 3. **선택.** 인라인 호스트(ChatGPT, Claude.ai, Claude 데스크톱 기본 채팅)에서 선택기는 채팅에서 바로 렌더링됩니다. 후보자를 클릭하면 선택 항목이 자동으로 되돌아갑니다. CLI/링크 전용 호스트(Codex, Claude 코드, Claude 데스크톱 "코드" 탭)에서는 **"자산에서 열기 →"** 링크가 표시됩니다. 그것을 열고 브라우저에서 선택한 다음 복사한 핸드오프 요약을 다시 채팅에 붙여넣거나 "이미지 A 사용"이라고 말하면 됩니다.
 
-   ````텍스트
+   ```text
    상담원이 사용할 수 있도록 이 선택 항목을 채팅에 다시 붙여넣으세요.
 
    다음 단계를 위해 선택된 자산 이미지: <label>
@@ -169,8 +165,6 @@ Codex, Claude 코드, Claude 또는 ChatGPT를 떠나지 않고 브랜드 미디
    선택한 자산 컨텍스트:
    { "selectedAsset": { "assetId": "...", "url": "...", "mediaType": "image", ... } }
    ```
-
-   ````
 
 4. **코드에 적용.** 선택한 미디어 URL 및 `assetId`가 에이전트로 돌아오며 에이전트는 작성하는 코드(`<img>` src, 다운로드)에서 직접 URL를 사용하거나 `export-asset`를 호출합니다.
 

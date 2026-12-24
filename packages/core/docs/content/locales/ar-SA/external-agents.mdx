@@ -479,8 +479,8 @@ export default createAgentChatPlugin({
 
 - **لكل رمز** — تم إصداره باستخدام `--full-catalog`، والذي يتضمن مطالبة `catalog_scope: "full"` في JWT. تتجاوز الطلبات اللاحقة عامل التصفية المضغوط لهذا الرمز المميز:
 
-  ```باش
-  npx @agent-native/core@latest Connect https://plan.agent-native.com --مخطوطة العميل --الكتالوج الكامل
+  ```bash
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **لكل عملية نشر** — قم بتعيين `AGENT_NATIVE_MCP_FULL_CATALOG=1` (بيئة عملية الخادم) لخدمة السطح بالكامل لجميع المتصلين. استخدمه للمثيلات المستضافة لمستأجر واحد والتي تريد السطح الكامل بدون الاشتراك لكل رمز مميز.

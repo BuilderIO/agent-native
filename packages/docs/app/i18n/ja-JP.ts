@@ -871,6 +871,7 @@ const jaJP = {
     popularMods: "人気のMod",
     searchMods: "Modを検索",
     viewMod: "Modを見る",
+    linuxOnly: "Linux専用",
     overview: "概要",
     sort: "並べ替え",
     category: "カテゴリ",

@@ -17,7 +17,12 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { notPlainlyOpenSource } from "./store-comparison";
-import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
+import {
+  type AppGroupId,
+  apps,
+  isLinuxOnly,
+  supportsLargeCards,
+} from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
@@ -679,6 +684,7 @@ const reviewMods = {
   describe: " by describing the change you want. ",
   what: "What are mods?",
   action: "Get mod",
+  linux: "Linux only",
 };
 
 /** An app's mods in its review: a picture, what it does and a way to get it. */
@@ -753,6 +759,11 @@ export function ReviewMods({ appId }: { appId: string }) {
               >
                 {reviewMods.action}
               </Link>
+              {isLinuxOnly(appId) && (
+                <span className="ms-3 text-sm text-[var(--b-text-secondary)]">
+                  {reviewMods.linux}
+                </span>
+              )}
             </div>
           </div>
         ))}

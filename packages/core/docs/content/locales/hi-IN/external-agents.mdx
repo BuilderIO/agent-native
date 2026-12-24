@@ -483,8 +483,8 @@ Core के `db-schema` और `db-query` को स्वचालित बा
 
 - **प्रति टोकन** - `--full-catalog` के साथ टकसाल, जो JWT में `catalog_scope: "full"` दावा एम्बेड करता है। बाद के अनुरोध उस टोकन के लिए कॉम्पैक्ट फ़िल्टर को बायपास करते हैं:
 
-  ```बैश
-  npx @agent-native/core@latest कनेक्ट https://plan.agent-native.com --क्लाइंट कोडेक्स --फुल-कैटलॉग
+  ```bash
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **प्रति परिनियोजन** - सभी कॉल करने वालों को पूर्ण सतह प्रदान करने के लिए `AGENT_NATIVE_MCP_FULL_CATALOG=1` (सर्वर प्रक्रिया env) सेट करें। इसका उपयोग एकल-किरायेदार द्वारा होस्ट किए गए उदाहरणों के लिए करें जो प्रति-टोकन ऑप्ट-अप के बिना पूर्ण सतह चाहते हैं।

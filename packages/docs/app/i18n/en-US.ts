@@ -879,6 +879,7 @@ const enUS = {
     popularMods: "Popular mods",
     searchMods: "Search mods",
     viewMod: "View mod",
+    linuxOnly: "Linux only",
     overview: "Overview",
     sort: "Sort by",
     category: "Category",

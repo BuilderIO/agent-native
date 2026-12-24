@@ -804,6 +804,7 @@ const messages = {
     popularMods: "熱門模組",
     searchMods: "搜尋模組",
     viewMod: "查看模組",
+    linuxOnly: "僅限 Linux",
     overview: "概覽",
     sort: "排序方式",
     category: "分類",

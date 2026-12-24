@@ -892,6 +892,7 @@ const frFR = {
     popularMods: "Mods populaires",
     searchMods: "Rechercher des mods",
     viewMod: "Voir le mod",
+    linuxOnly: "Linux uniquement",
     overview: "Aperçu",
     sort: "Trier par",
     category: "Catégorie",

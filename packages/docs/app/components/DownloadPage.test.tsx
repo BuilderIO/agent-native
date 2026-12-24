@@ -301,6 +301,26 @@ describe("DownloadPage", () => {
     },
   );
 
+  it.each([
+    ["Macintosh; Intel Mac OS X 14_0", "link", "Download for Apple Silicon"],
+    ["iPhone", "button", "siteContent.copyLink"],
+  ])("marks Linux-only listings on %s", async (ua, role, name) => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: ua,
+    });
+    for (const [target, count] of [
+      ["app/immich", 1],
+      ["mod/immich-compare-details", 1],
+      ["app/photocraft", 0],
+    ] as const) {
+      render(<DownloadPage hash={"#store=" + target} />);
+      await screen.findByRole(role, { name });
+      expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
+      cleanup();
+    }
+  });
+
   it("identifies the mod and host before copying the exact mobile handoff link", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {

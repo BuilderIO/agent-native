@@ -858,6 +858,7 @@ const arSA = {
     popularMods: "تعديلات شائعة",
     searchMods: "البحث عن تعديلات",
     viewMod: "عرض التعديل",
+    linuxOnly: "Linux فقط",
     overview: "نظرة عامة",
     sort: "ترتيب حسب",
     category: "الفئة",

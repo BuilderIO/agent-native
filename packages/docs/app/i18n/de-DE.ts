@@ -888,6 +888,7 @@ const deDE = {
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
     viewMod: "Mod ansehen",
+    linuxOnly: "Nur für Linux",
     overview: "Überblick",
     sort: "Sortieren nach",
     category: "Kategorie",
