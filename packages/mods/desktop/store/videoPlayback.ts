@@ -11,6 +11,8 @@ export function attachVideo(
   src: string | (() => Promise<string>),
   control: HTMLButtonElement,
   update: (paused: boolean) => void,
+  /** The browser wants a tap first. The clip's address is in `video.src`. */
+  refused?: () => void,
 ) {
   if (!("IntersectionObserver" in window) || !("matchMedia" in window)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,6 +31,15 @@ export function attachVideo(
   // play, so the control stays on show.
   let limited = false;
   let chosen = false;
+  // An iPhone or iPad in Low Power Mode plays nothing until someone touches the
+  // page. The first tap or key press anywhere then starts the clips in view.
+  const gestures = ["touchend", "click", "keydown"];
+  const resume = ({ target }: Event) => {
+    if (!(target instanceof Node && control.contains(target))) sync();
+  };
+  function ready() {
+    for (const type of gestures) document.removeEventListener(type, resume);
+  }
 
   function clear() {
     control.hidden = failed || !limited;
@@ -68,8 +79,14 @@ export function attachVideo(
       return;
     }
     if (video.paused) {
-      void video.play().catch(() => {
-        if (!disposed && video.paused) update(true);
+      void video.play().catch((reason: unknown) => {
+        if (disposed || !video.paused) return;
+        update(true);
+        // Scrolling a clip away before it starts rejects too, as an AbortError.
+        if (!(reason instanceof DOMException)) return;
+        if (reason.name !== "NotAllowedError") return;
+        refused?.();
+        for (const type of gestures) document.addEventListener(type, resume);
       });
     }
   }
@@ -96,6 +113,7 @@ export function attachVideo(
   };
   const show = () => {
     if (video.paused || !video.hasAttribute("src")) return;
+    ready();
     video.setAttribute("data-playing", "");
     update(false);
   };
@@ -134,6 +152,7 @@ export function attachVideo(
   playing.observe(video);
   return () => {
     disposed = true;
+    ready();
     window.clearTimeout(retry);
     loading.disconnect();
     playing.disconnect();
