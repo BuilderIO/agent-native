@@ -259,6 +259,11 @@
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Jan": {
+    "label": "Free",
+    "note": "Free desktop app. Cloud models need a provider’s API key, which costs extra.",
+    "url": "https://jan.ai/download"
+  },
   "Kdenlive": {
     "label": "Free",
     "note": "The open-source video editor is free and has no paid version.",

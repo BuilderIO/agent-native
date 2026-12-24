@@ -508,6 +508,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Jan: {
+      Compatibility: {
+        sentence:
+          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Jan on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Jan.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/claude-code": {
     "Claude Code": {

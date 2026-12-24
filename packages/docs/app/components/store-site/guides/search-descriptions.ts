@@ -24,7 +24,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   capcut:
     "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
-    "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
+    "Open WebUI suits people who want most tools on their own setup. Jan is the easy start, an app you download and open. Keep ChatGPT for a phone app.",
   "claude-code":
     "OpenCode suits people who switch between AI models or want to start without paying. Keep Claude Code if Claude is the model you want anyway.",
   conductor:

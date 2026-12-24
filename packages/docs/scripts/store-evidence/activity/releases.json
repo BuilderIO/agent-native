@@ -341,6 +341,11 @@
     "counted": 12,
     "released": 9
   },
+  "Jan": {
+    "source": "https://github.com/janhq/jan/releases",
+    "counted": 12,
+    "released": 8
+  },
   "Kdenlive": {
     "source": "https://apps.kde.org/kdenlive/",
     "counted": 12,

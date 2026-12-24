@@ -264,6 +264,11 @@
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Jan": {
+    "level": "source",
+    "note": "Modify the Apache-2.0 source, or change assistants, model settings and connected tools in the app.",
+    "url": "https://github.com/janhq/jan"
+  },
   "Kdenlive": {
     "level": "source",
     "note": "Kdenlive’s code is public, so you can change it and build your own copy.",

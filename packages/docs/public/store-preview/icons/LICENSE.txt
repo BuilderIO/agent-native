@@ -132,6 +132,10 @@ SOFTWARE.
 For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
 marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see ../apps/CREDITS.txt for sources and license terms. The Syncthing icon is original Agent-Native artwork.
 
+jan.png
+Apache License 2.0, resized. Identifies Jan in our comparison.
+https://github.com/janhq/jan/blob/a7752d5be16fc5d92df7809def274ffd2b27db07/src-tauri/icons/icon.png
+
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
 trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:
