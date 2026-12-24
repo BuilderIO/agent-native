@@ -229,6 +229,16 @@
     "counted": 1,
     "released": 1
   },
+  "Emdash": {
+    "source": "https://github.com/generalaction/emdash/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Ente Photos": {
+    "source": "https://github.com/ente/photos-desktop/releases",
+    "counted": 12,
+    "released": 11
+  },
   "Excalidraw": {
     "source": "https://github.com/excalidraw/excalidraw/releases",
     "counted": 12,
@@ -361,6 +371,11 @@
     "source": "https://github.com/invoke-ai/InvokeAI/releases",
     "counted": 12,
     "released": 8
+  },
+  "iTerm2": {
+    "source": "https://iterm2.com/downloads.html",
+    "counted": 12,
+    "released": 7
   },
   "Jan": {
     "source": "https://github.com/janhq/jan/releases",

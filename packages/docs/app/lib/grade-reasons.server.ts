@@ -613,6 +613,23 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    Emdash: {
+      Compatibility: {
+        sentence:
+          "All of these apps work directly on your Git repositories, so there is no project file to convert when you switch.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Emdash on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Emdash.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/cursor": {
     Cursor: {
@@ -1298,6 +1315,23 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these two because we don’t have the same photo library set up in both.",
         status: "Not tested",
+      },
+    },
+    "Ente Photos": {
+      Compatibility: {
+        sentence:
+          "We added Ente Photos on December 24, 2026, and haven’t tested moving photos from Google Photos to Ente Photos yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added Ente Photos on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Ente Photos.",
+        status: "Too few reports",
       },
     },
   },
@@ -2856,6 +2890,23 @@ export const gradeReasons: Partial<
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
+      },
+    },
+    iTerm2: {
+      Compatibility: {
+        sentence:
+          "All of these terminals run shell commands, so there’s no terminal project file to convert.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added iTerm2 on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2.",
+        status: "Too few reports",
       },
     },
   },
