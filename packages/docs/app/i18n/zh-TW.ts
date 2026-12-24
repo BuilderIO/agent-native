@@ -1575,7 +1575,7 @@ const messages = {
       a2aHandoffs: "A2A 切換",
       humanHandoff: "人工切換",
       agentContext: "代理脈絡",
-      durableResume: "持久的簡歷",
+      durableResume: "持久恢復",
       extensions: "擴充功能",
       sharingPrivacy: "分享與隱私",
       realTimeCollaboration: "即時協作",

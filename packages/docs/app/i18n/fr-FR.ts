@@ -1744,7 +1744,7 @@ const frFR = {
       a2aHandoffs: "Transferts A2A",
       humanHandoff: "Transfert humain",
       agentContext: "Contexte de l'agent",
-      durableResume: "CV durable",
+      durableResume: "Reprise durable",
       extensions: "Rallonges",
       sharingPrivacy: "Partage et confidentialité",
       realTimeCollaboration: "Collaboration en temps réel",

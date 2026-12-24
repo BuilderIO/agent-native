@@ -1728,7 +1728,7 @@ const esES = {
       a2aHandoffs: "A2A traspasos",
       humanHandoff: "Traspaso humano",
       agentContext: "Contexto del agente",
-      durableResume: "currículum duradero",
+      durableResume: "Reanudación duradera",
       extensions: "Extensiones",
       sharingPrivacy: "Compartir y privacidad",
       realTimeCollaboration: "Colaboración en tiempo real",

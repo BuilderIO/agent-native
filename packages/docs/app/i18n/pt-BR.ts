@@ -1719,7 +1719,7 @@ const ptBR = {
       a2aHandoffs: "A2A transferências",
       humanHandoff: "Transferência humana",
       agentContext: "Contexto do agente",
-      durableResume: "Currículo durável",
+      durableResume: "Retomada durável",
       extensions: "Extensões",
       sharingPrivacy: "Compartilhamento e privacidade",
       realTimeCollaboration: "Colaboração em tempo real",

@@ -1729,7 +1729,7 @@ const deDE = {
       a2aHandoffs: "A2A Übergaben",
       humanHandoff: "Menschliche Übergabe",
       agentContext: "Agentenkontext",
-      durableResume: "Dauerhafter Lebenslauf",
+      durableResume: "Dauerhafte Wiederaufnahme",
       extensions: "Erweiterungen",
       sharingPrivacy: "Teilen und Privatsphäre",
       realTimeCollaboration: "Zusammenarbeit in Echtzeit",

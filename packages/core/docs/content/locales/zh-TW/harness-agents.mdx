@@ -1,29 +1,25 @@
 ---
-title: "安全帶代理"
-description: "將 Claude Code、Codex、Pi 和其他完整的編碼工具作為 Agent-Native 內的嵌入式代理執行，並具有自己的迴圈、沙箱、本機工具和可恢復的 SQL 支援的工作階段。"
-search: "harness代理AgentHarness ai-sdk HarnessAgent Claude 程式碼Codex Pi Cursor Mastra嵌入式編碼代理resolveAgentHarness startAgentHarnessRun可恢復工作階段沙箱主機工具"
+title: "Harness 代理"
+description: "將 Claude Code、Codex、Pi 和其他完整的編碼 harness 作為 Agent-Native 內的嵌入式代理執行，它們擁有自己的迴圈、沙箱、原生工具，以及儲存在 SQL 中、可恢復的工作階段。"
+search: "harness 代理 AgentHarness ai-sdk HarnessAgent Claude Code Codex Pi Cursor Mastra 嵌入式編碼代理 resolveAgentHarness startAgentHarnessRun 可恢復工作階段 沙箱 主機工具"
 ---
 
-# 安全代理
+# Harness 代理
 
-> **這是給誰的：** 主機作者連線完整的編碼執行時（Claude 程式碼，
-> Codex, Pi) 轉換為 Agent-Native 作為代理。建置應用程式？從
-> [Creating Templates](/docs/creating-templates).
+> **適合誰閱讀：** 要將完整的編碼執行階段（Claude Code、Codex、Pi）
+> 作為代理接入 Agent-Native 的主機開發者。要建置應用程式？請從
+> [Creating Templates](/docs/creating-templates) 開始。
 
-線束代理是一個完整的代理執行時 - Claude 程式碼、Codex、Pi 等 -
-擁有自己的迴圈、工作區、本機檔案工具、工作階段狀態、壓縮，
-核准模型和沙箱行為。 Agent-Native 透過
-**`AgentHarness`** `@agent-native/core/agent/harness` 中的基質，流式傳輸它們
-將事件放入正常的紀錄中，並保留其本機工作階段，以便成為一個對話串
-可以暫停和恢復。
+Harness 是執行代理的軟體。Harness 代理是一個完整的代理執行階段（Claude Code、Codex、Pi 等），
+擁有自己的迴圈、工作區、原生檔案工具、工作階段狀態、上下文壓縮、核准模型和沙箱行為。
+Agent-Native 透過 `@agent-native/core/agent/harness` 中的 **`AgentHarness`** 基礎層來執行它們，
+將其事件串流傳輸到一般對話紀錄中，並儲存其原生工作階段，因此對話串可以暫停並恢復。
 
-這與內建聊天代理和自帶聊天功能不同
-執行時。內建代理和`AgentEngine`為一個模型往返
-在`runAgentLoop`下面。一個harness不是一個`AgentEngine`提供者——它執行它的
-自己的端對端迴圈，因此 Agent-Native 將其作為工作階段驅動，而不是單一
-模型呼叫。
+這不同於內建聊天代理，也不同於自備聊天執行階段。內建代理和 `AgentEngine` 用於
+`runAgentLoop` 之下與模型的一次往返。Harness 不是 `AgentEngine` 提供者：它會從頭到尾
+執行自己的迴圈，因此 Agent-Native 將其作為工作階段來驅動，而不是當作單次模型呼叫。
 
-<Diagram id="doc-block-1nk0jee" title={"安全帶擁有它的環； Agent-Native 驅動工作階段"} summary={"AgentHarness 底層 creates/resumes 本機工作階段，將其事件流式傳輸到正常轉錄本中，並在輪次之間將恢復狀態保留在 SQL 中。"}>
+<Diagram id="doc-block-1nk0jee" title={"Harness 擁有自己的迴圈；Agent-Native 驅動工作階段"} summary={"AgentHarness 基礎層建立或恢復原生工作階段，將其事件串流傳輸到一般對話紀錄中，並在回合之間將 resumeState 儲存在 SQL 中。"}>
 
 ```html
 <div class="diagram-harness">
@@ -71,63 +67,59 @@ search: "harness代理AgentHarness ai-sdk HarnessAgent Claude 程式碼Codex Pi 
 
 </Diagram>
 
-## 我需要哪個編碼檔案？ {#which-doc}
+## 我需要哪份編碼文件？ {#which-doc}
 
-| 你想要……                                                   | 使用                                         |
-| ---------------------------------------------------------- | -------------------------------------------- |
-| 使用自己的迴圈+工具**作為代理**執行 Claude 程式碼/Codex/Pi | **安全帶代理**（本頁面）                     |
-| 渲染 Claude-Code/Codex 樣式 **編碼工作區 UI**              | [Agent-Native Code UI](/docs/code-agents-ui) |
-| 交換執行代理的 **`run-code` 工具**的後端                   | [Adapters](/docs/sandbox-adapters)           |
-| 封裝一個 CLI 工具（`gh`、`ffmpeg`）供代理呼叫              | [Adapters](/docs/sandbox-adapters)           |
+| 你想要……                                                       | 使用                                         |
+| -------------------------------------------------------------- | -------------------------------------------- |
+| 將 Claude Code / Codex / Pi 及其自有迴圈和工具**作為代理**執行 | **Harness 代理**（本頁面）                   |
+| 渲染 Claude Code/Codex 風格的**編碼工作區 UI**                 | [Agent-Native Code UI](/docs/code-agents-ui) |
+| 更換執行代理 **`run-code` 工具**的後端                         | [Adapters](/docs/sandbox-adapters)           |
+| 封裝 CLI 工具（`gh`、`ffmpeg`）供代理呼叫                      | [Adapters](/docs/sandbox-adapters)           |
 
-相鄰表面：將您在其他地方建置的代理放在 Agent-Native 的聊天後面
-UI 與 [`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes)；讓一個
-外部 MCP 主機透過 [External Agents](/docs/external-agents) 呼叫您的應用；
-生成背景/子代理與 [Custom Agents & Teams](/docs/agent-teams) 一起執行。
+相關介面：要將你在其他地方建置的代理放在 Agent-Native 的聊天 UI 之後，請使用
+[`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes)；要讓外部 MCP 主機呼叫你的應用程式，
+請參閱 [External Agents](/docs/external-agents)；要啟動背景執行或子代理執行，請參閱
+[Custom Agents & Teams](/docs/agent-teams)。
 
-## 內建安全帶 {#built-in}
+## 內建 harness {#built-in}
 
-`registerBuiltinAgentHarnesses()` 註冊由 AI SDK 支援的三個轉接器
-`HarnessAgent`:
+`registerBuiltinAgentHarnesses()` 註冊三個由 AI SDK 的 `HarnessAgent` 支援的
+轉接器：
 
-| 姓名                         | 執行時        | 沙盒 | 核准 |
-| ---------------------------- | ------------- | ---- | ---- |
-| `ai-sdk-harness:claude-code` | Claude 程式碼 | 是的 | 是的 |
-| `ai-sdk-harness:codex`       | Codex         | 是的 | 沒有 |
-| `ai-sdk-harness:pi`          | 圓週率        | 沒有 | 是的 |
+| 名稱                         | 執行階段    | 沙箱 | 核准 |
+| ---------------------------- | ----------- | ---- | ---- |
+| `ai-sdk-harness:claude-code` | Claude Code | 是   | 是   |
+| `ai-sdk-harness:codex`       | Codex       | 是   | 否   |
+| `ai-sdk-harness:pi`          | Pi          | 否   | 是   |
 
-它們的執行時包是**可選的對等依賴項**並且延遲載入，因此
-從不使用安全帶的應用程式無需付費。每個轉接器都帶有一個
-`installPackage` 提示（例如`@ai-sdk/harness@latest
-@ai-sdk/harness-codex@latest`); `resolveAgentHarness`拋出一個明確的安裝
-如果缺少包，則會出現錯誤，並且 `isAgentHarnessPackageInstalled(entry)`
-讓您先檢查。
+它們的執行階段套件是**可選的對等相依套件**，僅在需要時載入，因此從不使用 harness 的應用程式
+不會有任何額外負擔。每個轉接器都帶有 `installPackage` 提示（例如
+`@ai-sdk/harness@latest @ai-sdk/harness-codex@latest`）；如果缺少相應的套件，
+`resolveAgentHarness` 會拋出明確的安裝錯誤，你也可以先用
+`isAgentHarnessPackageInstalled(entry)` 進行檢查。
 
-`registerBuiltinAgentHarnesses()` 還註冊了 [ACP](#acp) 線束
+`registerBuiltinAgentHarnesses()` 還會註冊 [ACP](#acp) harness
 (`acp`, `acp:gemini`, `acp:claude-code`).
 
 ## ACP代理 {#acp}
 
-Agent-Native 可以充當[ACP](https://agentclientprotocol.com)（代理用戶端
-協議）**用戶端**並驅動本機編碼代理 - Gemini CLI、Claude 程式碼，
-或任何符合ACP標準的代理——透過相同的基材。代理作為
-本機子行程透過stdio使用換行符分隔的JSON-RPC； ACP的編輯
-↔ 代理模型就是這個形狀。
+Agent-Native 可以充當 [ACP](https://agentclientprotocol.com)（Agent Client Protocol）
+**用戶端**，並透過同一基礎層驅動本機編碼代理（Gemini CLI、Claude Code 或任何相容 ACP 的代理）。
+代理作為本機子行程執行，透過 stdio 傳輸以換行符分隔的 JSON-RPC；ACP 的編輯器 ↔ 代理模型
+正是這種形式。
 
-此轉接器的範圍是**本機編碼**。子行程繼承
-父環境，因此代理重用它已有的任何本機 CLI 登入
-（例如使用者主目錄中的 `gemini` 或 `claude` 驗證）。這不是一個
-託管或沙盒傳輸，並且它不是聊天/A2A 傳輸 - 對於這些，
-參見[Agent Surfaces](/docs/agent-surfaces)。
+此轉接器僅用於**本機編碼**。子行程會繼承父行程的環境，因此代理會重用它已有的本機 CLI 登入
+（例如使用者主目錄中的 `gemini` 或 `claude` 驗證）。它不是託管或沙箱傳輸，也不是聊天/A2A
+傳輸；這些情況請參閱 [Agent Surfaces](/docs/agent-surfaces)。
 
-| 姓名              | 預設指令                                       | 可恢復\* |
+| 名稱              | 預設指令                                       | 可恢復\* |
 | ----------------- | ---------------------------------------------- | -------- |
-| `acp`             | _(透過設定提供`command`/`args`)_               | 是的     |
-| `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp` | 是的     |
-| `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`       | 是的     |
+| `acp`             | _(透過設定提供 `command`/`args`)_              | 是       |
+| `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp` | 是       |
+| `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`       | 是       |
 
-\*當代理通告 `loadSession` 功能時恢復工作並且
-否則將降級為新工作階段。
+\*當代理宣告支援 `loadSession` 功能時，恢復才有效；
+否則會改為啟動一個新工作階段。
 
 ```ts
 import {
@@ -147,20 +139,16 @@ const custom = resolveAgentHarness("acp", {
 });
 ```
 
-協議傳輸（`@zed-industries/agent-client-protocol`）是可選的
-透過`installPackage`提示延遲載入依賴，就像 AI SDK 一樣
-安全帶。代理二進制檔案本身（`@google/gemini-cli`，
-`@zed-industries/claude-code-acp`, …) 是一個單獨的外部 CLI；預設
-透過 `npx` 啟動它，並且指令/參數保持可重寫，因為代理 ACP
-入口標誌仍在演變。
+協定傳輸（`@zed-industries/agent-client-protocol`）是可選相依套件，與 AI SDK harness 一樣，
+透過 `installPackage` 提示在需要時載入。代理二進位檔案本身（`@google/gemini-cli`、
+`@zed-industries/claude-code-acp`、…）是單獨的外部 CLI；預設組態透過 `npx` 啟動它，
+並且指令和參數可以覆寫，因為各代理的 ACP 啟動旗標仍在變化。
 
-`permissionMode` 使用工具呼叫對應到 ACP `session/request_permission`
-設定代理報告：讀取始終執行，編輯在 `allow-edits` 下執行，以及
-一切有風險的提示，除非`allow-all`。核准表面正常
-`approval-request` 事件。該轉接器服務於 `fs/read_text_file` 和
-`fs/write_text_file` 針對工作階段工作區（拒絕逃逸路徑
-it) 並寫入發出 `file-change` 事件；終端方法未公布，
-因此代理使用自己的 shell。
+`permissionMode` 會根據代理回報的工具呼叫類型對應到 ACP 的 `session/request_permission`：
+讀取始終執行，編輯在 `allow-edits` 下執行，任何有風險的操作都會請求核准，除非使用 `allow-all`。
+核准請求以一般的 `approval-request` 事件呈現。轉接器針對工作階段的工作區處理 `fs/read_text_file` 和
+`fs/write_text_file`（拒絕超出工作區的路徑），寫入時會發出 `file-change` 事件；轉接器不提供
+終端機方法，因此代理使用自己的 shell。
 
 ## Codex 驗證：程式碼 UI 與 Harness 轉接器 {#codex-auth}
 
@@ -177,7 +165,7 @@ Codex 有兩個表面：
 穩定 Codex 執行階段唯一接受的模式。省略 `permissionMode` 即可使用此預設值；此
 轉接器會拒絕 `allow-reads` 和 `allow-edits`。
 
-## 註冊並解析 {#register-resolve}
+## 註冊和解析 {#register-resolve}
 
 ```ts
 import {
@@ -189,23 +177,20 @@ registerBuiltinAgentHarnesses();
 const adapter = resolveAgentHarness("ai-sdk-harness:codex");
 ```
 
-`resolveAgentHarness(name, config?)` 返回 `AgentHarnessAdapter`。
-可選的 `config` 被轉發到轉接器工廠 - 用於 AI SDK 轉接器
-對應到 `AiSdkHarnessAdapterOptions`（`label`、`description`、
-`permissionMode`、`harnessOptions` 和 `agentOptions`）。使用
-`listAgentHarnesses()`枚舉註冊的內容
-一個選取器。
+`resolveAgentHarness(name, config?)` 傳回一個 `AgentHarnessAdapter`。可選的 `config`
+會轉送給轉接器工廠；對於 AI SDK 轉接器，它對應 `AiSdkHarnessAdapterOptions`（`label`、
+`description`、`permissionMode`、`harnessOptions` 和 `agentOptions`）。使用
+`listAgentHarnesses()` 可列出已註冊的 harness，例如用於選取器。
 
-對於使用沙箱的內建線束，請在註冊時透過 `agentOptions.sandbox` 傳入沙箱提供者。
+對於使用沙箱的內建 harness，請在註冊時透過 `agentOptions.sandbox` 傳入沙箱提供者。
 若要在程序重新啟動後重新恢復工作階段，提供者必須實作 `resumeSession`；呼叫端
 提供的 `sandbox` 工作階段僅適用於初始建立。
 
-## 跑一圈 {#run-a-turn}
+## 執行一個回合 {#run-a-turn}
 
-`startAgentHarnessRun` 將線束工作階段橋接到共用執行管理器
-生命週期。它建立（或重用）本機工作階段，保留它，流式傳輸
-turn，將每個線束事件轉換為轉錄事件，並分離
-回合完成時可恢復狀態。
+`startAgentHarnessRun` 將 harness 工作階段接入共用執行管理器的生命週期。它建立（或重用）原生工作階段，
+儲存該工作階段，串流傳輸回合，將每個 harness 事件轉換為對話紀錄事件，並在回合完成時分離出
+可恢復的狀態。
 
 ```ts
 import { startAgentHarnessRun } from "@agent-native/core/agent/harness";
@@ -228,19 +213,17 @@ const run = startAgentHarnessRun({
 });
 ```
 
-`startAgentHarnessRun`從執行管理器返回`ActiveRun`，所以輪到
-透過現有的執行路由、逐字稿和取消顯示，就像
-任何其他代理執行。傳遞已經建立的 `session` 而不是 `createSession`
-繼續您在記憶中儲存的工作階段。
+`startAgentHarnessRun` 傳回執行管理器的 `ActiveRun`，因此該回合會像任何其他代理執行一樣，
+出現在現有的執行路由、對話紀錄和取消功能中。要繼續一個你保存在記憶體中的工作階段，請傳入已建立的
+`session`，而不是 `createSession`。
 
-## 會議和簡歷 {#sessions}
+## 工作階段與恢復 {#sessions}
 
-線束擁有長期存在的本機工作階段狀態。 Agent-Native 將其保留在 SQL
-因此對話串可以在輪流、行程和部署中生存。 `resumeState`
-是**不透明** - Agent-Native 儲存它並將其返還，但從不檢查或
-解釋它。
+Harness 擁有長期存在的原生工作階段狀態。Agent-Native 將其儲存在 SQL 中，因此對話串可以跨回合、
+行程和部署繼續存在。`resumeState` 是**不透明的**：Agent-Native 只負責儲存並交還它，
+從不檢查或解釋其內容。
 
-<Diagram id="doc-block-1i0bjcn" title={"跨回合、流程和部署恢復"} summary={"每一輪都會將一個不透明的resumeState分離到 SQL 中；下一回合將其意見回饋到 createSession 而不是重播聊天紀錄。"}>
+<Diagram id="doc-block-1i0bjcn" title={"跨回合、行程和部署恢復"} summary={"每個回合都會將不透明的 resumeState 分離到 SQL 中；下一個回合會將其傳回 createSession，而不是重播聊天紀錄。"}>
 
 ```html
 <div class="diagram-resume">
@@ -287,61 +270,54 @@ const last = await getLatestAgentHarnessSessionForThread(threadId);
 // Feed last?.resumeState into createSession.resumeState on the next turn.
 ```
 
-商店還公開了`saveAgentHarnessSession`、`updateAgentHarnessSession`，
-`getAgentHarnessSession`, `getAgentHarnessSessionByRunId`,
+該儲存區還提供 `saveAgentHarnessSession`、`updateAgentHarnessSession`、
+`getAgentHarnessSession`、`getAgentHarnessSessionByRunId`、
 `markAgentHarnessSessionStopped` 和 `ensureAgentHarnessSessionTables`。
-`startAgentHarnessRun` 為您呼叫儲存/更新/停止路徑；伸手去夠他們
-僅直接在自訂主機中。
+`startAgentHarnessRun` 會替你呼叫儲存、更新和停止這幾個流程；只有在自訂主機中才需要
+直接使用它們。
 
-## 託管工具和權限 {#host-tools}
+## 主機工具和權限 {#host-tools}
 
-線束帶有自己的本機工具（讀取、編輯、寫入、shell 等），因此
-您**不**將檔案編輯重新公開為主機工具。僅透過**狹窄，
-當您透過 `createSession.tools` 有意設定** Agent-Native actions
-希望該工具能夠實現特定的應用操作 - 並保留 `defineAction`
-驗證、請求脈絡、超時、截斷和唯讀中繼資料完好無損
-你知道。
+Harness 自帶原生工具（讀取、編輯、寫入、shell 等），因此你**不要**將檔案編輯重新公開為主機工具。
+只有當你希望 harness 能夠執行特定的應用程式操作時，才透過 `createSession.tools` 傳入一組
+**精簡且經過刻意挑選的** Agent-Native 操作，並在此過程中完整保留 `defineAction` 的驗證、
+請求脈絡、逾時、截斷和唯讀中繼資料。
 
-`permissionMode` 控制安全帶在未經核准的情況下可以執行的操作：
+`permissionMode` 控制 harness 在未經核准的情況下可以執行的操作：
 
-| 模式          | 含義                                      |
-| ------------- | ----------------------------------------- |
-| `allow-reads` | 預設。讀取執行；編輯和有風險的actions提示 |
-| `allow-edits` | 讀取和編輯執行；其他有風險actions提示     |
-| `allow-all`   | 無核准門控                                |
+| 模式          | 含義                                           |
+| ------------- | ---------------------------------------------- |
+| `allow-reads` | 預設。讀取直接執行；編輯和有風險的操作請求核准 |
+| `allow-edits` | 讀取和編輯直接執行；其他有風險的操作請求核准   |
+| `allow-all`   | 無核准門控                                     |
 
-當線束暫停等待核准時，它會發出 `approval-request` 事件，並且
-工作階段標記為 `idle`，並紀錄待核准，因此 UI 可以
-將其浮出水面並根據使用者的決定繼續。請參閱
-[Human Approval](/docs/actions-access-control#needs-approval) 為核准表面。
+當 harness 暫停等待核准時，它會發出 `approval-request` 事件，工作階段會被標記為 `idle`，
+並記錄待處理的核准，因此 UI 可以顯示該請求，並根據使用者的決定恢復執行。有關核准介面，請參閱
+[Human Approval](/docs/actions-access-control#needs-approval)。
 
-## 活動 {#events}
+## 事件 {#events}
 
-線束工作階段流式傳輸 `AgentHarnessEvent` 值，其中 Agent-Native
-轉換為標準 `AgentChatEvent` 流
-`agentHarnessEventToAgentChatEvents`。事件聯盟覆蓋`text-delta`，
-`thinking-delta`、`activity`、`tool-start`、`tool-done`（可攜帶
-`mcpApp` 原生小工具的負載）、`approval-request`、`file-change`，
-`compaction`、`usage`、`error` 和 `done`。因為工具結果流經
-相同的翻譯，動作聲明的本機小工具仍然呈現 - 請參閱
-[Native 聊天介面](/docs/native-chat-ui).
+Harness 工作階段串流傳輸 `AgentHarnessEvent` 值，Agent-Native 使用
+`agentHarnessEventToAgentChatEvents` 將其轉換為標準的 `AgentChatEvent` 串流。事件類型包括
+`text-delta`、`thinking-delta`、`activity`、`tool-start`、`tool-done`（可攜帶用於原生小工具的
+`mcpApp` 負載）、`approval-request`、`file-change`、`compaction`、`usage`、`error` 和 `done`。
+由於工具結果經過同樣的轉換，操作宣告的原生小工具仍會正常渲染；請參閱
+[Native 聊天介面](/docs/native-chat-ui)。
 
 ## 背景執行和 UI {#background-runs}
 
-Harness 將專案執行到共用的 `BackgroundAgentRun` 形狀中
-`createAgentHarnessBackgroundAgentController()` 並可透過
-現有執行路由為`goalId=agent-harness`。這意味著長期執行的 Claude
-程式碼或 Codex 工作階段出現在相同的背景執行和轉錄表面中
-作為代理團隊和其他轉接器，使用 `listAgentHarnessBackgroundRuns`，
+Harness 執行透過 `createAgentHarnessBackgroundAgentController()` 轉換為共用的
+`BackgroundAgentRun` 形式，並可透過現有執行路由以 `goalId=agent-harness` 存取。這意味著長時間執行的
+Claude Code 或 Codex 工作階段會與 Agent Teams 和其他轉接器出現在相同的背景執行和對話紀錄介面中；
+自訂主機可以使用 `listAgentHarnessBackgroundRuns`、
 `listAgentHarnessBackgroundTranscriptEvents`、`getAgentHarnessBackgroundRun` 和
-`stopAgentHarnessBackgroundRun` 可用於自訂主機。
+`stopAgentHarnessBackgroundRun`。
 
 ## 自訂轉接器 {#custom-adapters}
 
-要包裝不是內建函式之一的執行時，請實現
-`AgentHarnessAdapter` 並註冊它。轉接器聲明其功能並且
-建立工作階段；工作階段公開 `streamTurn` 和可選的 `continueTurn`，
-`approve`、`detach`、`stop` 和 `destroy`。
+要封裝非內建的執行階段，請實作 `AgentHarnessAdapter` 並註冊它。轉接器宣告自己的功能並建立工作階段；
+工作階段提供 `streamTurn`，並可選擇提供 `continueTurn`、`approve`、`detach`、`stop` 和
+`destroy`。
 
 ```ts
 import {
@@ -377,30 +353,25 @@ registerAgentHarness({
 });
 ```
 
-透過 `createSession` 中的動態匯入和一個
-`installPackage` 提示。對於橋支援的編碼線束，需要真正的
-沙箱/工作區提供者，而不是在中執行任意編碼代理
-主機行程 - 請參閱 [Sandbox Adapters](/docs/sandbox-adapters)。 AI SDK 轉接器
-（`createAiSdkHarnessAdapter`，由 `@ai-sdk/harness` 的 `HarnessAgent` 支援）是
-此合約的一個實現，而不是公開抽象。
+透過在 `createSession` 中使用動態匯入並提供 `installPackage` 提示，讓執行階段套件保持可選。對於透過橋接
+執行的編碼 harness，請要求使用真正的沙箱/工作區提供者，而不要在主機行程中執行任意編碼代理；請參閱
+[Sandbox Adapters](/docs/sandbox-adapters)。AI SDK 轉接器（`createAiSdkHarnessAdapter`，由
+`@ai-sdk/harness` 的 `HarnessAgent` 支援）是此契約的一種實作，而不是公開抽象本身。
 
-## 不要 {#donts}
+## 不要這樣做 {#donts}
 
-- 請勿將 Claude 程式碼、Codex、游標、Mastra 或 Pi 新增為 `AgentEngine`。他們
-  擁有自己的迴圈；在 `AgentEngine.stream()` 下執行一個雙執行迴圈
-  並丟失工作階段生命週期語義。
-- 不要每回合將完整的 Agent-Native 聊天歷史紀錄重播到安全帶中。簡歷
-  使用 `resumeState` 的線束工作階段。
-- 不要將`resumeState`儲存在`application_state`中。它屬於安全帶
-  工作階段 SQL 表。
-- 預設情況下，不要將每個應用操作公開給每個線束工作階段。遞給它
-  小型、專用工具集。
+- 不要將 Claude Code、Codex、Cursor、Mastra 或 Pi 新增為 `AgentEngine`。它們擁有自己的迴圈；
+  在 `AgentEngine.stream()` 下執行它們會造成雙重迴圈，並遺失工作階段生命週期語義。
+- 不要在每個回合都將完整的 Agent-Native 聊天紀錄重播給 harness。請改用 `resumeState` 恢復
+  harness 工作階段。
+- 不要將 `resumeState` 儲存在 `application_state` 中。它屬於 harness 工作階段的 SQL 資料表。
+- 預設情況下，不要將每個應用程式操作都公開給每個 harness 工作階段。只提供一組精簡且經過刻意挑選的工具。
 
-## 相關檔案 {#related-docs}
+## 相關文件 {#related-docs}
 
-- [Native 聊天介面](/docs/native-chat-ui) — 將您自己的代理置於 UI 與 `AgentChatRuntime` 的聊天後面。
-- [Agent Surfaces](/docs/agent-surfaces) — 選取無頭、聊天、邊車或完整應用。
-- [Agent-Native Code UI](/docs/code-agents-ui) — 可重用的編碼工作區表面。
+- [Native 聊天介面](/docs/native-chat-ui) — 使用 `AgentChatRuntime` 將你自己的代理放在聊天 UI 之後。
+- [Agent Surfaces](/docs/agent-surfaces) — 選擇無頭、聊天、邊車或完整應用程式。
+- [Agent-Native Code UI](/docs/code-agents-ui) — 可重用的編碼工作區介面。
 - [Custom Agents & Teams](/docs/agent-teams) — 背景執行和子代理委派。
-- [Sandbox Adapters](/docs/sandbox-adapters) — 用於編碼工具的可插入執行後端。
-- [Human Approval](/docs/actions-access-control#needs-approval) — 核准表面線束執行使用。
+- [Sandbox Adapters](/docs/sandbox-adapters) — 用於編碼 harness 的可插拔執行後端。
+- [Human Approval](/docs/actions-access-control#needs-approval) — harness 執行所使用的核准介面。
