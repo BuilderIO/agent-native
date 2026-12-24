@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Report a connection that drops after a message reached the app agent as unconfirmed, not unsent.
+When waiting for the app agent's reply, report a connection that drops after the message was sent as unconfirmed, not unsent.
