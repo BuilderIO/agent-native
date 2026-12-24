@@ -110,7 +110,7 @@ import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
-import { reviewCopy } from "./store-review-data";
+import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
@@ -935,7 +935,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1137,7 +1136,7 @@ function AppSections({
             )}
             {found && (
               <Link to={found.path} className={outlined}>
-                {sectionCopy.full.replace("{{app}}", name)}
+                {reviewLinkLabel(name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
             )}

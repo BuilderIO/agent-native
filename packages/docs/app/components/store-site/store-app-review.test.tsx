@@ -163,7 +163,8 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   ).toContain(commits?.toLocaleString("en-US"));
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>
-      link.textContent.startsWith("See our full PhotoCraft breakdown"),
+      // oracle-change: Every link to a review now reads “Read our … review”.
+      link.textContent.startsWith("Read our PhotoCraft review"),
     )?.pathname,
   ).toBe(reviewFor("photocraft")?.path);
   expect(section?.querySelector("details:not([open])")?.textContent).toMatch(
