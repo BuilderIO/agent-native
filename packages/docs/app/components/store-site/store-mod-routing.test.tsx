@@ -10,6 +10,7 @@ import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
 import enUS from "../../i18n/en-US";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
@@ -484,4 +485,15 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
       url: `https://github.com/BuilderIO/agent-native/tree/main/mods/${entry.app}/${entry.id}`,
     });
   }
+});
+
+it("leaves NoteCraft's download links out of every plain-text page", () => {
+  const text = [
+    ...buildStorePages(undefined),
+    ...buildAlternativesPages("true"),
+  ]
+    .map((page) => page.markdown)
+    .join("\n");
+  expect(text).toContain("#store=app/appflowy");
+  expect(text).not.toMatch(/#store=(app|mod)\/notecraft/);
 });

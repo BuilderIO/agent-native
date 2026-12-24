@@ -39,6 +39,7 @@ import {
   appGroups,
   canPromote,
   groupForApp,
+  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -244,7 +245,7 @@ function GuideCards({
 
 // A card shows its first Store app, so a guide without one stays in the rows.
 const canFeature = ({ apps, cover }: Comparison) =>
-  apps.length > 0 && canPromote(cover.id);
+  apps.length > 0 && isReleased(cover.id) && canPromote(cover.id);
 
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
@@ -1681,14 +1682,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 >
                   {modGuide.name}
                 </Link>
-                {modGuide.intro}
-                <Link
-                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                  to={path(modGuide.path) + modGuide.hash}
-                >
-                  {modGuide.action}
-                </Link>
-                {modGuide.end}
+                {modGuide.lead}
+                {isReleased(app.id) && (
+                  <>
+                    {modGuide.intro}
+                    <Link
+                      className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                      to={path(modGuide.path) + modGuide.hash}
+                    >
+                      {modGuide.action}
+                    </Link>
+                    {modGuide.end}
+                  </>
+                )}
                 {decision && prompt && (
                   <>
                     {" "}

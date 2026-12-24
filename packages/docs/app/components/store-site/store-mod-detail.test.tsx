@@ -234,6 +234,17 @@ it("offers View mod for Explode layers and Get mod for FigCraft's other mods", (
   );
 });
 
+it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
+  render(
+    <MemoryRouter>
+      <ReviewMods appId="notecraft" />
+    </MemoryRouter>,
+  );
+  expect(screen.getAllByText("View mod")).toHaveLength(2);
+  expect(screen.queryByText("Get mod")).toBeNull();
+  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
+});
+
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
   const mod = findMod("photocraft-darkroom");
   const { container } = render(

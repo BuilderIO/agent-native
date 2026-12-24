@@ -76,7 +76,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   omnigraffle:
     "Excalidraw suits quick flowcharts; Graphviz Online arranges connections from text. Keep OmniGraffle to draw to scale or use several canvases and layers.",
   onenote:
-    "NoteCraft’s desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
+    "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
     "Try MailCraft’s desktop app for classic Outlook layout or old .pst files. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
   photoshop:
