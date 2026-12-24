@@ -635,12 +635,11 @@ credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
 });
 for (const app of ["deckcraft", "pdfcraft"]) {
   credits.set(`/store-preview/apps/${app}-clip.mp4`, {
-    prefix:
-      "Photos: Heceta Head Lighthouse, Yachats, Oregon; Point Montara Lighthouse, Montara, California; Point Arena Lighthouse in California; Flowers at the Desert Botanical Garden, Phoenix, Arizona; and Sunset over the desert, Yuma County, Arizona. ",
+    prefix: "Photos: ",
     maker: "Carol M. Highsmith Archive, Library of Congress",
     href: "https://www.loc.gov/item/2011630340/",
     suffix:
-      ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. All cropped.",
+      ", Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.",
   });
 }
 credits.set("/store-preview/apps/effectcraft-clip.mp4", {
