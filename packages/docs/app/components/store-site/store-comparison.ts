@@ -2,7 +2,6 @@ import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
 import {
   alternativesGuide,
-  inPageOrder,
   type PageOrders,
   withoutPictures,
 } from "./guides";
@@ -14,6 +13,7 @@ import {
   alternativesPath,
   guideAppNames,
   guideApps,
+  pageApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
@@ -75,7 +75,7 @@ export function comparisonPage(
     );
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
-  const listed = guideApps(cover, locale);
+  const listed = pageApps(cover, locale, orders);
   const primary =
     listed.find((app) => app.id === decision?.app) ?? listed.at(0);
   const title = guide
@@ -112,10 +112,7 @@ export function comparisonPage(
       : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
-  const apps =
-    guide && primary
-      ? [primary, ...listed.filter((app) => app !== primary)]
-      : [];
+  const apps = guide ? listed : [];
   const tasks = apps.flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
       const summary =
@@ -136,7 +133,7 @@ export function comparisonPage(
       : available;
   });
   const items = guide
-    ? inPageOrder(guide.slug, apps, orders).map((app) => ({
+    ? apps.map((app) => ({
         name: app.name,
         path: "/apps/store/" + app.id + "/",
         description:
@@ -186,6 +183,7 @@ export function comparisonPage(
       guide?.slug === "tldraw" && choice
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
+    /** The app `shot` and `imageAlt` belong to. */
     primaryId: primary?.id,
     /** Unset when the first app has no picture we may show. */
     shot,

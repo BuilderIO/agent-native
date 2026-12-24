@@ -106,15 +106,22 @@ it("moves each old study and its Markdown mirror to its guide before content neg
   });
 });
 
-async function renderGuide(slug: string) {
-  const path = "/apps/alternatives/" + slug + "/";
+async function renderGuide(slug: string, locale?: "fr-FR") {
+  const path =
+    (locale ? "/" + locale.toLowerCase() : "") +
+    "/apps/alternatives/" +
+    slug +
+    "/";
   const page = await guide({
     request: new Request(site + path),
-    params: { slug },
+    params: { slug, ...(locale && { locale: locale.toLowerCase() }) },
   });
   if (!("items" in page)) throw Error(path);
   const html = renderToStaticMarkup(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale={locale ?? "en-US"}
+    >
       <MemoryRouter initialEntries={[path]}>
         <StoreAlternatives page={page} />
       </MemoryRouter>
@@ -167,6 +174,70 @@ it("puts the app with the best Overall first on every comparison page", async ()
     });
   }
 }, 60_000);
+
+it.each([undefined, "fr-FR"] as const)(
+  "keeps each app’s link, description and mods with it in every list (%s)",
+  async (locale) => {
+    let described = 0;
+    for (const guideEntry of alternatives) {
+      const { slug } = guideEntry;
+      const { order = [] } = guideScores(guideEntry);
+      const { page, html } = await renderGuide(slug, locale);
+      expect(page.locale).toBe(locale ?? "en-US");
+      const inOrder = (ids: readonly string[]) =>
+        expect({ slug, ids }).toEqual({
+          slug,
+          ids: [
+            ...order.filter((id) => ids.includes(id)),
+            ...ids.filter((id) => !order.includes(id)),
+          ],
+        });
+      const ids = page.items.map(({ path }) => path.split("/").at(3) ?? "");
+      inOrder(ids);
+      inOrder([...new Set(page.tasks.map(({ mod }) => mod.app))]);
+      // The links to the Store below the page, and the ones to each section.
+      for (const pattern of [
+        /href="[^"]*\/apps\/store\/([^/"]+)\/"/g,
+        /href="#option-([^"]+)"/g,
+      ])
+        inOrder([
+          ...new Set(
+            [...html.matchAll(pattern)]
+              .map((match) => match.at(1) ?? "")
+              .filter((id) => ids.includes(id)),
+          ),
+        ]);
+      const sections = html.split('id="option-').slice(1);
+      for (const [i, id] of ids.entries()) {
+        const section = sections.find((part) => part.startsWith(id + '"'));
+        ok(section, slug + " has no section for " + id);
+        const links = [
+          ...(section.split("</section>").at(0) ?? "").matchAll(
+            /href="[^"]*\/apps\/store\/([^/"]+)\/"/g,
+          ),
+        ].map((match) => match.at(1));
+        expect({ slug, id, links }).toEqual({
+          slug,
+          id,
+          links: links.map(() => id),
+        });
+        // Other languages first list the apps with their descriptions.
+        const description = page.items.at(i)?.description ?? "";
+        const listed = html
+          .split('href="#option-' + id + '"')
+          .slice(1)
+          .map((part) => decodeHtml(part.split("</a>").at(0) ?? ""))
+          .filter((part) => part.includes("↓"));
+        described += listed.length;
+        expect(listed.filter((part) => !part.includes(description))).toEqual(
+          [],
+        );
+      }
+    }
+    expect(described > 0).toBe(locale === "fr-FR");
+  },
+  60_000,
+);
 
 it("keeps an app without an Overall in its place beside a graded one", () => {
   const guide = alternatives.find(({ slug }) => slug === "indesign");

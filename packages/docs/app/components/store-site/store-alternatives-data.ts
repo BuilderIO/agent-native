@@ -137,6 +137,15 @@ export function guideApps(guide: Comparison, locale: string) {
   return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
 }
 
+/** A page’s Store apps, in the page’s order. */
+export function pageApps(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  return inPageOrder(guide.slug, guideApps(guide, locale), orders);
+}
+
 /** The names under a guide's title. */
 export function guideAppNames(
   guide: Comparison,

@@ -24,7 +24,7 @@ import {
   alternatives,
   alternativesPath,
   guideAppNames,
-  guideApps,
+  pageApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { appClip, openingWindow } from "./store-app-clips";
@@ -608,7 +608,6 @@ function heroImage(
   page: Page,
   slug: string,
   app: Comparison["apps"][number],
-  index: number,
 ):
   | { shot: NonNullable<Page["shot"]>; alt: string; caption?: string }
   | undefined {
@@ -623,10 +622,11 @@ function heroImage(
       return review.window && { shot: review.window, alt: review.window.alt };
   }
   const shots = appScreenshots(app);
-  const shot = index === 0 ? page.shot : shots.at(0);
+  const primary = app.id === page.primaryId;
+  const shot = primary ? page.shot : shots.at(0);
   if (!shot) return;
   if (page.locale !== "en-US" || page.decision)
-    return { shot, alt: index === 0 ? page.imageAlt : app.name };
+    return { shot, alt: primary ? page.imageAlt : app.name };
 
   if (app.id === "openslide" && slug === "pitch" && shots[2])
     return {
@@ -706,6 +706,10 @@ function heroImage(
   return { shot, alt: description ? app.name + ". " + description : app.name };
 }
 
+/** An app’s own link and description, wherever it stands on the page. */
+const storeItem = (page: Page, id: string) =>
+  page.items.find(({ path }) => path === "/apps/store/" + id + "/");
+
 /** The pictures beside a guide’s heading. A guide can have none. */
 function heroWindows({
   apps,
@@ -766,8 +770,8 @@ function heroWindows({
   }
 
   const windows = apps
-    .flatMap((app, i) => {
-      const image = heroImage(page, slug, app, i);
+    .flatMap((app) => {
+      const image = heroImage(page, slug, app);
       if (!image) return [];
       // A caption describes its own picture, so that picture stays.
       const clip = image.caption ? undefined : loop(app);
@@ -820,7 +824,7 @@ export function guideScreens(
     { src: string; alt: string; caption: string }[]
   >();
   const { decision } = page;
-  const primary = apps.at(0);
+  const primary = apps.find(({ id }) => id === page.primaryId);
   const highlight = page.tasks.find(({ mod }) => mod.id === decision?.mod)?.mod;
   const roster =
     page.fieldwork?.grid?.apps ??
@@ -1066,8 +1070,7 @@ function AppSections({
       )}
       {products.map(({ id, name, app, outside, text, slides }) => {
         const listed = app ?? outside;
-        const i = app ? apps.indexOf(app) : -1;
-        const item = app && page.items.at(i);
+        const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
         const found = english ? reviewFor(id) : undefined;
@@ -1325,12 +1328,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const t = useT();
   const { decision } = page;
 
-  const listed = guideApps(guide, page.locale);
-  const primary =
-    listed.find((app) => app.id === page.primaryId) ?? listed.at(0);
-  const apps = primary
-    ? [primary, ...listed.filter((app) => app !== primary)]
-    : [];
+  const apps = pageApps(guide, page.locale, page.orders);
+  const primary = apps.find(({ id }) => id === page.primaryId);
   const screens = guideScreens(guide, apps, page);
   const hero = heroWindows({
     slug: guide.slug,
@@ -1345,8 +1344,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
   const extras = hasPrimary ? additional : additional.slice(1);
-  const first = page.items.at(0);
-  if (primary && !first)
+  if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
   const verdict =
     page.reading?.takeaway ??
@@ -1610,7 +1608,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   : "grid gap-x-8 sm:grid-cols-2"
               }
             >
-              {apps.map((app, i) => (
+              {apps.map((app) => (
                 <a
                   key={app.id}
                   href={"#option-" + app.id}
@@ -1622,7 +1620,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       {app.name} ↓
                     </span>
                     <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                      {page.items[i]?.description}
+                      {storeItem(page, app.id)?.description}
                     </span>
                   </span>
                 </a>
@@ -1850,9 +1848,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {verdict && <Recommendation heading={article.verdict} text={verdict} />}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
-      {!decision && page.choice && primary && first && (
+      {!decision && page.choice && primary && (
         <>
-          <Link className={link + " self-start"} to={path(first.path)}>
+          <Link
+            className={link + " self-start"}
+            to={path("/apps/store/" + primary.id + "/")}
+          >
             <EvenIcon src={appIcon(primary)} size={32} />
             {t("store.modDetail.about", { app: primary.name })}
             <IconArrowRight size={15} aria-hidden />
