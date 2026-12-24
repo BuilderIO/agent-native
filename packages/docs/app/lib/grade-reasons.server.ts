@@ -537,6 +537,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Jan: {
+      Compatibility: {
+        sentence:
+          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Jan on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Jan.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/claude-code": {
     "Claude Code": {
@@ -551,6 +568,23 @@ export const gradeReasons: Partial<
         sentence:
           "Both tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
+      },
+    },
+    "Codex CLI": {
+      Compatibility: {
+        sentence:
+          "Both tools work directly on your code, so you can switch without converting a project file.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Codex CLI on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Codex CLI.",
+        status: "Too few reports",
       },
     },
   },
@@ -637,21 +671,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -938,7 +972,7 @@ export const gradeReasons: Partial<
     Finder: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
+          "All three manage your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -955,7 +989,7 @@ export const gradeReasons: Partial<
     RustyFiles: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
+          "All three manage your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -971,6 +1005,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
+        status: "Too few reports",
+      },
+    },
+    muCommander: {
+      Compatibility: {
+        sentence:
+          "muCommander manages your existing files, so switching doesn’t require converting them.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added muCommander on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for muCommander.",
         status: "Too few reports",
       },
     },
@@ -1479,6 +1530,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Cap: {
+      Compatibility: {
+        sentence:
+          "We added Cap on December 24, 2026, and haven’t checked whether its Loom imports and exported files open cleanly in the other apps yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added Cap on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Cap.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/lucidchart": {
     Excalidraw: {
@@ -1610,6 +1678,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "Hermes Agent": {
+      Compatibility: {
+        sentence:
+          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Hermes Agent on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/midjourney": {
     ComfyUI: {
@@ -1649,6 +1734,23 @@ export const gradeReasons: Partial<
         sentence:
           "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
         status: "Can't test yet",
+      },
+    },
+    InvokeAI: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain InvokeAI settings to edit and send back.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added InvokeAI on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for InvokeAI.",
+        status: "Too few reports",
       },
     },
   },
@@ -2497,21 +2599,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     TablePlus: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
+          "All three connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -2563,6 +2665,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TinyPNG.",
+        status: "Too few reports",
+      },
+    },
+    MAZANOKE: {
+      Compatibility: {
+        sentence:
+          "We added MAZANOKE on December 24, 2026, and haven’t run TinyPNG’s test pictures through it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added MAZANOKE on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MAZANOKE.",
         status: "Too few reports",
       },
     },

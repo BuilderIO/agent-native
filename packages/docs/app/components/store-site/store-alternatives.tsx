@@ -26,7 +26,7 @@ import {
   guideApps,
   type Comparison,
 } from "./store-alternatives-data";
-import { appClip } from "./store-app-clips";
+import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
@@ -711,14 +711,19 @@ function heroWindows({
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   if (words && (words.outside || guideData(slug))) {
     const tour = [
-      ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
-        name: app.name,
-        icon: appIcon(app),
-        clip: loop(app),
-        slide: withoutPictures(app.id)
-          ? undefined
-          : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
-      })),
+      ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => {
+        const review = reviewFor(app.id);
+        return {
+          name: app.name,
+          icon: appIcon(app),
+          clip: loop(app),
+          slide:
+            (review && openingWindow(review)) ??
+            (withoutPictures(app.id)
+              ? undefined
+              : words.apps[app.id]?.slides?.[0]),
+        };
+      }),
       {
         name: originalName,
         icon: brandIcon(slug),

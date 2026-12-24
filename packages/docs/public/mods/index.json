@@ -2224,7 +2224,7 @@
       "app": "actual-budget",
       "title": "Check balances",
       "summary": "Compare the balances in a YNAB file with its transactions before you import it.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-check-balances",
+      "url": "https://www.agent-native.com/apps/mods/actual-budget-check-balances/",
       "status": "source",
       "source": {
         "id": "actual-budget-check-balances",
@@ -2240,7 +2240,7 @@
       "app": "actual-budget",
       "title": "Find possible duplicates",
       "summary": "List transactions with the same account, payee, date and amount.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-find-repeats",
+      "url": "https://www.agent-native.com/apps/mods/actual-budget-find-repeats/",
       "status": "source",
       "source": {
         "id": "actual-budget-find-repeats",

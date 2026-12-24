@@ -28,11 +28,6 @@ export const chatgpt: OriginalGuide = {
     "ChatGPT is free with limits. In the US, Go costs $8 a month and may show ads. Plus costs $20 and Pro starts at $100 a month. Checked December 2026.",
   choices: [
     [
-      "Jan",
-      "https://jan.ai/",
-      "for running models offline in a simple desktop app",
-    ],
-    [
       "LibreChat",
       "https://librechat.ai/",
       "for hosting a chat app for a group, with many model companies in one place",

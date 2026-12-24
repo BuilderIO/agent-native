@@ -34,13 +34,7 @@ export const manus: OriginalGuide = {
   ],
   plans:
     "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026.",
-  choices: [
-    [
-      "Hermes Agent",
-      "https://hermesagent.com/",
-      "for another open-source assistant you run yourself",
-    ],
-  ],
+  choices: [],
   guideLink: "See Manus alternatives",
   studies: [],
 };

@@ -114,7 +114,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
         ],
         bad: [
-          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 14 IDML layouts in Scribus 1.6.3 with their fonts installed. Eleven showed text in the wrong font, three had gray or brown shapes turned red, and one was empty. One layout had both the wrong font and the wrong colors.",
+          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 14 IDML layouts in Scribus 1.6.3 with their fonts installed. Eleven showed text in the wrong font, three had gray or brown shapes turned red, and one was empty. Two layouts had both the wrong font and the wrong colors.",
           "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
         ],
