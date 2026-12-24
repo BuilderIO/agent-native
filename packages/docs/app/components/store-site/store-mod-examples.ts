@@ -6,7 +6,7 @@ export type ModExample = {
   example: string;
   sample?: string;
   language?: "typescript" | "json" | "latex";
-  /** The steps mention the sample, so translated pages show it too. */
+  /** The steps mention the sample, so every page shows it below them. */
   sampleInSteps?: true;
 };
 
@@ -404,10 +404,13 @@ export function modExample(id: Mod["id"], locale: string) {
   return locale === "en-US" ? examples[id] : undefined;
 }
 
-/** Translated pages have no English exercise, only the sample that their steps need. */
-export function stepsSample(id: Mod["id"], locale: string) {
+/** The sample that belongs to the steps, on English and translated pages alike. */
+export function stepsSample(id: Mod["id"]) {
   const example = examples[id];
-  return locale !== "en-US" && example?.sampleInSteps
-    ? example.sample
-    : undefined;
+  return example?.sampleInSteps ? example.sample : undefined;
+}
+
+/** The sample that belongs to the English exercise. */
+export function exerciseSample({ sample, sampleInSteps }: ModExample) {
+  return sampleInSteps ? undefined : sample;
 }
