@@ -36,8 +36,6 @@ export const librecad: AppGuide = {
     {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
-      caption:
-        "A house plan (DXF) in LibreCAD. Zoom in on the room names to check how close they sit to walls and fixtures.",
       credit: {
         text: "Drawing © 2026 floorplan-suite contributors, MIT license",
         href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
@@ -48,8 +46,7 @@ export const librecad: AppGuide = {
     {
       src: "/store-preview/guides/librecad-review/plan.webp",
       alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
-      caption:
-        "On our own River House plan we can switch off the furniture without redrawing any walls. Drawing by us, CC0.",
+      caption: "Drawing by us, CC0.",
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",

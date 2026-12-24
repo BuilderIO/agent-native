@@ -150,14 +150,14 @@ export function StoreApps() {
           Number(a.name.toLowerCase() === term) || a.name.localeCompare(b.name),
     );
   const shelves = category
-    ? overview.shelves.filter(({ id }) => id === category.id)
-    : overview.shelves;
+    ? overview.filter(({ id }) => id === category.id)
+    : overview;
   const shelf = term ? undefined : category?.id;
   useLayoutEffect(() => {
     if (shelf) showShelf(shelf);
   }, [shelf]);
-  const large = shelves.filter(({ tiles }) => tiles.length > 0);
-  const small = shelves.filter(({ tiles }) => !tiles.length);
+  const large = shelves.filter(({ picks }) => picks.length > 0);
+  const small = shelves.filter(({ picks }) => !picks.length);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -263,20 +263,19 @@ export function StoreApps() {
                     )}
                   />
                 ) : (
-                  large.map(({ id, tiles, rows }, index) => (
+                  large.map(({ id, picks, rows }, index) => (
                     <Fragment key={id}>
                       <Shelf
                         title={t(`store.${id}`)}
                         headingId={"category-" + id}
                         action={!all && !category && seeAll(appsPath(id), id)}
                       >
-                        {tiles.length > 0 && (
+                        {picks.length > 0 && (
                           <div className={promoGrid}>
-                            {tiles.map(({ item: app, theme }) => (
+                            {picks.map((app) => (
                               <PromoTile
                                 key={app.id}
                                 app={app}
-                                theme={theme}
                                 eager={(all || !!category) && index === 0}
                               />
                             ))}
@@ -293,7 +292,7 @@ export function StoreApps() {
                           title={t("store.popularMods")}
                           action={seeAll(storePath("/apps/mods"))}
                         >
-                          <DiscoverMods previous={overview.previous} />
+                          <DiscoverMods />
                         </Shelf>
                       )}
                     </Fragment>

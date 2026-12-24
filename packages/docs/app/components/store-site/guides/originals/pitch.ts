@@ -15,13 +15,10 @@ export const pitch: OriginalGuide = {
     {
       src: "/store-preview/guides/pitch/galaxy-pitch.webp",
       alt: "A NASA galaxy slide in Pitch for Mac, with thumbnails on the left and a few tools around the slide.",
-      caption:
-        "Pitch keeps slides on the left and a few controls around the page.",
     },
     {
       src: "/store-preview/guides/pitch/edit-pitch.webp",
       alt: "The title of the galaxy slide selected in Pitch, with a small text toolbar above it.",
-      caption: "Pitch puts a small toolbar above whatever text you click.",
     },
   ],
   plans:

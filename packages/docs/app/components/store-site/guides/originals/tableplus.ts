@@ -16,20 +16,16 @@ export const tableplus: OriginalGuide = {
     {
       src: "/store-preview/guides/tableplus/edit-tableplus.webp",
       alt: "A flight status changed to Delayed and highlighted in TablePlus.",
-      caption:
-        "TablePlus highlights a changed flight and waits for you to commit it.",
     },
     {
       src: "/store-preview/guides/tableplus/diagram-tableplus.webp",
       alt: "A TablePlus diagram with lines connecting the airline’s tables.",
-      caption:
-        "In TablePlus, follow the line from tickets to bookings to see how the two tables fit together.",
     },
     {
       src: "/store-preview/guides/tableplus/chart-tableplus.webp",
       alt: "A bar chart of revenue by airline route in TablePlus.",
       caption:
-        "TablePlus turns a result into a chart. These bars don’t start at zero, so read the axis before you compare them.",
+        "These bars don’t start at zero, so read the axis before you compare them.",
     },
   ],
   plans:

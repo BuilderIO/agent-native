@@ -13,14 +13,11 @@ export const excelAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/excel/dash-excel.webp",
         alt: "Microsoft’s Project Planner template open in Microsoft Excel",
-        caption:
-          "Microsoft’s own Project Planner template in **Excel**. The colored bars are drawn by rules that follow the plan’s numbers.",
+        caption: "This is Microsoft’s own Project Planner template.",
       },
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
         alt: "A sales dashboard with three charts and data bars open in Microsoft Excel",
-        caption:
-          "A sales dashboard in **Excel**, with charts, data bars, growth arrows and small trend lines on one sheet.",
       },
     ],
     review: {
@@ -268,7 +265,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/excel/genoffice-dashboard.webp",
           alt: "A sales dashboard with charts and data bars open in GenOffice Sheets",
           caption:
-            "A sales dashboard in **GenOffice Sheets**, where the colors and charts come through. The small trend lines in the last column are drawn flat.",
+            "The colors and charts come through. The small trend lines in the last column are drawn flat.",
         },
       ],
       review: {

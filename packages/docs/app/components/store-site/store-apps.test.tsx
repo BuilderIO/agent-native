@@ -784,29 +784,22 @@ it("ignores arbitrary query text in the link preview", () => {
   expect(JSON.stringify(meta)).not.toContain("private-text");
 });
 
-it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
-  // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
-  // oracle-change: A card that plays a clip links from its heading instead of being the link.
+// oracle-change: Steve asked for neutral cards, so no card brings colors of its own.
+// oracle-change(packages/docs/app/components/store-site/store-palettes.test.ts): Tiles and share images no longer use app colors, so the palettes this file checked are gone.
+it("puts every highlight on Apps and Mods on the same neutral card", () => {
   const cards = (root: Element) =>
     Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
       href: (card.querySelector("h3 a") ?? card.closest("a"))?.getAttribute(
         "href",
       ),
-      gradient: card.getAttribute("style"),
-      finish: card.getAttribute("data-art"),
+      style: card.getAttribute("style"),
     }));
   const discover = render(<StorePages at="/apps/" />);
   const highlights = cards(discover.container);
-  for (const card of highlights) {
-    expect(card.gradient).toContain("--day-a:");
-    expect(card.gradient).toContain("--night-a:");
-    expect(card.finish).toMatch(/^(aurora|sorbet|silk|ribbon)$/);
-  }
-  const first = highlights.slice(featuredApps.length, featuredApps.length + 2);
-  expect(
-    new Set([...highlights.slice(0, 1), ...first].map((card) => card.gradient))
-      .size,
-  ).toBe(3);
+  expect(highlights.length).toBeGreaterThan(featuredApps.length);
+  expect(new Set(highlights.map(({ style }) => style))).toEqual(
+    new Set([null]),
+  );
   expect(
     highlights.filter((card) => /\/apps\/mods\/|mod=/.test(card.href ?? "")),
   ).toHaveLength(2);
@@ -816,8 +809,7 @@ it("gives neighboring highlights on Apps and Mods clearly different colors", () 
   expect(modCards.length).toBeGreaterThan(0);
   expect(modCards.length % 2).toBe(0);
   expect(new Set(modCards.map((card) => card.href)).size).toBe(modCards.length);
-  for (let index = 0; index < modCards.length; index += 2)
-    expect(modCards[index]?.gradient).not.toBe(modCards[index + 1]?.gradient);
+  expect(new Set(modCards.map(({ style }) => style))).toEqual(new Set([null]));
 });
 
 // oracle-change: the list already holds every mod, so a category only narrows it.

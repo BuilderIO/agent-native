@@ -13,7 +13,7 @@ export const sibelius: OriginalGuide = {
       src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
       alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
       caption:
-        "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+        "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
       source:
         "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
     },

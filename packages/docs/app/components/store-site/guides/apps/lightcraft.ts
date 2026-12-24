@@ -46,14 +46,12 @@ export const lightcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "A dark still life of fruit and wine in LightCraft. A bright oval moves from the glass and cut apple across to the grapes, then back.",
-      caption:
-        "In LightCraft’s web edition, drag an oval mask to move the light across the picture.",
+      caption: "This is LightCraft’s web edition.",
     }),
     {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-      caption:
-        "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+      caption: "LightCraft for Mac.",
       credit: {
         text: "Photo: Kees, CC0",
         href: "https://discuss.pixls.us/t/13804",
@@ -68,8 +66,7 @@ export const lightcraft: AppGuide = {
     width: 1280,
     height: 800,
     alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
-    caption:
-      "In LightCraft’s web edition, a photo opens large with thumbnails along the bottom, then the grid comes back.",
+    caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
   body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",

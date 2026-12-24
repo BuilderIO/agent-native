@@ -37,14 +37,12 @@ export const materialcraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
       alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
-      caption:
-        "Our glazed tile in MaterialCraft 0.5.0 on Mac. The blocks above the model control its pattern and finish.",
+      caption: "This is MaterialCraft 0.5.0 on Mac.",
     },
     {
       src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
       alt: "A green glazed tile on a rounded surface",
-      caption:
-        "The same tile rendered with MaterialCraft’s command-line tool on a Mac.",
+      caption: "Rendered with MaterialCraft’s command-line tool on a Mac.",
     },
   ],
   headline: "How does it feel next to Designer?",

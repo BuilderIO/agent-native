@@ -6,6 +6,7 @@ import { GuideQuestion, QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
+import { reviewLinkLabel } from "./store-review-data";
 
 export type Question = [
   question: string,
@@ -345,7 +346,7 @@ const questions: Partial<Record<string, Question[]>> = {
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
       "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
-      "See the travel poster",
+      reviewLinkLabel("PhotoCraft"),
       "/apps/reviews/photocraft/#template-test",
     ],
     [
@@ -357,7 +358,7 @@ const questions: Partial<Record<string, Question[]>> = {
     [
       "Can I keep editing a Compositor headline in Photoshop?",
       "**Save the .comp project for future revisions.** Compositor exports type as pixels in a PSD. If someone on your team needs to rewrite the headline in Photoshop, keep a Photoshop version with an editable text layer.",
-      "See the Compositor review",
+      reviewLinkLabel("Compositor"),
       "/apps/reviews/compositor/",
     ],
     [

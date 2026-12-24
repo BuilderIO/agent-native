@@ -45,8 +45,7 @@ export const designcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
-      caption:
-        "Drag the painting across the page in DesignCraft 0.22.0 on the web, and the text moves around it.",
+      caption: "This is DesignCraft 0.22.0 on the web.",
     }),
   ],
   headline: "How does DesignCraft feel next to InDesign?",

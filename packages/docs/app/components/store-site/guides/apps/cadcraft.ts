@@ -40,7 +40,7 @@ export const cadcraft: AppGuide = {
       height: 900,
       alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
       caption:
-        "We drew this plate with two vents for CADCraft 0.21.0 on the web. Select a circle to see its center and radius in Properties.",
+        "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
     },
   ],
   headline: "Which DXF version should I ask for?",

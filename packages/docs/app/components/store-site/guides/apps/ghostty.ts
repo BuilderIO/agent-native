@@ -39,8 +39,6 @@ export const ghostty: AppGuide = {
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
       alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",
-      caption:
-        "Type part of a word in Ghostty’s command palette to find an action and learn its shortcut.",
       width: 2600,
       height: 1600,
     },

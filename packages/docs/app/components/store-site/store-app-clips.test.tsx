@@ -15,7 +15,6 @@ import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
 import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
-import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
@@ -51,9 +50,8 @@ const clip = {
 
 function photocraft() {
   const app = featuredApps.find(({ id }) => id === "photocraft");
-  const tile = featuredTiles.find(({ item }) => item.id === "photocraft");
-  if (!app || !tile) throw new Error("Missing PhotoCraft listing");
-  return { app, theme: tile.theme, shots: appScreenshots(app) };
+  if (!app) throw new Error("Missing PhotoCraft listing");
+  return { app, shots: appScreenshots(app) };
 }
 
 function renderPage() {
@@ -66,10 +64,10 @@ function renderPage() {
 }
 
 function renderTile(hero: boolean) {
-  const { app, theme } = photocraft();
+  const { app } = photocraft();
   return render(
     <MemoryRouter>
-      <PromoTile app={app} theme={theme} hero={hero} />
+      <PromoTile app={app} hero={hero} />
     </MemoryRouter>,
   ).container;
 }

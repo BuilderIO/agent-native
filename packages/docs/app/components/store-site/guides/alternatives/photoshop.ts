@@ -123,8 +123,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-          caption:
-            "In PhotoCraft’s web edition, you change a layer’s blend mode in the Layers panel. Screen lets the coast show through the mountain. Back on Normal, only the mountain shows.",
+          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {
