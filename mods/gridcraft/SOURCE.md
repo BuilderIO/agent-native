@@ -29,8 +29,13 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Keeps existing cell formatting (such as fill color) on an empty row below the
   table when Total Row is turned on, instead of removing empty formatted cells
   in columns without a label or subtotal.
+- When turning Total Row off, removes only the labels and `SUBTOTAL` formulas
+  that the table wrote itself, leaving any user-typed values or formulas in
+  place below the smaller table; changing one column's total function only
+  touches that column's cell. Undo restores everything in one step.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.
 - Includes upstream's four refusal tests plus tests for merged cells, preserved
-  fill formatting, and Undo behavior.
+  fill formatting, turning Total Row off / changing a single column's total
+  while keeping user-typed content, and Undo behavior.
