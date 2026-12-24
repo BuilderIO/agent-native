@@ -208,6 +208,12 @@ const comparisons: Partial<
     height: 800,
     verifiedInApp: true,
   },
+  "zed-test-screenshot": {
+    step: "after",
+    width: 1280,
+    height: 800,
+    verifiedInApp: true,
+  },
   "ghostty-tag-agent": {
     step: "after",
     width: 1600,

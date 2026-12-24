@@ -11,6 +11,7 @@
   "version": 1,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
   "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
   "base": "3b41dc26161f439597e42a189131869c46775d8c",
   "target": {

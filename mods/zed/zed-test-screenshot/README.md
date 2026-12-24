@@ -20,6 +20,7 @@ You need an Apple silicon Mac and:
   ```
 
 - **Node.js 22.18 or later**
+- **16 GB of free disk space**
 
 ## Install
 
@@ -28,6 +29,8 @@ npx an-mod@latest zed zed-test-screenshot
 ```
 
 Press Return when it asks where to install. The first run builds **My Zed** from [Zed 1.33.0](https://github.com/zed-industries/zed/tree/3b41dc26161f439597e42a189131869c46775d8c) and opens it. If a tool is missing, the command names it before the build starts.
+
+The first install took about 20 minutes and up to 12.5 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay, because the temporary build files are deleted. Opening it again takes a few seconds.
 
 My Zed is a separate app. It doesn't use or change the settings, sign-in or keychain entries of a Zed you already have. Its own settings file is `~/.agent-native/apps/zed/.git/agent-native/zed/data/config/settings.json`. Quit it and open it again with:
 
@@ -81,4 +84,4 @@ Quit My Zed and run:
 npx an-mod@latest remove zed-test-screenshot --repo zed
 ```
 
-This takes the mod out of the source. The downloaded source, the build and the settings stay in `~/.agent-native/apps/zed` until you delete that folder. The editor changes use [Zed's GPL-3.0-or-later license](https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL).
+This takes the mod out of the source. The next `open zed` builds Zed without it. The downloaded source, the build and the settings stay in `~/.agent-native/apps/zed` until you delete that folder. The editor changes use [Zed's GPL-3.0-or-later license](https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL).

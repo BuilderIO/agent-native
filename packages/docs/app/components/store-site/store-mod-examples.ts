@@ -172,6 +172,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
+  "zed-test-screenshot": {
+    intro: "See what changed on the page without leaving the test.",
+    heading: "Find a missing button", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A test compares your shop’s product page with a saved picture. Remove the Buy now button and run the test. Drag across the picture under the failing line until you find the gap, then put the button back and run the test again.",
+  },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
     heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
