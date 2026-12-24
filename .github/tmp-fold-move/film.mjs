@@ -100,7 +100,7 @@ export async function film(mod, app) {
     factor,
   );
 
-  const rest = [900, 560];
+  const rest = [640, 540];
   const play = isFold ? await foldScene() : await moveScene();
   await put(...rest);
   await sleep(1200);

@@ -142,7 +142,7 @@ export const sourcePackages = {
   },
   "vscode-fold-repeats": {
     manifest: vscodeFoldRepeats,
-    patchId: "72c9d5a439c36e7d181d44ad68893942022e0a0525efeab71a1e7bbfea999e78",
+    patchId: "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91",
   },
   "vscode-code-move": {
     manifest: vscodeCodeMove,

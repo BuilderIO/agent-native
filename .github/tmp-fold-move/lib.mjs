@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -12,6 +12,19 @@ export const windowTool = join(tmp, "window");
 mkdirSync(out, { recursive: true });
 
 export function run(cwd, command, ...args) {
+  // If one command hangs, this names the processes it waits for.
+  const watch = spawn(
+    "/bin/sh",
+    [
+      "-c",
+      'sleep 420; { date; echo "$1"; ps -axo pid,ppid,etime,stat,command | grep -E "[g]it |[c]li.js"; } >> "$2"',
+      "sh",
+      args.slice(0, 6).join(" "),
+      join(out, "hang.txt"),
+    ],
+    { stdio: "ignore", detached: true },
+  );
+  watch.unref();
   try {
     return execFileSync(command, args, {
       cwd,
@@ -24,6 +37,12 @@ export function run(cwd, command, ...args) {
     throw Error(
       `${args.slice(0, 6).join(" ")} failed: ${String(error.stdout).slice(-1500)} ${String(error.stderr).slice(-1500)}`,
     );
+  } finally {
+    try {
+      process.kill(-watch.pid, "SIGTERM");
+    } catch {
+      // It already wrote its report and ended.
+    }
   }
 }
 

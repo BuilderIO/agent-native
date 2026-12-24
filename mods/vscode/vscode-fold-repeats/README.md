@@ -20,7 +20,7 @@ Choose the default location for a separate checkout. The app opens as **My Code*
 Open changes from several files in one diff. **Open Changes** in Source Control does that, and so does **Git: Compare Two Revisions...** in the Command Palette, which asks for two branches or commits and doesn't switch branches.
 
 - Press **⌘F7** on Mac or **Ctrl+F7** elsewhere, or use the fold button in the editor's title bar. The button appears when there is something to fold. If your function keys control the volume and brightness, hold **Fn** too.
-- The row shows the old text, the new text, how many lines are folded, in how many files, and how many files are hidden because they have no other change. The row stays at the top while you scroll.
+- The row shows the old text, the new text, how many lines are folded, in how many files, and how many files are hidden because they have no other change. The row stays at the top while you scroll. In files with other changes, the unchanged lines around a folded line stay too.
 - Choose **Unfold** in the row, or press **⌘F7** again, to bring everything back.
 - Click the row to see every folded line. Search by file, folder or text and choose one to open its file with the change selected.
 - Run **Fold All Repeated Edits** in the Command Palette to give each repeated replacement its own row. Each row has its own **Unfold**.

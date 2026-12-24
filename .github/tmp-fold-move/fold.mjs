@@ -11,6 +11,7 @@ import {
   step,
   themes,
   until,
+  visibleLines,
 } from "./lib.mjs";
 
 export const compare = "Git: Compare Two Revisions...";
@@ -305,9 +306,11 @@ export async function foldLocal(app) {
       "legacyCall | modernCall | ×6000 | in 1 file",
     ]);
     await s.shot("fold-big");
-    assert((await readAll(page)).includes("danger();"));
+    // The view goes to the only change that is left.
+    assert((await visibleLines(page, ".multiDiffEntry")).includes("danger();"));
     await page.keyboard.press("Meta+F7");
     await unfolded(page);
+    await s.command("View: Close All Editors");
     return `ready after ${ready - begin} ms, folded after ${done - ready} ms`;
   });
   await s.close();
@@ -401,6 +404,11 @@ export async function foldPublic(app) {
     await s.shot("fold-public-open");
     await page.keyboard.press("Meta+F7");
     await folded(page);
+    const cut = await page.evaluate(() => {
+      const where = document.querySelector(".repeated-row .where");
+      return where.scrollWidth - where.clientWidth;
+    });
+    assert.equal(cut, 0);
     await s.shot("fold-public-folded");
     return `${ready} ms until ready. ${(await texts(page))[0]}`;
   });
