@@ -682,14 +682,13 @@ export function a2aActionResult(
 export async function a2aApprovalNotice(
   approval: A2AApprovalExecution & { createdAt: number },
   options: {
-    actions: Record<string, ActionEntry>;
+    actions: Record<string, ActionEntry | undefined>;
     appId?: string | undefined;
     signal: AbortSignal;
   },
 ): Promise<string | undefined> {
-  if (!Object.hasOwn(options.actions, approval.tool)) return undefined;
   const entry = options.actions[approval.tool];
-  if (!entry.approvalNotice) return undefined;
+  if (!entry?.approvalNotice) return undefined;
   const intent = await actionCallIntent(entry, approval.input);
   if (!intent.valid) throw intent.error;
   return approvalNoticeFor(entry, intent, {
