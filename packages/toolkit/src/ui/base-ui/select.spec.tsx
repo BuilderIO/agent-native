@@ -140,6 +140,32 @@ describe("Select", () => {
     expect(document.activeElement).toBe(apple);
   });
 
+  it("hides a closed list from role queries while it is still mounted", async () => {
+    // jsdom has no exit animations, so hold Base UI in its closing phase.
+    render(
+      <Select
+        items={ITEMS}
+        defaultValue="banana"
+        onOpenChange={(_, details) => details.preventUnmountOnClose()}
+      >
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectPopup>
+          <SelectItem value="apple">Apple</SelectItem>
+        </SelectPopup>
+      </Select>,
+    );
+    const trigger = screen.getByRole("combobox", { name: "Fruit" });
+    await act(async () => press(trigger));
+    const apple = await screen.findByRole("option", { name: "Apple" });
+    await act(async () => press(apple));
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(apple.isConnected).toBe(true);
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.queryByRole("option")).toBeNull();
+  });
+
   it("writes the trigger's variant, color and radius", () => {
     render(
       <Sample trigger={{ variant: "ghost", color: "gray", radius: "full" }} />,
