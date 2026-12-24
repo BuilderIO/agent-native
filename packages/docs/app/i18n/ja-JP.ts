@@ -615,6 +615,8 @@ const jaJP = {
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "actual-budget-check-balances": "残高を確認",
+      "actual-budget-find-repeats": "重複の候補を検索",
       "stackedit-paste-table": "表を貼り付け",
       "stackedit-check-anchors": "アンカーを確認",
       "mermaid-rename-node": "名前の変更をプレビュー",
@@ -698,6 +700,10 @@ const jaJP = {
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
+      "actual-budget-check-balances":
+        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+      "actual-budget-find-repeats":
+        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -1226,6 +1232,7 @@ const jaJP = {
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
       jsoncrack: "JSONをグラフで操作。",
+      "actual-budget": "毎月の予算をパソコン上だけで管理。",
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",

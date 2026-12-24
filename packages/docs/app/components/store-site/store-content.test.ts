@@ -104,8 +104,7 @@ describe("Store categories", () => {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      const siblingIndex =
-        app.id === "mailcraft" || app.id === "super-productivity" ? -1 : 0;
+      const siblingIndex = app.id === "mailcraft" ? -1 : 0;
       expect(picks.map(groupForApp).indexOf(groupForApp(app))).toBe(
         siblingIndex,
       );

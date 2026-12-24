@@ -572,6 +572,8 @@ const messages = {
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "actual-budget-check-balances": "核對餘額",
+      "actual-budget-find-repeats": "尋找可能重複的交易",
       "stackedit-paste-table": "貼上表格",
       "stackedit-check-anchors": "檢查錨點",
       "mermaid-rename-node": "預覽重命名",
@@ -653,6 +655,10 @@ const messages = {
         "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "actual-budget-check-balances":
+        "匯入前，將 YNAB 檔案中的餘額與交易總額進行比較。",
+      "actual-budget-find-repeats":
+        "列出帳戶、收款人、日期和金額都相同的交易。",
       "stackedit-paste-table":
         "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -1124,6 +1130,7 @@ const messages = {
       mermaid: "將文字轉換成流程圖和循序圖。",
       squoosh: "壓縮圖片並比較畫質。",
       jsoncrack: "以互動圖形式檢視 JSON。",
+      "actual-budget": "規劃每月預算，資料只留在你的電腦上。",
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",

@@ -568,6 +568,8 @@ const zhCN = {
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
+      "actual-budget-check-balances": "核对余额",
+      "actual-budget-find-repeats": "查找可能的重复交易",
       "stackedit-paste-table": "粘贴表格",
       "stackedit-check-anchors": "检查锚点",
       "mermaid-rename-node": "预览重命名",
@@ -649,6 +651,10 @@ const zhCN = {
         "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
+      "actual-budget-check-balances":
+        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+      "actual-budget-find-repeats":
+        "列出账户、收款人、日期和金额都相同的交易。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -1110,6 +1116,7 @@ const zhCN = {
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
       jsoncrack: "以交互图形式查看 JSON。",
+      "actual-budget": "制定每月预算，数据只留在你的电脑上。",
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",

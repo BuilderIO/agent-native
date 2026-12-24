@@ -476,11 +476,9 @@ it("leads Discover with apps and links directly into a category", () => {
   );
   for (const section of categories) {
     const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    // oracle-change: Communication and Productivity have one eligible app each, so they show plain rows.
-    const heading = section.getAttribute("aria-labelledby");
+    // oracle-change: Communication has one eligible app, so it shows plain rows.
     const single =
-      heading === "category-communication" ||
-      heading === "category-productivity";
+      section.getAttribute("aria-labelledby") === "category-communication";
     expect(images).toHaveLength(single ? 0 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(

@@ -597,6 +597,8 @@ const hiIN = {
       "excalidraw-run-diagram": "डायग्राम चलाएँ",
       "drawdb-copy-join": "जॉइन कॉपी करें",
       "drawdb-find-unindexed-keys": "बिना इंडेक्स की कुंजियाँ खोजें",
+      "actual-budget-check-balances": "शेष राशि जाँचें",
+      "actual-budget-find-repeats": "संभावित दोहराव खोजें",
       "stackedit-paste-table": "तालिका चिपकाएँ",
       "stackedit-check-anchors": "एंकर जाँचें",
       "mermaid-rename-node": "नया नाम पहले देखें",
@@ -679,6 +681,10 @@ const hiIN = {
       "drawdb-copy-join": "दो तालिकाओं के बीच सबसे छोटा SQL जॉइन कॉपी करें।",
       "drawdb-find-unindexed-keys":
         "ऐसी फ़ॉरेन कुंजियाँ खोजें जिनका कोई मेल खाता इंडेक्स नहीं है।",
+      "actual-budget-check-balances":
+        "आयात करने से पहले YNAB फ़ाइल की शेष राशि की तुलना उसके लेन-देन से करें।",
+      "actual-budget-find-repeats":
+        "एक ही खाते, प्राप्तकर्ता, तारीख और राशि वाले लेन-देन देखें।",
       "stackedit-paste-table":
         "Markdown तालिका बनाने के लिए स्प्रेडशीट की सेल संपादक में चिपकाएँ।",
       "stackedit-check-anchors":
@@ -1191,6 +1197,7 @@ const hiIN = {
       mermaid: "टेक्स्ट से फ़्लोचार्ट और क्रम आरेख बनाएँ।",
       squoosh: "चित्र कंप्रेस करें और गुणवत्ता की तुलना करें।",
       jsoncrack: "JSON को इंटरैक्टिव ग्राफ़ में देखें।",
+      "actual-budget": "मासिक बजट अपने कंप्यूटर पर ही बनाएँ।",
       stackedit: "लाइव झलक के साथ Markdown लिखें।",
       svgedit: "आइकन बनाएँ और SVG बदलें।",
       jspaint: "पिक्सेल ब्रश से पेंट करें।",

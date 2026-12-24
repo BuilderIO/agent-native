@@ -624,6 +624,8 @@ const esES = {
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
+      "actual-budget-check-balances": "Comprobar saldos",
+      "actual-budget-find-repeats": "Buscar posibles duplicados",
       "stackedit-paste-table": "Pegar tabla",
       "stackedit-check-anchors": "Revisar anclas",
       "mermaid-rename-node": "Vista previa del cambio",
@@ -707,6 +709,10 @@ const esES = {
       "drawdb-copy-join": "Copia el JOIN SQL más corto entre dos tablas.",
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
+      "actual-budget-check-balances":
+        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+      "actual-budget-find-repeats":
+        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -1251,6 +1257,7 @@ const esES = {
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",
       squoosh: "Comprime imágenes y compara la calidad.",
       jsoncrack: "Explora JSON como gráfico interactivo.",
+      "actual-budget": "Planifica tu presupuesto mensual en tu ordenador.",
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",

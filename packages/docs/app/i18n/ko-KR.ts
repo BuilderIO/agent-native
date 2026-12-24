@@ -612,6 +612,8 @@ const koKR = {
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "actual-budget-check-balances": "잔액 확인",
+      "actual-budget-find-repeats": "중복 의심 거래 찾기",
       "stackedit-paste-table": "표 붙여넣기",
       "stackedit-check-anchors": "앵커 확인",
       "mermaid-rename-node": "이름 변경 미리 보기",
@@ -695,6 +697,10 @@ const koKR = {
       "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "actual-budget-check-balances":
+        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+      "actual-budget-find-repeats":
+        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -1220,6 +1226,7 @@ const koKR = {
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
       jsoncrack: "대화형 그래프로 JSON 탐색.",
+      "actual-budget": "내 컴퓨터에만 저장되는 월 예산 관리.",
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",

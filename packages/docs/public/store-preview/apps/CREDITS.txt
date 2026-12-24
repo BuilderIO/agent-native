@@ -250,6 +250,12 @@ https://github.com/super-productivity/super-productivity/tree/6b023e11b87c2e5087
 https://github.com/super-productivity/super-productivity/blob/201c1cbf9874533c44151bedfbff2e6f991bce27/build/icon.png
 Unofficial local build. Super Productivity is not affiliated with or endorsing Agent-Native.
 
+Actual Budget v26.12.0 (MIT), local build of the web client with a made-up household
+Copyright James Long
+https://github.com/actualbudget/actual/tree/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237
+The icon is the web client's own android-chrome-512x512.png.
+Unofficial local build. Actual Budget is not affiliated with or endorsing Agent-Native.
+
 Pixelorama (MIT), original pixel landscape imported into the web editor
 Copyright (c) 2019-present Orama Interactive and contributors
 https://www.oramainteractive.com/Pixelorama/
