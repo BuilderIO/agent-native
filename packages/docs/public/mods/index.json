@@ -1172,11 +1172,11 @@
       "status": "source",
       "source": {
         "id": "vscode-agent-workbench",
-        "version": 1,
+        "version": 2,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "9116f3e6ea0144ac85672d48604e6b701a7e1c71dd472a8d2eeaad95e3afcbef",
-        "patch": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
-        "identity": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658"
+        "manifest": "df70a36d04e259261f5a11ad5c09ce94da706978ead0548c6e58bb3003c9adad",
+        "patch": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+        "identity": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9"
       }
     },
     {

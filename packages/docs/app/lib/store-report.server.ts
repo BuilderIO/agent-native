@@ -233,10 +233,10 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string) {
-  if (slug === "cursor" && name === "Zed")
+  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+      note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
     };
   if (slug === "google-sheets" && name === "GridCraft")
     return {
