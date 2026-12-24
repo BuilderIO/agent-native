@@ -212,8 +212,8 @@ folder if you don't need it.
 **`PGlite database directory "./data/pglite" is already owned by process`.**
 Only one program can open the local database. A second `pnpm dev` for the same
 app still prints an address, but its pages fail. Go back to the first terminal,
-or stop it with `Ctrl+C`. Commands that read the database, such as
-`pnpm action db-schema`, also need `pnpm dev` stopped.
+or stop it with `Ctrl+C`. `pnpm action db-schema` and `pnpm action db-query`
+still work while `pnpm dev` is running.
 
 **`Port 8080 was in use`.** Another program has that port. Use the address the
 terminal prints.

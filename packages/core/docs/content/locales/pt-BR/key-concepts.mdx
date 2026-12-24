@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-Esse código só descreve a tabela. Para criá-la, adicione também uma [migração](/docs/server-database#migrations). Depois de executar a migração e entrar no app uma vez, pare `pnpm dev` e use os comandos abaixo para consultar o banco local.
+Esse código só descreve a tabela. Para criá-la, adicione também uma [migração](/docs/server-database#migrations). Depois de executar a migração e entrar no app uma vez, use os comandos abaixo para consultar o banco local. Você pode deixar `pnpm dev` em execução.
 
 ```bash
 pnpm action db-schema
