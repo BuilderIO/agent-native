@@ -10572,10 +10572,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         beginPan(e);
         return;
       }
+      const target = e.target as HTMLElement;
+      // This runs in capture, so a pan started here would swallow the button's click.
+      if (e.button === 0 && target.closest("[data-frame-reload-out-of-date]")) {
+        return;
+      }
       claimKeyboardFocus();
       suppressNextPick.current = false;
       setAltHoverMeasurement(null);
-      const target = e.target as HTMLElement;
       const onFrame = !!target.closest("[data-frame-shell]");
       const tool = normalizeCanvasTool(activeTool ?? localActiveTool);
       if (shouldBeginCanvasPan({ button: e.button, tool })) {

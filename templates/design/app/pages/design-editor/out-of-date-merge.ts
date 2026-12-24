@@ -1,3 +1,5 @@
+import { ensureCodeLayerNodeIdsInHtml } from "@shared/code-layer";
+
 export interface ReplacedNode {
   id: string;
   label: string;
@@ -64,12 +66,23 @@ export function mergeLocalEditOverNewerFrame({
   base,
   local,
   newer,
+  fileId,
 }: {
+  fileId: string;
   base: string;
   local: string;
   newer: string;
 }): OutOfDateMerge {
-  const baseParsed = nodesById(base);
+  // A canonical local edit carries ids that legacy base and server HTML may lack.
+  // The ids are derived from the file, so all sides must name the same one.
+  const stamp = (html: string) =>
+    ensureCodeLayerNodeIdsInHtml(html, {
+      source: { kind: "design-file", fileId },
+    });
+  const localIsCanonical = !stamp(local).changed;
+  const prepare = (html: string) =>
+    localIsCanonical ? stamp(html).content : html;
+  const baseParsed = nodesById(prepare(base));
   const localParsed = nodesById(local);
   // Added and removed nodes cannot be placed onto the newer frame by id.
   if ([...baseParsed.nodes.keys()].some((id) => !localParsed.nodes.has(id))) {
@@ -81,7 +94,7 @@ export function mergeLocalEditOverNewerFrame({
   ) {
     return { blocked: "local-duplicate" };
   }
-  const newerParsed = nodesById(newer);
+  const newerParsed = nodesById(prepare(newer));
   // Page-wide edits (styles, untagged markup) have no id to merge them by.
   const basePage = ownContent(baseParsed.doc.documentElement).outerHTML;
   const localPage = ownContent(localParsed.doc.documentElement);

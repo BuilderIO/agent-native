@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { ensureCodeLayerNodeIdsInHtml } from "@shared/code-layer";
 import { describe, expect, it } from "vitest";
 
 import { mergeLocalEditOverNewerFrame } from "./out-of-date-merge";
@@ -12,6 +13,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
       '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">';
     const html = `${doctype}\n<!--a-->\n<html><head></head><body></body></html><!--b-->`;
     const merged = mergeLocalEditOverNewerFrame({
+      fileId: "f",
       base: html,
       local: html,
       newer: html,
@@ -24,6 +26,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
 
   it("keeps the local value where both sides changed a node and the agent's change elsewhere", () => {
     const merged = mergeLocalEditOverNewerFrame({
+      fileId: "f",
       base: page("one", "two"),
       local: page("mine", "two"),
       newer: page("agent", "three"),
@@ -39,6 +42,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
       `<!DOCTYPE html>\n<html><head></head><body><section data-agent-native-node-id="s"><h1 data-agent-native-node-id="h">${heading}</h1><p data-agent-native-node-id="p">${copy}</p></section></body></html>`;
     expect(
       mergeLocalEditOverNewerFrame({
+        fileId: "f",
         base: section("Title", "copy"),
         local: section("Mine", "copy"),
         newer: section("Agent", "agent copy"),
@@ -56,6 +60,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
       frame(`<${tag} data-agent-native-node-id="a"${attrs}>${text}</${tag}>`);
     expect(
       mergeLocalEditOverNewerFrame({
+        fileId: "f",
         base: node("p", "", "hi"),
         local: node("h2", "", "hi"),
         newer: node("p", ' title="agent"', "hi"),
@@ -63,6 +68,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
     ).toEqual({ content: node("h2", ' title="agent"', "hi"), replaced: [] });
     expect(
       mergeLocalEditOverNewerFrame({
+        fileId: "f",
         base: node("div", "", "hi"),
         local: node("div", "", "mine"),
         newer: node("div", "", 'hi<b data-agent-native-node-id="n">new</b>'),
@@ -78,6 +84,7 @@ describe("mergeLocalEditOverNewerFrame", () => {
     const child = '<b data-agent-native-node-id="c">c</b>';
     expect(
       mergeLocalEditOverNewerFrame({
+        fileId: "f",
         base: frame(div("x", `one${child}`) + div("y", "")),
         local: frame(div("x", `two${child}`) + div("y", "")),
         newer: frame(div("x", "one") + div("y", child)),
@@ -86,10 +93,27 @@ describe("mergeLocalEditOverNewerFrame", () => {
     const authored = '<child-ref data-id="z">kept</child-ref>';
     expect(
       mergeLocalEditOverNewerFrame({
+        fileId: "f",
         base: frame(div("x", `one${authored}`)),
         local: frame(div("x", `two${authored}`)),
         newer: frame(div("x", `one${authored}`)),
       }),
     ).toEqual({ content: frame(div("x", `two${authored}`)), replaced: [] });
+  });
+
+  it("does not read canonical ids added to legacy HTML as local additions", () => {
+    const legacy =
+      "<!DOCTYPE html><html><head></head><body><p>one</p></body></html>";
+    const local = ensureCodeLayerNodeIdsInHtml(legacy, {
+      source: { kind: "design-file", fileId: "f" },
+    }).content.replace("one", "mine");
+    expect(
+      mergeLocalEditOverNewerFrame({
+        fileId: "f",
+        base: legacy,
+        local,
+        newer: legacy,
+      }),
+    ).toMatchObject({ content: expect.stringContaining("mine"), replaced: [] });
   });
 });

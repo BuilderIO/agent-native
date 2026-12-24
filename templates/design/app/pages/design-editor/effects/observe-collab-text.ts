@@ -239,6 +239,7 @@ export async function reloadOutOfDateFrame({
   if (pending) {
     if (pending.baseContent === undefined) return { blocked: "newer-change" };
     merged = mergeLocalEditOverNewerFrame({
+      fileId,
       base: pending.baseContent,
       local: pending.content,
       newer,
