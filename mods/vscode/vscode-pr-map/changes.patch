@@ -1085,10 +1085,10 @@ index 0000000000000000000000000000000000000000..d7256d9f39cc960ac54a5bca1249d030
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..6f6db360323d5bf5eb7b03d2e278095c8e6bfa94
+index 0000000000000000000000000000000000000000..df274bea56027c2f9d8bd4a163769780d76981a5
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
-@@ -0,0 +1,414 @@
+@@ -0,0 +1,428 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1131,6 +1131,7 @@ index 0000000000000000000000000000000000000000..6f6db360323d5bf5eb7b03d2e278095c
 +	readonly reviewed: Set<string>;
 +	current?: ReviewFile;
 +	navigation?: symbol;
++	snapshotUris?: Map<ReviewFile, { before?: URI; after?: URI }>;
 +	/** Only the last public diff. Local files must be checked again for unsaved changes. */
 +	lastPublicDiff?: { file: ReviewFile; before: Snapshot; after: Snapshot };
 +	symbol?: string;
@@ -1466,15 +1467,28 @@ index 0000000000000000000000000000000000000000..6f6db360323d5bf5eb7b03d2e278095c
 +			if (comparison.repo) {
 +				this.session.lastPublicDiff = { file, before, after };
 +			}
-+			const make = (path: string, text: string) => {
-+				const uri = URI.from({ scheme: Schemas.inMemory, authority: generateUuid(), path: '/' + (path || nameOf(file)) });
++			// Keep only resource identities. Local snapshots and working-copy safety
++			// are checked again on every open. Copies always get their own inputs.
++			const pair = this.session.snapshotUris?.get(file) ?? {};
++			const make = (side: 'before' | 'after', path: string, text: string) => {
++				const prior = copy ? undefined : pair[side];
++				const model = prior && this.models.getModel(prior);
++				if (prior && model && model.getValue(undefined, true) === text) {
++					return prior;
++				}
++				const uri = prior && !model ? prior : URI.from({ scheme: Schemas.inMemory, authority: generateUuid(), path: '/' + (path || nameOf(file)) });
 +				this.models.createModel(text, this.languages.createByFilepathOrFirstLine(uri), uri);
++				if (!copy) {
++					pair[side] = uri;
++					this.session.snapshotUris ??= new Map();
++					this.session.snapshotUris.set(file, pair);
++				}
 +				return uri;
 +			};
-+			const original = make(file.before, before.text);
++			const original = make('before', file.before, before.text);
 +			const working = after.working && URI.revive(after.working);
 +			const modified = copy ? { resource: undefined, contents: after.text, languageId: this.models.getModel(original)?.getLanguageId() }
-+				: { resource: working && !this.copies.isDirty(working) ? working : make(file.path, after.text) };
++				: { resource: working && !this.copies.isDirty(working) ? working : make('after', file.path, after.text) };
 +			const target = reviewTarget(file, symbol, coverage);
 +			const line = Math.max(1, target?.line ?? 1);
 +			const pane = await this.editors.openEditor({

@@ -1198,8 +1198,8 @@
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
         "manifest": "6176f4e84ab0861ab3fb5edfdc7ef737b6b7772fdebde40520d531253c0d69e1",
-        "patch": "f65069dcb10a7cfa2952d4181b1fb387ff533c6a54e25dcb7ef198264f3488e8",
-        "identity": "f65069dcb10a7cfa2952d4181b1fb387ff533c6a54e25dcb7ef198264f3488e8"
+        "patch": "84c51f8770a67dfa2f1fbc044e850e8adbab631874c9cfe4e26c533821112b93",
+        "identity": "84c51f8770a67dfa2f1fbc044e850e8adbab631874c9cfe4e26c533821112b93"
       }
     },
     {
