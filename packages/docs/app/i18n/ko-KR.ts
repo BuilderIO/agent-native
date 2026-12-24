@@ -175,6 +175,18 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing을 선택한 다음 플랜의 JSON 내보내기 파일을 고릅니다. 기록된 잔액과 거래 합계가 다른 계좌는 Different로 표시되어 맨 위에 나옵니다. 합계에는 미래 날짜의 거래도 포함되므로 내보낸 날짜 때문에 차이가 날 수 있습니다. 이전 화면으로 돌아가 파일을 다시 선택하기 전에는 아무것도 가져오지 않습니다.",
+        alt: "Check balances 창에 계좌 세 개가 있습니다. Everyday Card는 Different, 나머지 두 개는 Matches로 표시됩니다.",
+      },
+      "actual-budget-find-repeats": {
+        task: "두 번 입력했을 수 있는 결제 찾기",
+        workflow:
+          "계좌를 열고 검색과 필터를 지운 뒤 계좌 메뉴에서 Find possible duplicates를 선택합니다. 거래처, 날짜, 금액이 같은 출금이나 입금이 위아래로 나란히 표시됩니다. 똑같은 거래가 둘 다 맞을 수도 있으니 삭제하기 전에 메모를 확인합니다. 거래를 수정한 뒤에는 다시 실행합니다.",
+        alt: "Everyday Card에 영화관, 주유소, 식료품점에서 결제한 같은 거래가 세 쌍 표시되어 있습니다.",
+      },
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
