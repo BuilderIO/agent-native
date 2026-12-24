@@ -737,6 +737,30 @@ credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
   href: "https://clevelandart.org/art/1940.1002",
   suffix: ", CC0 (1940.1002). Cropped.",
 });
+credits.set("/store-preview/mods/pdfcraft-find-blanks.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    {
+      prefix: ", ",
+      maker: "saguaro in the Sonoran Desert",
+      href: "https://www.loc.gov/item/2018703803/",
+    },
+    {
+      prefix: " and ",
+      maker: "horses near Venus, Texas",
+      href: "https://www.loc.gov/item/2015630916/",
+      suffix: highsmith,
+    },
+    {
+      prefix:
+        ". Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+      maker: "Cleveland Museum of Art",
+      href: "https://clevelandart.org/art/1965.233",
+      suffix: ", CC0 (1965.233). All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
