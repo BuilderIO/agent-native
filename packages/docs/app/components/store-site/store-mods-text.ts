@@ -284,7 +284,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "squoosh-choose-background":
     "Put a transparent logo on the exact brand color before exporting a JPEG.",
   "squoosh-crop-freely":
-    "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
+    "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
   "squoosh-limit-size":
     "Fit a JPEG under 200 KB without guessing at the quality slider.",
   "squoosh-presets":
