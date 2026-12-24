@@ -5,10 +5,10 @@ import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
+import { missingReason } from "./store-grade-reasons";
 import {
   benchmarkFields,
   borderlineNote,
-  countText,
   defaults,
   doesNotApply,
   inTest,
@@ -458,9 +458,16 @@ function Row({
         const value = r.values[i] ?? null;
         const files = field === "Compatibility" ? r.compatibility : undefined;
         const reason =
-          field === "User feedback" || field === "Performance"
-            ? r.reasons?.[field]
-            : undefined;
+          field === "User feedback"
+            ? missingReason(
+                field,
+                { value, gap: r.feedbackGap, count: r.feedbackCount },
+                { overall: r.score, cells: [] },
+                r.reasons ?? {},
+              )
+            : field === "Performance"
+              ? r.reasons?.[field]
+              : undefined;
         const details = files?.note
           ? [
               files.total > 0 &&
@@ -471,10 +478,7 @@ function Row({
           : field === "Performance" && value !== null && r.performanceRange
             ? [borderlineNote(r.performanceRange)]
             : field === "User feedback" && value === null && r.feedbackCount
-              ? [
-                  countText(r.feedbackCount) + ".",
-                  reason?.sentence ?? r.feedbackCount.reason,
-                ]
+              ? [reason?.sentence]
               : undefined;
         return (
           <td

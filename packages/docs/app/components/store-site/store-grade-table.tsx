@@ -34,7 +34,6 @@ const copy = {
   app: "App",
   table: "Grades for each app",
   about: "About these grades",
-  ungraded: "Not graded",
   method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
@@ -314,12 +313,8 @@ function Row({
           const reason =
             item.standard ??
             (soFar && pending ? pendingText(pending, name) : undefined);
-          // How many reports are positive and a borderline score’s range are
-          // under the table.
-          const text =
-            item.count && !item.reason && value == null
-              ? copy.ungraded
-              : gradeText({ ...item, count: undefined, range: undefined });
+          // A borderline score’s range is under the table.
+          const text = gradeText({ ...item, range: undefined });
           const column = copy.columns[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
