@@ -183,6 +183,8 @@ export type AppGuide = {
   reason: string;
   /** The full app window. Leave out when there’s no picture we may show. */
   window?: GuideWindow;
+  /** We may show the app’s clip but no other picture, so the clip is the window. */
+  opensWithClip?: boolean;
   slides: GuideSlide[];
   /** Shown under the close-ups. */
   clip?: StudyClip;

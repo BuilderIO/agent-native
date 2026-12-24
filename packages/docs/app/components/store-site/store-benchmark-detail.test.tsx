@@ -241,16 +241,14 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html?.includes(original + " · Performance")).toBe(
       original === "Visual Studio Code",
     );
-    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    // oracle-change: Photoshop has a feedback letter now, like VS Code.
     expect(html).toContain(original + " User feedback ");
-    expect(html?.includes(original + " · User feedback · ")).toBe(
-      original === "Visual Studio Code",
-    );
+    expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(graded).toHaveLength(2);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor

@@ -13,11 +13,6 @@ export const loom: OriginalGuide = {
     "Loom Starter is free for 25 videos per person, with screen recordings of up to five minutes each. Business costs $18 per person a month and adds unlimited videos, trimming, passwords and downloads. Business + AI costs $24 and adds summaries, chapters and automatic cleanup. Paying yearly saves up to 17%. US prices, checked December 2026.",
   choices: [
     [
-      "Cap",
-      "https://cap.so/",
-      "for another open-source recorder with share links",
-    ],
-    [
       "OBS Studio",
       "https://obsproject.com/",
       "for long recordings and live streams saved to your own computer",

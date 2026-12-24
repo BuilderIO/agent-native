@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
-  lead: "TinyPNG shrinks a whole batch of pictures in one go. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time, without uploading it.",
+  lead: "TinyPNG shrinks a whole batch of pictures in one go. **MAZANOKE does that in your browser, on your own device**, with no account and nothing to upload. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time.",
   overview:
-    "TinyPNG chooses the settings for you. **Squoosh lets you adjust the quality** and compare your original with the smaller copy.",
+    "TinyPNG chooses the settings for you. **MAZANOKE applies one set of settings to a batch** and shows the old and new sizes for each finished picture. **Squoosh lets you adjust the quality** and compare your original with the smaller copy.",
   original: {
     intro:
       "A website that shrinks a batch of pictures for you, with nothing to set.",
@@ -56,6 +56,55 @@ export const tinypngAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    mazanoke: {
+      intro:
+        "A free web app that shrinks a batch of pictures in your browser, on your own device, with no account and nothing to upload.",
+      slides: [],
+      review: {
+        intro:
+          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a limit in pixels for the longer side, then download the finished pictures.",
+        good: [
+          "**A batch is one go.** Choose or drop several pictures at once and MAZANOKE works through the list. Download them one by one or all together in one zip file.",
+          "**Your pictures stay with you.** The shrinking happens on your device, with no account to make and no picture to upload. Once the app has loaded, it can keep working offline.",
+          "**Ask for a target.** Set a quality number, a largest file size, or a limit in pixels for the longer side, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
+        ],
+        bad: [
+          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished smaller copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
+          "**No AVIF or JPEG XL save option.** MAZANOKE saves JPG, PNG, WebP or ICO. A picture in AVIF or JPEG XL can go in, but there is no choice to save it back in that format.",
+          "**A logo drawing does not stay a drawing.** MAZANOKE turns an SVG file into a PNG picture, so it cannot be enlarged forever without losing sharpness. Keep the original SVG for logos.",
+        ],
+        questions: [
+          {
+            q: "Do my pictures leave my device in MAZANOKE?",
+            a: "No. MAZANOKE’s makers say the processing happens on your device and the pictures never leave it. There is no account in the app.",
+            sources: [
+              [
+                "MAZANOKE on device processing",
+                "https://github.com/civilblur/mazanoke/blob/v1.1.7/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can MAZANOKE save AVIF or JPEG XL, or shrink an SVG logo?",
+            a: "No to all three. MAZANOKE saves JPG, PNG, WebP or ICO. Adding JPEG XL is still an open request, and an SVG logo comes out as a PNG picture instead of a smaller SVG.",
+            sources: [
+              [
+                "MAZANOKE’s save formats",
+                "https://github.com/civilblur/mazanoke/blob/v1.1.7/index.html",
+              ],
+              [
+                "JPEG XL request",
+                "https://github.com/civilblur/mazanoke/issues/36",
+              ],
+              [
+                "MAZANOKE’s default conversion for SVG",
+                "https://github.com/civilblur/mazanoke/blob/v1.1.7/assets/js/utilities.js",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
@@ -133,9 +182,18 @@ export const tinypngAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "mazanoke",
+      name: "MAZANOKE",
+      icon: "mazanoke.png",
+      href: "https://github.com/civilblur/mazanoke",
+      action: "Visit MAZANOKE",
+    },
+  ],
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
-    body: "Squoosh relies on your browser to read HEIC photos. **If a photo won’t open, export a JPEG copy first.** For an SVG logo, keep the original drawing. Squoosh saves a picture made of pixels, so you can’t enlarge it indefinitely without losing sharpness.",
+    body: "Squoosh relies on your browser to read HEIC photos. **If a photo won’t open, export a JPEG copy first.** For an SVG logo, keep the original drawing. Squoosh saves a picture made of pixels, so you can’t enlarge it indefinitely without losing sharpness. MAZANOKE opens HEIC photos itself and can save them as JPG, PNG or WebP. An SVG logo also comes out of MAZANOKE as a PNG picture, so keep the original drawing there too.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

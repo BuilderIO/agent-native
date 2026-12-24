@@ -220,7 +220,8 @@ it("prints the feedback score in Markdown at the same precision as the guide", a
   expect(report).toContain("C (51.2) · 41 reports");
 });
 
-it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+// oracle-change: A source that sways the letter is named, and no longer withholds it.
+it("grades a rechecked app on 40 reports in total and names a source that sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
   const grade = (rechecked: boolean, ...counts: Counts[]) =>
@@ -236,24 +237,21 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     score: null,
     gap: "few",
   });
-  // oracle-change: A two-letter swing matters only with at least 20 reports left.
   expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
     total: 100,
     score: 95,
-    majoritySource: "Source 0",
+    swayingSource: "Source 0",
   });
   expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
-    majoritySource: "Source 0",
+    swayingSource: "Source 0",
   });
-  expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
-    total: 110,
-    score: null,
-    gap: "split",
-  });
+  const swayed = grade(true, [90, 0, 0], [10, 0, 10]);
+  expect(swayed.score).toBeCloseTo(90.9, 1);
+  expect(swayed.swayingSource).toBe("Source 0");
   // One letter apart is close enough, and a single source has nothing to leave out.
   const stable = grade(true, [80, 0, 20], [6, 0, 4]);
   expect(stable.score).toBeCloseTo(78.2, 1);
-  expect(stable.majoritySource).toBeUndefined();
+  expect(stable.swayingSource).toBeUndefined();
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
   expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
     total: 40,
