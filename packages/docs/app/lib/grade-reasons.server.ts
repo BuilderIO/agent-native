@@ -2236,12 +2236,12 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check scores going back. On the way in, one of 20 MusicXML scores came out right.",
+          "We couldn’t activate the Sibelius trial to check scores sent back to it. On the way into LilyPond, one of 20 MusicXML scores came out right.",
         status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "LilyPond builds a score from typed text, so it can’t open, change and export one step by step as Sibelius does.",
+          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
       "User feedback": {
