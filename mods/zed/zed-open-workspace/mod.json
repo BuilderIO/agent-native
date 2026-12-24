@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "zed-open-workspace",
+  "app": "zed",
+  "title": "Open workspace",
+  "summary": "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
+  "description": "Open a VS Code .code-workspace file in Zed and load every local project folder together in one multi-folder window. Press Opt+Shift+Cmd+O or run Open workspace from Zed's task runner to open the current .code-workspace file or pick one from Finder. Supports JSON and JSONC comments, relative paths and file:// links, and skips remote URIs, missing folders and VS Code-only settings without failing. Turn it off to remove the shortcut, task and helper cleanly.",
+  "base": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "preset",
+  "metadata": {
+    "zedVersion": "1.33.0",
+    "nativeExternalAppId": "zed",
+    "nativeExternalModId": "open-workspace",
+    "shortcut": "alt-shift-cmd-o",
+    "taskLabel": "Open workspace"
+  }
+}

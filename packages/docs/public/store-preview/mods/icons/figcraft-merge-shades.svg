@@ -1,7 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="64" height="64">
-  <rect width="48" height="48" rx="11" fill="#171637"/>
-  <path d="M8 12a4 4 0 0 1 4-4h6v14l-4 4-6-6Z" fill="#C9C5FF"/>
-  <path d="M20 8h8v15l-4 4-4-4Z" fill="#978AFF"/>
-  <path d="M30 8h6a4 4 0 0 1 4 4v8l-6 6-4-4Z" fill="#6852EE"/>
-  <path d="m8 24 6 6 5-5 5 6 5-6 5 5 6-6v12a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#A797FF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#322d63"/><stop offset="50%" stop-color="#181537"/><stop offset="100%" stop-color="#0f0b25"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop offset="0%" stop-color="#b9ffff"/><stop offset="50%" stop-color="#55ded9"/><stop offset="100%" stop-color="#159dd6"/></linearGradient>
+  <linearGradient id="ruby" x2="0" y2="1"><stop offset="0%" stop-color="#ffbf73"/><stop offset="50%" stop-color="#ff5465"/><stop offset="100%" stop-color="#c3215e"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-43 32 48)">
+  <rect x="23" y="9" width="18" height="48" rx="7" fill="url(#glass)"/>
+  <rect x="26" y="13" width="12" height="10" rx="3" fill="#fff" opacity=".5"/>
+  <rect x="26" y="25" width="12" height="9" rx="2" fill="#fff" opacity=".2"/></g>
+  <g transform="rotate(0 32 48)">
+  <rect x="23" y="9" width="18" height="48" rx="7" fill="url(#ruby)"/>
+  <rect x="26" y="13" width="12" height="10" rx="3" fill="#fff" opacity=".5"/>
+  <rect x="26" y="25" width="12" height="9" rx="2" fill="#fff" opacity=".2"/></g>
+  <g transform="rotate(43 32 48)">
+  <rect x="23" y="9" width="18" height="48" rx="7" fill="url(#gold)"/>
+  <rect x="26" y="13" width="12" height="10" rx="3" fill="#fff" opacity=".5"/>
+  <rect x="26" y="25" width="12" height="9" rx="2" fill="#fff" opacity=".2"/></g>
+  <circle cx="32" cy="48" r="4" fill="#652e38"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

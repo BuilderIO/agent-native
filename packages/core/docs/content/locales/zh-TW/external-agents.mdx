@@ -1,12 +1,12 @@
 ---
-title: "外部代理：Claude、ChatGPT、Codex、游標、Cowork、Grok"
+title: "外部代理：Claude、ChatGPT、Codex、Cursor、Cowork、Grok"
 description: "將 Claude、ChatGPT、Codex、Cursor、Claude Cowork、Grok 或任何 MCP 相容主機連線到託管 Agent-Native 應用程式，然後使用 MCP 應用程式和深層連結將往返工件返回到正在執行的 UI。"
-search: "Claude Anthropic ChatGPT OpenAI Claude 程式碼 Codex 游標 Claude Cowork Grok xAI MCP 應用程式代理-本機連線本機代理工具外部代理"
+search: "Claude Anthropic ChatGPT OpenAI Claude Code Codex Cursor Claude Cowork Grok xAI MCP 應用程式 agent-native 連線 本機代理工具外部代理"
 ---
 
 # 外部代理
 
-**此頁面：將外部代理或 MCP 主機連線到您的應用。**當 Claude、ChatGPT、Codex、Cursor、Claude Cowork 或其他 MCP 相容主機應驅動託管 Agent-Native 應用並將結果往返返回到正在執行的 UI 時，請使用它。
+**此頁面：將外部代理或 MCP 主機連線到您的應用。** 當 Claude、ChatGPT、Codex、Cursor、Claude Cowork 或其他 MCP 相容主機應驅動託管 Agent-Native 應用並將結果往返返回到正在執行的 UI 時，請使用它。
 
 | 如果你想……                                        | 閱讀                               |
 | ------------------------------------------------- | ---------------------------------- |
@@ -15,7 +15,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 程式碼 Codex 游標 Claude Co
 | 建置在 Claude/ChatGPT 中渲染的行內 UI             | [MCP Apps](/docs/mcp-apps)         |
 | 較低階別的 MCP 伺服器參考（驗證、工具、自訂掛載） | [MCP Protocol](/docs/mcp-protocol) |
 
-任何 MCP 相容主機都可以存取 Agent-Native 應用程式 - Claude、Claude 桌面、Claude Code、ChatGPT 自訂 MCP 應用程式、Codex、Cursor、Claude Cowork、VS Code GitHub Copilot、Goose、Postman、 MCPJam，以及實施該標準的未來客戶。外部代理非常擅長生成工件（草稿、事件、儀表板），但它們通常位於終端或其他應用程式中。如果沒有橋，使用者就會得到一堵 JSON 的牆，並且必須去找那個東西。
+任何 MCP 相容主機都可以存取 Agent-Native 應用程式 - Claude、Claude Desktop、Claude Code、ChatGPT 自訂 MCP 應用程式、Codex、Cursor、Claude Cowork、VS Code GitHub Copilot、Goose、Postman、 MCPJam，以及實施該標準的未來客戶。外部代理非常擅長生成工件（草稿、事件、儀表板），但它們通常位於終端或其他應用程式中。如果沒有橋，使用者就會得到一堵 JSON 的牆，並且必須去找那個東西。
 
 外部代理網橋關閉環路。首先，您將自己的代理連線到**託管**應用程式 - 透過將應用程式的遠端 MCP URL 貼上到 Claude 或 ChatGPT 等聊天主機中，或者透過執行本機編碼代理的開發人員 CLI 流程。然後，代理透過 MCP 完成工作，並向使用者提供相容主機中的行內 **MCP 應用程式** UI 或單一 **“在 &lt;app&gt; 中開啟 →”** 連結，該連結開啟真正的應用程式，重點關注所產生的內容。它重用了現有的 `navigate` / `application_state` 合約，UI 已經每 2 秒耗盡一次（參見 [Context Awareness](/docs/context-awareness)）——沒有第二個導覽機制。
 
@@ -85,11 +85,11 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 程式碼 Codex 游標 Claude Co
 
 ## 您需要哪個代理路徑？ {#which-agent-path}
 
-- **外部 MCP 主機：**當 Claude、ChatGPT、Codex、Cursor、OpenCode、GitHub Copilot / VS Code 或其他 MCP 相容主機應呼叫您的託管 Agent-Native 應用程式時，請使用此頁面。
-- **Agent-Native 聊天背後您自己的執行時：**當使用另一個框架建置的代理應該為 `<AssistantChat runtime={...}>` 提供支援時，請參閱 [Agent Surfaces](/docs/agent-surfaces#byo-agent) 和 [Native 聊天介面](/docs/native-chat-ui#byo-agent-runtimes)。
-- **您的應用使用 MCP 工具：**當 Agent-Native 應用需要呼叫另一個 MCP 伺服器公開的工具時，請參閱 [MCP Clients](/docs/mcp-clients)。
-- **透過 A2A 的另一個應用程式或代理：**當 Agent-Native 應用程式應發現並委托給彼此時，使用 [Agent Mentions](/docs/agent-mentions) 和 [A2A](/docs/a2a-protocol)。
-- **本機自訂子代理：**當您希望在 Agent-Native 工作區本身內部自訂代理設定檔案時，請使用 [代理資源](/docs/agent-resources)。
+- **外部 MCP 主機**：當 Claude、ChatGPT、Codex、Cursor、OpenCode、GitHub Copilot / VS Code 或其他 MCP 相容主機應呼叫您的託管 Agent-Native 應用程式時，請使用此頁面。
+- **Agent-Native 聊天背後您自己的執行時**：當使用另一個框架建置的代理應該為 `<AssistantChat runtime={...}>` 提供支援時，請參閱 [Agent Surfaces](/docs/agent-surfaces#byo-agent) 和 [Native 聊天介面](/docs/native-chat-ui#byo-agent-runtimes)。
+- **您的應用使用 MCP 工具**：當 Agent-Native 應用需要呼叫另一個 MCP 伺服器公開的工具時，請參閱 [MCP Clients](/docs/mcp-clients)。
+- **透過 A2A 的另一個應用程式或代理**：當 Agent-Native 應用程式應發現並委托給彼此時，使用 [Agent Mentions](/docs/agent-mentions) 和 [A2A](/docs/a2a-protocol)。
+- **本機自訂子代理**：當您希望在 Agent-Native 工作區本身內部自訂代理設定檔案時，請使用 [代理資源](/docs/agent-resources)。
 
 ## 輕松設定 {#easy-setup}
 
@@ -225,16 +225,16 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 等待過程提前停止，瀏覽器中可以成功核准，但是
 本機用戶端設定將不會收到權杖。
 
-如果您之前透過舊的不記名權杖流程連線了 Claude 程式碼，只需再次執行相同的 `npx @agent-native/core@latest connect ... --client claude-code` 指令即可。 CLI 將舊版 `Authorization` 標頭替換為僅包含 URL 的 OAuth 條目，並告訴您從 `/mcp` 重新進行驗證。
+如果您之前透過舊的不記名權杖流程連線了 Claude Code，只需再次執行相同的 `npx @agent-native/core@latest connect ... --client claude-code` 指令即可。 CLI 將舊版 `Authorization` 標頭替換為僅包含 URL 的 OAuth 條目，並告訴您從 `/mcp` 重新進行驗證。
 
-| 本機用戶端                      | `connect`編寫的設定                                   | 驗證流程                                    |
-| ------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| Claude 程式碼/Claude 程式碼 CLI | `.mcp.json` 或 `~/.claude.json`，取決於 `--scope`     | Claude 的`/mcp` UI 中的標準遙控器 MCP OAuth |
-| 游標                            | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | 游標的 MCP UI 中的標準遙控器 MCP OAuth      |
-| 開放程式碼                      | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的標準遠端 MCP OAuth   |
-| GitHub 副駕駛 / VS 程式碼       | `.vscode/mcp.json` 或 VS Code 使用者 MCP 設定         | VS Code 中的標準遠端 MCP OAuth MCP UI       |
-| Codex                           | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 瀏覽器授權的承載回退                        |
-| Claude 協同辦公                 | 使用 Claude 程式碼 MCP 形狀的 `~/.cowork/mcp.json`    | 瀏覽器授權的承載回退                        |
+| 本機用戶端                  | `connect`編寫的設定                                   | 驗證流程                                    |
+| --------------------------- | ----------------------------------------------------- | ------------------------------------------- |
+| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取決於 `--scope`     | Claude 的`/mcp` UI 中的標準遙控器 MCP OAuth |
+| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的 MCP UI 中的標準遙控器 MCP OAuth   |
+| OpenCode                    | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的標準遠端 MCP OAuth   |
+| GitHub Copilot / VS Code    | `.vscode/mcp.json` 或 VS Code 使用者 MCP 設定         | VS Code 中的標準遠端 MCP OAuth MCP UI       |
+| Codex                       | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 瀏覽器授權的承載回退                        |
+| Claude Cowork               | 使用 Claude Code MCP 形狀的 `~/.cowork/mcp.json`      | 瀏覽器授權的承載回退                        |
 
 連線後重新啟動代理用戶端，以便它取得新的 MCP 伺服器；然後，OAuth 本機用戶端可能會提示您從其 MCP UI 進行驗證。
 
@@ -291,7 +291,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 `reconnect` 尋找給定主機和選定用戶端的 URL 以 `/mcp` 結尾的任何 MCP 設定條目（透過 URL 進行匹配，無論連線器名稱如何），然後重新整理或替換驗證材料，而無需觸及已安裝的 skills 或重新執行完整安裝流程。傳遞基本應用程式 URL（例如 `https://plan.agent-native.com`） - 推斷出 `/mcp` 後綴。驗證和工具載入是針對每個用戶端的，因此之後重新啟動/重新載入該用戶端； Codex 在新載入的工具出現之前需要一個新工作階段。
 
-在 Claude 程式碼中，等效的 UI 路徑是：執行`/mcp`並為相關連線器選取**驗證**（或**重新連線**）。
+在 Claude Code 中，等效的 UI 路徑是：執行`/mcp`並為相關連線器選取**驗證**（或**重新連線**）。
 
 永遠不要為了修復 401 問題而從頭開始重新安裝技能 - `reconnect` 是正確的工具。
 
@@ -325,7 +325,7 @@ claude mcp add --transport http agent-native \
   https://dispatch.agent-native.com/mcp
 ```
 
-這與 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` 為您編寫的僅 URL 條目相同。然後在 Claude 程式碼中執行`/mcp`並選取**驗證**。用戶端從 MCP 伺服器的 `401 WWW-Authenticate` 質詢中發現驗證，取得 `/.well-known/oauth-protected-resource` 和 `/.well-known/oauth-authorization-server`，動態註冊公開 OAuth 用戶端，開啟應用程式的授權頁面，並安全地儲存產生的權杖。 ChatGPT 開發者模式連線器使用相同的伺服器 URL：
+這與 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` 為您編寫的僅 URL 條目相同。然後在 Claude Code 中執行`/mcp`並選取**驗證**。用戶端從 MCP 伺服器的 `401 WWW-Authenticate` 質詢中發現驗證，取得 `/.well-known/oauth-protected-resource` 和 `/.well-known/oauth-authorization-server`，動態註冊公開 OAuth 用戶端，開啟應用程式的授權頁面，並安全地儲存產生的權杖。 ChatGPT 開發者模式連線器使用相同的伺服器 URL：
 
 ```text
 https://dispatch.agent-native.com/mcp
@@ -421,7 +421,7 @@ MCP 伺服器預設為每個呼叫者提供一個**緊湊的目錄** — 託管�
 - **內建跨應用工具** - `list_apps`、`open_app`、`ask_app`、`create_embed_session`。
 - **`tool-search`** 始終用於探索。探索到的 action 必須獲得連線器目錄、已驗證讀取政策或明確的完整目錄選擇允許，`tools/call` 才能執行它。
 
-清單之外的工具（例如 `db-exec`、`seed-*`、擴充功能套件、瀏覽器工作階段工具和 context-xray 工具）不會公布，除非呼叫端選擇完整目錄，否則呼叫會以「未知工具」遭拒。這能縮小每個連線代理的脈絡視窗，並移除僅適合單一租戶本機開發的危險工具。
+清單以外的工具（如 `db-exec`、`seed-*`、瀏覽器工作階段工具及 Context X-Ray 工具）不會對外公布，呼叫時會回傳「Unknown tool」。完整目錄與 `connectorCatalog` 都不會公開這些工具。這樣可減少每個已連線代理占用的上下文空間，避免誤用僅適合單一租用戶本機開發的工具。
 
 `tool-search` 有兩種運作方式：以**無查詢**呼叫來取得工具名稱的完整選單與單行說明（成本低、無 schema），或使用查詢取得附參數摘要的排序結果。它協助精簡用戶端探索功能；需要應用程式代理進行更廣泛推理或寫入時，請使用 `ask_app`。
 
@@ -455,7 +455,7 @@ export default createAgentChatPlugin({
 
 Core `db-schema` 與 `db-query` 不會自動公開為外部讀取。它們仍可透過一般的範圍 SQL 路徑供應用程式內代理使用，但廣泛的結構描述/SQL 存取過於強大，不能只從唯讀中繼資料推斷。若應用程式需要直接外部查詢，請提供具有存取檢查與限制的應用程式自有 GET action，或明確的資料表/欄位允許清單，並限制資料列、位元組、逾時與稽核。`db-exec` 與 `db-patch` 仍不屬於自動公開範圍。
 
-這是一種以名稱為依據的硬性排除，而不只是中繼資料的遺漏：通用的資料庫、seed、瀏覽器工作階段、擴充功能與 context-xray 工具永遠不會自動公開，即使未來的變更意外為其中某個工具標註了完整的已驗證讀取旗標組合也一樣 — 它們一律需要在 `connectorCatalog` 中明確宣告。
+系統依名稱強制排除工具。即使日後誤加所有已驗證讀取旗標，通用資料庫、種子資料、瀏覽器工作階段和 Context X-Ray 工具也不會自動公開。將名稱加入 `connectorCatalog` 也無法公開這些工具。
 
 提供 `resolveExecutionContext` 的應用程式會明確取代這套預設身分判定流程。其解析器必須在傳回主體之前，自行拒絕未經驗證的呼叫者、訪客、外部成員以及未連結的工作區。
 
@@ -468,7 +468,7 @@ Core `db-schema` 與 `db-query` 不會自動公開為外部讀取。它們仍可
 - **每個代幣** — 使用 `--full-catalog` 鑄造，在 JWT 中嵌入 `catalog_scope: "full"` 聲明。後續請求繞過該權杖的緊湊過濾器：
 
   ```bash
-  npx @agent-native/core@latest 連線 https://plan.agent-native.com --client codex --full-catalog
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **每個部署** — 設定 `AGENT_NATIVE_MCP_FULL_CATALOG=1`（伺服器行程環境）以向所有呼叫者提供完整的表面。將其用於需要完整表面而無需按權杖選取的單租戶託管執行個體。
@@ -547,7 +547,7 @@ CSP 和沙箱權限等安全中繼資料存在於資源中
 
 `embedApp()` 從操作的 `link` 目標開始，建立一個短期嵌入工作階段，並啟動該簽名的應用程式路由。 Claude web采用單框架移植路徑； ChatGPT 透過 `window.openai` 主機 API 獲得受控路由 iframe。所有路徑均呈現正常的 React 路由。直接水合路由透過主橋呼叫`ui/update-model-context`、`ui/message`、`ui/open-link`、`ui/request-display-mode`； ChatGPT 路徑透過 `agentNative.mcpHost.*` postMessage 中繼相同的請求。 `embedApp({ height })` 預設為 `560px`，並鉗位為 `320-900px`。
 
-有關完整橋接詳細資訊，請參閱 [MCP Apps](/docs/mcp-apps) - 移植與受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 規則、擴充功能 `srcDoc` 嵌入、高度限制以及完整的主橋用戶端 API。
+有關完整橋接詳細資訊，請參閱 [MCP Apps](/docs/mcp-apps) - 移植與受控框架、嵌入模式、`ui/*` 和 postMessage 表、`embedStartUrl`、CSP 規則、高度限制以及完整的主橋用戶端 API。
 
 ### 通用跨應用動詞 {#cross-app}
 
@@ -697,7 +697,7 @@ Resolves the browser session, writes a one-shot `navigate` application-state com
 </Endpoint>
 
 1. 透過 `getSession` 解析 **瀏覽器** 工作階段（驗證防護繞過確切路徑 `/_agent-native/open`）。
-2. 如果未經驗證，則在相同的 URL 處提供設定的登入 HTML \*\*；表單的成功處理常式重新載入 `window.location`，重新輸入經過驗證的路由 - 沒有 `?next=` 管道。
+2. 如果未經驗證，則**在相同的 URL 處**提供設定的登入 HTML；表單的成功處理常式重新載入 `window.location`，重新輸入經過驗證的路由 - 沒有 `?next=` 管道。
 3. 使用 `requestSource: "deep-link"` 寫入現有的一次性 `navigate` 應用程式狀態指令（有效負載 = 每個非保留查詢參數 + `view`），其範圍僅限於瀏覽器工作階段的電子郵件，並將 `compose` base64url 草稿解碼為 `compose-<id>` 金鑰。
 4. 302-重新導向到安全的同來源相對路徑（`to=`，或者每個範本的`resolveOpenPath`，或者`/<view>`），轉發`f_*`過濾器參數，以便在`navigate`指令耗盡之前開啟預先過濾的清單/儀表板。
 
@@ -742,7 +742,7 @@ npx @agent-native/core@latest mcp install --client claude-code|claude-code-cli|c
 它提供一個權杖（一個隨機的 `ACCESS_TOKEN` 到本機開發的工作區 `.env` 中，或者如果偵測到託管來源，則提供一個簽名的 JWT）並寫入一個冪等的 stdio 伺服器條目：
 
 - **claude-code / claude-code-cli** — `.mcp.json`（專案範圍，預設）或 `~/.claude.json` (`--scope user`) 中的 `mcpServers` 條目。
-- **cowork** — `~/.cowork/mcp.json` 中相同的 Claude 程式碼 JSON 形狀。
+- **cowork** — `~/.cowork/mcp.json` 中相同的 Claude Code JSON 形狀。
 - **codex** — `~/.codex/config.toml` 中的 `[mcp_servers.<name>]` 區塊。
 
 該條目執行 `npx @agent-native/core@latest mcp serve --app <id>`，預設情況下，它是正在執行的本機應用程式的 `/mcp` 的 **瘦 stdio 代理** - 因此，即時操作註冊表、HMR 和正確的深層連結仍然是單一事實來源。透過 `--standalone` 來在行程中建置註冊表。當 `npx @agent-native/core@latest mcp install` 偵測到託管來源（工作區 `.env` 中的非本機主機 `APP_URL` / `BETTER_AUTH_URL` / `AGENT_NATIVE_MCP_URL`）時，它會寫入指向 `<origin>/mcp` 的 `http` 用戶端條目，並使用 `Bearer` JWT 而不是 stdio 條目。

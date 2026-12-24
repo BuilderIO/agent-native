@@ -1,0 +1,317 @@
+[
+  {
+    "date": "2026-10-28T17:55:23Z",
+    "url": "https://news.ycombinator.com/item?id=50277997",
+    "sentiment": "positive",
+    "summary": "Found panning and zooming intuitive with a Mac trackpad.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2026-09-10T19:41:43Z",
+    "url": "https://news.ycombinator.com/item?id=49649193",
+    "sentiment": "negative",
+    "summary": "Did not renew after finding little benefit over a Lucid subscription the team already had.",
+    "topic": "cost"
+  },
+  {
+    "date": "2026-09-10T18:08:24Z",
+    "url": "https://news.ycombinator.com/item?id=49647975",
+    "sentiment": "mixed",
+    "summary": "Found it adequate at work but slightly preferred Lucidchart.",
+    "topic": "fit"
+  },
+  {
+    "date": "2026-09-10T14:40:11Z",
+    "url": "https://news.ycombinator.com/item?id=49644523",
+    "sentiment": "positive",
+    "summary": "Enjoyed using the board.",
+    "topic": "fit"
+  },
+  {
+    "date": "2026-09-10T14:26:39Z",
+    "url": "https://news.ycombinator.com/item?id=49644282",
+    "sentiment": "positive",
+    "summary": "Liked using one tool across teams for a wide range of work.",
+    "topic": "breadth"
+  },
+  {
+    "date": "2026-02-22T13:33:29Z",
+    "url": "https://news.ycombinator.com/item?id=47110882",
+    "sentiment": "positive",
+    "summary": "Used MCP to turn proposed solutions into diagrams for team discussion.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-01-20T00:45:41Z",
+    "url": "https://news.ycombinator.com/item?id=46686558",
+    "sentiment": "negative",
+    "summary": "Disliked the pricing model for planning and design.",
+    "topic": "pricing"
+  },
+  {
+    "date": "2025-08-27T20:21:26Z",
+    "url": "https://news.ycombinator.com/item?id=45044677",
+    "sentiment": "negative",
+    "summary": "Found the service overcomplicated for sharing visual references.",
+    "topic": "complexity"
+  },
+  {
+    "date": "2025-08-18T08:51:43Z",
+    "url": "https://news.ycombinator.com/item?id=44938605",
+    "sentiment": "mixed",
+    "summary": "Liked organizing projects visually but ran into constraints managing large canvases.",
+    "topic": "planning"
+  },
+  {
+    "date": "2025-07-01T22:15:11Z",
+    "url": "https://news.ycombinator.com/item?id=44438444",
+    "sentiment": "positive",
+    "summary": "Praised real-time collaboration and the desktop experience.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2025-07-01T13:32:16Z",
+    "url": "https://news.ycombinator.com/item?id=44433751",
+    "sentiment": "negative",
+    "summary": "Found other diagramming software more polished.",
+    "topic": "fit"
+  },
+  {
+    "date": "2025-06-01T13:39:54Z",
+    "url": "https://news.ycombinator.com/item?id=44150791",
+    "sentiment": "positive",
+    "summary": "Used zoom to jump between topics during presentations.",
+    "topic": "presentation"
+  },
+  {
+    "date": "2025-05-24T15:55:36Z",
+    "url": "https://news.ycombinator.com/item?id=44081891",
+    "sentiment": "mixed",
+    "summary": "Liked brainstorming but wanted documentation stored in the project repository.",
+    "topic": "documentation"
+  },
+  {
+    "date": "2025-05-15T22:15:06Z",
+    "url": "https://news.ycombinator.com/item?id=43999887",
+    "sentiment": "negative",
+    "summary": "Disliked navigating by zooming around a canvas.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2025-03-15T08:42:03Z",
+    "url": "https://news.ycombinator.com/item?id=43371030",
+    "sentiment": "positive",
+    "summary": "Liked the interface.",
+    "topic": "interface"
+  },
+  {
+    "date": "2025-01-30T13:37:47Z",
+    "url": "https://news.ycombinator.com/item?id=42877535",
+    "sentiment": "positive",
+    "summary": "Valued automatic text resizing when scaling a box.",
+    "topic": "formatting"
+  },
+  {
+    "date": "2025-01-09T01:42:13Z",
+    "url": "https://news.ycombinator.com/item?id=42640680",
+    "sentiment": "positive",
+    "summary": "Stayed with hosted boards to share work with customers.",
+    "topic": "sharing"
+  },
+  {
+    "date": "2024-09-25T20:19:48Z",
+    "url": "https://news.ycombinator.com/item?id=41651431",
+    "sentiment": "positive",
+    "summary": "Found visual organization reduced the mental effort of tracking work.",
+    "topic": "planning"
+  },
+  {
+    "date": "2024-09-20T19:06:37Z",
+    "url": "https://news.ycombinator.com/item?id=41604730",
+    "sentiment": "negative",
+    "summary": "Found team retrospectives inconvenient.",
+    "topic": "meetings"
+  },
+  {
+    "date": "2024-08-01T21:30:39Z",
+    "url": "https://news.ycombinator.com/item?id=41133845",
+    "sentiment": "negative",
+    "summary": "Struggled on unreliable train connections.",
+    "topic": "connectivity"
+  },
+  {
+    "date": "2024-05-10T02:23:22Z",
+    "url": "https://news.ycombinator.com/item?id=40314931",
+    "sentiment": "mixed",
+    "summary": "Needed keyboard shortcuts to avoid constant tool switching.",
+    "topic": "shortcuts"
+  },
+  {
+    "date": "2024-04-16T15:46:16Z",
+    "url": "https://news.ycombinator.com/item?id=40053536",
+    "sentiment": "negative",
+    "summary": "Found the board slow and awkward to use.",
+    "topic": "speed"
+  },
+  {
+    "date": "2024-03-20T20:57:52Z",
+    "url": "https://news.ycombinator.com/item?id=39771946",
+    "sentiment": "positive",
+    "summary": "Liked having kanban boards, tables and an icon library together.",
+    "topic": "breadth"
+  },
+  {
+    "date": "2023-10-27T10:32:36Z",
+    "url": "https://news.ycombinator.com/item?id=38036808",
+    "sentiment": "mixed",
+    "summary": "Liked sticky notes for early ideas but limited how much detail went on the board.",
+    "topic": "planning"
+  },
+  {
+    "date": "2023-09-29T13:57:12Z",
+    "url": "https://news.ycombinator.com/item?id=37704314",
+    "sentiment": "positive",
+    "summary": "Enjoyed the switch from Jamboard.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2023-09-28T19:34:21Z",
+    "url": "https://news.ycombinator.com/item?id=37694606",
+    "sentiment": "positive",
+    "summary": "Their product managers relied on Miro for many tasks.",
+    "topic": "planning"
+  },
+  {
+    "date": "2023-08-23T07:54:30Z",
+    "url": "https://news.ycombinator.com/item?id=37233034",
+    "sentiment": "positive",
+    "summary": "Used it to draw architecture diagrams together without teaching a notation.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2023-07-27T17:48:30Z",
+    "url": "https://news.ycombinator.com/item?id=36897462",
+    "sentiment": "positive",
+    "summary": "Found remote meetings led to more actionable outcomes with shared whiteboards.",
+    "topic": "meetings"
+  },
+  {
+    "date": "2023-02-12T10:01:16Z",
+    "url": "https://news.ycombinator.com/item?id=34761577",
+    "sentiment": "negative",
+    "summary": "Struggled to locate what colleagues had drawn.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2023-02-05T21:01:10Z",
+    "url": "https://news.ycombinator.com/item?id=34669328",
+    "sentiment": "mixed",
+    "summary": "Found it close to a whiteboard but slower for flow and sequence diagrams.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2023-01-26T22:14:37Z",
+    "url": "https://news.ycombinator.com/item?id=34539641",
+    "sentiment": "negative",
+    "summary": "Avoided manual layout and formatting when creating flowcharts.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2022-11-18T09:57:00Z",
+    "url": "https://news.ycombinator.com/item?id=33652578",
+    "sentiment": "negative",
+    "summary": "Found the process too manual.",
+    "topic": "planning"
+  },
+  {
+    "date": "2022-10-27T04:27:52Z",
+    "url": "https://news.ycombinator.com/item?id=33353099",
+    "sentiment": "mixed",
+    "summary": "Took notes alongside embedded videos but struggled to link notes to timestamps.",
+    "topic": "media"
+  },
+  {
+    "date": "2022-06-15T02:02:44Z",
+    "url": "https://news.ycombinator.com/item?id=31748314",
+    "sentiment": "positive",
+    "summary": "Liked arranging team ideas on sticky notes together.",
+    "topic": "planning"
+  },
+  {
+    "date": "2022-06-07T09:20:00Z",
+    "url": "https://news.ycombinator.com/item?id=31651727",
+    "sentiment": "positive",
+    "summary": "Used sticky notes to think through ideas visually.",
+    "topic": "planning"
+  },
+  {
+    "date": "2022-05-10T18:05:45Z",
+    "url": "https://news.ycombinator.com/item?id=31330312",
+    "sentiment": "mixed",
+    "summary": "Liked collecting information but found it harder to synthesize on the board.",
+    "topic": "planning"
+  },
+  {
+    "date": "2022-05-10T08:45:52Z",
+    "url": "https://news.ycombinator.com/item?id=31324896",
+    "sentiment": "positive",
+    "summary": "Was very happy using it as the team whiteboard.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2022-05-06T15:05:56Z",
+    "url": "https://news.ycombinator.com/item?id=31286034",
+    "sentiment": "mixed",
+    "summary": "Enjoyed whiteboarding sessions but found boards went unused afterward.",
+    "topic": "followup"
+  },
+  {
+    "date": "2022-05-03T19:05:27Z",
+    "url": "https://news.ycombinator.com/item?id=31252192",
+    "sentiment": "positive",
+    "summary": "Found it easier for everyone to contribute than with one physical board.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2022-05-03T17:34:53Z",
+    "url": "https://news.ycombinator.com/item?id=31251073",
+    "sentiment": "mixed",
+    "summary": "Valued the tool but missed brainstorming in person.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2022-02-11T15:19:52Z",
+    "url": "https://news.ycombinator.com/item?id=30302417",
+    "sentiment": "mixed",
+    "summary": "Found the team workflow useful after learning it but missed physical whiteboarding for some tasks.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2022-01-09T20:37:25Z",
+    "url": "https://news.ycombinator.com/item?id=29867084",
+    "sentiment": "positive",
+    "summary": "Liked using the board for mind maps and whiteboarding.",
+    "topic": "planning"
+  },
+  {
+    "date": "2021-11-02T18:31:40Z",
+    "url": "https://news.ycombinator.com/item?id=29085481",
+    "sentiment": "positive",
+    "summary": "Found live cursors adequate for remote workshops.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2021-08-26T03:18:55Z",
+    "url": "https://news.ycombinator.com/item?id=28310226",
+    "sentiment": "positive",
+    "summary": "Used individual laptops even in meetings so everyone could control the board.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2021-07-14T11:37:06Z",
+    "url": "https://news.ycombinator.com/item?id=27831956",
+    "sentiment": "mixed",
+    "summary": "Could see changes since the last visit but preferred pull requests for approval.",
+    "topic": "versioning"
+  }
+]

@@ -1,0 +1,209 @@
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const claudeCodeAlternatives: AlternativesGuide = {
+  slug: "claude-code",
+  lead: "Claude Code and OpenCode can both edit your project and run its tests. If you switch to **OpenCode** for its free models, can you keep your project instructions and still run jobs overnight?",
+  overview:
+    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. You can see what changed without leaving the conversation in either one.",
+  original: {
+    intro:
+      "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
+    slides: [
+      {
+        src: "/store-preview/guides/claude-code/claude-code-editor.webp",
+        alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
+        caption:
+          "Claude Code writes a test for the currency function open in VS Code.",
+        source: "https://code.claude.com/docs/en/vs-code",
+        width: 2440,
+        height: 1236,
+      },
+      {
+        src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
+        alt: "Claude Code in a terminal with one session needing input, one working and two completed",
+        caption:
+          "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
+        source: "https://code.claude.com/docs/en/agent-view",
+        width: 1872,
+        height: 680,
+      },
+    ],
+    review: {
+      intro:
+        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions at the top, above work in progress and finished jobs.",
+      good: [
+        "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
+        "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
+        "**You can review code inside your editor.** Anthropic’s VS Code example shows the conversation, the original function and the new test together.",
+      ],
+      bad: [
+        "**Chat and coding share an allowance.** Anthropic says using Claude on the web can leave you with less of your plan for Claude Code.",
+        "**Instructions can get overlooked.** One developer says Claude Code started missing rules as the conversation filled up. Put limits on commands in your permissions too.",
+        "**Undo can miss a change.** Anthropic says its checkpoints skip files changed only by shell commands and most edits by helper agents. Commit first if you’ll need a way back.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I use Claude Code for code review, and honestly it catches more than human reviewers have in my experience.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50130765",
+        },
+        {
+          kind: "good",
+          text: "Claude Code's memory is how the tool adapts to my own quirks, habits, flaws, terminology, and tracks minor but important details that otherwise I would be too lazy to focus on.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50787342",
+        },
+        {
+          kind: "bad",
+          text: "A bug in the Claude Code UI where it would show the wrong Fast Mode state cost me $150.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50793941",
+        },
+        {
+          kind: "bad",
+          text: "I'm often doing this with /fork and /rewind in Claude Code but the usability is terrible.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50976029",
+        },
+      ],
+      link: ["Visit Claude Code", "https://claude.com/product/claude-code"],
+      questions: [
+        {
+          q: "Can Claude Code ask before it edits a file?",
+          a: "Yes. Anthropic says to press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests.",
+          sources: [
+            [
+              "Claude Code’s permission modes",
+              "https://code.claude.com/docs/en/permission-modes",
+            ],
+          ],
+        },
+        {
+          q: "Why are you being charged when you already pay for a plan?",
+          a: "Check how Claude Code signed in. Anthropic says a saved API key can put usage on a separate bill. Also check whether you’ve turned on paid usage credits for work beyond your plan’s limit.",
+          sources: [
+            [
+              "Claude Code with a paid plan",
+              "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan",
+            ],
+            [
+              "Claude’s usage limits",
+              "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+            ],
+          ],
+        },
+        {
+          q: "Do you have to stop when you reach a limit?",
+          a: "You can wait for your allowance to reset. Anthropic also lets you buy extra usage or move to a larger plan.",
+          sources: [
+            [
+              "Claude’s usage limits",
+              "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+            ],
+          ],
+        },
+      ],
+    },
+  },
+  apps: {
+    opencode: {
+      intro:
+        "OpenCode is a free, open-source coding agent that works with more than 200 model providers, according to its maker.",
+      slides: [
+        {
+          src: "/store-preview/guides/claude-code/opencode-session.webp",
+          alt: "OpenCode in a terminal with added lines in green, a removed line in red and passing tests below",
+          caption:
+            "OpenCode shows the new discount calculation in green and the old one in red. The test results sit just below.",
+          source:
+            "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+        },
+        {
+          src: "/store-preview/guides/claude-code/opencode-desktop.webp",
+          alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
+          caption:
+            "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
+          source:
+            "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+          width: 1540,
+          height: 950,
+        },
+      ],
+      review: {
+        intro:
+          "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
+        good: [
+          "**You can start for free.** OpenCode offers free models. One developer says they’ve built working products with those and an occasional paid subscription.",
+          "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
+          "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
+        ],
+        bad: [
+          "**A local model can struggle.** One developer says their model stopped in the middle of jobs. Check the changes and run your tests before you move on.",
+          "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project.",
+          "**Overnight jobs need a computer that stays on.** OpenCode’s documentation and code show how to run its server on another machine. You have to look after that machine yourself.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I use opencode with local Qwen 3.6 or GLM 4.7 models, running in llama.cpp, and am very happy with it for a lot of coding and code analysis work.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=48223128",
+          },
+          {
+            kind: "good",
+            text: "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic. And get complete/working products out of them.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50016853",
+          },
+          {
+            kind: "bad",
+            text: "I used to use OpenCode for my API usage, but there are too many issues which have gone unfixed and too many weird issues that I became tired of working around, so I switched to Oh my Pi.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50375312",
+          },
+          {
+            kind: "bad",
+            text: "Last time I tried OpenCode was on a tiny VPS which stopped responding when OpenCode tried to eat over 2GB of RAM in launch.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50098853",
+          },
+        ],
+        questions: [
+          {
+            q: "Can you use your ChatGPT plan in OpenCode?",
+            a: "OpenCode lists ChatGPT Plus and Pro as sign-in options. You can use the models your plan includes without setting up separate API billing.",
+            sources: [
+              ["OpenCode’s providers", "https://opencode.ai/docs/providers/"],
+            ],
+          },
+          {
+            q: "Can you make OpenCode ask before it edits files?",
+            a: "Yes. OpenCode’s guide says you can require approval for edits and commands separately. Check the order of your rules because the last match wins.",
+            sources: [
+              [
+                "OpenCode’s permissions",
+                "https://opencode.ai/docs/permissions/",
+              ],
+            ],
+          },
+          {
+            q: "Can OpenCode run a scheduled job while my laptop is closed?",
+            a: "Yes. OpenCode’s documentation and code show how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it.",
+            sources: [
+              [
+                "OpenCode’s standalone server",
+                "https://opencode.ai/docs/cli/web/",
+              ],
+              [
+                "How OpenCode schedules jobs",
+                "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/automation.ts#L881-L923",
+              ],
+            ],
+          },
+        ],
+      },
+    },
+  },
+};

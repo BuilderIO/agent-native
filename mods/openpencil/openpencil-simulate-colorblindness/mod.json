@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-simulate-colorblindness",
+  "app": "openpencil",
+  "title": "Simulate colorblindness",
+  "description": "See which red and green chart lines become indistinguishable without changing a single fill.",
+  "summary": "See which red and green chart lines become indistinguishable without changing a single fill.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose View > Color vision and select Protanopia, Deuteranopia, Tritanopia or Achromatopsia. Choose Normal to restore the original view."
+  }
+}

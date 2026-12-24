@@ -141,7 +141,7 @@ await upsertWorkspaceConnectionGrant({
         {
           name: "provider",
           type: "string",
-          note: "稳定的提供商 ID，e.g。松弛",
+          note: "稳定的提供商 ID，例如 slack",
         },
         {
           name: "label",
@@ -194,7 +194,7 @@ await upsertWorkspaceConnectionGrant({
         {
           name: "appId",
           type: "string",
-          note: "e.g。大脑、分析",
+          note: "例如 brain、analytics",
         },
       ],
     },
@@ -404,10 +404,10 @@ const brainCatalog = await listWorkspaceConnectionProviderCatalogForApp({
 
 使用共享提供者凭据的应用程序应公开只读准备操作和一个小的设置表面，覆盖：
 
-- **提供商目录：**提供商 ID、标签、功能、推荐的模板用途以及来自 `@agent-native/core/connections` 的所需凭证密钥名称。
-- **工作区摘要：**来自 `@agent-native/core/workspace-connections` 的连接计数、活动/授权计数、授权状态、凭证引用名称和非秘密帐户标签。
+- **提供商目录**：提供商 ID、标签、功能、推荐的模板用途以及来自 `@agent-native/core/connections` 的所需凭证密钥名称。
+- **工作区摘要**：来自 `@agent-native/core/workspace-connections` 的连接计数、活动/授权计数、授权状态、凭证引用名称和非秘密帐户标签。
 - **提供商准备情况：** `ready`、`needs_credentials`、`needs_attention`、`checking`、`disabled` 或 `not_configured`（通过 `summarizeWorkspaceConnectionProviderReadiness()`）。
-- **源状态：**应用程序本地配置的源、光标、同步状态和下一步操作。
+- **源状态**：应用程序本地配置的源、光标、同步状态和下一步操作。
 
 Brain's Sources 页面是参考实现。它在 Brain 源记录旁边显示可重用的工作区连接提供程序，将授权状态标记为 `connected`、`granted`、`needs_grant` 或 `not_connected`，并将提供程序的运行状况显示为就绪、缺少密钥、需要授权、需要修复或仅元数据。
 
@@ -415,7 +415,7 @@ Brain's Sources 页面是参考实现。它在 Brain 源记录旁边显示可重
 
 当新的提供程序应跨多个模板工作时：
 
-1. **提供者元数据：**在 `@agent-native/core/connections` 中添加或重用提供者。这是稳定 ID、显示标签、功能列表、推荐模板用途和凭证密钥名称。
+1. **提供者元数据**：在 `@agent-native/core/connections` 中添加或重用提供者。这是稳定 ID、显示标签、功能列表、推荐模板用途和凭证密钥名称。
 2. **工作区连接：** Dispatch 或其他工作区设置界面通过 `@agent-native/core/workspace-connections` 存储连接帐户的安全元数据、状态、范围、`credentialRefs` 和应用程序授权。
 3. **应用程序本地源：** Brain、Analytics、Mail 或其他应用程序仅存储其拥有的特定于应用程序的选择，例如 Slack 通道、GitHub 存储库、HubSpot 对象过滤器、同步游标或轮询节奏。
 

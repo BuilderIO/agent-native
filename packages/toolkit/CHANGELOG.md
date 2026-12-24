@@ -1,5 +1,121 @@
 # @agent-native/toolkit
 
+## 0.246.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ac0df7a: The chat Revert confirmation can list the changed, added and removed items with who last edited them.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.2
+  - @agent-native/design-system@0.246.2
+
+## 0.246.1
+
+### Patch Changes
+
+- d5e4778: Draw the arrow beside Approve with the same button as Approve, so the two match in apps that use their own button.
+- 40a807f: Teach the agent how to handle a message that is only an attachment, in both the full and compact prompts. It reads the whole file first, follows it when it is a task addressed to the agent, and otherwise summarizes it and offers next steps. Typed text alongside a file still wins, and empty, unreadable, or truncated files are reported rather than guessed. A long paste into `PromptComposer` stays part of the typed request, while an uploaded file is always sent as a file, even when its name looks like a paste. `isPastedTextFile` from the toolkit composer tells hosts which one they have.
+- 8eac0d9: Improve readability of verification instructions and email addresses in hosted sign-in screens.
+- 0b3c0fb: Align composer notice dismiss controls and link AI readiness notices to Model settings.
+- c6857c3: Guide composer requests to available integrations, including matches from provider document hostnames without inspecting URL contents.
+- 74b77af: Keep Copy link available while sharing settings load and clear the copied confirmation when switching resources.
+- 6ff379e: Allow editors that control chat panel visibility to show their own collapse shortcut in the chat menu.
+- 6126809: Start Builder agent runs as the connected credential's owner instead of naming the signed-in user, so organization members can create apps and request code changes over the workspace's shared Builder connection; the requester is recorded in the run's `context.requestedBy`. Dispatch reports a Builder 4xx with Builder's own reason (never ids or internal errors) instead of calling it temporary, and suggested app ids are a few words cut at word boundaries, never a reserved route.
+- 6ee471b: Show the loading spinner on the pending hosted sign-in button instead of leaving it blank.
+- 7a6ef67: Explain when a run stops after losing its execution lease and warn that unsaved output may be missing.
+- e94a459: When AI setup was last confirmed missing and a later readiness check gets no answer, keep the setup card on screen instead of dropping it. `useAgentEngineConfigured` returns an optional `setupHint` for this, while `state` and `missing` keep reporting the unreadable status. `BuilderSetupCard` can show the localized “Couldn't confirm AI is ready.” message with Retry, and `retryRepeatable` keeps Retry usable after each failed attempt. `PromptComposer` accepts an optional `hideProviderStatusNotice` for hosts that already show this message; it only hides the composer's own unavailable notice. When the server refuses a send because setup is missing, `rememberAgentEngineSetupRefusal` shares that with every setup card for the same status source, for the session the message was sent in.
+- Release all public npm packages with a patch version bump.
+- 4311b23: Prevent malformed legacy dashboard column settings from crashing table rendering and normalize columns consistently during verification.
+- 95557dd: Point people who need to connect a provider to Settings > Agent > Model.
+- acb3615: Tell the editor host about text a saved-snapshot adoption applies, so a later save cannot write the older text back.
+- 94e4a0a: File uploads that need the Builder connection reconnected now say to reconnect Builder instead of "storage isn't responding, try again".
+- f0c8f2e: Keep the full add-people placeholder visible in the share panel on desktop and narrow screens by letting the Share button wrap to its own row.
+- 604a90f: Preserve repeated whitespace in multiline approval prompts so people can inspect exact proposed content before approving.
+- c635ec1: Keep `AppSidebar` router links from double-prefixing a mounted app's base path: a `brandHref` or item link built with `appPath(...)` (for example `/team-pulse/home`) now navigates to `/team-pulse/home` instead of `/team-pulse/team-pulse/home`.
+- 0b65797: After an interrupted `update-dashboard` run, the continuation note recommends ID-based `mutate-dashboard` edits for adding panels. Calls interrupted by the run time limit no longer count toward the repeated-failure stop. During internal continuation or recovery, the agent can repeat an interrupted read and holds back an interrupted write until its outcome is confirmed. A fresh user turn can receive guidance about the previous turn without inheriting that runtime hold.
+
+  Every `update-dashboard` call using JSON-pointer `ops` now requires `expectedUpdatedAt`, including calls from the app UI, embedded panels, and the CLI. A missing or stale revision leaves the dashboard unchanged. Full-config saves and `panelOrder` keep their existing behavior.
+
+  Tool and extension bridge requests cannot claim the signed-in browser's UI authority.
+
+- 64b4388: Restore tool-linked reasoning headings in completed chat turns.
+- 3fda38c: Add a `historyLimits` prop to the Toolkit chat and agent sidebar so hosts can tune how much earlier tool work the built-in runtime carries into follow-up messages.
+- Updated dependencies [7a6ef67]
+- Updated dependencies
+- Updated dependencies [a4a143b]
+- Updated dependencies [ad18825]
+  - @agent-native/agentkit@0.246.1
+  - @agent-native/design-system@0.246.1
+
+## 0.246.0
+
+### Patch Changes
+
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- e8ad119: Chat now explains when saved connections cannot be read instead of showing a generic internal server error.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7940973: Reconnect on a connected OAuth integration with an HTTP 401 now starts the authorization flow.
+- Release all public npm packages with a patch version bump.
+- e55c7e2: Keep dictated text from duplicating when the composer is edited during recording.
+- 46ccf5e: Preserve stale chat threads explicitly requested by the route while cleaning up implicitly restored stale tabs.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2f3314a: Show which file the composer rejected for an unsupported type in both the context menu and the paperclip picker.
+- Updated dependencies [8ad294b]
+- Updated dependencies
+  - @agent-native/agentkit@0.245.5
+  - @agent-native/design-system@0.245.5
+
+## 0.245.4
+
+### Patch Changes
+
+- 68571b1: Review resources can reject a comment or edit when an image fails validation. Readers can see Builder CDN images without configuring uploads. Public comments hide original filenames when they hide the author's identity. Apps can use `sanitizeReviewCommentMetadata` for comment lists and `normalizeReviewImageAttachment` to compare retries with stored images.
+
+  The toolkit exports `ReviewCommentAttachmentStrip` so players can display the same image links as a review comment.
+
+  `ReviewReactionBar` can show counts starting at one and accepts custom styles for its buttons.
+
+- b6f0277: A comment's text stays in place when the comment draws again, so words selected in it stay selected. `InlineMarkdown` no longer rebuilds its paragraphs, links, code and lists on every render.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.4
+  - @agent-native/design-system@0.245.4
+
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/design-system@0.245.2
+
 ## 0.245.1
 
 ### Patch Changes
@@ -2011,173 +2127,5 @@
 - 3ecc476: Preserve Alt/Option modifier metadata through design scrub gestures for mirrored padding edits.
 - Release all public npm packages with a patch version bump.
 - 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
-
-## 0.20.4
-
-### Patch Changes
-
-- 5ede9f7: Keep editor recovery bases stable and combine non-overlapping concurrent edits before asking the user to recover a draft.
-  Keep optional Node SQLite cache code from breaking Cloudflare Pages bundles.
-- Release all public npm packages with a patch version bump.
-- ffafd84: Keep tall dialog content inside the viewport with internal vertical scrolling.
-- 424d0cd: Add `sortFontFamilyOptions` to alphabetize font family picker options (keeping "Inherit" pinned first), and use it in the Design and Slides typography font pickers.
-
-## 0.20.3
-
-### Patch Changes
-
-- 901376b: Keep composer controls balanced, keep popovers within the viewport, and prevent first-run prompts from racing model authentication.
-- b35949b: Distinguish acknowledged editor saves from external revisions during concurrent document reconciliation.
-- 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
-- Release all public npm packages with a patch version bump.
-
-## 0.20.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-
-## 0.20.1
-
-### Patch Changes
-
-- 9f08f5d: Fix "Connect Builder.io" doing nothing when it is clicked before the first Builder status read lands. `BuilderConnectPopover` rendered an ordinary enabled-looking trigger for the whole duration of that read, then discarded any click that arrived during it — on a cold serverless instance that window is seconds long, which is exactly when a brand-new signup reaches the Connect AI step. The trigger now holds the intent, marks itself `aria-busy`, and opens the provisioning consent choice as soon as the capability resolves. It never replays the intent into `flow.start()`, because that reaches `window.open` and browsers only permit it inside the click that asked for it; when the resolved capability has no consent choice to show, the intent is released and the now-resolved trigger answers the next click synchronously.
-
-  `useBuilderConnectFlow` also exposes `statusReadSettledCount`, which increments whenever a status read settles regardless of outcome. `statusResolved` alone cannot bound a caller waiting on a read: a second failure leaves it `false` with no observable change, so a queued click keyed on it would wait forever. `retry()` now returns whether a read actually started, so a caller cannot wait on a disabled flow that will never read. The composer runtime adapter contract (`ComposerBuilderConnectFlow`) declares `retry` alongside it, so a non-core runtime can supply it and get the same behavior in `TiptapComposer`.
-
-- cd40555: Give the sidebar chat rail's "more chats" control a disclosure chevron that
-  flips with its state instead of the `IconDots` glyph the chat rows above it
-  already use for their overflow menus. Hosts are free to pass the same label for
-  both disclosure states — Brain, Assets, Factory, Plan, and Dispatch all pass a
-  plain "Chats" — so the glyph was the only part of the control that could report
-  state, and it never moved. Pressing it did expand the rail, but the button
-  looked like a menu trigger that had silently failed.
-- 1f43d89: Let apps opt into persistent sidebar scroll controls and edge cues.
-- 25dc407: Unmount dismissed tooltips immediately so an exiting tooltip cannot consume Escape before the overlay beneath it handles the key.
-- e32e1d5: Show on filter and sort triggers when the list they control is narrowed, via the new `FilterTriggerIndicator` primitive.
-- Release all public npm packages with a patch version bump.
-- 657bba1: Reserve a minimum gap between a menu item's label and its shortcut hint in `ContextMenuShortcut`, `DropdownMenuShortcut`, and `MenubarShortcut`. Previously the shortcut relied solely on an auto margin to push itself to the right edge, which collapses to zero when the menu's width is sized to fit its own widest row (e.g. "Send backward ⌘↓" in the Slides layer-order context menu), crowding the label and shortcut together.
-- 25dc407: Improve visual numeric fields with parentheses, powers, opt-in per-target mixed-value math, and Option-drag scrubbing. Keep shared fields focused after Enter by default, with opt-in canvas focus return for Design inspector fields. Add optional text-value commits for unit-aware fields and an opt-in searchable font-family picker.
-- 6ba23d3: Show a tooltip on every icon in the collapsed app sidebar rail. Sidebar link components now forward refs and unknown props, so the tooltip triggers around nav links, nav groups, and the brand mark actually attach, and the compact org switcher uses the shared tooltip instead of a native `title`.
-
-## 0.20.0
-
-### Minor Changes
-
-- 210c7d0: Introduce AgentKit as one public package with subpath exports for the protocol,
-  headless client, HTTP transport, transport conformance, and React runtime
-  (`@agent-native/agentkit`, `/protocol`, `/http`, `/conformance`, `/react`, and
-  `/react/*`), where the root and `/http` entries stay React-free; a
-  versioned, provider-neutral protocol; validated messages, runs, capabilities,
-  approvals, activities, smart objects, uploads, actions, participants, tasks,
-  custom content, and durable thread snapshots; and typed compatibility,
-  cancellation, and error semantics. Add the headless client, resumable HTTP and
-  SSE adapters, executable transport conformance, and composable React provider,
-  hooks, slots, registries, semantic UI, safe streamed Markdown, run recovery,
-  host-aware copy confirmation, capability-gated feedback and forking with
-  visible mutation state, and durable queued-message promotion.
-  Add typed, replay-safe contextual connection requests with host-controlled
-  setup, retry, decline, and resumable-run handling.
-  Choice prompts now offer a focused custom response by default, preserve that
-  answer separately from predefined option ids across transports, and let hosts
-  disable the affordance for deliberately constrained workflows.
-  Completed activity groups now collapse to a duration-aware “Worked for…” row
-  while preserving their expandable action history.
-  Execution segments now settle at the first visible assistant output rather than
-  the terminal run event, so response streaming time is not counted as working
-  time and hidden reasoning does not prematurely end the work phase.
-  Active execution segments now expose a duration-aware “Working for…” spine and
-  cluster consecutive equivalent default tool activity without discarding trace
-  detail or overriding host renderers.
-  The entire chat frame now owns transcript scrolling while the inner transcript
-  retains its constrained reading measure, so wheel input works from either gutter.
-  Activity traces now share a protocol-level semantic taxonomy, render distinct
-  icons for searches, reads, edits, commands, checks, MCP calls, connections,
-  navigation, delegation, and approvals, and give the run-level work spine its own
-  identity instead of presenting every operation as a generic tool.
-  Run startup now becomes active before the first streamed event arrives, keeping
-  rapid follow-ups in the durable queue instead of launching overlapping runs.
-  Transcript following ignores queue-only state churn, follows queue-driven
-  viewport resizing, distinguishes programmatic scrolls from deliberate history
-  navigation, and avoids redundant scroll writes during sustained streamed
-  output.
-  Chat shells can now preserve accepted AgentKit runs across thread navigation,
-  observe typed per-thread lifecycle state in surrounding chrome, show background
-  activity in rails, and surface a newly submitted conversation before durable
-  history catches up.
-  Host chrome now distinguishes active execution from the pre-response working
-  phase, so progress indicators settle when visible assistant output begins while
-  queueing and cancellation remain active through the terminal event.
-  Core and AgentKit now share one animation-frame-paced streaming primitive with
-  adaptive backlog draining, incremental grapheme segmentation, reduced-motion
-  support, background-tab catch-up, and stable memoized Markdown blocks, avoiding
-  chunk dumps and whole-response reparsing during long answers.
-- 210c7d0: Add shared composer and clipboard primitives for a composable PromptBar, agent-authored next
-  actions, a recessed message queue, contextual tool and slash discovery, voice
-  controls, compact assistant actions, stable focus, accessible multiline input,
-  and semantic elevation that remains correct across light and dark surfaces.
-
-### Patch Changes
-
-- 743039f: Clear a submitted prompt composer's persisted localStorage draft even when the host closes or unmounts the composer before the submit promise resolves, so an abandoned draft no longer resurfaces on the next mount. Also guard against a late-resolving submit from an unmounted composer clearing a newer draft that a fresh instance persisted under the same scope in the meantime.
-- bd3e96e: Show a connection label instead of an unavailable model in the composer.
-- b83d472: Clarify the difference between live voice chat and message dictation.
-- 875f793: Fix three reported Content defects at their shared boundaries.
-
-  `findConnectedMcpServersForProvider()` (new, from `@agent-native/core/mcp-client`)
-  resolves the remote MCP servers a user or org has saved for one catalog
-  provider, so an app-level status action can stop answering "not connected" for a
-  provider that Settings shows connected. Any app that keeps its own provider
-  credential registry alongside the MCP catalog had the same latent conflation.
-  The provider host table moved to `@agent-native/core/shared/mcp-provider-hosts`
-  so a server path can match provider URLs without importing the inlined logo data
-  from the client catalog.
-
-  `TaskListPasteNormalization` (new, from `@agent-native/toolkit/editor`) rewrites
-  foreign checkbox-list HTML into the canonical `data-type="taskList"` shape
-  before the schema parses it, so pasting a checklist from Notion or GitHub keeps
-  its checkboxes instead of degrading to plain bullets. It is registered
-  automatically whenever the shared editor factory's `tasks` feature is on.
-
-  The shared block drag handle no longer opens its menu in the top-left corner of
-  the window. `getBoundingClientRect()` answers an all-zero rect rather than null
-  for a hidden, detached, or unlaid-out element, so the previous null-check never
-  fired for the case that actually happens and the zero rect clamped the menu to
-  the viewport padding. The menu now walks grip, block, and editor candidates and
-  declines to open when none of them is laid out.
-
-- 97564cd: Add reusable AppSidebar in toolkit and core, support top-left configurable alpha badges, and update app layouts to match the new sidebar design.
-- 64e6346: Keep collaborative editors from briefly reverting edits received from another editor while SQL catches up, or indefinitely postponing accepted external content during presence updates.
-
-  Advance the edit baseline when peer-delivered content already matches an accepted snapshot, preventing false conflicts on subsequent edits.
-
-  Preserve subsequent local edits when an accepted replacement arrives through live sync before its saved revision, without treating identical shared changes as conflicts.
-
-  Receive collab-backed canonical revisions through fresh Yjs sync receipts instead of inserting the same accepted text again from SQL. Preserve local edits and the confirmed merge base across delayed or failed delivery.
-
-- 64e6346: Keep local rich-text changes from being rolled back while a controlled editor toolbar returns focus to the document.
-- a30a54d: Undo and redo hotkeys now work right after committing a value in a numeric scrub field, which keeps focus after Enter.
-- 587297c: Use GPT-Live as the default realtime voice transport with delegated app tools.
-- Release all public npm packages with a patch version bump.
-- 7a9238c: Support `.eml` chat attachments and present upload errors in a compact, dismissible banner.
-- ccad889: Add an `unstyled` mode to `SharedRichEditor` so hosts can edit text in place without the shared prose typography or wrapper box.
-
-## 0.19.7
-
-### Patch Changes
-
-- 35eb1e6: Align dropdown submenu trigger icon spacing with menu items (`gap-2`).
-- 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
-- Release all public npm packages with a patch version bump.
-
-## 0.19.6
-
-### Patch Changes
-
-- e8b291e: Use the shared mouse-reactive wave animation as the branded auth background across all templates.
-- 4915b82: Style Tiptap collaboration carets and labels so remote presence indicators stay compact and non-disruptive.
-- Release all public npm packages with a patch version bump.
-- 3bde94f: Reduce avatar border and presence-ring weight across shared app surfaces.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

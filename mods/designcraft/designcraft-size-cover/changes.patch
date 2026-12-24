@@ -1,0 +1,207 @@
+diff --git a/crates/ui-egui/src/cover.rs b/crates/ui-egui/src/cover.rs
+new file mode 100644
+index 0000000..d6ba18c
+--- /dev/null
++++ b/crates/ui-egui/src/cover.rs
+@@ -0,0 +1,114 @@
++use crate::{DesignApp, dialogs::Dialog, theme::Tokens};
++use egui::{RichText, Ui, vec2};
++
++fn cover(pages: impl Iterator<Item = (f64, f64)>, thickness: f64, bleed: f64) -> Result<[f64; 5], &'static str> {
++    let mut pages = pages.peekable();
++    let &(w, h) = pages.peek().ok_or("Open a document with interior pages.")?;
++    let mut count = 0usize;
++    for (width, height) in pages {
++        if !width.is_finite() || !height.is_finite() || width <= 0. || height <= 0. {
++            return Err("Check the page dimensions.");
++        }
++        if (width - w).abs() > 0.01 || (height - h).abs() > 0.01 {
++            return Err("Use a single trim size for the book interior.");
++        }
++        count += 1;
++    }
++    let spine = count.div_ceil(2) as f64 * thickness;
++    let fold = bleed + w * 25.4 / 72.;
++    Ok([fold * 2. + spine, h * 25.4 / 72. + 2. * bleed, spine, fold, fold + spine])
++}
++
++pub(crate) fn show(app: &DesignApp, ui: &mut Ui, d: &mut Dialog) {
++    let Some(st) = app.session.active() else {
++        ui.label("Open the book interior to size its cover.");
++        return;
++    };
++    let pages = st
++        .doc
++        .spreads
++        .iter()
++        .flat_map(|s| s.pages.iter())
++        .map(|p| (p.width, p.height));
++    let count = pages.clone().count();
++    let t = Tokens::get(ui.ctx());
++    ui.set_width(ui.available_width().min(370.));
++    ui.label(format!(
++        "Perfect binding  ·  {count} interior pages  ·  {} leaves",
++        count.div_ceil(2)
++    ));
++    ui.add_space(8.);
++    let mut caliper = d.fields.get("caliper").and_then(|v| v.as_f64()).unwrap_or(0.10);
++    let mut bleed = d.fields.get("bleed").and_then(|v| v.as_f64()).unwrap_or(3.);
++    egui::Grid::new("cover stock").spacing([20., 8.]).show(ui, |ui| {
++        let name = ui.label("Paper thickness per leaf");
++        ui.add(
++            egui::DragValue::new(&mut caliper)
++                .speed(0.005)
++                .range(0.01..=2.0)
++                .fixed_decimals(3)
++                .suffix(" mm"),
++        )
++        .labelled_by(name.id);
++        ui.end_row();
++        let name = ui.label("Bleed on each edge");
++        ui.add(egui::DragValue::new(&mut bleed).speed(0.1).range(0.0..=50.).suffix(" mm"))
++            .labelled_by(name.id);
++    });
++    d.fields.insert("caliper".into(), caliper.into());
++    d.fields.insert("bleed".into(), bleed.into());
++    ui.add_space(10.);
++    match cover(pages, caliper, bleed) {
++        Err(reason) => {
++            ui.label(reason);
++        }
++        Ok([w, h, spine, left, right]) => {
++            let size = format!("{w:.2} × {h:.2} mm");
++            let folds = format!("Folds at {left:.2} and {right:.2} mm from the left edge");
++            ui.label(RichText::new(&size).strong().size(21.).color(t.text_strong));
++            ui.label("Full cover including bleed");
++            ui.add_space(6.);
++            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 62.), egui::Sense::hover());
++            let mid = r.center().x;
++            let gap = (r.width() * (spine / w) as f32).max(4.) / 2.;
++            let painter = ui.painter();
++            painter.rect_filled(r, 4., t.panel_darker);
++            painter.rect_filled(egui::Rect::from_x_y_ranges(mid - gap..=mid + gap, r.y_range()), 0., t.accent);
++            for (label, x) in [("Back", r.left() + r.width() * 0.25), ("Front", r.right() - r.width() * 0.25)] {
++                painter.text(
++                    egui::pos2(x, r.center().y),
++                    egui::Align2::CENTER_CENTER,
++                    label,
++                    egui::FontId::proportional(13.),
++                    t.text_strong,
++                );
++            }
++            ui.add_space(6.);
++            ui.strong(format!("Spine  {spine:.2} mm"));
++            ui.label(&folds);
++            ui.add_space(6.);
++            ui.label("Guide only. Check the paper and binding allowance with your printer.");
++            if ui.button("Copy dimensions").clicked() {
++                ui.ctx()
++                    .copy_text(format!("Cover including bleed: {size}\nSpine: {spine:.2} mm\n{folds}"));
++            }
++        }
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn odd_interiors_use_a_full_last_leaf_and_one_bleed_per_edge() {
++        let trim = (432., 648.);
++        let result = cover([trim; 5].into_iter(), 0.12, 3.);
++        let Ok([w, h, s, l, r]) = result else {
++            assert!(result.is_ok());
++            return;
++        };
++        assert!((s - 0.36).abs() < 1e-8 && (w - 311.16).abs() < 1e-8 && (h - 234.6).abs() < 1e-8);
++        assert!((r - l - s).abs() < 1e-8 && (w - r - l).abs() < 1e-8);
++        assert!(cover([trim, (420., 648.)].into_iter(), 0.1, 3.).is_err());
++        assert!(cover([].into_iter(), 0.1, 3.).is_err());
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 9476c3f..3dbdce6 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -3298,6 +3298,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+     let mut result: Option<bool> = None;
+     let alert_title = d.s("title");
+     let title = match d.id.as_str() {
++        "sizeCover" => crate::i18n::tr(&app.ui.language, "Size cover"),
+         "alert" => crate::i18n::tr(&app.ui.language, &alert_title),
+         "ruby" => crate::i18n::tr(&app.ui.language, "Ruby"),
+         "newDocument" => crate::i18n::tr(&app.ui.language, "New Document"),
+@@ -3386,6 +3387,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+         let frame_margin = egui::Frame::popup(ui.style()).total_margin().sum();
+         let available = (ctx.content_rect().size() - frame_margin - egui::vec2(16.0, 16.0)).max(egui::Vec2::splat(1.0));
+         let preferred_width: f32 = match d.id.as_str() {
++            "sizeCover" => 380.0,
+             "alert" => 440.0,
+             "closeDocument" | "idmlLoss" | "updateLink" | "deletePages" | "newWorkspace" | "pagesPanelOptions" | "parentOptions" | "insertTable"
+             | "convertTableToText" => 380.0,
+@@ -3473,6 +3475,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+             .max_height(body_height)
+             .show(ui, |ui| {
+                 match d.id.as_str() {
++                    "sizeCover" => crate::cover::show(app, ui, &mut d),
+                     "newDocument" => {
+                         // A double-clicked preset creates the document at once.
+                         let create = crate::new_document::body(app, ui, &mut d, width, body_height);
+@@ -5798,6 +5801,7 @@ fn confirm_part6(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+             }
+             app.run("footnote.options", p)
+         }
++        "sizeCover" => Ok(Value::Null),
+         "alert" => Ok(Value::Null),
+         crate::effects_dialog::ID => crate::effects_dialog::confirm(app, &d),
+         crate::export_batch_dialog::ID => crate::export_batch_dialog::confirm(app, &d),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b1dfc70..80cdb6d 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -23,6 +23,7 @@ pub mod control;
+ pub mod credits;
+ pub mod cursors;
+ pub mod dialogs;
++mod cover;
+ pub mod dock;
+ pub mod effects_dialog;
+ pub mod export_batch_dialog;
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index cce87f5..f8d2ad1 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -279,6 +279,10 @@ fn run_ui_part1(app: &mut DesignApp, id: &str, p: &Value) -> Option<Result<Value
+             },
+             (None, None) => app.pick_and_open("place"),
+         },
++        "app.sizeCover" => {
++            app.ui.dialog = Some(crate::dialogs::Dialog::new("sizeCover", json!({})));
++            Ok(Value::Null)
++        }
+         "app.contactSheetDialog" => {
+             crate::dialogs::open_contact_sheet(app);
+             Ok(Value::Null)
+diff --git a/crates/ui-egui/src/menus/tables.rs b/crates/ui-egui/src/menus/tables.rs
+index b3ddc62..f120806 100644
+--- a/crates/ui-egui/src/menus/tables.rs
++++ b/crates/ui-egui/src/menus/tables.rs
+@@ -105,6 +105,7 @@ pub const MENUS: &[(&str, &[&str])] = &[
+             "cmd:layout.parents.new",
+             "ui:app.parentOptions",
+             "<",
++            "ui:app.sizeCover",
+             "cmd:layout.marginsAndColumns",
+             "cmd:layout.createGuides",
+             "cmd:layout.createAlternate",
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index 17fc974..6946336 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -21,6 +21,7 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
+         Some("Cmd+D"),
+         "{path?, paths?: [path] (several, loaded into the place cursor in order)} — without either, choose the files in a dialog",
+     ),
++    ("app.sizeCover", "Size cover…", None, "{}"),
+     ("app.contactSheetDialog", "Place Contact Sheet…", None, "{} — place the images loaded in the place cursor on new pages"),
+     ("app.saveDialog", "Save As…", Some("Cmd+Shift+S"), "{path?} — without a path, choose where in a dialog"),
+     ("app.save", "Save", Some("Cmd+S"), "{}"),

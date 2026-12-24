@@ -432,34 +432,7 @@ colunas de grade automáticas), não por substituições por largura. Frames de
 dispositivo e telas redimensionadas mostram uma prévia desse mesmo documento
 em outras larguras.
 
-## Extensões do editor
-
-O editor inclui uma aba de inspetor **Extensions** depois de **Tweaks**.
-Ela funciona como uma faixa de plugins específica do Design: os usuários
-podem clicar em **+ Extension** para pedir ao agente que construa uma
-extensão, ou instalar uma extensão que declare o slot
-`design.editor.inspector`, usando as actions do framework
-`create-extension`, `add-extension-slot-target` e `install-extension`, não
-uma action específica do Design.
-
-As extensões do Design são renderizadas inline ao lado do artboard pelo
-sandbox padrão de extensões. O host passa `window.slotContext` e
-atualizações de `window.onSlotContext(...)` com o `designId` atual,
-arquivo ativo, lista de telas, ids de telas selecionadas, metadados do
-elemento selecionado, modo de visualização, zoom, ferramenta ativa e
-valores de tweaks. Isso permite que uma extensão mostre informações sobre
-a seleção atual, ofereça controles de estilo ou construa fluxos de
-trabalho compactos ao redor do design aberto.
-
-Para trabalho determinístico, as extensões podem chamar actions do
-aplicativo pelo bridge de extensões. Para mudanças guiadas por IA, faça a
-extensão chamar `agentNative.chat.send(...)` com o seletor/id de origem do
-elemento selecionado e a mudança solicitada. O agente deve chamar
-`view-screen` primeiro, e depois usar `apply-visual-edit` para mudanças de
-estilo, classe, texto ou movimento de elementos, ou `update-design` /
-`generate-design` com `canvasFrames` para mudanças de posicionamento do
-artboard. Veja [Extensions](/docs/extensions#capabilities) para o sandbox,
-o estado persistente e as APIs do bridge.
+Ao editar um design, o agente chama primeiro `view-screen` para ler a seleção atual. `apply-visual-edit` altera o texto, o estilo, as classes ou a posição de um elemento. `update-design` move uma tela existente com `dataOperations` em `canvasFrames`. `generate-design` usa `canvasFrames` para posicionar novas telas.
 
 ## Referência de rotas
 
@@ -502,7 +475,7 @@ o estado persistente e as APIs do bridge.
 />
 
 Outras rotas em `templates/design/app/routes/`: `examples.tsx`,
-`extensions.tsx` e suas rotas aninhadas, `observability.tsx`, além de
+`observability.tsx`,
 `settings.tsx` e `team.tsx`.
 
 ## Personalizando
@@ -515,7 +488,7 @@ extensão:
 - "Adicione uma biblioteca de prompts salvos para briefings de página de produto, dashboard e telas de onboarding."
 - "Adicione um preset personalizado de exportação em PDF para revisão das partes interessadas."
 
-O agente edita rotas, componentes, actions e modelos apoiados por SQL conforme necessário. Veja [Apps](/docs/cloneable-saas) para o fluxo completo de clonar, personalizar e implantar, e [Primeiros passos](/docs/getting-started) se este for seu primeiro template nativo do agente.
+O agente edita rotas, componentes, actions e modelos apoiados por SQL conforme necessário. Veja [Apps](/docs/cloneable-saas) para o fluxo completo de clonar, personalizar e implantar, e [Primeiros passos](/docs/getting-started) se este for seu primeiro template Agent-Native.
 
 ## Próximos passos
 
@@ -525,4 +498,3 @@ O agente edita rotas, componentes, actions e modelos apoiados por SQL conforme n
 - [**Uso entre apps**](/docs/template-design-integrations) — como essas actions são expostas a outros aplicativos e agentes externos
 - [**Ações**](/docs/actions-overview) — o sistema de actions sobre o qual este template é construído
 - [**Compartilhamento**](/docs/sharing) — o modelo de concessão de compartilhamento que `design_shares` usa
-- [**Extensões**](/docs/extensions) — o sandbox e as APIs do bridge por trás do slot de extensão do editor

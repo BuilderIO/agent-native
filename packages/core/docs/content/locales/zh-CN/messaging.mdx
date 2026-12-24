@@ -19,7 +19,7 @@ description: "通过 Slack、Microsoft Teams、Discord 交互、电子邮件、T
 - **在一个线程上抄送您的代理** — 当您提出要求时，它会跟着阅读并跳入。
 - **在 Slack** 上向代理发送私信，或在任何渠道中向 `@mention` 发送代理。
 - **通过手机向 Telegram 或 WhatsApp 上的客服人员发送消息**。
-- **相同的代理，相同的内存。**无论您在 Slack 上告诉什么，当您稍后通过电子邮件发送时，都会记住它。网络聊天和外部消息共享同一个线程历史记录。
+- **相同的代理，相同的内存。** 无论您在 Slack 上告诉什么，当您稍后通过电子邮件发送时，都会记住它。网络聊天和外部消息共享同一个线程历史记录。
 - **从一条消息操作其他工具。** 一次 @mention 可以变成 Notion 里的一行、Jira 里的一个工单，或 HubSpot 里的一条记录 —— 完整示例见 [Slack 中的 @mention → Notion 中的一行](#slack-to-notion)。
 - 有关单向应用内提醒（响铃图标、webhooks），请参阅 [Notifications](/docs/notifications)。
 
@@ -93,7 +93,7 @@ description: "通过 Slack、Microsoft Teams、Discord 交互、电子邮件、T
    - `SLACK_ALLOWED_API_APP_IDS` — 推荐用于多工作区应用程序；允许使用此签名密钥的以逗号分隔的 Slack 应用 ID
 6. 返回 Slack，打开**事件订阅**，将其打开，然后粘贴此请求 URL：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -372,13 +372,13 @@ export default defineAction({
 
 ### 步骤
 
-1. 打开电报和消息**[@BotFather](https://t.me/BotFather)**。
+1. 打开电报和消息[**@BotFather**](https://t.me/BotFather)。
 2. 发送 `/newbot` 并按照提示为您的机器人命名。 BotFather 将回复 **HTTP API 令牌**。复制它。
 3. 在应用的环境变量中，设置：
    - `TELEGRAM_BOT_TOKEN` — 来自 BotFather 的代币
 4. 部署后，通过 `POST`ing 将 Webhook 注册到您的应用：
 
-   ```文本
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -398,13 +398,13 @@ export default defineAction({
 
 ### 步骤（重新发送 - 最简单）
 
-1. 在 **[resend.com](https://resend.com)** 注册。免费套餐足以开始使用。
+1. 在 [**resend.com**](https://resend.com) 注册。免费套餐足以开始使用。
 2. 选择代理电子邮件地址的外观：
-   - **最简单：**使用免费的 `<your-slug>.resend.app` 地址 - 不需要 DNS。
-   - **品牌：**在重新发送的**域名**页面中添加自定义域名（例如 `yourcompany.com`），并按照 DNS 步骤进行操作。
+   - **最简单**：使用免费的 `<your-slug>.resend.app` 地址 - 不需要 DNS。
+   - **品牌**：在重新发送的**域名**页面中添加自定义域名（例如 `yourcompany.com`），并按照 DNS 步骤进行操作。
 3. 在重新发送中，打开 **Webhooks** → **添加端点** 并将其指向：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -421,12 +421,12 @@ export default defineAction({
 
 1. 在 **[sendgrid.com](https://sendgrid.com)** 注册。
 2. 添加您的域的 MX 记录，以便入站邮件流向 SendGrid：
-   ```文本
+   ```text
    MX yourcompany.com → mx.sendgrid.net（优先级 10）
    ```
 3. 打开**设置 → 入站解析**，单击**添加主机和 URL**，并将目标设置为：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -441,7 +441,7 @@ export default defineAction({
 
 - **抄送代理**以将其带入线程。当代理被抄送时，它将回复全部，以便整个线程都能看到响应。
 - **线程正常工作** - 代理使用标准 `Message-ID` / `In-Reply-To` / `References` 标头，因此回复会保留在任何电子邮件客户端中的正确线程中。
-- **身份是发件人的电子邮件。**如果 `alice@acme.com` 向代理发送电子邮件，则*就是*她的身份 - 没有链接或注册流程。
+- **身份是发件人的电子邮件。** 如果 `alice@acme.com` 向代理发送电子邮件，则*就是*她的身份 - 没有链接或注册流程。
 - **丰富的回复** - 代理回复中的降价在电子邮件中呈现为 HTML。
 - **允许的域** — 通过在集成配置中设置 `allowedDomains` 来限制谁可以向代理发送电子邮件；来自其他域的消息将被丢弃。
 - **速率限制** — 每个发件人每小时 20 条入站消息。
@@ -468,7 +468,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 您选择的随机字符串
 6. 返回 Meta 的 WhatsApp 配置，打开 Webhook 部分并设置：
 
-   ```文本
+   ```text
    回调URL：https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    验证令牌：与您设置为WHATSAPP_VERIFY_TOKEN的随机字符串相同
    ```
@@ -479,11 +479,11 @@ export default defineAction({
 
 ## 使用 Dispatch 作为客服人员的中央收件箱 {#dispatch}
 
-如果您正在运行多个代理本机应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
+如果您正在运行多个 Agent-Native 应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
 
 为什么这很好：
 
-- **一名客服人员，一个收件箱。**您的所有渠道（Slack、电子邮件、Telegram、WhatsApp）都会流入 Dispatch。您只需设置集成一次。
+- **一名客服人员，一个收件箱。** 您的所有渠道（Slack、电子邮件、Telegram、WhatsApp）都会流入 Dispatch。您只需设置集成一次。
 - **调度代表。** 询问“总结上周的注册情况” - Dispatch 调用分析代理。询问“起草给 Alice 的回复”——Dispatch 呼叫邮件代理。
 - **点击，而不是配置。** Dispatch 的 **管理 → 消息传递** 页面具有针对每个平台的连接按钮，并内置了 env-var 字段。
 
@@ -689,7 +689,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### 线程和身份 {#threading-and-identity}
 
-每个外部对话都映射到代理本机数据库中的持久线程：
+每个外部对话都映射到 Agent-Native 数据库中的持久线程：
 
 - **Slack 私信** → 每个 Slack 用户一个线程。
 - **Slack 通道 @mention** → 每个通道一个线程。
@@ -818,9 +818,9 @@ export default createIntegrationsPlugin({
 ### 常见陷阱 {#pitfalls}
 
 - **不要重复读取请求正文。** h3 v2 的正文流是一次性消耗的：如果在框架已经解析 `event.node.req.body` 后调用 `readBody(event)`（反之亦然），则第二次读取将无限期地挂起请求。这种情况最常出现在 Resend 和 SendGrid 中 — 两者都流式传输入站有效负载，并且悬空读取永远不会解析、平台超时，并且 Webhook 会重试，直到进行重复数据删除。如果您将框架的 Webhook 处理程序包装在自己的中间件中，请通过 `incoming` 选项传递已解析的 `IncomingMessage`，而不是让处理程序重新解析。
-- **不要在 webhook 处理程序内运行代理循环。**处理程序必须排队并返回 - 代理循环在处理器的新执行中运行。将其内联保证无服务器冻结会终止运行。此外，面向公众的网关集成（例如 Netlify 或 Vercel）强制执行严格的 HTTP 超时限制（例如 Netlify 的 10 秒请求限制）。由于代理运行和工具通常需要比此窗口更长的时间，因此尝试在 Webhook 请求中同步运行循环将导致网关终止连接，从而导致执行中止并丢弃回复。 HMAC 签名的自 Webhook `/process-task` 队列模式是安全执行完整代理循环时满足网关限制的唯一方法。
-- **不要在冷启动时依赖重复数据删除内存。**重复数据删除密钥位于 SQL `(platform, external_event_key)` 唯一索引中，而不是进程内映射中。如果替换队列，请保留 SQL 级别的重复数据删除，否则重复的 Slack 重试将触发重复的代理运行。
-- **保持 self-webhook URL 可访问。**处理器 URL 是从 `APP_URL` / `URL` / `DEPLOY_URL` / `BETTER_AUTH_URL` 构建的，回退到入站请求标头。在使用重写主机名的预览部署中，明确设置其中之一，否则调度将出现 404。
+- **不要在 webhook 处理程序内运行代理循环。** 处理程序必须排队并返回 - 代理循环在处理器的新执行中运行。将其内联保证无服务器冻结会终止运行。此外，面向公众的网关集成（例如 Netlify 或 Vercel）强制执行严格的 HTTP 超时限制（例如 Netlify 的 10 秒请求限制）。由于代理运行和工具通常需要比此窗口更长的时间，因此尝试在 Webhook 请求中同步运行循环将导致网关终止连接，从而导致执行中止并丢弃回复。 HMAC 签名的自 Webhook `/process-task` 队列模式是安全执行完整代理循环时满足网关限制的唯一方法。
+- **不要在冷启动时依赖重复数据删除内存。** 重复数据删除密钥位于 SQL `(platform, external_event_key)` 唯一索引中，而不是进程内映射中。如果替换队列，请保留 SQL 级别的重复数据删除，否则重复的 Slack 重试将触发重复的代理运行。
+- **保持 self-webhook URL 可访问。** 处理器 URL 是从 `APP_URL` / `URL` / `DEPLOY_URL` / `BETTER_AUTH_URL` 构建的，回退到入站请求标头。在使用重写主机名的预览部署中，明确设置其中之一，否则调度将出现 404。
 
 ### 另请参阅 {#see-also}
 

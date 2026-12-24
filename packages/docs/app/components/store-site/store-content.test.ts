@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -8,57 +9,106 @@ import {
   appGroups,
   appScreenshots,
   featuredApps,
+  firstPartyNames,
   storeApps,
   eligibleApp,
+  isReleased,
   homeRows,
   groupForApp,
   mixApps,
   relatedApps,
 } from "./store-content";
-import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
+import { readStoreDestination, storeDestination } from "./store-destination";
+import { hostApp, installCommand } from "./store-mod-hosts";
+import {
+  featuredMods,
+  illustratedMods,
+  isReleasedMod,
+  mods,
+  modIcon,
+  modImage,
+  modPicture,
+  pictureRevisions,
+} from "./store-mods-data";
 
 describe("Store categories", () => {
   // oracle-change: Only the four curated Desktop picks rotate in Featured.
-  it("lists developer tools in the Desktop Store order", () => {
+  it("matches the Desktop Store shelves and featured apps", () => {
+    // oracle-change: Desktop now puts audio and video third and T3 Code first in developer tools.
+    expect(appGroups.map((group) => group.id)).toEqual([
+      "creative",
+      "develop",
+      "media",
+      "documents",
+      "data",
+      "utilities",
+      "communication",
+      "productivity",
+    ]);
+    // oracle-change: the homepage and Discover prerender four pairs.
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
       "hyperframes",
       "figcraft",
+      "t3",
+      "appflowy",
+      "opencode",
+      "drawdb",
     ]);
     expect(
       appsInGroup("develop")
-        .slice(0, 2)
+        .slice(0, 3)
         .map((app) => app.id),
-    ).toEqual(["code-server", "chrome-devtools"]);
+    ).toEqual(["t3", "code-server", "chrome-devtools"]);
   });
   it("keeps audio tools in order when separating the Craft editors", () => {
     expect(mixApps(appsInGroup("media")).map((app) => app.id)).toEqual([
       "opendaw",
       "musescore",
       "helio",
-      "filmcraft",
       "audacity",
-      "soundcraft",
+      "filmcraft",
       "hyperframes",
+      "soundcraft",
+      "pireel",
       "effectcraft",
     ]);
   });
-  it("features every store section on the home page with distinct apps and artwork", () => {
+  // oracle-change(packages/docs/app/components/store-site/store-content.test.ts): the homepage curates third-party apps across multiple rail pages instead of including first-party apps to cover every category.
+  it("offers multiple pages of distinct apps and artwork on the homepage", () => {
     const shown = [...featuredApps, ...homeRows];
-    expect(new Set(shown.map(groupForApp))).toEqual(
-      new Set(appGroups.map((group) => group.id)),
+    const ids = homeRows.map((app) => app.id);
+    expect(ids.length).toBeGreaterThan(9);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "zen",
+        "zed",
+        "ghostty",
+        "openpencil",
+        "comfyui",
+      ]),
     );
+    for (const app of shown) {
+      expect(app.id in firstPartyNames).toBe(false);
+      expect(["super-productivity", "storybook"]).not.toContain(app.id);
+      expect(storeApps).toContain(app);
+    }
     expect(new Set(shown.map((app) => app.id)).size).toBe(shown.length);
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
   });
-  it("recommends a sibling and two other categories without repeating the current app", () => {
+  // oracle-change: MailCraft and Super Productivity have only branded siblings.
+  it("recommends three categories, starting with a sibling when eligible", () => {
     for (const app of apps) {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
+      const siblingIndex =
+        app.id === "mailcraft" || app.id === "super-productivity" ? -1 : 0;
+      expect(picks.map(groupForApp).indexOf(groupForApp(app))).toBe(
+        siblingIndex,
+      );
     }
   });
 
@@ -68,8 +118,18 @@ describe("Store categories", () => {
     );
     expect(creative.length).toBeGreaterThanOrEqual(9);
     expect(creative.every(eligibleApp)).toBe(true);
-    for (const id of ["helio", "syncthing", "musescore", "clips"]) {
+    for (const id of [
+      "helio",
+      "syncthing",
+      "musescore",
+      ...Object.keys(firstPartyNames),
+      "storybook",
+      "jspaint",
+    ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
+      expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(
+        false,
+      );
       expect(storeApps.flatMap(relatedApps).some((app) => app.id === id)).toBe(
         false,
       );
@@ -79,6 +139,11 @@ describe("Store categories", () => {
   it("lists every group once and preserves retired detail links outside browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     for (const id of [
+      "anicraft",
+      "fontcraft",
+      "loopcraft",
+      "sculta",
+      "stencilcraft",
       "marimo",
       "readest",
       "opencut",
@@ -95,6 +160,38 @@ describe("Store categories", () => {
   });
 });
 
+it.each(["zen", "openclaw", "calendar", "plannotator"])(
+  "refreshes the cached %s preview when its image changes",
+  (id) => {
+    const app = storeApps.find((entry) => entry.id === id);
+    if (!app) throw new Error(`Missing ${id} listing`);
+    const file = new URL(
+      `../../../public/store-preview/apps/${id}.webp`,
+      import.meta.url,
+    );
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 12);
+    expect(appScreenshots(app).at(0)?.src).toBe(
+      `/store-preview/apps/${id}.webp?v=${revision}`,
+    );
+  },
+);
+
+it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  expect(appScreenshots(app)).toHaveLength(1);
+});
+
+it("keeps Meeting Briefs available with its icon and no screenshot", () => {
+  const mod = mods.find((entry) => entry.id === "calendar-meeting-briefs");
+  if (!mod) throw new Error("Missing Meeting Briefs listing");
+  expect(modImage(mod)).toBeUndefined();
+  expect(modIcon(mod)).toContain("calendar-meeting-briefs.svg");
+});
+
 it("ships every advertised screenshot and unique mod destination", () => {
   const images = storeApps.flatMap((app) =>
     appScreenshots(app)
@@ -103,16 +200,90 @@ it("ships every advertised screenshot and unique mod destination", () => {
   );
   // oracle-change: Desktop still promotes mods for existing Mailspring installations.
   const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
-  for (const mod of mods) expect(targets).toContain(mod.app);
-  for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
+  // oracle-change: a mod installed by command can change an app without a listing.
+  const byCommand = mods.filter((mod) => installCommand(mod));
+  const inDesktop = mods.filter((mod) => !installCommand(mod));
+  expect(byCommand).not.toHaveLength(0);
+  expect(inDesktop).not.toHaveLength(0);
+  for (const mod of byCommand) expect(hostApp(mod.app)).toBeTruthy();
+  for (const mod of inDesktop) expect(targets).toContain(mod.app);
+  for (const mod of illustratedMods) expect(modImage(mod)).toBeTruthy();
+  for (const mod of featuredMods)
+    expect(mod.app in firstPartyNames).toBe(false);
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);
   for (const path of [
     ...images,
     ...mods.map(modIcon),
     ...mods.map(modImage).filter(Boolean),
   ]) {
-    expect(existsSync(new URL("../../../public" + path, import.meta.url))).toBe(
-      true,
-    );
+    const asset = new URL("../../../public" + path, import.meta.url);
+    asset.search = "";
+    expect(existsSync(asset)).toBe(true);
   }
 });
+
+it("keeps download selections routable and rejects retired offers", () => {
+  // oracle-change: Desktop can't install the mods that come with a command.
+  const retired = mods.filter(
+    (entry) => entry.app === "mailspring" || installCommand(entry),
+  );
+  for (const mod of retired) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+    expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
+  }
+  for (const mod of mods.filter((entry) => !isReleasedMod(entry))) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+    expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
+  }
+  for (const mod of mods.filter(
+    (entry) => !retired.includes(entry) && isReleasedMod(entry),
+  )) {
+    const target = storeDestination({ type: "mod", id: mod.id });
+    if (!target) throw new Error(`Missing download destination for ${mod.id}`);
+    expect(target.mod?.id).toBe(mod.id);
+    expect(readStoreDestination(target.hash)?.desktop).toBe(target.desktop);
+  }
+  for (const id of [
+    "codeedit-focused-defaults",
+    "compositor-navigator",
+    "lapce-modal-editing",
+    "rustyfiles-adaptive-layout",
+    "zen-arc-command-chrome",
+  ]) {
+    expect(readStoreDestination("#store=mod/" + id)).toBeUndefined();
+  }
+});
+
+it("offers no way to get a held app or its mods", () => {
+  const held = storeApps.filter((app) => !isReleased(app.id));
+  expect(held.map((app) => app.id)).toEqual(["notecraft"]);
+  for (const app of held) {
+    expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
+    expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
+    expect(eligibleApp(app)).toBe(false);
+    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
+  }
+  const heldMods = mods.filter((mod) => mod.app === "notecraft");
+  expect(heldMods.map((mod) => mod.id)).toEqual([
+    "notecraft-show-backlinks",
+    "notecraft-find-broken-links",
+  ]);
+  expect(heldMods.filter(isReleasedMod)).toEqual([]);
+});
+
+it.each(Object.keys(pictureRevisions))(
+  "refreshes the cached %s picture when its file changes",
+  (name) => {
+    const file = new URL(
+      `../../../public/store-preview/mods/${name}.webp`,
+      import.meta.url,
+    );
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 10);
+    expect(modPicture(name)).toBe(
+      `/store-preview/mods/${name}.webp?v=${revision}`,
+    );
+  },
+);

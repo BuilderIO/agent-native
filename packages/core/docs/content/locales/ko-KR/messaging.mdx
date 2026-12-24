@@ -78,7 +78,7 @@ description: "Slack, Microsoft Teams, Discord 인터랙션, 이메일, Telegram 
 
 ### 단계
 
-1. **[api.slack.com/apps](https://api.slack.com/apps)**로 이동하여 **새 앱 만들기** → **처음부터**를 클릭하세요. 이름을 지정하고(예: "에이전트") 작업공간을 선택하세요.
+1. [**api.slack.com/apps**](https://api.slack.com/apps)로 이동하여 **새 앱 만들기** → **처음부터**를 클릭하세요. 이름을 지정하고(예: "에이전트") 작업공간을 선택하세요.
 2. 왼쪽 사이드바에서 **OAuth 및 권한**을 엽니다. **봇 토큰 범위** 아래에 다음을 추가하세요:
    - `chat:write` — 에이전트가 메시지를 보낼 수 있게 합니다
    - `app_mentions:read` — @-멘션이 언제인지 에이전트가 확인할 수 있도록 합니다(선택 사항)
@@ -93,7 +93,7 @@ description: "Slack, Microsoft Teams, Discord 인터랙션, 이메일, Telegram 
    - `SLACK_ALLOWED_API_APP_IDS` — 다중 작업 공간 앱에 권장됩니다. 이 서명 비밀을 사용하도록 허용된 쉼표로 구분된 Slack 앱 ID
 6. Slack로 돌아가 **이벤트 구독**을 열고 이를 켠 다음 이 요청 URL를 붙여넣습니다.
 
-   ```텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -258,7 +258,7 @@ export default createProviderApiRequestAction(getProviderApiRuntime());
 
 #### 3. Notion 키는 `.env`가 아니라 보관소에 저장하기
 
-**[notion.so/my-integrations](https://www.notion.so/my-integrations)**에서 내부 통합을 만들고 시크릿을 복사하세요. 그런 다음 앱에서 **Settings → API Keys & Connections**를 열고 이름이 정확히 `NOTION_API_KEY`인 키를 추가한 뒤 값을 붙여 넣고 범위를 선택합니다.
+[**notion.so/my-integrations**](https://www.notion.so/my-integrations)에서 내부 통합을 만들고 시크릿을 복사하세요. 그런 다음 앱에서 **Settings → API Keys & Connections**를 열고 이름이 정확히 `NOTION_API_KEY`인 키를 추가한 뒤 값을 붙여 넣고 범위를 선택합니다.
 
 - **Personal** — 본인 자격으로 실행되는 작업만 사용할 수 있습니다.
 - **Workspace** — 조직과 공유됩니다. 본인 외의 사람이 에이전트를 @mention할 예정이라면 이 옵션을 선택하세요. Slack 실행은 메시지를 작성한 사람이 아니라 통합 소유자로 동작하기 때문입니다.
@@ -380,7 +380,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — BotFather의 토큰
 4. 배포 후 다음 위치에서 `POST`ing을 통해 웹훅을 앱에 등록하세요.
 
-   ```텍스트
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -400,13 +400,13 @@ export default defineAction({
 
 ### 단계(재전송 포함 - 가장 쉬움)
 
-1. **[resend.com](https://resend.com)**에 가입하세요. 무료 등급으로 시작하기에 충분합니다.
+1. [**resend.com**](https://resend.com)에 가입하세요. 무료 등급으로 시작하기에 충분합니다.
 2. 상담원의 이메일 주소가 어떻게 표시되는지 선택하세요.
    - **가장 쉬운:** 무료 `<your-slug>.resend.app` 주소를 사용하세요. DNS는 필요하지 않습니다.
    - **브랜드:** Resend의 **도메인** 페이지에 사용자 정의 도메인(예: `yourcompany.com`)을 추가하고 DNS 단계를 따르세요.
 3. 재전송에서 **Webhooks** → **엔드포인트 추가**를 열고 다음을 가리킵니다.
 
-   ```텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -421,19 +421,16 @@ export default defineAction({
 
 ### 단계(SendGrid 사용)
 
-1. **[sendgrid.com](https://sendgrid.com)**에서 가입하세요.
+1. [**sendgrid.com**](https://sendgrid.com)에서 가입하세요.
 2. 인바운드 메일이 SendGrid로 흐르도록 도메인에 대한 MX 레코드를 추가하세요.
-   ````텍스트
-   MX yourcompany.com → mx.sendgrid.net(우선순위 10)
+   ```text
+   MX  yourcompany.com  →  mx.sendgrid.net  (우선순위 10)
    ```
-   ````
 3. **설정 → 인바운드 구문 분석**을 열고 **호스트 추가 및 URL**를 클릭한 후 대상을 다음으로 설정하세요.
 
-   ````텍스트
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
-
-   ````
 
 4. 환경 변수 설정:
    - `EMAIL_AGENT_ADDRESS` — 에이전트가 받는 주소
@@ -461,7 +458,7 @@ export default defineAction({
 
 ### 단계
 
-1. **[Meta Developer Portal](https://developers.facebook.com/)**로 이동하여 **앱 만들기**를 클릭하고 **비즈니스** 유형을 선택하세요.
+1. [**Meta Developer Portal**](https://developers.facebook.com/)로 이동하여 **앱 만들기**를 클릭하고 **비즈니스** 유형을 선택하세요.
 2. 앱에 **WhatsApp** 제품을 추가하고 발신자로 사용할 전화번호를 구성하세요.
 3. WhatsApp 설정 페이지에서 다음을 가져옵니다.
    - **액세스 토큰**(임시 토큰은 테스트용으로 적합합니다. 활성화하기 전에 영구 토큰을 생성하세요.)
@@ -473,7 +470,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 귀하가 선택한 임의의 문자열
 6. Meta의 WhatsApp 구성으로 돌아가서 웹훅 섹션을 열고 다음을 설정하세요.
 
-   ```텍스트
+   ```text
    콜백 URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    확인 토큰: WHATSAPP_VERIFY_TOKEN로 설정한 것과 동일한 임의 문자열
    ```
@@ -484,7 +481,7 @@ export default defineAction({
 
 ## Dispatch를 에이전트의 중앙 받은편지함으로 사용 {#dispatch}
 
-여러 에이전트 기반 앱(메일, 캘린더, 분석 등)을 실행하는 경우 권장 패턴은 **[Dispatch](/docs/dispatch)**([template reference](/docs/template-dispatch) 참조)에서 메시징을 설정하고 [A2A](/docs/a2a-protocol)를 통해 도메인 앱으로 작업을 라우팅하도록 하는 것입니다.
+여러 Agent-Native 앱(메일, 캘린더, 분석 등)을 실행하는 경우 권장 패턴은 **[Dispatch](/docs/dispatch)**([template reference](/docs/template-dispatch) 참조)에서 메시징을 설정하고 [A2A](/docs/a2a-protocol)를 통해 도메인 앱으로 작업을 라우팅하도록 하는 것입니다.
 
 이것이 좋은 이유:
 
@@ -694,7 +691,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### 스레딩 및 ID {#threading-and-identity}
 
-각 외부 대화는 에이전트 기본 데이터베이스의 영구 스레드에 매핑됩니다.
+각 외부 대화는 Agent-Native 데이터베이스의 영구 스레드에 매핑됩니다.
 
 - **Slack DM 메시지** → Slack 사용자당 하나의 스레드.
 - **Slack 채널 @멘션** → 채널당 하나의 스레드.

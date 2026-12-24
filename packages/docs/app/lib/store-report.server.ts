@@ -1,0 +1,390 @@
+import ranking from "../../scripts/store-evidence/ranking.json";
+import {
+  alternativesGuide,
+  originalGuide,
+  reviews,
+} from "../components/store-site/guides";
+import { sharedEntry } from "../components/store-site/guides/comparisons";
+import { standardFor } from "../components/store-site/guides/formats";
+import type { AppGuide } from "../components/store-site/guides/types";
+import { additionalFeatures } from "../components/store-site/store-additional-features-data";
+import {
+  alternatives,
+  alternativesPath,
+  type Comparison,
+} from "../components/store-site/store-alternatives-data";
+import {
+  pilotIds,
+  communitySample,
+  benchmarkFeedback,
+} from "../components/store-site/store-community-data";
+import {
+  firstPartyNames,
+  storeApps,
+} from "../components/store-site/store-content";
+import { development } from "../components/store-site/store-development";
+import {
+  type Feedback,
+  speedScores,
+  trialNames,
+} from "../components/store-site/store-fieldwork";
+import { fileGrade } from "../components/store-site/store-file-results";
+import { featureReport } from "../components/store-site/store-photo-report-data";
+import {
+  comparesFiles,
+  featureScore,
+} from "../components/store-site/store-scoring";
+import { gradeReasons } from "./grade-reasons.server";
+import { ownReports, storeFieldwork } from "./store-fieldwork.server";
+
+// Products in the original four guides have a dedicated collection. The same
+// products can also appear in fieldwork samples, with overlapping accounts.
+function featureCounts() {
+  return { supported: 0, partial: 0, missing: 0, unknown: 0 };
+}
+/** The guide's rows with a review's app added, so the original scores the same on both pages. */
+export function reviewGrid(guide: Comparison, review: AppGuide) {
+  if (review.table) return review.table;
+  const grid = featureReport(guide.slug, review.id);
+  const features: Partial<AppGuide["features"]> = review.features;
+  if (!grid || !features) return grid;
+  const column = grid.apps.length;
+  return {
+    apps: [...grid.apps, review.name],
+    rows: grid.rows.map((row) => {
+      const answer = features[row.id];
+      if (!answer)
+        throw new Error("Missing " + row.id + " answer for " + review.id);
+      return {
+        ...row,
+        note: answer.note,
+        values: [...row.values, answer.value],
+        sources: [...row.sources, answer.source],
+        tested: [...(row.tested ?? []), ...(answer.tested ? [column] : [])],
+      };
+    }),
+  };
+}
+
+function readGuide(guide: Comparison, review?: AppGuide) {
+  const { slug, name } = guide;
+  // A review with its own table came out first, so it takes nothing from the guide.
+  const shared = review?.table ? undefined : storeFieldwork("en-US", slug);
+  const own = (review?.features || review?.table) && reviewGrid(guide, review);
+  const fieldwork = own
+    ? {
+        ...shared,
+        grid: own,
+        feedback: [
+          ...(review.reports ?? []).map(ownReports),
+          ...(shared?.feedback ?? []),
+        ],
+      }
+    : shared;
+  const grid = fieldwork?.grid ?? featureReport(slug);
+  if (!grid) throw new Error("Missing comparison grid: " + slug);
+  const originalName =
+    slug === "vs-code" ? "VS Code" : slug === "photoshop" ? "Photoshop" : name;
+  const original = grid.apps.indexOf(originalName);
+  if (original < 0) throw new Error("Missing original product: " + slug);
+  const tracker = sharedEntry(additionalFeatures, slug);
+  const features = grid.apps.map((app, index) =>
+    featureScore(
+      grid.rows,
+      index,
+      app === tracker?.app ? tracker.rows.map(({ status }) => status) : [],
+    ),
+  );
+  const byApp = grid.apps.map((app, index) => ({
+    app,
+    ...featureCounts(),
+    features: features.at(index) ?? null,
+  }));
+  for (const row of grid.rows) {
+    for (const [index, status] of row.values.entries()) {
+      if (index === original) continue;
+      const bucket =
+        status === "verified"
+          ? "supported"
+          : status === "mod"
+            ? "partial"
+            : status;
+      const app = byApp.at(index);
+      if (!app) throw new Error("Unexpected comparison column: " + slug);
+      app[bucket]++;
+    }
+  }
+  const products = grid.apps.map((product) => {
+    const id = pilotIds[product];
+    const sources = id
+      ? communitySample(id).sources
+      : (fieldwork?.feedback?.find(
+          (item) => item.name === product || item.name === product + " Browser",
+        )?.sources ?? []);
+    return { product, sources };
+  });
+  return {
+    byApp: byApp.filter((_, i) => i !== original),
+    products,
+    fieldwork,
+    grid,
+    original,
+    originalFeatures: features.at(original) ?? null,
+  };
+}
+/** The benchmark page’s tabs, by the original a guide is about. */
+const groups = {
+  creative: [
+    "ableton-live",
+    "after-effects",
+    "audition",
+    "autocad",
+    "capcut",
+    "figma",
+    "final-cut-pro",
+    "google-photos",
+    "illustrator",
+    "indesign",
+    "lightroom",
+    "midjourney",
+    "photoshop",
+    "pixelmator",
+    "premiere-pro",
+    "sibelius",
+    "solidworks",
+    "substance-3d-designer",
+    "substance-3d-painter",
+    "tinypng",
+  ],
+  office: [
+    "acrobat",
+    "apple-notes",
+    "dropbox",
+    "excel",
+    "finder",
+    "gmail",
+    "google-calendar",
+    "google-docs",
+    "google-sheets",
+    "loom",
+    "notion",
+    "onenote",
+    "outlook",
+    "pitch",
+    "powerpoint",
+    "superhuman",
+    "todoist",
+    "typora",
+    "word",
+  ],
+  editors: ["claude-code", "conductor", "cursor", "vs-code", "warp"],
+  data: [
+    "amplitude",
+    "arc",
+    "chatgpt",
+    "datagrip",
+    "dbdiagram-io",
+    "google-chrome",
+    "lucidchart",
+    "manus",
+    "miro",
+    "omnigraffle",
+    "tableplus",
+    "tldraw",
+  ],
+};
+
+/**
+ * The guides whose timings meet the standard on the method page, by slug. Every
+ * app timed there gets a Performance grade, and the column comes with it.
+ */
+const speedGraded = new Set<string>(ranking.speedGrades);
+
+/** Why a grade isn’t coming, for the apps where we know. */
+const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+// Guides where the unfinished file test can’t change an app’s Overall much, or doesn’t count at all.
+const holdLifted = new Map<string, string[]>(
+  Object.entries(ranking.fileHoldLifted),
+);
+
+function feedbackSource(
+  { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
+  sources: Feedback["sources"],
+) {
+  if (score == null) return undefined;
+  const dated = sources.find((source) => source.reviewYears);
+  if (dated) {
+    const count = dated.counts.reduce((a, b) => a + b, 0);
+    return `${count} of these reports are ${dated.label} reviews from ${dated.reviewYears}.`;
+  }
+  if (singleSource)
+    return `All ${singleSource.total} reports come from ${singleSource.label}.`;
+  return majoritySource
+    ? `Most of these reports come from ${majoritySource}.`
+    : undefined;
+}
+
+// Recompute from the complete source test, including its other participants.
+function sharedSpeed(slug: string, name: string) {
+  if (slug === "cursor" && name === "Zed")
+    return {
+      source: "vs-code",
+      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+    };
+  if (slug === "google-sheets" && name === "GridCraft")
+    return {
+      source: "excel",
+      note: "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
+    };
+  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
+  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
+    return { source: "datagrip" };
+}
+
+function sourceSpeed(slug: string, name: string) {
+  if (!speedGraded.has(slug)) return;
+  const source = storeFieldwork("en-US", slug);
+  const names = trialNames(source);
+  const result = speedScores(names, source?.trial, source?.additionalTrials)[
+    names.indexOf(name)
+  ];
+  return { result, note: source?.trial?.gradeNotes?.[name] };
+}
+
+// Both editions use the same fieldwork snapshot for scores and observations.
+// A review can add an app the guide leaves out.
+export function guideScores(guide: Comparison, review?: AppGuide) {
+  const reasons =
+    gradeReasons[
+      review ? "reviews/" + review.id : "alternatives/" + guide.slug
+    ];
+  const category =
+    Object.entries(groups).find(([, slugs]) =>
+      slugs.includes(guide.slug),
+    )?.[0] ?? "other";
+  const { byApp, products, fieldwork, grid, original, originalFeatures } =
+    readGuide(guide, review);
+  const trial = fieldwork?.trial;
+  // Use the complete timed group even on a page comparing only some of it.
+  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
+  const speeds = speedGraded.has(guide.slug)
+    ? speedScores(participants, trial, fieldwork?.additionalTrials)
+    : [];
+  const speed = (index: number) => {
+    const name = grid.apps[index] ?? "";
+    const shared = sharedSpeed(guide.slug, name);
+    const from = shared && sourceSpeed(shared.source, name);
+    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const note =
+      result &&
+      (shared?.note
+        ? [shared.note, from?.note].filter(Boolean).join(" ")
+        : trial?.gradeNotes?.[name]);
+    return {
+      ...(result &&
+        shared?.note && {
+          performanceHref: alternativesPath + shared.source + "/#performance",
+        }),
+      performance: result?.score ?? null,
+      ...(result?.range && { performanceRange: result.range }),
+      ...(note && { performanceNote: note }),
+    };
+  };
+  const rows = byApp.flatMap((row) => {
+    const index = products.findIndex((p) => p.product === row.app);
+    const app = [
+      ...guide.apps,
+      ...(review?.features || review?.table ? [review] : []),
+    ].find((a) => a.name === row.app || a.name === row.app + " Browser");
+    const outside = alternativesGuide(guide.slug)?.outside?.find(
+      ({ name }) => name === row.app,
+    );
+    const id = app?.id ?? outside?.id;
+    if (!id) return [];
+    const sources = products[index]?.sources ?? [];
+    const feedback = benchmarkFeedback(sources);
+    return [
+      {
+        ...row,
+        reasons: reasons?.[app?.name ?? row.app] ?? reasons?.[row.app],
+        category,
+        id,
+        outside: Boolean(outside),
+        slug: guide.slug,
+        original: guide.name,
+        ...speed(index),
+        feedback: feedback.score,
+        feedbackGap: feedback.gap,
+        feedbackSource: feedbackSource(feedback, sources),
+        feedbackCount: feedback.count,
+        reports: feedback.total,
+        own: Object.hasOwn(firstPartyNames, id),
+        testing:
+          ranking.fileTestInProgress.includes(id) &&
+          !holdLifted.get(guide.slug)?.includes(id),
+        whyMissing: {
+          Compatibility: noFileTest.get(id),
+        },
+      },
+    ];
+  });
+  const originalSources = products.at(original)?.sources ?? [];
+  const feedback = benchmarkFeedback(originalSources);
+  const originalScores = {
+    name: guide.name,
+    reasons: reasons?.[guide.name],
+    features: originalFeatures,
+    ...speed(original),
+    feedback: feedback.score,
+    feedbackGap: feedback.gap,
+    feedbackSource: feedbackSource(feedback, originalSources),
+    feedbackCount: feedback.count,
+    development: development(guide.name)?.score ?? null,
+    compares: comparesFiles(guide.slug),
+    compatibility: fileGrade(guide.slug, guide.name),
+    standard: standardFor(guide.slug, guide.name),
+    discontinued: originalGuide(guide.slug)?.discontinued,
+  };
+  return { rows, fieldwork, grid, original, originalScores };
+}
+
+/**
+ * Choices about the ranking, by app id. "comparedWith" is the original an app
+ * is ranked against when we compare it with several: the one whose main job is
+ * closest to what the app’s makers say it is, picked by someone who hadn’t seen
+ * any scores.
+ */
+const comparedWith = new Map<string, string>(
+  Object.entries(ranking.comparedWith),
+);
+
+/**
+ * Every open source app we compare, once. An app on several pages is ranked
+ * against its fixed original. Without one, that’s the original its review is
+ * about, or the first guide that lists it.
+ */
+export function benchmarkRows() {
+  const reviewed = reviews.flatMap((review) => {
+    const guide = alternatives.find(({ slug }) => slug === review.original);
+    if (!guide) throw new Error("Missing comparison: " + review.original);
+    return guideScores(guide, review).rows.filter(({ id }) => id === review.id);
+  });
+  const rows = new Map<string, (typeof reviewed)[number]>();
+  for (const row of [
+    ...reviewed,
+    ...alternatives.flatMap((guide) => guideScores(guide).rows),
+  ])
+    // Keep the review’s own explanations when it already uses the chosen original.
+    if (
+      !rows.has(row.id) ||
+      (comparedWith.get(row.id) === row.slug &&
+        rows.get(row.id)?.slug !== row.slug)
+    )
+      rows.set(row.id, row);
+  return [...rows.values()].flatMap((row) => {
+    const listed = storeApps.find((app) => app.id === row.id);
+    if (listed && !listed.source) return [];
+    if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
+    return [row];
+  });
+}

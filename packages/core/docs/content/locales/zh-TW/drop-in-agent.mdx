@@ -178,7 +178,7 @@ export default function AgentRoute() {
 
 ## 程式化訊息：`sendToAgentChat()` {#send}
 
-將工作交給代理的按鈕，而不是以行內 `llm()` 呼叫建立獨立的 AI 路徑。請參閱[為什麼要以這種方式建置應用程式](/docs/what-is-agent-native#why-build-apps-this-way)，了解這項差異為何重要。對使用者發起且可見的 AI 工作，請明確開啟側邊欄，讓使用者能檢視、引導並在同一對話串中繼續：
+將工作交給代理的按鈕，而不是以行內 `llm()` 呼叫建立獨立的 AI 路徑。請參閱[為什麼要以這種方式建置應用程式](/docs/what-is-agent-native#why-build-agents-with-uis)，了解這項差異為何重要。對使用者發起且可見的 AI 工作，請明確開啟側邊欄，讓使用者能檢視、引導並在同一對話串中繼續：
 
 ```tsx
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
@@ -205,7 +205,7 @@ import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 - **`background`** — 使用 `newTab`，執行時無需聚焦新對話串。隱藏執行在 `RunsTray` 中進行跟蹤。
 - **`openSidebar`** — 設定為 `false` 以進行背景/靜默傳送。預設開啟側邊欄，以便使用者看到回應。
 - **對於使用者發起且需要可見的 AI 工作**，請使用 `openSidebar: true`。僅對明確靜默的背景或系統發起工作使用 `false`，並將後續操作保留在同一個 AgentSidebar 對話串中。
-- **`type`** — `"content"`（預設）將工作保留在使用應用程式工具的嵌入式代理中。`"code"` 會路由到獨立的程式碼能力 host 以變更程式碼庫原始檔；只有當主機有意授予 repository/workspace 工具時才提供寫入權限。參見 [Agent-Native 程式碼 UI](/docs/code-agents-ui)。
+- **`type`** — `"content"`（預設）將工作保留在使用應用程式工具的嵌入式代理中。`"code"` 會路由到獨立的程式碼能力 host 以變更程式碼庫原始檔；只有當主機有意授予 repository/workspace 工具時才提供寫入權限。參見 [Agent-Native Code UI](/docs/code-agents-ui)。
 
 `sendToAgentChat` 返回一個穩定的 `tabId`，您可以使用它來跟蹤聊天執行。
 
@@ -244,12 +244,12 @@ const { send, isGenerating } = useSendToAgentChat();
 您在其他地方建置，放下一層 - 但繼續讓框架擁有
 執行時、actions 和 SQL 支援的狀態：
 
-- **在標準執行時擁有 chrome。**使用 `<AgentChatSurface>`
+- **在標準執行時擁有 chrome。** 使用 `<AgentChatSurface>`
   專用聊天路由，或者當您需要自訂標題時為 `<AssistantChat>`，
   分頁，以及標準對話週圍的空白狀態。完整圖層圖 —
   每個元件、鉤子、編寫器和轉接器，以及匯入路徑 - 都位於
   [Component API](/docs/components#agent-chat-ui).
-- **自帶代理執行時。**如果您在其他地方建置的代理應該
+- **自帶代理執行時。** 如果您在其他地方建置的代理應該
   在 Agent-Native 保留撰寫器、文字紀錄和工具的同時推動對話
   卡片、核准和本機小工具，將 `AgentChatRuntime` 傳遞給
   `<AssistantChat runtime={...} />`。連線器

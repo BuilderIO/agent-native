@@ -1,5 +1,119 @@
 # @agent-native/mods
 
+## 0.2.4
+
+### Patch Changes
+
+- 8d0be81: Adding a mod by GitHub folder or URL now works with published Store mod folders, including their assets and previous directories.
+- f73a54c: Describe Crop freely for any photo, not only portraits
+- 4183e0e: Fix Fixed Dark Mode's color picker for short hex codes, hex with alpha and color names
+- 50ad4d5: Link the Run diagram mod for Excalidraw to its own page and play its newer clip.
+- 3e8a571: Let the `excalidraw-run-diagram` mod work together with Select branch and Agent mentions.
+- 4c81d9d: Fix the `figcraft-explode-layers` mod so Agent-Native Desktop can install it.
+- b1c859c: Add Shift+U to `figcraft-explode-layers` for keyboard layouts where Shift+3 types a symbol with its own shortcut.
+- 8028790: Run `npx an-mod@latest ghostty ghostty-tag-agent` on an Apple silicon Mac to build Ghostty Tag. Ask Claude or Codex about a terminal error, follow up with ⌘R and check the suggested command before you run it.
+- Release all public npm packages with a patch version bump.
+- 46b2717: Show real scores, recordings and icon sheets in MuseScore Studio, Audacity and VectorCraft mod previews.
+- 04fbaa8: Link more FigCraft and code-server mods in the catalog to their own pages.
+- 04fbaa8: Link more Excalidraw and Squoosh mods in the catalog to their own pages.
+- 04fbaa8: Link more PhotoCraft, LightCraft and VectorCraft mods in the catalog to their own pages.
+- 996b1d7: Make the Run diagram and Darkroom theme mods findable by what they do
+- 50ad4d5: Show the Canvas and Live Component mods for VS Code in motion with short clips and new Canvas pictures.
+
+## 0.2.3
+
+### Patch Changes
+
+- 7817b4f: Show where mods are saved after a commit and how to get back to them without losing work. Stop before opening an unmodified copy when its saved mods are inactive.
+- ce8fbdb: Explain which Node.js version an-mod needs and which one is running. After installing Excalidraw without setup, suggest opening it with an-mod so it can provide Yarn.
+- 0d255e9: Show the destination, files, commit message and Git names and emails before publishing a mod. Publishing now asks for confirmation. Scripts and JSON callers must pass `--yes` to push. Use `--dry-run` to review without pushing.
+- 7e490cf: Keep photos in proportion when Crop freely is used with Resize on in Squoosh
+- 30d6df6: Add Run diagram for Excalidraw. Select a shape and press Play to trace connected arrows, then reconnect an arrow and replay the route.
+- f5163e9: Show the `figcraft-explode-layers` mod for FigCraft in motion with a short clip and new pictures.
+- 95befe0: Add the `figcraft-explode-layers` source mod for FigCraft to the catalog (`npx an-mod@latest figcraft figcraft-explode-layers`).
+- 9cc139c: Build and open FigCraft source mods with `npx an-mod figcraft figcraft-compare-gaps`. My FigCraft keeps preferences, recovery files and plugins separate from installed copies.
+- 95befe0: Install Stress test text and Simulate colorblindness together in FigCraft in either order. If you have the original Stress test text mod, update it first.
+- e3eeb50: Add the Darkroom theme mod for LightCraft
+- Release all public npm packages with a patch version bump.
+- 3577745: Install newly reviewed mods with one command as soon as the Store lists them, without waiting for a new an-mod release. An installed mod keeps its version until you replace it.
+- 86c9052: Let mod downloads finish on slow connections. The CLI now gives up when no data arrives for 12 seconds, not after 12 seconds in total.
+- e7808b8: Install Live Component and open a separate build of Code - OSS on macOS with `npx an-mod vscode vscode-live-component`. Drag numbers in React code to update an inline preview. Reopen completed builds with `npx an-mod open vscode`.
+- 91fdb8b: Show the History wipe divider moving across a photo in the PhotoCraft mod listing. The still preview shows the same edit.
+- 91d6e87: Publishing a mod no longer refuses app folders named `home` or `users`, such as `@/components/home/HomePage`. Paths to a person's home folder are still refused.
+- bb79383: Show real app screenshots for seven Excalidraw mods and JS Paint's tile preview.
+- bb79383: Show real designs in FigCraft, JS Paint and HyperFrames mod previews.
+- bb79383: Show real app screenshots for OpenSlide, Univer, Super Productivity and Squoosh mods.
+- f174c3c: Support optional silent MP4 previews in Store mod packages. Existing screenshots remain available.
+- 021d495: Link more Squoosh, OpenPencil, Excalidraw and PhotoCraft mods in the catalog to their own pages.
+- f19cb09: Install Canvas for VS Code on macOS with `npx an-mod vscode vscode-canvas`. Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere to arrange open editors on a zoomable map of imports.
+- d0297f6: Show the full workspace first in mod previews and refresh the bundled catalog.
+
+## 0.2.2
+
+### Patch Changes
+
+- f47257e: Show real examples of comment controls in OpenDesign and Presenton, a new chat in T3 Code’s current project, the DBeaver SQL question dialog, AppFlowy mentions and export sets in OpenPencil.
+- Release all public npm packages with a patch version bump.
+- c5d253b: Choose a new install or remember a trusted existing clone when launching an app with a mod. PhotoCraft now builds and runs with Cargo.
+
+## 0.2.1
+
+### Patch Changes
+
+- a1aa33a: Keep the Excalidraw Library button within reach when chat and the sidebar leave a narrow canvas.
+- Release all public npm packages with a patch version bump.
+- f0ee6fa: Use `npx an-mod skills install` in the mod quickstart to install the bundled skills together.
+
+## 0.2.0
+
+### Minor Changes
+
+- b9c412b: Install the an-mod skill or run `npx an-mod t3-code simple-sidebar` to download an app, apply a bundled mod and launch the result.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- bad0af8: Use `npx an-mod` consistently in CLI help, the quickstart and the command reference.
+- b3000de: Keep `npx an-mod` as the command and use `@agent-native/mod` for its implementation. Existing releases remain installable.
+
+## 0.1.2
+
+### Patch Changes
+
+- cd6d2b6: Skip app and mod update notices when the checkout’s Git origin no longer matches the catalog repository.
+- 9f9c349: After an interrupted mod commit, retry cleanup without republishing the change. Preserve newer candidate edits and report when they still need attention.
+- 6fa1bf1: Document how to add a native ⌘I command panel to a Ghostty source checkout without Agent-Native Desktop.
+- d300a24: Stop mod conflict resolution before staging files or updating the mod branch if the recovery checkout has switched branches or moved to another commit.
+- 56bca31: Stop mod verification and publication when the source checkout changes branches, even at the same commit. Keep multi-mod conflicts retryable after switching back.
+- 9f9c349: Show the interactive skill installer's own result without appending a success message after cancellation.
+- 8da1484: Preserve drafts staged by another Git client while a mod conflict resolution is being verified or committed.
+- Release all public npm packages with a patch version bump.
+- c032476: Prevent rollback and other mod commands from changing the current checkout when `--dir` selects a different install directory. Use `--repo <app> --dir <parent>` to select an install. Scoped list and status commands now show that directory's installs from inside a checkout.
+- dbbaef2: Use `an-mod add <mod> --repo <path>` for an existing Git checkout or fork. Search and add recognize a matching GitHub `upstream` on a fork. Managed installs still require a matching `origin`. A matching commit alone no longer authorizes an unrelated remote.
+
+  Count foreground launches only after a successful exit.
+
+- f4c7a30: Allow retrying a mod conflict after Git stops while preparing the resolution.
+- 7caea21: Report incomplete skill installs when a folder conflict skips a skill for one agent but another agent receives it.
+- 4bd87de: Keep `an-mod skills install --yes` in the current project even when the skills installer defaults to user-wide installs. Pass `--global` to update user-wide copies.
+- 15762f1: Clear update notices for apps whose Git origin is unreachable. The next update check retries when the origin is available again.
+- b14d53c: Keep mod updates and rollbacks from moving a review branch while a Git rebase or bisect is using it.
+- adf5fc6: Keep separately staged edits in a mod conflict checkout intact when verifying or committing the resolution.
+- 7db7f6e: Keep `resolve --verify` from publishing an interrupted mod change. Retrying `--commit` now checks the current edit against the verified candidate before updating the mod branch.
+- a4767e4: Recover interrupted mod conflict resolution on retry while preserving locks held by other Git clients.
+- 1d6f39f: Resume an interrupted mod installation after staging some or all conflict resolutions. Keep separate staged edits intact.
+- 91d8883: Recover an interrupted conflict resolution when Git has already applied a later mod in the stack.
+- a822bf3: Report which skills were installed and exit with an error when project settings skip requested skills during noninteractive setup.
+- 13ac3ce: Refuse a mod update or rollback if another worktree checks out the review branch while Git prepares the change.
+- f810014: Resume an interrupted mod installation when Git has already written the next conflict. Preserve edits made during recovery, recognize same-size changes on re-verification and refuse mismatched staged edits.
+- fe0e013: Stop Git transport helpers when a CLI update check times out or is interrupted. Skip update notices if local edits arrive while checking the remote.
+
 ## 0.1.1
 
 ### Patch Changes

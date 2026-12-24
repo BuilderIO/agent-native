@@ -46,6 +46,7 @@ import {
   elementInfoFromCodeLayerNode,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { subscribeDesignOutputSync } from "../collab-sync";
 import type {
   DesignCanvasEmbeddedFrame,
   RuntimeLayerSnapshot,
@@ -723,6 +724,12 @@ export function useEditorCanvasAndScreens({
     user: currentUser,
   });
 
+  useEffect(
+    () =>
+      subscribeDesignOutputSync(window, () => sourceLoader?.refreshVisible()),
+    [sourceLoader],
+  );
+
   useViewerPresence({
     designId: id ?? null,
     isSignedIn,
@@ -1331,7 +1338,7 @@ export function useEditorCanvasAndScreens({
         routePath?: string;
         relativeOperations?: Record<string, PendingRelativeStyleOperation>;
       },
-    ) =>
+    ) => {
       runRecordPendingVisualStyleEdit(
         {
           activeBreakpointWidthState,
@@ -1370,7 +1377,9 @@ export function useEditorCanvasAndScreens({
         styles,
         elementInfo,
         metadata,
-      ),
+      );
+      syncUndoRedoState();
+    },
     [
       activeBreakpointWidthState,
       activeFile?.id,
@@ -1384,6 +1393,7 @@ export function useEditorCanvasAndScreens({
       selectedElement?.computedStyles,
       selectedElement?.inlineStyles,
       selectedElement?.sourceId,
+      syncUndoRedoState,
     ],
   );
 

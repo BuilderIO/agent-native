@@ -1,0 +1,363 @@
+import { Link } from "react-router";
+
+import type { reviewReport } from "../../lib/store-review.server";
+import { Button } from "../website-redesign/ds/button";
+import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { outsideApp, reviewOriginal, reviewSections } from "./guides";
+import { needsCredit } from "./guides/picture-credits";
+import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { appClip } from "./store-app-clips";
+import { GoodAndBad } from "./store-app-review";
+import { FeedbackMethod, UserFeedback } from "./store-community";
+import { feedbackFor } from "./store-community-data";
+import { ComparisonQuestions } from "./store-comparison-questions";
+import { storeApps } from "./store-content";
+import { Customization } from "./store-customization";
+import { development } from "./store-development";
+import { Development } from "./store-development-chart";
+import { EditorLabel } from "./store-editor-label";
+import { EditorPerformance } from "./store-editor-performance";
+import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
+import { appIcon, EvenIcon } from "./store-even-icon";
+import { PsdFidelity } from "./store-file-fidelity";
+import { guideScore } from "./store-file-results";
+import { gradePanels } from "./store-grade-preview";
+import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  FileCompatibility,
+  HowWeGrade,
+  Prices,
+  RelatedGuides,
+  SectionNav,
+} from "./store-guide-parts";
+import { Highlights, Recommendation } from "./store-highlights";
+import { InterfaceGallery } from "./store-interface-gallery";
+import { ReviewMods } from "./store-mods";
+import { modsForApp } from "./store-mods-data";
+import { StoreActions } from "./store-open";
+import { StoreDisclaimer } from "./store-parts";
+import { FeatureReport } from "./store-photo-report";
+import { evidenceUrl } from "./store-photo-report-data";
+import { reviewCopy as copy } from "./store-review-data";
+
+const text =
+  "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
+const section =
+  "grid min-w-0 scroll-mt-32 gap-4 border-t border-[var(--b-border-subtle)] pt-8";
+const heading = "m-0 text-2xl font-medium tracking-tight";
+const link = "w-fit text-sm font-medium underline! underline-offset-4";
+const words = {
+  compare: "Compare more ",
+  alternatives: " alternatives side by side",
+  verdict: "Would we switch?", // i18n-ignore: English review routes only.
+};
+
+// Reviews don't link to the app page, which credits every clip. These two show
+// their opening clip's credit further down, under a picture or another clip.
+const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
+
+export function StoreReview({
+  review,
+  score,
+  originalScores,
+  grid,
+  trials,
+  feedback,
+  highlights,
+  related,
+}: ReturnType<typeof reviewReport>) {
+  const listed = storeApps.find((entry) => entry.id === review.id);
+  // An app that isn't in the Store links to its own website instead.
+  const outside = listed ? undefined : outsideApp(review.name);
+  const app = listed ?? outside;
+  if (!app) throw new Error("Unknown app: " + review.id);
+  const original = reviewOriginal(review);
+  const trial = trials.at(0);
+  const extras = trials.slice(1);
+  const fieldwork = trial && { trial, additionalTrials: extras };
+  const { compatibility, pairs } = review;
+  const reports = [
+    {
+      id: "reports-" + review.id,
+      name: review.name,
+      icon: <EvenIcon src={appIcon(app)} size={20} />,
+      highlights,
+    },
+    {
+      id: "reports-original",
+      name: original.name,
+      icon: <EvenIcon src={original.icon} size={20} />,
+      highlights: [],
+    },
+  ].flatMap((product) => {
+    const item = feedbackFor({ feedback }, product.name);
+    if (!item) return [];
+    // The new quotes take the place of every older one on the page.
+    return [
+      { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
+    ];
+  });
+  const windows = pairs?.windows ?? [review.window, original.window];
+  const timings =
+    trial && original.performance && review.performance
+      ? {
+          trial,
+          text: { ...original.performance, ...review.performanceText },
+          summary: review.performance,
+        }
+      : undefined;
+  const editors = [
+    {
+      name: app.name,
+      icon: appIcon(app),
+      shot: windows[0],
+      slides: pairs ? [pairs.slides[0]] : review.slides,
+    },
+    {
+      name: original.name,
+      icon: original.icon,
+      shot: windows[1],
+      slides: pairs
+        ? [pairs.slides[1]]
+        : [...original.slides].sort(
+            (a, b) =>
+              Number(b.src === review.originalLead) -
+              Number(a.src === review.originalLead),
+          ),
+    },
+  ];
+  // One picture has no name under it, so the other app's never stands alone.
+  const hero = editors.flatMap(({ name, icon, shot, slides }) => {
+    if (!windows[0] || !shot) return [];
+    // A licensed opening slide already shows the maker and license below.
+    const first = slides.at(0);
+    const galleryCreditHref =
+      first?.src === shot.src && first.credit?.license
+        ? first.credit.href
+        : undefined;
+    const clip = name === app.name ? appClip(app) : undefined;
+    const creditsClip =
+      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
+    const alt = clip?.alt ?? shot.alt;
+    return [{ name, icon, shot, alt, galleryCreditHref, creditsClip, clip }];
+  });
+  const galleries = editors.filter(({ slides }) => slides.length > 0);
+  const { verdict } = review;
+  const products = [
+    appGrades(
+      app,
+      review.name,
+      score,
+      fieldwork,
+      // An app nobody has reviewed yet has no reports to jump to.
+      reports.some(({ id }) => id === "reports-" + app.id)
+        ? "reports-" + app.id
+        : "scoring",
+    ),
+    originalGrades(
+      original.name,
+      original.name,
+      original.icon,
+      originalScores,
+      "reports-original",
+    ),
+  ];
+  return (
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+      <PageSection gridLines="edges" className="overflow-clip!">
+        <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
+          <header className={heroGrid(hero.length)}>
+            <div className={heroText(hero.length)}>
+              <EvenIcon src={appIcon(app)} size={72} />
+              <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+                {app.name}
+                <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                  {review.choice}
+                </span>
+              </h1>
+              <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
+                {verdict ? (
+                  <Highlights text={verdict.intro} />
+                ) : (
+                  (review.intro ?? review.description)
+                )}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5">
+                {listed && <StoreActions type="app" id={listed.id} />}
+                {outside && (
+                  <Button variant="cta" href={outside.href}>
+                    {outside.action}
+                  </Button>
+                )}
+                {listed?.source && (
+                  <a className={link} href={listed.source}>
+                    {copy.source}
+                  </a>
+                )}
+              </div>
+            </div>
+            {hero.length > 0 && <EditorWindows windows={hero} />}
+          </header>
+          <GradeTable
+            products={products}
+            panels={
+              verdict &&
+              ((product) =>
+                gradePanels({
+                  product,
+                  products,
+                  grid,
+                  trials,
+                  reports: feedbackFor({ feedback }, product.listed),
+                  results: [score],
+                  taskLabels: original.performance?.shortLabels,
+                }))
+            }
+          />
+          {verdict && (
+            <GoodAndBad
+              verdict={verdict}
+              level="h2"
+              className="-mt-8 mb-4 grid min-w-0 gap-x-11 md:-mt-12 md:mb-6 md:grid-cols-2"
+            />
+          )}
+          <SectionNav
+            sections={{
+              interface: true,
+              matrix: true,
+              "file-compatibility": true,
+              performance: Boolean(timings),
+              prices: true,
+              reports: reports.length > 0,
+              development: Boolean(development(review.name)),
+              customization: true,
+              mods: modsForApp(app.id).length > 0,
+            }}
+          />
+          <section id="interface" className={section}>
+            <h2 className={heading}>{review.headline}</h2>
+            <p className={text}>
+              <Highlights text={review.body} />
+            </p>
+            {galleries.length > 0 && (
+              <div
+                className={
+                  "grid min-w-0 gap-6 " +
+                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                }
+              >
+                {galleries.map(({ name, slides }) => (
+                  <div className="min-w-0" key={name}>
+                    <h3 className="mt-0 mb-3 font-medium">
+                      <EditorLabel name={name} />
+                    </h3>
+                    <InterfaceGallery slides={slides} />
+                  </div>
+                ))}
+              </div>
+            )}
+            {review.clip && <ClipFigure clip={review.clip} />}
+            {original.interfaceLink && (
+              <a className={link} href={original.interfaceLink.href}>
+                {original.interfaceLink.text}
+              </a>
+            )}
+            <p className={text}>
+              <Highlights text={review.result} />
+            </p>
+            <p className={text}>
+              <Highlights text={review.snag} />
+            </p>
+          </section>
+          <FeatureReport
+            slug={review.original}
+            intro={
+              <div className="mt-3 mb-5 grid gap-3">
+                <p className={text}>
+                  <Highlights text={review.tradeoff} />
+                </p>
+                <Link
+                  to={`/apps/alternatives/${review.original}/#matrix`}
+                  className={link}
+                >
+                  {words.compare + original.name + words.alternatives}
+                </Link>
+              </div>
+            }
+            grid={grid}
+            score={guideScore(score).values[0] ?? null}
+          />
+          <GuideStudies studies={reviewSections(review)} />
+          {compatibility.samples ? (
+            <PsdFidelity solo={compatibility} />
+          ) : (
+            <FileCompatibility {...compatibility} />
+          )}
+          {timings && (
+            <EditorPerformance {...timings} extras={extras} slug={review.id} />
+          )}
+          <Prices names={grid.apps} plans={original.plans} />
+          {reports.length > 0 && (
+            <section id="reports" className={section}>
+              <h2 className={heading}>{copy.voice}</h2>
+              {reports.map(({ item, ...product }) => (
+                <UserFeedback key={product.id} {...product} reports={item} />
+              ))}
+              <FeedbackMethod />
+            </section>
+          )}
+          <Development
+            names={[review.name, original.name]}
+            note={review.activity}
+          />
+          <Customization
+            names={grid.apps}
+            modLinks={
+              new Map(
+                modsForApp(app.id).length
+                  ? [[review.name, { href: "#mods" }]]
+                  : [],
+              )
+            }
+          />
+          <ReviewMods appId={app.id} />
+          <Recommendation heading={words.verdict} text={review.takeaway} />
+          <ComparisonQuestions slug={review.id} />
+
+          <RelatedGuides
+            title={copy.related}
+            items={related.map(({ icon, ...item }) => ({
+              ...item,
+              icon: <EvenIcon src={icon} size={32} />,
+            }))}
+          />
+          <HowWeGrade original={original.name}>
+            <p className={text}>{review.edition}</p>
+            {review.feedback && <p className={text}>{review.feedback}</p>}
+            {review.method?.map((parts, i) => (
+              <p
+                key={i}
+                className={text + " [&_a]:underline! [&_a]:underline-offset-4"}
+              >
+                <InlineText parts={parts} />
+              </p>
+            ))}
+            {review.proof && (
+              <a
+                className={link}
+                href={evidenceUrl.replace(
+                  "README.md",
+                  "fieldwork/visual/README.md#" + review.proof,
+                )}
+              >
+                {copy.proof}
+              </a>
+            )}
+          </HowWeGrade>
+        </GridInner>
+      </PageSection>
+      <StoreDisclaimer />
+    </div>
+  );
+}

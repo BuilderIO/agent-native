@@ -1,11 +1,11 @@
 ---
 title: "Enrutamiento"
-description: "Enrutamiento basado en archivos para aplicaciones nativas del agente con React Router v8: páginas, parámetros dinámicos y navegación."
+description: "Enrutamiento basado en archivos para aplicaciones Agent-Native con React Router v8: páginas, parámetros dinámicos y navegación."
 ---
 
 # Enrutamiento
 
-Las aplicaciones nativas del agente usan **React Router v8** con enrutamiento basado en archivos a través de `flatRoutes()` de `@react-router/fs-routes`. Cada archivo en `app/routes/` se convierte en una URL. Las plantillas usan la convención de notación con puntos. Los puntos separan segmentos de URL dentro de un único nombre de archivo.
+Las aplicaciones Agent-Native usan **React Router v8** con enrutamiento basado en archivos a través de `flatRoutes()` de `@react-router/fs-routes`. Cada archivo en `app/routes/` se convierte en una URL. Las plantillas usan la convención de notación con puntos. Los puntos separan segmentos de URL dentro de un único nombre de archivo.
 
 Esta página cubre las rutas de cliente, las páginas renderizadas en el navegador a partir de `app/routes/`. Las rutas de servidor son un sistema aparte: rutas de archivo de Nitro bajo `server/routes/`, más los propios endpoints `/_agent-native/*` del framework. Esas viven en la página [Rutas](/docs/server-routes). Los dos no comparten directorio, convención de nombres, ni router, así que un archivo de `server/routes/` nunca se convierte en una página aquí y un archivo de `app/routes/` nunca se convierte en un endpoint de servidor.
 
@@ -63,7 +63,7 @@ En Chat, `rootAuth: true` puede servir el acceso en `/` antes de que React Route
 | -------------------------- | ---------------------- | --------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | Ruta de índice                                                                    |
 | `dashboard.tsx`            | `/dashboard`           | Página simple                                                                     |
-| `extensions.$id.tsx`       | `/extensions/:id`      | Se anida dentro del `<Outlet/>` de `extensions.tsx`. `$` es un parámetro dinámico |
+| `reports.$id.tsx`          | `/reports/:id`         | Se anida dentro del `<Outlet/>` de `reports.tsx`. `$` es un parámetro dinámico    |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | El `_` final evita la anidación bajo `dashboard.tsx`, así que es su propia página |
 | `_app.tsx`                 | (sin segmento de URL)  | Layout sin ruta. Prefijo con `_`                                                  |
 | `inbox/route.tsx`          | `/inbox`               | Forma de carpeta. `route.tsx` es el índice                                        |

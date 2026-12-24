@@ -5,9 +5,9 @@ description: "Claude - 每个用户的代码级自定义 - skills、内存、指
 
 # 代理资源
 
-每个代理本机应用程序都附带**代理资源**：使代理成为您的自定义层。它包含团队指令 (`AGENTS.md`)、共享学习内容 (`LEARNINGS.md`)、个人结构化内存 (`memory/MEMORY.md`)、代理按需拉入的 skills、自定义子代理、计划作业和连接的 MCP 服务器 — 您期望从 Claude 代码 / Codex 设置获得的一切。
+每个 Agent-Native 应用程序都附带**代理资源**：使代理成为您的自定义层。它包含团队指令 (`AGENTS.md`)、共享学习内容 (`LEARNINGS.md`)、个人结构化内存 (`memory/MEMORY.md`)、代理按需拉入的 skills、自定义子代理、计划作业和连接的 MCP 服务器 — 您期望从 Claude Code / Codex 设置获得的一切。
 
-变化：**它是 PostgreSQL/PGlite 行，而不是文件系统文件。**每个用户都将自己的一套代理资源存储在数据库中。没有要启动的开发盒，没有每个用户的容器，没有要安装的文件。多租户 SaaS 可以为每个用户提供基本上免费的完全可定制的代理，因为所有这些都是行——个人内存、个人 MCP 服务器、个人 skills、个人子代理——并且共享代码库同时托管所有这些。
+变化：**它是 PostgreSQL/PGlite 行，而不是文件系统文件。** 每个用户都将自己的一套代理资源存储在数据库中。没有要启动的开发盒，没有每个用户的容器，没有要安装的文件。多租户 SaaS 可以为每个用户提供基本上免费的完全可定制的代理，因为所有这些都是行——个人内存、个人 MCP 服务器、个人 skills、个人子代理——并且共享代码库同时托管所有这些。
 
 <Diagram id="doc-block-1729nmr" title={"Claude-Code 设置，但作为代理资源存储在 PostgreSQL/PGlite 中"} summary={"相同的定制层——指令、技能、内存、代理、作业、MCP——除了每个文件都是共享多租户数据库中的一行。"}>
 
@@ -70,7 +70,7 @@ description: "Claude - 每个用户的代码级自定义 - skills、内存、指
 
 </Diagram>
 
-| Claude代码/Codex              | 代理本机资源                            |
+| Claude Code/Codex             | Agent-Native 资源                       |
 | ----------------------------- | --------------------------------------- |
 | 本地磁盘上的文件              | 共享 PostgreSQL/PGlite 数据库中的行     |
 | 每个开发人员一个代码库        | 一个代码库，多个用户                    |
@@ -173,7 +173,7 @@ description: "Claude - 每个用户的代码级自定义 - skills、内存、指
 1. 打开 **资源** 选项卡 → **共享** → `AGENTS.md`（使用 `+` 创建它 → **文件** 如果缺少）。
 2. 添加一条规则，例如：
 
-   ```降价
+   ```markdown
    ## 语气
 
    要简洁。以答案开头。
@@ -273,7 +273,7 @@ instructions/legal-review-policy.md
 
 资源系统还播种个人 `LEARNINGS.md` 以与旧工作区兼容，但聊天预加载路径是共享的 `LEARNINGS.md` 加上个人 `memory/MEMORY.md`。
 
-**保存什么。**当您纠正代理（“始终使用 X 而不是 Y”）、共享偏好（“我更喜欢简洁的答案”）或揭示上下文（“我的团队将此称为“调度层””）时，代理会捕获该学习内容，因此不会重复错误或重新询问。项目范围内的学习内容在共享的 `LEARNINGS.md` 中；用户特定内存位于 `memory/` 下。 `capture-learnings` 技能说明了何时以及如何进行。
+**保存什么。** 当您纠正代理（“始终使用 X 而不是 Y”）、共享偏好（“我更喜欢简洁的答案”）或揭示上下文（“我的团队将此称为“调度层””）时，代理会捕获该学习内容，因此不会重复错误或重新询问。项目范围内的学习内容在共享的 `LEARNINGS.md` 中；用户特定内存位于 `memory/` 下。 `capture-learnings` 技能说明了何时以及如何进行。
 
 **适合的地方。**
 
@@ -453,10 +453,10 @@ pnpm action resource-read --scope workspace --path "context/brand.md"
 pnpm action resource-effective --path "context/brand.md"
 
 # 写一个资源
-pnpm action resource-write --path "notes/meeting.md" --content "# 会议记录...”
+pnpm action resource-write --path "notes/meeting.md" --content "# 会议记录..."
 
 # 仅在你读取之后无人保存时才替换资源
-pnpm action resource-write --path "notes/meeting.md" --content "# 会议记录...” --expected-revision "rev_…"
+pnpm action resource-write --path "notes/meeting.md" --content "# 会议记录..." --expected-revision "rev_…"
 
 # 删除资源
 pnpm action resource-delete --path "notes/old.md"

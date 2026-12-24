@@ -1,23 +1,23 @@
 ---
-title: "Agent-Native コード UI"
-description: "共有 UI パッケージ、デスクトップ ホスト ブリッジ、および CLI 実行ストアを使用して、Agent-Native コード サーフェスを構築およびカスタマイズします。"
+title: "Agent-Native Code UI"
+description: "共有 UI パッケージ、デスクトップ ホスト ブリッジ、および CLI 実行ストアを使用して、Agent-Native Code サーフェスを構築およびカスタマイズします。"
 ---
 
-# Agent-Native コード UI
+# Agent-Native Code UI
 
 > **対象者:** コーディング ワークスペースを構築またはカスタマイズするホスト作成者
 > 共有コード UI パッケージ上のサーフェス (CLI、デスクトップ、またはブラウザ テンプレート)。
 
 ## どのコーディング ドキュメントが必要ですか? {#which-doc}
 
-| あなたがしたいのは…                                                                             | 使用                                    |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Claude-Code/Codex スタイル **コーディング ワークスペース UI** をレンダリングします              | **Agent-Native コード UI** (このページ) |
-| 独自のループ + ツールを使用して、**エージェント**として Claude コード / Codex / Pi を実行します | [Harness Agents](/docs/harness-agents)  |
-| エージェントの **`run-code` ツール**を実行するバックエンドを交換します                          | [Adapters](/docs/sandbox-adapters)      |
-| エージェントが呼び出せるように CLI ツール (`gh`、`ffmpeg`) をラップします                       | [Adapters](/docs/sandbox-adapters)      |
+| あなたがしたいのは…                                                                           | 使用                                   |
+| --------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Claude-Code/Codex スタイル **コーディング ワークスペース UI** をレンダリングします            | **Agent-Native Code UI** (このページ)  |
+| 独自のループ + ツールを使用して、**エージェント**として Claude Code / Codex / Pi を実行します | [Harness Agents](/docs/harness-agents) |
+| エージェントの **`run-code` ツール**を実行するバックエンドを交換します                        | [Adapters](/docs/sandbox-adapters)     |
+| エージェントが呼び出せるように CLI ツール (`gh`、`ffmpeg`) をラップします                     | [Adapters](/docs/sandbox-adapters)     |
 
-Agent-Native コードは、Agent-Native コーディング サーフェスです。コーディング セッション、スラッシュ コマンド、移行、監査、トランスクリプト、実行制御、フォローアップ用のローカル Claude コード/Codex スタイルのワークスペースです。そのままの `npx @agent-native/core@latest` コマンドでこのワークスペースを開きます。 `npx @agent-native/core@latest code` は、同じエクスペリエンスを実現するための明示的なサブコマンドです。
+Agent-Native Code は、Agent-Native コーディング サーフェスです。コーディング セッション、スラッシュ コマンド、移行、監査、トランスクリプト、実行制御、フォローアップ用のローカル Claude Code/Codex スタイルのワークスペースです。そのままの `npx @agent-native/core@latest` コマンドでこのワークスペースを開きます。 `npx @agent-native/core@latest code` は、同じエクスペリエンスを実現するための明示的なサブコマンドです。
 
 3 つのレイヤーがあります:
 
@@ -92,7 +92,7 @@ Agent-Native コードは、Agent-Native コーディング サーフェスで�
 
 </Diagram>
 
-現在の分割は意図的に統合されています。標準のエージェント サイドバーとエージェント チームはコア `run-manager` ライフサイクルで実行されますが、Agent-Native コードはファイルベースのコード実行ストアと共有バックグラウンド実行コントローラー ボキャブラリに支えられたローカルの長時間実行セッションを使用します。
+現在の分割は意図的に統合されています。標準のエージェント サイドバーとエージェント チームはコア `run-manager` ライフサイクルで実行されますが、Agent-Native Code はファイルベースのコード実行ストアと共有バックグラウンド実行コントローラー ボキャブラリに支えられたローカルの長時間実行セッションを使用します。
 
 共有 UI はホスト主導型です。 Electron で実行されているのか、ブラウザ テンプレートで実行されているのか、それとも将来ホストされるシェルで実行されているのかはわかりません。ホストは `CodeAgentsHost` 実装を提供します。
 
@@ -120,7 +120,7 @@ export function CodeSurface() {
 }
 ```
 
-ホストは同じリスト内で実行ソースを混在させることができます。ローカル Agent-Native コード セッション
+ホストは同じリスト内で実行ソースを混在させることができます。ローカル Agent-Native Code セッション
 それぞれが存在する限り、エージェント チームまたはその他のバックグラウンド実行アダプターの隣に表示できます
 エントリは `CodeAgentRun` に正規化されます。ホストが `sourceLabel` を供給する場合、
 `source` または `kind`、ハブは「ローカル コード」などの小さなソース ラベルをレンダリングします
@@ -143,7 +143,7 @@ export function CodeSurface() {
 
 ## Codex CLI 認証 {#codex-cli-auth}
 
-Agent-Native コードでは、OpenAI API キーの代わりにローカル Codex CLI ログインを使用できます。
+Agent-Native Code では、OpenAI API キーの代わりにローカル Codex CLI ログインを使用できます。
 `PATH` に Codex CLI をインストールし、一度サインインして、デスクトップまたはを再起動します。
 すでに開いている場合は、UI をコーディングします:
 
@@ -189,7 +189,7 @@ CLI によって使用されるファイルバックアップされた実行ス�
 
 ## CLI 実行コントロール
 
-トップレベルの CLI は、Claude コードまたは Codex のように動作します。
+トップレベルの CLI は、Claude Code または Codex のように動作します。
 
 ```bash
 npx @agent-native/core@latest
@@ -237,7 +237,7 @@ npx @agent-native/core@latest code ui
 | **計画モード** | `--plan`   | ファイルの作成やミューテーションの実行を行わずに、検査、計画、説明を行います。                                                      |
 | **自動モード** | `--auto`   | ファイルの編集、チェックの実行、および一時停止は、本当に破壊的なファイル、git、パブリッシュ、またはデータ操作の場合にのみ行います。 |
 
-自動モードは、ローカル Agent-Native コード セッションのデフォルトです。プランモードを
+自動モードは、ローカル Agent-Native Code セッションのデフォルトです。プランモードを
 評価、アーキテクチャ、レビュー、または事前に提案が必要なタスク
 編集。
 
@@ -273,7 +273,7 @@ npx @agent-native/core@latest code ui
 
 ## ストアを実行
 
-ローカルの Agent-Native コード実行は次の場所に保存されます:
+ローカルの Agent-Native Code 実行は次の場所に保存されます:
 
 ```text
 ~/.agent-native/code-agents
@@ -307,7 +307,7 @@ AGENT_NATIVE_CODE_AGENTS_HOME=./data/code-agents pnpm dev
 
 ## 共有コンポーザー
 
-Agent-Native コードは同じ `AgentComposerFrame` + `PromptComposer` を使用します /
+Agent-Native Code は同じ `AgentComposerFrame` + `PromptComposer` を使用します /
 `TiptapComposer` スタックは `@agent-native/toolkit/app/chat/composer` から
 フレームワーク エージェントのサイドバー。別個にフォークしないでください
 テキストエリア、コーディングツールピッカー、アップロードピッカー、音声ボタン、モデルピッカー、または入力して送信
@@ -321,7 +321,7 @@ standard sidebar composer. Code uses `PromptComposer` directly because the host
 
 ## 共有コーディング ツール
 
-サイドバー開発エージェントと Agent-Native コードは両方とも同じ最小値を使用します
+サイドバー開発エージェントと Agent-Native Code は両方とも同じ最小値を使用します
 コーディング ツール プロファイル: `bash`、`read`、`edit`、および `write`。 `bash` がデフォルトです
 ファイルのリスト/検索、テストの実行、プロジェクト CLI の呼び出し用。 `read`
 は行番号付きのファイルスライスを示します。 `edit` は正確なテキスト置換を適用します。そして
@@ -348,7 +348,7 @@ standard sidebar composer. Code uses `PromptComposer` directly because the host
 
 ## スラッシュコマンド
 
-Agent-Native コードは、移行を別個のアプリ カテゴリとしてではなく、機能として扱います。 `/migrate` は、同じホスト コントラクト上の組み込みゴール、プロジェクト コマンド、またはカスタム命令パックにすることができます。
+Agent-Native Code は、移行を別個のアプリ カテゴリとしてではなく、機能として扱います。 `/migrate` は、同じホスト コントラクト上の組み込みゴール、プロジェクト コマンド、またはカスタム命令パックにすることができます。
 
 ### `/migrate` を使用した Agent-Native への移行 {#migrate}
 
@@ -377,7 +377,7 @@ npx @agent-native/core@latest migrate ./my-next-app --out ../migrated-app   # sh
 .agents/skills/*/SKILL.md
 ```
 
-ホストが `listCodePacks` を実装すると、共有 UI はレールにプロジェクト コマンドと skills を表示します。コマンド行には `/<command>` が挿入され、スキル行には焦点を当てた「`<skill>` スキルを使用する…」プロンプトが挿入されるため、レールは実行可能なままになります。組み込みのスラッシュ ゴール `/migrate` および `/audit` は、グローバル Agent-Native コード コントロール用に予約されたままになります。また、`status` や `resume` などの実行コントロール名も同様です。これらはスラッシュなしで呼び出されるサブコマンド (`npx @agent-native/core@latest code status`、`npx @agent-native/core@latest code resume`) であり、スラッシュ ゴールではありません。
+ホストが `listCodePacks` を実装すると、共有 UI はレールにプロジェクト コマンドと skills を表示します。コマンド行には `/<command>` が挿入され、スキル行には焦点を当てた「`<skill>` スキルを使用する…」プロンプトが挿入されるため、レールは実行可能なままになります。組み込みのスラッシュ ゴール `/migrate` および `/audit` は、グローバル Agent-Native Code コントロール用に予約されたままになります。また、`status` や `resume` などの実行コントロール名も同様です。これらはスラッシュなしで呼び出されるサブコマンド (`npx @agent-native/core@latest code status`、`npx @agent-native/core@latest code resume`) であり、スラッシュ ゴールではありません。
 
 新しいコード ホスト用に別のスラッシュ コマンド レジストリを作成しないでください。プロジェクト
 コマンドと skills は `.agents/commands/*.md` から検出され、

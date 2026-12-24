@@ -5,7 +5,7 @@ description: "代理驱动的电子邮件客户端。连接您的 Gmail，客服
 
 # 邮件
 
-代理驱动的电子邮件客户端。连接您的 Gmail 帐户，客服人员可以为您阅读、起草、发送和组织电子邮件 - 还有一个您可以自己驾驶的快速、键盘优先的收件箱。想想超人，但代理是一等公民，代码库是你的。
+代理驱动的电子邮件客户端。连接您的 Gmail 帐户，客服人员可以为您阅读、起草、发送和组织电子邮件 - 还有一个您可以自己驾驶的快速、键盘优先的收件箱。想想 Superhuman，但代理是一等公民，代码库是你的。
 
 <WireframeBlock id="doc-block-1gy0mfl">
   <Screen
@@ -87,7 +87,7 @@ description: "代理驱动的电子邮件客户端。连接您的 Gmail，客服
 - **连接多个 Gmail 帐户** - 个人和工作在一个收件箱中。
 - **请客服人员做您能做的任何事情。**“总结我未读的电子邮件。” “起草一份礼貌拒绝的答复。” “存档一周以上的所有 Netlify 机器人电子邮件。”
 - **将草稿排队等待审核。** 队友和 Slack 用户可以要求代理为组织成员准备电子邮件；所有者审阅、编辑并从邮件发送。
-- **使用规则自动分类。**使用 actions（标签、存档、标记已读、加星标、垃圾箱）以简单英语（“来自新闻通讯”）设置自动化规则。
+- **使用规则自动分类。** 使用 actions（标签、存档、标记已读、加星标、垃圾箱）以简单英语（“来自新闻通讯”）设置自动化规则。
 - **跟踪打开并点击**您发送的电子邮件。
 - **使用一个查询搜索每个连接的收件箱**。
 - **批量存档、导出和标签** - 对于收件箱清理很有用。
@@ -157,7 +157,7 @@ pnpm install
 pnpm dev
 ```
 
-或者将邮件添加到现有的代理本机工作区：
+或者将邮件添加到现有的 Agent-Native 工作区：
 
 ```bash
 pnpm exec agent-native add-app
@@ -178,9 +178,9 @@ pnpm exec agent-native add-app
 
 **草稿工作流程。** 多个撰写草稿通过应用程序状态同步，排队的 SQL 草稿让队友或 Slack 用户请求邮件供所有者审阅和发送。
 
-**自动化和跟踪。**自然语言分类规则可以手动标记、存档、标记已读、加星标、垃圾箱或触发；发送的消息可以跟踪打开和点击。
+**自动化和跟踪。** 自然语言分类规则可以手动标记、存档、标记已读、加星标、垃圾箱或触发；发送的消息可以跟踪打开和点击。
 
-**搜索、批量 actions 和预览。**共享 actions 强大的收件箱搜索、批量存档/导出以及代理可以嵌入聊天中的内联线程预览。
+**搜索、批量 actions 和预览。** 共享 actions 强大的收件箱搜索、批量存档/导出以及代理可以嵌入聊天中的内联线程预览。
 
 ### 代理如何查看您的上下文
 
@@ -347,15 +347,15 @@ UI 中的路由：
 
 邮件由您更改。所有重要的事情都存在于少数几个地方——从那里开始。
 
-**添加代理功能。**使用 `defineAction` 在 `templates/mail/actions/` 下添加新文件。您的操作将成为代理工具、CLI 命令 (`pnpm action <name>`) 以及通过 `useActionQuery` / `useActionMutation` 键入的前端钩子表面。查看 `templates/mail/actions/star-email.ts` 作为一个简短示例，或者查看 `templates/mail/actions/manage-automations.ts` 作为具有多个子 actions 的示例。有关完整模式，请参阅 [actions](/docs/actions-overview) 文档。
+**添加代理功能。** 使用 `defineAction` 在 `templates/mail/actions/` 下添加新文件。您的操作将成为代理工具、CLI 命令 (`pnpm action <name>`) 以及通过 `useActionQuery` / `useActionMutation` 键入的前端钩子表面。查看 `templates/mail/actions/star-email.ts` 作为一个简短示例，或者查看 `templates/mail/actions/manage-automations.ts` 作为具有多个子 actions 的示例。有关完整模式，请参阅 [actions](/docs/actions-overview) 文档。
 
 **更改 UI。** 路由位于 `templates/mail/app/routes/` 中，组件位于 `templates/mail/app/components/email/` 和 `templates/mail/app/components/layout/` 中。该应用程序使用 `app/components/ui/` 和 Tabler 图标中的 shadcn/ui 原语 - 坚持这些。
 
-**更改代理的行为方式。**代理指导位于 `templates/mail/AGENTS.md` 中，skills 位于 `templates/mail/.agents/skills/` 中（`email-drafts`、`real-time-sync`、`security`、`self-modifying-code` 等）。代理行为是通过编辑 markdown 来更改的，而不是代码。
+**更改代理的行为方式。** 代理指导位于 `templates/mail/AGENTS.md` 中，skills 位于 `templates/mail/.agents/skills/` 中（`email-drafts`、`real-time-sync`、`security`、`self-modifying-code` 等）。代理行为是通过编辑 markdown 来更改的，而不是代码。
 
-**更改数据或设置。**跟踪表和相关结构的架构位于 `templates/mail/server/db/` 中。设置读取和写入从`@agent-native/core/settings`开始经过`readSetting` / `writeSetting`。应用程序状态（导航、草稿、一次性命令）使用 `@agent-native/core/application-state` 中的 `readAppState` / `writeAppState`。
+**更改数据或设置。** 跟踪表和相关结构的架构位于 `templates/mail/server/db/` 中。设置读取和写入从`@agent-native/core/settings`开始经过`readSetting` / `writeSetting`。应用程序状态（导航、草稿、一次性命令）使用 `@agent-native/core/application-state` 中的 `readAppState` / `writeAppState`。
 
-**添加新的自动化操作类型。**扩展 `templates/mail/actions/manage-automations.ts` 中的操作架构和 `templates/mail/actions/trigger-automations.ts` 中的执行器。
+**添加新的自动化操作类型。** 扩展 `templates/mail/actions/manage-automations.ts` 中的操作架构和 `templates/mail/actions/trigger-automations.ts` 中的执行器。
 
 **更改键盘快捷键。** `templates/mail/app/components/email/` 中存在按键绑定处理程序 - 搜索 `useHotkeys` 或 `addEventListener("keydown"` 以查找每个按键的接线位置。
 

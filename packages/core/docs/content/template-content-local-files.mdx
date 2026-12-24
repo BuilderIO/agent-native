@@ -156,7 +156,6 @@ a local-folder source, and opens the connection screen.
         }
       ],
       "components": "components",
-      "extensions": "extensions",
       "hide": ["**/_*.md", "**/_*.mdx"]
     }
   }
@@ -174,8 +173,7 @@ renames and moves to retain page identity instead of creating duplicates.
 
 Unknown frontmatter, imports, JSX, and custom MDX should be preserved by tools
 that edit the source. Local components remain in the configured `components/`
-folder and are loaded only through the trusted local bridge. Local extensions
-remain sandboxed under `extensions/`.
+folder and are loaded only through the trusted local bridge.
 
 ## Migrate from Local File Mode
 

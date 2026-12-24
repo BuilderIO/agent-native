@@ -1,0 +1,452 @@
+diff --git a/packages/app/studio/src/boot.ts b/packages/app/studio/src/boot.ts
+index 409dc0c..a89a62e 100644
+--- a/packages/app/studio/src/boot.ts
++++ b/packages/app/studio/src/boot.ts
+@@ -6,9 +6,8 @@ if (localStorage.getItem("opendaw-suppress-unload-guard") !== null) {
+     window.addEventListener("beforeunload", event => event.stopImmediatePropagation(), {capture: true})
+ }
+ import {App} from "@/ui/App.tsx"
+-import {EmptyExec, isDefined, panic, Progress, RuntimeNotification, RuntimeNotifier, UUID} from "@opendaw/lib-std"
++import {EmptyExec, isDefined, panic, RuntimeNotification, RuntimeNotifier} from "@opendaw/lib-std"
+ import {StudioService} from "@/service/StudioService"
+-import {SampleMetaData, SoundfontMetaData} from "@opendaw/studio-adapters"
+ import {Dialogs} from "@/ui/components/dialogs.tsx"
+ import {installCursors} from "@/ui/Cursors.ts"
+ import {BuildInfo} from "./BuildInfo"
+@@ -21,27 +20,22 @@ import {
+     BufferUnderrunDetector,
+     CloudAuthManager,
+     ContextMenu,
+-    FactoryCatalog,
+     GlobalSampleLoaderManager,
+     GlobalSoundfontLoaderManager,
+     Workers
+ } from "@opendaw/studio-core"
+-import {OpenPresetAPI, OpenSampleAPI, OpenSoundfontAPI, WclapCatalog} from "@/opendaw-api"
+ import {testFeatures} from "@/features.ts"
+ import {MissingFeature} from "@/ui/MissingFeature.tsx"
+-import {UpdateMessage} from "@/ui/UpdateMessage.tsx"
+ import {showStoragePersistDialog} from "@/AppDialogs"
+ import {Promises} from "@opendaw/lib-runtime"
+ import {AnimationFrame, Browser, Html, ShortcutManager} from "@opendaw/lib-dom"
+ import {AudioOutputDevice} from "@/audio/AudioOutputDevice"
+-import {reportVisitor} from "@/VisitorReporter"
+ import {FontLoader} from "@/ui/FontLoader"
+ import {ErrorHandler} from "@/errors/ErrorHandler.ts"
+ import {ReportNames} from "@/errors/ReportNames"
+-import {AudioData} from "@opendaw/lib-dsp"
+ import {ChainedSampleProvider, ChainedSoundfontProvider, ChainedWclapProvider} from "@opendaw/studio-p2p"
+ import {IconSymbol, initializeColors, setColorScheme} from "@opendaw/studio-enums"
+-import {SampleGarbage, SampleStorage, StudioPreferences, WclapStorage} from "@opendaw/studio-core"
++import {SampleGarbage, SampleStorage, StudioPreferences} from "@opendaw/studio-core"
+ import {StudioShortcutManager} from "@/service/StudioShortcutManager"
+ import {Tour} from "@/ui/tour/Tour"
+ import {Menu} from "@/ui/components/Menu"
+@@ -100,7 +94,6 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
+     // purge identifiers written by the old client-side counting (§25 TDDDG)
+     localStorage.removeItem("__id__")
+     localStorage.removeItem("reported-latencies")
+-    reportVisitor()
+     const audioWorklets = await Promises.tryCatch(AudioWorklets.createFor(context))
+     if (audioWorklets.status === "rejected") {
+         return panic(audioWorklets.error)
+@@ -128,23 +121,12 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
+         window.addEventListener("click", resumeOnClick, {capture: true})
+     }
+     const audioDevices = await AudioOutputDevice.create(context)
+-    FactoryCatalog.install({
+-        samples: () => OpenSampleAPI.get().all(),
+-        soundfonts: () => OpenSoundfontAPI.get().all(),
+-        presets: () => OpenPresetAPI.get().list()
+-    })
+-    WclapCatalog.get().tree().finally()
+-    const chainedSampleProvider = new ChainedSampleProvider({
+-        fetch: async (uuid: UUID.Bytes, progress: Progress.Handler): Promise<[AudioData, SampleMetaData]> =>
+-            OpenSampleAPI.get().load(uuid, progress)
+-    })
+-    const chainedSoundfontProvider = new ChainedSoundfontProvider({
+-        fetch: async (uuid: UUID.Bytes, progress: Progress.Handler): Promise<[ArrayBuffer, SoundfontMetaData]> =>
+-            OpenSoundfontAPI.get().load(uuid, progress)
+-    })
++    const localAssets = {
++        fetch: async (): Promise<never> => {throw new Error("Import this file into the local studio first.")}
++    }
++    const chainedSampleProvider = new ChainedSampleProvider(localAssets)
++    const chainedSoundfontProvider = new ChainedSoundfontProvider(localAssets)
+     const chainedWclapProvider = new ChainedWclapProvider()
+-    WclapStorage.installRemote(id => WclapCatalog.get().load(id)
+-        .catch(() => chainedWclapProvider.fetch(UUID.parse(id), Progress.Empty)))
+     SampleStorage.get().format = "smallest"
+     const sampleManager = new GlobalSampleLoaderManager(chainedSampleProvider, {retain: "while-used"})
+     const soundfontManager = new GlobalSoundfontLoaderManager(chainedSoundfontProvider)
+@@ -194,6 +176,14 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
+             .toast(message, isDefined(icon) ? IconSymbol.fromName(icon) : IconSymbol.Notification)
+     })
+     StorageFull.install(service.assetCache, () => StorageUsage.refresh().finally())
++    surface.own(service.engine.subscribeWorkletChanged(() => {
++        const worklet = service.engine.worklet.unwrap()
++        worklet.isReady().then(() => {
++            if (service.engine.worklet.contains(worklet)) {
++                document.documentElement.dataset.openDawWorklet = String(service.engine.sampleRate)
++            }
++        }, EmptyExec)
++    }))
+     replaceChildren(surface.ground, App(service))
+     Tour.install(service)
+     AnimationFrame.start(window)
+@@ -215,28 +205,8 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
+             Dialogs.cache()
+             return
+         }
+-        const checkExtensions = setInterval(() => {
+-            if (document.scripts.length > 1) {
+-                Dialogs.info({
+-                    headline: "Warning",
+-                    message: "Please disable extensions to avoid undefined behavior.",
+-                    okText: "Ignore"
+-                }).finally()
+-                clearInterval(checkExtensions)
+-            }
+-        }, 5_000)
+-        const checkUpdates = setInterval(async () => {
+-            if (!navigator.onLine) {return}
+-            const {status, value: newBuildInfo} = await Promises.tryCatch(loadBuildInfo())
+-            if (status === "resolved" && newBuildInfo.uuid !== undefined && newBuildInfo.uuid !== buildInfo.uuid) {
+-                document.body.prepend(UpdateMessage({service}))
+-                console.warn("A new version is online.")
+-                clearInterval(checkUpdates)
+-            }
+-        }, 5_000)
+-    } else {
+-        console.debug("No production checks (build version & updates).")
+     }
++    document.documentElement.dataset.openDawReady = "true"
+     if (Browser.isFirefox()) {
+         const persisted = await Promises.tryCatch(navigator.storage.persisted())
+         console.debug("Firefox.isPersisted", persisted.value)
+diff --git a/packages/app/studio/src/opendaw-api/CommunityAPI.ts b/packages/app/studio/src/opendaw-api/CommunityAPI.ts
+index 9d247ad..536d2aa 100644
+--- a/packages/app/studio/src/opendaw-api/CommunityAPI.ts
++++ b/packages/app/studio/src/opendaw-api/CommunityAPI.ts
+@@ -1,5 +1,5 @@
+ import {Lazy, Option, Progress} from "@opendaw/lib-std"
+-import {network, Promises} from "@opendaw/lib-runtime"
++import {network} from "@opendaw/lib-runtime"
+ import {ScriptPreamble} from "@opendaw/studio-scripting"
+ import {HttpStatus, retryTransient} from "./HttpRetry"
+ import {OpenDAWHeaders} from "./OpenDAWHeaders"
+@@ -14,21 +14,10 @@ export class CommunityAPI {
+     @Lazy
+     static get(): CommunityAPI {return new CommunityAPI()}
+ 
+-    // only a fetched index is kept: a failed fetch (memoizeAsync forgets rejections) is tried again next time
+-    readonly #scripts: () => Promise<CommunityScriptIndex> = Promises.memoizeAsync(() =>
+-        retryTransient(() => fetch(`${CommunityAPI.ScriptsIndexFile}?v=${Date.now()}`, {...OpenDAWHeaders, cache: "no-cache"})
+-            .then(response => response.ok ? response.json() : Promise.reject(new HttpStatus(response.status))), 3)
+-            .then(json => CommunityIndex.parseScripts(json)))
+-
+-    readonly #wclaps: () => Promise<WclapIndex> = Promises.memoizeAsync(() =>
+-        retryTransient(() => fetch(`${CommunityAPI.WclapsIndexFile}?v=${Date.now()}`, {...OpenDAWHeaders, cache: "no-cache"})
+-            .then(response => response.ok ? response.json() : Promise.reject(new HttpStatus(response.status))), 3)
+-            .then(json => WclapIndex.schema.parse(json)))
+-
+     private constructor() {}
+ 
+     // the community WebCLAPs, built from source by the opendaw-commons CI, same format and naming as the cloud ones
+-    wclaps(): Promise<WclapIndex> {return this.#wclaps().catch(() => WclapIndex.Empty)}
++    wclaps(): Promise<WclapIndex> {return Promise.resolve(WclapIndex.Empty)}
+ 
+     loadWclap(uuid: string, progress: Progress.Handler = Progress.Empty, signal?: AbortSignal): Promise<ArrayBuffer> {
+         return retryTransient(() => fetch(`${CommunityAPI.FileRoot}/wclaps/${uuid}.wclap`, {...OpenDAWHeaders, signal})
+@@ -38,7 +27,7 @@ export class CommunityAPI {
+     }
+ 
+     // a missing or broken index is an empty catalogue, the editors work without it
+-    scripts(): Promise<CommunityScriptIndex> {return this.#scripts().catch(() => CommunityIndex.EmptyScripts)}
++    scripts(): Promise<CommunityScriptIndex> {return Promise.resolve(CommunityIndex.EmptyScripts)}
+ 
+     async scriptsFor(target: CommunityScriptTarget): Promise<ReadonlyArray<CommunityScript>> {
+         return (await this.scripts()).scripts.filter(entry => entry.target === target)
+diff --git a/packages/app/studio/src/opendaw-api/IndexFetch.ts b/packages/app/studio/src/opendaw-api/IndexFetch.ts
+index 9c9cb05..729d43d 100644
+--- a/packages/app/studio/src/opendaw-api/IndexFetch.ts
++++ b/packages/app/studio/src/opendaw-api/IndexFetch.ts
+@@ -1,23 +1,2 @@
+-import {panic, TimeSpan} from "@opendaw/lib-std"
+-import {network, Promises, RetryOption} from "@opendaw/lib-runtime"
+-
+-const AttemptTimeout = TimeSpan.seconds(10)
+-const RetryInterval = TimeSpan.seconds(1)
+-
+-const IndefiniteRetry = (url: string): RetryOption => ({
+-    retry: (reason: unknown, exec: () => void): boolean => {
+-        console.debug(`[ProjectLoad] index '${url}' failed: ${reason} > will retry in ${RetryInterval.toString()}`)
+-        setTimeout(exec, RetryInterval.millis())
+-        return true
+-    }
+-})
+-
+-// The published index is the catalogue and project loading waits for it, so this never rejects: a silent
+-// request is aborted after AttemptTimeout and a fresh one is sent, indefinitely, until one resolves.
+-export const fetchIndex = (url: string, headers: RequestInit): Promise<unknown> =>
+-    Promises.retry(() => network
+-        .limitFetch(`${url}?v=${Date.now()}`, {
+-            ...headers, cache: "no-cache", signal: AbortSignal.timeout(AttemptTimeout.millis())
+-        })
+-        .then(response => response.ok ? response.json() : panic(`${response.status} ${response.statusText}`)),
+-        IndefiniteRetry(url))
++export const fetchIndex = (_url: string, _headers: RequestInit): Promise<unknown> =>
++    Promise.resolve({version: 1, folders: []})
+diff --git a/packages/app/studio/src/opendaw-api/OpenPresetAPI.ts b/packages/app/studio/src/opendaw-api/OpenPresetAPI.ts
+index 10da27e..028c3ae 100644
+--- a/packages/app/studio/src/opendaw-api/OpenPresetAPI.ts
++++ b/packages/app/studio/src/opendaw-api/OpenPresetAPI.ts
+@@ -1,18 +1,10 @@
+ import {
+-    asDefined, isDefined, Lazy, panic, Procedure, tryCatch, unitValue, UUID
++    asDefined, isDefined, Lazy, panic, Procedure, unitValue, UUID
+ } from "@opendaw/lib-std"
+ import {network, Promises} from "@opendaw/lib-runtime"
+ import {Browser} from "@opendaw/lib-dom"
+-import {InstrumentFactories} from "@opendaw/studio-adapters"
+-import {EffectFactories, PresetMeta} from "@opendaw/studio-core"
++import {PresetMeta} from "@opendaw/studio-core"
+ import {OpenDAWHeaders} from "./OpenDAWHeaders"
+-import {CommunityIndex, PresetDevices} from "./CommunityIndex"
+-
+-const Devices: PresetDevices = {
+-    isInstrument: (key: string): key is InstrumentFactories.Keys => Object.hasOwn(InstrumentFactories.Named, key),
+-    isAudioEffect: (key: string): key is EffectFactories.AudioEffectKeys => Object.hasOwn(EffectFactories.AudioNamed, key),
+-    isMidiEffect: (key: string): key is EffectFactories.MidiEffectKeys => Object.hasOwn(EffectFactories.MidiNamed, key)
+-}
+ 
+ export class OpenPresetAPI {
+     static readonly FileRoot = "https://assets.opendaw.studio/community"
+@@ -28,35 +20,7 @@ export class OpenPresetAPI {
+     private constructor() {this.#files = new Map()}
+ 
+     @Lazy
+-    async list(): Promise<ReadonlyArray<PresetMeta>> {
+-        const groups = OpenPresetAPI.readsDevPresets() ? ["presets", "dev/presets"] : ["presets"]
+-        const lists = await Promise.all(groups.map(group => this.#listGroup(group)))
+-        const presets = lists.flat()
+-        console.info(`OpenPresetAPI.list loaded ${presets.length} stock preset(s)`)
+-        return presets
+-    }
+-
+-    async #listGroup(group: string): Promise<ReadonlyArray<PresetMeta>> {
+-        const url = `${OpenPresetAPI.FileRoot}/${group}/index.json?t=${Date.now()}`
+-        const result = await Promises.tryCatch(Promises.retry(() =>
+-            network.defaultFetch(url, OpenDAWHeaders).then(response => response.json())))
+-        if (result.status === "rejected") {
+-            console.warn("OpenPresetAPI.list fetch failed", url, result.error)
+-            return []
+-        }
+-        const parsed = tryCatch(() => CommunityIndex.parsePresets(result.value))
+-        if (parsed.status === "failure") {
+-            console.warn("OpenPresetAPI.list unexpected payload", url, parsed.error)
+-            return []
+-        }
+-        return parsed.value.flatMap(entry => CommunityIndex.toPresetMeta(entry, Devices).match({
+-            none: () => [],
+-            some: meta => {
+-                this.#files.set(entry.uuid, `${group}/${entry.url}`)
+-                return [meta]
+-            }
+-        }))
+-    }
++    async list(): Promise<ReadonlyArray<PresetMeta>> {return []}
+ 
+     async load(uuid: UUID.Bytes,
+                progress?: Procedure<unitValue>,
+diff --git a/packages/app/studio/src/opendaw-api/OpenWclapAPI.ts b/packages/app/studio/src/opendaw-api/OpenWclapAPI.ts
+index d6c1b3d..1ad7174 100644
+--- a/packages/app/studio/src/opendaw-api/OpenWclapAPI.ts
++++ b/packages/app/studio/src/opendaw-api/OpenWclapAPI.ts
+@@ -1,5 +1,5 @@
+ import {Lazy, Option, Progress} from "@opendaw/lib-std"
+-import {network, Promises} from "@opendaw/lib-runtime"
++import {network} from "@opendaw/lib-runtime"
+ import {HttpStatus, retryTransient} from "./HttpRetry"
+ import {OpenDAWHeaders} from "./OpenDAWHeaders"
+ import {WclapIndex, WclapIndexEntry} from "./WclapIndex"
+@@ -12,16 +12,10 @@ export class OpenWclapAPI {
+     @Lazy
+     static get(): OpenWclapAPI {return new OpenWclapAPI()}
+ 
+-    // only a fetched index is kept: a failed fetch (memoizeAsync forgets rejections) is tried again next time
+-    readonly #memoized: () => Promise<WclapIndex> = Promises.memoizeAsync(() =>
+-        retryTransient(() => fetch(`${OpenWclapAPI.IndexFile}?v=${Date.now()}`, {...OpenDAWHeaders, cache: "no-cache"})
+-            .then(response => response.ok ? response.json() : Promise.reject(new HttpStatus(response.status))), 3)
+-            .then(json => WclapIndex.schema.parse(json)))
+-
+     private constructor() {}
+ 
+     // a missing or broken index is an empty catalogue for now, unlike samples nothing waits for it
+-    tree(): Promise<WclapIndex> {return this.#memoized().catch(() => WclapIndex.Empty)}
++    tree(): Promise<WclapIndex> {return Promise.resolve(WclapIndex.Empty)}
+ 
+     async all(): Promise<ReadonlyArray<WclapIndexEntry>> {return WclapIndex.flatten(await this.tree())}
+ 
+diff --git a/packages/app/studio/src/ui/dashboard/ActionButtons.tsx b/packages/app/studio/src/ui/dashboard/ActionButtons.tsx
+index 30636a1..f7c2bda 100644
+--- a/packages/app/studio/src/ui/dashboard/ActionButtons.tsx
++++ b/packages/app/studio/src/ui/dashboard/ActionButtons.tsx
+@@ -1,12 +1,10 @@
+ import css from "./ActionButtons.sass?inline"
+ import {Html} from "@opendaw/lib-dom"
+-import {EmptyExec, Lifecycle} from "@opendaw/lib-std"
++import {Lifecycle} from "@opendaw/lib-std"
+ import {createElement} from "@opendaw/lib-jsx"
+ import {IconSymbol} from "@opendaw/studio-enums"
+ import {Icon} from "@/ui/components/Icon"
+ import {StudioService} from "@/service/StudioService"
+-import {connectRoom} from "@/service/StudioLiveRoomConnect"
+-import {NeuralDemux} from "@/service/NeuralDemux.tsx"
+ 
+ const className = Html.adoptStyleSheet(css, "ActionButtons")
+ 
+@@ -21,17 +19,9 @@ export const ActionButtons = ({service}: Construct) => (
+                 onclick={() => service.newProject()}>
+             <Icon symbol={IconSymbol.New}/><span>New Project</span>
+         </button>
+-        <button className="action" title="Jam with others in real time, share a link."
+-                onclick={() => connectRoom(service)}>
+-            <Icon symbol={IconSymbol.Connected}/><span>New Live Room</span>
+-        </button>
+         <button className="action" title="Load a project bundle (.odb) from disk."
+                 onclick={() => service.importBundle()}>
+             <Icon symbol={IconSymbol.Folder}/><span>Open Bundle</span>
+         </button>
+-        <button className="action" title="Split a music file into drums, bass, vocals and other."
+-                onclick={() => NeuralDemux.run(service).catch(EmptyExec)}>
+-            <Icon symbol={IconSymbol.Robot}/><span>Neural Demux</span>
+-        </button>
+     </div>
+-)
++)
+\ No newline at end of file
+diff --git a/packages/app/studio/src/ui/dashboard/Dashboard.tsx b/packages/app/studio/src/ui/dashboard/Dashboard.tsx
+index b9a321c..d3d6228 100644
+--- a/packages/app/studio/src/ui/dashboard/Dashboard.tsx
++++ b/packages/app/studio/src/ui/dashboard/Dashboard.tsx
+@@ -27,7 +27,7 @@ export const Dashboard = ({lifecycle, service}: Construct) => (
+             <div className="intro">
+                 <header className="hero">
+                     <h1>openDAW</h1>
+-                    <div className="tagline">Create Music Online</div>
++                    <div className="tagline">Projects are saved on this device.</div>
+                 </header>
+                 <ActionButtons lifecycle={lifecycle} service={service}/>
+             </div>
+diff --git a/packages/app/studio/src/ui/dashboard/Resources.tsx b/packages/app/studio/src/ui/dashboard/Resources.tsx
+index e455f25..2df7bed 100644
+--- a/packages/app/studio/src/ui/dashboard/Resources.tsx
++++ b/packages/app/studio/src/ui/dashboard/Resources.tsx
+@@ -12,12 +12,10 @@ import {WclapBrowser} from "@/ui/browse/WclapBrowser"
+ import {StudioService} from "@/service/StudioService"
+ import {RadioGroup} from "@/ui/components/RadioGroup"
+ import {Colors} from "@opendaw/studio-enums"
+-import {DemoProjectsList} from "@/ui/dashboard/DemoProjectsList"
+-import {WclapUpdateNotice} from "@/ui/dashboard/WclapUpdateNotice"
+ 
+ const className = Html.adoptStyleSheet(css, "Resources")
+ 
+-const enum Scope { Projects, Templates, Demos, Samples, Soundfonts, WebClap }
++const enum Scope { Projects, Templates, Samples, Soundfonts, WebClap }
+ 
+ type Construct = {
+     lifecycle: Lifecycle
+@@ -36,12 +34,10 @@ export const Resources = ({lifecycle, service}: Construct) => {
+                         elements={[
+                             {value: Scope.Projects, element: (<h3>Projects</h3>)},
+                             {value: Scope.Templates, element: (<h3>Templates</h3>)},
+-                            {value: Scope.Demos, element: (<h3>Demos</h3>)},
+                             {value: Scope.Samples, element: (<h3>Samples</h3>)},
+                             {value: Scope.Soundfonts, element: (<h3>Soundfonts</h3>)},
+                             {value: Scope.WebClap, element: (
+-                                <h3 className="webclap">WebCLAP<WclapUpdateNotice
+-                                    lifecycle={lifecycle} service={service}/></h3>
++                                <h3 className="webclap">WebCLAP</h3>
+                                 )}
+                         ]}/>
+             <div className="content" onInit={element => {
+@@ -67,8 +63,8 @@ export const Resources = ({lifecycle, service}: Construct) => {
+                                                     }
+                                                 }}
+                                                 empty={<div className="empty-cta"
+-                                                            onclick={() => scope.setValue(Scope.Demos)}>
+-                                                    No projects yet. Start with a demo project.
++                                                            onclick={() => service.newProject()}>
++                                                    Create your first project.
+                                                 </div>}/>
+                             ))
+                             break
+@@ -90,11 +86,6 @@ export const Resources = ({lifecycle, service}: Construct) => {
+                                                  }}/>
+                             ))
+                             break
+-                        case Scope.Demos:
+-                            replaceChildren(element, (
+-                                <DemoProjectsList lifecycle={scopeLifeCycle} service={service}/>
+-                            ))
+-                            break
+                         case Scope.Samples:
+                             replaceChildren(element, (
+                                 <SampleBrowser lifecycle={scopeLifeCycle} service={service}/>
+diff --git a/packages/lib/dom/src/css-utils.ts b/packages/lib/dom/src/css-utils.ts
+index 4834669..f1cfa38 100644
+--- a/packages/lib/dom/src/css-utils.ts
++++ b/packages/lib/dom/src/css-utils.ts
+@@ -1,5 +1,42 @@
+ import {panic} from "@opendaw/lib-std"
+ 
++const evalArithmetic = (expression: string): number => {
++    const tokens = expression.match(/\d*\.?\d+(?:[eE][+-]?\d+)?|[()+\-*/]/g) ?? []
++    let pos = 0
++    const parseExpr = (): number => {
++        let value = parseTerm()
++        while (tokens[pos] === "+" || tokens[pos] === "-") {
++            const op = tokens[pos++]
++            value = op === "+" ? value + parseTerm() : value - parseTerm()
++        }
++        return value
++    }
++    const parseTerm = (): number => {
++        let value = parseFactor()
++        while (tokens[pos] === "*" || tokens[pos] === "/") {
++            const op = tokens[pos++]
++            value = op === "*" ? value * parseFactor() : value / parseFactor()
++        }
++        return value
++    }
++    const parseFactor = (): number => {
++        const token = tokens[pos++]
++        if (token === "+") {return parseFactor()}
++        if (token === "-") {return -parseFactor()}
++        if (token === "(") {
++            const value = parseExpr()
++            if (tokens[pos++] !== ")") {return panic(`Expected ')' in '${expression}'`)}
++            return value
++        }
++        const value = Number(token)
++        if (!Number.isFinite(value)) {return panic(`Unexpected token '${token}' in '${expression}'`)}
++        return value
++    }
++    const value = parseExpr()
++    if (pos !== tokens.length) {return panic(`Unexpected token '${tokens[pos]}' in '${expression}'`)}
++    return value
++}
++
+ export namespace CssUtils {
+     export const calc = (term: string, size: number, em: number): number => {
+         const regex = /([0-9]*\.?[0-9]+)([a-zA-Z%]*)/g
+@@ -19,7 +56,7 @@ export namespace CssUtils {
+                     return panic(`Unknown unit '${unit}'`)
+                 }
+             })
+-        return Function(`return ${result}`)()
++        return evalArithmetic(result)
+     }
+ 
+     const customCursors: Map<number, string> = new Map()

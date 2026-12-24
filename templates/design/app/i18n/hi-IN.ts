@@ -1733,6 +1733,7 @@ export default {
       copyOf: "{{route}} की कॉपी",
       made: "बनाई गई",
       differs: "लाइव से अंतर",
+      leftOut: "छोड़ा गया: स्रोत स्थान नहीं",
       frames_one: "{{count}} फ़्रेम",
       frames_other: "{{count}} फ़्रेम",
     },
@@ -2452,6 +2453,7 @@ export default {
     screens: "फ़्रेम",
     pages: "पेज",
     components: "कॉम्पोनेंट",
+    noComponents: "कोई कॉम्पोनेंट नहीं",
     resizeScreens: "पेज सेक्शन का आकार बदलें",
     thumbnail: "थंबनेल",
     addScreen: "पेज जोड़ें",
@@ -3388,6 +3390,8 @@ export default {
     banner: {
       starting: "आपका ऐप शुरू हो रहा है…",
       buildFailed: "आपका ऐप नहीं बन सका",
+      buildTimedOut:
+        "ऐप से कोई जवाब नहीं आया। बदलाव अभी भी लागू हो सकते हैं; दोबारा बनाने से पहले लाइव फ़्रेम जांचें",
       retry: "फिर से कोशिश करें",
     },
     setup: {

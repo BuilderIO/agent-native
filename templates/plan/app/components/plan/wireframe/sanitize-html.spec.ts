@@ -76,6 +76,16 @@ describe("sanitizeWireframeHtml", () => {
     expect(out).toContain('class="wf-card"');
   });
 
+  it("resolves link addresses the way a browser does", () => {
+    const out = sanitizeWireframeHtml(
+      '<a href="\u0001javascript:run()">one</a><a href="docs/page.html">two</a><a href="../up?q=1#part">three</a><a href="mailto:team@example.com">four</a>',
+    );
+    expect(out.toLowerCase()).not.toContain("javascript:");
+    expect(out).toContain('href="docs/page.html"');
+    expect(out).toContain('href="../up?q=1#part"');
+    expect(out).toContain('href="mailto:team@example.com"');
+  });
+
   it("strips theme-breaking Tailwind color and shadow classes from wireframes", () => {
     const out = sanitizeWireframeHtml(
       '<section class="bg-white text-zinc-950 shadow-xl flex gap-3 wf-card hover:bg-slate-800"><p class="text-sm text-slate-400">copy</p></section>',
@@ -142,6 +152,17 @@ describe("sanitizeDiagramHtml", () => {
     expect(out).not.toMatch(/script|onload|x-on:click|@click|:onclick/i);
     expect(out).not.toMatch(/foreignObject/i);
     expect(out.toLowerCase()).not.toContain("javascript:");
+  });
+});
+
+describe("sanitizeDiagramHtml animation", () => {
+  it("keeps drawing animations and leaves link targets fixed", () => {
+    const out = sanitizeDiagramHtml(
+      '<svg><a href="https://example.com"><set attributeName="href" to="https://example.com/other"></set><path d="M0 0 L9 9"><animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s"></animate></path></a></svg>',
+    );
+    expect(out).toContain("https://example.com");
+    expect(out).not.toContain("https://example.com/other");
+    expect(out).toContain("stroke-dashoffset");
   });
 });
 

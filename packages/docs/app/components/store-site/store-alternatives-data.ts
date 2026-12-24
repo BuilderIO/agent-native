@@ -1,3 +1,5 @@
+import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import {
   appScreenshots,
   storeApps,
@@ -13,6 +15,8 @@ type ListedId = (typeof appGroups)[number]["ids"][number];
 
 // Include adjacent workflows only when the guide explains the narrower fit.
 const additionalMatches: Partial<Record<ListedId, string[]>> = {
+  excalidraw: ["tldraw"],
+  zed: ["Visual Studio Code"],
   mail: ["Gmail"],
   compositor: ["Pixelmator Pro"],
   stackedit: ["Notion"],
@@ -31,17 +35,31 @@ const additionalMatches: Partial<Record<ListedId, string[]>> = {
 const slugs: Record<string, string> = {
   "Visual Studio Code": "vs-code",
   "Pixelmator Pro": "pixelmator",
-  "Substance Painter": "substance-3d-painter",
-  "Substance Designer": "substance-3d-designer",
 };
 
 export type Comparison = {
   name: string;
   slug: string;
   path: string;
-  apps: [App, ...App[]];
+  /** Store apps on the page. Empty when every alternative is outside the Store. */
+  apps: App[];
+  /** The app whose Store listing points to this guide. */
+  cover: App;
   shot: Screenshot;
 };
+
+function pageApps(slug: string) {
+  const page = guideData(slug) && alternativesGuide(slug);
+  if (!page) return;
+  const outside = page.outside?.map(({ id }) => id) ?? [];
+  return Object.keys(page.apps)
+    .filter((id) => !outside.includes(id))
+    .map((id) => {
+      const app = storeApps.find((entry) => entry.id === id);
+      if (!app) throw new Error("Unknown app on the " + slug + " page: " + id);
+      return app;
+    });
+}
 
 function buildComparisons() {
   const byProduct = new Map<string, { name: string; apps: App[] }>();
@@ -72,22 +90,31 @@ function buildComparisons() {
     for (const name of names) add(name, app);
   }
   const recommended: Record<string, string> = {
-    figma: "openpencil",
+    figma: "figcraft",
     outlook: "mailcraft",
   };
-  const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
-    const primary =
-      apps.find((app) => app.id === recommended[slug]) ??
-      apps.find((app) => appScreenshots(app).length > 0);
-    const shot = primary && appScreenshots(primary)[0];
-    if (!primary || !shot)
+  // These guides list Zed's mods and picture first.
+  const covers: Record<string, string> = { cursor: "zed", "vs-code": "zed" };
+  const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
+    const { name } = listed;
+    const chosen = pageApps(slug);
+    const apps = chosen ?? listed.apps;
+    if (!apps.length && !alternativesGuide(slug)?.outside?.length)
+      throw new Error("No alternatives on the " + slug + " page");
+    const candidates = apps.length ? apps : listed.apps;
+    const cover =
+      apps.find((app) => app.id === (chosen ? covers : recommended)[slug]) ??
+      candidates.find((app) => appScreenshots(app).length > 0);
+    const shot = cover && appScreenshots(cover)[0];
+    if (!cover || !shot)
       throw new Error("Missing comparison artwork for " + name);
     return {
       name,
       slug,
       path: alternativesPath + slug + "/",
       shot,
-      apps: [primary, ...apps.filter((app) => app !== primary)],
+      cover,
+      apps: apps.length ? [cover, ...apps.filter((app) => app !== cover)] : [],
     };
   });
   const featured = ["figma", "photoshop"];
@@ -100,6 +127,29 @@ function buildComparisons() {
 
 export const alternatives = buildComparisons();
 
-export function alternativesForApp(id: string) {
-  return alternatives.filter(({ apps }) => apps.some((app) => app.id === id));
+// Only English has the guides whose alternatives are all outside the Store.
+// Other languages compare the original with the listed app.
+export function guideApps(guide: Comparison, locale: string) {
+  return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
+}
+
+/** The names under a guide's title. */
+export function guideAppNames(guide: Comparison, locale: string) {
+  const apps = guideApps(guide, locale);
+  return (apps.length ? apps : (alternativesGuide(guide.slug)?.outside ?? []))
+    .map((app) => app.name)
+    .join(", ");
+}
+
+export function alternativesForApp(id: string, locale: string) {
+  return alternatives.filter((guide) =>
+    guideApps(guide, locale).some((app) => app.id === id),
+  );
+}
+
+/** Product names that find an app in search, whether or not a guide lists it. */
+export function alternativeNames(id: string) {
+  return alternatives
+    .filter(({ apps, cover }) => [cover, ...apps].some((app) => app.id === id))
+    .map(({ name }) => name);
 }

@@ -88,17 +88,16 @@ export default function SharedPresentation({
   const [loading, setLoading] = useState(!initialDeck && !initialError);
   // The public HTML is one shell cached per path, and the CDN ignores the query
   // string. A `?slide=` read during render would bake one slide into that shell
-  // for every visitor, so the deep link is applied after the first client render.
+  // for every visitor, so the deck waits for the first client render.
   const [searchParams] = useSearchParams();
-  const [deepLinkReady, setDeepLinkReady] = useState(false);
+  const [clientReady, setClientReady] = useState(false);
   useLayoutEffect(() => {
-    setDeepLinkReady(true);
+    setClientReady(true);
   }, []);
   const slideParam = Number.parseInt(searchParams.get("slide") ?? "", 10);
-  const startIndex =
-    deepLinkReady && Number.isFinite(slideParam)
-      ? Math.max(0, slideParam - 1)
-      : 0;
+  const startIndex = Number.isFinite(slideParam)
+    ? Math.max(0, slideParam - 1)
+    : 0;
 
   useEffect(() => {
     if (!deck) return;
@@ -138,7 +137,7 @@ export default function SharedPresentation({
       });
   }, [token, initialDeck, initialError]);
 
-  if (loading) return <PresentationSkeleton />;
+  if (loading || (deck && !clientReady)) return <PresentationSkeleton />;
 
   if (error || !deck) {
     return (

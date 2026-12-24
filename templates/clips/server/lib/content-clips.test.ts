@@ -23,6 +23,9 @@ const PEER_SECRET = "content-clips-peer-secret-0123456789abcdef";
 const GRANT_SECRET = "content-clips-grant-secret-0123456789abcdef";
 
 const state = vi.hoisted(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
   vi.stubEnv("APP_URL", "https://clips.example.test");
   vi.stubEnv("A2A_SECRET", "content-clips-test-secret-0123456789abcdef");
   vi.stubEnv(
@@ -137,6 +140,9 @@ registerReviewableResource(recordingReviewResource);
 const { contentPlaybackGrantKey } = await import("./content-peer-secret.js");
 const { default: addCommentAction } =
   await import("../../actions/add-comment.js");
+vi.mock("./viewer-copy.js", () => ({
+  resolveViewerCopy: async () => ({ state: "preparing" }),
+}));
 const { default: playbackRoute } =
   await import("../routes/api/content-clips/[recordingId]/playback.get.js");
 const { default: listCommentsRoute } =
@@ -590,6 +596,47 @@ describe("Content doc readers play a Clip uploaded to the doc", () => {
       result.body.playback.posterUrl,
     );
     expect(poster.status).toBe(200);
+  });
+
+  it("holds an existing document grant and new playback requests while a cut is being prepared", async () => {
+    const before = await playback("rec-upload", await token());
+    expect(before.status).toBe(200);
+    await updateRecording("rec-upload", {
+      edits_json: JSON.stringify({
+        viewerCopyId: "first",
+        trims: [{ startMs: 100, endMs: 350, excluded: true }],
+      }),
+    });
+    const pending = await playback("rec-upload", await token());
+    expect(pending.status).toBe(409);
+    expect(pending.body).not.toHaveProperty("playback");
+    const old = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(old.status).toBe(409);
+    expect(old.bytes).toBeNull();
+  });
+
+  it("checks an earlier owner-issued bearer grant as playback only", async () => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    const before = await playback("rec-upload", await token({ sub: OWNER }));
+    expect(before.status).toBe(200);
+    const video = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(video.status).toBe(200);
+    await updateRecording("rec-upload", {
+      edits_json: JSON.stringify({
+        trims: [{ startMs: 100, endMs: 350, excluded: true }],
+      }),
+    });
+    const old = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(old.status).toBe(409);
+    expect(old.bytes).toBeNull();
+    const poster = await fetchMedia(
+      thumbnailRoute,
+      before.body.playback.posterUrl,
+    );
+    expect(poster.status).toBe(302);
+    expect(
+      (await playback("rec-upload", await token({ sub: OWNER }))).status,
+    ).toBe(409);
   });
 
   it("refuses a reader of a doc the Clip is not bound to", async () => {

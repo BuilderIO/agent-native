@@ -1,0 +1,206 @@
+import releases from "../../../scripts/store-evidence/activity/releases.json";
+import projects from "../../../scripts/store-evidence/activity/repos.json";
+import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
+import { display, gradeStatusLabel, letterGrade } from "./store-grade";
+
+export const { months } = snapshot;
+export const developmentTitle = "Active development";
+export const developmentRule =
+  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need at least six full months and a record covering every month. A month with no release counts as zero.";
+export const developmentLimits =
+  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
+
+type Releases = {
+  source?: string;
+  secondSource?: string;
+  discontinued?: boolean;
+  first?: string;
+  counted: number;
+  released: number;
+  unknown?: number;
+  unversioned?: boolean;
+};
+const releasesByProduct = new Map<string, Releases>(Object.entries(releases));
+const activityByRepo = new Map(Object.entries(snapshot.repositories));
+const siteNames: Partial<Record<string, string>> = {
+  "Adobe Photoshop": "Photoshop",
+  "Visual Studio Code": "VS Code",
+  "Brave Browser": "Brave",
+  "Zen Browser": "Zen",
+  // One download, so one release history.
+  "ONLYOFFICE Document Editor": "ONLYOFFICE",
+  "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
+};
+
+function releaseStatus(record: Releases | undefined) {
+  if (record?.discontinued) return "No longer available";
+  if (record?.unversioned) return "No dated releases";
+  if (record && record.counted < 6) return "New";
+  if (!record || record.unknown) return "No public record";
+  return undefined;
+}
+
+export function releaseScore(record: Releases) {
+  return releaseStatus(record)
+    ? null
+    : (100 * record.released) / record.counted;
+}
+
+const monthLabel = (month: string, style: "long" | "short" = "long") =>
+  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: style,
+    timeZone: "UTC",
+  });
+const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
+const periodFrom = (first: string) =>
+  (first === lastMonth
+    ? ""
+    : monthLabel(first) +
+      (first.slice(0, 4) === lastMonth.slice(0, 4)
+        ? ""
+        : " " + first.slice(0, 4)) +
+      " to ") + `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+export const activityPeriod = periodFrom(firstMonth);
+
+function activity(name: string) {
+  const project = projects.find((item) => item.name === name);
+  if (!project) return;
+  const stats = activityByRepo.get(project.repo);
+  if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
+  if (stats.mirror) return;
+  if (stats.commits.length !== months.length)
+    throw new Error("Incomplete activity for " + project.repo);
+  // Leave out the months before the code existed. A new project starts at its
+  // first change, because its repository can be made before any code is in it.
+  const start =
+    stats.created.slice(0, 7) < firstMonth
+      ? 0
+      : stats.commits.findIndex(Boolean);
+  if (start < 0) return;
+  return {
+    start,
+    labels: months.slice(start).map((month) => monthLabel(month, "short")),
+    period: periodFrom(months[start] ?? ""),
+    commits: stats.commits.slice(start),
+    archived: stats.archived,
+    scope: project.scope,
+    url: "https://github.com/" + stats.repo,
+  };
+}
+
+export function development(product: string) {
+  const name = siteNames[product] ?? product;
+  const record = releasesByProduct.get(name);
+  const changes = activity(name);
+  if (!record && !changes) return;
+  return {
+    name,
+    status: releaseStatus(record),
+    score: record ? releaseScore(record) : null,
+    releases: record,
+    changes,
+  } as const;
+}
+export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
+
+export function newSince({ releases }: ProductDevelopment) {
+  if (!releases?.first || releases.counted >= 6) return;
+  const month = releases.first.slice(0, 7);
+  return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
+}
+
+export function releaseMonths(project: ProductDevelopment | undefined) {
+  if (!project?.releases || project.score === null) return;
+  const { counted, released } = project.releases;
+  return `${released} of ${counted} months`;
+}
+
+export const releaseGradeNotes: Partial<Record<string, string>> = {
+  drawDB:
+    "November 2026 was the only month from December 2025 through November 2026 with a dated drawDB release note.",
+  "SVG-Edit":
+    "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
+};
+
+const releaseNotes: Partial<Record<string, string>> = {
+  Photoshop:
+    "Adobe calls 27.11 its September release, but it came out on October 5.",
+};
+
+export function releaseSummary({
+  name,
+  score,
+  releases,
+  status,
+}: ProductDevelopment) {
+  if (score === null || !releases)
+    return gradeStatusLabel(status ?? "No public record");
+  const { counted, released, first } = releases;
+  const every = released === counted;
+  if (counted >= 12 || !first) {
+    const note = releaseNotes[name];
+    return (
+      (every
+        ? `a public release in each of the last ${counted} months`
+        : `public releases in ${released} of the last ${counted} months`) +
+      (note ? ". " + note : "")
+    );
+  }
+  // The first, partial month never counts, so name the months that do.
+  const from = new Date(lastMonth + "-01T00:00:00Z");
+  from.setUTCMonth(from.getUTCMonth() - counted + 1);
+  const period = periodFrom(from.toISOString().slice(0, 7));
+  return every
+    ? `a public release in all ${counted} of its full months, ${period}`
+    : `public releases in ${released} of its ${counted} full months, ${period}`;
+}
+
+export function changesText({ changes }: ProductDevelopment) {
+  return changes?.commits
+    .map((count, i) => `${changes.labels[i]} ${count.toLocaleString("en-US")}`)
+    .join(", ");
+}
+
+export function developmentMarkdown(names: readonly string[]) {
+  const items = names.map(development).filter((item) => item !== undefined);
+  const charted = items.flatMap((item) => {
+    const line = changesText(item);
+    return line && item.changes
+      ? [
+          `- [${item.name}](${item.changes.url}): ${line}` +
+            (item.changes.scope ? `. ${item.changes.scope}` : ""),
+        ]
+      : [];
+  });
+  return [
+    ...items.map((item) =>
+      [
+        "- " +
+          (item.releases?.source
+            ? `[${item.name}](${item.releases.source})`
+            : item.name),
+        item.releases?.secondSource
+          ? `[Second source](${item.releases.secondSource})`
+          : undefined,
+        item.score === null
+          ? undefined
+          : `${letterGrade(item.score)} (${display(item.score)})`,
+        releaseSummary(item),
+        newSince(item),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ),
+    "",
+    developmentRule + " " + developmentLimits,
+    "",
+    ...(charted.length
+      ? [
+          `Changes to public code per month, ${activityPeriod}:`,
+          "",
+          ...charted,
+          "",
+        ]
+      : []),
+  ];
+}

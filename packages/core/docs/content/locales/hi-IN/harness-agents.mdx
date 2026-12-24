@@ -1,29 +1,28 @@
 ---
 title: "हार्नेस एजेंट"
-description: "Claude कोड, Codex, Pi और अन्य पूर्ण कोडिंग हार्नेस को Agent-Native के अंदर एम्बेडेड एजेंट के रूप में चलाएं, अपने स्वयं के लूप, सैंडबॉक्स, देशी टूल और फिर से शुरू करने योग्य SQL-समर्थित सत्रों के साथ।"
-search: "हार्नेस एजेंट एजेंटहार्नेस एआई-एसडीके हार्नेसएजेंट Claude कोड Codex पीआई कर्सर मास्ट्रा एम्बेडेड कोडिंग एजेंट रिजोल्यूशनएजेंटहार्नेस स्टार्टएजेंटहार्नेसरन फिर से शुरू करने योग्य सत्र सैंडबॉक्स होस्ट टूल"
+description: "Claude Code, Codex, Pi और अन्य पूर्ण कोडिंग हार्नेस को Agent-Native के अंदर एम्बेडेड एजेंट के रूप में चलाएँ, जिनके पास अपना लूप, सैंडबॉक्स, नेटिव टूल और SQL में सहेजे गए, फिर से शुरू करने योग्य सत्र होते हैं।"
+search: "हार्नेस एजेंट AgentHarness ai-sdk HarnessAgent Claude Code Codex Pi Cursor Mastra एम्बेडेड कोडिंग एजेंट resolveAgentHarness startAgentHarnessRun फिर से शुरू करने योग्य सत्र सैंडबॉक्स होस्ट टूल"
 ---
 
 # हार्नेस एजेंट
 
-> **यह किसके लिए है:** होस्ट लेखक पूर्ण कोडिंग रनटाइम वायरिंग कर रहे हैं (Claude कोड,
-> Codex, Pi) एजेंट के रूप में Agent-Native में। एक ऐप बना रहे हैं? से प्रारंभ करें
-> [Creating Templates](/docs/creating-templates).
+> **यह किसके लिए है:** होस्ट डेवलपर जो एक पूर्ण कोडिंग रनटाइम (Claude Code, Codex, Pi) को
+> एजेंट के रूप में Agent-Native से जोड़ रहे हैं। ऐप बना रहे हैं?
+> [Creating Templates](/docs/creating-templates) से शुरू करें।
 
-एक हार्नेस एजेंट एक पूर्ण एजेंट रनटाइम है - Claude कोड, Codex, Pi, और समान -
-जिसके पास अपना स्वयं का लूप, कार्यक्षेत्र, मूल फ़ाइल उपकरण, सत्र स्थिति, संघनन, है
-अनुमोदन मॉडल, और सैंडबॉक्स व्यवहार। Agent-Native इन्हें
-**`AgentHarness`** `@agent-native/core/agent/harness` में सब्सट्रेट, उनकी स्ट्रीम
-घटनाओं को सामान्य प्रतिलेख में, और उनके मूल सत्र को एक थ्रेड के रूप में जारी रखता है
-रोक सकते हैं और फिर से शुरू कर सकते हैं।
+हार्नेस वह सॉफ़्टवेयर है जो किसी एजेंट को चलाता है। हार्नेस एजेंट एक पूर्ण एजेंट रनटाइम है —
+Claude Code, Codex, Pi और इनके जैसे अन्य — जिसके पास अपना लूप, वर्कस्पेस, नेटिव फ़ाइल टूल,
+सत्र स्थिति, कॉम्पैक्शन, अनुमोदन मॉडल और सैंडबॉक्स व्यवहार होता है। Agent-Native इन्हें
+`@agent-native/core/agent/harness` की **`AgentHarness`** आधार परत के ज़रिए चलाता है, उनके
+इवेंट सामान्य ट्रांसक्रिप्ट में स्ट्रीम करता है, और उनका नेटिव सत्र सहेजता है ताकि कोई थ्रेड
+रुक सके और फिर से शुरू हो सके।
 
-यह बिल्ट-इन चैट एजेंट से और आपकी खुद की चैट लाने से अलग है
-रनटाइम. बिल्ट-इन एजेंट और `AgentEngine` एक मॉडल राउंड ट्रिप
-`runAgentLoop` के नीचे। हार्नेस एक `AgentEngine` प्रदाता नहीं है - यह इसे चलाता है
-स्वयं का लूप शुरू से अंत तक होता है, इसलिए Agent-Native इसे एक सत्र के रूप में चलाता है, एकल के रूप में नहीं
-मॉडल कॉल.
+यह बिल्ट-इन चैट एजेंट से और अपना खुद का चैट रनटाइम लाने से अलग है। बिल्ट-इन एजेंट और
+`AgentEngine`, `runAgentLoop` के नीचे मॉडल के साथ एक राउंड ट्रिप के लिए हैं। हार्नेस कोई
+`AgentEngine` प्रदाता नहीं है — वह अपना लूप शुरू से अंत तक खुद चलाता है, इसलिए Agent-Native
+उसे एक अकेली मॉडल कॉल के बजाय एक सत्र के रूप में चलाता है।
 
-<Diagram id="doc-block-19f4tip" title={"एक हार्नेस का अपना लूप होता है; Agent-Native सत्र चलाता है"} summary={"एजेंटहार्नेस सब्सट्रेट creates/resumes मूल सत्र, इसकी घटनाओं को सामान्य प्रतिलेख में स्ट्रीम करता है, और मोड़ों के बीच SQL में फिर से शुरू करता है।"}>
+<Diagram id="doc-block-19f4tip" title={"हार्नेस का अपना लूप होता है; Agent-Native सत्र को चलाता है"} summary={"AgentHarness आधार परत नेटिव सत्र बनाती या फिर से शुरू करती है, उसके इवेंट सामान्य ट्रांसक्रिप्ट में स्ट्रीम करती है, और टर्न के बीच resumeState को SQL में सहेजती है।"}>
 
 ```html
 <div class="diagram-harness">
@@ -73,61 +72,60 @@ search: "हार्नेस एजेंट एजेंटहार्ने
 
 ## मुझे कौन सा कोडिंग दस्तावेज़ चाहिए? {#which-doc}
 
-| आप चाहते हैं…                                                                      | उपयोग                                        |
-| ---------------------------------------------------------------------------------- | -------------------------------------------- |
-| Claude कोड / Codex / Pi **एजेंट के रूप में** चलाएँ, अपने स्वयं के लूप + टूल के साथ | **हार्नेस एजेंट** (यह पृष्ठ)                 |
-| एक Claude-कोड/Codex-शैली प्रस्तुत करें **कोडिंग कार्यक्षेत्र UI**                  | [Agent-Native Code UI](/docs/code-agents-ui) |
-| एजेंट के **`run-code` टूल** को चलाने वाले बैकएंड को स्वैप करें                     | [Adapters](/docs/sandbox-adapters)           |
-| एजेंट को कॉल करने के लिए एक CLI टूल (`gh`, `ffmpeg`) लपेटें                        | [Adapters](/docs/sandbox-adapters)           |
+| आप चाहते हैं…                                                                     | उपयोग करें                                   |
+| --------------------------------------------------------------------------------- | -------------------------------------------- |
+| Claude Code / Codex / Pi को उनके अपने लूप + टूल के साथ **एजेंट के रूप में** चलाना | **हार्नेस एजेंट** (यह पृष्ठ)                 |
+| Claude Code/Codex जैसा **कोडिंग वर्कस्पेस UI** दिखाना                             | [Agent-Native Code UI](/docs/code-agents-ui) |
+| एजेंट के **`run-code` टूल** को चलाने वाला बैकएंड बदलना                            | [Adapters](/docs/sandbox-adapters)           |
+| किसी CLI टूल (`gh`, `ffmpeg`) को रैप करना ताकि एजेंट उसे कॉल कर सके               | [Adapters](/docs/sandbox-adapters)           |
 
-आसन्न सतहें: अपने द्वारा बनाए गए एजेंट को Agent-Native की चैट के पीछे कहीं और रखें
-[`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes) के साथ UI; चलो एक
-बाहरी MCP होस्ट [External Agents](/docs/external-agents) के माध्यम से आपके ऐप में कॉल करता है;
-स्पॉन बैकग्राउंड / सब-एजेंट [Custom Agents & Teams](/docs/agent-teams) के साथ चलता है।
+संबंधित सतहें: कहीं और बनाए गए अपने एजेंट को Agent-Native के चैट UI के पीछे रखने के लिए
+[`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes) का उपयोग करें; किसी बाहरी MCP होस्ट
+को अपने ऐप में कॉल करने देने के लिए [External Agents](/docs/external-agents) देखें; बैकग्राउंड या
+सब-एजेंट रन शुरू करने के लिए [Custom Agents & Teams](/docs/agent-teams) देखें।
 
 ## अंतर्निहित हार्नेस {#built-in}
 
-`registerBuiltinAgentHarnesses()` AI SDK द्वारा समर्थित तीन एडेप्टर पंजीकृत करता है
-`HarnessAgent`:
+`registerBuiltinAgentHarnesses()` तीन एडाप्टर पंजीकृत करता है जो AI SDK के `HarnessAgent`
+पर आधारित हैं:
 
-| नाम                          | रनटाइम     | सैंडबॉक्स | अनुमोदन |
-| ---------------------------- | ---------- | --------- | ------- |
-| `ai-sdk-harness:claude-code` | Claude कोड | हां       | हां     |
-| `ai-sdk-harness:codex`       | Codex      | हाँ       | नहीं    |
-| `ai-sdk-harness:pi`          | पी         | नहीं      | हाँ     |
+| नाम                          | रनटाइम      | सैंडबॉक्स | अनुमोदन |
+| ---------------------------- | ----------- | --------- | ------- |
+| `ai-sdk-harness:claude-code` | Claude Code | हाँ       | हाँ     |
+| `ai-sdk-harness:codex`       | Codex       | हाँ       | नहीं    |
+| `ai-sdk-harness:pi`          | Pi          | नहीं      | हाँ     |
 
-उनके रनटाइम पैकेज **वैकल्पिक सहकर्मी निर्भरता** हैं और आलस्य से लोड होते हैं, इसलिए एक
-ऐप जो कभी भी हार्नेस का उपयोग नहीं करता वह इसके लिए भुगतान नहीं करता है। प्रत्येक एडॉप्टर में एक
-`installPackage` संकेत (उदाहरण के लिए `@ai-sdk/harness@latest
-@ai-sdk/harness-codex@latest`); `resolveAgentHarness` एक स्पष्ट इंस्टॉल फेंकता है
-यदि पैकेज गायब हैं तो त्रुटि, और `isAgentHarnessPackageInstalled(entry)`
-आपको पहले जांच करने देता है।
+उनके रनटाइम पैकेज **वैकल्पिक पीयर डिपेंडेंसी** हैं और केवल ज़रूरत पड़ने पर लोड होते हैं, इसलिए
+जो ऐप कभी हार्नेस का उपयोग नहीं करता उस पर कोई अतिरिक्त बोझ नहीं पड़ता। हर एडाप्टर में एक
+`installPackage` संकेत होता है (उदाहरण के लिए
+`@ai-sdk/harness@latest @ai-sdk/harness-codex@latest`); पैकेज मौजूद न होने पर
+`resolveAgentHarness` एक स्पष्ट इंस्टॉल त्रुटि देता है, और `isAgentHarnessPackageInstalled(entry)`
+से आप पहले जाँच सकते हैं।
 
 `registerBuiltinAgentHarnesses()` [ACP](#acp) हार्नेस को भी पंजीकृत करता है
 (`acp`, `acp:gemini`, `acp:claude-code`).
 
 ## ACP एजेंट {#acp}
 
-Agent-Native एक [ACP](https://agentclientprotocol.com) (एजेंट क्लाइंट) के रूप में कार्य कर सकता है
-प्रोटोकॉल) **क्लाइंट** और एक स्थानीय कोडिंग एजेंट को ड्राइव करें - जेमिनी CLI, Claude कोड,
-या कोई ACP-संगत एजेंट - इसी सब्सट्रेट के माध्यम से। एजेंट a
-स्थानीय उपप्रक्रिया जो stdio पर न्यूलाइन-सीमांकित JSON-RPC बोलती है; ACP के संपादक
-↔ एजेंट मॉडल बिल्कुल इसी आकार का है।
+Agent-Native एक [ACP](https://agentclientprotocol.com) (Agent Client Protocol) **क्लाइंट** के रूप
+में काम कर सकता है और इसी आधार परत के ज़रिए किसी लोकल कोडिंग एजेंट — Gemini CLI, Claude Code,
+या कोई भी ACP-संगत एजेंट — को चला सकता है। एजेंट एक लोकल सबप्रोसेस के रूप में चलता है जो stdio
+पर न्यूलाइन से अलग किया गया JSON-RPC बोलता है; ACP का एडिटर ↔ एजेंट मॉडल ठीक इसी रूप का है।
 
-यह एडॉप्टर **स्थानीय कोडिंग** तक सीमित है। चाइल्ड प्रोसेस को विरासत में मिलता है
-मूल वातावरण, इसलिए एजेंट के पास पहले से मौजूद स्थानीय CLI लॉगिन का पुन: उपयोग होता है
-(उदाहरण के लिए उपयोगकर्ता के होम डीआईआर में `gemini` या `claude` प्रमाणीकरण)। यह एक
-होस्टेड या सैंडबॉक्स्ड ट्रांसपोर्ट, और यह चैट/A2A ट्रांसपोर्ट नहीं है - उनके लिए,
+यह एडाप्टर **लोकल कोडिंग** तक सीमित है। चाइल्ड प्रोसेस को पैरेंट प्रोसेस का एनवायरनमेंट मिलता है,
+इसलिए एजेंट अपने पास पहले से मौजूद लोकल CLI लॉगिन का दोबारा उपयोग करता है (उदाहरण के लिए
+उपयोगकर्ता की होम डायरेक्टरी में `gemini` या `claude` का प्रमाणीकरण)। यह होस्टेड या सैंडबॉक्स्ड
+ट्रांसपोर्ट नहीं है, और न ही चैट/A2A ट्रांसपोर्ट है — उनके लिए
 [Agent Surfaces](/docs/agent-surfaces) देखें।
 
-| नाम               | डिफ़ॉल्ट कमांड                                            | पुनः प्रारंभ करने योग्य\* |
-| ----------------- | --------------------------------------------------------- | ------------------------- |
-| `acp`             | _(कॉन्फ़िगरेशन के माध्यम से `command`/`args` की आपूर्ति)_ | हां                       |
-| `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp`            | हां                       |
-| `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`                  | हां                       |
+| नाम               | डिफ़ॉल्ट कमांड                                 | फिर से शुरू करने योग्य\* |
+| ----------------- | ---------------------------------------------- | ------------------------ |
+| `acp`             | _(कॉन्फ़िगरेशन में `command`/`args` दें)_      | हाँ                      |
+| `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp` | हाँ                      |
+| `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`       | हाँ                      |
 
-\*जब एजेंट `loadSession` क्षमता का विज्ञापन करता है तो रेज़्यूमे काम करता है और
-अन्यथा एक नए सत्र में अवक्रमित हो जाता है।
+\*फिर से शुरू करना तब काम करता है जब एजेंट `loadSession` क्षमता के समर्थन की घोषणा करता है;
+अन्यथा उसकी जगह एक नया सत्र शुरू होता है।
 
 ```ts
 import {
@@ -147,20 +145,19 @@ const custom = resolveAgentHarness("acp", {
 });
 ```
 
-प्रोटोकॉल ट्रांसपोर्ट (`@zed-industries/agent-client-protocol`) एक वैकल्पिक है
-एआई SDK की तरह, `installPackage` संकेत के माध्यम से निर्भरता को आलस्य से लोड किया गया है
-हार्नेस। एजेंट बाइनरी स्वयं (`@google/gemini-cli`,
-`@zed-industries/claude-code-acp`,…) एक अलग बाहरी CLI है; प्रीसेट
-इसे `npx` के माध्यम से लॉन्च करें और कमांड/आर्ग ओवरराइडेबल रहें क्योंकि एजेंट ACP
-प्रवेश ध्वज अभी भी विकसित हो रहे हैं।
+प्रोटोकॉल ट्रांसपोर्ट (`@zed-industries/agent-client-protocol`) एक वैकल्पिक डिपेंडेंसी है जो AI SDK
+हार्नेस की तरह ही `installPackage` संकेत के ज़रिए ज़रूरत पड़ने पर लोड होती है। एजेंट की बाइनरी खुद
+(`@google/gemini-cli`, `@zed-industries/claude-code-acp`, …) एक अलग बाहरी CLI है; प्रीसेट उसे `npx`
+के ज़रिए लॉन्च करते हैं, और कमांड/आर्ग्युमेंट बदले जा सकते हैं क्योंकि एजेंटों के ACP शुरू करने वाले
+फ़्लैग अब भी बदल रहे हैं।
 
-`permissionMode` टूल-कॉल का उपयोग करके ACP `session/request_permission` पर मैप करता है
-एजेंट रिपोर्ट प्रकार: रीड्स हमेशा चलते हैं, संपादन `allow-edits` के अंतर्गत चलते हैं, और
-`allow-all` तक सब कुछ जोखिम भरा संकेत देता है। स्वीकृतियाँ सामान्य रूप से सामने आती हैं
-`approval-request` इवेंट। एडाप्टर `fs/read_text_file` और
-सत्र कार्यक्षेत्र के विरुद्ध `fs/write_text_file` (बचने वाले रास्तों को अस्वीकार करना
-it) और एमिट `file-change` ईवेंट लिखता है; टर्मिनल विधियों का विज्ञापन नहीं किया जाता है,
-इसलिए एजेंट अपने स्वयं के शेल का उपयोग करता है।
+`permissionMode`, एजेंट द्वारा बताए गए टूल-कॉल के प्रकार के आधार पर ACP
+`session/request_permission` पर मैप होता है: रीड हमेशा चलते हैं, संपादन `allow-edits` के तहत चलते
+हैं, और हर जोखिम भरी कार्रवाई अनुमोदन माँगती है, जब तक कि `allow-all` न हो। अनुमोदन सामान्य
+`approval-request` इवेंट के रूप में दिखते हैं। एडाप्टर सत्र के वर्कस्पेस पर `fs/read_text_file` और
+`fs/write_text_file` को संभालता है (वर्कस्पेस से बाहर जाने वाले पाथ अस्वीकार करता है), और राइट
+`file-change` इवेंट भेजते हैं; टर्मिनल विधियाँ उपलब्ध नहीं कराई जातीं, इसलिए एजेंट अपने खुद के शेल
+का उपयोग करता है।
 
 ## Codex प्रमाणन: कोड UI बनाम हार्नेस एडाप्टर {#codex-auth}
 
@@ -180,7 +177,7 @@ Codex की दो सतहें हैं:
 यही एकमात्र स्वीकार्य मोड है। इस डिफ़ॉल्ट का उपयोग करने के लिए `permissionMode`
 छोड़ दें; यह एडाप्टर `allow-reads` और `allow-edits` को अस्वीकार करता है।
 
-## पंजीकरण करें और समाधान करें {#register-resolve}
+## पंजीकृत करें और रिज़ॉल्व करें {#register-resolve}
 
 ```ts
 import {
@@ -192,24 +189,23 @@ registerBuiltinAgentHarnesses();
 const adapter = resolveAgentHarness("ai-sdk-harness:codex");
 ```
 
-`resolveAgentHarness(name, config?)` एक `AgentHarnessAdapter` लौटाता है। द
-वैकल्पिक `config` को एडॉप्टर फ़ैक्टरी में भेज दिया गया है - AI SDK एडाप्टर के लिए
-जो `AiSdkHarnessAdapterOptions` (`label`, `description`,
-`permissionMode`, `harnessOptions`, और `agentOptions`) पर मैप होता है।
-किसके लिए पंजीकृत है यह गिनने के लिए `listAgentHarnesses()` का उपयोग करें
-एक पिकर।
+`resolveAgentHarness(name, config?)` एक `AgentHarnessAdapter` लौटाता है। वैकल्पिक `config` एडाप्टर
+फ़ैक्टरी को भेजा जाता है — AI SDK एडाप्टर के लिए यह `AiSdkHarnessAdapterOptions` (`label`,
+`description`, `permissionMode`, `harnessOptions`, और `agentOptions`) से मेल खाता है। पंजीकृत
+हार्नेस की सूची पाने के लिए, उदाहरण के लिए किसी पिकर में दिखाने के लिए,
+`listAgentHarnesses()` का उपयोग करें।
 
 सैंडबॉक्स वाले बिल्ट-इन हार्नेस के लिए, पंजीकरण करते समय `agentOptions.sandbox`
 के माध्यम से सैंडबॉक्स प्रोवाइडर दें। प्रक्रिया पुनः आरंभ होने के बाद रीहाइड्रेशन
 के लिए प्रोवाइडर को `resumeSession` लागू करना होगा; कॉलर द्वारा दी गई `sandbox`
 session केवल शुरुआती निर्माण को कवर करती है।
 
-## एक मोड़ चलाएँ {#run-a-turn}
+## एक टर्न चलाएँ {#run-a-turn}
 
-`startAgentHarnessRun` एक हार्नेस सत्र को साझा रन-मैनेजर में जोड़ता है
-जीवनचक्र. यह मूल सत्र बनाता है (या पुन: उपयोग करता है), इसे जारी रखता है, स्ट्रीम करता है
-टर्न, प्रत्येक हार्नेस इवेंट को ट्रांसक्रिप्ट इवेंट में अनुवादित करता है, और अलग कर देता है
-टर्न पूरा होने पर पुनः प्रारंभ करने योग्य स्थिति।
+`startAgentHarnessRun` एक हार्नेस सत्र को साझा रन-मैनेजर के जीवनचक्र से जोड़ता है। यह नेटिव सत्र
+बनाता है (या दोबारा उपयोग करता है), उसे सहेजता है, टर्न को स्ट्रीम करता है, हर हार्नेस इवेंट को
+ट्रांसक्रिप्ट इवेंट में बदलता है, और टर्न पूरा होने पर फिर से शुरू करने योग्य स्थिति को अलग
+कर लेता है।
 
 ```ts
 import { startAgentHarnessRun } from "@agent-native/core/agent/harness";
@@ -232,19 +228,17 @@ const run = startAgentHarnessRun({
 });
 ```
 
-`startAgentHarnessRun` रन-मैनेजर से `ActiveRun` लौटाता है, इसलिए बारी
-मौजूदा रन रूट, ट्रांसक्रिप्ट और रद्दीकरण के माध्यम से दिखाता है
-any other agent run. Pass an already-created `session` instead of `createSession`
-किसी सत्र को जारी रखने के लिए जिसे आप स्मृति में रख रहे हैं।
+`startAgentHarnessRun` रन-मैनेजर का `ActiveRun` लौटाता है, इसलिए यह टर्न किसी भी अन्य एजेंट रन की
+तरह मौजूदा रन रूट, ट्रांसक्रिप्ट और रद्दीकरण के ज़रिए दिखाई देता है। मेमोरी में रखे किसी सत्र को जारी
+रखने के लिए `createSession` के बजाय पहले से बना हुआ `session` पास करें।
 
-## सत्र और बायोडाटा {#sessions}
+## सत्र और पुनरारंभ {#sessions}
 
-एक हार्नेस लंबे समय तक जीवित रहने वाली मूल सत्र स्थिति का मालिक होता है। Agent-Native इसे SQL
-ताकि एक थ्रेड घुमावों, प्रक्रियाओं और तैनाती के दौरान जीवित रह सके। `resumeState`
-**अपारदर्शी** है - Agent-Native इसे संग्रहीत करता है और वापस सौंप देता है, लेकिन कभी निरीक्षण नहीं करता या
-इसकी व्याख्या करता है।
+हार्नेस के पास लंबे समय तक चलने वाली नेटिव सत्र स्थिति होती है। Agent-Native इसे SQL में सहेजता है
+ताकि कोई थ्रेड टर्न, प्रोसेस और डिप्लॉयमेंट के पार बना रह सके। `resumeState` **अपारदर्शी** है —
+Agent-Native इसे सहेजता और वापस देता है, लेकिन कभी इसकी जाँच या व्याख्या नहीं करता।
 
-<Diagram id="doc-block-2mf2og" title={"मोड़ों, प्रक्रियाओं और तैनाती को फिर से शुरू करें"} summary={"प्रत्येक मोड़ एक अपारदर्शी बायोडेटा को SQL में अलग कर देता है; अगला चरण चैट इतिहास को दोबारा चलाने के बजाय इसे वापस createSession में फीड कर देता है।"}>
+<Diagram id="doc-block-2mf2og" title={"टर्न, प्रोसेस और डिप्लॉयमेंट के पार फिर से शुरू करें"} summary={"हर टर्न एक अपारदर्शी resumeState को अलग करके SQL में रखता है; अगला टर्न चैट इतिहास दोबारा चलाने के बजाय इसे createSession को वापस देता है।"}>
 
 ```html
 <div class="diagram-resume">
@@ -289,61 +283,56 @@ const last = await getLatestAgentHarnessSessionForThread(threadId);
 // Feed last?.resumeState into createSession.resumeState on the next turn.
 ```
 
-स्टोर `saveAgentHarnessSession`, `updateAgentHarnessSession`, को भी प्रदर्शित करता है
+स्टोर `saveAgentHarnessSession`, `updateAgentHarnessSession`,
 `getAgentHarnessSession`, `getAgentHarnessSessionByRunId`,
-`markAgentHarnessSessionStopped`, और `ensureAgentHarnessSessionTables`.
-`startAgentHarnessRun` आपके लिए सेव/अपडेट/स्टॉप पाथ को कॉल करता है; उन तक पहुंचें
-सीधे केवल एक कस्टम होस्ट में।
+`markAgentHarnessSessionStopped`, और `ensureAgentHarnessSessionTables` भी उपलब्ध कराता है।
+सहेजने, अपडेट करने और रोकने के पाथ `startAgentHarnessRun` आपके लिए कॉल करता है; इनका सीधा उपयोग
+केवल कस्टम होस्ट में करें।
 
-## होस्ट उपकरण और अनुमतियाँ {#host-tools}
+## होस्ट टूल और अनुमतियाँ {#host-tools}
 
-एक हार्नेस अपने स्वयं के मूल उपकरण लाता है (पढ़ें, संपादित करें, लिखें, शेल, इत्यादि), इसलिए
-आप फ़ाइल संपादन को होस्ट टूल के रूप में दोबारा प्रदर्शित **नहीं** करते हैं। केवल **संकीर्ण पास करें,
-जानबूझकर सेट** Agent-Native actions से `createSession.tools` तक जब आप
-चाहते हैं कि हार्नेस विशिष्ट ऐप संचालन तक पहुंचे - और `defineAction` रखें
-ऑथ, अनुरोध संदर्भ, टाइमआउट, ट्रंकेशन, और रीड-ओनली मेटाडेटा बरकरार रहता है
-आप करते हैं।
+हार्नेस अपने नेटिव टूल (रीड, एडिट, राइट, शेल, इत्यादि) साथ लाता है, इसलिए आप फ़ाइल संपादन को होस्ट
+टूल के रूप में दोबारा उपलब्ध **नहीं** कराते। जब आप चाहते हैं कि हार्नेस ऐप के कुछ खास ऑपरेशन तक
+पहुँचे, तभी `createSession.tools` के ज़रिए Agent-Native actions का एक **छोटा, सोच-समझकर चुना गया
+सेट** पास करें — और ऐसा करते समय `defineAction` का प्रमाणीकरण, अनुरोध संदर्भ, टाइमआउट, ट्रंकेशन
+और रीड-ओनली मेटाडेटा बरकरार रखें।
 
-`permissionMode` बताता है कि हार्नेस अनुमोदन के बिना क्या कर सकता है:
+`permissionMode` तय करता है कि हार्नेस अनुमोदन के बिना क्या कर सकता है:
 
-| मोड           | अर्थ                                                           |
-| ------------- | -------------------------------------------------------------- |
-| `allow-reads` | डिफ़ॉल्ट. पढ़ता है भागो; संपादन और जोखिम भरा actions प्रॉम्प्ट |
-| `allow-edits` | पठन और संपादन चलता है; अन्य जोखिम भरा actions प्रॉम्प्ट        |
-| `allow-all`   | कोई अनुमोदन गेटिंग नहीं                                        |
+| मोड           | अर्थ                                                                   |
+| ------------- | ---------------------------------------------------------------------- |
+| `allow-reads` | डिफ़ॉल्ट। रीड चलते हैं; संपादन और जोखिम भरे actions अनुमोदन माँगते हैं |
+| `allow-edits` | रीड और संपादन चलते हैं; अन्य जोखिम भरे actions अनुमोदन माँगते हैं      |
+| `allow-all`   | कोई अनुमोदन गेटिंग नहीं                                                |
 
-जब कोई हार्नेस अनुमोदन के लिए रुकता है तो यह एक `approval-request` ईवेंट उत्सर्जित करता है और
-सत्र को लंबित अनुमोदन के साथ `idle` के रूप में चिह्नित किया गया है, इसलिए UI कर सकता है
-इसे सामने लाएँ और उपयोगकर्ता के निर्णय पर फिर से विचार करें। देखें
-अनुमोदन सतह के लिए [Human Approval](/docs/actions-access-control#needs-approval).
+जब हार्नेस अनुमोदन के लिए रुकता है, तो वह एक `approval-request` इवेंट भेजता है और सत्र को `idle`
+चिह्नित किया जाता है, जिसमें लंबित अनुमोदन दर्ज रहता है, ताकि UI उसे दिखा सके और उपयोगकर्ता के
+निर्णय पर फिर से शुरू कर सके। अनुमोदन की सतह के लिए
+[Human Approval](/docs/actions-access-control#needs-approval) देखें।
 
-## घटनाएँ {#events}
+## इवेंट {#events}
 
-एक हार्नेस सत्र `AgentHarnessEvent` मानों को स्ट्रीम करता है, जो Agent-Native
-के साथ मानक `AgentChatEvent` स्ट्रीम में अनुवाद करता है
-`agentHarnessEventToAgentChatEvents`. इवेंट यूनियन `text-delta` को कवर करता है,
-`thinking-delta`, `activity`, `tool-start`, `tool-done` (जो एक ले जा सकता है
-देशी विजेट के लिए `mcpApp` पेलोड), `approval-request`, `file-change`,
-`compaction`, `usage`, `error`, और `done`। क्योंकि टूल के परिणाम
-वही अनुवाद, क्रिया-घोषित मूल विजेट अभी भी प्रस्तुत होते हैं - देखें
-[Native चैट UI](/docs/native-chat-ui).
+हार्नेस सत्र `AgentHarnessEvent` मान स्ट्रीम करता है, जिन्हें Agent-Native
+`agentHarnessEventToAgentChatEvents` के ज़रिए मानक `AgentChatEvent` स्ट्रीम में बदलता है। इवेंट के
+प्रकारों में `text-delta`, `thinking-delta`, `activity`, `tool-start`, `tool-done` (जिसमें नेटिव
+विजेट के लिए `mcpApp` पेलोड हो सकता है), `approval-request`, `file-change`, `compaction`, `usage`,
+`error`, और `done` शामिल हैं। टूल के नतीजे भी इसी रूपांतरण से गुज़रते हैं, इसलिए action में घोषित
+नेटिव विजेट फिर भी रेंडर होते हैं — [Native चैट UI](/docs/native-chat-ui) देखें।
 
 ## बैकग्राउंड रन और UI {#background-runs}
 
-Harness runs project into the shared `BackgroundAgentRun` shape with
-`createAgentHarnessBackgroundAgentController()` और
-मौजूदा रन रूट `goalId=agent-harness` के रूप में। इसका मतलब है लंबे समय तक चलने वाला Claude
-कोड या Codex सत्र एक ही बैकग्राउंड-रन और ट्रांसक्रिप्ट सतहों पर दिखाई देता है
-एजेंट टीमों और अन्य एडेप्टर के रूप में, `listAgentHarnessBackgroundRuns` के साथ,
-`listAgentHarnessBackgroundTranscriptEvents`, `getAgentHarnessBackgroundRun`, और
-`stopAgentHarnessBackgroundRun` कस्टम होस्ट के लिए उपलब्ध है।
+हार्नेस रन `createAgentHarnessBackgroundAgentController()` के ज़रिए साझा `BackgroundAgentRun` रूप में
+बदले जाते हैं और मौजूदा रन रूट में `goalId=agent-harness` के रूप में उपलब्ध होते हैं। इसका मतलब है कि
+लंबे समय तक चलने वाला Claude Code या Codex सत्र उन्हीं बैकग्राउंड-रन और ट्रांसक्रिप्ट सतहों पर दिखाई
+देता है जिन पर Agent Teams और अन्य एडाप्टर दिखते हैं। कस्टम होस्ट के लिए
+`listAgentHarnessBackgroundRuns`, `listAgentHarnessBackgroundTranscriptEvents`,
+`getAgentHarnessBackgroundRun`, और `stopAgentHarnessBackgroundRun` उपलब्ध हैं।
 
 ## कस्टम एडाप्टर {#custom-adapters}
 
-ऐसे रनटाइम को रैप करने के लिए जो बिल्ट-इन में से एक नहीं है, लागू करें
-`AgentHarnessAdapter` और इसे पंजीकृत करें। एडॉप्टर अपनी क्षमताओं की घोषणा करता है और
-सत्र बनाता है; एक सत्र `streamTurn` और वैकल्पिक `continueTurn` को उजागर करता है,
-`approve`, `detach`, `stop`, और `destroy`।
+ऐसे रनटाइम को रैप करने के लिए जो बिल्ट-इन में से नहीं है, `AgentHarnessAdapter` लागू करें और उसे
+पंजीकृत करें। एडाप्टर अपनी क्षमताएँ घोषित करता है और सत्र बनाता है; सत्र `streamTurn` और वैकल्पिक
+रूप से `continueTurn`, `approve`, `detach`, `stop`, और `destroy` उपलब्ध कराता है।
 
 ```ts
 import {
@@ -379,30 +368,28 @@ registerAgentHarness({
 });
 ```
 
-`createSession` और एक में गतिशील आयात के साथ रनटाइम पैकेज को वैकल्पिक रखें
-`installPackage` संकेत। ब्रिज-समर्थित कोडिंग हार्नेस के लिए, एक वास्तविक
-में एक मनमाना कोडिंग एजेंट चलाने के बजाय सैंडबॉक्स/वर्कस्पेस प्रदाता
-होस्ट प्रक्रिया - [Sandbox Adapters](/docs/sandbox-adapters) देखें। AI SDK एडाप्टर
-(`createAiSdkHarnessAdapter`, `@ai-sdk/harness` से `HarnessAgent` द्वारा समर्थित) है
-इस अनुबंध का एक कार्यान्वयन, सार्वजनिक अमूर्तन नहीं।
+`createSession` में डायनामिक इंपोर्ट और एक `installPackage` संकेत के साथ रनटाइम पैकेज को वैकल्पिक
+रखें। ब्रिज पर आधारित कोडिंग हार्नेस के लिए, किसी भी कोडिंग एजेंट को होस्ट प्रोसेस में चलाने के बजाय
+एक असली सैंडबॉक्स/वर्कस्पेस प्रदाता को अनिवार्य करें — [Sandbox Adapters](/docs/sandbox-adapters)
+देखें। AI SDK एडाप्टर (`createAiSdkHarnessAdapter`, जो `@ai-sdk/harness` के `HarnessAgent` पर
+आधारित है) इस कॉन्ट्रैक्ट का एक कार्यान्वयन है, सार्वजनिक एब्स्ट्रैक्शन नहीं।
 
-## नहीं करें {#donts}
+## क्या न करें {#donts}
 
-- Claude कोड, Codex, कर्सर, मास्ट्रा, या Pi को `AgentEngine` के रूप में न जोड़ें। वे
-  उनके पाश के स्वामी; `AgentEngine.stream()` के अंतर्गत एक चलाने से लूप दोगुना हो जाता है
-  और सत्र जीवनचक्र शब्दार्थ खो देता है।
-- पूरे Agent-Native चैट इतिहास को हर बार हार्नेस में दोबारा न चलाएं। फिर से शुरू करें
-  इसके बजाय इसके `resumeState` के साथ हार्नेस सत्र।
-- `resumeState` को `application_state` में संग्रहित न करें। यह हार्नेस में है
-  सत्र SQL तालिका।
-- प्रत्येक ऐप कार्रवाई को डिफ़ॉल्ट रूप से प्रत्येक हार्नेस सत्र में उजागर न करें। इसे सौंपें
-  छोटा, जानबूझकर टूल सेट।
+- Claude Code, Codex, Cursor, Mastra, या Pi को `AgentEngine` के रूप में न जोड़ें। उनके पास अपना लूप
+  होता है; उनमें से किसी को `AgentEngine.stream()` के अंतर्गत चलाने से लूप दोहरा हो जाता है और सत्र
+  के जीवनचक्र का अर्थ खो जाता है।
+- हर टर्न में Agent-Native का पूरा चैट इतिहास हार्नेस में दोबारा न चलाएँ। इसके बजाय `resumeState` से
+  हार्नेस सत्र को फिर से शुरू करें।
+- `resumeState` को `application_state` में न सहेजें। इसकी जगह हार्नेस सत्र की SQL तालिका में है।
+- ऐप के हर action को डिफ़ॉल्ट रूप से हर हार्नेस सत्र के लिए उपलब्ध न कराएँ। उसे टूल का एक छोटा,
+  सोच-समझकर चुना गया सेट दें।
 
 ## संबंधित दस्तावेज़ {#related-docs}
 
-- [Native चैट UI](/docs/native-chat-ui) - `AgentChatRuntime` के साथ UI चैट के पीछे अपना एजेंट रखें।
-- [Agent Surfaces](/docs/agent-surfaces) - हेडलेस, चैट, साइडकार, या फुल-ऐप चुनें।
-- [Agent-Native Code UI](/docs/code-agents-ui) - पुन: प्रयोज्य कोडिंग कार्यक्षेत्र सतह।
-- [Custom Agents & Teams](/docs/agent-teams) - बैकग्राउंड रन और सब-एजेंट डेलिगेशन।
-- [Sandbox Adapters](/docs/sandbox-adapters) - कोडिंग हार्नेस के लिए प्लग करने योग्य निष्पादन बैकएंड।
-- [Human Approval](/docs/actions-access-control#needs-approval) - अनुमोदन सतही हार्नेस का उपयोग।
+- [Native चैट UI](/docs/native-chat-ui) — `AgentChatRuntime` के साथ अपने एजेंट को चैट UI के पीछे रखें।
+- [Agent Surfaces](/docs/agent-surfaces) — हेडलेस, चैट, साइडकार, या फुल-ऐप में से चुनें।
+- [Agent-Native Code UI](/docs/code-agents-ui) — दोबारा इस्तेमाल करने योग्य कोडिंग वर्कस्पेस सतह।
+- [Custom Agents & Teams](/docs/agent-teams) — बैकग्राउंड रन और सब-एजेंट डेलिगेशन।
+- [Sandbox Adapters](/docs/sandbox-adapters) — कोडिंग हार्नेस के लिए बदले जा सकने वाले निष्पादन बैकएंड।
+- [Human Approval](/docs/actions-access-control#needs-approval) — वह अनुमोदन सतह जिसका हार्नेस रन उपयोग करते हैं।

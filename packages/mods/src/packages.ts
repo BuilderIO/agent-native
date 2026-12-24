@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { createInterface } from "node:readline";
 
 import { bundledCatalog } from "./catalog.ts";
 import {
@@ -176,14 +177,53 @@ export function validate(input: unknown, patch: string, legacy = false) {
   return files;
 }
 const filenames = ["mod.json", "README.md", "changes.patch"];
-export function localMod(folder: string) {
+const segment = String.raw`(?:\w+(?:[.-]\w+)*|\(\w[\w-]*\)|\[\w[\w-]*\])`;
+const appPath = new RegExp(
+  String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|packages|pages|routes|src|templates)(?:/${segment})+`,
+  "gm",
+);
+const separator = String.raw`(?:\\u00(?:2f|5c)|%(?:2f|5c)|[\\/])`;
+const privateText = new RegExp(
+  String.raw`-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|${separator}(?:Users|home)${separator}+[^\\/]|[A-Za-z]:\\Users\\`,
+  "i",
+);
+export function hasPrivateText(text: string) {
+  return privateText.test(
+    text.replace(appPath, (path) =>
+      path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
+    ),
+  );
+}
+// Published Store folders also hold listing media and older patches.
+const storeFolders = ["assets", "previous"];
+// Callers that only read or install a mod pass `install` to accept a published
+// Store folder: schema 1, no target, and the folders above, which are never read.
+export function localMod(folder: string, install = false) {
   const dir = resolve(folder);
   check(
     existsSync(dir) &&
       lstatSync(dir).isDirectory() &&
-      filenames.every((name) => existsSync(join(dir, name))) &&
-      readdirSync(dir).every((name) => filenames.includes(name)),
-    "Expected only mod.json, README.md and changes.patch",
+      filenames.every((name) => existsSync(join(dir, name))),
+    "Expected mod.json, README.md and changes.patch in one folder",
+  );
+  const unexpected = readdirSync(dir).filter(
+    (name) =>
+      !filenames.includes(name) &&
+      !(
+        install &&
+        storeFolders.includes(name) &&
+        lstatSync(join(dir, name)).isDirectory()
+      ),
+  );
+  check(
+    !unexpected.length,
+    "Unexpected in the mod folder: " +
+      unexpected
+        .sort()
+        .map((name) => JSON.stringify(name))
+        .join(", ") +
+      ". Expected only mod.json, README.md and changes.patch" +
+      (install ? ", plus optional assets and previous directories" : ""),
   );
   const manifest: Manifest = json(join(dir, "mod.json")),
     patch = read(join(dir, "changes.patch"));
@@ -192,14 +232,20 @@ export function localMod(folder: string) {
     text.trim() && read(join(dir, "mod.json"), 65536),
     "Missing README or manifest",
   );
-  validate(manifest, patch);
-  check(manifest.target, "Missing target");
+  validate(manifest, patch, install);
+  // Store manifests name only the app. The catalog supplies its repository.
+  const repo =
+    manifest.target?.repo ??
+    (manifest.schemaVersion === 1
+      ? bundledCatalog().apps.find((a) => a.id === manifest.app)?.repo
+      : undefined);
+  check(repo && repoName(repo), "Missing target");
   const digest = hash(JSON.stringify(filenames.map((f) => read(join(dir, f)))));
   return {
     manifest,
     patch,
     source: "local:" + digest,
-    repo: manifest.target.repo,
+    repo,
     digest,
   };
 }
@@ -302,9 +348,12 @@ function resolveTail(dir: string, url: string, tail: string[]) {
       " in the repository. Use a branch, tag or full commit hash.",
   );
 }
-export function fetchRepo(dir: string, url: string, ref = "HEAD") {
+function initRemote(dir: string, url: string) {
   git(dir, ["init", "-q"]);
   git(dir, ["remote", "add", "origin", url]);
+}
+export function fetchRepo(dir: string, url: string, ref = "HEAD") {
+  initRemote(dir, url);
   git(dir, ["fetch", "--no-tags", "--depth=1", "origin", ref]);
   const commit = git(dir, ["rev-parse", "FETCH_HEAD^{commit}"]);
   git(dir, ["checkout", "-q", "--detach", commit]);
@@ -470,7 +519,7 @@ export function remoteMod(input: string) {
             writeFileSync(join(staged, f), read(join(dir, f)));
       }
       return {
-        ...localMod(staged),
+        ...localMod(staged, true),
         source: where,
         url:
           "https://github.com/" +
@@ -513,13 +562,51 @@ export function summary(mod: Omit<Mod, "repo">) {
     url: mod.url,
   };
 }
-export function origin(root: string) {
-  const remote = git(root, ["remote"]).split("\n").includes("origin")
-    ? git(root, ["config", "--get", "remote.origin.url"])
-    : "";
-  return /^(?:git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)([^/]+\/[^/]+?)(?:\.git)?\/?$/i.exec(
+function githubRemote(root: string, name: string) {
+  // Read the configured fetch URL, before Git applies local mirror rewrites.
+  const remote = git(root, [
+    "config",
+    "--local",
+    "--get-all",
+    "remote." + name + ".url",
+  ]);
+  return /^(?:git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(
     remote,
   )?.[1];
+}
+export function origin(root: string) {
+  // A fetch refspec alone keeps origin in the remote list after its URL is unset.
+  return git(root, [
+    "config",
+    "--local",
+    "--get",
+    "--default",
+    "",
+    "remote.origin.url",
+  ])
+    ? githubRemote(root, "origin")
+    : undefined;
+}
+
+// Installed apps are bound to their original clone. Only an independent
+// checkout can identify the source of a fork through its upstream remote.
+export function checkoutSources({
+  root,
+  common,
+}: {
+  root: string;
+  common: string;
+}) {
+  const names = git(root, ["remote"]);
+  const managed = existsSync(join(common, "agent-native", "base.json"));
+  const repos = names
+    .split("\n")
+    .filter((name) => name === "origin" || (!managed && name === "upstream"))
+    .map((name) => githubRemote(root, name)?.toLowerCase());
+  return {
+    matches: (repo: string) => repos.includes(repo.toLowerCase()),
+    localOnly: !managed && !names,
+  };
 }
 export function diff(root: string, base: string) {
   check(/^[\w][\w./~-]*$/.test(base), "Invalid base");
@@ -568,28 +655,95 @@ export function init(root: string, id: string, base: string) {
     next: "Describe the change in mod.json and README.md, review changes.patch, then validate.",
   };
 }
-export function publish(dir: string, to: string, dry: boolean) {
+async function confirmPublish() {
+  const rl = createInterface({ input: process.stdin, output: process.stderr });
+  rl.on("SIGINT", () => rl.close());
+  try {
+    process.stderr.write("Publish this mod? [y/N] ");
+    for await (const line of rl) return /^(y|yes)$/i.test(line.trim());
+    return false;
+  } finally {
+    rl.close();
+  }
+}
+
+export async function publish(
+  dir: string,
+  to: string,
+  { dry, yes, json }: { dry: boolean; yes: boolean; json: boolean },
+) {
   const { repo, path, url, ref } = remoteRef(to);
   check(path && !ref, "Supply a stable owner/repo/path destination");
+  check(
+    dry ||
+      yes ||
+      (!json && !process.env.CI && process.stdin.isTTY && process.stderr.isTTY),
+    "Nothing was pushed. Review --dry-run first, then pass --yes to publish without a prompt.",
+  );
   const mod = localMod(dir);
   const contents = filenames.map((file) => read(join(dir, file)));
   check(hash(JSON.stringify(contents)) === mod.digest, "Source changed", 3);
   check(
-    !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(Users|home)\/[^/]+\/|[A-Za-z]:\\Users\\)/i.test(
-      contents.join("\n"),
-    ),
+    !hasPrivateText(contents.join("\n")),
     "Remove private paths or credentials before publishing",
   );
-  const details = {
-    to,
-    files: filenames,
-    digest: mod.digest,
-    visibility: "inherits destination",
-    privacy: "checked common credentials and home paths",
-  };
-  if (dry) return { ...details, state: "planned" };
-  return temporary((root) => {
-    fetchRepo(root, url);
+  const root = mkdtempSync(join(tmpdir(), "an-mod-"));
+  try {
+    if (dry) initRemote(root, url);
+    else fetchRepo(root, url);
+    const branch =
+      "refs/heads/mods/" + mod.manifest.id + "-" + mod.digest.slice(0, 12);
+    const message = "Publish " + mod.manifest.id + " v" + mod.manifest.version;
+    const identity = (role: string) =>
+      git(root, ["var", "GIT_" + role + "_IDENT"]).replace(
+        / \d+ [+-]\d{4}$/,
+        "",
+      );
+    const author = identity("AUTHOR");
+    const committer = identity("COMMITTER");
+    check(
+      !/[\p{Cc}\p{Bidi_Control}]/u.test(path + author + committer),
+      "Invalid path or Git identity",
+    );
+    const warning =
+      "If this repository is public, anyone can see all of this, including both email addresses.";
+    const details = {
+      to,
+      repo,
+      path,
+      branch,
+      files: filenames,
+      message,
+      author,
+      committer,
+      warning,
+      digest: mod.digest,
+      visibility: "inherits destination",
+      privacy: "checked common credentials and home paths",
+    };
+    const files = filenames.map((file) => path + "/" + file);
+    const summary = [
+      "GitHub repository: " + repo,
+      "New branch: " + branch.slice("refs/heads/".length),
+      "Files:",
+      ...files.map((file) => "  " + file),
+      "Commit message: " + message,
+      "Author: " + author,
+      "Committer: " + committer,
+      warning,
+    ].join("\n");
+    if (dry)
+      return {
+        ...details,
+        state: "planned",
+        ...(!json && {
+          brief:
+            summary +
+            "\nDigest: " +
+            mod.digest +
+            "\nDry run. Nothing was pushed.",
+        }),
+      };
     const dest = child(root, path);
     mkdirSync(dest, { recursive: true });
     if (readdirSync(dest).length) {
@@ -606,37 +760,61 @@ export function publish(dir: string, to: string, dry: boolean) {
       check(text, "Missing file content");
       writeFileSync(join(dest, file), text);
     });
-    git(root, ["add", "--", path]);
-    git(root, [
-      "commit",
-      "-q",
-      "-m",
-      "Publish " + mod.manifest.id + " v" + mod.manifest.version,
-    ]);
-    const commit = git(root, ["rev-parse", "HEAD"]),
-      branch =
-        "refs/heads/mods/" + mod.manifest.id + "-" + mod.digest.slice(0, 12);
+    git(root, ["--literal-pathspecs", "add", "--", ...files]);
+    git(root, ["commit", "-q", "-m", message]);
+    const commit = git(root, ["rev-parse", "HEAD"]);
     check(
-      filenames.every(
-        (file, i) =>
-          command(root, "git", ["show", commit + ":" + path + "/" + file]) ===
-          contents[i],
-      ),
-      "Committed bytes changed",
+      git(root, ["show", "-s", "--format=%an <%ae>%n%cn <%ce>%n%B", commit]) ===
+        [author, committer, message].join("\n"),
+      "Git changed the commit details. Nothing was pushed.",
     );
-    git(root, ["push", "origin", commit + ":" + branch]);
+    check(
+      git(root, [
+        "diff",
+        "--no-renames",
+        "--name-only",
+        "-z",
+        "FETCH_HEAD",
+        commit,
+      ])
+        .split("\0")
+        .every((file) => file === "" || files.includes(file)) &&
+        files.every(
+          (file, i) =>
+            command(root, "git", ["show", commit + ":" + file]) === contents[i],
+        ),
+      "Git changed the files. Nothing was pushed.",
+    );
+    const destination = () =>
+      git(root, ["remote", "get-url", "--push", "--all", "origin"]);
+    const target = destination();
+    check(
+      target === git(root, ["remote", "get-url", "origin"]),
+      "Git has a different push destination. Nothing was pushed.",
+    );
+    console.error(summary);
+    check(yes || (await confirmPublish()), "Nothing was pushed.");
+    check(
+      destination() === target,
+      "The destination changed. Nothing was pushed.",
+      3,
+    );
+    git(root, ["push", "--no-follow-tags", "origin", commit + ":" + branch]);
     check(
       git(root, ["ls-remote", "origin", branch]).startsWith(commit + "\t"),
       "Published ref did not match",
       1,
     );
     const page = "https://github.com/" + repo + "/tree/" + commit + "/" + path;
+    const install = "npx an-mod add " + page;
     return {
       ...details,
       ref: repo + "/" + path + "@" + commit,
-      branch,
+      ...(!json && { brief: "Published " + page + "\n" + install }),
       url: page,
-      install: "npx an-mod add " + page,
+      install,
     };
-  });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 }

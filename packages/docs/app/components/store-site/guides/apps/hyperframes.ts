@@ -1,0 +1,114 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const hyperframes: AppGuide = {
+  id: "hyperframes",
+  name: "HyperFrames",
+  path: "/apps/reviews/hyperframes/",
+  title: "HyperFrames review: Making motion graphics from a web page in 2027",
+  description:
+    "HyperFrames turns a web page into finished video. See when that beats After Effects, and what to check before you export.",
+  edition: "December 2026 · Based on HyperFrames documentation and source code",
+  choice:
+    "A free, open-source video tool for people who’d rather change a number than move a keyframe",
+  reason:
+    "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change.",
+  slides: [],
+  headline: "Can HyperFrames replace After Effects?",
+  body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames’ guide shows how to select a title and change its size or font on the canvas. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
+  result:
+    "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+  snag: "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements.",
+  comparison: "Features",
+  tradeoff:
+    "HyperFrames animates web graphics, including 3D scenes. **It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool.",
+  compatibility: {
+    heading: "Can HyperFrames open After Effects projects?",
+    body: "**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route. Render what you want to keep from After Effects and place it in HyperFrames as footage, or rebuild the animation as a page. To let a client change the animation, send the web project along with the movie.",
+    evidence: {
+      label: "See how a HyperFrames project is put together",
+      href: "https://hyperframes.heygen.com/concepts/compositions",
+    },
+  },
+  takeaway:
+    "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly. Stay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing.",
+  feedback:
+    "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
+  original: "after-effects",
+  studies: {},
+  method: [
+    [
+      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We checked HyperFrames features against its documentation and source code.",
+    ],
+  ],
+  verdict: {
+    intro:
+      "HyperFrames treats a video as a web page that moves. You write the page, or describe what you want and let an AI agent write it, and HyperFrames turns it into a finished movie. If you’ve ever built a website, that will feel natural. If you’ve spent years dragging layers around, it’ll feel like starting over.",
+    good: [
+      "**Reuse a chart each week.** HyperFrames’ guide describes how to pass new values into a template. You can change the figures and keep the animation.",
+      "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
+      "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars.",
+    ],
+    bad: [
+      "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
+      "**Some edits take code.** If you’re bringing over After Effects expressions such as wiggle, you’ll have to rewrite them in JavaScript.",
+      "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
+    ],
+  },
+  notes: {
+    "open-aep":
+      "HyperFrames can’t open an .aep. Render the shots you need in After Effects first, or rebuild the animation as a web page.",
+    tracking:
+      "HyperFrames can follow a hand and find a face. We found no general motion tracker.",
+    titles: "HyperFrames animates text on a web page with a script.",
+    easing:
+      "Use easing presets or the speed curve in the editor, or set the timing in code.",
+    cameras: "HyperFrames uses Three.js for camera moves.",
+    mp4: "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+    presets:
+      "HyperFrames has ready-made titles, transitions and effects. It can’t load After Effects .ffx presets.",
+    "plug-ins":
+      "HyperFrames can’t run After Effects plug-ins. Render the shot in After Effects and bring it in as footage.",
+  },
+  questions: [
+    [
+      "Is HyperFrames free?",
+      "**The part that makes videos on your own computer is.** It’s open source under the Apache license.",
+      "HyperFrames plans",
+      "https://hyperframes.studio/pricing",
+    ],
+    [
+      "Do I need to know how to code to use HyperFrames?",
+      "**No, but it helps.** You can describe a video to an AI agent and get a working project. Being able to read the page and change a word yourself saves a lot of back and forth.",
+      "Getting started with HyperFrames",
+      "https://hyperframes.heygen.com/quickstart",
+    ],
+    [
+      "Can I use HyperFrames without signing in?",
+      "**Yes, with the command line tool.** It makes videos on your own computer and opens a local editor, with no account. The Studio app asks for a free HeyGen account.",
+      "Ways to use HyperFrames",
+      "https://github.com/heygen-com/hyperframes",
+    ],
+    [
+      "Can HyperFrames export a transparent title?",
+      "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve. An MP4 fills the background in.",
+      "HyperFrames export formats",
+      "https://hyperframes.heygen.com/guides/rendering",
+    ],
+    [
+      "What do I need before the first export?",
+      "**HyperFrames lists FFmpeg and a browser as requirements.** Try a short clip before you commit to a longer project.",
+      "HyperFrames requirements",
+      "https://github.com/heygen-com/hyperframes",
+    ],
+    [
+      "Can I get chapter times for the video description?",
+      "**Yes, with the Copy chapters mod for HyperFrames.** It gives you a list of titles and times you can paste under the video.",
+      "Mods for HyperFrames",
+      "https://www.agent-native.com/apps/store/hyperframes/",
+    ],
+  ],
+};

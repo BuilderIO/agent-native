@@ -278,6 +278,103 @@ describe("a cleared draft", () => {
 });
 
 describe("createAgentKitProtocolAdapter", () => {
+  it.each([undefined, false, true])(
+    "preserves optional retryability (%s)",
+    async (retryable) => {
+      async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+        yield {
+          type: "error",
+          error: "fixture failure",
+          ...(retryable === undefined ? {} : { recoverable: retryable }),
+        };
+      }
+      const transport = createAgentKitProtocolAdapter(createRuntime(events));
+      await transport.startRun({
+        threadId: "thread-1",
+        messages: [userMessage("Start")],
+      });
+      const received = await drain(
+        transport.subscribeToRun({ threadId: "thread-1", runId: "core-run-1" }),
+      );
+      const failure = received.find((event) => event.type === "run.failed");
+      expect(failure?.type).toBe("run.failed");
+      expect(Object.hasOwn(failure?.error ?? {}, "retryable")).toBe(
+        retryable !== undefined,
+      );
+      expect(failure?.error.retryable).toBe(retryable);
+      await transport.dispose();
+    },
+  );
+
+  it("shows live lease loss once without offering to resume the run", async () => {
+    async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+      yield {
+        type: "error",
+        code: "aborted_execution_lease_lost",
+        error: "The agent run was stopped before it finished.",
+        recoverable: false,
+      };
+    }
+    const transport = createAgentKitProtocolAdapter(createRuntime(events));
+    await transport.startRun({
+      threadId: "thread-1",
+      messages: [userMessage("Start")],
+      metadata: { "x-agent-native.startMessageId": "unrelated" },
+    });
+    const received = await drain(
+      transport.subscribeToRun({ threadId: "thread-1", runId: "core-run-1" }),
+    );
+    expect(
+      received.filter((event) => event.type === "run.failed"),
+    ).toMatchObject([
+      {
+        metadata: { "x-agent-native.startMessageId": "user-1" },
+        error: {
+          code: "aborted_execution_lease_lost",
+          message:
+            "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+          retryable: false,
+        },
+      },
+    ]);
+    await transport.dispose();
+  });
+
+  it("identifies the initiating prompt when a reconnected worker loses its lease", async () => {
+    let running = true;
+    const transport = createAgentKitProtocolAdapter(
+      createRuntime(async function* () {}, {
+        capabilities: { messages: { streaming: true }, resumableRuns: true },
+        async readRunState() {
+          return {
+            runId: "restored",
+            turnId: "turn-1",
+            startMessageId: "source",
+            status: running ? "running" : "aborted",
+            terminalReason: running ? null : "aborted:execution_lease_lost",
+          };
+        },
+        async subscribe() {
+          running = false;
+          return (async function* (): AsyncIterable<AgentChatRuntimeEvent> {})();
+        },
+      }),
+    );
+    try {
+      const events = await drain(
+        transport.subscribeToRun({ threadId: "thread-1", runId: "restored" }),
+      );
+      expect(events.find((event) => event.type === "run.failed")).toMatchObject(
+        {
+          metadata: { "x-agent-native.startMessageId": "source" },
+          error: { code: "aborted_execution_lease_lost", retryable: false },
+        },
+      );
+    } finally {
+      await transport.dispose();
+    }
+  });
+
   it("maps runtime suggestion IDs to the protocol run ID", async () => {
     async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
       yield {
@@ -2151,6 +2248,7 @@ describe("createAgentKitProtocolAdapter", () => {
               approval: {
                 approvalKey: "send-large-data:approved",
                 askId,
+                label: "Review the exact shared change before saving.",
               },
             },
             {
@@ -2189,6 +2287,7 @@ describe("createAgentKitProtocolAdapter", () => {
               input: { payload: "large" },
               approvalKey: askId,
               approvalAskId: askId,
+              approvalLabel: "Review the exact shared change before saving.",
             },
           },
           {
@@ -2242,6 +2341,7 @@ describe("createAgentKitProtocolAdapter", () => {
               input: {},
               approval: {
                 approvalKey: rawKey,
+                label: "private approval preview sentinel",
                 ...(scenario.askId ? { askId: scenario.askId } : {}),
               },
               ...(scenario.privatePart
@@ -2274,7 +2374,11 @@ describe("createAgentKitProtocolAdapter", () => {
     );
     expect(callPart).not.toHaveProperty("data.approvalKey");
     expect(callPart).not.toHaveProperty("data.approvalAskId");
+    expect(callPart).not.toHaveProperty("data.approvalLabel");
     expect(JSON.stringify(callPart)).not.toContain(rawKey);
+    expect(JSON.stringify(callPart)).not.toContain(
+      "private approval preview sentinel",
+    );
   });
 
   it("keeps ask-ID approval history within the protocol event budget", async () => {
@@ -3706,6 +3810,71 @@ describe("createAgentKitProtocolAdapter", () => {
       id: "assistant-existing",
       parts: [{ type: "text", text: "Existing response" }],
     });
+  });
+
+  it("restores approval preview labels from persisted protocol history", async () => {
+    const label = "Review the exact shared change before saving.";
+    let resumedApprovalLabel: string | undefined;
+    async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+      yield { type: "done", reason: "complete" };
+    }
+    const runtime = createRuntime(events, {
+      async getSession() {
+        return {
+          id: "thread-approval-label",
+          runtimeId: "runtime-test",
+          async snapshot() {
+            return {
+              id: "thread-approval-label",
+              messages: [
+                {
+                  id: "assistant-shared-write",
+                  role: "assistant",
+                  content: [
+                    {
+                      type: "tool-call",
+                      toolCallId: "shared-write-call",
+                      toolName: "resources",
+                      input: { path: "LEARNINGS.md" },
+                      approval: {
+                        approvalKey: "resources:shared-write",
+                        label,
+                      },
+                    },
+                  ],
+                },
+              ],
+            };
+          },
+          async startTurn(input) {
+            const toolCall = input.messages.at(0)?.content.at(0);
+            if (toolCall?.type === "tool-call") {
+              resumedApprovalLabel = toolCall.approval?.label;
+            }
+            return {
+              id: "turn-approval-label",
+              sessionId: "thread-approval-label",
+              events: events(),
+            };
+          },
+        };
+      },
+    });
+    const transport = createAgentKitProtocolAdapter(runtime);
+    const snapshot = await transport.getThreadSnapshot?.({
+      threadId: "thread-approval-label",
+    });
+    expect(snapshot?.messages[0]?.parts[0]).toMatchObject({
+      type: "data",
+      mediaType: AGENT_TOOL_CALL_HISTORY_MEDIA_TYPE,
+      data: { approvalLabel: label },
+    });
+    await transport.startRun({
+      threadId: "thread-approval-label",
+      messages: [...(snapshot?.messages ?? []), userMessage("Continue")],
+    });
+
+    expect(resumedApprovalLabel).toBe(label);
   });
 
   it("omits absent runtime run ids from initial and replacement run metadata", async () => {
@@ -7636,6 +7805,50 @@ describe("createAgentKitProtocolAdapter", () => {
       });
       expect(runId).toBe("run-continued");
       expect(events.map((event) => event.type)).toContain("run.completed");
+    });
+
+    it("binds a successor lease loss to the server's original prompt", async () => {
+      const { runtime, continueTurn } = stoppedRunRuntime({
+        status: "aborted",
+        runId: "run-original",
+        turnId: "turn-1",
+        startMessageId: "source",
+        terminalReason: "aborted:execution_lease_lost",
+      });
+      continueTurn.mockImplementationOnce(async () => ({
+        id: "turn-1",
+        runId: "run-successor",
+        sessionId: "thread-1",
+        events: (async function* (): AsyncIterable<AgentChatRuntimeEvent> {
+          yield {
+            type: "error",
+            code: "aborted_execution_lease_lost",
+            error: "Stopped.",
+            recoverable: false,
+          };
+        })(),
+      }));
+      const transport = createAgentKitProtocolAdapter(runtime);
+      try {
+        if (!transport.continueRun) throw new Error("Missing continuation");
+        const { runId } = await transport.continueRun({
+          threadId: "thread-1",
+          runId: "run-original",
+        });
+        const events = await drain(
+          transport.subscribeToRun({ threadId: "thread-1", runId }),
+        );
+        expect(
+          events.find((event) => event.type === "run.failed"),
+        ).toMatchObject({
+          runId: "run-successor",
+          metadata: { "x-agent-native.startMessageId": "source" },
+          error: { code: "aborted_execution_lease_lost", retryable: false },
+        });
+        expect(continueTurn).toHaveBeenCalledOnce();
+      } finally {
+        await transport.dispose();
+      }
     });
 
     it("closes a continued turn when protocol run indexing rejects it", async () => {

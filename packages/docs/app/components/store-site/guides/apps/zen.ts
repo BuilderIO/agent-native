@@ -1,0 +1,250 @@
+import { browserPerformance } from "../browser-performance";
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const zen: AppGuide = {
+  id: "zen",
+  name: "Zen",
+  path: "/apps/reviews/zen/",
+  title: "Zen review 2027: Is it the new Arc?",
+  description:
+    "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",
+  intro:
+    "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
+  performance: browserPerformance.summary,
+  edition:
+    "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
+  choice: "A free, open-source browser that works like Arc",
+  reason:
+    "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart.",
+  slides: [],
+  headline: "Can I organize tabs the way I did in Arc?",
+  body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
+  result:
+    "Zen’s release notes describe how to bring your spaces and pinned tabs over from Arc.",
+  snag: "There’s no row of tabs along the top, and no setting to bring it back.",
+  notes: {
+    "your-arc-spaces-imported":
+      "Zen documents the import. We didn’t have Arc installed to try it.",
+    "a-space-for-each-project":
+      "Each Zen space has its own tabs, pins and folders.",
+    "different-sign-ins-side-by-side":
+      "Choose a different container for each Zen space.",
+    "folders-for-tabs": "Zen keeps folders in the sidebar.",
+    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
+    "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
+    "links-that-open-in-the-right-space":
+      "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
+    "change-how-a-site-looks": "Zen also calls this Boosts.",
+    "netflix-and-other-protected-video":
+      "Zen says protected video won’t play on Mac or Windows in the release we reviewed. We couldn’t confirm this for Arc.",
+    "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
+  },
+  comparison: "Features",
+  tradeoff:
+    "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
+  compatibility: {
+    heading: "Bringing your things from Arc or Chrome",
+    body: "Keep Arc installed. Zen’s release notes and code describe an import for spaces, pinned tabs and folders. We didn’t have Arc installed to try the import. Choose “All profiles” if you used more than one. The import skips unpinned tabs, so save the list of links from Arc’s signed-out screen too. Check your spaces and sign-ins before removing Arc. From Chrome, Zen says it imports bookmarks and history. Look for Firefox versions of your extensions.",
+    evidence: {
+      label: "Zen’s release notes",
+      href: "https://zen-browser.app/release-notes/",
+    },
+  },
+  takeaway:
+    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nKeep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+  feedback:
+    "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
+  original: "arc",
+  studies: {},
+  method: [
+    [
+      "Arc stopped working on Mac and Windows on December 22, 2026, according to ",
+      { text: "The Browser Company", href: "https://arc.net/" },
+      ". Zen’s ",
+      {
+        text: "import code",
+        href: "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
+      },
+      " shows which tabs it skips.",
+    ],
+    [
+      "Last updated December 2026. This review covers Zen 1.27.1b for Mac. We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+    ],
+  ],
+  stories: [
+    {
+      kind: "story",
+      id: "can-it-keep-work-and-home-apart",
+      heading: "Can it keep work and home apart?",
+      blocks: [
+        {
+          text: [
+            "Yes. Zen’s guide says each workspace has its own tabs, pins and folders. Give each space its own container if you use the same site with two different accounts.",
+          ],
+        },
+        {
+          text: [
+            "The upside: **Your work and home accounts can share a window without sharing a sign-in.**",
+          ],
+        },
+        {
+          text: [
+            "The downside: Zen says the containers still share your history and extensions.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "can-i-see-two-pages-at-once",
+      heading: "Can I see two pages at once?",
+      blocks: [
+        {
+          text: [
+            "Yes. Zen’s split view guide describes how to put up to four pages in one window.",
+          ],
+        },
+        {
+          text: [
+            "The upside: **Comparing two images, two drafts or two prices no longer means arranging windows.**",
+          ],
+        },
+        {
+          text: [
+            "The downside: Four pages leave little room for each one on a laptop.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "can-i-peek-at-a-link-without-leaving-the-page",
+      heading: "Can I peek at a link without leaving the page?",
+      blocks: [
+        {
+          text: [
+            "Yes. Zen calls this Glance. It opens a link in a panel over the page you’re reading. Close it and you’re back where you were.",
+          ],
+        },
+        {
+          text: [
+            "The upside: **It stops one article from becoming twelve tabs.**",
+          ],
+        },
+        {
+          text: [
+            "The downside: In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "can-it-play-netflix",
+      heading: "Can it play Netflix?",
+      blocks: [
+        {
+          text: [
+            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. We didn’t try it.",
+          ],
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "How do I recover tabs I didn’t pin in Arc?",
+      "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. It leaves out passwords, so check you can sign in to the sites you need too.",
+      "The Browser Company’s notice",
+      "https://arc.net/",
+    ],
+    [
+      "Coming from Chrome instead?",
+      "Zen’s release notes say it imports Chrome bookmarks and history. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "Best Google Chrome alternatives",
+      "/apps/alternatives/google-chrome/",
+    ],
+    [
+      "Does Zen get Firefox’s security updates?",
+      "Yes. Zen’s release notes list the security fixes it takes from Firefox. Keep Zen up to date to get those fixes.",
+      "Zen’s release notes",
+      "https://zen-browser.app/release-notes/",
+    ],
+    [
+      "Can I use my Chrome extensions?",
+      "No. Zen uses Firefox add-ons. Check your password manager and any extension you need for work before you switch.",
+      "Zen’s FAQ",
+      "https://docs.zen-browser.app/faq",
+    ],
+    [
+      "Does it sync?",
+      "Zen’s FAQ says you can use a Mozilla account to share bookmarks, passwords and history with Firefox on your phone. Zen’s release notes also describe an option to sync spaces and folders between computers.",
+      "Zen’s FAQ",
+      "https://docs.zen-browser.app/faq",
+    ],
+  ],
+  reports: [
+    {
+      name: "Zen",
+      love: "**The way it organizes a day.**",
+      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
+      quotes: [
+        {
+          text: "it was almost feature complete for what I needed and haven't looked back.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50755100",
+        },
+        {
+          text: "my favorite browser experience by far",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49515282",
+        },
+        {
+          text: "I really want to like zen but every so often it eats all my RAM.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48558610",
+        },
+      ],
+    },
+    {
+      name: "Arc",
+      love: "**The way it thought about tabs.**",
+      miss: "**One person dislikes tabs disappearing during long projects.**",
+      quotes: [
+        {
+          text: "it was a revelation when I first discovered it.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50202097",
+        },
+        {
+          text: "missed it's tab management features so much",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=40213834",
+        },
+        {
+          text: "I have too many long running projects",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=38147071",
+        },
+      ],
+    },
+  ],
+  verdict: {
+    intro:
+      "Zen puts the tabs for one project at a time in a slim sidebar. **If you still have Arc installed, keep it until you’ve checked your spaces in Zen and saved a separate list of links.** The biggest adjustment is giving up Chrome extensions for Firefox add-ons.",
+    good: [
+      "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate.",
+      "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
+      "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
+      "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
+      "**Your Arc spaces can move in.** Zen’s release notes and code describe an import for spaces, folders and pinned tabs. We didn’t have Arc installed to try it ourselves. It skips unpinned tabs, so open Arc’s signed-out screen and export your links too.",
+    ],
+    bad: [
+      "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed.",
+      "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
+      "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
+      "**Try a busy day’s worth of tabs.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",
+    ],
+  },
+};

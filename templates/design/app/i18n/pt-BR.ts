@@ -1766,6 +1766,7 @@ export default {
       copyOf: "Cópia de {{route}}",
       made: "Criada",
       differs: "Diferenças em relação ao ao vivo",
+      leftOut: "Omitido: sem local de origem",
       frames_one: "{{count}} quadro",
       frames_many: "{{count}} quadros",
       frames_other: "{{count}} quadros",
@@ -2520,6 +2521,7 @@ export default {
     screens: "Quadros",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "Nenhum componente",
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",
@@ -3478,6 +3480,8 @@ export default {
     banner: {
       starting: "Iniciando seu app…",
       buildFailed: "Não foi possível criar seu app",
+      buildTimedOut:
+        "Sem resposta do app. Ele ainda pode aplicar as mudanças; confira o frame ao vivo antes de criar de novo",
       retry: "Tentar novamente",
     },
     setup: {

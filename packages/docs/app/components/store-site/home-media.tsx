@@ -20,8 +20,13 @@ import {
 } from "react";
 import { Link } from "react-router";
 
+import { seededDraw, useStoreSeed } from "../../store-seed";
 import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
-import { apps, type App } from "./store-content";
+import {
+  selectHomeFilmOpeners,
+  useHomeFilmSelection,
+} from "./home-film-selection";
+import { apps, canPromote, type App } from "./store-content";
 import { AppIcon } from "./store-tiles";
 
 const POSTERS = "/videos/home/";
@@ -33,29 +38,77 @@ const FilmStage = lazy(() => import("./films/film-stage"));
 
 type Layer = { i: number; ready: boolean };
 
-const PLAYER_APPS = [
-  "t3",
-  "excalidraw",
-  "figcraft",
-  "readest",
-  "stackedit",
-].map((id) => {
-  const app = apps.find((entry) => entry.id === id);
-  if (!app)
-    throw new Error(`Homepage player app ${id} is missing from the Store`);
-  return app;
-});
+type PlayerKind = "change" | "mod";
 
-function appAt(index: number) {
-  const app = PLAYER_APPS.at(index % PLAYER_APPS.length);
+const PLAYER_APP_IDS: Record<PlayerKind, readonly string[]> = {
+  change: [
+    "zen",
+    "photocraft",
+    "comfyui",
+    "t3",
+    "excalidraw",
+    "figcraft",
+    "readest",
+    "stackedit",
+    "zed",
+    "ghostty",
+    "openpencil",
+    "squoosh",
+  ],
+  mod: [
+    "photocraft",
+    "zen",
+    "comfyui",
+    "t3",
+    "excalidraw",
+    "figcraft",
+    "readest",
+    "stackedit",
+    "zed",
+    "ghostty",
+    "openpencil",
+    "squoosh",
+  ],
+};
+
+function resolvePlayerApps(ids: readonly string[]): App[] {
+  return ids.filter(canPromote).map((id) => {
+    const app = apps.find((entry) => entry.id === id);
+    if (!app)
+      throw new Error(`Homepage player app ${id} is missing from the Store`);
+    return app;
+  });
+}
+
+const PLAYER_APPS: Record<PlayerKind, App[]> = {
+  change: resolvePlayerApps(PLAYER_APP_IDS.change),
+  mod: resolvePlayerApps(PLAYER_APP_IDS.mod),
+};
+
+function useOpener(kind: PlayerKind) {
+  const seed = useStoreSeed();
+  return selectHomeFilmOpeners(
+    PLAYER_APPS,
+    seededDraw(seed, "change film"),
+    seededDraw(seed, "mod film"),
+  )[kind];
+}
+
+export function playerAppsFor(kind: PlayerKind): readonly App[] {
+  return PLAYER_APPS[kind];
+}
+
+function appAt(kind: PlayerKind, index: number) {
+  const list = PLAYER_APPS[kind];
+  const app = list.at(index % list.length);
   if (!app) throw new Error(`No homepage player app at ${index}`);
   return app;
 }
 
 const shortName = (app: App) => app.name.replace(/^Agent-Native /, "");
 
-const clip = (kind: "change" | "mod", index: number) =>
-  kind + "-" + appAt(index).id;
+const clip = (kind: PlayerKind, index: number) =>
+  kind + "-" + appAt(kind, index).id;
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false);
@@ -84,34 +137,85 @@ function useInView(ref: RefObject<HTMLElement | null>) {
   return inView;
 }
 
-function useScroller(ref: RefObject<HTMLElement | null>) {
+function tabOffset(row: HTMLElement, tab: Element) {
+  const box = row.getBoundingClientRect();
+  const rect = tab.getBoundingClientRect();
+  if (rect.right > box.right + 1) return rect.right - box.right;
+  if (rect.left < box.left - 1) return rect.left - box.left;
+  return 0;
+}
+
+function useScroller(
+  ref: RefObject<HTMLElement | null>,
+  index: number,
+  reduce: boolean,
+) {
   const [edges, setEdges] = useState({ start: false, end: false });
+  const browsing = useRef(false);
+  const placed = useRef(false);
+  const reveal = useCallback(
+    (tab: Element) => {
+      const el = ref.current;
+      if (!el) return;
+      browsing.current = false;
+      const left = tabOffset(el, tab);
+      // The opening film's tab is put in view without sliding the strip.
+      const instant = reduce || !placed.current;
+      placed.current = true;
+      if (left) el.scrollBy({ left, behavior: instant ? "instant" : "smooth" });
+    },
+    [ref, reduce],
+  );
+
+  const follow = useCallback(() => {
+    const el = ref.current;
+    if (!el || browsing.current) return;
+    const tab =
+      el.querySelector(":focus-visible") ??
+      el.querySelector("[aria-selected=true]");
+    if (tab) reveal(tab);
+  }, [ref, reveal]);
+
+  useEffect(follow, [index, follow]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const update = () => {
       const offset = Math.abs(el.scrollLeft);
-      setEdges({
-        start: offset > 1,
-        end: offset + el.clientWidth < el.scrollWidth - 1,
-      });
+      const start = offset > 1;
+      const end = offset + el.clientWidth < el.scrollWidth - 1;
+      setEdges((prev) =>
+        prev.start === start && prev.end === end ? prev : { start, end },
+      );
+    };
+    const onScroll = () => {
+      // When someone scrolls away from the playing demo, let them browse through autoplay.
+      const tab = el.querySelector("[aria-selected=true]");
+      browsing.current = !!tab && tabOffset(el, tab) !== 0;
+      update();
     };
     update();
-    el.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    const observer = new ResizeObserver(() => {
+      update();
+      follow();
+    });
     observer.observe(el);
     return () => {
-      el.removeEventListener("scroll", update);
+      el.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
-  }, [ref]);
+  }, [ref, follow]);
   const page = (step: 1 | -1) => {
     const el = ref.current;
     if (!el) return;
     const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
-    el.scrollBy({ left: step * rtl * el.clientWidth, behavior: "smooth" });
+    el.scrollBy({
+      left: step * rtl * el.clientWidth,
+      behavior: reduce ? "instant" : "smooth",
+    });
   };
-  return { edges, page };
+  return { edges, page, reveal };
 }
 
 function FilmToggle({
@@ -298,55 +402,42 @@ export function AppPlayer({
   intro,
   more,
 }: {
-  kind: "change" | "mod";
+  kind: PlayerKind;
   label: (app: App) => string;
   intro: ReactNode;
   more: { href: string; label: string };
 }) {
   const t = useT();
   const id = useId();
-  const [index, setIndex] = useState(0);
-  const [layers, setLayers] = useState<Layer[]>([{ i: 0, ready: true }]);
+  const playerApps = PLAYER_APPS[kind];
+  const [layers, setLayers] = useState<Layer[]>([]);
   const stage = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
-  const scroller = useScroller(row);
   const inView = useInView(stage);
   const reduce = useReducedMotion();
+  const { index, select, started } = useHomeFilmSelection(
+    useOpener(kind),
+    inView,
+  );
+  const scroller = useScroller(row, index, reduce);
   const [paused, setPaused] = usePaused(reduce);
-  const [seen, setSeen] = useState(false);
-  const app = appAt(index);
-  const top = layers.at(-1);
+  const app = appAt(kind, index);
+  const top = layers.at(-1) ?? { i: index, ready: true };
 
   useEffect(() => {
-    if (inView) setSeen(true);
-  }, [inView]);
-
-  useEffect(() => {
-    const el = row.current;
-    const tab = list.current?.querySelectorAll("[role=tab]")[index];
-    if (!el || !tab || el.scrollWidth <= el.clientWidth) return;
-    const box = el.getBoundingClientRect();
-    const rect = tab.getBoundingClientRect();
-    const left =
-      rect.right > box.right + 1
-        ? rect.right - box.right
-        : rect.left < box.left - 1
-          ? rect.left - box.left
-          : 0;
-    if (left) el.scrollBy({ left, behavior: reduce ? "auto" : "smooth" });
-  }, [index, reduce]);
-
-  useEffect(() => {
+    if (!started) return;
     setLayers((prev) => {
       if (prev.at(-1)?.i === index) return prev;
-      const back = prev.filter((layer) => layer.ready).slice(-1);
-      return [...back, { i: index, ready: false }];
+      const back = prev.filter((layer) => layer.ready).at(-1);
+      if (!back) return [{ i: index, ready: true }];
+      if (back.i === index) return [back];
+      return [back, { i: index, ready: false }];
     });
-  }, [index]);
+  }, [started, index]);
 
   useEffect(() => {
-    if (!top?.ready || layers.length < 2) return;
+    if (!top.ready || layers.length < 2) return;
     const timer = setTimeout(
       () => setLayers((prev) => prev.slice(-1)),
       reduce ? 0 : XFADE_MS,
@@ -373,19 +464,35 @@ export function AppPlayer({
   }, []);
 
   const choose = (next: number) => {
+    if (next !== index) setProgress(0);
+    select(next);
+  };
+
+  const advance = () => {
     setProgress(0);
-    setIndex((next + PLAYER_APPS.length) % PLAYER_APPS.length);
+    select((current) =>
+      current === index ? (index + 1) % playerApps.length : current,
+    );
   };
 
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>, i: number) {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
+    const count = playerApps.length;
+    const right =
+      getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+    const next = {
+      ArrowRight: (i + right + count) % count,
+      ArrowLeft: (i - right + count) % count,
+      Home: 0,
+      End: count - 1,
+    }[e.key];
+    if (next === undefined) return;
     e.preventDefault();
-    const next = (i + step + PLAYER_APPS.length) % PLAYER_APPS.length;
     choose(next);
+    // Home or End can target the already focused tab after a swipe.
+    if (next === i) scroller.reveal(e.currentTarget);
     list.current
       ?.querySelectorAll<HTMLButtonElement>("[role=tab]")
-      [next]?.focus();
+      [next]?.focus({ preventScroll: true });
   }
 
   return (
@@ -427,7 +534,7 @@ export function AppPlayer({
             role="tablist"
             aria-label={t("desktopHome.appsTitle")}
           >
-            {PLAYER_APPS.map((entry, i) => (
+            {playerApps.map((entry, i) => (
               <button
                 key={entry.id}
                 type="button"
@@ -436,8 +543,10 @@ export function AppPlayer({
                 aria-controls={`${id}-panel`}
                 aria-selected={i === index}
                 tabIndex={i === index ? 0 : -1}
-                onClick={() => {
-                  if (i !== index) choose(i);
+                onFocus={(e) => scroller.reveal(e.currentTarget)}
+                onClick={(e) => {
+                  scroller.reveal(e.currentTarget);
+                  choose(i);
                   setPaused(false);
                 }}
                 onKeyDown={(e) => onKeyDown(e, i)}
@@ -467,19 +576,19 @@ export function AppPlayer({
           id={`${id}-panel`}
           aria-labelledby={`${id}-tab-${index}`}
         >
-          {layers.map((layer) => {
-            const isTop = layer === top;
+          {(layers.length ? layers : [top]).map((layer) => {
+            const isTop = layer === top && layer.i === index;
             return (
               <Film
                 key={layer.i}
                 name={clip(kind, layer.i)}
-                load={seen || layer.i !== 0}
+                load={started}
                 playing={isTop && inView && !paused}
                 entering={!layer.ready}
                 hidden={!isTop}
                 label={isTop ? label(app) : undefined}
                 onReady={() => markReady(layer.i)}
-                onEnded={isTop ? () => choose(layer.i + 1) : undefined}
+                onEnded={isTop ? advance : undefined}
                 onProgress={isTop ? setProgress : undefined}
               />
             );

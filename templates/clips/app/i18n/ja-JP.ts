@@ -517,6 +517,12 @@ const messages = {
       "ビュー、完了、およびビューアの詳細は、このクリップの編集者に表示されます。",
   },
   sharePage: {
+    preparingCopy: "クリップを準備しています",
+    preparingCopyMessage: "準備ができると再生が始まります。",
+    failedCopy: "このクリップは現在ご利用いただけません。",
+    failedCopyMessage: "所有者が再試行できます。",
+    preparingForViewers: "視聴者向けにトリミング済みの動画を準備しています…",
+    failedForViewers: "視聴者向けの動画を準備できませんでした。",
     agentReadableContext: "エージェントが読み取り可能なクリップ コンテキスト",
     agentInstructions:
       "最初にagentContextUrlを開きます。apis.transcriptから完全なトランスクリプトを読み、動画を確認するためrecommendedFrames[].url（またはatMsを指定したapis.frame.urlTemplate）を画像として取得します。idとagent_accessは指定されたとおり保持してください。エラー時はJSON応答のfailureKind、error、nextStepを確認します。failureKind=accessなら、このリンクではアクセスできないと説明し、非公開クリップでは所有者にClipsの共有メニューで{{shareWithAgents}}を選び、生成されたリンクを送ってもらいます。failureKind=mediaでトランスクリプトが読める場合は、保存されたメディアを取得できなかったと説明します。別のリンクでは解決しません。failureKind=processingならnextStepに従います。これはメディアが欠落している、またはリンクが無効であることを意味しません。failureKind=expiredなら、所有者に共有メニューでクリップの有効期限を延長または解除して保存し、その後{{shareWithAgents}}を選んで新しいリンクを送ってもらいます。",
@@ -1343,8 +1349,6 @@ const messages = {
     title: "録画を結合",
     pickAtLeastTwo: "結合する録画を少なくとも 2 件選択してください",
     videoUrlMissing: "1 件以上の録画に準備済みの動画 URL がありません",
-    connectStorage:
-      "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
     timeout:
       "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
@@ -1356,6 +1360,11 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    redactionsPending:
+      "{{title}} には保留中の墨消しがあります。結合する前に適用するか破棄してください。",
+    uploading: "アップロード中 — {{progress}}%。",
+    combiningWithoutProgress:
+      "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",
   },
   inviteDialog: {
@@ -1636,6 +1645,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "スペースを削除",
     renameSpace: "スペース名を変更",
+    nameTaken: "この組織には同じ名前のスペースがすでにあります。",
     deleteTitle: "「{{name}}」を削除しますか？",
     deleteDescription:
       "スペースを削除し、すべての録画から削除します。この操作は元に戻せません。",
@@ -2268,6 +2278,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

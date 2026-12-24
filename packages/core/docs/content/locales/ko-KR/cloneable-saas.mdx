@@ -16,16 +16,16 @@ description: "UI, 데이터베이스, 인증, 에이전트가 이미 구축된 �
 | 앱                                        | 무엇인가요                                                                                                             |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | [**Chat**](/docs/template-chat)           | 내구성 있는 스레드, actions, 인증 및 맞춤형 UI 또는 자체 백엔드에 대한 명확한 경로를 갖춘 최소한의 채팅 우선 앱입니다. |
-| [**Mail**](/docs/template-mail)           | 요원 출신의 슈퍼휴먼. 받은편지함, 라벨, AI 분류, 키보드 우선, 초안 작성 및 에이전트를 통한 전송.                       |
+| [**Mail**](/docs/template-mail)           | Agent-Native Superhuman. 받은편지함, 라벨, AI 분류, 키보드 우선, 초안 작성 및 에이전트를 통한 전송.                    |
 | [**Calendar**](/docs/template-calendar)   | 에이전트 네이티브 Google Calendar. 이벤트, 동기화, 공개 예약 링크, 상담원 중심 일정.                                   |
-| [**Content**](/docs/template-content)     | MDX용 오픈 소스 흑요석. 로컬 Markdown/MDX, Tiptap 편집기, Notion 동기화, 실시간 다중 사용자 공동 작업.                 |
+| [**Content**](/docs/template-content)     | MDX용 오픈 소스 Obsidian. 로컬 Markdown/MDX, Tiptap 편집기, Notion 동기화, 실시간 다중 사용자 공동 작업.               |
 | [**Brain**](/docs/template-brain)         | 인용된 기관의 기억, 승인된 출처, 리뷰 게이트 및 인용을 바탕으로 깔끔한 회사 채팅을 제공합니다.                         |
 | [**Assets**](/docs/template-assets)       | 브랜드 라이브러리, 업로드, 참조 및 브랜드 이미지/비디오 생성을 위한 디지털 자산 관리자입니다.                          |
-| [**Slides**](/docs/template-slides)       | 상담원 전용 Google 프레젠테이션. 에이전트가 직접 생성하고 편집하는 React 기반 덱입니다.                                |
-| [**Analytics**](/docs/template-analytics) | 에이전트 기본 진폭/믹스패널. 데이터 소스를 연결하고, 차트를 표시하고, 대시보드에 고정하세요.                           |
+| [**Slides**](/docs/template-slides)       | Agent-Native Google Slides. 에이전트가 직접 생성하고 편집하는 React 기반 덱입니다.                                     |
+| [**Analytics**](/docs/template-analytics) | Agent-Native Amplitude/Mixpanel. 데이터 소스를 연결하고, 차트를 표시하고, 대시보드에 고정하세요.                       |
 | [**Clips**](/docs/template-clips)         | 비동기 화면 + 스크립트, 챕터, AI 요약이 포함된 카메라 녹화                                                             |
 | [**Design**](/docs/template-design)       | 대화형 Alpine/Tailwind 디자인을 위한 에이전트 기반 HTML 프로토타이핑 스튜디오.                                         |
-| [**Forms**](/docs/template-forms)         | 에이전트 기본 Typeform입니다. Slack, 스프레드시트, webhooks 또는 Discord에 제출물을 작성, 공유, 수집 및 라우팅합니다.  |
+| [**Forms**](/docs/template-forms)         | Agent-Native Typeform입니다. Slack, 스프레드시트, webhooks 또는 Discord에 제출물을 작성, 공유, 수집 및 라우팅합니다.   |
 | [**Plan**](/docs/template-plan)           | 다이어그램, 와이어프레임 및 주석을 포함한 시각적 계획 및 PR 요약                                                       |
 | [**Dispatch**](/docs/template-dispatch)   | 작업 공간 제어 플레인: 공유 비밀, 재사용 가능한 통합, Slack/Telegram, 예약된 작업.                                     |
 
@@ -295,7 +295,7 @@ seed data 또는 provider 요구 사항을 문서화하세요. 설치의 source 
 npx --yes @agent-native/core@latest create my-platform
 ```
 
-CLI는 먼저 **어떻게 시작하시겠습니까?**라고 묻습니다. Chat과 Dispatch가 있는 최소 작업 공간을 만들려면 **Chat**을, 다중 선택 도구를 열려면 **First-party template(s)**를 선택하세요. Community와 Headless는 독립 실행형 앱을 위한 선택지입니다. 작업 공간 앱은 인증, 브랜드, 에이전트 구성 및 데이터베이스를 공유하며 각 앱은 필요한 모든 파일과 함께 `apps/<name>/`에 스캐폴딩됩니다. 앱 UI 대신 브라우저 UI 없는 automation을 만들려면 `npx --yes @agent-native/core@latest create my-agent --headless`를 사용하세요.
+CLI는 먼저 **어떻게 시작하시겠습니까?** 라고 묻습니다. Chat과 Dispatch가 있는 최소 작업 공간을 만들려면 **Chat**을, 다중 선택 도구를 열려면 **First-party template(s)** 를 선택하세요. Community와 Headless는 독립 실행형 앱을 위한 선택지입니다. 작업 공간 앱은 인증, 브랜드, 에이전트 구성 및 데이터베이스를 공유하며 각 앱은 필요한 모든 파일과 함께 `apps/<name>/`에 스캐폴딩됩니다. 앱 UI 대신 브라우저 UI 없는 automation을 만들려면 `npx --yes @agent-native/core@latest create my-agent --headless`를 사용하세요.
 
 `.env`(`ANTHROPIC_API_KEY` 및 `DATABASE_URL`)를 입력한 다음 `pnpm install`과 `pnpm dev`를 실행하세요. 구현해야 할 로그인도, 자리 표시자 경로도 없습니다.
 

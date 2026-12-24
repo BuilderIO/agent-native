@@ -5,14 +5,14 @@ description: "Melhor integração do Auth com e-mail/senha, provedores sociais, 
 
 # Autenticação
 
-Os aplicativos nativos do agente usam [Better Auth](https://better-auth.com) para autenticação com um design que prioriza a conta. Os usuários criam uma conta na primeira visita e obtêm uma identidade real desde o primeiro dia.
+Os aplicativos Agent-Native usam [Better Auth](https://better-auth.com) para autenticação com um design que prioriza a conta. Os usuários criam uma conta na primeira visita e obtêm uma identidade real desde o primeiro dia.
 
 ## Visão geral {#overview}
 
 A autenticação é configurada automaticamente via `autoMountAuth(app)` no plugin do servidor de autenticação. Existem três modos:
 
 - **Padrão:** Magic link como fluxo principal do Better Auth quando o e-mail de saída está pronto, com e-mail/senha como fallback e provedores sociais. Defina `AUTH_MAGIC_LINK=0` para forçar o fallback.
-- **MCP remoto OAuth:** OAuth 2.1 padrão para hosts MCP, como código Claude e conectores ChatGPT.
+- **MCP remoto OAuth:** OAuth 2.1 padrão para hosts MCP, como Claude Code e conectores ChatGPT.
 - **Personalizado:** Traga sua própria autenticação por meio do retorno de chamada `getSession`.
 
 <Diagram id="doc-block-1rujd8s" title={"Três entradas, uma sessão"} summary={"Visitantes do navegador, hosts MCP e provedores personalizados resolvem para a mesma AuthSession que o escopo downstream lê."}>

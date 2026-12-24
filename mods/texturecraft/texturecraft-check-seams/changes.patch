@@ -1,0 +1,620 @@
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index ab4d9f5f..75db6fd4 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -173,6 +173,7 @@ mod running_bake;
+ #[cfg(not(target_arch = "wasm32"))]
+ mod sample_project;
+ pub mod saved_search;
++mod seam_check;
+ mod screen_color_pick;
+ pub mod screen_pick;
+ mod section_page;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 72fbf58e..2a27827d 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -102,6 +102,8 @@ pub const CATALOG: &[Item] = &[
+     it("Viewport", "Enable Quick Mask", "viewport.quickMask", Some("Y")),
+     it("Viewport", "Edit Quick Mask", "viewport.quickMask.edit", Some("U")),
+     it("Viewport", "Invert Quick Mask", "viewport.quickMask.invert", Some("Ctrl+Shift+I")),
++    sep("Viewport"),
++    it("Viewport", "Check Seams", "ui.checkSeams", None),
+     it("Help", "Release Notes", "ui.help.releaseNotes", None),
+     it("Help", "Documentation", "ui.help.docs", None),
+     it("Help", "Shortcuts List", "ui.help.shortcuts", None),
+@@ -186,6 +188,10 @@ pub fn enabled(app: &TextureCraftApp, id: &str) -> bool {
+         return false;
+     }
+ 
++    if id == "ui.checkSeams" {
++        return app.session.project_open;
++    }
++
+     // A shortcut has no explicit layer to toggle
+     if id == "mask.toggle" && app.session.selected_layer().is_none() {
+         return false;
+@@ -267,6 +273,7 @@ pub fn invoke(app: &mut TextureCraftApp, ctx: &egui::Context, id: &str) {
+         "ui.uvChecker" => {
+             app.run("viewport.view", json!({"mode": "uvChecker"}));
+         }
++        "ui.checkSeams" => crate::seam_check::toggle(app),
+         "ui.layout.split" => app.ui.layout = ViewLayout::Split,
+         "ui.layout.3d" => app.ui.layout = ViewLayout::Only3D,
+         "ui.layout.2d" => app.ui.layout = ViewLayout::Only2D,
+@@ -591,6 +598,8 @@ pub fn shortcuts(app: &mut TextureCraftApp, ctx: &egui::Context) {
+             app.layer_pick_list = None;
+         } else if app.picking_color.is_some() && input.consume_key(Modifiers::NONE, Key::Escape) {
+             app.picking_color = None;
++        } else if escape_is_free && app.ui.windows.seam_check && input.consume_key(Modifiers::NONE, Key::Escape) {
++            app.ui.windows.seam_check = false;
+         } else if point_pick_armed && input.consume_key(Modifiers::NONE, Key::Escape) {
+             cancel_point_pick = true;
+         } else if !escape_is_free {
+diff --git a/crates/ui-egui/src/seam_check.rs b/crates/ui-egui/src/seam_check.rs
+new file mode 100644
+index 00000000..1baa4d81
+--- /dev/null
++++ b/crates/ui-egui/src/seam_check.rs
+@@ -0,0 +1,524 @@
++//! Check seams: compares opposite borders of a composed channel against nearby interior pixel
++//! gradients and marks the worst wrap discontinuities on the 2D UV view and in a ranked table.
++//! Zero idle chrome when closed; Escape closes and clears all markers without modifying the project.
++
++use egui::{Align2, Color32, FontId, Pos2, RichText, Stroke, Ui, pos2};
++use texturecraft_engine::core::{Channel, ChannelKind};
++use texturecraft_engine::texel::{TileImage, from_u16};
++
++use crate::TextureCraftApp;
++use crate::theme::Tokens;
++use crate::uv_view_map::UvViewMap;
++
++/// Minimum interior gradient floor so uniform regions never produce inflated discontinuity ratios.
++const GRADIENT_FLOOR: f32 = 0.015;
++/// Minimum absolute border jump (0..1) to flag a wrap discontinuity hotspot.
++const MIN_SEAM_DELTA: f32 = 0.025;
++/// Minimum ratio of wrap jump to nearby interior gradient to treat a border jump as a seam.
++const MIN_SEAM_RATIO: f32 = 1.5;
++/// Maximum ranked discontinuities shown in the table and overlaid on the 2D UV canvas.
++const MAX_HOTSPOTS: usize = 8;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum SeamEdge {
++    /// Left border (x = 0) compared with right border (x = width - 1) at row y (v coordinate).
++    HorizontalU,
++    /// Top border (y = 0) compared with bottom border (y = height - 1) at column x (u coordinate).
++    VerticalV,
++}
++
++impl SeamEdge {
++    pub fn short_label(self) -> &'static str {
++        match self {
++            SeamEdge::HorizontalU => "U (L/R)",
++            SeamEdge::VerticalV => "V (T/B)",
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct EdgeStats {
++    pub mean_jump: f32,
++    pub max_jump: f32,
++    pub mean_interior_grad: f32,
++    pub worst_ratio: f32,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct SeamHotspot {
++    pub edge: SeamEdge,
++    /// Pixel coordinate along the seam edge (y for U seam, x for V seam).
++    pub pixel: u32,
++    /// Normalized 0..1 coordinate along the seam edge (v for U seam, u for V seam).
++    pub coord: f32,
++    /// Opposite-edge color/scalar RMS jump (0..1).
++    pub jump: f32,
++    /// Local 1-texel interior gradient average next to the two opposite edges (0..1).
++    pub interior_grad: f32,
++    /// `jump / interior_grad.max(GRADIENT_FLOOR)`.
++    pub ratio: f32,
++    /// Composite score used to rank worst wrap discontinuities.
++    pub severity: f32,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct SeamReport {
++    pub width: u32,
++    pub height: u32,
++    pub channel: Channel,
++    pub u_stats: EdgeStats,
++    pub v_stats: EdgeStats,
++    pub hotspots: Vec<SeamHotspot>,
++}
++
++#[derive(Clone, Debug)]
++struct CachedSeamView {
++    key: (u64, usize, Channel, u64),
++    report: SeamReport,
++    selected: Option<usize>,
++    channel: Channel,
++}
++
++fn cache_id() -> egui::Id {
++    egui::Id::unique("tc_seam_check_cache")
++}
++
++fn texel_rms(a: [u16; 4], b: [u16; 4], comps: usize) -> f32 {
++    let n = comps.clamp(1, 3);
++    let mut sum_sq = 0.0f32;
++    for i in 0..n {
++        let da = from_u16(a[i]) - from_u16(b[i]);
++        sum_sq += da * da;
++    }
++    (sum_sq / n as f32).sqrt()
++}
++
++/// Analyze wrap discontinuities on a composed channel image by comparing opposite borders
++/// (`x = 0` vs `x = width - 1`, and `y = 0` vs `y = height - 1`) against adjacent interior
++/// 1-texel gradients.
++pub fn analyze_seams(image: &TileImage, channel: Channel) -> SeamReport {
++    let width = image.width();
++    let height = image.height();
++    let comps = match channel.kind() {
++        ChannelKind::Color | ChannelKind::NormalMap => image.comps().min(3),
++        ChannelKind::Scalar | ChannelKind::Signed => 1,
++    };
++
++    if width < 2 || height < 2 {
++        let zero = EdgeStats { mean_jump: 0.0, max_jump: 0.0, mean_interior_grad: 0.0, worst_ratio: 0.0 };
++        return SeamReport { width, height, channel, u_stats: zero, v_stats: zero, hotspots: Vec::new() };
++    }
++
++    let mut u_samples: Vec<SeamHotspot> = Vec::with_capacity(height as usize);
++    let mut u_jump_sum = 0.0f64;
++    let mut u_grad_sum = 0.0f64;
++    let mut u_max_jump = 0.0f32;
++    let mut u_worst_ratio = 0.0f32;
++
++    for y in 0..height {
++        let left = image.get(0, y);
++        let right = image.get(width - 1, y);
++        let jump = texel_rms(left, right, comps);
++        let grad_l = texel_rms(left, image.get(1, y), comps);
++        let grad_r = texel_rms(right, image.get(width - 2, y), comps);
++        let interior_grad = 0.5 * (grad_l + grad_r);
++        let ratio = jump / interior_grad.max(GRADIENT_FLOOR);
++
++        u_jump_sum += f64::from(jump);
++        u_grad_sum += f64::from(interior_grad);
++        u_max_jump = u_max_jump.max(jump);
++        u_worst_ratio = u_worst_ratio.max(ratio);
++
++        if jump >= MIN_SEAM_DELTA && ratio >= MIN_SEAM_RATIO {
++            let coord = (y as f32 + 0.5) / height as f32;
++            u_samples.push(SeamHotspot {
++                edge: SeamEdge::HorizontalU,
++                pixel: y,
++                coord,
++                jump,
++                interior_grad,
++                ratio,
++                severity: jump * ratio.min(20.0),
++            });
++        }
++    }
++
++    let mut v_samples: Vec<SeamHotspot> = Vec::with_capacity(width as usize);
++    let mut v_jump_sum = 0.0f64;
++    let mut v_grad_sum = 0.0f64;
++    let mut v_max_jump = 0.0f32;
++    let mut v_worst_ratio = 0.0f32;
++
++    for x in 0..width {
++        let top = image.get(x, 0);
++        let bottom = image.get(x, height - 1);
++        let jump = texel_rms(top, bottom, comps);
++        let grad_t = texel_rms(top, image.get(x, 1), comps);
++        let grad_b = texel_rms(bottom, image.get(x, height - 2), comps);
++        let interior_grad = 0.5 * (grad_t + grad_b);
++        let ratio = jump / interior_grad.max(GRADIENT_FLOOR);
++
++        v_jump_sum += f64::from(jump);
++        v_grad_sum += f64::from(interior_grad);
++        v_max_jump = v_max_jump.max(jump);
++        v_worst_ratio = v_worst_ratio.max(ratio);
++
++        if jump >= MIN_SEAM_DELTA && ratio >= MIN_SEAM_RATIO {
++            let coord = (x as f32 + 0.5) / width as f32;
++            v_samples.push(SeamHotspot {
++                edge: SeamEdge::VerticalV,
++                pixel: x,
++                coord,
++                jump,
++                interior_grad,
++                ratio,
++                severity: jump * ratio.min(20.0),
++            });
++        }
++    }
++
++    let u_stats = EdgeStats {
++        mean_jump: (u_jump_sum / f64::from(height)) as f32,
++        max_jump: u_max_jump,
++        mean_interior_grad: (u_grad_sum / f64::from(height)) as f32,
++        worst_ratio: u_worst_ratio,
++    };
++    let v_stats = EdgeStats {
++        mean_jump: (v_jump_sum / f64::from(width)) as f32,
++        max_jump: v_max_jump,
++        mean_interior_grad: (v_grad_sum / f64::from(width)) as f32,
++        worst_ratio: v_worst_ratio,
++    };
++
++    let min_sep_u = (height / 6).max(16);
++    let min_sep_v = (width / 6).max(16);
++    let mut hotspots = select_peaks(u_samples, min_sep_u, 4);
++    hotspots.extend(select_peaks(v_samples, min_sep_v, 4));
++    hotspots.sort_by(|a, b| b.severity.total_cmp(&a.severity));
++    hotspots.truncate(MAX_HOTSPOTS);
++
++    SeamReport { width, height, channel, u_stats, v_stats, hotspots }
++}
++
++fn select_peaks(mut samples: Vec<SeamHotspot>, min_separation: u32, limit: usize) -> Vec<SeamHotspot> {
++    samples.sort_by(|a, b| b.severity.total_cmp(&a.severity));
++    let mut picked: Vec<SeamHotspot> = Vec::with_capacity(limit);
++    for candidate in samples {
++        let too_close = picked.iter().any(|existing| existing.pixel.abs_diff(candidate.pixel) < min_separation);
++        if !too_close {
++            picked.push(candidate);
++            if picked.len() >= limit {
++                break;
++            }
++        }
++    }
++    picked
++}
++
++pub fn toggle(app: &mut TextureCraftApp) {
++    app.ui.windows.seam_check = !app.ui.windows.seam_check;
++}
++
++/// Draw the Check Seams floating tool window when open.
++pub fn show(app: &mut TextureCraftApp, ctx: &egui::Context) {
++    if !app.ui.windows.seam_check {
++        return;
++    }
++
++    let tokens = Tokens::get(ctx);
++    let mut open = true;
++    crate::windows::window("seam_check", "Check Seams", &mut open)
++        .default_pos([276.0, 92.0])
++        .default_width(436.0)
++        .show(ctx, |ui| {
++            if !app.session.project_open {
++                ui.label(RichText::new("Open a project to inspect wrap seams.").color(tokens.text_dim));
++                return;
++            }
++
++            let ts_index = app.session.ts();
++            let Some(set) = app.session.doc.project.texture_sets.get(ts_index) else {
++                ui.label(RichText::new("No active texture set in this project.").color(tokens.text_dim));
++                return;
++            };
++            let set_name = set.name.clone();
++            let channels: Vec<Channel> = set.channels.iter().map(|(c, _)| *c).collect();
++            if channels.is_empty() {
++                ui.label(RichText::new("The active texture set has no channels.").color(tokens.text_dim));
++                return;
++            }
++
++            let existing = ctx.data(|d| d.get_temp::<CachedSeamView>(cache_id()));
++            let mut channel = existing
++                .as_ref()
++                .map(|c| c.channel)
++                .filter(|c| channels.contains(c))
++                .or_else(|| match app.session.view {
++                    texturecraft_engine::ViewMode::Channel(c) if channels.contains(&c) => Some(c),
++                    _ => None,
++                })
++                .unwrap_or(channels[0]);
++
++            ui.horizontal(|ui| {
++                ui.label(RichText::new("Set").color(tokens.text_dim));
++                ui.label(RichText::new(&set_name).strong().color(tokens.text_strong));
++                ui.add_space(10.0);
++                ui.label(RichText::new("Channel").color(tokens.text_dim));
++                egui::ComboBox::from_id_salt("tc_seam_channel")
++                    .selected_text(channel.label())
++                    .show_ui(ui, |ui| {
++                        for &c in &channels {
++                            ui.selectable_value(&mut channel, c, c.label());
++                        }
++                    });
++            });
++
++            ui.add_space(6.0);
++
++            // Make sure any dirty composite tiles are evaluated so borders reflect current paint.
++            if app.session.caches.get(ts_index).is_some_and(|c| !c.dirty.is_empty()) {
++                app.session.update();
++            }
++
++            let Some(cache) = app.session.caches.get(ts_index) else {
++                ui.label(RichText::new("Composite cache is not ready yet.").color(tokens.text_dim));
++                return;
++            };
++            let key = (app.session.project_id, ts_index, channel, cache.revision);
++
++            let mut state = match existing {
++                Some(prev) if prev.key == key => prev,
++                _ => {
++                    let report = match cache.composite.channels.get(&channel) {
++                        Some(image) => analyze_seams(image, channel),
++                        None => {
++                            let blank = TileImage::new(cache.size.0, cache.size.1, 3);
++                            analyze_seams(&blank, channel)
++                        }
++                    };
++                    let selected = if report.hotspots.is_empty() { None } else { Some(0) };
++                    CachedSeamView { key, report, selected, channel }
++                }
++            };
++            state.channel = channel;
++
++            let report = &state.report;
++
++            // Verdict banner using native tokens
++            let verdict_color = if report.hotspots.is_empty() {
++                tokens.accent
++            } else if report.hotspots[0].jump >= 0.15 {
++                tokens.danger
++            } else {
++                tokens.warning
++            };
++            let verdict_text = if let Some(worst) = report.hotspots.first() {
++                format!(
++                    "{} wrap discontinuities found. Worst: {} at {:.0}% ({:.1}% jump, {:.1}x local gradient)",
++                    report.hotspots.len(),
++                    worst.edge.short_label(),
++                    worst.coord * 100.0,
++                    worst.jump * 100.0,
++                    worst.ratio,
++                )
++            } else {
++                format!(
++                    "Clean wrap across {} x {} px (max border delta {:.1}% vs {:.1}% interior gradient)",
++                    report.width,
++                    report.height,
++                    report.u_stats.max_jump.max(report.v_stats.max_jump) * 100.0,
++                    report.u_stats.mean_interior_grad.max(report.v_stats.mean_interior_grad) * 100.0,
++                )
++            };
++            ui.label(RichText::new(verdict_text).color(verdict_color).strong());
++
++            ui.add_space(6.0);
++
++            // Edge summary strip
++            egui::Grid::new("tc_seam_edge_summary")
++                .num_columns(4)
++                .spacing([12.0, 4.0])
++                .show(ui, |ui| {
++                    ui.label(RichText::new("Border").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Mean jump").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Max jump").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Interior grad").color(tokens.text_dim).size(11.0));
++                    ui.end_row();
++
++                    for (name, stats) in [("U (Left / Right)", report.u_stats), ("V (Top / Bottom)", report.v_stats)] {
++                        ui.label(RichText::new(name).color(tokens.text));
++                        ui.label(RichText::new(format!("{:.1}%", stats.mean_jump * 100.0)).monospace().color(tokens.text));
++                        ui.label(RichText::new(format!("{:.1}%", stats.max_jump * 100.0)).monospace().color(tokens.text));
++                        ui.label(RichText::new(format!("{:.1}%", stats.mean_interior_grad * 100.0)).monospace().color(tokens.text_dim));
++                        ui.end_row();
++                    }
++                });
++
++            ui.add_space(8.0);
++            ui.separator();
++            ui.add_space(4.0);
++
++            if report.hotspots.is_empty() {
++                ui.label(
++                    RichText::new("No wrap seams exceeded 2.5% jump and 1.5x local gradient.")
++                        .color(tokens.text_dim)
++                        .size(11.5),
++                );
++            } else {
++                ui.label(RichText::new("Worst wrap discontinuities (click to highlight in 2D UV view)").color(tokens.text_dim).size(11.0));
++                ui.add_space(4.0);
++                egui::ScrollArea::vertical().max_height(215.0).show(ui, |ui| {
++                    egui::Grid::new("tc_seam_hotspots")
++                        .num_columns(5)
++                        .striped(true)
++                        .spacing([12.0, 5.0])
++                        .show(ui, |ui| {
++                            ui.label(RichText::new("#").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Edge").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Location").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Jump").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Ratio").color(tokens.text_dim).size(11.0));
++                            ui.end_row();
++
++                            for (idx, h) in report.hotspots.iter().enumerate() {
++                                let is_sel = state.selected == Some(idx);
++                                let loc = match h.edge {
++                                    SeamEdge::HorizontalU => format!("v = {:.3} (y {})", h.coord, h.pixel),
++                                    SeamEdge::VerticalV => format!("u = {:.3} (x {})", h.coord, h.pixel),
++                                };
++                                let jump_color = if h.jump >= 0.15 { tokens.danger } else { tokens.warning };
++                                if ui.selectable_label(is_sel, format!("#{}", idx + 1)).clicked() {
++                                    state.selected = Some(idx);
++                                }
++                                ui.label(RichText::new(h.edge.short_label()).color(tokens.text));
++                                ui.label(RichText::new(loc).monospace().size(11.5).color(tokens.text));
++                                ui.label(RichText::new(format!("{:.1}%", h.jump * 100.0)).monospace().color(jump_color));
++                                ui.label(RichText::new(format!("{:.1}x", h.ratio)).monospace().color(tokens.text_dim));
++                                ui.end_row();
++                            }
++                        });
++                });
++            }
++
++            ui.add_space(6.0);
++            ui.label(
++                RichText::new(format!(
++                    "Assumptions: compares opposite {} x {} px borders against 1-texel interior gradients. Press Esc to close.",
++                    report.width, report.height
++                ))
++                .color(tokens.text_dim)
++                .size(10.5),
++            );
++
++            ctx.data_mut(|d| d.insert_temp(cache_id(), state));
++        });
++
++    if !open {
++        app.ui.windows.seam_check = false;
++    }
++}
++
++/// Overlay wrap discontinuity markers directly on the 2D UV view while Check Seams is open.
++pub fn draw_2d_overlay(app: &TextureCraftApp, ui: &Ui, painter: &egui::Painter, view_map: UvViewMap) {
++    if !app.ui.windows.seam_check || !app.session.project_open {
++        return;
++    }
++    let Some(state) = ui.ctx().data(|d| d.get_temp::<CachedSeamView>(cache_id())) else {
++        return;
++    };
++    if state.key.0 != app.session.project_id || state.key.1 != app.session.ts() {
++        return;
++    }
++
++    let tokens = Tokens::get(ui.ctx());
++    for (idx, h) in state.report.hotspots.iter().enumerate() {
++        let is_sel = state.selected == Some(idx);
++        let color = if h.jump >= 0.15 { tokens.danger } else { tokens.warning };
++        let radius = if is_sel { 7.5 } else { 5.0 };
++        let stroke_w = if is_sel { 2.2 } else { 1.5 };
++
++        let (p0, p1): (Pos2, Pos2) = match h.edge {
++            SeamEdge::HorizontalU => (view_map.to_screen(0.0, h.coord), view_map.to_screen(1.0, h.coord)),
++            SeamEdge::VerticalV => (view_map.to_screen(h.coord, 0.0), view_map.to_screen(h.coord, 1.0)),
++        };
++
++        if is_sel {
++            painter.line_segment([p0, p1], Stroke::new(1.0, color.gamma_multiply(0.55)));
++        }
++
++        for pt in [p0, p1] {
++            painter.circle_filled(pt, radius, Color32::from_black_alpha(170));
++            painter.circle_stroke(pt, radius, Stroke::new(stroke_w, color));
++        }
++
++        let badge_pos = pos2(p0.x + 11.0, p0.y - 11.0);
++        painter.text(badge_pos, Align2::LEFT_CENTER, format!("#{}", idx + 1), FontId::proportional(11.0), color);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use texturecraft_engine::texel::to_u16;
++
++    #[test]
++    fn uniform_and_smooth_wrapping_image_has_no_hotspots() {
++        let mut img = TileImage::new(64, 64, 3);
++        for y in 0..64 {
++            for x in 0..64 {
++                let u = x as f32 / 64.0 * std::f32::consts::TAU;
++                let v = y as f32 / 64.0 * std::f32::consts::TAU;
++                let r = 0.5 + 0.25 * u.cos();
++                let g = 0.5 + 0.25 * v.sin();
++                img.set(x, y, &[to_u16(r), to_u16(g), to_u16(0.5)]);
++            }
++        }
++        let report = analyze_seams(&img, Channel::BaseColor);
++        assert!(report.hotspots.is_empty(), "periodic image should have no wrap seams: {:?}", report.hotspots);
++    }
++
++    #[test]
++    fn sharp_opposite_edge_mismatch_flags_exact_edge_and_location() {
++        let mut img = TileImage::new(64, 64, 3);
++        for y in 0..64 {
++            for x in 0..64 {
++                img.set(x, y, &[to_u16(0.5), to_u16(0.5), to_u16(0.5)]);
++            }
++        }
++        // Paint a bright strip touching only the left edge around y = 24..32 (breaks U wrap).
++        for y in 24..32 {
++            for x in 0..8 {
++                img.set(x, y, &[to_u16(0.95), to_u16(0.2), to_u16(0.2)]);
++            }
++        }
++        let report = analyze_seams(&img, Channel::BaseColor);
++        assert!(!report.hotspots.is_empty(), "expected U-edge seam hotspot");
++        let worst = report.hotspots[0];
++        assert_eq!(worst.edge, SeamEdge::HorizontalU);
++        assert!((24..32).contains(&worst.pixel), "expected hotspot in y=24..32, got {}", worst.pixel);
++        assert!(worst.jump > 0.3, "expected large border jump, got {}", worst.jump);
++        assert!(worst.ratio > 5.0, "expected high jump-to-gradient ratio, got {}", worst.ratio);
++    }
++
++    #[test]
++    fn menu_item_requires_project_and_escape_closes_window() {
++        let closed = texturecraft_engine::Session::closed().unwrap();
++        let closed_harness = egui_kittest::Harness::builder()
++            .with_context_setup(crate::framework::install_headless)
++            .build_eframe(|cc| TextureCraftApp::new(cc, closed));
++        assert!(!crate::menus::enabled(closed_harness.state(), "ui.checkSeams"));
++
++        let session = texturecraft_engine::sample_session(128, 16).unwrap();
++        let mut harness = egui_kittest::Harness::builder()
++            .with_context_setup(crate::framework::install_headless)
++            .build_eframe(|cc| TextureCraftApp::new(cc, session));
++        assert!(crate::menus::enabled(harness.state(), "ui.checkSeams"));
++        let ctx = harness.ctx.clone();
++        crate::menus::invoke(harness.state_mut(), &ctx, "ui.checkSeams");
++        assert!(harness.state().ui.windows.seam_check);
++        harness.run_steps(2);
++        harness.key_press(egui::Key::Escape);
++        harness.run_steps(2);
++        assert!(!harness.state().ui.windows.seam_check, "Escape closes Check Seams");
++    }
++}
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index 04a39a49..b0798889 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -123,6 +123,8 @@ pub struct Windows {
+     /// The generator effect whose preview is open enlarged in its own window
+     #[serde(skip)]
+     pub generator_preview: Option<u64>,
++    #[serde(skip)]
++    pub seam_check: bool,
+ }
+ 
+ /// An action that replaces or ends the project, held while the project has unsaved changes.
+diff --git a/crates/ui-egui/src/viewport.rs b/crates/ui-egui/src/viewport.rs
+index fd7202e1..26686955 100644
+--- a/crates/ui-egui/src/viewport.rs
++++ b/crates/ui-egui/src/viewport.rs
+@@ -2569,6 +2569,7 @@ fn view_2d(app: &mut TextureCraftApp, ui: &mut Ui, rect: Rect, sync: &mut Pendin
+             outline(quad(0.0, 0.0, 1.0, 1.0));
+         }
+     }
++    crate::seam_check::draw_2d_overlay(app, ui, &painter, view_map);
+     if tool_acts(app) && path_tool {
+         path_overlay(app, ui, rect, &response, true, show);
+     }
+diff --git a/crates/ui-egui/src/windows.rs b/crates/ui-egui/src/windows.rs
+index 2d2c77c2..25cab116 100644
+--- a/crates/ui-egui/src/windows.rs
++++ b/crates/ui-egui/src/windows.rs
+@@ -32,6 +32,7 @@ pub fn show(app: &mut TextureCraftApp, ctx: &egui::Context) {
+     reset_ui(app, ctx);
+     crate::named_layouts::show(app, ctx);
+     crate::generator_preview_window::show(app, ctx);
++    crate::seam_check::show(app, ctx);
+ }
+ 
+ /// Window ▸ Reset UI asks first: Escape closes the question, Enter answers Reset.

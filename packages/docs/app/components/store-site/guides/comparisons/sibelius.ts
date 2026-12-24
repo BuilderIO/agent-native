@@ -1,0 +1,205 @@
+import type { GuideData } from "./types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const sibelius: GuideData = {
+  slug: "sibelius",
+  grid: {
+    apps: ["Sibelius", "MuseScore Studio"],
+    rows: [
+      {
+        id: "midi-entry",
+        name: "MIDI keyboard entry",
+        values: ["verified", "verified"],
+        note: "MuseScore Studio takes pitches one at a time or as you play. Sibelius calls playing along Flexi-time.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=285",
+          "https://handbook.musescore.org/en_gb/basics/alternative-note-input-methods",
+        ],
+      },
+      {
+        id: "parts",
+        name: "Parts linked to the score",
+        values: ["verified", "verified"],
+        note: "MuseScore Studio creates parts by itself. In Sibelius, Artist has limited part editing and Ultimate has the full controls. Avid’s own pages disagree on whether the free edition can edit parts at all.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/basics/parts",
+        ],
+      },
+      {
+        id: "breaks",
+        name: "Choosing page and line breaks",
+        values: ["verified", "verified"],
+        note: "Put a break after a rest to keep a page turn out of a difficult passage.",
+        sources: [
+          "https://www.avid.com/sibelius/comparison",
+          "https://handbook.musescore.org/formatting/systems-and-horizontal-spacing",
+        ],
+      },
+      {
+        id: "pdf-parts",
+        name: "Printing parts as PDF",
+        values: ["verified", "verified"],
+        note: "MuseScore Studio can export every part as its own file in one pass. The free edition of Sibelius can’t export a PDF. Avid’s own pages disagree on whether Sibelius Artist can, so check before you buy it.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/basics/parts",
+        ],
+      },
+      {
+        id: "audio-export",
+        name: "Practice recordings as MP3 or WAV",
+        values: ["verified", "verified"],
+        note: "In Sibelius this takes a paid edition.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/file-management/file-export",
+        ],
+      },
+      {
+        id: "midi-export",
+        name: "Sharing a MIDI file",
+        values: ["verified", "verified"],
+        note: "In Sibelius this takes a paid edition.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/file-management/file-export",
+        ],
+      },
+      {
+        id: "musicxml",
+        name: "Sharing scores as MusicXML",
+        values: ["verified", "verified"],
+        note: "Check the notes, spacing and page turns after import. In Sibelius you need a paid edition to export MusicXML. The free one can only open it.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
+        ],
+      },
+      {
+        id: "page-turns",
+        name: "Warns about awkward page turns",
+        values: ["partial", "mod"],
+        note: "Sibelius Ultimate can break the page after a rest by itself and print a warning where a turn is hard. In MuseScore Studio, the Check page turns mod jumps to every page where a player has too little rest.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=660",
+          "https://www.agent-native.com/apps/store/musescore/",
+        ],
+        mod: "Check page turns",
+      },
+      {
+        id: "parallels",
+        name: "Finds parallel fifths and octaves",
+        values: ["partial", "mod"],
+        note: "Sibelius does this with a plug-in that comes with its Ultimate edition. In MuseScore Studio, the Find parallels mod steps through them between two parts.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf",
+          "https://www.agent-native.com/apps/store/musescore/",
+        ],
+        mod: "Find parallels",
+      },
+      {
+        id: "sib-files",
+        name: "Opening Sibelius files",
+        values: ["verified", "missing"],
+        note: "Open the score in a paid edition of Sibelius, export MusicXML, and open that in MuseScore Studio.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://github.com/musescore/MuseScore/blob/v4.7.8/README.md",
+        ],
+      },
+      {
+        id: "free-staves",
+        name: "More than eight staves for free",
+        values: ["missing", "verified"],
+        note: "Sibelius First edits scores with up to eight staves.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
+          "https://musescore.org/en/handbook/musescore-product-description",
+        ],
+      },
+      {
+        id: "linux",
+        name: "Runs on Linux",
+        values: ["missing", "verified"],
+        note: "",
+        sources: [
+          "https://www.avid.com/sibelius/comparison",
+          "https://musescore.org/en/download",
+        ],
+      },
+    ],
+  },
+  feedback: [
+    {
+      name: "Sibelius",
+      love: "**One musician found Sibelius easier to use** after years of working in Finale.",
+      miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
+      quotes: [
+        {
+          text: "I found Sibelius much easier to use",
+          source: "Hacker News, 2024, after years with Finale",
+          href: "https://news.ycombinator.com/item?id=41364103",
+        },
+        {
+          text: "Trying to read a score exported from Musescore as MusicXML in Sibelius or vice versa feels worse than switching between Microsoft Office and other ostensibly compatible formats.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=38460821",
+        },
+      ],
+    },
+    {
+      name: "MuseScore Studio",
+      love: "**People love that MuseScore Studio is free and good enough to replace paid notation software.**",
+      miss: "**They miss smoother note entry.**",
+    },
+  ],
+  questions: [
+    [
+      "How much does Sibelius cost?",
+      "**Nothing for scores with up to eight staves.** Beyond that you’ll need one of Avid’s paid editions. Its prices and offers change, so check the page before you decide. MuseScore Studio is free at any size.",
+      "Sibelius on Avid’s site",
+      "https://www.avid.com/sibelius",
+    ],
+    [
+      "Can MuseScore Studio open my Sibelius files?",
+      "**No, not directly.** Open the score in Sibelius, export MusicXML, and open that. The free edition can’t export MusicXML, so do it before a paid subscription runs out. Print the score too, so you can see what the page used to look like.",
+      "MuseScore Studio’s MusicXML guide",
+      "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
+    ],
+    [
+      "Why does my part need an extra page after I move it?",
+      "**Check the spacing first.** Even if you import the page breaks from MusicXML, different fonts and spacing can push a line onto a new page. Compare it with the old printout, then adjust the staff spacing or add your own breaks.",
+      "Import options for MusicXML",
+      "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
+    ],
+    [
+      "Why does my clarinet part look a step too high?",
+      "**It probably isn’t wrong.** For a B-flat clarinet, the written note is a whole step above the sounding pitch. MuseScore Studio can show either. Switch Concert pitch on and off before you transpose anything.",
+      "Concert pitch in MuseScore Studio",
+      "https://handbook.musescore.org/notation/pitch/transposition",
+    ],
+    [
+      "Can I export every part at once?",
+      "**Yes.** In MuseScore Studio, choose File > Export, pick PDF as the format and tick the parts you want. Each part becomes its own file unless you ask for them combined.",
+      "Exporting from MuseScore Studio",
+      "https://handbook.musescore.org/en_gb/file-management/file-export",
+    ],
+    [
+      "Is the free version of Sibelius enough?",
+      "**For writing something small and playing it back, it can be.** You get up to eight staves and two voices on each. You can share up to ten scores online, but you can’t export a PDF, MIDI, a recording or MusicXML. Moving your music to another app takes a paid edition.",
+      "What each edition includes",
+      "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+    ],
+    [
+      "Will my Sibelius scores survive the move?",
+      "**Check the parts before rehearsal.** Export MusicXML from a paid edition of Sibelius and open it in MuseScore Studio. Compare the notes and spacing with the original. A page turn that fell on a rest can land in the middle of a phrase.\n\nSo don’t move a concert the week before. Keep the printed Sibelius parts for anything already in rehearsal, and put the old printout or PDF beside the new part before you hand it out. One person who has tried it in both directions had little success, so test one real score before you commit.",
+      "Someone who tried it both ways",
+      "https://news.ycombinator.com/item?id=38460821",
+    ],
+  ],
+  takeaway:
+    "**Choose MuseScore Studio** if you teach, arrange for a school or community group, or write for more than eight staves and don’t want to pay for it. Starting a new piece there is the easy way in.\n\n**Stay with Sibelius** if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\n**Keep both for a while** if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can.",
+  method:
+    "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nSibelius and MuseScore Studio were compared on what each can do, what people say about them, what they cost and how actively MuseScore Studio is developed. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. We leave out App Store reviews of Sibelius’s iPhone and iPad app. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score.",
+};

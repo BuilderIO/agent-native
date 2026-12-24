@@ -60,6 +60,41 @@ describe("action change markers", () => {
     );
   });
 
+  it("keeps equal row IDs and nonces in different tenants separate during replay", () => {
+    const target = {
+      owner: "reader@example.test",
+      actionName: "edit",
+      resourceType: "ticket",
+      resourceId: "same",
+      nonce: "shared",
+    };
+    const a = { ...target, resourceOrgId: "org-a" };
+    const b = { ...target, resourceOrgId: "org-b" };
+    const slot = actionChangeMarkerSession(a);
+    expect(slot).toBeTruthy();
+    expect(slot).not.toBe(actionChangeMarkerSession(b));
+    expect(slot).not.toBe(actionChangeMarkerSession(target));
+    expect(actionChangeDedupeKey(a, "shared")).not.toBe(
+      actionChangeDedupeKey(b, "shared"),
+    );
+    const stored = actionChangeMarkerValue(a);
+    expect(stored).toMatchObject(a);
+    expect(parseActionChangeMarker(slot, JSON.stringify(stored))).toMatchObject(
+      a,
+    );
+    for (const resourceOrgId of [" ", null, 42]) {
+      const replay = parseActionChangeMarker(slot, {
+        ...stored,
+        resourceOrgId,
+      });
+      expect(replay).toMatchObject(target);
+      expect(replay).not.toHaveProperty("resourceOrgId");
+    }
+    expect(
+      parseActionChangeMarker(slot, { ...stored, resourceId: "" }),
+    ).not.toHaveProperty("resourceOrgId");
+  });
+
   it("stores pending resource markers in distinct actor slots", () => {
     const target = {
       actionName: "update-document",

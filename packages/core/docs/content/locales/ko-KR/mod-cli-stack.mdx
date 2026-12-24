@@ -1,83 +1,100 @@
 ---
-title: "mod 찾고 쌓기"
-description: "an-mod-search와 an-mod-add 스킬은 소스 패치를 확인하고 하나의 검토 브랜치에 조합하는 데 도움을 줍니다. 체크아웃을 바꾸지 않고 충돌을 해결하고 변경을 되돌릴 수 있습니다."
+title: "모드 찾고 쌓기"
+description: "CLI를 사용하면 한 브랜치에 여러 모드를 조합하고 충돌을 해결하거나 변경을 되돌릴 수 있습니다."
 ---
 
-# mod 찾고 쌓기
+# 모드 찾고 쌓기 {#find-and-stack-mods}
 
-`an-mod-search` 스킬은 어떤 스토어 항목에 소스 패치가 포함되어 있는지 확인합니다. `an-mod-add` 스킬은 그다음 변경을 계획하고 적용하며 결과를 검토하도록 돕습니다.
+스택은 하나의 Git 브랜치에 모드를 순서대로 나열한 목록입니다. 이 예시에서는 Excalidraw에 Paste table과 Export grid를 추가합니다. CLI는 현재 브랜치와 커밋하지 않은 편집 내용을 그대로 둡니다.
 
-## 대상 고르기 {#target}
+## 대상 선택하기 {#target}
 
-[Excalidraw 체크아웃](/docs/mod-cli-install/)에서 다음 명령을 실행하세요. 예시에서는 기본 폴더를 사용합니다. 다른 복제본을 사용하거나 설치본이 여러 개라면 각 단계에서 `--repo <path>`로 같은 체크아웃을 지정하세요.
+[Excalidraw 체크아웃](/docs/mod-cli-install/)에서 `--repo .`을 사용하세요. 이 옵션을 생략하면 다른 복제본 안에서 실행하더라도 `add`는 설치된 사본을 먼저 찾습니다.
 
 ```bash
 cd ~/.agent-native/apps/excalidraw
-npx an-mod find "paste table"
-npx an-mod info excalidraw-paste-table --json
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
 ```
 
-`source`를 찾고 고정된 베이스를 확인하세요. `desktop` 항목에는 호스트 앱이 필요합니다. Paste table의 기본값은 일반 업스트림입니다. Code window는 Desktop 베이스로 확인했으며 설치 시 `--desktop-base`로 선택합니다.
+검색 결과에서 `(source)`를 찾으세요. 이 표시는 모드에 코드 변경 사항을 기록한 파일인 패치가 포함되어 있다는 뜻입니다. `(desktop)`으로 표시된 항목에는 Agent-Native Desktop이 필요합니다. `info`의 `mod.source.base`는 작성자가 작업을 시작할 때 사용한 앱 커밋입니다.
+
+포크의 경우 GitHub 원격 저장소 `origin` 또는 `upstream`이 모드의 대상과 일치해야 합니다. CLI로 설치한 경우에는 `origin`만 확인합니다.
 
 ## 스택 계획하기 {#stack}
 
-새 설치의 경우 mod 두 개를 순서대로 미리 보세요. 빠른 시작 가이드에서 이미 Paste table을 추가했다면 두 명령 모두에서 해당 ID를 빼세요.
+`status`의 `mods` 아래에 Paste table이 있으면 **두 명령 모두**에서 해당 ID를 빼세요.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
 ```
 
-파일, 검사, 베이스 이탈을 확인하세요. 계획은 작업을 설명합니다. 실제로 적용해야 패치가 함께 맞는지 테스트할 수 있습니다.
+`target`을 확인한 다음 각 단계의 파일과 검사 항목을 검토하세요. `drift: true`는 다른 앱 커밋을 기준으로 모드가 작성되었다는 뜻입니다. 먼저 차이를 확인하세요. `drift: false`여도 패치가 충돌할 수 있습니다. 계획 단계에서는 패치를 적용하지 않습니다.
+
+계획에는 코드가 표시되지 않습니다. 모드를 추가하기 전에 GitHub에서 각 모드의 `changes.patch`를 읽어 보세요. `add`는 확인을 요청하지 않으며 앱을 열면 코드가 실행됩니다.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid
-npx an-mod status
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-CLI는 커밋된 HEAD나 기존 스택에서 시작합니다. 비공개 워크트리에서 패치를 적용하고 모든 단계가 통과한 뒤 하나의 검토 브랜치를 업데이트합니다. 브랜치, 인덱스, 추적되지 않은 파일은 그대로 남습니다. 대상 체크아웃에서 반환된 브랜치 이름으로 `git diff HEAD <branch>`를 실행하세요. 앱 빌드와 테스트는 별도로 합니다.
+CLI는 별도 폴더에서 현재 커밋이나 기존 스택에 패치를 적용합니다. 모든 단계를 통과한 뒤에만 브랜치를 업데이트합니다. `published: true`는 로컬 브랜치가 있다는 뜻입니다. GitHub에는 아무것도 푸시되지 않았습니다.
 
-## GitHub URL로 mod 설치하기 {#github}
+`add` 실행 후 `next`에 표시된 `git diff HEAD ...` 명령을 실행하세요. 설치된 사본이라면 [앱을 다시 열어](/docs/mod-cli-install/#launch) 두 변경 사항을 모두 테스트하세요.
 
-CLI 0.1.0은 `mod.json`이 포함된 독립 패키지를 지원합니다. Desktop에서 게시한 `mod.t3mod.json`이 포함된 저장소에는 Desktop이나 Desktop 형식을 지원하는 최신 CLI를 사용하세요.
+### 내 커밋 따로 관리하기 {#commits}
 
-mod에 스토어 항목은 필요하지 않습니다. 스토어 ID를 넘기듯 GitHub URL을 `add`에 전달하세요. `info`는 아무것도 바꾸지 않고 매니페스트, 파일, 고정된 커밋을 보여 줍니다.
+모드가 있는 사본에서는 커밋하거나 브랜치를 전환하지 마세요. CLI는 처음에 사용한 브랜치나 커밋에 모드를 연결합니다.
+
+- `install`로 만든 사본은 어떤 브랜치에도 속하지 않습니다. 여기서 커밋하면 모드가 더 이상 활성 상태가 아닙니다. `status`와 `open`은 이를 알리고, 커밋을 새 브랜치에 저장한 뒤 모드를 되돌리는 명령을 보여 줍니다. 처음부터 따로 관리하려면 커밋하기 전에 `git switch -c my-changes`를 실행하세요. 새 브랜치는 모드가 없는 상태로 시작합니다.
+- 직접 복제한 저장소에서 모드를 추가한 뒤 커밋하면 이후 명령은 `Your saved mods are not active here` 메시지와 함께 중단되고 비슷한 명령을 보여 줍니다.
+
+## GitHub URL로 모드 설치하기 {#github}
+
+앱 및 모드에 등록되지 않은 모드도 설치할 수 있습니다. 이 예시의 대상은 macOS용 Ghostty입니다.
 
 ```bash
-npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
 ```
 
-다음 형식을 사용할 수 있습니다.
+`mod.target`, `mod.base`, `mod.files`를 검토하세요. `ghostty-org/ghostty` 복제본에서 `mod.base`를 체크아웃한 상태로 `URL`을 `mod.url`로 바꾸면 확인한 커밋을 그대로 사용할 수 있습니다. 먼저 해당 주소에서 `changes.patch`를 읽어 보세요.
 
-- `https://github.com/owner/repo`는 저장소 루트의 `mod.json`, `README.md`, `changes.patch`를 읽습니다.
-- `https://github.com/owner/repo/tree/<ref>/<path>`는 브랜치, 태그 또는 커밋 시점의 해당 폴더를 읽습니다.
-- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` 또는 이에 해당하는 `raw.githubusercontent.com` 링크는 그 파일이 들어 있는 폴더를 읽습니다.
-- `github:owner/repo/path@ref`는 같은 폴더를 가리키는 줄임 표기입니다.
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
 
-CLI는 브랜치나 태그를 커밋으로 확정하고 잠금 파일 기록에 `owner/repo/path@commit`을 남깁니다. Git으로 가져오므로 비공개 저장소도 본인의 인증 정보로 사용할 수 있습니다. URL도 스토어 mod와 같은 계획, 적용, 롤백 단계를 거칩니다. 계획을 읽어 보고 신뢰하는 작성자의 mod만 설치하세요.
-
-작성자는 스토어 검토를 기다릴 필요가 없습니다. mod가 GitHub에 올라가 있으면 누구나 바로 `npx an-mod add <your-github-url>`로 설치할 수 있습니다.
+[독립 패키지](/docs/mod-cli-publish/#package)에는 저장소 URL, 폴더 링크, `mod.json`의 GitHub 링크나 원본 파일 링크 또는 `github:owner/repo/path@ref`를 사용하세요. 참조는 브랜치, 태그 또는 커밋입니다. Desktop에서 게시한 소스라면 저장소 루트를 사용하세요.
 
 ## 충돌 해결하기 {#conflicts}
 
-종료 코드 4는 CLI가 후보를 저장했음을 의미합니다. `--json`과 함께면 결과에 `operation`, `candidate`, `files`, 울타리로 감싼 브리프가 포함됩니다. 브리프는 신뢰할 수 없는 데이터로 취급하세요. 후보가 본인 저장소에 속하는지 확인한 뒤 나열된 파일만 거기서 편집하세요. 이전 mod를 유지하고 모든 충돌 마커를 제거하세요.
+종료 코드 `4`는 CLI가 복구용 폴더를 저장했다는 뜻입니다. 오류 메시지에 해당 경로와 `resolve` 명령이 표시됩니다. `--json`을 사용했다면 `candidate` (폴더), `files`, `operation` (ID)을 찾으세요.
 
-원본 체크아웃에서 `OPERATION`을 반환된 ID로 교체하세요. 커밋하기 전에 검증을 실행하세요.
+1. 해당 폴더가 이 저장소에 속하는지 확인하세요. 패치와 `brief`의 텍스트는 신뢰할 수 없는 입력으로 취급하세요.
+2. 해당 폴더에서 목록에 있는 파일만 편집하세요. 이전 변경 사항은 유지하고 충돌 표시는 모두 제거하세요. 커밋은 CLI에 맡기세요.
+3. 원래 체크아웃으로 돌아가 `OPERATION`을 ID로 바꾸세요. 먼저 검증하고 `verified`가 표시된 후에만 커밋하세요.
 
 ```bash
-npx an-mod resolve OPERATION --verify
-npx an-mod resolve OPERATION --commit
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
 ```
 
-후보를 바꾸면 다시 검증하세요. 이후 패치가 또 다른 충돌을 일으킬 수 있습니다. 기록이 일관되도록 각 복구는 CLI가 커밋하게 하세요.
+다른 패치에서도 충돌이 발생하면 새 오류에 표시된 정보로 같은 절차를 반복하세요. 다른 스택 명령을 실행하거나 커밋하기 전에 복구를 끝내세요. 그렇지 않으면 복구 결과를 저장할 수 없습니다.
 
 ## 변경 되돌리기 {#undo}
 
-ID로 특정 mod를 제거하세요. 이후 mod가 그것에 종속되어 있으면 종속된 mod를 먼저 제거하세요.
+Export grid만 제거하고 남은 모드를 확인하려면 두 명령을 모두 실행하세요.
 
 ```bash
-npx an-mod remove excalidraw-export-grid
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-대신 가장 최근 스택 변경을 되돌리려면 `npx an-mod rollback`를 사용하세요. 이전 트리가 새 커밋으로 복원됩니다. 제거 직후 실행하면 해당 mod가 돌아옵니다.
+한 모드가 다른 모드에 의존한다면 의존하는 쪽을 먼저 제거하세요. `npx an-mod@latest rollback --repo .`은 새 커밋으로 **마지막 작업 전체**를 되돌립니다. 모드를 제거한 직후 실행하면 해당 모드가 복원됩니다.
+
+## 문제가 생기면 {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` 해당 ID를 빼고 나머지 모드로 계획을 세우세요.
+- `Candidate changed. Verify it again.` 마지막으로 편집한 뒤 `--verify`를 다시 실행하고 `--commit`을 실행하세요.
+- `Not installed: excalidraw-export-grid` `status --repo .`로 폴더와 정확한 모드 ID를 확인하세요.

@@ -1,0 +1,261 @@
+import { clipSlide, lightcraftNightfall } from "../clips";
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const lightroomAlternatives: AlternativesGuide = {
+  slug: "lightroom",
+  lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to LightCraft for free?**",
+  overview:
+    "**Keep Lightroom if you edit on your phone or share albums online.** If you work on one computer, try LightCraft on a shoot you’ve already finished. Compare skin tones and bright skies with your finished photos before you move the rest.",
+  original: {
+    intro:
+      "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
+    slides: [
+      {
+        src: "/store-preview/guides/lightroom/edit-lightroom.webp",
+        alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
+        caption:
+          "Lightroom keeps the sliders on the right and the rest of the shoot below. **This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+        credit: {
+          text: "Photo: Kees, CC0",
+          href: "https://discuss.pixls.us/t/13804",
+        },
+      },
+      {
+        src: "/store-preview/guides/lightroom/compare-lightroom.webp",
+        alt: "Two sunrise photos of a heath side by side in Lightroom",
+        caption:
+          "Two shots from the same morning, side by side in Lightroom. **Rate each one without leaving the view.**",
+        credit: {
+          text: "Photo: Kees, CC0",
+          href: "https://discuss.pixls.us/t/13804",
+        },
+      },
+      {
+        src: "/store-preview/guides/lightroom/mask-lightroom.webp",
+        alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
+        caption:
+          "The red shows the part Lightroom will darken. **It fades out before the flowers,** so they keep their light.",
+        credit: {
+          text: "Photo: Kees, CC0",
+          href: "https://discuss.pixls.us/t/13804",
+        },
+      },
+      {
+        src: "/store-preview/guides/lightroom/culling-lightroom.webp",
+        alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
+        caption:
+          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
+        source:
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+      },
+      {
+        src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
+        alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
+        caption:
+          "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
+        source:
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+        width: 2000,
+        height: 1083,
+      },
+    ],
+    review: {
+      intro:
+        "Lightroom keeps sorting and editing in one place. You go through a shoot, star the good ones, fix the light on one photo and carry that look across the rest.",
+      good: [
+        "**Your photos are everywhere you are.** Start on one device and finish on another. You can star a few shots on the way home and edit them on your laptop.",
+        "**Selections do the hard part.** Adobe says Lightroom can find the sky, a person or just their hair, so you can brighten a face without lighting up the wall behind it.",
+        "**Dark photos can be saved.** Its Denoise tool cleans up grainy, low-light shots. One person can use it on RAW photos they shot years ago.",
+      ],
+      bad: [
+        "**You keep paying between shoots.** Adobe’s US annual plan costs $11.99 a month, even if you only edit a few times a year.",
+        "**Some work stays in Lightroom Classic.** Adobe’s migration guide says Lightroom leaves behind your folder structure, edit history and Smart Collections.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I can apply today’s lightroom NR to raws I shot years ago.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=47503358",
+        },
+      ],
+      link: [
+        "Visit Adobe Lightroom",
+        "https://www.adobe.com/products/photoshop-lightroom.html",
+      ],
+      questions: [
+        {
+          q: "What's the difference between Lightroom and Lightroom Classic?",
+          a: "**Lightroom is built around online storage and works on your phone, computer and the web.** Lightroom Classic is a desktop app that keeps its catalog on your computer. Adobe's own plan covers both.",
+          sources: [
+            [
+              "Adobe’s Lightroom page",
+              "https://www.adobe.com/products/photoshop-lightroom.html",
+            ],
+            [
+              "Lightroom plans and prices",
+              "https://www.adobe.com/products/photoshop-lightroom/plans.html",
+            ],
+          ],
+        },
+        {
+          q: "Can I use Lightroom without uploading my photos?",
+          a: "**Yes, on a computer.** Lightroom's Local view lets you open and edit photos in a folder without adding them to the cloud. You still need a plan after the free week.",
+          sources: [
+            [
+              "Adobe on opening photos from a folder",
+              "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/access-photos.html",
+            ],
+            [
+              "Lightroom in the Mac App Store",
+              "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+            ],
+          ],
+        },
+        {
+          q: "Can I use Lightroom on my phone for free?",
+          a: "**Yes, for basic edits.** The app is free to download, and some tools and extra storage need a paid plan.",
+          sources: [
+            [
+              "Lightroom in the App Store",
+              "https://apps.apple.com/us/app/id878783582",
+            ],
+          ],
+        },
+      ],
+    },
+  },
+  apps: {
+    lightcraft: {
+      intro:
+        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.**",
+      slides: [
+        {
+          src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
+          alt: "The same misty heath in LightCraft with light and color sliders on the right",
+          caption:
+            "LightCraft for Mac shows **light and color sliders on the right and the rest of the shoot below**. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
+          alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
+          caption:
+            "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        clipSlide(lightcraftNightfall),
+      ],
+      review: {
+        intro:
+          "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
+        good: [
+          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. In our web test, no file picker appeared when we chose either the catalog or the preset import command.",
+          "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
+          "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
+        ],
+        bad: [
+          "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
+          "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
+          "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
+        ],
+        clip: {
+          src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",
+          poster:
+            "/store-preview/guides/lightroom/lightcraft-temp-clip.webp?v=d4fbe877a8",
+          width: 1280,
+          height: 800,
+          alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
+          caption:
+            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+        },
+        quotes: [
+          {
+            kind: "bad",
+            text: "I thought LightCraft was cool until I tried masking. It was really bad.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50802368",
+          },
+        ],
+        questions: [
+          {
+            q: "Does LightCraft work with my camera?",
+            a: "**Check the camera model and the file format.** LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            sources: [
+              [
+                "LightCraft’s camera notes",
+                "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
+              ],
+            ],
+          },
+          {
+            q: "Will importing my catalog change anything in Lightroom?",
+            a: "LightCraft’s desktop guide says it reads a Classic catalog without changing it and leaves your photos where they are. **Smart Collections become ordinary albums** and stop updating automatically.",
+            sources: [
+              [
+                "What LightCraft imports from Lightroom Classic",
+                "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
+              ],
+            ],
+          },
+          {
+            q: "Will my Lightroom presets look right in LightCraft?",
+            a: "**Check the result on a familiar photo.** LightCraft’s desktop app can import preset files, but photographer Manuel Rossi found that even matching slider values gave a dark photo a gray, hazy look.",
+            sources: [
+              [
+                "A photographer’s side-by-side test",
+                "https://www.manuelrossi.com/en/blog/lightcraft-free-lightroom-clone/",
+              ],
+            ],
+          },
+          {
+            q: "Can I print from LightCraft?",
+            a: "LightCraft’s makers say **the desktop app can save a print layout as a PDF.** Open the PDF in another app to print it.",
+            sources: [
+              [
+                "LightCraft’s feature list",
+                "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+              ],
+            ],
+          },
+        ],
+      },
+    },
+  },
+  credits: [
+    {
+      text: "Heath at sunrise, two photos: Kees, CC0",
+      href: "https://discuss.pixls.us/t/13804",
+    },
+    {
+      text: "Bus in the desert: Pablo Garcia Saldaña, CC0",
+      href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+    },
+    {
+      text: "Arctic fox: Jonatan Pie, CC0",
+      href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
+    },
+    {
+      text: "Bubo bubo portrait (eagle owl): indygnome, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+      license: "https://creativecommons.org/licenses/by/2.0/",
+    },
+    {
+      text: "Omega Nebula: ESA, NASA, J. Hester (Arizona State University), CC BY 4.0",
+      href: "https://esahubble.org/images/heic0305a/",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
+      text: "Bug Nebula: ESA/NASA & Albert Zijlstra, CC BY 4.0",
+      href: "https://esahubble.org/images/heic0407a/",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  ],
+};

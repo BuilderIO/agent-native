@@ -3,11 +3,30 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-22
+
+### Fixed
+
+- Press `/` to search Meetings or your Library, and use Cmd+K or Ctrl+K for the command menu.
+- Sound and picture could drift apart in exported or joined recordings.
+- Trimmed clips now hide the download button and omit cut passages from viewer transcripts.
+- Browser recordings now follow the corner you drag the camera bubble to during countdown or recording.
+
+## 2026-12-18
+
+### Improved
+
+- Clips no longer shows its own agent panel, Ask about clip, or meeting quick-ask when opened inside the Desktop app; the Desktop chat is used instead.
+
 ## 2026-12-17
 
 ### Improved
 
 - Inside Agent-Native Desktop, Clips leaves chat to the Desktop sidebar instead of showing its own Agent tab, Ask about this clip and meeting quick ask.
+
+### Fixed
+
+- Stitched recordings now keep each clip's trims and save reliably, instead of failing to upload.
 
 ## 2026-12-15
 
@@ -27,12 +46,15 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Spaces now reject duplicate names within an organization.
 - In Trash, a clip's menu now says Restore and Delete forever instead of Archive and Move to trash.
 
 ## 2026-12-11
 
 ### Fixed
 
+- Starting a new recording now dismisses reminders for older recordings.
+- The first Local Whisper dictation after Clips opens now pastes every word.
 - A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
 - Recording saved notifications fit their text and Copy link button again.
 
@@ -40,7 +62,15 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Quiet reminders for older unverified local recording copies while keeping them recoverable.
 - The meeting pill in Clips desktop stays where you drag it and stays closed when you collapse it, and its chat answers questions instead of always saying it couldn't confirm AI is ready.
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+- Recording recovery prompts stay clear of library controls.
 
 ## 2026-12-08
 
@@ -50,17 +80,31 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Multiple notifications in Clips now stay fully expanded instead of overlapping each other.
 - When the network drops while you record, live upload keeps retrying until it's back instead of giving up after a few tries, and if it still can't finish after you press Stop, the clip is kept so you can retry it from the Clips menu.
 
 ### Changed
 
 - Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
 
+## 2026-12-07
+
+### Fixed
+
+- Clips explains when saved AI connections cannot be read so you know what to try next.
+- The camera bubble now appears on the display you're recording.
+
 ## 2026-12-03
 
 ### Fixed
 
 - Capture hosts no longer report an error when disarmed during an in-flight poll.
+
+## 2026-12-01
+
+### Fixed
+
+- Monthly recap emails now say agent sessions instead of agents, make clear that totals cover all your clips while the card covers your top clip, and no longer say a clip has no human views yet.
 
 ## 2026-11-30
 
@@ -70,6 +114,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Stitching recordings no longer stalls on clips that report an unusually high frame rate, and progress stays indeterminate when FFmpeg cannot estimate it.
 - A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
 
 ## 2026-11-28
@@ -137,10 +182,17 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Automatic Builder setup now runs only on hosted Clips, not on apps created from the Clips template.
 
+## 2026-11-17
+
+### Fixed
+
+- See exact selection times while editing the timeline
+
 ## 2026-11-16
 
 ### Fixed
 
+- Frame inspection handles temporary storage and media download failures more reliably.
 - Title generation now explains when workspace email verification is required.
 - Agent frame requests on large recordings no longer fail with "Recording range request budget exceeded" while the video is being read.
 - Asking the agent to archive or change your clips older than a date no longer skips the ones you've shared with someone
@@ -156,6 +208,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Improved reliability when inspecting frames from multiple recordings at once.
 - Closing a recording during its countdown no longer leaves a clip stuck as uploading in your library.
 - Fixed a navigation error when leaving an active recording.
 - Recording recovery reminders now follow the selected interface language.
@@ -1217,77 +1270,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Long desktop recordings now complete or abort resumable uploads cleanly, preserve local recovery copies, and show the actual upload error when saving fails.
 - Clips now uses consistent text-only share controls with compact copy actions and an expandable Share with agents section across recordings and meetings.
-
-## 2026-08-13
-
-### Added
-
-- Private meeting notes can be shared with an external agent through a temporary link.
-
-### Improved
-
-- Comments now render inline Markdown for emphasis, inline code, links, and line breaks while keeping headings out of compact comment surfaces.
-
-## 2026-08-12
-
-### Improved
-
-- Shared recordings now distinguish read-only viewers from commenters who can comment and react without editing the recording.
-
-## 2026-08-11
-
-### Improved
-
-- Clips desktop settings are now easier to scan with a wider tabbed layout and clearer grouped controls.
-- Google Calendar connections from Meetings now open directly
-- Recording sharing now labels viewers as Commenters who can comment and react.
-- System audio recording now lives inside the microphone menu for a cleaner setup.
-- Timestamped comments stay on the video for three seconds while it plays.
-
-### Fixed
-
-- Chrome no longer offers to install Clips as a desktop app.
-- Clips asks to take notes again when you join an adhoc Zoom or Teams call, and now waits until the call is actually live before offering.
-- Clips recovers from transient updates and avoids macOS privacy crashes during restart.
-
-## 2026-08-10
-
-### Improved
-
-- Clips desktop sign-in now starts with magic links and Google, with a password fallback.
-
-### Fixed
-
-- Fixed transcription failures for recordings without captured audio
-- Mobile clips can now enter fullscreen on iPhone Safari
-
-## 2026-08-07
-
-### Added
-
-- Full-screen recordings on a multi-monitor Mac now let you pick which display to record before capture starts.
-
-### Improved
-
-- Transcription now retries transient cloud failures automatically, and failure messages say what actually went wrong instead of blaming the recording.
-
-### Fixed
-
-- Fixed trimmed Clips durations so the main player display matches the edited timeline
-- Screen recordings now capture tab and system audio even when the microphone is off, so transcripts are generated instead of failing with a misleading no-speech message.
-
-## 2026-08-06
-
-### Improved
-
-- Clips starts faster after a deploy or idle period — startup no longer re-scans recordings or re-probes columns one at a time on every cold start.
-- Trimmed clips play on a clean timeline without cut markers
-
-### Fixed
-
-- Clips recovers from stalled recording setup without requiring a restart
-- Deleting a recording returns cleanly to the library, and Fit to width fits the whole timeline.
-- Desktop full-screen recordings now normalize microphone level while recording, so clips are no longer quieter than the rest of your library.
-- Hide clip insights from viewers without analytics access
 
 For the full list of updates, see the [changelog folder](./changelog/).

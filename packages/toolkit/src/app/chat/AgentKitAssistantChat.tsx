@@ -3,6 +3,8 @@ import {
   hasActiveAgentRuns,
   selectAgentSuggestions,
   isCurrentAgentSuggestion,
+  resolveLeaseLossContinuation,
+  continuationPromptsForRun,
   AGENT_NATIVE_SUBMISSION_EXPIRES_AT_METADATA_KEY,
   type AgentKitGuidedAnswer,
   type AgentKitUploadDriver,
@@ -10,7 +12,6 @@ import {
 } from "@agent-native/agentkit";
 import {
   MAX_AGENT_REQUEST_ATTACHMENT_DATA_CHARS,
-  isPersistableAttachmentUrl,
   persistableFilePart,
 } from "@agent-native/agentkit/protocol";
 import type {
@@ -71,7 +72,11 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import {
   agentEngineStatusUrlForChatApi,
+  getAgentEngineReadinessAnswerRevision,
+  getAgentEngineReadinessSession,
+  isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
+  rememberAgentEngineSetupRefusal,
   useAgentEngineConfigured,
   type AgentEngineConfiguredState,
 } from "@agent-native/core/client/agent-chat";
@@ -162,6 +167,15 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
+import {
+  asRecord,
+  hasDurableFilePart,
+  isInlineDataUrl,
+  isDurableAttachmentUrl,
+  userMessageForRun,
+  submittedRunIdOf,
+  retryAttachments,
+} from "../agentkit/lease-loss-recovery.js";
 import {
   approvalQuestion,
   approvalRequestKind,
@@ -1504,6 +1518,10 @@ interface AgentKitSurfaceContextValue {
   hasRenderedMessages: boolean;
   canChat: boolean;
   setupMissing: boolean;
+  setupStatusHint: boolean;
+  hostSetupCardFallback: boolean;
+  readinessUnavailable: boolean;
+  setupStatusUnavailable: boolean;
   /** Only the server's readiness answer, never the model list's early guess. */
   setupConfirmedMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
@@ -1789,6 +1807,25 @@ export const AgentKitAssistantChat = forwardRef<
           cause && typeof cause === "object" && "status" in cause
             ? cause.status
             : undefined;
+        if (
+          status === 503 &&
+          "code" in (cause as object) &&
+          (cause as { code: unknown }).code ===
+            "upload_builder_oauth_reauthorization_required"
+        ) {
+          throw Object.assign(
+            new Error(
+              translatorRef.current(
+                "agentChat.composer.uploadBuilderReconnect",
+              ),
+            ),
+            {
+              code: "upload_builder_oauth_reauthorization_required",
+              status,
+              retryable: false,
+            },
+          );
+        }
         if (typeof status === "number")
           throw uploadHttpError(status, translatorRef.current);
         const code =
@@ -1841,6 +1878,8 @@ export const AgentKitAssistantChat = forwardRef<
   scopeRef.current = props.contextScope;
   isolateHistoryByScopeRef.current = props.isolateHistoryByScope;
   createTransportRef.current = props.createTransport;
+  const ownsBuiltInRuntime =
+    !props.createTransport && !injectedRuntimeRef.current;
   const autoContinueLabelRef = useRef("");
   autoContinueLabelRef.current = t("agentChat.status.resuming");
   const transport = useMemo(() => {
@@ -1950,6 +1989,7 @@ export const AgentKitAssistantChat = forwardRef<
       get scope() {
         return scopeRef.current;
       },
+      historyLimits: props.historyLimits,
     };
     const builtTransport = withSerializedThreadSnapshotPersistence(
       createAgentNativeAgentKitTransport({
@@ -2007,6 +2047,9 @@ export const AgentKitAssistantChat = forwardRef<
     props.createTransport,
     props.streamingUrl,
     props.tabId,
+    ownsBuiltInRuntime ? props.historyLimits?.maxToolCalls : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxBytes : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxValueBytes : undefined,
     props.createTransport ? threadId : undefined,
   ]);
   const agentKitLoad =
@@ -2118,6 +2161,12 @@ export const AgentKitAssistantChat = forwardRef<
   );
 });
 
+interface SetupRefusalScope {
+  readinessSession: number;
+  readinessSource: ReturnType<typeof useChatReadinessSource>;
+  setupSessionKey: string;
+}
+
 const AgentKitAssistantChatBody = forwardRef<
   AssistantChatHandle,
   AgentKitAssistantChatProps & {
@@ -2148,9 +2197,22 @@ const AgentKitAssistantChatBody = forwardRef<
   const suggestionSubmitRef =
     useRef<AgentKitSuggestionSubmitRef["current"]>(null);
   const resumedAfterSetupRef = useRef(new Set<string>());
+  const { session: setupSession } = useSession();
   const t = useT();
   const providerChecksEnabled = !isLocalRuntimeEngine(props.selectedEngine);
   const readinessSource = useChatReadinessSource(props.apiUrl);
+  const setupSessionKey = JSON.stringify([
+    setupSession?.email ?? null,
+    setupSession?.orgId ?? null,
+    setupSession?.authUserId ?? null,
+  ]);
+  const readinessSession = getAgentEngineReadinessSession();
+  const setupRefusalScope = useMemo<SetupRefusalScope>(
+    () => ({ readinessSession, readinessSource, setupSessionKey }),
+    [readinessSession, readinessSource, setupSessionKey],
+  );
+  const currentSetupRefusalScopeRef = useRef(setupRefusalScope);
+  currentSetupRefusalScopeRef.current = setupRefusalScope;
   const readiness = useAgentEngineConfigured(providerChecksEnabled, {
     tabId: props.tabId,
     threadId,
@@ -2163,6 +2225,74 @@ const AgentKitAssistantChatBody = forwardRef<
   const effectiveReadiness = readiness.state;
   const canChat = !providerChecksEnabled || effectiveReadiness === "configured";
   const [composerSetupRequired, setComposerSetupRequired] = useState(false);
+  const [
+    serverConfirmedSetupMissingForScope,
+    setServerConfirmedSetupMissingForScope,
+  ] = useState<{
+    scope: SetupRefusalScope;
+    answerRevision: number | undefined;
+  } | null>(null);
+  const serverConfirmedSetupMissingForScopeRef = useRef<{
+    scope: SetupRefusalScope;
+    answerRevision: number | undefined;
+  } | null>(null);
+  const serverRefusalSupersededByConfiguredAnswer =
+    providerChecksEnabled &&
+    serverConfirmedSetupMissingForScope?.scope === setupRefusalScope &&
+    readiness.state === "configured" &&
+    typeof readiness.answerRevision === "number" &&
+    typeof serverConfirmedSetupMissingForScope.answerRevision === "number" &&
+    readiness.answerRevision >
+      serverConfirmedSetupMissingForScope.answerRevision;
+  useEffect(() => {
+    if (!serverRefusalSupersededByConfiguredAnswer) return;
+    const refusal = serverConfirmedSetupMissingForScope;
+    const current = serverConfirmedSetupMissingForScopeRef.current;
+    if (
+      current?.scope !== refusal.scope ||
+      current.answerRevision !== refusal.answerRevision
+    ) {
+      return;
+    }
+    serverConfirmedSetupMissingForScopeRef.current = null;
+    setServerConfirmedSetupMissingForScope((currentRefusal) =>
+      currentRefusal?.scope === refusal.scope &&
+      currentRefusal.answerRevision === refusal.answerRevision
+        ? null
+        : currentRefusal,
+    );
+  }, [
+    serverConfirmedSetupMissingForScope,
+    serverRefusalSupersededByConfiguredAnswer,
+  ]);
+  const serverConfirmedSetupMissing =
+    providerChecksEnabled &&
+    serverConfirmedSetupMissingForScope?.scope === setupRefusalScope &&
+    !serverRefusalSupersededByConfiguredAnswer;
+  const rememberServerSetupRefusal = useCallback(
+    (error: unknown, sentAtRevision: number) => {
+      if (
+        currentSetupRefusalScopeRef.current === setupRefusalScope &&
+        readinessSession === getAgentEngineReadinessSession() &&
+        isAgentChatAiSetupRequiredError(error) &&
+        asRecord(error)?.state === "missing" &&
+        rememberAgentEngineSetupRefusal(
+          readinessSession,
+          readinessSource,
+          sentAtRevision,
+        )
+      ) {
+        const refusal = {
+          scope: setupRefusalScope,
+          answerRevision:
+            getAgentEngineReadinessAnswerRevision(readinessSource),
+        };
+        serverConfirmedSetupMissingForScopeRef.current = refusal;
+        setServerConfirmedSetupMissingForScope(refusal);
+      }
+    },
+    [readinessSession, readinessSource, setupRefusalScope],
+  );
   const setupConfirmedMissing =
     providerChecksEnabled && effectiveReadiness === "missing";
   // The composer's model list knows nothing is connected well before the
@@ -2174,21 +2304,42 @@ const AgentKitAssistantChatBody = forwardRef<
     props.showMissingApiKeySetup !== false && props.setupCardOwner !== "host";
   const setupMissing =
     setupConfirmedMissing ||
+    serverConfirmedSetupMissing ||
     (providerChecksEnabled &&
       ownsSetupCard &&
       effectiveReadiness !== "configured" &&
       composerSetupRequired);
+  const setupStatusHint =
+    providerChecksEnabled && !setupMissing && readiness.setupHint === true;
+  const readinessUnavailable =
+    providerChecksEnabled && effectiveReadiness === "unavailable";
+  const setupStatusUnavailable =
+    readinessUnavailable && !serverConfirmedSetupMissing;
+  const serverRefusalShowsSetupCard = composerShowsSetupCard({
+    setupMissing: true,
+    setupStatusHint: false,
+    props,
+  });
   const setupCardVisibleRef = useRef(false);
-  setupCardVisibleRef.current = composerShowsSetupCard({ setupMissing, props });
-  const providerStatus: AgentEngineConfiguredState = setupMissing
-    ? "missing"
-    : modelListUnavailable
-      ? "unavailable"
-      : modelCatalogPending
-        ? "unknown"
-        : providerChecksEnabled
-          ? effectiveReadiness
-          : "configured";
+  setupCardVisibleRef.current = composerShowsSetupCard({
+    setupMissing,
+    setupStatusHint,
+    props,
+  });
+  const setupStatusCardVisibleRef = useRef(false);
+  setupStatusCardVisibleRef.current =
+    setupCardVisibleRef.current && setupStatusUnavailable;
+  const providerStatus: AgentEngineConfiguredState = setupStatusUnavailable
+    ? "unavailable"
+    : setupMissing
+      ? "missing"
+      : modelListUnavailable
+        ? "unavailable"
+        : modelCatalogPending
+          ? "unknown"
+          : providerChecksEnabled
+            ? effectiveReadiness
+            : "configured";
   const retryProviderStatus = useCallback(() => {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
@@ -2840,8 +2991,10 @@ const AgentKitAssistantChatBody = forwardRef<
   }, [prefillRevision, requestComposerFocus, threadId]);
 
   const bounceSetupCard = useCallback(() => {
-    if (setupMissing) setSetupBouncePulse((pulse) => pulse + 1);
-  }, [setupMissing]);
+    if (setupMissing || setupStatusHint) {
+      setSetupBouncePulse((pulse) => pulse + 1);
+    }
+  }, [setupMissing, setupStatusHint]);
   const lastCustomRunningStateRef = useRef<{
     custom: boolean;
     isRunning: boolean;
@@ -3997,6 +4150,8 @@ const AgentKitAssistantChatBody = forwardRef<
         submission.accepted = true;
         reportAgentChatSubmitResult(options.submitMessageId, true);
       };
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       try {
         if (isSubmissionExpired(options.submissionExpiresAt)) {
           reportAgentChatSubmitResult(
@@ -4022,6 +4177,7 @@ const AgentKitAssistantChatBody = forwardRef<
         onSubmissionAccepted();
         return { status: "submitted" };
       } catch (error) {
+        rememberServerSetupRefusal(error, sentAtRevision);
         if (submission.accepted && options.submitMessageId) {
           dispatchSetupRequiredEvent(error, props.tabId, threadId);
           return { status: "submitted" };
@@ -4061,6 +4217,8 @@ const AgentKitAssistantChatBody = forwardRef<
       isRestoring,
       isThreadRunning,
       props.tabId,
+      readinessSource,
+      rememberServerSetupRefusal,
       setupMissing,
       t,
       threadId,
@@ -4102,6 +4260,8 @@ const AgentKitAssistantChatBody = forwardRef<
         !runWasActiveAtSubmit && !composerOptions.submissionId
           ? beginSubmittedMessage(text, files)
           : undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       let release: (() => void) | null = null;
       try {
         release = await acquireSubmission();
@@ -4126,6 +4286,7 @@ const AgentKitAssistantChatBody = forwardRef<
         );
       } catch (error) {
         withdrawAgentChatComposerSubmit(announced);
+        rememberServerSetupRefusal(error, sentAtRevision);
         dispatchSetupRequiredEvent(error, props.tabId, threadId);
         throw error;
       } finally {
@@ -4140,6 +4301,8 @@ const AgentKitAssistantChatBody = forwardRef<
       beginSubmittedMessage,
       dispatch,
       isThreadRunning,
+      readinessSource,
+      rememberServerSetupRefusal,
       props.composerDisabled,
       props.composerSubmissionDisabled,
       props.tabId,
@@ -4255,6 +4418,8 @@ const AgentKitAssistantChatBody = forwardRef<
       let queueMessagePreflightToken:
         | Awaited<ReturnType<typeof controller.assertQueueMessageReady>>
         | undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       setQueueSubmissionError(null);
       try {
         queuedMessageReservationId = control.reserveQueuedMessage?.(message).id;
@@ -4388,6 +4553,7 @@ const AgentKitAssistantChatBody = forwardRef<
         if (queuedMessageReservationId) {
           control.cancelQueuedMessageReservation?.(queuedMessageReservationId);
         }
+        rememberServerSetupRefusal(error, sentAtRevision);
         const reason = submitFailureReason(error);
         const rejected = setupSubmissionResult(error);
         if (isCurrentAttempt()) {
@@ -4412,6 +4578,8 @@ const AgentKitAssistantChatBody = forwardRef<
       readContextItems,
       control,
       isRestoring,
+      readinessSource,
+      rememberServerSetupRefusal,
       props.composerDisabled,
       props.composerSubmissionDisabled,
       props.composerModelSelectionPending,
@@ -4452,6 +4620,8 @@ const AgentKitAssistantChatBody = forwardRef<
     void (async () => {
       let release: (() => void) | null = null;
       let claimToken: string | undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       let claimRenewalTimer: number | undefined;
       try {
         if (isSubmissionExpired(submission.submissionExpiresAt)) {
@@ -4595,6 +4765,8 @@ const AgentKitAssistantChatBody = forwardRef<
         setDeferredProviderSubmissionFailureId(null);
         setPendingProviderSubmissionVersion((version) => version + 1);
       } catch (error) {
+        rememberServerSetupRefusal(error, sentAtRevision);
+        dispatchSetupRequiredEvent(error, props.tabId, threadId);
         if (isSubmissionExpiredError(error)) {
           const submissions = await updateDeferredProviderSubmissions(
             threadId,
@@ -4706,8 +4878,11 @@ const AgentKitAssistantChatBody = forwardRef<
     dispatch,
     isRestoring,
     pendingProviderSubmissionVersion,
+    readinessSource,
+    rememberServerSetupRefusal,
     scheduleProviderSubmissionRetry,
     setupMissing,
+    props.tabId,
     props.getThreadSnapshot,
     thread.messages,
     thread.queuedMessages,
@@ -4973,12 +5148,21 @@ const AgentKitAssistantChatBody = forwardRef<
       true,
     ).then(
       (result) => {
+        const serverRefusal = serverConfirmedSetupMissingForScopeRef.current;
+        const serverRefusalShowsSetupCardForScope =
+          serverRefusal?.scope === setupRefusalScope &&
+          !serverRefusalSupersededByConfiguredAnswer &&
+          serverRefusalShowsSetupCard;
         if (
           isCurrentAttempt() &&
           result.status === "rejected" &&
           !(
+            serverRefusalShowsSetupCardForScope ||
             (result.reason === "engine-not-configured" &&
               setupCardVisibleRef.current) ||
+            (isAgentChatAiSetupRequiredError(setupRejection) &&
+              setupRejection.state !== "missing" &&
+              setupStatusCardVisibleRef.current) ||
             (setupRejection !== undefined &&
               isDisplayedConnectionError(setupRejection))
           )
@@ -5002,6 +5186,8 @@ const AgentKitAssistantChatBody = forwardRef<
     controller,
     latestAssistant,
     send,
+    serverRefusalShowsSetupCard,
+    serverRefusalSupersededByConfiguredAnswer,
     t,
     thread.messages,
   ]);
@@ -5100,6 +5286,10 @@ const AgentKitAssistantChatBody = forwardRef<
     () => groupAdjacentTimeouts(thread.runs, thread.messages),
     [thread.runs, thread.messages],
   );
+  const hostSetupCardFallback =
+    props.setupCardOwner === "host" &&
+    serverConfirmedSetupMissing &&
+    !readiness.setupHint;
   const surfaceContext: AgentKitSurfaceContextValue = {
     props,
     timeoutGroups,
@@ -5107,6 +5297,10 @@ const AgentKitAssistantChatBody = forwardRef<
     hasRenderedMessages,
     canChat,
     setupMissing,
+    setupStatusHint,
+    hostSetupCardFallback,
+    readinessUnavailable,
+    setupStatusUnavailable,
     setupConfirmedMissing,
     providerStatus,
     modelListUnavailable,
@@ -5902,6 +6096,10 @@ function AgentKitComposerSurface({
   composerContext,
   canChat,
   setupMissing,
+  setupStatusHint,
+  hostSetupCardFallback,
+  readinessUnavailable,
+  setupStatusUnavailable,
   providerStatus,
   modelListUnavailable,
   retryModelList,
@@ -5944,6 +6142,10 @@ function AgentKitComposerSurface({
   composerContext?: AssistantChatComposerContext;
   canChat: boolean;
   setupMissing: boolean;
+  setupStatusHint: boolean;
+  hostSetupCardFallback: boolean;
+  readinessUnavailable: boolean;
+  setupStatusUnavailable: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
   retryModelList?: () => void;
@@ -6276,9 +6478,17 @@ function AgentKitComposerSurface({
     showSuggestions &&
     suggestions.length > 0;
   const showSetupCard =
-    setupMissing &&
-    props.showMissingApiKeySetup !== false &&
-    props.setupCardOwner !== "host";
+    (setupMissing || setupStatusHint) &&
+    ((props.showMissingApiKeySetup !== false &&
+      props.setupCardOwner !== "host") ||
+      hostSetupCardFallback);
+  const setupCardVisible = composerShowsSetupCard({
+    setupMissing,
+    setupStatusHint,
+    props,
+  });
+  const recheckProviderStatus = () =>
+    window.dispatchEvent(new Event("agent-engine:configured-changed"));
   // Starters for a docked chat share the follow-up row above the composer,
   // so the chips never move when the first message lands. The setup card
   // tucks under the composer, so the row steps aside while the card shows.
@@ -6304,7 +6514,8 @@ function AgentKitComposerSurface({
       ref={fileStorageAnchorRef}
       className={cn(
         "agentkit-host-composer",
-        setupMissing && "agent-composer-area--attached-above",
+        (setupMissing || setupCardVisible) &&
+          "agent-composer-area--attached-above",
         props.composerAreaClassName,
       )}
     >
@@ -6350,15 +6561,21 @@ function AgentKitComposerSurface({
               attached
               bouncePulse={setupBouncePulse}
               layout={props.missingApiKeySetupLayout ?? "default"}
-              onConnected={() =>
-                window.dispatchEvent(
-                  new Event("agent-engine:configured-changed"),
-                )
-              }
+              onConnected={recheckProviderStatus}
+              {...(setupStatusUnavailable
+                ? {
+                    statusUnavailable: true,
+                    onRetry: () => {
+                      recheckProviderStatus();
+                      if (modelListUnavailable) props.onRetryModelList?.();
+                    },
+                  }
+                : {})}
             />
           ))
         : null}
       {!setupMissing &&
+      !setupCardVisible &&
       (modelListUnavailable ||
         (!composerShowsReadiness &&
           !canChat &&
@@ -6432,7 +6649,7 @@ function AgentKitComposerSurface({
             props.contextScope?.id ?? null,
           ])}
           onSetupCardClick={
-            props.composerDisabled || !setupMissing
+            props.composerDisabled || !(setupMissing || setupCardVisible)
               ? undefined
               : () => {
                   bounceSetupCard();
@@ -6446,7 +6663,8 @@ function AgentKitComposerSurface({
           initialText={text}
           initialTextKey={`${props.tabId ?? threadId}:${prefillRevision}`}
           showMissingApiKeySetup={false}
-          setupCardVisible={composerShowsSetupCard({ setupMissing, props })}
+          setupCardVisible={setupCardVisible}
+          hideProviderStatusNotice={setupCardVisible && setupStatusUnavailable}
           onModelConnectionRequiredChange={onComposerSetupRequiredChange}
           onTextChange={onTextChange}
           announcePendingSubmission={!isThinkingVisibleInTranscript}
@@ -7226,7 +7444,14 @@ function AgentKitRunFailureCard({
     );
   }, [authErrorReason, surface.props.tabId, threadId]);
   const setupFailure = isAiSetupRunFailure(error);
-  const runStartedAt = thread.runs[runId]?.startedAt;
+  const leaseLost = error.code === "aborted_execution_lease_lost";
+  const leaseContinuation = leaseLost
+    ? resolveLeaseLossContinuation(thread, runId)
+    : undefined;
+  const failedRun = Object.hasOwn(thread.runs, runId)
+    ? thread.runs[runId]
+    : undefined;
+  const runStartedAt = failedRun?.startedAt;
   const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
     (run) =>
@@ -7246,8 +7471,16 @@ function AgentKitRunFailureCard({
   const lastUserMessage = [...thread.messages]
     .reverse()
     .find((message) => message.role === "user");
-  const failedPrompt = userMessageForRun(thread.messages, runId);
-  const retryRequest = retryRequestFrom(failedPrompt ?? lastUserMessage);
+  const continuationPromptId = failedRun?.continuationPromptId;
+  const failedPrompt =
+    continuationPromptId === undefined
+      ? userMessageForRun(thread.messages, runId)
+      : continuationPromptsForRun(thread, runId, continuationPromptId).prompt;
+  const canRetryPrompt =
+    continuationPromptId === undefined || failedPrompt !== undefined;
+  const retryPrompt =
+    failedPrompt ?? (canRetryPrompt ? lastUserMessage : undefined);
+  const retryRequest = retryRequestFrom(retryPrompt);
   const failedAttachmentNames = retryAttachmentNames(retryRequest);
   const canRetryWithoutAttachment =
     error.code === "invalid_attachment" && failedAttachmentNames.length > 0;
@@ -7255,7 +7488,7 @@ function AgentKitRunFailureCard({
     thread.messages,
     runId,
     failedPrompt?.id,
-    lastUserMessage?.id,
+    continuationPromptId === undefined ? lastUserMessage?.id : undefined,
   );
   const retryFailedTurn = () => sendRetryRequest(surface, retryRequest, runId);
   const retryWithoutAttachments =
@@ -7278,8 +7511,9 @@ function AgentKitRunFailureCard({
           )
       : undefined;
   const resumeAfterSetup = useResumeAfterAiSetup(
-    `${threadId}:${(failedPrompt ?? lastUserMessage)?.id ?? runId}`,
+    `${threadId}:${retryPrompt?.id ?? runId}`,
     setupFailure &&
+      canRetryPrompt &&
       !superseded &&
       !alreadyRetried &&
       !retryRequest.hasUnavailableAttachment,
@@ -7301,8 +7535,11 @@ function AgentKitRunFailureCard({
           window.dispatchEvent(new Event("agent-engine:configured-changed"));
           resumeAfterSetup();
         }}
+        retryRepeatable={surface.readinessUnavailable}
         onRetry={
-          retryRequest.hasUnavailableAttachment ? undefined : resumeAfterSetup
+          canRetryPrompt && !retryRequest.hasUnavailableAttachment
+            ? resumeAfterSetup
+            : undefined
         }
       />
     );
@@ -7358,19 +7595,21 @@ function AgentKitRunFailureCard({
     error.code === "provider_internal_error" ||
     /^http_5\d\d$/.test(error.code);
   const info: RunErrorInfo = {
-    message: canRetryWithoutAttachment
-      ? t("agentChat.errorMessages.invalidAttachmentNamed", {
-          name: failedAttachmentNames.join(", "),
-        })
-      : genericFailure
-        ? t("actionErrors.failed")
-        : formatAgentKitErrorText(error, t),
+    message: leaseLost
+      ? t("agentChat.recovery.leaseLost")
+      : canRetryWithoutAttachment
+        ? t("agentChat.errorMessages.invalidAttachmentNamed", {
+            name: failedAttachmentNames.join(", "),
+          })
+        : genericFailure
+          ? t("actionErrors.failed")
+          : formatAgentKitErrorText(error, t),
     errorCode: error.code,
     details:
       formatErrorDetails(error.details) ||
       (genericFailure ? error.message : undefined),
     runId,
-    recoverable: error.retryable,
+    recoverable: leaseLost ? false : error.retryable,
   };
   return (
     <>
@@ -7393,7 +7632,13 @@ function AgentKitRunFailureCard({
               })
             : undefined
         }
-        onContinue={continueStoppedRun}
+        onContinue={leaseLost ? undefined : continueStoppedRun}
+        {...(leaseLost &&
+        control.canContinueRun &&
+        leaseContinuation?.status === "ready" &&
+        continueStoppedRun
+          ? { onStartSuccessor: continueStoppedRun }
+          : {})}
         // A newer run carries the turn now, so a refused Continue is stale and
         // would contradict the Stop button that run shows.
         continueError={
@@ -7401,8 +7646,11 @@ function AgentKitRunFailureCard({
             ? t("agentChat.recovery.continueUnavailable")
             : null
         }
-        onRetry={() => void retryFailedTurn()}
+        onRetry={canRetryPrompt ? () => void retryFailedTurn() : undefined}
         onRetryWithoutAttachments={retryWithoutAttachments}
+        leaseAttachmentUnavailable={
+          leaseContinuation?.status === "attachment-unavailable"
+        }
         retryHasUnavailableAttachment={retryRequest.hasUnavailableAttachment}
         onRetryWithoutAttachment={
           canRetryWithoutAttachment
@@ -7492,22 +7740,13 @@ function retryRequestFrom(message: AgentMessage | undefined) {
     const value = metadata?.[key] ?? custom?.[key];
     return typeof value === "string" && value.trim() ? value : undefined;
   };
-  const fileParts = message?.parts.filter((part) => part.type === "file") ?? [];
-  const parsedRequestAttachments = parseRetryRequestAttachments(
-    custom?.agentNativeRetryRequestAttachments,
-  );
   const mode = metadataString("requestMode");
   const requestMode: "plan" | "act" | undefined =
     mode === "plan" || mode === "act" ? mode : undefined;
   return {
     text: message ? agentMessageText(message) : "",
     textWithContext: message ? rawAgentMessageText(message) : "",
-    fileParts,
-    requestAttachments: parsedRequestAttachments.attachments,
-    hasUnavailableAttachment:
-      custom?.agentNativeRetryAttachmentsUnavailable === true ||
-      fileParts.some((part) => !hasDurableFilePart(part)) ||
-      parsedRequestAttachments.unavailable,
+    ...retryAttachments(message),
     references: Array.isArray(metadata?.references)
       ? (metadata.references as Reference[])
       : [],
@@ -7629,64 +7868,11 @@ function retryAttachmentNames(
   ];
 }
 
-function parseRetryRequestAttachments(value: unknown): {
-  attachments: AgentRequestAttachment[];
-  unavailable: boolean;
-} {
-  if (value === undefined) return { attachments: [], unavailable: false };
-  if (!Array.isArray(value)) return { attachments: [], unavailable: true };
-  const attachments: AgentRequestAttachment[] = [];
-  let unavailable = false;
-  for (const candidate of value) {
-    const record = asRecord(candidate);
-    if (
-      record?.type !== "image" ||
-      typeof record.name !== "string" ||
-      !isDurableAttachmentUrl(record.url) ||
-      record.data !== undefined
-    ) {
-      unavailable = true;
-      continue;
-    }
-    attachments.push({
-      type: "image",
-      name: record.name,
-      ...(typeof record.contentType === "string"
-        ? { contentType: record.contentType }
-        : {}),
-      url: record.url,
-      ...(typeof record.referenceUrl === "string"
-        ? { referenceUrl: record.referenceUrl }
-        : {}),
-    });
-  }
-  return { attachments, unavailable };
-}
-
 /**
  * The custom-metadata flag the server sets on a prompt it refused before any
  * run started (`RUN_NOT_STARTED_METADATA_KEY` in core's shared module).
  */
 const RUN_NOT_STARTED_METADATA_KEY = "agentNativeRunNotStarted";
-
-function submittedRunIdOf(message: AgentMessage): string | undefined {
-  const custom = asRecord(asRecord(message.metadata)?.custom);
-  const id = custom?.submittedRunId ?? custom?.submittedTurnId;
-  return typeof id === "string" ? id : undefined;
-}
-
-/** The user message a run answers, when the server recorded which. */
-function userMessageForRun(
-  messages: readonly AgentMessage[],
-  runId: string,
-): AgentMessage | undefined {
-  return [...messages]
-    .reverse()
-    .find(
-      (message) =>
-        message.role === "user" && submittedRunIdOf(message) === runId,
-    );
-}
 
 /**
  * The prompt a turn refused before its run started left in the thread: marked
@@ -7847,6 +8033,7 @@ function AgentKitRefusedPromptSetup({ threadId }: { threadId: string }) {
         window.dispatchEvent(new Event("agent-engine:configured-changed"));
         resume();
       }}
+      retryRepeatable={surface.readinessUnavailable}
       onRetry={
         refused && !retryRequest.hasUnavailableAttachment ? resume : undefined
       }
@@ -7855,10 +8042,13 @@ function AgentKitRefusedPromptSetup({ threadId }: { threadId: string }) {
 }
 
 function composerShowsSetupCard(
-  surface: Pick<AgentKitSurfaceContextValue, "setupMissing" | "props">,
+  surface: Pick<
+    AgentKitSurfaceContextValue,
+    "setupMissing" | "setupStatusHint" | "props"
+  >,
 ): boolean {
   return (
-    surface.setupMissing &&
+    (surface.setupMissing || surface.setupStatusHint) &&
     (surface.props.showMissingApiKeySetup !== false ||
       surface.props.setupCardOwner === "host")
   );
@@ -8047,12 +8237,6 @@ function dispatchAgentKitCompatibilityEvent(
   }
 }
 
-function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : undefined;
-}
-
 const SUBMISSION_REFERENCE_TYPES: ReadonlySet<unknown> = new Set<
   Reference["type"]
 >(["file", "skill", "mention", "agent", "custom-agent"]);
@@ -8092,27 +8276,6 @@ function submissionReferences(values: readonly unknown[]): Reference[] {
       },
     ];
   });
-}
-
-function isInlineDataUrl(value: unknown): value is string {
-  return typeof value === "string" && /^data:/i.test(value.trim());
-}
-
-function isDurableAttachmentUrl(value: unknown): value is string {
-  return isPersistableAttachmentUrl(value);
-}
-
-function hasDurableFilePart(value: unknown): value is FilePart {
-  const filePart = asRecord(value);
-  return (
-    filePart?.type === "file" &&
-    typeof filePart.name === "string" &&
-    filePart.data === undefined &&
-    (isDurableAttachmentUrl(filePart.url) ||
-      (typeof filePart.fileId === "string" &&
-        filePart.fileId.trim().length > 0 &&
-        !isInlineDataUrl(filePart.fileId)))
-  );
 }
 
 function formatErrorDetails(details: unknown): string | undefined {
@@ -8244,6 +8407,7 @@ function queueSubmissionErrorMessage(
     t("agentChat.composer.uploadFailed"),
     t("agentChat.composer.uploadUnavailable"),
     t("agentChat.composer.uploadOffline"),
+    t("agentChat.composer.uploadBuilderReconnect"),
     t("onboarding.fileStorage.title"),
   ];
   return localizedUploadMessages.some(

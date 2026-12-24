@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw-select-branch",
+  "app": "excalidraw",
+  "title": "Select branch",
+  "description": "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
+  "summary": "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Right-click a single rectangle, diamond or ellipse and choose Select branch. Drag the selection normally. Follow bound arrows from start to end, stopping before locked shapes and joins with multiple parents. Groups move together. Click empty canvas to clear the selection."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "comparedWith": {
+    "affine": "notion",
+    "brave": "google-chrome",
+    "compositor": "photoshop",
+    "dbeaver": "datagrip",
+    "excalidraw": "tldraw",
+    "filmcraft": "premiere-pro",
+    "genoffice-docs": "word",
+    "gridcraft": "excel",
+    "kdenlive": "premiere-pro",
+    "libreoffice-writer": "word",
+    "material-maker": "substance-3d-designer",
+    "mermaid": "lucidchart",
+    "onlyoffice": "word",
+    "openslide": "pitch",
+    "photocraft": "photoshop",
+    "shotcut": "premiere-pro",
+    "univer": "google-sheets",
+    "code-server": "vs-code",
+    "wordcraft": "word",
+    "zed": "vs-code",
+    "zen": "arc",
+    "drawdb": "dbdiagram-io"
+  },
+  "fileHoldLifted": {
+    "google-sheets": ["gridcraft"],
+    "lucidchart": ["drawdb"],
+    "capcut": ["filmcraft", "kdenlive"],
+    "final-cut-pro": ["filmcraft", "kdenlive"],
+    "google-docs": [
+      "wordcraft",
+      "libreoffice-writer",
+      "onlyoffice",
+      "genoffice-docs"
+    ],
+    "onenote": ["affine"]
+  },
+  "fileTestInProgress": [
+    "musescore",
+    "zettlr",
+    "effectcraft",
+    "filmcraft",
+    "kdenlive",
+    "drawdb",
+    "materialcraft",
+    "texturecraft",
+    "wordcraft",
+    "libreoffice-writer",
+    "onlyoffice",
+    "genoffice-docs",
+    "appflowy",
+    "affine",
+    "memos"
+  ],
+  "noFileTest": {
+    "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
+    "notecraft": "We haven’t found a way to reopen an edited section in OneNote.",
+    "mailcraft": "We don’t have an Outlook test mailbox to check edited drafts.",
+    "freecad": "We can’t open the edited STEP files in SOLIDWORKS to check them."
+  },
+  "notRanked": [
+    {
+      "id": "open-webui",
+      "category": "data",
+      "why": "Open WebUI’s code is public, but its license restricts rebranding, so we don’t count it as open source."
+    },
+    {
+      "id": "warp",
+      "category": "editors",
+      "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
+    }
+  ],
+  "waitingForFiles": [
+    {
+      "id": "musescore",
+      "category": "creative",
+      "why": "MuseScore Studio: we couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio."
+    },
+    {
+      "id": "texturecraft",
+      "category": "creative",
+      "why": "TextureCraft: its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app."
+    }
+  ],
+  "speedGrades": [
+    "excel",
+    "vs-code",
+    "claude-code",
+    "google-chrome",
+    "arc",
+    "warp"
+  ]
+}

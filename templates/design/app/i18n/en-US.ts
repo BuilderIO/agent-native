@@ -1680,6 +1680,7 @@ export default {
       copyOf: "Copy of {{route}}",
       made: "Made",
       differs: "Differs from live",
+      leftOut: "Left out: no source location",
       frames_one: "{{count}} frame",
       frames_other: "{{count}} frames",
     },
@@ -2412,6 +2413,7 @@ export default {
     screens: "Frames",
     pages: "Pages",
     components: "Components",
+    noComponents: "No components",
     resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
     addScreen: "Add page",
@@ -3353,6 +3355,8 @@ export default {
     banner: {
       starting: "Starting your app…",
       buildFailed: "Couldn't build your app",
+      buildTimedOut:
+        "No answer from the app. It may still land; check the live frame before building again",
       retry: "Retry",
     },
     setup: {

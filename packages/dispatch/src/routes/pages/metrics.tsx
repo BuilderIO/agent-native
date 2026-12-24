@@ -48,6 +48,7 @@ import {
   TabsTrigger,
 } from "../../components/ui/tabs";
 import { UsageAlertsPanel } from "../../components/usage-alerts-panel";
+import { formatCredits, formatCreditsAxisTick } from "../../lib/credit-format";
 import { cn } from "../../lib/utils";
 
 export function meta() {
@@ -165,6 +166,7 @@ interface DispatchUsageMetrics {
     role: string | null;
     scope: "organization" | "solo";
     totalUsers: number;
+    canViewWorkspace?: boolean;
   };
   totals: {
     costCents: number;
@@ -215,15 +217,6 @@ function displayAmountFromCostCents(
   const creditsPerUsd = billing.creditsPerUsd ?? 20;
   const credits = (cents / 100) * margin * creditsPerUsd;
   return credits <= 0 ? 0 : Math.ceil(credits * 1000) / 1000;
-}
-
-function formatCredits(credits: number): string {
-  if (!Number.isFinite(credits) || credits === 0) return "0 credits";
-  const maximumFractionDigits = credits < 1 ? 3 : credits < 10 ? 2 : 1;
-  const value = credits.toLocaleString(undefined, {
-    maximumFractionDigits,
-  });
-  return `${value} ${credits === 1 ? "credit" : "credits"}`;
 }
 
 function formatSpend(cents: number, billing: UsageBillingMode): string {
@@ -528,6 +521,14 @@ function LoadingMetrics() {
   );
 }
 
+function isForbiddenError(error: unknown): boolean {
+  return (
+    !!error &&
+    typeof error === "object" &&
+    (error as { status?: unknown }).status === 403
+  );
+}
+
 function ScopeSelector({
   value,
   onChange,
@@ -692,10 +693,10 @@ function UsageTrend({
               axisLine={false}
               tickLine={false}
               tickMargin={8}
-              width={50}
+              width={billing.unit === "builder-credits" ? 76 : 50}
               tickFormatter={(value) =>
                 billing.unit === "builder-credits"
-                  ? formatCredits(Number(value))
+                  ? formatCreditsAxisTick(Number(value))
                   : formatSpend(Number(value), billing)
               }
             />
@@ -1355,7 +1356,7 @@ export default function MetricsRoute() {
               >
                 {t("allApps")}
               </Link>
-            ) : (
+            ) : metrics?.access.canViewWorkspace === false ? null : (
               <ScopeSelector
                 value={scope === "workspace" ? "workspace" : "me"}
                 onChange={setScope}
@@ -1377,9 +1378,14 @@ export default function MetricsRoute() {
             <IconAlertTriangle className="h-4 w-4" />
             <AlertTitle>{t("dispatch.pages.metricsUnavailable")}</AlertTitle>
             <AlertDescription>
-              {error instanceof Error
-                ? error.message
-                : t("dispatch.pages.unableToLoadUsage")}
+              {scope === "workspace" && isForbiddenError(error)
+                ? t("dispatch.pages.workspaceMetricsAdminOnly", {
+                    defaultValue:
+                      "Only workspace owners and admins can view workspace usage.",
+                  })
+                : error instanceof Error
+                  ? error.message
+                  : t("dispatch.pages.unableToLoadUsage")}
             </AlertDescription>
           </Alert>
         ) : null}

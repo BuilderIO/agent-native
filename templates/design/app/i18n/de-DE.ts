@@ -1778,6 +1778,7 @@ export default {
       copyOf: "Kopie von {{route}}",
       made: "Erstellt",
       differs: "Abweichungen von Live",
+      leftOut: "Nicht enthalten: kein Quellort",
       frames_one: "{{count}} Frame",
       frames_other: "{{count}} Frames",
     },
@@ -2539,6 +2540,7 @@ export default {
     screens: "Frames",
     pages: "Seiten",
     components: "Komponenten",
+    noComponents: "Keine Komponenten",
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",
@@ -3495,6 +3497,8 @@ export default {
     banner: {
       starting: "Deine App wird gestartet…",
       buildFailed: "Deine App konnte nicht erstellt werden",
+      buildTimedOut:
+        "Keine Antwort von der App. Die Änderungen könnten noch ankommen; prüfe den Live-Frame, bevor du erneut baust",
       retry: "Erneut versuchen",
     },
     setup: {

@@ -1,61 +1,68 @@
 ---
-title: "Mod CLI と Agent Skills"
-description: "Mod CLI はオープンソース アプリのローカル コピーを作成します。ターミナルやコーディング エージェントで Git ブランチ上に機能を追加します。"
+title: "Mod CLI"
+description: "an-mod コマンドはアプリのローカルコピーに Mod を適用します。ここでは Excalidraw に Paste table を追加し、その変更を取り消す方法を紹介します。"
 ---
 
-# Mod CLI と Agent Skills
+# Mod CLI {#mod-cli}
 
-Mod CLI はオープンソース アプリの個人用コピーを作成します。このクイックスタートでは、スプレッドシートのセルをキャンバスに貼り付けられるよう、Excalidraw に [Paste table](/apps/mods/excalidraw-paste-table/) を追加します。変更内容は別の Git ブランチに保存されます。
+Claude Code や Codex などのコーディング エージェントをお使いなら、このページを飛ばして[スキル](/docs/skills/)から始めてください。スキルがこのコマンドラインツールを代わりに実行します。
+
+スクリプトで使う場合や各手順を自分で実行する場合は、`an-mod` を直接使います。Agent-Native Desktop もアカウントも必要ありません。
 
 ## CLI をセットアップする {#setup}
 
-このバージョンの Excalidraw のインストールと起動には、Node.js 22.x の最新版（22.18 以降）と Yarn Classic 1.22.22 を使います。Git に名前とメールアドレスを設定してください。CLI 0.1.0 では Node 24 を求める警告が出る場合がありますが、このアプリには Node 22 以下が必要です。
-
-`npx an-mod` を実行するか、スコープ付きパッケージの `npx @agent-native/mods` を使います。
-
-## Paste table を試す {#paste-table}
-
-実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
-
-`an-mod` 0.1.0 では `find` で検索し、対象の作業コピーで `add` を実行します。この例では既定のインストール先を使用します。
+Node.js 22.18 以降、npm、Git が必要です。空のフォルダーでツールと Git のユーザー情報を確認します。
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
-npx an-mod add excalidraw-paste-table --plan
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
 ```
 
-プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
+Git がユーザーを識別できない場合は、[名前とメールアドレスを設定します](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)。お使いの環境での [Excalidraw の動作要件](/docs/mod-cli-install/#launch)も確認してください。
+
+## Mod を手順に沿って適用する {#paste-table}
+
+[Paste table](/apps/mods/excalidraw-paste-table/) はコピーしたセルを編集可能な表に変えます。まず [Excalidraw のソースコード](https://github.com/excalidraw/excalidraw)を確認してください。インストール時に依存関係がダウンロードされ、アプリを開くとスクリプトが実行されます。
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
 ```
 
-セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback` を実行します。
-
-## Agent Skills をセットアップする {#skills}
-
-プロジェクトのフォルダーで次のコマンドを実行して、4 つのスキルをインストールします。
+`(source)` と表示された `excalidraw-paste-table` を探します。適用前に、計画の `target`（既定値は `~/.agent-native/apps/excalidraw`）と `steps` にあるファイルを確認します。
 
 ```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
 ```
 
-`npx an-mod --help` に `skills install` が表示される場合は、次の短いコマンドも使えます。
+`mods` に `excalidraw-paste-table` があることを確認します。ターミナルは開いたままにします。ブラウザーが開かない場合は、ターミナルの **Local** に表示された URL を開きます。
+
+次の 2 行をコピーしてキャンバスに貼り付け、**Table** を選びます。**Lee** と書かれたセルをダブルクリックし、**Enter** を押して別の名前を入力します。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+**Ctrl+C** でアプリを停止してから、直前の変更を取り消します。
 
 ```bash
-npx an-mod skills install
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
 ```
 
-インストールするとスキルが利用可能になります。スラッシュコマンドに対応するエージェントでは、例を 1 つずつ実行してください。それ以外の場合はスキル名を指定して依頼します。ターミナルで完了した手順は省略してください。
+新しいコピーなら、これで `mods` は空になります。後から加えた変更を残すには、代わりに [Paste table だけを削除します](/docs/mod-cli-stack/#undo)。
 
-| チャットで試す例                                                   | エージェントの動作                                                                     |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 編集可能な Excalidraw のコピーを用意し、パスを表示します。                             |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table を検索し、ソースコードのパッチがあるか確認します。                         |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 別のブランチにパッチを適用し、差分を表示します。                                       |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 変更を `my-mod` としてまとめ、公開先を表示します。プッシュには明示的な許可が必要です。 |
+## うまくいかないときは {#if-something-goes-wrong}
 
-[CLI リファレンス](/docs/mod-cli-reference/)には、スクリプト向けのコマンド、フラグ、終了コードが記載されています。
+- `Already installed. Use open excalidraw or specify a different --dir.` `npx an-mod@latest list --apps` でパスを確認します。そのコピーを使う場合はインストールをスキップします。
+- `Cannot read properties of undefined (reading 'endsWith')` Node.js が古すぎます。22.18 以降をインストールしてください。
+- `Already installed: excalidraw-paste-table` 2 つの `add` コマンドは飛ばし、`status` と `open` に進みます。
+- `Nothing to roll back` `status --repo excalidraw` で対象のコピーとインストール済みの Mod を確認します。
+
+[CLI リファレンス](/docs/mod-cli-reference/)では、1 つのコマンドで済ませる方法、フラグ、終了コードを説明します。

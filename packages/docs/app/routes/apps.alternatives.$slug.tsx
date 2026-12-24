@@ -20,7 +20,9 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
-import { withDefaultSocialImage } from "../seo";
+import { socialCard } from "../lib/social-card.server";
+import { guideScores } from "../lib/store-report.server";
+import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
   params,
@@ -34,14 +36,29 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
-  return comparisonPage(locale, messages, guide);
+  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
+  return {
+    card: socialCard(guide?.path ?? alternativesPath),
+    ...comparisonPage(locale, messages, guide),
+    fieldwork: report?.fieldwork,
+    scores: report?.rows,
+    originalScores: report?.originalScores,
+  };
 }
 
-export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
+export const meta: MetaFunction<typeof loader> = ({
+  loaderData: page,
+  params,
+}) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
-  const { title, description, path, locale, items } = page;
-  const site = "https://www.agent-native.com";
-  const url = (path: string) => site + sitePathForLocale(path, locale);
+  const { title, searchDescription: description, path, locale, items } = page;
+  // The search title is the page's heading. Only the ending may differ.
+  const ending =
+    locale === "en-US" && params.slug === "photoshop"
+      ? "PhotoCraft vs. Compositor"
+      : "Agent-Native";
+  const documentTitle = title + " | " + ending;
+  const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
     [page.hub, alternativesPath],
@@ -68,37 +85,37 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
             page.path !== alternativesPath ? "SoftwareApplication" : "WebPage",
           name: item.name,
           url: url(item.path),
-          image: site + item.image,
+          image: SITE_URL + item.image,
           description: item.features?.join(". ") ?? item.description,
         },
       })),
     },
   ];
-  return withDefaultSocialImage(
-    [
-      { title: title + " | Agent-Native" },
-      { name: "description", content: description },
-      { property: "og:image", content: site + page.shot.src },
-      { property: "og:image:width", content: String(page.shot.width) },
-      { property: "og:image:height", content: String(page.shot.height) },
-      { property: "og:image:alt", content: page.imageAlt },
-      { name: "twitter:image", content: site + page.shot.src },
-      { name: "twitter:image:alt", content: page.imageAlt },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      {
-        tagName: "link",
-        rel: "alternate",
-        type: "text/markdown",
-        href: url(path).slice(0, -1) + ".md",
-      },
-      ...localeAlternates(path, DOCS_LOCALES),
-      {
-        "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
-      },
-    ],
-    site + page.shot.src,
-  );
+  return withDefaultSocialImage([
+    { title: documentTitle },
+    { name: "description", content: description },
+    { name: "robots", content: "max-image-preview:large" },
+    { property: "og:title", content: title },
+    { property: "og:type", content: params.slug ? "article" : "website" },
+    { property: "og:locale", content: locale.replace("-", "_") },
+    ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
+      property: "og:locale:alternate",
+      content: other.replace("-", "_"),
+    })),
+    ...storeSocialImageMeta(page.card, title),
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    {
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: url(path).slice(0, -1) + ".md",
+    },
+    ...localeAlternates(path, DOCS_LOCALES),
+    {
+      "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
+    },
+  ]);
 };
 
 export default function Alternatives() {

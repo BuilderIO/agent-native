@@ -97,6 +97,30 @@ describe("diffFrameAgainstCapture", () => {
     expect(diff(stamped)).toEqual([]);
   });
 
+  it("keeps an edit on an element with no source anchor, located by its nearest anchored ancestor", () => {
+    const { b: _b, ...withoutB } = baseline.elements;
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: withoutB },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    for (const change of changes) {
+      expect(change.anchor).toEqual(at(1));
+      expect(change.inherited).toBe(true);
+      expect(changeLanded(change, baseline.html, withoutB)).toBe(false);
+      expect(reapplyChange(baseline.html, change, withoutB)).toBeNull();
+    }
+  });
+
+  it("still lists an edit with no anchored ancestor, without an anchor", () => {
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: {} },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    expect(changes[0]?.anchor).toBeUndefined();
+  });
+
   it("lists a variant switch as one change and undoes it, and ignores an unchanged variant", () => {
     const withVariant = {
       ...baseline,
@@ -234,9 +258,9 @@ describe("copies", () => {
         (c) => c.scope,
       );
     expect(scopeOf(unique)).toEqual(["all-copies"]);
-    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual(
-      [],
-    );
+    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual([
+      "all-copies",
+    ]);
     expect(copiesOf(unique.elements, marked, "c2")).toBeNull();
     expect(copiesOf(cards.elements, marked, "missing")).toBeNull();
     expect(copiesOf(cards.elements, marked, "c2")).toEqual({
@@ -322,5 +346,17 @@ describe("filesOutsideSelection", () => {
       ),
     ).toEqual(["src/Other.tsx", "styles.css"]);
     expect(filesOutsideSelection(["src/Card.tsx"], "src/Card.tsx")).toEqual([]);
+  });
+});
+
+describe("style rule changes", () => {
+  it("lists a changed style rule", () => {
+    const withRule = (color: string) =>
+      `<html><head><style>.a { color: ${color}; }</style></head><body><p data-agent-native-node-id="a" class="a">x</p></body></html>`;
+    const changes = diffFrameAgainstCapture(
+      { id: "f", html: withRule("blue") },
+      { html: withRule("red"), elements: {} },
+    );
+    expect(changes.some((c) => c.rule && c.property === "color")).toBe(true);
   });
 });

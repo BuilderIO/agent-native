@@ -337,6 +337,30 @@ export async function getResolvedKeyAllowlist(
   return effectiveUrlAllowlist(ref.name, meta?.urlAllowlist);
 }
 
+/**
+ * What a key's address settings say about sending it to `url`. "refused"
+ * means a person chose addresses for this key and `url` isn't one of them.
+ * "unlisted" means `url` is outside the key's known provider and no choice
+ * rules it out, so the caller needs its own approval to send it there.
+ */
+export async function keyAddressPolicy(
+  ref: ResolvedKeyReference,
+  url: string,
+): Promise<"allowed" | "refused" | "unlisted"> {
+  const meta = await readAppSecretMeta({
+    key: ref.name,
+    scope: ref.scope,
+    scopeId: ref.scopeId,
+  });
+  const stored = meta?.urlAllowlist;
+  if (validateUrlAllowlist(url, effectiveUrlAllowlist(ref.name, stored))) {
+    return "allowed";
+  }
+  return stored?.length && !validateUrlAllowlist(url, stored)
+    ? "refused"
+    : "unlisted";
+}
+
 function getWorkspaceScopeId(userScopeId: string): string {
   const orgId = getRequestOrgId();
   if (orgId) return orgId;

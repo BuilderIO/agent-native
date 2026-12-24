@@ -6,7 +6,7 @@ search: "智能应用 富聊天 原生聊天 UI 完整应用 自动化 无头 BY
 
 # Agent 界面
 
-**界面（surface）**是用户（或其他系统）与你的应用交互的方式：聊天窗口、仪表板页面、后台作业、来自另一个 Agent 的 API 调用。Agent-Native 让你可以自由组合这些方式，而无需重建核心逻辑，因为每个界面都运行相同的底层动作（actions）。如果你是 Agent-Native 的新用户，请先阅读[核心概念](/docs/key-concepts)。
+**界面（surface）** 是用户（或其他系统）与你的应用交互的方式：聊天窗口、仪表板页面、后台作业、来自另一个 Agent 的 API 调用。Agent-Native 让你可以自由组合这些方式，而无需重建核心逻辑，因为每个界面都运行相同的底层动作（actions）。如果你是 Agent-Native 的新用户，请先阅读[核心概念](/docs/key-concepts)。
 
 ## 界面之间的关系
 
@@ -80,7 +80,7 @@ search: "智能应用 富聊天 原生聊天 UI 完整应用 自动化 无头 BY
 | ------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | **[富聊天](#rich-chat)**                    | 用户与 Agent 对话、查看工具调用并保留会话历史。                    | [Chat template](/docs/template-chat), `<AgentChatSurface>`            |
 | **[原生内联 UI](#native-inline-ui)**        | 动作结果应在聊天中以表格、图表、卡片或审批形式渲染。               | [Native Chat UI](/docs/native-chat-ui), `chatUI.renderer`             |
-| **[生成式内联 UI](#generated-inline-ui)**   | Agent 应在聊天中动态创建临时或可复用的控件。                       | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
+| **[生成式内联 UI](#generated-inline-ui)**   | 需要智能体在聊天中即时创建临时控件时。                             | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
 | **[完整应用](#full-application)**           | 用户需要持久化界面、共享数据、导航和协作功能。                     | Templates, actions, SQL state, context awareness                      |
 | **[嵌入式边栏](#embedded-sidecar)**         | 你已有一个 SaaS 应用，想在其旁边添加一个能感知页面上下文的 Agent。 | `createAgentNativeEmbeddedPlugin()`, `AgentNativeEmbedded`            |
 | **[自动化优先](#headless)**                 | 作业、脚本或其他 Agent 直接调用工作，无需浏览器 UI。               | `agent-native create --headless`, `defineAction`, HTTP, CLI, MCP, A2A |
@@ -262,9 +262,9 @@ createAgentChatPlugin({
 
 当 Agent 需要创建一个尚不存在于预构建控件中的控件时——自定义表单、基于当前上下文构建的选择器、一次性计算器——请使用此功能。与原生控件不同，生成式 UI 由 Agent 在运行时从 Alpine.js 和 Tailwind 组合而成，在 iframe 沙箱中运行，并可将选中的值发回聊天会话。
 
-生成式 UI 可以是临时的（渲染一次后丢弃），也可以保存为对用户持久化的可复用扩展。
+生成的 UI 只在当前聊天中临时使用。如果还会用到同一个控件，请把它加到应用代码中。
 
-完整 API、沙箱约束和扩展持久化模型，请参见 [Generative UI](/docs/generative-ui)。
+完整 API 和沙盒限制请参阅[生成式 UI](/docs/generative-ui)。
 
 ## 完整应用 {#full-application}
 
@@ -294,9 +294,9 @@ Agent 的变更通过实时同步更新 UI，UI 的变更同时更新 Agent 的�
 
 表格、图表、卡片、审批和带类型的结果以第一方 React 组件的形式内联渲染在聊天中。
 
-### 生成式 UI 与扩展
+### 生成式 UI {#generative-ui}
 
-Agent 可以动态创建内联控件，并在工作流需要持久化时保存可复用的迷你应用。
+智能体可以在聊天中即时创建临时控件。
 
 </Cards>
 
@@ -600,7 +600,7 @@ export function SupportAgentChat() {
 
 ### [生成式 UI（Generative UI）](/docs/generative-ui)
 
-在聊天中内联生成临时或持久化的沙箱 UI。
+在聊天中内联生成临时沙盒 UI。
 
 ### [自动化优先应用（Automation-First Apps）](/docs/pure-agent-apps)
 

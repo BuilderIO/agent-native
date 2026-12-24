@@ -6,6 +6,8 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { APP_RUN_MAX_WAIT_MS } from "../server/lib/app-runs.js";
+import { readStatusByKey } from "../server/lib/build-frame-changes.js";
+import { BUILD_STATUSES } from "../shared/build-status.js";
 import { itemAt } from "../shared/item-at.js";
 import { changeKey, type PendingChange } from "../shared/pending-changes.js";
 
@@ -16,7 +18,7 @@ const rowSchema = z.object({
   frameId: z.string(),
   file: z.string(),
   property: z.string(),
-  status: z.enum(["unconfirmed", "sent", "landed", "missed", "error"]),
+  status: z.enum(BUILD_STATUSES),
 });
 
 export default defineAction({
@@ -79,31 +81,7 @@ export default defineAction({
         .limit(1),
       0,
     );
-    const history = await db
-      .select({
-        change: schema.designFusionEdits.change,
-        status: schema.designFusionEdits.status,
-      })
-      .from(schema.designFusionEdits)
-      .where(
-        and(
-          eq(schema.designFusionEdits.designId, designId),
-          isNotNull(schema.designFusionEdits.change),
-          frameId === undefined
-            ? undefined
-            : eq(schema.designFusionEdits.frameId, frameId),
-        ),
-      )
-      .orderBy(desc(schema.designFusionEdits.sentAt))
-      .limit(MAX_ROWS * 5);
-    // Newest row per change wins, so an edit sent by an earlier Build keeps its status.
-    const statusByKey: Record<string, z.infer<typeof rowSchema>["status"]> = {};
-    for (const row of history.reverse()) {
-      const change = JSON.parse(row.change ?? "null") as PendingChange | null;
-      const status = rowSchema.shape.status.safeParse(row.status);
-      if (change && status.success)
-        statusByKey[changeKey(change)] = status.data;
-    }
+    const statusByKey = await readStatusByKey(designId, frameId);
     if (!latest?.batchId)
       return { batch: null, statusByKey, running: running !== undefined };
 
@@ -146,7 +124,7 @@ export default defineAction({
                 {
                   key: changeKey(change),
                   frameId: row.frameId,
-                  file: change.anchor.file,
+                  file: change.anchor?.file ?? "",
                   property: change.property,
                   status: status.data,
                 },

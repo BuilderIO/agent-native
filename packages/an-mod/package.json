@@ -1,7 +1,7 @@
 {
   "name": "an-mod",
-  "version": "0.1.1",
-  "description": "Short command for @agent-native/mods",
+  "version": "0.2.4",
+  "description": "Find and apply source mods on a separate Git branch",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,7 +20,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@agent-native/mods": "workspace:*"
+    "@agent-native/mod": "workspace:*"
   },
   "engines": {
     "node": ">=22.18.0"

@@ -3,7 +3,44 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-24
+
+### Improved
+
+- The chat Revert confirmation now lists which frames will change, come back or be removed, and who last edited each.
+
+## 2026-12-23
+
+### Improved
+
+- Style changes you type in the inspector show up sooner on running-app screens.
+
+### Fixed
+
+- Text typed on the board is saved when you press Escape right away, even while the canvas is still loading.
+
+## 2026-12-22
+
+### Improved
+
+- Text-only attachments now reach design generation and template flows without triggering generic generation instructions.
+
+### Fixed
+
+- Reopen Agent chat after collapsing the sidebar and see the correct keyboard shortcut in the chat menu.
+
+## 2026-12-21
+
+### Fixed
+
+- Large PNG and PDF exports fit the image size limit even when dimensions round up.
+
 ## 2026-12-18
+
+### Improved
+
+- Agent edits now leave elements you changed alone.
+- Design no longer shows its own chat page when opened inside the Desktop app; prompts go to the Desktop chat.
 
 ### Fixed
 
@@ -17,6 +54,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Clicking a bound color token opens its picker.
 - Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
 - Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
 
@@ -56,11 +94,24 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Refreshing a captured frame now offers keep my edits, replace with the new capture, or capture as a new frame, and edits that can't be carried over are reported to the agent.
 - Replacing a captured frame now asks before removing your edits.
 
+### Fixed
+
+- New designs now apply layout fixes to the saved screen, so refinements are more reliable.
+- Opening a missing design no longer shows a misleading save-permission error.
+- Show another set now requests more design directions
+- Design shows teammate-owned organization designs by default
+
 ## 2026-12-13
 
 ### Fixed
 
 - Opening a design shared with everyone in another organization you belong to now switches you to that organization so you can edit it.
+
+## 2026-12-12
+
+### Fixed
+
+- Fixed screen titles for routes with accented letters, such as "über-uns" showing as "üBer Uns"
 
 ## 2026-12-11
 
@@ -95,10 +146,13 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- AI readiness notices link directly to Model settings when a status check is unavailable.
 - The editor chat greets you with a pick-up prompt when your design already has screens
 
 ### Fixed
 
+- Improve the readability of verification instructions and email addresses on hosted sign-in screens.
+- The Continue with Google button now shows a loading spinner on the sign-in page instead of going blank.
 - The toolbar's Frame button now shows the shape you picked, so you can see which tool is active.
 - Adding auto layout no longer turns a layer's spare room into padding, so the alignment buttons move it. Text you drag out now grows with its font size, and the padding field shows both values (for example 0, 122) when the sides differ.
 
@@ -106,8 +160,16 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Reusable components can be found and selected from the File panel
 - Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
 - The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
+
+### Fixed
+
+- Apply on the visual edits hint now shows progress, disables Discard while it sends, and closes once the agent finishes, so the same prompt can't be submitted twice.
+- Fixed editor files returning to Home when their route fails to load.
+- Raster exports now render assets from imported stylesheets.
+- Design canvases reflect completed agent edits sooner
 
 ### Changed
 
@@ -124,6 +186,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Design generations use raster models when a brief calls for imagery
+- Design uses raster imagery for photographic subjects instead of editable SVG generation
 - Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
 - The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.
@@ -177,6 +241,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Attaching a text file with no typed prompt now has the agent read the file and either follow it or ask what to do, instead of generating a design from a generic request.
+- When AI setup is already showing, an unreadable connection check keeps its Connect card visible with the existing “Couldn't confirm AI is ready.” message and Retry.
 - Constraints on rotated layers and inside rotated frames keep the layer's size and pin the distances you see, and Hug, direction and alignment edits handle hidden layers, percentage sizes and reversed rows correctly.
 
 ## 2026-12-02
@@ -590,6 +656,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Fix a crash when selecting layers on the canvas
 - Unavailable collaborator photos now show initials instead of broken images
 
 ## 2026-11-12
@@ -2150,51 +2217,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Removed
 
 - Removed the always-visible design system picker above the design editor chat.
-
-## 2026-09-09
-
-### Improved
-
-- Collaborator avatars in the design editor use a slimmer border.
-
-## 2026-09-04
-
-### Improved
-
-- The designs list now fills every row instead of leaving a single card stranded on the last one, and the card actions menu is readable in light mode.
-- The design system picker stays in the editor chat after a template fills the design, so later prompts can still target a specific system.
-
-### Fixed
-
-- Text drawn straight onto the canvas now takes a colour you can read against it, instead of always being white.
-- Design editor links now keep agent tools available.
-- Choosing "No design system" now clears the design's system instead of snapping back to your default.
-- Drawing the first shape on the board no longer flips the canvas to a different colour, and the Canvas swatch shows the colour it is painted with instead of "NONE".
-
-## 2026-09-02
-
-### Fixed
-
-- Fill and Stroke in the inspector now paint a pen path, line, polygon, or star itself rather than tinting its selection bounding box.
-- A closed pen path now takes the same fill and no stroke a drawn rectangle takes, instead of a black outline you had to hide.
-- Edit with AI now opens a focused editing prompt for selected elements in multi-screen view and reliably returns generated options without misclassifying an active request as superseded.
-- A greeting or question as the first message in a new design no longer ends with a false "couldn't confirm that a Design artifact was saved" reply.
-
-## 2026-09-01
-
-### Fixed
-
-- Frame labels now move smoothly into place after canvas zoom changes.
-- The Share button stays inside the editor's right panel. At the panel's default width the action row was wider than the panel, so Share was clipped at the window edge; Add to Context now collapses to an icon with a tooltip when the panel is narrow, and the whole row fits.
-
-## 2026-08-28
-
-### Added
-
-- Screens can carry a configurable 8px layout grid: set its size in the inspector and elements drawn, dragged, or resized inside the screen snap to it. Ctrl+G (Ctrl+Shift+4 on Windows) shows or hides the grid; holding Cmd while dragging bypasses it, and the agent reads the grid when creating layouts.
-
-### Fixed
-
-- X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
 
 For the full list of updates, see the [changelog folder](./changelog/).

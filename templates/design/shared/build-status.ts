@@ -1,10 +1,18 @@
 import type { LivePatchState } from "./live-patch.js";
 import { changeKey, type PendingChange } from "./pending-changes.js";
 
+export const BUILD_STATUSES = [
+  "unconfirmed",
+  "sent",
+  "landed",
+  "missed",
+  "error",
+] as const;
+
 export type BuildRow = {
   key: string;
   frameId: string;
-  status: "unconfirmed" | "sent" | "landed" | "missed" | "error";
+  status: (typeof BUILD_STATUSES)[number];
 };
 
 export const BUILD_FRAME_CHANGES_KEY = ["build-frame-changes"] as const;
@@ -22,6 +30,24 @@ export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
     ALREADY_BUILT_STATUSES.includes(status) ||
     (running && status === "unconfirmed")
   );
+}
+
+// Only read once a build has ended: while running, unconfirmed rows are still in flight.
+export function hasTimedOutBuild(rows: readonly BuildRow[]) {
+  return rows.some((row) => row.status === "unconfirmed");
+}
+
+// The app holds a slot's newest build, so a value sent before a later build of that slot is pending again.
+export function newestStatusByKey<S>(
+  oldestFirst: readonly { change: PendingChange; status: S }[],
+): Map<string, S> {
+  const bySlot = new Map<string, [string, S]>();
+  for (const { change, status } of oldestFirst)
+    bySlot.set(`${change.frameId}|${change.nodeId}|${change.property}`, [
+      changeKey(change),
+      status,
+    ]);
+  return new Map(bySlot.values());
 }
 
 export function buildStatusView(rows: readonly BuildRow[], running: boolean) {

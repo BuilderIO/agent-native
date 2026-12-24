@@ -41,31 +41,23 @@ const DIAGRAM_ARROW_ENTITY_TEXT: Record<string, string> = {
   "&#8635;": "↻",
 };
 
-const WHITESPACE = /\s+/g;
-const HAS_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+const URL_IGNORED_CHARACTERS = /[\s\u0000-\u0020\u007f-\u009f]+/g;
+const RELATIVE_URL_BASE = "https://relative.invalid/";
 const SAFE_DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp);/i;
 
 function isSafeUrl(value: string): boolean {
-  const v = (value || "").replace(WHITESPACE, "");
-  if (
-    v === "" ||
-    v.startsWith("#") ||
-    v.startsWith("/") ||
-    v.startsWith("./") ||
-    v.startsWith("../")
-  ) {
-    return true;
-  }
-  if (!HAS_SCHEME.test(v)) return true;
-  try {
-    const a = document.createElement("a");
-    a.href = v;
-    const proto = a.protocol.toLowerCase();
-    if (proto === "data:") return SAFE_DATA_IMAGE.test(a.href);
-    return SAFE_SCHEMES.has(proto);
-  } catch {
-    return false;
-  }
+  const compact = (value || "").replace(URL_IGNORED_CHARACTERS, "");
+  if (!URL.canParse(compact, RELATIVE_URL_BASE)) return false;
+  const url = new URL(compact, RELATIVE_URL_BASE);
+  if (url.protocol === "data:") return SAFE_DATA_IMAGE.test(url.href);
+  return SAFE_SCHEMES.has(url.protocol);
+}
+
+function animatesLinkTarget(el: Element): boolean {
+  return Array.from(el.attributes).some(
+    (attr) =>
+      attr.name.toLowerCase() === "attributename" && /href/i.test(attr.value),
+  );
 }
 
 const DANGEROUS_STYLE =
@@ -80,7 +72,7 @@ function decodeCssSafetyEscapes(value: string): string {
     const hex = String(escaped).match(/^[0-9a-fA-F]{1,6}/)?.[0];
     if (hex) {
       const point = Number.parseInt(hex, 16);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     }
     return String(escaped)[0] ?? "";
   });
@@ -215,10 +207,9 @@ export function sanitizeWireframeHtml(
   if (typeof DOMParser === "undefined" || typeof document === "undefined") {
     return fallbackStrip(html, { stripWireframeThemeClasses });
   }
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll(BLOCKED_TAGS).forEach((el) => el.remove());
-  sanitizeElementAttributes(doc.body, { stripWireframeThemeClasses });
-  return doc.body.innerHTML;
+  return sanitizeFragment(html, (root) =>
+    sanitizeTree(root, BLOCKED_TAGS, { stripWireframeThemeClasses }),
+  );
 }
 
 export function sanitizeDiagramHtml(html: string | undefined): string {
@@ -233,11 +224,13 @@ export function sanitizeDiagramHtml(html: string | undefined): string {
         ),
     );
   }
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll(DIAGRAM_BLOCKED_TAGS).forEach((el) => el.remove());
-  sanitizeElementAttributes(doc.body, { stripRuntimeDirectives: true });
-  normalizeDiagramArrows(doc.body);
-  return doc.body.innerHTML;
+  return sanitizeFragment(html, (root) => {
+    const changed = sanitizeTree(root, DIAGRAM_BLOCKED_TAGS, {
+      stripRuntimeDirectives: true,
+    });
+    normalizeDiagramArrows(root);
+    return changed;
+  });
 }
 
 export function sanitizeWireframeCss(css: string | undefined): string {
@@ -338,35 +331,39 @@ function splitSelectorList(selectors: string): string[] {
   return parts;
 }
 
-function sanitizeElementAttributes(
+function sanitizeTree(
   root: ParentNode,
+  blockedTags: string,
   options?: SanitizeElementOptions,
-) {
+): boolean {
+  let changed = false;
+  root.querySelectorAll(blockedTags).forEach((el) => {
+    el.remove();
+    changed = true;
+  });
   root.querySelectorAll<HTMLElement>("*").forEach((el) => {
+    if (animatesLinkTarget(el)) {
+      el.remove();
+      changed = true;
+      return;
+    }
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
-      if (name.startsWith("on")) {
-        el.removeAttribute(attr.name);
-        continue;
-      }
+      const isRuntimeDirective =
+        name.startsWith("@") ||
+        name.startsWith("x-on:") ||
+        name.startsWith(":on") ||
+        name.startsWith("x-bind:on") ||
+        name === ":style" ||
+        name === "x-bind:style";
       if (
-        options?.stripRuntimeDirectives &&
-        (name.startsWith("@") ||
-          name.startsWith("x-on:") ||
-          name.startsWith(":on") ||
-          name.startsWith("x-bind:on") ||
-          name === ":style" ||
-          name === "x-bind:style")
+        name.startsWith("on") ||
+        (options?.stripRuntimeDirectives && isRuntimeDirective) ||
+        (URL_ATTRS.has(name) && !isSafeUrl(attr.value)) ||
+        (name === "style" && DANGEROUS_STYLE.test(attr.value))
       ) {
         el.removeAttribute(attr.name);
-        continue;
-      }
-      if (URL_ATTRS.has(name) && !isSafeUrl(attr.value)) {
-        el.removeAttribute(attr.name);
-        continue;
-      }
-      if (name === "style" && DANGEROUS_STYLE.test(attr.value)) {
-        el.removeAttribute(attr.name);
+        changed = true;
         continue;
       }
       if (name === "class" && options?.stripWireframeThemeClasses) {
@@ -379,7 +376,29 @@ function sanitizeElementAttributes(
       }
     }
     if (el instanceof HTMLTemplateElement) {
-      sanitizeElementAttributes(el.content, options);
+      if (sanitizeTree(el.content, blockedTags, options)) changed = true;
     }
   });
+  return changed;
+}
+
+const MAX_SANITIZE_PASSES = 5;
+
+// Serializing a tree and parsing it again can produce a different tree, so the
+// returned string is one whose own parse needed no change. The inert <div>
+// parses it exactly as the block's innerHTML will.
+function sanitizeFragment(
+  html: string,
+  sanitize: (root: HTMLElement) => boolean,
+): string {
+  const inert = new DOMParser().parseFromString("<!doctype html>", "text/html");
+  let out = html;
+  for (let pass = 0; pass <= MAX_SANITIZE_PASSES; pass += 1) {
+    const root = inert.createElement("div");
+    root.innerHTML = out;
+    const changed = sanitize(root);
+    if (pass > 0 && !changed) return out;
+    out = root.innerHTML;
+  }
+  return "";
 }

@@ -3,7 +3,8 @@ import os from "node:os";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { loadConfigFromFile } from "vite";
+import { assert, afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
   ARTICLES_BASE,
@@ -14,14 +15,30 @@ import {
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
+import {
+  type SocialCard,
+  socialCardPaths,
+  socialCards,
+} from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
-import { storeApps } from "./components/store-site/store-content";
+import { reviewFor } from "./components/store-site/guides";
+import { pictureCredit } from "./components/store-site/guides/picture-credits";
+import { alternatives } from "./components/store-site/store-alternatives-data";
+import {
+  appDescriptions,
+  appHighlights,
+} from "./components/store-site/store-app-descriptions";
+import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
+import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
+import { guideScore } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -35,6 +52,34 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const AGENT_WEB_GENERATION_TIMEOUT_MS = 60_000;
 
+// Vitest transforms ?raw in its own module graph. Vite must load the sitemap before those transforms exist.
+it(
+  "loads the production Vite config with the sitemap plugin",
+  async () => {
+    const loaded = await loadConfigFromFile(
+      { command: "build", mode: "production" },
+      path.join(rootDir, "vite.config.ts"),
+    );
+    expect(loaded?.config.plugins).toContainEqual(
+      expect.objectContaining({ name: sitemapPlugin().name }),
+    );
+  },
+  AGENT_WEB_GENERATION_TIMEOUT_MS,
+);
+
+function servesCard(
+  publicDir: string,
+  card: SocialCard,
+  image: string | undefined,
+) {
+  if (!image) return false;
+  if (!card.pictures && !card.kept)
+    return new URL(image).searchParams.get("title") === card.title;
+  if (!/\.jpg\?v=[a-f0-9]{16}$/.test(image)) return false;
+  const file = path.join(publicDir, image.replace(/\?.*$/, ""));
+  return fs.readFileSync(file).readUInt16BE(0) === 0xffd8;
+}
+
 describe("docs agent web generation", () => {
   let pages: ReturnType<typeof buildAgentWebPages>;
 
@@ -42,10 +87,204 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("covers each indexed Store detail, guide, benchmark and framework page with a social card", () => {
+    const publicDir = path.join(rootDir, "public");
+    const cards = new Map(
+      Array.from(socialCards(publicDir), (card) => [card.path, card]),
+    );
+    const pictures = Array.from(
+      cards.values(),
+      (card) => card.pictures ?? [],
+    ).flat();
+    expect(pictures.filter((src) => /denali-|zion-/i.test(src))).toEqual([]);
+    const manifestFile = path.join(rootDir, ".generated/social-cards.json");
+    const manifest = fs.existsSync(manifestFile)
+      ? new Map(
+          Object.entries<string>(
+            JSON.parse(fs.readFileSync(manifestFile, "utf8")),
+          ),
+        )
+      : undefined;
+    const missing: string[] = [];
+    const wrong: string[] = [];
+    for (const page of socialCardPaths(pages)) {
+      const card = cards.get(page);
+      if (!card) throw new Error("Missing card for " + page);
+      for (const src of card.pictures ?? []) {
+        if (!fs.existsSync(path.join(publicDir, src.replace(/\?.*$/, ""))))
+          missing.push(page + " " + src);
+      }
+      // The manifest exists only after a build.
+      if (manifest && !servesCard(publicDir, card, manifest.get(page)))
+        wrong.push(page);
+    }
+    expect(missing).toEqual([]);
+    expect(wrong).toEqual([]);
+  });
+
+  // oracle-change: Each comparison has one canonical page for the article and its benchmark results.
+  it("publishes one guide per comparison and links every score from the benchmark index", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.has("/framework/")).toBe(true);
+    const index = byPath.get("/oss-benchmarks/")?.markdown;
+    expect(
+      pages
+        .filter((p) => p.path.startsWith("/oss-benchmarks/"))
+        .map((p) => p.path)
+        .sort(),
+    ).toEqual(["/oss-benchmarks/", "/oss-benchmarks/methodology/"]);
+    for (const { path } of alternatives) {
+      expect(index).toContain("](" + path + ")");
+      const markdown = byPath.get(path)?.markdown;
+      // oracle-change: The section is named after the table it mirrors.
+      expect(markdown).toContain("## Grades");
+      expect(markdown).toContain("](" + SITE_URL + "/oss-benchmarks/)");
+      expect(markdown).toContain(
+        "](" + SITE_URL + "/oss-benchmarks/methodology/)",
+      );
+    }
+    for (const row of benchmarkRows()) {
+      const { id, slug, app, performance } = row;
+      const path = "/apps/alternatives/" + slug + "/";
+      const review = "/apps/reviews/" + id + "/";
+      // oracle-change: An app links to its review when the review compares it with the same original. The rest link to that original’s guide.
+      const reviewed = reviewFor(id)?.original === slug;
+      expect(reviewed && !byPath.has(review)).toBe(false);
+      const destination = reviewed ? review : path + "#score-" + id;
+      // oracle-change: Apps without a place yet are listed by name.
+      const { ranked, testing } = rankApps([guideScore(row)]);
+      const placed = ranked.length + testing.length > 0;
+      expect(index?.includes("(" + destination + ")")).toBe(placed);
+      expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
+        true,
+      );
+      const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
+      const own = byPath.get(review)?.markdown?.split("### " + app)[1];
+      const scores = (page ?? own)?.split("### ")[0];
+      assert.isDefined(scores);
+      // oracle-change: A line is left out while no product on the page has that grade.
+      expect(/- Overall · [A-D] · /.test(scores)).toBe(
+        // oracle-change: A letter needs every grade that counts, and an unfinished score says “so far”.
+        guideScore(row).complete,
+      );
+      const { score, complete } = guideScore(row);
+      expect(/- Overall · [\d.]+\/100 so far\. /.test(scores)).toBe(
+        score !== null && !complete,
+      );
+      expect(/- Performance · [A-D] · /.test(scores)).toBe(
+        performance !== null,
+      );
+    }
+    // A grade nobody has yet has no field. An app on hold lists only the grades it has.
+    const rows = index
+      ?.split("\n")
+      .filter((line) => / compared with /.test(line));
+    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
+    expect(rows).toHaveLength(67);
+    // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
+    const { ranked } = rankApps(benchmarkRows().map(guideScore));
+    const timed = ranked.filter(({ performance }) => performance !== null);
+    expect(timed).not.toHaveLength(0);
+    expect(
+      rows?.filter((line) => line.includes("; Performance · ")),
+    ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
+    const held = rows?.filter((line) =>
+      line.includes("Waiting for a file grade"),
+    );
+    // oracle-change: Memos is on hold until its file check is finished.
+    expect(held).toHaveLength(15);
+    expect(held?.join()).not.toMatch(
+      /; (Performance|User feedback|Compatibility) · /,
+    );
+    // oracle-change: A single full month no longer earns a Development grade.
+    expect(index).toContain("Development · New");
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 12 of 12 months)",
+    );
+    // oracle-change: Both photo editors have a template count without a letter. Every page with it says what the files are.
+    const filesNote =
+      "Based on 19 free Photoshop templates from two design sites";
+    const counts = { PhotoCraft: 16, Compositor: 10 };
+    for (const page of [
+      index,
+      byPath.get("/apps/alternatives/photoshop/")?.markdown,
+    ])
+      for (const [app, count] of Object.entries(counts))
+        expect(page).toMatch(
+          new RegExp(app + "[^:\\n]*: " + count + " of 19 templates"),
+        );
+    for (const editor of ["photocraft", "compositor"]) {
+      const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
+      expect(review).toContain(filesNote);
+      // oracle-change: No photo editor has a speed grade, so neither review shows a time.
+      expect(review).not.toContain("Open a 340 MB PSD");
+      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
+      expect(review).toContain(
+        editor === "photocraft"
+          ? "- Overall · 72.2/100 so far"
+          : "- Overall · 38.9/100 so far",
+      );
+    }
+    const pilot = "/apps/alternatives/conductor/";
+    // oracle-change: The checked Conductor guide has no OpenCode section.
+    expect(index).toContain("](" + pilot + ")");
+    expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
+    expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
+  });
+
+  it("compares the timed apps on a page that also lists apps we never timed", () => {
+    const excel = pages.find(
+      ({ path }) => path === "/apps/alternatives/excel/",
+    )?.markdown;
+    for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
+      expect(excel).toContain("- Sort by three columns · " + app + " · ");
+    expect(excel).not.toContain("can’t be compared across apps");
+    expect(excel).toContain(
+      "No timing available for GenOffice Sheets, Univer Sheets.",
+    );
+  });
+
+  it("connects the benchmark index to the Photoshop study and its data", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(
+      "/apps/alternatives/photoshop/",
+    );
+    const study = byPath.get("/apps/alternatives/photoshop/")?.markdown;
+    const methods = "/oss-benchmarks/methodology/";
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
+    expect(study).toContain(methods);
+    expect(study).not.toMatch(/5\.59 seconds|1\.42 seconds/);
+    // oracle-change: The study now reports passes in both Mac apps instead of web version matches.
+    expect(study).toContain("17 looked right in PhotoCraft’s Mac app");
+    expect(study).toContain("Compositor 2.1.1 managed nine");
+    expect(byPath.get(methods)?.markdown).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(byPath.get(methods)?.markdown).toContain(
+      "/apps/alternatives/photoshop/",
+    );
+    // oracle-change: The Mac study is the source for both editors' PSD results.
+    expect(study).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(study).not.toContain("/store-preview/samples/psd/results.csv");
+    expect(study).not.toContain("/psd-import/handoff/README.md");
+  });
   it(
-    "includes docs markdown mirrors with getting-started at /docs",
+    "includes docs markdown mirrors for the start page and every section",
     () => {
-      const gettingStarted = pages.find((page) => page.path === "/docs/");
+      // oracle-change: /docs/ is the start page; Getting Started has its own address.
+      const byPath = new Map(pages.map((page) => [page.path, page]));
+      expect(byPath.get("/docs/")).toMatchObject({
+        title: "Agent-Native docs",
+        markdownPath: "/docs/index.md",
+      });
+      for (const slug of ["desktop", "mods", "skills", "mod-cli"]) {
+        expect(byPath.get(`/docs/${slug}/`)?.markdownPath).toBe(
+          `/docs/${slug}.md`,
+        );
+      }
+      const gettingStarted = byPath.get("/docs/getting-started/");
 
       expect(gettingStarted).toMatchObject({
         title: "Getting Started",
@@ -63,7 +302,15 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      for (const [id, guide] of Object.entries(guides)) {
+      // oracle-change: The pending SVG-Edit comparison must stay out of every public mirror.
+      const { "svgedit-merge-shades": pending, ...published } = guides;
+      expect(pending.workflow).toBeTruthy();
+      expect(
+        byPath.has(
+          sitePathForLocale("/apps/mods/svgedit-merge-shades/", locale),
+        ),
+      ).toBe(false);
+      for (const [id, guide] of Object.entries(published)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
@@ -73,11 +320,32 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        expect(sources).toEqual(discussion ? [discussion] : []);
+        // oracle-change: Pictures with photographs by others name their source.
+        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        expect(page?.markdown).toContain(credit?.maker ?? "");
+        expect(sources).toEqual([
+          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
+          ...(discussion ? [discussion] : []),
+        ]);
         expect(page?.markdown).toContain(
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
+      const extras = Object.entries(published).map(([id, guide]) => ({
+        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+        intro: "intro" in guide ? guide.intro : undefined,
+        // oracle-change: the requirements appear together with the command.
+        requires:
+          "requires" in guide && isReleased(id) ? guide.requires : undefined,
+      }));
+      const introduced = extras.filter(({ intro }) => intro);
+      const demanding = extras.filter(({ requires }) => requires);
+      expect(introduced).not.toHaveLength(0);
+      expect(demanding).not.toHaveLength(0);
+      for (const { path, intro } of introduced)
+        expect(byPath.get(path)?.markdown).toContain(intro);
+      for (const { path, requires } of demanding)
+        expect(byPath.get(path)?.markdown).toContain(requires);
     }
   });
 
@@ -109,7 +377,11 @@ describe("docs agent web generation", () => {
       const hub = pages.find((page) => page.path === "/apps/mods/");
       for (const mod of mods) {
         expect(hub?.markdown).toContain(modSummary(mod.id));
-        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+        // oracle-change: Hosts without a listing appear by name only.
+        const host = unlistedHosts.find((app) => app.id === mod.app);
+        expect(hub?.markdown).toContain(
+          host ? "## " + host.name + "\n" : "/apps/store/" + mod.app + "/",
+        );
       }
       for (const app of storeApps) {
         const detail = pages.find(
@@ -117,13 +389,28 @@ describe("docs agent web generation", () => {
         );
         const listing = listingCopy(app.id);
         if (!listing) throw new Error("Missing listing for " + app.id);
-        expect(detail?.markdown).toContain(listing.overview);
-        for (const feature of listing.features)
+        // oracle-change: Markdown mirrors each app’s full description and curated feature list.
+        for (const paragraph of appDescriptions[app.id] ?? [listing.overview])
+          expect(detail?.markdown).toContain(paragraph);
+        for (const feature of appHighlights[app.id] ??
+          listing.features.slice(0, 3))
           expect(detail?.markdown).toContain(feature);
       }
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      for (const app of storeApps.filter((entry) =>
+        entry.name.endsWith("Craft"),
+      )) {
+        const detail = pages.find(
+          (page) => page.path === "/apps/store/" + app.id + "/",
+        );
+        const product = listingCopy(app.id)?.alternative;
+        expect(product).toBeTruthy();
+        const tagline = "Open source " + product + " alternative";
+        expect(detail?.title).toContain(tagline);
+        expect(detail?.markdown).toContain(tagline);
+      }
       const figcraft = pages.find(
         (page) => page.path === "/apps/store/figcraft/",
       );
@@ -340,6 +627,17 @@ describe("docs agent web generation", () => {
     "prerenders every published canonical site content sitemap page",
     () => {
       const prerenderPaths = new Set(buildPrerenderPaths());
+      for (const { path } of alternatives)
+        expect(prerenderPaths.has(path)).toBe(true);
+      expect(
+        [...prerenderPaths].filter((path) =>
+          path.startsWith("/oss-benchmarks/"),
+        ),
+      ).toHaveLength(2);
+      for (const page of pages.filter((p) =>
+        p.path.startsWith("/oss-benchmarks/"),
+      ))
+        expect(prerenderPaths.has(page.path)).toBe(true);
       const siteContentPages = buildSiteContentPages(
         loadSiteContentFromDisk(rootDir),
       );
@@ -420,8 +718,10 @@ describe("docs agent web generation", () => {
       expect(read("apps/store/univer.md")).toContain(
         "](/apps/mods/univer-unpivot-columns/)",
       );
+      // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        // oracle-change: The guide uses its full 2027 comparison title in the index.
+        "[Best free Photoshop alternatives in 2027](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",
@@ -645,7 +945,9 @@ describe("docs agent web generation", () => {
     const bare: string[] = [];
     for (const page of withLinks) {
       const prose = page.markdown!.replace(/```[\s\S]*?(?:```|$)/g, "");
-      for (const [, href] of prose.matchAll(/\]\((\/[a-zA-Z][^)\s]*)\)/g)) {
+      for (const [, href] of prose.matchAll(
+        /\]\((\/[a-zA-Z][^)\s?]*)[^)\s]*\)/g,
+      )) {
         if (!href.includes("/docs/")) continue;
         const path = href.split("#")[0]!;
         if (path.endsWith(".md")) continue;

@@ -2019,6 +2019,8 @@ interface VisualEditorProps {
    */
   replacesStoredBody?: boolean;
   collabSynced?: boolean;
+  /** The body is this browser's saved copy; the server hasn't answered yet. */
+  collabFromLocalCopy?: boolean;
   awareness?: Awareness | null;
   user?: { name: string; color: string; email?: string; avatarUrl?: string };
   editable?: boolean;
@@ -4079,6 +4081,7 @@ export function VisualEditor({
   bodyIsLiveCopy = false,
   replacesStoredBody = false,
   collabSynced = true,
+  collabFromLocalCopy = false,
   awareness,
   user,
   editable = true,
@@ -5395,10 +5398,12 @@ export function VisualEditor({
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
   const savesBlockIds = editable && !suggesting;
+  // The saved copy can lack IDs the server's copy has, and stamping those
+  // again is a save the page didn't need.
   useBlockIdentityStamps({
     editor,
     documentId,
-    enabled: blockLinks && (savesBlockIds || !ydoc),
+    enabled: blockLinks && !collabFromLocalCopy && (savesBlockIds || !ydoc),
     kinds: savesBlockIds ? undefined : COMMENT_TABLE_ID_BLOCK_TYPES,
   });
   usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);

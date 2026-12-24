@@ -1,0 +1,116 @@
+import type { AppGuide } from "../types";
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const clips: AppGuide = {
+  id: "clips",
+  name: "Agent-Native Clips",
+  path: "/apps/reviews/clips/",
+  title: "Agent-Native Clips review 2027: Can it replace Loom?",
+  description:
+    "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom.",
+  edition:
+    "Reviewed December 2026 · Beta · Based on documentation and public code",
+  choice: "A free, open-source screen recorder with share links",
+  reason:
+    "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
+  verdict: {
+    intro:
+      "Agent-Native Clips records your screen and gives you a link to send. **You can trim a recording for free.** You’ll need to connect storage for your videos. We make Clips. This review of the beta is based on its documentation and public code.",
+    good: [
+      "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
+      "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
+    ],
+    bad: [
+      "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private.",
+    ],
+  },
+  window: {
+    src: "/store-preview/mods/clips-copy-chapters.webp",
+    width: 1184,
+    height: 740,
+    alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
+  },
+  slides: [
+    {
+      src: "/store-preview/mods/clips-loop-selection.webp",
+      alt: "The Loop selection mod in Agent-Native Clips showing a highlighted line of a transcript and a Stop looping button",
+      caption:
+        "The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick.",
+    },
+  ],
+  headline: "Does Agent-Native Clips feel like Loom?",
+  body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
+  result:
+    "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
+  snag: "We couldn’t find a Clips phone app to install. Its release notes describe recording camera videos in an Agent-Native phone app. If you need to record your phone’s screen, stay with Loom.",
+  comparison: "Features",
+  tradeoff:
+    "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features. Loom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
+  compatibility: {
+    heading: "Can I move my Loom videos to Agent-Native Clips?",
+    body: "**Check whether you have a copy or just a player.** We haven’t tried an import. Paste a public Loom video address into Clips. If Loom offers a downloadable MP4, Clips copies it into your storage. Otherwise Clips plays it from Loom, and you can’t edit it in Clips. Keep the original in Loom in that case. Clips can also import a public transcript.",
+    evidence: {
+      label: "Importing from Loom",
+      href: "https://www.agent-native.com/docs/template-clips-features#create-a-clip",
+    },
+  },
+  takeaway:
+    "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
+  feedback:
+    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
+  method: [
+    [
+      "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.",
+    ],
+  ],
+  original: "loom",
+  notes: {
+    length:
+      "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer. We found no 25-video limit with connected storage. We didn’t try a long recording.",
+    record:
+      "Clips can show your webcam picture over the screen you’re recording.",
+    comments:
+      "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
+    viewers: "Clips counts views by AI apps separately from views by people.",
+    linux:
+      "Loom offers a Chrome extension but no Linux desktop app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
+  },
+  studies: {},
+  questions: [
+    [
+      "Is Agent-Native Clips free?",
+      "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or storage of your own. Transcripts and summaries can use AI credits.",
+      "Setting up storage in Clips",
+      "https://www.agent-native.com/docs/template-clips-developers",
+    ],
+    [
+      "Is Agent-Native Clips finished?",
+      "**Not yet. It’s in beta**, so expect some rough edges. Record something short first and check the result before you rely on it.",
+      "Clips’ status in its public code",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/shared/app-status.ts",
+    ],
+    [
+      "Does Agent-Native Clips work on Windows and Linux?",
+      "**Yes, Clips has desktop apps for both.** The Linux app can record your microphone but can’t capture the computer’s own sound.",
+      "What the Linux app can’t do yet",
+      "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/desktop/README.md",
+    ],
+    [
+      "Can people watch without an account?",
+      "**Yes.** New recordings are public by default unless an admin changes the setting. Check the Share panel before sending. You can add a password or limit access to your team.",
+      "Sharing in Clips",
+      "https://www.agent-native.com/docs/template-clips-features#share",
+    ],
+    [
+      "Is there a limit on how long I can record?",
+      "**We haven’t tried a long recording.** Clips can record for more than five minutes. Check your storage plan’s limits and try a full-length download before you rely on it.",
+      "Setting up storage in Clips",
+      "https://www.agent-native.com/docs/template-clips-developers",
+    ],
+    [
+      "Can I change how Agent-Native Clips works?",
+      "**Yes.** For example, the Copy chapters mod puts chapter times and names on your clipboard.",
+      "Copy chapters for Clips",
+      "https://www.agent-native.com/apps/?tab=mods&mod=clips-copy-chapters",
+    ],
+  ],
+};

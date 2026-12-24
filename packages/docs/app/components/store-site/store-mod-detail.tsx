@@ -1,20 +1,29 @@
-import { useT } from "@agent-native/core/client/i18n";
-import { type ReactNode, useId, useState } from "react";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
-import { TabItem } from "../website-redesign/ds/tab-item";
+import { copyText } from "../website-redesign/ds/clipboard";
 import { apps } from "./store-content";
 import {
   modDetail,
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
+import {
+  exerciseSample,
+  modExample,
+  stepsSample,
+  type ModExample,
+} from "./store-mod-examples";
+import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
-import { modIcon, type Mod } from "./store-mods-data";
+import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
+import { ClipCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
-import { StoreScreenshot } from "./store-tiles";
+import { AppIcon, StoreScreenshot } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 export function ModCloseUp({
   detail,
@@ -26,24 +35,6 @@ export function ModCloseUp({
   src?: string;
 }) {
   const { focus } = detail;
-  if ("closeUps" in focus) {
-    return (
-      <span
-        className="block overflow-hidden rounded-xl ring-1 ring-[var(--b-border-subtle)]"
-        aria-hidden="true"
-      >
-        <img
-          src={before ? focus.closeUps.before : focus.closeUps.after}
-          width={focus.width}
-          height={focus.height}
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
-      </span>
-    );
-  }
   const [x, y] = before && focus.before ? focus.before : focus.after;
   return (
     <span
@@ -69,20 +60,64 @@ export function ModCloseUp({
   );
 }
 
+const hostStyle =
+  "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
+
 export function StoreModDetail({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
+  const { locale } = useLocale();
+  const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
-  const app = apps.find((entry) => entry.id === mod.app);
+  const app = hostApp(mod.app);
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const listed = apps.some((entry) => entry.id === app.id);
+  const host = (
+    <>
+      <AppIcon app={app} size={18} />
+      {app.name}
+    </>
+  );
+  const video = modVideo(mod);
+
+  const intro =
+    "id" in detail &&
+    (detail.intro
+      ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
+      : example?.intro);
+  const secondary = "id" in detail ? detail.secondary : undefined;
+  const singleFrame = "id" in detail && !detail.before && !secondary;
+  const frames =
+    "id" in detail && secondary
+      ? ([
+          {
+            src: detail.screenshot,
+            alt: t(`store.modGuides.${detail.id}.alt`, {
+              defaultValue: detail.alt,
+            }),
+          },
+          {
+            src: secondary.screenshot,
+            alt: t(`store.modGuides.${detail.id}.detailAlt`, {
+              defaultValue: secondary.alt,
+            }),
+          },
+        ] as const)
+      : undefined;
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
+      <header
+        className={
+          "flex flex-wrap justify-between gap-5 " +
+          (installCommand(mod) ? "items-start" : "items-center")
+        }
+      >
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
@@ -97,50 +132,106 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}
             </h1>
-            <Link
-              className="text-sm hover:underline"
-              to={path(`/apps/store/${app.id}`)}
-            >
-              {detail.alternative
-                ? t("store.modDetail.alternative", {
-                    app: app.name,
-                    product: detail.alternative,
-                  })
-                : app.name}
-            </Link>
+            {listed ? (
+              <Link
+                className={hostStyle + " underline-offset-4 hover:underline"}
+                to={path(`/apps/store/${app.id}`)}
+              >
+                {host}
+              </Link>
+            ) : (
+              <span className={hostStyle}>{host}</span>
+            )}
           </div>
         </div>
-        <StoreActions type="mod" id={mod.id} />
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
+          <StoreActions type="mod" id={mod.id} />
+          {"openApp" in mod && (
+            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+              {t("store.modDetail.selectMod", { app: app.name, name })}
+            </p>
+          )}
+        </div>
       </header>
+      {intro && (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
+      )}
+      {video && !singleFrame && !video.alone && (
+        <div className="mx-auto w-full max-w-4xl rounded-xl">
+          <StoreVideo
+            clip={video}
+            poster={modImage(mod) ?? detail.screenshot}
+            alt={name}
+          />
+        </div>
+      )}
       {"id" in detail ? (
-        <figure className="m-0 grid min-w-0 items-center gap-5 lg:grid-cols-[2fr_3fr] lg:gap-10">
-          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <ComparisonTabs key={mod.id} name={name} enabled={!!detail.before}>
+        <>
+          {video?.alone && (
+            <div className="mx-auto w-full max-w-4xl rounded-xl">
+              <StoreVideo
+                hero
+                clip={video}
+                poster={video.alone.poster}
+                alt={locale === "en-US" ? video.alone.alt : name}
+              />
+              <ClipCredit src={video.src} className="mt-2" />
+            </div>
+          )}
+          {detail.id !== "svgedit-merge-shades" && !video?.alone && (
+            <ModGallery
+              key={mod.id}
+              name={name}
+              compare={!!detail.before}
+              thumbnails={frames}
+            >
               {(before) => {
-                const frame = before && detail.before ? detail.before : detail;
+                if (video && singleFrame)
+                  return (
+                    <div className="rounded-xl">
+                      <StoreVideo
+                        hero
+                        clip={video}
+                        poster={detail.screenshot}
+                        alt={t(`store.modGuides.${detail.id}.alt`, {
+                          defaultValue: detail.alt,
+                        })}
+                      />
+                      <ClipCredit src={detail.screenshot} className="mt-2" />
+                    </div>
+                  );
+                const frame = before
+                  ? (detail.before ?? secondary ?? detail)
+                  : detail;
                 return (
-                  <a
-                    href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
-                  >
-                    <StoreScreenshot
-                      hero
-                      src={frame.screenshot}
-                      width={frame.width}
-                      height={frame.height}
-                      alt={t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )}
-                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                    />
-                  </a>
+                  <>
+                    <a
+                      href={frame.screenshot}
+                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                    >
+                      <StoreScreenshot
+                        hero
+                        src={frame.screenshot}
+                        width={frame.width}
+                        height={frame.height}
+                        alt={
+                          frames?.[before ? 1 : 0].alt ??
+                          t(
+                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                            { defaultValue: frame.alt },
+                          )
+                        }
+                        className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                      />
+                    </a>
+                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                  </>
                 );
               }}
-            </ComparisonTabs>
-          </div>
-          <figcaption className="flex min-w-0 max-w-prose flex-col items-start gap-4 lg:col-start-1 lg:row-start-1">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+            </ModGallery>
+          )}
+          <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
+            <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
               {t(`store.modGuides.${detail.id}.task`, {
                 defaultValue: detail.task,
               })}
@@ -150,6 +241,10 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 defaultValue: detail.workflow,
               })}
             </p>
+            {sample && <CodeSample>{sample}</CodeSample>}
+            {sample && example && (
+              <CopySample key={mod.id} sample={sample} code />
+            )}
             {mod.app === "univer" && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.univerLimit")}
@@ -182,67 +277,170 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 {sibling.name} · {copy.name(sister.id)}
               </Link>
             )}
-          </figcaption>
-        </figure>
+          </section>
+        </>
       ) : (
         <>
-          <p className="m-0 max-w-prose text-xl">{copy.summary(mod.id)}</p>
-          <ModComparison
-            key={mod.id}
-            detail={detail}
-            name={name}
-            appName={app.name}
-          />
+          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
+            {copy.summary(mod.id)}
+          </h2>
+          <ModComparison key={mod.id} detail={detail} name={name} app={app} />
         </>
       )}
-      <p className="m-0 max-w-prose text-sm text-[var(--b-text-secondary)]">
-        {t("store.modDetail.customize")}
-      </p>
+      {example && <WorkedExample key={mod.id} value={example} />}
     </article>
   );
 }
 
-function ComparisonTabs({
+function CodeSample({ children }: { children: ReactNode }) {
+  return (
+    <pre
+      dir="ltr"
+      className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm"
+    >
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+/** Its labels are English, so only pages with an English exercise show it. */
+function CopySample({ sample, code }: { sample: string; code: boolean }) {
+  const [copied, setCopied] = useState<boolean>();
+  return (
+    <>
+      <button
+        type="button"
+        className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
+        onClick={() => {
+          void copyText(sample).then(setCopied);
+        }}
+      >
+        {code ? "Copy code" : "Copy sample data"}
+      </button>
+      <span role="status" className="w-full empty:hidden text-sm">
+        {copied === undefined
+          ? null
+          : copied
+            ? "Copied"
+            : "Select the example and copy it manually."}
+      </span>
+    </>
+  );
+}
+
+function WorkedExample({ value }: { value: ModExample }) {
+  const sample = exerciseSample(value);
+  const rows = value.language
+    ? undefined
+    : sample?.split("\n").map((row) => row.split("\t"));
+  return (
+    <section className="mt-2 flex min-w-0 flex-col gap-3 border-t border-solid border-[var(--b-border-subtle)] pt-6">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+          {value.heading}
+        </h2>
+        {sample && <CopySample sample={sample} code={!!value.language} />}
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
+        {sample && value.language && <CodeSample>{sample}</CodeSample>}
+        {rows && (
+          <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
+            <table
+              className="w-full text-start text-sm"
+              aria-label={value.heading}
+            >
+              <thead className="bg-[var(--b-bg-raised)]">
+                <tr>
+                  {rows[0]?.map((cell) => (
+                    <th key={cell} className="px-3 py-2 text-start font-medium">
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.slice(1).map((row) => (
+                  <tr
+                    key={row.join("\t")}
+                    className="border-t border-solid border-[var(--b-border-subtle)]"
+                  >
+                    {row.map((cell, i) => (
+                      <td key={rows[0]?.[i]} className="px-3 py-2">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="m-0 max-w-3xl text-base leading-relaxed">
+          {value.example}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function ModGallery({
   name,
-  enabled = true,
+  compare = true,
+  thumbnails,
   children,
 }: {
   name: string;
-  enabled?: boolean;
-  children: (before: boolean) => ReactNode;
+  compare?: boolean;
+  thumbnails?:
+    | readonly [{ src: string; alt: string }, { src: string; alt: string }]
+    | undefined;
+  children: (alternate: boolean) => ReactNode;
 }) {
   const t = useT();
-  const panel = useId();
-  const [before, showBefore] = useState(false);
-  if (!enabled) return children(false);
+  const [selected, setSelected] = useState(0);
+  if (thumbnails)
+    return (
+      <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-5">
+        {children(selected === 1)}
+        <div
+          className="flex justify-center gap-3"
+          role="group"
+          aria-label={name}
+        >
+          {thumbnails.map(({ src, alt }, index) => (
+            <button
+              key={src}
+              type="button"
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+              className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-subtle)] p-0.5 opacity-70 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline aria-pressed:outline-offset-2"
+            >
+              <img
+                src={src}
+                alt={alt}
+                width={80}
+                height={50}
+                className="block rounded-md"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  if (!compare)
+    return <div className="mx-auto w-full max-w-4xl">{children(false)}</div>;
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div role="tablist" aria-label={name} className="flex self-start">
-        <TabItem
-          id={panel + "-before"}
-          controls={panel}
-          active={before}
-          onClick={() => showBefore(true)}
-        >
-          {t("store.modDetail.before")}
-        </TabItem>
-        <TabItem
-          id={panel + "-after"}
-          controls={panel}
-          active={!before}
-          onClick={() => showBefore(false)}
-        >
-          {t("store.modDetail.after")}
-        </TabItem>
-      </div>
-      <div
-        id={panel}
-        role="tabpanel"
-        className="grid"
-        aria-labelledby={panel + (before ? "-before" : "-after")}
-      >
-        {children(before)}
-      </div>
+    <div className="grid min-w-0 gap-5 md:grid-cols-2">
+      {(["before", "after"] as const).map((step) => (
+        <figure key={step} className="m-0 grid min-w-0 content-start gap-2">
+          <figcaption className="text-sm font-medium">
+            {t(`store.modDetail.${step}`)}
+          </figcaption>
+          {children(step === "before")}
+        </figure>
+      ))}
     </div>
   );
 }
@@ -250,59 +448,47 @@ function ComparisonTabs({
 function ModComparison({
   detail,
   name,
-  appName,
+  app,
 }: {
   detail: ModComparisonDetail;
   name: string;
-  appName: string;
+  app: HostApp;
 }) {
   const t = useT();
   return (
-    <figure className="m-0 flex flex-col gap-3">
-      <ComparisonTabs name={name}>
+    <>
+      <ModGallery name={name}>
         {(before) => {
           const description = t(
             `store.modImages.${detail.key}.${before ? "before" : "after"}`,
           );
           const step = before ? "before" : "screenshot";
-          const shots = detail.otherTheme
-            ? [
-                { src: detail[step], theme: detail.theme },
-                {
-                  src: detail.otherTheme[step],
-                  theme: detail.theme === "light" ? "dark" : "light",
-                },
-              ]
-            : [{ src: detail[step], theme: undefined }];
+          const src = detail[step];
 
-          return shots.map(({ src, theme }) => (
-            <a
-              key={theme ?? "default"}
-              href={src}
-              className={`col-start-1 row-start-1 grid min-w-0 cursor-zoom-in items-center gap-4 rounded-xl md:grid-cols-[2fr_3fr] ${theme ? "theme-img-" + theme : ""}`}
-            >
-              <ModCloseUp detail={detail} src={src} before={before} />
+          return (
+            <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
               <StoreScreenshot
-                hero={theme !== "dark"}
+                hero
                 src={src}
                 width={detail.width}
                 height={detail.height}
-                alt={`${appName} · ${description}`}
+                alt={`${app.name} · ${description}`}
                 className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
               />
+              <span
+                className="mx-auto mt-3 block w-full"
+                style={{ maxWidth: detail.focus.width }}
+              >
+                <ModCloseUp detail={detail} src={src} before={before} />
+              </span>
             </a>
-          ));
+          );
         }}
-      </ComparisonTabs>
-      <figcaption className="max-w-prose text-base leading-relaxed">
+      </ModGallery>
+      <div className="max-w-3xl text-base leading-relaxed">
         {t(`store.modDetail.${detail.key}`, {
           defaultValue: detail.workflow,
         })}
-        {detail.key === "hyperframes" && (
-          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
-            {t("store.modDetail.narrationExample")}
-          </span>
-        )}
         {detail.discussion && (
           <a
             href={detail.discussion.url}
@@ -311,7 +497,7 @@ function ModComparison({
             {t(`store.modDetail.${detail.discussion.key}`)}
           </a>
         )}
-      </figcaption>
-    </figure>
+      </div>
+    </>
   );
 }

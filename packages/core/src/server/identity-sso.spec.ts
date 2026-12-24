@@ -16,6 +16,7 @@ const googleAuthRequiredMock = vi.fn(async () => false);
 const adapterUsers: Array<{
   id: string;
   email: string;
+  name?: string;
   emailVerified?: boolean;
   twoFactorEnabled?: boolean;
   accounts: Array<{ providerId: string; accountId: string }>;
@@ -45,6 +46,7 @@ const findUserByEmailMock = vi.fn(async (email: string) => {
         user: {
           id: user.id,
           email: user.email,
+          name: user.name,
           emailVerified: user.emailVerified === true,
           twoFactorEnabled: user.twoFactorEnabled ?? false,
         },
@@ -1021,6 +1023,60 @@ describe("additive JIT linking", () => {
       providerId: "agent-native",
       accountId: "alice@example.test",
     });
+  });
+
+  async function signInWithAuthorityName(name: string, code: string) {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({ assertion: await signAssertion({ name }) }),
+            { status: 200 },
+          ),
+      ),
+    );
+    const { loginEvent, state } = await startLogin();
+    return handleIdentitySso(
+      event(
+        `/_agent-native/identity/callback?code=${code.repeat(43)}&state=${state}`,
+        { cookies: { ...loginEvent.cookies } },
+      ),
+      "/callback",
+    );
+  }
+
+  it("replaces an email-derived placeholder name with the authority's display name", async () => {
+    adapterUsers.push({
+      id: "existing-1",
+      email: "alice@example.test",
+      name: "alice",
+      accounts: [],
+    });
+
+    const response = await signInWithAuthorityName("Alice Buster", "p");
+
+    expect(response.status).toBe(302);
+    expect(updateUserMock).toHaveBeenCalledWith("existing-1", {
+      name: "Alice Buster",
+    });
+  });
+
+  it("keeps a name the person chose over the authority's display name", async () => {
+    adapterUsers.push({
+      id: "existing-1",
+      email: "alice@example.test",
+      name: "Ali",
+      accounts: [],
+    });
+
+    const response = await signInWithAuthorityName("Alice Buster", "q");
+
+    expect(response.status).toBe(302);
+    expect(updateUserMock).not.toHaveBeenCalledWith(
+      "existing-1",
+      expect.objectContaining({ name: expect.anything() }),
+    );
   });
 
   it("records the authority's Google-proved verification on a new user", async () => {

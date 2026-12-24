@@ -991,6 +991,22 @@ export function updateVisualEditHandoffPublication(
   return current;
 }
 
+export function confirmedVisualEditHandoffServerRevision(
+  designId: string,
+  publication: VisualEditHandoffPublicationState | null,
+  confirmed: {
+    designId: string;
+    publicationRevision: number;
+    serverRevision: number;
+  } | null,
+): number | null {
+  return publication?.designId === designId &&
+    confirmed?.designId === designId &&
+    confirmed.publicationRevision === publication.publicationRevision
+    ? confirmed.serverRevision
+    : null;
+}
+
 export function updateReloadedVisualEditHandoff(
   current: VisualEditHandoffPublicationState | null,
   event: Exclude<VisualEditHandoffPublicationEvent, { status: "queued" }>,

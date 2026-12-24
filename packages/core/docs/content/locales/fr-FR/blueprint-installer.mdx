@@ -8,7 +8,7 @@ description: "agent-native add imprime une recette d'intégration Markdown organ
 > **À qui s'adresse-t-il :** auteurs d'hôtes et intégrateurs ajoutant un fournisseur, un canal,
 > backend sandbox, ou action vers un dépôt en transmettant une recette à leur agent de codage.
 
-`agent-native add` n'est **pas** un échafaudage stupide qui écrit des fichiers pour vous. Il émet un _plan d'intégration_ Markdown organisé sur la sortie standard. Vous transférez ce plan vers votre propre agent de codage (code Claude, Codex,…), qui applique les modifications au dépôt en direct avec un contexte complet.
+`agent-native add` n'est **pas** un échafaudage stupide qui écrit des fichiers pour vous. Il émet un _plan d'intégration_ Markdown organisé sur la sortie standard. Vous transférez ce plan vers votre propre agent de codage (Claude Code, Codex,…), qui applique les modifications au dépôt en direct avec un contexte complet.
 
 Cela correspond au style maison agent-applique-changes, système de fichiers d'abord : le framework fournit la recette (les fichiers canoniques à toucher, les règles à respecter, l'étape de vérification) et l'agent de codage effectue l'édition.
 
@@ -105,7 +105,7 @@ Les fichiers Blueprint `.md` sont livrés dans le package publié via l'entrée 
 
 Écrivez chaque plan sous la forme d'un jeu d'instructions pour un agent de codage sans autre contexte. Un bon plan doit :
 
-1. **Un objectif sur une ligne** et un cadrage "Vous êtes un agent de codage dans une application native d'agent, appliquez-les en tant que modifications réelles de la source".
+1. **Un objectif sur une ligne** et un cadrage "Vous êtes un agent de codage dans une application Agent-Native, appliquez-les en tant que modifications réelles de la source".
 2. **Lire en premier** — les fichiers exacts qui _sont_ le contrat.
 3. **Fichiers à toucher** – chemins concrets et effet de chaque modification.
 4. **Règles du framework à respecter** – actions en premier, pas de secrets codés en dur, portée des données propriétaires, ajout d'un ensemble de modifications pour la source du package publiable.

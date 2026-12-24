@@ -1773,6 +1773,7 @@ export default {
       copyOf: "Copia de {{route}}",
       made: "Creada",
       differs: "Diferencias con la versión en vivo",
+      leftOut: "Omitido: sin ubicación de origen",
       frames_one: "{{count}} marco",
       frames_many: "{{count}} marcos",
       frames_other: "{{count}} marcos",
@@ -2528,6 +2529,7 @@ export default {
     screens: "Marcos",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "No hay componentes",
     resizeScreens: "Cambiar el tamaño de la sección de páginas",
     thumbnail: "Miniatura",
     addScreen: "Añadir página",
@@ -3486,6 +3488,8 @@ export default {
     banner: {
       starting: "Iniciando tu app…",
       buildFailed: "No se pudo crear tu app",
+      buildTimedOut:
+        "No hubo respuesta de la app. Puede que aún se apliquen los cambios; revisa el marco en vivo antes de volver a crear",
       retry: "Reintentar",
     },
     setup: {

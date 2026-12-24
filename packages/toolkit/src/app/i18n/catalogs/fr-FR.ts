@@ -955,6 +955,14 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "Régénérer la réponse",
   "message.restoreFailed": "Échec de la restauration ({{status}}).",
   "message.restoreQuestion": "Restaurer jusqu’ici ?",
+  "message.revertChanged": "Seront modifiés",
+  "message.revertAdded": "Seront rétablis",
+  "message.revertRemoved": "Seront supprimés",
+  "message.revertBoard": "Le canevas sera modifié",
+  "message.revertSettings": "Les paramètres du design seront modifiés",
+  "message.revertByAgent": "Modifié par l’agent",
+  "message.revertByUser": "Modifié à la main",
+  "message.revertPreviewFailed": "Impossible de lister les changements.",
   "message.revertQuestion":
     "Revenir à ce point ? Les modifications ultérieures seront perdues.",
   "message.restoreRequestFailed": "Échec de la demande de restauration.",
@@ -984,6 +992,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Configuration de Builder.io",
   "recovery.copyDebug": "Copier les informations de débogage",
   "recovery.copyFailed": "Échec de la copie",
+  "recovery.leaseLost":
+    "L’exécution de l’agent s’est arrêtée car le serveur ne pouvait plus la suivre. Des résultats non enregistrés peuvent manquer.",
+  "recovery.leaseAttachmentUnavailable":
+    "Un fichier du message d’origine est indisponible. Joignez-le à un nouveau message pour continuer.",
   "recovery.continueUnavailable":
     "Cette exécution ne peut plus être poursuivie. Envoyez un message pour continuer.",
   "errorMessages.invalidAttachmentNamed":
@@ -1363,6 +1375,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Votre session a expiré. Reconnectez-vous, puis renvoyez votre message.",
   "composer.unsupportedFileType":
     "Ce type de fichier n'est pas pris en charge.",
+  "composer.uploadBuilderReconnect":
+    "Votre connexion à Builder.io doit être rétablie. Reconnectez Builder dans les paramètres, puis réessayez.",
   "composer.uploadUnavailable":
     "L’envoi de fichiers est indisponible pour le moment. Réessayez dans un instant.",
   "composer.uploadOffline":
@@ -1525,6 +1539,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Je me suis arrêté avant de répéter une action d’écriture, car une tentative précédente a peut-être déjà enregistré des modifications sans que je puisse confirmer le résultat. Vérifiez ce qui a été enregistré avant de réessayer.",
   "errorMessages.runUnverified":
     "Cette conversation a perdu la trace de l’agent, qui est peut-être encore en cours. Rechargez pour voir sa progression.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Impossible de lire vos connexions enregistrées. Reconnectez la connexion si le problème persiste.",
   "errorMessages.runSignedOut":
     "Vous êtes déconnecté, cette conversation ne peut donc pas suivre l’agent. Reconnectez-vous, puis rechargez.",
   "errorMessages.malformedRequestAttachment":
@@ -1532,7 +1548,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "Le fournisseur du modèle n’a pas pu lire cette pièce jointe. Pour les images, utilisez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent. S’il s’agit d’une URL, vérifiez qu’elle est accessible publiquement et qu’elle n’a pas expiré, puis joignez-la à nouveau.",
   "errorMessages.noProviderConnected":
-    "Aucun fournisseur LLM n’est connecté. Ouvrez Paramètres > Agent > Fournisseurs IA, puis connectez Builder.io ou ajoutez une clé de fournisseur.",
+    "Aucun fournisseur LLM n’est connecté. Ouvrez Paramètres > Agent > Modèle, puis connectez Builder.io ou ajoutez une clé de fournisseur.",
   "errorMessages.openBuilderSpaceSettings":
     "Ouvrir les paramètres de l’espace Builder",
   "errorMessages.providerAuthentication":

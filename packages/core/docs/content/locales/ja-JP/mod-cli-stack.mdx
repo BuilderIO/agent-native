@@ -1,83 +1,100 @@
 ---
-title: "mod を探してスタックする"
-description: "an-mod-search スキルと an-mod-add スキルは、ソース パッチを確認し、1 つのレビュー ブランチ上で組み合わせるのに役立ちます。チェックアウトを切り替えずに競合を解決し、変更を取り消せます。"
+title: "Mod を探してスタックする"
+description: "CLI では、1 つのブランチで複数の Mod を組み合わせ、競合を解決したり、変更を取り消したりできます。"
 ---
 
-# mod を探してスタックする
+# Mod を探してスタックする {#find-and-stack-mods}
 
-`an-mod-search` スキルは、どの Store エントリにソース パッチが含まれているかを確認します。`an-mod-add` スキルはその後、変更を計画し、適用して結果のレビューを支援します。
+スタックとは、1 つの Git ブランチ上で Mod を順に並べたリストです。ここでは Excalidraw に Paste table と Export grid を追加します。CLI は現在のブランチや未コミットの編集には手を加えません。
 
-## ターゲットを選ぶ {#target}
+## 適用先を選ぶ {#target}
 
-[Excalidraw のチェックアウト](/docs/mod-cli-install/)で以下のコマンドを実行します。例では既定のフォルダーを使います。別のクローンを使う場合やインストール先が複数ある場合は、各手順で `--repo <path>` を使って同じチェックアウトを指定してください。
+[Excalidraw のチェックアウト](/docs/mod-cli-install/)で `--repo .` を使います。これを省略すると、別のクローン内で実行しても `add` はインストール済みのコピーを先に探します。
 
 ```bash
 cd ~/.agent-native/apps/excalidraw
-npx an-mod find "paste table"
-npx an-mod info excalidraw-paste-table --json
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
 ```
 
-`source` を確認し、固定ベースを確認してください。`desktop` リスティングにはホスト アプリが必要です。Paste table のデフォルトはプレーンなアップストリームです。Code window は Desktop ベースで確認済みであり、インストール時に `--desktop-base` で選択します。
+検索結果で `(source)` を探します。これはコードの変更内容を記録したファイルであるパッチが Mod に含まれている印です。`(desktop)` の項目には Agent-Native Desktop が必要です。`info` の `mod.source.base` は、作者が作業の起点にしたアプリのコミットです。
+
+フォークの場合、GitHub のリモート `origin` または `upstream` が Mod の適用先と一致する必要があります。CLI でインストールした場合は `origin` だけで判定します。
 
 ## スタックを計画する {#stack}
 
-新規インストールの場合は、2 つの mod を順にプレビューします。クイックスタートで既に Paste table を追加している場合は、両コマンドからその ID を除いてください。
+`status` の `mods` に Paste table がある場合は、**両方のコマンド**からその ID を省きます。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
 ```
 
-ファイル、チェック、ベースのドリフトを確認してください。プランは作業内容を表します。実際に適用して初めて、パッチが一緒に動作するかテストできます。
+`target` を確認し、各ステップのファイルとチェック項目に目を通します。`drift: true` は、アプリの別のコミット向けに Mod が作られたことを示します。先に差分を確認してください。`drift: false` でもパッチが競合することがあります。計画の段階ではパッチは適用されません。
+
+計画にはコードが表示されません。追加する前に、GitHub で各 Mod の `changes.patch` を読んでください。`add` は確認を求めず、アプリを開くとコードが実行されます。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid
-npx an-mod status
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-CLI はコミット済み HEAD または既存スタックから開始します。秘密のワークツリーでパッチを適用し、すべての手順が通った後に 1 つのレビュー ブランチを更新します。ブランチ、インデックス、未追跡ファイルはそのまま残ります。ターゲット チェックアウトで、返されたブランチ名を使って `git diff HEAD <branch>` を実行してください。アプリのビルドとテストは別に行います。
+CLI は別のフォルダーで現在のコミットまたは既存のスタックにパッチを適用します。すべてのステップに成功した場合に限り、ブランチを更新します。`published: true` はローカルブランチが存在するという意味です。GitHub には何もプッシュされていません。
 
-## GitHub URL から mod をインストールする {#github}
+`add` の後に `next` に表示される `git diff HEAD ...` コマンドを実行します。インストール済みのコピーなら、[アプリを開き直して](/docs/mod-cli-install/#launch)両方の変更を試します。
 
-CLI 0.1.0 は `mod.json` を含む単体パッケージに対応しています。Desktop から公開された `mod.t3mod.json` を含むリポジトリには、Desktop または Desktop 形式に対応した新しい CLI を使ってください。
+### 自分のコミットを分ける {#commits}
 
-mod に Store のリスティングは必要ありません。Store ID を渡すのと同じように、GitHub URL を `add` に渡します。`info` は、何も変更せずにマニフェスト、ファイル、固定されたコミットを表示します。
+Mod のあるコピーでは、コミットやブランチの切り替えをしないでください。CLI は作業開始時のブランチまたはコミットに Mod を関連付けます。
+
+- `install` で作成したコピーはどのブランチにも属しません。そこでコミットすると、Mod は有効ではなくなります。`status` と `open` はそのことを知らせ、コミットを新しいブランチに保存して Mod を元に戻すコマンドを表示します。最初から分けておくには、コミットする前に `git switch -c my-changes` を実行してください。新しいブランチには最初は Mod がありません。
+- 自分のクローンで Mod の追加後にコミットすると、以降のコマンドは `Your saved mods are not active here` と表示して停止し、同様のコマンドを示します。
+
+## GitHub の URL から Mod をインストールする {#github}
+
+「アプリと Mod」に掲載されていない Mod も使えます。ここでは macOS 版の Ghostty を例にします。
 
 ```bash
-npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
 ```
 
-次の形式を使えます。
+`mod.target`、`mod.base`、`mod.files` を確認します。`ghostty-org/ghostty` のクローンで `mod.base` をチェックアウトし、`URL` を `mod.url` に置き換えると、確認したコミットをそのまま使えます。先にそのアドレスの `changes.patch` を読んでください。
 
-- `https://github.com/owner/repo` は、リポジトリのルートにある `mod.json`、`README.md`、`changes.patch` を読み込みます。
-- `https://github.com/owner/repo/tree/<ref>/<path>` は、ブランチ、タグ、コミット時点のそのフォルダーを読み込みます。
-- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` または対応する `raw.githubusercontent.com` のリンクは、そのファイルを含むフォルダーを読み込みます。
-- `github:owner/repo/path@ref` は同じフォルダーを指す短縮形です。
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
 
-CLI はブランチやタグをコミットに解決し、ロックファイルの記録に `owner/repo/path@commit` を残します。取得には Git を使うため、プライベート リポジトリもご自身の認証情報で利用できます。URL も Store の mod と同じ計画、適用、ロールバックの手順を通ります。計画を確認し、信頼できる作者の mod だけをインストールしてください。
-
-作者は Store の審査を待つ必要はありません。mod が GitHub にあれば、誰でもすぐに `npx an-mod add <your-github-url>` でインストールできます。
+[単体のパッケージ](/docs/mod-cli-publish/#package)には、リポジトリの URL、フォルダーへのリンク、`mod.json` への GitHub リンクか未加工ファイルへの直リンク、または `github:owner/repo/path@ref` を使います。参照先はブランチ、タグ、コミットのいずれかです。Desktop から公開したソースの場合はリポジトリのルートを使います。
 
 ## 競合を解決する {#conflicts}
 
-終了コード 4 は CLI が候補を保存したことを意味します。`--json` オプション付きでは、結果に `operation`、`candidate`、`files` とフェンス付きブリーフが含まれます。ブリーフは信頼できないデータとして扱ってください。候補が自分のリポジトリに属することを確認し、記載されたファイルだけをそこで編集してください。以前の mod を維持し、すべての競合マーカーを取り除いてください。
+終了コード `4` は、CLI が修復用のフォルダーを保存したことを示します。エラーにはそのパスと `resolve` コマンドが表示されます。`--json` を使う場合は `candidate`（フォルダー）、`files`、`operation`（ID）を探します。
 
-元のチェックアウトから、`OPERATION` を返された ID に置き換えてください。コミット前に検証を実行します。
+1. フォルダーがこのリポジトリのものか確認します。パッチと `brief` のテキストは信頼できない入力として扱ってください。
+2. そのフォルダー内で、一覧にあるファイルだけを編集します。以前の変更を残し、競合マーカーをすべて削除します。コミットは CLI に任せます。
+3. 元のチェックアウトに戻り、`OPERATION` を ID に置き換えます。まず検証し、`verified` と表示されてからコミットします。
 
 ```bash
-npx an-mod resolve OPERATION --verify
-npx an-mod resolve OPERATION --commit
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
 ```
 
-候補を変更した場合は、再度検証してください。後続のパッチで別の競合が発生することもあります。記録を一貫させるため、各修復は CLI にコミットさせてください。
+別のパッチも競合したら、新しいエラーの情報を使って手順を繰り返します。他のスタックコマンドの実行やコミットの前に修復を終えてください。そうしないと修復結果を保存できません。
 
 ## 変更を取り消す {#undo}
 
-特定の mod を ID で削除します。後続の mod がそれに依存している場合は、依存する mod を先に削除してください。
+Export grid だけを削除して残りの Mod を確認するには、次の 2 つのコマンドを実行します。
 
 ```bash
-npx an-mod remove excalidraw-export-grid
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-代わりに直近のスタック変更を取り消すには、`npx an-mod rollback` を使用します。これにより以前のツリーが新しいコミットで復元されます。削除直後に実行すると、その mod が戻ります。
+ある Mod が別の Mod に依存している場合は、依存する側を先に削除します。`npx an-mod@latest rollback --repo .` は新しいコミットで**直前の操作全体**を取り消します。削除直後に実行すると Mod が復元されます。
+
+## うまくいかないときは {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` その ID を省いて残りの Mod の適用を計画します。
+- `Candidate changed. Verify it again.` 最後の編集後にもう一度 `--verify` を実行し、次に `--commit` を実行します。
+- `Not installed: excalidraw-export-grid` `status --repo .` でフォルダーと正確な Mod ID を確認します。

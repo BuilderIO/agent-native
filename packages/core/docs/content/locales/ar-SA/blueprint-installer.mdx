@@ -8,7 +8,7 @@ description: "تطبع إضافة Agent-Native وصفة تكامل Markdown من
 > **من هو هذا:** المؤلفون المضيفون والمتكاملون الذين يضيفون موفرًا وقناة
 > الواجهة الخلفية لصندوق الحماية، أو إجراء عملية إعادة الشراء عن طريق إدخال وصفة في وكيل الترميز الخاص بهم.
 
-`agent-native add` ** ليس ** سقالة غبية تكتب الملفات لك. فهو يصدر مخطط تكامل Markdown منسق إلى stdout. يمكنك توجيه هذا المخطط إلى وكيل الترميز الخاص بك (Claude Code، Codex، ...)، والذي يطبق التغييرات على الريبو المباشر مع السياق الكامل.
+`agent-native add` **ليس** سقالة غبية تكتب الملفات لك. فهو يصدر مخطط تكامل Markdown منسق إلى stdout. يمكنك توجيه هذا المخطط إلى وكيل الترميز الخاص بك (Claude Code، Codex، ...)، والذي يطبق التغييرات على الريبو المباشر مع السياق الكامل.
 
 يتناسب هذا مع أسلوب الوكيل الذي يطبق التغييرات ونظام الملفات أولاً: يوفر إطار العمل الوصفة (الملفات الأساسية التي يجب لمسها، والقواعد التي يجب احترامها، وخطوة التحقق)، ويقوم وكيل الترميز بالتحرير.
 
@@ -22,7 +22,7 @@ agent-native add channel discord  | codex
 ```html
 <div class="diagram-bp">
   <div class="diagram-node" data-rough>
-    agent-native إضافة<br /><small class="diagram-muted"
+    agent-native add<br /><small class="diagram-muted"
       >&lt;عطوف&gt; &lt;الاسم|URL&gt;</small
     >
   </div>
@@ -34,7 +34,7 @@ agent-native add channel discord  | codex
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-panel center" data-rough>
-    وكيل الترميز<br /><small class="diagram-muted">كلود · المخطوطة</small>
+    وكيل الترميز<br /><small class="diagram-muted">Claude · Codex</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-pill ok">يقوم بتحرير الريبو المباشر الخاص بك</div>
@@ -105,7 +105,7 @@ agent-native add provider https://docs.example.com/api | claude
 
 اكتب كل مخطط كمجموعة تعليمات لوكيل الترميز بدون سياق آخر. يحتوي المخطط الجيد على:
 
-1. **هدف من سطر واحد** وإطار "أنت وكيل ترميز في تطبيق أصلي للوكيل، قم بتطبيق ذلك كإطار تغييرات المصدر الحقيقي".
+1. **هدف من سطر واحد** وإطار "أنت وكيل ترميز في تطبيق Agent-Native، قم بتطبيق ذلك كإطار تغييرات المصدر الحقيقي".
 2. **اقرأ أولاً** — الملفات المحددة التي تشكل_العقد.
 3. **الملفات التي يجب لمسها** — المسارات الملموسة وما يفعله كل تغيير.
 4. **قواعد إطار العمل التي يجب احترامها** — actions-أولاً، لا توجد أسرار مضمنة، نطاق البيانات القابلة للامتلاك، أضف مجموعة تغييرات لمصدر الحزمة القابلة للنشر.

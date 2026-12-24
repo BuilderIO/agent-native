@@ -1,0 +1,166 @@
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const pitchAlternatives: AlternativesGuide = {
+  slug: "pitch",
+  lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for **Open Slide**, whose terminal version saves the talk as files on your computer?",
+  overview:
+    "Pitch hosts your deck and tracks visits. **Open Slide lets you publish it on your own site.** Its documentation explains how to export the talk as a web page.",
+  original: {
+    intro:
+      "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
+    slides: [
+      {
+        src: "/store-preview/guides/pitch/galaxy-pitch.webp",
+        alt: "A NASA galaxy slide in Pitch for Mac, with thumbnails on the left and a few tools around the slide.",
+        caption:
+          "Pitch keeps slides on the left and a few controls around the page.",
+      },
+      {
+        src: "/store-preview/guides/pitch/edit-pitch.webp",
+        alt: "The title of the galaxy slide selected in Pitch, with a small text toolbar above it.",
+        caption: "Pitch puts a small toolbar above whatever text you click.",
+      },
+    ],
+    review: {
+      intro:
+        "Pitch opens on templates that already look designed, so you spend your time filling them in. A few controls sit around the page, and teammates can work in the same deck. When it’s ready, you send a link.",
+      good: [
+        "**It’s hard to make an ugly slide.** One person likes that the ready-made slides, charts and tables steer them away from bad choices.",
+        "**One person can set the look for everyone.** Fix the fonts and colors once, and the rest of the team can write without redesigning anything.",
+        "**You learn what happened after you hit send.** The Team plan and above show visits and the time people spent on each slide, so you know which page to talk about when you follow up.",
+      ],
+      bad: [
+        "**Paid plans jump as soon as there are two of you.** Plus covers one person. If two people need PowerPoint export or their own fonts, that’s Team, at $19 a month each in the US, paid yearly.",
+        "**Your phone is for reviewing, not making.** You can comment, change notes and play a deck, but you can’t create or edit slides.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "Pitch was exactly what I needed: a set of pre-defined slides, graphs, tables which don't allow someone like me to make bad decisions doing presentation",
+          source: "Hacker News, 2020",
+          url: "https://news.ycombinator.com/item?id=24837362",
+        },
+        {
+          kind: "good",
+          text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",
+          source: "Hacker News, 2020",
+          url: "https://news.ycombinator.com/item?id=24840535",
+        },
+      ],
+      link: ["Visit Pitch", "https://pitch.com/"],
+      questions: [
+        {
+          q: "Can I get my decks out of Pitch if I leave?",
+          a: "**Yes, one at a time.** PDF works on every plan, with a small watermark on the free one. PowerPoint needs a paid plan, so check that yours includes it. Animations are lost, and videos you uploaded turn into still pictures.",
+          sources: [
+            [
+              "Pitch on PDF export",
+              "https://help.pitch.com/en/articles/3551638-export-a-presentation-to-pdf",
+            ],
+            [
+              "Pitch on PowerPoint export",
+              "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
+            ],
+          ],
+        },
+        {
+          q: "Can I edit a Pitch deck on my phone?",
+          a: "**No, not in the phone app.** It’s for comments, speaker notes and playing the deck.",
+          sources: [
+            [
+              "Pitch on its phone app",
+              "https://help.pitch.com/en/articles/5695595-review-presentations-on-mobile",
+            ],
+          ],
+        },
+        {
+          q: "Will my PowerPoint decks import cleanly into Pitch?",
+          a: "**Check the pictures even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
+          sources: [
+            [
+              "Pitch on importing",
+              "https://help.pitch.com/en/articles/4615453-import-a-presentation",
+            ],
+          ],
+        },
+      ],
+    },
+  },
+  apps: {
+    openslide: {
+      intro:
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
+      slides: [],
+      review: {
+        intro:
+          "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+        good: [
+          "**Keep your own copies.** The terminal version saves the deck as a folder of files. You can keep earlier drafts and publish the one you like on your own site.",
+          "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
+          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. Two users report that PowerPoint exports lose animations, and another says tables are hard to edit.",
+        ],
+        bad: [
+          "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That matters even if your Pitch plan lets you export PowerPoint files.",
+          "**There’s no visit history.** If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
+          "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
+          "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
+        ],
+        quotes: [
+          {
+            kind: "bad",
+            text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
+            source: "GitHub, 2026",
+            url: "https://github.com/open-slide/open-slide/issues/643",
+          },
+          {
+            kind: "bad",
+            text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
+            source: "GitHub, 2026",
+            url: "https://github.com/open-slide/open-slide/issues/731",
+          },
+        ],
+        questions: [
+          {
+            q: "Can I send an Open Slide deck to someone who doesn’t have it?",
+            a: "**Yes, as a PDF, a PowerPoint file or a link.** For a link, you put the deck on a web host yourself, such as Netlify or Vercel. That’s more work than Pitch, where you copy a link.",
+            sources: [
+              [
+                "Open Slide on exporting",
+                "https://open-slide.dev/docs/core-feature/export",
+              ],
+              [
+                "Open Slide’s list of changes",
+                "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
+              ],
+            ],
+          },
+          {
+            q: "Can I keep my brand’s look in Open Slide?",
+            a: "**Yes.** Open Slide’s documentation says that in the terminal version you can add your logo, pick fonts and colors for the whole deck, and save a theme for your agent to follow next time.",
+            sources: [
+              [
+                "Open Slide’s documentation",
+                "https://github.com/open-slide/open-slide#readme",
+              ],
+              [
+                "Open Slide on themes",
+                "https://open-slide.dev/docs/core-feature/themes",
+              ],
+            ],
+          },
+          {
+            q: "Do I have to pay for AI to use Open Slide?",
+            a: "**It depends on your agent.** Open Slide itself is free, and you can edit a deck by hand without AI. To have slides made for you, the terminal version uses the Claude Code or Codex login you already have.",
+            sources: [
+              [
+                "Open Slide’s documentation",
+                "https://github.com/open-slide/open-slide#readme",
+              ],
+            ],
+          },
+        ],
+      },
+    },
+  },
+};

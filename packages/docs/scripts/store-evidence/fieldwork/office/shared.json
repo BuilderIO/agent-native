@@ -1,0 +1,127 @@
+{
+  "word": [
+    {
+      "task": "Open a 22,360-word DOCX",
+      "attempts": 13,
+      "verified": 7
+    },
+    {
+      "task": "Edit the long document’s title",
+      "attempts": 13,
+      "verified": 7
+    },
+    {
+      "task": "Save the long DOCX",
+      "attempts": 13,
+      "verified": 7
+    }
+  ],
+  "grid": [
+    {
+      "task": "Open an XLSX with 5,000 formulas",
+      "attempts": 13,
+      "verified": 7
+    },
+    {
+      "task": "Change C6 in the large workbook",
+      "attempts": 13,
+      "verified": 7
+    },
+    {
+      "task": "Save the large XLSX",
+      "attempts": 13,
+      "verified": 7
+    }
+  ],
+  "univer": [
+    {
+      "task": "Paste 480 rows and verify cells",
+      "ms": [57.373, 54.355, 53.435, 52.273, 57.919, 52.25],
+      "attempts": 6
+    },
+    {
+      "task": "Fill and verify 480 formulas",
+      "ms": [91.876, 94.361, 79.666, 78.746, 106.957, 93.933],
+      "attempts": 6
+    },
+    {
+      "task": "Undo the fill in 480 rows",
+      "ms": [19.669, 16.87, 17.876, 17.647, 16.036, 16.472],
+      "attempts": 6
+    },
+    {
+      "task": "Paste 960 rows and verify cells",
+      "ms": [77.586, 82.476, 78.812, 79.045, 76.37, 82.176],
+      "attempts": 6
+    },
+    {
+      "task": "Fill and verify 960 formulas",
+      "ms": [124.383, 143.504, 140.571, 157.887, 135.501, 138.436],
+      "attempts": 6
+    },
+    {
+      "task": "Undo the fill in 960 rows",
+      "ms": [19.537, 24.057, 14.596, 13.772, 25.961, 13.863],
+      "attempts": 6
+    }
+  ],
+  "deck": [
+    {
+      "task": "Replace a one-slide deck’s title",
+      "attempts": 6,
+      "verified": 6
+    },
+    {
+      "task": "Export the revised slide as PPTX",
+      "attempts": 6,
+      "verified": 6
+    },
+    {
+      "task": "Open a 90-slide PPTX",
+      "attempts": 6,
+      "verified": 6
+    },
+    {
+      "task": "Delete slide 2 of 90",
+      "attempts": 6,
+      "verified": 6
+    },
+    {
+      "task": "Export the remaining 89 slides",
+      "attempts": 6,
+      "verified": 6
+    }
+  ],
+  "open": [
+    {
+      "task": "Replace a one-slide deck’s title",
+      "ms": [79.18, 69.63, 72.25, 82.68, 68.57, 67.75],
+      "attempts": 6
+    },
+    {
+      "task": "Export the revised slide as PPTX",
+      "ms": [146.12, 131.58, 130.56, 137.52, 136.61, 139.31],
+      "attempts": 6
+    }
+  ],
+  "pitchViewer": [
+    {
+      "task": "Advance to slide 2 in Team Bulletin",
+      "verified": 6
+    },
+    {
+      "task": "Return to slide 1 in Team Bulletin",
+      "verified": 6
+    }
+  ],
+  "openViewer": [
+    {
+      "task": "Advance to slide 2 in Team Bulletin",
+      "ms": [49.05, 48.6, 48.75, 44.6, 48.44, 37.26]
+    },
+    {
+      "task": "Return to slide 1 in Team Bulletin",
+      "ms": [36.14, 41.95, 48.77, 42.64, 48.07, 44.72]
+    }
+  ]
+}

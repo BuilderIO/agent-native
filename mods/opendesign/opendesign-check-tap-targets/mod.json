@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opendesign-check-tap-targets",
+  "app": "opendesign",
+  "title": "Check tap targets",
+  "description": "Find small buttons and links at the current preview size.",
+  "summary": "Find small buttons and links at the current preview size.",
+  "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Measure interactive targets in the current HTML preview. Let me choose a 24 or 44 CSS pixel size guide, step through small controls and press Escape to clear the highlights without editing the design."
+  }
+}

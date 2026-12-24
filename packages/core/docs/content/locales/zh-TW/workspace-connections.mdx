@@ -141,7 +141,7 @@ await upsertWorkspaceConnectionGrant({
         {
           name: "provider",
           type: "string",
-          note: "穩定的提供者 ID，e.g。松弛",
+          note: "穩定的提供者 ID，例如 slack",
         },
         {
           name: "label",
@@ -194,7 +194,7 @@ await upsertWorkspaceConnectionGrant({
         {
           name: "appId",
           type: "string",
-          note: "e.g。大腦、分析",
+          note: "例如 brain、analytics",
         },
       ],
     },
@@ -404,10 +404,10 @@ const brainCatalog = await listWorkspaceConnectionProviderCatalogForApp({
 
 使用共用提供者憑證的應用程式應公開唯讀準備操作和一個小的設定表面，覆蓋：
 
-- **提供者目錄：**提供者 ID、標籤、功能、推薦的範本用途以及來自 `@agent-native/core/connections` 的所需憑證金鑰名稱。
-- **工作區摘要：**來自 `@agent-native/core/workspace-connections` 的連線計數、活動/授權計數、授權狀態、憑證引用名稱和非秘密帳戶標籤。
+- **提供者目錄**：提供者 ID、標籤、功能、推薦的範本用途以及來自 `@agent-native/core/connections` 的所需憑證金鑰名稱。
+- **工作區摘要**：來自 `@agent-native/core/workspace-connections` 的連線計數、活動/授權計數、授權狀態、憑證引用名稱和非秘密帳戶標籤。
 - **提供者準備情況：** `ready`、`needs_credentials`、`needs_attention`、`checking`、`disabled` 或 `not_configured`（透過 `summarizeWorkspaceConnectionProviderReadiness()`）。
-- **來源狀態：**應用程式本機設定的來源、游標、同步狀態和下一步操作。
+- **來源狀態**：應用程式本機設定的來源、游標、同步狀態和下一步操作。
 
 Brain's Sources 頁面是參考實現。它在 Brain 來源紀錄旁邊顯示可重用的工作區連線提供者，將授權狀態標記為 `connected`、`granted`、`needs_grant` 或 `not_connected`，並將提供者的執行狀況顯示為就緒、缺少金鑰、需要授權、需要修復或僅中繼資料。
 
@@ -415,7 +415,7 @@ Brain's Sources 頁面是參考實現。它在 Brain 來源紀錄旁邊顯示可
 
 當新的提供者應跨多個範本工作時：
 
-1. **提供者中繼資料：**在 `@agent-native/core/connections` 中新增或重用提供者。這是穩定 ID、顯示標籤、功能清單、推薦範本用途和憑證金鑰名稱。
+1. **提供者中繼資料**：在 `@agent-native/core/connections` 中新增或重用提供者。這是穩定 ID、顯示標籤、功能清單、推薦範本用途和憑證金鑰名稱。
 2. **工作區連線：** Dispatch 或其他工作區設定介面透過 `@agent-native/core/workspace-connections` 儲存連線帳戶的安全中繼資料、狀態、範圍、`credentialRefs` 和應用程式授權。
 3. **應用程式本機來源：** Brain、Analytics、Mail 或其他應用程式僅儲存其擁有的特定於應用程式的選取，例如 Slack 通道、GitHub 儲存庫、HubSpot 物件過濾器、同步游標或輪詢節奏。
 

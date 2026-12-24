@@ -146,7 +146,11 @@ const RECORD_COLUMNS = `nonce, caller_key, action_name, arguments_hash, expires_
 
 // Wide enough to review a long message body; past it the stored copy is
 // truncated, which the review page shows.
-const STORED_ARGUMENT_LIMITS = { maxJson: 64_000, maxString: 8_000 };
+const STORED_ARGUMENT_LIMITS = {
+  maxJson: 64_000,
+  maxString: 8_000,
+  redactGenericOpaqueStrings: "except-ids",
+} as const;
 
 /** The call's arguments as a grant stores them: redacted, and capped. */
 export function storedApprovalArguments(args: unknown): string | null {

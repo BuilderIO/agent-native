@@ -1,23 +1,30 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import {
-  mkdtempSync,
-  readdirSync,
-  rmSync,
-  mkdirSync,
-  writeFileSync,
-  readFileSync,
+  cpSync,
   existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
   realpathSync,
+  renameSync,
+  rmSync,
   statSync,
+  symlinkSync,
+  utimesSync,
+  writeFileSync,
 } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 
-import { shortcut } from "../src/apps.ts";
+import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
-import { paths, remoteLocation } from "../src/packages.ts";
+import { hasPrivateText, paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
@@ -60,6 +67,8 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
+    GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
@@ -85,7 +94,9 @@ function setup(t, runnable = false) {
     assert.equal(result.protocolVersion, 1);
     return result;
   }
-  function mod(id) {
+  function mod(id, target = "item.txt") {
+    const path = join(repo, target);
+    const original = readFileSync(path);
     const dir = join(home, id);
     mkdirSync(dir);
     const man = {
@@ -103,17 +114,17 @@ function setup(t, runnable = false) {
       target: { repo: "example/fixture", subdir: "." },
       metadata: {
         intent: "Include " + id,
-        checks: [{ file: "item.txt", includes: id }],
+        checks: [{ file: target, includes: id }],
       },
     };
     writeFileSync(join(dir, "mod.json"), JSON.stringify(man));
     writeFileSync(join(dir, "README.md"), id);
-    writeFileSync(file, id + "\n");
+    writeFileSync(path, id + "\n");
     writeFileSync(
       join(dir, "changes.patch"),
       execFileSync("git", ["diff", "--full-index"], { cwd: repo }),
     );
-    writeFileSync(file, "original\n");
+    writeFileSync(path, original);
     return dir;
   }
   return { home, call, base, repo, mod, env };
@@ -145,12 +156,17 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(run(["status"]).commit, one.commit);
   const resolveOp = ["resolve", clash.operation];
   const file = join(clash.candidate, "item.txt");
-  writeFileSync(file, "first and second\n");
+  // Coarse timestamps can leave the same cached stat for a same-size rewrite.
+  git(root, "config", "core.checkStat", "minimal");
+  git(root, "config", "core.trustctime", "false");
+  writeFileSync(file, "first and second initial\n");
+  utimesSync(file, 1700000000, 1700000000);
   writeFileSync(join(clash.candidate, "extra"), "unsafe");
   run([...resolveOp, "--verify"], 2);
   rmSync(join(clash.candidate, "extra"));
   run([...resolveOp, "--verify"]);
   writeFileSync(file, "first and second changed\n");
+  utimesSync(file, 1700000000, 1700000000);
   run([...resolveOp, "--commit"], 3);
   run([...resolveOp, "--verify"]);
   const two = run([...resolveOp, "--commit"]);
@@ -179,6 +195,408 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     git(root, "show", one.branch + ":item.txt"),
     "first and second changed",
   );
+});
+test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  for (const path of [file, join(candidate, "README.md")]) {
+    const original = readFileSync(path);
+    writeFileSync(path, "staged draft\n");
+    git(candidate, "add", path);
+    const staged = git(candidate, "write-tree");
+    writeFileSync(path, original);
+    for (const flag of ["--verify", "--commit"]) {
+      resolve(flag, 3);
+      assert.equal(git(candidate, "write-tree"), staged);
+      assert.deepEqual(readFileSync(path), original);
+      assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    }
+    git(candidate, "add", path);
+  }
+  // Let another Git client stage a draft after the first index comparison.
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "diff --cached" ] && [ ! -e "$HOME/staged" ]; then
+  git "$@" || exit 1
+  unset GIT_INDEX_FILE
+  draft=$(echo concurrent | git hash-object -w --stdin) || exit 1
+  git update-index --cacheinfo "100644,$draft,item.txt" && touch "$HOME/staged"
+  exit $?
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "concurrent");
+  assert.equal(readFileSync(file, "utf8"), "first and second\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  git(candidate, "add", file);
+  assert.equal(resolve("--commit").mods.length, 2);
+});
+test("retry after a crash during staging recovers only the mod writer's index lock", (t) => {
+  const { home, repo, call, mod, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const { candidate, operation } = call(["add", mod("second")], 4, repo);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  const verify = ["resolve", operation, "--verify"];
+  const lock =
+    git(
+      candidate,
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "index",
+    ) + ".lock";
+  const hook = join(home, "interrupt.mjs");
+  writeFileSync(
+    hook,
+    `import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const rename = fs.renameSync;
+fs.renameSync = (from, to) => {
+  if (from === ${JSON.stringify(lock)}) process.kill(process.pid, "SIGKILL");
+  return rename(from, to);
+};
+syncBuiltinESMExports();
+`,
+  );
+  const crash = () => {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", hook, cli, ...verify],
+      {
+        cwd: repo,
+        env,
+      },
+    );
+    assert.equal(result.signal, "SIGKILL");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    assert.equal(readFileSync(file, "utf8"), "first and second\n");
+    return readFileSync(lock);
+  };
+  crash();
+  // A previous Git child may still own the old per-operation staging path.
+  const interrupted = join(
+    rootOf(repo).common,
+    "agent-native",
+    operation + ".index.lock",
+  );
+  writeFileSync(interrupted, "partial index", { flag: "wx" });
+  assert.equal(call(verify, 0, repo).state, "verified");
+  assert.equal(readFileSync(interrupted, "utf8"), "partial index");
+  const contents = crash();
+  rmSync(lock);
+  writeFileSync(lock, contents, { flag: "wx" });
+  call(verify, 3, repo);
+  assert.deepEqual(readFileSync(lock), contents);
+  rmSync(lock);
+  assert.equal(
+    call(["resolve", operation, "--commit"], 0, repo).mods.length,
+    2,
+  );
+});
+
+test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const one = run(["add", mod("first")]);
+  const clash = run(["add", mod("second")], 4);
+  const file = join(clash.candidate, "item.txt");
+  const resolve = (mode, code) => run(["resolve", clash.operation, mode], code);
+
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  const lock = join(rootOf(repo).common, "refs/heads", one.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(run(["status"]).commit, one.commit);
+
+  git(clash.candidate, "switch", "-qc", "personal");
+  writeFileSync(file, "staged personal edit\n");
+  git(clash.candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  for (const flag of ["--verify", "--commit"]) {
+    resolve(flag, 3);
+    assert.equal(
+      git(clash.candidate, "show", ":item.txt"),
+      "staged personal edit",
+    );
+    assert.equal(git(repo, "rev-parse", one.branch), one.commit);
+  }
+  git(clash.candidate, "switch", "-q", "--detach");
+  git(clash.candidate, "add", "item.txt");
+
+  writeFileSync(file, "first and second revised\n");
+  resolve("--commit", 3);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(run(["status"]).commit, one.commit);
+  const result = resolve("--commit");
+  assert.equal(
+    git(repo, "show", result.branch + ":item.txt"),
+    "first and second revised",
+  );
+  assert.equal(existsSync(clash.candidate), false);
+  assert.equal(run(["rollback"]).payload, one.payload);
+});
+for (const phase of ["--verify", "--commit"]) {
+  test(`switching the original branch during ${phase} keeps a multi-mod conflict retryable`, (t) => {
+    const { repo, call, mod } = setup(t);
+    const run = (args, code) => call(args, code, repo);
+    const first = run(["add", mod("first")]);
+    const { candidate, operation } = run(
+      ["add", mod("second"), mod("third", "README.md")],
+      4,
+    );
+    writeFileSync(join(candidate, "item.txt"), "first and second\n");
+    const resolve = (flag, code) => run(["resolve", operation, flag], code);
+    if (phase === "--commit") resolve("--verify");
+
+    // Switch to another branch at the same commit while Git stages the candidate.
+    git(repo, "branch", "other");
+    const hook = join(rootOf(repo).common, "hooks", "post-index-change");
+    writeFileSync(
+      hook,
+      '#!/bin/sh\ngit --git-dir="$HOME/fixture/.git" symbolic-ref HEAD refs/heads/other\n',
+      { mode: 0o755 },
+    );
+    resolve(phase, 3);
+    rmSync(hook);
+    assert.equal(git(repo, "branch", "--show-current"), "other");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    git(repo, "switch", "-q", "main");
+    assert.equal(resolve("--verify").state, "verified");
+    assert.equal(run(["status"]).commit, first.commit);
+    assert.deepEqual(
+      resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+      [
+        ["first", false],
+        ["second", true],
+        ["third", false],
+      ],
+    );
+  });
+}
+// Leave Git's real index and working files in place, but interrupt the
+// writer before it can record either a clean apply or a new conflict.
+function interruptApply(home, env, resolve) {
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "apply --index" ]; then
+  shift
+  git apply --3way "$@" 2>/dev/null
+  exit 1
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 1);
+  env.PATH = env.ORIGINAL_PATH;
+}
+test("retry reports the next conflict after Git wrote it before the interruption", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second"), mod("third")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  assert.ok(git(candidate, "ls-files", "-u", "item.txt"));
+  const note = join(candidate, "README.md");
+  writeFileSync(note, "private draft\n");
+  git(candidate, "add", note);
+  writeFileSync(note, "baseline\n");
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  git(candidate, "add", note);
+  const edited = "first and second with third\n";
+  writeFileSync(file, edited);
+  const next = resolve("--commit", 4);
+  assert.equal(next.failed, "third");
+  assert.equal(next.operation, operation);
+  assert.equal(next.candidate, candidate);
+  assert.equal(readFileSync(file, "utf8"), edited);
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.deepEqual(
+    result.mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", true],
+    ],
+  );
+  assert.equal(git(repo, "show", result.commit + ":item.txt"), edited.trim());
+});
+test("retry accepts a staged resolution among interrupted conflicts without losing a separate draft", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "first note\n");
+  const first = mod("first");
+  writeFileSync(note, "third note\n");
+  const third = mod("third");
+  writeFileSync(note, "baseline\n");
+  const installed = run(["add", first]);
+  const { candidate, operation } = run(["add", mod("second"), third], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  const other = join(candidate, "README.md");
+  writeFileSync(other, "separate draft\n");
+  git(candidate, "add", other);
+  writeFileSync(other, "first and third notes\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "separate draft");
+  assert.equal(readFileSync(other, "utf8"), "first and third notes\n");
+  git(candidate, "add", other);
+  const index = git(candidate, "ls-files", "--stage");
+  assert.equal(resolve("--commit", 4).failed, "third");
+  assert.equal(git(candidate, "ls-files", "--stage"), index);
+  assert.equal(git(repo, "rev-parse", installed.branch), installed.commit);
+  resolve("--verify", 2);
+  writeFileSync(file, "first and second and third\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const { commit } = resolve("--commit");
+  assert.equal(
+    git(repo, "show", commit + ":README.md"),
+    "first and third notes",
+  );
+  assert.equal(
+    git(repo, "show", commit + ":item.txt"),
+    "first and second and third",
+  );
+});
+test("a conflict can adapt clean files from the same patch without replacing staged drafts", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "second note\n");
+  const second = mod("second");
+  writeFileSync(note, "baseline\n");
+  const { candidate, operation } = run(["add", second], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const clean = join(candidate, "README.md");
+  assert.equal(git(candidate, "show", ":README.md"), "second note");
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  writeFileSync(clean, "private draft\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  assert.equal(readFileSync(clean, "utf8"), "edited note\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  writeFileSync(clean, "second note\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.equal(git(repo, "show", result.commit + ":README.md"), "edited note");
+  assert.equal(
+    git(repo, "show", result.commit + ":item.txt"),
+    "first and second",
+  );
+});
+test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(
+    ["add", mod("second"), mod("third", "README.md")],
+    4,
+  );
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  assert.equal(git(candidate, "show", ":README.md"), "third");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  const file = join(candidate, "README.md");
+  writeFileSync(file, "third with a private draft\n");
+  git(candidate, "add", file);
+  writeFileSync(file, "third\n");
+  resolve("--commit", 3);
+  assert.equal(
+    git(candidate, "show", ":README.md"),
+    "third with a private draft",
+  );
+  git(candidate, "add", file);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  const lock = join(rootOf(repo).common, "refs/heads", first.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.deepEqual(
+    resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", false],
+    ],
+  );
+});
+test("retry after publication preserves newer candidate edits and finishes cleanup once", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+
+  // Block cleanup after Git has already advanced the review branch.
+  git(repo, "worktree", "lock", candidate);
+  resolve("--commit", 1);
+  const published = git(repo, "rev-parse", first.branch);
+  assert.equal(git(repo, "show", published + ":item.txt"), "first and second");
+  git(repo, "worktree", "unlock", candidate);
+
+  writeFileSync(file, "later edit\n");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(file, "utf8"), "later edit\n");
+  assert.equal(git(repo, "rev-parse", first.branch), published);
+  git(candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "later edit");
+  git(candidate, "add", "item.txt");
+  const note = join(candidate, "note");
+  writeFileSync(note, "keep");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(note, "utf8"), "keep");
+  rmSync(note);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(existsSync(candidate), false);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(run(["rollback"]).payload, first.payload);
 });
 test("retry after a stopped writer removes only its clean unpublished checkout", (t) => {
   if (process.platform !== "linux" && process.platform !== "darwin")
@@ -250,15 +668,21 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
-  assert.equal(data.mods.length, 147);
-  const source = data.mods.filter((m) => m.source);
-  assert.equal(source.length, 64);
-  assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
+  const bases = new Map(data.apps.map((app) => [app.id, app.base]));
+  for (const mod of data.mods) {
+    assert.equal(mod.status, mod.source ? "source" : "desktop", mod.id);
+    assert.equal(listing(data, mod.id), mod);
+    if (mod.source) {
+      assert.equal(mod.source.base, bases.get(mod.app), mod.id);
+      assert.equal(listing(data, mod.source.id), mod);
+    }
+  }
   assert.equal(
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
   );
-  assert.equal(data.mods.find((m) => m.app === "ghostty").status, "desktop");
+  assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
+  assert.equal(listing(data, "ghostty-tag-agent").status, "source");
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -333,19 +757,325 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("add accepts a published Store folder, and publishing keeps the stricter rule", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const folder = mod("dark");
+  const app = join(home, "app");
+  git(home, "clone", "-q", repo, app);
+  const origin = "https://github.com/excalidraw/excalidraw.git";
+  git(app, "remote", "set-url", "origin", origin);
+
+  // The Store shape: schema 1, no target, listing media and older patches.
+  const { target, ...manifest } = JSON.parse(
+    readFileSync(join(folder, "mod.json"), "utf8"),
+  );
+  writeFileSync(
+    join(folder, "mod.json"),
+    JSON.stringify({ ...manifest, schemaVersion: 1, app: "excalidraw" }),
+  );
+  const digest = hash(
+    JSON.stringify(
+      ["mod.json", "README.md", "changes.patch"].map((file) =>
+        readFileSync(join(folder, file), "utf8"),
+      ),
+    ),
+  );
+  for (const name of ["assets", "previous"]) {
+    mkdirSync(join(folder, name));
+    writeFileSync(join(folder, name, "extra.txt"), "never applied\n");
+  }
+  cpSync(folder, join(repo, "mods/dark"), { recursive: true });
+  git(repo, "add", "mods");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "Store folder",
+  );
+  git(repo, "push", "-q", join(home, "fixture.git"), "HEAD:main");
+
+  assert.equal(call(["info", folder]).mod.source, "local:" + digest);
+  const added = call(["add", "example/fixture/mods/dark", "--repo", app]);
+  assert.equal(git(app, "show", added.branch + ":item.txt"), "dark");
+  assert.doesNotMatch(
+    git(app, "ls-tree", "-r", "--name-only", added.branch),
+    /assets|previous/,
+  );
+  const removed = call(["remove", "dark", "--repo", app]);
+  assert.equal(git(app, "show", removed.branch + ":item.txt"), "original");
+
+  for (const args of [
+    ["validate", folder],
+    ["publish", folder, "--to", "example/fixture/mods/other", "--dry-run"],
+  ])
+    assert.match(call(args, 2).error, /"assets", "previous"/);
+
+  writeFileSync(join(folder, "mod.js"), "");
+  assert.match(call(["info", folder], 2).error, /folder: "mod\.js"\. /);
+  rmSync(join(folder, "mod.js"));
+  renameSync(join(folder, "assets"), join(home, "elsewhere"));
+  symlinkSync(join(home, "elsewhere"), join(folder, "assets"), "junction");
+  assert.match(call(["info", folder], 2).error, /folder: "assets"\. /);
+});
+
+test("publish refuses piped approval and JSON without --yes", (t) => {
+  const { home, env, mod, call } = setup(t);
+  const args = [
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ];
+  const remote = join(home, "fixture.git");
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    input: "yes\n",
+    encoding: "utf8",
+  });
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Nothing was pushed.*--yes/);
+  assert.match(call(args, 2).error, /Nothing was pushed.*--yes/);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+});
+
+if (process.platform === "darwin" || process.platform === "linux")
+  test("publish asks before pushing the exact commit shown in a terminal", async (t) => {
+    const { home, env, mod } = setup(t);
+    const folder = mod("feature");
+    const remote = join(home, "fixture.git");
+    const config = join(home, ".gitconfig");
+    env.GIT_CONFIG_GLOBAL = config;
+    delete env.CI;
+    delete env.GIT_COMMITTER_EMAIL;
+    delete env.GIT_COMMITTER_NAME;
+    const args = [
+      "-c",
+      `import os, pty, sys
+def read(fd):
+    data = os.read(fd, 4096)
+    if not data:
+        raise OSError
+    return data
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], read)))`,
+      process.execPath,
+      cli,
+      "publish",
+      folder,
+      "--to",
+      "example/fixture/mods/feature",
+    ];
+    const branches = () => git(remote, "branch", "--list", "mods/*");
+    for (const answer of ["no\n", "\n", "maybe\n", "\x03", "\x04", "yes\n"]) {
+      writeFileSync(
+        config,
+        "[user]\nname = Publisher\nemail = publish@example.invalid\n",
+      );
+      const child = spawn("python3", args, {
+        cwd: home,
+        env,
+        timeout: 30000,
+      });
+      let output = "";
+      let prompt = "";
+      child.stderr.on("data", (chunk) => (output += chunk));
+      child.stdout.on("data", (chunk) => {
+        output += chunk;
+        if (!prompt && output.includes("[y/N]")) {
+          prompt = output;
+          if (answer === "yes\n") {
+            writeFileSync(join(folder, "README.md"), "late edit");
+            writeFileSync(
+              config,
+              "[user]\nname = Changed\nemail = changed@example.invalid\n",
+            );
+          }
+          child.stdin.write(answer);
+        }
+      });
+      const [code] = await once(child, "close");
+      assert.match(prompt, /GitHub repository: example\/fixture/, output);
+      assert.match(prompt, /Commit message: Publish feature v1/);
+      assert.match(prompt, /public, anyone can see/);
+      for (const name of ["mod.json", "README.md", "changes.patch"])
+        assert.ok(prompt.includes("mods/feature/" + name));
+      assert.match(prompt, /Author: Fixture <test@example.invalid>/);
+      assert.match(prompt, /Committer: Publisher <publish@example.invalid>/);
+      if (answer !== "yes\n") {
+        assert.equal(code, 2, output);
+        assert.match(output, /Nothing was pushed/);
+        assert.equal(branches(), "");
+      } else {
+        assert.equal(code, 0, output);
+        const branch = branches();
+        assert.match(branch, /^mods\/feature-[a-f0-9]{12}$/);
+        assert.ok(prompt.includes(branch));
+        assert.equal(
+          git(remote, "show", branch + ":mods/feature/README.md"),
+          "feature",
+        );
+        assert.equal(
+          git(remote, "show", "-s", "--format=%cn <%ce>", branch),
+          "Publisher <publish@example.invalid>",
+        );
+      }
+    }
+  });
+
 test("publication dry run and immutable Git reference round trip", (t) => {
-  const { call, mod } = setup(t);
+  const { home, call, mod, env } = setup(t);
+  const remote = join(home, "fixture.git");
+  env.GIT_COMMITTER_NAME = "Publisher";
+  env.GIT_COMMITTER_EMAIL = "publish@example.invalid";
   const folder = mod("feature"),
     args = ["publish", folder, "--to", "example/fixture/mods/feature"];
   const dry = call([...args, "--dry-run"]);
   assert.equal(dry.files.length, 3);
-  const published = call(args);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(dry.author, "Fixture <test@example.invalid>");
+  assert.equal(dry.committer, "Publisher <publish@example.invalid>");
+  assert.equal(dry.message, "Publish feature v1");
+  assert.match(dry.warning, /public, anyone can see/);
+  const published = call([...args, "--yes"]);
   assert.equal(dry.digest, published.digest);
+  assert.equal(dry.branch, published.branch);
+  assert.equal(
+    git(remote, "show", "-s", "--format=%an <%ae>%n%cn <%ce>%n%B", dry.branch),
+    [dry.author, dry.committer, dry.message].join("\n"),
+  );
+  assert.equal(published.author, dry.author);
+  assert.equal(published.committer, dry.committer);
+  assert.equal(published.message, dry.message);
   const { root } = call(["install", "example/fixture"]);
   const result = call(["add", published.ref], 0, root);
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
-  call(args, 2);
+  call([...args, "--yes"], 2);
+});
+
+test("publishing allows app folders named home or users", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const target = "app/components/home/page/item.tsx";
+  mkdirSync(join(repo, "app/components/home/page"), { recursive: true });
+  writeFileSync(join(repo, target), "original\n");
+  git(repo, "add", ".");
+  const folder = mod("feature", target);
+  const patch = join(folder, "changes.patch");
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8")
+      .replace("@@ -1 +1 @@", "@@ -1 +1,3 @@")
+      .replace(
+        "+feature\n",
+        '+feature\n+import HomePage from "@/components/home/HomePage";\n+import { Card } from "@/components/ui/card";\n',
+      ),
+  );
+  const args = ["publish", folder, "--to", "example/fixture/mods/feature"];
+  assert.equal(call([...args, "--dry-run"]).state, "planned");
+  const published = call([...args, "--yes"]);
+  assert.match(
+    git(
+      join(home, "fixture.git"),
+      "show",
+      published.branch + ":mods/feature/changes.patch",
+    ),
+    /@\/components\/home\/HomePage/,
+  );
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8").replace(
+      "@/components/ui/card",
+      "/home/sam/card/x",
+    ),
+  );
+  call([...args, "--dry-run"], 2);
+});
+
+test("the publishing check separates app paths from home folders", () => {
+  const next = '\nimport { Card } from "@/components/ui/card";\n';
+  for (const text of [
+    'import HomePage from "@/components/home/HomePage";',
+    "import { Row } from '@/features/users/table/Row';",
+    'import { Tab } from "./components/home/Tab";',
+    'import { Row } from "@/routes/(main)/users/[id]/Row";',
+    "See `app/components/home/HomePage.tsx`.",
+    '{"file":"src/routes/users/list/index.tsx"}',
+    "--- a/app/routes/home/page.tsx",
+    "+++ b/app/routes/home/page.tsx",
+    "diff --git a/app/users/list/a.tsx b/app/users/list/a.tsx",
+  ])
+    assert.equal(hasPrivateText(text + next), false, text);
+  for (const text of [
+    '+const file = "/Users/sam/work/app.ts";',
+    "+const file = '/home/sam/work/app.ts';",
+    "+/home/sam/work/app.ts",
+    "+cat ~/x /Users/sam/work/app.ts",
+    "+file:///Users/sam/work/app.ts",
+    "+scp server:/home/sam/work/app.ts",
+    "+cc -I/home/sam/include/x.h",
+    "+cd C:/Users/sam/work",
+    '+const file = "C:\\Users\\sam\\work";',
+    '+const file = "/Volumes/My Disk/Users/sam/work";',
+    '+const file = "/mnt/c/Users/sam/work";',
+    '+const file = "../../Users/sam/work";',
+    '+const file = "@/components/../../../Users/sam/work";',
+    "+curl -d '@/home/sam/work/data.json'",
+    "+const file = root + '/home/sam/work';",
+    '+import { a } from "@/components/home/A"; // /Users/sam/work/a.ts',
+    "+curl -d '@/mnt/c/Users/sam/work/data.json'",
+    "+curl -d '@/var/home/sam/work/data.json'",
+    '+tar -C / "./System/Volumes/Data/Users/sam/work"',
+    "+rsync -av '~/backups/Users/sam/docs' backup:/mnt",
+    '+DATA_DIR="~/mnt/home/sam/work"',
+    "+Loaded from `src/foo(/Users/sam/work/src/foo.ts)`",
+    '+console.log("src/index.ts(/home/sam/work/src/index.ts)");',
+    '+console.log("src/index.ts[/home/sam/work/src/index.ts]");',
+    '+const file = "./src/$(pwd)/home/sam/work/a.ts";',
+    "+const file = `src/foo-/home/sam/work/a.ts`;",
+    '+const file = "src/Users/sam/work/a.ts";',
+    "--- a/var/home/sam/a.ts",
+    '{"main":"lib/home/sam/work/index.js"}',
+    '+tar -C /var -cf dump.tar "./lib/lxc/dev/rootfs/home/sam/work"',
+    "diff --git a/mnt/c/Users/sam/a.ts b/mnt/c/Users/sam/b.ts",
+    "+ghp_" + "a".repeat(24),
+    "+-----BEGIN " + "PRIVATE KEY-----",
+  ])
+    assert.equal(hasPrivateText(text + next), true, text);
+  const app = 'import HomePage from "@/components/home/HomePage";\n';
+  assert.equal(hasPrivateText(app), false);
+  for (const text of [
+    'const dir="/Users/sam";',
+    'const dir="/home/sam";',
+    "const dir='/Users/sam'",
+    "const dir=`/home/sam`",
+    "HOME=/Users/sam",
+    "cd /home/sam",
+    "cd C:/Users/sam",
+    "file:///Users/sam",
+    "/Users/Sam Lee",
+    "/Users//sam/work/a.ts",
+    "/home//sam/work/a.ts",
+    "//home///sam",
+    'const dir="/Users//sam";',
+    "cd C:/Users//sam",
+    '{"dir":"C:\\\\Users\\\\sam"}',
+    '{"dir":"\\/home\\/sam\\/work"}',
+    "\\\\server\\Users\\sam",
+    "file=%2FUsers%2Fsam%2Fwork",
+    '{"dir":"\\u002Fhome\\u002Fsam"}',
+    'to="/users/settings"',
+    'to="/home/overview"',
+  ])
+    for (const end of ["", "\n", "\r\n", "\nplain text\n"]) {
+      assert.equal(hasPrivateText(text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end + app), true, text);
+    }
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
@@ -369,6 +1099,56 @@ test("a multi-add publishes nothing on conflict and refuses stale or checked-out
   );
   call(["rollback"], 3, root);
   assert.equal(call(["status"], 0, root).commit, published.commit);
+});
+
+test("rollback refuses a linked checkout opened while Git prepares the update", (t) => {
+  const { repo, home, mod, call } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", "--detach", review, first.branch);
+  const hook = join(rootOf(repo).common, "hooks", "reference-transaction");
+  writeFileSync(
+    hook,
+    `#!/bin/sh
+if [ "$1" = prepared ] && grep -q ' refs/heads/${first.branch}$'; then
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+  git -C "$HOME/review" switch -q ${first.branch}
+fi
+`,
+    { mode: 0o755 },
+  );
+  call(["rollback"], 3, repo);
+  rmSync(hook);
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  assert.equal(git(review, "rev-parse", "HEAD"), first.commit);
+  assert.equal(git(review, "status", "--porcelain"), "");
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
+});
+
+test("rollback leaves a review branch alone during rebase and bisect", (t) => {
+  const { repo, home, mod, call, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", review, first.branch);
+  const refused = () => {
+    assert.equal(git(review, "branch", "--show-current"), "");
+    call(["rollback"], 3, repo);
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  };
+  git(review, "bisect", "start", "HEAD", "HEAD~2");
+  refused();
+  git(review, "bisect", "reset");
+  const paused = spawnSync("git", ["rebase", "-i", "HEAD~1"], {
+    cwd: review,
+    env: { ...env, GIT_SEQUENCE_EDITOR: "sed -i.bak 1s/^pick/edit/" },
+  });
+  assert.equal(paused.status, 0, String(paused.stderr));
+  refused();
+  git(review, "rebase", "--continue");
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
 });
 
 test("authoring captures the selected diff and excludes private state", (t) => {
@@ -396,8 +1176,22 @@ test("authoring captures the selected diff and excludes private state", (t) => {
 });
 
 test("an explicit offline catalog finds aliases, rejects host-only listings and handles manual checks", (t) => {
-  const { call } = setup(t);
+  const { call, repo } = setup(t);
   const args = ["--catalog", resolve("../docs/public/mods/index.json")];
+  git(repo, "remote", "add", "origin", "https://github.com/mine/drawing.git");
+  const find = ["search", "code window", "--repo", repo, ...args];
+  assert.deepEqual(call(find).mods, []);
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "ssh://git@github.com/excalidraw/excalidraw.git",
+  );
+  assert.deepEqual(
+    call(find).mods.map((m) => m.id),
+    ["excalidraw-code-window"],
+  );
   assert.equal(
     call(["info", "excalidraw-code", ...args]).mod.id,
     "excalidraw-code-window",
@@ -487,6 +1281,7 @@ test("any GitHub URL form installs a published mod and rolls it back", (t) => {
   const { call, mod, base, env } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -546,6 +1341,7 @@ test("GitHub URLs report missing mods, private or absent repositories and bad re
   const { home, call, mod } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -782,6 +1578,31 @@ test("the inventory finds old custom installs and targets one live stack across 
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
 });
 
+test("a scoped rollback cannot fall back to another checkout", (t) => {
+  const { home, call, mod } = setup(t);
+  const first = join(home, "first");
+  const second = join(home, "second");
+  const install = (dir) =>
+    call(["install", "example/fixture", "--dir", dir]).root;
+  const here = install(first);
+  const there = install(second);
+  const ref = mod("blue");
+  const applied = call(["add", ref, "--dir", first]);
+  const other = call(["add", ref, "--dir", second]);
+  const scope = ["--dir", second];
+  call(["rollback", ...scope], 2, here);
+  call(["remove", "blue", "--repo", ".", ...scope], 2, here);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+  assert.equal(call(["status"], 0, there).commit, other.commit);
+  assert.deepEqual(
+    call(["status", ...scope], 0, here).apps.map((a) => a.root),
+    [there],
+  );
+  call(["rollback", "--repo", "fixture", ...scope], 0, here);
+  assert.deepEqual(call(["status"], 0, there).mods, []);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+});
+
 test("add refuses ambiguous installs, mixed metadata and changed origins before opening a transaction", (t) => {
   const { home, call, mod, repo } = setup(t);
   const ref = mod("first");
@@ -815,6 +1636,86 @@ test("add refuses ambiguous installs, mixed metadata and changed origins before 
   call([...add, "--dir", dir], 2, repo);
   assert.equal(call(["status"], 0, root).published, false);
   assert.equal(call(["status"], 0, other.root).published, false);
+});
+
+test("an explicit fork uses its GitHub upstream and leaves local work and other installs alone", (t) => {
+  const { call, mod, repo, env } = setup(t);
+  const ref = mod("color");
+  const second = mod("other");
+  const manifest = join(second, "mod.json");
+  const other = JSON.parse(readFileSync(manifest));
+  other.target.repo = "mine/fork";
+  writeFileSync(manifest, JSON.stringify(other));
+  const { root } = call(["install", "example/fixture"]);
+  git(repo, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  git(repo, "remote", "add", "upstream", "git@github.com:Example/Fixture.git");
+  writeFileSync(join(repo, "README.md"), "custom\n");
+  git(repo, "add", "README.md");
+  execFileSync("git", ["commit", "-qm", "My fork"], { cwd: repo, env });
+  const head = git(repo, "rev-parse", "HEAD");
+  const item = join(repo, "item.txt");
+  writeFileSync(item, "staged\n");
+  git(repo, "add", "item.txt");
+  writeFileSync(item, "working\n");
+  writeFileSync(join(repo, "personal"), "private");
+  const index = git(repo, "write-tree");
+  const local = (...args) => call([...args, "--repo", repo]);
+  assert.equal(call(["add", ref, "--plan"], 0, repo).target, root);
+  assert.equal(local("add", ref, "--plan").target, repo);
+  const applied = local("add", ref);
+  assert.equal(local("status").repo, "example/fixture");
+  assert.match(
+    call(["add", second, "--repo", repo], 2).error,
+    /Existing mods target/,
+  );
+  assert.equal(local("status").commit, applied.commit);
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "color");
+  assert.equal(git(repo, "show", applied.branch + ":README.md"), "custom");
+  assert.equal(
+    local("rollback").commit,
+    git(repo, "rev-parse", applied.branch),
+  );
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "original");
+  assert.equal(git(repo, "rev-parse", "HEAD"), head);
+  assert.equal(git(repo, "branch", "--show-current"), "main");
+  assert.equal(git(repo, "write-tree"), index);
+  assert.equal(readFileSync(item, "utf8"), "working\n");
+  assert.equal(readFileSync(join(repo, "personal"), "utf8"), "private");
+  assert.equal(call(["status"], 0, root).published, false);
+});
+
+test("a folder, lookalike or managed install cannot impersonate a matching fork", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const add = ["add", mod("color"), "--repo"];
+  assert.match(call([...add, home], 1).error, /not a git repository/);
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://example.invalid/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "backup",
+    "https://github.com/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "https://github.com/another/fixture.git",
+  );
+  call([...add, repo], 2);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  const { root } = call(["install", "example/fixture"]);
+  git(root, "remote", "rename", "origin", "upstream");
+  git(root, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  call([...add, root], 2);
+  assert.equal(call(["status"], 0, root).published, false);
 });
 
 test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
@@ -889,6 +1790,42 @@ test("Desktop source and project discovery follows the saved edition without exe
   );
   call(["status", ...target], 2);
   assert.equal(call(["list", "--apps"]).warnings.length, 1);
+});
+
+test("both commands explain the Node requirement before loading the CLI", () => {
+  for (const entry of [cli, resolve("../an-mod/cli.js")]) {
+    for (const version of ["18.19.0", "22.17.1", "22.18.0"]) {
+      const preload = `
+        import { registerHooks } from "node:module";
+        Object.defineProperty(process.versions, "node", { value: "${version}" });
+        registerHooks({
+          resolve(id, context, next) {
+            if (id === "./index.ts" && "${version}" !== "22.18.0") throw Error("Loaded CLI too early");
+            return next(id === "@agent-native/mod/cli" ? ${JSON.stringify(pathToFileURL(cli).href)} : id, context);
+          }
+        });
+      `;
+      const result = spawnSync(
+        process.execPath,
+        [
+          "--import",
+          "data:text/javascript," + encodeURIComponent(preload),
+          entry,
+          "--help",
+        ],
+        { encoding: "utf8" },
+      );
+      if (version === "22.18.0") {
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /an-mod/);
+      } else {
+        assert.equal(result.status, 1);
+        assert.ok(result.stderr.includes("Node.js 22.18.0 or newer"));
+        assert.ok(result.stderr.includes(version));
+        assert.equal(result.stdout, "");
+      }
+    }
+  }
 });
 
 test("Excalidraw verifies a scoped runtime before setup and reuses the checkout on retry", (t) => {
@@ -968,6 +1905,114 @@ test("Excalidraw verifies a scoped runtime before setup and reuses the checkout 
     readFileSync(log, "utf8"),
     "install v22.24.0\nrun v22.24.0\nrun v22.24.0\n",
   );
+  env.PATH = home + ":/usr/bin:/bin";
+  script(join(home, "npm"), 'echo "$HOME/runtime:$PATH"');
+  const parent = join(home, "apps here");
+  const skipped = call([
+    "install",
+    "excalidraw",
+    "--catalog",
+    catalog,
+    "--no-setup",
+    "--dir",
+    parent,
+  ]);
+  assert.equal(skipped.prepared, false);
+  assert.equal(skipped.next, `npx an-mod open excalidraw --dir '${parent}'`);
+  assert.equal(
+    readFileSync(log, "utf8"),
+    "install v22.24.0\nrun v22.24.0\nrun v22.24.0\n",
+  );
+  call([...open, "--dir", parent]);
+  assert.ok(
+    readFileSync(log, "utf8").endsWith("install v22.24.0\nrun v22.24.0\n"),
+  );
+});
+
+function writeFixtureCatalog(catalog, base, commit) {
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      schemaVersion: 1,
+      desktop: base,
+      apps: [
+        {
+          id: "fixture",
+          name: "Fixture",
+          repo: "example/fixture",
+          base: commit,
+        },
+      ],
+      mods: [],
+    }),
+  );
+}
+
+test("update checks close stalled Git transports and recheck edits before reporting", async (t) => {
+  const { home, call, env, base } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  const catalog = join(home, "index.json");
+  writeFixtureCatalog(catalog, base, "b".repeat(40));
+  const args = ["update", "--check", "--catalog", catalog];
+  const server = createServer();
+  t.after(() => server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const modes = ["timeout", "edit", "switch origin"];
+  const origin = git(root, "config", "remote.origin.url");
+  const decoy = "https://github.com/other/fixture.git";
+  // On Windows child.kill forcibly terminates Node without delivering SIGINT.
+  if (process.platform !== "win32") modes.unshift("interrupt");
+  for (const mode of modes) {
+    await t.test(mode, { timeout: 15000 }, async (t) => {
+      const probe = spawn(process.execPath, [cli, ...args, "--json"], {
+        cwd: home,
+        env: {
+          ...env,
+          GIT_ALLOW_PROTOCOL: "http",
+          GIT_CONFIG_KEY_0:
+            "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
+          no_proxy: "127.0.0.1",
+        },
+      });
+      t.after(() => probe.kill());
+      let output = "";
+      probe.stdout.on("data", (chunk) => (output += chunk));
+      const exited = once(probe, "close");
+      const [request, response] = await once(server, "request", {
+        signal: t.signal,
+      });
+      t.after(() => request.socket.destroy());
+      const closed = once(request.socket, "close");
+      const draft = join(root, "draft");
+      if (mode === "edit" || mode === "switch origin") {
+        if (mode === "edit") writeFileSync(draft, "keep");
+        else git(root, "remote", "set-url", "origin", decoy);
+        server.once("request", (_, res) => res.end("ref: refs/heads/main\n"));
+        response.end(base + "\trefs/heads/main\n");
+      }
+      if (mode === "interrupt") probe.kill("SIGINT");
+      const [code] = await exited;
+      if (mode === "interrupt") assert.notEqual(code, 0);
+      else {
+        assert.equal(code, 0);
+        const report = JSON.parse(output).reports[0];
+        if (mode === "switch origin") {
+          assert.equal(report.skipped, "origin changed");
+          assert.equal(git(root, "config", "remote.origin.url"), decoy);
+          git(root, "remote", "set-url", "origin", origin);
+        } else
+          assert.equal(report.skipped, mode === "edit" ? "dirty" : "offline");
+        assert.equal(report.next, undefined);
+        if (mode === "edit") {
+          assert.equal(readFileSync(draft, "utf8"), "keep");
+          rmSync(draft);
+        }
+      }
+      await closed;
+      assert.equal(call(args).reports[0].upstream, true);
+    });
+  }
 });
 
 test("only successful launches including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
@@ -996,24 +2041,7 @@ test("only successful launches including a copied shortcut mark use, and schedul
     save({ ...original, lastOpenedAt });
     assert.deepEqual(scheduled(), []);
   }
-  function pin(commit) {
-    writeFileSync(
-      catalog,
-      JSON.stringify({
-        schemaVersion: 1,
-        desktop: base,
-        apps: [
-          {
-            id: "fixture",
-            name: "Fixture",
-            repo: "example/fixture",
-            base: commit,
-          },
-        ],
-        mods: [],
-      }),
-    );
-  }
+  const pin = (commit) => writeFixtureCatalog(catalog, base, commit);
   pin("b".repeat(40));
   assert.equal(call(manual).reports[0].upstream, true);
   save({ ...original, launch: ["npm", "run", "start", "--unsafe"] });
@@ -1022,8 +2050,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
   save(original);
   const entry = join(app.root, "start.js");
   const source = readFileSync(entry, "utf8");
-  writeFileSync(entry, "process.exit(1)");
   for (const flags of [["--foreground"], []]) {
+    // A slow foreground launcher can still fail after the background startup window.
+    writeFileSync(
+      entry,
+      flags.length
+        ? "setTimeout(() => process.exit(1), 2100)"
+        : "process.exit(1)",
+    );
     assert.match(call(["open", "fixture", ...flags], 1).error, /exited with 1/);
     assert.equal(registry().lastOpenedAt, undefined);
     assert.deepEqual(scheduled(), []);
@@ -1042,6 +2076,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
       join(home, ".agent-native/apps"),
     ]);
   assert.match(status().next, /Updates available/);
+  const origin = join(home, "fixture.git");
+  renameSync(origin, origin + ".away");
+  assert.equal(scheduled()[0].skipped, "offline");
+  assert.equal(status().next, undefined);
+  renameSync(origin + ".away", origin);
+  assert.match(call(manual).reports[0].next, /Updates available/);
+  assert.match(status().next, /Updates available/);
+  assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
   const dirty = join(app.root, "dirty");
   writeFileSync(dirty, "keep");
   assert.equal(scheduled()[0].skipped, "dirty");
@@ -1126,8 +2168,1237 @@ test("catalog drift follows Store receipts and the current published commit", (t
     JSON.stringify({ enabled: true }),
   );
   assert.match(inspect().next, /npx an-mod info color/);
+  const origin = git(root, "config", "remote.origin.url");
+  const notice = () => call(["status"], 0, root).next;
+  assert.match(notice(), /npx an-mod info color/);
+  git(root, "config", "--unset-all", "remote.origin.url");
+  assert.equal(notice(), undefined);
+  git(
+    root,
+    "config",
+    "remote.origin.url",
+    "https://github.com/other/fixture.git",
+  );
+  assert.equal(notice(), undefined);
+  const mismatch = inspect();
+  assert.equal(mismatch.upstream, "unverified");
+  assert.deepEqual(mismatch.mods, []);
+  assert.equal(mismatch.next, undefined);
+  git(root, "remote", "set-url", "origin", origin);
+  assert.match(inspect().next, /npx an-mod info color/);
   call(["remove", "color"], 0, root);
   assert.equal(call(["status"], 0, root).next, undefined);
   call(["add", folder], 0, root);
   assert.deepEqual(inspect().mods, []);
+});
+
+test("skills setup distinguishes cancellation, exclusions and completed installs", (t) => {
+  if (process.platform === "win32") return t.skip("Uses a POSIX npx fixture");
+  const { home, env, call } = setup(t);
+  const npx = join(home, "npx");
+  env.PATH = home + ":" + env.PATH;
+  writeFileSync(npx, "#!/bin/sh\necho 'Installation cancelled'\n", {
+    mode: 0o755,
+  });
+  const args = ["skills", "install", "--agent", "codex"];
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, "Installation cancelled\n");
+  assert.equal(call(args, 2).state, "invalid");
+  writeFileSync(npx, "#!/bin/sh\nexit 1\n");
+  const install = [...args, "--yes"];
+  assert.equal(call(install, 1).state, "error");
+
+  const names = [
+    "an-mod",
+    "an-install",
+    "an-mod-add",
+    "an-mod-search",
+    "an-mod-publish",
+  ];
+  const report = names.map((name) => ({
+    name,
+    status: "installed",
+    agents: ["Codex"],
+  }));
+  const reply = () =>
+    writeFileSync(npx, `#!/bin/sh\necho '${JSON.stringify(report)}'\n`);
+  reply();
+  assert.deepEqual(call(install).skills, names);
+  report[4] = { name: "an-mod-publish", status: "skipped" };
+  reply();
+  const partial = call(install, 1);
+  assert.equal(partial.state, "error");
+  assert.deepEqual(partial.missing, ["an-mod-publish"]);
+  assert.deepEqual(partial.skills, names.slice(0, 4));
+  report[4] = { name: "an-mod-publish", status: "installed", agents: [] };
+  reply();
+  assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
+});
+
+test("app and mod command installs, runs and reopens the same branch while the catalog moves", (t) => {
+  const { home, env, mod, base } = setup(t, true);
+  const dir = mod("custom");
+  const patch = readFileSync(join(dir, "changes.patch"), "utf8");
+  const manifest = readFileSync(join(dir, "mod.json"), "utf8");
+  const app = { id: "fixture", name: "Fixture", repo: "example/fixture", base };
+  const item = {
+    app: "fixture",
+    id: "custom",
+    title: "Custom",
+    summary: "Change item",
+    status: "source",
+    source: {
+      id: "custom",
+      base,
+      version: 1,
+      patch: hash(patch),
+      identity: hash(patch),
+      manifest: hash(manifest),
+    },
+  };
+  const src = join(home, "packages/mods/src");
+  cpSync("src", src, { recursive: true });
+  const catalog = join(home, "packages/docs/public/mods");
+  mkdirSync(catalog, { recursive: true });
+  writeFileSync(
+    join(catalog, "index.json"),
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      apps: [app, { ...app, id: "other" }],
+      mods: [item],
+    }),
+  );
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  for (const text of [manifest, patch])
+    writeFileSync(join(objects, hash(text)), text);
+  const run = (id, flags = [], status = 0) => {
+    const result = spawnSync(
+      process.execPath,
+      [join(src, "cli.ts"), id, "custom", "--json", "--foreground", ...flags],
+      {
+        env: {
+          ...env,
+          AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
+          npm_config_offline: "true",
+        },
+        cwd: home,
+        encoding: "utf8",
+      },
+    );
+    assert.equal(result.status, status, result.stderr + result.stdout);
+    return JSON.parse(result.stdout);
+  };
+  assert.match(run("other", [], 2).error, /Mod targets/);
+  assert.equal(run("fixture", ["--plan"]).installed, false);
+  assert.equal(existsSync(join(home, ".agent-native/apps/fixture")), false);
+  const first = run("fixture");
+  assert.equal(first.state, "closed");
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), first.cwd);
+  assert.equal(readFileSync(join(first.cwd, "item.txt"), "utf8"), "custom\n");
+  assert.equal(
+    readFileSync(join(first.root, "item.txt"), "utf8"),
+    "original\n",
+  );
+  const repeat = run("fixture");
+  assert.equal(repeat.commit, first.commit);
+  assert.equal(repeat.next, undefined);
+
+  // The Store moves to a new version while the reviewed one is installed.
+  const newer = patch.replace("+custom", "+newer custom");
+  const text = JSON.stringify({ ...JSON.parse(manifest), version: 2 });
+  for (const content of [newer, text])
+    writeFileSync(join(objects, hash(content)), content);
+  const publish = (source, target = {}) =>
+    writeFileSync(
+      join(catalog, "index.json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        repository: "BuilderIO/agent-native",
+        apps: [
+          { ...app, ...target },
+          { ...app, id: "other" },
+        ],
+        mods: [{ ...item, source }],
+      }),
+    );
+  publish({
+    ...item.source,
+    version: 2,
+    patch: hash(newer),
+    identity: hash(newer),
+    manifest: hash(text),
+  });
+  const kept = run("fixture");
+  assert.equal(kept.commit, first.commit);
+  assert.match(kept.next, /Your installed version stays/);
+  const root = ["--repo", first.root, "--json"];
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  const upgraded = run("fixture");
+  assert.equal(
+    readFileSync(join(upgraded.cwd, "item.txt"), "utf8"),
+    "newer custom\n",
+  );
+  // Reverting the listing leaves the installed version alone too.
+  publish(item.source);
+  assert.equal(run("fixture").commit, upgraded.commit);
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  assert.equal(
+    readFileSync(join(run("fixture").cwd, "item.txt"), "utf8"),
+    "custom\n",
+  );
+
+  const clone = join(home, "my clone");
+  git(home, "clone", "-q", join(home, "fixture.git"), clone);
+  const select = ["--repo", clone];
+  assert.match(run("fixture", select, 2).error, /matching GitHub/);
+  git(
+    clone,
+    "remote",
+    "add",
+    "upstream",
+    "https://github.com/example/fixture.git",
+  );
+  assert.equal(run("fixture", [...select, "--plan"]).root, clone);
+  assert.equal(run("fixture", ["--plan"]).root, first.root);
+  const dirtyPackage = JSON.stringify({ scripts: { dev: "uncommitted" } });
+  writeFileSync(join(clone, "package.json"), dirtyPackage);
+  const custom = run("fixture", select);
+  assert.equal(custom.root, clone);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), custom.cwd);
+  assert.equal(readFileSync(join(custom.cwd, "item.txt"), "utf8"), "custom\n");
+  assert.equal(readFileSync(join(clone, "package.json"), "utf8"), dirtyPackage);
+  assert.equal(
+    run("fixture", ["--dir", join(home, ".agent-native/apps")]).root,
+    first.root,
+  );
+  assert.equal(run("fixture").cwd, custom.cwd);
+  git(clone, "remote", "remove", "upstream");
+  assert.match(run("fixture", [], 3).error, /Saved Fixture checkout/);
+  renameSync(clone, join(home, "moved"));
+  assert.match(run("fixture", ["--plan"], 3).error, /--repo/);
+});
+
+test("PhotoCraft waits for a successful Cargo build and opens the reported executable", (t) => {
+  if (process.platform === "win32") return t.skip("Uses a POSIX Cargo fixture");
+  const { home, env, call, repo, base } = setup(t);
+  git(home, "clone", "-q", "--bare", repo, "photocraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  const app = call(["install", "storytold/photocraft@" + base]);
+  const cargo = join(home, "cargo");
+  const binary = join(home, "PhotoCraft binary");
+  env.PATH = home + ":" + env.PATH;
+  writeFileSync(binary, '#!/bin/sh\npwd > "$HOME/ran"\n', { mode: 0o755 });
+  const artifact = JSON.stringify({
+    reason: "compiler-artifact",
+    target: { name: "photocraft", kind: ["bin"] },
+    executable: binary,
+  });
+  writeFileSync(
+    cargo,
+    `#!/bin/sh
+[ "$*" = "build --release --locked -p photocraft --message-format=json-render-diagnostics" ] || exit 2
+echo '${artifact}'
+exit "$BUILD_STATUS"
+`,
+    { mode: 0o755 },
+  );
+  env.BUILD_STATUS = "1";
+  assert.match(call(["open", "photocraft"], 1).error, /failed to build/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  env.BUILD_STATUS = "0";
+  assert.equal(call(["open", "photocraft", "--foreground"]).state, "closed");
+  assert.equal(readFileSync(join(home, "ran"), "utf8").trim(), app.root);
+});
+
+test("native package launches pin the repository and revision before installing", (t) => {
+  const { home, call, mod } = setup(t);
+  const folder = mod("canvas");
+  const path = join(folder, "mod.json");
+  const manifest = JSON.parse(readFileSync(path, "utf8"));
+  manifest.app = "vscode";
+  manifest.target.repo = "microsoft/vscode";
+  writeFileSync(path, JSON.stringify(manifest));
+  const args = ["vscode", folder, "--plan"];
+  assert.match(call(args, 2).error, /Expected a package for microsoft\/vscode/);
+  manifest.base = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
+  writeFileSync(path, JSON.stringify(manifest));
+  assert.equal(call(args).state, "planned");
+  manifest.target.repo = "other/vscode";
+  writeFileSync(path, JSON.stringify(manifest));
+  assert.match(call(args, 2).error, /Expected a package/);
+  assert.equal(existsSync(join(home, ".agent-native/apps/vscode")), false);
+});
+
+test("VS Code refuses each stock identity field, including mixed Cursor profiles", async (t) => {
+  const { checkCodeProduct } = await import("../src/native.ts");
+  const { home } = setup(t);
+  const path = join(home, "product.json");
+  const product = {
+    nameShort: "My Code",
+    nameLong: "My Code",
+    applicationName: "my-code",
+    dataFolderName: ".my-code",
+    sharedDataFolderName: ".my-code-shared",
+    darwinBundleIdentifier: "com.agentnative.mycode",
+  };
+  writeFileSync(path, JSON.stringify(product));
+  checkCodeProduct(home);
+  const override = join(home, "product.overrides.json");
+  writeFileSync(override, JSON.stringify({ nameShort: "Code" }));
+  assert.throws(() => checkCodeProduct(home), /product.overrides/);
+  rmSync(override);
+  for (const [key, value] of Object.entries({
+    nameShort: "Cursor",
+    nameLong: "Visual Studio Code",
+    applicationName: "code-oss",
+    dataFolderName: ".vscode",
+    sharedDataFolderName: ".cursor-shared",
+    darwinBundleIdentifier: "com.microsoft.VSCode",
+  })) {
+    writeFileSync(path, JSON.stringify({ ...product, [key]: value }));
+    assert.throws(() => checkCodeProduct(home), /Refusing to open VS Code/);
+  }
+});
+
+test("VS Code preserves caller settings unless the test profile is explicit", async () => {
+  const { codeLaunch } = await import("../src/native.ts");
+  const user = {
+    HOME: "/fixture",
+    GIT_CONFIG_GLOBAL: "/fixture/gitconfig",
+    CFFIXED_USER_HOME: "/fixture",
+    XDG_CONFIG_HOME: "/fixture/config",
+  };
+  for (const mode of [undefined, "0", "1"]) {
+    const env = { ...user, AN_MOD_TEST_PROFILE: mode };
+    const args = codeLaunch("/build", "/profile", "/app", env);
+    const testProfile = mode === "1";
+    assert.equal(args.includes("--use-mock-keychain"), testProfile);
+    assert.equal(args.includes("--password-store=basic"), testProfile);
+    assert.equal(env.HOME, testProfile ? "/profile/home" : user.HOME);
+    assert.equal(env.CFFIXED_USER_HOME, env.HOME);
+    assert.equal(
+      env.XDG_CONFIG_HOME,
+      testProfile ? "/profile/home/.config" : user.XDG_CONFIG_HOME,
+    );
+    assert.equal(
+      env.GIT_CONFIG_GLOBAL,
+      testProfile ? "/dev/null" : user.GIT_CONFIG_GLOBAL,
+    );
+    assert.deepEqual(args.slice(2, 8), [
+      "--user-data-dir",
+      "/profile/data",
+      "--extensions-dir",
+      "/profile/extensions",
+      "--shared-data-dir",
+      "/profile/shared",
+    ]);
+  }
+  const inherited = {};
+  codeLaunch("/build", "/profile", "/app", inherited);
+  assert.equal("GIT_CONFIG_GLOBAL" in inherited, false);
+});
+
+test("Live Component prints a pasteable command even for shell metacharacters", () => {
+  const cwd = "/build path/it's $(false)";
+  const command = liveComponentCommand(cwd);
+  assert.equal(
+    execFileSync("sh", ["-c", 'node() { printf "%s" "$1"; }; ' + command], {
+      encoding: "utf8",
+    }),
+    join(cwd, "scripts/live-component.mjs"),
+  );
+});
+
+test("a downloaded pnpm is linked before use", (t) => {
+  if (process.platform === "win32") return t.skip("POSIX executables");
+  const { home, env } = setup(t);
+  const modules = join(home, "npx/node_modules");
+  const bin = join(modules, ".bin");
+  const pnpm = join(modules, "pnpm");
+  const tools = join(home, "tools");
+  for (const folder of [bin, pnpm, tools])
+    mkdirSync(folder, { recursive: true });
+  const script = (path, text) => writeFileSync(path, text, { mode: 0o755 });
+  // pnpm 12's launcher has no shebang until its install script replaces it.
+  script(join(pnpm, "pnpm"), "exit 7\n");
+  symlinkSync("../pnpm/pnpm", join(bin, "pnpm"));
+  writeFileSync(
+    join(pnpm, "install.js"),
+    `require("node:fs").writeFileSync(
+      require("node:path").join(__dirname, "pnpm"),
+      "#!/bin/sh\\necho 12.26.0\\n",
+    );\n`,
+  );
+  script(
+    join(bin, "node"),
+    `#!/bin/sh
+if [ "$1" = --version ]; then echo v24.22.3; else exec "${process.execPath}" "$@"; fi
+`,
+  );
+  script(join(tools, "pnpm"), "#!/bin/sh\necho 1.0.0\n");
+  script(join(tools, "npm"), `#!/bin/sh\necho "${bin}:$PATH"\n`);
+  const source = new URL("../src/toolchain.ts", import.meta.url).href;
+  const path = execFileSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { toolEnvironment } from ${JSON.stringify(source)};
+       console.log(toolEnvironment("24.22.3", "pnpm", "12.26.0", "retry").PATH);`,
+    ],
+    { env: { ...env, PATH: tools + ":/usr/bin:/bin" }, encoding: "utf8" },
+  );
+  assert.equal(path.split(":")[0], bin);
+});
+
+test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {
+  if (process.platform !== "darwin") return t.skip("macOS bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const product = {
+    nameShort: "Code - OSS",
+    nameLong: "Code - OSS",
+    applicationName: "code-oss",
+    dataFolderName: ".vscode-oss",
+    sharedDataFolderName: ".vscode-oss-shared",
+    darwinBundleIdentifier: "com.visualstudio.code.oss",
+  };
+  writeFileSync(join(repo, "product.json"), JSON.stringify(product));
+  writeFileSync(
+    join(repo, "package.json"),
+    JSON.stringify({ packageManager: "pnpm@12.26.0" }),
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Stock identity"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "vscode.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/microsoft/";
+  const app = call([
+    "install",
+    "microsoft/vscode@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  // Older versions registered these checkouts without a launch command.
+  const registrations = join(home, ".agent-native/mods/apps");
+  const file = join(registrations, readdirSync(registrations)[0]);
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(file, JSON.stringify({ ...record, launch: [] }));
+  const profile = join(app.root, ".git/agent-native/vscode");
+  env.PATH = home + ":" + env.PATH;
+  env.AN_MOD_TEST_PROFILE = "1";
+  env.VSCODE_PORTABLE = home;
+  env.VSCODE_APPDATA = home;
+  env.VSCODE_EXTENSIONS = home;
+  env.TEST_ROOT = home;
+  writeFileSync(join(home, "node"), "#!/bin/sh\necho v24.22.3\n", {
+    mode: 0o755,
+  });
+  writeFileSync(
+    join(home, "pnpm"),
+    `#!/bin/sh
+set -eu
+if [ "$1" = --version ]; then echo 12.26.0; exit; fi
+[ "$HOME" = "$TEST_ROOT/.agent-native/apps/vscode/.git/agent-native/vscode/home" ] || exit 3
+[ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
+echo "$*" >> "$TEST_ROOT/steps"
+case "$*" in
+  'install --frozen-lockfile')
+    if [ -e "$TEST_ROOT/limited" ]; then
+      echo 'GET https://api.github.com/repos/x/releases'
+      echo 'Error: Request failed: 403'
+      exit 1
+    fi
+    mkdir -p node_modules ;;
+  'run electron')
+    bundle=".build/electron/My Code.app/Contents"
+    mkdir -p "$bundle/MacOS"
+    echo '{"CFBundleName":"My Code","CFBundleIdentifier":"com.agentnative.mycode"}' > "$bundle/Info.plist"
+    cat > "$bundle/MacOS/My Code" <<'SCRIPT'
+#!/bin/sh
+[ -z "$VSCODE_PORTABLE$VSCODE_APPDATA$VSCODE_EXTENSIONS" ] || exit 1
+printf '%s\\n' "$HOME" "$@" > "$TEST_ROOT/args"
+SCRIPT
+    chmod +x "$bundle/MacOS/My Code";;
+  'run download-builtin-extensions') exit 1;;
+  'run build-fast') mkdir -p out; touch out/main.js;;
+  *) exit 2;;
+esac
+`,
+    { mode: 0o755 },
+  );
+  const args = ["open", "vscode", "--foreground"];
+  writeFileSync(join(home, "limited"), "");
+  assert.match(call(args, 1).error, /GitHub's hourly download limit/);
+  rmSync(join(home, "limited"));
+  rmSync(join(home, "steps"));
+  const result = call(args);
+  assert.equal(result.state, "closed");
+  assert.deepEqual(
+    JSON.parse(readFileSync(join(app.root, "product.json"), "utf8")),
+    product,
+  );
+  const launchProduct = join(result.cwd, "product.json");
+  const branded = readFileSync(launchProduct, "utf8");
+  assert.equal(JSON.parse(branded).nameShort, "My Code");
+  writeFileSync(launchProduct, JSON.stringify(product));
+  assert.match(call(args, 2).error, /Refusing to open VS Code/);
+  writeFileSync(launchProduct, branded);
+  const lines = readFileSync(join(home, "args"), "utf8").split("\n");
+  assert.equal(lines[0], join(profile, "home"));
+  for (const [flag, folder] of [
+    ["--user-data-dir", "data"],
+    ["--extensions-dir", "extensions"],
+    ["--shared-data-dir", "shared"],
+  ]) {
+    assert.equal(lines[lines.indexOf(flag) + 1], join(profile, folder));
+  }
+  assert.equal(call(args).state, "closed");
+  assert.deepEqual(
+    readFileSync(join(home, "steps"), "utf8").trim().split("\n"),
+    [
+      "install --frozen-lockfile",
+      "run electron",
+      "run download-builtin-extensions",
+      "run build-fast",
+    ],
+  );
+  writeFileSync(
+    join(result.cwd, ".build/electron/My Code.app/Contents/Info.plist"),
+    JSON.stringify({
+      CFBundleName: "My Code",
+      CFBundleIdentifier: "com.microsoft.VSCode",
+    }),
+  );
+  assert.match(call(args, 2).error, /different name or bundle ID/);
+});
+
+test("Ghostty Tag starts with its own settings file and never the person's", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const project = join(repo, "macos/Ghostty.xcodeproj");
+  mkdirSync(project, { recursive: true });
+  writeFileSync(
+    join(project, "project.pbxproj"),
+    "PRODUCT_BUNDLE_IDENTIFIER = com.agentnative.ghosttytag;\n",
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Tag"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "ghostty.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/ghostty-org/";
+  const app = call([
+    "install",
+    "ghostty-org/ghostty@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "ghostty", "--foreground"];
+  env.PATH = home + ":" + env.PATH;
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  for (const name of ["xcodebuild", "xcrun", "msgfmt"]) tool(name, "exit 1");
+  tool("zig", "echo 0.16.0");
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 16.4'");
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 26.0'; echo 'Build version 17A1'");
+  assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
+  for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
+  assert.deepEqual(missing(), ["Zig"]);
+  // Stop in the first build step, then stand in for the finished build.
+  tool("zig", '[ "$1" = version ] && echo 0.17.0');
+  assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
+  const profile = join(app.root, ".git/agent-native/ghostty");
+  const commit = git(app.root, "rev-parse", "HEAD");
+  const bundle = join(
+    app.root,
+    ".git/agent-native/launch",
+    commit,
+    "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
+  );
+  mkdirSync(join(bundle, "MacOS"), { recursive: true });
+  mkdirSync(join(profile, "built"), { recursive: true });
+  writeFileSync(join(profile, "built", commit), "true");
+  const plist = {
+    CFBundleIdentifier: "com.agentnative.ghosttytag",
+    CFBundleName: "GhosttyTag",
+    CFBundleDisplayName: "Ghostty Tag",
+    CFBundleExecutable: "ghostty",
+  };
+  writeFileSync(join(bundle, "Info.plist"), JSON.stringify(plist));
+  env.TEST_ROOT = home;
+  env.GHOSTTY_CONFIG_PATH = join(home, "personal");
+  env.GHOSTTY_RESOURCES_DIR = join(home, "personal");
+  writeFileSync(
+    join(bundle, "MacOS/ghostty"),
+    `#!/bin/sh
+env | grep '^GHOSTTY_' > "$TEST_ROOT/ghostty-env"
+printf '%s\\n' "$@" > "$TEST_ROOT/args"
+`,
+    { mode: 0o755 },
+  );
+  const config = join(profile, "config.ghostty");
+  for (const text of ["", "font-size = 22\n"]) {
+    if (text) writeFileSync(config, text);
+    assert.equal(call(args).state, "closed");
+    assert.deepEqual(
+      readFileSync(join(home, "args"), "utf8").trim().split("\n").slice(0, 2),
+      ["--config-default-files=false", "--config-file=" + config],
+    );
+    assert.equal(readFileSync(join(home, "ghostty-env"), "utf8"), "");
+    assert.equal(readFileSync(config, "utf8"), text);
+  }
+  writeFileSync(
+    join(bundle, "Info.plist"),
+    JSON.stringify({ ...plist, CFBundleIdentifier: "com.mitchellh.ghostty" }),
+  );
+  assert.match(call(args, 2).error, /different Ghostty app/);
+});
+
+test("native catalog targets stay separate from host-only mods", (t) => {
+  const { call, home } = setup(t);
+  const data = catalogData(
+    JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
+  );
+  for (const [id, repo, base] of [
+    [
+      "ghostty",
+      "ghostty-org/ghostty",
+      "83fb95624b0439ee660c2679b43b38c8b63769cd",
+    ],
+    ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
+  ]) {
+    const app = data.apps.find((a) => a.id === id);
+    assert.equal(app.repo, repo);
+    assert.equal(app.base, base);
+  }
+  for (const [app, id] of [
+    ["ghostty", "ghostty-fix-this-error"],
+    ["code-server", "code-server-route-comments"],
+    ["vscode", "code-server-route-comments"],
+  ]) {
+    const row = listing(data, id);
+    assert.equal(
+      call([app, id, "--plan"], 2).error,
+      "This mod needs Desktop or a matching app release. See " + row.url,
+    );
+  }
+  const path = join(home, "catalog.json");
+  data.mods.push({
+    id: "vscode-test",
+    app: "vscode",
+    status: "desktop",
+    title: "Test",
+    summary: "",
+    url: "https://example.org",
+  });
+  for (const apps of [data.apps, [...data.apps].reverse()]) {
+    writeFileSync(path, JSON.stringify({ ...data, apps }));
+    const find = (repo) =>
+      call(["find", "--repo", repo, "--catalog", path]).mods.map((m) => m.app);
+    assert.deepEqual(
+      new Set(find("vscode")),
+      new Set(["vscode", "code-server"]),
+    );
+    assert.deepEqual(new Set(find("code-server")), new Set(["code-server"]));
+    assert.deepEqual(new Set(find("microsoft/vscode")), new Set(["vscode"]));
+  }
+});
+
+test("one-command source plans require each listing's own pinned app revision", (t) => {
+  const { home, env, mod } = setup(t);
+  const dir = mod("custom");
+  const patch = readFileSync(join(dir, "changes.patch"), "utf8");
+  const manifest = JSON.parse(readFileSync(join(dir, "mod.json"), "utf8"));
+  const src = join(home, "packages/mods/src");
+  cpSync("src", src, { recursive: true });
+  const catalog = join(home, "packages/docs/public/mods");
+  const objects = join(home, ".agent-native/mods/objects");
+  for (const folder of [catalog, objects])
+    mkdirSync(folder, { recursive: true });
+  const data = JSON.parse(
+    readFileSync("../docs/public/mods/index.json", "utf8"),
+  );
+  for (const id of ["vscode", "ghostty"]) {
+    const app = data.apps.find((a) => a.id === id);
+    assert.ok(app.base);
+    const text = JSON.stringify({
+      ...manifest,
+      app: id,
+      base: app.base,
+      target: { repo: app.repo, subdir: "." },
+    });
+    for (const content of [text, patch])
+      writeFileSync(join(objects, hash(content)), content);
+    const row = {
+      app: id,
+      id: "custom",
+      title: "Custom",
+      summary: "Change item",
+      status: "source",
+      url: "https://example.org",
+      source: {
+        id: "custom",
+        version: 1,
+        base: app.base,
+        manifest: hash(text),
+        patch: hash(patch),
+        identity: hash(patch),
+      },
+    };
+    const plan = () => {
+      writeFileSync(
+        join(catalog, "index.json"),
+        JSON.stringify({ ...data, mods: [row] }),
+      );
+      const result = spawnSync(
+        process.execPath,
+        [join(src, "cli.ts"), id, "custom", "--plan", "--json"],
+        {
+          env: {
+            ...env,
+            AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
+          },
+          cwd: home,
+          encoding: "utf8",
+        },
+      );
+      return JSON.parse(result.stdout);
+    };
+    assert.equal(plan().repo, app.repo);
+    row.source.base = "0".repeat(40);
+    assert.match(plan().error, /matching app release/);
+    app.base = row.source.base;
+    assert.match(
+      plan().error,
+      new RegExp("npx an-mod@latest " + id + " custom"),
+    );
+  }
+});
+
+void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+  const { home, call } = setup(t);
+  const data = catalogData(
+    JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
+  );
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  for (const [app, id, repo] of [
+    ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
+    ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
+    ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
+    ["vscode", "vscode-canvas", "microsoft/vscode"],
+    ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
+  ]) {
+    const { source } = listing(data, id);
+    assert.ok(source);
+    for (const [file, digest] of [
+      ["mod.json", source.manifest],
+      ["changes.patch", source.patch],
+    ]) {
+      const bytes = readFileSync(join("../../mods", app, id, file));
+      assert.equal(hash(bytes), digest);
+      writeFileSync(join(objects, digest), bytes);
+    }
+    const plan = call([app, id, "--plan"]);
+    assert.equal(plan.app, app);
+    assert.equal(plan.mod.id, id);
+    assert.equal(plan.mod.base, source.base);
+    assert.equal(plan.repo, repo);
+    assert.equal(plan.recipe, undefined);
+  }
+  assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+});
+
+function personalCommit(root) {
+  writeFileSync(join(root, "work.txt"), "personal");
+  git(root, "add", "work.txt");
+  git(
+    root,
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=test@example.invalid",
+    "commit",
+    "-qm",
+    "My work",
+  );
+  return git(root, "rev-parse", "HEAD");
+}
+
+function recover(report, saved, env, home) {
+  const message = report.brief ?? report.error;
+  assert.ok(message.includes(saved.branch));
+  assert.ok(message.includes(saved.recover));
+  execFileSync("/bin/sh", ["-ec", saved.recover], {
+    env,
+    cwd: home,
+    stdio: "pipe",
+  });
+}
+
+test("detached commits keep saved mods visible and block unmodified launches and changes", (t) => {
+  const { home, call, mod, env, base } = setup(t, true);
+  const parent = join(home, "My apps' folder");
+  const { root } = call([
+    "install",
+    "example/fixture",
+    "--dir",
+    parent,
+    "--no-setup",
+  ]);
+  const first = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  writeFileSync(join(root, "draft.txt"), "draft");
+  const status = () => call(["status", "--repo", root]);
+  const dirty = status();
+  assert.match(dirty.brief, /commit or stash/i);
+  assert.equal(readFileSync(join(root, "draft.txt"), "utf8"), "draft");
+  rmSync(join(root, "draft.txt"));
+  const report = status();
+  assert.equal(report.published, false);
+  assert.equal(report.commit, personal);
+  assert.deepEqual(report.mods, []);
+  assert.match(report.brief, /not active here/);
+  assert.ok(!report.brief.includes("stash"));
+  assert.equal(report.savedMods.length, 1);
+  const [saved] = report.savedMods;
+  assert.equal(saved.branch, first.branch);
+  assert.equal(saved.commit, first.commit);
+  assert.deepEqual(saved.mods, ["first"]);
+  assert.ok(saved.recover.includes(base));
+  const output = execFileSync(
+    process.execPath,
+    [cli, "status", "--repo", root],
+    {
+      env,
+      encoding: "utf8",
+    },
+  );
+  assert.equal(output.trim(), report.brief);
+  const open = ["open", "fixture", "--dir", parent, "--foreground"];
+  for (const args of [
+    open,
+    ["add", mod("second"), "--repo", root],
+    ["remove", "first", "--repo", root],
+    ["rollback", "--repo", root],
+  ]) {
+    const blocked = call(args, 3);
+    assert.equal(blocked.error, report.brief);
+    assert.deepEqual(blocked.savedMods, report.savedMods);
+  }
+  const refused = spawnSync(process.execPath, [cli, ...open], {
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(refused.status, 3);
+  assert.equal(refused.stderr.trim(), report.brief);
+  assert.ok(!existsSync(join(home, "ran")));
+  assert.equal(git(root, "rev-parse", "HEAD"), personal);
+  assert.equal(git(root, "rev-parse", first.branch), first.commit);
+  recover(report, saved, env, home);
+  assert.equal(git(root, "rev-parse", "HEAD"), base);
+  assert.equal(git(root, "rev-parse", report.backupBranch), personal);
+  assert.equal(
+    git(root, "show", report.backupBranch + ":work.txt"),
+    "personal",
+  );
+  assert.equal(status().mods[0].id, "first");
+  writeFileSync(
+    join(home, "npm"),
+    '#!/bin/sh\nif [ "$1" = run ]; then cat item.txt > "$HOME/ran"; fi\n',
+    { mode: 0o755 },
+  );
+  env.PATH = home + ":/usr/bin:/bin";
+  assert.equal(call(open).commit, first.commit);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
+});
+
+test("a detached commit can continue without its saved mods on the suggested branch", (t) => {
+  const { home, call, mod, env } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  const { brief, backupBranch } = call(["status", "--repo", root]);
+  const [hint, command] = brief.split("\n").slice(-2);
+  assert.match(hint, /without these mods/);
+  execFileSync("/bin/sh", ["-ec", command], { env, cwd: home, stdio: "pipe" });
+  assert.equal(git(root, "branch", "--show-current"), backupBranch);
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
+test("a new named branch opens without the mods saved on another branch", (t) => {
+  const { call, mod, home } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  git(root, "switch", "-qc", "my-changes");
+  const personal = personalCommit(root);
+  const report = call(["list"], 0, root);
+  assert.deepEqual(report.mods, []);
+  assert.ok(report.note.includes(saved.branch));
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), root);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
+test("a changed branch explains how to save commits and recover each mod set", (t) => {
+  const { call, mod, home, env, repo } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const second = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "main");
+  const personal = personalCommit(repo);
+  git(repo, "branch", "mods-" + first.commit.slice(0, 8), personal);
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /main.*changed/);
+  assert.match(report.error, /choose one/i);
+  assert.equal(report.savedMods.length, 2);
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const detached = call(["status"], 0, repo);
+  assert.deepEqual(detached.savedMods, report.savedMods);
+  assert.match(detached.brief, /choose one/i);
+  git(repo, "switch", "-q", "main");
+  for (const original of [first, second]) {
+    const stale = call(["rollback"], 3, repo);
+    const saved = stale.savedMods.find((s) => s.branch === original.branch);
+    assert.deepEqual(saved.mods, [original.mods[0].id]);
+    assert.ok(saved.recover.includes(original.commit));
+    recover(stale, saved, env, home);
+    assert.equal(git(repo, "rev-parse", stale.backupBranch), personal);
+    assert.equal(git(repo, "rev-parse", "main"), personal);
+    assert.equal(git(repo, "rev-parse", "HEAD"), original.commit);
+    assert.equal(call(["status"], 0, repo).mods[0].id, original.mods[0].id);
+    git(repo, "switch", "-q", "main");
+  }
+});
+
+test("recovery keeps an ignored local file that the saved mods would replace", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const origin = "https://github.com/example/fixture.git";
+  git(repo, "remote", "add", "origin", origin);
+  git(repo, "switch", "-qc", "tracked");
+  writeFileSync(join(repo, "local.cfg"), "from the mods branch");
+  git(repo, "add", "local.cfg");
+  const identity = ["-c", "user.name=Fixture"];
+  identity.push("-c", "user.email=test@example.invalid");
+  git(repo, ...identity, "commit", "-qm", "Track settings");
+  call(["add", mod("first")], 0, repo);
+  git(repo, "rm", "-q", "--cached", "local.cfg");
+  writeFileSync(join(repo, ".gitignore"), "local.cfg\n");
+  git(repo, "add", ".gitignore");
+  const personal = personalCommit(repo);
+  writeFileSync(join(repo, "local.cfg"), "mine");
+  const [saved] = call(["status"], 3, repo).savedMods;
+  assert.throws(
+    () =>
+      execFileSync("/bin/sh", ["-ec", saved.recover], {
+        env,
+        cwd: home,
+        stdio: "pipe",
+      }),
+    /local\.cfg/,
+  );
+  assert.equal(readFileSync(join(repo, "local.cfg"), "utf8"), "mine");
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const [detached] = call(["status"], 0, repo).savedMods;
+  assert.ok(detached.recover.includes("switch --no-overwrite-ignore"));
+});
+
+test("unreadable saved mods don't hide the sets that still work", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "--detach", broken.commit);
+  const lock = ".agent-native/mods.lock.json";
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  personalCommit(repo);
+  git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+  git(repo, "switch", "-q", "main");
+  for (const args of [["status"], ["add", mod("third")]]) {
+    const current = call(args, 3, repo);
+    assert.ok(
+      current.error.startsWith(`The mods on ${broken.branch} can't be read.\n`),
+    );
+    assert.ok(!current.error.includes("Restore"));
+    assert.deepEqual(
+      current.savedMods.map((s) => s.branch),
+      [healthy.branch],
+    );
+    assert.ok(!current.error.includes("keep working"));
+  }
+  git(repo, "switch", "-qc", "named", "other");
+  const named = call(["status"], 0, repo);
+  assert.ok(named.note.includes(healthy.branch));
+  assert.ok(named.note.includes("can't be read: " + broken.branch));
+  git(repo, "switch", "-q", "--detach", "other");
+  personalCommit(repo);
+  const report = call(["status"], 0, repo);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.branch),
+    [healthy.branch],
+  );
+  assert.ok(report.brief.includes("can't be read: " + broken.branch));
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), healthy.commit);
+});
+
+test("a saved set with the wrong kind of value doesn't hide the others", (t) => {
+  const { call, mod, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  const stack = JSON.parse(git(repo, "show", broken.commit + ":" + lock));
+  const [saved] = stack.mods;
+  for (const damage of [
+    { upstream: [stack.upstream] },
+    { repo: undefined },
+    { mods: [{ ...saved, id: [saved.id] }] },
+    { mods: [{ ...saved, commit: [saved.commit] }] },
+    { mods: [{ ...saved, checks: undefined }] },
+    { mods: [{ ...saved, checks: [{ file: "a.txt" }] }] },
+  ]) {
+    git(repo, "switch", "-q", "--detach", broken.commit);
+    writeFileSync(join(repo, lock), JSON.stringify({ ...stack, ...damage }));
+    git(repo, "add", lock);
+    personalCommit(repo);
+    git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+    git(repo, "switch", "-q", "main");
+    const current = call(["status"], 3, repo);
+    assert.ok(current.error.startsWith(`The mods on ${broken.branch} can't`));
+    git(repo, "switch", "-q", "--detach", "other");
+    const report = call(["status"], 0, repo);
+    assert.ok(report.brief.includes("can't be read: " + broken.branch));
+    for (const { savedMods } of [current, report])
+      assert.deepEqual(
+        savedMods.map((s) => s.branch),
+        [healthy.branch],
+      );
+  }
+});
+
+test("a Git failure isn't reported as a damaged mods file", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  const blob = git(repo, "rev-parse", "HEAD:" + lock);
+  const object = join(repo, ".git/objects", blob.slice(0, 2), blob.slice(2));
+  renameSync(object, object + ".moved");
+  const { error } = call(["status"], 1, repo);
+  assert.match(error, /^fatal: /);
+  assert.ok(!error.includes("Restore"));
+  renameSync(object + ".moved", object);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
+});
+
+test("a branch recreated with unrelated history still offers its saved mods", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-q", "--orphan", "fresh");
+  const unrelated = personalCommit(repo);
+  git(repo, "branch", "-f", "main", unrelated);
+  git(repo, "switch", "-q", "main");
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /^Branch main changed after you added mods\./);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.commit),
+    [saved.commit],
+  );
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), saved.commit);
+  assert.equal(git(repo, "rev-parse", report.backupBranch), unrelated);
+});
+
+test("a committed mods file that can't be read names where it is and how to fix it", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  const damaged = personalCommit(repo);
+  const fix = `Restore ${lock} from an earlier commit.`;
+  const named = call(["status"], 3, repo);
+  assert.ok(
+    named.error.startsWith(
+      `The mods on branch recovered can't be read.\n${fix}\n`,
+    ),
+  );
+  assert.deepEqual(
+    named.savedMods.map((s) => s.branch),
+    [saved.branch],
+  );
+  git(repo, "switch", "-q", "--detach");
+  assert.ok(
+    call(["status"], 3, repo).error.startsWith(
+      `The mods on commit ${damaged.slice(0, 8)} can't be read.\n`,
+    ),
+  );
+  git(repo, "switch", "-q", "recovered");
+  git(repo, "update-ref", "-d", "refs/heads/" + saved.branch);
+  const alone = call(["status"], 3, repo);
+  assert.equal(
+    alone.error,
+    `The mods on branch recovered can't be read.\n${fix}`,
+  );
+  assert.deepEqual(alone.savedMods, []);
+  git(repo, "checkout", "-q", saved.commit, "--", lock);
+  personalCommit(repo);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
+});
+
+test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo } = setup(t);
+  const files = {
+    "apps/figcraft/src/main.rs":
+      'else { "ai.storyteller.figcraft" }\nfig.set_startup_update_check(true);\n' +
+      "if let Some(root) = launch_profile::current().root() {\n" +
+      'figcraft_ui_egui::channel::install_nightly(env!("FIGCRAFT_BUILT_VERSION"), option_env!("FIGCRAFT_BUILD_SHA"));\n}',
+    "apps/figcraft/src/services.rs":
+      "config_dir_for(crate::launch_profile::current(), &craft_settings::Probe { platform_config_dir: platform_dir(), ..Default::default() })",
+    "crates/text/src/fontdb.rs":
+      "v.extend(craft_font_catalog::font_store_dir(&craft_font_catalog::FontEnv::from_process()));",
+    "crates/engine/src/cmd/image.rs": 'base.join("FigCraft image edits")',
+    "crates/agent/src/session.rs": 'temp_dir().join("figcraft-agent")',
+    "crates/ui-egui/src/framework.rs":
+      'const APP_ID: &str = "ai.storyteller.figcraft";\nid: "figcraft", name: "FigCraft"',
+    "crates/ui-egui/src/channel.rs": 'else { "FigCraft" }',
+    "crates/ui-egui/src/agents.rs":
+      'pub const LAUNCHER_APP_ID: &str = "figcraft";\nconst APP_NAME: &str = "FigCraft";',
+  };
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(repo, path, ".."), { recursive: true });
+    writeFileSync(join(repo, path), text);
+  }
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Desktop sources"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "figcraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  const app = call([
+    "install",
+    "storytold/figcraft@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  assert.deepEqual(app.setup, [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-p",
+    "figcraft",
+  ]);
+  assert.match(app.next, /an-mod open figcraft/);
+  const registrations = join(home, ".agent-native/mods/apps");
+  const file = join(registrations, readdirSync(registrations)[0]);
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(file, JSON.stringify({ ...record, launch: [], setup: [] }));
+  const open = ["open", "figcraft", "--foreground"];
+  env.PATH = home + ":/usr/bin:/bin";
+  env.FIGCRAFT_CONFIG_DIR = join(home, "stock");
+  env.FIGCRAFT_CONTROL_PORT = "1234";
+  env.FIGCRAFT_BUILD_CHANNEL = "nightly-v1";
+  env.CARGO_TARGET_DIR = join(home, "shared");
+  const rustc = join(home, "rustc");
+  writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  assert.match(call(open, 1).error, /Rust 1\.95.*https:\/\/rustup.rs/);
+  writeFileSync(
+    rustc,
+    '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+  );
+  writeFileSync(
+    join(home, "cargo"),
+    `#!/bin/sh
+set -eu
+[ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
+[ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
+[ "$CARGO_TARGET_DIR" = "$PWD/target" ]
+grep -q 'com.agentnative.myfigcraft' apps/figcraft/src/main.rs
+grep -q 'com.agentnative.myfigcraft' crates/ui-egui/src/framework.rs
+grep -q 'My FigCraft' crates/ui-egui/src/channel.rs
+grep -q 'services::config_dir' apps/figcraft/src/main.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' apps/figcraft/src/services.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' crates/text/src/fontdb.rs
+grep -q 'my-figcraft' crates/ui-egui/src/agents.rs
+grep -q 'My FigCraft image edits' crates/engine/src/cmd/image.rs
+grep -q 'my-figcraft-agent' crates/agent/src/session.rs
+echo '{"reason":"compiler-artifact","target":{"name":"photocraft","kind":["bin"]},"executable":"/wrong"}'
+mkdir -p target/release
+cat > target/release/figcraft <<'FAKE'
+#!/bin/sh
+[ -z "$FIGCRAFT_CONTROL_PORT" ] || exit 2
+printf '%s' "$FIGCRAFT_CONFIG_DIR" > "$HOME/ran"
+FAKE
+chmod +x target/release/figcraft
+printf '{"reason":"compiler-artifact","target":{"name":"figcraft","kind":["bin"]},"executable":"%s"}\\n' "$ARTIFACT"
+exit "$BUILD_STATUS"
+`,
+    { mode: 0o755 },
+  );
+  const common = join(app.root, ".git/agent-native");
+  const cwd = join(common, "launch", app.base);
+  env.ARTIFACT = join(cwd, "target/release/figcraft");
+  env.BUILD_STATUS = "1";
+  assert.match(call(open, 1).error, /FigCraft failed to build/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  env.BUILD_STATUS = "0";
+  const result = call(open);
+  assert.equal(result.state, "closed");
+  assert.equal(result.cwd, cwd);
+  assert.equal(
+    readFileSync(join(home, "ran"), "utf8"),
+    join(common, "figcraft/config"),
+  );
+  assert.equal(existsSync(env.FIGCRAFT_CONFIG_DIR), false);
+  for (const [path, text] of Object.entries(files))
+    assert.equal(readFileSync(join(app.root, path), "utf8"), text);
+  if (process.platform === "darwin") {
+    const plist = join(cwd, "target/My FigCraft.app/Contents/Info.plist");
+    assert.match(readFileSync(plist, "utf8"), /com\.agentnative\.myfigcraft/);
+  }
+  assert.equal(call(open).state, "closed");
+  const config = join(common, "figcraft/config");
+  renameSync(config, config + ".old");
+  symlinkSync(home, config);
+  assert.match(call(open, 2).error, /redirected FigCraft folder/);
+  rmSync(config);
+  renameSync(config + ".old", config);
+  env.ARTIFACT = join(home, "other");
+  assert.match(call(open, 2).error, /outside its build directory/);
+  writeFileSync(
+    join(cwd, "crates/ui-egui/src/channel.rs"),
+    "unrecognized identity",
+  );
+  assert.match(call(open, 2).error, /changed build identity/);
+  writeFileSync(file, JSON.stringify({ ...record, setup: ["cargo", "run"] }));
+  assert.match(call(open, 2).error, /Invalid figcraft command/);
 });

@@ -1759,6 +1759,7 @@ export default {
       copyOf: "{{route}} のコピー",
       made: "作成日時",
       differs: "ライブとの違い",
+      leftOut: "対象外: ソースの場所なし",
       frames_other: "{{count}} 個のフレーム",
     },
     buildChip: {
@@ -2497,6 +2498,7 @@ export default {
     screens: "フレーム",
     pages: "ページ",
     components: "コンポーネント",
+    noComponents: "コンポーネントはありません",
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",
@@ -3434,6 +3436,8 @@ export default {
     banner: {
       starting: "アプリを起動しています…",
       buildFailed: "アプリをビルドできませんでした",
+      buildTimedOut:
+        "アプリから応答がありません。変更はまだ反映される可能性があります。再度ビルドする前にライブフレームを確認してください",
       retry: "再試行",
     },
     setup: {

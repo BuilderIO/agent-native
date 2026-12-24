@@ -147,6 +147,28 @@ describe("generate-screens", () => {
     });
   });
 
+  it("tells the fan-out to snapshot each saved file before screenshot-driven repairs", async () => {
+    const result = await action.run({
+      designId: "design_123",
+      prompt: "Add onboarding and empty states",
+      screens: [{ title: "Onboarding" }, { title: "Empty State" }],
+    });
+
+    for (const text of [result.nextRequiredAction, action.tool.description]) {
+      const snapshot = text.indexOf("as `fileId` to `get-design-snapshot`");
+      const repair = text.indexOf("`edit-design` searches");
+
+      expect(text).toContain("After each `generate-design` succeeds");
+      expect(text).toContain("`savedFiles[].id`");
+      expect(snapshot).toBeGreaterThan(-1);
+      expect(repair).toBeGreaterThan(snapshot);
+      expect(text).toContain("saved snapshot");
+    }
+    expect(result.nextRequiredAction).toContain(
+      "Generate each target with generate-design",
+    );
+  });
+
   it("plans screens without recording a generation attempt", async () => {
     track.mockReset();
     await action.run({

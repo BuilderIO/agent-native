@@ -589,6 +589,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.fileTooLarge": "此文件超过 {{size}} MB 的上传大小限制。",
   "composer.sessionExpired": "会话已过期。请重新登录，然后再发送消息。",
   "composer.unsupportedFileType": "不支持此文件类型。",
+  "composer.uploadBuilderReconnect":
+    "需要重新连接 Builder.io。请在设置中重新连接 Builder，然后重试。",
   "composer.uploadUnavailable": "文件上传暂不可用。请稍后重试。",
   "composer.uploadOffline": "上传未能连接到服务器。请检查网络连接后重试。",
   "composer.submissionNotReady": "聊天尚未准备好发送。请稍等片刻后再发送。",
@@ -721,6 +723,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由于之前的尝试可能已经保存了更改，而我无法确认结果，因此我在再次执行写入操作前停止了。请先检查已保存的内容，再重试。",
   "errorMessages.runUnverified":
     "此对话已无法跟踪智能体，它可能仍在运行。请刷新以查看进度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "无法读取您保存的连接。如果问题仍然存在，请重新连接。",
   "errorMessages.runSignedOut":
     "您已退出登录，因此此对话无法跟踪智能体。请重新登录，然后刷新。",
   "errorMessages.malformedRequestAttachment":
@@ -728,7 +732,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "模型提供商无法读取此附件。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "errorMessages.noProviderConnected":
-    "尚未连接 LLM 提供商。打开设置 > 智能体 > AI 提供商，然后连接 Builder.io 或添加提供商密钥。",
+    "尚未连接 LLM 提供商。打开设置 > 智能体 > 模型，然后连接 Builder.io 或添加提供商密钥。",
   "errorMessages.openBuilderSpaceSettings": "打开 Builder 空间设置",
   "errorMessages.providerAuthentication":
     "模型提供商拒绝了已保存的 API 密钥。请在设置 → 集成 → API 密钥中更新密钥，然后重试。",
@@ -1148,6 +1152,14 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "重新生成响应",
   "message.restoreFailed": "恢复失败（{{status}}）。",
   "message.restoreQuestion": "恢复到此处？",
+  "message.revertChanged": "将更改",
+  "message.revertAdded": "将恢复",
+  "message.revertRemoved": "将移除",
+  "message.revertBoard": "画布将会更改",
+  "message.revertSettings": "设计设置将会更改",
+  "message.revertByAgent": "代理编辑",
+  "message.revertByUser": "手动编辑",
+  "message.revertPreviewFailed": "无法列出更改。",
   "message.revertQuestion": "还原到此处？此后所做的更改将会丢失。",
   "message.restoreRequestFailed": "恢复请求失败。",
   "message.historyUnavailable": "无法加载更改历史。",
@@ -1232,6 +1244,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "正在设置 Builder.io",
   "recovery.copyDebug": "复制调试信息",
   "recovery.copyFailed": "复制失败",
+  "recovery.leaseLost":
+    "服务器无法继续跟踪智能体的运行，因此运行已停止。未保存的输出可能会丢失。",
+  "recovery.leaseAttachmentUnavailable":
+    "原消息中的文件不可用。请将该文件附加到新消息中以继续。",
   "recovery.continueUnavailable": "此运行已无法继续。发送消息以继续。",
   "errorMessages.invalidAttachmentNamed":
     "模型提供商无法读取 {{name}}。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",

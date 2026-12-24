@@ -1,11 +1,11 @@
 ---
 title: "Protocole MCP"
-description: "Exposez votre application native d'agent en tant que serveur MCP distant afin que Claude, ChatGPT, Claude Code, Cursor et d'autres outils d'IA puissent appeler directement le actions de votre application."
+description: "Exposez votre application Agent-Native en tant que serveur MCP distant afin que Claude, ChatGPT, Claude Code, Cursor et d'autres outils d'IA puissent appeler directement le actions de votre application."
 ---
 
 # Protocole MCP
 
-**Cette page : référence du serveur MCP de niveau inférieur.** Comment chaque application native d'agent expose son actions sur MCP : le point de terminaison monté automatiquement, les modes d'authentification, la surface `tools/call`/`ask-agent` et le montage personnalisé. Accédez-y lorsque vous avez besoin de composants internes du serveur ; pour connecter un hôte, commencez par [External Agents](/docs/external-agents).
+**Cette page : référence du serveur MCP de niveau inférieur.** Comment chaque application Agent-Native expose son actions sur MCP : le point de terminaison monté automatiquement, les modes d'authentification, la surface `tools/call`/`ask-agent` et le montage personnalisé. Accédez-y lorsque vous avez besoin de composants internes du serveur ; pour connecter un hôte, commencez par [External Agents](/docs/external-agents).
 
 | Si vous voulez…                                                                               | Lire                                     |
 | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -14,11 +14,11 @@ description: "Exposez votre application native d'agent en tant que serveur MCP d
 | Créez des UI en ligne qui s'affichent dans Claude/ChatGPT                                     | [MCP Apps](/docs/mcp-apps)               |
 | Référence du serveur MCP de niveau inférieur (authentification, outils, montage personnalisé) | **Cette page** — Protocole MCP           |
 
-Chaque application native d'agent expose automatiquement un serveur distant MCP (Model Context Protocol), de sorte que les outils d'IA externes tels que Claude, les applications MCP personnalisées ChatGPT, le code Claude, le curseur, le Codex et le VS Code GitHub Copilot peuvent découvrir et appeler directement le actions de votre application — aucun code supplémentaire n'est nécessaire. Si votre objectif est de _connecter_ l'un de ces hôtes à une application hébergée, [External Agents](/docs/external-agents) couvre le connecteur Dispatch unique recommandé, les URL par application, les OAuth, les applications MCP en ligne UI et les liens profonds. Cette page documente ce qui se trouve en dessous.
+Chaque application Agent-Native expose automatiquement un serveur distant MCP (Model Context Protocol), de sorte que les outils d'IA externes tels que Claude, les applications MCP personnalisées ChatGPT, Claude Code, Cursor, Codex et VS Code GitHub Copilot peuvent découvrir et appeler directement le actions de votre application — aucun code supplémentaire n'est nécessaire. Si votre objectif est de _connecter_ l'un de ces hôtes à une application hébergée, [External Agents](/docs/external-agents) couvre le connecteur Dispatch unique recommandé, les URL par application, les OAuth, les applications MCP en ligne UI et les liens profonds. Cette page documente ce qui se trouve en dessous.
 
 ## Vue d'ensemble {#overview}
 
-MCP est le protocole standard pour connecter les outils d'IA à des capacités externes. Lorsque vous déployez une application native d'agent, elle monte automatiquement un point de terminaison MCP aux côtés du point de terminaison A2A existant. Tout client compatible MCP peut se connecter et utiliser les outils de votre application.
+MCP est le protocole standard pour connecter les outils d'IA à des capacités externes. Lorsque vous déployez une application Agent-Native, elle monte automatiquement un point de terminaison MCP aux côtés du point de terminaison A2A existant. Tout client compatible MCP peut se connecter et utiliser les outils de votre application.
 
 Concepts clés :
 
@@ -95,10 +95,10 @@ Les deux protocoles sont montés automatiquement. Utilisez celui qui correspond 
 | **Protocole**            | MCP HTTP diffusable                                                     | JSON-RPC 2.0                                   |
 | **Découverte d'outils**  | `tools/list`                                                            | Carte d'agent à `/.well-known/agent-card.json` |
 | **Point de terminaison** | `/mcp`                                                                  | `/_agent-native/a2a`                           |
-| **Supporté par**         | Claude, ChatGPT, Claude Code, Cursor, Codex, Cowork et autres hôtes MCP | Autres applications natives pour agents        |
+| **Supporté par**         | Claude, ChatGPT, Claude Code, Cursor, Codex, Cowork et autres hôtes MCP | Autres applications Agent-Native               |
 | **Exécution**            | Appels d'outils directs (pas de LLM supplémentaire)                     | Boucle d'agent complète (raisonnement LLM)     |
 
-Vous pouvez également utiliser l'outil `ask-agent` MCP pour tirer le meilleur parti des deux mondes : appelez-le à partir du code Claude et laissez l'agent de votre application raisonner sur des tâches complexes.
+Vous pouvez également utiliser l'outil `ask-agent` MCP pour tirer le meilleur parti des deux mondes : appelez-le à partir de Claude Code et laissez l'agent de votre application raisonner sur des tâches complexes.
 
 ## Configuration manuelle du client MCP {#manual-config}
 
@@ -122,7 +122,7 @@ Ou écrivez l'entrée à la main dans `.mcp.json` (portée du projet) ou `~/.cla
 }
 ```
 
-Exécutez ensuite `/mcp` dans le code Claude et choisissez **Authentifier**. Pour les clients qui ne peuvent pas exécuter MCP OAuth à distance, utilisez la page Connecter ou une entrée de jeton de porteur statique avec `headers.Authorization`. Une fois authentifié, vous pouvez utiliser les outils de votre application naturellement :
+Exécutez ensuite `/mcp` dans Claude Code et choisissez **Authentifier**. Pour les clients qui ne peuvent pas exécuter MCP OAuth à distance, utilisez la page Connecter ou une entrée de jeton de porteur statique avec `headers.Authorization`. Une fois authentifié, vous pouvez utiliser les outils de votre application naturellement :
 
 ```
 > draft an email to John about the Q3 report
@@ -140,7 +140,7 @@ POST https://your-app.example.com/mcp
 
 Le serveur prend en charge la négociation standard MCP : `initialize` → `initialized` → `tools/list` → `tools/call`.
 
-<Endpoint id="doc-block-bd4fya" title="Point de terminaison MCP" summary={"Le point de terminaison Streamable HTTP monté automatiquement et exposé par chaque application native d'agent."} method="POST" path="/mcp" summary="MCP Point de terminaison HTTP diffusable" auth="Standard remote MCP OAuth (Bearer access token), connect-minted JWT, or static ACCESS_TOKEN/ACCESS_TOKENS" params={[
+<Endpoint id="doc-block-bd4fya" title="Point de terminaison MCP" summary={"Le point de terminaison Streamable HTTP monté automatiquement et exposé par chaque application Agent-Native."} method="POST" path="/mcp" summary="MCP Point de terminaison HTTP diffusable" auth="Standard remote MCP OAuth (Bearer access token), connect-minted JWT, or static ACCESS_TOKEN/ACCESS_TOKENS" params={[
   {
     "name": "Authorization",
     "in": "header",
@@ -184,7 +184,7 @@ Relais postMessage `agentNative.mcpHost.*` pour le chemin de trame contrôlé), 
 limite la hauteur du shell de ressources afin qu'un itinéraire d'application complète ne s'affiche pas comme un
 artefact de discussion surdimensionné.
 
-Voir [MCP Apps](/docs/mcp-apps#mcp-app-bridge) pour plus de détails sur le pont intégré : transplantation par rapport au cadre contrôlé, les tables `ui/*` et postMessage, `create_embed_session` / `embedStartUrl`, CSP et les règles de domaine, l'intégration de l'extension `srcDoc`, le serrage de la hauteur et le client de pont hôte API.
+[MCP Apps](/docs/mcp-apps#mcp-app-bridge) décrit en détail le fonctionnement du pont, notamment les différences entre transplant et controlled-frame, les tableaux `ui/*` et postMessage, `create_embed_session` / `embedStartUrl`, les règles de CSP et de domaine, les limites de hauteur et l’API complète du client du pont hôte.
 
 ## Outils {#tools}
 
@@ -352,7 +352,7 @@ Les jetons d'accès sont des JWT signés dont l'audience est exactement la resso
 | `mcp:write` | mutation de actions et `ask-agent`                      |
 | `mcp:apps`  | Ressources d'applications MCP (ressources `ui://` HTML) |
 
-Les jetons d'actualisation sont stockés uniquement sous forme de hachages et ne font pas l'objet d'une rotation : une actualisation renvoie le même jeton et les autorisations d'actualisation n'ont pas de date d'expiration fixe. Chaque requête et chaque actualisation vérifient à nouveau que l'utilisateur appartient toujours à l'organisation du jeton ; un membre retiré perd donc l'accès MCP dès sa requête suivante. `npx @agent-native/core@latest connect` écrit par défaut cette entrée OAuth uniquement URL pour les clients de code Claude ; conservez la page Connect, `npx @agent-native/core@latest connect --token <token>` et la configuration du support statique pour le proxy stdio local, les clients plus anciens et les flux d'urgence/débogage.
+Les jetons d'actualisation sont stockés uniquement sous forme de hachages et ne font pas l'objet d'une rotation : une actualisation renvoie le même jeton et les autorisations d'actualisation n'ont pas de date d'expiration fixe. Chaque requête et chaque actualisation vérifient à nouveau que l'utilisateur appartient toujours à l'organisation du jeton ; un membre retiré perd donc l'accès MCP dès sa requête suivante. `npx @agent-native/core@latest connect` écrit par défaut cette entrée OAuth uniquement URL pour les clients de Claude Code ; conservez la page Connect, `npx @agent-native/core@latest connect --token <token>` et la configuration du support statique pour le proxy stdio local, les clients plus anciens et les flux d'urgence/débogage.
 
 Les nouveaux codes d'autorisation et jetons d'actualisation conservent leur lien avec le propriétaire à l'émission. Les anciennes autorisations sans lien et les propriétaires non concordants renvoient `invalid_grant`. Renouveler une autorisation révoquée ou supprimée renvoie `invalid_grant` même lorsque la mise à jour ne touche aucune ligne. Un échec d'écriture du renouvellement renvoie HTTP 503, permettant une nouvelle tentative, avec `Retry-After: 5`. Aucun de ces échecs n'émet de jeton d'accès.
 
@@ -385,9 +385,9 @@ export default defineNitroPlugin(async (nitro) => {
 });
 ```
 
-## Exemple : analyses du code Claude {#example}
+## Exemple : analyses depuis Claude Code {#example}
 
-Vous disposez d'une application d'analyse déployée sur `analytics.example.com`. À partir du code Claude :
+Vous disposez d'une application d'analyse déployée sur `analytics.example.com`. À partir de Claude Code :
 
 ```bash
 claude mcp add --transport http analytics https://analytics.example.com/mcp
@@ -407,7 +407,7 @@ Ou ajoutez-le à la main dans `.mcp.json` :
 }
 ```
 
-Maintenant en code Claude :
+Maintenant, dans Claude Code :
 
 ```
 > How many signups did we get last week?

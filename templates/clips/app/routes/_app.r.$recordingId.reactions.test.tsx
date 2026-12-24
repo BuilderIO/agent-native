@@ -257,6 +257,78 @@ describe("recording page with comments off", () => {
     expect(prevented).toBe(true);
   });
 
+  async function startDelayedComposerFocus() {
+    await renderRecording(
+      "rec-delayed-agent",
+      { enableComments: true, enableReactions: true },
+      [],
+      "?panel=agent",
+    );
+    const panel = document.getElementById(
+      agentTab()?.getAttribute("aria-controls") ?? "",
+    );
+    assert.isNotNull(panel);
+    const composer = document.createElement("textarea");
+    composer.disabled = true;
+    panel.prepend(composer);
+    vi.useFakeTimers({
+      toFake: [
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+        "setTimeout",
+        "clearTimeout",
+      ],
+    });
+    act(() => {
+      pressAskShortcut();
+    });
+    return composer;
+  }
+
+  it("focuses the composer when it becomes available on a retry", async () => {
+    const composer = await startDelayedComposerFocus();
+    try {
+      act(() => {
+        vi.advanceTimersToNextFrame();
+      });
+      expect(document.activeElement).not.toBe(composer);
+      composer.disabled = false;
+      act(() => {
+        vi.advanceTimersByTime(50);
+      });
+      expect(document.activeElement).toBe(composer);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(["frame", "retry"])(
+    "stops pending composer focus on unmount during the %s",
+    async (phase) => {
+      await startDelayedComposerFocus();
+      const schedule = vi.spyOn(window, "setTimeout");
+      try {
+        if (phase === "retry") {
+          act(() => {
+            vi.advanceTimersToNextFrame();
+          });
+        }
+        expect(schedule.mock.calls.filter(([, ms]) => ms === 50)).toHaveLength(
+          phase === "retry" ? 1 : 0,
+        );
+        act(() => root.render(null));
+        schedule.mockClear();
+        act(() => {
+          vi.advanceTimersByTime(100);
+        });
+        expect(schedule).not.toHaveBeenCalledWith(expect.any(Function), 50);
+      } finally {
+        schedule.mockRestore();
+        vi.useRealTimers();
+      }
+    },
+  );
+
   it("leaves chat to Agent-Native Desktop: no Agent tab, deep link or Cmd+I capture", async () => {
     mocks.hostChat = "desktop";
     await renderRecording(
@@ -375,9 +447,10 @@ describe("recording page with comments off", () => {
       deleteItem.click();
     });
 
-    expect(mocks.mutationCalls).toEqual([
-      { name: "delete-comment", args: { id: "comment-1" } },
-    ]);
+    await expect
+      .poll(() => mocks.mutationCalls)
+      .toEqual([{ name: "delete-comment", args: { id: "comment-1" } }]);
+    expect(deleteItem.isConnected).toBe(false);
   });
 
   it("hides the reaction button when reactions are off", async () => {

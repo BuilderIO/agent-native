@@ -1,6 +1,6 @@
 ---
 title: "دليل Skills"
-description: "كيفية عمل skills في الوكيل الأصلي: إطار العمل skills والمجال skills وإنشاء skills مخصص."
+description: "كيفية عمل skills في Agent-Native: إطار العمل skills والمجال skills وإنشاء skills مخصص."
 ---
 
 # دليل Skills
@@ -208,7 +208,7 @@ Skills موجود في `.agents/skills/<name>/SKILL.md` ويحتوي على إر
 | --------- | -------------------------------------- | -------------------------------------------------------------------------- |
 | `both`    | نعم (افتراضي)                          | Skills مفيد للوكيل داخل التطبيق. هذا هو الإعداد الافتراضي عند حذف `scope`. |
 | `runtime` | نعم                                    | Skills مخصص لوكيل وقت التشغيل داخل التطبيق فقط.                            |
-| `dev`     | لا                                     | Skills مخصص فقط لعامل التشفير البشري (مثل رمز Claude).                     |
+| `dev`     | لا                                     | Skills مخصص فقط لعامل التشفير البشري (مثل Claude Code).                    |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMEN
 
 ### إظهار مهارة خاصة بالمطورين فقط لوكيل البرمجة الخاص بك {#dev-only-skills}
 
-يقرأ وقت التشغيل الأصلي للوكيل skills من `.agents/skills/`. يقرأ رمز Claude skills من `.claude/skills/` بشكل مستقل. لإتاحة مهارة لوكيل الترميز الخاص بك ولكنها مخفية عن وكيل وقت التشغيل:
+يقرأ وقت التشغيل Agent-Native skills من `.agents/skills/`. يقرأ Claude Code skills من `.claude/skills/` بشكل مستقل. لإتاحة مهارة لوكيل الترميز الخاص بك ولكنها مخفية عن وكيل وقت التشغيل:
 
 - ضع علامة `scope: dev` في `.agents/skills/<name>/SKILL.md` حتى لا يقوم وكيل وقت التشغيل بتحميله أبدًا، و/أو
-- ضع المهارة أو اعكسها ضمن `.claude/skills/<name>/SKILL.md` حتى يلتقطها كود Claude.
+- ضع المهارة أو اعكسها ضمن `.claude/skills/<name>/SKILL.md` حتى يلتقطها Claude Code.
 
-يحل هذا محل الاختراق القديم المتمثل في الاعتماد على كود Claude الذي يقرأ `.claude/skills` فقط - `scope: dev` يجعل تقسيم وقت التشغيل مقابل التطوير خيارًا صريحًا من الدرجة الأولى.
+يحل هذا محل الاختراق القديم المتمثل في الاعتماد على Claude Code الذي يقرأ `.claude/skills` فقط - `scope: dev` يجعل تقسيم وقت التشغيل مقابل التطوير خيارًا صريحًا من الدرجة الأولى.
 
 <Diagram id="doc-block-1cyxyfn" title={"أي وكيل يقوم بتحميل أي مهارة"} summary={"يحدد النطاق ما إذا كان وكيل وقت التشغيل داخل التطبيق يرى مهارة أم لا. تكون مهارات التطوير مرئية فقط لوكيل البرمجة الخاص بك."}>
 
@@ -439,7 +439,7 @@ claude plugin install agent-native-assets@agent-native-apps
 الرمز، إضافة السوق، تثبيت `agent-native-assets@agent-native-apps`،
 أعد تحميل المكونات الإضافية، ثم قم بمصادقة موصل URL فقط MCP من `/mcp`.
 
-تم إعداد بيانات المكونات الإضافية التي تم إنشاؤها للتحديث التلقائي: رمز Claude
+تم إعداد بيانات المكونات الإضافية التي تم إنشاؤها للتحديث التلقائي: Claude Code
 مجموعات إدخال السوق `autoUpdate: true` (مع إصدار الالتزام SHA) و
 يضمِّن المكون الإضافي Codex `version` تجزئة محتوى للحزمتين skills وMCP
 نقطة النهاية، لذا تلتقط المكونات الإضافية المثبتة تغييرات المهارات دون إعادة التعبئة. ال
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 يظل `AGENTS.md` و`.agents/skills` أساسيين. يقوم أمر التحديث أيضًا بإصلاح
-روابط التوافق Claude (`CLAUDE.md` و`.claude/skills`) حتى يرى رمز Claude
+روابط التوافق Claude (`CLAUDE.md` و`.claude/skills`) حتى يرى Claude Code
 نفس التعليمات دون الاحتفاظ بنسخة ثانية.
 
 ## الخطوة التالية {#whats-next}

@@ -330,6 +330,9 @@ export function useCollabReconcile({
   const lastEmittedRef = useRef("");
   const lastRegisteredLocalEmissionRef = useRef<string | null>(null);
   const recentEmittedRef = useRef<string[]>([]);
+  // The saved body each registered text was written on. A newer one can become
+  // the base while the save of that text is still out.
+  const emittedOnRef = useRef(new Map<string, string>());
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -760,6 +763,37 @@ export function useCollabReconcile({
         lastAppliedSerializedRef.current = markdown;
       }
     };
+    // The text this editor sent, when this snapshot is the server's merged
+    // answer to it and the live doc accounts for all of it: either it still
+    // holds the text, or this editor showed exactly that text, so whatever is
+    // missing now was deleted since (`deletedSince`), here or by a
+    // collaborator. A sent body can also hold another writer's text that this
+    // editor never showed, and nobody deleted that.
+    const answeredSave = (): {
+      sent: string;
+      writtenOn: string;
+      deletedSince: boolean;
+    } | null => {
+      const base = authoritativeBaseRef.current;
+      const save = mergedLocalSaveRef.current;
+      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
+        reconcileCallbacksRef.current;
+      if (
+        !base ||
+        !holds ||
+        !save ||
+        save.revision !== contentRevision ||
+        save.value !== value
+      )
+        return null;
+      const writtenOn = emittedOnRef.current.get(save.sent) ?? base.value;
+      if (!holds(writtenOn, value, save.sent)) return null;
+      if (holds(writtenOn, read(editor), save.sent))
+        return { sent: save.sent, writtenOn, deletedSince: false };
+      return recentEmittedRef.current.includes(save.sent)
+        ? { sent: save.sent, writtenOn, deletedSince: true }
+        : null;
+    };
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
       const callbacks = reconcileCallbacksRef.current;
@@ -1020,7 +1054,13 @@ export function useCollabReconcile({
           !contentUpdatedAt ||
           contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
-      if (collab && !isLeadClient) {
+      // Only the editor that sent the text can tell that it was deleted since.
+      // Any other would take it for new and put it back, so this one doesn't
+      // leave the snapshot to the lead or wait for its peers to settle.
+      const deletedSinceSave =
+        !!requestSnapshotAdoption && !!answeredSave()?.deletedSince;
+
+      if (collab && !isLeadClient && !deletedSinceSave) {
         peerWait.deadline = null;
         if (!externalNewer) {
           peerWait.leadDeadline = null;
@@ -1126,6 +1166,7 @@ export function useCollabReconcile({
         collab &&
         externalNewer &&
         !deferred &&
+        !deletedSinceSave &&
         peerCountRef.current > 0 &&
         !(
           authoritativeBaseRef.current !== null &&
@@ -1285,6 +1326,7 @@ export function useCollabReconcile({
                   release();
                   return;
                 }
+                const held = reconcileCallbacksRef.current.getMarkdown(editor);
                 isSettingContentRef.current = true;
                 try {
                   applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
@@ -1295,6 +1337,21 @@ export function useCollabReconcile({
                 }
                 isSettingContentRef.current = false;
                 release();
+                // Applied silently, so a host left on the older text would
+                // save it back. `settle` reports the change itself when it
+                // runs and finds text other than `beforeMarkdown`.
+                const applied =
+                  reconcileCallbacksRef.current.getMarkdown(editor);
+                const settleReports =
+                  !cancelled &&
+                  result.status !== "stale" &&
+                  result.status !== "rebase" &&
+                  applied !== beforeMarkdown;
+                if (applied !== held && !settleReports) {
+                  reconcileCallbacksRef.current.onRemoteSnapshotChange?.(
+                    applied,
+                  );
+                }
                 const taken =
                   result.status === "adopted" ||
                   result.status === "already-adopted";
@@ -1385,23 +1442,60 @@ export function useCollabReconcile({
           authoritativeBase &&
           authoritativeBase.revision !== contentRevision
         ) {
-          const mergedSave = mergedLocalSaveRef.current;
-          const holdsChanges = scheduledCallbacks.serverHoldsLiveChanges;
-          const planBase =
-            holdsChanges &&
-            mergedSave &&
-            mergedSave.revision === contentRevision &&
-            mergedSave.value === value &&
-            holdsChanges(authoritativeBase.value, value, mergedSave.sent) &&
-            holdsChanges(
-              authoritativeBase.value,
-              scheduledCallbacks.getMarkdown(editor),
-              mergedSave.sent,
-            )
-              ? mergedSave.sent
-              : authoritativeBase.value;
-          const baseDoc = parse?.(editor, planBase) ?? null;
           const serverDoc = parse?.(editor, value) ?? null;
+          let answered = answeredSave();
+          let planBase = answered?.sent ?? authoritativeBase.value;
+          let baseDoc = parse?.(editor, planBase) ?? null;
+          // This editor took in a newer body while the save was out. What that
+          // body brought was on screen too, so an edit made to it since is as
+          // new as one made to the sent text: the base holds both. A sent text
+          // that builds on that body, as on this editor's own earlier save,
+          // holds both already.
+          if (
+            answered &&
+            answered.writtenOn !== authoritativeBase.value &&
+            !scheduledCallbacks.serverHoldsLiveChanges?.(
+              answered.writtenOn,
+              answered.sent,
+              authoritativeBase.value,
+            )
+          ) {
+            const writtenOnDoc = parse?.(editor, answered.writtenOn) ?? null;
+            const takenInDoc = parse?.(editor, authoritativeBase.value) ?? null;
+            const plan =
+              baseDoc && writtenOnDoc && takenInDoc
+                ? planDocReconcile(baseDoc, writtenOnDoc, takenInDoc, {
+                    overlapPolicy,
+                  })
+                : null;
+            planBase = authoritativeBase.value;
+            if (plan?.status === "applied" && plan.setAside === 0) {
+              baseDoc = plan.mergedDoc;
+            } else if (plan?.status !== "noop" || plan.setAside > 0) {
+              answered = null;
+              baseDoc = takenInDoc;
+            }
+          }
+          // Where another writer's change touches what was deleted, keeping
+          // the deletion would set that change aside. Taking it in comes
+          // first, and the deleted text returns with it.
+          if (answered?.deletedSince && baseDoc && serverDoc) {
+            const plan = planDocReconcile(
+              editor.state.doc,
+              baseDoc,
+              serverDoc,
+              { overlapPolicy },
+            );
+            if (
+              plan.status === "conflict" ||
+              plan.status === "failed" ||
+              plan.setAside > 0
+            ) {
+              answered = null;
+              planBase = authoritativeBase.value;
+              baseDoc = parse?.(editor, planBase) ?? null;
+            }
+          }
           const report = (status: "conflict" | "failed") => {
             if (reportedConflictRevisionRef.current === contentRevision) return;
             reportedConflictRevisionRef.current = contentRevision;
@@ -1537,14 +1631,17 @@ export function useCollabReconcile({
           // The server can send a proposal back to plan again, call it stale,
           // or adopt another editor's; only the one it adopts is counted.
           if (plan.setAside === 0) {
-            if (plan.status === "noop") {
+            // The server still hears of a snapshot whose only news was deleted
+            // since. Another editor, which never sent that text, would take it
+            // for new and put it back.
+            if (plan.status === "noop" && !answered?.deletedSince) {
               countMergeOnce(0);
               settleMerged();
               return;
             }
-            adoptThroughServer(plan.mergedDoc, settleMerged, () =>
-              countMergeOnce(0),
-            );
+            const target =
+              plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
+            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
             return;
           }
           if (serverHoldsLive()) {
@@ -1694,6 +1791,11 @@ export function useCollabReconcile({
     if (collab && !markdown.trim()) return false;
     lastEmittedRef.current = markdown;
     pushEmittedRing(recentEmittedRef.current, markdown);
+    const writtenOn = authoritativeBaseRef.current?.value;
+    const emittedOn = emittedOnRef.current;
+    if (writtenOn !== undefined) emittedOn.set(markdown, writtenOn);
+    for (const text of emittedOn.keys())
+      if (!recentEmittedRef.current.includes(text)) emittedOn.delete(text);
     lastRegisteredLocalEmissionRef.current = markdown;
     return true;
   };

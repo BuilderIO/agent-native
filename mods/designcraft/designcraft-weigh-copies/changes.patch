@@ -1,0 +1,198 @@
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 9476c3f..ddd3501 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -3357,6 +3357,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+         "loadStyles" => crate::i18n::tr(&app.ui.language, "Load Styles"),
+         "fittingOptions" => crate::i18n::tr(&app.ui.language, "Frame Fitting Options"),
+         "qrCode" => crate::i18n::tr(&app.ui.language, "Generate QR Code"),
++        "weighCopies" => crate::i18n::tr(&app.ui.language, "Weigh copies"),
+         "preferences" => crate::i18n::tr(&app.ui.language, "Preferences"),
+         "print" => crate::i18n::tr(&app.ui.language, "Print"),
+         "contactSheet" => crate::i18n::tr(&app.ui.language, "Place Contact Sheet"),
+@@ -3399,6 +3400,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+             "colorPicker" => 580.0,
+             crate::package_dialog::ID => 720.0,
+             crate::package_dialog::INSTRUCTIONS => 520.0,
++            "weighCopies" => 380.0,
+             crate::object_style_dialog::ID => 760.0,
+             _ => 640.0,
+         };
+@@ -3749,6 +3751,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+                     crate::object_style_dialog::ID => crate::object_style_dialog::show(app, ui, &mut d),
+                     "preferences" => preferences(app, ui, &mut d, body_height),
+                     "print" => print_dialog(app, ui, &mut d),
++                    "weighCopies" => crate::weight::show(app, ui, &mut d),
+                     "contactSheet" => {
+                         if !d.s("status").is_empty() {
+                             ui.label(d.s("status"));
+@@ -5298,6 +5301,7 @@ fn confirm_part2(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+ fn confirm_part3(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+     match d.id.as_str() {
+         // Nothing edited: OK leaves the fill or stroke as it was (its swatch and tint).
++        "weighCopies" => Ok(Value::Null),
+         "colorPicker" if !d.b("edited") => Ok(Value::Null),
+         "colorPicker" => {
+             let color = if d.s("model") == "cmyk" {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b1dfc70..60ab12e 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -45,6 +45,7 @@ mod prefs;
+ pub mod render_worker;
+ mod rtl;
+ mod section_options;
++mod weight;
+ pub mod separations;
+ mod shortcut_import;
+ mod shortcuts_dialog;
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index cce87f5..ac3117f 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -353,6 +353,10 @@ fn run_ui_part1(app: &mut DesignApp, id: &str, p: &Value) -> Option<Result<Value
+         "app.exportHtml" => export_bytes(app, p, "html", "file.exportHtml"),
+         "app.exportPptx" => export_bytes(app, p, "pptx", "file.exportPptx"),
+         "app.exportXml" => export_bytes(app, p, "xml", "file.exportXml"),
++        "app.weighCopies" => {
++            app.ui.dialog = Some(crate::dialogs::Dialog::new("weighCopies", json!({})));
++            Ok(Value::Null)
++        }
+         "app.printBooklet" => export_bytes(app, p, "pdf", "file.printBooklet"),
+         "app.menus" => {
+             app.ui.dialog = Some(crate::dialogs::Dialog::new("menus", json!({"query": ""})));
+diff --git a/crates/ui-egui/src/menus/tables.rs b/crates/ui-egui/src/menus/tables.rs
+index b3ddc62..c1adb19 100644
+--- a/crates/ui-egui/src/menus/tables.rs
++++ b/crates/ui-egui/src/menus/tables.rs
+@@ -120,6 +120,7 @@ pub const MENUS: &[(&str, &[&str])] = &[
+             "ui:view.goBack",
+             "ui:view.goForward",
+             "-",
++            "ui:app.weighCopies",
+             "cmd:layout.section",
+             "cmd:toc.generate",
+             "cmd:toc.update",
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index 17fc974..5f9672e 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -72,6 +72,7 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
+     ("app.exportHtml", "Export HTML…", None, "{path?} — one self-contained web page"),
+     ("app.exportPptx", "Export PowerPoint…", None, "{path?} — every page as a slide of editable shapes, pictures and text"),
+     ("app.exportXml", "Export XML…", None, "{path?} — the tagged content"),
++    ("app.weighCopies", "Weigh copies…", None, "{}"),
+     ("app.printBooklet", "Print Booklet…", None, "{path?} — saddle-stitched printer spreads as PDF"),
+     ("app.qrCode", "Generate QR Code…", None, "{} — the QR Code dialog (object.qrCode does the work)"),
+     ("app.userDictionary", "User Dictionary…", None, "{} — hyphenation exceptions (hyphenation.* commands)"),
+diff --git a/crates/ui-egui/src/weight.rs b/crates/ui-egui/src/weight.rs
+new file mode 100644
+index 0000000..acdc4e9
+--- /dev/null
++++ b/crates/ui-egui/src/weight.rs
+@@ -0,0 +1,105 @@
++use crate::{DesignApp, dialogs::Dialog, theme::Tokens};
++use egui::{RichText, Ui};
++
++fn paper(pages: impl Iterator<Item = (f64, f64)>, duplex: bool) -> Result<(usize, usize, f64), &'static str> {
++    let (mut count, mut leaves, mut area) = (0usize, 0usize, 0.);
++    let mut front = None::<(f64, f64)>;
++    for (w, h) in pages {
++        if !w.is_finite() || !h.is_finite() || w <= 0. || h <= 0. {
++            return Err("Check the page dimensions.");
++        }
++        count += 1;
++        if let Some((x, y)) = front.take() {
++            if (w - x).abs() > 0.01 || (h - y).abs() > 0.01 {
++                return Err("Paired pages have different trims. Choose one-sided or match each pair.");
++            }
++            continue;
++        }
++        leaves += 1;
++        area += w * h * (0.0254_f64 / 72.).powi(2);
++        if duplex {
++            front = Some((w, h));
++        }
++    }
++    if count == 0 {
++        return Err("Add a page to estimate the paper weight.");
++    }
++    Ok((count, leaves, area))
++}
++pub(crate) fn show(app: &DesignApp, ui: &mut Ui, d: &mut Dialog) {
++    let Some(st) = app.session.active() else {
++        ui.label("Open a document to weigh its pages.");
++        return;
++    };
++    let t = Tokens::get(ui.ctx());
++    ui.set_width(ui.available_width().min(370.));
++    let mut gsm = d.fields.get("gsm").and_then(|v| v.as_u64()).unwrap_or(120);
++    let mut copies = d.fields.get("copies").and_then(|v| v.as_u64()).unwrap_or(500);
++    let mut duplex = d.fields.get("duplex").and_then(|v| v.as_bool()).unwrap_or(true);
++    ui.horizontal(|ui| {
++        ui.selectable_value(&mut duplex, true, "Two-sided");
++        ui.selectable_value(&mut duplex, false, "One-sided");
++    });
++    ui.add_space(8.);
++    egui::Grid::new("paper stock").spacing([30., 8.]).show(ui, |ui| {
++        let name = ui.label("Paper weight");
++        ui.add(egui::DragValue::new(&mut gsm).range(1..=2000).suffix(" g/m²"))
++            .labelled_by(name.id);
++        ui.end_row();
++        let name = ui.label("Print run");
++        ui.add(egui::DragValue::new(&mut copies).range(1..=10000000).suffix(" copies"))
++            .labelled_by(name.id);
++    });
++    d.fields.insert("gsm".into(), gsm.into());
++    d.fields.insert("copies".into(), copies.into());
++    d.fields.insert("duplex".into(), duplex.into());
++    ui.add_space(12.);
++    let pages = st
++        .doc
++        .spreads
++        .iter()
++        .flat_map(|s| s.pages.iter())
++        .map(|p| (p.width, p.height));
++    match paper(pages, duplex) {
++        Err(reason) => {
++            ui.label(reason);
++        }
++        Ok((count, leaves, area)) => {
++            let grams = area * gsm as f64;
++            let kg = grams * copies as f64 / 1000.;
++            let summary = format!("{count} pages  ·  {leaves} sheets per copy");
++            egui::Frame::NONE
++                .fill(t.panel_darker)
++                .corner_radius(5)
++                .inner_margin(14)
++                .show(ui, |ui| {
++                    ui.set_min_width(ui.available_width());
++                    ui.label(RichText::new(format!("{kg:.3} kg")).size(24.).strong().color(t.text_strong));
++                    ui.label(format!("{copies} copies at {grams:.2} g each"));
++                });
++            ui.add_space(6.);
++            ui.strong(&summary);
++            ui.label(format!("{} trimmed sheets in this run", copies * leaves as u64));
++            ui.add_space(6.);
++            ui.label("Paper only. Excludes ink, binding and packaging.");
++            if ui.button("Copy estimate").clicked() {
++                ui.ctx().copy_text(format!(
++                    "{summary}\n{gsm} g/m², {grams:.2} g per copy\n{copies} copies: {kg:.3} kg of paper"
++                ));
++            }
++        }
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn pairs_pages_without_losing_odd_sheets_or_mixed_stock() {
++        let trim = (72., 144.);
++        let duplex = paper([trim, trim, (72., 72.)].into_iter(), true);
++        assert!(matches!(duplex,Ok((3,2,a)) if (a-3.*0.0254_f64.powi(2)).abs()<1e-12));
++        assert!(matches!(paper([trim, trim].into_iter(), false), Ok((2, 2, _))));
++        assert!(paper([trim, (72., 72.)].into_iter(), true).is_err());
++        assert!(paper([].into_iter(), true).is_err());
++    }
++}

@@ -5,7 +5,7 @@ description: "에이전트 네이티브 앱의 보안 모델: 입력 유효성 �
 
 # 보안
 
-에이전트 기반 앱은 기본적으로 안전하도록 설계되었습니다. 프레임워크는 여러 계층에서 자동 보호 기능을 제공합니다. 즉, SQL 수준 데이터 격리, 매개변수화된 쿼리, 입력 유효성 검사 및 인증을 즉시 사용할 수 있습니다.
+Agent-Native 앱은 기본적으로 안전하도록 설계되었습니다. 프레임워크는 여러 계층에서 자동 보호 기능을 제공합니다. 즉, SQL 수준 데이터 격리, 매개변수화된 쿼리, 입력 유효성 검사 및 인증을 즉시 사용할 수 있습니다.
 
 ## 무료로 얻는 것과 소유한 것 {#what-you-own}
 
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch`는 개인/내부 대상을 차단하고, 연결 시 확인된 IP를 다시 확인하고(DNS 리바인딩), 모든 리디렉션 홉을 다시 검증하여 공용 URL가 개인 네트워크로 리디렉션할 수 없도록 합니다. 확장 iframe 프록시, `upload-image` 및 디자인 토큰 가져오기 도구는 모두 이를 통해 라우팅됩니다. 비행 전 확인을 위해서는 `isBlockedExtensionUrlWithDns(url)`와 `redirect: "manual"`를 함께 사용하세요.
+`ssrfSafeFetch`는 개인/내부 대상을 차단하고, 연결 시 확인된 IP를 다시 확인하고(DNS 리바인딩), 모든 리디렉션 홉을 다시 검증하여 공용 URL가 개인 네트워크로 리디렉션할 수 없도록 합니다. `upload-image` 및 디자인 토큰 가져오기 도구는 모두 이를 통해 라우팅됩니다. 비행 전 확인을 위해서는 `isBlockedExtensionUrlWithDns(url)`와 `redirect: "manual"`를 함께 사용하세요.
 
 ## 데이터 범위 지정 {#data-scoping}
 

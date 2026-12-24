@@ -5,7 +5,7 @@ description: "Traces d'agent, évaluations, commentaires, expériences A/B et ta
 
 # Observabilité des agents
 
-Chaque application native d'agent bénéficie d'une observabilité prête à l'emploi. Les traces, les évaluations automatisées, les commentaires des utilisateurs et les expériences A/B fonctionnent sans configuration : toutes les données se trouvent dans la propre base de données SQL de l'application.
+Chaque application Agent-Native bénéficie d'une observabilité prête à l'emploi. Les traces, les évaluations automatisées, les commentaires des utilisateurs et les expériences A/B fonctionnent sans configuration : toutes les données se trouvent dans la propre base de données SQL de l'application.
 
 Cette page couvre les métriques de *qualité de l'agent* : traces, coûts, évaluations et commentaires stockés dans votre base de données. Pour les analyses de _produit_ (les événements de votre application transmis à PostHog/Mixpanel/Amplitude), voir [Tracking](/docs/tracking).
 
@@ -366,7 +366,7 @@ Core enregistre aussi des métriques dès que l'hôte enregistre un fournisseur 
 
 Dans les métriques, `gen_ai.tool.name` est le nom d'une action du framework ou `other`, et `gen_ai.request.model` n'est l'identifiant du modèle que lorsque le moteur le déclare comme pris en charge, sinon `_OTHER`. Les outils définis par l'application et les identifiants de modèle fournis par l'appelant ne peuvent donc pas créer un nombre illimité de séries ; les spans conservent les valeurs exactes.
 
-L'`error.type` d'un appel de modèle en échec sur `gen_ai.client.operation.duration` est le statut HTTP du fournisseur lorsque l'appel a renvoyé un 4xx ou un 5xx (`http_429`, `http_529`), sinon `rate_limit`, `context_overflow`, `provider_error` ou `no_model_connected` lorsque le code d'erreur du moteur en désigne un, sinon `_OTHER`. Chaque nouvelle tentative est un appel distinct avec son propre `error.type` : une exécution qui relance plusieurs fois une requête limitée enregistre donc plusieurs appels `http_429`, même si elle se termine avec succès.
+L'`error.type` d'un appel de modèle en échec sur `gen_ai.client.operation.duration` est le statut HTTP du fournisseur lorsque l'appel a renvoyé un 4xx ou un 5xx (`http_429`, `http_529`). Sinon, il s'agit de `quota_exhausted`, de `email_verification_required` (correspondance exacte), de `rate_limit`, de `context_overflow`, de `provider_error` ou de `no_model_connected` lorsque le code d'erreur du moteur en désigne un, et de `_OTHER` pour tout autre code. Chaque nouvelle tentative est un appel distinct avec son propre `error.type` : les limitations répétées sont donc comptées par tentative, et une exécution qui relance plusieurs fois une requête limitée enregistre plusieurs appels `http_429`, même si elle se termine avec succès.
 
 `http.route` est défini sur chaque requête et provient d'un ensemble fermé : le modèle de route d'un endpoint du framework (`/_agent-native/auth/session`, `/_agent-native/agent-chat/runs/:runId/events`), le modèle déclaré d'une action, la route de fichier Nitro propre à l'application (`/api/clips/:id`) ou un regroupement. Les regroupements sont `/_agent-native/*`, `/mcp/*` et `/.well-known/*` pour un chemin non répertorié dans ces espaces de noms, `/api/*` pour tout autre chemin d'API, `static` pour les requêtes de fichiers, `page` pour tout autre `GET` ou `HEAD`, et `other`. Un chemin de requête brut n'est jamais enregistré. Le span `http.server` porte la même valeur.
 

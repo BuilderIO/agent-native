@@ -940,6 +940,14 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "Gerar resposta novamente",
   "message.restoreFailed": "Falha ao restaurar ({{status}}).",
   "message.restoreQuestion": "Restaurar até aqui?",
+  "message.revertChanged": "Serão alterados",
+  "message.revertAdded": "Voltarão",
+  "message.revertRemoved": "Serão removidos",
+  "message.revertBoard": "A tela será alterada",
+  "message.revertSettings": "As configurações do design serão alteradas",
+  "message.revertByAgent": "Edição do agente",
+  "message.revertByUser": "Edição manual",
+  "message.revertPreviewFailed": "Não foi possível listar as alterações.",
   "message.revertQuestion":
     "Reverter para este ponto? As alterações feitas depois serão perdidas.",
   "message.restoreRequestFailed": "Falha na solicitação de restauração.",
@@ -969,6 +977,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Configurando o Builder.io",
   "recovery.copyDebug": "Copiar informações de depuração",
   "recovery.copyFailed": "Falha ao copiar",
+  "recovery.leaseLost":
+    "A execução do agente foi interrompida porque o servidor perdeu o acompanhamento. Alguns resultados não salvos podem estar ausentes.",
+  "recovery.leaseAttachmentUnavailable":
+    "Um arquivo da mensagem original não está disponível. Anexe-o a uma nova mensagem para continuar.",
   "recovery.continueUnavailable":
     "Esta execução não pode mais ser continuada. Envie uma mensagem para seguir.",
   "errorMessages.invalidAttachmentNamed":
@@ -1340,6 +1352,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "Sua sessão expirou. Entre novamente e envie sua mensagem outra vez.",
   "composer.unsupportedFileType": "Este tipo de arquivo não é compatível.",
+  "composer.uploadBuilderReconnect":
+    "Sua conexão com o Builder.io precisa ser restabelecida. Reconecte o Builder em Configurações e tente novamente.",
   "composer.uploadUnavailable":
     "O upload de arquivos não está disponível no momento. Tente novamente em instantes.",
   "composer.uploadOffline":
@@ -1501,6 +1515,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Parei antes de repetir uma ação de gravação porque uma tentativa anterior pode já ter salvo alterações e não consegui confirmar o resultado. Verifique o que foi salvo antes de tentar novamente.",
   "errorMessages.runUnverified":
     "Este chat perdeu o acompanhamento do agente, que ainda pode estar em execução. Recarregue para ver o progresso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Não foi possível ler suas conexões salvas. Reconecte a conexão se o problema continuar.",
   "errorMessages.runSignedOut":
     "Você saiu da sua conta, então este chat não consegue acompanhar o agente. Entre novamente e recarregue.",
   "errorMessages.malformedRequestAttachment":
@@ -1508,7 +1524,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "O provedor do modelo não conseguiu ler este anexo. Para imagens, use um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante. Se for uma URL, confira se ela está acessível publicamente e não expirou antes de anexá-la novamente.",
   "errorMessages.noProviderConnected":
-    "Nenhum provedor LLM está conectado. Abra Configurações > Agente > Provedores de IA e conecte o Builder.io ou adicione uma chave de provedor.",
+    "Nenhum provedor LLM está conectado. Abra Configurações > Agente > Modelo e conecte o Builder.io ou adicione uma chave de provedor.",
   "errorMessages.openBuilderSpaceSettings":
     "Abrir as configurações do espaço do Builder",
   "errorMessages.providerAuthentication":

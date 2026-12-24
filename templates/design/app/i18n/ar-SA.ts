@@ -1748,6 +1748,7 @@ export default {
       copyOf: "نسخة من {{route}}",
       made: "تاريخ الإنشاء",
       differs: "الاختلافات عن النسخة المباشرة",
+      leftOut: "مستبعد: لا يوجد موقع مصدر",
       frames_zero: "{{count}} إطار",
       frames_one: "{{count}} إطار",
       frames_two: "{{count}} إطاران",
@@ -2499,6 +2500,7 @@ export default {
     screens: "الإطارات",
     pages: "الصفحات",
     components: "المكوّنات",
+    noComponents: "لا توجد مكوّنات",
     resizeScreens: "تغيير حجم قسم الصفحات",
     thumbnail: "الصورة المصغرة",
     addScreen: "إضافة صفحة",
@@ -3471,6 +3473,8 @@ export default {
     banner: {
       starting: "جارٍ تشغيل تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
+      buildTimedOut:
+        "لم يصل ردّ من التطبيق. قد تُطبَّق التغييرات لاحقًا؛ تحقّق من الإطار المباشر قبل البناء مرة أخرى",
       retry: "إعادة المحاولة",
     },
     setup: {

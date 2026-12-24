@@ -1,0 +1,300 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const t3: AppGuide = {
+  id: "t3",
+  name: "T3 Code",
+  path: "/apps/reviews/t3/",
+  title: "T3 Code review 2027: Can it replace Conductor?",
+  description:
+    "T3 Code suits people who run coding agents on Windows or Linux, or carry an Android phone. Keep Conductor if you want agents running in the cloud.",
+  intro:
+    "Conductor gives each coding task its own copy of your project. T3 Code can do that too, and you can follow the work from a Windows or Linux computer or an Android phone. What would you give up by switching?",
+  verdict: {
+    intro:
+      "T3 Code works like an inbox for your coding agents. By default, a conversation moves out of the way while its agent is busy, then comes back to the top when it’s done or needs an answer. **You can run your agents on Windows or Linux and check in from an Android phone.** Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
+    good: [
+      "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
+      "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step. Conductor needs a Mac, and its phone app is for iPhone only.",
+      "**It’s free, and its code is open.** You pay only for the agents you connect. T3 Connect, which reaches your computers from other devices, is free for up to three of them. For more, pay for T3 Chat or set up the connection yourself.",
+    ],
+    bad: [
+      "**Your agents stop when your computer does.** T3 Code has no hosted version, so working overnight means leaving a machine on. Conductor Cloud keeps going after you close your laptop, though it needs a paid plan.",
+      "**It’s still a beta.** One person gave up after a short trial because it was “too buggy”. Another, who moved from Conductor, still opens a separate editor “just to jump to definitions”.",
+      "**It starts with few safeguards.** A new conversation works on the copy of the project you already have, and can change files without asking. Choose New worktree for a separate copy, and Supervised if you want T3 Code to ask first.",
+    ],
+  },
+  edition:
+    "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
+  choice:
+    "A free, open-source alternative to Conductor for Mac, Windows and Linux",
+  reason:
+    "T3 Code suits people who don’t want to settle on one agent or one computer. **It runs on Mac, Windows and Linux, and you can carry on from an iPhone or an Android phone.**",
+  window: {
+    src: "/store-preview/guides/conductor/t3-thread.webp",
+    width: 2880,
+    height: 1800,
+    alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
+  },
+  slides: [
+    {
+      src: "/store-preview/guides/conductor/t3-thread.webp",
+      alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
+      caption:
+        "T3 Code lists conversations on the left. Here, one request is shared among four agents.",
+      source: "https://t3.codes/",
+      width: 2880,
+      height: 1800,
+    },
+  ],
+  originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
+  headline: "How does T3 Code look next to Conductor?",
+  body: "T3 Code starts from the conversation. Changed files, a terminal and a browser stay in panels until you want them. **Conductor starts from the job.** Each task gets a workspace, with the changed files and the pull request beside the chat.",
+  result:
+    "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
+  snag: "Can’t find the commit and pull request buttons? In Settings, open Appearance, then Thread details, and turn on Git actions.",
+  comparison: "Features: can T3 Code replace Conductor?",
+  tradeoff:
+    "Both apps let you run agents side by side, review their edits and merge a pull request. **What you give up is Conductor Cloud.** To close your laptop while a job runs, you’ll need to run T3 Code on a different computer or server that stays on.",
+  stories: [
+    {
+      kind: "story",
+      id: "copies",
+      heading: "Can T3 Code give every task its own copy of the project?",
+      blocks: [
+        {
+          text: [
+            "Yes. Conductor gives each task its own copy automatically. **T3 Code starts in the copy you already have.** Before you send a second agent to work on the same project, choose New worktree below the message box. You can make that the default for the project.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              src: "/store-preview/guides/t3-review/t3-task-setup.webp",
+              alt: "T3 Code’s message box, with Current checkout on the left below it, and the branch and Full access on the right",
+              width: 1600,
+              height: 640,
+            },
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** T3 Code’s documentation says you can send one request to several models at once, and each gets its own copy to work in.",
+          ],
+        },
+        {
+          text: [
+            "**The catch:** Finished copies stay on your disk unless you turn on cleanup. T3 Code can then delete them after a merge, or after a number of days you choose.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Worktrees in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/thread-sidebar.md",
+        },
+        ", ",
+        {
+          text: "Cleanup in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/project-settings.md#storage-cleanup",
+        },
+        ", ",
+        {
+          text: "Worktrees in Conductor",
+          href: "https://www.conductor.build/docs/concepts/git-worktrees",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "phone",
+      heading: "Can you carry on from your phone in T3 Code?",
+      blocks: [
+        {
+          text: [
+            "Yes. **Your phone acts as a remote control.** Turn on T3 Connect under Sharing & access on your computer, then sign in with the same account on your iPhone, iPad or Android device.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              src: "/store-preview/guides/conductor/t3-phone.webp",
+              alt: "T3 Code on a computer and an iPhone, where an agent asks permission to run a command",
+              width: 2000,
+              height: 1367,
+            },
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** T3 Connect lets you reach up to three computers for free. Your phone doesn’t count toward that limit.",
+          ],
+        },
+        {
+          text: [
+            "**The catch:** Leave the computer awake. T3 Code’s guide says closing the last desktop window also stops the connection unless you’ve set up the background service.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "How T3 Code connects your devices",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/remote-access.md",
+        },
+        ", ",
+        {
+          text: "Remote control in Conductor",
+          href: "https://www.conductor.build/changelog/0.106.0-remote-control",
+        },
+        ", ",
+        {
+          text: "T3 Code’s own picture",
+          href: "https://github.com/pingdotgg/t3code",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "finish",
+      heading: "Can T3 Code take a job all the way to a merge?",
+      blocks: [
+        {
+          text: [
+            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code. **Conductor adds a checklist for this last stretch.** Its Checks tab puts failed tests, open comments and your own to-dos in one list, so you can see what still stands between you and a merge.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              src: "/store-preview/guides/t3-review/t3-commit.webp",
+              alt: "A finished request in T3 Code, and a panel with the commit buttons turned on and 71 lines added",
+              width: 1330,
+              height: 372,
+            },
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Conductor",
+              src: "/store-preview/guides/conductor/conductor-workspace.webp",
+              alt: "Conductor with workspaces on the left, a chat in the middle, and changed files under a green Merge button on the right",
+              width: 2798,
+              height: 1344,
+            },
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** T3 Code’s docs list GitLab, Bitbucket and Azure DevOps alongside GitHub. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub.",
+          ],
+        },
+        {
+          text: [
+            "**The catch:** T3 Code shows checks and comments too, but we found no single list of everything left to do, like Conductor’s.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Pull requests in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/source-control.md",
+        },
+        ", ",
+        {
+          text: "Comments on changes in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/diffs.md",
+        },
+        ", ",
+        {
+          text: "Conductor’s Checks tab",
+          href: "https://www.conductor.build/docs/reference/checks",
+        },
+        ", ",
+        {
+          text: "Which hosts Conductor Cloud works with",
+          href: "https://www.conductor.build/docs/cloud/faq",
+        },
+        ", ",
+        {
+          text: "T3 Code’s own picture",
+          href: "https://github.com/pingdotgg/t3code",
+        },
+        ", ",
+        {
+          text: "Conductor’s own picture",
+          href: "https://www.conductor.build/",
+        },
+        ".",
+      ],
+    },
+  ],
+  compatibility: {
+    heading: "Can you bring your Conductor projects to T3 Code?",
+    body: "Yes. Both apps work with ordinary Git repositories. Save your changes on a branch and open the same project in T3 Code. **Keep Conductor handy for unfinished chats.** T3 Code’s guide says it can import recent Claude Code and Codex conversations from your computer, but it skips attachments. We haven’t checked whether it finds conversations from Conductor.",
+    evidence: {
+      label: "What T3 Code can import",
+      href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
+    },
+  },
+  takeaway:
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
+  activity:
+    "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March, so those eight months make up its Development grade. Conductor shipped updates in all twelve months we checked.",
+  method: [
+    [
+      "Conductor’s Overall grade fell from A to B because we now give half credit for cloud jobs, which require at least a Pro plan.",
+    ],
+    [
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. For this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here. We didn’t use a Conductor account.",
+    ],
+    [
+      "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
+    ],
+    [
+      "For Development we checked dated releases from December 2025 through November 2026. We counted only full months after each app’s first release.",
+    ],
+    [
+      "The picture of T3 Code’s message box is ours. The others are the makers’ own, and some show made-up projects.",
+    ],
+    [
+      "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, Google and OpenAI have their own apps for running coding agents.",
+    ],
+  ],
+  original: "conductor",
+  studies: {},
+  questions: [
+    [
+      "Can I use my Claude or ChatGPT plan with T3 Code?",
+      "**Yes.** T3 Code runs the Claude Code or Codex on your computer and uses its sign-in. If you don’t have either yet, its welcome page can install them.",
+      "How to install T3 Code",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md",
+    ],
+    [
+      "Is Conductor shutting down?",
+      "**No.** In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close.",
+      "Conductor’s changelog",
+      "https://www.conductor.build/changelog/0.94.2-conductor-is-back",
+    ],
+    [
+      "Does my code go to T3 Code’s servers?",
+      "**Its makers say your code and prompts go directly to the provider you choose.** T3 Code also sends usage figures, such as which model you picked. To turn those reports off in the desktop version we checked, set DO_NOT_TRACK=1 in your environment and restart the app.",
+      "What T3 Code collects",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/telemetry.md",
+    ],
+    [
+      "Will T3 Code ask before it changes something?",
+      "**Check the setting below the message box.** T3 Code’s default is Full access, which lets agents edit files and run commands without asking. Choose Supervised to have the agent ask before editing files or running commands. A project or your employer can change which settings apply.",
+      "T3 Code’s permission modes",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md",
+    ],
+  ],
+};

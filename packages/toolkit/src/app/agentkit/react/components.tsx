@@ -140,6 +140,7 @@ import {
 } from "../../../ui/base-ui/item.js";
 import { Link as SourceLink } from "../../../ui/base-ui/link.js";
 import { Skeleton } from "../../../ui/base-ui/skeleton.js";
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   ApprovalCard,
   approvalDescription,
@@ -163,6 +164,7 @@ export type { AgentKitComposerSubmission } from "./composer-submission.js";
 
 import {
   readAgentKitGuidedAnswers,
+  resolveLeaseLossContinuation,
   splitAgentKitMessageContext,
   type AgentKitGuidedAnswer,
 } from "@agent-native/agentkit";
@@ -7622,25 +7624,34 @@ export function AgentRunFailure({
   const [continueFailed, setContinueFailed] = useState(false);
   // Continuing resumes the stopped run's own turn, so only that turn's newest
   // run can be continued; once anything ran after it, the card is history.
-  const { superseded, latestFailure } = useAgentKitSelector((snapshot) => {
-    const runs = Object.values(
-      (snapshot.threads[threadId] ?? controller.getThread(threadId)).runs,
-    );
-    const startedAt = runs.find((run) => run.id === runId)?.startedAt;
-    const laterRun = (run: (typeof runs)[number]) =>
-      run.id !== runId &&
-      Boolean(run.startedAt && startedAt && run.startedAt > startedAt);
-    return {
-      superseded: runs.some(laterRun),
-      latestFailure: !runs.some(
-        (run) => run.status === "failed" && laterRun(run),
-      ),
-    };
-  }, shallowEqualValues);
+  const leaseLost = error.code === "aborted_execution_lease_lost";
+  const { superseded, latestFailure, successorStatus } = useAgentKitSelector(
+    (snapshot) => {
+      const thread =
+        snapshot.threads[threadId] ?? controller.getThread(threadId);
+      const runs = Object.values(thread.runs);
+      const startedAt = runs.find((run) => run.id === runId)?.startedAt;
+      const laterRun = (run: (typeof runs)[number]) =>
+        run.id !== runId &&
+        Boolean(run.startedAt && startedAt && run.startedAt > startedAt);
+      return {
+        successorStatus: leaseLost
+          ? resolveLeaseLossContinuation(thread, runId)?.status
+          : undefined,
+        superseded: runs.some(laterRun),
+        latestFailure: !runs.some(
+          (run) => run.status === "failed" && laterRun(run),
+        ),
+      };
+    },
+    shallowEqualValues,
+  );
   const peerBlocked = isPeerEndpointBlocked(error.code, error.message);
+  // An explicit Continue starts a successor under the turn's journal. The
+  // fenced execution itself cannot be retried.
   const canContinue =
     !peerBlocked &&
-    error.retryable === true &&
+    (leaseLost ? successorStatus === "ready" : error.retryable === true) &&
     control.canContinueRun &&
     !superseded;
   const continueRun = () => {
@@ -7689,7 +7700,13 @@ export function AgentRunFailure({
         </>
       ) : (
         <CalloutText {...SESSION_REPLAY_MASK_PROPS}>
-          {error.message}
+          {leaseLost ? (labels.runLeaseLost ?? error.message) : error.message}
+        </CalloutText>
+      )}
+      {successorStatus === "attachment-unavailable" && (
+        <CalloutText className="text-fg-muted">
+          {labels.runLeaseAttachmentUnavailable ??
+            englishMessages["recovery.leaseAttachmentUnavailable"]}
         </CalloutText>
       )}
       {canContinue ? (
@@ -7801,6 +7818,7 @@ export interface AgentKitComposerProps extends Omit<
     | "modelTriggerLabel"
     | "showMissingApiKeySetup"
     | "setupCardVisible"
+    | "hideProviderStatusNotice"
     | "onModelConnectionRequiredChange"
     | "contextUsageSlot"
     | "attachmentsEnabled"
@@ -7861,6 +7879,100 @@ export interface AgentKitComposerProps extends Omit<
   headerSlot?: ReactNode;
   /** Items the host submits without showing them as chips, so an edited message keeps them too. */
   hiddenContextItems?: PromptComposerProps["contextItems"];
+}
+
+function composerIntegrationContext(
+  text: string,
+  resources: ReturnType<typeof useComposerRuntimeAdapters>["resources"],
+  mode: AgentKitComposerProps["plusMenuMode"],
+  menuItems: AgentKitComposerProps["contextMenuItems"],
+  disabled: boolean | undefined,
+  canAttach: boolean,
+): string | undefined {
+  if (
+    disabled ||
+    mode === "terminal" ||
+    (mode === "attach-only" && canAttach) ||
+    (mode === "hidden" && menuItems === undefined) ||
+    !resources?.useWorkspaceMenu ||
+    !resources.getIntegrationPromptPresets ||
+    !resources.isMcpIntegrationAvailable?.()
+  )
+    return undefined;
+
+  const overridesConnect = (items: NonNullable<typeof menuItems>): boolean =>
+    items.some(
+      (item) =>
+        item.id === "workspace-connect-integrations" ||
+        (item.children && overridesConnect(item.children)),
+    );
+  if (menuItems && overridesConnect(menuItems)) return undefined;
+
+  const hostnames: string[] = [];
+  const prose = text.replace(/https?:\/\/[^\s<>()[\]{}]+/gi, (candidate) => {
+    const cleaned = candidate.replace(/[.,!?;:'"]+$/, "");
+    if (URL.canParse(cleaned)) hostnames.push(new URL(cleaned).hostname);
+    return " ";
+  });
+  const mentions = (term: string) => {
+    const value = term.trim();
+    if (value.length < 3 || !/^[\p{L}\p{N} .&+()_-]{1,80}$/u.test(value))
+      return false;
+    const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(
+      `(?<![\\p{L}\\p{N}_/@\\\\.])${escaped}(?!(?:[\\p{L}\\p{N}_/@\\\\]|\\.[\\p{L}\\p{N}]))`,
+      "iu",
+    ).test(prose);
+  };
+  const generic =
+    /\b(integrations?|connectors?|mcp)\b/i.test(prose) ||
+    /\b(?:connect|set up|setup)\b.{0,40}\b(?:apps|services|tools)\b/i.test(
+      prose,
+    );
+  const presets = resources
+    .getIntegrationPromptPresets()
+    .filter(
+      (preset) =>
+        /^[\p{L}\p{N} .&+()_-]{1,80}$/u.test(preset.name) &&
+        (preset.personal || preset.workspace),
+    );
+  const matches = presets.filter(
+    (preset) =>
+      [preset.name, ...preset.aliases].some(mentions) ||
+      hostnames.some((hostname) => preset.matchesHostname?.(hostname)) ||
+      (generic &&
+        preset.keywords.some(
+          (keyword) =>
+            keyword.length >= 5 &&
+            !/^(integrations?|connectors?|services?|tools?)$/i.test(
+              keyword.trim(),
+            ) &&
+            mentions(keyword),
+        )),
+  );
+  const selected = (matches.length ? matches : generic ? presets : []).slice(
+    0,
+    8,
+  );
+  if (!selected.length) return undefined;
+  return [
+    "At submission time, the composer + menu offered Connect integrations. This UI snapshot may change before a queued message runs.",
+    "These are preset connection flows, not connected tools. Connection status is unknown; verify it before claiming a connection. Provider setup or restrictions may apply.",
+    ...selected.map(
+      (preset) =>
+        `- ${preset.name}: ${[
+          preset.personal ? "personal" : null,
+          preset.workspace
+            ? "workspace (requires a workspace and an owner or admin)"
+            : null,
+        ]
+          .filter(Boolean)
+          .join(", ")}`,
+    ),
+    ...(selected.length < (matches.length || presets.length)
+      ? ["This list is incomplete; consult the composer catalog."]
+      : []),
+  ].join("\n");
 }
 
 function hasActiveRuns(thread: AgentThreadState): boolean {
@@ -7946,6 +8058,7 @@ export function AgentKitComposer({
   agentEngineSource,
   showMissingApiKeySetup,
   setupCardVisible,
+  hideProviderStatusNotice,
   onModelConnectionRequiredChange,
   contextUsageSlot,
   attachmentsEnabled,
@@ -8085,7 +8198,8 @@ export function AgentKitComposer({
     };
   }, []);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
-  const composerTranslate = useComposerRuntimeAdapters().translate;
+  const composerAdapters = useComposerRuntimeAdapters();
+  const composerTranslate = composerAdapters.translate;
   useEffect(() => {
     setAttachmentError(null);
     setStopError(null);
@@ -8337,6 +8451,22 @@ export function AgentKitComposer({
     const onLocalSubmit = () => {
       options.onLocalSubmit?.();
     };
+    const integrationContext = composerIntegrationContext(
+      text,
+      composerAdapters.resources,
+      plusMenuMode,
+      contextMenuItems,
+      disabled,
+      canUpload || Boolean(onAttachmentRequest),
+    );
+    if (integrationContext) {
+      options = {
+        ...options,
+        composerModeContext: [options.composerModeContext, integrationContext]
+          .filter(Boolean)
+          .join("\n\n"),
+      };
+    }
     if (files.length && !uploadGateRef.current.enabled) {
       throw new AgentKitCapabilityError(
         "uploads",
@@ -8883,6 +9013,7 @@ export function AgentKitComposer({
             agentEngineSource,
             showMissingApiKeySetup,
             setupCardVisible,
+            hideProviderStatusNotice,
             onModelConnectionRequiredChange,
             contextUsageSlot,
             layoutVariant,
