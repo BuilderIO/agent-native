@@ -55,7 +55,7 @@ There were ten earlier setup and exploratory records, including warm-ups, reset 
 
 Subtract the TablePlus time from the DBeaver time in each accepted pair. TablePlus led by 23.34–39.21 ms on the regional report, including all three rounds when DBeaver went first. The largest-purchase results ranged from a 9.61 ms lead for DBeaver to a 16.18 ms lead for TablePlus. A lower median alone would hide the three wins on each side.
 
-As a sensitivity check, leave out one accepted pair per query and recompute the [speed grades](../../README.md) for all 36 combinations. TablePlus stays at 100 (A) and DBeaver ranges from 81.5 to 87.5 (B). The published grades use all six accepted pairs per query. These calculations add no observations.
+Neither app has a speed grade from these tests. A grade takes at least three tasks, and we skip tasks that take every app less than a second.
 
 ## Separate CSV export study
 

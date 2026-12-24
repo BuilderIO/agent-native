@@ -1,148 +1,210 @@
-import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import { Fragment, useState, type ReactNode } from "react";
+
+import type { ReviewQuote } from "./guides/types";
+import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
-  communitySample,
-  communityScore,
   benchmarkFeedback,
   directory,
+  feedbackLabels,
+  feedbackSummary,
+  type Reports,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
-import { EditorLabel } from "./store-editor-label";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
+import { countText } from "./store-scoring";
 
-type Id = keyof typeof counts;
-const pairs: Partial<Record<string, Id[]>> = {
-  photocraft: ["photocraft", "photoshop", "compositor"],
-  figcraft: ["figcraft", "figma", "openpencil"],
-  miro: ["miro", "excalidraw", "mermaid"],
-  "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
-};
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
-const labels = ["Positive", "Mixed", "Negative"];
-type FeedbackSource = {
-  label: string;
-  counts: readonly number[];
-};
-export function PooledBreakdown({
-  sources,
-}: {
-  sources: readonly FeedbackSource[];
-}) {
-  const pooled = labels.map((_, i) =>
-    sources.reduce((sum, s) => sum + (s.counts[i] ?? 0), 0),
-  );
-  const total = pooled.reduce((a, b) => a + b, 0);
-  if (!total)
-    return (
-      <span className="text-sm text-[var(--b-text-secondary)]">
-        {article.empty}
-      </span>
-    );
-  const issuesOnly = sources.every(
-    (s) => s.label === "GitHub" || s.label === "GitHub Issues",
-  );
+const labels = ["positive", "mixed", "negative"];
+
+function FeedbackBar({
+  counts,
+  text,
+  plus,
+  phoneNote,
+}: ReturnType<typeof feedbackSummary>) {
   return (
-    <div className="space-y-2.5">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm tabular-nums">
-        <span>{total + (total === 1 ? article.single : article.multiple)}</span>
-        {pooled.map((n, i) => (
-          <span
-            key={i}
-            className="inline-flex items-center gap-1.5 text-[var(--b-text-secondary)]"
+    <div className="text-sm">
+      <div className="flex items-center gap-3">
+        {counts && (
+          <div
+            role="img"
+            aria-label={counts.map((n, i) => n + " " + labels[i]).join(", ")}
+            className="flex h-2.5 min-w-0 flex-1 gap-px overflow-hidden rounded-sm"
           >
-            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
-            {n + " " + labels[i]}
-          </span>
-        ))}
+            {counts.map((n, i) =>
+              n ? (
+                <span key={i} className={colors[i]} style={{ flex: n }} />
+              ) : null,
+            )}
+          </div>
+        )}
+        <span className="shrink-0 tabular-nums">{text}</span>
       </div>
-      {total >= 5 && !issuesOnly && (
-        <div
-          aria-hidden
-          className="flex gap-px h-2.5 overflow-hidden rounded-sm"
-        >
-          {pooled.map((n, i) =>
-            n ? (
-              <span key={i} className={colors[i]} style={{ flex: n }} />
-            ) : null,
-          )}
-        </div>
+      {[phoneNote, plus].map(
+        (note) =>
+          note && (
+            <p key={note} className="mt-2 mb-0 text-[var(--b-text-secondary)]">
+              {note}
+            </p>
+          ),
       )}
     </div>
   );
 }
-export function sentimentIndex(id: Id) {
-  return { id, ...communityScore(communitySample(id).sources) };
-}
-export function CommunityReports({ app }: { app: string }) {
-  const ids = pairs[app];
-  if (!ids) return null;
+
+export function UserFeedback({
+  id,
+  name,
+  icon,
+  highlights = [],
+  reports,
+  level: Heading = "h3",
+}: {
+  id: string;
+  name: string;
+  icon?: ReactNode;
+  highlights?: ReviewQuote[];
+  reports: Reports;
+  level?: "h3" | "h4";
+}) {
+  const { sources, love, miss, takeaway, quotes = [], href } = reports;
+  const { score, count, gap } = benchmarkFeedback(sources);
+  const [open, setOpen] = useState(false);
+  const panel = id + "-more";
+  const summary = feedbackSummary(reports);
+  const Label = Heading === "h3" ? "h4" : "h5";
+  const label = "mt-0 mb-1.5 text-base font-medium";
+  const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
+  const topics = [
+    [feedbackLabels.love, love],
+    [feedbackLabels.miss, miss],
+  ] as const;
   return (
-    <>
-      <p className="my-4 max-w-3xl text-[var(--b-text-secondary)]">
-        {article.selection}
-      </p>
-      <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
-        {ids.map((id) => {
-          const { sources, name, praise, criticism } = communitySample(id);
-          return (
-            <article
-              key={id}
-              className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
-            >
-              <h3 className="mt-0 mb-3 flex items-center justify-between gap-2 text-base font-medium">
-                <EditorLabel name={name} />
-                <Grade value={benchmarkFeedback(sources).score} />
-              </h3>
-              <PooledBreakdown sources={sources} />
-              {sources.length > 0 && (
-                <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
-                  <Highlights text={praise + " " + criticism} />
+    <div
+      id={id}
+      className={
+        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 rounded-xl border border-[var(--b-border-subtle)] p-5 sm:p-6 " +
+        (quotes.length || highlights.length
+          ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
+          : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]")
+      }
+    >
+      <div className="min-w-0">
+        <Heading className="mt-0 mb-3 flex items-center gap-2.5 text-base font-medium">
+          {icon}
+          {article.people + name}
+          <Grade value={score} />
+        </Heading>
+        <FeedbackBar {...summary} />
+        {count && (
+          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+            {countText(count)}
+            {gap !== "split" && ". " + count.reason}
+          </p>
+        )}
+        {summary.counts && sources.length > 0 && (
+          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+            {article.from}
+            {sources.map(({ label, href }, i) => (
+              <Fragment key={label}>
+                {i > 0 && ", "}
+                {href ? (
+                  <a href={href} className="underline underline-offset-4">
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
+              </Fragment>
+            ))}
+          </p>
+        )}
+        {href && (
+          <a
+            href={href}
+            className="mt-3 inline-block text-sm underline underline-offset-4"
+          >
+            {article.evidence}
+          </a>
+        )}
+      </div>
+      <div className="grid min-w-0 content-start gap-4">
+        {topics.map(
+          ([heading, text]) =>
+            text && (
+              <div key={heading}>
+                <Label className={label}>{heading}</Label>
+                <p className={body}>
+                  <Highlights text={text} />
                 </p>
-              )}
-              {sources.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-                  {sources.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      className="inline-flex items-center gap-1.5 py-1 underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-                      aria-label={[
-                        name,
-                        s.label,
-                        s.counts.map((n, i) => n + " " + labels[i]).join(", "),
-                      ].join(" · ")}
-                    >
-                      {s.label}
-                      <span className="tabular-nums">
-                        {"(" + s.counts.reduce((a, b) => a + b, 0) + ")"}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
-          );
-        })}
+              </div>
+            ),
+        )}
+        {takeaway && !love && !miss && (
+          <p className={body}>
+            <Highlights text={takeaway} />
+          </p>
+        )}
       </div>
-      <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-        <a
-          href={directory + "README.md"}
-          className="underline underline-offset-4"
-        >
-          {article.sources}
-        </a>
-        <DataDate section="sentiment" />
-      </div>
-    </>
+      {quotes.length > 0 && (
+        <div className="min-w-0">
+          <Label className={label}>{article.quotes}</Label>
+          <ul className="m-0 grid list-none gap-2.5 p-0">
+            {quotes.map((quote) => (
+              <li key={quote.href + quote.text} className={body}>
+                “{quote.text}”{" "}
+                <a
+                  href={quote.href}
+                  className="inline-block max-w-full text-[var(--b-text-primary)] underline underline-offset-4"
+                >
+                  {quote.source}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {highlights.length > 0 && (
+        <>
+          <div className="min-w-0">
+            <LeadQuote
+              quotes={highlights}
+              panel={panel}
+              open={open}
+              onToggle={() => setOpen(!open)}
+            />
+          </div>
+          <MoreQuotes
+            quotes={highlights}
+            panel={panel}
+            open={open}
+            className="lg:col-span-3 lg:grid-cols-2"
+          />
+        </>
+      )}
+    </div>
+  );
+}
+export function FeedbackMethod() {
+  return (
+    <div className="flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+      <a
+        href={directory + "README.md"}
+        className="underline underline-offset-4"
+      >
+        {article.sources}
+      </a>
+      <DataDate section="sentiment" />
+    </div>
   );
 }
 
 // Editorial content for the English comparison edition.
 const article = {
-  empty: "No firsthand reports",
-  single: " report",
-  multiple: " reports",
-  selection:
-    "These are selected experiences. A single discussion can shape the results, and support forums attract complaints. Follow each source to see what people tried and when.",
+  people: "What people say about ",
+  quotes: "In their words",
+  from: "From ",
   sources: "Methodology and sources",
+  evidence: "Read the reports",
 };

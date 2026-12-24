@@ -15,7 +15,7 @@ const LLM_REJECTED_CREDENTIAL_ERROR_CODES = new Set([
 ]);
 
 export const LLM_MISSING_CREDENTIALS_MESSAGE =
-  "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.";
+  "No LLM provider is connected. Open Settings > Agent > Model, then connect Builder.io or add a provider key.";
 
 /**
  * A background run (a schedule, a watcher) has no signed-in member, so the
@@ -90,7 +90,7 @@ export function formatLlmCredentialErrorMessage(options?: {
   const agentName = options?.agentName?.trim();
   if (agentName) {
     const where = options?.connectUrl
-      ? `Open ${peerLlmSettingsUrl(options.connectUrl)} (Settings > Agent > AI providers) in the ${agentName} app and connect a provider there`
+      ? `Open ${peerLlmSettingsUrl(options.connectUrl)} (Settings > Agent > Model) in the ${agentName} app and connect a provider there`
       : `Open the ${agentName} app and use the connect prompt in its agent chat`;
     return `The ${agentName} agent could not finish this request because that app needs an LLM connection. ${where}, then ask me to try again.`;
   }

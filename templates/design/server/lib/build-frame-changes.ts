@@ -6,6 +6,7 @@ import {
   ALREADY_BUILT_STATUSES,
   BUILD_STATUSES,
   type BuildRow,
+  newestStatusByKey,
 } from "../../shared/build-status.js";
 import {
   changeKey,
@@ -53,13 +54,15 @@ export async function readStatusByKey(
     )
     .orderBy(desc(schema.designFusionEdits.sentAt))
     .limit(STATUS_HISTORY_LIMIT);
-  const statusByKey: Record<string, BuildRow["status"]> = {};
-  for (const row of history.reverse()) {
-    const change = JSON.parse(row.change ?? "null") as PendingChange | null;
-    const status = BUILD_STATUSES.find((known) => known === row.status);
-    if (change && status) statusByKey[changeKey(change)] = status;
-  }
-  return statusByKey;
+  return Object.fromEntries(
+    newestStatusByKey(
+      history.reverse().flatMap((row) => {
+        const change = JSON.parse(row.change ?? "null") as PendingChange | null;
+        const status = BUILD_STATUSES.find((known) => known === row.status);
+        return change && status ? [{ change, status }] : [];
+      }),
+    ),
+  );
 }
 
 async function readAuthors(
@@ -136,21 +139,11 @@ export async function collectPendingChanges(
   const changes = (await collectFrameChanges(designId)).changes.filter(
     (change) => !change.rule,
   );
-  const settled = await getDb()
-    .select({ change: schema.designFusionEdits.change })
-    .from(schema.designFusionEdits)
-    .where(
-      and(
-        eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, [...ALREADY_BUILT_STATUSES]),
-      ),
-    );
-  const sentOrMissed = new Set(
-    settled.flatMap((row) =>
-      row.change ? [changeKey(JSON.parse(row.change) as PendingChange)] : [],
-    ),
-  );
-  return changes.filter((change) => !sentOrMissed.has(changeKey(change)));
+  const statusByKey = await readStatusByKey(designId);
+  return changes.filter((change) => {
+    const status = statusByKey[changeKey(change)];
+    return !status || !ALREADY_BUILT_STATUSES.includes(status);
+  });
 }
 
 function capped(value: string, max: number): string {

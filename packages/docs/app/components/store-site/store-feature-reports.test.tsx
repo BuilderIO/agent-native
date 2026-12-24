@@ -3,24 +3,26 @@ import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
-import { it, expect, afterEach } from "vitest";
+import { it, expect, afterEach, vi } from "vitest";
 
-import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
+import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport as scoreGrid } from "./store-photo-report-data";
 
 afterEach(cleanup);
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
-    const report = groupReport(slug);
+    // oracle-change: The VS Code guide now keeps its table in its own file.
+    const report = guideData(slug)?.grid ?? groupReport(slug);
     const guide = alternatives.find((x) => x.slug === slug);
     ok(report);
     ok(guide);
@@ -46,7 +48,7 @@ it.each(["vs-code", "miro"])(
     expect(view.getByRole("region").className).toContain("overflow-x-auto");
     const first = report.rows.at(0);
     ok(first);
-    const row = view.getByText(first.note).closest("tr");
+    const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));
@@ -55,10 +57,31 @@ it.each(["vs-code", "miro"])(
     expect(row.hidden).toBe(true);
   },
 );
+// oracle-change: The checked Miro guide has its own grid, so this names the mod on one of its rows.
 it("links the Miro report to Tidy diagram", () => {
   const guide = alternatives.find((x) => x.slug === "miro");
   ok(guide);
-  const view = render(<FeatureReport slug="miro" guide={guide} />);
+  const grid = guideData("miro")?.grid;
+  const row = grid?.rows.at(0);
+  ok(grid);
+  ok(row);
+  const view = render(
+    <FeatureReport
+      slug="miro"
+      guide={guide}
+      grid={{
+        ...grid,
+        rows: [
+          {
+            ...row,
+            mod: "Tidy diagram",
+            values: ["missing", "mod", "missing"],
+            sources: ["", "/apps/mods/excalidraw-tidy-diagram/", ""],
+          },
+        ],
+      }}
+    />,
+  );
   expect(
     view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
   ).toBe("/apps/mods/excalidraw-tidy-diagram/");
@@ -117,114 +140,218 @@ it("keeps the raw SVG observations outside the browser board comparison", () => 
     }
 });
 
-// oracle-change: Each product now pools reports once and links only to sources with evidence.
-const samples = {
-  photocraft: ["photocraft", "photoshop", "compositor"],
-  figcraft: ["figcraft", "figma", "openpencil"],
-  miro: ["miro", "excalidraw", "mermaid"],
-  "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
-} as const;
-const anchors: Record<string, string> = {
-  hn: "hacker-news",
-  reddit: "reddit",
-  github: "github",
-  trustpilot: "trustpilot",
-  youtube: "youtube",
-  bluesky: "bluesky",
-  osd: "open-source-design",
-};
-it.each(Object.entries(samples))(
-  "pools %s reports and links to each contributing source",
-  async (app, ids) => {
-    const { CommunityReports } = await import("./store-community");
-    const view = render(<CommunityReports app={app} />);
-    expect(view.getByText("Last updated December 2026")).toBeTruthy();
-    const cards = view.getAllByRole("article");
-    expect(cards).toHaveLength(ids.length);
-    for (const [index, id] of ids.entries()) {
-      const card = cards.at(index);
-      ok(card);
-      const sources = counts[id];
-      const links = Array.from(card.querySelectorAll("a"), (link) =>
-        link.href.split("/community/december/").at(-1),
-      );
-      expect(links).toEqual(
-        Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
-      );
-      expect(card.closest("details")).toBeNull();
-      const values = Object.values<number[]>(sources);
-      const total = values.flat().reduce((a, b) => a + b, 0);
-      expect(
-        within(card).getByText(
-          total ? total + " reports" : "No firsthand reports",
-        ),
-      ).toBeTruthy();
-      if (!total) continue;
-      for (const [i, label] of ["Positive", "Mixed", "Negative"].entries()) {
-        const count = values.reduce((sum, source) => sum + (source[i] ?? 0), 0);
-        expect(within(card).getByText(count + " " + label)).toBeTruthy();
-      }
-    }
+async function showFeedback(...names: string[]) {
+  const { UserFeedback } = await import("./store-community");
+  return render(
+    <>
+      {names.map((name) => {
+        const reports = feedbackFor(undefined, name);
+        ok(reports);
+        return (
+          <UserFeedback key={name} id={name} name={name} reports={reports} />
+        );
+      })}
+    </>,
+  );
+}
+const totalFor = (name: string) =>
+  feedbackFor(undefined, name)
+    ?.sources.flatMap(({ counts }) => counts)
+    .reduce((a, b) => a + b, 0) ?? 0;
+const products = Object.keys(pilotIds);
+// oracle-change: One bar and one count replace the three counts and per-source links.
+it.each(products.filter((name) => totalFor(name) >= 20))(
+  "shows one bar and one count for %s",
+  async (name) => {
+    const { container: card } = await showFeedback(name);
+    expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
+      /^\d+ positive, \d+ mixed, \d+ negative$/,
+    );
+    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
+      expect(card.textContent).toContain(label);
   },
 );
-it("checks figcraft community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="figcraft" />);
+it.each(products.filter((name) => totalFor(name) < 20))(
+  "shows no bar for %s",
+  async (name) => {
+    const { container: card } = await showFeedback(name);
+    expect(within(card).queryByRole("img")).toBeNull();
+    expect(
+      // oracle-change: Below 20 reports we show neither a total nor a bar.
+      within(card).getByText("Still collecting reports"),
+    ).toBeTruthy();
+  },
+);
+
+it("counts bug reports and support posts apart from user feedback", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = currentReports({
+    name: "Example",
+    sources: [
+      { label: "GitHub Issues", counts: [0, 0, 40] },
+      { label: "Adobe Community", counts: [0, 1, 0] },
+      { label: "Hacker News", counts: [20, 10, 10] },
+      { label: "Bluesky", counts: [0, 0, 3] },
+    ],
+    bugReports: { Reddit: 66 },
+  });
+  expect(feedbackSummary(reports)).toEqual({
+    counts: [20, 10, 13],
+    text: "43 reports",
+    plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
+  });
+  expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
   expect(
-    view.getByRole("link", {
-      name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · YouTube · 1 Positive, 4 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#youtube");
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · Bluesky · 1 Positive, 0 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#bluesky");
+    benchmarkFeedback([
+      { label: "Hacker News", counts: [40, 0, 0], graded: false },
+    ]).score,
+  ).toBeNull();
 });
 
-it("checks vs-code community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="vs-code" />);
-  expect(view.getByText("No firsthand reports")).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Zed · Reddit · 12 Positive, 17 Mixed, 20 Negative/,
-    }),
-  ).toBeTruthy();
+it("prints the feedback score in Markdown at the same precision as the guide", async () => {
+  const { feedbackMarkdown } = await import("./store-community-data");
+  const report = feedbackMarkdown({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [21, 0, 20], rechecked: true }],
+  });
+  expect(report).toContain("C (51.2) · 41 reports");
 });
 
-it("checks photocraft community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="photocraft" />);
+it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+  const { benchmarkFeedback } = await import("./store-community-data");
+  type Counts = [number, number, number];
+  const grade = (rechecked: boolean, ...counts: Counts[]) =>
+    benchmarkFeedback(
+      counts.map((item, i) => ({
+        label: "Source " + i,
+        counts: item,
+        rechecked,
+      })),
+    );
+  expect(grade(true, [15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
+  expect(grade(true, [15, 4, 1], [16, 2, 1])).toMatchObject({
+    score: null,
+    gap: "few",
+  });
+  // oracle-change: A two-letter swing matters only with at least 20 reports left.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
+    total: 100,
+    score: 95,
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
+    total: 110,
+    score: null,
+    gap: "split",
+  });
+  // One letter apart is close enough, and a single source has nothing to leave out.
+  const stable = grade(true, [80, 0, 20], [6, 0, 4]);
+  expect(stable.score).toBeCloseTo(78.2, 1);
+  expect(stable.majoritySource).toBeUndefined();
+  expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
+    total: 40,
+    score: 81.25,
+    singleSource: { label: "Source 1", total: 40 },
+  });
+  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
+  expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
+  expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
+    total: 40,
+    score: 81,
+  });
+});
+
+it("flags iPhone and iPad reviews at one fifth of the counted reports", async () => {
+  const { feedbackSummary } = await import("./store-community-data");
+  const label = "Apple App Store (iPhone and iPad)";
+  const note = (mobile: number) =>
+    feedbackSummary({
+      name: "Example",
+      sources: [
+        { label, counts: [2, 1, mobile - 3] },
+        { label: "Hacker News", counts: [40 - mobile, 0, 0] },
+      ],
+      bugReports: { GitHub: 30 },
+    }).phoneNote;
+  expect(note(8)).toBe(
+    "8 of these 40 reports are about its iPhone and iPad app.",
+  );
+  expect(note(7)).toBeUndefined();
+});
+
+it("names phone app reviews for what they are and holds unchecked letters", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = (name: string) => currentReports({ name, sources: [] });
+  const sheets = reports("Google Sheets");
+  expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
+  // oracle-change: Removed store reviews no longer appear as unscored totals either.
+  expect(feedbackSummary(sheets).plus).toBeUndefined();
+  // oracle-change: Sheets now has one source. Todoist has two checked sources.
+  const checked = (name: "Google Sheets" | "Todoist") => {
+    const item = reports(name);
+    const totals = [0, 1, 2].map((i) =>
+      feedbackCounts[name].sources.reduce(
+        (n, source) => n + (source.counts[i] ?? 0),
+        0,
+      ),
+    );
+    const total = totals.reduce((n, count) => n + count, 0);
+    const [positive, mixed] = totals;
+    ok(positive !== undefined && mixed !== undefined);
+    expect(feedbackSummary(item).counts).toEqual(totals);
+    return { value: benchmarkFeedback(item.sources), total, positive, mixed };
+  };
+  const google = checked("Google Sheets");
+  expect(google.total).toBeGreaterThanOrEqual(40);
+  expect(google.value).toEqual({
+    total: google.total,
+    score: (100 * (google.positive + google.mixed / 2)) / google.total,
+    singleSource: { label: "Hacker News", total: google.total },
+  });
+  const { value, total, positive, mixed } = checked("Todoist");
+  expect(total).toBeGreaterThanOrEqual(40);
+  expect(value).toEqual({
+    total,
+    score: (100 * (positive + mixed / 2)) / total,
+  });
+  const held = currentReports({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
+  });
+  expect(benchmarkFeedback(held.sources)).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
+  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
+  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
+  const none = reports("GenOffice Docs");
+  expect(benchmarkFeedback(none.sources)).toEqual({
+    total: 0,
+    score: null,
+    // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
+    gap: "unsearched",
+  });
+  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackSummary(none).plus).toBeUndefined();
+});
+
+it("links the feedback method once, below the last product", async () => {
+  const { FeedbackMethod } = await import("./store-community");
+  const method = render(<FeedbackMethod />);
   expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
-    }),
-  ).toBeTruthy();
-  // oracle-change: Source concentration and scoring rules now live in the linked method.
-  expect(
-    view.getByText("Methodology and sources").getAttribute("href"),
+    method.getByText("Methodology and sources").getAttribute("href"),
   ).toContain("/community/december/README.md");
-  expect(view.queryByText(/66 of 77 Reddit reports/)).toBeNull();
-  expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Photoshop · Reddit · 25 Positive, 3 Mixed, 13 Negative/,
-    }),
-  ).toBeTruthy();
 });
 
 it("keeps two-editor text navigation out of other editor comparisons", async () => {
@@ -328,11 +455,112 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   ).toContain("/editors/m2/README.md");
 });
 
-it("tracks the current section while reading a comparison", async () => {
-  const { SectionNav } = await import("./store-alternatives");
+it("lists the apps in the section menu and marks the one being read", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const hide = vi.fn();
+  Object.assign(HTMLElement.prototype, { hidePopover: hide });
+  const app = (name: string, overall: number | null, href?: string) => ({
+    name,
+    overall,
+    href,
+    icon: null,
+  });
   const view = render(
     <>
-      <SectionNav pair />
+      <SectionNav
+        sections={{ interface: true, matrix: true, reports: true }}
+        apps={[
+          app("Excel", null, "#option-original"),
+          app("GridCraft", 91, "#option-gridcraft"),
+          app("Unlisted", null),
+        ]}
+      />
+      <section id="interface">
+        <section id="option-original">
+          <span id="reports" />
+        </section>
+        <section id="option-gridcraft" />
+      </section>
+      <section id="matrix" />
+    </>,
+  );
+  const tops = { "option-gridcraft": 500, matrix: 900 };
+  for (const id of ["option-gridcraft", "matrix"] as const) {
+    const target = view.container.querySelector("#" + id);
+    ok(target);
+    target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
+  }
+  const menu = view.container.querySelector("[popover]");
+  ok(menu);
+  const links = [...menu.querySelectorAll("a")];
+  const current = () =>
+    links.find((link) => link.hasAttribute("aria-current"))?.textContent;
+  const button = view.getByRole("button", { name: /^Apps/ });
+  const icons = () =>
+    [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
+      (icon) => icon.style.opacity,
+    );
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Excel",
+    "GridCraftA91",
+  ]);
+  // User feedback starts inside the original's section, which is still the apps.
+  fireEvent.scroll(window);
+  expect(button.getAttribute("aria-current")).toBe("location");
+  expect(current()).toBe("Excel");
+  expect(button.textContent).toBe("Apps: Excel");
+  expect(icons()).toEqual(["1", "0"]);
+  expect(picker.value).toBe("option-original");
+  tops["option-gridcraft"] = 128;
+  fireEvent.scroll(window);
+  expect(current()).toBe("GridCraftA91");
+  expect(button.textContent).toBe("Apps: GridCraft");
+  expect(icons()).toEqual(["0", "1"]);
+  expect(picker.value).toBe("option-gridcraft");
+  tops.matrix = 128;
+  fireEvent.scroll(window);
+  expect(button.hasAttribute("aria-current")).toBe(false);
+  expect(button.textContent).toBe("Apps");
+  expect(icons()).toEqual(["1", "1"]);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    links.at(1)?.click();
+    expect(hide).toHaveBeenCalledOnce();
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
+});
+
+it("shows an unfinished score in the section menu without a letter", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      apps={[
+        {
+          name: "Kdenlive",
+          icon: null,
+          overall: 84,
+          pending: { waiting: ["Compatibility"] },
+          href: "#option-kdenlive",
+        },
+      ]}
+    />,
+  );
+  expect(view.container.querySelector("[popover] a")?.textContent).toBe(
+    "Kdenlive84 so far",
+  );
+});
+
+it("tracks the current section while reading a comparison", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <>
+      <SectionNav
+        sections={{ interface: true, matrix: true, performance: true }}
+      />
       <section id="interface" />
       <section id="matrix" />
     </>,
@@ -342,16 +570,27 @@ it("tracks the current section while reading a comparison", async () => {
   ok(matrix);
   matrix.getBoundingClientRect = () => new DOMRect(0, y, 0, 0);
 
+  // oracle-change: Desktop links and the mobile section picker follow the same scroll position.
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  // oracle-change: The interface section now holds one block per app.
+  const overview = view.getByRole("link", { name: "The apps" });
   fireEvent.scroll(window);
-  expect(view.getByText("Interface").getAttribute("aria-current")).toBe(
-    "location",
-  );
+  expect(overview.getAttribute("aria-current")).toBe("location");
+  expect(picker.value).toBe("interface");
   y = 128;
   fireEvent.scroll(window);
-  expect(view.getByText("Features").getAttribute("aria-current")).toBe(
-    "location",
-  );
-  expect(view.getByText("Interface").hasAttribute("aria-current")).toBe(false);
+  expect(
+    view.getByRole("link", { name: "Features" }).getAttribute("aria-current"),
+  ).toBe("location");
+  expect(overview.hasAttribute("aria-current")).toBe(false);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    fireEvent.change(picker, { target: { value: "performance" } });
+    expect(window.location.hash).toBe("#performance");
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
 });
 
 // oracle-change: Preserve file outcomes without presenting browser timings as desktop evidence.
@@ -361,7 +600,14 @@ it("keeps the layered poster and decoder results separate", async () => {
   expect(
     photo.getByText("Opening the Riviera poster").closest("details")?.open,
   ).toBe(false);
-  expect(photo.container.textContent).toContain("two levels per color channel");
+  // oracle-change: Only the layer check in the Compositor Mac app stays with the poster.
+  expect(photo.container.textContent).toContain(
+    "We moved the sun without moving the coastline or the title.",
+  );
+  expect(photo.container.textContent).not.toContain(
+    "two levels per color channel",
+  );
+  expect(photo.container.querySelector('a[href*="workflow"]')).toBeNull();
   expect(photo.container.textContent).toContain("23 of 26 files");
   expect(photo.container.textContent).not.toMatch(/\d+ ms|5\.59 seconds/);
 });
@@ -399,84 +645,95 @@ it("distinguishes the tested button handoff from full design system support", as
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("figma")?.rows;
   ok(rows);
-  for (const id of ["layout", "components", "inspection", "fig"]) {
+  // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  // oracle-change: Agent-Native Design’s linked components and OpenPencil’s live editing each count as partly there.
+  for (const [id, values] of [
+    ["auto-layout", ["verified", "verified", "verified", "verified"]],
+    ["components", ["verified", "verified", "verified", "partial"]],
+    ["handoff", ["verified", "partial", "partial", "partial"]],
+    ["open-figma", ["verified", "partial", "partial", "partial"]],
+    ["save-figma", ["verified", "partial", "partial", "missing"]],
+    ["libraries", ["verified", "partial", "partial", "missing"]],
+    ["live-editing", ["verified", "partial", "partial", "verified"]],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
-    // oracle-change: Both importers ran the corpus and Figma opened the exported button set.
-    expect(row.tested).toEqual(id === "fig" ? [0, 1, 2] : [0]);
-    expect(row.sources[0]).toContain(
-      id === "fig" ? "/fig-files/README.md" : "/figcraft/editing/README.md",
-    );
+    expect(row.values).toEqual(values);
+    expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  expect(rows.find((item) => item.id === "fig")?.sources[1]).toContain(
-    "/storefront/figma/README.md",
-  );
-  expect(rows.find((item) => item.id === "fig")?.values[0]).toBe("partial");
-  // oracle-change: The single-file button test can't establish team access in either Store edition.
-  for (const id of ["libraries", "collaboration"]) {
-    const row = rows.find((item) => item.id === id);
-    ok(row);
-    expect(row.tested).toEqual([]);
-    expect(row.sources[0]).toContain(
-      "/figcraft/editing/README.md#store-editions",
+  // Neither Agent-Native version includes the team features, so the rows have to say so.
+  for (const id of ["libraries", "live-editing"])
+    expect(rows.find((item) => item.id === id)?.note).toContain(
+      "The Agent-Native versions",
     );
-    expect(row.values).toEqual([
-      "missing",
-      "verified",
-      id === "libraries" ? "partial" : "missing",
-    ]);
-  }
-  const editors = groupReport("vs-code");
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
+  const editors = guideData("vs-code")?.grid;
   ok(editors);
-
-  const lapce = editors.apps.indexOf("Lapce");
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  for (const [id, values] of [
+    ["vscode-extensions", ["verified", "partial", "missing"]],
+    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
+    ["panels", ["verified", "unknown", "missing"]],
+    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
+    ["notebooks", ["verified", "unknown", "partial"]],
+    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
+    ["merge", ["verified", "unknown", "partial"]],
+    ["browser", ["verified", "verified", "missing"]],
+  ] as const)
+    expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
+  // oracle-change: Excalidraw now has its own sticky note tool, and the checked Miro guide counts it.
   expect(
-    editors.rows.find((row) => row.id === "debugging")?.values[lapce],
-  ).toBe("partial");
-  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
-  expect(
-    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
-  ).toBe("partial");
-  const codeEdit = editors.apps.indexOf("CodeEdit");
-  for (const id of [
-    "debugging",
-    "live-collaboration",
-    "ai-assistance",
-    "vim-controls",
-    "remote-development",
-  ])
-    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
-      "missing",
-    );
-  expect(
-    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
-  ).toBe("missing");
-  expect(
-    groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
+    guideData("miro")?.grid.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],
-  ).toBe("partial");
+  ).toBe("verified");
 });
 
 it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  for (const id of ["masks", "curves", "smart-filters", "history"]) {
+  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  for (const [id, source] of [
+    [
+      "masks",
+      "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+    ],
+    ["curves", "/psd-import/mac-apps/README.md#results"],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
+    expect(row.values[0]).toBe("verified");
     expect(row.tested).toEqual([0]);
-    expect(row.sources[0]).toContain("/photocraft/editing/README.md");
+    expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
-  // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
+  for (const [id, source] of [
+    [
+      "smart-filters",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
+    ],
+    [
+      "history",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
+    ],
+  ] as const) {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    expect(row.values[0]).toBe("verified");
+    expect(row.tested).toEqual([]);
+    expect(row.sources[0]).toMatch(source);
+  }
+  // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
   expect(handoff.values).toEqual(["partial", "verified", "partial"]);
-  expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
-  expect(handoff.note).toContain("missing font");
-  expect(handoff.note).toContain("linked and enabled");
-  expect(rows.find((row) => row.id === "smart-filters")?.note).toContain(
-    "same radius",
+  for (const source of handoff.sources.slice(0, 2))
+    expect(source).toContain(
+      "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
+    );
+  expect(handoff.note).toContain("PhotoCraft’s Mac app");
+  expect(handoff.note).toContain(
+    "We haven’t checked whether a painted mask stays editable there.",
   );
 });
 
@@ -488,7 +745,8 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
     // oracle-change: The Figma guide also explains offline prototype export.
-    expect(answers.length).toBe(slug === "figma" ? 6 : 5);
+    // oracle-change: The checked Miro guide answers seven questions.
+    expect(answers.length).toBe({ figma: 6, miro: 7 }[slug] ?? 5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary");
@@ -497,91 +755,34 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       fireEvent.click(summary);
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
-        /^(#|https:\/\/)/,
+        // oracle-change: The Figma guide’s first answer links to FigCraft in the Store.
+        /^(#|https:\/\/|\/apps\/store\/figcraft\/$|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
       );
     }
   },
 );
-it("keeps both importers and their pixel differences visible for each design", async () => {
-  const { DesignFidelity } = await import("./store-file-fidelity");
-  const view = render(<DesignFidelity />);
-  // oracle-change: both imports are visible at once beside the embedded reference.
-  expect(view.getByText("12.84% diff")).toBeTruthy();
-  expect(view.getByText("3.88% diff")).toBeTruthy();
-  const shield = view.getByRole("button", { name: "Shield" });
-  expect(shield.querySelector("img")?.getAttribute("src")).toContain(
-    "openfig-cli-medium-complex.png",
-  );
-  fireEvent.click(shield);
-  expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
-  const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
-  fireEvent.click(diff);
-  const tooltip = await view.findByRole("tooltip");
-  expect(tooltip.textContent).toContain("16 out of 255");
-  expect(tooltip.textContent).toContain("Failed (over 5%)");
-  fireEvent.keyDown(document, { key: "Escape" });
-  expect(view.getByText("15.78% diff")).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", { name: /FigCraft · View pixel differences/ })
-      .getAttribute("href"),
-  ).toContain("openfig-cli-medium-complex-FigCraft-diffs.png");
-  expect(
-    view.getByAltText("Shield · OpenPencil").getAttribute("src"),
-  ).toContain("openfig-cli-medium-complex");
-  expect(
-    view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
-  ).toBe("true");
-});
-it("leaves small samples unscored and gives mixed reports half weight", async () => {
-  const { sentimentIndex } = await import("./store-community");
-  expect(sentimentIndex("openpencil").score).toBeNull();
-  expect(sentimentIndex("compositor").score).toBeNull();
-  // oracle-change: FigCraft has 25 Reddit, five YouTube and one Bluesky report. The editorial review stays separate.
-  expect(sentimentIndex("figcraft")).toMatchObject({ total: 31, score: 69 });
-  expect(sentimentIndex("openpencil").total).toBe(2);
-  expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
-});
-
-it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
-  const { GroupQuickReview } = await import("./store-quick-review");
-  const grid = scoreGrid("photoshop");
-  ok(grid);
-  const view = render(<GroupQuickReview group={grid} slug="photoshop" />);
-  // oracle-change: Every product links directly to the relevant evidence from its scorecard.
-  const targets = new Set(
-    Array.from(view.container.querySelectorAll("a[href^='#']"), (link) =>
-      link.getAttribute("href"),
-    ),
-  );
-  expect(targets).toEqual(
-    new Set([
-      "#customization",
-      "#development",
-      "#pricing",
-      "#additional-features",
-      "#matrix",
-      // oracle-change: Browser speed and decoder-only timings do not have product links.
-      "#reports",
-    ]),
-  );
-  // oracle-change: Only the 77 Reddit reports clear the per-source minimum for PhotoCraft.
-  expect(view.getByText("51/100")).toBeTruthy();
-  // oracle-change: Use the common rubric when only one alternative has an extended checklist.
-  expect(
-    view.getByText("Grading & pricing").closest("details")?.textContent,
-  ).toContain("core features only");
-});
-// oracle-change: Reusing an app name must never restore excluded export grades.
-it("keeps design scorecards ungraded for performance without a matched study", async () => {
-  const { GroupQuickReview } = await import("./store-quick-review");
-  const grid = scoreGrid("figma");
-  ok(grid);
-  const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  expect(view.queryAllByRole("link", { name: /Performance/ })).toHaveLength(0);
-  expect(view.getAllByText("No timing")).toHaveLength(3);
-  expect(view.queryByText(/median exports/)).toBeNull();
-});
+// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
+it.each(["FigCraft", "OpenPencil"])(
+  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  async (name) => {
+    const { benchmarkRows, guideScores } =
+      await import("../../lib/store-report.server");
+    const { alternatives } = await import("./store-alternatives-data");
+    const { guideScore } = await import("./store-file-results");
+    const { appValues, gradeText } = await import("./store-scoring");
+    const rows = [
+      ...benchmarkRows(),
+      ...alternatives.flatMap((guide) => guideScores(guide).rows),
+    ].filter((row) => row.app === name);
+    expect(rows.length).toBeGreaterThan(1);
+    for (const row of rows) {
+      const cell = appValues(guideScore(row)).cells[1];
+      ok(cell);
+      // oracle-change: File tests have a specific status until there is a result.
+      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
+    }
+  },
+);
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {
@@ -590,6 +791,11 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     // oracle-change: Each of these guides has five sourced questions.
     expect(view.container.querySelectorAll("details")).toHaveLength(5);
+    // Two columns, so an open answer only moves the questions under it.
+    const columns = [
+      ...view.container.querySelectorAll("#questions > div > div"),
+    ].map((column) => column.querySelectorAll("details").length);
+    expect(columns).toEqual([3, 2]);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
@@ -612,53 +818,16 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   );
 });
 
-it("links the tested Office files and distinguishes saved content from visible text", async () => {
-  const { OfficeFiles } = await import("./store-office-files");
-  const view = render(<OfficeFiles />);
-  const rows = readFileSync(
-    "scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-    "utf8",
-  )
-    .trim()
-    .split(/\r?\n/)
-    .slice(1);
-  expect(rows).toHaveLength(60);
-  for (const ext of ["xlsx", "docx", "pptx"]) {
-    const cases = rows.filter((r) => r.includes("." + ext + ","));
-    expect(cases).toHaveLength(20);
-    expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
-    const href = view
-      .getByRole("link", {
-        name: "Originals · 20 " + ext.toUpperCase() + " files",
-      })
-      .getAttribute("href");
-    expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
-    const exportsPath = "/store-preview/samples/office/" + ext + "-exports.zip";
-    expect(
-      view
-        .getByRole("link", {
-          name: "Edited exports · 20 " + ext.toUpperCase() + " files",
-        })
-        .getAttribute("href"),
-    ).toBe(exportsPath);
-    expect(
-      readFileSync("public" + exportsPath)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-    expect(
-      readFileSync("public" + href)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-  }
-  expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  expect(view.getByText("586")).toBeTruthy();
-  view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
-  view.rerender(<OfficeFiles slug="word" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
-  expect(view.queryByText("586")).toBeNull();
+// oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
+it("gives the Office apps no Compatibility grade without tests on real files", async () => {
+  const { fileResult } = await import("./store-file-results");
+  // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
+  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual([]);
+  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
+  expect(
+    ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
+    // oracle-change: PhotoCraft has a template count and no letter.
+  ).toEqual(["VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -674,73 +843,84 @@ it("keeps the readable-text claim within every paired observation interval", () 
   }
 });
 
-it("changes the PSD tolerance while keeping the comparison mask and exclusions fixed", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+// oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
+it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
+  const { compositorPsdGrade, PsdFidelity, psdGrade, psdNote } =
+    await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
+  // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
+  expect(psdGrade).toEqual({ passed: 17, total: 22 });
+  expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
+  // oracle-change: The samples no longer count. Both apps show a template count without a letter.
+  const { fileGrade } = await import("./store-file-results");
+  expect(psdNote).toContain("22 small sample files");
+  expect(view.container.textContent).toContain(psdNote);
+  for (const app of ["PhotoCraft", "Compositor"])
+    expect(fileGrade("photoshop", app)).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("of 19 templates"),
+    });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
-  expect(figure.textContent).toContain("17/22");
-  for (const [button, count] of [
-    ["Exact", 12],
-    ["1", 16],
-    ["16", 17],
-    ["64", 20],
-    ["8", 17],
-  ] as const) {
-    fireEvent.click(view.getByRole("button", { name: button }));
-    expect(figure.textContent).toContain(count + "/22");
-    expect(figure.textContent).toContain(
-      button === "Exact" ? "pixel for pixel" : button + "/255",
-    );
-    expect(view.getByText("Pixels over 8/255")).toBeTruthy();
-  }
-  const previous = location.href;
-  try {
-    // oracle-change: Focus the gallery on real edits. Diagnostic layers are under a disclosure.
-    fireEvent.click(view.getByText("Layer and effect tests"));
-    fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
-    expect(view.getByText(/rendered it purple/)).toBeTruthy();
-    expect(location.hash).toBe("#psd-blend-and-clipping");
-  } finally {
-    history.replaceState(null, "", previous);
-  }
-  expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
-    "/store-preview/samples/psd/results.csv",
+  expect(
+    Array.from(figure.querySelectorAll("strong"), (node) => node.textContent),
+  ).toEqual(["12", "5", "5"]);
+  expect(figure.textContent).not.toContain("/255");
+  expect(view.container.querySelector("tbody")?.textContent).not.toMatch(
+    /\d+ ms/,
   );
+  expect(view.container.textContent).toContain("23 of the same 26");
+  expect(view.container.textContent).not.toMatch(
+    /Retro interface|Illuminated reeds/,
+  );
+  expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
+  // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.getByText("Results in both Mac apps").getAttribute("href"),
+  ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
+  expect(
+    view.container.querySelector('a[href$="/psd/results.csv"]'),
+  ).toBeNull();
 });
 
-it("reopens the PSD sample shared from a clean page and tracks later links", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+it("reopens a real PSD example from a shared link and tracks later selections", async () => {
+  const { FileGallery, psdExamples } = await import("./store-file-fidelity");
+  // oracle-change: The page has one PSD sample, so a second entry stands in for the next one.
+  const [nebula] = psdExamples;
+  ok(nebula);
+  const files = [
+    { ...nebula, name: "Second sample", anchor: "psd-second" },
+    nebula,
+  ];
   const previous = location.href;
   try {
     history.replaceState(null, "", "/apps/alternatives/photoshop/");
-    const gallery = render(<PsdFidelity />);
-    // oracle-change: The separate diagnostic disclosure opens on a deep link.
-    fireEvent.click(gallery.getByText("Layer and effect tests"));
-    fireEvent.click(gallery.getByRole("button", { name: "Patterns" }));
-    expect(location.hash).toBe("#psd-patterns");
+    const gallery = render(<FileGallery files={files} />);
+    // oracle-change: Preserve deep links and history navigation on the new native artwork examples.
+    fireEvent.click(gallery.getByRole("button", { name: "Omega Nebula" }));
+    expect(location.hash).toBe("#psd-m17");
     gallery.unmount();
-
-    const reopened = render(<PsdFidelity />);
+    const reopened = render(<FileGallery files={files} />);
     expect(
-      reopened.getByText("Layer and effect tests").closest("details")?.open,
-    ).toBe(true);
-    expect(
-      reopened.getByRole("button", { name: "Patterns", pressed: true }),
+      reopened.getByRole("button", { name: "Omega Nebula", pressed: true }),
     ).toBeTruthy();
-    history.replaceState(null, "", "#psd-blend-and-clipping");
+    history.replaceState(null, "", "#psd-second");
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(reopened.getByText(/rendered it purple/)).toBeTruthy();
-    fireEvent.click(
-      reopened.getByRole("button", { name: "Mountain landscape" }),
-    );
-    expect(location.hash).toBe("#psd-summit");
+    expect(
+      reopened.getByRole("button", {
+        name: "Second sample",
+        pressed: true,
+      }),
+    ).toBeTruthy();
+    fireEvent.click(reopened.getByRole("button", { name: "Omega Nebula" }));
+    expect(location.hash).toBe("#psd-m17");
   } finally {
     history.replaceState(null, "", previous);
   }
 });
 
-it("keeps extra Word checks in the same matrix and filters across collapsed rows", async () => {
+it("keeps extra Word checks in the same expandable matrix without a differences filter", async () => {
   const { storeFieldwork } = await import("../../lib/store-fieldwork.server");
   const grid = storeFieldwork("en-US", "word")?.grid;
   ok(grid);
@@ -751,22 +931,23 @@ it("keeps extra Word checks in the same matrix and filters across collapsed rows
     );
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
-    name: "Show all 19 features · 12 more",
+    // oracle-change: The checked Word guide compares 24 features.
+    name: "Show all 24 features · 17 more",
   });
   fireEvent.click(toggle);
-  expect(visible()).toHaveLength(19);
+  expect(visible()).toHaveLength(24);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  // oracle-change: The checked Word guide lists every feature itself, so no rows come from the extra checks.
+  expect(visible().map((cell) => cell.parentElement?.id)).toEqual(
+    grid.rows.map(({ id }) => "matrix-" + id),
+  );
   fireEvent.click(toggle);
-  const filter = view.getByRole("checkbox", { name: /Show differences only/ });
-  fireEvent.click(filter);
-  expect(visible()).toHaveLength(6);
-  expect(
-    visible().some((cell) =>
-      cell.parentElement?.id.startsWith("matrix-extra-"),
-    ),
-  ).toBe(true);
-  fireEvent.click(filter);
   expect(visible()).toHaveLength(7);
+  // oracle-change: All comparisons keep the full feature set and retire the differences filter.
+  expect(
+    view.queryByRole("checkbox", { name: /Show differences only/ }),
+  ).toBeNull();
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
 });
 
 it("keeps performance observations in the page when readers collapse longer charts", () => {

@@ -36,6 +36,7 @@ import {
 const bodySchema = z.object({
   recordingId: z.string().min(1).max(200),
   kind: z.enum([
+    "viewer-copy",
     "media-ready",
     "seekable",
     "thumbnail",
@@ -227,6 +228,11 @@ export default defineEventHandler(async (event: H3Event) => {
       orgId: recording.orgId ?? undefined,
     },
     async () => {
+      if (kind === "viewer-copy") {
+        const { runViewerCopy } = await import("../../../lib/viewer-copy.js");
+        await runViewerCopy(recordingId, recording.ownerEmail);
+        return { ok: true, recordingId, kind };
+      }
       if (delayMs) {
         await new Promise<void>((resolve) => setTimeout(resolve, delayMs));
         await dispatchPostFinalizeJob({
@@ -429,7 +435,8 @@ export default defineEventHandler(async (event: H3Event) => {
       if (kind === "brain-export") {
         const result = await exportToBrain.run({
           recordingId,
-          retryAttempt,
+          // First deliveries are automatic too, even without a retry counter.
+          retryAttempt: retryAttempt ?? 1,
         });
         return { ok: true, kind, result };
       }

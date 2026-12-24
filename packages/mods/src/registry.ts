@@ -2,6 +2,7 @@ import { existsSync, lstatSync, realpathSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 import { desktopApps, type DesktopApp } from "./desktop.ts";
+import { nativeApps } from "./native-apps.ts";
 import { origin } from "./packages.ts";
 import {
   assertCliPath,
@@ -29,6 +30,24 @@ type App = (Installed & { owner: "cli" }) | DesktopApp;
 const folder = () => join(stateHome(), "apps");
 export const registry = (root: string) =>
   join(folder(), hash(dirname(root) + "\n" + basename(root)) + ".json");
+
+export { nativeApps };
+
+export function nativeCommands(id: string) {
+  return { launch: ["an-mod", "open", id], setup: [] };
+}
+
+export function cargoCommands(repo: string) {
+  const id = ["photocraft", "figcraft"].find(
+    (app) => repo.toLowerCase() === "storytold/" + app,
+  );
+  if (!id) return;
+  const flags = ["--release", "--locked", "-p", id];
+  return {
+    launch: ["cargo", "run", ...flags],
+    setup: ["cargo", "build", ...flags],
+  };
+}
 
 export function setupArgs(runner: string) {
   return [
@@ -69,7 +88,30 @@ function readApp(file: string, app: Installed) {
     3,
   );
   check(Array.isArray(app.launch), "Invalid app launch");
+  const native = nativeApps.find((a) => a.id === app.id);
+  if (native && origin(app.root)?.toLowerCase() === native.repo) {
+    const commands = nativeCommands(app.id);
+    check(
+      Array.isArray(app.setup) &&
+        !app.setup.length &&
+        (!app.launch.length ||
+          JSON.stringify(app.launch) === JSON.stringify(commands.launch)),
+      "Invalid app launch or setup command",
+    );
+    return { ...app, ...commands };
+  }
   const [runner, run, script] = app.launch;
+  const cargo = cargoCommands("storytold/" + app.id);
+  if (cargo && origin(app.root)?.toLowerCase() === "storytold/" + app.id) {
+    check(
+      (!app.launch.length && Array.isArray(app.setup) && !app.setup.length) ||
+        (JSON.stringify(app.launch) === JSON.stringify(cargo.launch) &&
+          JSON.stringify(app.setup) === JSON.stringify(cargo.setup)),
+      "Invalid " + app.id + " command",
+    );
+    // Older installs predate support for launching Cargo apps.
+    return { ...app, ...cargo };
+  }
   check(
     (app.launch.length === 0 ||
       (app.launch.length === 3 &&

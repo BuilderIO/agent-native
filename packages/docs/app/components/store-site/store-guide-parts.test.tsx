@@ -1,0 +1,218 @@
+// @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import {
+  fileTableMarkdown,
+  galleryMarkdown,
+  studyMarkdown,
+} from "./guides/markdown";
+import { omnigraffle } from "./guides/originals/omnigraffle";
+import { Credits, FileCompatibility } from "./store-guide-parts";
+import { InterfaceGallery } from "./store-interface-gallery";
+import { PictureCredit } from "./store-picture-credit";
+
+afterEach(cleanup);
+
+it("keeps the maker link with a translated picture label", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  if (!messages) throw new Error("Missing French messages");
+  const view = render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={messages}
+      persistPreference={false}
+    >
+      <PictureCredit src="/store-preview/guides/conductor/t3-phone.webp" />
+    </AgentNativeI18nProvider>,
+  );
+  expect(view.container.textContent).toBe(
+    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+  );
+  expect(
+    view.getByRole("link", { name: "T3 Tools" }).getAttribute("href"),
+  ).toBe("https://github.com/pingdotgg/t3code");
+});
+
+it("keeps the English part of a credit together on Arabic pages", async () => {
+  const messages = await loadDocsMessages("ar-SA");
+  if (!messages) throw new Error("Missing Arabic messages");
+  const parts = (src: string) => {
+    const { container } = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="ar-SA"
+        initialMessages={messages}
+        persistPreference={false}
+      >
+        <PictureCredit src={src} />
+      </AgentNativeI18nProvider>,
+    );
+    return [container.textContent, container.querySelector("bdi")?.textContent];
+  };
+  expect(parts("/store-preview/guides/conductor/t3-phone.webp")).toEqual([
+    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+    "T3 Tools",
+  ]);
+  expect(parts("/store-preview/apps/comfyui-butterfly.webp")).toEqual([
+    messages.templateLanding.assets.imageCredits +
+      " · Wilfredo Rodríguez (CC0)" +
+      messages.store.resizedPreview,
+    "Wilfredo Rodríguez (CC0)",
+  ]);
+  const clip =
+    "Shop and prices made up. Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).";
+  expect(
+    parts("/store-preview/mods/openpencil-preview-breakpoints.mp4"),
+  ).toEqual([clip, clip]);
+});
+
+it("links each credited work and its license", () => {
+  const view = render(
+    <Credits
+      items={[
+        { text: "Heath: Kees, CC BY 4.0", href: "/photo", license: "/by-4" },
+        { text: "Icons: Ada", href: "/icons", license: "MIT" },
+        { text: "Clips were trimmed." },
+      ]}
+    />,
+  );
+  expect(view.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
+    [
+      "Heath: Kees, CC BY 4.0 · License",
+      "Icons: Ada · MIT",
+      "Clips were trimmed.",
+    ],
+  );
+  expect(
+    view.getAllByRole("link").map((item) => item.getAttribute("href")),
+  ).toEqual(["/photo", "/by-4", "/icons"]);
+});
+
+it("credits a picture’s author instead of calling it a publisher image", () => {
+  const credit = { text: "Kees, CC BY-SA 4.0", href: "/photo", license: "/by" };
+  const slide = { src: "/a.webp", alt: "A heath", caption: "A heath." };
+  const view = render(
+    <InterfaceGallery slides={[{ ...slide, source: "/photo", credit }]} />,
+  );
+  // oracle-change: The label now says "Publisher image", because some of these pictures are illustrations.
+  expect(view.queryByText("Publisher image")).toBeNull();
+  expect(
+    view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
+  ).toBe("/photo");
+  expect(view.getByRole("link", { name: "License" })).toBeTruthy();
+});
+
+it("uses the Omni Group’s attribution once in each gallery caption", () => {
+  const url = "https://www.omnigroup.com/omnigraffle";
+  for (const slide of omnigraffle.slides) {
+    const view = render(<InterfaceGallery slides={[slide]} />);
+    expect(view.container.textContent.match(/Omni Group/g)).toHaveLength(1);
+    expect(view.container.textContent).toContain(
+      "Image courtesy of the Omni Group.",
+    );
+    expect(
+      within(view.container)
+        .getByRole("link", { name: "the Omni Group" })
+        .getAttribute("href"),
+    ).toBe(url);
+    const [line = ""] = galleryMarkdown([slide]);
+    expect(line.match(/Omni Group/g)).toHaveLength(1);
+    expect(line).toContain("Image courtesy of [the Omni Group](" + url + ").");
+    view.unmount();
+  }
+});
+
+it("keeps the artist and updates the linked maker with the selected picture", () => {
+  const slide = {
+    src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+    alt: "Menu",
+    caption: "Translated menu",
+    source: "https://apps.apple.com/",
+    credit: { text: "Photographer", href: "/photo" },
+  };
+  const view = render(
+    <InterfaceGallery
+      slides={[
+        slide,
+        { src: "/sample.webp", alt: "Sample", caption: "Our own" },
+      ]}
+    />,
+  );
+  expect(
+    view.getByRole("link", { name: "Photographer" }).getAttribute("href"),
+  ).toBe("/photo");
+  expect(view.getByRole("link", { name: "OpenAI" }).getAttribute("href")).toBe(
+    "https://apps.apple.com/us/app/chatgpt/id6448311069",
+  );
+  expect(view.queryByText("Publisher image")).toBeNull();
+  fireEvent.click(view.getByRole("button", { name: "Sample" }));
+  expect(view.queryByRole("link", { name: "OpenAI" })).toBeNull();
+});
+
+it("credits the same file once in a Markdown gallery and beside its comparison", () => {
+  const image = {
+    src: "/store-preview/guides/immich/faces-immich.webp",
+    alt: "Faces",
+    label: "Immich",
+    width: 2200,
+    height: 1349,
+  };
+  const slide = {
+    ...image,
+    caption: "People",
+    credit: { text: "Photographer", href: "/photo", license: "CC BY 4.0" },
+  };
+  const gallery = galleryMarkdown([undefined, image, slide]);
+  expect(gallery[0]).toContain("[Photographer](/photo) · CC BY 4.0");
+  expect(gallery).toHaveLength(1);
+  expect(gallery[0]).toContain("Picture: [Immich](https://immich.app/)");
+  const story = studyMarkdown({
+    kind: "story",
+    id: "faces",
+    heading: "Faces",
+    blocks: [{ images: [image] }],
+  });
+  expect(story).toContain("Picture: [Immich](https://immich.app/)");
+});
+
+it("shows how each app did with the test files, before the text", () => {
+  const table = {
+    columns: ["Opens", "Looks right"],
+    graded: 1,
+    rows: [
+      { app: "LibreOffice Calc", cells: [14, 0] },
+      { app: "Univer Sheets", note: "Can’t open them." },
+    ],
+    caption: "Out of 20.",
+  };
+  const view = render(
+    <FileCompatibility
+      heading="Do files survive?"
+      table={table}
+      body="Some do."
+      evidence={{ label: "Results", href: "/results" }}
+    />,
+  );
+  const shown = view.getByRole("table");
+  const rows = within(shown).getAllByRole("row").slice(1);
+  expect(rows.map((row) => row.textContent)).toEqual([
+    "LibreOffice CalcOpens14Looks right0",
+    "Univer SheetsCan’t open them.",
+  ]);
+  expect(
+    shown.compareDocumentPosition(view.getByText("Some do.")) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(fileTableMarkdown(table).split("\n")).toEqual([
+    "| App | Opens | Looks right |",
+    "| --- | --- | --- |",
+    "| LibreOffice Calc | 14 | 0 |",
+    "| Univer Sheets | Can’t open them. |  |",
+    "",
+    "Out of 20.",
+  ]);
+});

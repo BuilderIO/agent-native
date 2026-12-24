@@ -161,14 +161,6 @@ SSE（或 2 秒的轮询回退机制）收到这一更改，并使匹配的 Reac
       note: "/observability：代理追踪、成本、评估和反馈",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions：重定向到 /settings/extensions，而该页面只有在开启扩展后才存在",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id（以及 /extensions/:id/:slug）：运行一个已保存的扩展",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "全页聊天界面。在这里编辑空状态、输入框和消息插槽",
     },
@@ -190,12 +182,6 @@ SSE（或 2 秒的轮询回退机制）收到这一更改，并使匹配的 Reac
 **可观测性**（`/observability`）是每个模板都有的同一个零配置
 `ObservabilityDashboard`。它显示每次代理运行的追踪、成本、评估和反馈，数据来自您自己数据库中
 已有的内容。请参阅[代理可观测性](/docs/observability)。
-
-**扩展**是沙盒化的 Alpine.js 小型应用。聊天挂载了用于查看和运行它们的路由
-（`/extensions/:id`），并将 `/extensions` 重定向到 `/settings/extensions`。聊天在两处将扩展关闭。
-只有当 `app/routes/settings.tsx` 向 `useAgentSettingsTabs()` 传入 `extensionTools: true` 时，
-设置页面才会出现。只有开启 `server/plugins/agent-chat.ts` 中的 `frameworkTools.extensions` 之后，
-代理才能创建扩展。有关它们能做什么和不能做什么，请参阅[扩展](/docs/extensions)。
 
 ## 自定义 {#customizing}
 
@@ -616,5 +602,4 @@ the organization when one is active and private to its creator otherwise.
 - [**原生聊天界面**](/docs/native-chat-ui)：聊天界面的基础组件和运行时选项
 - [**数据库**](/docs/server-database)：连接 PostgreSQL 以及框架数据模型
 - [**代理可观测性**](/docs/observability)：仪表板追踪什么以及如何追踪
-- [**扩展**](/docs/extensions)：在模板内构建小型应用
 - [**身份验证**](/docs/authentication)：会话、组织和受保护的路由

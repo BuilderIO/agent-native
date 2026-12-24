@@ -35,19 +35,24 @@
     "url": "https://developer.adobe.com/lightroom-classic/"
   },
   "Agent-Native Calendar": {
-    "level": "source",
-    "note": "Edit the calendar source to change how guests choose available times on public booking pages.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+    "level": "extensions",
+    "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
   },
   "Agent-Native Clips": {
     "level": "source",
     "note": "Modify the recorder’s source to change how recordings are titled, summarized and indexed for search.",
     "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
   },
-  "Agent-Native Mail": {
+  "Agent-Native Design": {
     "level": "source",
-    "note": "Edit the Gmail client’s source to change inbox navigation or keyboard shortcuts.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail"
+    "note": "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.",
+    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/design"
+  },
+  "Agent-Native Mail": {
+    "level": "extensions",
+    "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
   },
   "Amplitude": {
     "level": "extensions",
@@ -66,8 +71,13 @@
   },
   "Arc": {
     "level": "extensions",
-    "note": "On Mac, write Boosts with CSS and JavaScript to change how individual websites look and behave.",
+    "note": "On Mac, Arc let you write Boosts with CSS and JavaScript to change how individual websites looked and behaved.",
     "url": "https://resources.arc.net/hc/en-us/articles/20498417809815-Arc-for-macOS-2022-Release-Notes"
+  },
+  "ArmorPaint": {
+    "level": "source",
+    "note": "ArmorPaint’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/armory3d/armory"
   },
   "Audacity": {
     "level": "source",
@@ -189,6 +199,11 @@
     "note": "Use a Finder Sync extension to add status badges and contextual menus to files in monitored folders.",
     "url": "https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Finder.html"
   },
+  "FreeCAD": {
+    "level": "source",
+    "note": "FreeCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/FreeCAD/FreeCAD"
+  },
   "Ghostty": {
     "level": "source",
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
@@ -249,10 +264,20 @@
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Kdenlive": {
+    "level": "source",
+    "note": "Kdenlive’s code is public, so you can change it and build your own copy.",
+    "url": "https://invent.kde.org/multimedia/kdenlive"
+  },
   "Lapce": {
     "level": "source",
     "note": "Edit the Rust source to change how the code editor draws text or handles commands.",
     "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "level": "source",
+    "note": "LibreCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/LibreCAD/LibreCAD"
   },
   "LightCraft": {
     "level": "source",
@@ -283,6 +308,11 @@
     "level": "source",
     "note": "Extend the material editor’s node graph with a new procedural texture generator.",
     "url": "https://github.com/storytold/materialcraft"
+  },
+  "Material Maker": {
+    "level": "source",
+    "note": "Material Maker is open source under the MIT license, so you can change the code.",
+    "url": "https://github.com/RodZill4/material-maker"
   },
   "Memos": {
     "level": "source",
@@ -409,10 +439,20 @@
     "note": "Build a UXP plugin to automate edits on a Premiere timeline.",
     "url": "https://developer.adobe.com/premiere-pro/uxp/"
   },
+  "QCAD Community": {
+    "level": "source",
+    "note": "The Community edition’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/qcad/qcad"
+  },
   "RustyFiles": {
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Shotcut": {
+    "level": "source",
+    "note": "Shotcut’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/mltframework/shotcut"
   },
   "SVG-Edit": {
     "level": "source",
@@ -429,7 +469,7 @@
     "note": "Edit the CAD source to change how parameter edits rebuild a model.",
     "url": "https://github.com/tangency-labs/solidcraft"
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "level": "extensions",
     "note": "Record a sequence of modeling commands as a macro and replay it on another part.",
     "url": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_recording_playing_macros.htm"
@@ -449,12 +489,12 @@
     "note": "Change the editor source to customize how Markdown appears in the live preview.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "level": "extensions",
     "note": "Write and test Python scripts in Designer’s built-in editor and inspect the results in its console.",
     "url": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/scripting/python-editor"
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "level": "extensions",
     "note": "Write a Python plugin that exports texture channels using your preferred preset.",
     "url": "https://adobedocs.github.io/painter-python-api/guides/creating-python-plugin/"
@@ -563,5 +603,55 @@
     "level": "source",
     "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
     "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
+  },
+  "LibreOffice Calc": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "GenOffice Sheets": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "level": "source",
+    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "url": "https://github.com/toeverything/AFFiNE"
+  },
+  "MarkText": {
+    "level": "source",
+    "note": "Pick a theme, or change the code. MarkText is open source.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "level": "source",
+    "note": "Write your own CSS and reusable snippets, or change the code. Zettlr is open source.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
+  "Vikunja": {
+    "level": "source",
+    "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
+    "url": "https://github.com/go-vikunja/vikunja"
+  },
+  "LibreOffice Writer": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "ONLYOFFICE Document Editor": {
+    "level": "source",
+    "note": "ONLYOFFICE is open source, so you can change the code.",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors"
+  },
+  "GenOffice Docs": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "level": "source",
+    "note": "Concat’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/jub0t/Concat"
   }
 }

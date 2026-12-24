@@ -1,0 +1,258 @@
+import { browserTrial } from "../browser-performance";
+import type { GuideData } from "./types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const googleChrome: GuideData = {
+  slug: "google-chrome",
+  trial: browserTrial,
+  gridIntro:
+    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
+  grid: {
+    apps: ["Google Chrome", "Brave", "Zen"],
+    rows: [
+      {
+        id: "chrome-web-store-extensions",
+        name: "Chrome Web Store extensions",
+        values: ["verified", "verified", "missing"],
+        note: "Zen: It uses Firefox add-ons.",
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://docs.zen-browser.app/faq",
+        ],
+      },
+      {
+        id: "google-account-passwords-bookmarks-and-tabs",
+        name: "Google Account passwords, bookmarks and tabs",
+        values: ["verified", "missing", "missing"],
+        note: "Brave syncs through its own service, and Zen uses a Mozilla account.",
+        sources: [
+          "https://support.google.com/chrome/answer/165139",
+          "https://github.com/brave/brave-browser/wiki/Brave-Sync-v2",
+          "https://docs.zen-browser.app/faq",
+        ],
+      },
+      {
+        id: "ads-blocked-from-the-start",
+        name: "Ads blocked from the start",
+        values: ["partial", "verified", "verified"],
+        note: "Google Chrome: Only very intrusive ads. Zen preselects uBlock Origin, a free add-on, during setup when it’s available. You can say no.",
+        sources: [
+          "https://support.google.com/chrome/answer/7632919",
+          "https://brave.com/shields/",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/welcome/ZenWelcome.mjs#L783-L821",
+        ],
+      },
+      {
+        id: "the-original-ublock-origin",
+        name: "The original uBlock Origin",
+        values: ["missing", "verified", "verified"],
+        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup.",
+        sources: [
+          "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
+          "https://brave.com/blog/brave-shields-manifest-v3/",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
+        ],
+      },
+      {
+        id: "built-in-ai-assistant",
+        name: "Built-in AI assistant",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://brave.com/leo/",
+          "",
+        ],
+      },
+      {
+        id: "netflix-and-other-protected-video",
+        name: "Netflix and other protected video",
+        values: ["verified", "verified", "missing"],
+        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen: Not on Mac or Windows in the current release.",
+        sources: [
+          "https://developers.google.com/widevine/drm/overview",
+          "https://brave.com/blog/native-arm64-windows-support/",
+          "https://docs.zen-browser.app/faq",
+        ],
+      },
+      {
+        id: "iphone-and-android-app",
+        name: "iPhone and Android app",
+        values: ["verified", "verified", "missing"],
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://docs.zen-browser.app/faq",
+        ],
+        note: "",
+      },
+      {
+        id: "import-your-bookmarks",
+        name: "Import your bookmarks",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://support.google.com/chrome/answer/96816",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://zen-browser.app/release-notes/",
+        ],
+        note: "",
+      },
+      {
+        id: "sync-between-computers",
+        name: "Sync between computers",
+        values: ["verified", "verified", "verified"],
+        note: "Google Chrome: with a Google Account. Brave: with a private sync code. Zen: with a Mozilla account.",
+        sources: [
+          "https://support.google.com/chrome/answer/165139",
+          "https://github.com/brave/brave-browser/wiki/Brave-Sync-v2",
+          "https://docs.zen-browser.app/faq",
+        ],
+      },
+      {
+        id: "vertical-tabs",
+        name: "Vertical tabs",
+        values: ["verified", "verified", "verified"],
+        note: "Zen: It’s the only layout.",
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://docs.zen-browser.app/",
+        ],
+      },
+      {
+        id: "two-pages-side-by-side",
+        name: "Two pages side by side",
+        values: ["verified", "verified", "verified"],
+        note: "Zen: up to four.",
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://docs.zen-browser.app/user-manual/split-view",
+        ],
+      },
+      {
+        id: "private-windows",
+        name: "Private windows",
+        values: ["verified", "verified", "verified"],
+        note: "Brave: with an optional Tor window.",
+        sources: [
+          "https://www.google.com/chrome/",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://zen-browser.app/release-notes/",
+        ],
+      },
+    ],
+  },
+  feedback: [
+    {
+      name: "Google Chrome",
+      love: "**People like that sites just work.** One person stays for password sync.",
+      miss: "**Their ad blocker, and a lighter touch on their computer.**",
+      quotes: [
+        {
+          text: "Nowadays I stay because I keep my passwords synced over my Google Account",
+          source: "Hacker News, 2019",
+          href: "https://news.ycombinator.com/item?id=20049042",
+        },
+        {
+          text: "would heat up my Mac a lot",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=31541688",
+        },
+        {
+          text: "switched from chrome to edge so I can continue using ublock origin",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48472663",
+        },
+      ],
+    },
+    {
+      name: "Brave",
+      love: "**Pages without ads, and nothing to set up.**",
+      miss: "**A simpler start.** Some turn off the extras first.",
+      quotes: [
+        {
+          text: "I’ve seen zero ads since using Brave. it’s baked in you don’t even think about it",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43262727",
+        },
+        {
+          text: "happy using brave after disabling most of their own features",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45374768",
+        },
+        {
+          text: "crypto/wallets/coins/ads",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=31843333",
+        },
+      ],
+    },
+    {
+      name: "Zen",
+      love: "**The way it separates tabs you keep from tabs you don’t.**",
+      miss: "**People want more speed and memory to spare.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM.",
+      quotes: [
+        {
+          text: "a breath of fresh air",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=46530737",
+        },
+        {
+          text: "I really want to like zen but every so often it eats all my RAM",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48558610",
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Can I bring everything with me?",
+      "Brave’s makers say it imports bookmarks from Chrome. Zen’s release notes say it imports Chrome bookmarks and history.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
+      "Google’s steps for exporting passwords",
+      "https://support.google.com/chrome/answer/95606",
+    ],
+    [
+      "What do they cost?",
+      "All three browsers are free. Brave sells optional extras, including a VPN at $9.99 a month and Brave Origin for $59.99 once. Some Gemini features in Chrome need a paid Google AI plan.",
+      "What Brave Origin costs",
+      "https://brave.com/origin/",
+    ],
+    [
+      "Will my Chrome extensions work in Brave?",
+      "Yes. Brave installs them from the Chrome Web Store, and says any extension that works in Chrome works there too.",
+      "Brave’s comparison with Chrome",
+      "https://brave.com/compare/chrome-vs-brave/",
+    ],
+    [
+      "Can I still use uBlock Origin?",
+      "Not the original in Chrome. Brave offers it in its extension settings. Zen offers to install the full uBlock Origin during setup. Chrome users can install uBlock Origin Lite, which does less.",
+      "Google’s timeline for older extensions",
+      "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
+    ],
+    [
+      "What if a site breaks in Brave?",
+      "Click the lion in the address bar and turn Shields off for that site. Turn them back on when you’re done.",
+      "How Brave Shields work",
+      "https://brave.com/shields/",
+    ],
+    [
+      "Is Brave more private than Chrome?",
+      "By default, yes. Brave says Shields blocks third-party ads and trackers by default and helps prevent fingerprinting. You’re still visible to any site you sign in to.",
+      "How Brave Shields work",
+      "https://brave.com/shields/",
+    ],
+    [
+      "Can I use Chrome and Brave together?",
+      "Yes. They keep separate profiles, so trying one doesn’t change the other.",
+      "Brave’s comparison with Chrome",
+      "https://brave.com/compare/chrome-vs-brave/",
+    ],
+  ],
+  takeaway:
+    "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
+  method:
+    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, not from our own tests. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+};

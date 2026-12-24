@@ -130,8 +130,7 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
@@ -148,4 +147,4 @@ npx @agent-native/core@latest content .
 
 للترحيل، احذف `mode: "local-files"` و`AGENT_NATIVE_MODE=local-files`، واحتفظ
 بالجذور، وأضف `source`. تحافظ معرفات frontmatter على هوية الصفحة عند إعادة
-التسمية أو النقل. وتستمر المكونات والامتدادات المحلية عبر الجسر المحلي الموثوق.
+التسمية أو النقل. لا تُحمّل المكونات المحلية إلا عبر الجسر المحلي الموثوق.

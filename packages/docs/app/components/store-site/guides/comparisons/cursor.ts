@@ -1,0 +1,530 @@
+import type { GuideData } from "./types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const cursor: GuideData = {
+  slug: "cursor",
+  grid: {
+    apps: ["Cursor", "VS Code (OSS)", "Zed"],
+    rows: [
+      {
+        id: "vscode-extensions",
+        name: "VS Code extensions",
+        values: ["partial", "partial", "missing"],
+        note: "Cursor and VS Code (OSS) both get most popular ones from an open catalog called Open VSX. Cursor also makes its own versions of some that Microsoft keeps to VS Code. Zed can’t run them.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/customization/extensions",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/extensions",
+        ],
+      },
+      {
+        id: "panels",
+        name: "Extensions with their own panels",
+        values: ["verified", "unknown", "missing"],
+        note: "Cursor extensions can add a panel, such as a database browser or a live preview. Zed’s extensions can’t add panels.",
+        sources: [
+          "https://code.claude.com/docs/en/vs-code",
+          "",
+          "https://zed.dev/docs/extensions/developing-extensions",
+        ],
+      },
+      {
+        id: "cloud-agents",
+        name: "Agents that run in the cloud",
+        values: ["partial", "unknown", "missing"],
+        note: "Cursor’s new Free and Plus plans exclude cloud agents. Zed’s agents run on your computer or a machine you connect to. We couldn’t confirm that the Agent-Native version of VS Code (OSS) supports cloud agents.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/cloud-agent",
+          "",
+          "https://zed.dev/docs/ai/parallel-agents",
+        ],
+      },
+      {
+        id: "design-mode",
+        name: "Point at a page to edit it",
+        values: ["verified", "unknown", "missing"],
+        note: "In Cursor you can open your site, click the part you want changed and describe the change. In Zed you describe it in words or paste a screenshot.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/design-mode",
+          "",
+          "https://zed.dev/docs/ai/agent-panel",
+        ],
+      },
+      {
+        id: "checkpoints",
+        name: "Go back to before an AI change",
+        values: ["verified", "unknown", "partial"],
+        note: "Cursor saves a point you can return to before each big change. Zed lets you reject an agent’s edits, but it doesn’t keep a list of saved points.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/overview",
+          "",
+          "https://zed.dev/docs/ai/agent-panel",
+        ],
+      },
+      {
+        id: "plan",
+        name: "Plan before the agent edits",
+        values: ["verified", "unknown", "partial"],
+        note: "Cursor writes a plan you can edit, then builds it when you say so. In Zed, you ask for a plan in Ask mode, then switch modes yourself.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/plan-mode",
+          "",
+          "https://zed.dev/docs/ai/agent-profiles",
+        ],
+      },
+      {
+        id: "notebooks",
+        name: "Notebooks",
+        values: ["verified", "unknown", "partial"],
+        note: "Cursor opens Jupyter notebooks with a free extension. Open VSX lists Jupyter, but we couldn’t verify that it works in VS Code (OSS). Zed can run cells in an ordinary file but lacks a full notebook editor.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/guides/data-science",
+          "https://open-vsx.org/extension/ms-toolsai/jupyter",
+          "https://zed.dev/docs/repl",
+        ],
+      },
+      {
+        id: "merge",
+        name: "Resolving merge conflicts",
+        values: ["partial", "unknown", "partial"],
+        note: "In Cursor, you can ask the agent to resolve one conflict or all of them in a file. Its documentation doesn’t mention a side-by-side view. Zed lets you take either side or both.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/integrations/git",
+          "",
+          "https://zed.dev/docs/git",
+        ],
+      },
+      {
+        id: "tests",
+        name: "Run and debug tests",
+        values: ["verified", "unknown", "partial"],
+        note: "In Cursor, the free DotRush extension lists tests and results for C#. In Zed, you start a test beside its code. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
+        sources: [
+          "https://open-vsx.org/extension/nromanov/dotrush",
+          "",
+          "https://zed.dev/docs/tasks",
+        ],
+      },
+      {
+        id: "containers",
+        name: "Dev containers",
+        values: ["verified", "partial", "partial"],
+        note: "Cursor can open a project inside its own container. Zed can too, but the feature is still in development, and you restart the container yourself after changing its settings. With VS Code (OSS), you set up the container first and run the editor inside it.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/guides/data-science",
+          "https://github.com/coder/devcontainer-features",
+          "https://zed.dev/docs/dev-containers",
+        ],
+      },
+      {
+        id: "web-requests",
+        name: "Send web requests from a file",
+        values: ["verified", "unknown", "partial"],
+        note: "Cursor has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS). Zed’s Kulala HTTP extension needs a separate tool.",
+        sources: [
+          "https://open-vsx.org/extension/anweber/vscode-httpyac",
+          "https://open-vsx.org/extension/anweber/vscode-httpyac",
+          "https://github.com/HusuSama/zed-kulala-http",
+        ],
+      },
+      {
+        id: "browser",
+        name: "Works in a browser",
+        values: ["partial", "verified", "missing"],
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website lets you start agents and check their work from any device, but the editor itself is a desktop app. So is Zed.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/cloud-agent",
+          "https://github.com/coder/code-server",
+          "https://zed.dev/docs/installation",
+        ],
+      },
+      {
+        id: "ai-off",
+        name: "Turn off all AI",
+        values: ["partial", "unknown", "verified"],
+        note: "Zed has one setting to hide its AI tools. Cursor lets you turn off Tab suggestions, but has no single switch for everything.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab",
+          "",
+          "https://zed.dev/docs/ai/quick-start",
+        ],
+      },
+      {
+        id: "collab",
+        name: "Live collaboration",
+        values: ["partial", "partial", "verified"],
+        note: "Zed has live collaboration built in. Cursor offers Open Collaboration Tools, whose public server is for open source projects and trials. Coder’s guide explains how to set up CodeTogether in code-server. Free sessions last up to an hour.",
+        sources: [
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
+          "https://coder.com/docs/code-server/collaboration",
+          "https://zed.dev/docs/collaboration/overview",
+        ],
+      },
+      {
+        id: "multi-file",
+        name: "Edit several files in one view",
+        values: ["partial", "unknown", "verified"],
+        note: "Zed lets you edit several files at once, including search results. Cursor’s documentation describes this only for changed files.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/agents-window",
+          "",
+          "https://zed.dev/docs/multibuffers",
+        ],
+      },
+      {
+        id: "shortcuts",
+        name: "Custom keyboard shortcuts",
+        values: ["verified", "partial", "verified"],
+        note: "You can change the shortcuts in all three. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/customization/keyboard-shortcuts",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/key-bindings",
+        ],
+      },
+      {
+        id: "ports",
+        name: "Port forwarding",
+        values: ["partial", "verified", "verified"],
+        note: "In VS Code (OSS) and Zed, you can open a site that’s running on another machine. In Zed you list the ports in your settings before you connect. Cursor’s documentation covers this for its paid cloud agents, but doesn’t mention it for other remote projects.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/cloud-agent/setup",
+          "https://coder.com/docs/code-server/guide",
+          "https://zed.dev/docs/remote-development",
+        ],
+      },
+      {
+        id: "open-source",
+        name: "Fully open source",
+        values: ["missing", "verified", "verified"],
+        note: "Cursor is built on VS Code’s open core, but its own code is closed. The full source of VS Code (OSS) and Zed is public, and you can change it.",
+        sources: [
+          "https://cursor.com/terms-of-service",
+          "https://github.com/coder/code-server",
+          "https://github.com/zed-industries/zed",
+        ],
+      },
+      {
+        id: "extensions",
+        name: "Extension catalog",
+        values: ["verified", "verified", "verified"],
+        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/customization/extensions",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/extensions",
+        ],
+      },
+      {
+        id: "terminal",
+        name: "Built-in terminal",
+        values: ["verified", "verified", "verified"],
+        note: "All three editors have a terminal. In VS Code (OSS), commands run on the computer hosting the editor.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/ai-features/terminal",
+          "https://coder.com/docs/workspaces/workspace-access/code-server",
+          "https://zed.dev/docs/terminal",
+        ],
+      },
+      {
+        id: "git",
+        name: "Git",
+        values: ["verified", "verified", "verified"],
+        note: "You can review changes and commit without leaving any of the three.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/integrations/git",
+          "https://www.agent-native.com/apps/store/code-server/",
+          "https://zed.dev/docs/git",
+        ],
+      },
+      {
+        id: "compare",
+        name: "Compare two files",
+        values: ["verified", "unknown", "verified"],
+        note: "Zed can compare two files. In Cursor, the free Partial Diff extension does this.",
+        sources: [
+          "https://open-vsx.org/extension/ryu1kn/partial-diff",
+          "",
+          "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
+        ],
+      },
+      {
+        id: "refactoring",
+        name: "Refactoring",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language. In Cursor, Red Hat’s free Java extension adds this for Java.",
+        sources: [
+          "https://open-vsx.org/extension/redhat/java",
+          "",
+          "https://zed.dev/docs/configuring-languages",
+        ],
+      },
+      {
+        id: "debugging",
+        name: "Debugging",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed have debuggers. Open VSX lists the Python debugger, but we couldn’t verify debugging in VS Code (OSS).",
+        sources: [
+          "https://docs.grok.com/build/agents-window/guides/python",
+          "https://open-vsx.org/extension/ms-python/debugpy",
+          "https://zed.dev/docs/debugger",
+        ],
+      },
+      {
+        id: "ai",
+        name: "AI assistant",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed have agents that can read your project and edit several files. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes Copilot.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/overview",
+          "",
+          "https://zed.dev/docs/ai/overview",
+        ],
+      },
+      {
+        id: "predictions",
+        name: "Edit predictions",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor Tab guesses your next edit, even in another file. Zed lets you choose the provider.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab",
+          "",
+          "https://zed.dev/docs/ai/edit-prediction",
+        ],
+      },
+      {
+        id: "review-ai",
+        name: "Accept or reject single AI changes",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed let you keep one change from an agent and discard the rest.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/ai-features/agent",
+          "",
+          "https://zed.dev/docs/ai/agent-panel",
+        ],
+      },
+      {
+        id: "agents",
+        name: "Bring your own coding agent",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed support Claude Code and Codex. Open VSX lists both extensions, but we couldn’t verify them in VS Code (OSS).",
+        sources: [
+          "https://code.claude.com/docs/en/vs-code",
+          "https://open-vsx.org/extension/Anthropic/claude-code",
+          "https://zed.dev/docs/ai/external-agents",
+        ],
+      },
+      {
+        id: "parallel",
+        name: "Several agents at once",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed can run more than one agent at a time.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/agents-window",
+          "",
+          "https://zed.dev/docs/ai/parallel-agents",
+        ],
+      },
+      {
+        id: "models",
+        name: "Choice of AI models",
+        values: ["verified", "verified", "verified"],
+        note: "Cursor Plus offers a choice of Cursor’s own models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/models-and-pricing",
+          "https://docs.twinny.dev/providers/hosted-apis/",
+          "https://zed.dev/docs/ai/models",
+        ],
+      },
+      {
+        id: "own-keys",
+        name: "Use your own AI account",
+        values: ["verified", "verified", "verified"],
+        note: "For suggestions in Cursor and VS Code (OSS), the free Twinny extension (4.3.28) accepts Mistral, DeepSeek or OpenRouter keys. On new individual plans, using your key in Cursor’s own chat requires Premium. Zed accepts keys for suggestions too. The provider may charge for use.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys",
+          "https://docs.twinny.dev/providers/hosted-apis/",
+          "https://zed.dev/docs/ai/llm-providers",
+        ],
+      },
+      {
+        id: "local-models",
+        name: "AI models on your own computer",
+        values: ["verified", "verified", "verified"],
+        note: "Zed does this itself, through a tool such as Ollama. In Cursor and VS Code (OSS), a free extension called Cline does. For VS Code (OSS), that means the computer hosting it. Cursor’s own agent can’t.",
+        sources: [
+          "https://docs.cline.bot/getting-started/installing-cline",
+          "https://docs.cline.bot/running-models-locally/overview",
+          "https://zed.dev/docs/ai/use-a-local-model",
+        ],
+      },
+      {
+        id: "rules",
+        name: "Project rules for agents",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed can follow project instructions you write in an AGENTS.md file.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/rules",
+          "",
+          "https://zed.dev/docs/ai/instructions",
+        ],
+      },
+      {
+        id: "mcp",
+        name: "Connect agents to other tools",
+        values: ["verified", "unknown", "verified"],
+        note: "Cursor and Zed support MCP, a way to give an agent access to tools such as a database or a ticket tracker.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/mcp",
+          "",
+          "https://zed.dev/docs/ai/mcp",
+        ],
+      },
+      {
+        id: "code-search",
+        name: "Agents that search your project",
+        values: ["verified", "unknown", "verified"],
+        note: "In Cursor and Zed you can ask about the code without pointing to a file. The agent searches the project for you.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/agent/tools/search",
+          "",
+          "https://zed.dev/docs/ai/tools",
+        ],
+      },
+      {
+        id: "remote",
+        name: "Remote development",
+        values: ["verified", "verified", "verified"],
+        note: "Cursor and Zed can open a project on another machine from the desktop app. VS Code (OSS) runs on that machine and you connect with a browser.",
+        sources: [
+          "https://docs.grok.com/build/agents-window/guides/data-science",
+          "https://github.com/coder/code-server",
+          "https://zed.dev/docs/remote-development",
+        ],
+      },
+      {
+        id: "vim",
+        name: "Vim mode",
+        values: ["verified", "unknown", "verified"],
+        note: "Zed has Vim mode built in. Cursor has a free extension. Open VSX lists Vim, but we couldn’t verify it in VS Code (OSS).",
+        sources: [
+          "https://open-vsx.org/extension/vscodevim/vim",
+          "https://open-vsx.org/extension/vscodevim/vim",
+          "https://zed.dev/docs/vim",
+        ],
+      },
+    ],
+  },
+  gridIntro:
+    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay. **Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), Get installs code-server 4.150.0 inside Agent-Native. We couldn’t confirm whether it includes Copilot.",
+  feedback: [
+    {
+      name: "Cursor",
+      love: "**The Tab suggestions**, and having AI built into the editor instead of a separate chat window.",
+      miss: "**Costs they can predict**, and an agent that’s more dependable on larger projects.",
+      quotes: [
+        {
+          text: "Cursor’s tab completion is just next level",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45114365",
+        },
+        {
+          text: "Cursor gives you ability to see the changes, edit changes all using powerful GUI",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=46469185",
+        },
+        {
+          text: "it quickly gets expensive if you’re using the smarter models",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43721733",
+        },
+      ],
+    },
+    {
+      name: "VS Code (OSS)",
+      love: "**Coding from a tablet or any browser**, with the real work running on another machine.",
+      miss: "**VS Code’s full extension catalog.** A few people also lose shortcuts to the browser or get disconnected on a tablet.",
+      quotes: [
+        {
+          text: "it makes daily driving an underpowered tablet very easy.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41366672",
+        },
+        {
+          text: "gives me a whole proper IDE in the browser.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=37278264",
+        },
+        {
+          text: "iOS Safari aggressively suspends tabs in the background.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=36533442",
+        },
+      ],
+    },
+    {
+      name: "Zed",
+      love: "**The speed** and the Vim mode, along with its built-in AI chat and editing.",
+      miss: "**VS Code’s extensions and stronger language support**, plus easier ways to review changes. Its AI agent gets mixed reviews.",
+      quotes: [
+        {
+          text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47952818",
+        },
+        {
+          text: "It is super fast, intuitive to use and open source.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50381494",
+        },
+        {
+          text: "the way the agent and editor are integrated still feels a bit lacking, and tab completion is the big one for me.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48190863",
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Is Cursor the same as Grok Build?",
+      "Yes. Cursor became Grok Build on November 30, 2026, after SpaceX bought it in August. Its makers say the editor and your agent sessions work as they did before.",
+      "Cursor is now Grok Build",
+      "https://grok.com/news/cursor-is-now-grok-build",
+    ],
+    [
+      "Can I keep using Cursor’s agent in Zed?",
+      "Yes. Cursor’s agent can run inside Zed’s agent panel, and so can Claude Code and Codex. You won’t get Cursor’s Tab suggestions that way.",
+      "Agents that run in Zed",
+      "https://zed.dev/docs/ai/external-agents",
+    ],
+    [
+      "Do the others have anything like Cursor Tab?",
+      "Zed lets you choose who supplies edit predictions. Several people who’ve tried Zed and Cursor prefer Cursor Tab. We couldn’t confirm next-edit predictions in VS Code (OSS).",
+      "Edit predictions in Zed",
+      "https://zed.dev/docs/ai/edit-prediction",
+    ],
+    [
+      "Will my VS Code extensions work?",
+      "Cursor and VS Code (OSS) both use Open VSX. We found 36 of the 50 most installed VS Code extensions listed there. VS Code extensions don’t run in Zed, which has its own smaller catalog, though debugging, Vim mode and live sharing are built in.",
+      "Zed’s extensions",
+      "https://zed.dev/docs/extensions",
+    ],
+    [
+      "Can I code without any AI?",
+      "In Zed, one setting hides the AI tools. We couldn’t confirm an equivalent switch in VS Code (OSS). Cursor lets you turn off its suggestions, but its agent is a central part of the app.",
+      "Turning AI off in Zed",
+      "https://zed.dev/docs/ai/quick-start",
+    ],
+    [
+      "Will your Cursor setup come with you?",
+      "**Start with your extensions.** Both editors started from VS Code and both get extensions from Open VSX. You’d lose Cursor’s own shortcuts, and the replacements it makes for some of Microsoft’s extensions. **Your extensions won’t come to Zed**, but your habits can. It has a set of Cursor shortcuts you can turn on, and its own catalog for languages and themes. Look up the extensions you use every day before you move.",
+      "How extensions work in Cursor",
+      "https://docs.grok.com/build/agents-window/help/customization/extensions",
+    ],
+  ],
+  takeaway:
+    "If Cursor’s bill keeps growing, or you mostly use Claude Code or Codex anyway, **try Zed first**. You keep the agents and get a free, open-source editor around them. For a familiar layout, **try VS Code (OSS)** and check your extensions before you switch. If you’d miss Tab every few minutes, **stay with Cursor**.\n\n**Mostly want the agent?** You may not need another editor. OpenCode is a free, open-source coding agent that runs as a desktop app or in your terminal, and it works with models from many companies.\n\nYou don’t have to choose on day one. All of these can open the same project, so **try one for a week** before you cancel anything.",
+  method:
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work. Cursor’s Features grade fell from A to B because its cloud agents need a higher-priced plan, so they now count for half a point.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS).\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. We checked Cursor’s changelog and the public releases of VS Code (OSS) and Zed. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
+};

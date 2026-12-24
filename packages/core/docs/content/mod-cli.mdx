@@ -1,59 +1,68 @@
 ---
-title: "Mod apps with your agent"
-description: "Install the an-mod skill to download an open-source app, apply a mod and run your own copy. Use the CLI directly for scripts and custom checkouts."
+title: "Mod CLI"
+description: "The an-mod command applies mods to a local copy of an app. This example adds Paste table to Excalidraw and shows how to undo it."
 ---
 
-# Mod apps with your agent
+# Mod CLI
 
-## Install the skills {#skills}
+If you use Claude Code, Codex or another coding agent, start with the [skills](/docs/skills/) and skip this page. They run this command-line tool for you.
 
-Run this once in your project and choose your coding agent.
+Use `an-mod` directly in scripts or to run each step yourself. You don't need Agent-Native Desktop or an account.
 
-```bash
-npx an-mod skills install
-```
+## Set up the CLI {#setup}
 
-In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
-
-```text
-/an-mod t3-code simple-sidebar
-```
-
-For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
-
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
-
-## Run the CLI directly {#setup}
-
-Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+You need Node.js 22.18 or later, npm and Git. Check your tools and Git identity in an empty folder.
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
 ```
 
-Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+If Git can't identify you, [set your name and email](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). Check the [Excalidraw requirements](/docs/mod-cli-install/#launch) for your platform.
 
 ## Apply a mod step by step {#paste-table}
 
-To try [Paste table](/apps/mods/excalidraw-paste-table/) in Excalidraw, review the [upstream source](https://github.com/excalidraw/excalidraw) and run the following commands.
+[Paste table](/apps/mods/excalidraw-paste-table/) turns copied cells into an editable table. Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) first. Installation downloads dependencies and opening the app runs its scripts.
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
 ```
 
-Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works.
+Look for `excalidraw-paste-table` marked `(source)`. Before applying it, check `target` in the plan (default `~/.agent-native/apps/excalidraw`) and the files in `steps`.
 
-## Other skills
+```bash
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
+```
 
-| Try in chat                                                        | What the agent does                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
+Look for `excalidraw-paste-table` under `mods`. Leave the terminal open. If the browser doesn't open, follow the **Local** URL in the terminal.
 
-The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.
+Copy both lines, paste them onto the canvas and choose **Table**. Double-click the cell containing **Lee**, press **Enter** and type a different name.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+Stop the app with **Ctrl+C**, then undo the last change.
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+On a fresh copy, `mods` is now empty. To keep later changes, [remove just Paste table](/docs/mod-cli-stack/#undo) instead.
+
+## If something goes wrong
+
+- `Already installed. Use open excalidraw or specify a different --dir.` Check the path with `npx an-mod@latest list --apps`. Skip installation to reuse it.
+- `Cannot read properties of undefined (reading 'endsWith')` Your Node.js is too old. Install 22.18 or later.
+- `Already installed: excalidraw-paste-table` Skip both `add` commands and go straight to `status` and `open`.
+- `Nothing to roll back` Check `status --repo excalidraw` for the right copy and its installed mods.
+
+The [CLI reference](/docs/mod-cli-reference/) covers the one-command shortcut, flags and exit codes.

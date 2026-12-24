@@ -1,0 +1,102 @@
+---
+title: "编码智能体的技能"
+description: "有了这些技能，Claude Code、Codex 等编码智能体就能在你自己的应用副本中试用模组。"
+---
+
+# 编码智能体的技能 {#skills-for-your-coding-agent}
+
+技能是一组指令，告诉编码智能体如何完成一项任务。
+
+`an-mod` 技能会下载一份你自己的应用副本，添加[模组](/apps/mods/)，然后打开应用。模组可以改动应用，比如添加一个控件。试试 Excalidraw 的 Paste table，就能把粘贴的单元格变成可编辑的表格。
+
+## 安装技能 {#skills}
+
+请智能体检查是否已安装 [Node.js](https://nodejs.org/) 22.18 或更高版本，以及 [Git](https://git-scm.com/) 是否已安装并设置了你的姓名和邮箱。
+
+选择一个文件夹，在里面与智能体聊天。新建一个空文件夹也可以。在该文件夹的终端里运行下面对应的一条命令，或请智能体代为运行。如果提示安装 `an-mod`，请按 **Enter**。
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+如果使用其他智能体，请运行 `npx an-mod@latest skills install`。按 **Space** 选择智能体，按 **Enter** 确认。依次选择 **Project** 和 **Yes**。可以跳过 **find-skills**。
+
+这样会在 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex）中添加五项技能。Finder 会隐藏名称以点开头的文件夹，请智能体检查技能是否都在。应用稍后才会下载。
+
+## 试用 Paste table {#try-paste-table}
+
+在同一文件夹中开始新对话。如果使用 Claude Code，请输入以下内容。
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+如果使用 Codex 或其他智能体，请试试下面的请求。
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+智能体会检查这项改动。如果它询问在哪里运行 Excalidraw，请选择新副本。默认文件夹是 `~/.agent-native/apps/excalidraw`，其中 `~` 代表你的主文件夹。
+
+智能体会添加模组并打开你的副本。此操作会在你的电脑上运行代码，请选择你信任的应用和模组。
+
+复制下面两行，粘贴到画布上，然后选择 **Table**。双击一个单元格，再按 **Enter** 即可编辑。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+想试试别的模组？告诉智能体应用名称，请它查找可用的模组。然后像上面一样使用 `/an-mod`，先写应用，再写模组。
+
+## 重新打开你的副本 {#open-your-copy-again}
+
+用完后，请智能体停止 Excalidraw。下次使用时，在同一文件夹中开始对话，发送以下内容。
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+在 Mac 上，还可以请智能体[在程序坞中添加图标](/docs/mod-cli-install/#dock)。
+
+## 撤销改动 {#undo-the-change}
+
+`an-mod-add` 技能既能添加模组，也能移除模组。移除模组后，应用会保留。
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### 全部移除 {#remove-everything}
+
+1. 请智能体停止 Excalidraw 并删除你的副本。你对应用代码所做的改动也会一并删除。
+2. 从上面的技能文件夹中删除 `an-mod`、`an-install`、`an-mod-search`、`an-mod-add` 和 `an-mod-publish` 这五个文件夹。
+
+## 其他技能 {#other-skills}
+
+直接说出技能名称，请智能体使用它。各链接列出了技能会运行的命令，你无需自己输入。
+
+- [`an-install`](/docs/mod-cli-install/) 用于设置可编辑的应用副本。
+- [`an-mod-search`](/docs/mod-cli-stack/#target) 用于查找适合你应用的模组。
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) 用于在现有副本中添加或移除模组。
+- [`an-mod-publish`](/docs/mod-cli-publish/) 会把你的改动打包成模组，并显示它在 GitHub 上的目标位置。该技能会要求智能体在上传任何内容前先征求你的同意。
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- `command not found: npx` 请安装自带 npx 的 [Node.js](https://nodejs.org/)，然后重新打开终端。
+- `Multiple installs of excalidraw` 请智能体列出所有副本及其文件夹，再告诉它使用哪一个。
+- 如果智能体无法识别技能，请在安装技能的文件夹中开始新对话。
+- 如果应用已启动但没有显示，请向智能体询问本地地址，然后在浏览器中打开。
+- 如果无法添加模组，请询问智能体哪一步失败了，以及你的副本是否有改动。你也可以[自己运行命令](/docs/mod-cli/)。

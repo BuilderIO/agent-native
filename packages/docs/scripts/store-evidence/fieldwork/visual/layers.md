@@ -8,7 +8,7 @@ opened a named layer. Both showed the entire raster.
 
 ## What changed on screen
 
-- **Duplicate the layer.** Start with the single layer selected. Press
+- **Duplicate a layer.** Start with the single layer selected. Press
   Command-J. Look for a selected copy above the original with two identical
   thumbnails and both layers visible.
 - **Undo the duplication.** Set up a fresh duplicate before starting the
@@ -28,9 +28,9 @@ zoom out before timing because the shortcuts used different increments.
 
 | Task                 | Mac app    | Rounds 1–6 (ms)                                                      | Median (ms) |
 | -------------------- | ---------- | -------------------------------------------------------------------- | ----------: |
-| Duplicate the layer  | Photoshop  | 53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833        |      47.569 |
+| Duplicate a layer    | Photoshop  | 53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833        |      47.569 |
 | Undo the duplication | Photoshop  | 49.881417, 47.545417, 52.701292, 53.168708, 44.938666, 57.79325      |      51.291 |
-| Duplicate the layer  | Compositor | 133.89375, 146.941291, 133.373416, 136.673125, 133.65075, 129.669375 |     133.772 |
+| Duplicate a layer    | Compositor | 133.89375, 146.941291, 133.373416, 136.673125, 133.65075, 129.669375 |     133.772 |
 | Undo the duplication | Compositor | 117.8255, 141.305375, 131.762042, 127.832041, 117.022959, 123.500416 |     125.666 |
 
 These results describe two layer commands on one small file. They do not

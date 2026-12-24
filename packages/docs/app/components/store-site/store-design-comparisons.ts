@@ -3,43 +3,43 @@
 const guides = {
   photoshop: {
     app: "photocraft",
-    alt: "PhotoCraft with a photo of an alpine lake open",
+    alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
     galleryPair: {
       app: {
-        src: "/store-preview/samples/curves-photocraft.webp",
-        alt: "A sunset in PhotoCraft with the Curves adjustment expanded",
+        src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+        alt: "Loops with visible corners above a smooth wave in PhotoCraft",
       },
       original: {
-        src: "/store-preview/samples/curves-photoshop.webp",
-        alt: "The same sunset in Photoshop with the Curves properties open",
+        src: "/store-preview/guides/photocraft/photoshop-brush.webp",
+        alt: "Smooth loops above a soft wave in Photoshop",
       },
     },
     editor: {
-      src: "/store-preview/samples/lake-photoshop.webp",
-      width: 3110,
-      height: 1952,
-      alt: "Photoshop with the same alpine lake photograph open",
+      src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
+      width: 2000,
+      height: 1250,
+      alt: "The same Bug Nebula edit in Photoshop",
     },
     canvas:
-      "PhotoCraft keeps the toolbar on the left and stacks adjustment controls above the layers on the right.",
+      "A hard brush left corners in the loops we drew quickly. With a soft brush the stroke looked smooth.",
     originalCanvas:
-      "Photoshop puts tool options across the top. The dock on the right groups Properties, Layers and other panels into tabs.",
+      "Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
     detail: {
-      src: "/store-preview/samples/riviera-editor.webp",
-      alt: "Riviera poster with five layers visible in PhotoCraft",
+      src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
+      alt: "An owl with much of its background still visible in PhotoCraft",
       caption: // i18n-ignore: English editorial edition only.
-        "The title, coastline, sun and sky sit on separate layers. Select the sun to move it without disturbing the lettering.",
+        "One click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
     },
     originalDetail: {
-      src: "/store-preview/samples/riviera-photoshop.webp",
-      alt: "Riviera poster with the same layers in Photoshop",
+      src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
+      alt: "An owl cut out against transparency in Photoshop",
       caption: // i18n-ignore: English editorial edition only.
-        "Photoshop opens the same five layers. The title is an image in this file, so changing the wording means replacing the lettering.",
+        "Photoshop separated the owl from the background in one click and kept the fine feathers around its face.",
     },
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "Both editors put the canvas between a narrow toolbar and a stack of panels. Compare the same photo and layered poster in each workspace.",
+      "Both editors borrow Photoshop’s layout. PhotoCraft goes further. Even the way you move between a layer and its mask feels familiar. Compositor gives the picture more space and keeps the controls for the current tool above the canvas. You’ll feel the difference most when you’re juggling several adjustments at once.",
     summary: // i18n-ignore: English editorial edition only.
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
@@ -126,3 +126,31 @@ export const openPencilSlides = [
 export function designComparison(slug: string) {
   return slug === "figma" || slug === "photoshop" ? guides[slug] : undefined;
 }
+
+type WorkspaceSlide = {
+  src: string;
+  alt: string;
+  caption: string;
+  source?: string;
+};
+export const photoshopWorkspace = guides.photoshop;
+export const compositorSlides: [WorkspaceSlide, ...WorkspaceSlide[]] = [
+  {
+    src: "/store-preview/samples/riviera-compositor.webp",
+    alt: "Riviera travel poster imported with five separate layers in Compositor",
+    caption: // i18n-ignore: Screenshot caption for the English review.
+      "All five layers remain separate. The sun can slide behind the hills without moving the lettering or the coast.",
+  },
+  {
+    src: "/store-preview/samples/riviera-compositor-sun.webp",
+    alt: "Compositor with the sun moved to the left behind the Riviera coastline",
+    caption: "With the sun selected, the handles outline just that layer.", // i18n-ignore: Screenshot caption for the English review.
+  },
+  {
+    src: "/store-preview/samples/compositor-portrait.webp",
+    alt: "A portrait in Compositor with Levels and Curves above the photo",
+    caption: // i18n-ignore: Screenshot caption for the English review.
+      "Compositor keeps the tools and layer stack in view and gives the rest of the window to the photo.",
+    source: "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md",
+  },
+];

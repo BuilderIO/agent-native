@@ -21,10 +21,17 @@ import {
 import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { copyText } from "../website-redesign/ds/clipboard";
 import { Input } from "../website-redesign/ds/input";
+import { isLinuxOnly } from "./store-content";
 import { readStoreDestination } from "./store-destination";
 import { useModCopy } from "./store-mods-copy";
 
-function Platforms({ windows }: { windows: boolean | null }) {
+function Platforms({
+  windows,
+  linuxOnly,
+}: {
+  windows: boolean | null;
+  linuxOnly: boolean;
+}) {
   const t = useT();
 
   return (
@@ -36,6 +43,7 @@ function Platforms({ windows }: { windows: boolean | null }) {
           ["Windows", IconBrandWindowsFilled],
         ] as const
       ).map(([name, Logo]) => {
+        if (linuxOnly && name !== "Linux") return null;
         const pending = name === "Windows" && !windows;
         return (
           <div
@@ -55,7 +63,7 @@ function Platforms({ windows }: { windows: boolean | null }) {
                 className="size-7 bg-current [mask:url(/store-preview/icons/linux.svg)_center/contain_no-repeat]"
               />
             )}
-            {name}
+            {linuxOnly ? t("store.linuxOnly") : name}
             {pending && windows === false && (
               <span className="text-xs">{t("downloadPage.comingSoon")}</span>
             )}
@@ -155,7 +163,10 @@ export function DesktopLinkForm({
           {t("downloadPage.describeMod")}
         </p>
       )}
-      <Platforms windows={windowsAvailable} />
+      <Platforms
+        windows={windowsAvailable}
+        linuxOnly={isLinuxOnly(destination?.app.id)}
+      />
       <Description
         role={status === "sent" ? "status" : undefined}
         className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
@@ -272,7 +283,7 @@ export function DesktopLinkDialog({
     <Dialog>
       <DialogTrigger
         className={buttonClassName({
-          variant: "cta",
+          variant: makeMod ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
       >

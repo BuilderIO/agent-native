@@ -6,9 +6,6 @@ import type { Trial } from "./store-fieldwork";
 
 // Keep the measured component or mod in the label when it differs from the app.
 const scopedRuns: Record<string, string> = {
-  Immich: "Rank sharpness mod only",
-  "SVG-Edit": "SVG-Edit with Merge shades",
-  Squoosh: "Squoosh with Limit size",
   MaterialCraft: "MaterialCraft CLI",
   "Univer Sheets": "Univer Sheets Core",
   "Agent-Native Mail": "Agent-Native Mail · reader component",
@@ -52,6 +49,15 @@ export function validSeries({
     ms.every((t) => Number.isFinite(t) && t > 0) &&
     (attempts === undefined ||
       (Number.isInteger(attempts) && attempts >= ms.length))
+  );
+}
+
+/** Combines task ratios so no single task decides the score. */
+export function geometricMean(ratios: readonly number[]) {
+  if (!ratios.length || ratios.some((ratio) => !(ratio > 0)))
+    throw new Error("Invalid task ratio");
+  return Math.exp(
+    ratios.reduce((sum, ratio) => sum + Math.log(ratio), 0) / ratios.length,
   );
 }
 
@@ -100,7 +106,7 @@ export function performanceReading(
   return undefined;
 }
 
-// Separate two-app study. Only the four-way launch and edit trials feed studyRatio.
+// A separate two-app study.
 export const textNavigation = {
   title: "Finding text and jumping to a line", // i18n-ignore: English research article.
   summary: // i18n-ignore: English research article.
@@ -150,14 +156,4 @@ export function largeEditorTask() {
   const row = desktop.medians.find((item) => item.MiB === 50);
   if (!row) throw new Error("Missing 50 MiB editor task");
   return row;
-}
-
-// Only the four desktop editors share the launch and visible edit tests.
-export function studyRatio(name: string) {
-  const editor = desktopEditors.find((item) => item.name === name);
-  if (!editor) return null;
-  return medianMs([
-    editor.edit / Math.min(...desktopEditors.map((item) => item.edit)),
-    editor.high / Math.min(...desktopEditors.map((item) => item.high)),
-  ]);
 }

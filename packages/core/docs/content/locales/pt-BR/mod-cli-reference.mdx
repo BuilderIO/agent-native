@@ -1,107 +1,116 @@
 ---
 title: "Referência da Mod CLI"
-description: "A Mod CLI gerencia checkouts de fonte, pilhas de patches e branches de revisão. Esta referência cobre comandos, flags, lockfiles e códigos de saída."
+description: "A CLI an-mod gerencia cópias locais de aplicativos e mods. Esta referência explica as flags, os valores padrão e os códigos de saída."
 ---
 
-# Referência da Mod CLI
+# Referência da Mod CLI {#mod-cli-reference}
+
+Use `npx an-mod@latest` antes de cada comando. Para configurar a CLI, consulte o [guia de início rápido](/docs/mod-cli/).
 
 ```bash
-npx an-mod --help
-npx an-mod find "paste table" --json
+npx an-mod@latest --help
+npx an-mod@latest find "paste table" --json
 ```
 
-Se a CLI indicar que seleciona o aplicativo automaticamente e houver apenas uma instalação correspondente, execute estes comandos de qualquer pasta.
+## Baixe, aplique e execute {#download-apply-and-run}
 
-```bash
-npx an-mod search "paste table"
-npx an-mod add excalidraw-paste-table --plan
-```
-
-[início rápido](/docs/mod-cli/)
-
-## `an-mod <app> <mod>`
+`<app> <mod>` usa IDs do catálogo incluído na CLI. A opção `--plan` mostra o repositório, o commit e os arquivos sem instalar nada.
 
 ```bash
 npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks
+npx an-mod@latest opencode opencode-diff-bookmarks --plan
 ```
 
-Use `--plan` para revisar as alterações, `--dir <parent>` para escolher a pasta principal e `--foreground` para aguardar o fechamento do app.
+O [T3 Code no commit `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) especifica Node.js 26.14.0 e pnpm 12.26.0. O [OpenCode no commit `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) especifica Bun 1.4.4. Se o commit mudar, confira o `package.json` em `mod.base` no plano.
+
+Sem `--plan`, o comando aplica o mod e executa os scripts do aplicativo. Se aparecer uma pergunta, pressione **Enter** para instalar ou escolha **2** para usar a opção **Use an existing clone and remember it**.
+
+- `--repo <clone>` seleciona um clone e salva o caminho depois que o mod é aplicado. Com `--plan`, a escolha não é salva.
+- `--dir <folder>` seleciona uma cópia da CLI apenas para esta execução. O comando `<app> <mod>` aceita `--dir` ou `--repo`, mas não os dois juntos.
+- `--yes` pula a pergunta. A CLI usa o clone salvo ou a cópia padrão. Se nenhum estiver disponível, instala uma cópia e a executa. A pergunta também é omitida com `--json`, `--dir`, em CI ou na execução sem terminal.
+- `--foreground` aguarda o encerramento do aplicativo.
+
+O T3 Code abre no navegador com dados próprios, por isso suas conversas existentes não aparecem. A CLI não separa os dados dos outros aplicativos, que podem usar os mesmos dados da versão que você já tem.
 
 ## Flags compartilhadas {#flags}
 
-| Flag               | Significado                                                                                                                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | Mostra a lista de comandos. Executar `help` ou omitir o comando faz o mesmo.                                                                                                                      |
-| `--json`           | Retorna saída legível por máquina com `protocolVersion` e `state`. Disponível em todos os comandos.                                                                                               |
-| `--repo <target>`  | Escolha um aplicativo instalado ou uma cópia local do Git. Com um ID da loja, `add` usa o aplicativo indicado pelo mod. Se houver várias cópias, informe a pasta pai da cópia da CLI com `--dir`. |
-| `--dir <parent>`   | Substitui `AGENT_NATIVE_APPS_DIR` ou o padrão `~/.agent-native/apps`. Aceito por `install`, `open`, `shortcut` e comandos que aceitam `--repo`.                                                   |
-| `--catalog <file>` | Usa um índice local para `install`, `find`, `info`, `add` ou `update`. Substitui `AGENT_NATIVE_MODS_CATALOG`.                                                                                     |
+- Usar `--help`, `help` ou omitir o comando exibe a lista de comandos.
+- `--json` retorna `protocolVersion` e `state` na saída padrão. O comando `skills install --json` exige `--yes`.
+- `--repo <target>` aceita um ID de aplicativo ou caminho de checkout do Git para `search`, comandos de pilha, `diff` e `init`.
+- `--dir <folder>` seleciona a pasta que contém as instalações da CLI. Tem prioridade sobre `AGENT_NATIVE_APPS_DIR`. O padrão para novas instalações é `~/.agent-native/apps`.
+- `--catalog <file>` substitui `AGENT_NATIVE_MODS_CATALOG` nas consultas ao catálogo feitas por `install`, `search`, `info`, `add` e `update`. Caso contrário, a CLI tenta o índice online, o cache e o catálogo incluído, nessa ordem.
 
 ## Aplicativos e descoberta {#apps}
 
-Use `list --apps` para localizar instalações da CLI e do Desktop. Para IDs repetidos, escolha a pasta da CLI com `--dir` ou use `desktop:excalidraw`. No macOS, `open` pode abrir um app no perfil padrão do Desktop. Gerencie os mods por lá. Para um mod compatível da loja, `add` fornece um link de revisão.
-
-| Comando                 | Comportamento                                                                                                                                                                                                          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `install <app>`         | Clona um slug do catálogo ou `owner/repo@ref`. A ref é opcional. Use `--no-setup` para pular a configuração automática, `--dock` para um lançador do macOS ou `--desktop-base` para uma receita do Desktop disponível. |
-| `open <app>`            | Inicia um aplicativo registrado. Use `--foreground` para mantê-lo conectado ao terminal.                                                                                                                               |
-| `shortcut add <app>`    | Cria um lançador do macOS em `~/Applications`.                                                                                                                                                                         |
-| `shortcut remove <app>` | Remove o lançador e mantém o checkout de fonte.                                                                                                                                                                        |
-| `search`, `find`        | Busca IDs, títulos, resumos e aplicativos. Coloque entre aspas uma consulta com várias palavras.                                                                                                                       |
-| `skills install`        | Instala as cinco [habilidades do agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                 |
-| `info <ref>`            | Inspeciona uma entrada da loja com seu ID ou ID de fonte.                                                                                                                                                              |
-
-A descoberta tenta o índice ativo, depois um cache validado e depois o catálogo incluído. Buscar arquivos de fonte não cacheados ainda exige conexão.
+| Comando                          | O que faz                                                                                                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list --apps`                    | Lista as instalações da CLI e do Desktop. Acrescente `--dir` para listar as cópias da CLI em uma pasta.                                                                                        |
+| `install <app>`                  | Clona o aplicativo pelo ID do catálogo ou por `owner/repo[@ref]`. As [opções de instalação](/docs/mod-cli-install/#source) incluem `--dir`, `--no-setup`, `--desktop-base` e `--dock`.         |
+| `open <app>`                     | Inicia um aplicativo registrado em segundo plano. Use `--foreground` para ver a saída no terminal e parar o aplicativo com **Ctrl+C**. Use `--dir` para selecionar uma cópia.                  |
+| `shortcut add <app>`             | Cria um lançador do macOS em `~/Applications`. Aceita `--dir`.                                                                                                                                 |
+| `shortcut remove <app>`          | Remove o lançador e mantém o checkout. Aceita `--dir`.                                                                                                                                         |
+| `search [query]`, `find [query]` | Busca em IDs, títulos, resumos e nomes de aplicativos. Omita a consulta para navegar. Filtre com `--repo`.                                                                                     |
+| `info <ref>`                     | Mostra detalhes de um ID de Apps e mods, ID de código-fonte, pacote local ou mod do GitHub.                                                                                                    |
+| `skills install`                 | Instala as [cinco habilidades](/docs/skills/#skills). Use `--agent <name>` para escolher o agente. A opção `--yes` pula as perguntas e instala no projeto, a menos que você inclua `--global`. |
 
 ## Comandos de pilha {#stack}
 
-| Comando               | Comportamento                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `add <ref>...`        | Aplica de 1 a 100 IDs da loja, pastas locais ou referências do Git em ordem. Use `--plan` para inspecionar primeiro as etapas. |
-| `list`, `status`      | Retornam os mesmos detalhes de branch, commit, checkout e pilha.                                                               |
-| `resolve <operation>` | Escolha exatamente um entre `--verify` ou `--commit`. Confirmar exige a árvore candidata verificada anteriormente.             |
-| `remove <id>...`      | Remove de 1 a 100 IDs instalados. Remova primeiro as mudanças dependentes.                                                     |
-| `rollback`            | Restaura o resultado local anterior em um novo commit.                                                                         |
+Para uma [pilha](/docs/mod-cli-stack/) em `~/Projects/apps/excalidraw`, use `--repo excalidraw --dir ~/Projects/apps`. Dentro de um clone, use apenas `--repo .`.
 
-`add` e `info` também aceitam uma URL do GitHub ou `github:owner/repo/path[@ref]` para um mod que não está na loja. Veja [Instale qualquer mod a partir de uma URL do GitHub](/docs/mod-cli-stack/#github).
+| Comando               | O que faz                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `add <ref>...`        | Aplica de 1 a 100 mods em sequência a um único aplicativo. Use `--plan` para conferir as etapas antes.                                                       |
+| `list`, `status`      | Mostra a branch, o commit e os mods do checkout selecionado ou atual. Fora de um repositório Git sem alvo definido, ou só com `--dir`, lista as instalações. |
+| `resolve <operation>` | [Resolva o conflito](/docs/mod-cli-stack/#conflicts) com `--verify` e execute novamente com `--commit`.                                                      |
+| `remove <id>...`      | Remove de 1 a 100 mods instalados pelos respectivos IDs.                                                                                                     |
+| `rollback`            | Desfaz a última alteração da pilha em um novo commit.                                                                                                        |
+
+O comando `add` aceita IDs de Apps e mods, pastas de pacotes locais, `owner/repo/path@ref` e [links do GitHub](/docs/mod-cli-stack/#github). Sem `--repo`, procura uma instalação compatível antes de tentar o checkout atual.
 
 ## Criação de mods {#authoring}
 
-| Comando                              | Comportamento                                                                                                                |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | Imprime o patch rastreado. `--base <ref>` tem HEAD como padrão.                                                              |
-| `init <id>`                          | Cria um pacote a partir do diff em `.agent-native/mods/<id>`. Aceita a mesma opção `--base`.                                 |
-| `validate [dir]`                     | Verifica o pacote local e retorna seu manifesto e digest. A pasta padrão é a pasta atual.                                    |
-| `publish [dir] --to owner/repo/path` | Faz push de uma branch de revisão para a pasta selecionada ou a pasta atual. Use `--dry-run` para visualizar sem fazer push. |
+| Comando                              | O que faz                                                                                                                                                   |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | Exibe as alterações em arquivos rastreados em relação a `--base <ref>` (padrão `HEAD`).                                                                     |
+| `init <id>`                          | Salva esse diff em `.agent-native/mods/<id>`. Aceita a mesma opção `--base`.                                                                                |
+| `validate [dir]`                     | Verifica o pacote e mostra o manifesto e o resumo criptográfico. Usa a pasta atual por padrão.                                                              |
+| `publish [dir] --to owner/repo/path` | Envia uma branch com o pacote da pasta indicada ou da pasta atual, sem pedir confirmação. [Confira a prévia](/docs/mod-cli-publish/#share) com `--dry-run`. |
 
 ## Verificações de atualização {#updates}
 
-As verificações agendadas incluem apenas apps da CLI abertos nos últimos 30 dias. O comando `open` e o atalho do macOS registram `lastOpenedAt`. Use `update --check` para incluir apps inativos e `updates status` para ver as alterações. A verificação não usa IA nem executa rebase.
-
-`update --check` compara aplicativos registrados com o catálogo. O agendador também passa `--scheduled` para pular execuções não vencidas. As verificações pulam alvos sujos, ocupados ou offline e nunca aplicam mods.
-
 ```bash
-npx an-mod update --check
-npx an-mod updates enable --weekly
-npx an-mod updates status
-npx an-mod updates disable
+npx an-mod@latest update --check
+npx an-mod@latest updates status
 ```
 
-`updates enable` usa a CLI compilada e o runtime instalado do Node. Escolha `--daily` (o padrão) ou `--weekly` (segunda-feira). O trabalho do usuário roda às 10h no horário local pelo launchd, um timer de usuário do systemd ou o Agendador de Tarefas do Windows.
+`update --check` compara as instalações da CLI e os respectivos mods listados com o catálogo. Inclui aplicativos inativos e informa quais cópias foram ignoradas, como as que têm alterações sem commit. Não aplica atualizações.
+
+`updates enable` agenda uma verificação às 10h no horário local, todos os dias (`--daily`) ou às segundas-feiras (`--weekly`). Usa o ambiente de execução do Node instalado e uma cópia da CLI. O agendador passa `--scheduled` para ignorar verificações cujo horário ainda não chegou e verificar apenas aplicativos abertos pela CLI ou pelo lançador dela nos últimos 30 dias.
+
+`updates status` mostra a programação e, enquanto as verificações estiverem ativas, o último relatório salvo, se houver. Execute `updates disable` antes de mudar a frequência ou para interromper as verificações.
 
 ## Lockfile e Desktop {#lockfile}
 
-A branch de revisão acompanha `.agent-native/mods.lock.json`. Ele registra o commit upstream, o repositório, as árvores de fonte, os patches base ordenados e um recibo para cada mod. Os recibos incluem o ID, a fonte, o digest, a intenção, as verificações e se um reparo foi necessário. Revise o arquivo junto com o patch.
+O lockfile `.agent-native/mods.lock.json` registra o commit inicial e os patches na branch local de mods. O comando `status` mostra a origem, a impressão digital do patch, o commit e as verificações de cada mod.
 
-A CLI parte do upstream simples, a menos que você solicite `--desktop-base` no momento da instalação. Essa opção aplica os patches base ordenados do catálogo. Ela deixa os perfis do Agent-Native Desktop intocados. Use [Desktop](/docs/mods/) para entradas somente do host. Para mudanças de fonte, compartilhe a [referência fixada do Git](/docs/mod-cli-publish/#share) ou revise a branch no Git.
+Por padrão, `install` parte do projeto original. A opção `--desktop-base` aplica os patches do Desktop disponíveis no catálogo a uma nova cópia da CLI. A cópia do Desktop permanece intacta.
+
+Use `desktop:excalidraw` para selecionar uma instalação do Desktop. No macOS, `open` pode solicitar a abertura no perfil padrão do Desktop. Para um único mod compatível de Apps e mods, `add` retorna `requires_desktop` e um link. Conclua a alteração no Desktop.
 
 ## Códigos de saída {#exit-codes}
 
-| Código | Próximo passo                                                                                                     |
-| ------ | ----------------------------------------------------------------------------------------------------------------- |
-| 0      | O comando foi bem-sucedido. Teste o comportamento do aplicativo após uma mudança.                                 |
-| 1      | Inspecione o erro operacional, como um comando do Git que falhou.                                                 |
-| 2      | Corrija a entrada inválida ou revise a recusa por política.                                                       |
-| 3      | O alvo está ocupado ou desatualizado. Atualize o status e planeje novamente depois que a outra operação terminar. |
-| 4      | [Repare o candidato](/docs/mod-cli-stack/#conflicts), verifique-o e confirme o reparo.                            |
+Confira também o campo `state` do JSON. Planos, solicitações de abertura e links do Desktop podem retornar `0` sem aplicar um patch.
+
+| Código | Estado             | Próxima etapa                                                                                  |
+| ------ | ------------------ | ---------------------------------------------------------------------------------------------- |
+| `0`    | Depende do comando | Confira o resultado e teste o recurso após a aplicação.                                        |
+| `1`    | `error`            | Confira a falha indicada, como um erro ao buscar dados no Git.                                 |
+| `2`    | `invalid`          | Corrija a entrada ou confira a restrição indicada.                                             |
+| `3`    | `busy_or_stale`    | Leia o erro. Pode haver outro comando em execução, várias cópias ou uma alteração no checkout. |
+| `4`    | `needs_resolution` | [Repare os arquivos salvos](/docs/mod-cli-stack/#conflicts), verifique e faça o commit.        |
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- `Multiple installs of excalidraw` Execute `npx an-mod@latest list --apps`. Selecione uma cópia da CLI com `--dir` ou use `desktop:excalidraw`.
+- `Use --yes for noninteractive skills installation with --json` Adicione `--yes` e especifique `--agent` ou omita `--json` para responder às perguntas.
+- `Disable before changing frequency` Execute `npx an-mod@latest updates disable` antes de ativar a nova programação.

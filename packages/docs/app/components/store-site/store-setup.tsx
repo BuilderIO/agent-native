@@ -10,6 +10,7 @@ import { useRef, useState } from "react";
 
 import {
   useDesktopRelease,
+  withInstallerVersion,
   useMacInstaller,
   type DownloadOption,
 } from "../desktop-download";
@@ -34,6 +35,60 @@ type SetupProps = (
 };
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
+
+function AgentNativeIcon() {
+  return (
+    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
+      <img
+        src="/agent-native-icon-dark.svg"
+        width={19}
+        height={11}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  );
+}
+
+const divider = "border-t border-[var(--b-border-title-row)]";
+const link =
+  "font-medium text-[var(--b-text-primary)] underline underline-offset-4";
+const centered =
+  divider +
+  " mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-4 text-center text-sm text-[var(--b-text-secondary)]";
+const cta = "w-full whitespace-normal! text-center";
+
+const heading = "m-0 text-xl font-semibold leading-tight tracking-tight";
+const explanation =
+  "mt-1 text-base leading-snug text-[var(--b-text-secondary)]";
+const numberStyle =
+  "grid size-7 shrink-0 place-items-center rounded-full text-sm font-medium";
+
+function focusDownloadTitle(title: HTMLHeadingElement | null) {
+  title?.focus();
+}
+
+function PublisherLink({ app }: { app: App }) {
+  const t = useT();
+  const website = app.url.startsWith("https://") ? app.url : undefined;
+  const href = app.publisherDownload || website || app.source;
+  if (!href) return null;
+  return (
+    <div className={centered}>
+      {app.publisherDownload && <span>{t("downloadPage.standard")}</span>}
+      <a className={link} href={href} target="_blank" rel="noreferrer">
+        {app.publisherDownload
+          ? t("downloadPage.downloadFrom", {
+              host: new URL(href).hostname.replace(/^www\./, ""),
+            })
+          : website
+            ? t("store.open", { app: app.name })
+            : t("store.source")}
+      </a>
+    </div>
+  );
+}
 
 function SetupSteps({
   makeMod,
@@ -68,15 +123,7 @@ function SetupSteps({
     : choices[0];
   const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
   const name = { app: app?.name ?? "" };
-  const steps = makeMod
-    ? [
-        selected ? t(selected.installHelpKey) : t("downloadPage.openInstaller"),
-        app ? t("downloadPage.pickModApp", name) : t("downloadPage.pickMod"),
-        t("downloadPage.describeMod"),
-      ]
-    : selected
-      ? [t(selected.installHelpKey), t("downloadPage.returnHere", name)]
-      : [];
+  const [choosing, setChoosing] = useState(false);
   function started(option: DownloadOption) {
     setSelected(option);
     trackEvent("desktop_download", {
@@ -86,35 +133,162 @@ function SetupSteps({
       label: t(option.primaryLabelKey),
     });
   }
-  return (
-    <>
-      <div className="flex items-center gap-3 pe-7">
-        {app && <AppIcon app={app} size={48} />}
-        <DialogTitle className="m-0 text-2xl font-medium tracking-tight">
-          {makeMod
-            ? t("downloadPage.makeMod")
-            : t("downloadPage.setupApp", name)}
-        </DialogTitle>
+  const installer = !manifest ? (
+    manifestError ? (
+      <div role="alert">
+        {t("downloadPage.loadError")}{" "}
+        <button className="cursor-pointer underline" onClick={retry}>
+          {t("downloadPage.retry")}
+        </button>
       </div>
-      <DialogDescription
-        className={
-          makeMod && !selected
-            ? "sr-only"
-            : "mt-3 text-base leading-relaxed text-[var(--b-text-secondary)]"
-        }
+    ) : (
+      <span role="status">{t("downloadPage.checkingRelease")}</span>
+    )
+  ) : !primary ? (
+    <p>{t("downloadPage.unavailable")}</p>
+  ) : (
+    <>
+      <Button
+        variant="cta"
+        icon={IconDownload}
+        className={cta}
+        href={primary.asset.url}
+        target="_blank"
+        rel="noreferrer"
+        title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
+        onClick={() => started(primary)}
       >
-        {selected
-          ? t("downloadPage.downloading")
-          : makeMod
-            ? t("downloadPage.describeMod")
-            : t("downloadPage.setupIntro", name)}
-      </DialogDescription>
-      <div
-        aria-live="polite"
-        className="mt-5 border-t border-[var(--b-border-subtle)] pt-5"
-      >
-        {steps.length > 0 && (
-          <ol className="m-0 grid list-none gap-4 mb-6 p-0">
+        {makeMod || alternatives.length || primary.asset.version
+          ? withInstallerVersion(t(primary.primaryLabelKey), primary)
+          : t("downloadPage.getVia")}
+      </Button>
+      {alternatives.map((option) => (
+        <a
+          key={option.kind}
+          className={secondary + " mt-3 block text-center underline"}
+          href={option.asset.url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => started(option)}
+        >
+          {withInstallerVersion(t(option.primaryLabelKey), option)}
+        </a>
+      ))}
+      {platform === "mac" && alternatives.length > 0 && (
+        <p className="mt-3 text-sm text-[var(--b-text-secondary)]">
+          {t("downloadPage.chooseMac")}
+        </p>
+      )}
+    </>
+  );
+  const other = (
+    <a
+      href={download}
+      className={secondary + " inline-flex items-center gap-1"}
+    >
+      {t("downloadPage.otherDownloads")}
+      <IconArrowUpRight size={14} aria-hidden />
+    </a>
+  );
+  const retryLink = selected && (
+    <a
+      href={selected.asset.url}
+      target="_blank"
+      rel="noreferrer"
+      onClick={() => started(selected)}
+      className={secondary + " underline"}
+    >
+      {t("downloadPage.downloadAgain")}
+    </a>
+  );
+  if (!makeMod && !selected) {
+    const multiple = alternatives.length > 0;
+    return (
+      <>
+        <DialogTitle className="m-0 pe-7 text-[1.6875rem] font-semibold leading-tight tracking-tight">
+          {t("downloadPage.getApp", name)}
+        </DialogTitle>
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-1 items-center gap-4">
+            <div className="relative h-[60px] w-[67px] shrink-0">
+              <AppIcon app={app} size={56} />
+              <div className="absolute right-0 bottom-0">
+                <AgentNativeIcon />
+              </div>
+            </div>
+            <div>
+              <h3 className={heading}>{t("downloadPage.setupApp", name)}</h3>
+              <DialogDescription className={explanation}>
+                {t("downloadPage.setupIntro", name)}
+              </DialogDescription>
+            </div>
+          </div>
+          <div className="text-sm sm:max-w-[45%]">
+            {multiple ? (
+              <Button
+                variant="cta"
+                icon={IconDownload}
+                className={cta}
+                aria-expanded={choosing}
+                onClick={() => setChoosing(!choosing)}
+              >
+                {t("downloadPage.getVia")}
+              </Button>
+            ) : (
+              installer
+            )}
+          </div>
+        </div>
+        {multiple && choosing && (
+          <div className="mt-5 text-center">{installer}</div>
+        )}
+        <PublisherLink app={app} />
+        <div className={centered}>
+          <span>{t("downloadPage.alreadyInstalled")}</span>
+          <a
+            className={link + " inline-flex items-center gap-1"}
+            href={desktop}
+          >
+            {search
+              ? t("downloadPage.findApp", name)
+              : t("downloadPage.openListing", name)}
+            <IconArrowUpRight size={16} aria-hidden />
+          </a>
+          {!primary && other}
+        </div>
+      </>
+    );
+  }
+  if (makeMod) {
+    const steps = [
+      selected ? t(selected.installHelpKey) : t("downloadPage.openInstaller"),
+      app ? t("downloadPage.pickModApp", name) : t("downloadPage.pickMod"),
+      t("downloadPage.describeMod"),
+    ];
+    return (
+      <>
+        <div className="flex items-center gap-3 pe-7">
+          {app && <AppIcon app={app} size={48} />}
+          <DialogTitle className="m-0 text-2xl font-medium tracking-tight">
+            {t("downloadPage.makeMod")}
+          </DialogTitle>
+        </div>
+        <DialogDescription
+          className={
+            selected
+              ? "mt-3 text-base leading-relaxed text-[var(--b-text-secondary)]"
+              : "sr-only"
+          }
+        >
+          {selected
+            ? t("downloadPage.downloading")
+            : t("downloadPage.describeMod")}
+        </DialogDescription>
+        <div
+          aria-live="polite"
+          className="mt-5 border-t border-[var(--b-border-subtle)] pt-5"
+        >
+          <ol className="m-0 mb-6 grid list-none gap-4 p-0">
             {steps.map((step, index) => (
               <li
                 key={step}
@@ -130,94 +304,82 @@ function SetupSteps({
               </li>
             ))}
           </ol>
-        )}
-        {selected ? (
-          <Button
-            className="w-full whitespace-normal! text-center"
-            href={desktop}
-            variant="cta"
-          >
-            {makeMod
-              ? t("downloadPage.openMods")
-              : search
-                ? t("downloadPage.findApp", name)
-                : t("downloadPage.continueApp", name)}
-          </Button>
-        ) : (
-          <>
-            {!manifest ? (
-              manifestError ? (
-                <div role="alert">
-                  {t("downloadPage.loadError")}{" "}
-                  <button className="cursor-pointer underline" onClick={retry}>
-                    {t("downloadPage.retry")}
-                  </button>
-                </div>
-              ) : (
-                t("downloadPage.checkingRelease")
-              )
-            ) : !primary ? (
-              <p>{t("downloadPage.unavailable")}</p>
-            ) : (
-              <>
-                <Button
-                  variant="cta"
-                  icon={IconDownload}
-                  className="w-full whitespace-normal! text-center"
-                  href={primary.asset.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => started(primary)}
-                >
-                  {t(primary.primaryLabelKey)}
-                </Button>
-                {alternatives.map((option) => (
-                  <a
-                    key={option.kind}
-                    className={secondary + " mt-3 block text-center underline"}
-                    href={option.asset.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => started(option)}
-                  >
-                    {t(option.primaryLabelKey)}
-                  </a>
-                ))}
-                {platform === "mac" && !macKind && choices.length > 1 && (
-                  <p className="mt-3 text-sm text-[var(--b-text-secondary)]">
-                    {t("downloadPage.chooseMac")}
-                  </p>
-                )}
-              </>
-            )}
-          </>
-        )}
-      </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--b-border-subtle)] pt-4">
-        {selected ? (
-          <a
-            href={selected.asset.url}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => started(selected)}
-            className={secondary}
-          >
-            {t("downloadPage.downloadAgain")}
-          </a>
-        ) : (
-          <a className={secondary} href={desktop}>
-            {makeMod
-              ? t("downloadPage.openMods")
-              : t("downloadPage.alreadyInstalled")}
-          </a>
-        )}
-        <a
-          href={download}
-          className={secondary + " inline-flex items-center gap-1"}
+          {selected ? (
+            <Button className={cta} href={desktop} variant="cta">
+              {t("downloadPage.openMods")}
+            </Button>
+          ) : (
+            installer
+          )}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--b-border-subtle)] pt-4">
+          {retryLink || (
+            <a className={secondary} href={desktop}>
+              {t("downloadPage.openMods")}
+            </a>
+          )}
+          {other}
+        </div>
+      </>
+    );
+  }
+  if (!selected) return null;
+  return (
+    <>
+      <div className="flex items-center gap-3 pe-7">
+        <AgentNativeIcon />
+        <DialogTitle
+          tabIndex={-1}
+          ref={focusDownloadTitle}
+          className="m-0 text-lg font-semibold tracking-tight text-[var(--b-text-primary)] outline-none"
         >
-          {t("downloadPage.otherDownloads")}
-          <IconArrowUpRight size={14} aria-hidden />
-        </a>
+          {t("downloadPage.downloading")}
+        </DialogTitle>
+      </div>
+      <ol className="m-0 mt-5 grid list-none gap-4 p-0">
+        <li className="flex items-start gap-3">
+          <span
+            aria-hidden
+            className={
+              numberStyle + " border border-[var(--b-border-title-row)]"
+            }
+          >
+            1
+          </span>
+          <div>
+            <h3 className={heading}>{t("downloadPage.openInstaller")}</h3>
+            <p className={explanation}>
+              {t(selected.installHelpKey)} {t("downloadPage.backHere")}
+            </p>
+          </div>
+        </li>
+        <li className={divider + " flex items-start gap-3 pt-5"}>
+          <span
+            aria-hidden
+            className={
+              numberStyle +
+              " bg-[var(--b-text-primary)] text-[var(--b-bg-page)]"
+            }
+          >
+            2
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className={heading}>{t("downloadPage.continueApp", name)}</h3>
+            <DialogDescription className={explanation}>
+              {t("downloadPage.returnHere", name)}
+            </DialogDescription>
+            <Button className={cta + " mt-4"} href={desktop} variant="cta">
+              <AppIcon app={app} size={26} />
+              {search
+                ? t("downloadPage.findApp", name)
+                : t("downloadPage.openApp", name)}
+            </Button>
+          </div>
+        </li>
+      </ol>
+      <div className="mt-4 flex flex-wrap justify-center gap-4">
+        {retryLink}
+        {other}
       </div>
     </>
   );
@@ -240,7 +402,7 @@ export function StoreSetup(props: SetupProps) {
         aria-haspopup="dialog"
         aria-expanded={open}
         className={buttonClassName({
-          variant: "cta",
+          variant: props.makeMod ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
         href={
@@ -272,11 +434,15 @@ export function StoreSetup(props: SetupProps) {
         )}
       </a>
       <DialogContent
+        data-store-app={props.app?.id}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();
         }}
-        className="builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-6 text-[var(--b-text-primary)] shadow-xl"
+        className={
+          "builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-xl" +
+          (props.makeMod ? " p-6" : " max-w-[664px]! p-5 sm:p-7")
+        }
       >
         <DialogClose
           className="absolute end-2 top-2 grid size-10 cursor-pointer place-items-center text-[var(--b-text-secondary)]"

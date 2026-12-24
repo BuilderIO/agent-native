@@ -45,26 +45,26 @@ const guides: Partial<Record<string, Reading>> = {
   ...appsGuides,
   ...artsGuides,
   arc: {
-    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Both routes work without mods.",
+    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Arc for Mac and Windows stopped working on December 22, 2026, so keep it installed until your tabs are safe.",
     options: {
       zen: {
         fit: "Bring your Arc Spaces into a Firefox-based browser with vertical tabs.",
         detail:
-          "Try Zen’s built-in Glance for the links you used to open in Arc’s Peek. In a regular tab, hold Alt (Option on Mac) and click a link to preview it over the current page. If you miss Arc’s tab cleanup, the optional Archive idle tabs mod lets you clear old tabs in one pass and restore them later. Use Snooze tabs for a page you want back tomorrow.",
+          "Try Zen’s built-in Glance for the links you used to open in Arc’s Peek. In a regular tab, hold Shift and click a link to preview it over the current page. If you miss Arc’s tab cleanup, the optional Archive idle tabs mod lets you clear old tabs in one pass and restore them later. Use Snooze tabs for a page you want back tomorrow.",
       },
     },
     notes: [
       {
         title: "Save a copy of your sidebar", // i18n-ignore: English editorial edition only.
         detail:
-          "Arc set December 22, 2026 as its shutdown date. If Arc still opens, go to Settings → Advanced → Export Data. Keep Arc Data Export.md private. On Mac, save your Easels separately under Window → View Library → Easels → Export All Easels. Arc can’t export Boosts.",
-        label: "Arc’s export instructions", // i18n-ignore: English editorial edition only.
-        url: "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+          "Arc for Mac and Windows stopped working on December 22, 2026, and every Arc account was deactivated. Its maker says the app still opens to a signed-out screen where you can export your data as a list of links. Do that before you remove Arc, and keep the file private. We haven’t tested the export since the shutdown.",
+        label: "What Arc’s maker says still works", // i18n-ignore: English editorial edition only.
+        url: "https://arc.net/",
       },
       {
         title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc.",
+          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
         label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
         url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
       },
@@ -130,7 +130,7 @@ const guides: Partial<Record<string, Reading>> = {
       immich: {
         fit: "Browse photos and videos stored on your computer.",
         detail:
-          "The Store library runs on Linux x64 with Docker. Upload copies of photos and videos to browse them locally. Keep the originals and a separate backup.",
+          "The Agent-Native version runs on Linux x64 with Docker. Upload copies of photos and videos to browse them locally. Keep the originals and a separate backup.",
       },
     },
     notes: [
@@ -272,9 +272,9 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. We exported a MOV without paying or signing in. Our locally patched MP4 had no visible watermark. Export a few seconds in your own copy and check the result before editing a full video.",
-        label: "FilmCraft’s H.264 build settings", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "Yes. We exported MP4 and MOV files from FilmCraft 0.21.1 for Mac without signing in or paying. Our earlier test of the original web release produced MOV files but failed to export MP4. We haven’t tested the packaged Agent-Native version.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
@@ -327,8 +327,8 @@ const tables: Partial<Record<string, Reading["comparison"]>> = {
       ],
       [
         "Check before switching",
-        "Reopen the .comp file. Can you still change a word?",
-        "Reopen the .pcraft file. Can you still paint on the mask?",
+        "Reopen the .comp file and double-click the text. Check the words on the canvas, since the layer name can be out of date.",
+        "Reopen the .pcraft file and paint another stroke on the mask. Disable the mask and check the exported PNG.",
         "Does the exported color match your reference?",
       ],
     ],

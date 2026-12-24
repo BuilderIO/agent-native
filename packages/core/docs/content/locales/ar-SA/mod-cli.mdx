@@ -1,61 +1,68 @@
 ---
-title: "واجهة سطر الأوامر للMods ومهارات الوكيل"
-description: "تمنحك واجهة سطر الأوامر للMods نسخة محلية من تطبيق مفتوح المصدر. أضف ميزة على فرع Git من الطرفية أو باستخدام وكيل برمجة."
+title: "Mod CLI"
+description: "يطبّق الأمر an-mod التعديلات على نسخة محلية من التطبيق. يضيف هذا المثال Paste table إلى Excalidraw ويوضح كيفية التراجع عن ذلك."
 ---
 
-# واجهة سطر الأوامر للMods ومهارات الوكيل
+# Mod CLI {#mod-cli}
 
-## إعداد مهارات الوكيل {#skills}
+إذا كنت تستخدم Claude Code أو Codex أو وكيل برمجة آخر، فابدأ بـ[المهارات](/docs/skills/) وتخطَّ هذه الصفحة. تنفّذ المهارات أداة سطر الأوامر هذه نيابةً عنك.
 
-شغّل هذا الأمر مرة واحدة في المشروع واختر وكيل البرمجة.
-
-```bash
-npx an-mod skills install
-```
-
-أدخل أحد الأمرين في المحادثة. ينزّل الوكيل الإصدار المحدد ويطبّق التعديل على فرع Git مستقل ثم يشغّل التطبيق. شغّل فقط التعليمات البرمجية التي تثق بها.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+استخدم `an-mod` مباشرةً في البرامج النصية أو لتنفيذ كل خطوة بنفسك. لا تحتاج إلى Agent-Native Desktop أو إلى حساب.
 
 ## إعداد واجهة سطر الأوامر {#setup}
 
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+تحتاج إلى Node.js بالإصدار 22.18 أو أحدث وnpm وGit. تحقّق من أدواتك وهويتك في Git من داخل مجلد فارغ.
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
 ```
 
-استخدم `--plan` لمعاينة التغييرات و`--dir <parent>` لاختيار المجلد الأب و`--foreground` للانتظار حتى إغلاق التطبيق.
+إذا تعذّر على Git تحديد هويتك، [اضبط اسمك وبريدك الإلكتروني](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). راجع [متطلبات Excalidraw](/docs/mod-cli-install/#launch) لمنصتك.
 
-## تجربة Paste table {#paste-table}
+## تطبيق تعديل خطوة بخطوة {#paste-table}
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+يحوّل [Paste table](/apps/mods/excalidraw-paste-table/) الخلايا المنسوخة إلى جدول قابل للتحرير. راجع أولًا [شيفرة Excalidraw المصدرية](https://github.com/excalidraw/excalidraw). ينزّل التثبيت التبعيات، وعند فتح التطبيق تعمل برامجه النصية.
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
 ```
 
-تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
+ابحث عن `excalidraw-paste-table` الذي يحمل العلامة `(source)`. قبل تطبيقه، تحقّق من `target` في الخطة (القيمة الافتراضية `~/.agent-native/apps/excalidraw`) ومن الملفات في `steps`.
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
 ```
 
-انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.
+ابحث عن `excalidraw-paste-table` ضمن `mods`. اترك الطرفية مفتوحة. إذا لم يفتح المتصفح، فاتبع الرابط بجوار **Local** في الطرفية.
 
-## مهارات أخرى
+انسخ السطرين والصقهما على لوحة الرسم واختر **Table**. انقر نقرًا مزدوجًا على الخلية التي تحتوي على **Lee**، واضغط على **Enter** واكتب اسمًا آخر.
 
-| جرّب في المحادثة                                                   | ما يفعله الوكيل                                                          |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | يُعدّ نسخة قابلة للتعديل من Excalidraw ويعرض مسارها.                     |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | يبحث عن Paste table ويتحقق من توفر رقعة للشيفرة المصدرية.                |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | يطبّق الرقعة على فرع منفصل ويعرض الفروق.                                 |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | يحزم التغييرات باسم `my-mod` ويعرض الوجهة. يتطلب الدفع إذنًا صريحًا منك. |
+```text
+Name,Team
+Lee,Blue
+```
+
+أوقف التطبيق باستخدام **Ctrl+C** ثم تراجع عن آخر تغيير.
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+في النسخة الجديدة، يصبح `mods` فارغًا الآن. للاحتفاظ بالتغييرات اللاحقة، [أزل Paste table وحده](/docs/mod-cli-stack/#undo).
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` تحقّق من المسار باستخدام `npx an-mod@latest list --apps`. تخطَّ التثبيت لإعادة استخدام النسخة.
+- `Cannot read properties of undefined (reading 'endsWith')` إصدار Node.js لديك قديم جدًا. ثبّت الإصدار 22.18 أو أحدث.
+- `Already installed: excalidraw-paste-table` تخطَّ أمرَي `add` وانتقل مباشرةً إلى `status` و`open`.
+- `Nothing to roll back` استخدم `status --repo excalidraw` للتحقق من اختيار النسخة الصحيحة ومعرفة التعديلات المثبّتة فيها.
+
+يشرح [مرجع واجهة سطر الأوامر](/docs/mod-cli-reference/) كيفية اختصار الخطوات في أمر واحد ويعرض الخيارات ورموز الخروج.

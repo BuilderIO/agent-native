@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 
+import { ActionContractError } from "@agent-native/core/action";
 import {
   defineAppConfig,
   resetAppConfigForTests,
@@ -166,6 +167,7 @@ vi.mock("@agent-native/core/mcp-client", () => ({
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import askAppStatusAction from "../../actions/ask_app_status.js";
+import listMcpAppAccess from "../../actions/list-mcp-app-access.js";
 import {
   appHomeBaseUrl,
   callGrantedDispatchMcpAppAction,
@@ -180,6 +182,7 @@ import {
   listDispatchMcpApps,
   listGrantedDispatchMcpAppActions,
   listGrantedDispatchMcpApps,
+  listGrantedDispatchMcpAppsWithStatus,
   listGrantedDispatchMcpAppOrigins,
   openGrantedDispatchMcpApp,
   registerGrantedAppManifest,
@@ -980,9 +983,44 @@ describe("Dispatch MCP gateway app discovery", () => {
     await expect(open()).resolves.toMatchObject({
       homeUrl: `${url}/actual-mount`,
     });
-    mocks.listWorkspaceApps.mockRejectedValue({ statusCode: 503 });
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new ActionContractError(
+        "Workspace app access is temporarily unavailable.",
+        {
+          statusCode: 503,
+          errorCode: "workspace_app_access_unavailable",
+        },
+      ),
+    );
 
+    const listAccess = () =>
+      runWithRequestContext(request, () => listMcpAppAccess.run({}));
     await expect(open()).rejects.toThrow(/mount resolves/);
+    await expect(open()).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+    await expect(listAccess()).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+    await expect(
+      runWithRequestContext(request, () =>
+        createGrantedDispatchMcpEmbedSession({ url: url + "/actual-mount" }),
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: "Workspace app access is temporarily unavailable.",
+    });
     const result = await runWithRequestContext(request, listDispatchMcpApps);
     expect(result.degradedSources).toEqual([
       {
@@ -992,6 +1030,66 @@ describe("Dispatch MCP gateway app discovery", () => {
         usingCache: false,
       },
     ]);
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new ActionContractError("private schema detail", {
+        statusCode: 500,
+        errorCode: "workspace_app_access_record_failed",
+      }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    });
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpApps),
+    ).rejects.toMatchObject({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+    });
+    const permanent = {
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    };
+    await expect(open()).rejects.toMatchObject(permanent);
+    await expect(listAccess()).rejects.toMatchObject(permanent);
+    await expect(
+      runWithRequestContext(request, () =>
+        resolveGrantedDispatchMcpApp("dispatch"),
+      ),
+    ).resolves.toMatchObject({ id: "dispatch", granted: true });
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new Error("private settings read failure"),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: "Workspace app access is temporarily unavailable.",
+    });
+    mocks.listWorkspaceApps.mockRejectedValue(
+      new Error("Membership lookup denied", { cause: { statusCode: 401 } }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).resolves.not.toContain(url);
+    mocks.listWorkspaceApps.mockRejectedValue({ status: 403 });
+    const origins = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpAppOrigins,
+    );
+    expect(origins).not.toContain(url);
+    const granted = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpApps,
+    );
+    expect(granted.map((app) => app.id)).not.toContain(id);
   });
 
   it("keeps last-known remote manifests when strict connected discovery fails", async () => {
@@ -1116,15 +1214,27 @@ describe("Dispatch MCP gateway app discovery", () => {
       },
     ]);
 
-    const apps = await runWithRequestContext(
-      {
-        userEmail: "owner@example.test",
-        requestOrigin: "https://beta.dispatch.agent-native.com",
-      },
-      () => listGrantedDispatchMcpApps(),
+    const request = {
+      userEmail: "owner@example.test",
+      requestOrigin: "https://beta.dispatch.agent-native.com",
+    };
+    const { apps, degradedSources } = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpAppsWithStatus,
     );
-
     expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+    expect(degradedSources).toContainEqual(
+      expect.objectContaining({
+        source: "workspace-mounts",
+        status: "unavailable",
+      }),
+    );
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpApps),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
   });
 
   it("refuses a Workspace app whose registry address is invalid", async () => {
@@ -4807,6 +4917,35 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
       startUrl:
         "http://localhost:8092/analytics/_agent-native/embed/start?ticket=remote",
     });
+  });
+
+  it("reports a never-sent missing embed tool as a typed 424", async () => {
+    const mint = () =>
+      runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          requestOrigin: "http://localhost:8092",
+        },
+        () =>
+          createWorkspaceSsoEmbedSession({
+            app: "analytics",
+            path: "/dashboards",
+          }),
+      );
+    const message =
+      'MCP server "target" does not expose tool "create_embed_session"';
+    mocks.managerCallTool.mockRejectedValueOnce(
+      Object.assign(new Error(message), { name: "NotSentFixture" }),
+    );
+
+    await expect(mint()).rejects.toMatchObject({
+      errorCode: "embed_session_tool_unavailable",
+      statusCode: 424,
+    });
+
+    const uncertainOutcome = new Error(message);
+    mocks.managerCallTool.mockRejectedValueOnce(uncertainOutcome);
+    await expect(mint()).rejects.toBe(uncertainOutcome);
   });
 
   it("skips malformed granted app URLs when matching embed URLs", async () => {

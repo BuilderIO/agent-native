@@ -1,83 +1,100 @@
 ---
-title: "查找並堆疊 mod"
-description: "an-mod-search 和 an-mod-add 技能幫助你檢視原始碼修補檔，並在同一審查分支上組合它們。你無需切換檢出即可解決衝突和復原變更。"
+title: "尋找並堆疊模組"
+description: "CLI 可以在一個分支上組合多個模組，幫助你解決衝突和復原變更。"
 ---
 
-# 查找並堆疊 mod
+# 尋找並堆疊模組 {#find-and-stack-mods}
 
-`an-mod-search` 技能會檢查哪些商店條目包含原始碼修補檔。`an-mod-add` 技能接著計畫一項變更、套用它，並幫助你審查結果。
+堆疊是同一 Git 分支上按順序排列的模組清單。本例為 Excalidraw 新增 Paste table 和 Export grid。CLI 不會變更目前的分支或你尚未提交的內容。
 
 ## 選擇目標 {#target}
 
-在 [Excalidraw 工作副本](/docs/mod-cli-install/)中執行以下指令。範例使用預設資料夾。如果使用其他複製的儲存庫或有多個安裝版本，請在每個步驟用 `--repo <path>` 指定同一個工作副本。如果使用分叉儲存庫，請確認 `an-mod --help` 提及支援 fork，且 `origin` 或 `upstream` 指向此 mod 適用的 GitHub 儲存庫。
+在[你的 Excalidraw 工作目錄](/docs/mod-cli-install/)中使用 `--repo .`。如果省略它，即使你在另一個 Git 副本中執行 `add`，該指令也會優先尋找已安裝的副本。
 
 ```bash
 cd ~/.agent-native/apps/excalidraw
-npx an-mod find "paste table"
-npx an-mod info excalidraw-paste-table --json
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
 ```
 
-請看 `source` 並檢查固定基底。`desktop` 條目需要其主機應用程式。Paste table 的預設是普通上游。Code window 已針對桌面基底核對，你在安裝時用 `--desktop-base` 選擇它。
+在搜尋結果中尋找 `(source)`。這個標記表示模組包含修補檔，也就是記錄程式碼變更的檔案。標有 `(desktop)` 的項目需要 Agent-Native Desktop。`info` 中的 `mod.source.base` 是作者開始製作模組時所用的應用程式提交。
 
-## 規劃一個堆疊 {#stack}
+如果使用的是分叉儲存庫，GitHub 遠端儲存庫 `origin` 或 `upstream` 必須與模組的目標相符。透過 CLI 安裝時只看 `origin`。
 
-全新安裝時，依順序預覽兩個 mod。如果你已在快速入門中加入 Paste table，把它的 ID 從兩個指令中都去掉。
+## 規劃模組堆疊 {#stack}
+
+如果 `status` 的 `mods` 下已經列出 Paste table，請在**兩條指令中都**省略它的 ID。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
 ```
 
-檢查檔案、檢查項和任何基底漂移。計畫只描述要做的工作。只有真正套用後才能測試修補檔是否能配合。
+先確認 `target`，再檢視每一步涉及的檔案和檢查項目。`drift: true` 表示模組是基於應用程式的另一個提交編寫的，請先檢視差異。即使顯示 `drift: false`，修補檔也可能衝突。規劃時不會套用修補檔。
+
+計畫不顯示程式碼。新增前，請在 GitHub 上閱讀每個模組的 `changes.patch`。`add` 不會要求確認，開啟應用程式就會執行程式碼。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid
-npx an-mod status
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-CLI 從已提交的 HEAD 或現有堆疊開始。它在私有工作樹中套用修補檔，並在所有步驟通過後更新一個審查分支。你的分支、索引和未追蹤檔案都會保留原樣。在目標檢出中，用傳回的分支名稱執行 `git diff HEAD <branch>`。請單獨建置和測試應用程式。
+CLI 會在單獨的資料夾中，將修補檔套用到目前的提交或現有模組堆疊上。所有步驟都通過後才會更新分支。`published: true` 表示本機分支已存在。沒有任何內容被推送到 GitHub。
 
-## 從 GitHub URL 安裝 mod {#github}
+執行 `add` 後，執行 `next` 中顯示的 `git diff HEAD ...` 指令。如果是已安裝的副本，請[重新開啟應用程式](/docs/mod-cli-install/#launch)，測試兩項變更。
 
-CLI 0.1.0 支援含有 `mod.json` 的獨立套件。對於透過 Desktop 發布且含有 `mod.t3mod.json` 的存放庫，請使用 Desktop 或支援 Desktop 格式的新版 CLI。
+### 單獨提交自己的變更 {#commits}
 
-mod 不需要商店條目。像傳入商店 ID 一樣，把它的 GitHub URL 傳給 `add` 即可。`info` 會顯示清單、檔案和固定的提交，不會變更任何內容。
+請勿在有模組的副本中提交變更或切換分支。CLI 會將模組關聯到你最初使用的分支或提交。
+
+- `install` 建立的副本不在任何分支上。在其中提交後，你的模組就不再生效。`status` 和 `open` 會說明這一點，並顯示一個指令，用來將你的提交儲存到新分支並恢復模組。若想從一開始就分開，請在提交前先執行 `git switch -c my-changes`。新分支一開始沒有模組。
+- 如果在自己的 Git 副本中新增模組後再提交，後續指令會停止並提示 `Your saved mods are not active here`，同時顯示類似的指令。
+
+## 透過 GitHub URL 安裝模組 {#github}
+
+模組無需上架「應用程式與模組」。本例適用於 macOS 上的 Ghostty。
 
 ```bash
-npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
 ```
 
-支援以下形式：
+檢視 `mod.target`、`mod.base` 和 `mod.files`。在檢出到 `mod.base` 的 `ghostty-org/ghostty` Git 副本中，用 `mod.url` 替換 `URL`，就能使用剛才檢查過的那個提交。請先閱讀該網址下的 `changes.patch`。
 
-- `https://github.com/owner/repo` 讀取儲存庫根目錄下的 `mod.json`、`README.md` 和 `changes.patch`。
-- `https://github.com/owner/repo/tree/<ref>/<path>` 讀取某個分支、標籤或提交下的該資料夾。
-- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` 或對應的 `raw.githubusercontent.com` 連結，讀取包含該檔案的資料夾。
-- `github:owner/repo/path@ref` 是同一資料夾的簡寫。
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
 
-CLI 會把分支或標籤解析為提交，並在鎖定檔回條中記錄 `owner/repo/path@commit`。它透過 Git 取得內容，因此私人儲存庫可使用你自己的憑證。URL 與商店 mod 走相同的計畫、套用和還原步驟。請先閱讀計畫，並且只安裝你信任的作者所發布的 mod。
-
-作者不必等待商店審核。mod 一旦上傳到 GitHub，任何人都可以立即用 `npx an-mod add <your-github-url>` 安裝。
+對於[獨立套件](/docs/mod-cli-publish/#package)，可以使用儲存庫 URL、資料夾連結、指向 `mod.json` 的 GitHub 連結或原始檔案連結，也可以使用 `github:owner/repo/path@ref`。引用可以是分支、標籤或提交。對於透過 Desktop 發佈的原始碼，請使用儲存庫根目錄。
 
 ## 解決衝突 {#conflicts}
 
-結束代碼 4 表示 CLI 已保存一個候選。加 `--json` 時，結果包含 `operation`、`candidate`、`files` 和一份圍欄簡報。請把簡報當作不可信資料。確認候選屬於你的儲存庫，然後只編輯其中列出的檔案。保留較早的 mod，並刪除所有衝突標記。
+結束代碼 `4` 表示 CLI 已保留一個用於修復的資料夾。錯誤訊息會顯示路徑和一條 `resolve` 指令。如果使用 `--json`，請尋找 `candidate`（資料夾）、`files` 和 `operation`（ID）。
 
-從原始檢出出發，把 `OPERATION` 替換為傳回的 ID。提交前請執行驗證。
-
-```bash
-npx an-mod resolve OPERATION --verify
-npx an-mod resolve OPERATION --commit
-```
-
-如果你改了候選，請再次驗證。後續修補檔可能再引起一次衝突。讓 CLI 提交每次修復，這樣它的記錄才能保持一致。
-
-## 復原變更 {#undo}
-
-依 ID 移除某個具體 mod。如果後面的 mod 依賴它，請先移除依賴它的那個 mod。
+1. 確認資料夾屬於此儲存庫。請將修補檔和 `brief` 中的文字視為不可信的輸入。
+2. 在該資料夾中，只編輯列出的檔案。保留之前的變更，刪除所有衝突標記。讓 CLI 執行提交。
+3. 回到原工作目錄，把 `OPERATION` 換成相應的 ID。先驗證，看到 `verified` 後再提交。
 
 ```bash
-npx an-mod remove excalidraw-export-grid
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
 ```
 
-若改為復原最近一次堆疊變更，請使用 `npx an-mod rollback`。它會在新提交中還原上一個樹。緊接著移除後執行它，會把那個 mod 帶回來。
+如果另一個修補檔也出現衝突，請根據新的錯誤訊息重複上述操作。在執行其他堆疊指令或提交之前，請先完成修復，否則將無法儲存修復結果。
+
+## 復原一項變更 {#undo}
+
+要僅移除 Export grid 並檢視剩餘的模組，請執行以下兩條指令。
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+如果一個模組需要另一個模組，請先移除需要對方的模組。`npx an-mod@latest rollback --repo .` 會透過一次新提交復原**上一次操作的全部變更**。剛移除模組就執行這條指令，會把模組恢復回來。
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` 省略該 ID，為剩餘模組重新規劃。
+- `Candidate changed. Verify it again.` 最後一次編輯後，再執行一次 `--verify`，然後執行 `--commit`。
+- `Not installed: excalidraw-export-grid` 用 `status --repo .` 檢視資料夾和準確的模組 ID。

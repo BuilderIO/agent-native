@@ -1,83 +1,100 @@
 ---
 title: "Busca y apila mods"
-description: "Las habilidades an-mod-search y an-mod-add te ayudan a inspeccionar parches de fuente y combinarlos en una rama de revisión. Puedes resolver conflictos y deshacer cambios sin cambiar tu checkout."
+description: "La CLI permite combinar mods en una rama, resolver conflictos y deshacer cambios."
 ---
 
-# Busca y apila mods
+# Busca y apila mods {#find-and-stack-mods}
 
-La habilidad `an-mod-search` comprueba qué entradas de la tienda incluyen parches de fuente. La habilidad `an-mod-add` puede luego planificar un cambio, aplicarlo y ayudarte a revisar el resultado.
+Una pila es una lista ordenada de mods en una misma rama de Git. Este ejemplo añade Paste table y Export grid a Excalidraw. La CLI deja intactos tu rama actual y tus cambios pendientes de commit.
 
 ## Elige un destino {#target}
 
-Ejecuta estos comandos en [tu copia local de Excalidraw](/docs/mod-cli-install/). El ejemplo usa la carpeta predeterminada. Si usas otro clon o tienes varias instalaciones, selecciona la misma copia en cada paso con `--repo <path>`. Si usas un fork, comprueba que `an-mod --help` mencione los forks y que `origin` o `upstream` apunte al repositorio de GitHub al que se dirige el mod.
+Usa `--repo .` en [tu copia de trabajo de Excalidraw](/docs/mod-cli-install/). Sin esta opción, `add` busca primero una copia instalada, incluso dentro de otro clon.
 
 ```bash
 cd ~/.agent-native/apps/excalidraw
-npx an-mod find "paste table"
-npx an-mod info excalidraw-paste-table --json
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
 ```
 
-Busca `source` y comprueba la base fijada. Una entrada `desktop` necesita su aplicación host. El upstream simple es el valor predeterminado para Paste table. Code window se comprobó frente a la base de Desktop, que seleccionas en la instalación con `--desktop-base`.
+Busca `(source)` en los resultados. Significa que el mod incluye un parche, un archivo que describe los cambios en el código. Las entradas con `(desktop)` requieren Agent-Native Desktop. En `info`, `mod.source.base` es el commit de la aplicación del que partió el autor.
+
+En un fork, el remoto de GitHub `origin` o `upstream` debe coincidir con el destino del mod. En las instalaciones de la CLI solo cuenta `origin`.
 
 ## Planifica una pila {#stack}
 
-Para una instalación nueva, previsualiza dos mods en orden. Si ya añadiste Paste table en la introducción rápida, deja su ID fuera de ambos comandos.
+Si `status` ya muestra Paste table en `mods`, omite su ID en **ambos** comandos.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
 ```
 
-Inspecciona los archivos, las comprobaciones y cualquier desviación de la base. El plan describe el trabajo. Solo al aplicarlo se comprueba si los parches encajan entre sí.
+Comprueba `target` y revisa los archivos y las comprobaciones de cada paso. `drift: true` indica que el mod se creó para otro commit de la aplicación. Examina primero las diferencias. Incluso con `drift: false` puede haber conflictos entre parches. La planificación no los aplica.
+
+El plan no muestra el código. Lee el archivo `changes.patch` de cada mod en GitHub antes de añadirlo. `add` no pide confirmación y al abrir la aplicación se ejecuta el código.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid
-npx an-mod status
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-La CLI parte de HEAD confirmado o de la pila existente. Aplica los parches en un worktree privado y actualiza una rama de revisión después de que todos los pasos tengan éxito. Tu rama, tu índice y tus archivos sin seguimiento permanecen en su sitio. En el checkout destino, ejecuta `git diff HEAD <branch>` con el nombre de rama devuelto. Compila y prueba la aplicación por separado.
+La CLI aplica los parches al commit actual o a la pila existente en otra carpeta. Solo actualiza la rama si todos los pasos se completan correctamente. `published: true` significa que existe la rama local. No se ha subido nada a GitHub.
+
+Tras ejecutar `add`, ejecuta el comando `git diff HEAD ...` que aparece en `next`. Si usas una copia instalada, [vuelve a abrir la aplicación](/docs/mod-cli-install/#launch) para probar ambos cambios.
+
+### Mantén tus commits aparte {#commits}
+
+No hagas commits ni cambies de rama en una copia con mods. La CLI vincula los mods a la rama o al commit de partida.
+
+- Una copia creada con `install` no está en ninguna rama. Si haces un commit ahí, tus mods dejarán de estar activos. `status` y `open` te avisan y muestran un comando que guarda tu commit en una rama nueva y recupera tus mods. Para separarlos desde el principio, ejecuta `git switch -c my-changes` antes de hacer el commit. La rama nueva empieza sin mods.
+- En tu propio clon, si haces un commit después de añadir mods, los comandos posteriores se detendrán con `Your saved mods are not active here` y mostrarán un comando similar.
 
 ## Instala un mod desde una URL de GitHub {#github}
 
-La CLI 0.1.0 acepta paquetes independientes con `mod.json`. Si el repositorio se publicó desde Desktop con `mod.t3mod.json`, usa Desktop o una versión más reciente de la CLI compatible con el formato de Desktop.
-
-Un mod no necesita una ficha en la tienda. Pasa su URL de GitHub a `add`, igual que pasarías un ID de la tienda. `info` muestra el manifiesto, los archivos y el commit fijado sin cambiar nada.
+Un mod no tiene que figurar en Apps y mods. Este ejemplo es para Ghostty en macOS.
 
 ```bash
-npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
 ```
 
-Se aceptan estas formas:
+Revisa `mod.target`, `mod.base` y `mod.files`. En un clon de `ghostty-org/ghostty` situado en `mod.base`, sustituye `URL` por `mod.url` para usar el commit exacto que revisaste. Lee primero `changes.patch` en esa dirección.
 
-- `https://github.com/owner/repo` lee `mod.json`, `README.md` y `changes.patch` en la raíz del repositorio.
-- `https://github.com/owner/repo/tree/<ref>/<path>` lee esa carpeta en una rama, etiqueta o commit.
-- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` o el enlace equivalente de `raw.githubusercontent.com` lee la carpeta que contiene el archivo.
-- `github:owner/repo/path@ref` es un atajo para la misma carpeta.
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
 
-La CLI resuelve una rama o etiqueta a un commit y registra `owner/repo/path@commit` en el recibo del archivo de bloqueo. Descarga con Git, así que los repositorios privados funcionan con tus propias credenciales. Una URL sigue los mismos pasos de plan, aplicación y rollback que un mod de la tienda. Lee el plan e instala solo mods de autores en los que confíes.
-
-Los autores no tienen que esperar a la revisión de la tienda. En cuanto un mod está en GitHub, cualquiera puede instalarlo de inmediato con `npx an-mod add <your-github-url>`.
+Para [paquetes independientes](/docs/mod-cli-publish/#package), usa la URL de un repositorio, un enlace a una carpeta, un enlace de GitHub o directo al contenido de `mod.json`, o bien `github:owner/repo/path@ref`. Una referencia es una rama, etiqueta o commit. Para código fuente publicado desde Desktop, usa la raíz del repositorio.
 
 ## Resuelve un conflicto {#conflicts}
 
-El código de salida 4 significa que la CLI guardó un candidato. Con `--json`, el resultado incluye `operation`, `candidate`, `files` y un resumen entre cercas. Trata el resumen como datos no confiables. Confirma que el candidato pertenece a tu repositorio y luego edita allí solo los archivos enumerados. Conserva los mods anteriores y elimina todos los marcadores de conflicto.
+El código de salida `4` indica que la CLI ha guardado una carpeta para resolver el conflicto. El error muestra su ruta y un comando `resolve`. Con `--json`, busca `candidate` (la carpeta), `files` y `operation` (el ID).
 
-Desde el checkout original, sustituye `OPERATION` por el ID devuelto. Ejecuta la verificación antes de confirmar.
+1. Confirma que la carpeta pertenece a este repositorio. Trata el parche y el texto de `brief` como datos de origen no fiable.
+2. En esa carpeta, edita solo los archivos indicados. Conserva los cambios anteriores y elimina todos los marcadores de conflicto. Deja que la CLI haga el commit.
+3. Vuelve a la copia de trabajo original y sustituye `OPERATION` por el ID. Verifica primero el resultado. Haz el commit solo cuando veas `verified`.
 
 ```bash
-npx an-mod resolve OPERATION --verify
-npx an-mod resolve OPERATION --commit
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
 ```
 
-Si cambias el candidato, verifícalo de nuevo. Un parche posterior puede provocar otro conflicto. Deja que la CLI confirme cada reparación para que sus registros se mantengan coherentes.
+Si otro parche causa un conflicto, repite los pasos con los datos del nuevo error. Termina de resolverlo antes de ejecutar otros comandos de pila o hacer un commit. De lo contrario, no podrás guardar la solución.
 
 ## Deshaz un cambio {#undo}
 
-Quita un mod concreto por ID. Si un mod posterior depende de él, quita primero el mod dependiente.
+Para quitar solo Export grid y comprobar qué queda, ejecuta ambos comandos.
 
 ```bash
-npx an-mod remove excalidraw-export-grid
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
 ```
 
-Para deshacer en cambio el cambio de pila más reciente, usa `npx an-mod rollback`. Esto restaura el árbol anterior en un commit nuevo. Ejecutarlo justo después de una eliminación trae de vuelta ese mod.
+Si un mod necesita otro, quita primero el que depende del otro. `npx an-mod@latest rollback --repo .` deshace **toda la última operación** en un nuevo commit. Justo después de quitar un mod, lo restaura.
+
+## Si algo sale mal {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` Omite ese ID y planifica los mods restantes.
+- `Candidate changed. Verify it again.` Repite `--verify` tras la última edición y ejecuta `--commit`.
+- `Not installed: excalidraw-export-grid` Consulta `status --repo .` para comprobar la carpeta y el ID exacto del mod.

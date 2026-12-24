@@ -3,6 +3,25 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-21
+
+### Fixed
+
+- Members no longer see admin-only Approvals, Audit and Operations controls, and Metrics explains when workspace usage is admin-only.
+- Workspace members who are not the owner can create apps with + New app, and a Builder refusal now shows Builder's reason instead of saying the failure is temporary.
+
+## 2026-12-15
+
+### Fixed
+
+- Opening an app from the home Apps grid now shows the app instead of a blank new chat.
+
+## 2026-12-10
+
+### Fixed
+
+- Chat and Docs show distinct app icons in Dispatch's collapsed switcher
+
 ## 2026-12-03
 
 ### Added

@@ -1,14 +1,11 @@
 import galleries from "../../../scripts/store-evidence/editors/catalog/gallery-counts.json";
-import {
-  extensionMatches,
-  extensionResult,
-} from "./store-benchmark-compatibility";
+import { extensionMatches, extensionResult } from "./store-file-results";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {
   heading: "Extension availability", // i18n-ignore: English benchmark edition.
   scope:
-    "VS Code uses Microsoft’s Marketplace. The Store edition of VS Code (OSS) runs in a browser through code-server and uses Open VSX by default.",
+    "VS Code uses Microsoft’s Marketplace. The Agent-Native version of VS Code (OSS) uses code-server with Open VSX.",
   listings: "VS Code extension listings",
   method: "How we counted",
   sample:

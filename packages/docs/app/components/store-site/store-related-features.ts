@@ -6,28 +6,28 @@ export const relatedFeatures: Record<
   photoshop: {
     "open-psd": [
       "partial",
-      "Compositor’s PSD reader decoded 23 of the 26 files. It rejected all three 32-bit files.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L29-L49",
+      "Compositor 2.1.1 opened 23 of our 26 sample files and turned down the three 32-bit ones. It skipped some color adjustments and showed others differently.",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
     ],
     masks: [
       "verified",
       "Compositor imports layer masks and keeps their link settings.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
     ],
     curves: [
-      "verified",
-      "Compositor reads Curves adjustments as editable layers.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L526-L558",
+      "partial",
+      "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It leaves adjustment layers out of a PSD export.",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [
       "missing",
       "Compositor turns imported Smart Objects into pixels.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
     ],
     history: [
       "partial",
       "Compositor keeps undo history for the current session.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/Document/DocumentHistory.swift#L86-L94",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/DocumentHistory.swift#L86-L94",
     ],
     divider: [
       "mod",
@@ -37,17 +37,17 @@ export const relatedFeatures: Record<
     "psd-handoff": [
       "partial",
       "Compositor keeps masks but converts text to pixels on PSD export.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
     ],
     actions: [
       "missing",
-      "Compositor 1.9.5 can’t play Photoshop action sets (.atn).",
-      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/EditorSession.swift#L1187-L1273",
+      "Compositor 2.1.1 can’t play Photoshop action sets (.atn).",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
     plugins: [
       "missing",
-      "Compositor 1.9.5 can’t run Photoshop UXP panels.",
-      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/UI/FloatingPanel.swift#L51-L69",
+      "Compositor 2.1.1 can’t run Photoshop UXP panels.",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
   },
   figma: {
@@ -68,7 +68,7 @@ export const relatedFeatures: Record<
     ],
     libraries: [
       "partial",
-      "OpenPencil supports local libraries. The Store edition excludes hosted libraries, and we haven’t verified updates across local files.",
+      "OpenPencil supports local libraries. The Agent-Native version excludes hosted libraries, and we haven’t verified updates across local files.",
       "https://openpencil.dev/user-guide/component-libraries",
     ],
     prototypes: [
@@ -78,12 +78,12 @@ export const relatedFeatures: Record<
     ],
     collaboration: [
       "missing",
-      "Store OpenPencil can’t connect to a collaboration room.",
+      "The Agent-Native version of OpenPencil can’t connect to a collaboration room.",
       "https://openpencil.dev/overview/privacy",
     ],
     inspection: [
       "partial",
-      "In OpenPencil, inspect a selection and copy its code locally. The Store edition can’t create a hosted review link.",
+      "In OpenPencil, inspect a selection and copy its code locally. The Agent-Native version can’t create a hosted review link.",
       "https://openpencil.dev/user-guide/specs",
     ],
     pdf: [

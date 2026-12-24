@@ -441,6 +441,8 @@ export default {
       "यह डैशबोर्ड खाली है। AI सहायक को बताएं कि आप यहां कौन से चार्ट और डेटा देखना चाहते हैं — उदाहरण के लिए, “पिछले 90 दिनों में attribution source के अनुसार signups दिखाओ” — और वह आपके लिए यह डैशबोर्ड भर देगा।",
     editSqlQuery: "SQL क्वेरी संपादित करें",
     chartUnavailable: "चार्ट उपलब्ध नहीं",
+    invalidPanelSql:
+      "इस पैनल का SQL चुने गए डेटा स्रोत के लिए मान्य नहीं है। कॉलम के प्रकार और समर्थित फ़ंक्शन जाँचें।",
     failedToDecodePanel: "पैनल डिकोड नहीं हो सका",
     untitledAnalysis: "बिना शीर्षक वाला विश्लेषण",
     untitledDashboard: "बिना शीर्षक वाला डैशबोर्ड",
@@ -1442,6 +1444,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets में निर्यात किया जा रहा है...",
     googleSheetsExported: "Google Sheets में निर्यात किया गया",
     openGoogleSheet: "शीट खोलें",
+    googleSheetsConnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets कनेक्ट करें।",
+    googleSheetsReconnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets को फिर से कनेक्ट करें।",
     googleSheetsExportFailed:
       "Google Sheets में निर्यात नहीं किया जा सका: {{message}}",
     viewSql: "SQL देखें",

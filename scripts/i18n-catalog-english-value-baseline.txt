@@ -5,6 +5,7 @@ packages/docs/app/i18n/ar-SA|nav.gettingStartedActions|Add an Action
 packages/docs/app/i18n/ar-SA|nav.gettingStartedPages|Add a Page
 packages/docs/app/i18n/de-DE|nav.gettingStartedActions|Add an Action
 packages/docs/app/i18n/de-DE|nav.gettingStartedPages|Add a Page
+packages/docs/app/i18n/de-DE|store.storeName|Apps & Mods
 packages/docs/app/i18n/es-ES|nav.gettingStartedActions|Add an Action
 packages/docs/app/i18n/es-ES|nav.gettingStartedPages|Add a Page
 packages/docs/app/i18n/fr-FR|nav.gettingStartedActions|Add an Action

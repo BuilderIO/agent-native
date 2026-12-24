@@ -6,7 +6,7 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 
 # 数据程序
 
-**数据程序（data program）**是一个具名的、存储的、由 agent 编写的 JS 脚本，用于获取、连接、过滤或聚合数据——通过 `providerFetch` / `providerFetchAll` / `providerSearchAll` 访问 provider API，通过 `appAction` 访问 app 数据，或访问基于 Resources 的 workspace 文件——并且恰好调用一次 `emit(rows, schema)` 来提交结果。结果会缓存在 SQL 中，任何图表/表格组件都可以渲染它，按照你选择的策略刷新，而不是每次页面访问都重新获取。
+**数据程序（data program）** 是一个具名的、存储的、由 agent 编写的 JS 脚本，用于获取、连接、过滤或聚合数据——通过 `providerFetch` / `providerFetchAll` / `providerSearchAll` 访问 provider API，通过 `appAction` 访问 app 数据，或访问基于 Resources 的 workspace 文件——并且恰好调用一次 `emit(rows, schema)` 来提交结果。结果会缓存在 SQL 中，任何图表/表格组件都可以渲染它，按照你选择的策略刷新，而不是每次页面访问都重新获取。
 
 只要 [`run-code`](/docs/actions-agent-tools#production-code-execution) 可用，它就会自动可用——不需要按 app 挂载或配置任何东西。如果你的 app 已经启用了 run-code，那么 `save-data-program`、`preview-data-program`、`run-data-program`、`list-data-programs`、`get-data-program` 和 `delete-data-program` 就已经是已注册的 actions。
 
@@ -77,7 +77,6 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 标准汇总已有一流 action（预置的 `hubspot-deals` 过滤器、内置指标）                                         | 使用现有 action——不要把它包装成程序                                      |
 | 你以后再也不会看的一次性聊天问题                                                                           | 直接用普通 `run-code` 或 `provider-api-request` 回答，不要持久化任何东西 |
-| 扩展需要一个带有自己 UI 的小型、按用户交互的组件                                                           | [扩展（Extensions）](/docs/extensions)——数据程序没有自己的 UI            |
 | 群组需要任意属性过滤、对自定义值的 IN 搜索，或跨两个 provider 的连接，**并且**有人会想用最新数据再次查看它 | 数据程序                                                                 |
 | dashboard 面板需要展示这个连接/聚合结果，并按缓存策略刷新                                                  | 绑定到 `"program"` 面板的数据程序                                        |
 
@@ -245,12 +244,12 @@ await appAction("save-data-program", {
 
 </Callout>
 
-- **仅限服务器端。** 数据程序的代码只在服务器上的 `executeSandboxCode` 内部执行。无论是存储的源代码，还是它所触及的任何凭据，都不会发送到浏览器或模型——只有提交的行/schema 以及精简的运行元数据（行数、列、示例行）会被发送。
+- **仅在服务器端运行**。数据程序的代码只在服务器的 `executeSandboxCode` 内执行。浏览器和模型都不会收到程序使用的凭据。它们会收到输出行、架构和简要运行元数据（行数、列、示例行）。`get-data-program` 还会向有访问权限的人返回程序源代码。
 - **凭据始终是调用查看者的，绝不是程序原作者的。** 参见上文的[刷新、TTL 与缓存语义](#per-viewer-cache)，了解这为何也决定了缓存键。[与组织共享](#org-shared-runs)的运行也不例外：它只读取了组织凭据，并且只提供给自己的运行会读取相同凭据的查看者。
-- **`allowPublic: false` 是硬性不变量，而不是默认值。** 数据程序以与[扩展](/docs/extensions#security)相同的方式注册到共享注册表中，且禁用公开共享。公开的程序会让任何已认证用户以自己的令牌运行任意存储的代码——共享一个程序仅限于你的组织范围内，且始终只意味着"团队成员可以查看其缓存结果并触发重新运行"，绝不意味着"公众互联网可以执行它"。
-- **变更和执行类的 actions 无法从沙箱化的扩展/iframe 桥接中作为工具调用。** `save-data-program`、`preview-data-program`、`run-data-program` 和 `delete-data-program` 都是 `toolCallable: false`——只有 agent 或服务器端的读取路径可以调用它们，绝不能由打开者会话下的扩展 iframe 调用。`list-data-programs` 和 `get-data-program` 是只读的，并通过与其他任何 ownable 资源相同的共享辅助函数进行访问范围限定。
+- **`allowPublic: false` 是不可更改的约束**。数据程序在[共享注册表](/docs/sharing#hardening-flags)中注册时禁用公开共享。否则，任何已认证用户都能用自己的令牌运行任意已保存的代码。共享仅限组织内部。查看者可以阅读并重新运行程序，编辑者还可以修改程序。
+- **沙盒中生成的 UI 无法将修改或执行操作作为工具调用**。`save-data-program`、`preview-data-program`、`run-data-program` 和 `delete-data-program` 都是 `toolCallable: false`，只有代理或服务器端读取路径可以调用，打开者会话中生成的 UI 无权调用。`list-data-programs` 和 `get-data-program` 是只读的，并通过与其他任何 ownable 资源相同的共享辅助函数进行访问范围限定。
 - **程序的范围限定在创建它的那个 app 内。** 向查找传入 `appId`，意味着在共享数据库部署中，某个 app 创建的程序无法从另一个 app 的 agent 聊天中运行，即使调用者在行级别（所有者/组织/共享）原本对其拥有访问权限。
-- **只绑定或查看你信任的程序。** 由于执行始终使用查看者自己的凭据，查看一个共享程序的结果，就完全等同于打开别人的扩展——要信任的是代码本身，而不仅仅是访问授权。
+- **只绑定或查看可信的程序**。程序始终使用查看者的凭据运行，因此查看共享结果就像运行别人编写的代码。除了访问权限，还要确认代码本身可信。
 
 ## Risk Meeting 实战示例 {#risk-meeting-example}
 
@@ -354,7 +353,6 @@ emit(rows, [
 
 ## 相关文档 {#related}
 
-- [扩展（Extensions）](/docs/extensions) ——数据程序与之共享安全姿态和共享模型的沙箱化 mini-app 基础组件，但拥有自己的 UI。
 - [`run-code`](/docs/actions-agent-tools#production-code-execution) ——数据程序所构建于其上的 `run-code` 约定和沙箱全局对象（`providerFetch`、`appAction` 等）。
 - [共享与隐私](/docs/sharing) ——数据程序所使用的、仅限组织内部、绝不公开的共享模型。
 - [安全](/docs/security) ——框架的凭据处理与访问范围限定不变量。

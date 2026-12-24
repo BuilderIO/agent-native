@@ -68,6 +68,8 @@ describe("/api/agent-transcript route", () => {
       access: {
         recording: {
           id: "rec-1",
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           title: "Demo",
           durationMs: 3000,
           status: "ready",
@@ -84,6 +86,33 @@ describe("/api/agent-transcript route", () => {
       },
       agentSegments: segments,
     });
+  });
+
+  it("holds the original transcript before loading any words", async () => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    try {
+      mockLoadPublicAgentAccess.mockResolvedValue({
+        ok: true,
+        access: {
+          viewerIsOwner: false,
+          recording: {
+            id: "rec-1",
+            ownerEmail: "owner@example.com",
+            editsJson: JSON.stringify({
+              trims: [{ startMs: 1, endMs: 2, excluded: true }],
+            }),
+          },
+        },
+      });
+      await handler({} as never);
+      expect(mockSetResponseStatus).toHaveBeenCalledWith(
+        expect.anything(),
+        409,
+      );
+      expect(mockLoadAgentTranscript).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("keeps the complete legacy response when no paging parameters are supplied", async () => {

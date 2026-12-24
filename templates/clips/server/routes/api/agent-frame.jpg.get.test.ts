@@ -1,4 +1,26 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../lib/viewer-copy.js", () => ({ resolveViewerCopy: viewerCopy }));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetQuery = vi.hoisted(() => vi.fn());
 const mockSetResponseHeader = vi.hoisted(() => vi.fn());
@@ -91,6 +113,7 @@ function makeAccess(overrides: Record<string, unknown> = {}) {
   return {
     recording: {
       id: "rec-1",
+      editsJson: "{}",
       visibility: "public",
       password: null,
       updatedAt: "2026-01-01T00:00:00.000Z",
@@ -163,6 +186,76 @@ describe("agent-frame.jpg route", () => {
     );
   });
 
+  it("takes the requested frame from the prepared copy", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({
+        recording: { editsJson: cutEdits, status: "ready" },
+      }),
+    });
+    await handler(
+      makeEvent({ id: "rec-1", atMs: "1500" }) as unknown as Parameters<
+        typeof handler
+      >[0],
+    );
+    expect(mockLoadRecordingMediaFile).toHaveBeenCalledWith(
+      expect.objectContaining({ videoUrl: prepared.video, editsJson: "{}" }),
+    );
+  });
+
+  it("reports a failed media cleanup without exposing its path", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockCleanupMediaFile.mockRejectedValueOnce(
+        Object.assign(new Error("too large /private/temp/path"), {
+          code: "EACCES",
+        }),
+      );
+      const event = makeEvent({ id: "cleanup-failure", atMs: "1000" });
+      const result = await handler(
+        event as unknown as Parameters<typeof handler>[0],
+      );
+      expect(event.status).toBe(502);
+      expect(result).toMatchObject({
+        failureKind: "processing",
+        error: "Recording media cleanup failed.",
+      });
+      expect(JSON.stringify(result)).not.toContain("/private/temp/path");
+      expect(log.mock.calls).toEqual([
+        ["[agent-frame] Media cleanup failed.", "EACCES"],
+      ]);
+      expect(mockCleanupMediaFile).toHaveBeenCalledOnce();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it.each([
+    ["NO_VIDEO_TRACK", 422],
+    ["FFMPEG_UNAVAILABLE", 503],
+  ])("preserves %s when cleanup also fails", async (code, status) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockExtractJpegFrameFromFile.mockRejectedValueOnce(
+        new MockVideoFrameExtractionError("frame extraction failed", code),
+      );
+      mockCleanupMediaFile.mockRejectedValueOnce(
+        new Error("media cleanup failed"),
+      );
+      const event = makeEvent({ id: `combined-${code}`, atMs: "1000" });
+      const result = await handler(
+        event as unknown as Parameters<typeof handler>[0],
+      );
+      expect(event.status).toBe(status);
+      expect(result).toMatchObject({ error: "frame extraction failed" });
+      expect(mockCleanupMediaFile).toHaveBeenCalledOnce();
+      expect(log).toHaveBeenCalledOnce();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("returns the verified requested frame when optional fill exhausts the broker", async () => {
     const assertHealthy = vi
       .fn()
@@ -207,6 +300,7 @@ describe("agent-frame.jpg route", () => {
     mockLoadPublicAgentAccess.mockResolvedValue({
       ok: true,
       access: makeAccess({
+        viewerIsOwner: true,
         recording: {
           id: "trimmed",
           editsJson: JSON.stringify({
@@ -232,6 +326,7 @@ describe("agent-frame.jpg route", () => {
     mockLoadPublicAgentAccess.mockResolvedValue({
       ok: true,
       access: makeAccess({
+        viewerIsOwner: true,
         recording: {
           id: "trimmed-end",
           editsJson: JSON.stringify({
@@ -535,6 +630,26 @@ describe("agent-frame.jpg route", () => {
     await handler(makeEvent({ id: "claimless", atMs: "1000" }) as never);
 
     expect(mockClaimRelease).not.toHaveBeenCalled();
+  });
+
+  it("rechecks availability before using a previously cached frame", async () => {
+    const id = "warmed-clip";
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ recording: { id } }),
+    });
+    const first = await handler(makeEvent({ id, atMs: "1000" }) as never);
+    expect(Buffer.from(first as Buffer)).toEqual(Buffer.from([1, 2, 3]));
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ recording: { id, editsJson: cutEdits } }),
+    });
+    const second = makeEvent({ id, atMs: "1000" });
+    const result = await handler(second as never);
+    expect(second.status).toBe(409);
+    expect(result).toMatchObject({ failureKind: "processing" });
+    expect(mockExtractJpegFrameFromFile).toHaveBeenCalledTimes(1);
   });
 
   it("caches anonymous public frames without shared caching", async () => {

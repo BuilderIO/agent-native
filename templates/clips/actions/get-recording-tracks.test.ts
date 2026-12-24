@@ -66,7 +66,7 @@ const recording = {
   status: "ready",
   failureCode: null,
   trashedAt: null,
-  editsJson: null,
+  editsJson: "{}",
   mediaFormat: "rich",
   richManifestUrl: "https://storage.example.com/clips/rec-1/manifest.json",
   richBytes: 1_250,

@@ -22,7 +22,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I see a photo in DesignCraft if its link is missing?",
-      "**The photo may be a preview.** The Store edition won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
+      "**The photo may be a preview.** The Agent-Native version won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
       "How DesignCraft loads linked files",
       "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
     ],
@@ -48,7 +48,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**Yes. The Store edition runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
+      "**Yes. The Agent-Native version runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -80,8 +80,8 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I get a photo under 200 KB without cropping it?",
-      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. An early download gave us the previous file. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
-      "See the photo before and after compression",
+      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
+      "How to set a file size limit",
       "/apps/mods/squoosh-limit-size/",
     ],
     [
@@ -118,7 +118,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I select a DWG file but not open it?",
-      "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
+      "**The Agent-Native version can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
       "DWG support in the web build",
       "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
     ],
@@ -194,12 +194,12 @@ export const artsQuestions: Record<string, Question[]> = {
   "substance-3d-painter": [
     [
       "Why can’t I change a MaterialCraft slider in TextureCraft?",
-      "**Edit the original graph in MaterialCraft.** The Store edition of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
+      "**Edit the original graph in MaterialCraft.** The Agent-Native version of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
       "How TextureCraft handles linked controls",
       "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
     ],
     [
-      "Can I keep editing a Substance Painter project in TextureCraft?",
+      "Can I keep editing a Substance 3D Painter project in TextureCraft?",
       "**Keep the .spp project for layer edits.** Export the texture set from Painter and bring the mesh and maps into TextureCraft. The original Painter layer stack won’t transfer this way.",
       "TextureCraft’s supported files",
       "https://github.com/storytold/texturecraft#readme",
@@ -244,7 +244,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can a painter adjust the wear after I send the material?",
-      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Store edition, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but Store TextureCraft can’t apply that file to the mesh.",
+      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Agent-Native version, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but the Agent-Native version of TextureCraft can’t apply that file to the mesh.",
       "Why Send to TextureCraft needs a shared folder",
       "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/engine/src/material_cmds.rs#L91-L115",
     ],
@@ -256,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**None of our three browser attempts produced a download.** The command-line tool exported a 16-bit PNG height map from a different template. Try exporting all the maps your project needs before committing to delivery.",
+      "**We saw no download during three browser attempts.** In a separate Mac test, the Atomic graph exported one 16-bit height PNG. Brightness Value was a number in that graph and produced no second image. We haven’t verified a full set of maps.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -288,7 +288,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I close my laptop while T3 Code works?",
-      "**The host needs to stay awake.** The Store runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
+      "**The host needs to stay awake.** Agent-Native runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
       "T3 Code remote access",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
     ],
@@ -435,10 +435,10 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   arc: [
     [
-      "Can I still sign in to Arc or move to Dia?",
-      "**Arc closes on December 22, 2026.** The Browser Company stopped accepting new accounts. If Arc still opens, export your data or import your setup into Dia before the shutdown. To move to Zen instead, keep the original Arc profile on your computer.",
-      "Arc shutdown dates and migration options",
-      "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+      "Can I still use Arc or move to Dia?",
+      "**No, Arc for Mac and Windows stopped working on December 22, 2026.** You can no longer sign in, and it gets no more updates. You can still import your setup into Dia while Arc is installed on your computer. To move to Zen instead, keep Arc and its original profile until the import is done.",
+      "Arc’s shutdown notice",
+      "https://arc.net/",
     ],
     [
       "Can I import Arc Data Export.md directly into Zen?",
@@ -454,8 +454,8 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Does an Arc Markdown export include my Easels?",
-      "**Export your Easels separately.** On a Mac, download the Easels you created as a ZIP, unzip it and open index.html. If someone else owns a shared Easel, ask them for a copy.",
-      "Arc’s instructions for saving Easels",
+      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so we can’t say whether Easels still export. If someone else owns a shared Easel, ask them for a copy.",
+      "Arc’s instructions for saving Easels, written before the shutdown",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
     [
@@ -465,10 +465,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://docs.zen-browser.app/user-manual/glance",
     ],
     [
-      "How do I save links from just one Arc folder?",
-      "**Right-click the folder and choose Copy All Links.** On a Mac, hold Option while the menu is open to copy Markdown links with their titles.",
-      "Arc’s folder export options",
-      "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+      "Can I still get my tabs out of Arc?",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "Exporting tabs after the shutdown",
+      "https://arc.net/",
     ],
     [
       "Can I stay signed in to two accounts on the same site in Zen?",

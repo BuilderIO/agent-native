@@ -60,9 +60,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an MP4 for review?",
-      "**Send a short sample first.** Include a caption and a moving shot, then ask the reviewer to play the file on the device they’ll use. Both builds we tried could also export MOV.",
-      "FilmCraft’s H.264 build settings",
-      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "FilmCraft caption and export checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
@@ -74,7 +74,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Which Apple Notes export should I use for notes I want to edit in Memos?",
-      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately. The Memos importer expects a Memos ZIP and won’t open an Apple Notes export directly.",
+      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Draw in OneNote if you need editable strokes tomorrow.** In NoteCraft, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Agent-Native version. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
       "How NoteCraft prepares the PDF download",
       "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
     ],
@@ -286,7 +286,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will my Amplitude events appear when I open PostHog?",
-      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
+      "**Opening PostHog won’t bring over your Amplitude history.** The Agent-Native version reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
       "PostHog account and project requirements",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -294,7 +294,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "dbdiagram-io": [
     [
       "Should I save DBML, SQL or an image before switching?",
-      "**Keep the DBML and export SQL for your database.** The Store keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
+      "**Keep the DBML and export SQL for your database.** The Agent-Native version keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
       "dbdiagram.io editing and export options",
       "https://docs.dbdiagram.io/basic-editing-experience/",
     ],
@@ -394,8 +394,8 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I use my usual third-party effects in Audacity?",
-      "**The Store edition disables external plug-ins.** If your vocal sound depends on a particular effect, export a processed track from Audition and keep a dry copy for later edits.",
-      "Audacity’s Store edition",
+      "**The Agent-Native version disables external plug-ins.** If your vocal sound depends on a particular effect, export a processed track from Audition and keep a dry copy for later edits.",
+      "Audacity’s Agent-Native version",
       "https://www.agent-native.com/apps/store/audacity/",
     ],
     [
@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. HyperFrames Studio needs FFmpeg to export, so check that you can render a short clip before promising an MP4.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download Chrome Headless Shell, so neither export produced a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
@@ -502,7 +502,7 @@ export const docsQuestions: Record<string, Question[]> = {
   excel: [
     [
       "Why did my monthly report button stop working after I saved a copy?",
-      "**Return to the original XLSM workbook in Excel.** GridCraft’s Save As command in the Store downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
+      "**Return to the original XLSM workbook in Excel.** Save As in the Agent-Native version of GridCraft downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
       "How GridCraft writes macro-enabled workbooks",
       "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/write.rs#L413-L417",
     ],

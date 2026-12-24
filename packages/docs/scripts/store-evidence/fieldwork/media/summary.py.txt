@@ -1,9 +1,26 @@
 import json,statistics
+
 runs={}
-for app,version,fields in [('daw','openDAW 0.5.2',['drop_to_track','mix_to_save']),('stock','FilmCraft 0.21.1 stock',['import','open','caption','mov']),('single','FilmCraft 0.21.1 local debug patch',['import','open','caption','mp4','mov']),('effectcraft-web-0.26.0','EffectCraft 0.26.0',['stage','import','title','png']),('soundcraft-web-0.21.0','SoundCraft 0.21.0',['bounce']),('hyper','HyperFrames CLI 0.10.42',['render']),('score','MuseScore Studio 4.7.8',['xml_ms','png_ms'])]:
+for app,version in [
+ ('stock','FilmCraft 0.21.1 stock'),
+ ('single','FilmCraft 0.21.1 local debug patch'),
+ ('effectcraft-web-0.26.0','EffectCraft 0.26.0'),
+ ('soundcraft-web-0.21.0','SoundCraft 0.21.0'),
+ ('hyper','HyperFrames CLI 0.10.42'),
+ ('score','MuseScore Studio 4.7.8'),
+]:
  files=[f'{app}-{i}.json' for i in range(1,4)]
  raw=[json.load(open(f)) for f in files]
- samples=[{'render':r['ms']} if app=='hyper' else r.get('ms',r) for r in raw]
- runs[version]={'raw':files,'median_ms':{k:round(statistics.median(s[k] for s in samples),2) for k in fields}}
-s={'system':'Apple M2 Pro, 16 GB, macOS 26.5.2 arm64','tools':'Chromium headless 156.0.8078.4, Playwright Core 1.66.1, Node 26.15.1, FFmpeg 8.0.1','n':3,'runs':runs,'validation':'validation.json','findings':['openDAW bounced stereo float WAV with the source aligned at 2 seconds and trailing silence.','FilmCraft stock H.264 failed 3/3 before job creation. Local debug patch H.264 passed 3/3. Both MOV exports passed 3/3.','EffectCraft exported a single titled PNG per run. HyperFrames rendered a four-second titled MP4.','SoundCraft moved 384000 mono samples by 96256 samples and bounced stereo WAV.','MuseScore transposed all 32 pitches by two semitones and engraved a PNG.'],'comparative_claims_supported':False,'blockers':{'unavailable_on_M2':['CapCut','Final Cut Pro','Premiere Pro','After Effects','Ableton Live','Audition','Sibelius'],'Audacity 4.0.2':'Verified arm64 DMG. Isolated WAV launch stopped at audio plug-in validation. Skip did not dismiss the dialog. No import or render confirmed.','Helio 3.18':'Verified DMG. Isolated MIDI launch opened the starter arrangement. MIDI import and render unverified.'},'limitations':'Different workloads and timing boundaries. Shared host load, cached dependencies, short synthetic media. See README.md.'}
+ runs[version]={'raw':files}
+ if app=='hyper':
+  samples=[{'render':r['ms']} for r in raw]
+  fields=['render']
+ elif app=='score':
+  samples=raw
+  fields=['xml_ms','png_ms']
+ else:
+  continue
+ runs[version]['median_ms']={k:round(statistics.median(s[k] for s in samples),2) for k in fields}
+
+s={'system':'Apple M2 Pro, 16 GB, macOS 26.5.2 arm64','tools':'Chromium headless 156.0.8078.4, Playwright Core 1.66.1, Node 26.15.1, FFmpeg 8.0.1','n':3,'runs':runs,'validation':'validation.json','findings':['FilmCraft stock H.264 failed 3/3 before job creation. Local debug patch H.264 passed 3/3. Both MOV exports passed 3/3.','EffectCraft exported a single titled PNG per run. HyperFrames rendered a four-second titled MP4.','SoundCraft moved 384000 mono samples by 96256 samples and bounced stereo WAV.','MuseScore transposed all 32 pitches by two semitones and engraved a PNG.'],'comparative_claims_supported':False,'blockers':{'unavailable_on_M2':['CapCut','Final Cut Pro','Premiere Pro','After Effects','Ableton Live','Audition','Sibelius'],'Audacity 4.0.2':'Verified arm64 DMG. Isolated WAV launch stopped at audio plug-in validation. Skip did not dismiss the dialog. No import or render confirmed.','Helio 3.18':'Verified DMG. Isolated MIDI launch opened the starter arrangement. MIDI import and render unverified.'},'limitations':'FilmCraft, EffectCraft and SoundCraft web trials document outcomes only. Workloads and timing boundaries differ. Shared host load, cached dependencies, short synthetic media. See README.md.'}
 json.dump(s,open('summary.json','w'),indent=2)

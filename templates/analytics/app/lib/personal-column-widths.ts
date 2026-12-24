@@ -1,3 +1,4 @@
+import { readPanelColumns } from "@agent-native/toolkit/dashboard/panel-columns";
 import type { TableColumnConfig } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -114,11 +115,15 @@ function writeStoredWidths(key: string, widths: PersonalColumnWidths): void {
 export function usePersonalColumnWidths(
   dashboardId: string | undefined,
   panelId: string,
-  columns: TableColumnConfig[] | undefined,
+  configuredColumns: TableColumnConfig[] | undefined,
 ): {
   widths: Record<string, number>;
   setWidth: (columnKey: string, width: number | null) => void;
 } {
+  const columns = useMemo(
+    () => readPanelColumns(configuredColumns),
+    [configuredColumns],
+  );
   const key = dashboardId
     ? personalColumnWidthsKey(dashboardId, panelId)
     : null;

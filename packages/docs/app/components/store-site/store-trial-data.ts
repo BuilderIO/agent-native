@@ -1,3 +1,4 @@
+import { guideData } from "./guides/comparisons";
 export const drawings = [
   "bug-triage.excalidraw",
   "bug-triage.tldr",
@@ -95,19 +96,6 @@ const trials = [
     samples: [["Download the recipe card (PNG)", "citrus-card.png"]],
   },
   {
-    slug: "superhuman",
-    heading: "Why do four tabs show only three conversations?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/inbox-tabs.svg",
-    width: 560,
-    height: 300,
-    alt: "The invoice appears in Clients and Billing. The proof request appears in Important and the newsletter in Other.",
-    instructions:
-      "In the worksheet, Clients is a pinned label and Billing is a saved search for subject:invoice. Find the conversation that matches both. Count it once in All.",
-    check:
-      "If you archive the invoice conversation, Clients and Billing both empty. The proof request and newsletter stay in All.",
-    samples: [["Download the tab worksheet (CSV)", "inbox-tabs.csv"]],
-  },
-  {
     ...captions,
     slug: "loom",
     heading: "Do both captions still line up?", // i18n-ignore: English editorial exercise
@@ -117,19 +105,6 @@ const trials = [
       "Open the practice clip in Clips. In the Transcript panel, choose Add transcript file and select the SRT. Check that “Choose mint” disappears at 1.75 seconds and “Follow the square” starts at 2.5 seconds.",
     check:
       "In a copy of the SRT, change the first end time to 00:00:03,000. Try it on the practice clip. The first caption now ends at 2.5 seconds, just as the second begins.",
-  },
-  {
-    slug: "google-calendar",
-    heading: "Which meeting time still works?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/meeting-times.svg",
-    width: 560,
-    height: 326,
-    alt: "A meeting blocks 9:30 am in Los Angeles. Buffers rule out 9 and 10 am. Only 10:30 am, or 5:30 pm in London, remains.",
-    instructions:
-      "Find a half hour on March 15, 2027. One host works from 9 am to noon in Los Angeles and the other from 4 to 6 pm in London. Start on the hour or half hour.",
-    check:
-      "Block 4:30 to 5 pm in London and allow ten minutes on either side. Of the four original starts, only 10:30 am in Los Angeles (5:30 pm in London) still works.",
-    samples: [["Download the meeting times (CSV)", "meeting-times.csv"]],
   },
   {
     slug: "pitch",
@@ -245,13 +220,7 @@ const trials = [
   {
     slug: "illustrator",
     heading: "Will the next designer be able to edit the logo?", // i18n-ignore: English editorial exercise
-    samples: [
-      ["Download the sailboat (SVG, under 1 KB)", "regatta.svg"],
-      [
-        "Download the 12-shape drawing and both exports (ZIP)",
-        "svg-comparison.zip",
-      ],
-    ],
+    samples: [["Download the sailboat (SVG, under 1 KB)", "regatta.svg"]],
     image: "/store-preview/samples/regatta.svg",
     width: 560,
     height: 420,
@@ -259,7 +228,7 @@ const trials = [
     instructions:
       "In the sailboat SVG, the sails form a group, the hull is separate and the club name is editable text. That makes it easy to move the sails together or rename the club.",
     check:
-      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices. In the ZIP, select a blue rectangle in each file and see whether you can still change its corner radius.",
+      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices.",
   },
   {
     slug: "substance-3d-painter",
@@ -269,7 +238,7 @@ const trials = [
     height: 350,
     alt: "Distinct colors in our exported maps. Base color had 44, roughness 52, normal two and metallic and height one each. Only height was 16-bit.",
     instructions:
-      "Import the square tile into TextureCraft, paint a stripe and export the texture maps. Open the base color and height images side by side.",
+      "In TextureCraft for Mac, choose File → New Project and select the tile as the 3D mesh. Paint a stripe and export the texture maps. Open the base color and height images side by side.",
     check:
       "If you want a raised stripe, look for it in the height map. Our 16-bit height image held only one value, so it couldn’t give the stripe any relief.",
     samples: [["Download the UV tile (OBJ)", "tile.obj"]],
@@ -311,25 +280,6 @@ const trials = [
     ] as const,
   },
   {
-    slug: "lightroom",
-    heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/lightcraft-compare.png",
-    width: 1440,
-    height: 960,
-    alt: "LightCraft shows the upright bootprint on the left and the angled shot on the right. The angled shot has five stars and a pick flag.",
-    instructions:
-      "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
-    check:
-      "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
-    // i18n-ignore: English editorial exercise
-    caption: // i18n-ignore: English editorial edition only.
-      "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
-    samples: [
-      ["Upright shot (JPEG)", "AS11-40-5877.jpg"],
-      ["Angled shot (JPEG)", "AS11-40-5878.jpg"],
-    ] as const,
-  },
-  {
     slug: "word",
     heading: "Can the reviewer undo a change to the order?", // i18n-ignore: English editorial exercise
     image: "/store-preview/samples/review.webp",
@@ -344,6 +294,7 @@ const trials = [
   },
 ] as const;
 export function comparisonTrial(slug: string) {
+  if (guideData(slug)) return;
   const trial = trials.find((trial) => trial.slug === slug);
   return trial ? { caption: undefined, ...trial } : undefined;
 }

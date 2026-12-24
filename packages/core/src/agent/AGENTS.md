@@ -25,9 +25,8 @@ no history in the body.
 
 1. **Entry** (`server/agent-chat-plugin.ts`, `invokeAgentChatHandler`):
    session, then org scope from `org_members` and `active-org-id`.
-2. **Seam** (`chat-run-handler.ts`): with `agent.runPipeline: "resolved"`,
-   `resolveRunContext` loads the turn's settings in one statement and opens
-   the turn-start reads below.
+2. **Seam** (`chat-run-handler.ts`): `resolveRunContext` loads the turn's
+   settings in one statement and opens the turn-start reads below.
 3. **Handler setup** (`production-agent.ts`, `handleAgentChatEvent`):
    - AI-setup readiness: `oauth_tokens`, `app_secrets`;
    - plugin `prepareRequest`: parent-completion injections, thread access;
@@ -66,7 +65,7 @@ no history in the body.
 
 ## Turn-start reads
 
-In a resolved turn, these callers share one read through `run-context.ts`:
+In a turn through the endpoint, these callers share one read through `run-context.ts`:
 - the thread row (`readThreadAtTurnStart`): the plugin's access check and
   history recovery;
 - editor access (`resolveEditableThreadAtTurnStart`): the history branch,
@@ -93,8 +92,7 @@ in profiling their statements overlapped the next turn.
 
 ## Request types the handler branches on
 
-Each type needs the parity spec to cover it before the resolved pipeline
-serves it:
+The parity spec covers a simple first turn and follow-up, not these:
 - durable background dispatch and worker;
 - queued submissions (busy admission, receipt replay, promotion);
 - continuations;

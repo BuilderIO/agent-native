@@ -31,7 +31,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send a review copy",
-        "Try MP4 first. MOV worked in both builds we tested.",
+        "Choose H.264 for MP4, then burn in the captions if they should always appear.",
         "Choose MPEG-4 if the reviewer needs an MP4.",
       ],
       [
@@ -161,7 +161,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Review a schema change",
-        "Send an export for review. The Store edition has no live coediting.",
+        "Send an export for review. The Agent-Native version has no live coediting.",
         "Edit DBML together if the host has a paid plan.",
       ],
       [
@@ -298,7 +298,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Keep a VBA report",
-        "GridCraft opens XLSM files but can’t run VBA. The Store downloads an XLSX copy without the macros.",
+        "GridCraft opens XLSM files but can’t run VBA. Save As in the Agent-Native version downloads an XLSX copy without the macros.",
         "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],

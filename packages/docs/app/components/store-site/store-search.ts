@@ -1,8 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { alternativesForApp } from "./store-alternatives-data";
-import { apps } from "./store-content";
+import { alternativeNames } from "./store-alternatives-data";
 import { modDetail } from "./store-mod-details";
+import { hostApp } from "./store-mod-hosts";
 import { modName, modSummary, useModCopy } from "./store-mods-copy";
 import type { Mod } from "./store-mods-data";
 
@@ -38,13 +38,13 @@ export function useModSearch(term: string) {
     const detail = modDetail(mod);
     return matchesSearch(term, [
       mod.id,
-      ...(apps.find((app) => app.id === mod.app)?.aliases ?? []),
+      ...(hostApp(mod.app)?.aliases ?? []),
       mod.app === "t3" ? "T3 Code" : copy.appName(mod.app),
       copy.name(mod.id),
       copy.summary(mod.id),
       modName(mod.id),
       modSummary(mod.id),
-      ...alternativesForApp(mod.app).map(({ name }) => name),
+      ...alternativeNames(mod.app),
       detail && "id" in detail
         ? t(`store.modGuides.${detail.id}.task`, { defaultValue: detail.task })
         : "",

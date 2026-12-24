@@ -5,28 +5,46 @@ import {
   storeSocialImageMeta,
   withDefaultSocialImage,
 } from "../../seo";
+import { reviewFor } from "./guides";
+import { alternativesPath } from "./store-alternatives-data";
 
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
   path: "/oss-benchmarks/",
-  title: "Open Source App Benchmarks", // i18n-ignore: English research pages only.
+  title: "Open source app benchmarks", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "Compare open-source alternatives on features, compatibility, performance, development and user sentiment. Open any ranking to see the measurements.",
+    "See how open source apps rank on features, compatibility and development. Some also have paid or closed parts. Open any app to see its checks.",
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
-  title: "How we benchmark open-source apps", // i18n-ignore: English research pages only.
+  title: "How we benchmark apps with open source code", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
+    "See how we choose tasks, check exported files, time apps and grade each alternative. Follow the results back to the test files and code.",
 };
-export { codingStudy } from "../../../lib/benchmark-redirects";
 
-export function benchmarkMeta(page: typeof benchmarkIndex): MetaFunction {
+/** What readers should know about our ties to an app we rank. */
+export const connections: Partial<Record<string, string>> = {
+  t3: "Agent-Native Desktop, which we make, is built on T3 Code.",
+};
+
+/** The page an app’s grades in the ranking come from. */
+export function benchmarkHref(
+  { slug, id }: { slug: string; id: string },
+  guidePath: (path: string) => string = (path) => path,
+) {
+  const review = reviewFor(id);
+  return review?.original === slug
+    ? review.path
+    : guidePath(alternativesPath + slug + "/") + "#score-" + id;
+}
+
+export function benchmarkMeta(
+  page: typeof benchmarkIndex,
+): MetaFunction<() => { card: string | undefined } | false | null> {
   return ({ loaderData }) => {
     if (!loaderData) return [{ name: "robots", content: "noindex" }];
-    const segment = page.path.slice(benchmarkIndex.path.length, -1) || "index";
     return withDefaultSocialImage([
-      ...storeSocialImageMeta("benchmarks/" + segment, page.title),
+      ...storeSocialImageMeta(loaderData.card, page.title),
       { property: "og:title", content: page.title },
       { name: "twitter:title", content: page.title },
       { name: "twitter:description", content: page.description },

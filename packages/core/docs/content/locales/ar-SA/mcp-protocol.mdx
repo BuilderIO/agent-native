@@ -23,7 +23,7 @@ MCP هو البروتوكول القياسي لتوصيل أدوات الذكا�
 المفاهيم الأساسية:
 
 - **يتم التثبيت تلقائيًا** — يحصل كل تطبيق على `/mcp` مجانًا، دون الحاجة إلى أي إعداد
-- **HTTP** قابل للبث\*\* — يستخدم نقل MCP الحديث عبر HTTP القياسي (POST + SSE)
+- **HTTP قابل للبث** — يستخدم نقل MCP الحديث عبر HTTP القياسي (POST + SSE)
 - **نفس actions** — نفس سجل الإجراءات الذي يدعم دردشة الوكيل وA2A
 - **أداة `ask-agent`** — أداة تعريفية تقوم بتفويض حلقة الوكيل الكاملة للمهام المعقدة
 - **تطبيقات MCP** — يمكن لـ actions الإعلان عن موارد UI التفاعلية من خلال ملحق `io.modelcontextprotocol/ui` الرسمي
@@ -184,7 +184,7 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 يثبت ارتفاع غلاف المورد بحيث لا يتم عرض مسار التطبيق الكامل كـ
 أداة دردشة كبيرة الحجم.
 
-راجع [MCP Apps](/docs/mcp-apps#mcp-app-bridge) للحصول على تفاصيل الجسر المضمن بالكامل - الزرع مقابل الإطار المتحكم فيه، وجداول `ui/*` وpostMessage، و`create_embed_session` / `embedStartUrl`، وCSP وقواعد المجال، وتضمين الامتداد `srcDoc`، وتثبيت الارتفاع، وعميل الجسر المضيف API.
+راجع [MCP Apps](/docs/mcp-apps#mcp-app-bridge) لمعرفة تفاصيل الجسر، بما فيها الفرق بين transplant وcontrolled-frame، وجداول `ui/*` وpostMessage، و`create_embed_session` / `embedStartUrl`، وقواعد CSP والنطاقات، وحدود الارتفاع، وواجهة API الكاملة لعميل جسر المضيف.
 
 ## الأدوات {#tools}
 

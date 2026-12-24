@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "If the next designer needs an **editable INDD file**, keep InDesign. DesignCraft exported a four-page magazine with selectable text. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
+    lead: "If the next designer needs an **editable INDD file**, keep InDesign. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
@@ -33,7 +33,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
         detail:
-          "In the Store edition, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
+          "In the Agent-Native version, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
       },
     },
     notes: [
@@ -59,7 +59,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       squoosh: {
         fit: "Compare a compressed image with the original.",
         detail:
-          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP. Our 200 KB example used a separate mod, Limit size.",
+          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP.",
       },
     },
     notes: [
@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Store edition can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
+    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Agent-Native version can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",
@@ -92,7 +92,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which DWG version?", // i18n-ignore: English editorial edition only.
         detail:
-          "The native CADCraft app supports DWG. The web edition in the Store requires DXF. Confirm which format your contractor accepts before you edit the plan.",
+          "The native CADCraft app supports DWG. The Agent-Native version is the web edition and requires DXF. Confirm which format your contractor accepts before you edit the plan.",
         label: "CADCraft’s file version table", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L66-L85",
       },
@@ -118,21 +118,21 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the shop need the shape or the design steps?", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SolidWorks master and check which dimensions they can actually edit in the exchanged file.",
+          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SOLIDWORKS master and check which dimensions they can actually edit in the exchanged file.",
         label: "SolidCraft’s supported formats", // i18n-ignore: English editorial edition only.
         url: "https://github.com/tangency-labs/solidcraft#readme",
       },
       {
         title: "Try moving a hinge", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidWorks mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
-        label: "How SolidWorks mates work", // i18n-ignore: English editorial edition only.
+          "SOLIDWORKS mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
+        label: "How SOLIDWORKS mates work", // i18n-ignore: English editorial edition only.
         url: "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
       },
     ],
   },
   "substance-3d-painter": {
-    lead: "Keep Substance Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. We exported five maps in a ZIP but didn’t check how they looked in a game engine.",
+    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. In TextureCraft’s web version, we exported five maps in a ZIP but didn’t check how they looked in a game engine.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "Keep Substance Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
+    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",
@@ -177,7 +177,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "For an adjustable material", // i18n-ignore: English editorial edition only.
         detail:
-          "Substance Designer can publish an SBSAR file with controls the recipient can adjust. If your pipeline requires SBSAR, keep Designer available until you can open a replacement asset in the target app and change the wear there.",
+          "Substance 3D Designer can publish an SBSAR file with controls the recipient can adjust. If your pipeline requires SBSAR, keep Designer available until you can open a replacement asset in the target app and change the wear there.",
         label: "Adobe’s guide to publishing SBSAR files", // i18n-ignore: English editorial edition only.
         url: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
       },
@@ -217,7 +217,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       "code-server": {
         fit: "The familiar VS Code interface with Open VSX extensions.",
         detail:
-          "This edition runs code-server, a browser-based editor built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
+          "This edition uses code-server, built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
       },
       zed: {
         fit: "Real-time collaboration and multi-file editing.",

@@ -1,0 +1,53 @@
+---
+title: "Use um frontend personalizado"
+description: "Carregue sua própria compilação da interface do Agent-Native no aplicativo de desktop e volte à interface incluída quando quiser."
+---
+
+# Use um frontend personalizado {#use-a-custom-frontend}
+
+O frontend é a parte do aplicativo de desktop Agent-Native que você vê, como as telas e os chats. A opção **Use Custom Frontend…** faz o aplicativo carregar outra versão compilada a partir do código no lugar da versão incluída. Suas conexões e configurações são mantidas e os agentes continuam em execução.
+
+A maioria das pessoas não precisa dessa opção. Para alterar um aplicativo de Apps e mods, [crie um mod](/docs/mods#make-your-own-mod).
+
+<Callout tone="warning">
+
+**Use apenas código em que você confia.** Um frontend personalizado tem o mesmo acesso que você. Ele pode ler suas conversas, acessar os computadores conectados e executar comandos. Isso vale também para todas as alterações futuras no código, inclusive as feitas por um agente.
+
+</Callout>
+
+## O que você precisa {#what-you-need}
+
+Você precisa de uma compilação para o aplicativo de desktop em um destes formatos.
+
+- **Uma pasta de compilação** com um arquivo `index.html`.
+- **O endereço de um servidor de desenvolvimento em execução** com o mesmo código do frontend, como `http://127.0.0.1:5733`. O servidor precisa estar neste computador, na rede local ou na sua rede Tailscale. Outros sites e servidores não funcionam aqui.
+
+O código-fonte da interface do Agent-Native não é público. Por isso, a opção é voltada principalmente a quem recebeu uma compilação. Use uma que corresponda à versão do aplicativo. Uma mais recente ou mais antiga pode exigir recursos que seu aplicativo não tem.
+
+## Carregue sua compilação {#load-your-build}
+
+1. Envie ou salve o que estiver digitando. A janela é recarregada quando você troca de frontend.
+2. Na barra de menus, escolha **View → Use Custom Frontend…**. No Windows e no Linux, pressione **Alt** para mostrar o menu.
+3. Cole o caminho completo da pasta de compilação ou o endereço do servidor de desenvolvimento. Para selecionar uma pasta, escolha **Browse…**.
+4. Escolha **Trust and Use**.
+
+O aplicativo guarda sua escolha neste computador e carrega o mesmo frontend na próxima vez. Quando a compilação muda, a janela é recarregada com a nova versão sem pedir confirmação de novo.
+
+Se o servidor de desenvolvimento estiver em outro computador, o aplicativo poderá mostrar **Trust this frontend server?** e uma impressão digital. Compare-a com a que aparece no terminal em que o servidor está rodando. Continue apenas se forem iguais e você confiar na rede. Se aparecer **The frontend server identity has changed**, escolha **Cancelar**, a menos que saiba por que a identidade mudou.
+
+Um endereço que começa com `http://` pode expor o código a outras pessoas na mesma rede. Em uma rede compartilhada, use `https://` ou Tailscale.
+
+## Volte ao frontend incluído {#switch-back}
+
+Escolha **View → Restaurar o frontend incluído**. O menu faz parte do aplicativo de desktop e funciona mesmo que a janela da sua compilação fique em branco ou apresente erros.
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- **"Enter the full path to a build folder containing index.html."** O caminho está errado ou a compilação ainda não terminou. Escolha a pasta que contém o arquivo `index.html` diretamente.
+- **"Enter the root URL of a running Agent-Native development server…"** O servidor está parado ou o endereço não corresponde a um servidor de desenvolvimento deste frontend. Cole apenas o endereço, como `http://127.0.0.1:5733`, sem nada depois.
+- **"Custom frontend unavailable."** A pasta ou o servidor ficou indisponível. Restaure o acesso à pasta ou reinicie o servidor e escolha **Tentar novamente**, ou escolha **Usar o frontend incluído** para voltar.
+- **O aplicativo abriu com o frontend incluído.** A compilação salva não estava disponível na inicialização. Deixe-a disponível e reinicie o aplicativo ou escolha **View → Use Custom Frontend…** de novo.
+
+## Crie seu próprio aplicativo {#build-your-own-app-instead}
+
+Para criar um aplicativo separado com interface própria, consulte [Primeiros passos](/docs/getting-started). Essa parte é para desenvolvedores.

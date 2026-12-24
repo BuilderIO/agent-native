@@ -1,105 +1,71 @@
 ---
-title: "तैनाती"
-description: "किसी Agent-Native ऐप या वर्कस्पेस को persistent PostgreSQL database के साथ Nitro-compatible platform पर deploy करें।"
+title: "डिप्लॉयमेंट"
+description: "किसी स्टैंडअलोन ऐप या वर्कस्पेस के लिए होस्ट चुनें। Node.js, Docker, सर्वरलेस फ़ंक्शन और Workers की तुलना करें। फिर डेटा, साइन इन और एजेंट के लंबे कामों की योजना बनाएँ।"
+search: "डिप्लॉयमेंट deploy ऐप वर्कस्पेस होस्टिंग डेटाबेस Nitro Node.js Render Docker Vercel Netlify Cloudflare"
 ---
 
-# तैनाती
+# डिप्लॉयमेंट {#deployment}
 
-Agent-Native ऐप [Nitro](https://nitro.build) पर चलते हैं, इसलिए एक ही ऐप
-Node.js, serverless functions, edge workers, या किसी managed host पर deploy हो
-सकता है। आप जो ship कर रहे हैं, उसके अनुसार रास्ता चुनें:
+## ऐप deploy करें {#deploy-an-app}
 
-<Cards columns={2}>
+एक स्टैंडअलोन ऐप के लिए [ऐप deploy करें](/docs/deploy-an-app) से शुरुआत करें। इसमें वे पाँच चरण बताए गए हैं जो हर होस्ट पर एक जैसे हैं। फिर नीचे अपने होस्ट की गाइड देखें।
 
-### :server: [ऐप deploy करें](/docs/deploy-an-app)
+## वर्कस्पेस deploy करें {#deploy-a-workspace}
 
-एक standalone ऐप build करें और उसे Node.js, Docker, Vercel, Netlify, या
-Cloudflare Workers पर launch करें।
+अगर कई ऐप एक ही वेब पते पर एक ही साइन इन का इस्तेमाल करते हैं, तो [वर्कस्पेस deploy करें](/docs/workspace-deployment) गाइड देखें। इसमें बताया गया है कि अनुरोध सही ऐप को कैसे भेजें और कॉन्फ़िगरेशन कैसे साझा करें।
 
-### :network: [कार्यस्थान तैनाती](/docs/workspace-deployment)
+## होस्ट चुनें {#supported-deployment-targets}
 
-Shared login और same-origin app-to-app communication के साथ कई ऐप एक origin के
-पीछे build करें।
+Nitro सर्वर का बिल्ड बनाता है। हर होस्ट के लिए एक प्रीसेट होता है जो Nitro को बताता है कि कौन सी फ़ाइलें बनानी हैं। नीचे हर गाइड में बिल्ड बनाने और उसे शुरू या अपलोड करने की कमांड दी गई हैं।
 
-</Cards>
+- अगर आपके पास वर्चुअल मशीन या ऐसी सेवा है जो Node प्रोसेस को चालू रखती है, तो [Node.js](/docs/node-js) अच्छा विकल्प है। एक ही प्रोसेस पेज और API दोनों उपलब्ध कराता है।
+- [Docker](/docs/docker) उस सर्वर और उसकी डिपेंडेंसी को एक कंटेनर इमेज में पैक करता है। अगर आपका होस्ट कंटेनर चलाता है, तो इसे चुनें।
+- [Vercel](/docs/vercel) सर्वर को फ़ंक्शन के रूप में चलाता है। अगर आप वहाँ पहले से प्रोजेक्ट सँभालते हैं और [पहले से तैयार बिल्ड](https://vercel.com/docs/cli/deploy#prebuilt) अपलोड करना चाहते हैं, तो इसे चुनें।
+- [Netlify](/docs/netlify) बनी हुई साइट उपलब्ध कराता है और फ़ंक्शन चलाता है। एजेंट के लंबे अनुरोधों के लिए यह [बैकग्राउंड फ़ंक्शन](/docs/durable-background-runs) भी चलाता है।
+- [Cloudflare Workers](/docs/cloudflare) आपके ऐप को Cloudflare के वर्कर रनटाइम में चलाता है। सर्वर में कोई लाइब्रेरी जोड़ते समय [Node.js API के साथ उसकी संगतता](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) जाँचें।
 
-## ऐसे एजेंट जो अपने functions के जीवनकाल से ज्यादा जीते हैं {#durable-agents}
+[Render](/docs/render), [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) और [Azure Static Web Apps](/docs/azure-static-web-apps) के लिए भी गाइड उपलब्ध हैं।
 
-एजेंट runs यह नहीं मानते कि उन्हें start करने वाला function जीवित रहेगा। हर
-run आपके database में tracked होता है, इसलिए एक turn जो serverless function की time limit तक पहुंचता है
-एक नई invocation में जारी रहता है, एक reconnecting browser reply को
-वहीं से ले सकता है, और एक function जो turn के बीच crash हो जाता है वह recover होता है बजाय chat को
-stuck रहने देने के। यही है जो समान agent को serverless hosts पर सस्ते में चलाता है, providers के बीच code changes के बिना move कर सकता है, और deployment को
-अपने ऐप के rest से share कर सकता है। देखें [ऐसे एजेंट जो किसी भी host पर जीते हैं](/docs/durable-background-runs#survive-any-host)।
+### एजेंट के लंबे काम {#durable-agents}
 
-## Deploy करने से पहले: persistent database चुनें {#persistent-database}
+सर्वरलेस होस्ट हर अनुरोध के लिए समय सीमा तय करते हैं। फ़्रेमवर्क डेटाबेस में एजेंट की प्रगति दर्ज करता है ताकि ब्राउज़र चल रहे काम से फिर जुड़ सके। अगर एजेंट को कई मिनट लगते हैं, तो देखें कि आपका होस्ट [काम जारी रखने और रुकने के बाद फिर शुरू करने](/docs/durable-background-runs#survive-any-host) की सुविधा कैसे देता है। लॉन्च से पहले एक लंबा अनुरोध आज़माएँ।
 
-हर deployed ऐप को एक persistent PostgreSQL database चाहिए। Local development में
-`data/pglite` वाला PGlite database इस्तेमाल हो सकता है, लेकिन container, preview,
-और serverless filesystems कभी भी reset हो सकते हैं।
+## स्थायी डेटाबेस चुनें {#persistent-database}
 
-<Steps>
+लोकल डेवलपमेंट का डेटाबेस डिस्क पर रहता है। कई होस्ट दोबारा डिप्लॉय करने पर वह डिस्क बदल देते हैं। ऐप के डेटा और खातों के लिए स्थायी PostgreSQL डेटाबेस इस्तेमाल करें। अपलोड की गई फ़ाइलों के लिए [फ़ाइल स्टोरेज](/docs/file-uploads) अलग से सेट करें।
 
-### Provider चुनें
+### प्रदाता चुनें {#choose-a-provider}
 
-कोई hosted PostgreSQL provider इस्तेमाल करें, जैसे [Neon](/docs/neon),
-[Supabase](/docs/supabase), [Prisma Postgres](/docs/prisma-postgres), Railway, Render, [Amazon RDS for PostgreSQL](/docs/aws-rds),
-[Cloud SQL for PostgreSQL](/docs/cloud-sql), या [Azure Database for PostgreSQL](/docs/azure-postgresql)।
-दूसरी managed services और self-hosted PostgreSQL servers के लिए [Plain Postgres](/docs/postgres)
-guide इस्तेमाल करें। Framework connection URL से PostgreSQL configure
-करता है।
+अगर आपका होस्ट PostgreSQL देता है, तो उसी क्षेत्र में डेटाबेस रखने से ऐप के अनुरोधों को कम दूरी तय करनी पड़ती है। वरना [Neon](/docs/neon), [Supabase](/docs/supabase) या [Prisma Postgres](/docs/prisma-postgres) इस्तेमाल करें। अगर डेटाबेस पहले से है, तो [Amazon RDS](/docs/aws-rds), [Cloud SQL](/docs/cloud-sql), [Azure Database for PostgreSQL](/docs/azure-postgresql) या [दूसरे PostgreSQL सर्वर](/docs/postgres) देखें।
 
-### Connection string सेट करें
+### कनेक्शन स्ट्रिंग सेट करें {#set-the-connection-string}
 
-पहले production deploy से पहले hosting provider की environment-variable या secret
-settings में `DATABASE_URL` सेट करें। Local `.env` सिर्फ आपकी machine को configure
-करती है और deploy command उसे upload नहीं करता।
+होस्ट पर डेटाबेस का कनेक्शन URL `DATABASE_URL` के रूप में सेव करें। लोकल `.env` सिर्फ़ आपके कंप्यूटर की सेटिंग तय करती है। वर्कस्पेस के ऐप रूट की `DATABASE_URL` इस्तेमाल करते हैं, जब तक कि आप किसी ऐप के लिए अलग से `<APP_NAME>_DATABASE_URL` सेट न करें।
 
-### Production secrets जोड़ें
+### प्रोडक्शन के सीक्रेट जोड़ें {#add-production-secrets}
 
-`openssl rand -hex 32` से एक stable signing secret बनाएं, फिर standalone ऐप के लिए
-उसे `BETTER_AUTH_SECRET` के रूप में सेट करें। जब कोई workspace signed cross-app
-requests या background handoffs इस्तेमाल करता है, तो उसे `A2A_SECRET` भी चाहिए।
-[Deployment environment reference](/docs/deployment-environment-variables) बाकी
-production configuration बताता है।
+सेशन पर हस्ताक्षर करने के लिए `BETTER_AUTH_SECRET` की एक स्थिर वैल्यू सेट करें। इसे `openssl rand -hex 32` से एक बार बनाएँ और होस्ट की सीक्रेट सेटिंग में सेव करें। होस्ट किए गए वर्कस्पेस को ऐप के बीच अनुरोधों पर हस्ताक्षर करने और बैकग्राउंड प्रोसेस को काम सौंपने के लिए `A2A_SECRET` भी चाहिए। [एनवायरमेंट वेरिएबल का संदर्भ](/docs/deployment-environment-variables) देखें।
 
-### Migrations चलाएं
+नए ऐप में `agent-native.json` में `diagnostics.failOnBuild` का मान `"hosted"` होता है। Netlify, Vercel, Render और Koyeb पर कोई ज़रूरी सेटिंग न होने, डेटाबेस स्थानीय होने या `AUTH_DISABLED` चालू होने पर प्रोडक्शन बिल्ड रुक जाता है। आपके कंप्यूटर और दूसरे होस्ट पर सिर्फ़ चेतावनी दिखती है। हर जगह सिर्फ़ चेतावनी दिखाने के लिए `false` चुनें या किसी भी समस्या पर बिल्ड रोकने के लिए `true` चुनें।
 
-पहली visit से पहले production database के against `pnpm migrate:production`
-चलाएं। यह वे tables बनाता है जिनकी ऐप को ज़रूरत है। हर upgrade के बाद, नया version
-live होने से पहले, इसे फिर से चलाएं। हर hosting guide बताती है कि यह चरण कहां आता है।
+### माइग्रेशन चलाएँ {#run-migrations}
 
-</Steps>
+पहली बार ऐप खोलने से पहले और हर अपग्रेड के बाद स्टैंडअलोन ऐप के फ़ोल्डर से प्रोडक्शन डेटाबेस पर `pnpm migrate:production` चलाएँ। यह टेबल बनाता और अपडेट करता है। इसे रिलीज़ प्रक्रिया में शामिल करने के लिए अपने होस्ट की गाइड देखें।
 
-<Callout tone="info">
+## तय करें कि आपको ईमेल की ज़रूरत है या नहीं {#email-provider}
 
-Workspace में हर ऐप default रूप से root `DATABASE_URL` inherit करता है।
-`<APP_NAME>_DATABASE_URL` सिर्फ तब सेट करें जब किसी एक ऐप को अलग database चाहिए।
+डिफ़ॉल्ट सेटिंग में ईमेल प्रदाता के बिना लोग ईमेल पते और पासवर्ड से साइन अप और साइन इन करते हैं। ऐप यह जाँच नहीं सकता कि पता उन्हीं का है। ईमेल सत्यापन, पासवर्ड रीसेट, निमंत्रण या साइन इन लिंक के लिए होस्ट पर प्रेषक सेट करें।
 
-</Callout>
+- **Resend** में `RESEND_API_KEY` इस्तेमाल होती है। `EMAIL_FROM` में अपने [सत्यापित डोमेन](https://resend.com/docs/dashboard/domains/introduction) के किसी प्रेषक का पता सेट करें।
+- **SendGrid** के लिए `SENDGRID_API_KEY` और `EMAIL_FROM` दोनों चाहिए। [सत्यापित प्रेषक](https://www.twilio.com/docs/sendgrid/ui/sending-email/sender-verification) इस्तेमाल करें।
 
-## ईमेल डिलीवरी वैकल्पिक है, लेकिन इसकी सलाह दी जाती है {#email-provider}
+साइन इन और सत्यापन के विकल्पों के लिए [प्रमाणीकरण](/docs/authentication#email-verification-policy) देखें।
 
-ईमेल और पासवर्ड वाले authentication के लिए ईमेल provider आवश्यक नहीं है। इसके
-बिना deployed ऐप ईमेल और पासवर्ड से signup और login इस्तेमाल करता है, signup email
-verification छोड़ देता है और magic-link authentication उपलब्ध नहीं कराता।
+### फ़्रेमवर्क के ईमेल अपनी ज़रूरत के हिसाब से बदलें {#email-templates}
 
-Agent-Native में email delivery account शामिल नहीं है। अगर आपको magic links,
-email verification, password resets, invitations या share notifications चाहिए, तो
-deploy से पहले Resend या SendGrid connect करें। Deployment environment में
-`RESEND_API_KEY` या `SENDGRID_API_KEY` सेट करें। SendGrid के लिए `EMAIL_FROM` भी
-चाहिए। उपलब्ध authentication modes के लिए [प्रमाणीकरण](/docs/authentication)
-देखें।
+फ़्रेमवर्क तय करता है कि संदेश किसे भेजना है और उसे पहुँचाता है। सर्वर प्लगइन विषय और संदेश का मुख्य भाग बदल सकता है। इस उदाहरण में किसी संसाधन को साझा करने पर भेजा जाने वाला ईमेल बदला गया है।
 
-### Framework emails customize करें {#email-templates}
-
-Framework जो भी email भेजता है, उसका एक default template होता है। अपना design
-इस्तेमाल करने के लिए server plugin से एक override register करें। Recipient और
-sender अब भी framework तय करता है और वही message deliver करता है। Message में क्या
-लिखा है और वह कैसा दिखता है, यह आपका override तय करता है।
-
-```ts
-// server/plugins/email-templates.ts
+```ts filename="server/plugins/email-templates.ts"
 import {
   escapeEmailHtml,
   overrideTransactionalEmail,
@@ -115,180 +81,42 @@ export default function registerEmailTemplates(): void {
 }
 ```
 
-| Email id                         | Props                                                                              |
-| -------------------------------- | ---------------------------------------------------------------------------------- |
-| `core.verify-signup`             | `email`, `verifyUrl`                                                               |
-| `core.reset-password`            | `email`, `resetUrl`                                                                |
-| `core.magic-link`                | `email`, `magicLinkUrl`                                                            |
-| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                             |
-| `core.change-email-verification` | `email`, `verifyUrl`                                                               |
-| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                       |
-| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                         |
-| `core.resource-shared`           | `recipientEmail`, `sender`, `resource` (`type`, `title`, `url`), `role`, `message` |
+टेबल में हर ईमेल को बदलने के लिए उपलब्ध फ़ील्ड दिए गए हैं। `resource` में `type`, `label`, `title` और `url` होते हैं। कुछ फ़ील्ड वैकल्पिक हैं।
 
-हर override को `app` (`name`, `logoUrl`) भी मिलता है। दूसरे argument में default
-rendering होती है, ताकि आप उसका subject या text दोबारा इस्तेमाल कर सकें।
+| ईमेल आईडी                        | प्रॉप्स                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `core.verify-signup`             | `email`, `verifyUrl`                                                            |
+| `core.reset-password`            | `email`, `resetUrl`                                                             |
+| `core.magic-link`                | `email`, `magicLinkUrl`                                                         |
+| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                          |
+| `core.change-email-verification` | `email`, `verifyUrl`                                                            |
+| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                    |
+| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                      |
+| `core.resource-shared`           | `recipientEmail`, `sender`, `resource`, `role`, `message`, `heroHtml`, `extras` |
+| `core.access-requested`          | `recipientEmail`, `requester`, `resource`, `reviewUrl`, `note`                  |
+| `core.access-granted`            | `recipientEmail`, `approver`, `resource`, `role`                                |
 
-- Props raw values हैं। HTML string में डालने से पहले उन्हें `escapeEmailHtml` से
-  escape करें।
-- Component render करने के लिए `html` की जगह React element के साथ `react` लौटाएं।
-  React props को खुद escape करता है।
-- Default subject रखने के लिए `subject` छोड़ दें। अपने HTML से plain-text body
-  बनाने के लिए `text` छोड़ दें।
-- अगर override error throw करता है, तो send fail हो जाता है। Framework default
-  design पर वापस नहीं जाता। Transactional email preview आपका override render करता
-  है, इसलिए उसे वहीं जांचें।
+हर ओवरराइड को `app` (`name`, `logoUrl`) भी मिलता है। दूसरे आर्ग्युमेंट में डिफ़ॉल्ट रूप से तैयार किया गया ईमेल होता है ताकि आप उसका विषय या टेक्स्ट फिर इस्तेमाल कर सकें।
 
-## समर्थित deployment targets {#supported-deployment-targets}
+- `props` की वैल्यू एस्केप नहीं की गई हैं। HTML स्ट्रिंग में डालने से पहले उन्हें `escapeEmailHtml()` से एस्केप करें।
+- React कॉम्पोनेंट रेंडर करने के लिए उसे `react` फ़ील्ड में लौटाएँ। React प्रॉप्स को अपने आप एस्केप कर देता है।
+- डिफ़ॉल्ट विषय रखने के लिए `subject` छोड़ दें। HTML से संदेश का सादा टेक्स्ट बनाने के लिए `text` छोड़ दें।
+- अगर ओवरराइड में त्रुटि आती है तो ईमेल नहीं जाता। भेजने से पहले `@agent-native/core/server` के `renderTransactionalEmailPreviewAsync("core.resource-shared")` से नतीजा जाँचें।
 
-हर target के लिए एक step-by-step guide है। आप कोई भी target चुनें, ऐप का code और
-database वही रहते हैं। सिर्फ build preset और deploy command
-बदलते हैं।
-
-<!-- i18n-copy-ignore: renderer-only Diagram attributes keep this shared UI block in clean mode. -->
-
-<Diagram id="doc-block-deployment-targets" title="समर्थित deployment targets" summary="Agent-Native ऐप Node.js, Docker, Vercel, Netlify, और Cloudflare Workers पर deploy हो सकते हैं।" frame="hide" renderMode="design">
-
-```html
-<!-- i18n-copy-ignore: deployment target logo markup is visual-only; labels are unchanged. -->
-<div class="deployment-target-grid">
-  <a class="deployment-target" href="/docs/node-js">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/nodejs.svg"
-        alt=""
-      />
-    </span>
-    <strong>Node.js</strong>
-  </a>
-  <a class="deployment-target" href="/docs/docker">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/docker.svg"
-        alt=""
-      />
-    </span>
-    <strong>Docker</strong>
-  </a>
-  <a class="deployment-target" href="/docs/vercel">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/vercel.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/vercel-white.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Vercel</strong>
-  </a>
-  <a class="deployment-target" href="/docs/netlify">
-    <span class="deployment-target-mark">
-      <!-- i18n-copy-ignore: Netlify's light/dark logo pair is image markup; localized deployment pages have no logo grid. -->
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/netlify.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/netlify-darkmode.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Netlify</strong>
-  </a>
-  <a class="deployment-target" href="/docs/cloudflare#cloudflare-workers">
-    <span class="deployment-target-mark">
-      <img src="/integration-logos/cloudflare.svg" alt="" />
-    </span>
-    <strong>Cloudflare Workers</strong>
-  </a>
-</div>
-```
-
-```css
-.deployment-target-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.deployment-target {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-.deployment-target:hover {
-  border-color: hsl(var(--primary));
-}
-.deployment-target-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  flex: 0 0 auto;
-}
-.deployment-target-logo {
-  display: block;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-.deployment-target-logo-dark {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-light {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-dark {
-  display: block;
-}
-@media (max-width: 640px) {
-  .deployment-target-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-```
-
-</Diagram>
-
-## Advanced deployment {#advanced-deployment}
-
-ऊपर दिए गए रास्ते से शुरू करें। जब आपको provider-specific settings या production
-controls चाहिए, तब इन pages का इस्तेमाल करें:
-
-- [**Node.js**](/docs/node-js) - default Nitro server preset चलाएं
-- [**Docker**](/docs/docker) - Node.js server को container में package करें
-- [**Vercel**](/docs/vercel), [**Netlify**](/docs/netlify), और [**Cloudflare Workers**](/docs/cloudflare#cloudflare-workers) - hosted targets configure करें
-- [**SSR कैशिंग**](/docs/ssr-caching) - public shell cache configure करें
-- [**तैनाती: पर्यावरण चर**](/docs/deployment-environment-variables) - production secrets, runtime flags, और workspace inheritance
-- [**प्रोडक्शन एजेंट एक्सेस**](/docs/actions-agent-tools) - framework tools और code execution को नियंत्रित करें
-- [**Production में UI अपडेट करना**](/docs/updating-ui-in-production) - managed visual-editing workflow को समझें
+## डिप्लॉयमेंट के उन्नत विकल्प {#advanced-deployment}
 
 <a id="self-host-quickstart"></a>
+
+- ऐप, डेटाबेस और वेब प्रॉक्सी एक साथ चलाने के लिए [Docker Compose से वर्कस्पेस खुद होस्ट करें](/docs/workspace-deployment#workspace-docker-compose)।
+- [प्रोडक्शन में एजेंट की पहुँच](/docs/actions-agent-tools) तय करती है कि एजेंट कौन से टूल और कोड चला सकता है।
+- [पेज कैशिंग](/docs/ssr-caching) में बताया गया है कि अलग-अलग विज़िटर के बीच क्या सुरक्षित रूप से साझा किया जा सकता है।
+
 <a id="skip-ensure-tables"></a>
 
-ये anchors पुराने links को काम करते रखते हैं। Container के साथ self-hosting
-[Docker guide](/docs/docker) में बताई गई है। Schema setup और cold-start guidance
-[Deployment environment reference](/docs/deployment-environment-variables#skip-ensure-tables) में है।
+अगर आप हर रिलीज़ के साथ माइग्रेशन चलाते हैं, तो डिफ़ॉल्ट सेटिंग बदलने से पहले देखें कि [अनुरोध के समय टेबल की जाँच कब छोड़ सकते हैं](/docs/deployment-environment-variables#skip-ensure-tables)।
 
 ## आगे क्या है {#whats-next}
 
-- [**ऐप deploy करें**](/docs/deploy-an-app)
-- [**कार्यस्थान तैनाती**](/docs/workspace-deployment)
-- [**डेटाबेस**](/docs/server-database#production)
-- [**सुरक्षा**](/docs/security)
-- [**प्रमाणीकरण**](/docs/authentication)
+- [एक ऐप deploy करें](/docs/deploy-an-app)
+- [वर्कस्पेस deploy करें](/docs/workspace-deployment)
+- [प्रोडक्शन की सुरक्षा जाँचें](/docs/security#production-checklist)

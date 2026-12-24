@@ -1,0 +1,53 @@
+---
+title: "Ein eigenes Frontend verwenden"
+description: "Laden Sie Ihren eigenen Build der Agent-Native-Oberfläche in der Desktop-App und wechseln Sie jederzeit zur integrierten Oberfläche zurück."
+---
+
+# Ein eigenes Frontend verwenden {#use-a-custom-frontend}
+
+Das Frontend ist der sichtbare Teil der Desktop-App von Agent-Native mit ihren Ansichten und Chats. Mit der Einstellung **Use Custom Frontend…** lädt die App anstelle der integrierten Version eine andere, aus Quellcode erstellte Version. Ihre Verbindungen und Einstellungen bleiben erhalten und Ihre Agenten laufen weiter.
+
+Die meisten Nutzer brauchen diese Einstellung nicht. Um eine App aus Apps & Mods zu ändern, [erstellen Sie einen Mod](/docs/mods#make-your-own-mod).
+
+<Callout tone="warning">
+
+**Verwenden Sie nur Code, dem Sie vertrauen.** Ein eigenes Frontend hat dieselben Zugriffsrechte wie Sie. Es kann Ihre Unterhaltungen lesen, auf verbundene Computer zugreifen und Befehle ausführen. Das gilt auch für alle späteren Änderungen am Code, einschließlich der Änderungen durch einen Agenten.
+
+</Callout>
+
+## Voraussetzungen {#what-you-need}
+
+Sie benötigen einen Build für die Desktop-App in einer der folgenden Formen.
+
+- **Ein Build-Ordner** mit einer Datei namens `index.html`.
+- **Die Adresse eines laufenden Entwicklungsservers** für denselben Frontend-Code, etwa `http://127.0.0.1:5733`. Der Server muss sich auf diesem Computer, in Ihrem lokalen Netzwerk oder in Ihrem Tailscale-Netzwerk befinden. Andere Websites und Server funktionieren hier nicht.
+
+Der Quellcode der Agent-Native-Oberfläche ist nicht öffentlich. Diese Einstellung richtet sich daher vor allem an Personen, die einen Build erhalten haben. Verwenden Sie einen Build, der zu Ihrer App-Version passt. Ein neuerer oder älterer Build kann Funktionen voraussetzen, die Ihre App nicht bietet.
+
+## Ihren Build laden {#load-your-build}
+
+1. Senden oder speichern Sie Ihre aktuellen Eingaben. Beim Wechsel wird das Fenster neu geladen.
+2. Wählen Sie in der Menüleiste **View → Use Custom Frontend…**. Unter Windows und Linux drücken Sie **Alt**, um das Menü einzublenden.
+3. Fügen Sie den vollständigen Pfad zum Build-Ordner oder die Adresse des Entwicklungsservers ein. Um einen Ordner auszuwählen, klicken Sie auf **Browse…**.
+4. Wählen Sie **Trust and Use**.
+
+Die App merkt sich Ihre Auswahl auf diesem Computer und lädt beim nächsten Mal dasselbe Frontend. Wenn sich der Build ändert, lädt das Fenster die neue Version ohne erneute Nachfrage.
+
+Läuft der Entwicklungsserver auf einem anderen Computer, zeigt die App möglicherweise **Trust this frontend server?** und einen Fingerabdruck an. Vergleichen Sie ihn mit dem Fingerabdruck im Terminal, in dem der Server läuft. Fahren Sie nur fort, wenn beide übereinstimmen und Sie dem Netzwerk vertrauen. Falls **The frontend server identity has changed** erscheint, wählen Sie **Abbrechen**, sofern Sie den Grund für die Änderung nicht kennen.
+
+Bei einer Adresse mit `http://` am Anfang können andere Personen im selben Netzwerk den Code möglicherweise mitlesen. Verwenden Sie in einem gemeinsam genutzten Netzwerk `https://` oder Tailscale.
+
+## Zur integrierten Version zurückkehren {#switch-back}
+
+Wählen Sie **View → Mitgeliefertes Frontend wiederherstellen**. Das Menü gehört zur Desktop-App und funktioniert auch dann, wenn Ihr Build ein leeres oder fehlerhaftes Fenster anzeigt.
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- **"Enter the full path to a build folder containing index.html."** Der Pfad ist falsch oder der Build ist noch nicht fertig. Wählen Sie den Ordner, in dem die Datei `index.html` direkt liegt.
+- **"Enter the root URL of a running Agent-Native development server…"** Der Server läuft nicht oder die Adresse gehört zu keinem Entwicklungsserver für dieses Frontend. Fügen Sie nur die Adresse ein, etwa `http://127.0.0.1:5733`, ohne weitere Zeichen dahinter.
+- **"Custom frontend unavailable."** Der Ordner oder Server ist nicht mehr verfügbar. Stellen Sie den Zugriff auf den Ordner wieder her oder starten Sie den Server neu und wählen Sie **Erneut versuchen**. Mit **Mitgeliefertes Frontend verwenden** wechseln Sie zurück.
+- **Die App hat das integrierte Frontend geöffnet.** Der gespeicherte Build war beim Start nicht verfügbar. Stellen Sie ihn wieder bereit und starten Sie die App neu oder wählen Sie erneut **View → Use Custom Frontend…**.
+
+## Eine eigene App erstellen {#build-your-own-app-instead}
+
+Wie Sie eine eigenständige App mit eigener Oberfläche erstellen, erfahren Sie unter [Erste Schritte](/docs/getting-started). Dieser Teil richtet sich an Entwickler.

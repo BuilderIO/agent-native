@@ -4,7 +4,6 @@ import { parseArgs } from "node:util";
 
 import { install, openApp, shortcut } from "./apps.ts";
 import {
-  bundledCatalog,
   catalog,
   type Catalog,
   type Listing,
@@ -12,6 +11,7 @@ import {
   listing,
   search,
 } from "./catalog.ts";
+import { launchTarget } from "./checkout.ts";
 import { openDesktop } from "./desktop.ts";
 import {
   type Mod,
@@ -24,8 +24,22 @@ import {
   checkoutSources,
   validate,
 } from "./packages.ts";
-import { installed, inventory, modInstall, repoId } from "./registry.ts";
-import { appHome, check, Failure, git, rootOf, slug } from "./runtime.ts";
+import {
+  installed,
+  inventory,
+  modInstall,
+  repoId,
+  nativeApps,
+} from "./registry.ts";
+import {
+  appHome,
+  check,
+  Failure,
+  git,
+  rootOf,
+  shellQuote,
+  slug,
+} from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
 import { checkUpdates, updates, updateNotice } from "./updates.ts";
@@ -42,7 +56,8 @@ function inCheckout() {
 }
 const help = `npx an-mod <command> (Node 22.18+ and Git)
 Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
-  <app> <mod> [--dir <apps-home>] [--plan] [--foreground] (e.g. t3-code simple-sidebar)
+  <app> <mod> [--dir <apps-home> | --repo <clone>] [--plan] [--yes] [--foreground] (e.g. t3-code simple-sidebar)
+    First run: install (default) or remember a trusted clone. --yes skips the prompt.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
@@ -50,7 +65,9 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
   search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
   add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
-  init <id> | diff [--base <ref>] | validate [dir] | publish [dir] --to <owner/repo/path> [--dry-run]
+  init <id> | diff [--base <ref>] | validate [dir]
+  publish [dir] --to <owner/repo/path> [--dry-run] [--yes]
+    Review the files and Git identity first. --yes skips the question and is required to push with --json.
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
 All commands accept --json. For skills install --json, also pass --yes.
 Add finds the mod’s installed app. Use --repo <path> for a checkout or fork with a matching GitHub origin or upstream.
@@ -82,7 +99,7 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
-  launch: ["dir", "plan", "foreground"],
+  launch: ["dir", "repo", "plan", "foreground", "yes", "catalog"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
@@ -98,7 +115,7 @@ const allowed: Record<string, string[]> = {
   init: ["base", "repo", "dir"],
   diff: ["base", "repo", "dir"],
   validate: [],
-  publish: ["to", "dry-run"],
+  publish: ["to", "dry-run", "yes"],
   updates: ["daily", "weekly"],
   update: ["check", "catalog", "scheduled"],
 };
@@ -163,11 +180,27 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "launch") {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
+    check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    const { data, origin: catalogOrigin, reason } = await catalog(file);
+    if (reason)
+      console.error(
+        "Using the " + catalogOrigin + " mod catalog. " + reason + ".",
+      );
     return launchMod(
-      bundledCatalog(),
+      data,
       command,
       first,
       dir,
+      repo,
+      !!(
+        process.stdin.isTTY &&
+        process.stderr.isTTY &&
+        !process.env.CI &&
+        !v.plan &&
+        !v.json &&
+        !v.yes &&
+        !dir
+      ),
       !!v.plan,
       !!v.foreground,
     );
@@ -181,7 +214,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     return install(
       first,
-      first.includes("/") ? undefined : (await catalog(file)).data,
+      first.includes("/") || nativeApps.some((a) => a.id === first)
+        ? undefined
+        : (await catalog(file)).data,
       dir,
       !!v.dock,
       !!v["desktop-base"],
@@ -215,7 +250,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const sources =
       repo && existsSync(repo) ? checkoutSources(rootOf(repo)) : undefined;
     const coordinate = repo?.replace(/^desktop:/, "");
-    const app = data.apps.find((a) =>
+    const matches = data.apps.filter((a) =>
       sources
         ? sources.matches(a.repo)
         : a.id === coordinate ||
@@ -223,9 +258,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
           a.aliases?.some(
             (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
           ),
-    )?.id;
+    );
     return {
-      mods: sources && !app ? [] : search(data, p.join(" "), app ?? repo),
+      mods: search(data, p.join(" ")).filter(
+        (m) => !repo || matches.some((a) => a.id === m.app),
+      ),
       catalogOrigin,
       reason,
     };
@@ -252,7 +289,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(0, 1);
     const to = value("to");
     check(to, "Supply --to owner/repo/path");
-    return publish(first || ".", to, !!v["dry-run"]);
+    return publish(first || ".", to, {
+      dry: !!v["dry-run"],
+      yes: !!v.yes,
+      json: !!v.json,
+    });
   }
   const inspect = action === "list" || action === "status";
   if (inspect) count(0);
@@ -350,7 +391,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   const targetRepo = project(root);
   if (inspect) {
-    const current = targetRepo.status();
+    const current = targetRepo.status(true);
     return {
       ...current,
       next: updateNotice(root, current.commit),
@@ -429,49 +470,108 @@ async function prepareAdd(refs: string[], file?: string) {
   };
 }
 
-// Launch runs upstream code. Only use targets and pins shipped with this CLI,
-// never the discovery endpoint, an ambient catalog, or a folder named like a mod.
+// Bare IDs use the published catalog. Explicit paths opt into trusted source packages.
 async function launchMod(
   data: Catalog,
   name: string,
   ref: string,
-  dir?: string,
+  dir: string | undefined,
+  repo: string | undefined,
+  interactive: boolean,
   plan = false,
   foreground = false,
 ) {
-  const id = name === "t3-code" ? "t3" : name;
+  const requested = name === "t3-code" ? "t3" : name;
+  check(
+    data.apps.some((a) => a.id === requested),
+    "Unknown app: " + name,
+  );
+  const row =
+    nativeApps.some((a) => a.id === requested) && isRemote(ref)
+      ? undefined
+      : listing(data, ref);
+  // The legacy vscode search alias belongs to code-server. A listing identifies its own app.
+  const id =
+    requested === "vscode" && row?.app === "code-server" ? row.app : requested;
+  const native = nativeApps.find((a) => a.id === id);
   const target = data.apps.find((a) => a.id === id);
   check(target, "Unknown app: " + name);
-  const row = listing(data, ref);
-  check(row.app === id, "Mod targets " + row.app + ", not " + name);
   check(
-    row.source && target.base === row.source.base,
-    "This mod needs Desktop or a matching app release. See " + row.url,
+    !native || (native.repo === target.repo && native.base === target.base),
+    "This version of an-mod can't build the current " +
+      target.name +
+      " release. Run npx an-mod@latest " +
+      name +
+      " " +
+      ref +
+      ".",
   );
-  const mod = await fromStore(data, ref);
-  validate(mod.manifest, mod.patch, true);
-  dir = appHome(dir);
-  const current = installed(id, dir, false);
-  check(
-    current?.owner !== "desktop",
-    "Desktop manages this copy. Use --dir <new parent> for a separate copy.",
-  );
-  if (current) {
+  let mod: Mod;
+  if (!row) {
+    check(native && target.base, "Missing native source pin");
+    mod = existsSync(ref) ? localMod(ref) : remoteMod(ref);
     check(
-      current.base === target.base &&
-        checkoutSources(rootOf(current.root)).matches(target.repo),
-      "Installed app differs from the pinned source. Use --dir <new parent>.",
+      mod.manifest.app === id &&
+        mod.repo.toLowerCase() === native.repo &&
+        mod.manifest.base === target.base,
+      "Expected a package for " + native.repo + " at " + target.base,
     );
+  } else {
+    check(row.app === id, "Mod targets " + row.app + ", not " + name);
+    check(
+      row.source && target.base === row.source.base,
+      "This mod needs Desktop or a matching app release. See " + row.url,
+    );
+    mod = await fromStore(data, ref);
+    validate(mod.manifest, mod.patch, true);
   }
+  const { current, custom, remember } = await launchTarget(
+    target,
+    dir,
+    repo,
+    interactive,
+  );
+  const matches = (m: { identity?: string | undefined; digest: string }) =>
+    mod.identity
+      ? m.identity === mod.identity
+      : m.digest === summary(mod).digest;
   const receipt =
     current &&
     project(current.root)
       .status()
       .mods.find((m) => m.id === mod.manifest.id);
+  // The catalog can move ahead of an install. Keep opening the version the
+  // person already reviewed. Replacing it stays an explicit remove and add.
+  const outdated = !!(
+    receipt &&
+    !matches(receipt) &&
+    mod.identity &&
+    receipt.alias === mod.alias
+  );
   check(
-    !receipt || receipt.identity === mod.identity,
+    !receipt || outdated || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
+  if (current && !custom)
+    check(
+      (receipt || current.base === target.base) &&
+        checkoutSources(rootOf(current.root)).matches(target.repo),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+  const next = outdated
+    ? "The Store now lists a different version of " +
+      mod.manifest.title +
+      ". Your installed version stays in place. " +
+      (current.base === target.base
+        ? "To replace it, run npx an-mod remove " +
+          mod.manifest.id +
+          " --repo " +
+          shellQuote(current.root) +
+          " and repeat this command."
+        : "It needs a newer " +
+          target.name +
+          ". Repeat this command with --dir <new parent> for a separate copy.")
+    : undefined;
   if (plan)
     return {
       state: "planned",
@@ -480,26 +580,40 @@ async function launchMod(
       mod: summary(mod),
       installed: !!receipt,
       root: current?.root,
+      custom,
+      next,
     };
-  const app = current ?? (await install(id, data, dir, false, false, false));
+  if (native && !current)
+    console.error(
+      "Installing " + native.name + ". The first build takes several minutes.",
+    );
+  const app =
+    current ?? (await install(id, data, appHome(dir), false, false, false));
   check(
     app.launch.length,
     "No known launch command. Inspect the app instructions in " + app.root,
   );
   const stack = project(app.root);
-  if (!receipt) stack.change([mod]);
+  if (!receipt) {
+    if (native) console.error("Applying " + mod.manifest.title + "...");
+    stack.change([mod]);
+  }
   const status = stack.status();
   check(
     status.mods.some(
-      (m) => m.id === mod.manifest.id && m.identity === mod.identity,
+      (m) =>
+        m.id === mod.manifest.id &&
+        (outdated ? m.digest === receipt.digest : matches(m)),
     ),
     "Mod is no longer installed",
     3,
   );
+  remember?.();
   return {
-    ...(await openApp(app, foreground, status.commit)),
+    ...(await openApp(app, foreground, status.commit, !custom)),
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,
+    next,
   };
 }

@@ -1,5 +1,79 @@
 # an-mod
 
+## 0.2.3
+
+### Patch Changes
+
+- 7817b4f: Show where mods are saved after a commit and how to get back to them without losing work. Stop before opening an unmodified copy when its saved mods are inactive.
+- ce8fbdb: Explain which Node.js version an-mod needs and which one is running. After installing Excalidraw without setup, suggest opening it with an-mod so it can provide Yarn.
+- 0d255e9: Show the destination, files, commit message and Git names and emails before publishing a mod. Publishing now asks for confirmation. Scripts and JSON callers must pass `--yes` to push. Use `--dry-run` to review without pushing.
+- 7e490cf: Keep photos in proportion when Crop freely is used with Resize on in Squoosh
+- 30d6df6: Add Run diagram for Excalidraw. Select a shape and press Play to trace connected arrows, then reconnect an arrow and replay the route.
+- f5163e9: Show the `figcraft-explode-layers` mod for FigCraft in motion with a short clip and new pictures.
+- 95befe0: Add the `figcraft-explode-layers` source mod for FigCraft to the catalog (`npx an-mod@latest figcraft figcraft-explode-layers`).
+- 9cc139c: Build and open FigCraft source mods with `npx an-mod figcraft figcraft-compare-gaps`. My FigCraft keeps preferences, recovery files and plugins separate from installed copies.
+- 95befe0: Install Stress test text and Simulate colorblindness together in FigCraft in either order. If you have the original Stress test text mod, update it first.
+- e3eeb50: Add the Darkroom theme mod for LightCraft
+- Release all public npm packages with a patch version bump.
+- 3577745: Install newly reviewed mods with one command as soon as the Store lists them, without waiting for a new an-mod release. An installed mod keeps its version until you replace it.
+- 86c9052: Let mod downloads finish on slow connections. The CLI now gives up when no data arrives for 12 seconds, not after 12 seconds in total.
+- e7808b8: Install Live Component and open a separate build of Code - OSS on macOS with `npx an-mod vscode vscode-live-component`. Drag numbers in React code to update an inline preview. Reopen completed builds with `npx an-mod open vscode`.
+- 91fdb8b: Show the History wipe divider moving across a photo in the PhotoCraft mod listing. The still preview shows the same edit.
+- 91d6e87: Publishing a mod no longer refuses app folders named `home` or `users`, such as `@/components/home/HomePage`. Paths to a person's home folder are still refused.
+- bb79383: Show real app screenshots for seven Excalidraw mods and JS Paint's tile preview.
+- bb79383: Show real designs in FigCraft, JS Paint and HyperFrames mod previews.
+- bb79383: Show real app screenshots for OpenSlide, Univer, Super Productivity and Squoosh mods.
+- f174c3c: Support optional silent MP4 previews in Store mod packages. Existing screenshots remain available.
+- f19cb09: Install Canvas for VS Code on macOS with `npx an-mod vscode vscode-canvas`. Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere to arrange open editors on a zoomable map of imports.
+- d0297f6: Show the full workspace first in mod previews and refresh the bundled catalog.
+- Updated dependencies [7817b4f]
+- Updated dependencies [ce8fbdb]
+- Updated dependencies [0d255e9]
+- Updated dependencies [7e490cf]
+- Updated dependencies [30d6df6]
+- Updated dependencies [f5163e9]
+- Updated dependencies [95befe0]
+- Updated dependencies [9cc139c]
+- Updated dependencies [95befe0]
+- Updated dependencies [e3eeb50]
+- Updated dependencies
+- Updated dependencies [3577745]
+- Updated dependencies [86c9052]
+- Updated dependencies [e7808b8]
+- Updated dependencies [91fdb8b]
+- Updated dependencies [91d6e87]
+- Updated dependencies [bb79383]
+- Updated dependencies [bb79383]
+- Updated dependencies [bb79383]
+- Updated dependencies [f174c3c]
+- Updated dependencies [021d495]
+- Updated dependencies [f19cb09]
+- Updated dependencies [d0297f6]
+  - @agent-native/mod@0.2.3
+
+## 0.2.2
+
+### Patch Changes
+
+- f47257e: Show real examples of comment controls in OpenDesign and Presenton, a new chat in T3 Code’s current project, the DBeaver SQL question dialog, AppFlowy mentions and export sets in OpenPencil.
+- Release all public npm packages with a patch version bump.
+- c5d253b: Choose a new install or remember a trusted existing clone when launching an app with a mod. PhotoCraft now builds and runs with Cargo.
+- Updated dependencies [f47257e]
+- Updated dependencies
+- Updated dependencies [c5d253b]
+  - @agent-native/mod@0.2.2
+
+## 0.2.1
+
+### Patch Changes
+
+- a1aa33a: Keep the Excalidraw Library button within reach when chat and the sidebar leave a narrow canvas.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a1aa33a]
+- Updated dependencies
+- Updated dependencies [f0ee6fa]
+  - @agent-native/mod@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

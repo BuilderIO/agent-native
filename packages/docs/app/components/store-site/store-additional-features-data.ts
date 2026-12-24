@@ -30,9 +30,17 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     reference: "Photoshop",
     rows: [
       {
+        feature: "Develop camera RAW",
+        status: "partial",
+        note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
+        originalUrl:
+          "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
+      },
+      {
         feature: "Embedded Smart Objects",
-        status: "verified",
-        note: "Save an embedded object in a PSD and keep its source editable.",
+        status: "partial",
+        note: "Save an embedded object in a PSD and keep its source editable. Some warped objects go flat in PhotoCraft when you replace their contents.",
         url: photocraft + "/docs/scorecard.md?plain=1#L160",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/smart-objects/create-embedded-smart-objects.html",
@@ -176,7 +184,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Content-Aware Fill workspace",
         status: "partial",
-        note: "Choose the sampling area through a general dialog. The dedicated fill workspace is incomplete.",
+        note: "In the 0.24.6 Mac app, it opens in its own window with sampling brushes, fill settings and a preview. PhotoCraft’s documentation still lists the workspace as incomplete.",
         url: photocraft + "/docs/scorecard.md?plain=1#L221",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/repair-retouch/remove-objects-fill-space/adjust-content-aware-fill-settings.html",
@@ -695,7 +703,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Video fills",
         status: "missing",
-        note: "Video fills won’t play in the Store edition. The standalone desktop app can play H.264 fills.",
+        note: "Video fills won’t play in the Agent-Native version. The standalone desktop app can play H.264 fills.",
         url: figcraft + "/docs/gaps.md?plain=1#L487-L491",
         originalUrl: "https://developers.figma.com/docs/plugins/api/Paint/",
       },
@@ -1149,7 +1157,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Spoken-word search",
         status: "partial",
-        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires the desktop app.",
+        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires NoteCraft’s own desktop app.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L13946-L13955",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
@@ -1157,7 +1165,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Voice dictation",
         status: "missing",
-        note: "The Store build leaves out the microphone control for dictation.",
+        note: "The Agent-Native version leaves out the microphone control for dictation.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L7685-L7690",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/dictate-your-notes-in-onenote",
@@ -1166,7 +1174,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   solidworks: {
     app: "SolidCraft",
-    reference: "SolidWorks",
+    reference: "SOLIDWORKS",
     rows: [
       {
         feature: "Part configurations",
@@ -1251,7 +1259,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Integrated CNC machining",
         status: "missing",
-        note: "SolidCraft lists its machining workspace as planned. SolidWorks offers CAM as an add-on.",
+        note: "SolidCraft lists its machining workspace as planned. SOLIDWORKS offers CAM as an add-on.",
         url: "https://github.com/tangency-labs/solidcraft/blob/97d97b0cb535c328de0f4f559961b2e1be29ff61/ROADMAP.md?plain=1#L39-L41",
         originalUrl: "https://www.solidworks.com/product/solidworks-cam",
       },
@@ -1259,7 +1267,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-designer": {
     app: "MaterialCraft",
-    reference: "Substance Designer",
+    reference: "Substance 3D Designer",
     rows: [
       {
         feature: "Blur",
@@ -1353,7 +1361,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-painter": {
     app: "TextureCraft",
-    reference: "Substance Painter",
+    reference: "Substance 3D Painter",
     rows: [
       {
         feature: "Automatic UV unwrapping",

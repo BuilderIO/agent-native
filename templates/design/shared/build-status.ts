@@ -32,6 +32,19 @@ export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
   );
 }
 
+// The app holds a slot's newest build, so a value sent before a later build of that slot is pending again.
+export function newestStatusByKey<S>(
+  oldestFirst: readonly { change: PendingChange; status: S }[],
+): Map<string, S> {
+  const bySlot = new Map<string, [string, S]>();
+  for (const { change, status } of oldestFirst)
+    bySlot.set(`${change.frameId}|${change.nodeId}|${change.property}`, [
+      changeKey(change),
+      status,
+    ]);
+  return new Map(bySlot.values());
+}
+
 export function buildStatusView(rows: readonly BuildRow[], running: boolean) {
   const stateByKey = new Map<string, LivePatchState>();
   for (const row of rows) {

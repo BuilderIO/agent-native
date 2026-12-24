@@ -1,22 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
+import choices from "../../../scripts/store-evidence/ranking.json";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import {
-  benchmarkIndex,
-  benchmarkMethodology,
-  codingStudy,
-} from "./benchmark-pages";
+import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
-import { fileResult } from "./store-benchmark-compatibility";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { guideScore } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
   intro:
-    "Compare each open-source app with the product it could replace. Choose a row to see the feature checks, file tests and measurements behind its score.",
+    "Compare open source apps to the products they could replace. Some of these apps also have paid or closed parts. Each app’s page says which. Open a row to see what we checked.",
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
@@ -48,7 +45,10 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const [category, setCategory] = useState<CategoryId>("all");
   const ranked = rows
     .filter((r) => category === "all" || category === r.category)
-    .map((row) => ({ ...row, compatibility: fileResult(row.app) }));
+    .map(guideScore);
+  const notes = [...choices.notRanked, ...choices.waitingForFiles]
+    .filter((app) => category === "all" || category === app.category)
+    .map(({ why }) => why);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -67,7 +67,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.intro}
             </p>
           </header>
-          <Ranking rows={ranked}>
+          <Ranking rows={ranked} notes={notes}>
             <div
               role="group"
               aria-label={copy.filterCategoryGroup}
@@ -93,11 +93,6 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               <Link to={path(benchmarkMethodology.path) + "#evidence"}>
                 {copy.methods}
               </Link>
-              {(category === "all" || category === "editors") && (
-                <Link to={path(codingStudy.path) + codingStudy.hash}>
-                  {codingStudy.title}
-                </Link>
-              )}
             </nav>
           </section>
           <section className="border-t border-[var(--b-border-subtle)] pt-6">

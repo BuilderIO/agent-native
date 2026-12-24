@@ -1,63 +1,105 @@
 ---
-title: "إنشاء الـMods ونشرها"
-description: "تحول مهارة an-mod-publish فرق Git صغيرا إلى حزمة مصدر. راجع التصحيح محليا قبل مشاركة رابط مثبت على التزام."
+title: "إنشاء التعديلات ونشرها"
+description: "تستطيع واجهة سطر الأوامر تحويل فروق Git إلى تعديل وفحصه محليًا وعرض ما ستشاركه على GitHub قبل النشر."
 ---
 
-# إنشاء الـMods ونشرها
+# إنشاء التعديلات ونشرها {#create-and-publish-mods}
 
-الـMod المصدر هو مجلد به ثلاثة ملفات. يمكن لمهارة `an-mod-publish` إعدادها للمراجعة وإظهار المكان الذي ستذهب إليه بالضبط قبل أن تأذن بالدفع.
+يجمع تعديل الشيفرة المصدرية تغييرًا برمجيًا في حزمة يمكن للآخرين تثبيتها. استخدم [مهارة `an-mod-publish`](/docs/skills/) أو جرّب هذا المثال محليًا.
 
-## التقاط تغيير واحد {#capture}
+<Callout tone="warning">
+  يدفع `an-mod publish` فرعًا جديدًا إلى GitHub فورًا من دون طلب تأكيد. في
+  المستودع العام، يمكن لأي شخص رؤية الفرع واسم Git والبريد الإلكتروني المسجّلين
+  في الإيداع. شغّله أولًا مع `--dry-run`.
+</Callout>
 
-افترض أنك غيرت تسمية قائمة في Excalidraw. في الاستنساخ الذي به تحريراتك افحص الفرق مقابل الالتزام الذي بدأت منه. تشمل [واجهة سطر الأوامر](/docs/mod-cli/) التحريرات المتتبعة وتستبعد الملفات غير المتتبعة ومجلد `.agent-native`.
+## تسجيل تغيير واحد {#capture}
+
+ابدأ بـ[نسخة Excalidraw من الكتالوج](/docs/mod-cli-install/#source) من دون تغييرات محلية. افتح `packages/excalidraw/locales/en.json`. غيّر قيمة `exportImage` من `Export image...` إلى `Export drawing as image...` واحفظ الملف. لا تنشئ إيداعًا للتغيير.
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-تحقق من احتواء الفرق على تغييرك المقصود فقط. تكتب واجهة سطر الأوامر `.agent-native/mods/clear-menu-label/` وترفض الكتابة فوق حزمة موجودة.
+تأكد من تغيّر سطر واحد فقط. تشمل المقارنة مع الإيداع الحالي (`HEAD`) التغييرات المجهّزة للإيداع وغير المجهّزة. وتستثني الملفات غير المتتبعة والمجلد `.agent-native` في المستوى الأعلى.
 
-## استكمال الحزمة {#package}
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
-- **mod.json** يحمل الهوية والنسخة والهدف والنية. احتفظ بـ `schemaVersion: 2` المولد ومعرف `id` ثابت بأحرف صغيرة وشريحة `app` والالتزام الأساسي الكامل. املأ `title` و `summary` و `description` و `author`. زد العدد الصحيح الموجب `version` مع كل تحديث.
-- **README.md** يشرح ما الذي يتغير وكيفية تجربته وما الذي يجب التحقق منه بعد الإزالة.
-- **changes.patch** يحتوي على إضافات وتحريرات نصية عادية من Git. احتفظ بكل مسار داخل مجلد الهدف. ترفض الحذوفات والروابط الرمزية وتغييرات بيانات Git الوصفية.
+## إكمال الحزمة {#package}
 
-على سبيل المثال تصف هذه الحقول في `mod.json` تغييرا على تسمية قائمة إنجليزية. استبدل الملف والنص بتلك التي غيرتها فعلا.
+احتفظ بثلاثة ملفات فقط في `.agent-native/mods/clear-menu-label/`.
+
+- يحدّد **mod.json** التطبيق. تحقّق من `app` (`excalidraw`) و`target.repo` (`excalidraw/excalidraw`) و`target.subdir` (`.` لجذر المستودع).
+- ينبغي أن يشرح **README.md** كيفية اختبار التغيير والتراجع عنه.
+- يحتوي **changes.patch** على الفروق. يُسمح فقط بإضافة نصوص وتحريرها داخل المجلد الهدف بحد أقصى 2 MiB.
+
+استبدل هذه الحقول في `mod.json`. استخدم اسمك العلني بصفتك المؤلف. احتفظ ببقية الحقول المولّدة، بما فيها `schemaVersion` بالقيمة 2 و`version` بالقيمة 1.
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-تبحث الفحوص عن نص حرفي. إذا لم تكن لديك فحوص ملفات احتفظ بـ `metadata.checks` كمصفوفة فارغة. تحقق من المجلد ثم اختبر [تطبيق الـMod وإزالته](/docs/mod-cli-stack/) في استنساخ نظيف منفصل.
+تحقّق من صلاحية الحزمة من جذر نسخة العمل.
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
 
-## مشاركة رابط مثبت {#share}
+يفحص `validate` التنسيق. يبحث `add` عن النص الحرفي الوارد في `includes`. استخدم `"checks": []` لتخطي فحوص النص.
 
-استبدل `owner/repo` بمستودع GitHub موجود تتحكم فيه. تعرض المعاينة الوجهة والبصمة وقائمة الملفات.
+## اختبار التعديل {#test-the-mod}
+
+من المجلد نفسه، جرّب التعديل على نسخة ثانية.
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+افتح القائمة أعلى اليسار وابحث عن **Export drawing as image...**. أوقف التطبيق باستخدام **Ctrl+C**. أزل التعديل وأعد فتح نسخة الاختبار للتأكد من عودة **Export image...**.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+اضغط على **Ctrl+C** مرة أخرى قبل المتابعة.
+
+## مشاركة رابط ثابت لإيداع محدّد {#share}
+
+ضع مكان `owner/repo` مستودعًا على GitHub تتحكم فيه.
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-تحقق من رؤية المستودع واقرأ الملفات الثلاثة كلها بحثا عن بيانات خاصة. عندما يكون لديك إذن بالدفع كرر الأمر بدون `--dry-run`. تدفع واجهة سطر الأوامر فرع مراجعة وتعيد مرجعا بالشكل `owner/repo/mods/clear-menu-label@commit`.
+ابحث عن `planned` وتأكد من تطابق `digest` (بصمة الملفات) مع نتيجة `validate`. لا تتصل هذه المعاينة بـ GitHub. تحقّق هناك من إعدادات ظهور المستودع وصلاحيتك للدفع إليه. راجع الملفات الثلاثة بحثًا عن بيانات خاصة.
 
-يمكن لزميل تمرير ذلك المرجع إلى `npx an-mod add` مع `--plan`. ادمج فرع المراجعة قبل نشر نسخة أعلى في المسار نفسه. إرسال المتجر خطوة منفصلة.
+عندما تكون مستعدًا للمشاركة، كرّر الأمر من دون `--dry-run`. يدفع الأمر فرعًا جديدًا فورًا من دون طلب تأكيد. في المستودع العام، يمكن لأي شخص رؤية الفرع واسم Git والبريد الإلكتروني المسجّلين في الإيداع. شارك قيمة `url` التي يُرجعها الأمر ليتمكن زملاؤك من [فحص ذلك الإيداع بعينه وتثبيته](/docs/mod-cli-stack/#github). النشر على GitHub لا يرسل التعديل إلى «التطبيقات والتعديلات».
 
-يمكن مشاركة الـ mod الخاص بك بمجرد وضعه على GitHub. وفي هذه الأثناء، يستطيع أي شخص تثبيته الآن مباشرة من رابط GitHub الخاص بك باستخدام `npx an-mod add <your-github-url>`. تتضمن نتيجة `publish` الرابط المثبت `url` للمشاركة. راجع [تثبيت أي mod من رابط GitHub](/docs/mod-cli-stack/#github).
+للتحديث، ادمج الفرع أولًا في الفرع الافتراضي للمستودع الهدف. أبقِ `id` و`app` كما هما وزِد القيمة الصحيحة للعدد في `version`.
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `Package already exists` افتح الحزمة الموجودة. لن يؤدي تنفيذ `init` مجددًا إلى تحديث رقعتها.
+- `Missing manifest text or intent` املأ `title` و`summary` و`description` و`author` و`metadata.intent`.
+- `Supply a stable owner/repo/path destination` أضف مجلدًا بعد اسم المستودع واحذف `@ref`.

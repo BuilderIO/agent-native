@@ -1,18 +1,14 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
   IconChevronRight,
-  IconCopy,
   IconSparkles,
   IconTerminal2,
-  IconX,
 } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
-import { copyText } from "../website-redesign/ds/clipboard";
-import { IconButton } from "../website-redesign/ds/icon-button";
-import { useSnackbar } from "../website-redesign/ds/snackbar";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { Command, CopySnippet } from "./store-command";
 import { useDemoSteps } from "./store-demo-kit";
 import type { Mod } from "./store-mods-data";
 import { useStorePath } from "./store-site-flag";
@@ -27,35 +23,6 @@ const examples = [
 ] satisfies { repo: Mod["app"]; id: Mod["id"] }[];
 
 const durations = examples.map(() => 9000);
-
-function CopySnippet({
-  value,
-  label,
-  pause,
-}: {
-  value: string;
-  label: string;
-  pause: () => void;
-}) {
-  const t = useT();
-  const notify = useSnackbar();
-  async function copy() {
-    pause();
-    if (await copyText(value)) notify(t("common.copied"));
-    else notify(t("common.copyFailed"), <IconX size={16} aria-hidden />);
-  }
-  return (
-    <IconButton
-      className="mod-cli-copy"
-      dimBorder
-      aria-label={label}
-      title={label}
-      onClick={() => void copy()}
-    >
-      <IconCopy size={17} stroke={1.6} aria-hidden />
-    </IconButton>
-  );
-}
 
 export function ModCliSection() {
   const t = useT();
@@ -73,8 +40,6 @@ export function ModCliSection() {
     skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
   }));
   const pause = () => setCopies((count) => count + 1);
-  const commandStyle =
-    "text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed [overflow-wrap:anywhere] sm:text-sm";
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
 
@@ -103,7 +68,7 @@ export function ModCliSection() {
             {t("store.cliBody")}
           </p>
           <Link
-            to={path("/docs/mod-cli")}
+            to={path("/docs/skills")}
             className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline! focus-visible:underline!"
           >
             {t("store.cliSetup")}
@@ -131,18 +96,11 @@ export function ModCliSection() {
                   <CopySnippet
                     label={t("common.copyCode")}
                     value={install}
-                    pause={pause}
+                    className="mod-cli-copy"
+                    onCopy={pause}
                   />
                 </div>
-                <code dir="ltr" className={commandStyle}>
-                  <span
-                    aria-hidden
-                    className="select-none text-[var(--b-text-link)]"
-                  >
-                    ${" "}
-                  </span>
-                  {install}
-                </code>
+                <Command prompt>{install}</Command>
               </div>
               <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
                 <div className="flex items-center justify-between">
@@ -153,12 +111,11 @@ export function ModCliSection() {
                   <CopySnippet
                     label={t("siteContent.copyPrompt")}
                     value={skill}
-                    pause={pause}
+                    className="mod-cli-copy"
+                    onCopy={pause}
                   />
                 </div>
-                <code dir="ltr" className={commandStyle}>
-                  {skill}
-                </code>
+                <Command>{skill}</Command>
               </div>
             </div>
           ))}

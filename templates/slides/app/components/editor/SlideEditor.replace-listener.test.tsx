@@ -702,7 +702,10 @@ describe("SlideEditor with a newer version of the edited slide", () => {
         name: "styleInspector.bringToFront",
       }).closest<HTMLElement>('[role="menu"]');
       expect(submenu?.className).toContain("z-[2147483647]");
-      expect(submenu?.style.animation).toBe("none");
+      expect(submenu?.dataset.state).toBe("open");
+      expect(
+        submenu?.classList.contains("data-[state=open]:!animate-none"),
+      ).toBe(true);
       expect(submenu?.style.transition).toBe("none");
     });
   });
@@ -754,7 +757,10 @@ describe("SlideEditor with a newer version of the edited slide", () => {
 
     rightClick();
     const firstMenu = getByRole("menu");
-    expect(firstMenu.style.animation).toBe("none");
+    expect(firstMenu.dataset.state).toBe("open");
+    expect(
+      firstMenu.classList.contains("data-[state=open]:!animate-none"),
+    ).toBe(true);
     expect(firstMenu.style.transition).toBe("none");
 
     const dragStart = new Event("dragstart", {
