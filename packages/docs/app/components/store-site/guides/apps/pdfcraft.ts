@@ -61,7 +61,7 @@ export const pdfcraft: AppGuide = {
     bad: [
       "**Keep sensitive redactions out of PdfCraft.** In the Mac app, blacking out a small label erased the photo behind it. In a copy made with its command-line tool on a Mac, the word survived in hidden picture descriptions that a screen reader can read aloud.",
       "**A small edit can shift the layout.** Replacing a word with PdfCraft’s command-line tool on a Mac moved bullets and indents. The makers also warn that exporting to Word loses the layout.",
-      "**Try your printer before switching.** One person got color pages after choosing grayscale. Another got A3 instead of A4. We didn’t test printing.",
+      "**Try your printer before switching.** One person got color pages after choosing grayscale. Another got A3 instead of A4. In Agent-Native Desktop, nothing happened when we pressed Print. In Chrome, the same web edition opened the print window.",
       "**Duplicate the original before editing.** When we saved without choosing a new name in PdfCraft’s command-line tool on a Mac, the changes went into the file we opened.",
     ],
   },
@@ -82,7 +82,7 @@ export const pdfcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the web edition, save it and print a page.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
+    "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the web edition and save it. Don’t count on printing from Agent-Native Desktop: nothing happened when we pressed Print there.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
   method: [
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
@@ -256,7 +256,7 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Does PdfCraft work on Windows and Linux?",
-      "**Yes, as well as Mac.** We tested it on a Mac and didn’t try printing. Several of the printing complaints come from Windows.",
+      "**Yes, as well as Mac.** We tested it on a Mac. Several of the printing complaints come from Windows.",
       "PdfCraft downloads",
       "https://github.com/storytold/pdfcraft/releases/latest",
     ],

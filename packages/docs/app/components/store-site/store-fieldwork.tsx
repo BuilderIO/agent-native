@@ -33,8 +33,8 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
-      /** How many repeated actions each time adds up. One unless it says eight. */
-      actions?: 1 | 8;
+      /** How many repeated actions each time adds up. One unless the job repeats. */
+      actions?: 1 | 4 | 7 | 8 | 20;
     }[];
   }[];
   images: { app?: string; src: string; caption: string }[];

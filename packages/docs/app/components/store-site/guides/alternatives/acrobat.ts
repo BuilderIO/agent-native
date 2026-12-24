@@ -165,7 +165,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does printing work in PdfCraft?",
-            a: "**It depends on your setup.** One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
+            a: "**It depends on your setup.** In Agent-Native Desktop, nothing happened when we pressed Print. The same web edition opened the print window in Chrome. One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
             sources: [
               [
                 "A bug report about grayscale printing",
