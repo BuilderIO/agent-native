@@ -4,122 +4,133 @@ import type { GuideData } from "./types";
 export const claudeCode: GuideData = {
   slug: "claude-code",
   grid: {
-    apps: ["Claude Code", "OpenCode"],
+    apps: ["Claude Code", "OpenCode", "Codex CLI"],
     rows: [
       {
         id: "project-instructions",
         name: "Project instructions",
-        values: ["verified", "verified"],
-        note: "Both read AGENTS.md and CLAUDE.md. If a folder has both, OpenCode uses AGENTS.md.",
+        values: ["verified", "verified", "verified"],
+        note: "Claude Code reads CLAUDE.md, or AGENTS.md in a project without a CLAUDE.md. OpenCode reads both kinds, and uses AGENTS.md if a folder has both. Codex CLI reads AGENTS.md by default. Add CLAUDE.md to its fallback filenames setting if you want it read when AGENTS.md is missing.",
         sources: [
           "https://code.claude.com/docs/en/memory",
           "https://opencode.ai/docs/instructions/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/src/agents_md.rs",
         ],
       },
       {
         id: "permissions",
         name: "Approve or block actions",
-        values: ["verified", "verified"],
-        note: "The rules work differently. In OpenCode, the last matching rule wins.",
+        values: ["verified", "verified", "verified"],
+        note: "The rules work differently. In OpenCode, the last matching rule wins. Codex CLI combines an approval setting with a sandbox setting for commands, for example read-only, or limited to this project folder.",
         sources: [
           "https://code.claude.com/docs/en/permissions",
           "https://opencode.ai/docs/permissions/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/config.schema.json",
         ],
       },
       {
         id: "undo",
         name: "Undo edits",
-        values: ["partial", "partial"],
-        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB.",
+        values: ["partial", "partial", "missing"],
+        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB. Codex CLI has no command to undo file edits. Pressing Esc twice steps back in the chat, but it does not put files back, so keep your work in Git if you’ll need a way back.",
         sources: [
           "https://code.claude.com/docs/en/checkpointing",
           "https://opencode.ai/docs/snapshots/",
+          "https://github.com/openai/codex/issues/11626",
         ],
       },
       {
         id: "model-choice",
         name: "Use other companies’ models",
-        values: ["partial", "verified"],
-        note: "Claude Code can reach other models through a gateway, but Anthropic doesn’t support it. OpenCode works with more than 200 providers and with models on your own computer.",
+        values: ["partial", "verified", "verified"],
+        note: "Claude Code can reach other models through a gateway, but Anthropic doesn’t support it. OpenCode works with more than 200 providers and with models on your own computer. Codex CLI builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI, Ollama and LM Studio, and you can add your own provider if it connects in OpenAI’s own format.",
         sources: [
           "https://code.claude.com/docs/en/llm-gateway",
           "https://opencode.ai/docs/providers/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/model-provider-info/src/lib.rs",
         ],
       },
       {
         id: "skills",
         name: "Reusable skills",
-        values: ["verified", "verified"],
-        note: "OpenCode also finds the skills in your .claude folder.",
+        values: ["verified", "verified", "verified"],
+        note: "OpenCode also finds the skills in your .claude folder. Codex CLI lists skills in its terminal.",
         sources: [
           "https://code.claude.com/docs/en/skills",
           "https://opencode.ai/docs/skills/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/tui/src/slash_command.rs",
         ],
       },
       {
         id: "helper-agents",
         name: "Helper agents",
-        values: ["verified", "verified"],
-        note: "OpenCode can give each helper its own model.",
+        values: ["verified", "verified", "verified"],
+        note: "OpenCode can give each helper its own model. Codex CLI has an agent command center and can switch between its helper agents in a session.",
         sources: [
           "https://code.claude.com/docs/en/sub-agents",
           "https://opencode.ai/docs/agents/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/tui/src/slash_command.rs",
         ],
       },
       {
         id: "mcp",
         name: "Connect outside tools with MCP",
-        values: ["verified", "verified"],
-        note: "Both connect to MCP servers.",
+        values: ["verified", "verified", "verified"],
+        note: "All three connect to MCP servers, extra tools the agent can call. Codex CLI defines them in its settings and can list their tools in the terminal.",
         sources: [
           "https://code.claude.com/docs/en/mcp",
           "https://opencode.ai/docs/mcp-servers/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/config.schema.json",
         ],
       },
       {
         id: "scripts-plugins",
         name: "Your own scripts and plugins",
-        values: ["verified", "verified"],
-        note: "Claude Code runs your scripts through hooks. OpenCode uses plugins.",
+        values: ["verified", "verified", "verified"],
+        note: "Claude Code runs your scripts through hooks. OpenCode uses plugins. Codex CLI has both lifecycle hooks in its settings and a plugins browser.",
         sources: [
           "https://code.claude.com/docs/en/hooks-guide",
           "https://opencode.ai/docs/plugins/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/config.schema.json",
         ],
       },
       {
         id: "scheduled-cloud",
         name: "Scheduled jobs with your computer off",
-        values: ["verified", "partial"],
-        note: "Cloud scheduled tasks run on Anthropic’s infrastructure while your computer is off. Desktop schedules and /loop require your machine. Anthropic calls the cloud tasks a research preview. In OpenCode, scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server.",
+        values: ["verified", "partial", "partial"],
+        note: "Cloud scheduled tasks run on Anthropic’s infrastructure while your computer is off. Desktop schedules and /loop require your machine. Anthropic calls the cloud tasks a research preview. In OpenCode, scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server. Codex CLI can open a session on Codex Cloud, which does not need your computer, but the CLI itself has no scheduled-job command. Set up the cloud environment first.",
         sources: [
           "https://code.claude.com/docs/en/routines",
           "https://opencode.ai/docs/cli/web/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/utils/cli/src/cloud_options.rs",
         ],
       },
       {
         id: "desktop-app",
         name: "Desktop app",
-        values: ["verified", "verified"],
-        note: "Both run outside the terminal too.",
+        values: ["verified", "verified", "verified"],
+        note: "All three run outside the terminal too. Its makers say you can continue a session in the Codex desktop app.",
         sources: [
           "https://code.claude.com/docs/en/overview",
           "https://opencode.ai/docs/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md",
         ],
       },
       {
         id: "phone",
         name: "Use it from your phone",
-        values: ["verified", "verified"],
-        note: "Claude Code works from the Claude phone app. OpenCode has its own iPhone and Android app.",
+        values: ["verified", "verified", "partial"],
+        note: "Claude Code works from the Claude phone app. OpenCode has its own iPhone and Android app. Codex CLI’s makers describe a background service for desktop and mobile apps, but they call that flow experimental and it needs setup.",
         sources: [
           "https://code.claude.com/docs/en/overview",
           "https://opencode.ai/",
+          "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/app-server-daemon/README.md",
         ],
       },
     ],
   },
   gridIntro:
-    "**Both apps support project instructions, permissions, skills and helper agents.** Their guides describe limits on what each can undo. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off.",
+    "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
     summary:
       "In our scripted terminal test, Claude Code read and changed files faster. OpenCode searched a large project faster. Counting the half-second wait we added to each reply would raise OpenCode’s speed grade from D to B.",
@@ -221,6 +232,7 @@ export const claudeCode: GuideData = {
         },
       ],
     },
+    { name: "Codex CLI" },
   ],
   questions: [
     [
@@ -249,9 +261,21 @@ export const claudeCode: GuideData = {
     ],
     [
       "Does it work on Windows?",
-      "Both do, in the terminal and as a desktop app.",
+      "All three do, in the terminal and as a desktop app.",
       "OpenCode downloads",
       "https://opencode.ai/",
+    ],
+    [
+      "Can I use Codex CLI without an OpenAI account?",
+      "Yes, with a model on your own computer. Codex CLI’s makers say --oss uses a local Ollama or LM Studio server, which you start yourself. OpenAI’s models still need a ChatGPT sign-in or an API key.",
+      "Codex CLI’s local provider options",
+      "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/utils/cli/src/shared_options.rs",
+    ],
+    [
+      "Will Codex CLI read my CLAUDE.md?",
+      "Not by default. It reads AGENTS.md project instructions. Add CLAUDE.md to its fallback filenames setting if you want it read when AGENTS.md is missing.",
+      "How Codex finds project instructions",
+      "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/core/src/agents_md.rs",
     ],
     [
       "Can you keep your project setup?",
@@ -261,7 +285,7 @@ export const claudeCode: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
+    "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. Keep your work in Git, because Codex CLI has no undo for file edits.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
-    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and OpenCode’s public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nBoth apps had a dated, numbered release in each month from December 2025 through November 2026.\n\nThe screenshots come from the makers and show different projects. Some show earlier models.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
+    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026, and Codex CLI’s documentation and public code. We did not time Codex CLI. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for Claude Code and OpenCode. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall. Codex CLI has no speed grade yet.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nClaude Code and OpenCode each had a dated, numbered release in each month from December 2025 through November 2026. Codex CLI also had a stable release in each of those months, from rust-v0.65.0 on December 4, 2025 to rust-v0.170.0 on November 18, 2026.\n\nThe screenshots come from the makers and show different projects. Some show earlier models.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

@@ -141,6 +141,18 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "匯入前檢查 YNAB 匯出檔案",
+        workflow:
+          "選擇 Import my budget → nYNAB → Check balances without importing，然後選取預算計畫的 JSON 匯出檔案。記錄餘額與交易總額不一致的帳戶會排在最前面，並標為 Different。總額包含未來日期的交易，因此差異可能與匯出日期有關。返回並重新選擇檔案之前，不會匯入任何內容。",
+        alt: "Check balances 視窗列出三個帳戶，Everyday Card 標為 Different，另外兩個標為 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重複輸入的付款",
+        workflow:
+          "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前先查看備註。修改交易後，重新檢查。",
+        alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
@@ -984,6 +996,7 @@ const messages = {
       },
     },
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",

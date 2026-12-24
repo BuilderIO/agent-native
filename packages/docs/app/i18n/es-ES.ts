@@ -185,6 +185,18 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Revisa una exportación de YNAB antes de importarla",
+        workflow:
+          "Elige Import my budget → nYNAB → Check balances without importing y selecciona la exportación JSON de tu plan. Las cuentas cuyo saldo indicado no coincide con sus movimientos aparecen primero, marcadas como Different. Los totales incluyen movimientos futuros, así que una diferencia puede deberse a la fecha de exportación. No se importa nada hasta que vuelvas atrás y elijas de nuevo el archivo.",
+        alt: "La ventana Check balances muestra tres cuentas. Everyday Card está marcada como Different y las otras dos como Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Encuentra pagos que quizá anotaste dos veces",
+        workflow:
+          "Abre una cuenta, quita las búsquedas y los filtros y elige Find possible duplicates en el menú de la cuenta. Los pagos o ingresos con el mismo beneficiario, fecha e importe aparecen uno debajo del otro. Lee las notas antes de borrar nada, porque dos entradas idénticas pueden ser reales. Repite la comprobación después de un cambio.",
+        alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
+      },
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:
@@ -1102,6 +1114,8 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    getPaused:
+      "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",

@@ -1092,7 +1092,7 @@ export const pictureRevisions: Record<string, string> = {
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "220730f9da",
+  "figcraft-check-tap-zones": "e41b92ecad",
   "figcraft-classic-tools": "b55497cfde",
   "figcraft-compare-gaps": "36da55f0eb",
   "figcraft-simulate-colorblindness": "aec3ab0e8c",

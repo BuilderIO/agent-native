@@ -34,7 +34,6 @@ export function missingReason(
   reasons: GradeReasons,
 ): GradeReason | undefined {
   if (cell.value != null) return;
-  if (grade === "User feedback" && cell.gap === "split") return;
   // The table already shows this count in the open, so it isn’t repeated here.
   if (grade === "Compatibility" && cell.note) return { status: "Not graded" };
   if (reasons[grade]) return reasons[grade];
