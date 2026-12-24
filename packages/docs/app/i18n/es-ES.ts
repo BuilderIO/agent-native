@@ -427,7 +427,7 @@ const esES = {
         intro:
           "Ten el chat junto al código y consulta las sesiones de tus agentes en su propia ventana. El aspecto está pensado para temas oscuros. Con temas claros o de alto contraste, verás el aspecto estándar de VS Code.",
         requires:
-          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión.",
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Problema conocido: un chat en curso en la ventana Agents solo muestra los botones de permisos y de modo del agente con el aspecto del mod desactivado. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos.",
         task: "Preguntar por el código que estás leyendo",
         workflow:
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
