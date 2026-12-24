@@ -845,11 +845,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -861,11 +856,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3843,11 +3833,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -3859,11 +3844,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
