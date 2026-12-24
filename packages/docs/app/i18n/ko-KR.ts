@@ -1383,11 +1383,11 @@ const koKR = {
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
-      "한 사람의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
+      "한 사람의 후기 1건을 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
-    reportsCount: "{{total}}개 신고",
-    fewReports: "등급을 받으려면 신고 {{reportsNeeded}}개가 필요합니다.",
+      "{{count}}명의 후기를 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+    reportsCount: "후기 {{total}}개",
+    fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 시각적 계획 데모",

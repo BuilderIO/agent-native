@@ -1374,11 +1374,11 @@ const arSA = {
     love: "يحبّ المستخدمون",
     miss: "يفتقده المستخدمون",
     countedOne:
-      "لقد احتسبنا بلاغاً من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}}.",
+      "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
-    reportsCount: "{{total}} تقارير",
-    fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تقارير.",
+      "لقد احتسبنا {{count}} من التعليقات. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    reportsCount: "{{total}} من التعليقات",
+    fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
   },
   demoVideo: {
     visualPlanningAria: "عرض Agent-Native للتخطيط المرئي",

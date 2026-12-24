@@ -1270,11 +1270,11 @@ const zhCN = {
     barPositive: "正面",
     barMixed: "中立",
     barNegative: "负面",
-    countedOne: "我们已计入一人的举报。评分需要 {{reportsNeeded}} 人举报。",
+    countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
-      "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
-    reportsCount: "{{total}} 份报告",
-    fewReports: "评级需要 {{reportsNeeded}} 份报告。",
+      "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    reportsCount: "{{total}} 条反馈",
+    fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",
