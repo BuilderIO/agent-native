@@ -559,21 +559,21 @@ export const gradeReasons: Partial<
     "Claude Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
     },
     OpenCode: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
     },
     "Codex CLI": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -592,7 +592,7 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -604,7 +604,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -616,12 +616,12 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "All of these apps work directly on your Git repositories, so there is no project file to convert when you switch.",
+          "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "We added Emdash on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
         status: "Not tested",
       },
       "User feedback": {
@@ -751,10 +751,15 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
+      Overall: {
+        sentence:
+          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
+      },
       Compatibility: {
         sentence:
-          "We added ChartDB on December 24, 2026, and haven’t tested moving a dbdiagram.io file into it yet.",
-        status: "Not tested",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -1449,14 +1454,19 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
+      Overall: {
+        sentence:
+          "None of the 14 layouts we counted came in unchanged. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
+      },
       Compatibility: {
         sentence:
-          "We added Scribus on December 24, 2026, and haven’t opened any layouts in it yet.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 14 did, and none of them came in unchanged.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
-          "We added Scribus on December 24, 2026, and haven’t timed it yet.",
+          "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1533,7 +1543,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1550,7 +1560,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
         status: "Can't test yet",
       },
     },
@@ -1562,8 +1572,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2338,7 +2348,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
         status: "Can't test yet",
       },
     },
@@ -2350,7 +2360,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2362,12 +2372,12 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Compatibility: {
         sentence:
-          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t opened any Sibelius scores in them yet.",
-        status: "Not tested",
+          "We couldn’t activate the Sibelius trial to check scores sent back to it. On the way into LilyPond, one of 20 MusicXML scores came out right.",
+        status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t timed them yet.",
+          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2656,12 +2666,12 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
         status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2673,7 +2683,7 @@ export const gradeReasons: Partial<
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
         status: "Can't test yet",
       },
       Development: {
@@ -2683,7 +2693,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2695,13 +2705,13 @@ export const gradeReasons: Partial<
     MAZANOKE: {
       Compatibility: {
         sentence:
-          "We added MAZANOKE on December 24, 2026, and haven’t run TinyPNG’s test pictures through it yet.",
-        status: "Not tested",
+          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
+        status: "Can't test yet",
       },
       Performance: {
         sentence:
-          "We added MAZANOKE on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2881,21 +2891,21 @@ export const gradeReasons: Partial<
     Ghostty: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
     },
     Warp: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
     },
     iTerm2: {
       Compatibility: {
         sentence:
-          "All of these terminals run shell commands, so there’s no terminal project file to convert.",
+          "All three terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
       Performance: {
