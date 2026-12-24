@@ -279,6 +279,11 @@
     "note": "Open-source photo editor. Local editing requires no subscription.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "label": "Free",
+    "note": "LilyPond and Frescobaldi are both free and open source.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/LICENSE"
+  },
   "Loom": {
     "label": "Free tier",
     "note": "Starter includes up to 25 videos per person and 5 minutes per recording.",

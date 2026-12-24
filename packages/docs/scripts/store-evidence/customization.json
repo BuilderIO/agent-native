@@ -284,6 +284,11 @@
     "note": "Modify the raw processing code to change how exposure and shadow adjustments affect photos.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "level": "source",
+    "note": "The code of both is public, so you can change it and build your own copy. LilyPond can also be extended with small scripts.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/README.md"
+  },
   "Loom": {
     "level": "extensions",
     "note": "Connect Loom’s recording SDK to a button on your website so visitors can record without leaving the page.",

@@ -2133,6 +2133,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "LilyPond and Frescobaldi": {
+      Compatibility: {
+        sentence:
+          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t opened any Sibelius scores in them yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t timed them yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LilyPond and Frescobaldi.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/solidworks": {
     FreeCAD: {

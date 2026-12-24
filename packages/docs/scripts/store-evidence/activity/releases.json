@@ -367,6 +367,11 @@
     "counted": 1,
     "released": 1
   },
+  "LilyPond and Frescobaldi": {
+    "source": "https://github.com/lilypond/lilypond/releases",
+    "counted": 12,
+    "released": 1
+  },
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,

@@ -90,7 +90,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "premiere-pro":
     "Kdenlive suits new interviews, Shotcut suits mixed footage and FilmCraft mirrors Premiere’s layout. Keep Premiere Pro if clients need editable project files.",
   sibelius:
-    "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
+    "MuseScore Studio suits clicking notes in for free. LilyPond suits typing music as text for the printed page. Keep Sibelius for scores in rehearsal.",
   solidworks:
     "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
