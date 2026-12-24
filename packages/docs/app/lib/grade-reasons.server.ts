@@ -989,7 +989,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+          "We couldn’t verify 11 of the 15 features we checked for Agent-Native Mail.",
         status: "Can't test yet",
       },
       Overall: {
@@ -3736,7 +3736,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+          "We couldn’t verify 11 of the 15 features we checked for Agent-Native Mail.",
         status: "Can't test yet",
       },
       Overall: {

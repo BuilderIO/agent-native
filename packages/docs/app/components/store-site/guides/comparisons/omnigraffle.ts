@@ -19,6 +19,17 @@ export const omnigraffle: GuideData = {
         tested: [1],
       },
       {
+        id: "connectors",
+        name: "Connect shapes with lines",
+        values: ["verified", "verified", "partial"],
+        note: "In OmniGraffle and Excalidraw, the line between two shapes stays attached when you move one. In Graphviz Online, you type the lines and can’t drag the shapes.",
+        sources: [
+          "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/drawing-basics/#connecting-shapes-with-lines",
+          "https://github.com/excalidraw/excalidraw/blob/c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c/packages/element/src/binding.ts#L1794-L1796",
+          "https://github.com/dreampuf/GraphvizOnline/blob/ecaf161aade6111e60f49abf03a5442a6f6beec5/index.html#L16-L22",
+        ],
+      },
+      {
         id: "scale",
         name: "Draw to an exact scale",
         values: ["verified", "missing", "missing"],

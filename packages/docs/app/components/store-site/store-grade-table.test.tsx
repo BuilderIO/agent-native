@@ -1350,8 +1350,9 @@ it("grades an original from at least 20 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
+  // oracle-change: One of Audition’s 13 features isn’t confirmed, so Features is 92.3 and Overall 94.9.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · A · 100/100",
+    "- Overall · A · 94.9/100",
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({
