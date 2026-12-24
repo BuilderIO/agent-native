@@ -756,7 +756,7 @@ const enUS = {
       "mermaid-rename-node":
         "See every affected line before renaming a node ID.",
       "mermaid-number-edges":
-        "See linkStyle numbers and jump from an edge to its code.",
+        "Click a numbered arrow in a flowchart to jump to its line of code.",
       "plannotator-check-overlaps":
         "Jump between edits that touch the same words before you send feedback.",
       "plannotator-check-anchors":
@@ -766,23 +766,23 @@ const enUS = {
       "open-webui-collect-code":
         "Download every code block in a reply as one Markdown file, in order.",
       "svgedit-select-matching-paint":
-        "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+        "Select visible, unlocked shapes with the same fill or outline color.",
       "svgedit-merge-shades":
         "Preview similar fill colors, choose which shades to merge and undo all the changes at once.",
       "graphviz-trace-branch":
         "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
       "graphviz-shortest-route":
-        "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
+        "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
       "jsoncrack-create-patch":
-        "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+        "Compare two versions of your JSON and copy or download the changes as a patch.",
       "jsoncrack-find-outliers":
         "Right-click an array to jump to objects with missing keys or inconsistent value types. Press Escape to clear.",
       "dbeaver-compare-results":
-        "Find added, removed and changed cells across two open SQL results.",
+        "Match two SQL results by a unique column to find added, removed and changed cells.",
       "figcraft-check-tap-zones":
-        "Audit tap target sizes and hit-area overlaps in Dev Mode.",
+        "Find small tap targets and see which would overlap if enlarged.",
       "openpencil-preview-breakpoints":
-        "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
+        "Compare one auto-layout frame at phone, tablet and desktop widths side by side.",
       "openslide-speaker-teleprompter":
         "Read scrolling speaker notes while keeping the next slide and elapsed time in view.",
       "hyperframes-zoom-clicks":
@@ -796,7 +796,7 @@ const enUS = {
       "jspaint-tile-preview":
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
-        "Spot slides whose speaker notes take longer to read than the time you set.",
+        "Find slides whose notes take longer to read aloud than the slide allows.",
       "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
@@ -833,13 +833,13 @@ const enUS = {
       "materialcraft-trace-impact":
         "See the shortest path from a selected node to each output it affects.",
       "effectcraft-find-gaps":
-        "Jump to frames in the work area with no enabled visual layer.",
+        "Jump to stretches of the timeline where no active video or image layer plays.",
       "effectcraft-find-busy-frames":
-        "Jump to the busiest spans and see which visible layers overlap.",
+        "Jump to the stretches where the most layers overlap on the timeline.",
       "notecraft-show-backlinks":
-        "Open referring paragraphs from other pages in your notebooks that link to the current page.",
+        "Jump to paragraphs on other pages that link to the current page.",
       "notecraft-find-broken-links":
-        "Scan your notebooks from search and list unresolved local link targets without creating new pages.",
+        "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
         "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
       "mailcraft-check-audience":
@@ -849,23 +849,24 @@ const enUS = {
       "vectorcraft-compare-gaps":
         "Mark the one uneven gap in a row of selected shapes right on the canvas.",
       "vectorcraft-flag-fractional-edges":
-        "List shapes whose edges land between whole pixels at your export scale before you export.",
+        "Find shapes whose edges fall between pixels at your chosen export size.",
       "lightcraft-focus-peaking": "Highlight sharp edges to check focus.",
       "lightcraft-blink-compare":
         "Flip between two shots at the exact same pan and zoom so small focus and exposure shifts stand out.",
       "solidcraft-check-bed-fit":
-        "Test a solid in all six axis orientations against your printer volume and edge clearance.",
+        "Check whether a part fits your 3D printer in six different orientations.",
       "solidcraft-compare-blanks":
-        "Compare rectangular billet and round bar stock, allowance, volume removed, and yield per solid.",
+        "Compare how much material you’d remove from a rectangular block or a round bar.",
       "texturecraft-check-seams":
-        "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
+        "Find mismatched edges that could leave visible seams when a texture repeats.",
       "texturecraft-budget-maps":
-        "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
+        "Compare how much graphics memory your textures need at full and half resolution.",
       "photocraft-check-fringes":
-        "Spot white and dark matte halo fringes in Select and Mask.",
+        "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "posthog-rotate-dashboards":
-        "Cycle through product, revenue and reliability dashboards on one fullscreen team display.",
-      "opendesign-comments": "Mention @Claude in an OpenDesign comment.",
+        "Choose which dashboards to cycle through on a shared screen and how often to switch.",
+      "opendesign-comments":
+        "Tag @Claude in a comment to get feedback without leaving your design.",
       "opendesign-check-tap-targets":
         "Find small buttons and links at the current preview size.",
       "presenton-comments": "Ask @Claude to refine a slide.",
@@ -875,9 +876,9 @@ const enUS = {
       "pireel-correct-all":
         "Correct a name or phrase across captions without changing their timing.",
       "musescore-find-parallels":
-        "Step through parallel 5ths and octaves between two parts using native selection.",
+        "Step through parallel fifths and octaves between two selected parts.",
       "musescore-check-page-turns":
-        "Jump to part page breaks with too little rest to turn the page.",
+        "Find page turns where a player has too little time to turn the page.",
       "audacity-detect-plosives":
         "Label the pops and thumps in a voice recording so you can fix each one.",
       "audacity-tame-sibilance":
@@ -886,7 +887,7 @@ const enUS = {
       "excalidraw-code-window":
         "Add syntax highlighting to code snippets in an Excalidraw sketch.",
       "super-productivity-focus3":
-        "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
+        "Star three tasks in Today to fold away the rest while keeping urgent tasks visible.",
       "squoosh-batch-compression":
         "Compare file sizes and save the JPEGs individually or together in a ZIP file.",
       "opencode-review": "Mark a file as reviewed and jump to the next diff.",
@@ -895,31 +896,32 @@ const enUS = {
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
       "pdfcraft-compare-ocr":
-        "Compare embedded text with a new scan and choose which regions to replace.",
+        "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":
         "Audition a new take and replace a caption and its audio together.",
       "appflowy-export-markdown":
-        "Export an AppFlowy page or space to Markdown with headings, checklists, tables and code intact.",
+        "Export pages or spaces to Markdown with headings, checklists, simple tables and code.",
       "excalidraw-paste-table":
         "Turn copied spreadsheet cells into an editable whiteboard table in one paste.",
       "univer-compare-sheets":
         "See exactly which prices changed between two versions of a quote.",
       "univer-formula-auditor":
-        "Trace a formula step by step and highlight the cells it uses and affects.",
+        "Step through a formula and highlight its inputs and the cells that directly use its result.",
       "univer-match-names":
         "Pair 'Acme, Inc.' with 'ACME Incorporated' across two lists and leave ambiguous matches for review.",
       "univer-split-rows":
         "Turn a comma-separated guest list into one row per person with the event details copied down.",
       "univer-unpivot-columns":
-        "Turn twelve monthly columns into a clean list of dates and sales with each customer still attached.",
+        "Turn monthly columns into rows of dates and sales while keeping each customer’s name.",
       "excalidraw-tidy-diagram":
         "Turn a tangled flowchart into readable rows while keeping its arrows attached.",
       "excalidraw-slides":
         "Use the arrow keys to move between frames and Esc to return to your canvas.",
       "appflowy-assistant": "Ask about selected text on a page.",
-      "excalidraw-agent-mentions": "Tag @Claude or @ChatGPT on a diagram.",
+      "excalidraw-agent-mentions":
+        "Tag @Claude or @ChatGPT in a diagram comment to ask for missing steps.",
       "excalidraw-export-grid":
-        "Keep the graph paper behind a floor plan when saving it as a PNG.",
+        "Keep the grid behind your drawing when exporting a PNG or SVG.",
       "excalidraw-highlight-words":
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
@@ -931,13 +933,13 @@ const enUS = {
       "appflowy-agent-mentions":
         "Ask @Claude or @ChatGPT about a note or selected text in a comment.",
       "excalidraw-select-branch":
-        "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
+        "Drag a flowchart branch together without moving shapes shared with another branch.",
       "gridcraft-compare-sheets":
         "Highlight changed, added and removed values across two sheets.",
       "gridcraft-unpivot-columns":
         "Turn monthly columns into rows on a new sheet and keep the original intact.",
       "hyperframes-copy-chapters":
-        "Paste a finished list of chapter titles and timestamps straight into a video description.",
+        "Copy chapter titles and timestamps for your video description.",
       "memos-carry-unfinished":
         "Start a linked draft with only the unchecked tasks from a memo.",
       "memos-split-headings":
@@ -945,14 +947,15 @@ const enUS = {
       "univer-highlight-duplicates":
         "Spot repeated values or rows and copy clean data to a new sheet.",
       "univer-quick-pivot":
-        "Turn a sales sheet into totals by region and month in one click.",
+        "Choose how to group sales by region and month, then put the totals on a new sheet.",
       "posthog-pin-baseline":
         "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
       "univer-keep-latest":
         "Keep the newest row for each ID and save older rows for reference.",
       "design-check-tap-zones": "Highlight small or overlapping touch targets.",
       "design-stress-text": "Expand labels by 35% without changing the design.",
-      "figcraft-simulate-colorblindness": "Compare four color vision modes.",
+      "figcraft-simulate-colorblindness":
+        "See how your design looks with four types of color blindness without changing its colors.",
       "openpencil-merge-shades":
         "Match similar fills and strokes across a set of icons using the most common shade in each group.",
       "openpencil-simulate-colorblindness":
@@ -966,7 +969,8 @@ const enUS = {
       "chrome-devtools-responsive-bar":
         "Find elements that push a local page past the edge of the viewport.",
       "figcraft-compare-gaps": "Spot the one uneven gap in a row of cards.",
-      "figcraft-export-presets": "Three PNG sizes in one step",
+      "figcraft-export-presets":
+        "Add 1x, 2x and 3x PNG exports to a layer or frame together.",
       "figcraft-merge-shades":
         "Turn six nearly identical grays into one consistent fill across the selection.",
       "figcraft-stress-test-text":
@@ -976,7 +980,7 @@ const enUS = {
       "openpencil-agent-mentions":
         "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
       "openpencil-remap-fonts":
-        "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
+        "Change a typeface and choose replacements for missing font weights.",
       "openpencil-spacing-guides":
         "Measure the space between pricing cards in pixels before moving anything.",
       "openpencil-stress-test-text":
@@ -988,19 +992,19 @@ const enUS = {
       "openslide-skip-slides":
         "Give the short version of a talk without deleting the technical slides from your deck.",
       "openslide-speaker-notes":
-        "See which slides run long before you present.",
+        "Set a time limit for each slide and see which ones run long in rehearsal.",
       "pdfcraft-agent-mentions":
         "Ask @Claude or @ChatGPT about a clause in a PDF comment.",
       "storybook-story-jump":
-        "Jump straight to any story from your local Storybook index directly from the top bar.",
+        "Pick any story from the top bar to open it in your local Storybook.",
       "storybook-viewport-bar":
-        "Check whether a story spills past the selected width.",
+        "Check whether a story fits on mobile, tablet and full-width screens.",
       "comfyui-compare-workflows":
         "Open Workflow to compare seeds, steps, samplers and links with another JSON file.",
       "comfyui-trace-inputs":
         "Right-click a node to select everything that feeds it. Press Esc to clear.",
       "openpencil-export-sets":
-        "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
+        "Export each selected layer as an SVG and three PNG sizes in one ZIP.",
       "clips-copy-chapters":
         "Preview and copy edited chapters as YouTube timestamps.",
       "clips-loop-selection":
@@ -1008,11 +1012,13 @@ const enUS = {
       "opendaw-strip-silence":
         "Cut the dead air between vocal takes while keeping every phrase on the beat.",
       "photocraft-separate-texture":
-        "Retouch skin texture and tone separately.",
+        "Split a photo layer into texture and tone so you can retouch each separately.",
       "super-productivity-freshstart":
-        "Move missed plans together without changing deadlines.",
-      "photocraft-darkroom": "Edit edge to edge in PhotoCraft.",
-      "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
+        "Reschedule overdue tasks together without moving their deadlines.",
+      "photocraft-darkroom":
+        "Give your photo more room with a dark workspace and floating panels.",
+      "photocraft-agent-mentions":
+        "Ask @Claude or @Codex about a layer and get a reply in its comment thread.",
       "brave-ask-my-tabs":
         "Put the tabs you choose into one question, and check the sources and wording before you share it.",
       "compositor-compare-edits":
@@ -1022,19 +1028,19 @@ const enUS = {
       "helio-custom-scale":
         "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
       "opendaw-select-alternates":
-        "Select every second hi-hat in one move and soften the offbeats together.",
+        "Select every second, third or fourth note to edit them together.",
       "squoosh-choose-background":
         "Put a transparent logo on the exact brand color before exporting a JPEG.",
       "squoosh-crop-freely":
         "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
       "squoosh-limit-size":
-        "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
+        "Adjust JPEG, WebP or AVIF quality automatically to fit a file size limit.",
       "squoosh-presets":
         "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
       "zen-agent-split-view":
-        "Tile Zen beside your full Agent-Native chat window.",
+        "Open Agent-Native beside the current page in Zen’s sidebar.",
       "zen-ask-my-tabs":
-        "Choose pages and edit exactly what goes to your assistant.",
+        "Choose tabs to ask about and review what you’ll share with your assistant.",
       "zen-link-scrolling":
         "Scroll two versions of a document together in split view.",
       "zen-snooze-tabs":
@@ -1054,7 +1060,7 @@ const enUS = {
       "syncthing-test-ignores":
         "Paste relative paths in Ignore Patterns to see the first matching rule before saving.",
       "immich-compare-details":
-        "Zoom into the same face in two photos at once and pick the better expression.",
+        "Zoom and pan two photos together to compare the same spot side by side.",
       "immich-rank-sharpness":
         "See which near-duplicate has the clearest detail before choosing what to keep.",
       "dbeaver-copy-mermaid":
@@ -1068,10 +1074,12 @@ const enUS = {
       "code-server-vertical-tabs":
         "Search open files by editor group in a vertical sidebar.",
       "mail-priority-inbox": "Show important conversations first.",
-      "calendar-conflict-preview": "Check overlaps and try a different time.",
+      "calendar-conflict-preview":
+        "See which events overlap and try up to two other times before saving.",
       "mail-split-pane": "Read mail beside your inbox.",
-      inbox: "Find chats that need a response.",
-      "calendar-focus-blocks": "Block focus time",
+      inbox: "See which chats need an answer, a plan review or an approval.",
+      "calendar-focus-blocks":
+        "Choose how long you need to focus and find open times on your calendar.",
       "mail-compose-dock": "Write a draft while browsing your inbox.",
       "mail-unanswered-questions": "Spot questions your draft hasn’t answered.",
       "calendar-meeting-briefs": "Prepare a private brief from an event.",
@@ -1081,7 +1089,7 @@ const enUS = {
       "codeedit-review-changes":
         "Step through code changes from the menu bar and mark what you’ve checked.",
       "ghostty-assistant-handoff":
-        "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
+        "Press Cmd+Shift+A to copy the path to a file of terminal history or Cmd+Option+A for just the current screen.",
       "ghostty-fix-this-error":
         "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
       "ghostty-natural-language-terminal":
@@ -1089,9 +1097,9 @@ const enUS = {
       "lapce-review-changes":
         "Step through code changes from the menu bar and mark what you’ve checked.",
       "openclaw-prompt-preflight":
-        "Spot a risky action in your prompt before it runs.",
+        "Review warnings about risky commands in your prompt before you send it.",
       "openclaw-session-brief-export":
-        "Take a clean summary of this session into another workspace.",
+        "Copy your first request and recent replies into an editable handoff.",
       "opencode-diff-bookmarks":
         "Pin diff hunks to revisit and track reviewed files across your workspace.",
       "zed-agent-tasks":
