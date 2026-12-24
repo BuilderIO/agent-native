@@ -9,7 +9,7 @@ import { resolveOgFontFiles } from "../../core/src/server/og-fonts";
 import { Logo } from "../app/components/website-redesign/ds/logo";
 import type { SocialCard } from "./social-cards";
 
-const version = 2;
+const version = 3;
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");

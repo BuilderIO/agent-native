@@ -139,13 +139,28 @@ it("shows a caption only for pictures that have one of their own", () => {
   );
 });
 
-it("says that AFFiNE’s plan is made up", () => {
+it("says on the page and in the text version that AFFiNE’s plan is made up", () => {
   const slide = alternativesGuide("notion")?.apps.affine?.slides?.find(
     ({ src }) => src.includes("board-affine"),
   );
   assert.isDefined(slide);
   const view = render(<InterfaceGallery slides={[slide]} />);
-  expect(view.container.textContent).toContain("The launch plan is made up.");
+  for (const text of [view.container.textContent, galleryMarkdown([slide])[0]])
+    expect(text).toContain("The launch plan is made up.");
+});
+
+it("keeps a picture in the text version when only its slide has a credit", () => {
+  const slide = {
+    src: "/tent.webp",
+    alt: "A tent icon",
+    caption: "We changed the colors.",
+    credit: { text: "Icon by Ana, CC0", href: "/icon", license: "/cc0" },
+  };
+  expect(galleryMarkdown([slide])).toEqual([
+    "[A tent icon](/tent.webp) · We changed the colors. · [Icon by Ana, CC0](/icon) · /cc0",
+  ]);
+  const { credit: _, ...uncredited } = slide;
+  expect(galleryMarkdown([uncredited])).toEqual([]);
 });
 
 it("adds a caption to the text version only when the picture has one", () => {

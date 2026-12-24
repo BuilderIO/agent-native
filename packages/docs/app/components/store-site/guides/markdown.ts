@@ -84,14 +84,14 @@ export function galleryMarkdown(
       continue;
     }
     const maker = pictureCredit(src);
-    if (!maker) continue;
+    if (!maker && !credit) continue;
     let line = captioned(link(alt, src), caption);
     if (credit) {
       line +=
         " · " + (credit.href ? link(credit.text, credit.href) : credit.text);
       if (credit.license) line += " · " + credit.license;
     }
-    if (credit?.href !== maker.href) line += creditText(src);
+    if (credit?.href !== maker?.href) line += creditText(src);
     entries.set(src, line);
   }
   return Array.from(entries.values());
