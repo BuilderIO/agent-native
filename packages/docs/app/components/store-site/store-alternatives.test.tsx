@@ -216,7 +216,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
   for (const n of [1, 2, 19]) {
-    expect(reports(n)).not.toMatch(/\d+ reports?/);
+    // oracle-change: The text now names the 40 reports a grade needs. No other number may show.
+    expect(reports(n).replace("A grade needs 40 reports.", "")).not.toMatch(
+      /\d+ reports?/,
+    );
+    expect(reports(n)).toContain("A grade needs 40 reports.");
     expect(reports(n)).toContain("Not yet graded");
   }
   expect(reports(20)).toContain(" · 20 reports · ");
