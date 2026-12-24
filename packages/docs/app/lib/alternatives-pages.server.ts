@@ -645,9 +645,10 @@ export function buildAlternativesPages(
                             ),
                         )
                         .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
                           "",
                         ]),
                     ]),

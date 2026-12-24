@@ -38,7 +38,7 @@ export const texturecraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-      caption: "This is TextureCraft on Mac.",
+      caption: "This is TextureCraft 0.7.4 on Mac.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",

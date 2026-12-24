@@ -15,6 +15,7 @@ export const acrobat: OriginalGuide = {
     {
       src: "/store-preview/guides/acrobat/document-acrobat.webp",
       alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
+      caption: "The page comes from NASA’s Earth at Night.",
     },
     {
       src: "/store-preview/guides/acrobat/cover-acrobat.webp",

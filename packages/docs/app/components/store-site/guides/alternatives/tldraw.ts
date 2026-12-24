@@ -190,6 +190,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
           credit: {
             text: "Photo: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",

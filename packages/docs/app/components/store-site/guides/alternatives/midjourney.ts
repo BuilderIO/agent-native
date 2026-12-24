@@ -215,7 +215,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/comfyui-butterfly-2.webp",
           alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-          caption: "No model is used.",
+          caption: "No AI model is used here.",
           width: 2880,
           height: 1800,
         },
