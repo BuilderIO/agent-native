@@ -607,7 +607,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  expect(find("SoundCraft")?.score).toBe("C74.4");
+  // oracle-change: The new everyday rows raised its Features grade.
+  expect(find("SoundCraft")?.score).toBe("B77.8");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
@@ -615,7 +616,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(weights()).toEqual([0, 0, 100]);
   // oracle-change: Only apps with six full months on record can rank on Development alone.
   expect(find("SoundCraft")?.score).toBe("No score");
-  expect(value("Brave")).toBe(development("Brave")?.score);
+  // oracle-change: Brave has no Overall now, so PostHog checks the value.
+  expect(value("PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
   // oracle-change: Apps without a file grade have no rank at this weight.
@@ -629,7 +631,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value("SoundCraft")).toBeCloseTo(100, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
-  for (const app of ["FigCraft", "VectorCraft", "Brave"])
+  // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
+  for (const app of ["FigCraft", "VectorCraft", "PostHog"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
   expect(value("GridCraft")).toBeCloseTo(30, 0);
@@ -641,7 +644,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  expect(find("SoundCraft")?.score).toBe("C74.4");
+  // oracle-change: The new everyday rows raised its Features grade.
+  expect(find("SoundCraft")?.score).toBe("B77.8");
 });
 
 it("switches AppFlowy screenshots, captions and full-size links together", async () => {

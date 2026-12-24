@@ -70,7 +70,7 @@ export const audition: GuideData = {
         sources: [
           "https://guides.lib.utc.edu/audition",
           "https://www.audacityteam.org/manual/effects/volume-and-compression/loudness-normalisation/",
-          "#scoring",
+          "",
         ],
         tested: [2],
       },
