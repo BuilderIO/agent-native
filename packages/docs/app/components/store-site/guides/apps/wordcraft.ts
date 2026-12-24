@@ -88,7 +88,12 @@ export const wordcraft: AppGuide = {
       "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files but didn’t open them in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
-      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
+      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
+      {
+        text: "separate benchmark of 1,000 Word files",
+        href: "https://github.com/jandira-tech/neurotic_docx_bench",
+      },
+      " by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
     ],
   ],
   studies: {},
@@ -110,12 +115,7 @@ export const wordcraft: AppGuide = {
           text: "University of Alberta Library",
           href: "https://zenodo.org/records/15802038",
         },
-        ", used under CC BY 4.0. The outside test is ",
-        {
-          text: "a benchmark of 1,000 Word files",
-          href: "https://github.com/jandira-tech/neurotic_docx_bench",
-        },
-        ", whose author also makes a competing tool.",
+        ", used under CC BY 4.0.",
       ],
     },
     {
