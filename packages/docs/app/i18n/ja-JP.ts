@@ -4305,7 +4305,7 @@ const jaJP = {
   },
   speed: {
     separateTests:
-      "{{shared}}を2回テストしました。その評価は{{other}}とのテスト結果に基づいています。{{extra}}の評価は{{shared}}との別のテストに基づいています。",
+      "{{shared}}を2回テストしました。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
   },
   grades: {
     app: "アプリ",

@@ -4341,7 +4341,7 @@ const ptBR = {
   },
   speed: {
     separateTests:
-      "Testamos o {{shared}} duas vezes. Sua nota vem do teste com o {{other}}. A nota do {{extra}} vem de um teste separado contra o {{shared}}.",
+      "Testamos {{shared}} duas vezes. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
   },
   grades: {
     app: "App",

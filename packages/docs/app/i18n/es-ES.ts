@@ -4359,7 +4359,7 @@ const esES = {
   },
   speed: {
     separateTests:
-      "Probamos {{shared}} dos veces. Su calificación proviene de la prueba con {{other}}. La calificación de {{extra}} proviene de una prueba separada contra {{shared}}.",
+      "Probamos {{shared}} dos veces. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
   },
   grades: {
     app: "App",
