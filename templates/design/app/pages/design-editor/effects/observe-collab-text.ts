@@ -228,22 +228,29 @@ export async function reloadOutOfDateFrame({
   // A disconnected collab doc still reports synced, so only the server is current.
   const newer = await readLiveFileContent(fileId);
   const pending = pendingLocalFileContentsRef.current.get(fileId);
-  if (!pending || pending.baseContent === undefined) {
-    return { blocked: "newer-change" };
+  // With no pending edit there is nothing local to merge or lose.
+  let merged: ReturnType<typeof mergeLocalEditOverNewerFrame> = {
+    content: newer,
+    replaced: [],
+  };
+  if (pending) {
+    if (pending.baseContent === undefined) return { blocked: "newer-change" };
+    merged = mergeLocalEditOverNewerFrame({
+      base: pending.baseContent,
+      local: pending.content,
+      newer,
+    });
   }
-  const merged = mergeLocalEditOverNewerFrame({
-    base: pending.baseContent,
-    local: pending.content,
-    newer,
-  });
   if (merged.blocked) return merged;
   // A queued save would lend the merged one its outdated expected version.
   const canceled = cancelQueuedFileContentSave(fileId);
   // A later merge must diff against this frame, not the one before it.
-  pendingLocalFileContentsRef.current.set(fileId, {
-    ...pending,
-    baseContent: newer,
-  });
+  if (pending) {
+    pendingLocalFileContentsRef.current.set(fileId, {
+      ...pending,
+      baseContent: newer,
+    });
+  }
   const { status } = applyFileContentUpdate(fileId, merged.content, {
     historyBeforeContent: newer,
     sourceBaseContent: newer,
@@ -252,7 +259,7 @@ export async function reloadOutOfDateFrame({
   });
   if (status !== "accepted") {
     if (canceled) queueFileContentSave(fileId, canceled.content, canceled);
-    pendingLocalFileContentsRef.current.set(fileId, pending);
+    if (pending) pendingLocalFileContentsRef.current.set(fileId, pending);
     return null;
   }
   setFileOutOfDate(fileId, false);

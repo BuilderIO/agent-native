@@ -824,7 +824,11 @@ export function useEditorContentAndComponents({
     ],
   );
 
+  const reloadingFileIdsRef = useRef(new Set<string>());
   const reloadOutOfDate = async (fileId: string) => {
+    // A second read could answer first and then be overwritten by an older one.
+    if (reloadingFileIdsRef.current.has(fileId)) return;
+    reloadingFileIdsRef.current.add(fileId);
     let merged: Awaited<ReturnType<typeof reloadOutOfDateFrame>>;
     try {
       merged = await reloadOutOfDateFrame({
@@ -842,6 +846,8 @@ export function useEditorContentAndComponents({
         title: designSaveErrorMessage(error) ?? t("common.genericError"),
       });
       return;
+    } finally {
+      reloadingFileIdsRef.current.delete(fileId);
     }
     if (!merged) return;
     if (merged.blocked) {

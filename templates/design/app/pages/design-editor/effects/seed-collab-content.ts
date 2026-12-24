@@ -102,7 +102,7 @@ export function runSeedCollabContent({
     if (text === pendingLocalContent) rememberSeededText();
     // Differing from the edit's base too means someone else wrote a newer frame.
     else if (
-      text &&
+      (text || lastSeededText) &&
       text !== lastSeededText &&
       pending.baseContent !== undefined &&
       text !== pending.baseContent

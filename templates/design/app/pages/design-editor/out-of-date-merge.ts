@@ -173,7 +173,7 @@ export function mergeLocalEditOverNewerFrame({
     root.replaceChildren(...page.childNodes);
   }
   const doctype = newerParsed.doc.doctype
-    ? `<!DOCTYPE ${newerParsed.doc.doctype.name}>\n`
+    ? new XMLSerializer().serializeToString(newerParsed.doc.doctype) + "\n"
     : "";
   return {
     content: doctype + newerParsed.doc.documentElement.outerHTML,

@@ -7,6 +7,15 @@ const page = (a: string, b: string) =>
   `<!DOCTYPE html>\n<html><head></head><body><p data-agent-native-node-id="a">${a}</p><p data-agent-native-node-id="b">${b}</p></body></html>`;
 
 describe("mergeLocalEditOverNewerFrame", () => {
+  it("keeps the doctype identifiers", () => {
+    const doctype =
+      '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">';
+    const html = `${doctype}\n<html><head></head><body></body></html>`;
+    expect(
+      mergeLocalEditOverNewerFrame({ base: html, local: html, newer: html }),
+    ).toMatchObject({ content: html });
+  });
+
   it("keeps the local value where both sides changed a node and the agent's change elsewhere", () => {
     const merged = mergeLocalEditOverNewerFrame({
       base: page("one", "two"),
