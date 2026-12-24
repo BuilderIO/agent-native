@@ -574,6 +574,7 @@ import { buildWorkspaceAppRequestContext } from "../agent/jev-tool-prefetch.js";
 // ---------------------------------------------------------------------------
 import {
   a2aActionResult,
+  a2aApprovalNotice,
   buildSelectedA2AReceiverContext,
   createA2AEngineToolSurface,
   DEFAULT_DELEGATED_MAX_ITERATIONS,
@@ -2796,6 +2797,13 @@ export function createAgentChatPlugin(
       );
 
       const { mountA2A } = await import("../a2a/server.js");
+      const approvalActions = () =>
+        filterDelegatedRegistry(
+          preferMcpAppActions(
+            externalFullActions ?? externalActions,
+            templateScripts,
+          ),
+        );
       const localA2AConfig: import("../a2a/types.js").A2AConfig = {
         appId: options?.appId,
         name: options?.appId
@@ -2848,14 +2856,15 @@ export function createAgentChatPlugin(
           }
           return a2aActionResult(result);
         },
+        approvalNotice: (approval, { signal }) =>
+          a2aApprovalNotice(approval, {
+            actions: approvalActions(),
+            appId: options?.appId,
+            signal,
+          }),
         executeApproval: (approval, { signal, threadId, turnId }) =>
           executeApprovedA2AToolCall(approval, {
-            actions: filterDelegatedRegistry(
-              preferMcpAppActions(
-                externalFullActions ?? externalActions,
-                templateScripts,
-              ),
-            ),
+            actions: approvalActions(),
             appId: options?.appId,
             signal,
             threadId,
