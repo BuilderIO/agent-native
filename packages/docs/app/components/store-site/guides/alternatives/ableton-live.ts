@@ -237,7 +237,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I finish my Live projects in another app?",
-    body: "**Keep the Live Set.** Neither openDAW nor Helio opens an .als file. For a synth part you want to rewrite, export the clip from Live as MIDI. For a sound you want to keep in openDAW, export the track as audio. Start every audio export at the same bar so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
+    body: "**Keep the Live Set.** We haven’t confirmed whether openDAW or Helio can open an .als file. For a synth part you want to rewrite, export the clip from Live as MIDI. For a sound you want to keep in openDAW, export the track as audio. Start every audio export at the same bar so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
     evidence: {
       label: "Exporting from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",
