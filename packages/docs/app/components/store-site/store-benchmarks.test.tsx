@@ -458,7 +458,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
       .getAllByRole("rowheader")
       .map((header) => header.closest("tr")?.cells.item(column)?.textContent)
       .filter((text) =>
-        ["Not tested", "Can’t test yet", "Not graded"].includes(text ?? ""),
+        // A cell with a note is a button that names its app first.
+        /(Not tested|Can’t test yet|Not graded)$/.test(text ?? ""),
       ),
   ).toHaveLength(missing);
   const one = rows.filter(({ id }) =>

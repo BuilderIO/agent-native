@@ -58,7 +58,7 @@ export type Feedback = {
 };
 export type Fieldwork = {
   grid?: FeatureGrid;
-  trial?: Trial;
+  trial?: Trial | undefined;
   additionalTrials?: Trial[];
   feedback?: Feedback[];
 };
