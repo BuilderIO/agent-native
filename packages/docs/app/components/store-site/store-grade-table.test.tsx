@@ -1299,8 +1299,10 @@ it("gives an overall score without a features grade, and none without any grade"
     waiting: ["Features"],
   });
   expect(
-    fitScore({ ...measured, features: null, compatibility: undefined }, defaults)
-      .score,
+    fitScore(
+      { ...measured, features: null, compatibility: undefined },
+      defaults,
+    ).score,
   ).toBeNull();
 });
 

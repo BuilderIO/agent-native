@@ -60,7 +60,11 @@ it("shows feedback sources, accessible counts and support totals from the first 
       ],
       bugReports: { GitHub: 7 },
     };
-    const view = showFeedback({ id: "reports", name: reports.name, reports: reports });
+    const view = showFeedback({
+      id: "reports",
+      name: reports.name,
+      reports: reports,
+    });
     expect(view.getByRole("img").getAttribute("aria-label")).toBe(
       total - 3 + " positive, 1 mixed, 2 negative",
     );
