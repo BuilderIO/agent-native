@@ -130,10 +130,10 @@ export const manus: GuideData = {
       {
         id: "local-model",
         name: "Run on a model on your own computer",
-        values: ["missing", "verified", "verified"],
-        note: "Manus’s own assistant runs in the cloud.",
+        values: ["unknown", "verified", "verified"],
+        note: "Manus runs in the cloud. We couldn’t confirm whether it can use a model on your own computer.",
         sources: [
-          "https://manus.im/models",
+          "https://rawpickai.com/review/manus-ai",
           "https://docs.openclaw.ai/",
           "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/local-models.md",
         ],
@@ -141,7 +141,7 @@ export const manus: GuideData = {
     ],
   },
   gridIntro:
-    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both. Hermes Agent is not offered here, so its row describes the version its makers publish, with schedules and chat apps on.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. Hermes Agent and OpenClaw match most of the underlying skills, and add local models and a longer list of chat apps, but you put the pieces together.\n\n**The Agent-Native version of OpenClaw is simpler.** It runs when you ask, with schedules and chat apps turned off. Hermes Agent comes first because the version its makers publish includes schedules and chat apps. For a report that arrives every morning, install Hermes Agent on a computer that stays on, or OpenClaw from its own site.",
+    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both. Hermes Agent is not offered here, so its row describes the version its makers publish, with schedules and chat apps on.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. Hermes Agent and OpenClaw match most of the underlying skills, can run a model on your own computer and reach a longer list of chat apps, but you put the pieces together.\n\n**The Agent-Native version of OpenClaw is simpler.** It runs when you ask, with schedules and chat apps turned off. Hermes Agent comes first because the version its makers publish includes schedules and chat apps. For a report that arrives every morning, install Hermes Agent on a computer that stays on, or OpenClaw from its own site.",
   feedback: [
     {
       name: "Manus",

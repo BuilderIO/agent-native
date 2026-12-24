@@ -2,7 +2,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos per person. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
+  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
     "**Try Cap if you want a native app with a full local editor, or Agent-Native Clips if you want free commercial use with storage you connect yourself.** Stay with Loom if you record on your phone or want someone else to look after the videos. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
   original: {
@@ -18,8 +18,8 @@ export const loomAlternatives: AlternativesGuide = {
         "**You can record almost anywhere.** There are apps for Windows, Mac, iPhone and Android, and an extension for Chrome.",
       ],
       bad: [
-        "**Short recordings only on the free plan.** Each person can keep 25 videos and record up to five minutes at a time.",
-        "**Even a small edit can cost you.** Loom’s pricing page puts trimming and downloads on Business, at $18 per person a month.",
+        "**Short recordings only on the free plan.** It stops at 25 videos of up to five minutes each.",
+        "**Trimming and downloads need Business.** That plan costs $18 per person a month, according to a review ScreenOtter published on December 10, 2026. ScreenOtter makes a rival recorder.",
       ],
       quotes: [
         {
@@ -37,25 +37,23 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can I use Loom’s desktop app on the free plan?",
-          a: "Yes, but some of its features are kept for paying customers. The limit of five minutes a video still applies.",
+          q: "How much does Loom cost?",
+          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24. Paying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
           sources: [
             [
-              "Loom’s help page",
-              "https://support.atlassian.com/loom/docs/what-are-the-differences-between-loom-plans/",
+              "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
+              "https://screenotter.com/blog/loom-review",
             ],
-            ["Loom’s pricing", "https://www.loom.com/pricing"],
           ],
         },
         {
           q: "Which Loom plan has automatic chapters?",
-          a: "Loom lists automatic chapters, summaries and filler word removal on Business + AI ($24 per person a month) and Enterprise. Automatic titles come with every plan.",
+          a: "Business + AI, at $24 per person a month. That plan also adds summaries and removes filler words.",
           sources: [
             [
-              "Loom’s help page",
-              "https://support.atlassian.com/loom/docs/what-are-the-differences-between-loom-plans/",
+              "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
+              "https://screenotter.com/blog/loom-review",
             ],
-            ["Loom’s pricing", "https://www.loom.com/pricing"],
           ],
         },
       ],

@@ -56,7 +56,7 @@ export const clips: AppGuide = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
-    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
+    "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
   method: [
     [
       "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.",
@@ -72,7 +72,7 @@ export const clips: AppGuide = {
       "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
     viewers: "Clips counts views by AI apps separately from views by people.",
     linux:
-      "Loom offers a Chrome extension but no Linux desktop app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
+      "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
   },
   studies: {},
   questions: [
