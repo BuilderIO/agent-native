@@ -50,7 +50,7 @@ const guides: Partial<Record<string, Reading>> = {
       zen: {
         fit: "Bring your Arc Spaces into a Firefox-based browser with vertical tabs.",
         detail:
-          "Try Zen’s built-in Glance for the links you used to open in Arc’s Peek. In a regular tab, hold Alt (Option on Mac) and click a link to preview it over the current page. If you miss Arc’s tab cleanup, the optional Archive idle tabs mod lets you clear old tabs in one pass and restore them later. Use Snooze tabs for a page you want back tomorrow.",
+          "Try Zen’s built-in Glance for the links you used to open in Arc’s Peek. In a regular tab, hold Shift and click a link to preview it over the current page. If you miss Arc’s tab cleanup, the optional Archive idle tabs mod lets you clear old tabs in one pass and restore them later. Use Snooze tabs for a page you want back tomorrow.",
       },
     },
     notes: [
