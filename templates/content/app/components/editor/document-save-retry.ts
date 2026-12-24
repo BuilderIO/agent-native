@@ -46,7 +46,14 @@ export function pendingSaveRetrySnapshot(
     return null;
   }
 
-  if (current.contentObservationEpoch !== pending.contentObservationEpoch) {
+  // A save that never left keeps its own text and base. Text another writer
+  // added since has no authored base here, and the server files a body without
+  // one in History instead of saving it.
+  const neverSent = result.outcome === "pending_collaboration_flush";
+  if (
+    !neverSent &&
+    current.contentObservationEpoch !== pending.contentObservationEpoch
+  ) {
     return {
       title: current.title,
       content: current.content,
@@ -70,6 +77,6 @@ export function pendingSaveRetrySnapshot(
             revision: recovery.baseRevision,
           },
     titleBase: current.titleBase,
-    contentObservationEpoch: current.contentObservationEpoch,
+    contentObservationEpoch: pending.contentObservationEpoch,
   };
 }

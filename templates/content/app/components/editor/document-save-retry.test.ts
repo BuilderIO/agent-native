@@ -102,6 +102,39 @@ describe("pending save retry", () => {
     });
   });
 
+  it("keeps an unsent save's own text and base when a peer's text arrives while it waits", () => {
+    const snapshot = pendingSaveRetrySnapshot(
+      {
+        contentPersisted: false,
+        outcome: "pending_collaboration_flush",
+        recoveryDraft: {
+          title: "Page",
+          content: "Local edit",
+          baseContent: "Original",
+          baseUpdatedAt: "2026-09-23T00:00:00.000Z",
+          baseRevision: "original-1",
+        },
+      },
+      pending,
+      { ...live, contentObservationEpoch: 3 },
+    );
+
+    expect(snapshot).toEqual({
+      title: "Page",
+      content: "Local edit",
+      contentBase: {
+        content: "Original",
+        updatedAt: "2026-09-23T00:00:00.000Z",
+        revision: "original-1",
+      },
+      titleBase: "Page",
+      contentObservationEpoch: 2,
+    });
+    expect(
+      authoredCandidateMatchesContent(snapshot!.content, "Local edit"),
+    ).toBe(true);
+  });
+
   it("keeps a title adopted from a peer while collaboration delivery is pending", () => {
     const failed = {
       contentPersisted: false,

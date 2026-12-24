@@ -2687,8 +2687,6 @@ type DocumentSaveOptions = {
   editorSnapshotTitle?: string;
   editorSnapshotTitleBase?: string;
   editorSnapshotContent?: string;
-  /** The title and body are the editor's own, not a choice the person made. */
-  followsEditor?: boolean;
 };
 
 type AuthoredContentIntent = {
@@ -5726,47 +5724,6 @@ function PageEditorSessionBody({
               },
             };
           }
-          // The editor took in text from elsewhere while this save waited. Its
-          // body lacks that text while its base may hold it, which the server
-          // reads as deleting it, so save what the editor holds now instead.
-          // Once only: steady remote typing must not hold the save back.
-          if (
-            options.followsEditor &&
-            contentObservationEpochRef.current !== contentObservationEpoch &&
-            !reconcileRecoveryStateRef.current
-          ) {
-            const current = localContentRef.current;
-            const generation = editorEditGenerationRef.current;
-            const intent = authoredContentIntentRef.current;
-            const revision = lastSavedContentRef.current.revision;
-            // What the earlier attempt carried describes the body it held.
-            const {
-              contentBase: _base,
-              authoredContentIntent: _intent,
-              saveAttemptId: _attemptId,
-              equivalentSaveAttemptIds: _attemptIds,
-              contentAuthoredAfterRevision: _authoredAfter,
-              ...kept
-            } = options;
-            return saveDocumentImmediately(localTitleRef.current, current, {
-              ...kept,
-              followsEditor: false,
-              titleBase: lastSavedTitleRef.current.title,
-              contentEditVersion: contentEditVersionRef.current,
-              editGeneration: generation,
-              contentObservationEpoch: contentObservationEpochRef.current,
-              ...(revision !== undefined
-                ? { contentAuthoredAfterRevision: revision }
-                : {}),
-              ...(intent?.editGeneration === generation &&
-              authoredCandidateMatchesContent(
-                bodyToSave(current),
-                intent.candidateContent,
-              )
-                ? { authoredContentIntent: intent }
-                : {}),
-            });
-          }
           result = await saveDocumentWithRebase({
             base: { ...contentBase },
             content,
@@ -6693,7 +6650,6 @@ function PageEditorSessionBody({
         requireActiveEditorSession: true,
         historySessionId: pending.historySessionId,
         saveAttemptId: retryPending.saveAttemptId,
-        followsEditor: true,
       })
         .then((next) => {
           if (next.contentPersisted) {
@@ -6716,7 +6672,6 @@ function PageEditorSessionBody({
       return Promise.resolve(
         pending.save(pending.title, pending.content, {
           allowQueuedSave: true,
-          followsEditor: true,
           historySessionId: pending.historySessionId,
           editorSessionId: pending.editorSessionId,
           expectedLocalSourceRevision: pending.expectedLocalSourceRevision,
