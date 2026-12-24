@@ -1,14 +1,14 @@
-name: Temporary public My FigCraft install, use and removal
+name: Temporary public My FigCraft install with real key presses
 
 on:
   push:
-    branches: [steve8708/tmp-nightly-install-figcraft]
+    branches: [steve8708/tmp-explode-keys]
 
 permissions:
   contents: read
 
 concurrency:
-  group: tmp-nightly-install-figcraft-${{ github.ref_name }}
+  group: tmp-explode-keys-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-nightly-install-figcraft'
+      github.ref == 'refs/heads/steve8708/tmp-explode-keys'
     runs-on: macos-15
     # Earlier Explode layers run on macos-15: 23m10s for install and 19m34s for stock.
     timeout-minutes: 60
@@ -74,13 +74,3 @@ jobs:
             GITHUB_OUTPUT="$GITHUB_OUTPUT" HOME="$HOME" PATH="$PATH" LANG=en_US.UTF-8 "$(command -v node)" \
             "$checks/offline.mjs" "$(id -u)" "$checks/use.mjs" "$RUNNER_TEMP"
           node "$checks/check.mjs" remove "$version"
-      - name: Save only measurements and the two canvas pictures
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: my-figcraft-install
-          path: |
-            ${{ runner.temp }}/evidence/steps.jsonl
-            ${{ runner.temp }}/evidence/exploded.png
-            ${{ runner.temp }}/evidence/flat-again.png
-          retention-days: 3

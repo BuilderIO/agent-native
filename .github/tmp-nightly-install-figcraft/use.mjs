@@ -2,16 +2,13 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import {
-  appendFileSync,
-  readFileSync,
-  writeFileSync,
-  copyFileSync,
-} from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { design, flat, restored, separated } from "./design.mjs";
+
+import { design, flat, inspect, restored, separated } from "./design.mjs";
+import { changed, picture } from "./map.mjs";
 import { decodePng } from "./png.mjs";
 
 const tmp = process.argv[2],
@@ -36,6 +33,17 @@ function report(code, facts = {}) {
   appendFileSync(join(out, "steps.jsonl"), line + "\n");
 }
 let stage = "ACCESS";
+// Only a picture that was captured without any problem and then doesn't match. Everything else fails the test.
+class Mismatch extends Error {}
+function matches(check, image) {
+  try {
+    check(image);
+    return true;
+  } catch (error) {
+    if (error.code !== "ERR_ASSERTION") throw error;
+    return false;
+  }
+}
 async function exercise() {
   const access = run(helper, "access");
   if (access === "NO_SCREEN_ACCESS" || access === "NO_KEYBOARD_ACCESS") {
@@ -86,6 +94,7 @@ async function exercise() {
     const size = command("front", id);
     const [width, height] = size.split(" ").map(Number);
     assert(width >= 900 && height >= 540);
+    let frame;
     const capture = () => {
       healthy();
       assert.equal(command("check", id), size);
@@ -115,49 +124,111 @@ async function exercise() {
       const image = decodePng(bytes);
       assert.equal(image.w, w - 552 * scale);
       assert.equal(image.h, h - 48 * scale);
+      frame ??= [image.w, image.h];
+      assert.deepEqual([image.w, image.h], frame);
+      healthy();
       return image;
     };
     // Wait for the existing render, never repeat a shortcut or refit after closing.
+    // A failed capture, a lost window, a system box or a dead watcher ends the test right here.
+    let last;
     async function settled(check) {
       for (let i = 0; i < 16; i++) {
         await delay(500);
-        const image = capture();
-        try {
-          check(image);
-          return image;
-        } catch (error) {
-          if (error.code !== "ERR_ASSERTION" || i === 15) throw error;
-        }
+        last = capture();
+        if (matches(check, last)) return last;
       }
+      throw new Mismatch();
     }
+    // No key goes out unless the app and the watcher are fine. The helper checks the window itself.
+    const key = (op) => {
+      healthy();
+      command(op, id);
+    };
     await delay(2500);
-    healthy();
-    command("fit", id);
+    key("fit");
     stage = "FLAT";
     await delay(1000);
+    const first = await settled(flat);
+    // Shift+0 and Shift+1 were in FigCraft before the mod. A changed zoom proves that pressed keys arrive.
+    key("hand-100");
+    await delay(1000);
+    const zoomed = changed(first, capture());
+    key("hand-fit");
+    await delay(1000);
     const before = await settled(flat);
+    let layout = "unknown";
+    try {
+      layout = run(helper, "layout");
+    } catch {
+      /* Only a fact for the log. */
+    }
+    const returned = first.rgba.equals(before.rgba);
+    report(zoomed > 0 && returned ? "KEYS_ARRIVE" : "KEYS_MEASURED", {
+      layout,
+      window: size,
+      zoomed,
+      returned,
+    });
+    const facts = (image) => ({
+      changed: changed(before, image),
+      ...inspect(image),
+      needed: [
+        Math.ceil(image.w * 0.06),
+        Math.ceil(image.w * image.h * 0.0015),
+      ],
+      size: [image.w, image.h],
+    });
+    const show = (code, image) => {
+      report(code, facts(image));
+      for (const row of picture(image)) report("MAP", { row });
+    };
+    // Press, wait and say what the canvas shows. Only a real picture mismatch returns false.
+    async function press(op, code, picks) {
+      key(op);
+      await delay(2200);
+      try {
+        await settled(picks);
+      } catch (error) {
+        if (!(error instanceof Mismatch)) throw error;
+        healthy();
+        show(code + "_NO", last);
+        return false;
+      }
+      report(code + "_YES", facts(last));
+      return true;
+    }
+    const isFlat = (image) => restored(before, image);
+    show("FLAT", before);
+    // First the way a person presses it: through the system's keyboard path, each key held for a moment.
     stage = "EXPLODE";
-    command("toggle", id);
-    await delay(2200);
-    const open = await settled(separated);
-    report("FIVE_VISIBLE_LAYERS", separated(open));
-    copyFileSync(join(tmp, "canvas.png"), join(out, "exploded.png"));
-    stage = "RESTORE";
-    command("toggle", id);
-    await delay(2000);
-    await settled((image) => restored(before, image));
-    await delay(500);
-    restored(before, capture());
-    copyFileSync(join(tmp, "canvas.png"), join(out, "flat-again.png"));
+    const good = await press("hand", "HAND_OPEN", separated);
+    let failed = good ? undefined : stage;
+    // Anything but the flat picture means that the press did something.
+    if (good || !matches(isFlat, last)) {
+      stage = "RESTORE";
+      const back = await press("hand", "HAND_CLOSE", isFlat);
+      if (!back) failed ??= stage;
+      else {
+        await delay(500);
+        if (!matches(isFlat, capture())) throw new Mismatch();
+      }
+    }
+    // Then the way the first test did it: four events at once, sent to the process. For comparison only.
+    stage = "BURST";
+    if (matches(isFlat, capture())) {
+      if (await press("toggle", "BURST_OPEN", separated))
+        await press("toggle", "BURST_CLOSE", isFlat);
+    } else report("BURST_SKIPPED");
+    if (failed) {
+      stage = failed;
+      throw new Mismatch();
+    }
     healthy();
     verified = true;
   } catch (error) {
     // Still exercise public removal after a visual mismatch, only if all safety checks hold.
-    if (
-      error.code !== "ERR_ASSERTION" ||
-      !["FLAT", "EXPLODE", "RESTORE"].includes(stage)
-    )
-      throw error;
+    if (!(error instanceof Mismatch)) throw error;
     healthy();
     report("MISMATCH_" + stage);
   } finally {
@@ -184,7 +255,7 @@ async function exercise() {
     }
   }
   assert(readFileSync(file).equals(original));
-  if (verified) report("FLAT_PIXELS_AND_FILE_UNCHANGED");
+  if (verified) report("HAND_KEYS_VERIFIED_AND_FILE_UNCHANGED");
   return verified;
 }
 

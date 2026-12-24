@@ -14,9 +14,10 @@ import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+
 import { guarded } from "./guarded.mjs";
-import { rawHostBlocked } from "./raw-host.mjs";
 import { base, bundled, mod, stack, binaryHasCommand } from "./proof.mjs";
+import { rawHostBlocked } from "./raw-host.mjs";
 
 const [, , phase, version] = process.argv;
 const spec = "an-mod@" + version;
@@ -233,10 +234,10 @@ async function remove() {
   const plain = await open(false);
   assert.equal(plain.commit, removed.commit);
   assert.notEqual(plain.commit, commit);
+}
+function verdict() {
   current = "UI_UNVERIFIED";
   assert.equal(read(join(tmp, "ui-result")), "verified");
-  for (const name of ["exploded.png", "flat-again.png"])
-    assert(existsSync(join(tmp, "evidence", name)));
 }
 
 let watcher;
@@ -263,6 +264,9 @@ try {
   assert.equal(watcher.exitCode, null);
   assert.equal(watcher.signalCode, null);
   assert.equal(read(keychain), "clear");
+  // Said before the picture's verdict, so that a mismatch no longer hides these two checks.
+  report({ code: "NO_PROMPT_AND_STILL_BLOCKED", phase });
+  if (phase === "remove") verdict();
   report({ code: phase === "install" ? "INSTALLED" : "PASS" });
   passed = true;
 } catch (error) {
