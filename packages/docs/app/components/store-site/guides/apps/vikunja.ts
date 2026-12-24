@@ -58,7 +58,7 @@ export const vikunja: AppGuide = {
     "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
   compatibility: {
     heading: "Can I move my Todoist tasks to Vikunja?",
-    body: "Yes, but check the result. **Vikunja’s guide lists Todoist among its import options, though we haven’t connected a Todoist account.** You can also import a CSV file, a simple spreadsheet, and choose which columns to use. We tried that with a two-row CSV we made in Todoist’s layout, not a file saved by Todoist. Vikunja’s own column choices would have given two untitled, urgent tasks without dates. We set the title and due date columns by hand and left the priority column out. Both names and the plain date then arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning. Check all of that before you delete anything in Todoist.",
+    body: "Yes, but check the result. **Vikunja’s guide lists Todoist among its import options, though we haven’t connected a Todoist account.** You can also import a CSV file, a simple spreadsheet, and choose which columns to use. We tried that with a two-row CSV we made in Todoist’s layout, not a file saved by Todoist. Vikunja’s own column choices would have given two untitled, urgent tasks without dates. We set the title and due date columns in the app and left the priority column out. Both names and the plain date then arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning. Check all of that before you delete anything in Todoist.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
@@ -244,6 +244,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns by hand and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
+      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns in the app and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
   },
 };

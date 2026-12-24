@@ -299,6 +299,12 @@ const arSA = {
         alt: "عبارة before Friday 14 May مميزة باللون الأصفر في ملاحظة أسفل ثلاث صور لمنارات.",
         link: "لماذا أراد مستخدمو Excalidraw التمييز على مستوى الكلمة",
       },
+      "excalidraw-run-diagram": {
+        task: "تتبّع رفع صورة خطوة بخطوة",
+        workflow:
+          "انقر على Originals ثم اضغط على زر التشغيل الذي يظهر بجانبه. تسير نبضة مع الأسهم وتنقسم عند Upload topic وتصل إلى Gallery وPhoto index. اسحب رأس السهم من Gallery إلى Review واضغط على زر التشغيل مرة أخرى. تصل النبضة هذه المرة إلى Review بدلًا من Gallery. اضغط على Escape لإيقاف التشغيل مبكرًا.",
+        alt: "في Excalidraw، يعمل مخطط لرفع الصور خطوة بخطوة. يُسحب سهم من Gallery إلى Review، ثم يعمل المخطط مجددًا على المسار الجديد.",
+      },
       "excalidraw-paste-table": {
         task: "لصق خلايا جدول بيانات كجدول",
         workflow:
@@ -385,6 +391,14 @@ const arSA = {
         beforeAlt:
           "قائمة Color vision بجانب رسم طلبات شهري بسلسلتين حمراء وخضراء.",
         link: "مناقشة معاينات الرؤية اللونية في عمل التصميم",
+      },
+      "vscode-canvas": {
+        requires:
+          "لأجهزة Mac فقط. يتطلب Xcode Command Line Tools وNode.js 22.18 أو أحدث وGit ومساحة خالية قدرها 12 غيغابايت. يستغرق التثبيت الأول نحو 5 دقائق.",
+        task: "تتبّع استيراد بين ملفين مفتوحين",
+        workflow:
+          "اضغط على Control-Command-M. اتبع الخط إلى الملف المستورَد وعدّله في بطاقته. اضغط على الاختصار نفسه للعودة إلى علامات التبويب.",
+        alt: "في VS Code، تظهر ثلاثة ملصقات لمنارات وثلاثة ملفات شفرة على لوحة واحدة. تصل خطوط بين index.html والملفين اللذين يحمّلهما. يقترب العرض من ملصق Heceta Head ثم يبتعد مجددًا.",
       },
       "openpencil-spacing-guides": {
         task: "التحقق من التباعد عبر خطط التسعير",
@@ -508,6 +522,17 @@ const arSA = {
         alt: "مقال سفر مع خيارات للغد أو الأسبوع المقبل أو وقت مخصص وإجراء Wake now.",
         link: "أسلوب مستخدم Zen في تأجيل علامات التبويب",
       },
+      "vscode-live-component": {
+        intro:
+          "شاهد مكوّن React أسفل سطر شفرته مباشرةً. اسحب رقمًا وسيتغيّر المكوّن فورًا.",
+        requires:
+          "لأجهزة Mac فقط. يتطلب Xcode Command Line Tools وNode.js 22.18 أو أحدث وGit ومساحة خالية قدرها 12 غيغابايت. يستغرق التثبيت الأول نحو 5 دقائق. يعمل مع مشاريع React التي تستخدم Vite.",
+        task: "ضبط قيمة داخل وسم JSX",
+        workflow:
+          "شغّل خادم المكوّنات في مشروع Vite موثوق. ضع المؤشر داخل وسم JSX واختر Toggle Live Component. اضغط مطولًا على Command واسحب رقمًا يمينًا أو يسارًا. يكفي التراجع مرة واحدة لاستعادة القيمة الأصلية.",
+        beforeAlt: "وسم JSX يحتوي على قيمة رقمية في المحرر.",
+        alt: "مكوّن React معروض أسفل الوسم مباشرةً.",
+      },
       "code-server-vertical-tabs": {
         task: "العثور على محرر مفتوح في قائمة تبويبات عمودية",
         workflow:
@@ -554,6 +579,7 @@ const arSA = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "تشغيل المخطط",
       "drawdb-copy-join": "نسخ الربط",
       "drawdb-find-unindexed-keys": "العثور على مفاتيح بلا فهرس",
       "stackedit-paste-table": "لصق جدول",
@@ -580,9 +606,11 @@ const arSA = {
       "jspaint-mirror-brush": "فرشاة متناظرة",
       "jspaint-tile-preview": "معاينة البلاطات",
       "deckcraft-estimate-pacing": "تقدير مدة العرض",
+      "vscode-canvas": "لوحة الملفات",
       "deckcraft-flag-overflow": "تمييز النص المتجاوز",
       "wordcraft-find-repeats": "العثور على التكرارات",
       "wordcraft-check-acronyms": "فحص الاختصارات",
+      "vscode-live-component": "المكوّن المباشر",
       "designcraft-size-cover": "حساب مقاس الغلاف",
       "designcraft-weigh-copies": "تقدير وزن النسخ",
       "cadcraft-total-paths": "إجمالي أطوال المسارات",
@@ -622,6 +650,8 @@ const arSA = {
       "audacity-tame-sibilance": "تخفيف الصفير",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "اضغط على زر التشغيل لتتبّع نبضة تسير مع أسهم المخطط.",
       "mailspring-check-recipients":
         "لمن سبق لهم تثبيت Mailspring. تحقّق قبل الإرسال مما إذا كان ردّك موجّهًا إلى المجموعة كلها، وغيّر المستلم إلى المرسل وحده.",
       "mailspring-palette":
@@ -680,12 +710,16 @@ const arSA = {
         "عاين نمطاً متصلاً في شبكة مباشرة 3×3 أثناء الرسم على البلاطة الوسطى.",
       "deckcraft-estimate-pacing":
         "حدّد الشرائح التي تستغرق قراءة ملاحظاتها وقتاً أطول من المدة التي عيّنتها.",
+      "vscode-canvas":
+        "عدّل الملفات المفتوحة في بطاقات تربط بينها خطوط تبيّن عمليات الاستيراد.",
       "deckcraft-flag-overflow":
         "انتقل إلى مربعات النص التي يتجاوز محتواها حدودها حتى بعد الضبط التلقائي.",
       "wordcraft-find-repeats":
         "تنقّل بين النسخ المكررة من الفقرة نفسها في المستند.",
       "wordcraft-check-acronyms":
         "اعثر على الاختصارات المستخدمة قبل ذكر أسمائها الكاملة.",
+      "vscode-live-component":
+        "اسحب رقمًا في شفرة React وشاهد المكوّن يتغيّر أسفلها مباشرةً.",
       "designcraft-size-cover":
         "احسب عرض الكعب والطيات والحجم الكامل لغلاف كتاب مجلّد بالغراء.",
       "designcraft-weigh-copies":

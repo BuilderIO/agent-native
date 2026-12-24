@@ -318,6 +318,12 @@ const ptBR = {
         alt: "As palavras before Friday 14 May destacadas em amarelo em uma nota abaixo de três fotos de faróis.",
         link: "Por que usuários do Excalidraw queriam destaque por palavra",
       },
+      "excalidraw-run-diagram": {
+        task: "Acompanhar o envio de uma foto passo a passo",
+        workflow:
+          "Clique em Originals e pressione o botão de reprodução que aparece ao lado. Um pulso percorre as setas, se divide em Upload topic e chega a Gallery e Photo index. Arraste a ponta da seta de Gallery para Review e pressione o botão de novo. Desta vez, o pulso chega a Review em vez de Gallery. Pressione Escape para parar antes do fim.",
+        alt: "No Excalidraw, um diagrama de envio de fotos é executado passo a passo. Uma seta é arrastada de Gallery para Review, e o diagrama roda de novo pelo novo caminho.",
+      },
       "excalidraw-paste-table": {
         task: "Cole células de planilha como tabela",
         workflow:
@@ -405,6 +411,14 @@ const ptBR = {
         beforeAlt:
           "O menu Color vision ao lado de um gráfico mensal de pedidos com séries vermelhas e verdes.",
         link: "Uma discussão sobre pré-visualizações de visão de cores no design",
+      },
+      "vscode-canvas": {
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
+        task: "Seguir uma importação entre arquivos abertos",
+        workflow:
+          "Pressione Control-Command-M. Siga a linha até o arquivo importado e edite o código no cartão. Repita o atalho para voltar às abas.",
+        alt: "No VS Code, três pôsteres de faróis e três arquivos de código ficam em uma única tela. Linhas ligam index.html aos dois arquivos que ele carrega. A visualização se aproxima do pôster de Heceta Head e depois se afasta.",
       },
       "openpencil-spacing-guides": {
         task: "Verifique o espaçamento entre planos de preços",
@@ -529,6 +543,17 @@ const ptBR = {
         alt: "Um artigo de viagem com opções para amanhã, próxima semana ou um horário personalizado e uma ação Wake now.",
         link: "A abordagem de um usuário do Zen para adiar guias",
       },
+      "vscode-live-component": {
+        intro:
+          "Veja seu componente React logo abaixo da linha de código dele. Arraste um número e ele muda ao vivo.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Funciona com projetos React que usam Vite.",
+        task: "Ajustar um valor em uma tag JSX",
+        workflow:
+          "Inicie o servidor de componentes em um projeto Vite de confiança. Posicione o cursor dentro de uma tag JSX e escolha Toggle Live Component. Segure Command e arraste um número para a esquerda ou a direita. Desfaça uma vez para voltar ao valor inicial.",
+        beforeAlt: "Uma tag JSX com um valor numérico no editor.",
+        alt: "O componente React renderizado logo abaixo da tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Encontre um editor aberto em uma lista vertical de guias",
         workflow:
@@ -575,6 +600,7 @@ const ptBR = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
       "stackedit-paste-table": "Colar tabela",
@@ -601,9 +627,11 @@ const ptBR = {
       "jspaint-mirror-brush": "Pincel espelhado",
       "jspaint-tile-preview": "Prévia em mosaico",
       "deckcraft-estimate-pacing": "Estimar duração",
+      "vscode-canvas": "Tela de edição",
       "deckcraft-flag-overflow": "Sinalizar excesso",
       "wordcraft-find-repeats": "Encontrar repetições",
       "wordcraft-check-acronyms": "Verificar siglas",
+      "vscode-live-component": "Componente ao vivo",
       "designcraft-size-cover": "Dimensionar capa",
       "designcraft-weigh-copies": "Pesar exemplares",
       "cadcraft-total-paths": "Somar caminhos",
@@ -643,6 +671,8 @@ const ptBR = {
       "audacity-tame-sibilance": "Domar a sibilância",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Pressione o botão de reprodução e acompanhe um pulso pelas setas do diagrama.",
       "mailspring-check-recipients":
         "Para quem já tem o Mailspring instalado. Veja se você está respondendo ao grupo inteiro e mude para apenas o remetente antes de enviar.",
       "mailspring-palette":
@@ -702,12 +732,16 @@ const ptBR = {
         "Visualize padrões contínuos em uma grade 3x3 ao vivo enquanto pinta o bloco central.",
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações do apresentador levam mais tempo para ler do que o previsto.",
+      "vscode-canvas":
+        "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":
         "Vá até as caixas em que o texto ultrapassa as bordas mesmo após o ajuste automático.",
       "wordcraft-find-repeats":
         "Alterne entre as cópias do mesmo parágrafo no documento.",
       "wordcraft-check-acronyms":
         "Encontre siglas usadas antes de serem escritas por extenso.",
+      "vscode-live-component":
+        "Arraste um número no código React e veja o componente mudar logo abaixo.",
       "designcraft-size-cover":
         "Calcule a lombada, as dobras e o tamanho total da capa de um livro com encadernação colada.",
       "designcraft-weigh-copies":

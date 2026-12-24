@@ -4,8 +4,10 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isReleased,
   groupForApp,
 } from "./store-content";
+import { unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -377,6 +379,13 @@ export const mods = [
     width: 2880,
     height: 1800,
   },
+  { id: "vscode-canvas", app: "vscode", width: 2400, height: 1500 },
+  {
+    id: "vscode-live-component",
+    app: "vscode",
+    width: 1656,
+    height: 1570,
+  },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
@@ -675,6 +684,12 @@ export const mods = [
   { id: "appflowy-agent-mentions", app: "appflowy", width: 1680, height: 1200 },
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
+  {
+    id: "excalidraw-run-diagram",
+    app: "excalidraw",
+    width: 2560,
+    height: 1520,
+  },
   {
     id: "excalidraw-select-branch",
     app: "excalidraw",
@@ -1025,9 +1040,8 @@ export const mods = [
 ] as const;
 export type Mod = (typeof mods)[number];
 
-// Listed here before a Desktop release includes them. Remove an ID once it ships.
-const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
-export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
+export const isReleasedMod = (mod: Mod) =>
+  isReleased(mod.id) && isReleased(mod.app);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
@@ -1118,6 +1132,8 @@ export function modCardPoster(mod: Mod) {
 }
 
 export const illustratedMods = [
+  "vscode-canvas",
+  "vscode-live-component",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",
@@ -1244,7 +1260,7 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
+  (mod) => isReleased(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
@@ -1281,7 +1297,10 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
-const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+const groups = new Map([
+  ...apps.map((app) => [app.id, groupForApp(app)] as const),
+  ...unlistedHosts.map((host) => [host.id, host.group] as const),
+]);
 export const modsInGroup = (id: AppGroupId) =>
   mods.filter((mod) => groups.get(mod.app) === id);
 

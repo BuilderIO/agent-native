@@ -1130,6 +1130,38 @@
       }
     },
     {
+      "id": "vscode-canvas",
+      "app": "vscode",
+      "title": "Canvas",
+      "summary": "Edit open files on cards connected by their imports.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-canvas/",
+      "status": "source",
+      "source": {
+        "id": "vscode-canvas",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "140ed87f6fe8a13f6f038f706019786790dcdf0a2f3682a805941aae91492b68",
+        "patch": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
+        "identity": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5"
+      }
+    },
+    {
+      "id": "vscode-live-component",
+      "app": "vscode",
+      "title": "Live Component",
+      "summary": "Drag a number in React code and watch the component change just below it.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-live-component/",
+      "status": "source",
+      "source": {
+        "id": "vscode-live-component",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "46f3686bbce276b9163d4a9f660f1657d01a3c6409b9c94f0efb0e318ae727cf",
+        "patch": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+        "identity": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",
@@ -1896,6 +1928,22 @@
       "summary": "Right-click a node to select everything that feeds it. Press Esc to clear.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=comfyui-trace-inputs",
       "status": "desktop"
+    },
+    {
+      "id": "excalidraw-run-diagram",
+      "app": "excalidraw",
+      "title": "Run diagram",
+      "summary": "Press play to follow a pulse along the arrows in a diagram.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-run-diagram/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-run-diagram",
+        "version": 2,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "8d4d4ee9781cd948a90856f6e9ae4b378a4e112442fd911818b7fbb750f628e8",
+        "patch": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
+        "identity": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442"
+      }
     },
     {
       "id": "excalidraw-select-branch",
@@ -3074,22 +3122,6 @@
       }
     },
     {
-      "id": "excalidraw-run-diagram",
-      "app": "excalidraw",
-      "title": "Run diagram",
-      "summary": "Send a pulse through connected shapes to see where a request goes.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/excalidraw/excalidraw-run-diagram",
-      "status": "source",
-      "source": {
-        "id": "excalidraw-run-diagram",
-        "version": 2,
-        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "8d4d4ee9781cd948a90856f6e9ae4b378a4e112442fd911818b7fbb750f628e8",
-        "patch": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
-        "identity": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442"
-      }
-    },
-    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",
@@ -3167,38 +3199,6 @@
         "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
         "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
         "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
-      }
-    },
-    {
-      "id": "vscode-canvas",
-      "app": "vscode",
-      "title": "Canvas",
-      "summary": "Turn open VS Code tabs into editable cards connected by their imports.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-canvas",
-      "status": "source",
-      "source": {
-        "id": "vscode-canvas",
-        "version": 1,
-        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "4b5336cdc95a0ce1d9b6e7a449968e3af4e91e41fc58d64c8f84d5f5d4427144",
-        "patch": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
-        "identity": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5"
-      }
-    },
-    {
-      "id": "vscode-live-component",
-      "app": "vscode",
-      "title": "Live Component",
-      "summary": "Drag numbers in React code and watch the component change between the lines.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-live-component",
-      "status": "source",
-      "source": {
-        "id": "vscode-live-component",
-        "version": 1,
-        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "da46c270f0fd169707f5d73ef379c7c86680dd803180f39e76e69cb34f17f3bb",
-        "patch": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
-        "identity": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa"
       }
     }
   ]

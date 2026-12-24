@@ -310,6 +310,12 @@ const jaJP = {
         alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
+      "excalidraw-run-diagram": {
+        task: "写真アップロードの流れをたどる",
+        workflow:
+          "Originals をクリックし、横に表示される再生ボタンを押します。光の点が矢印に沿って進み、Upload topic で分かれて Gallery と Photo index に届きます。Gallery に向かう矢印の先を Review までドラッグし、もう一度再生します。今度は Review に届きます。途中で止めるには Escape キーを押します。",
+        alt: "Excalidraw で写真アップロードの図が順を追って再生されます。矢印の先を Gallery から Review へドラッグすると、図が新しい経路でもう一度再生されます。",
+      },
       "excalidraw-paste-table": {
         task: "スプレッドシートのセルを表として貼り付ける",
         workflow:
@@ -397,6 +403,14 @@ const jaJP = {
         beforeAlt:
           "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
         link: "デザイン作業での色覚プレビューについての議論",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "インポート先のファイルをたどる",
+        workflow:
+          "Control＋Command＋M を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
+        alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {
         task: "料金プラン全体で間隔を確認する",
@@ -521,6 +535,17 @@ const jaJP = {
         alt: "明日と来週とカスタム時刻の選択肢と Wake now アクションがある旅行記事。",
         link: "タブのスヌーズへの Zen ユーザーのアプローチ",
       },
+      "vscode-live-component": {
+        intro:
+          "Reactコンポーネントをコード行のすぐ下に表示します。数値をドラッグすると、その場で変化します。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。Viteを使うReactプロジェクトに対応しています。",
+        task: "JSX タグ内の値を調整する",
+        workflow:
+          "信頼できる Vite プロジェクトでコンポーネントサーバーを起動します。JSX タグにカーソルを置き、「Toggle Live Component」を選びます。Command キーを押しながら数値を左右にドラッグします。「元に戻す」1 回でドラッグ前の値に戻ります。",
+        beforeAlt: "エディター内の数値を含む JSX タグ。",
+        alt: "タグのすぐ下に描画された React コンポーネント。",
+      },
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
@@ -567,6 +592,7 @@ const jaJP = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
       "stackedit-paste-table": "表を貼り付け",
@@ -593,9 +619,11 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
       "wordcraft-check-acronyms": "略語を確認",
+      "vscode-live-component": "ライブコンポーネント",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
@@ -635,6 +663,8 @@ const jaJP = {
       "audacity-tame-sibilance": "歯擦音を抑える",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "再生ボタンを押すと、光の点が図の矢印に沿って進みます。",
       "mailspring-check-recipients":
         "Mailspring をインストール済みの方へ。全員への返信になっていることに気づいたら、送信前に宛先を差出人だけに変更できます。",
       "mailspring-palette":
@@ -694,11 +724,15 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "発表者ノートを読み上げると設定時間を超えるスライドを見つけます。",
+      "vscode-canvas":
+        "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":
         "自動調整後も文字が枠からはみ出しているテキストボックスに移動します。",
       "wordcraft-find-repeats": "文書内で同じ内容の段落を順に移動します。",
       "wordcraft-check-acronyms":
         "正式名称を示す前に使われている略語を見つけます。",
+      "vscode-live-component":
+        "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":

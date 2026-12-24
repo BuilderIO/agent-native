@@ -21,7 +21,7 @@ import type { Inline } from "./guides/types";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -69,8 +69,9 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     const listed = storeApps.some(({ id }) => id === review.id);
+    // oracle-change: A held app has no download link until its fix ships.
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
-      listed,
+      listed && isReleased(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
     const pair = review.pairs?.windows ?? [review.window, original.window];
