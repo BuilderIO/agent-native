@@ -66,8 +66,9 @@ export const arc: GuideData = {
       {
         id: "old-tabs-cleared-away",
         name: "Old tabs cleared away",
-        values: ["verified", "mod", "unknown"],
-        note: "Zen: Archive idle tabs. Brave’s Memory Saver is off by default. With it on, our six idle tabs were all still in the tab bar after about 21 minutes. We haven’t checked for a setting that closes them.",
+        values: ["verified", "mod", "missing"],
+        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
+        tested: [2],
         sources: [
           "https://news.ycombinator.com/item?id=38147071",
           "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
@@ -79,7 +80,7 @@ export const arc: GuideData = {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "unknown"],
-        note: "Zen: It’s called Glance. Brave showed no preview when we rested on a link. We haven’t tried every way of clicking.",
+        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click. We didn’t test Option-click or middle-click.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
@@ -282,5 +283,5 @@ export const arc: GuideData = {
   takeaway:
     "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
   method:
-    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. Two of the 13 features above are still unknown for Brave and count as zero until we know.",
+    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know.",
 };
