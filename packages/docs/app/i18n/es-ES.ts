@@ -1187,7 +1187,7 @@ const esES = {
     utilities: "Navegadores y utilidades",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
-    title: "Personaliza apps de código abierto con tu agente de IA.",
+    title: "Apps que se adaptan a cada persona.",
     tagline:
       "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
@@ -1935,7 +1935,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "Tus apps deberían adaptarse a ti.",
+      tagline: "Apps que se adaptan a cada persona.",
       framework: "Framework",
       resources: "Recursos",
       community: "Comunidad",
@@ -4308,8 +4308,8 @@ const esES = {
     relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
-    title: "Tus apps deberían {{word}} a ti.",
-    word: "adaptarse",
+    title: "Apps que se {{word}} a cada persona.",
+    word: "adaptan",
     intro:
       "Instala apps gratuitas y de código abierto, y cámbialas con tu propio agente de IA o con mods de la comunidad.",
     explore: "Explorar apps",
