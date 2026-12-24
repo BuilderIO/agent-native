@@ -339,7 +339,7 @@ export const pixelmator: GuideData = {
     ],
     [
       "What if I mostly edit RAW photos?",
-      "**Look at LightCraft instead.** It's a free app for sorting and developing whole shoots, while the editors here are built for working on single pictures.",
+      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and developing whole shoots, while the editors here are built for working on single pictures. The web edition that Get installs, version 0.22.0, stopped with an error when we imported our RAW photos.",
       "Compare free Lightroom alternatives",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

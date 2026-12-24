@@ -1199,7 +1199,7 @@ const jaJP = {
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
       filmcraft: "動画を編集して色と音を調整。",
-      lightcraft: "RAW写真を現像して光と色を調整。",
+      lightcraft: "写真を現像して光と色を調整。",
       pdfcraft: "PDFの閲覧、整理、保護。",
       effectcraft: "モーショングラフィックスと映像効果を制作。",
       designcraft: "印刷用ページをレイアウト。",

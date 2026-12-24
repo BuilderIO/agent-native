@@ -32,6 +32,7 @@ export const lightcraft: AppGuide = {
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
+      "**The version Get installs stopped on our RAW photos.** We imported 20 of them into the 0.22.0 web edition in Chrome, and it stopped with an error. LightCraft for Mac opened our Canon RAW photos.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
       "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
@@ -80,7 +81,7 @@ export const lightcraft: AppGuide = {
     "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
+    body: "**Use the Mac app for RAW photos.** The 0.22.0 web edition that Get installs stopped with an error when we imported 20 RAW photos in Chrome. They came from Canon, Nikon, Sony and Fujifilm cameras.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -245,7 +246,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Which edition of LightCraft does Get install?",
-      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
+      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. It also stopped with an error when we imported RAW photos. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

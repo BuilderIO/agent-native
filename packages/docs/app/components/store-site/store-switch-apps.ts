@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot, try LightCraft. If you shoot RAW, use its Mac app: the web edition that Get installs stopped with an error on our RAW photos. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -309,7 +309,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
           "Use Save As and choose PhotoCraft to keep a .pcraft project. Reopen it and paint on the mask again. If the canvas still shows transparent areas after you disable the mask, export a PNG to check the result. Reopening the saved project refreshed our view.",
       },
       lightcraft: {
-        fit: "Develop a set of RAW photos.",
+        fit: "Give a set of photos one look.",
         detail:
           "Choose three frames from the same session. Apply a consistent look, then correct exposure on just the darkest frame. Use the Blink compare mod to check the eyes at the same magnification before choosing your final shot.",
       },
