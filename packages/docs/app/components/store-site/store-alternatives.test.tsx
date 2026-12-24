@@ -24,6 +24,8 @@ import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { FeatureReport } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
@@ -68,6 +70,56 @@ it("groups public listings by product and keeps their canonical paths", () => {
   }
 });
 
+it("shows Hands-on as plain text for a tested app without a link", () => {
+  const grid: FeatureGrid = {
+    apps: ["Photoshop", "PhotoCraft", "Compositor"],
+    rows: [
+      {
+        id: "row-one",
+        name: "Row one",
+        values: ["verified", "verified", "verified"],
+        note: "A row note.",
+        sources: ["https://example.com/a", "", ""],
+        tested: [0, 1],
+      },
+    ],
+  };
+  const render = (initialLocale: string) =>
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+      >
+        <MemoryRouter>
+          <FeatureReport
+            slug="test-guide"
+            grid={grid}
+            showIntro={false}
+            resolvedNames={initialLocale === "en-US" ? undefined : ["Row one"]}
+          />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  const english = render("en-US");
+  // A tested app with a link keeps its link.
+  expect(english).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
+  );
+  // A tested app without a link shows plain Hands-on text, not a link.
+  expect(english).toContain("PhotoCraft · Hands-on");
+  expect(english).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  // An untested app without a link shows nothing.
+  expect(english).not.toContain("Compositor ·");
+  // The opened row still carries its note.
+  expect(english).toContain("A row note.");
+  const german = render("de-DE");
+  expect(german).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
+  );
+  expect(german).toContain("PhotoCraft · Selbst getestet");
+  expect(german).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(german).not.toContain("Compositor ·");
+});
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
   const page = await loader({ params: { slug: "photoshop" }, request });
