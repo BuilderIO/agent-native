@@ -783,7 +783,8 @@ export function project(dir: string) {
         steps.push({
           id,
           patch: mod.patch,
-          files: validate(mod.manifest, mod.patch, !!mod.identity),
+          // The loader chose which schemas to accept.
+          files: validate(mod.manifest, mod.patch, true),
           add: mod,
         });
       }

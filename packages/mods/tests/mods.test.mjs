@@ -757,6 +757,71 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("add accepts a published Store folder, and publishing keeps the stricter rule", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const folder = mod("dark");
+  const app = join(home, "app");
+  git(home, "clone", "-q", repo, app);
+  const origin = "https://github.com/excalidraw/excalidraw.git";
+  git(app, "remote", "set-url", "origin", origin);
+
+  // The Store shape: schema 1, no target, listing media and older patches.
+  const { target, ...manifest } = JSON.parse(
+    readFileSync(join(folder, "mod.json"), "utf8"),
+  );
+  writeFileSync(
+    join(folder, "mod.json"),
+    JSON.stringify({ ...manifest, schemaVersion: 1, app: "excalidraw" }),
+  );
+  const digest = hash(
+    JSON.stringify(
+      ["mod.json", "README.md", "changes.patch"].map((file) =>
+        readFileSync(join(folder, file), "utf8"),
+      ),
+    ),
+  );
+  for (const name of ["assets", "previous"]) {
+    mkdirSync(join(folder, name));
+    writeFileSync(join(folder, name, "extra.txt"), "never applied\n");
+  }
+  cpSync(folder, join(repo, "mods/dark"), { recursive: true });
+  git(repo, "add", "mods");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "Store folder",
+  );
+  git(repo, "push", "-q", join(home, "fixture.git"), "HEAD:main");
+
+  assert.equal(call(["info", folder]).mod.source, "local:" + digest);
+  const added = call(["add", "example/fixture/mods/dark", "--repo", app]);
+  assert.equal(git(app, "show", added.branch + ":item.txt"), "dark");
+  assert.doesNotMatch(
+    git(app, "ls-tree", "-r", "--name-only", added.branch),
+    /assets|previous/,
+  );
+  const removed = call(["remove", "dark", "--repo", app]);
+  assert.equal(git(app, "show", removed.branch + ":item.txt"), "original");
+
+  for (const args of [
+    ["validate", folder],
+    ["publish", folder, "--to", "example/fixture/mods/other", "--dry-run"],
+  ])
+    assert.match(call(args, 2).error, /"assets", "previous"/);
+
+  writeFileSync(join(folder, "mod.js"), "");
+  assert.match(call(["info", folder], 2).error, /folder: "mod\.js"\. /);
+  rmSync(join(folder, "mod.js"));
+  renameSync(join(folder, "assets"), join(home, "elsewhere"));
+  symlinkSync(join(home, "elsewhere"), join(folder, "assets"), "junction");
+  assert.match(call(["info", folder], 2).error, /folder: "assets"\. /);
+});
+
 test("publish refuses piped approval and JSON without --yes", (t) => {
   const { home, env, mod, call } = setup(t);
   const args = [
