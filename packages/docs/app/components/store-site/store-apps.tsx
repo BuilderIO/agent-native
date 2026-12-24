@@ -46,7 +46,6 @@ import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
-import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
@@ -383,24 +382,21 @@ export function AppDetail({ app }: { app: App }) {
   const { locale } = useLocale();
   const clip = appClip(app);
   const shots = appScreenshots(app);
+  // The thin line lies over the picture's edge, so a white picture still ends
+  // somewhere on a light page and a clip and its still have the same size.
   const screenshots = shots.map((shot, index) => (
     <div
       key={shot.src}
-      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+      className="relative rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
     >
       {clip && index === 0 ? (
-        <div
-          className="w-full rounded-lg shadow-xl"
-          style={{ maxWidth: (560 * clip.width) / clip.height }}
-        >
-          <StoreVideo
-            hero
-            zoom={false}
-            clip={clip}
-            poster={clip.poster}
-            alt={locale === "en-US" ? clip.alt : app.name}
-          />
-        </div>
+        <StoreVideo
+          hero
+          zoom={false}
+          clip={clip}
+          poster={clip.poster}
+          alt={locale === "en-US" ? clip.alt : app.name}
+        />
       ) : (
         <StoreScreenshot
           hero={index === 0}
@@ -414,7 +410,7 @@ export function AppDetail({ app }: { app: App }) {
               ? `${app.name} ${index + 1}/${shots.length}`
               : app.name)
           }
-          className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+          className="block h-auto w-full rounded-[inherit]"
         />
       )}
     </div>
