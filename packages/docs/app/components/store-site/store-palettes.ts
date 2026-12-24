@@ -148,6 +148,7 @@ export const byApp: Partial<Record<string, Swatch>> = {
   dbeaver: palette.purple,
   filmcraft: palette.purple,
   notecraft: palette.purple,
+  "zed-test-screenshot": palette.blue,
   "ghostty-tag-agent": palette.green,
   ghostty: palette.purple,
   plannotator: palette.blue,

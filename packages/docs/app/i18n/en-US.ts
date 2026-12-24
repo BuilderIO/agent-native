@@ -370,6 +370,17 @@ const enUS = {
         alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Apple silicon Mac only. Needs Apple’s Command Line Tools, Rust, CMake, Node.js 22.18 or newer and 16 GB free. The first install can take 20 minutes.",
+        task: "See what a failed screenshot test caught",
+        workflow:
+          "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line. Drag across it to compare, or show only the changed pixels. Fix the page and run the test again, and the picture goes away.",
+        beforeAlt:
+          "A test file in Zed with a picture of a lamp shop under the failing line. The Buy now button shows on the expected side and is missing on the actual side.",
+        alt: "The same test with only the changed pixels. The shape of the missing Buy now button stands out in red.",
+        clipNote: "The wait for the test is sped up.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
@@ -661,6 +672,7 @@ const enUS = {
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "zed-test-screenshot": "Screenshot under the test",
       "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
@@ -779,6 +791,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "zed-test-screenshot":
+        "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
       "ghostty-tag-agent":
         "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":

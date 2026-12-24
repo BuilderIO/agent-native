@@ -359,6 +359,17 @@ const koKR = {
         alt: "커피 주문 화면과 제목과 버튼 텍스트가 더 이상 맞지 않는 더 긴 악센트 버전.",
         link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Apple Silicon Mac 전용입니다. Apple의 Command Line Tools, Rust, CMake, Node.js 22.18 이상과 16GB의 여유 공간이 필요합니다. 첫 설치에는 20분 정도 걸릴 수 있습니다.",
+        task: "스크린샷 테스트가 찾은 변화 보기",
+        workflow:
+          "Playwright와 저장된 기준 스크린샷이 있는 프로젝트에서 테스트 옆의 삼각형을 클릭하세요. 페이지가 바뀌었다면 실패한 줄 아래에 그림이 나타납니다. 드래그해서 비교하거나 바뀐 픽셀만 표시하세요. 페이지를 고치고 테스트를 다시 실행하면 그림이 사라집니다.",
+        beforeAlt:
+          "Zed의 테스트 파일에서 실패한 줄 아래에 조명 가게 그림이 보입니다. 예상 쪽에는 Buy now 버튼이 있고 실제 쪽에는 없습니다.",
+        alt: "같은 테스트에서 바뀐 픽셀만 표시했습니다. 사라진 Buy now 버튼의 모양이 빨간색으로 두드러집니다.",
+        clipNote: "테스트를 기다리는 시간은 빠르게 재생됩니다.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Apple Silicon Mac 전용입니다. Metal 툴체인이 포함된 Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상, 3GB의 여유 공간과 로그인된 Claude Code 또는 Codex가 필요합니다.",
@@ -648,6 +659,7 @@ const koKR = {
       "cadcraft-group-circles": "원 그룹화",
       "filmcraft-copy-chapters": "챕터 복사",
       "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "zed-test-screenshot": "테스트 아래 스크린샷",
       "ghostty-tag-agent": "에이전트 호출",
       "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
       "soundcraft-strum-chords": "코드 스트럼",
@@ -766,6 +778,8 @@ const koKR = {
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "zed-test-screenshot":
+        "실패한 스크린샷을 Playwright 테스트 바로 아래에서 보고 드래그해 비교하세요.",
       "ghostty-tag-agent":
         "터미널 오류를 @claude 또는 @codex에게 물어보고 제안된 명령어를 바꿔 달라고 요청하세요.",
       "soundcraft-select-alternates":

@@ -1138,6 +1138,7 @@ const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
   "notecraft",
+  "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.

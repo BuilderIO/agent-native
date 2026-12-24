@@ -50,6 +50,16 @@ npx an-mod@latest ghostty ghostty-tag-agent
 
 The CLI builds **Ghostty Tag** as a separate app with its own settings. At an empty prompt, type `@claude fix this` or `@codex fix this` with a signed-in CLI. Press ⌘R to follow up. [Setup steps and what gets shared](../../mods/ghostty/ghostty-tag-agent/README.md). Reopen it with `npx an-mod@latest open ghostty`.
 
+### See failed screenshot tests in Zed on macOS
+
+On an Apple silicon Mac with Apple's Command Line Tools, [Rust](https://rustup.rs) and CMake, run:
+
+```sh
+npx an-mod@latest zed zed-test-screenshot
+```
+
+The CLI builds **My Zed** as a separate app with its own settings. Have 16 GB of free disk space. The first install took 20 minutes and up to 12.5 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. [Setup steps and how sign-ins are stored](../../mods/zed/zed-test-screenshot/README.md). Reopen it with `npx an-mod@latest open zed`.
+
 ### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
