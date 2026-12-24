@@ -1,47 +1,51 @@
 move 700 690 500
 wait 1500
 film @a.mp4
-wait 700
-move 568 447 600
+wait 600
+move 17 196 700
 wait 120
+tap
+until gone 5
+move 600 520 700
+until shown 20
+wait 450
+move 568 447 350
+wait 100
 down
 drag 470 447 700
 wait 150
 drag 735 447 1000
 wait 250
-up
+drag 568 447 650
 wait 100
-move 17 196 750
-wait 120
-tap
-until gone 5
-move 700 690 800
-until shown 20
-wait 1500
+up
+move 700 690 550
+wait 900
 cut
-wait 500
+wait 800
 film @b.mp4
-wait 700
-move 17 196 800
+wait 600
+move 17 196 700
 wait 120
 tap
 until gone 5
-move 640 447 800
+move 600 520 700
 until shown 20
-wait 500
-move 568 447 400
+wait 450
+move 568 447 350
 wait 100
 down
 drag 470 447 700
 wait 150
 drag 735 447 1000
-wait 200
-drag 568 447 600
+wait 250
+drag 568 447 650
 wait 100
 up
-move 700 690 600
-wait 1200
+move 700 690 550
+wait 900
 cut
+wait 800
 move 745 274 500
 tap
 move 700 690 500
@@ -56,7 +60,7 @@ move 772 274 500
 tap
 wait 1500
 shot @12-large.png
-key escape
+move 990 274 500
+tap
 wait 1000
-shot @13-back.png
 until shown 5

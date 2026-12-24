@@ -92,59 +92,71 @@ func cream() -> Int {
     return hits * 1000 / max(all, 1)
 }
 
+// Keeps every changed frame in memory and writes the clip afterwards, so that encoding doesn't slow the app down.
+// It films the screen area under the window. Filming the window itself puts a recording mark on its buttons.
 final class Film: NSObject, SCStreamOutput {
-    var writer: AVAssetWriter!, input: AVAssetWriterInput!, pixels: AVAssetWriterInputPixelBufferAdaptor!
-    var stream: SCStream!, latest: CVPixelBuffer?, timer: DispatchSourceTimer?, count = 0
+    var stream: SCStream!, frames: [(CMTime, CVPixelBuffer)] = [], path = "", end = CMTime.zero
     let queue = DispatchQueue(label: "film")
     func stream(_ s: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
         guard type == .screen, let info = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
-              info.first?[.status] as? Int == SCFrameStatus.complete.rawValue else { return }
-        latest = sample.imageBuffer
+              info.first?[.status] as? Int == SCFrameStatus.complete.rawValue, let from = sample.imageBuffer else { return }
+        var made: CVPixelBuffer?
+        CVPixelBufferCreate(nil, CVPixelBufferGetWidth(from), CVPixelBufferGetHeight(from), kCVPixelFormatType_32BGRA,
+                            [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &made)
+        guard let to = made else { return }
+        CVPixelBufferLockBaseAddress(from, .readOnly)
+        CVPixelBufferLockBaseAddress(to, [])
+        let a = CVPixelBufferGetBytesPerRow(from), b = CVPixelBufferGetBytesPerRow(to)
+        for y in 0..<CVPixelBufferGetHeight(from) {
+            memcpy(CVPixelBufferGetBaseAddress(to)! + y * b, CVPixelBufferGetBaseAddress(from)! + y * a, min(a, b))
+        }
+        CVPixelBufferUnlockBaseAddress(to, [])
+        CVPixelBufferUnlockBaseAddress(from, .readOnly)
+        frames.append((sample.presentationTimeStamp, to))
     }
-    func start(_ path: String) async throws {
-        let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-        guard let id = window()?.id, let w = content.windows.first(where: { $0.windowID == UInt32(id) }) else { fail("no window to film") }
-        let filter = SCContentFilter(desktopIndependentWindow: w)
+    func start(_ to: String) async throws {
+        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+        guard let area = window()?.frame, let display = content.displays.first else { fail("nothing to film") }
+        path = to
+        frames = []
         let c = SCStreamConfiguration()
-        let scale = CGFloat(filter.pointPixelScale)
-        c.width = Int(w.frame.width * scale / 2) * 2
-        c.height = Int(w.frame.height * scale / 2) * 2
-        c.minimumFrameInterval = CMTime(value: 1, timescale: 60)
+        c.sourceRect = area
+        c.width = Int(area.width)
+        c.height = Int(area.height)
+        c.minimumFrameInterval = CMTime(value: 1, timescale: 30)
         c.pixelFormat = kCVPixelFormatType_32BGRA
         c.showsCursor = true
-        c.ignoreShadowsSingleWindow = true
-        stream = SCStream(filter: filter, configuration: c, delegate: nil)
+        c.queueDepth = 8
+        stream = SCStream(filter: SCContentFilter(display: display, excludingWindows: []), configuration: c, delegate: nil)
         try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
-        try? FileManager.default.removeItem(atPath: path)
-        writer = try AVAssetWriter(outputURL: URL(fileURLWithPath: path), fileType: .mp4)
-        input = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: c.width, AVVideoHeightKey: c.height,
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 24_000_000, AVVideoMaxKeyFrameIntervalKey: 30],
-        ])
-        input.expectsMediaDataInRealTime = true
-        pixels = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
-        writer.add(input)
-        guard writer.startWriting() else { fail("no encoder") }
-        writer.startSession(atSourceTime: .zero)
         try await stream.startCapture()
-        for _ in 0..<200 where queue.sync(execute: { latest == nil }) { try await Task.sleep(nanoseconds: 25_000_000) }
-        let begin = DispatchTime.now(), t = DispatchSource.makeTimerSource(queue: queue)
-        t.schedule(deadline: begin, repeating: 1.0 / 30, leeway: .milliseconds(1))
-        t.setEventHandler { [self] in
-            guard let latest, input.isReadyForMoreMediaData else { return }
-            let i = Int64((Double(DispatchTime.now().uptimeNanoseconds - begin.uptimeNanoseconds) / 1e9 * 30).rounded())
-            if i >= count, pixels.append(latest, withPresentationTime: CMTime(value: i, timescale: 30)) { count = Int(i) + 1 }
-        }
-        t.resume()
-        timer = t
+        for _ in 0..<200 where queue.sync(execute: { frames.isEmpty }) { try await Task.sleep(nanoseconds: 25_000_000) }
     }
     func stop() async throws {
-        timer?.cancel()
+        end = CMClockGetTime(CMClockGetHostTimeClock())
         try await stream.stopCapture()
-        queue.sync { input.markAsFinished() }
+        queue.sync {}
+        guard let first = frames.first else { fail("no frames") }
+        try? FileManager.default.removeItem(atPath: path)
+        let writer = try AVAssetWriter(outputURL: URL(fileURLWithPath: path), fileType: .mp4)
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: CVPixelBufferGetWidth(first.1), AVVideoHeightKey: CVPixelBufferGetHeight(first.1),
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 40_000_000, AVVideoMaxKeyFrameIntervalKey: 30],
+        ])
+        let pixels = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
+        writer.add(input)
+        guard writer.startWriting() else { fail("no encoder") }
+        writer.startSession(atSourceTime: first.0)
+        for (time, buffer) in frames {
+            while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 5_000_000) }
+            guard pixels.append(buffer, withPresentationTime: time) else { fail("frame refused") }
+        }
+        writer.endSession(atSourceTime: end)
+        input.markAsFinished()
         await writer.finishWriting()
         guard writer.status == .completed else { fail("clip not written") }
-        print("frames", count)
+        print("frames", frames.count, "seconds", (end - first.0).seconds)
+        frames = []
     }
 }
 func wait(_ work: @escaping () async throws -> Void) {
