@@ -11,15 +11,15 @@ export const published = {
   "plain-chat": [],
   old: [...both("old-dark", "old-light"), "old-repo-agents.png"],
   unit: [],
-  more: [
-    ...both("start-light", "paper", "quiet", "solarized", "draft-light", "draft-dark"),
+  windows: [
+    ...both("start-light", "paper", "draft-light", "draft-dark"),
     "start-over-rest.png",
     "start-over-hover.png",
     "start-over-confirm.png",
     "inline-edit.png",
     "files-changed.png",
-    "repo-agents.png",
   ],
+  themes: [...both("quiet", "solarized"), "repo-agents.png"],
 };
 
 /** Reads one regular file of our own. A link, a second name or another owner is refused. */

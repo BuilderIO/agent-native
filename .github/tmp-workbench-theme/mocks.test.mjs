@@ -217,7 +217,7 @@ test("a missing or empty view is never right", () => {
   }
 });
 
-async function running(names, { stops = [], open = [] } = {}) {
+async function running(names, { stops = [], open = [], missed } = {}) {
   const seen = [];
   let current;
   const ok = await runCases(names, {
@@ -226,6 +226,7 @@ async function running(names, { stops = [], open = [] } = {}) {
       seen.push(name);
       if (stops.includes(name)) throw Error("a private message");
     },
+    onlyMissed: missed,
     close: async () => !open.includes(current),
     clean: () => seen.push("clean"),
     log: (code, fields) => seen.push(code + (/private/.test(JSON.stringify(fields)) ? " LEAK" : "")),
@@ -237,6 +238,21 @@ test("cases run one after another, and each one's folder goes", async () => {
 });
 test("nothing is opened or pressed after a case that stopped", async () => {
   assert.deepEqual(await running(["a", "b"], { stops: ["a"] }), { ok: false, seen: ["a", "CASE_FAILED", "clean", "CASES_SKIPPED"] });
+});
+test("after a case that only missed something the next one starts, and the part still fails", async () => {
+  assert.deepEqual(await running(["a", "b"], { stops: ["a"], missed: async () => true }), {
+    ok: false,
+    seen: ["a", "CASE_FAILED", "clean", "b", "CASE_DONE", "clean"],
+  });
+});
+test("nothing starts when it isn't sure that something was only missed, or the app may still be open", async () => {
+  const stopped = { ok: false, seen: ["a", "CASE_FAILED", "clean", "CASES_SKIPPED"] };
+  for (const missed of [async () => false, async () => undefined, async () => Promise.reject(Error("a private message"))])
+    assert.deepEqual(await running(["a", "b"], { stops: ["a"], missed }), stopped);
+  assert.deepEqual(await running(["a", "b"], { stops: ["a"], open: ["a"], missed: async () => true }), {
+    ok: false,
+    seen: ["a", "CASE_FAILED", "APP_STILL_OPEN"],
+  });
 });
 test("with an app that may still be open nothing is deleted and nothing else starts", async () => {
   assert.deepEqual(await running(["a", "b"], { open: ["a"] }), { ok: false, seen: ["a", "CASE_DONE", "APP_STILL_OPEN"] });

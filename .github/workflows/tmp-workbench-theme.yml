@@ -20,7 +20,13 @@ jobs:
       github.run_attempt == 1
     runs-on: macos-15
     timeout-minutes: 75
+    strategy:
+      # Each on a Mac of its own, and one that fails doesn't stop the other.
+      fail-fast: false
+      matrix:
+        part: [windows, themes]
     env:
+      PART: ${{ matrix.part }}
       LOOK: .github/tmp-workbench-theme
       PATCH: mods/vscode/vscode-agent-workbench/changes.patch
     steps:
@@ -69,99 +75,32 @@ jobs:
           "$RUNNER_TEMP/screen"
           node "$LOOK/build.mjs" "$RUNNER_TEMP/code" "$PATCH"
 
-      # Every step from here on needs all steps before it. After a failure there is no other part and no other picture.
-
-      - name: Show both windows in every kind of theme without a chat, offline
-        id: looks
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" looks
-      - name: Pick the pictures of "looks"
-        if: ${{ steps.looks.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" looks "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/looks"
-      - name: Save the pictures of "looks"
-        if: ${{ steps.looks.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-looks
-          path: ${{ runner.temp }}/publish/looks/
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Follow both windows with a chat through every kind of theme, offline
-        id: chat
-        if: ${{ steps.looks.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" chat
-      - name: Pick the pictures of "chat"
-        if: ${{ steps.chat.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" chat "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/chat"
-      - name: Save the pictures of "chat"
-        if: ${{ steps.chat.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-chat
-          path: ${{ runner.temp }}/publish/chat/
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Compare with plain VS Code, offline
-        id: plain
-        if: ${{ steps.chat.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" plain
-      - name: Pick the pictures of "plain"
-        if: ${{ steps.plain.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" plain "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/plain"
-      - name: Save the pictures of "plain"
-        if: ${{ steps.plain.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-plain
-          path: ${{ runner.temp }}/publish/plain/
-          if-no-files-found: error
-          retention-days: 7
+      # Only the parts that haven't passed yet on these product files. Every step needs all steps before it.
 
       - name: Take the same first steps of a chat in plain VS Code, offline
         id: plain_chat
-        if: ${{ steps.plain.outputs.network_restored == 'true' }}
+        if: ${{ matrix.part == 'themes' }}
         timeout-minutes: 23
         run: bash "$LOOK/offline.sh" plain-chat
 
-      - name: See the patch before this one fail the same check, offline
-        id: old
-        if: ${{ steps.plain_chat.outputs.network_restored == 'true' }}
+      - name: Run this part, offline
+        id: part
+        if: ${{ matrix.part == 'windows' || steps.plain_chat.outputs.network_restored == 'true' }}
         timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" old
-      - name: Pick the pictures of "old"
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" old "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/old"
-      - name: Save the pictures of "old"
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
+        run: bash "$LOOK/offline.sh" "$PART"
+      - name: Pick the pictures
+        if: ${{ steps.part.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" "$PART" "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/$PART"
+      - name: Save the pictures
+        if: ${{ steps.part.outputs.network_restored == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: workbench-theme-old
-          path: ${{ runner.temp }}/publish/old/
+          name: workbench-theme-${{ matrix.part }}
+          path: ${{ runner.temp }}/publish/${{ matrix.part }}/
           if-no-files-found: error
           retention-days: 7
 
-      - name: Start in light, more light themes, drafts, Start Over and inline edit, offline
-        id: more
-        if: ${{ steps.old.outputs.network_restored == 'true' }}
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" more
-      - name: Pick the pictures of "more"
-        if: ${{ steps.more.outputs.network_restored == 'true' }}
-        run: node "$LOOK/stage.mjs" more "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/more"
-      - name: Save the pictures of "more"
-        if: ${{ steps.more.outputs.network_restored == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-theme-more
-          path: ${{ runner.temp }}/publish/more/
-          if-no-files-found: error
-          retention-days: 7
-
-      # A skipped part leaves the job green, so this counts them.
+      # A skipped part leaves the job green, so this looks for its mark.
       - name: Every part passed
         run: |
-          for part in looks chat plain plain-chat old more; do test "$(cat "$RUNNER_TEMP/local/$part.ok")" = "$part"; done
+          test "$(cat "$RUNNER_TEMP/local/$PART.ok")" = "$PART"

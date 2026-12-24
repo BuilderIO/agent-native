@@ -2,7 +2,7 @@
 // Runs only inside the offline firewall group on a disposable GitHub Mac. The chats go to an offline stand-in, never to an
 // account. The public log gets fixed names, numbers and yes or no, each line with the patch it is about. Everything written
 // here stays on the runner: stage.mjs later picks the named pictures of a part that passed.
-// The parts run one after another, and nothing follows one that didn't pass. `unit` has a workflow and a Mac of its own:
+// The workflow says which parts run. A part with an `after` needs that one to have passed. `unit` has a workflow of its own:
 //   unit:     types, unit tests, and the new tests with the old rule put back
 //   looks:      every kind of theme in both windows, by the Mac's setting too, the setting off and on, and the Settings page.
 //               Nothing is sent here, so a chat that fails can't take these results along.
@@ -10,9 +10,11 @@
 //   plain:      the starts in light and high contrast without the mod, to compare with
 //   plain-chat: the same steps of a first chat without the mod, in Solarized Light
 //   old:        the patch before this fix. The same check of the texts must fail there. Its buttons for the branch.
-//   more:       a start in light, a draft while the Mac switches, Start Over, inline edit, buttons for the branch, Quiet Light,
-//               Solarized Light, and a light theme from an extension
-// A wrong number lets the other cases of its part finish measuring, without another picture. Anything unexpected ends the run there.
+//   windows:    a start in light, a draft while the Mac switches, Start Over, inline edit, changed files, and a light theme from
+//               an extension
+//   themes:     buttons for the branch, Quiet Light and Solarized Light. Its numbers for Solarized Light come from `plain-chat`.
+// A wrong number, or a state that doesn't come while the app is well, ends red but lets the other cases of its part measure, without
+// another picture. Anything else ends the part there: a dialog or notice, a crash, no answer, an unproven step or cleanup.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -441,7 +443,8 @@ async function pickAgent(page, view, name, offers) {
       name,
     );
   if (offers) {
-    const { claude } = saved("agents-in-dark")[view];
+    // Without the part `chat` on this Mac, both have to be there.
+    const { claude } = saved("agents-in-dark")?.[view] ?? { claude: true };
     const listed = await until(async () => {
       await picker(page).click({ timeout: 3000 });
       await page.locator(choices).first().waitFor({ timeout: 2500 });
@@ -594,6 +597,8 @@ async function startChat(page, view, offers = false) {
   await type(page, prompts.first);
   await send(page, view, "first", "settingOff");
 }
+/** VS Code's own width of the side bar in the Agents window: `_defaultSideBarSize` in src/vs/sessions/browser/desktopWorkbench.ts. */
+const ownAgentsSidebar = 280;
 const views = (page, agents) => [
   ["editor", page],
   ["agents", agents],
@@ -773,6 +778,8 @@ const cases = {
     const agents = await openAgents(page, false);
     await become(agents, "light", false);
     await startChat(agents, "agents", true);
+    const { sidebar } = await agents.evaluate(inPage.columns);
+    check("start_light_agents_own_sidebar", sidebar === ownAgentsSidebar, { now: sidebar, wanted: ownAgentsSidebar });
     for (const [view, one] of views(page, agents)) {
       await state(one, view, "start_light", false);
       await readable(one, view, "start_light");
@@ -935,7 +942,9 @@ const cases = {
         const now = await sizes(one);
         check(`${theme}_${view}_draft_kept`, kept === prompts.settingOff);
         check(`${theme}_${view}_focus_kept`, focus);
-        check(`${theme}_${view}_panes_kept`, JSON.stringify(now) === JSON.stringify(before[view]), { before: before[view], now });
+        // The look has a narrower side bar of its own in the Agents window. It leaves with the look and comes back with it.
+        const wanted = view === "agents" && !dark ? { ...before[view], sidebar: ownAgentsSidebar } : before[view];
+        check(`${theme}_${view}_panes_kept`, JSON.stringify(now) === JSON.stringify(wanted), { before: before[view], wanted, now });
         await readable(one, view, "draft_" + theme);
         await shot(one, `draft-${theme}-${view}`);
       }
@@ -949,14 +958,33 @@ const cases = {
     await delay(600);
     await startOverReadable(page, "on_hover");
     await shot(page, "start-over-hover", false);
-    // The first click only asks. The question is taken back, and the chat must still be there.
+    // VS Code asks first only when the chat has changed files, and no agent changes any here. So for this step alone the answer to
+    // "are there edits" is replaced, to see the question. It is taken back, and the chat must still be there.
+    stage = "START_OVER_ASKS";
+    const real = await page.evaluate(inPage.chatEdits());
+    check("start_over_chat_without_edits", real.agentHost && real.requests === 1 && !real.edits, real);
+    check("start_over_edits_simulated", (await page.evaluate(inPage.chatEdits(true))).edits);
     await label.click();
     await until(() => item.evaluate((el) => el.classList.contains("confirming")), 5000);
     await delay(600);
     await shot(page, "start-over-confirm", false);
+    stage = "START_OVER_ASKS";
     await item.locator(".chat-restore-checkpoint-cancel").click();
     await until(async () => !(await item.evaluate((el) => el.classList.contains("confirming"))), 5000);
     await readable(page, "editor", "after_cancel");
+    // And as it really is, without edits: VS Code starts over at once, and the typed words stay.
+    stage = "START_OVER_AT_ONCE";
+    check("start_over_edits_real_again", !(await page.evaluate(inPage.chatEdits(false))).edits);
+    const again = await startOver(page);
+    stage = "START_OVER_AT_ONCE";
+    await again.label.click();
+    const asked = await again.item.evaluate((el) => el.classList.contains("confirming"), undefined, { timeout: 1000 }).catch(() => false);
+    const questions = () => page.locator(pane + " .interactive-request:visible").count();
+    await until(async () => !(await questions()), 8000).catch(() => {});
+    const after = { asked, questions: await questions(), dialogs: await page.locator(".monaco-dialog-box:visible").count() };
+    check("start_over_without_edits_at_once", !asked && !after.questions && !after.dialogs, after);
+    check("start_over_draft_kept", (await typedIn(composer(page))) === prompts.settingOff);
+    await quiet(page);
   },
 
   /** An inline edit box is open while the theme changes. It closes with the look, and its words come back with it. */
@@ -965,6 +993,10 @@ const cases = {
     await become(page, "dark", true);
     await page.evaluate(inPage.addDefaultAgent);
     await until(async () => (await page.evaluate(inPage.registered)).codex, 60_000);
+    // Codex names its models once a chat is there. Without one the shortcut opens VS Code's own inline chat.
+    await pickAgent(page, "editor", "Codex", false);
+    stage = "INLINE_MODELS";
+    await until(async () => (await page.evaluate(inPage.agentModels)) > 0, 40_000);
     const box = page.locator(".edit-box:visible").first();
     const open = async () => {
       stage = "INLINE_EDIT";
@@ -1168,9 +1200,25 @@ async function closeApp() {
   await until(() => !running().includes(profile.root), 10_000);
   return true;
 }
+/** Stages that wait for something to show, where only that thing is missing when the time is up. */
+const waits = [
+  ...["THEME", "MODELS", "PANE_WIDTH", "PANE_WIDTH_BACK", "AGENT", "ADD_ANSWER", "INLINE_MODELS", "INLINE_EDIT"],
+  ...["START_OVER", "START_OVER_ASKS", "START_OVER_AT_ONCE"],
+];
+/** Whether a case only missed something, with the app and every window as they should be. Anything else ends the part. */
+async function onlyMissed(error) {
+  if (reasonOf(error) !== "TIMEOUT" || !waits.includes(stage)) return false;
+  const at = stage;
+  const child = app.process();
+  if (child.exitCode !== null || child.signalCode !== null || !app.windows().length) return false;
+  for (const page of app.windows()) await Promise.race([quiet(page), delay(5000, undefined, { ref: false }).then(() => Promise.reject(Error("no answer")))]);
+  log("MISSED", { case: caseName, stage: at });
+  return true;
+}
 const runAll = (names) =>
   runCases(names, {
     log,
+    onlyMissed,
     async run(name) {
       caseName = name;
       ended = false;
@@ -1189,15 +1237,16 @@ const runAll = (names) =>
       profile = undefined;
     },
   });
-/** `after` is the part that has to be over and green before this one starts. */
+/** `after` is the part that has to be over and green before this one starts, on the same Mac. */
 const phases = {
   unit: { version: "new", names: [] },
   looks: { version: "new", names: ["still", "compare", "mac", "choice", "settings"] },
   chat: { version: "new", names: ["chat"], after: "looks" },
   plain: { version: "none", names: ["plain"], after: "chat" },
-  "plain-chat": { version: "none", names: ["plainSolarized"], after: "plain" },
+  "plain-chat": { version: "none", names: ["plainSolarized"] },
   old: { version: "old", names: ["old", "oldRepo"], after: "plain-chat" },
-  more: { version: "new", names: ["light", "draft", "inline", "files", "repo", "quiet", "solarized", "paper"], after: "old" },
+  windows: { version: "new", names: ["light", "inline", "paper", "files", "draft"] },
+  themes: { version: "new", names: ["repo", "quiet", "solarized"], after: "plain-chat" },
 };
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");

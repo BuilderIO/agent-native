@@ -3,12 +3,15 @@
 import { setTimeout as delay } from "node:timers/promises";
 
 /**
- * False when a case failed. That case is the last one: after a denial, a prompt, a timeout or anything else that wasn't
- * expected, no other case opens a window or presses anything. If something might still be open, nothing is deleted.
+ * False when a case failed. That case is the last one: after a denial, a prompt or anything else that wasn't expected, no other
+ * case opens a window or presses anything. Only when `onlyMissed` can show that nothing but an expected state was missing, the next
+ * case starts with a new app. If something might still be open, nothing is deleted and nothing starts.
  */
-export async function runCases(names, { run, close, clean, log }) {
+export async function runCases(names, { run, close, clean, log, onlyMissed = async () => false }) {
+  let all = true;
   for (const [n, name] of names.entries()) {
     let ok = true;
+    let missed = false;
     const start = Date.now();
     try {
       await run(name);
@@ -19,19 +22,21 @@ export async function runCases(names, { run, close, clean, log }) {
     } catch (error) {
       ok = false;
       log("CASE_FAILED", { case: name, line: lineOf(error) });
+      missed = (await onlyMissed(error).catch(() => false)) === true;
     }
     if (!(await close().catch(() => false))) {
       log("APP_STILL_OPEN", { case: name });
       return false;
     }
     clean();
-    if (!ok) {
+    if (!ok) all = false;
+    if (!ok && !missed) {
       const skipped = names.slice(n + 1);
       if (skipped.length) log("CASES_SKIPPED", { after: name, skipped });
       return false;
     }
   }
-  return true;
+  return all;
 }
 export const lineOf = (error) =>
   Number(/look\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1] ?? 0);

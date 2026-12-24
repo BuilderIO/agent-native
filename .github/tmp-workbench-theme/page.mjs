@@ -384,6 +384,32 @@ export const openChat = inApp(`
   commands.executeCommand("workbench.action.chat.open");
 `);
 
+/** How many models Codex and Claude offer in this window. */
+export const agentModels = inApp(`
+  const models = await get("workbench/contrib/chat/common/languageModels", "ILanguageModelsService");
+  const types = ["agent-host-codex", "agent-host-claude"];
+  return models.getLanguageModelIds().filter((id) => types.includes(models.lookupLanguageModel(id)?.targetChatSessionType)).length;
+`);
+/**
+ * Whether the open chat has changed files, as VS Code sees it. `simulated` true makes this one chat say so, false takes that back,
+ * and without it nothing is touched. Only the answer to that question changes, no file and no part of the look.
+ */
+export const chatEdits = (simulated) => inApp(`
+  const widgets = await get("workbench/contrib/chat/browser/chat", "IChatWidgetService");
+  const chats = await get("workbench/contrib/chat/common/chatService/chatService", "IChatService");
+  const { AgentHostSnapshotController } = await load("workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController");
+  const model = chats.getSession(widgets.getWidgetsByLocations("panel")[0].viewModel.sessionResource);
+  const session = model.editingSession;
+  if (${simulated === true}) session.hasEditsInRequest = () => true;
+  if (${simulated === false}) delete session.hasEditsInRequest;
+  const requests = model.getRequests();
+  return {
+    agentHost: session instanceof AgentHostSnapshotController,
+    requests: requests.length,
+    edits: requests.some((one) => session.hasEditsInRequest(one.id)),
+  };
+`);
+
 /** Makes the chat pane one step wider or narrower, with VS Code's own commands. */
 export const resizeChat = (how) => inApp(`
   const commands = await get("platform/commands/common/commands", "ICommandService");
