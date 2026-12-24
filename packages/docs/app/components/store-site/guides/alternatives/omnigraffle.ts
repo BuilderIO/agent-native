@@ -113,7 +113,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers.",
+        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It gets a D overall because we found no way to open OmniGraffle files in it.",
       slides: [],
       review: {
         intro:
