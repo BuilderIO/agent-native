@@ -197,6 +197,18 @@ export const autocadAlternatives: AlternativesGuide = {
               "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
           },
         },
+        {
+          src: "/store-preview/guides/librecad-review/library.webp",
+          alt: "The Library Browser in LibreCAD beside a plan with three round planting symbols down the right margin",
+          caption:
+            "LibreCAD comes with a library of symbols. The three plants on the right come from it. Drawing by us, CC0.",
+        },
+        {
+          src: "/store-preview/guides/librecad-review/sheet.webp",
+          alt: "LibreCAD’s monochrome preview shows the furnished River House plan on one sheet",
+          caption:
+            "The print preview in LibreCAD shows how the plan sits on one A3 sheet at 1:50. Drawing by us, CC0.",
+        },
       ],
       review: {
         intro:
@@ -280,6 +292,28 @@ export const autocadAlternatives: AlternativesGuide = {
           alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
           caption:
             "QCAD puts the layer list above the properties of the selected line.",
+          credit: {
+            text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
+            href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/qcad-review/02-keyboard.webp",
+          alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
+          caption:
+            "Select a line in QCAD and the panel on the right gives its exact start point, length and angle.",
+          credit: {
+            text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
+            href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
+            license: "https://creativecommons.org/licenses/by-sa/4.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/qcad-review/05-sheet.webp",
+          alt: "QCAD shows the Garden House plan in black on an A3 sheet marked 1:50",
+          caption:
+            "The print preview in QCAD shows the plan on an A3 sheet at 1:50.",
           credit: {
             text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
             href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",

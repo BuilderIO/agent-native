@@ -17,8 +17,9 @@ import {
 
 export function StoreActions({
   align,
+  hidePublisherLink,
   ...target
-}: StoreTarget & { align?: "start" | "end" }) {
+}: StoreTarget & { align?: "start" | "end"; hidePublisherLink?: boolean }) {
   const t = useT();
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
@@ -101,6 +102,7 @@ export function StoreActions({
     <StoreSetup
       key={destination.hash}
       app={app}
+      hidePublisherLink={hidePublisherLink}
       search={search}
       desktop={destination.desktop}
       download={download}
